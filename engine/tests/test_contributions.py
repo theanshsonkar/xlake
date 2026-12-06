@@ -74,7 +74,15 @@ class TestContributionsCollector(unittest.TestCase):
             with open(lake_path, "w") as handle:
                 json.dump([programme, job, old], handle)
 
-            result = collect(fetch=fake_fetch, checked_at=checked_at, lake_path=lake_path)
+            result = collect(
+                fetch=fake_fetch,
+                checked_at=checked_at,
+                lake_path=lake_path,
+                token=None,
+                repo_fetch=None,
+                pr_check=None,
+                issue_fetch=self._no_network_issue_fetch,
+            )
 
             self.assertEqual(result["repos_ok"], 1)
             self.assertEqual(result["repos_failed"], len(CURATED_REPOS) - 1)
@@ -101,6 +109,10 @@ class TestContributionsCollector(unittest.TestCase):
         self.assertEqual([row for row in lake if row.get("record_type") == "job"], [job])
         self.assertFalse(any(row["contribution_id"].endswith("/101") for row in contributions))
         self.assertFalse(any(row["contribution_id"].endswith("/102") for row in contributions))
+
+    @staticmethod
+    def _no_network_issue_fetch(repo, number):
+        raise AssertionError("unexpected reverify fetch for {}#{}".format(repo, number))
 
     def _budget_setup(self, td, rows):
         lake_path = os.path.join(td, "lake.json")

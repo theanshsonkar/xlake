@@ -910,13 +910,16 @@ def _owner_repo_from_url(url):
     return "{}/{}".format(parts[1], parts[2]) if len(parts) > 2 and parts[1] and parts[2] else None
 
 
-def _reverify_rows(existing_rows, checked_at, skip_ids=None):
+def _reverify_rows(existing_rows, checked_at, skip_ids=None, issue_fetch=None):
     """Reverify live rows one by one, oldest check first, within the rate budget.
+
+    issue_fetch(repo, number) -> _IssueFetchResult; defaults to the live GitHub fetch.
 
     Rows whose id is in skip_ids were just seen by a repo fetch and are skipped.
     Rows left unchecked because the budget ran out are marked untouched.
     """
     skip_ids = skip_ids or ()
+    issue_fetch = issue_fetch or _fetch_issue
     stats = {
         "eligible": 0,
         "attempted": 0,
@@ -965,7 +968,7 @@ def _reverify_rows(existing_rows, checked_at, skip_ids=None):
         results = {}
         with ThreadPoolExecutor(max_workers=REVERIFY_BATCH_SIZE) as executor:
             futures = {
-                executor.submit(_fetch_issue, repo, number): index
+                executor.submit(issue_fetch, repo, number): index
                 for index, repo, number in batch
             }
             stats["attempted"] += len(futures)
@@ -1157,6 +1160,9 @@ def merge_contributions(rows_by_repo, successful_repos, lake_path=OPPORTUNITIES_
     return merged_contributions
 
 
+_ENV_TOKEN = object()  # sentinel: read the GitHub token from the environment
+
+
 def collect(
     fetch=_default_fetch,
     checked_at=None,
@@ -1164,7 +1170,15 @@ def collect(
     search_fetch=_default_search_fetch,
     repo_fetch=_default_repo_fetch,
     pr_check=None,
+    token=_ENV_TOKEN,
+    issue_fetch=None,
 ):
+    """Collect contribution issues into the lake.
+
+    Environment and network are injectable: token=None means "no token" (no
+    discovery search, no default PR check); the default reads GH_PAT/GITHUB_TOKEN.
+    issue_fetch replaces the per-issue reverification fetch.
+    """
     checked_datetime = checked_at or datetime.now(timezone.utc)
     if isinstance(checked_datetime, str):
         checked_datetime = _parse_timestamp(checked_datetime)
@@ -1188,7 +1202,8 @@ def collect(
         }
         for repo, language in CURATED_REPOS
     ]
-    token = _github_token()
+    if token is _ENV_TOKEN:
+        token = _github_token()
     if not token:
         print("oss_discovery: no GH_PAT/GITHUB_TOKEN set; repository search skipped", flush=True)
     discovered = discover_repos(token, checked_datetime, search_fetch=search_fetch) if token else []
@@ -1251,7 +1266,8 @@ def collect(
             except Exception:
                 failed_repos.add(repo)
     seen_ids = {row["contribution_id"] for repo_rows in rows_by_repo.values() for row in repo_rows}
-    existing_rows, reverification = _reverify_rows(existing_rows, checked_at, skip_ids=seen_ids)
+    existing_rows, reverification = _reverify_rows(
+        existing_rows, checked_at, skip_ids=seen_ids, issue_fetch=issue_fetch)
     print(
         "open_source budget: repos_fetched={} repos_failed={} reverified={} "
         "reverify_skipped_budget={} rate_remaining={}".format(
