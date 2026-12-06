@@ -77,3 +77,6 @@ Raw lake rows carry more fields, for example `lifecycle`, `lifecycle_at`, `lifec
 ## Tests
 Offline unit tests in `engine/tests/`: `python3 -m unittest discover -s tests` (from `engine/`).
 `python3 -m pipeline.build_fixtures check` checks the recorded fixtures.
+
+## Coverage benchmark
+`data/benchmarks/<region>.json` (india, us, international) lists must-have programmes per category. `pipeline/coverage.py` gives each item one gap class: served, missing, hidden (aggregator_only), blocked (last official read 403/429/robots; `read_blocked` row label set in `programme_core.merge_programmes`), stale, wrong (`wrong:link|dates|no_deadline`), closed, withheld (other quality gate). Coverage % per region x category (core: scholarships, fellowships, research). `health_report --shards-dir` adds it to the daily report and appends compact numbers to the `coverage` key of the health-history snapshot; a missing shard is a failed check, low coverage never fails the job. Internships are matched against served D1 rows (one SELECT).

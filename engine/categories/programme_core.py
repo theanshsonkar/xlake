@@ -1860,8 +1860,15 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
             row = programme_rows.get(observation.get("programme_id"))
             if row is not None:
                 _refresh_last_checked_at(row, observation.get("checked_at"))
+                row.pop("read_blocked", None)
                 if row.get("link_fail_count"):
                     row["link_fail_count"] = 0
+        elif observation.get("state") == "failed" and observation.get("reason") in BLOCKED_READS:
+            # Record that the last official read was refused (coverage reports it as "blocked").
+            # Only a label: liveness is untouched (READ_FAILED is a no-op; lifecycle owns state).
+            row = programme_rows.get(observation.get("programme_id"))
+            if row is not None:
+                row["read_blocked"] = observation["reason"]
         elif observation.get("state") == "dead" and observation.get("reason") in ("http_404", "dns"):
             # Definitive failure only (never 403/429/5xx/timeouts); linkcheck flags two in a row.
             row = programme_rows.get(observation.get("programme_id"))
@@ -1894,6 +1901,10 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
     prior = _load_json(observations_path, [])
     _atomic_json(observations_path, prior + observed)
     return merged
+
+
+# Fetch-failure buckets that mean the site refused us (bot protection, rate limit, robots).
+BLOCKED_READS = ("http_403", "http_429", "robots_blocked")
 
 
 def _fetch_failure_bucket(reason: str) -> str:

@@ -1,23 +1,43 @@
-"""Coverage benchmark: how many well-known must-have programmes do we track?
+"""Coverage benchmark: how many well-known must-have programmes do we serve, and why not the rest?
 
-Read-only. Usage: python3 -m pipeline.coverage <shards_dir>
+Read-only. Usage: python3 -m pipeline.coverage <shards_dir> [--json-out f] [--region r]
+                  [--internships-rows rows.json]
+
+Benchmarks live in ``data/benchmarks/<region>.json`` (india, us, international; one item per
+must-have programme with its category, official domain(s) and typical open/close months). Until
+region files exist the older per-category files are read through the same normaliser (region
+"all"). Every item gets exactly one gap class from ``classify``; see ``GAP_CLASSES``.
 """
+import argparse
 import json
 import os
 import re
 import sys
+from datetime import date, datetime, timezone
 from urllib.parse import urlparse
 
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import shards  # noqa: E402
+from core import lifecycle, shards  # noqa: E402
+from categories.programme_core import BLOCKED_READS  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 
 BENCH_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                          "data", "benchmarks")
+# Programme shards (the lake has one per category); internships come from D1 rows.
 CATEGORIES = ["fellowships", "scholarships", "grants", "research", "startup",
               "community", "open_source", "hackathons"]
+REGIONS = ("india", "us", "international")
+CORE_CATEGORIES = ("scholarships", "fellowships", "research")
+BENCH_CATEGORIES = ("scholarships", "fellowships", "research", "internships",
+                    "hackathons", "open_source", "community", "grants")
+ROWS_FROM_D1 = ("internships",)  # served rows are passed in by the caller, not read from shards
+STALE_DAYS = 14
+DATE_TOLERANCE_MONTHS = 1
+# Last-read outcomes recorded on a row by programme_core.merge_programmes (``read_blocked``).
+# One class per benchmark item (deterministic; the reason string says why).
+GAP_CLASSES = ("served", "missing", "hidden", "blocked", "stale", "wrong", "closed", "withheld")
 # Domains hosting many unrelated programmes: a host match alone proves nothing.
 SHARED_DOMAINS = {
     "google.com", "developers.google.com", "research.google", "github.com",
@@ -71,7 +91,7 @@ def match(item, rows):
     out = []
     for r in rows:
         hit = [d for d in domains if any(host_matches(host(r.get(k)), d)
-                                         for k in ("official_url", "application_url", "url"))]
+                                         for k in ("official_url", "application_url", "url", "apply_url"))]
         if not hit:
             continue
         specific = any(d.lower() not in SHARED_DOMAINS for d in hit)
@@ -92,59 +112,308 @@ def load_category(shards_dir, cat):
     return []
 
 
-def load_benchmark(cat, bench_dir=BENCH_DIR):
-    with open(os.path.join(bench_dir, cat + ".json"), encoding="utf-8") as f:
+# --------------------------------------------------------------------------- #
+# Benchmark loading: one normalised item shape for both file layouts
+# --------------------------------------------------------------------------- #
+def _normalise(raw, region, category=None):
+    item = dict(raw)
+    item["region"] = region
+    item["category"] = item.get("category") or category
+    item["organiser"] = item.get("organiser") or item.get("org") or ""
+    item.setdefault("extra_domains", [])
+    item.setdefault("aliases", [])
+    for k in ("opens_month", "closes_month"):
+        m = item.get(k)
+        item[k] = m if isinstance(m, int) and 1 <= m <= 12 else None
+    item["cycle_basis"] = item.get("cycle_basis") or "unknown"
+    return item
+
+
+def _read_json(path):
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
-def coverage(items, rows):
-    rows = [r for r in rows if not is_junk(r)]
-    tracked, served, missing = 0, 0, []
+def load_benchmarks(bench_dir=BENCH_DIR, region=None):
+    """Every benchmark item, normalised, optionally for one region.
+
+    Reads ``<region>.json`` files when any exist; otherwise the older ``<category>.json``
+    lists (region "all", category from the file name)."""
+    items = []
+    paths = {r: os.path.join(bench_dir, r + ".json") for r in REGIONS}
+    if any(os.path.exists(p) for p in paths.values()):
+        for r, p in paths.items():
+            if os.path.exists(p):
+                items += [_normalise(i, r) for i in _read_json(p).get("items", [])]
+    else:
+        for cat in BENCH_CATEGORIES:
+            p = os.path.join(bench_dir, cat + ".json")
+            if os.path.exists(p):
+                items += [_normalise(i, "all", cat) for i in _read_json(p)]
+    return [i for i in items if region in (None, i["region"])]
+
+
+def load_benchmark(cat, bench_dir=BENCH_DIR):
+    """Items of one category (all regions)."""
+    return [i for i in load_benchmarks(bench_dir) if i["category"] == cat]
+
+
+# --------------------------------------------------------------------------- #
+# Classification
+# --------------------------------------------------------------------------- #
+def is_junk(r):
+    return r.get("hidden_reason") in JUNK_REASONS
+
+
+def is_served(r):
+    """Served for real: the serving predicate and the quality gate export_d1 applies."""
+    return bool(ps.is_serving(r)) and not ps.quality_reason(r)
+
+
+def _as_date(v):
+    try:
+        return date.fromisoformat(str(v)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def _checked_at(r):
+    v = r.get("last_checked_at") or r.get("last_checked")
+    try:
+        t = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def read_blocked(r):
+    """The row's last official read was refused (HTTP 403/429 or robots); '' when not."""
+    v = r.get("read_blocked")
+    return v if v in BLOCKED_READS else ""
+
+
+def stale_reason(r, today):
+    """Why the row's facts are not current, else ''. Hand verification expired / not
+    reconfirmed, or the last check is older than STALE_DAYS."""
+    if r.get("verification_flag"):
+        return str(r["verification_flag"])
+    if lifecycle.reason(r) in ("not_reconfirmed", "verification_expired"):
+        return str(lifecycle.reason(r))
+    t = _checked_at(r)
+    if t is not None and (today - t.date()).days > STALE_DAYS:
+        return "last_checked_{}d_ago".format((today - t.date()).days)
+    return ""
+
+
+def _month_gap(a, b):
+    d = abs(a - b) % 12
+    return min(d, 12 - d)
+
+
+def wrong_reason(item, r):
+    """Why a SERVED row is wrong for the benchmark item, else ''."""
+    domains = [item["domain"]] + list(item.get("extra_domains") or [])
+    link = r.get("application_url") or r.get("url") or r.get("apply_url") or r.get("official_url")
+    if link and not any(host_matches(host(link), d) for d in domains):
+        return "wrong:link"
+    close = item.get("closes_month")
+    if close is None:
+        return ""
+    rolling = (r.get("programme_status") or r.get("status")) == "rolling"
+    d = _as_date(r.get("deadline") or r.get("registration_deadline"))
+    if d is None:
+        return "" if rolling else "wrong:no_deadline"
+    if item.get("cycle_basis") == "official_page" and _month_gap(d.month, close) > DATE_TOLERANCE_MONTHS:
+        return "wrong:dates"
+    return ""
+
+
+def classify(item, rows, today=None, serving=is_served, check_wrong=True):
+    """One gap class for a benchmark item against ``rows`` (junk rows are ignored).
+
+    Rules, in order:
+      missing   no matching row
+      served    a matching row is served and has no ``wrong`` finding; reason says
+                "upcoming" when the served row is the next cycle
+      stale     every served row is "unverified" with expired/old checks (nothing current served)
+      wrong     served rows exist but all fail: wrong:link, wrong:no_deadline, wrong:dates
+      hidden    nothing served; a matched row is withheld only as aggregator_only
+      blocked   nothing served; a matched row's last official read was 403/429/robots
+      stale     nothing served; a matched row has an expired verification / old last_checked
+      closed    nothing served; the latest verdict is closed (next cycle not yet predicted)
+      withheld  nothing served for another reason (quality gate, duplicate, no verdict ...)
+    """
+    today = today or date.today()
+    matched = match(item, [r for r in rows if not is_junk(r)])
+    out = {"name": item["name"], "region": item.get("region"), "category": item.get("category"),
+           "gap": "missing", "reason": "no matching lake row", "tracked": bool(matched),
+           "matched": len(matched)}
+    if not matched:
+        return out
+
+    def done(gap, reason):
+        out.update(gap=gap, reason=reason)
+        return out
+
+    served = [r for r in matched if serving(r)]
+    if served:
+        problems, stale = [], []
+        for r in served:
+            w = wrong_reason(item, r) if check_wrong else ""
+            s = stale_reason(r, today) if lifecycle.is_unverified(r) else ""
+            if s:
+                stale.append(s)
+            elif w:
+                problems.append(w)
+            else:
+                upcoming = lifecycle.state(r) == lifecycle.UPCOMING
+                return done("served", "served upcoming (next cycle)" if upcoming else "served")
+        if problems:
+            return done("wrong", problems[0])
+        return done("stale", "served only as unverified: " + stale[0])
+    rest = [r for r in matched if not serving(r)]
+    for r in rest:
+        if ps.is_serving(r) and ps.quality_reason(r) == "aggregator_only":
+            return done("hidden", "withheld: aggregator_only (no official link)")
+    for r in rest:
+        if read_blocked(r):
+            return done("blocked", "last official read refused: " + read_blocked(r))
+    for r in rest:
+        s = stale_reason(r, today)
+        if s and not lifecycle.is_closed(r):
+            return done("stale", s)
+    for r in rest:
+        if lifecycle.is_closed(r):
+            return done("closed", "closed: " + str(lifecycle.reason(r) or "deadline_passed"))
+    r = rest[0]
+    why = ps.quality_reason(r) if ps.is_serving(r) else (r.get("hidden_reason") or "not_servable")
+    return done("withheld", "withheld: " + str(why))
+
+
+def rows_for(category, shards_dir, extra_rows=None):
+    """Rows to match a benchmark category against."""
+    if category in ROWS_FROM_D1:
+        return list((extra_rows or {}).get(category) or [])
+    return load_category(shards_dir, category)
+
+
+def evaluate(items, rows_by_category, today=None):
+    """-> list of classify results. Categories in ROWS_FROM_D1 hold already-served rows
+    (a D1 row has no lifecycle): only served/missing are decided for them."""
+    today = today or date.today()
+    results = []
     for it in items:
-        m = match(it, rows)
-        if m:
-            tracked += 1
-            if any(ps.is_serving(r) for r in m):
-                served += 1
-        else:
-            missing.append(it)
-    return tracked, served, missing
+        cat = it["category"]
+        d1 = cat in ROWS_FROM_D1
+        results.append(classify(it, rows_by_category.get(cat, []), today,
+                                serving=(lambda r: True) if d1 else is_served,
+                                check_wrong=not d1))
+    return results
+
+
+def percentages(results):
+    """{region: {category: {total, served, tracked, pct, tracked_pct, gaps}}}."""
+    out = {}
+    for r in results:
+        c = out.setdefault(r["region"], {}).setdefault(
+            r["category"], {"total": 0, "served": 0, "tracked": 0, "gaps": {}})
+        c["total"] += 1
+        c["served"] += r["gap"] == "served"
+        c["tracked"] += bool(r["tracked"])
+        c["gaps"][r["gap"]] = c["gaps"].get(r["gap"], 0) + 1
+    for cats in out.values():
+        for c in cats.values():
+            c["pct"] = round(100.0 * c["served"] / c["total"], 1)
+            c["tracked_pct"] = round(100.0 * c["tracked"] / c["total"], 1)
+    return out
+
+
+def compact(pcts):
+    """Compact snapshot for health history: {region: {category: [served, total, tracked]}}."""
+    return {rg: {cat: [c["served"], c["total"], c["tracked"]] for cat, c in sorted(cats.items())}
+            for rg, cats in sorted(pcts.items())}
+
+
+def run(shards_dir, bench_dir=BENCH_DIR, region=None, extra_rows=None, today=None):
+    """-> (results, percentages) for every benchmark item."""
+    items = load_benchmarks(bench_dir, region)
+    cats = {i["category"] for i in items}
+    rows_by_cat = {c: rows_for(c, shards_dir, extra_rows) for c in cats}
+    results = evaluate(items, rows_by_cat, today)
+    return results, percentages(results)
+
+
+def render_markdown(results, pcts):
+    lines = ["# Coverage benchmark", ""]
+    order = {c: i for i, c in enumerate(BENCH_CATEGORIES)}
+    for rg in sorted(pcts):
+        lines += ["## {}".format(rg), "",
+                  "| category | kind | benchmark | served | tracked | " + " | ".join(GAP_CLASSES[1:]) + " |",
+                  "|---|---|--:|--:|--:|" + "--:|" * (len(GAP_CLASSES) - 1)]
+        for cat in sorted(pcts[rg], key=lambda c: order.get(c, 99)):
+            c = pcts[rg][cat]
+            lines.append("| {} | {} | {} | {:.0f}% ({}) | {:.0f}% | {} |".format(
+                cat, "core" if cat in CORE_CATEGORIES else "feeder", c["total"], c["pct"], c["served"],
+                c["tracked_pct"], " | ".join(str(c["gaps"].get(g, 0)) for g in GAP_CLASSES[1:])))
+        lines.append("")
+    lines += ["## Gap list", ""]
+    for g in GAP_CLASSES[1:]:
+        part = [r for r in results if r["gap"] == g]
+        if not part:
+            continue
+        lines += ["### {} ({})".format(g, len(part)), ""]
+        for r in sorted(part, key=lambda r: (r["region"], r["category"], r["name"])):
+            lines.append("- [{}/{}] {}: {}".format(r["region"], r["category"], r["name"], r["reason"]))
+        lines.append("")
+    return "\n".join(lines)
+
+
+def coverage(items, rows):
+    """(tracked, served, missing items) of one category's items against its rows."""
+    norm = [_normalise(i, i.get("region", "all"), i.get("category") or "_") for i in items]
+    res = evaluate(norm, {"_": rows, **{n["category"]: rows for n in norm}})
+    missing = [i for i, r in zip(items, res) if r["gap"] == "missing"]
+    return (sum(1 for r in res if r["tracked"]), sum(1 for r in res if r["gap"] == "served"), missing)
 
 
 def summary_line(shard, rows, bench_dir=BENCH_DIR):
     """One-line coverage for a shard, or None when it has no benchmark."""
     cat = shard.replace("-", "_")
-    if not os.path.exists(os.path.join(bench_dir, cat + ".json")):
-        return None
     items = load_benchmark(cat, bench_dir)
     n = len(items)
     if not n:
         return None
-    t, s, miss = coverage(items, rows)
+    res = evaluate(items, {cat: rows})
+    t = sum(1 for r in res if r["tracked"])
+    s = sum(1 for r in res if r["gap"] == "served")
+    miss = [r["name"] for r in res if r["gap"] == "missing"]
     return "coverage: tracked={}/{} ({:.0f}%) served={}/{} ({:.0f}%) missing={}".format(
-        t, n, 100.0 * t / n, s, n, 100.0 * s / n, ", ".join(m["name"] for m in miss[:5]))
+        t, n, 100.0 * t / n, s, n, 100.0 * s / n, ", ".join(miss[:5]))
 
 
-def main(argv):
-    if len(argv) != 2:
-        print("usage: python3 -m pipeline.coverage <shards_dir>", file=sys.stderr)
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="python3 -m pipeline.coverage")
+    ap.add_argument("shards_dir")
+    ap.add_argument("--json-out")
+    ap.add_argument("--region", choices=REGIONS)
+    ap.add_argument("--internships-rows", help="JSON list of served D1 internship rows")
+    args = ap.parse_args(argv)
+    cats = {i["category"] for i in load_benchmarks(region=args.region)} - set(ROWS_FROM_D1)
+    absent = sorted(c for c in cats if not any(os.path.exists(os.path.join(args.shards_dir, f))
+                                               for f in (c + ".json", c.replace("_", "-") + ".json")))
+    if absent:  # a shard we cannot read is a failure, never 0% coverage
+        print("ERROR: shards not found in {}: {}".format(args.shards_dir, ", ".join(absent)), file=sys.stderr)
         return 2
-    total_missing = 0
-    lines = ["# Coverage benchmark", ""]
-    for cat in CATEGORIES:
-        items = load_benchmark(cat)
-        t, s, miss = coverage(items, load_category(argv[1], cat))
-        n = len(items)
-        total_missing += len(miss)
-        lines.append("## {}: {} benchmark, tracked {:.0f}% ({}/{}), served {:.0f}% ({}/{})".format(
-            cat, n, 100.0 * t / n, t, n, 100.0 * s / n, s, n))
-        for it in miss:
-            lines.append("- missing: {} ({})".format(it["name"], it["domain"]))
-        lines.append("")
-    lines.append("Total missing: {}".format(total_missing))
-    print("\n".join(lines))
+    extra = {}
+    if args.internships_rows:
+        extra["internships"] = _read_json(args.internships_rows)
+    results, pcts = run(args.shards_dir, region=args.region, extra_rows=extra)
+    if args.json_out:
+        with open(args.json_out, "w", encoding="utf-8") as f:
+            json.dump({"percentages": pcts, "results": results}, f, indent=1)
+    print(render_markdown(results, pcts))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())

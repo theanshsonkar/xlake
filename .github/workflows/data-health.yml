@@ -4,7 +4,7 @@ name: data-health
 # no longer read). Fails (so GitHub emails the owner) when a D1 read fails, a
 # category serves 0 rows or drops >30% vs the last report, any past-deadline row
 # or aggregator-linked row is served, or a category workflow has no success in
-# 48h. Runs daily after the category schedules (latest cron is 04:41 UTC).
+# 48h, or the benchmark coverage check cannot run (coverage % below target is reported only). Runs daily after the category schedules (latest cron is 04:41 UTC).
 on:
   schedule:
     - cron: "37 7 * * *"
@@ -27,6 +27,10 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_REPOSITORY: ${{ github.repository }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+      AWS_DEFAULT_REGION: ap-south-1
     defaults:
       run:
         working-directory: engine
@@ -36,10 +40,22 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Coverage benchmark inputs: the programme shards (internships come from one D1 read).
+      # A failed download leaves the shard missing; the report then fails the coverage check
+      # (never 0% coverage). Coverage below target never fails the job.
+      - name: Download programme shards
+        continue-on-error: true
+        run: |
+          mkdir -p coverage_shards
+          for CAT in scholarships fellowships research grants hackathons open_source community; do
+            aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/$CAT.json" "coverage_shards/$CAT.json" \
+              || echo "::warning::shard $CAT download failed"
+          done
+
       - name: Health report
         id: report
         continue-on-error: true
-        run: python3 -u -m pipeline.health_report --json-out health_report.json
+        run: python3 -u -m pipeline.health_report --json-out health_report.json --shards-dir coverage_shards
 
       - name: Upload report
         if: ${{ always() }}

@@ -19,7 +19,15 @@ workflow fails and GitHub notifies the owner) when:
 * a category serves 0 rows,
 * a category's served count dropped more than 30% against the previous report,
 * any served row's url/apply_url is on an aggregator host (must be 0),
-* a category workflow has no successful run in the last 48 hours.
+* a category workflow has no successful run in the last 48 hours,
+* the benchmark coverage check could not run (a programme shard is missing/unreadable or the
+  internships read failed): never reported as 0% coverage.
+
+Coverage (``--shards-dir``, see ``pipeline/coverage.py``): what % of the region x category
+must-have benchmark we serve, plus the gap list. Coverage below target is reported only (targets
+are not agreed). The compact result is appended to the daily history snapshot under ``coverage``
+({region: {category: [served, total, tracked]}}); ``live`` already holds the served count per
+category, so the snapshot records the served baseline too.
 
 History compatibility: entries are ``{"ts":..., "live": {category: count}}``.
 Keys are now the D1 database names. Older entries used Supabase groups; they
@@ -45,6 +53,7 @@ from datetime import date, datetime, timedelta, timezone
 from core import aggregators
 from core.aggregators import AGGREGATOR_HOSTS
 from core.paths import OPERATIONS_DIR
+from pipeline import coverage
 from pipeline import export_d1
 from pipeline import sync_d1
 
@@ -207,6 +216,45 @@ def collect(client, today, now, names=export_d1.DB_NAMES):
     return metrics, failures
 
 
+def internships_sql(today):
+    """The one coverage read of D1 internships: matching columns of served rows only."""
+    return ("SELECT title, org, url, apply_url FROM opportunities WHERE status IN ({}) "
+            "AND (deadline IS NULL OR deadline >= '{}')").format(_status_list(), today.isoformat())
+
+
+class CoverageFailed(Exception):
+    pass
+
+
+def collect_coverage(client, shards_dir, today, bench_dir=coverage.BENCH_DIR):
+    """-> (results, percentages). Raises CoverageFailed when an input is missing: a shard
+    that cannot be read must never look like 0% coverage."""
+    items = coverage.load_benchmarks(bench_dir)
+    if not items:
+        raise CoverageFailed("no benchmark items found")
+    cats = sorted({i["category"] for i in items})
+    rows_by_cat = {}
+    for cat in cats:
+        if cat in coverage.ROWS_FROM_D1:
+            try:
+                rows, _ = client.query(sync_d1.db_title(cat), internships_sql(today))
+            except Exception as error:  # noqa: BLE001
+                raise CoverageFailed("D1 {} read failed: {}".format(cat, str(error)[:200]))
+            rows_by_cat[cat] = rows
+            continue
+        paths = [os.path.join(shards_dir, f) for f in (cat + ".json", cat.replace("_", "-") + ".json")]
+        if not any(os.path.exists(p) for p in paths):
+            raise CoverageFailed("shard {} not found in {}".format(cat, shards_dir))
+        try:
+            rows_by_cat[cat] = coverage.load_category(shards_dir, cat)
+        except Exception as error:  # noqa: BLE001
+            raise CoverageFailed("shard {} unreadable: {}".format(cat, str(error)[:200]))
+        if not rows_by_cat[cat]:
+            raise CoverageFailed("shard {} has 0 rows".format(cat))
+    results = coverage.evaluate(items, rows_by_cat, today)
+    return results, coverage.percentages(results)
+
+
 def normalize_live(live):
     """Map a history ``live`` dict (old or new keys) to D1 category keys (summing merges)."""
     out = {}
@@ -287,7 +335,7 @@ def evaluate(metrics, previous_live, workflow_runs, now=None, failures=None):
     return problems
 
 
-def render_markdown(metrics, problems, generated_at, failures=None):
+def render_markdown(metrics, problems, generated_at, failures=None, coverage_md=None):
     def pct(v):
         return "n/a" if v is None else "{:.0f}%".format(v)
     lines = ["# Data health (D1)", "", "Generated {}".format(generated_at), ""]
@@ -306,6 +354,8 @@ def render_markdown(metrics, problems, generated_at, failures=None):
             m["stale_last_checked"]))
     for name in sorted(failures or {}):
         lines.append("| {} | READ FAILED | | | | | | | | | |".format(name))
+    if coverage_md:
+        lines += ["", coverage_md.replace("# Coverage benchmark", "## Coverage benchmark", 1)]
     return "\n".join(lines) + "\n"
 
 
@@ -382,6 +432,8 @@ def main(argv=None, client=None):
     ap.add_argument("--summary-out", default=os.environ.get("GITHUB_STEP_SUMMARY"))
     ap.add_argument("--history", default=HISTORY_PATH)
     ap.add_argument("--no-history-write", action="store_true")
+    ap.add_argument("--shards-dir", help="directory with the programme shards: adds the benchmark coverage check")
+    ap.add_argument("--bench-dir", default=coverage.BENCH_DIR)
     ap.add_argument("--skip-workflows", action="store_true",
                     help="skip the GitHub Actions freshness check (local runs)")
     args = ap.parse_args(argv)
@@ -405,21 +457,35 @@ def main(argv=None, client=None):
     else:
         runs = fetch_workflow_runs(repo, token, CATEGORY_WORKFLOWS.values())
     problems = evaluate(metrics, previous, runs, now, failures)
+    cov_results = cov_pcts = None
+    cov_md = None
+    if args.shards_dir:
+        try:
+            cov_results, cov_pcts = collect_coverage(client, args.shards_dir, now.date(), args.bench_dir)
+            cov_md = coverage.render_markdown(cov_results, cov_pcts)
+        except CoverageFailed as error:
+            problems.append("coverage check FAILED: {}".format(error))
+    else:
+        print("note: coverage check skipped (no --shards-dir)", file=sys.stderr)
 
     generated = now.isoformat(timespec="seconds")
     report = {"generated_at": generated, "problems": problems, "metrics": metrics,
               "failed_reads": failures, "workflow_last_success": runs}
+    if cov_pcts is not None:
+        report["coverage"] = {"percentages": cov_pcts, "results": cov_results}
     with open(args.json_out, "w") as handle:
         json.dump(report, handle, indent=1)
-    markdown = render_markdown(metrics, problems, generated, failures)
+    markdown = render_markdown(metrics, problems, generated, failures, cov_md)
     print(markdown)
     if args.summary_out:
         with open(args.summary_out, "a") as handle:
             handle.write(markdown)
     if not args.no_history_write and metrics:
         # Only categories read successfully; failed ones keep their last good baseline.
-        save_history(history, {"ts": generated, "live": {k: v["live"] for k, v in metrics.items()}},
-                     args.history)
+        snapshot = {"ts": generated, "live": {k: v["live"] for k, v in metrics.items()}}
+        if cov_pcts is not None:
+            snapshot["coverage"] = coverage.compact(cov_pcts)
+        save_history(history, snapshot, args.history)
     return 1 if problems else 0
 
 
