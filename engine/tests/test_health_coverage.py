@@ -44,7 +44,8 @@ class HealthCoverageTest(unittest.TestCase):
         bench(b)
         shard(s)
         client = CovD1(all_ok())
-        results, pcts = hr.collect_coverage(client, s, TODAY, b)
+        results, pcts, failed = hr.collect_coverage(client, s, TODAY, b)
+        self.assertEqual(failed, {})
         self.assertEqual(pcts["us"]["fellowships"]["pct"], 100.0)
         self.assertEqual(pcts["us"]["internships"]["pct"], 100.0)
         self.assertEqual(len(client.calls), 1)
@@ -53,8 +54,33 @@ class HealthCoverageTest(unittest.TestCase):
     def test_missing_shard_is_failure_not_zero(self):
         b, s = tempfile.mkdtemp(), tempfile.mkdtemp()
         bench(b)
+        # fellowships shard missing: that category fails, internships (D1) still measured
+        results, pcts, failed = hr.collect_coverage(CovD1(all_ok()), s, TODAY, b)
+        self.assertIn("fellowships", failed)
+        self.assertNotIn("fellowships", pcts.get("us", {}))
+        self.assertIn("internships", pcts["us"])
+
+    def test_failed_d1_read_fails_only_internships(self):
+        b, s = tempfile.mkdtemp(), tempfile.mkdtemp()
+        bench(b)
+        shard(s)
+
+        class Broken(CovD1):
+            def query(self, *a, **k):
+                raise RuntimeError("D1 read limit")
+        results, pcts, failed = hr.collect_coverage(Broken(all_ok()), s, TODAY, b)
+        self.assertEqual(set(failed), {"internships"})
+        self.assertEqual(pcts["us"]["fellowships"]["pct"], 100.0)
+
+    def test_nothing_readable_raises(self):
+        b, s = tempfile.mkdtemp(), tempfile.mkdtemp()
+        bench(b)
+
+        class Broken(CovD1):
+            def query(self, *a, **k):
+                raise RuntimeError("D1 read limit")
         with self.assertRaises(hr.CoverageFailed):
-            hr.collect_coverage(CovD1(all_ok()), s, TODAY, b)
+            hr.collect_coverage(Broken(all_ok()), s, TODAY, b)
 
     def test_main_snapshot_and_non_failing_low_coverage(self):
         d, s, b = tempfile.mkdtemp(), tempfile.mkdtemp(), tempfile.mkdtemp()
@@ -79,7 +105,8 @@ class HealthCoverageTest(unittest.TestCase):
         self.assertEqual(code, 1)
         report = json.load(open(os.path.join(d, "r.json")))
         self.assertTrue(any("coverage check FAILED" in p for p in report["problems"]))
-        self.assertNotIn("coverage", hr.load_history(hist)[-1])
+        # internships (read from D1) were still measured; the missing shard is named as failed
+        self.assertNotIn("fellowships", hr.load_history(hist)[-1].get("coverage", {}).get("us", {}))
 
 
 if __name__ == "__main__":

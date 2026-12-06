@@ -227,32 +227,41 @@ class CoverageFailed(Exception):
 
 
 def collect_coverage(client, shards_dir, today, bench_dir=coverage.BENCH_DIR):
-    """-> (results, percentages). Raises CoverageFailed when an input is missing: a shard
-    that cannot be read must never look like 0% coverage."""
+    """-> (results, percentages, failed {category: why}). A category whose input cannot be read
+    (missing/empty shard, failed D1 read) is left out and named in ``failed``: it never looks
+    like 0% coverage, and it does not hide the categories that could be read. Raises
+    CoverageFailed when there are no benchmark items or no category could be read."""
     items = coverage.load_benchmarks(bench_dir)
     if not items:
         raise CoverageFailed("no benchmark items found")
     cats = sorted({i["category"] for i in items})
-    rows_by_cat = {}
+    rows_by_cat, failed = {}, {}
     for cat in cats:
         if cat in coverage.ROWS_FROM_D1:
             try:
                 rows, _ = client.query(sync_d1.db_title(cat), internships_sql(today))
             except Exception as error:  # noqa: BLE001
-                raise CoverageFailed("D1 {} read failed: {}".format(cat, str(error)[:200]))
+                failed[cat] = "D1 {} read failed: {}".format(cat, str(error)[:200])
+                continue
             rows_by_cat[cat] = rows
             continue
         paths = [os.path.join(shards_dir, f) for f in (cat + ".json", cat.replace("_", "-") + ".json")]
         if not any(os.path.exists(p) for p in paths):
-            raise CoverageFailed("shard {} not found in {}".format(cat, shards_dir))
+            failed[cat] = "shard {} not found in {}".format(cat, shards_dir)
+            continue
         try:
-            rows_by_cat[cat] = coverage.load_category(shards_dir, cat)
+            rows = coverage.load_category(shards_dir, cat)
         except Exception as error:  # noqa: BLE001
-            raise CoverageFailed("shard {} unreadable: {}".format(cat, str(error)[:200]))
-        if not rows_by_cat[cat]:
-            raise CoverageFailed("shard {} has 0 rows".format(cat))
-    results = coverage.evaluate(items, rows_by_cat, today)
-    return results, coverage.percentages(results)
+            failed[cat] = "shard {} unreadable: {}".format(cat, str(error)[:200])
+            continue
+        if not rows:
+            failed[cat] = "shard {} has 0 rows".format(cat)
+            continue
+        rows_by_cat[cat] = rows
+    if not rows_by_cat:
+        raise CoverageFailed("; ".join(failed.values()) or "no category readable")
+    results = coverage.evaluate([i for i in items if i["category"] in rows_by_cat], rows_by_cat, today)
+    return results, coverage.percentages(results), failed
 
 
 def normalize_live(live):
@@ -461,8 +470,11 @@ def main(argv=None, client=None):
     cov_md = None
     if args.shards_dir:
         try:
-            cov_results, cov_pcts = collect_coverage(client, args.shards_dir, now.date(), args.bench_dir)
+            cov_results, cov_pcts, cov_failed = collect_coverage(client, args.shards_dir, now.date(),
+                                                                 args.bench_dir)
             cov_md = coverage.render_markdown(cov_results, cov_pcts)
+            for why in cov_failed.values():
+                problems.append("coverage check FAILED: {}".format(why))
         except CoverageFailed as error:
             problems.append("coverage check FAILED: {}".format(error))
     else:
