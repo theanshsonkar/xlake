@@ -1,22 +1,24 @@
-"""Step 3 of the status migration: readers decide liveness through core.lifecycle.
+"""Readers decide liveness through core.lifecycle, over one stored field.
 
 Three guards:
 
-* ``ProjectionIdentityTest``: a varied set of lake rows (every record type x every
-  flag combination, with and without a stored ``lifecycle``) is projected through
-  ``is_serving``, ``map_row`` (Supabase), ``rowshape.to_standard``,
-  ``export_d1.route`` (D1) and ``build_serving``. The expected output was generated
-  from the code BEFORE readers moved to ``lifecycle.state`` and is stored in
-  ``tests/fixtures/lifecycle_projection_golden.json``: serving payloads stay
-  byte-for-byte the same. Regenerate on purpose with XLAKE_REGEN_PROJECTION=1.
+* ``ProjectionIdentityTest``: a varied set of pre-phase-4 lake rows (every record
+  type x every legacy flag combination, with and without a stored ``lifecycle``) is
+  read through ``lifecycle.migrate_rows`` and projected through ``is_serving``,
+  ``map_row`` (Supabase), ``rowshape.to_standard``, ``export_d1.route`` (D1) and
+  ``build_serving``. The expected output was generated from the code before the
+  reader migration (step 3) and is stored in
+  ``tests/fixtures/lifecycle_projection_golden.json``; the outputs equal it except
+  for the explicitly listed phase-4 changes (``expected_projection``).
 * ``StoredLifecycleConsistencyTest``: after every writer path (initial, transition,
-  not_reconfirmed, close, reconcile) a row's stored ``lifecycle`` equals
-  ``infer(row)``, so readers can trust the field.
-* ``ReaderArchitectureTest``: outside core/lifecycle.py and an explicit, shrinking
-  allowlist, no module reads ``is_live`` / ``needs_confirmation`` directly.
+  not_reconfirmed, close, merge, reconcile) a row holds one consistent stored state
+  and no legacy key.
+* ``ReaderArchitectureTest``: outside core/lifecycle.py no module reads a liveness
+  field (the legacy flags or the stored lifecycle fields) directly.
 """
 import ast
 import contextlib
+import copy
 import io
 import json
 import os
@@ -107,8 +109,20 @@ BUILDERS = (("job", _job), ("internship", _internship), ("programme", _prog),
             ("hackathon", _hack), ("contribution", _contrib))
 
 
+def legacy_infer(r: Dict) -> str:
+    """lifecycle.infer before phase 4 (from the legacy flags, no ``today``): the
+    golden rows were built with it, so they stay byte-identical."""
+    if r.get("needs_confirmation") is True and r.get("is_live") is not True:
+        return lifecycle.UNVERIFIED
+    if r.get("is_live", True) is True:
+        if r.get("programme_status") == "upcoming" or r.get("status") == "upcoming":
+            return lifecycle.UPCOMING
+        return lifecycle.OPEN
+    return lifecycle.CLOSED
+
+
 def projection_rows() -> List[Dict]:
-    """Deterministic, varied lake rows (the same list every call)."""
+    """Deterministic, varied pre-phase-4 lake rows (the same list every call)."""
     rows: List[Dict] = []
     i = 0
     for kind, build in BUILDERS:
@@ -118,11 +132,11 @@ def projection_rows() -> List[Dict]:
                 r = build(i, **flags)
                 r["_case"] = "%s/%s/lifecycle=%s" % (kind, name, stored)
                 if stored == "inferred":
-                    r["lifecycle"] = lifecycle.infer(r)
+                    r["lifecycle"] = legacy_infer(r)
                 elif stored == "upcoming":
                     # A stored state that differs from infer() only in open vs upcoming
                     # (a reconcile that saw a quote-dated future opening).
-                    s = lifecycle.infer(r)
+                    s = legacy_infer(r)
                     if s not in (lifecycle.OPEN, lifecycle.UPCOMING):
                         continue
                     r["lifecycle"] = lifecycle.UPCOMING if s == lifecycle.OPEN else lifecycle.OPEN
@@ -164,7 +178,10 @@ def _quiet(fn, *a, **kw):
 
 
 def project(rows: List[Dict]) -> Dict:
-    """Every serving projection of ``rows`` as plain JSON values."""
+    """Every serving projection of ``rows`` as plain JSON values. The rows are the
+    pre-phase-4 lake shape, so they enter through ``lifecycle.migrate_rows`` as one
+    lake file does."""
+    rows = lifecycle.migrate_rows(copy.deepcopy(rows))
     per_row = {}
     for r in rows:
         clean = {k: v for k, v in r.items() if k != "_case"}
@@ -175,7 +192,7 @@ def project(rows: List[Dict]) -> Dict:
         }
     clean_rows = [{k: v for k, v in r.items() if k != "_case"} for r in rows]
     report: Dict = {}
-    routed = _quiet(export_d1.route, [dict(r) for r in clean_rows], date(2026, 11, 14), report)
+    routed = _quiet(export_d1.route, [dict(r) for r in clean_rows], report)
     dropped: Dict = {}
     served = _quiet(ps.build_serving, [dict(r) for r in clean_rows], None, (), dropped)
     return {
@@ -187,17 +204,53 @@ def project(rows: List[Dict]) -> Dict:
     }
 
 
+# Phase 4 (single lifecycle field): the ONLY projection outputs that differ from the
+# stored pre-phase-4 golden. Whether each row is served is unchanged.
+#  * PENDING_ON_LIVE: is_live=True with a stale needs_confirmation=True. The legacy
+#    readers already said "open" (state() and servable()); only the copied Supabase
+#    needs_confirmation column was True. It is now derived from the state: False.
+#  * NO_VERDICT_STAMPED: no flag verdict, but the old finalize stamped
+#    lifecycle="upcoming" on the row. Never served before or after; the stamp is
+#    dropped as "no verdict", so its (unserved) standard status reads "open".
+PENDING_ON_LIVE = "/live_stale_nc/"
+NO_VERDICT_STAMPED = ("/no_flags/lifecycle=upcoming", "/nc_false_only/lifecycle=upcoming")
+
+
+def _patched(payload: str, **changes) -> str:
+    d = json.loads(payload)
+    d.update(changes)
+    return json.dumps(d, sort_keys=False, default=str)
+
+
+def expected_projection(golden: Dict) -> Dict:
+    """The stored golden with the listed phase-4 changes applied."""
+    want = copy.deepcopy(golden)
+    pending_ids = set()
+    raw = {r["_case"]: r for r in projection_rows()}
+    for case, out in want["rows"].items():
+        if PENDING_ON_LIVE in case:
+            out["map_row"] = _patched(out["map_row"], needs_confirmation=False)
+            pending_ids.add(ps.stable_id(raw[case]))
+        if case.endswith(NO_VERDICT_STAMPED):
+            assert not out["is_serving"], case
+            out["to_standard"] = _patched(out["to_standard"], status="open")
+    served = json.loads(want["supabase_build_serving"])
+    for m in served:
+        if m["id"] in pending_ids:
+            m["needs_confirmation"] = False
+    want["supabase_build_serving"] = json.dumps(served, sort_keys=False, default=str)
+    return want
+
+
 class ProjectionIdentityTest(unittest.TestCase):
-    """D1 / Supabase output is unchanged by the reader migration."""
+    """D1 / Supabase output of pre-phase-4 lake rows, read through migrate, equals the
+    stored golden except for the listed changes."""
 
     @classmethod
     def setUpClass(cls):
-        if os.environ.get("XLAKE_REGEN_PROJECTION") == "1":
-            with open(GOLDEN, "w", encoding="utf-8") as handle:
-                json.dump(project(projection_rows()), handle, indent=1, sort_keys=True)
-                handle.write("\n")
         with open(GOLDEN, encoding="utf-8") as handle:
             cls.golden = json.load(handle)
+        cls.want = expected_projection(cls.golden)
         cls.actual = project(projection_rows())
 
     def test_fixture_is_varied(self):
@@ -206,18 +259,28 @@ class ProjectionIdentityTest(unittest.TestCase):
         served = sum(1 for v in cases.values() if v["is_serving"])
         self.assertTrue(20 < served < len(cases) - 20, served)
 
-    def test_per_row_projections_identical(self):
-        self.assertEqual(sorted(self.actual["rows"]), sorted(self.golden["rows"]))
-        for case, want in self.golden["rows"].items():
+    def test_changed_cases_are_exactly_the_listed_shapes(self):
+        changed = sorted(c for c in self.golden["rows"] if self.golden["rows"][c] != self.want["rows"][c])
+        self.assertEqual(len(changed), 25, changed)  # 15 pending-on-live + 10 no-verdict stamps
+        for c in changed:
+            self.assertEqual(self.golden["rows"][c]["is_serving"], self.want["rows"][c]["is_serving"], c)
+
+    def test_per_row_projections(self):
+        self.assertEqual(sorted(self.actual["rows"]), sorted(self.want["rows"]))
+        for case, want in self.want["rows"].items():
             self.assertEqual(self.actual["rows"][case], want, case)
 
     def test_d1_route_identical(self):
         self.assertEqual(self.actual["d1_route"], self.golden["d1_route"])
         self.assertEqual(self.actual["d1_report"], self.golden["d1_report"])
 
-    def test_supabase_build_serving_identical(self):
-        self.assertEqual(self.actual["supabase_build_serving"], self.golden["supabase_build_serving"])
+    def test_supabase_build_serving(self):
+        self.assertEqual(self.actual["supabase_build_serving"], self.want["supabase_build_serving"])
         self.assertEqual(self.actual["supabase_dropped"], self.golden["supabase_dropped"])
+
+    def test_migrated_rows_carry_no_legacy_key(self):
+        for r in lifecycle.migrate_rows(copy.deepcopy(projection_rows())):
+            self.assertFalse(LEGACY_KEYS & set(r), r["_case"])
 
 
 # --- Stored lifecycle consistency -------------------------------------------
@@ -227,11 +290,16 @@ TODAY = date(2026, 11, 14)
 
 
 def _consistent(test, row, where, today=None):
-    """Stored lifecycle == infer (with the writer's ``today``), and state() returns it."""
-    test.assertIn("lifecycle", row, where)
+    """The stored state is the single source: state() returns it, infer() agrees
+    (with the writer's ``today``), no legacy key is written, and the metadata is
+    present (lifecycle_at always; lifecycle_reason never on a live row)."""
+    test.assertIn(row.get("lifecycle"), lifecycle.STATES, where)
     test.assertEqual(row["lifecycle"], lifecycle.infer(row, today), where)
     test.assertEqual(lifecycle.state(row), row["lifecycle"], where)
-    test.assertEqual(lifecycle.state(row, today), row["lifecycle"], where)
+    test.assertIn("lifecycle_at", row, where)
+    if row["lifecycle"] in lifecycle.LIVE_STATES:
+        test.assertNotIn("lifecycle_reason", row, where)
+    test.assertFalse(LEGACY_KEYS & set(row), where)
 
 
 def _golden_records() -> List[Dict]:
@@ -243,20 +311,20 @@ def _golden_records() -> List[Dict]:
 
 
 class StoredLifecycleConsistencyTest(unittest.TestCase):
-    """Every writer path leaves ``lifecycle == infer(row)``, so readers can trust it."""
+    """Every writer path leaves one consistent stored state, so readers can trust it."""
 
     def _rows(self):
-        rows = [{k: v for k, v in r.items() if k not in ("_case", "lifecycle")}
-                for r in projection_rows()]
+        rows = [{k: v for k, v in r.items() if k != "_case"}
+                for r in lifecycle.migrate_rows(copy.deepcopy(projection_rows()))]
         return rows + _golden_records()
 
     def test_golden_parse_records(self):
         records = _golden_records()
         self.assertGreater(len(records), 20)
         for r in records:
-            if "lifecycle" in r:  # stamped by initial(); unstamped ones are inferred
+            self.assertFalse(LEGACY_KEYS & set(r), r.get("programme_id"))
+            if "lifecycle" in r:  # stamped by initial(); unstamped ones have no verdict
                 _consistent(self, r, r.get("programme_id"))
-            self.assertEqual(lifecycle.state(r), lifecycle.infer(r))
 
     def test_initial(self):
         for st in lifecycle.STATES:
@@ -266,15 +334,6 @@ class StoredLifecycleConsistencyTest(unittest.TestCase):
                     r["programme_status"] = "upcoming"
                 lifecycle.initial(r, st)
                 _consistent(self, r, (st, r.get("programme_id")))
-
-    def test_parse_confidence(self):
-        for dated in (True, False):
-            for r in _golden_records():
-                r = dict(r)
-                lifecycle.parse_confidence(r, dated)
-                self.assertIs(r["needs_confirmation"], not dated)
-                if "lifecycle" in r:
-                    _consistent(self, r, r.get("programme_id"))
 
     def test_every_transition(self):
         for event in lifecycle.EVENTS:
@@ -306,8 +365,8 @@ class StoredLifecycleConsistencyTest(unittest.TestCase):
                     self.assertEqual(lifecycle.infer(x), lifecycle.CLOSED)
 
     def test_merge_programmes_then_reconcile(self):
-        """The collector write path: golden parse records merged into a lake that
-        already holds rows in every state, then finalize's reconcile."""
+        """The collector write path: golden parse records merged into a pre-phase-4
+        lake file that holds rows in every legacy state, then finalize's reconcile."""
         import tempfile
         from categories import programme_core as pc
         records = []
@@ -317,11 +376,10 @@ class StoredLifecycleConsistencyTest(unittest.TestCase):
             records.append(r)
         lake = []
         for n, r in enumerate(records[::2]):
-            old = dict(r)
-            old.pop("lifecycle", None)
+            old = lifecycle.without_state(r)
             old.update(FLAG_VARIANTS[n % len(FLAG_VARIANTS)][1])
             if n % 3 == 0:
-                old["lifecycle"] = lifecycle.infer(old)
+                old["lifecycle"] = legacy_infer(old)
             lake.append(old)
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "lake.json")
@@ -330,82 +388,90 @@ class StoredLifecycleConsistencyTest(unittest.TestCase):
             merged = _quiet(pc.merge_programmes, records, [], path, os.path.join(tmp, "obs.json"), NOW)
         self.assertEqual(len(merged), len(records))
         # A row the merge left untouched (an uncertain read never overturns a confirmed
-        # row) keeps what it had; every row a writer touched carries a consistent stamp.
+        # row) keeps what migrate gave it; every row carries no legacy key.
         stamped = [r for r in merged if "lifecycle" in r]
         self.assertGreater(len(stamped), len(merged) // 2)
         for r in stamped:
             _consistent(self, r, r.get("programme_id"))
         for r in merged:
-            self.assertEqual(lifecycle.state(r), lifecycle.infer(r), r.get("programme_id"))
+            self.assertFalse(LEGACY_KEYS & set(r), r.get("programme_id"))
+            self.assertNotIn("status_dated", r, r.get("programme_id"))
         lifecycle.reconcile(merged, TODAY, NOW)
         for r in merged:
-            _consistent(self, r, r.get("programme_id"), TODAY)
+            if "lifecycle" in r:
+                _consistent(self, r, r.get("programme_id"), TODAY)
 
     def test_reconcile(self):
         rows = [dict(r) for r in self._rows()]
         lifecycle.reconcile(rows, TODAY, NOW)
         for r in rows:
-            _consistent(self, r, r.get("programme_id") or r.get("url"), TODAY)
+            if "lifecycle" in r:
+                _consistent(self, r, r.get("programme_id") or r.get("url"), TODAY)
+            else:
+                self.assertTrue(lifecycle.is_live_state(r))  # no verdict, not closed by a deadline
+                self.assertFalse(lifecycle.servable(r))
 
 
 class ReaderApiTest(unittest.TestCase):
-    """The reader API matches the legacy flag readings it replaced."""
+    """The reader API over the single stored field."""
 
-    def test_servable_is_the_legacy_serving_rule(self):
+    def test_servable_is_the_legacy_serving_rule_after_migrate(self):
         for r in projection_rows():
             legacy = r.get("is_live") is True or r.get("needs_confirmation") is True
-            self.assertEqual(lifecycle.servable(r), legacy, r["_case"])
+            self.assertEqual(lifecycle.servable(lifecycle.migrate_rows([r, {"is_live": True}])[0]),
+                             legacy, r["_case"])
 
-    def test_state_prefers_a_consistent_stored_lifecycle(self):
-        self.assertEqual(lifecycle.state({"is_live": True, "lifecycle": "upcoming"}), "upcoming")
-        self.assertEqual(lifecycle.state({"is_live": True}), "open")
-        # A stored state with no flags to contradict it (the step-4 row shape).
+    def test_state_is_the_stored_field(self):
+        self.assertEqual(lifecycle.state({"lifecycle": "upcoming"}), "upcoming")
         self.assertEqual(lifecycle.state({"lifecycle": "closed"}), "closed")
-        # The flags win when they contradict it (no writer produces such a row).
-        self.assertEqual(lifecycle.state({"is_live": True, "lifecycle": "closed"}), "open")
-        self.assertEqual(lifecycle.state({"is_live": False, "lifecycle": "open"}), "closed")
-        self.assertEqual(lifecycle.state({"needs_confirmation": True, "lifecycle": "open"}), "unverified")
-        self.assertEqual(lifecycle.state({"is_live": True, "lifecycle": "bogus"}), "open")
+        self.assertEqual(lifecycle.state({}), "open")  # no verdict: live by default
+        self.assertEqual(lifecycle.state({"programme_status": "upcoming"}), "upcoming")
+        self.assertEqual(lifecycle.state({"lifecycle": "bogus"}), "open")
 
     def test_predicates(self):
-        live, unv, closed = {"is_live": True}, {"is_live": False, "needs_confirmation": True}, {"is_live": False}
+        live, unv, closed = {"lifecycle": "open"}, {"lifecycle": "unverified"}, {"lifecycle": "closed"}
         self.assertEqual([lifecycle.is_live_state(r) for r in (live, unv, closed, {})], [True, False, False, True])
         self.assertEqual([lifecycle.is_unverified(r) for r in (live, unv, closed)], [False, True, False])
         self.assertEqual([lifecycle.is_closed(r) for r in (live, unv, closed)], [False, False, True])
         self.assertEqual([lifecycle.is_active(r) for r in (live, unv, closed, {})], [True, True, False, True])
         self.assertEqual([lifecycle.servable(r) for r in (live, unv, closed, {})], [True, True, False, False])
-        self.assertTrue(lifecycle.pending_confirmation({"is_live": True, "needs_confirmation": True}))
-        self.assertEqual([lifecycle.has_verdict(r) for r in ({}, {"lifecycle": "open"}, closed)],
-                         [False, True, True])
+        self.assertEqual([lifecycle.pending_confirmation(r) for r in (live, unv, closed, {})],
+                         [False, True, False, False])
+        self.assertEqual([lifecycle.has_verdict(r) for r in ({}, live, closed)], [False, True, True])
+        self.assertEqual(lifecycle.reason({"lifecycle": "closed", "lifecycle_reason": "x"}), "x")
 
     def test_legacy_columns(self):
-        self.assertEqual(lifecycle.legacy_columns({}), {"is_live": False, "needs_confirmation": False})
-        self.assertEqual(lifecycle.legacy_columns({"is_live": True, "needs_confirmation": True}),
-                         {"is_live": True, "needs_confirmation": True})
+        cols = lifecycle.legacy_columns
+        self.assertEqual(cols({}), (False, False))  # no verdict
+        self.assertEqual(cols({"lifecycle": "open"}), (True, False))
+        self.assertEqual(cols({"lifecycle": "upcoming"}), (True, False))
+        self.assertEqual(cols({"lifecycle": "unverified"}), (False, True))
+        self.assertEqual(cols({"lifecycle": "closed"}), (False, False))
         self.assertEqual(lifecycle.RETIRED_COLUMNS, {"is_live": False, "needs_confirmation": False})
 
-    def test_without_flags_keeps_state_out(self):
-        self.assertEqual(lifecycle.without_flags({"a": 1, "is_live": True, "lifecycle": "open"}), {"a": 1})
+    def test_without_state_keeps_state_out(self):
+        rec = {"a": 1, "lifecycle": "open", "lifecycle_at": NOW, "lifecycle_reason": "x", "status_dated": False}
+        self.assertEqual(lifecycle.without_state(rec), {"a": 1})
 
 
 # --- Reader architecture guard -----------------------------------------------
 
-READ_FLAGS = frozenset({"is_live", "needs_confirmation"})
+LEGACY_KEYS = frozenset({"is_live", "needs_confirmation", "went_dead_at", "liveness_reason",
+                         "closed_reason", "closed_at"})
+READ_FLAGS = LEGACY_KEYS | {"lifecycle", "lifecycle_at", "lifecycle_reason"}
 OWNER = "core/lifecycle.py"
 SKIP_DIRS = {"tests", "__pycache__", "node_modules", "data", "render", ".git"}
 
-# "path::function" -> why it may read a liveness flag. Only projection copies.
-READER_ALLOWLIST: Dict[str, str] = {
-    "pipeline/publish_supabase.py::map_row":
-        "copies lifecycle.legacy_columns(r) into the legacy Supabase is_live/needs_confirmation "
-        "columns (a projection payload, key order pinned by the projection golden)",
-    "pipeline/publish_supabase.py::summarize":
-        "tallies the needs_confirmation column of already-projected Supabase payloads, not lake rows",
-}
+# "path::function" -> why it may read a liveness field directly. Empty since phase 4:
+# the Supabase columns come from lifecycle.legacy_columns / is_pending_projection.
+READER_ALLOWLIST: Dict[str, str] = {}
+# Inside core/lifecycle.py, the functions that may read a legacy key: the migration
+# and the legacy Supabase projections (payload columns, not lake rows).
+OWNER_LEGACY_READERS = frozenset({"_legacy_state", "migrate", "is_pending_projection"})
 
 
 def flag_reads(source: str) -> List[Tuple[str, int, str]]:
-    """[(function, line, flag)] for every read of is_live / needs_confirmation:
+    """[(function, line, flag)] for every read of a liveness field (READ_FLAGS):
     ``x.get(flag)``, ``x[flag]`` in an expression, ``flag in x`` / ``flag not in x``."""
     tree = ast.parse(source)
     out: List[Tuple[str, int, str]] = []
@@ -461,6 +527,13 @@ class ReaderArchitectureTest(unittest.TestCase):
         self.assertFalse(new, "decide liveness with core.lifecycle (state, is_live_state, "
                               "is_unverified, is_closed, is_active, servable, pending_confirmation), "
                               "not by reading the flags: {}".format(new))
+
+    def test_inside_lifecycle_only_migrate_reads_legacy_keys(self):
+        with open(os.path.join(ENGINE, OWNER), encoding="utf-8") as handle:
+            reads = flag_reads(handle.read())
+        bad = sorted({(f, flag) for f, _, flag in reads
+                      if flag in LEGACY_KEYS and f not in OWNER_LEGACY_READERS})
+        self.assertFalse(bad, "only lifecycle.migrate reads the legacy keys on a row: {}".format(bad))
 
     def test_allowlist_only_shrinks(self):
         found = scan_readers()

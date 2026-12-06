@@ -8,6 +8,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pipeline import sweep  # noqa: E402
+from tests.liveness import live, pending  # noqa: E402
 
 
 class TestSweepPassthrough(unittest.TestCase):
@@ -55,7 +56,7 @@ class TestSweepPassthrough(unittest.TestCase):
             "programme_id": "acme-fellowship-2026",
             "official_url": "https://acme.example/fellowship",
             "official_evidence": {"title": "Acme Fellowship", "read": True},
-            "is_live": True,
+            "lifecycle": "open", "lifecycle_at": "2026-11-01T00:00:00+00:00",
             "title": "Acme Fellowship",
             "organizer": "Acme",
             "record_note": "preserve exactly",
@@ -121,7 +122,7 @@ class TestSweepPassthrough(unittest.TestCase):
                          "Hyderabad, India")
         self.assertEqual(by_url["https://jobs.example/acme/old"]["company_domain"],
                          "new.acme.example")
-        self.assertEqual(by_url["https://jobs.example/acme/old"]["is_live"], True)
+        self.assertEqual(live(by_url["https://jobs.example/acme/old"]), True)
         self.assertTrue(by_url["https://jobs.example/acme/old"].get("last_seen"))
         self.assertTrue(by_url["https://jobs.example/acme/new"].get("first_seen"))
         self.assertTrue(by_url["https://jobs.example/acme/new"].get("last_seen"))

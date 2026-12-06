@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
-from core import lifecycle, pagetext, recheck, robots
+from core import lifecycle, pagetext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -870,7 +870,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         record["deadline_basis"] = "rolling"
     if status == "open" and window is None:
         # A bare "applications are open" sentence has no date to confirm.
-        lifecycle.parse_confidence(record, dated=False)
+        record["status_dated"] = False
     return record, _observation(seed, checked, "actionable", "generic evidence-based applicant window", evidence)
 
 
@@ -1422,7 +1422,7 @@ def _undo_withdrawal(row: Dict, now: str) -> None:
     unverified; a row a read or its deadline closed since stays closed."""
     if not lifecycle.is_closed(row) or row.get("programme_status") == "closed":
         return
-    if row.get("closed_reason") not in (None, "source_removed"):
+    if lifecycle.reason(row) not in (None, "source_removed"):
         return
     lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
 
@@ -1789,9 +1789,17 @@ def hide_non_owned(rows: List[Dict], category: str, owners: Dict[str, str], now:
     return hidden
 
 
+def uncertain_record(record: Dict) -> bool:
+    """A parse record that does not confirm the programme's state: it is unverified,
+    or its open status is not backed by a date (``status_dated`` False). Parse
+    confidence, not lifecycle: merge_programmes never lets such a record overturn
+    a confirmed lake row."""
+    return lifecycle.is_unverified(record) or record.get("status_dated") is False
+
+
 def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake_path: str = OPPORTUNITIES_PATH, observations_path: str = None, now: Optional[str] = None) -> List[Dict]:
     now = now or datetime.now(timezone.utc).isoformat(timespec="seconds")
-    lake = _load_json(lake_path, [])
+    lake = shards.read_rows(lake_path)
     programme_rows = {r.get("programme_id"): r for r in lake if r.get("record_type") == "programme" and r.get("programme_id")}
     jobs = [r for r in lake if r.get("record_type") != "programme"]
     records, observed = list(records), list(observations)
@@ -1800,12 +1808,12 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
         # An uncertain parse is not evidence that an existing live row ended.
         # Keep the prior row untouched; new uncertain seeds are retained but
         # explicitly non-live until a status is confirmed.
-        if lifecycle.pending_confirmation(record):
+        if uncertain_record(record):
             if old:
                 if not lifecycle.is_live_state(old) and old.get("programme_status") != "closed":
                     # Still uncertain: refresh facts without changing liveness.
                     first_seen = old.get("first_seen", now)
-                    old.update(record)
+                    old.update(lifecycle.without_state(record))
                     old.update({"first_seen": first_seen, "last_seen": now})
                     lifecycle.transition(old, lifecycle.NEEDS_CONFIRMATION, now)
                 else:
@@ -1814,7 +1822,7 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
                         if record.get(key) not in (None, "", []) and old.get(key) in (None, "", [], "not_stated", "needs_confirmation"):
                             old[key] = record[key]
                 continue
-            record = dict(record)
+            record = lifecycle.without_state(record)
             record.update({"first_seen": now, "last_seen": now})
             lifecycle.transition(record, lifecycle.NEEDS_CONFIRMATION, now)
             programme_rows[record["programme_id"]] = record
@@ -1823,11 +1831,11 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
             # Closed programmes are kept (name, link, dates) but never served.
             if old:
                 first_seen = old.get("first_seen", now)
-                old.update(record)
+                old.update(lifecycle.without_state(record))
                 old.update({"first_seen": first_seen, "last_seen": now})
                 lifecycle.transition(old, lifecycle.SEEN_CLOSED, now)
             else:
-                record = dict(record)
+                record = lifecycle.without_state(record)
                 record.update({"first_seen": now, "last_seen": now})
                 lifecycle.transition(record, lifecycle.SEEN_CLOSED, now)
                 programme_rows[record["programme_id"]] = record
@@ -1836,13 +1844,13 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
             had_last_checked_at = "last_checked_at" in old
             prior_last_checked_at = old.get("last_checked_at")
             first_seen = old.get("first_seen", now)
-            old.update(record)
+            old.update(lifecycle.without_state(record))
             if had_last_checked_at and "last_checked_at" in record:
                 old["last_checked_at"] = prior_last_checked_at
             old.update({"first_seen": first_seen, "last_seen": now})
             lifecycle.transition(old, lifecycle.SEEN_OPEN, now)
         else:
-            record = dict(record)
+            record = lifecycle.without_state(record)
             record.update({"first_seen": now, "last_seen": now})
             lifecycle.transition(record, lifecycle.SEEN_OPEN, now)
             programme_rows[record["programme_id"]] = record
@@ -2113,7 +2121,7 @@ def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> List[D
     seeds = list(config.source_registry)
     if config.record_type != "programme" or os.environ.get("XLAKE_RECHECK_ALL", "").strip() == "1":
         return seeds
-    rows = [r for r in _load_json(lake_path, []) if isinstance(r, dict)
+    rows = [r for r in shards.read_rows(lake_path) if isinstance(r, dict)
             and r.get("record_type") == "programme" and r.get("category") == config.category]
     by_id = {r.get("programme_id"): r for r in rows if r.get("programme_id")}
     by_url = {}
@@ -2292,7 +2300,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     _merge_routed_research_seeds(routed_research)
     status_counts = Counter()
     for record in records:
-        if lifecycle.pending_confirmation(record) or record.get("programme_status") in (None, ""):
+        if uncertain_record(record) or record.get("programme_status") in (None, ""):
             status_counts["needs_confirmation"] += 1
         else:
             status_counts[record.get("programme_status", "needs_confirmation")] += 1
@@ -2338,7 +2346,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
 
 
 def _apply_verifications_cli(config: ProgrammeConfig) -> None:
-    rows = _load_json(OPPORTUNITIES_PATH, [])
+    rows = shards.read_rows(OPPORTUNITIES_PATH)
     verifications = load_verifications(config.verifications_path)
     valid_count = sum(1 for verification in verifications if validate_verification(verification)[0])
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -2450,7 +2458,7 @@ def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Option
         observation.get("state") == "non_actionable"
         or (
             record is not None
-            and lifecycle.pending_confirmation(record)
+            and uncertain_record(record)
             and record.get("deadline") is None
             and record.get("programme_status") in (None, "open")
         )
@@ -2514,7 +2522,7 @@ def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Option
                 "official_url": seed["official_url"],
                 "official_evidence": _rewrite_hop_evidence(promoted.get("official_evidence", {}), hop_url),
             })
-            lifecycle.parse_confidence(promoted, dated)
+            promoted["status_dated"] = dated
             reason = "{}; second-hop evidence from {}".format(hop_observation.get("reason", "actionable"), hop_url)
             result_record = promoted
             result_observation = _observation(seed, hop_observation["checked_at"], hop_observation["state"], reason, promoted["official_evidence"])

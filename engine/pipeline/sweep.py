@@ -31,7 +31,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from typing import Dict, List, Set, Tuple
 
-from core import dedupe, filters, jobmeta, lifecycle, quality, retire, tiering
+from core import dedupe, filters, jobmeta, lifecycle, quality, retire, shards, tiering
 from core.paths import (
     DATA_ROOT, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH,
 )
@@ -142,7 +142,7 @@ def _reconcile_jobs_with_hidden(hidden_rows: List[Dict],
         if not os.path.exists(jobs_path):
             return 0
         try:
-            jobs_rows = json.load(open(jobs_path))
+            jobs_rows = shards.read_rows(jobs_path)
         except Exception:
             return 0
 
@@ -221,7 +221,7 @@ def _merge_store(path: str, rows: List[Dict],
     """Merge one canonical store with board-scoped liveness.
 
     A row seen again updates last_seen. A row that has disappeared from a
-    board we actually READ WITHOUT ERROR this run is marked is_live=false but
+    board we actually READ WITHOUT ERROR this run is closed (lifecycle) but
     KEPT, so a dead posting never resurfaces later as new, and history
     survives. The same merge is used for public rows and private rejects.
     """
@@ -231,7 +231,7 @@ def _merge_store(path: str, rows: List[Dict],
     passthrough: List[Dict] = []
     if os.path.exists(path):
         try:
-            for r in json.load(open(path)):
+            for r in shards.read_rows(path):
                 if r.get("record_type"):
                     passthrough.append(r)
                 else:
@@ -284,7 +284,7 @@ def _merge_store(path: str, rows: List[Dict],
             r = dict(r)
             r["first_seen"] = now
             r["last_seen"] = now
-            lifecycle.initial(r, lifecycle.OPEN)
+            lifecycle.initial(r, lifecycle.OPEN, now)
             lake[k] = r
 
     # Liveness: board-scoped, per the fix above. Only a row whose OWN
@@ -333,7 +333,7 @@ def _described_keys() -> Set[str]:
     if not os.path.exists(OUT_JOBS):
         return set()
     try:
-        return {_key(r) for r in json.load(open(OUT_JOBS))
+        return {_key(r) for r in shards.read_rows(OUT_JOBS)
                 if not r.get("record_type") and r.get("description")}
     except Exception:  # noqa: BLE001
         return set()

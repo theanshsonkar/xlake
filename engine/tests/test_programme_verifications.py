@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from tests.liveness import live, pending  # noqa: E402
 from categories.open_source.programmes import (
     apply_verifications,
     merge_programmes,
@@ -69,12 +70,12 @@ class TestProgrammeManualVerifications(unittest.TestCase):
         applied = apply_verifications(rows, verifications, "2026-08-18T12:00:00Z")
         outreachy = next(row for row in applied if row.get("programme_id") == "outreachy")
         igalia = next(row for row in applied if row.get("programme_id") == "igalia-coding-experience")
-        self.assertTrue(outreachy["is_live"])
+        self.assertTrue(live(outreachy))
         self.assertTrue(outreachy["manually_verified"])
         self.assertTrue(outreachy["remote"])
         self.assertIn("old", outreachy["official_evidence"])
-        self.assertFalse(igalia["is_live"])
-        self.assertEqual(igalia["went_dead_at"], "2026-08-18T12:00:00Z")
+        self.assertFalse(live(igalia))
+        self.assertEqual(igalia["lifecycle_at"], "2026-08-18T12:00:00Z")
         self.assertEqual(igalia["last_checked_at"], "2026-08-19T00:00:00Z")
 
     def test_apply_creates_missing_programme_row(self):
@@ -93,7 +94,7 @@ class TestProgrammeManualVerifications(unittest.TestCase):
         self.assertEqual(row["programme_id"], "hacktoberfest")
         self.assertEqual(row["programme_name"], "Hacktoberfest")
         self.assertEqual(row["opportunity_type"], "community_event")
-        self.assertTrue(row["is_live"])
+        self.assertTrue(live(row))
         self.assertEqual(row["source_mechanism"], "manual-verification")
 
     def test_manual_facts_take_precedence_after_deterministic_merge(self):
@@ -134,7 +135,7 @@ class TestProgrammeManualVerifications(unittest.TestCase):
             self.assertEqual(row["opening_date"], "2026-08-24")
             self.assertEqual(row["deadline"], "2026-08-31")
             self.assertEqual(row["official_evidence"]["status"]["quote"], "manual status")
-            self.assertTrue(row["is_live"])
+            self.assertTrue(live(row))
 
 
 if __name__ == "__main__":

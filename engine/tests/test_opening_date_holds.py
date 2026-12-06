@@ -19,7 +19,6 @@ class OpeningDateHoldTests(unittest.TestCase):
         record, _ = research.parse_programme(seed, BODY, NOW)
         self.assertEqual(record["opening_date"], "2026-12-01")
         self.assertFalse(record["opens_quote_dated"])
-        record["is_live"] = True
         self.assertEqual(lifecycle.infer(record, date(2026, 10, 19)), "open")
 
     def test_stored_row_without_flag_is_held(self):

@@ -3,21 +3,10 @@
 from __future__ import annotations
 
 import argparse
-import json
 import os
 
-from core import filters
+from core import filters, shards
 from core.paths import OPPORTUNITIES_PATH
-
-
-def _load_json(path, default):
-    if not os.path.exists(path):
-        return default
-    with open(path) as handle:
-        value = json.load(handle)
-    if not isinstance(value, type(default)):
-        raise ValueError("invalid JSON shape in {}".format(path))
-    return value
 
 
 def _company_value(row):
@@ -28,7 +17,7 @@ def list_internships(india=None, surfaced=None, platform=None, company=None,
                      foreign=False):
     """Return internship job rows from the canonical opportunity lake."""
     rows = [
-        row for row in _load_json(OPPORTUNITIES_PATH, [])
+        row for row in shards.read_rows(OPPORTUNITIES_PATH)
         if row.get("record_type") is None and row.get("is_internship") is True
     ]
     if india is True:

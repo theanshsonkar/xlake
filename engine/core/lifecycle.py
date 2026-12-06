@@ -1,52 +1,83 @@
 """Single definition of an opportunity's lifecycle (pure, no I/O).
 
-``lifecycle`` is derived from the legacy liveness flags (``is_live``,
-``needs_confirmation``, ``programme_status``/``status``), which stay the source
-of truth in phase 1. It is deliberately NOT called ``status`` (hackathons and
-the Supabase table already use that name).
+A lake row stores its liveness in ONE field, ``lifecycle``, plus transition
+metadata. It is deliberately NOT called ``status`` (hackathons and the Supabase
+table already use that name).
+
+Stored shape:
+  lifecycle         one of STATES (absent: no verdict yet, see below)
+  lifecycle_at      ISO time the row entered its current state. Every writer
+                    records it; null when not known (a row migrated from the
+                    legacy flags with no dead stamp, or a writer with no clock).
+                    It does not move while the state stays the same (a removed
+                    row keeps its first death time); a closed row closed by its
+                    deadline is stamped with the deadline date.
+  lifecycle_reason  why (closed: deadline_passed, ended_or_removed, source_removed,
+                    a hidden_reason ...; unverified: not_reconfirmed ...).
+                    Never on a live row.
 
 States:
   open        live and accepting applications (or no known deadline)
-  upcoming    live next-cycle row (programme_status/status == "upcoming")
-  unverified  needs_confirmation: shown only as "check the source"
-  closed      not live; carries ``closed_reason`` and ``closed_at``
+  upcoming    live next-cycle row (programme_status/status == "upcoming", or a
+              quote-dated opening date still ahead)
+  unverified  facts not confirmed: shown only as "check the source"
+  closed      not live
 
-``reconcile`` runs once per shard at finalize, so every crawl leg ends with
-consistent flags: dead stamps are removed from live rows, and open/unverified
-rows whose ISO deadline has passed are closed (even if the page fetch failed).
+No verdict: a row with no ``lifecycle`` has not been decided by any writer. It is
+never served (``servable`` is False), but ``infer``/``state`` count it as live so
+retire steps can still close it.
 
-Phase 2 (writers): code that changes a row's liveness calls ``transition(row,
-event, now, reason=...)`` (or ``initial(record, state)`` for a freshly built
-record, ``parse_confidence`` for an actionable parse record). This module is the
-only place that knows how states map to the legacy flags, and every writer here
-stamps ``lifecycle`` too; ``tests/test_lifecycle_writers.py`` fails if another
-module writes them.
+``programme_status`` is NOT liveness: it is what the official page said (open,
+rolling, closed, upcoming, needs_confirmation ...), an observation that feeds
+transitions (``deadline_passed`` and the open/upcoming split read it). Parse
+records carry ``status_dated`` (parse confidence: is the open status backed by a
+date?); it is not lifecycle either.
 
-Phase 3 (readers): code that decides liveness or serving calls ``state`` /
-``is_live_state`` / ``is_unverified`` / ``is_closed`` / ``is_active`` /
-``servable`` / ``pending_confirmation``; the legacy Supabase columns come from
-``legacy_columns`` / ``RETIRED_COLUMNS``. ``tests/test_lifecycle_readers.py``
-fails if another module reads ``is_live`` / ``needs_confirmation`` (outside a
-listed projection copy) and pins the D1/Supabase output.
+Writers: code that changes a row's liveness calls ``transition(row, event, now,
+reason=...)`` (or ``initial(record, state)`` for a freshly built record). A table
+maps (state, event) to the new state. ``tests/test_lifecycle_writers.py`` fails if
+another module writes the lifecycle fields or the legacy flags.
+
+Readers: code that decides liveness or serving calls ``state`` / ``is_live_state``
+/ ``is_unverified`` / ``is_closed`` / ``is_active`` / ``servable`` /
+``pending_confirmation``. The legacy Supabase ``is_live`` / ``needs_confirmation``
+columns are derived from the state by ``legacy_columns`` / ``RETIRED_COLUMNS``.
+``tests/test_lifecycle_readers.py`` fails if another module reads the legacy flags
+and pins the D1/Supabase output.
+
+Migration (phase 4): lake rows written before phase 4 carry the legacy flags
+(``is_live``, ``needs_confirmation``) and dead stamps (``went_dead_at``,
+``liveness_reason``, ``closed_reason``, ``closed_at``). ``migrate(row)`` converts
+such a row in place when it enters the engine (every lake loader calls
+``migrate_rows``); it is the only code that reads those keys on a row.
+
+``reconcile`` runs once per shard at finalize: open/unverified rows whose ISO
+deadline has passed are closed (even if the page fetch failed), and open vs
+upcoming is re-derived from the row's dates.
 """
 from __future__ import annotations
 
 from datetime import date
-from typing import Dict, Iterable, Optional
+from typing import Dict, Iterable, List, NamedTuple, Optional
 
 OPEN, UPCOMING, UNVERIFIED, CLOSED = "open", "upcoming", "unverified", "closed"
-_DEAD_STAMPS = ("went_dead_at", "liveness_reason", "closed_reason", "closed_at")
+STATES = (OPEN, UPCOMING, UNVERIFIED, CLOSED)
+LIVE_STATES = (OPEN, UPCOMING)
+# The stored lifecycle fields: the state and its transition metadata.
+LIFECYCLE_KEYS = ("lifecycle", "lifecycle_at", "lifecycle_reason")
+# Pre-phase-4 liveness keys. Only ``migrate`` reads them on a row.
+LEGACY_KEYS = ("is_live", "needs_confirmation", "went_dead_at", "liveness_reason",
+               "closed_reason", "closed_at")
 # hidden_reason values that only describe liveness (set by retire steps). On a row
 # that is live again they are stale; quality reasons are left alone.
 _LIVENESS_HIDDEN = ("closed_deadline_passed", "stale_needs_confirmation")
 LIVENESS_HIDDEN = frozenset(_LIVENESS_HIDDEN)
 # hidden_reason values that say another row, category or nobody backs this row
 # (WITHDRAWN/HIDDEN reasons that are not liveness). Such a row is never served,
-# whatever its flags (``withheld``). Job classification reasons (core.filters)
+# whatever its state (``withheld``). Job classification reasons (core.filters)
 # are a different axis and are not listed here.
 NOT_SERVED_HIDDEN = frozenset({"source_removed", "duplicate_category",
                                "duplicate_same_category", "duplicate_other_category"})
-FLAGS = ("is_live", "needs_confirmation") + _DEAD_STAMPS
 
 
 def _opening(row: Dict) -> Optional[date]:
@@ -68,21 +99,28 @@ def _opening(row: Dict) -> Optional[date]:
     return d if dated else None
 
 
+def _says_upcoming(row: Dict) -> bool:
+    return row.get("programme_status") == "upcoming" or row.get("status") == "upcoming"
+
+
+def _live_state(row: Dict, today: Optional[date] = None) -> str:
+    """Open or upcoming, from the row's facts. With ``today``, a programme whose
+    official opening date is still ahead is ``upcoming`` (whatever its
+    programme_status says, e.g. "rolling")."""
+    o = _opening(row)
+    if today and row.get("record_type") == "programme" and o and o > today:
+        return UPCOMING
+    return UPCOMING if _says_upcoming(row) else OPEN
+
+
 def infer(row: Dict, today: Optional[date] = None) -> str:
-    """Lifecycle from legacy flags. A row with no ``is_live`` key counts as live
-    (same default as core.retire) unless it needs confirmation. With ``today``, a
-    live programme whose official opening date is still ahead is ``upcoming``
-    (whatever its programme_status says, e.g. "rolling")."""
-    if row.get("needs_confirmation") is True and row.get("is_live") is not True:
-        return UNVERIFIED
-    if row.get("is_live", True) is True:
-        o = _opening(row)
-        if today and row.get("record_type") == "programme" and o and o > today:
-            return UPCOMING
-        if row.get("programme_status") == "upcoming" or row.get("status") == "upcoming":
-            return UPCOMING
-        return OPEN
-    return CLOSED
+    """The row's state with open vs upcoming re-derived from its facts: unverified
+    and closed are what is stored; a live row, or one with no verdict (counted as
+    live, as in core.retire), is open or upcoming by ``_live_state``."""
+    stored = row.get("lifecycle")
+    if stored in (UNVERIFIED, CLOSED):
+        return stored
+    return _live_state(row, today)
 
 
 def _deadline(row: Dict) -> Optional[date]:
@@ -99,7 +137,7 @@ def _deadline(row: Dict) -> Optional[date]:
 def deadline_passed(row: Dict, today: Optional[date] = None) -> bool:
     """True when the row has an ISO deadline strictly before ``today`` (UTC)
     and is not an upcoming (next-cycle) row."""
-    if row.get("programme_status") == "upcoming" or row.get("status") == "upcoming":
+    if _says_upcoming(row):
         return False
     o = _opening(row)
     if row.get("record_type") == "programme" and o and o > (today or date.today()):
@@ -117,35 +155,33 @@ def deadline_passed(row: Dict, today: Optional[date] = None) -> bool:
 # programme_status/status (or a quote-dated future opening) says so.
 SEEN_OPEN = "seen_open"
 """A successful read, collector listing or verification shows the row open, rolling
-or next-cycle. Clears needs_confirmation and every dead stamp."""
+or next-cycle. A live row carries no lifecycle_reason."""
 SEEN_CLOSED = "seen_closed"
-"""A successful read says closed/ended/removed. A verdict: needs_confirmation is
-cleared. ``reason`` (optional) is recorded as liveness_reason/closed_reason."""
+"""A successful read says closed/ended/removed. ``reason`` (optional) is recorded as
+lifecycle_reason (a closed row keeps its earlier reason when none is given)."""
 DEADLINE_PASSED = "deadline_passed"
-"""The row's ISO deadline is past. Dies on its deadline date (stable stamp); a
-programme becomes programme_status=closed, hidden as closed_deadline_passed."""
+"""The row's ISO deadline is past. Dies on its deadline date (stable lifecycle_at);
+a programme becomes programme_status=closed, hidden as closed_deadline_passed."""
 NEEDS_CONFIRMATION = "needs_confirmation"
 """Facts cannot be confirmed (uncertain parse, verification expired, URL flag, not
-reconfirmed in time). Shown only as "check the source". ``reason`` (optional)
-is recorded as liveness_reason."""
+reconfirmed in time). Shown only as "check the source". ``reason`` (optional) is
+recorded as lifecycle_reason (removed when none is given)."""
 HIDDEN = "hidden"
 """Stop serving for a non-liveness reason (duplicate, other owner, stale
 unconfirmed, closed with past deadline). ``reason`` is the hidden_reason; a row
-already hidden keeps its first reason."""
+already hidden keeps its first reason, which is also the lifecycle_reason."""
 WITHDRAWN = "withdrawn"
 """No longer backed (seed removed, page stopped listing it, lost a cross-category
-tie) but not a closed verdict: is_live becomes False and needs_confirmation is
-left as it is, so a row with a pending confirmation is unverified, any other row
-closed. ``reason`` (optional) overwrites hidden_reason."""
+tie) but not a closed verdict: a live row is closed (lifecycle_reason = ``reason``),
+an unverified row stays unverified (its confirmation is still pending). ``reason``
+(optional) overwrites hidden_reason."""
 READ_FAILED = "read_failed"
 """A failed, blocked or partial read. Trust rule: it never closes or retires
 anything, so this is an explicit no-op from every state."""
 
 EVENTS = (SEEN_OPEN, SEEN_CLOSED, DEADLINE_PASSED, NEEDS_CONFIRMATION, HIDDEN, WITHDRAWN, READ_FAILED)
-STATES = (OPEN, UPCOMING, UNVERIFIED, CLOSED)
 
-LIVE = "live"  # table target: open or upcoming, read from the row after the write
-NOT_LIVE = "not_live"  # table target: unverified if needs_confirmation is pending, else closed
+LIVE = "live"  # table target: open or upcoming, read from the row's facts
 SAME = "same"  # table target: no change, nothing is written
 
 
@@ -163,10 +199,8 @@ def _table() -> Dict[tuple, Optional[str]]:
         t[(s, HIDDEN)] = CLOSED
         t[(s, WITHDRAWN)] = CLOSED
         t[(s, READ_FAILED)] = SAME
-    # A pending confirmation is not overturned by a missing source (it is kept on
-    # a live row too, where an older writer left needs_confirmation=True).
-    for s in (OPEN, UPCOMING, UNVERIFIED):
-        t[(s, WITHDRAWN)] = NOT_LIVE
+    # A pending confirmation is not overturned by a missing source.
+    t[(UNVERIFIED, WITHDRAWN)] = UNVERIFIED
     # Disallowed: a next-cycle row has no current deadline to pass (deadline_passed()
     # is False for it, so reconcile never asks). None = raise InvalidTransition.
     t[(UPCOMING, DEADLINE_PASSED)] = None
@@ -175,27 +209,45 @@ def _table() -> Dict[tuple, Optional[str]]:
 
 TRANSITIONS: Dict[tuple, Optional[str]] = _table()
 
+# Events whose same-state write keeps the row's lifecycle_reason when no reason is
+# given (a closed row closed again, an unverified row withdrawn again).
+_KEEP_REASON = (SEEN_CLOSED, HIDDEN, WITHDRAWN)
 
-def _pop_stamps(row: Dict) -> None:
-    for k in _DEAD_STAMPS:
-        row.pop(k, None)
+
+def _record(row: Dict, new: str, event: str, now: Optional[str], reason: Optional[str],
+            at: Optional[str] = None, fill: bool = True) -> str:
+    """Write ``new`` and its metadata. lifecycle_at moves only when the state
+    changes (``at`` overrides it); with ``fill`` a null one is set to ``now``."""
+    changed = row.get("lifecycle") != new
+    row["lifecycle"] = new
+    if at:
+        row["lifecycle_at"] = at
+    elif changed or (fill and not row.get("lifecycle_at")):
+        row["lifecycle_at"] = now
+    else:
+        row.setdefault("lifecycle_at", None)
+    if new in LIVE_STATES:
+        row.pop("lifecycle_reason", None)
+    elif reason:
+        row["lifecycle_reason"] = reason
+    elif changed or event not in _KEEP_REASON:
+        row.pop("lifecycle_reason", None)
+    return new
 
 
 def transition(row: Dict, event: str, now: Optional[str] = None, *,
                reason: Optional[str] = None, today: Optional[date] = None) -> str:
-    """Apply ``event`` to ``row``: look up (current lifecycle, event) in
-    ``TRANSITIONS``, write ``lifecycle`` and every legacy flag for the new state,
-    and return the new state. ``now`` is the timestamp for a new dead stamp.
+    """Apply ``event`` to ``row``: look up (current state, event) in ``TRANSITIONS``,
+    write ``lifecycle`` / ``lifecycle_at`` / ``lifecycle_reason`` and return the new
+    state. ``now`` is the timestamp of a state change.
 
-    Flags per resulting state:
-      live        is_live=True; needs_confirmation and dead stamps removed
-      unverified  is_live=False, needs_confirmation=True; went_dead_at,
-                  closed_reason, closed_at removed; on NEEDS_CONFIRMATION
-                  liveness_reason=reason or removed
-      closed      is_live=False, needs_confirmation=False; an existing went_dead_at
-                  is kept, else it is ``now`` (none written when ``now`` is None);
-                  with a reason also liveness_reason, closed_reason, closed_at
-                  (else reconcile fills closed_reason/closed_at at finalize)
+    Per resulting state:
+      live        lifecycle open/upcoming (from the row's facts); no reason
+      unverified  lifecycle_reason = reason (NEEDS_CONFIRMATION) or removed
+      closed      lifecycle_reason = reason (SEEN_CLOSED), "deadline_passed"
+                  (DEADLINE_PASSED, lifecycle_at = the deadline date), the
+                  hidden_reason (HIDDEN) or reason (WITHDRAWN); a row closed
+                  without one gets it at finalize (``reconcile``)
     """
     if event not in EVENTS:
         raise ValueError("unknown lifecycle event: {!r}".format(event))
@@ -206,54 +258,29 @@ def transition(row: Dict, event: str, now: Optional[str] = None, *,
     if target == SAME:
         return current
     if target == LIVE:
-        row["is_live"] = True
-        row.pop("needs_confirmation", None)
-        _pop_stamps(row)
-        row["lifecycle"] = infer(row, today)
-        return row["lifecycle"]
+        return _record(row, _live_state(row, today), event, now, None)
+    at = None
     if event == HIDDEN:
         if not reason:
             raise ValueError("HIDDEN needs a reason (the hidden_reason)")
         row["hidden_reason"] = row.get("hidden_reason") or reason
-    elif event == WITHDRAWN and reason:
-        row["hidden_reason"] = reason
-    if target == NOT_LIVE:
-        target = UNVERIFIED if row.get("needs_confirmation") is True else CLOSED
-    if target == UNVERIFIED:
-        row["is_live"] = False
-        row["needs_confirmation"] = True
-        for k in ("went_dead_at", "closed_reason", "closed_at"):
-            row.pop(k, None)
-        if event == NEEDS_CONFIRMATION:
-            if reason:
-                row["liveness_reason"] = reason
-            else:
-                row.pop("liveness_reason", None)
-        row["lifecycle"] = UNVERIFIED
-        return UNVERIFIED
-    # target == CLOSED
-    dead_at = row.get("went_dead_at") or now
-    if event == DEADLINE_PASSED:
+        reason = row["hidden_reason"] if current != CLOSED else None
+    elif event == WITHDRAWN:
+        if reason:
+            row["hidden_reason"] = reason
+        if current not in LIVE_STATES:
+            reason = None  # an unverified or closed row keeps its reason
+    elif event == DEADLINE_PASSED:
         reason = "deadline_passed"
         if _deadline(row):
             # Stable: the row died on its deadline, so re-closing it after a
             # collector re-opens it never moves the timestamp.
-            dead_at = _deadline(row).isoformat()
-    row["is_live"] = False
-    row["needs_confirmation"] = False
-    if dead_at:
-        row["went_dead_at"] = dead_at
-    if reason and event in (SEEN_CLOSED, DEADLINE_PASSED):
-        row["liveness_reason"] = reason
-        row["closed_reason"] = reason
-        row["closed_at"] = dead_at
-    if event == DEADLINE_PASSED and row.get("record_type") == "programme" \
-            and row.get("programme_status") != "upcoming":
-        row["programme_status"] = "closed"
-        if not row.get("hidden_reason"):
-            row["hidden_reason"] = "closed_deadline_passed"  # as retire_closed does
-    row["lifecycle"] = CLOSED
-    return CLOSED
+            at = _deadline(row).isoformat()
+        if row.get("record_type") == "programme" and row.get("programme_status") != "upcoming":
+            row["programme_status"] = "closed"
+            if not row.get("hidden_reason"):
+                row["hidden_reason"] = "closed_deadline_passed"  # as retire_closed does
+    return _record(row, target, event, now, reason, at)
 
 
 def not_reconfirmed(row: Dict, now: Optional[str] = None,
@@ -268,42 +295,29 @@ def not_reconfirmed(row: Dict, now: Optional[str] = None,
 
 def withheld(row: Dict) -> bool:
     """True when the row's hidden_reason says it is not ours to serve (orphaned
-    seed, duplicate, other owner): never served, whatever its liveness flags."""
+    seed, duplicate, other owner): never served, whatever its state."""
     return row.get("hidden_reason") in NOT_SERVED_HIDDEN
 
 
-# --- Readers (phase 3) --------------------------------------------------------
+# --- Readers ------------------------------------------------------------------
 # Code outside this module decides liveness through these, never by reading the
-# legacy flags (tests/test_lifecycle_readers.py). The flags are still written (the
-# legacy Supabase columns) and stay the truth this phase: ``state`` returns the
-# stored ``lifecycle`` unless the flags contradict it (open and upcoming never
-# contradict each other: they differ only by the opening date / programme_status).
-# Every writer here stamps ``lifecycle`` and finalize reconciles it, so on lake rows
-# they always agree (tests/test_lifecycle_readers.py checks every writer path).
-LIVE_STATES = (OPEN, UPCOMING)
+# stored fields or the legacy flags (tests/test_lifecycle_readers.py).
 
-
-def _coarse(s: str) -> str:
-    return OPEN if s in LIVE_STATES else s
-
-
-def _flag_verdict(row: Dict) -> bool:
-    """The legacy flags record a verdict: is_live is present, or a confirmation is
-    pending. Without one, infer()'s "live" is only its default."""
-    return "is_live" in row or row.get("needs_confirmation") is True
+def has_verdict(row: Dict) -> bool:
+    """A writer has decided the row's state (``lifecycle`` is stored)."""
+    return row.get("lifecycle") in STATES
 
 
 def state(row: Dict, today: Optional[date] = None) -> str:
-    """The row's lifecycle: the stored ``lifecycle`` when present and not
-    contradicted by the legacy flags, else ``infer(row, today)`` (a record no
-    writer has stamped yet, such as an actionable parse record)."""
+    """The stored ``lifecycle``; for a row with no verdict, ``infer(row, today)``
+    (live by default)."""
     stored = row.get("lifecycle")
-    if stored in STATES and not _flag_verdict(row):
-        return stored
-    inferred = infer(row, today)
-    if stored in STATES and _coarse(stored) == _coarse(inferred):
-        return stored
-    return inferred
+    return stored if stored in STATES else infer(row, today)
+
+
+def reason(row: Dict) -> Optional[str]:
+    """Why the row is in its state (``lifecycle_reason``; None on a live row)."""
+    return row.get("lifecycle_reason")
 
 
 def is_live_state(row: Dict) -> bool:
@@ -325,27 +339,21 @@ def is_active(row: Dict) -> bool:
 
 
 def servable(row: Dict) -> bool:
-    """Liveness half of the serving rule: unverified ("check the source"), or live
-    on a recorded verdict. A row whose flags record no verdict (no is_live, no
-    pending confirmation) is never served, although ``infer`` counts it as live so a
-    retire step can close it. Exactly ``is_live is True or needs_confirmation is True``
-    (the serving rule before phase 3)."""
-    if not _flag_verdict(row):
-        return False
-    s = state(row)
-    return s == UNVERIFIED or (s in LIVE_STATES and row.get("is_live") is True)
+    """Liveness half of the serving rule: live or unverified ("check the source")
+    on a recorded verdict. A row with no verdict is never served, although
+    ``infer`` counts it as live so a retire step can close it."""
+    return has_verdict(row) and state(row) != CLOSED
 
 
 def pending_confirmation(row: Dict) -> bool:
-    """A confirmation is pending, whatever the row's state: unverified rows, a parse
-    record whose open status is undated, and a live row an older writer left with
-    needs_confirmation=True (WITHDRAWN keeps it; see the transition table)."""
-    return row.get("needs_confirmation") is True
+    """A confirmation is pending: the row is unverified."""
+    return state(row) == UNVERIFIED
 
 
-def has_verdict(row: Dict) -> bool:
-    """A liveness verdict is recorded (``lifecycle`` or a legacy flag is present)."""
-    return any(k in row for k in ("lifecycle", "is_live", "needs_confirmation"))
+class LegacyColumns(NamedTuple):
+    """The legacy Supabase liveness columns of a row (a projection of its state)."""
+    is_live: bool
+    needs_confirmation: bool
 
 
 RETIRED_COLUMNS = {"is_live": False, "needs_confirmation": False}
@@ -358,49 +366,38 @@ def is_retired_projection(stored: Dict) -> bool:
     return all(stored.get(k) is v for k, v in RETIRED_COLUMNS.items())
 
 
-def legacy_columns(row: Dict) -> Dict[str, bool]:
-    """The legacy Supabase ``is_live`` / ``needs_confirmation`` columns of a served row
-    (a projection of the flags, copied as they are)."""
-    return {"is_live": bool(row.get("is_live", False)),
-            "needs_confirmation": bool(row.get("needs_confirmation", False))}
+def is_pending_projection(payload: Dict) -> bool:
+    """A Supabase payload (or stored row) shown as "check the source"."""
+    return payload.get("needs_confirmation") is True
 
 
-def without_flags(record: Dict) -> Dict:
-    """``record`` minus the liveness flags and ``lifecycle``: facts to overlay on a
-    lake row without touching its state."""
-    return {k: v for k, v in record.items() if k not in FLAGS and k != "lifecycle"}
+def legacy_columns(row: Dict) -> LegacyColumns:
+    """The legacy Supabase ``is_live`` / ``needs_confirmation`` columns, derived
+    from the state: is_live = live on a recorded verdict; needs_confirmation =
+    unverified."""
+    s = state(row)
+    return LegacyColumns(is_live=s in LIVE_STATES and servable(row),
+                         needs_confirmation=s == UNVERIFIED)
 
 
-def initial(record: Dict, state: str) -> str:
-    """Flags and ``lifecycle`` for a freshly built record (a parse result or a new
-    collector row) before it reaches the lake. Writes no dead stamps."""
-    if state in (OPEN, UPCOMING):
-        record["is_live"] = True
-        record.pop("needs_confirmation", None)
-    elif state == UNVERIFIED:
-        record["is_live"] = False
-        record["needs_confirmation"] = True
-    elif state == CLOSED:
-        record["is_live"] = False
-        record["needs_confirmation"] = False
-    else:
+def without_state(record: Dict) -> Dict:
+    """``record`` minus its lifecycle fields and parse confidence: facts to overlay
+    on a lake row without touching its state."""
+    return {k: v for k, v in record.items() if k not in LIFECYCLE_KEYS and k != "status_dated"}
+
+
+def initial(record: Dict, state: str, now: Optional[str] = None) -> str:
+    """``lifecycle`` for a freshly built record (a parse result or a new collector
+    row) before it reaches the lake. ``now`` (optional) is when it was observed.
+    Open vs upcoming is read from the record's facts."""
+    if state in LIVE_STATES:
+        state = _live_state(record)
+    elif state not in STATES:
         raise ValueError("unknown lifecycle state: {!r}".format(state))
-    record["lifecycle"] = infer(record)
-    return record["lifecycle"]
-
-
-def parse_confidence(record: Dict, dated: bool) -> str:
-    """An actionable parse record (open/rolling/opening soon) says whether its open
-    status is backed by a date: ``needs_confirmation = not dated``. Unlike
-    ``initial`` it writes no ``is_live``: an actionable parse record carries no
-    liveness verdict of its own; merge_programmes decides the lake row's state
-    (an undated one never overturns a confirmed row). ``lifecycle`` is written
-    only when the record already carries one (golden parse snapshots pin the
-    record shape); ``state()`` infers it otherwise."""
-    record["needs_confirmation"] = not dated
-    if "lifecycle" in record:
-        record["lifecycle"] = infer(record)
-    return infer(record)
+    record["lifecycle"] = state
+    record["lifecycle_at"] = now
+    record.pop("lifecycle_reason", None)
+    return state
 
 
 def close(row: Dict, now: str, reason: str) -> None:
@@ -414,39 +411,110 @@ def close(row: Dict, now: str, reason: str) -> None:
 
 
 def reconcile(rows: Iterable[Dict], today: date, now: str) -> Dict[str, int]:
-    stats = {OPEN: 0, UPCOMING: 0, UNVERIFIED: 0, CLOSED: 0,
-             "revived_cleaned": 0, "deadline_closed": 0, "deadline_unparsed": 0,
-             "stale_deadline_dropped": 0}
+    """Finalize a shard: re-derive open vs upcoming, clear stale liveness
+    hidden_reasons on live rows, close open/unverified rows whose ISO deadline has
+    passed and give every closed row a lifecycle_reason. A row with no verdict
+    stays undecided unless its deadline has passed (then it is closed)."""
+    stats = {OPEN: 0, UPCOMING: 0, UNVERIFIED: 0, CLOSED: 0, "no_verdict": 0,
+             "deadline_closed": 0, "deadline_unparsed": 0, "stale_deadline_dropped": 0}
     for row in rows:
-        state = infer(row, today)
-        row["lifecycle"] = state
-        if state != CLOSED:
-            if any(k in row for k in _DEAD_STAMPS):
-                stats["revived_cleaned"] += 1
-            for k in _DEAD_STAMPS:
-                row.pop(k, None)
+        verdict = has_verdict(row)
+        current = infer(row, today)
+        if verdict:
+            _record(row, current, "", now, row.get("lifecycle_reason"), fill=False)
+        if current != CLOSED:
             if row.get("hidden_reason") in _LIVENESS_HIDDEN:
                 row["hidden_reason"] = None
             o = _opening(row)
-            if state == UPCOMING and row.get("record_type") == "programme" and o and o > today:
+            if current == UPCOMING and row.get("record_type") == "programme" and o and o > today:
                 d = _deadline(row)
                 if d and d <= o:  # last cycle's deadline, or the opening date misread
                     row["deadline"] = None
                     stats["stale_deadline_dropped"] += 1
-            if state in (OPEN, UNVERIFIED):
+            if current in (OPEN, UNVERIFIED):
                 if deadline_passed(row, today):
                     close(row, now, "deadline_passed")
-                    state = CLOSED
+                    current = CLOSED
+                    verdict = True
                     stats["deadline_closed"] += 1
                 elif _deadline(row) is None and any(
                         isinstance(row.get(k), str) and row.get(k).strip()
                         for k in ("deadline", "registration_deadline")):
                     stats["deadline_unparsed"] += 1
-        if state == CLOSED:
-            if not row.get("closed_reason"):
-                row["closed_reason"] = (row.get("liveness_reason")
-                                        or row.get("hidden_reason") or "unknown")
-            if not row.get("closed_at") and row.get("went_dead_at"):
-                row["closed_at"] = row["went_dead_at"]
-        stats[state] += 1
+        if current == CLOSED and not row.get("lifecycle_reason"):
+            row["lifecycle_reason"] = row.get("hidden_reason") or "unknown"
+        stats[current if verdict else "no_verdict"] += 1
     return stats
+
+
+# --- Migration from the legacy flags (phase 4) --------------------------------
+
+def _legacy_state(row: Dict, today: date) -> Optional[str]:
+    """The state the pre-phase-4 readers gave a row (``state(row, today)`` then):
+    the flags win over a stored ``lifecycle`` that contradicts them (open and
+    upcoming never contradict each other); ``None`` when the flags record no verdict
+    (no is_live, no pending confirmation), which the legacy serving rule never
+    served."""
+    if "is_live" not in row and row.get("needs_confirmation") is not True:
+        return None
+    if row.get("needs_confirmation") is True and row.get("is_live") is not True:
+        flagged = UNVERIFIED
+    elif row.get("is_live") is True:
+        flagged = _live_state(row, today)
+    else:
+        flagged = CLOSED
+    stored = row.get("lifecycle")
+    coarse = (lambda s: OPEN if s in LIVE_STATES else s)
+    if stored in STATES and coarse(stored) == coarse(flagged):
+        return stored
+    return flagged
+
+
+def _has_legacy_keys(row: Dict) -> bool:
+    return any(k in row for k in LEGACY_KEYS)
+
+
+def migrate(row: Dict, *, legacy_file: bool = False, today: Optional[date] = None) -> Dict:
+    """Convert a pre-phase-4 lake row in place (idempotent; a phase-4 row is
+    returned unchanged). The state is the legacy reading (``_legacy_state``); a
+    row with no flag verdict is left with no verdict. Dead stamps become
+    lifecycle_at (went_dead_at, else closed_at) and lifecycle_reason (closed_reason,
+    else liveness_reason) on a closed row; liveness_reason is the reason of an
+    unverified row; a live row's stamps were stale. The legacy keys are removed.
+    ``today`` (default: the clock) splits open/upcoming for a row that stored no
+    lifecycle, as the legacy readers did.
+
+    ``legacy_file``: the row comes from a lake file written before phase 4. The old
+    finalize stamped ``lifecycle`` on every row, also on rows whose flags held no
+    verdict (never served), so in such a file a row with a ``lifecycle`` but no
+    ``lifecycle_at`` (which every phase-4 writer records) is migrated too."""
+    if not isinstance(row, dict):
+        return row
+    if not (_has_legacy_keys(row)
+            or (legacy_file and "lifecycle" in row and "lifecycle_at" not in row)):
+        return row
+    new = _legacy_state(row, today or date.today())
+    at = reason = None
+    if new == CLOSED:
+        at = row.get("went_dead_at") or row.get("closed_at")
+        reason = row.get("closed_reason") or row.get("liveness_reason")
+    elif new == UNVERIFIED:
+        reason = row.get("liveness_reason")
+    for k in LEGACY_KEYS + LIFECYCLE_KEYS:
+        row.pop(k, None)
+    if new is not None:
+        row["lifecycle"] = new
+        row["lifecycle_at"] = at
+        if reason:
+            row["lifecycle_reason"] = reason
+    return row
+
+
+def migrate_rows(rows: Iterable) -> List:
+    """``migrate`` every row of one loaded lake file (non-dict entries are kept as
+    is). The file counts as pre-phase-4 when any row carries a legacy key."""
+    out = list(rows) if rows is not None else []
+    legacy_file = any(isinstance(r, dict) and _has_legacy_keys(r) for r in out)
+    for r in out:
+        migrate(r, legacy_file=legacy_file)
+    return out

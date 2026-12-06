@@ -13,10 +13,7 @@ NOW = datetime(2026, 11, 12, 12, 0, tzinfo=timezone.utc)
 
 def row(lifecycle=None, deadline=None, age=timedelta(0), **extra):
     r = {"last_checked_at": (NOW - age).isoformat(), "deadline": deadline}
-    if lifecycle:  # a stored state with no legacy flags to contradict it
-        r["lifecycle"] = lifecycle
-    else:
-        r["is_live"] = True
+    r["lifecycle"] = lifecycle or "open"
     r.update(extra)
     return r
 
@@ -24,7 +21,7 @@ def row(lifecycle=None, deadline=None, age=timedelta(0), **extra):
 class DueRules(unittest.TestCase):
     def test_new(self):
         self.assertEqual(programme_due(None, NOW), (True, "new"))
-        self.assertEqual(programme_due({"is_live": True}, NOW), (True, "new"))
+        self.assertEqual(programme_due({"lifecycle": "open"}, NOW), (True, "new"))
         self.assertEqual(programme_due({"last_checked_at": "garbage"}, NOW), (True, "new"))
 
     def test_open_near_daily(self):
@@ -44,8 +41,8 @@ class DueRules(unittest.TestCase):
         self.assertEqual(programme_due(row("closed", None, timedelta(days=29)), NOW), (False, "closed"))
         self.assertEqual(programme_due(row("closed", None, timedelta(days=30)), NOW), (True, "closed"))
 
-    def test_lifecycle_inferred(self):
-        r = row(None, None, timedelta(days=5), is_live=False)
+    def test_stored_closed_state_read(self):
+        r = row("closed", None, timedelta(days=5))
         self.assertEqual(programme_due(r, NOW), (False, "closed"))
 
 
@@ -62,7 +59,7 @@ class CollectRecheck(unittest.TestCase):
         recent = datetime.now(timezone.utc).isoformat(timespec="seconds")
         skipped = {"record_type": "programme", "category": "fellowship", "programme_id": "s1",
                    "programme_name": "Prog 1 Fellowship", "official_url": "https://h1.example/p",
-                   "is_live": False, "lifecycle": "closed", "programme_status": "closed",
+                   "lifecycle": "closed", "lifecycle_at": "2026-01-02T00:00:00+00:00", "programme_status": "closed",
                    "last_checked_at": recent, "first_seen": "2026-01-01T00:00:00+00:00"}
         fetched = []
 

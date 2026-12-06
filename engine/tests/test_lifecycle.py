@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import lifecycle, retire  # noqa: E402
 from pipeline import publish_supabase, sweep  # noqa: E402
 from tests.test_sweep_passthrough import TestSweepPassthrough  # noqa: E402
+from tests.liveness import lake, live, pending  # noqa: E402
 
 TODAY = date(2026, 11, 12)
 NOW = "2026-11-12T10:00:00+00:00"
@@ -21,38 +22,37 @@ def prog(**kw):
     r = {"record_type": "programme", "programme_id": "p1", "is_live": True,
          "programme_status": "open", "deadline": None}
     r.update(kw)
-    return r
+    return lake(r)
 
 
 class InferTest(unittest.TestCase):
     def test_states(self):
-        self.assertEqual(lifecycle.infer({"is_live": True}), "open")
+        self.assertEqual(lifecycle.infer({"lifecycle": "open"}), "open")
         self.assertEqual(lifecycle.infer({}), "open")
-        self.assertEqual(lifecycle.infer({"is_live": True, "programme_status": "upcoming"}), "upcoming")
-        self.assertEqual(lifecycle.infer({"is_live": True, "status": "upcoming"}), "upcoming")
-        self.assertEqual(lifecycle.infer({"is_live": False, "needs_confirmation": True}), "unverified")
-        self.assertEqual(lifecycle.infer({"is_live": False}), "closed")
+        self.assertEqual(lifecycle.infer({"lifecycle": "open", "programme_status": "upcoming"}), "upcoming")
+        self.assertEqual(lifecycle.infer({"lifecycle": "upcoming", "status": "open"}), "open")
+        self.assertEqual(lifecycle.infer({"status": "upcoming"}), "upcoming")
+        self.assertEqual(lifecycle.infer({"lifecycle": "unverified"}), "unverified")
+        self.assertEqual(lifecycle.infer({"lifecycle": "closed", "programme_status": "open"}), "closed")
 
 
 class ReconcileTest(unittest.TestCase):
     def test_bug_a_revived_row_loses_dead_stamps(self):
-        r = {"is_live": True, "went_dead_at": "2026-10-01", "liveness_reason": "absent_from_board"}
-        st = lifecycle.reconcile([r], TODAY, NOW)
-        self.assertNotIn("went_dead_at", r)
-        self.assertNotIn("liveness_reason", r)
+        r = lake({"is_live": True, "went_dead_at": "2026-10-01", "liveness_reason": "absent_from_board"})
+        lifecycle.reconcile([r], TODAY, NOW)
+        self.assertNotIn("lifecycle_reason", r)
         self.assertEqual(r["lifecycle"], "open")
-        self.assertEqual(st["revived_cleaned"], 1)
 
     def test_live_row_drops_stale_liveness_hidden_reason_only(self):
-        r = {"is_live": True, "hidden_reason": "closed_deadline_passed"}
-        q = {"is_live": True, "hidden_reason": "not_an_opportunity"}
+        r = {"lifecycle": "open", "hidden_reason": "closed_deadline_passed"}
+        q = {"lifecycle": "open", "hidden_reason": "not_an_opportunity"}
         lifecycle.reconcile([r, q], TODAY, NOW)
         self.assertIsNone(r["hidden_reason"])
         self.assertEqual(q["hidden_reason"], "not_an_opportunity")
 
     def test_sweep_merge_revival_clears_stamps(self):
         job = TestSweepPassthrough._job("https://jobs.example/acme/old", "T")
-        job["is_live"] = True
+        lifecycle.initial(job, lifecycle.OPEN, NOW)
         retire._retire(job, NOW, "absent_from_board")
         self.assertEqual(job["lifecycle"], "closed")
         fresh = TestSweepPassthrough._job("https://jobs.example/acme/old", "T")
@@ -61,16 +61,18 @@ class ReconcileTest(unittest.TestCase):
             json.dump([job], open(path, "w"))
             sweep._merge_store(path, [fresh], {("greenhouse", "acme")})
             merged = json.load(open(path))[0]
-        self.assertTrue(merged["is_live"])
-        for k in ("went_dead_at", "liveness_reason", "needs_confirmation"):
+        self.assertTrue(live(merged))
+        self.assertNotIn("lifecycle_reason", merged)
+        self.assertEqual(merged["lifecycle"], "open")
+        for k in lifecycle.LEGACY_KEYS:
             self.assertNotIn(k, merged)
 
     def test_bug_b_open_programme_past_deadline_closes(self):
         r = prog(deadline=YESTERDAY)
         st = lifecycle.reconcile([r], TODAY, NOW)
-        self.assertFalse(r["is_live"])
+        self.assertFalse(live(r))
         self.assertEqual(r["lifecycle"], "closed")
-        self.assertEqual(r["closed_reason"], "deadline_passed")
+        self.assertEqual(r.get("lifecycle_reason"), "deadline_passed")
         self.assertEqual(r["programme_status"], "closed")
         self.assertEqual(r["hidden_reason"], "closed_deadline_passed")
         self.assertEqual(st["deadline_closed"], 1)
@@ -79,13 +81,13 @@ class ReconcileTest(unittest.TestCase):
         r = prog(programme_status="upcoming", deadline=YESTERDAY)
         lifecycle.reconcile([r], TODAY, NOW)
         self.assertEqual(r["lifecycle"], "upcoming")
-        self.assertTrue(r["is_live"])
+        self.assertTrue(live(r))
 
     def test_unverified_past_deadline_closes(self):
         r = prog(is_live=False, needs_confirmation=True, deadline=YESTERDAY)
         lifecycle.reconcile([r], TODAY, NOW)
         self.assertEqual(r["lifecycle"], "closed")
-        self.assertFalse(r["needs_confirmation"])
+        self.assertFalse(pending(r))
 
     def test_future_deadline_and_datetime_form(self):
         a = prog(deadline=TOMORROW)
@@ -97,17 +99,16 @@ class ReconcileTest(unittest.TestCase):
     def test_non_iso_deadline_unparsed_and_untouched(self):
         r = prog(deadline="rolling, see site")
         st = lifecycle.reconcile([r], TODAY, NOW)
-        self.assertTrue(r["is_live"])
+        self.assertTrue(live(r))
         self.assertEqual(st["deadline_unparsed"], 1)
 
     def test_closed_keeps_original_went_dead_at(self):
-        r = {"is_live": False, "went_dead_at": "2026-09-01", "liveness_reason": "absent_from_board"}
+        r = lake({"is_live": False, "went_dead_at": "2026-09-01", "liveness_reason": "absent_from_board"})
         lifecycle.reconcile([r], TODAY, NOW)
-        self.assertEqual(r["went_dead_at"], "2026-09-01")
-        self.assertEqual(r["closed_at"], "2026-09-01")
-        self.assertEqual(r["closed_reason"], "absent_from_board")
+        self.assertEqual(r["lifecycle_at"], "2026-09-01")
+        self.assertEqual(r.get("lifecycle_reason"), "absent_from_board")
         lifecycle.close(r, NOW, "deadline_passed")
-        self.assertEqual(r["went_dead_at"], "2026-09-01")
+        self.assertEqual(r["lifecycle_at"], "2026-09-01")
 
 
 class VerificationGuardTest(unittest.TestCase):
@@ -129,8 +130,8 @@ class ServingInvariantTest(unittest.TestCase):
             prog(programme_status="upcoming", deadline=past),
             prog(is_live=False, needs_confirmation=True, deadline=past),
             prog(is_live=False, needs_confirmation=True, deadline=future),
-            {"is_live": False}, {"is_live": True, "deadline": past},
-            {"is_live": True, "went_dead_at": "x"},
+            lake({"is_live": False}), lake({"is_live": True, "deadline": past}),
+            lake({"is_live": True, "went_dead_at": "x"}),
         ]
         before = [publish_supabase.is_serving(r) for r in rows]
         lifecycle.reconcile(rows, today, NOW)

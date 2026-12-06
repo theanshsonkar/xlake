@@ -46,7 +46,7 @@ def main(argv=None) -> int:
     if not os.path.exists(args.lake):
         print("ERROR: lake not found at %s" % args.lake, file=sys.stderr)
         return 2
-    rows = json.load(open(args.lake, encoding="utf-8"))
+    rows = shards.read_rows(args.lake)
     parts = shards.split_rows(rows)
     print("MODE: %s" % ("EXECUTE" if args.execute else "DRY-RUN (nothing written)"))
     print("total rows: %d" % len(rows))
@@ -61,7 +61,7 @@ def main(argv=None) -> int:
         path = shards.save_shard(name, parts[name], args.shards_dir)
         print("wrote %s (%d rows)" % (path, len(parts[name])))
     if os.path.exists(args.hidden):
-        hid = shards.split_rows(json.load(open(args.hidden, encoding="utf-8")))
+        hid = shards.split_rows(shards.read_rows(args.hidden))
         for name in shards.JOB_SHARDS:
             path = shards.save_shard_hidden(name, hid[name], args.shards_dir)
             print("wrote %s (%d hidden rows)" % (path, len(hid[name])))

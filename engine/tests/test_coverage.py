@@ -5,6 +5,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pipeline import coverage  # noqa: E402
+from tests.liveness import lake  # noqa: E402
 
 CHEV = {"name": "Chevening Scholarships", "domain": "chevening.org", "aliases": ["Chevening"]}
 GSOC = {"name": "Google Summer of Code", "domain": "google.com", "aliases": ["GSoC"]}
@@ -13,7 +14,7 @@ GSOC = {"name": "Google Summer of Code", "domain": "google.com", "aliases": ["GS
 def row(name, url, **kw):
     r = {"programme_name": name, "official_url": url}
     r.update(kw)
-    return r
+    return lake(r)
 
 
 class SummaryLineTest(unittest.TestCase):

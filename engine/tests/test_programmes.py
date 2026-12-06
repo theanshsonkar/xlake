@@ -10,6 +10,7 @@ from unittest.mock import patch
 from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from tests.liveness import lake as as_lake, live, pending  # noqa: E402
 from categories.grants import grants
 from categories.open_source import programmes as open_source_programmes
 from categories.open_source.programmes import (
@@ -342,14 +343,14 @@ class TestGenericProgrammePipeline(unittest.TestCase):
                 self.assertNotIn("designed", record["location"])
             elif fixture in ("gsoc.html", "outreachy.html", "lfx.html"):
                 self.assertIsNotNone(record)
-                self.assertTrue(record["needs_confirmation"])
-                self.assertFalse(record["is_live"])
+                self.assertTrue(pending(record))
+                self.assertFalse(live(record))
                 self.assertIsNone(record["programme_status"])
                 self.assertIsNone(record["deadline"])
                 self.assertEqual(record["official_url"], seed["official_url"])
             elif fixture == "riscv.html":
                 self.assertEqual(record["programme_status"], "closed")
-                self.assertFalse(record["is_live"])
+                self.assertFalse(live(record))
             else:
                 self.assertIsNone(record)  # kde: not a formal programme page
         self.assertEqual(parse_programme(SEEDS[4], self.fixture("riscv.html"), datetime(2026, 8, 16, tzinfo=timezone.utc))[1]["official_evidence"]["application_window"]["quote"], "Applications open: July 15 – August 5.")
@@ -377,10 +378,10 @@ class TestGenericProgrammePipeline(unittest.TestCase):
                 html, final_url = fake_fetch(seed["official_url"])
                 record, observation = module.parse_programme(seed, html, checked, final_url)
                 self.assertIsNotNone(record)
-                self.assertTrue(record["needs_confirmation"])
+                self.assertTrue(pending(record))
                 self.assertIsNone(record["programme_status"])
                 self.assertIsNone(record["deadline"])
-                self.assertFalse(record["is_live"])
+                self.assertFalse(live(record))
                 self.assertEqual(record["official_url"], seed["official_url"])
                 self.assertEqual(observation["state"], "needs_confirmation")
 
@@ -443,8 +444,8 @@ class TestGenericProgrammePipeline(unittest.TestCase):
             record, observation = parse_programme(
                 seed, "<html><body><h1>Outreachy Fellowship</h1><p>{}</p></body></html>".format(phrase), checked)
             self.assertIsNotNone(record, phrase)
-            self.assertTrue(record["needs_confirmation"], phrase)
-            self.assertFalse(record["is_live"], phrase)
+            self.assertTrue(pending(record), phrase)
+            self.assertFalse(live(record), phrase)
             self.assertIsNone(record["programme_status"], phrase)
             self.assertEqual(observation["state"], "needs_confirmation", phrase)
             self.assertNotIn("programme_status", observation.get("official_evidence", {}), phrase)
@@ -533,7 +534,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
             self.assertNotIn("exception[RuntimeError]", summary)
             self.assertEqual(result["observations"][0]["reason"], "http_3xx")
             with open(lake) as handle:
-                self.assertTrue(json.load(handle)[0]["is_live"])
+                self.assertTrue(live(json.load(handle)[0]))
 
 
     def test_evidence_prefers_application_sentence_over_earlier_generic_prose(self):
@@ -585,7 +586,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
             self.assertEqual(len(result["records"]), 0)
             self.assertTrue(all(item["state"] == "failed" for item in result["observations"]))
             with open(lake) as fh:
-                self.assertTrue(json.load(fh)[0]["is_live"])
+                self.assertTrue(live(json.load(fh)[0]))
 
     def test_absolute_apply_url_is_restricted_to_seed_or_final_origin(self):
         html = self.fixture("mlh.html").replace('href="https://fellowship.mlh.io/apply"', 'href="/apply"')
@@ -595,16 +596,16 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         record, _ = parse_programme(SEEDS[0], external)
         self.assertIsNotNone(record)
         self.assertIsNone(record["application_url"])
-        self.assertTrue(record["needs_confirmation"])
+        self.assertTrue(pending(record))
 
     def test_retire_orphans_hides_removed_seed_without_deleting_it(self):
         rows = [
-            {"record_type": "programme", "category": "grant", "programme_id": "removed", "official_url": "https://removed.example/grant", "is_live": True},
-            {"record_type": "programme", "category": "grant", "programme_id": "kept", "official_url": "https://kept.example/grant", "is_live": True},
-            {"record_type": "programme", "category": "grant", "programme_id": "kept-2", "official_url": "https://kept-2.example/grant", "is_live": True},
-            {"record_type": "programme", "category": "grant", "programme_id": "kept-3", "official_url": "https://kept-3.example/grant", "is_live": True},
-            {"record_type": "job", "category": "grant", "official_url": "https://removed.example/grant", "is_live": True},
-            {"record_type": "internship", "category": "grant", "official_url": "https://removed.example/grant", "is_live": True},
+            {"record_type": "programme", "category": "grant", "programme_id": "removed", "official_url": "https://removed.example/grant", "lifecycle": "open"},
+            {"record_type": "programme", "category": "grant", "programme_id": "kept", "official_url": "https://kept.example/grant", "lifecycle": "open"},
+            {"record_type": "programme", "category": "grant", "programme_id": "kept-2", "official_url": "https://kept-2.example/grant", "lifecycle": "open"},
+            {"record_type": "programme", "category": "grant", "programme_id": "kept-3", "official_url": "https://kept-3.example/grant", "lifecycle": "open"},
+            {"record_type": "job", "category": "grant", "official_url": "https://removed.example/grant", "lifecycle": "open"},
+            {"record_type": "internship", "category": "grant", "official_url": "https://removed.example/grant", "lifecycle": "open"},
         ]
         result = retire_orphans(
             "grant",
@@ -615,44 +616,44 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         removed = next(row for row in result if row.get("programme_id") == "removed")
         kept = next(row for row in result if row.get("programme_id") == "kept")
         self.assertEqual(len(result), 6)
-        self.assertFalse(removed["is_live"])
+        self.assertFalse(live(removed))
         self.assertEqual(removed["hidden_reason"], "source_removed")
-        self.assertEqual(removed["went_dead_at"], "2026-08-20T00:00:00+00:00")
-        self.assertTrue(kept["is_live"])
+        self.assertEqual(removed["lifecycle_at"], "2026-08-20T00:00:00+00:00")
+        self.assertTrue(live(kept))
         self.assertNotIn("hidden_reason", kept)
-        self.assertTrue(result[2]["is_live"])
-        self.assertTrue(result[3]["is_live"])
+        self.assertTrue(live(result[2]))
+        self.assertTrue(live(result[3]))
 
     def test_retire_orphans_leaves_already_closed_rows_alone(self):
         base = {"record_type": "programme", "category": "grant"}
         rows = [
-            {**base, "programme_id": "dead", "official_url": "https://dead.example/g", "is_live": False,
-             "went_dead_at": "2026-01-01T00:00:00+00:00"},
+            as_lake({**base, "programme_id": "dead", "official_url": "https://dead.example/g", "is_live": False,
+                  "went_dead_at": "2026-01-01T00:00:00+00:00"}),
             {**base, "programme_id": "closed", "official_url": "https://closed.example/g", "lifecycle": "closed",
-             "went_dead_at": "2026-02-01T00:00:00+00:00"},
-            {**base, "programme_id": "kept", "official_url": "https://kept.example/g", "is_live": True},
+             "lifecycle_at": "2026-02-01T00:00:00+00:00"},
+            {**base, "programme_id": "kept", "official_url": "https://kept.example/g", "lifecycle": "open"},
         ]
         retire_orphans("grant", ["https://kept.example/g"], rows, "2026-08-20T00:00:00+00:00")
-        self.assertEqual(rows[0]["went_dead_at"], "2026-01-01T00:00:00+00:00")
+        self.assertEqual(rows[0]["lifecycle_at"], "2026-01-01T00:00:00+00:00")
         self.assertNotIn("hidden_reason", rows[0])
-        self.assertEqual(rows[1]["went_dead_at"], "2026-02-01T00:00:00+00:00")
+        self.assertEqual(rows[1]["lifecycle_at"], "2026-02-01T00:00:00+00:00")
         self.assertNotIn("hidden_reason", rows[1])
 
     def test_retire_orphans_normalizes_seed_url_variants(self):
         rows = [{
             "record_type": "programme", "category": "grant", "programme_id": "kept",
             "official_url": "https://example.test/grants/",
-            "is_live": True,
+            "lifecycle": "open",
         }]
         retire_orphans("grant", ["HTTP://WWW.EXAMPLE.TEST/grants/?utm_source=x#apply"], rows, "now")
-        self.assertTrue(rows[0]["is_live"])
+        self.assertTrue(live(rows[0]))
         self.assertNotIn("hidden_reason", rows[0])
 
     def test_retire_orphans_guard_skips_when_more_than_forty_percent_would_retire(self):
         rows = [
             {"record_type": "programme", "category": "grant", "programme_id": str(index),
              "programme_name": "Programme {}".format(index),
-             "official_url": "https://{}.example/grant".format(index), "is_live": True}
+             "official_url": "https://{}.example/grant".format(index), "lifecycle": "open"}
             for index in range(5)
         ]
         captured = io.StringIO()
@@ -662,14 +663,14 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         self.assertIn("retire_orphans grant: candidate Programme 2 | https://2.example/grant", output)
         self.assertIn("retire_orphans grant: skipped guard", output)
         self.assertIn("category_rows=5 retire=3", output)
-        self.assertTrue(all(row["is_live"] for row in rows))
+        self.assertTrue(all(live(row) for row in rows))
         self.assertTrue(all("hidden_reason" not in row for row in rows))
 
     def test_retire_orphans_force_override_bypasses_forty_percent_guard(self):
         rows = [
             {"record_type": "programme", "category": "grant", "programme_id": str(index),
              "programme_name": "Programme {}".format(index),
-             "official_url": "https://{}.example/grant".format(index), "is_live": True}
+             "official_url": "https://{}.example/grant".format(index), "lifecycle": "open"}
             for index in range(5)
         ]
         captured = io.StringIO()
@@ -680,24 +681,24 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         self.assertIn("retire_orphans grant: candidate Programme 2 | https://2.example/grant", output)
         self.assertIn("retire_orphans grant: guard overridden", output)
         self.assertNotIn("skipped guard", output)
-        self.assertEqual(sum(not row["is_live"] for row in rows), 3)
+        self.assertEqual(sum(not live(row) for row in rows), 3)
         self.assertTrue(all(row.get("hidden_reason") == "source_removed" for row in rows[2:]))
 
     def test_retire_orphans_reappearing_seed_unhides_row(self):
         rows = [{
             "record_type": "programme", "category": "grant", "programme_id": "returned",
-            "official_url": "https://returned.example/grant", "is_live": False,
-            "hidden_reason": "source_removed", "went_dead_at": "2026-08-19T00:00:00+00:00",
+            "official_url": "https://returned.example/grant", "lifecycle": "closed",
+            "hidden_reason": "source_removed", "lifecycle_at": "2026-08-19T00:00:00+00:00",
         }]
         retire_orphans("grant", ["https://returned.example/grant/"], rows, "2026-08-20T00:00:00+00:00")
-        self.assertTrue(rows[0]["is_live"])
+        self.assertTrue(live(rows[0]))
         self.assertIsNone(rows[0]["hidden_reason"])
-        self.assertNotIn("went_dead_at", rows[0])
+        self.assertEqual(rows[0]["lifecycle_at"], "2026-08-20T00:00:00+00:00")
 
     def test_retire_orphans_empty_seed_guard_preserves_all_rows(self):
         rows = [{
             "record_type": "programme", "category": "grant", "programme_id": "old",
-            "official_url": "https://old.example/grant", "is_live": True,
+            "official_url": "https://old.example/grant", "lifecycle": "open",
         }]
         captured = io.StringIO()
         with patch.dict(os.environ, {"XLAKE_RETIRE_FORCE": "grant"}):
@@ -705,7 +706,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
                 retire_orphans("grant", [], rows, "now")
         self.assertIn("retire_orphans grant: skipped guard", captured.getvalue())
         self.assertNotIn("guard overridden", captured.getvalue())
-        self.assertTrue(rows[0]["is_live"])
+        self.assertTrue(live(rows[0]))
         self.assertNotIn("hidden_reason", rows[0])
 
     def test_retire_orphans_keeps_recorded_hop_url(self):
@@ -713,10 +714,10 @@ class TestGenericProgrammePipeline(unittest.TestCase):
             "record_type": "programme", "category": "grant", "programme_id": "hop",
             "official_url": "https://old.example/grant", "application_url": None,
             "official_evidence": {"programme_status": {"url": "https://www.current.example/apply/#dates"}},
-            "is_live": True,
+            "lifecycle": "open",
         }]
         retire_orphans("grant", ["https://current.example/apply"], rows, "now")
-        self.assertTrue(rows[0]["is_live"])
+        self.assertTrue(live(rows[0]))
         self.assertNotIn("hidden_reason", rows[0])
 
         job = {"record_type": "job", "url": "https://jobs.example/1", "custom": {"x": 1}}
@@ -728,8 +729,8 @@ class TestGenericProgrammePipeline(unittest.TestCase):
             rows = merge_programmes([], [{"official_url": first["official_url"], "programme_id": "old", "result": "non_actionable"}], lake, obs)
             self.assertEqual(next(r for r in rows if r["record_type"] == "job")["custom"], {"x": 1})
             rows = {r["programme_id"]: r for r in rows if r.get("record_type") == "programme"}
-            self.assertFalse(rows["old"]["is_live"])
-            self.assertTrue(rows["other"]["is_live"])
+            self.assertFalse(live(rows["old"]))
+            self.assertTrue(live(rows["other"]))
 
     def test_failed_read_retention_and_malformed_lake_fail_closed(self):
         old = {"record_type": "programme", "programme_id": "old", "official_url": SEEDS[0]["official_url"], "is_live": True}
@@ -737,7 +738,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
             lake, obs = os.path.join(td, "lake.json"), os.path.join(td, "obs.json")
             with open(lake, "w") as fh: json.dump([old], fh)
             merge_programmes([], [{"official_url": old["official_url"], "result": "failed"}], lake, obs)
-            with open(lake) as fh: self.assertTrue(json.load(fh)[0]["is_live"])
+            with open(lake) as fh: self.assertTrue(live(json.load(fh)[0]))
             with open(lake, "w") as fh: fh.write("not valid json")
             with self.assertRaises(json.JSONDecodeError): merge_programmes([], [], lake, obs)
             with open(lake) as fh: self.assertEqual(fh.read(), "not valid json")
@@ -782,7 +783,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         record = result["records"][0]
         self.assertIsNone(record["programme_status"])
         self.assertIsNone(record["deadline"])
-        self.assertTrue(record["needs_confirmation"])
+        self.assertTrue(pending(record))
         self.assertEqual(record["official_url"], seed["official_url"])
         self.assertNotIn("second-hop", result["observations"][0]["reason"])
 
@@ -795,7 +796,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         )
         record = result["records"][0]
         self.assertEqual(record["deadline"], "2026-10-06")
-        self.assertFalse(record["needs_confirmation"])
+        self.assertFalse(pending(record))
         self.assertIn("second-hop", result["observations"][0]["reason"])
 
     def test_second_hop_seed_path_prefix_is_promoted_without_name(self):
@@ -817,7 +818,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         )
         record = result["records"][0]
         self.assertIsNone(record["deadline"])
-        self.assertTrue(record["needs_confirmation"])
+        self.assertTrue(pending(record))
         self.assertNotIn("second-hop", result["observations"][0]["reason"])
 
     def test_hop_page_matcher_tokens_whole_words_stopwords_and_paths(self):
@@ -865,7 +866,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         self.assertEqual(record["deadline"], "2026-10-06")
         self.assertEqual(record["official_url"], seed["official_url"])
         self.assertEqual(record["official_evidence"]["deadline"]["url"], hop_url)
-        self.assertFalse(record["needs_confirmation"])
+        self.assertFalse(pending(record))
         self.assertIn("second-hop", result["observations"][0]["reason"])
         self.assertEqual(calls, [seed["official_url"], hop_url])
 
@@ -882,7 +883,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         with patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
             result = self._run_hop_collect((seed,), fake_fetch)
         self.assertEqual(calls, [seed["official_url"]])
-        self.assertTrue(result["records"][0]["needs_confirmation"])
+        self.assertTrue(pending(result["records"][0]))
 
     def test_second_hop_rejects_subdomain(self):
         seed = dict(SEEDS[0], official_url="https://example.test/programme")
@@ -897,7 +898,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         with patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
             result = self._run_hop_collect((seed,), fake_fetch)
         self.assertEqual(calls, [seed["official_url"]])
-        self.assertTrue(result["records"][0]["needs_confirmation"])
+        self.assertTrue(pending(result["records"][0]))
 
     def test_second_hop_fetch_error_keeps_uncertain_result(self):
         seed = dict(SEEDS[0], official_url="https://example.test/programme")
@@ -913,7 +914,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         with patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
             result = self._run_hop_collect((seed,), fake_fetch)
         record = result["records"][0]
-        self.assertTrue(record["needs_confirmation"])
+        self.assertTrue(pending(record))
         self.assertIsNone(record["deadline"])
         self.assertNotIn("second-hop", result["observations"][0]["reason"])
 
@@ -1052,7 +1053,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
                 json.dump([old], fh)
             rows = merge_programmes([], [observation], lake, obs)
         self.assertEqual(rows[0]["last_checked_at"], observation["checked_at"])
-        expected = dict(old)
+        expected = as_lake(dict(old))  # the stored row as migrated on load
         expected["last_checked_at"] = observation["checked_at"]
         self.assertEqual(rows[0], expected)
 
@@ -1091,8 +1092,8 @@ class TestGenericProgrammePipeline(unittest.TestCase):
             with open(lake, "w") as fh:
                 json.dump([old], fh)
             rows = merge_programmes([], [observation], lake, obs, now=now)
-        self.assertFalse(rows[0]["is_live"])
-        self.assertEqual(rows[0]["went_dead_at"], now)
+        self.assertFalse(live(rows[0]))
+        self.assertEqual(rows[0]["lifecycle_at"], now)
         self.assertEqual(rows[0]["last_checked_at"], observation["checked_at"])
 
     def test_closed_page_keeps_closed_row_that_is_not_served(self):
@@ -1106,7 +1107,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         self.assertEqual(record["programme_status"], "closed")
         self.assertEqual(record["last_deadline"], "2024-02-01")
         self.assertIsNone(record["deadline"])
-        self.assertFalse(record["is_live"])
+        self.assertFalse(live(record))
         self.assertEqual(observation["state"], "closed")
         self.assertFalse(is_serving(record))
         # (b) recurring closed page -> still upcoming
@@ -1120,7 +1121,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
 
     def test_merge_closed_record_closes_existing_live_row(self):
         from pipeline.publish_supabase import is_serving
-        closed = {"record_type": "programme", "programme_id": "p1", "official_url": "https://example.test/p", "programme_status": "closed", "deadline": None, "last_deadline": "2024-02-01", "is_live": False, "needs_confirmation": False}
+        closed = {"record_type": "programme", "programme_id": "p1", "official_url": "https://example.test/p", "programme_status": "closed", "deadline": None, "last_deadline": "2024-02-01", "lifecycle": "closed", "lifecycle_at": None}
         old = {"record_type": "programme", "programme_id": "p1", "official_url": "https://example.test/p", "programme_status": "open", "deadline": "2030-01-01", "is_live": True}
         now = "2026-10-19T00:00:00+00:00"
         with tempfile.TemporaryDirectory() as td:
@@ -1129,9 +1130,9 @@ class TestGenericProgrammePipeline(unittest.TestCase):
                 json.dump([old], fh)
             rows = merge_programmes([closed], [], lake, obs, now=now)
         row = rows[0]
-        self.assertFalse(row["is_live"])
+        self.assertFalse(live(row))
         self.assertEqual(row["programme_status"], "closed")
-        self.assertEqual(row["went_dead_at"], now)
+        self.assertEqual(row["lifecycle_at"], now)
         self.assertFalse(is_serving(row))
 
     def test_merge_does_not_lower_last_checked_at_for_older_observation(self):

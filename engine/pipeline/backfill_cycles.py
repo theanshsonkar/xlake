@@ -20,7 +20,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import cycles, lifecycle  # noqa: E402
+from core import cycles, lifecycle, shards  # noqa: E402
 
 OPS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "operations")
 _ISO = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
@@ -61,7 +61,7 @@ def main(argv=None) -> int:
     ap.add_argument("shard")
     ap.add_argument("--write", metavar="OUT")
     a = ap.parse_args(argv)
-    rows = json.load(open(a.shard, encoding="utf-8"))
+    rows = shards.read_rows(a.shard)
     res = backfill(rows, load_observed(), date.today())
     print("%s: rows=%d gain_history=%d predicted=%d" % (
         os.path.basename(a.shard), res["rows"], res["gain_history"], res["predicted"]))

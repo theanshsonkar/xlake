@@ -24,6 +24,7 @@ from categories.hackathons.hackathons import (
     unstop_eligibility_text,
 )
 from pipeline.publish_supabase import is_serving, map_row, stable_id
+from tests.liveness import live, pending  # noqa: E402
 
 
 FIXTURE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fixtures", "hackathons")
@@ -212,11 +213,11 @@ class TestHackathonsCollector(unittest.TestCase):
                 {}, set(), lake_path,
                 now="2026-08-21T00:00:00+00:00", today=date(2026, 8, 23),
             )
-        self.assertFalse(merged[0]["is_live"])
-        self.assertFalse(merged[0]["needs_confirmation"])
+        self.assertFalse(live(merged[0]))
+        self.assertFalse(pending(merged[0]))
         self.assertFalse(is_serving(merged[0]))
         self.assertEqual(merged[0]["status"], "ended")
-        self.assertEqual(merged[0]["liveness_reason"], "event_ended")
+        self.assertEqual(merged[0].get("lifecycle_reason"), "event_ended")
 
     def test_wall_clock_expiry_ignores_past_registration_deadline(self):
         seeded = {
@@ -233,13 +234,13 @@ class TestHackathonsCollector(unittest.TestCase):
                 {}, set(), lake_path,
                 now="2026-08-21T00:00:00+00:00", today=date(2026, 8, 23),
             )
-        self.assertTrue(merged[0]["is_live"])
-        self.assertNotEqual(merged[0].get("liveness_reason"), "event_ended")
+        self.assertTrue(live(merged[0]))
+        self.assertNotEqual(merged[0].get("lifecycle_reason"), "event_ended")
 
     def test_wall_clock_expiry_preserves_non_hackathon_row(self):
         programme = {
             "record_type": "programme", "programme_id": "programme-1",
-            "title": "A programme", "is_live": True,
+            "title": "A programme", "lifecycle": "open", "lifecycle_at": "2026-08-01T00:00:00+00:00",
         }
         seeded = [programme, {
             "record_type": "hackathon", "hackathon_id": "past-event",
@@ -271,8 +272,8 @@ class TestHackathonsCollector(unittest.TestCase):
             with open(successful_path, "w") as handle:
                 json.dump([successful_old], handle)
             merged = merge_hackathons({}, {"devpost"}, successful_path, now="2026-08-21T00:00:00+00:00")
-        self.assertFalse(merged[0]["is_live"])
-        self.assertEqual(merged[0]["liveness_reason"], "ended_or_removed")
+        self.assertFalse(live(merged[0]))
+        self.assertEqual(merged[0].get("lifecycle_reason"), "ended_or_removed")
 
         failed_old = dict(successful_old, source="unstop", hackathon_id="https://unstop.com/old", official_url="https://unstop.com/old", last_seen="2026-08-18T00:00:00+00:00")
         with tempfile.TemporaryDirectory() as td:
@@ -280,14 +281,14 @@ class TestHackathonsCollector(unittest.TestCase):
             with open(failed_path, "w") as handle:
                 json.dump([failed_old], handle)
             within = merge_hackathons({}, set(), failed_path, now="2026-08-21T00:00:00+00:00")[0]
-            self.assertTrue(within["is_live"])
-            self.assertNotIn("liveness_reason", within)
+            self.assertTrue(live(within))
+            self.assertNotIn("lifecycle_reason", within)
             with open(failed_path, "w") as handle:
                 json.dump([failed_old], handle)
             decayed = merge_hackathons({}, set(), failed_path, now="2026-08-27T00:00:00+00:00")[0]
-        self.assertFalse(decayed["is_live"])
-        self.assertTrue(decayed["needs_confirmation"])
-        self.assertEqual(decayed["liveness_reason"], "not_reconfirmed")
+        self.assertFalse(live(decayed))
+        self.assertTrue(pending(decayed))
+        self.assertEqual(decayed.get("lifecycle_reason"), "not_reconfirmed")
 
 
 def _read(name):
@@ -507,7 +508,7 @@ class TestHackathonQuality(unittest.TestCase):
             with open(path) as handle:
                 lake = {r["hackathon_id"]: r for r in json.load(handle)}
         self.assertNotIn("unstop", out["sources_ok"])
-        self.assertTrue(lake["https://u.test/1"]["is_live"])
+        self.assertTrue(live(lake["https://u.test/1"]))
 
     def test_map_row_hackathon_placeholders_and_description_length(self):
         base = {"record_type": "hackathon", "hackathon_id": "https://x.test/", "official_url": "https://x.test/",
@@ -554,8 +555,8 @@ class RetireStaleTests(unittest.TestCase):
         return row
 
     def _retired(self, row):
-        self.assertFalse(row["is_live"])
-        self.assertFalse(row["needs_confirmation"])
+        self.assertFalse(live(row))
+        self.assertFalse(pending(row))
         self.assertFalse(is_serving(row))
 
     def test_past_deadline_and_end_retired(self):
@@ -568,7 +569,7 @@ class RetireStaleTests(unittest.TestCase):
 
     def test_failed_source_keeps_recent_row(self):
         out = self._run([self._row("c")], ok={"mlh"})
-        self.assertTrue(out["c"]["is_live"])
+        self.assertTrue(live(out["c"]))
 
     def test_old_row_aged_out_even_if_source_failed(self):
         old = "2026-09-01T00:00:00+00:00"
@@ -577,7 +578,7 @@ class RetireStaleTests(unittest.TestCase):
 
     def test_stale_days_env(self):
         row = self._row("e", last_seen="2026-10-13T00:00:00+00:00", last_checked_at="2026-10-13T00:00:00+00:00")
-        self.assertTrue(self._run([row])["e"]["is_live"])
+        self.assertTrue(live(self._run([row])["e"]))
         os.environ["XLAKE_HACKATHON_STALE_DAYS"] = "2"
         try:
             self._retired(self._run([row])["e"])

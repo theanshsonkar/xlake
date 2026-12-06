@@ -5,6 +5,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pipeline import publish_supabase as pub  # noqa: E402
+from tests.liveness import lake, live, pending  # noqa: E402
 
 
 def job(**kw):
@@ -12,7 +13,7 @@ def job(**kw):
          "company_name": "Acme", "location": "Austin, TX", "url": "https://acme.io/jobs/1",
          "is_live": True, "is_internship": True, "location_bucket": "us_located"}
     r.update(kw)
-    return r
+    return lake(r)
 
 
 class JobMapRowTest(unittest.TestCase):
@@ -52,7 +53,7 @@ class JobMapRowTest(unittest.TestCase):
         self.assertNotIn("workplace", m["extra"])
 
     def test_job_only_keys_do_not_leak_to_other_types(self):
-        m = pub.map_row({"record_type": "programme", "programme_id": "p", "title": "P", "is_live": True,
+        m = pub.map_row({"record_type": "programme", "programme_id": "p", "title": "P", "lifecycle": "open",
                          "employment_type": "full-time", "salary_min": 1, "level": "x", "team": "t"})
         for k in ("employment_type", "salary_min", "level", "team"):
             self.assertNotIn(k, m["extra"])
@@ -136,10 +137,10 @@ class LiveOnlyAndRotationTest(unittest.TestCase):
         self.assertEqual(len(seen), 10)
         self.assertEqual(sweep.rotate_boards(entries, 0, 5), entries)
         # rows of a board left out of this run (in registry, not attempted, not read)
-        row = {"platform": "workable", "token": "t009", "is_live": True,
+        row = {"platform": "workable", "token": "t009", "lifecycle": "open",
                "last_seen": "2020-01-01T00:00:00+00:00"}
         reg = {(e["platform"], e["token"]) for e in entries}
         stats = retire.apply([row], set(), {("workable", "t000")}, {("workable", "t000")},
                              reg, "2026-10-19T00:00:00+00:00")
-        self.assertTrue(row["is_live"])
+        self.assertTrue(live(row))
         self.assertEqual(sum(stats.values()), 0)

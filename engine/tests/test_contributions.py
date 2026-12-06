@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from tests.liveness import lake as as_lake, live, pending  # noqa: E402
 from categories.open_source.contributions import (
     CURATED_REPOS,
     MAX_COMMENTS,
@@ -92,20 +93,20 @@ class TestContributionsCollector(unittest.TestCase):
                 lake = json.load(handle)
 
         contributions = [row for row in lake if row.get("record_type") == "contribution"]
-        live = [row for row in contributions if row.get("is_live")]
-        self.assertEqual(len(live), 1)
-        self.assertEqual(live[0]["contribution_id"], good_url)
-        self.assertEqual(live[0]["title"], "Improve the documentation example")
-        self.assertEqual(live[0]["last_checked_at"], "2026-08-18T08:00:00+00:00")
-        self.assertEqual(live[0]["posted_on"], "2026-08-01T00:00:00Z")
-        self.assertEqual(live[0]["created_age_days"], 17)
-        self.assertEqual(live[0]["activity_age_days"], 1)
-        self.assertEqual(live[0]["is_new_this_month"], True)
+        alive = [row for row in contributions if live(row)]
+        self.assertEqual(len(alive), 1)
+        self.assertEqual(alive[0]["contribution_id"], good_url)
+        self.assertEqual(alive[0]["title"], "Improve the documentation example")
+        self.assertEqual(alive[0]["last_checked_at"], "2026-08-18T08:00:00+00:00")
+        self.assertEqual(alive[0]["posted_on"], "2026-08-01T00:00:00Z")
+        self.assertEqual(alive[0]["created_age_days"], 17)
+        self.assertEqual(alive[0]["activity_age_days"], 1)
+        self.assertEqual(alive[0]["is_new_this_month"], True)
         self.assertEqual(len(contributions), 2)
         absent = next(row for row in contributions if row["contribution_id"].endswith("/99"))
-        self.assertFalse(absent["is_live"])
-        self.assertTrue(absent["went_dead_at"])
-        self.assertEqual([row for row in lake if row.get("record_type") == "programme"], [programme])
+        self.assertFalse(live(absent))
+        self.assertTrue(absent["lifecycle_at"])
+        self.assertEqual([row for row in lake if row.get("record_type") == "programme"], [as_lake(dict(programme))])  # preserved, migrated
         self.assertEqual([row for row in lake if row.get("record_type") == "job"], [job])
         self.assertFalse(any(row["contribution_id"].endswith("/101") for row in contributions))
         self.assertFalse(any(row["contribution_id"].endswith("/102") for row in contributions))
@@ -185,7 +186,7 @@ class TestContributionsCollector(unittest.TestCase):
         self.assertLess(max(i for i, o in enumerate(order) if o[0] == "list"),
                         min(i for i, o in enumerate(order) if o[0] == "issue"))
         self.assertEqual(result["reverification"]["reverified"], 1)
-        self.assertTrue(lake[seen_row["contribution_id"]]["is_live"])
+        self.assertTrue(live(lake[seen_row["contribution_id"]]))
 
     def test_successful_reverify_sets_last_seen(self):
         from categories.open_source.contributions import _IssueFetchResult
@@ -200,7 +201,7 @@ class TestContributionsCollector(unittest.TestCase):
             lambda repo, number: _IssueFetchResult(issue=self._open_issue(repo, number)),
         )
         out = lake[row["contribution_id"]]
-        self.assertTrue(out["is_live"])
+        self.assertTrue(live(out))
         self.assertEqual(out["last_seen"], "2026-08-18T08:00:00+00:00")
 
     def test_reverify_budget_floor_leaves_rows_unchanged(self):
@@ -216,7 +217,7 @@ class TestContributionsCollector(unittest.TestCase):
         self.assertEqual(calls, [])
         self.assertEqual(result["reverification"]["skipped_budget"], 1)
         out = lake[row["contribution_id"]]
-        self.assertTrue(out["is_live"])
+        self.assertTrue(live(out))
         self.assertEqual(out["last_seen"], row["last_seen"])
         self.assertEqual(out["last_checked_at"], row["last_checked_at"])
 
@@ -234,7 +235,7 @@ class TestContributionsCollector(unittest.TestCase):
             return _IssueFetchResult(issue=issue)
 
         _result, lake = self._run_budget_collect([row], fetch, fetch_issue)
-        self.assertFalse(lake[row["contribution_id"]]["is_live"])
+        self.assertFalse(live(lake[row["contribution_id"]]))
 
     def test_build_row_marks_recent_and_older_issues(self):
         checked_at = "2026-08-18T08:00:00+00:00"
@@ -397,10 +398,10 @@ class TestContributionsCollector(unittest.TestCase):
             with open(lake_path, "w") as handle:
                 json.dump([old], handle)
             merged = merge_contributions({}, set(), lake_path=lake_path, now="2026-08-18T08:00:00+00:00")
-            self.assertTrue(merged[0]["is_live"])
-            self.assertNotIn("went_dead_at", merged[0])
-            self.assertNotIn("needs_confirmation", merged[0])
-            self.assertNotIn("liveness_reason", merged[0])
+            self.assertTrue(live(merged[0]))
+            self.assertNotEqual(merged[0].get("lifecycle"), "closed")
+            self.assertFalse(pending(merged[0]))
+            self.assertNotIn("lifecycle_reason", merged[0])
 
     def test_new_row_seen_this_run_is_live_and_not_needing_confirmation(self):
         now = "2026-08-18T08:00:00+00:00"
@@ -417,10 +418,10 @@ class TestContributionsCollector(unittest.TestCase):
                 {"owner/repo": [row]}, set(), lake_path=lake_path, now=now,
             )
 
-        self.assertTrue(merged[0]["is_live"])
-        self.assertFalse(merged[0].get("needs_confirmation"))
+        self.assertTrue(live(merged[0]))
+        self.assertFalse(pending(merged[0]))
         self.assertEqual(merged[0]["last_seen"], now)
-        self.assertNotIn("liveness_reason", merged[0])
+        self.assertNotIn("lifecycle_reason", merged[0])
 
     def test_stale_activity_retires_live_rows_without_deleting_or_touching_other_records(self):
         now = "2026-08-23T00:00:00+00:00"
@@ -462,14 +463,14 @@ class TestContributionsCollector(unittest.TestCase):
         by_id = {row.get("contribution_id"): row for row in merged}
         retired = by_id[stale["contribution_id"]]
         retained = by_id[recent["contribution_id"]]
-        self.assertFalse(retired["is_live"])
-        self.assertTrue(retired["needs_confirmation"])
-        self.assertEqual(retired["liveness_reason"], "stale_activity")
+        self.assertFalse(live(retired))
+        self.assertTrue(pending(retired))
+        self.assertEqual(retired.get("lifecycle_reason"), "stale_activity")
         self.assertEqual(retired["last_seen"], stale["last_seen"])
         self.assertEqual(retired["status"], stale["status"])
-        self.assertNotIn("went_dead_at", retired)
-        self.assertTrue(retained["is_live"])
-        self.assertFalse(retained["needs_confirmation"])
+        self.assertNotEqual(retired.get("lifecycle"), "closed")
+        self.assertTrue(live(retained))
+        self.assertFalse(pending(retained))
         self.assertEqual(
             next(row for row in lake if row.get("programme_id") == programme["programme_id"]),
             programme,
@@ -494,10 +495,10 @@ class TestContributionsCollector(unittest.TestCase):
                 {"owner/repo": []}, {"owner/repo"}, lake_path=lake_path, now=now,
             )
 
-        self.assertFalse(merged[0]["is_live"])
-        self.assertEqual(merged[0]["went_dead_at"], now)
-        self.assertFalse(merged[0]["needs_confirmation"])
-        self.assertEqual(merged[0]["liveness_reason"], "ended_or_removed")  # was stale not_reconfirmed
+        self.assertFalse(live(merged[0]))
+        self.assertEqual(merged[0]["lifecycle_at"], now)
+        self.assertFalse(pending(merged[0]))
+        self.assertEqual(merged[0].get("lifecycle_reason"), "ended_or_removed")  # was stale not_reconfirmed
 
     def test_absent_row_from_unfetched_repo_decays_after_reconfirmation_window(self):
         now = "2026-08-18T08:00:00+00:00"
@@ -515,10 +516,10 @@ class TestContributionsCollector(unittest.TestCase):
             merged = merge_contributions({}, set(), lake_path=lake_path, now=now)
 
         self.assertEqual(len(merged), 1)
-        self.assertFalse(merged[0]["is_live"])
-        self.assertTrue(merged[0]["needs_confirmation"])
-        self.assertEqual(merged[0]["liveness_reason"], "not_reconfirmed")
-        self.assertNotIn("went_dead_at", merged[0])
+        self.assertFalse(live(merged[0]))
+        self.assertTrue(pending(merged[0]))
+        self.assertEqual(merged[0].get("lifecycle_reason"), "not_reconfirmed")
+        self.assertNotEqual(merged[0].get("lifecycle"), "closed")
 
     def test_absent_row_from_unfetched_repo_stays_live_within_window(self):
         now = "2026-08-18T08:00:00+00:00"
@@ -536,10 +537,10 @@ class TestContributionsCollector(unittest.TestCase):
                 json.dump([old], handle)
             merged = merge_contributions({}, set(), lake_path=lake_path, now=now)
 
-        self.assertTrue(merged[0]["is_live"])
-        self.assertFalse(merged[0]["needs_confirmation"])
+        self.assertTrue(live(merged[0]))
+        self.assertFalse(pending(merged[0]))
         self.assertEqual(merged[0]["last_seen"], old["last_seen"])
-        self.assertNotIn("liveness_reason", merged[0])
+        self.assertNotIn("lifecycle_reason", merged[0])
 
     def test_reappearing_row_self_heals_prior_reconfirmation_decay(self):
         now = "2026-08-18T08:00:00+00:00"
@@ -567,10 +568,10 @@ class TestContributionsCollector(unittest.TestCase):
                 {"owner/repo": [row]}, set(), lake_path=lake_path, now=now,
             )
 
-        self.assertTrue(merged[0]["is_live"])
-        self.assertFalse(merged[0].get("needs_confirmation"))
+        self.assertTrue(live(merged[0]))
+        self.assertFalse(pending(merged[0]))
         self.assertEqual(merged[0]["last_seen"], now)
-        self.assertNotIn("liveness_reason", merged[0])
+        self.assertNotIn("lifecycle_reason", merged[0])
 
     def test_parse_repo_drops_stale_and_discussion_heavy_issues_and_sorts_kept_rows(self):
         checked_at = datetime(2026, 8, 18, 8, 0, tzinfo=timezone.utc)

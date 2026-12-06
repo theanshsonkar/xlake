@@ -8,7 +8,7 @@ from pipeline.publish_supabase import is_serving  # noqa: E402
 
 
 def job(**kw):
-    r = {"url": "https://boards.test/j/1", "title": "Engineer", "is_live": True}
+    r = {"url": "https://boards.test/j/1", "title": "Engineer", "lifecycle": "open"}
     r.update(kw)
     return r
 

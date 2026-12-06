@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from core import shards  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 
 BENCH_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -87,8 +88,7 @@ def load_category(shards_dir, cat):
     for fn in (cat + ".json", cat.replace("_", "-") + ".json"):
         p = os.path.join(shards_dir, fn)
         if os.path.exists(p):
-            with open(p, encoding="utf-8") as f:
-                return json.load(f)
+            return shards.read_rows(p)
     return []
 
 

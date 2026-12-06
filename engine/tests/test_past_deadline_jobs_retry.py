@@ -7,7 +7,7 @@ from pipeline import publish_supabase as ps
 
 class PastDeadlineJobs(unittest.TestCase):
     def row(self, t, deadline):
-        return {"type": t, "is_live": True, "deadline": deadline}
+        return {"type": t, "lifecycle": "open", "deadline": deadline}
 
     def test_jobs_and_internships(self):
         with mock.patch.object(ps, "_today", return_value="2026-10-27"):

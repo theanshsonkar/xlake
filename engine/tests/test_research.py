@@ -65,7 +65,7 @@ class TestResearchProgrammeCategory(unittest.TestCase):
             "category": "open-source-programmes",
             "programme_id": "mlh-fellowship-open-source",
             "official_url": "https://example-oss/x",
-            "is_live": True,
+            "lifecycle": "open", "lifecycle_at": "2026-08-01T00:00:00+00:00",
         }
         with tempfile.TemporaryDirectory() as td:
             lake_path = os.path.join(td, "lake.json")

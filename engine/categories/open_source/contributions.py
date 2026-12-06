@@ -19,7 +19,7 @@ from urllib import request
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 
-from core import lifecycle
+from core import lifecycle, shards
 from core.paths import OPPORTUNITIES_PATH
 
 
@@ -762,16 +762,6 @@ def parse_repo(repo, issues, checked_at, language=None, discovery_source="curate
     return sorted(rows, key=_updated_sort_key, reverse=True)[:MAX_ISSUES_PER_REPO]
 
 
-def _load_json(path, default):
-    if not os.path.exists(path):
-        return default
-    with open(path) as handle:
-        value = json.load(handle)
-    if not isinstance(value, type(default)):
-        raise ValueError("invalid JSON shape in {}".format(path))
-    return value
-
-
 def _atomic_json(path, value):
     directory = os.path.dirname(path) or "."
     os.makedirs(directory, exist_ok=True)
@@ -1057,7 +1047,7 @@ def _reverify_rows(existing_rows, checked_at, skip_ids=None, issue_fetch=None):
 
 def merge_contributions(rows_by_repo, successful_repos, lake_path=OPPORTUNITIES_PATH, now=None, existing_rows=None):
     now = now or datetime.now(timezone.utc).isoformat(timespec="seconds")
-    lake = existing_rows if existing_rows is not None else _load_json(lake_path, [])
+    lake = existing_rows if existing_rows is not None else shards.read_rows(lake_path)
     preserved = [row for row in lake if row.get("record_type") != "contribution"]
     contribution_rows = {
         row.get("contribution_id"): row
@@ -1082,7 +1072,7 @@ def merge_contributions(rows_by_repo, successful_repos, lake_path=OPPORTUNITIES_
             if old.get(_INTERNAL_REVERIFY_UNTOUCHED):
                 continue
             first_seen = old.get("first_seen", now)
-            old.update(lifecycle.without_flags(row))
+            old.update(lifecycle.without_state(row))
             old.update({"first_seen": first_seen, "last_seen": now})
             if not old.get(_INTERNAL_GATE_CLOSURE):
                 # A gate closure from this run's issue read outranks the repo listing.
@@ -1198,7 +1188,7 @@ def collect(
 
     if pr_check is None and token:
         pr_check = _default_pr_check
-    existing_rows = _load_json(lake_path, [])
+    existing_rows = shards.read_rows(lake_path)
     known_clean = {}
     if pr_check is not None:
         # Issues already live with unchanged activity were PR-checked on a prior run.
@@ -1278,7 +1268,7 @@ def collect(
 
 def list_contributions(language=None, difficulty=None, recently_active=None, new_this_month=None):
     rows = [
-        row for row in _load_json(OPPORTUNITIES_PATH, [])
+        row for row in shards.read_rows(OPPORTUNITIES_PATH)
         if row.get("record_type") == "contribution"
     ]
     if language is not None:

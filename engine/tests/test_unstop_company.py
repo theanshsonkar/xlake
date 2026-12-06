@@ -128,7 +128,7 @@ class TestCapUsesActiveRowsOnly(unittest.TestCase):
     def _row(self, i, live, company="Acme", platform="unstop"):
         return {"platform": platform, "token": "unstop", "job_id": str(i),
                 "title": "Role %d" % i, "url": "https://x/%d" % i,
-                "company_name": company, "is_live": live,
+                "company_name": company, "lifecycle": "open" if live else "closed",
                 "first_seen": "2026-01-%02d" % (i % 28 + 1),
                 "posted_on": "", "location": "Delhi"}
 

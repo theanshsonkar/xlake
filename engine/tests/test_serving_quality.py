@@ -7,7 +7,7 @@ from pipeline.publish_supabase import build_serving, quality_reason
 def prog(pid, title, category="fellowship", url="https://example.org/p", **kw):
     r = {"record_type": "programme", "programme_id": pid, "category": category,
          "programme_name": title, "title": title, "official_url": url, "url": url,
-         "is_live": True, "organizer": kw.pop("organizer", "Example Org")}
+         "lifecycle": "open", "organizer": kw.pop("organizer", "Example Org")}
     r.update(kw)
     return r
 
@@ -259,7 +259,7 @@ class BuildServingGateTests(unittest.TestCase):
                  description="independent research career"),
             {"record_type": "hackathon", "hackathon_id": "https://aevsge.devpost.com/", "category": "hackathons",
              "title": "United Arab Emirates vs Germany", "organizer": "World Hackathon Federation",
-             "url": "https://aevsge.devpost.com/", "is_live": True, "eligibility": "UAE TEAM AND GERMANY NATIONAL TEAM"},
+             "url": "https://aevsge.devpost.com/", "lifecycle": "open", "eligibility": "UAE TEAM AND GERMANY NATIONAL TEAM"},
         ]
         report = {}
         served = {m["id"] for m in build_serving(rows, report=report)}
@@ -269,8 +269,8 @@ class BuildServingGateTests(unittest.TestCase):
         self.assertIsNone(quality_reason(rows[0]))
 
     def test_jobs_and_contributions_untouched(self):
-        job = {"url": "https://x.org/j/1", "title": "Overview Engineer", "is_live": True, "is_internship": False}
-        con = {"record_type": "contribution", "contribution_id": "c1", "title": "Home", "is_live": True,
+        job = {"url": "https://x.org/j/1", "title": "Overview Engineer", "lifecycle": "open", "is_internship": False}
+        con = {"record_type": "contribution", "contribution_id": "c1", "title": "Home", "lifecycle": "open",
                "url": "https://github.com/a/b/issues/1"}
         self.assertEqual(len(build_serving([job, con])), 2)
 

@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pipeline import rowshape  # noqa: E402
 from pipeline.rowshape import FIELDS, to_standard  # noqa: E402
+from tests.liveness import lake  # noqa: E402
 
 
 def job(**kw):
@@ -16,7 +17,7 @@ def job(**kw):
          "salary_min": 1000, "salary_max": 2000, "salary_currency": "USD", "salary_text": "USD 1,000-2,000",
          "description": "x" * 5000}
     r.update(kw)
-    return r
+    return lake(r)
 
 
 def prog(**kw):
@@ -29,7 +30,7 @@ def prog(**kw):
          "duration": "12 months", "location": "Berlin, Germany",
          "official_evidence": {"status": {"quote": "Applications open", "url": "https://test.org/s"}}}
     r.update(kw)
-    return r
+    return lake(r)
 
 
 class RowShapeTest(unittest.TestCase):
