@@ -126,15 +126,26 @@ def metrics_sql(today, now):
     ).format(s="(" + served + ")", e=end, t=t, c=cutoff)
 
 
+# D1 (SQLite) refuses expressions deeper than 100 terms; each host adds two LIKE terms.
+AGG_HOSTS_PER_QUERY = 20
+
+
 def aggregator_sql(today, hosts=AGGREGATOR_HOSTS, limit=AGG_SAMPLE_LIMIT):
-    """Loose SQL pre-filter (substring); the exact host test happens in Python."""
+    """Loose SQL pre-filter (substring) for one chunk of hosts; the exact host test
+    happens in Python."""
     likes = []
     for h in hosts:
         likes.append("LOWER(url) LIKE '%{}%'".format(h.replace("'", "")))
         likes.append("LOWER(apply_url) LIKE '%{}%'".format(h.replace("'", "")))
-    return ("SELECT url, apply_url FROM opportunities WHERE status IN ({}) "
+    return ("SELECT url, apply_url, id FROM opportunities WHERE status IN ({}) "
             "AND (deadline IS NULL OR deadline >= '{}') AND ({}) LIMIT {}"
             ).format(_status_list(), today.isoformat(), " OR ".join(likes), limit)
+
+
+def aggregator_sqls(today, hosts=AGGREGATOR_HOSTS, per_query=AGG_HOSTS_PER_QUERY):
+    """The pre-filter split into queries under D1's expression-depth limit."""
+    hosts = tuple(hosts)
+    return [aggregator_sql(today, hosts[i:i + per_query]) for i in range(0, len(hosts), per_query)]
 
 
 def is_aggregator_url(url, hosts=AGGREGATOR_HOSTS):
@@ -184,8 +195,12 @@ def read_category(client, name, today, now):
     rows, _ = client.query(title, metrics_sql(today, now))
     if not rows:
         raise sync_d1.D1Error("empty aggregate result")
-    agg_rows, _ = client.query(title, aggregator_sql(today))
-    return category_metrics(name, rows[0], agg_rows)
+    agg_rows = {}
+    for sql in aggregator_sqls(today):
+        part, _ = client.query(title, sql)
+        for r in part:  # a row can match hosts in two chunks
+            agg_rows[r.get("id") or (r.get("url"), r.get("apply_url"))] = r
+    return category_metrics(name, rows[0], list(agg_rows.values()))
 
 
 def collect(client, today, now, names=export_d1.DB_NAMES):

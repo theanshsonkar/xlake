@@ -102,6 +102,20 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(metrics["grants"]["past_deadline_pending"], 2)
         self.assertFalse(any("past-deadline" in p for p in hr.evaluate(metrics, {}, {}, NOW)))
 
+    def test_aggregator_sql_stays_under_d1_depth_limit(self):
+        sqls = hr.aggregator_sqls(TODAY)
+        self.assertGreater(len(sqls), 1)
+        for sql in sqls:
+            self.assertLess(sql.count(" LIKE "), 100)  # D1: "Expression tree is too large (maximum depth 100)"
+        hosts = [h for sql in sqls for h in hr.AGGREGATOR_HOSTS if "LOWER(url) LIKE '%{}%'".format(h) in sql]
+        self.assertEqual(set(hosts), set(hr.AGGREGATOR_HOSTS))
+
+    def test_aggregator_rows_matching_two_chunks_count_once(self):
+        row = {"id": "a", "url": "https://unstop.com/o/1", "apply_url": "https://devpost.com/x"}
+        client = FakeD1(all_ok(), links={"xlake-hackathons": [row]})
+        metrics, _ = hr.collect(client, TODAY, NOW)
+        self.assertEqual(metrics["hackathons"]["aggregator_links"], 1)
+
     def test_aggregator_check(self):
         rows = [{"url": "https://unstop.com/o/1", "apply_url": None},
                 {"url": "https://a.org/x", "apply_url": "https://www.unstop.com/apply"},
