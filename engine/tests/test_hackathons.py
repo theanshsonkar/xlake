@@ -80,8 +80,9 @@ class TestHackathonsCollector(unittest.TestCase):
         rows = normalize_devfolio({"hits": {"hits": [hit]}}, "2026-10-19T00:00:00+00:00")
         self.assertEqual(len(rows), 1)
         row = rows[0]
-        self.assertEqual(row["official_url"], "https://bios.example.org/")
-        self.assertEqual(row["source_kind"], "official")
+        self.assertEqual(row["official_site"], "https://bios.example.org/")  # candidate, not yet confirmed
+        self.assertEqual(row["official_url"], "https://biosv2.devfolio.co/")
+        self.assertEqual(row["source_kind"], "aggregator")
         self.assertEqual(row["hackathon_id"], "https://biosv2.devfolio.co/")
         self.assertEqual((row["team_min"], row["team_max"]), (2, 4))
         self.assertEqual(row["region"], "India")

@@ -1,0 +1,33 @@
+{
+  "_about": "Word and host lists for core/official_link.py (finding and confirming an opportunity's official page from an aggregator listing). Aggregator hosts are NOT listed here: core/aggregators.py holds the one aggregator list. A host matches itself and every subdomain.",
+  "excluded_hosts": {
+    "platforms": ["devpost.team", "github.com", "githubusercontent.com", "gitlab.com", "hackerrank.com", "kaggle.com",
+                  "notion.so", "notion.site", "medium.com", "substack.com", "wikipedia.org", "canva.com",
+                  "cloudfront.net", "amazonaws.com", "browsehappy.com", "google.com", "microsoft.com",
+                  "luma.com", "lu.ma", "eventbrite.com", "meetup.com", "calendly.com", "zoom.us", "slack.com",
+                  "linktr.ee", "apple.com", "play.google.com", "schema.org", "w3.org", "gstatic.com",
+                  "googleapis.com", "googletagmanager.com", "cloudflare.com"],
+    "socials": ["linkedin.com", "twitter.com", "x.com", "facebook.com", "fb.com", "instagram.com", "t.me",
+                "telegram.me", "whatsapp.com", "wa.me", "discord.com", "discord.gg", "reddit.com", "tiktok.com",
+                "threads.net", "pinterest.com", "quora.com"],
+    "forms": ["forms.gle", "docs.google.com", "drive.google.com", "typeform.com", "jotform.com", "airtable.com",
+              "forms.office.com", "surveymonkey.com", "tally.so", "zohopublic.com"],
+    "video": ["youtube.com", "youtu.be", "vimeo.com", "twitch.tv"],
+    "shorteners": ["bit.ly", "goo.gl", "tinyurl.com", "t.co", "ow.ly", "rb.gy", "cutt.ly", "shorturl.at", "is.gd",
+                   "buff.ly", "lnkd.in"]
+  },
+  "free_mail_domains": ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "live.com", "icloud.com",
+                        "protonmail.com", "rediffmail.com", "yahoo.in", "aol.com"],
+  "generic_org_words": ["university", "institute", "technology", "foundation", "college", "india", "hackathon",
+                        "team", "club", "society", "school", "student", "students", "chapter", "community",
+                        "association", "official", "global", "private", "limited", "solutions", "services",
+                        "company", "group", "labs", "international", "national", "department", "centre", "center"],
+  "title_stop_words": ["the", "a", "an", "and", "or", "of", "for", "in", "on", "at", "to", "by", "with", "from",
+                       "is", "are", "be", "your", "our", "its", "it", "as", "vs", "x", "edition", "season",
+                       "hackathon", "hack", "hackathons", "challenge", "competition", "contest", "event", "online",
+                       "offline", "hybrid", "round", "registration", "register", "apply", "application", "applications",
+                       "open", "call", "intern", "interns", "internship", "internships", "job", "jobs", "role",
+                       "opening", "programme", "program", "fellowship", "scholarship", "grant", "award",
+                       "summer", "winter", "spring", "autumn", "fall", "remote", "india", "global", "new",
+                       "first", "annual", "th", "st", "nd", "rd"]
+}

@@ -146,6 +146,9 @@ jobs:
       # description / employment_type / workplace / salary / posted_at /
       # company_domain / level coverage and duplicate counts.
       - name: Finalize shard + summary
+        env:
+          # Official-link finder (pipeline/official_links): page fetches per run for this shard.
+          XLAKE_OFFICIAL_LINK_FETCHES: "60"
         run: |
           FORCE=""
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in

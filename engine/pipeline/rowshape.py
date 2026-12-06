@@ -419,6 +419,11 @@ def to_standard(row: dict) -> Dict[str, Any]:
     out.update(part)
     out["url"], out["apply_url"] = aggregators.official_first(out["url"], out["apply_url"],
                                                               aggregators.row_links(row))
+    link = row.get("official_link") if isinstance(row.get("official_link"), dict) else {}
+    if (link.get("outcome") == "confirmed" and link.get("url") == out["url"] and scrub(link.get("quote"))
+            and (not out["proof"].get("quote") or aggregators.is_aggregator_url(out["proof"].get("url")))):
+        # Recovered from an aggregator listing: the proof is the confirmed official page.
+        out["proof"] = {"quote": scrub(link["quote"]), "url": link["url"]}
     out["id"] = ps.stable_id(row)
     out["type"] = _type_of(row)
     out["title"] = title
