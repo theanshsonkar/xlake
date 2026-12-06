@@ -1,20 +1,36 @@
-"""Daily data-health report over the served Supabase ``opportunities`` table.
+"""Daily data-health report over the SERVED Cloudflare D1 databases.
 
-Read-only. Per category it computes the live count, field coverage
-(deadline/description/funding/logo/region), rows closing within 7 days,
-past-deadline rows still served, duplicates and stale ``last_checked``.
+D1 (one database per category) is the serving store; Supabase is legacy and is
+no longer read here. Read-only, aggregate SQL only (COUNT/SUM/GROUP-free scans,
+one query per database plus one narrow aggregator-link probe) to keep D1 rows
+read low.
 
-It compares live counts with the previous snapshot in
+Per category (the D1 database name: jobs, internships, ... open_source) it
+reports served count (status open/unverified/upcoming and not past deadline),
+status split, deadline/logo coverage, rows closing within 7 days, past-deadline
+rows still stored open (hidden by the API, closed on the next sync; reported
+only), served rows linking to an aggregator host, and stale
+``last_checked``. It compares served counts with the previous report in
 ``data/operations/health_history.json`` and checks, through the GitHub Actions
 API, that every category workflow has succeeded recently. Exit code 1 (so the
 workflow fails and GitHub notifies the owner) when:
 
-* a category's live count dropped more than 30% against the previous report,
-* any past-deadline row is still served,
+* a database read failed (a failed read is a failure, never a zero),
+* a category serves 0 rows,
+* a category's served count dropped more than 30% against the previous report,
+* any served row's url/apply_url is on an aggregator host (must be 0),
 * a category workflow has no successful run in the last 48 hours.
 
-Environment: ``SUPABASE_URL``, ``SUPABASE_ANON_KEY`` (or a read key), and for
-the freshness check ``GITHUB_TOKEN`` + ``GITHUB_REPOSITORY``.
+History compatibility: entries are ``{"ts":..., "live": {category: count}}``.
+Keys are now the D1 database names. Older entries used Supabase groups; they
+are mapped by ``LEGACY_KEYS`` (contribution and open-source-programmes both
+sum into ``open_source``) so the drop check compares like with like. A key
+with no previous value is never a drop. Categories whose read failed are left
+out of the new history entry, so their last good value stays the baseline.
+
+Environment: ``CLOUDFLARE_API_TOKEN``, ``CLOUDFLARE_ACCOUNT_ID`` (same as the
+category workflows), and for the freshness check ``GITHUB_TOKEN`` +
+``GITHUB_REPOSITORY``.
 """
 from __future__ import annotations
 
@@ -22,11 +38,14 @@ import argparse
 import json
 import os
 import sys
-import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from urllib.parse import urlparse
 
+from core.linkcheck import AGGREGATOR_HOSTS
 from core.paths import OPERATIONS_DIR
+from pipeline import export_d1
+from pipeline import sync_d1
 
 HISTORY_PATH = os.path.join(OPERATIONS_DIR, "health_history.json")
 HISTORY_KEEP = 60
@@ -35,44 +54,32 @@ DROP_MIN_PREVIOUS = 10  # ignore noise on tiny categories
 CLOSING_DAYS = 7
 STALE_CHECK_DAYS = 14
 RUN_MAX_AGE_HOURS = 48
-PAGE = 1000
+AGG_SAMPLE_LIMIT = 5000
 UA = "Mozilla/5.0 (xlake-health-report)"
+SERVED_STATUSES = ("open", "unverified", "upcoming")
 
-# Category group -> workflow file whose success is expected within 48h.
+# D1 database name -> workflow file whose success is expected within 48h.
 CATEGORY_WORKFLOWS = {
-    "job": "sweep.yml",
-    "internship": "sweep.yml",
-    "hackathon": "hackathons.yml",
-    "contribution": "open-source.yml",
-    "open-source-programmes": "open-source.yml",
-    "fellowship": "fellowships.yml",
-    "scholarship": "scholarships.yml",
-    "grant": "grants.yml",
+    "jobs": "sweep.yml",
+    "internships": "sweep.yml",
+    "hackathons": "hackathons.yml",
+    "open_source": "open-source.yml",
+    "fellowships": "fellowships.yml",
+    "scholarships": "scholarships.yml",
+    "grants": "grants.yml",
     "research": "research.yml",
-    "startup-founder": "startup.yml",
+    "startup": "startup.yml",
     "community": "community.yml",
 }
-# Fields that do not apply to a group are reported as n/a rather than 0%.
-NOT_APPLICABLE = {
-    "job": {"deadline", "funding"},
-    "internship": {"deadline", "funding"},
-    "contribution": {"deadline", "funding"},
+# Old (Supabase-era) history key -> D1 category key.
+LEGACY_KEYS = {
+    "job": "jobs", "internship": "internships", "hackathon": "hackathons",
+    "contribution": "open_source", "open-source-programmes": "open_source",
+    "fellowship": "fellowships", "scholarship": "scholarships", "grant": "grants",
+    "startup-founder": "startup",
 }
-FIELDS = ("deadline", "description", "funding", "logo", "region")
-SELECT = ("id,type,category,title,url,deadline,description,funding,last_checked,"
-          "is_live,needs_confirmation,logo:extra->>logo_url,region:extra->>region,pstatus:extra->>programme_status")
-
-
-def group_of(row):
-    """Report bucket: programmes by category, everything else by type."""
-    if row.get("type") == "programme":
-        return row.get("category") or "programme"
-    return row.get("type") or "unknown"
-
-
-def _present(value):
-    return isinstance(value, str) and value.strip() != "" or (
-        value is not None and not isinstance(value, str) and value != [])
+# Fields that do not apply to a category are reported as n/a rather than 0%.
+NOT_APPLICABLE = {"jobs": {"deadline"}, "internships": {"deadline"}, "open_source": {"deadline"}}
 
 
 def _parse_date(value):
@@ -90,70 +97,136 @@ def _parse_ts(value):
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
-def _dup_key(row):
-    url = (row.get("url") or "").strip().casefold().rstrip("/")
-    title = " ".join((row.get("title") or "").casefold().split())
-    return (url, title) if url and title else None
+# --------------------------------------------------------------------------- #
+# D1 reads (pure SQL builders + a thin client wrapper)
+# --------------------------------------------------------------------------- #
+def _status_list():
+    return ",".join("'%s'" % s for s in SERVED_STATUSES)
 
 
-def compute_metrics(rows, today=None, now=None):
-    """Per-group metrics from served rows (is_live or needs_confirmation)."""
-    today = today or datetime.now(timezone.utc).date()
-    now = now or datetime.now(timezone.utc)
-    stale_cutoff = now - timedelta(days=STALE_CHECK_DAYS)
-    closing_end = today + timedelta(days=CLOSING_DAYS)
-    groups = {}
-    for row in rows:
-        g = groups.setdefault(group_of(row), {
-            "served": 0, "live": 0, "needs_confirmation": 0, "present": dict.fromkeys(FIELDS, 0),
-            "closing_7d": 0, "past_deadline_served": 0, "stale_last_checked": 0,
-            "_dups": {}, })
-        if not (row.get("is_live") is True or row.get("needs_confirmation") is True):
-            continue
-        g["served"] += 1
-        if row.get("is_live") is True:
-            g["live"] += 1
-        else:
-            g["needs_confirmation"] += 1
-        for field in FIELDS:
-            if _present(row.get(field)):
-                g["present"][field] += 1
-        deadline = _parse_date(row.get("deadline"))
-        if deadline is not None:
-            if deadline < today:
-                if row.get("pstatus") != "upcoming":  # next-cycle programmes are not served as open
-                    g["past_deadline_served"] += 1
-            elif deadline <= closing_end:
-                g["closing_7d"] += 1
-        checked = _parse_ts(row.get("last_checked"))
-        if checked is None or checked < stale_cutoff:
-            g["stale_last_checked"] += 1
-        key = _dup_key(row)
-        if key:
-            g["_dups"][key] = g["_dups"].get(key, 0) + 1
+def metrics_sql(today, now):
+    """One aggregate query: every metric from a single scan of ``opportunities``."""
+    t = today.isoformat()
+    end = (today + timedelta(days=CLOSING_DAYS)).isoformat()
+    cutoff = (now - timedelta(days=STALE_CHECK_DAYS)).isoformat(timespec="seconds")
+    served = "status IN ({}) AND (deadline IS NULL OR deadline >= '{}')".format(_status_list(), t)
+    return (
+        "SELECT "
+        "SUM(CASE WHEN {s} THEN 1 ELSE 0 END) AS served, "
+        "SUM(CASE WHEN {s} AND status='open' THEN 1 ELSE 0 END) AS open_n, "
+        "SUM(CASE WHEN {s} AND status='unverified' THEN 1 ELSE 0 END) AS unverified_n, "
+        "SUM(CASE WHEN {s} AND status='upcoming' THEN 1 ELSE 0 END) AS upcoming_n, "
+        "SUM(CASE WHEN {s} AND deadline IS NOT NULL THEN 1 ELSE 0 END) AS with_deadline, "
+        "SUM(CASE WHEN {s} AND logo IS NOT NULL AND logo != '' THEN 1 ELSE 0 END) AS with_logo, "
+        "SUM(CASE WHEN {s} AND deadline IS NOT NULL AND deadline <= '{e}' THEN 1 ELSE 0 END) AS closing_7d, "
+        "SUM(CASE WHEN status IN ('open','unverified') AND deadline IS NOT NULL AND deadline < '{t}' "
+        "THEN 1 ELSE 0 END) AS past_deadline_pending, "
+        "SUM(CASE WHEN {s} AND (last_checked IS NULL OR last_checked < '{c}') THEN 1 ELSE 0 END) AS stale "
+        "FROM opportunities"
+    ).format(s="(" + served + ")", e=end, t=t, c=cutoff)
+
+
+def aggregator_sql(today, hosts=AGGREGATOR_HOSTS, limit=AGG_SAMPLE_LIMIT):
+    """Loose SQL pre-filter (substring); the exact host test happens in Python."""
+    likes = []
+    for h in hosts:
+        likes.append("LOWER(url) LIKE '%{}%'".format(h.replace("'", "")))
+        likes.append("LOWER(apply_url) LIKE '%{}%'".format(h.replace("'", "")))
+    return ("SELECT url, apply_url FROM opportunities WHERE status IN ({}) "
+            "AND (deadline IS NULL OR deadline >= '{}') AND ({}) LIMIT {}"
+            ).format(_status_list(), today.isoformat(), " OR ".join(likes), limit)
+
+
+def is_aggregator_url(url, hosts=AGGREGATOR_HOSTS):
+    try:
+        host = (urlparse(str(url).strip()).hostname or "").lower().rstrip(".")
+    except ValueError:
+        return False
+    if host.startswith("www."):
+        host = host[4:]
+    return bool(host) and any(host == h or host.endswith("." + h) for h in hosts)
+
+
+def count_aggregator_rows(rows, hosts=AGGREGATOR_HOSTS):
+    return sum(1 for r in rows if is_aggregator_url(r.get("url") or "", hosts)
+               or is_aggregator_url(r.get("apply_url") or "", hosts))
+
+
+def _n(value):
+    return int(value or 0)
+
+
+def _pct(part, whole):
+    return round(100.0 * part / whole, 1) if whole else 0.0
+
+
+def category_metrics(name, row, aggregator_rows):
+    """Turn the aggregate row into the report entry for one category."""
+    served = _n(row.get("served"))
+    na = NOT_APPLICABLE.get(name, set())
+    return {
+        "served": served,
+        "live": served,  # history/drop key: served count
+        "open": _n(row.get("open_n")),
+        "unverified": _n(row.get("unverified_n")),
+        "upcoming": _n(row.get("upcoming_n")),
+        "pct": {"deadline": None if "deadline" in na else _pct(_n(row.get("with_deadline")), served),
+                "logo": _pct(_n(row.get("with_logo")), served)},
+        "closing_7d": _n(row.get("closing_7d")),
+        "past_deadline_pending": _n(row.get("past_deadline_pending")),
+        "aggregator_links": count_aggregator_rows(aggregator_rows),
+        "stale_last_checked": _n(row.get("stale")),
+    }
+
+
+def read_category(client, name, today, now):
+    title = sync_d1.db_title(name)
+    rows, _ = client.query(title, metrics_sql(today, now))
+    if not rows:
+        raise sync_d1.D1Error("empty aggregate result")
+    agg_rows, _ = client.query(title, aggregator_sql(today))
+    return category_metrics(name, rows[0], agg_rows)
+
+
+def collect(client, today, now, names=export_d1.DB_NAMES):
+    """-> (metrics, failures). A failed read is recorded in failures, never as 0."""
+    metrics, failures = {}, {}
+    for name in names:
+        try:
+            metrics[name] = read_category(client, name, today, now)
+        except Exception as error:  # noqa: BLE001 - any read problem is a failed category
+            failures[name] = str(error)[:300]
+    return metrics, failures
+
+
+def normalize_live(live):
+    """Map a history ``live`` dict (old or new keys) to D1 category keys (summing merges)."""
     out = {}
-    for name, g in groups.items():
-        served = g["served"]
-        na = NOT_APPLICABLE.get(name, set())
-        out[name] = {
-            "served": served,
-            "live": g["live"],
-            "needs_confirmation": g["needs_confirmation"],
-            "pct": {f: (None if f in na else (round(100.0 * g["present"][f] / served, 1) if served else 0.0))
-                    for f in FIELDS},
-            "closing_7d": g["closing_7d"],
-            "past_deadline_served": g["past_deadline_served"],
-            "duplicates": sum(c - 1 for c in g["_dups"].values() if c > 1),
-            "stale_last_checked": g["stale_last_checked"],
-        }
+    for key, value in (live or {}).items():
+        if not isinstance(value, int):
+            continue
+        new = LEGACY_KEYS.get(key, key)
+        out[new] = out.get(new, 0) + value
     return out
 
 
-def detect_drops(current, previous, threshold=DROP_THRESHOLD, min_previous=DROP_MIN_PREVIOUS):
-    """Groups whose live count fell by more than ``threshold`` vs the last report."""
+def previous_live(history):
+    """Latest known served count per category across history (like with like)."""
+    merged = {}
+    for entry in history or []:
+        merged.update(normalize_live((entry or {}).get("live")))
+    return merged
+
+
+def detect_drops(current, previous, threshold=DROP_THRESHOLD, min_previous=DROP_MIN_PREVIOUS, skip=()):
+    """Categories whose live count fell by more than ``threshold`` vs the last report.
+
+    ``skip``: categories whose read failed (reported separately, not as a drop).
+    A category with no previous value is never a drop.
+    """
     drops = []
     for name, prev_live in (previous or {}).items():
-        if not isinstance(prev_live, int) or prev_live < min_previous:
+        if name in skip or not isinstance(prev_live, int) or prev_live < min_previous:
             continue
         now_live = (current.get(name) or {}).get("live", 0)
         if now_live < prev_live * (1 - threshold):
@@ -173,36 +246,48 @@ def check_workflow_freshness(runs_by_workflow, now=None, max_age_hours=RUN_MAX_A
     return stale
 
 
-def evaluate(metrics, previous_live, workflow_runs, now=None):
+def evaluate(metrics, previous_live, workflow_runs, now=None, failures=None):
     problems = []
-    for drop in detect_drops(metrics, previous_live):
+    failures = failures or {}
+    for name, error in sorted(failures.items()):
+        problems.append("D1 read FAILED for {}: {}".format(name, error))
+    for name, m in sorted(metrics.items()):
+        if m["served"] == 0:
+            problems.append("{} serves 0 rows (treated as a failed read)".format(name))
+    for drop in detect_drops(metrics, previous_live, skip=failures):
         problems.append("live count drop {category}: {previous} -> {current} (-{drop_pct}%)".format(**drop))
     for name, m in sorted(metrics.items()):
-        if m["past_deadline_served"] > 0:
-            problems.append("past-deadline rows served in {}: {}".format(name, m["past_deadline_served"]))
+        # Rows still stored open/unverified after their deadline are NOT served: every API read
+        # path hides deadline < today. They close on the category's next sync, so this count is
+        # reported (markdown + JSON) but is not a problem.
+        if m.get("aggregator_links", 0) > 0:
+            problems.append("served rows linking to an aggregator host in {}: {}".format(
+                name, m["aggregator_links"]))
     for item in check_workflow_freshness(workflow_runs, now):
         problems.append("workflow {workflow} has no success in {h}h (last: {last_success})".format(
             h=RUN_MAX_AGE_HOURS, **item))
     return problems
 
 
-def render_markdown(metrics, problems, generated_at):
+def render_markdown(metrics, problems, generated_at, failures=None):
     def pct(v):
         return "n/a" if v is None else "{:.0f}%".format(v)
-    lines = ["# Data health", "", "Generated {}".format(generated_at), ""]
+    lines = ["# Data health (D1)", "", "Generated {}".format(generated_at), ""]
     lines.append("**Status: {}**".format("FAIL" if problems else "OK"))
     for p in problems:
         lines.append("- {}".format(p))
-    lines += ["", "| category | live | needs-conf | deadline | desc | funding | logo | region "
-              "| closing 7d | past-deadline | dupes | stale >14d |",
-              "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
+    lines += ["", "| category | served | open | unverified | upcoming | deadline | logo "
+              "| closing 7d | past-deadline | aggregator links | stale >14d |",
+              "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
     for name in sorted(metrics):
         m = metrics[name]
         p = m["pct"]
-        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
-            name, m["live"], m["needs_confirmation"], pct(p["deadline"]), pct(p["description"]),
-            pct(p["funding"]), pct(p["logo"]), pct(p["region"]), m["closing_7d"],
-            m["past_deadline_served"], m["duplicates"], m["stale_last_checked"]))
+        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+            name, m["served"], m["open"], m["unverified"], m["upcoming"], pct(p["deadline"]),
+            pct(p["logo"]), m["closing_7d"], m["past_deadline_pending"], m["aggregator_links"],
+            m["stale_last_checked"]))
+    for name in sorted(failures or {}):
+        lines.append("| {} | READ FAILED | | | | | | | | | |".format(name))
     return "\n".join(lines) + "\n"
 
 
@@ -213,21 +298,6 @@ def _http_json(url, headers):
     req = urllib.request.Request(url, headers=dict(headers, **{"User-Agent": UA}))
     with urllib.request.urlopen(req, timeout=60) as response:
         return json.load(response)
-
-
-def fetch_served_rows(base_url, key, fetch=_http_json):
-    base = base_url.rstrip("/") + "/rest/v1/opportunities"
-    headers = {"apikey": key, "Authorization": "Bearer " + key}
-    rows, offset = [], 0
-    flt = urllib.parse.quote("(is_live.eq.true,needs_confirmation.eq.true)", safe="(),.=")
-    while True:
-        url = "{}?select={}&or={}&order=id&limit={}&offset={}".format(
-            base, urllib.parse.quote(SELECT, safe=",:>-_"), flt, PAGE, offset)
-        batch = fetch(url, headers)
-        rows.extend(batch)
-        if len(batch) < PAGE:
-            return rows
-        offset += PAGE
 
 
 def fetch_workflow_runs(repo, token, workflows, fetch=_http_json):
@@ -263,7 +333,7 @@ def save_history(history, snapshot, path=HISTORY_PATH):
         handle.write("\n")
 
 
-def main(argv=None):
+def main(argv=None, client=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--json-out", default="health_report.json")
     ap.add_argument("--summary-out", default=os.environ.get("GITHUB_STEP_SUMMARY"))
@@ -273,36 +343,38 @@ def main(argv=None):
                     help="skip the GitHub Actions freshness check (local runs)")
     args = ap.parse_args(argv)
 
-    url = os.environ.get("SUPABASE_URL")
-    key = os.environ.get("SUPABASE_ANON_KEY") or os.environ.get("SUPABASE_KEY")
-    if not (url and key):
-        print("ERROR: SUPABASE_URL and SUPABASE_ANON_KEY are required", file=sys.stderr)
-        return 2
-    rows = fetch_served_rows(url, key)
+    if client is None:
+        token = sync_d1.clean_token(os.environ.get("CLOUDFLARE_API_TOKEN", ""))
+        account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+        if not (token and account):
+            print("ERROR: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are required", file=sys.stderr)
+            return 2
+        client = sync_d1.Client(token, account)
     now = datetime.now(timezone.utc)
-    metrics = compute_metrics(rows, now=now)
+    metrics, failures = collect(client, now.date(), now)
 
     history = load_history(args.history)
-    previous = history[-1]["live"] if history else {}
+    previous = previous_live(history)
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if args.skip_workflows or not (token and repo):
         runs = {}
         print("note: workflow freshness check skipped", file=sys.stderr)
     else:
         runs = fetch_workflow_runs(repo, token, CATEGORY_WORKFLOWS.values())
-    problems = evaluate(metrics, previous, runs, now)
+    problems = evaluate(metrics, previous, runs, now, failures)
 
     generated = now.isoformat(timespec="seconds")
     report = {"generated_at": generated, "problems": problems, "metrics": metrics,
-              "workflow_last_success": runs}
+              "failed_reads": failures, "workflow_last_success": runs}
     with open(args.json_out, "w") as handle:
         json.dump(report, handle, indent=1)
-    markdown = render_markdown(metrics, problems, generated)
+    markdown = render_markdown(metrics, problems, generated, failures)
     print(markdown)
     if args.summary_out:
         with open(args.summary_out, "a") as handle:
             handle.write(markdown)
-    if not args.no_history_write:
+    if not args.no_history_write and metrics:
+        # Only categories read successfully; failed ones keep their last good baseline.
         save_history(history, {"ts": generated, "live": {k: v["live"] for k, v in metrics.items()}},
                      args.history)
     return 1 if problems else 0

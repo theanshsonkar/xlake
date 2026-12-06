@@ -1,8 +1,9 @@
 name: data-health
 
-# Read-only check of the served Supabase table. Fails (so GitHub emails the
-# owner) when a category's live count drops >30% vs the last report, any
-# past-deadline row is still served, or a category workflow has no success in
+# Read-only check of the served Cloudflare D1 databases (Supabase is legacy and
+# no longer read). Fails (so GitHub emails the owner) when a D1 read fails, a
+# category serves 0 rows or drops >30% vs the last report, any past-deadline row
+# or aggregator-linked row is served, or a category workflow has no success in
 # 48h. Runs daily after the category schedules (latest cron is 04:41 UTC).
 on:
   schedule:
@@ -22,8 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || secrets.SUPABASE_SERVICE_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_REPOSITORY: ${{ github.repository }}
     defaults:
