@@ -53,9 +53,8 @@ AGGREGATOR_NAMES = frozenset({
     "hirect", "apna", "freshersworld", "youthall",
 })
 
-# Serving-exclusion reasons that come from this deterministic rule. Removing such a row from a
-# serving store is not a bad read, so it never counts toward a mass-delete/retire guard
-# (sync_d1 and publish_supabase); rows missing from a shard stay guarded.
+# Serving-exclusion reasons that come from this deterministic rule (counted in sync_d1's stats).
+# Like every present-but-unserved row, its removal never counts toward a guard (core/removal_guard).
 RULE_WITHHELD_REASONS: Tuple[str, ...] = ("aggregator_only",)
 
 # Raw lake fields that can hold an opportunity link (``official_site``: the organiser's own site

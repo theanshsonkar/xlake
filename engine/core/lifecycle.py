@@ -39,6 +39,7 @@ _DEAD_STAMPS = ("went_dead_at", "liveness_reason", "closed_reason", "closed_at")
 # hidden_reason values that only describe liveness (set by retire steps). On a row
 # that is live again they are stale; quality reasons are left alone.
 _LIVENESS_HIDDEN = ("closed_deadline_passed", "stale_needs_confirmation")
+LIVENESS_HIDDEN = frozenset(_LIVENESS_HIDDEN)
 # hidden_reason values that say another row, category or nobody backs this row
 # (WITHDRAWN/HIDDEN reasons that are not liveness). Such a row is never served,
 # whatever its flags (``withheld``). Job classification reasons (core.filters)
@@ -349,6 +350,12 @@ def has_verdict(row: Dict) -> bool:
 
 RETIRED_COLUMNS = {"is_live": False, "needs_confirmation": False}
 """Legacy Supabase columns of a soft-retired (no longer served) row."""
+
+
+def is_retired_projection(stored: Dict) -> bool:
+    """A stored Supabase row whose legacy columns say it is soft-retired (RETIRED_COLUMNS):
+    the store already hides it."""
+    return all(stored.get(k) is v for k, v in RETIRED_COLUMNS.items())
 
 
 def legacy_columns(row: Dict) -> Dict[str, bool]:

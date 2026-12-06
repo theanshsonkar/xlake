@@ -32,7 +32,16 @@ Required: `id, type, title, org, url, proof, last_checked`. Text values are capp
 phones are scrubbed, `org`/`logo` are never a job board, descriptions are never emitted, dates are `YYYY-MM-DD`.
 `url`/`apply_url` are never an aggregator link (`core/aggregators.official_first`, the one aggregator list): an
 aggregator link is replaced by the row's official link, and a row with only aggregator links is not served
-(`aggregator_only`; it stays in the lake, and `sync_d1` removes it from D1 without tripping the delete guard).
+(`aggregator_only`; it stays in the lake, and `sync_d1` removes it from D1).
+
+Removal guards (`core/removal_guard.py`, used by `sync_d1` deletes and `publish_supabase` soft-retires) are a
+backstop against a sharp drop in what is served. A removal is `rule` (still in the shard, withheld by a serving or
+quality rule: `aggregator_only`, duplicates, quality-gate reasons), `hidden_already` (a liveness reason from
+`core/lifecycle` and the store already hides the row: D1 status not served or deadline passed; Supabase retired
+columns or deadline passed), `newly_unserved` (a liveness reason, still served) or `missing` (gone from the shard).
+Rule and hidden_already removals are always applied; newly_unserved + missing are skipped when they exceed the
+ratio (D1 30%, Supabase 50%) of the owned rows the store serves minus the rule removals. Plans print
+`present=N (rule: reason=n, ...; hidden_already: n) newly_unserved=K (reason=k) missing=M guarded=G`.
 
 Raw lake rows carry more fields, for example `is_live`, `needs_confirmation`, `programme_status`, `source_kind`,
 `listed_on`, `link_fail_count`, `cycles`, `first_seen`, `last_checked_at`.

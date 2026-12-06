@@ -227,25 +227,84 @@ class DeleteGuardTest(unittest.TestCase):
         plan = sd._plan("grants", "grants", cur, existing, now, set(), sd.Stats())
         self.assertEqual(len([k for k, _, _ in plan if k == "delete"]), 5)
 
-    def _guarded(self, cleanup):
+    def _plan(self, owned, current, explained, reason="closed", hidden=(), deadline=None):
+        """owned rows p:0..owned-1 (D1 status open; ``hidden`` ids status closed); current
+        p:0..current-1 served; ``explained`` ids present in the shard, not served for ``reason``."""
         from datetime import datetime, timezone
         from pipeline import sync_d1 as sd
         now = datetime(2026, 11, 13, tzinfo=timezone.utc)
-        existing = {"p:%d" % i: {"id": "p:%d" % i, "src": "grants", "h": "x"} for i in range(100)}
-        cur = [{"id": "p:%d" % i} for i in range(10)]
-        explained = {"p:%d" % i: ("t", "grant_for_organisations") for i in range(10, 40)}
+        hidden = set(hidden)
+        existing = {"p:%d" % i: {"id": "p:%d" % i, "src": "grants", "h": "x", "deadline": deadline,
+                                 "status": "closed" if i in hidden else "open"} for i in range(owned)}
+        cur = [{"id": "p:%d" % i} for i in range(current)]
+        exp = {"p:%d" % i: ("t", reason) for i in explained}
         st = sd.Stats()
-        plan = sd._plan("grants", "grants", cur, existing, now, set(), st, cleanup, explained)
+        plan = sd._plan("grants", "grants", cur, existing, now, set(), st, exp)
         return [i["id"] for k, i, _ in plan if k == "delete"], st
 
-    def test_cleanup_deletes_only_explained_rows_when_guard_trips(self):
-        ids, st = self._guarded(True)
-        self.assertEqual(sorted(ids), sorted("p:%d" % i for i in range(10, 40)))
-        self.assertEqual(st.c.get("guarded_deletes"), 60)
+    def test_rule_removals_are_exempt(self):
+        ids, st = self._plan(100, 10, range(10, 100), reason="aggregator_only")  # 90% by a serving rule
+        self.assertEqual(len(ids), 90)
+        self.assertNotIn("guarded_deletes", st.c)
 
-    def test_no_cleanup_deletes_nothing_when_guard_trips(self):
-        ids, _ = self._guarded(False)
+    def test_already_hidden_liveness_removals_are_exempt(self):
+        ids, st = self._plan(100, 10, range(10, 100), hidden=range(10, 100))  # D1 status already closed
+        self.assertEqual(len(ids), 90)
+        self.assertNotIn("guarded_deletes", st.c)
+
+    def test_past_deadline_counts_as_already_hidden(self):
+        ids, st = self._plan(100, 10, range(10, 100), deadline="2026-11-01")
+        self.assertEqual(len(ids), 90)
+        self.assertNotIn("guarded_deletes", st.c)
+
+    def test_newly_unserved_liveness_removals_trip_the_guard(self):
+        ids, st = self._plan(100, 10, range(10, 100))  # a bug flips 90 served rows to closed
         self.assertEqual(ids, [])
+        self.assertEqual(st.c.get("guarded_deletes"), 90)
+
+    def test_few_newly_unserved_removals_apply(self):
+        ids, st = self._plan(100, 90, range(90, 100))
+        self.assertEqual(len(ids), 10)
+        self.assertNotIn("guarded_deletes", st.c)
+
+    def test_missing_rows_still_trip_the_guard(self):
+        ids, st = self._plan(100, 10, [])
+        self.assertEqual(ids, [])
+        self.assertEqual(st.c.get("guarded_deletes"), 90)
+
+    def test_mixed_applies_exempt_and_guards_the_rest(self):
+        # 20 rule + 20 already hidden (applied); 20 newly closed + 30 missing of 80 served - 20 rule (>30%): guarded
+        from datetime import datetime, timezone
+        from pipeline import sync_d1 as sd
+        now = datetime(2026, 11, 13, tzinfo=timezone.utc)
+        existing = {"p:%d" % i: {"id": "p:%d" % i, "src": "grants", "h": "x",
+                                 "status": "closed" if 30 <= i < 50 else "open"} for i in range(100)}
+        exp = {"p:%d" % i: ("t", "duplicate_of:z") for i in range(10, 30)}
+        exp.update({"p:%d" % i: ("t", "closed") for i in range(30, 70)})
+        st = sd.Stats()
+        plan = sd._plan("grants", "grants", [{"id": "p:%d" % i} for i in range(10)], existing, now, set(), st, exp)
+        ids = [i["id"] for k, i, _ in plan if k == "delete"]
+        self.assertEqual(sorted(ids), sorted("p:%d" % i for i in range(10, 50)))
+        self.assertEqual(st.c.get("guarded_deletes"), 50)
+        self.assertEqual(st.plan[0]["delete_split"],
+                         "present=40 (rule: duplicate_of=20; hidden_already: 20) "
+                         "newly_unserved=20 (closed=20) missing=30 guarded=50")
+
+    def test_explained_deletes_come_first(self):
+        ids, _ = self._plan(100, 90, [95, 96], reason="aggregator_only")
+        self.assertEqual(ids[:2], ["p:95", "p:96"])
+
+    def test_split_in_plan_stats(self):
+        _, st = self._plan(100, 95, [97], reason="aggregator_only")
+        pl = st.plan[0]
+        self.assertEqual((pl["delete"], pl["guarded"]), (5, 0))
+        self.assertEqual(pl["delete_split"],
+                         "present=1 (rule: aggregator_only=1; hidden_already: 0) newly_unserved=0 missing=4 guarded=0")
+
+    def test_guard_reads_status_and_deadline(self):
+        from pipeline import sync_d1 as sd
+        self.assertIn("status", sd.READ_COLS)
+        self.assertIn("deadline", sd.READ_COLS)
 
 
 if __name__ == "__main__":

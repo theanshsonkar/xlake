@@ -8,7 +8,7 @@ READ-ONLY, then prints the difference a live sync/publish would make:
 
   D1        served and withheld-by-reason per database (export_d1.route), plus the
             sync plan against live D1 (sync_d1.sync in dry-run: insert/update/touch/
-            delete, delete-guard warnings). Skipped with a note without a Cloudflare token.
+            delete with the removal-guard split, delete-guard warnings). Skipped with a note without a Cloudflare token.
   Supabase  rows build_serving would upsert, dropped by reason, and (with credentials)
             how many existing live rows would be soft-retired and whether the retire
             guard would trip. Skipped with a note without credentials.
@@ -121,7 +121,8 @@ def preview_d1(shard: str, rows: List[dict], client, no_client_note: str = "") -
 def preview_supabase(shard: str, rows: List[dict], client, no_client_note: str = "",
                      sample: int = 3) -> Dict[str, Any]:
     out: Dict[str, Any] = {"status": "ok", "note": "", "would_upsert": 0, "dropped": {},
-                           "samples": {}, "existing": None, "would_retire": None, "guard": ""}
+                           "samples": {}, "existing": None, "would_retire": None, "guard": "",
+                           "retire_split": ""}
     job = shards.is_job_shard(shard)
     scopes = None if job else shards.SHARD_SCOPES[shard]
     foreign: list = []
@@ -147,10 +148,11 @@ def preview_supabase(shard: str, rows: List[dict], client, no_client_note: str =
     try:
         existing = client.fetch_job_ids(shard) if job else client.fetch_all_ids(scopes)
         serving_ids = {m["id"] for m in mapped}
-        rw = ps.rule_withheld(dropped)
-        to_retire, _ = ps.plan_retire(existing, serving_ids, shard, True, rw)
-        _, guard = ps.plan_retire(existing, serving_ids, shard, False, rw)
-        out.update(existing=len(existing), would_retire=len(to_retire), guard=guard or "")
+        explained = ps.explain_unserved(rows, shard, serving_ids, dropped)
+        to_retire, _ = ps.plan_retire(existing, serving_ids, shard, True, explained)
+        _, guard = ps.plan_retire(existing, serving_ids, shard, False, explained)
+        out.update(existing=len(existing), would_retire=len(to_retire), guard=guard or "",
+                   retire_split=ps.retire_split(existing, to_retire, explained, bool(guard)))
     except Exception as e:  # noqa: BLE001
         out["status"], out["note"] = "error", "Supabase read failed: %s" % e
     return out
@@ -182,15 +184,17 @@ def render_text(results: List[Dict[str, Any]]) -> List[str]:
         if d1["status"] == "ok":
             for p in d1["plan"]:
                 lines.append("  D1 plan %-11s existing=%d current=%d -> insert=%d update=%d claim=%d touch=%d delete=%d"
+                             " [%s]"
                              % (p["db"], p["existing"], p["current"], p["insert"], p["update"],
-                                p["claim"], p["touch"], p["delete"]))
+                                p["claim"], p["touch"], p["delete"], p["delete_split"]))
         for w in d1["warnings"]:
             lines.append("  D1 GUARD: " + w)
         if d1["note"]:
             lines.append("  D1 note: " + d1["note"])
         lines.append("  Supabase would-upsert=%d dropped: %s" % (sb["would_upsert"], _wd(sb["dropped"])))
         if sb["would_retire"] is not None:
-            lines.append("  Supabase existing=%d would-retire=%d" % (sb["existing"], sb["would_retire"]))
+            lines.append("  Supabase existing=%d would-retire=%d [%s]"
+                         % (sb["existing"], sb["would_retire"], sb["retire_split"]))
         if sb["guard"]:
             lines.append("  Supabase GUARD: " + sb["guard"])
         if sb["note"]:
