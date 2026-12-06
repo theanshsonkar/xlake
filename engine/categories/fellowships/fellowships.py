@@ -167,7 +167,8 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Opt
         if row.get("record_type") != "programme":
             continue
         if row.get("programme_id") in valid_open_ids:
-            if lifecycle.deadline_passed(row, today=today):
+            # verification_flag: the verification expired or its URL is flagged (core).
+            if row.get("verification_flag") or lifecycle.deadline_passed(row, today=today):
                 continue
             lifecycle.transition(row, lifecycle.SEEN_OPEN)
             continue

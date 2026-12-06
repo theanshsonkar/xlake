@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from urllib import error, request
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 
-from core import robots, unstop_facts
+from core import lifecycle, robots, unstop_facts
 from core.paths import OPERATIONS_DIR, OPPORTUNITIES_PATH
 
 
@@ -1494,23 +1494,12 @@ def merge_hackathons(rows_by_id, successful_sources, lake_path=OPPORTUNITIES_PAT
         if old is not None:
             first_seen = old.get("first_seen", now)
             old.update(row)
-            old.update({
-                "first_seen": first_seen,
-                "last_seen": now,
-                "is_live": True,
-                "needs_confirmation": False,
-            })
-            old.pop("liveness_reason", None)
-            old.pop("went_dead_at", None)
+            old.update({"first_seen": first_seen, "last_seen": now})
+            lifecycle.transition(old, lifecycle.SEEN_OPEN, now)
         else:
             row = dict(row)
-            row.update({
-                "first_seen": now,
-                "last_seen": now,
-                "is_live": True,
-                "needs_confirmation": False,
-            })
-            row.pop("liveness_reason", None)
+            row.update({"first_seen": now, "last_seen": now})
+            lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
             hackathon_rows[hackathon_id] = row
 
     successful_sources = set(successful_sources)
@@ -1522,16 +1511,13 @@ def merge_hackathons(rows_by_id, successful_sources, lake_path=OPPORTUNITIES_PAT
         if row.get("hackathon_id") in current_ids:
             continue
         if row.get("source") in successful_sources:
-            row["is_live"] = False
-            row["went_dead_at"] = now
-            row["needs_confirmation"] = False
-            row["liveness_reason"] = "ended_or_removed"
+            # A clean read of its source no longer lists it (first death time kept).
+            lifecycle.close(row, now, "ended_or_removed")
             continue
         age_days = _last_seen_age_days(row.get("last_seen"), now)
         if age_days is not None and age_days > RECONFIRM_WINDOW_DAYS:
-            row["is_live"] = False
-            row["needs_confirmation"] = True
-            row["liveness_reason"] = "not_reconfirmed"
+            # Its source failed: a live row needs confirmation, a closed row stays closed.
+            lifecycle.not_reconfirmed(row, now)
 
     merged = sorted(unkeyed + list(hackathon_rows.values()), key=_hackathon_sort_key)
     stale_days = _stale_days()
@@ -1546,10 +1532,7 @@ def merge_hackathons(rows_by_id, successful_sources, lake_path=OPPORTUNITIES_PAT
         age = _last_seen_age_days(row.get("last_checked_at") or row.get("last_checked") or row.get("last_seen"), now)
         legacy = row.get("hackathon_id") in legacy_ids
         if legacy or (age is not None and age > stale_days):
-            row["is_live"] = False
-            row["needs_confirmation"] = False
-            row.setdefault("went_dead_at", now)
-            row["liveness_reason"] = "stale_legacy" if legacy else "stale_age"
+            lifecycle.close(row, now, "stale_legacy" if legacy else "stale_age")
     for row in merged:
         if row.get("record_type", "hackathon") != "hackathon":
             continue
@@ -1563,10 +1546,7 @@ def merge_hackathons(rows_by_id, successful_sources, lake_path=OPPORTUNITIES_PAT
             continue
         # Ended events leave the serving set (publish serves is_live OR needs_confirmation, so
         # both must be false for the soft-retire to pick the id up).
-        row["is_live"] = False
-        row["needs_confirmation"] = False
-        row.setdefault("went_dead_at", now)
-        row["liveness_reason"] = "event_ended"
+        lifecycle.close(row, now, "event_ended")
     _atomic_json(lake_path, preserved + merged)
     return merged
 

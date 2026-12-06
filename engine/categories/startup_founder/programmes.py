@@ -139,7 +139,10 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Opt
                 row.pop(field, None)
 
         status = row.get("programme_status")
-        if status in ("open", "opening_soon", "rolling") and not lifecycle.deadline_passed(row, today=today):
+        # verification_flag: core found the verification expired or its URL flagged,
+        # so its status is no longer evidence that the programme is open.
+        if (status in ("open", "opening_soon", "rolling") and not row.get("verification_flag")
+                and not lifecycle.deadline_passed(row, today=today)):
             lifecycle.transition(row, lifecycle.SEEN_OPEN)
         elif status in ("closed", "ended"):
             lifecycle.transition(row, lifecycle.SEEN_CLOSED)

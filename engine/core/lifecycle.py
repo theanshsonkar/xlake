@@ -30,6 +30,13 @@ _DEAD_STAMPS = ("went_dead_at", "liveness_reason", "closed_reason", "closed_at")
 # hidden_reason values that only describe liveness (set by retire steps). On a row
 # that is live again they are stale; quality reasons are left alone.
 _LIVENESS_HIDDEN = ("closed_deadline_passed", "stale_needs_confirmation")
+# hidden_reason values that say another row, category or nobody backs this row
+# (WITHDRAWN/HIDDEN reasons that are not liveness). Such a row is never served,
+# whatever its flags (``withheld``). Job classification reasons (core.filters)
+# are a different axis and are not listed here.
+NOT_SERVED_HIDDEN = frozenset({"source_removed", "duplicate_category",
+                               "duplicate_same_category", "duplicate_other_category"})
+FLAGS = ("is_live", "needs_confirmation") + _DEAD_STAMPS
 
 
 def _opening(row: Dict) -> Optional[date]:
@@ -237,6 +244,28 @@ def transition(row: Dict, event: str, now: Optional[str] = None, *,
             row["hidden_reason"] = "closed_deadline_passed"  # as retire_closed does
     row["lifecycle"] = CLOSED
     return CLOSED
+
+
+def not_reconfirmed(row: Dict, now: Optional[str] = None,
+                    reason: str = "not_reconfirmed") -> str:
+    """A row its source did not return, past the reconfirm window, after a failed
+    read. A live or unverified row needs confirmation; a closed row stays closed
+    (READ_FAILED: a failed read never revives or closes anything)."""
+    if infer(row) == CLOSED:
+        return transition(row, READ_FAILED, now)
+    return transition(row, NEEDS_CONFIRMATION, now, reason=reason)
+
+
+def withheld(row: Dict) -> bool:
+    """True when the row's hidden_reason says it is not ours to serve (orphaned
+    seed, duplicate, other owner): never served, whatever its liveness flags."""
+    return row.get("hidden_reason") in NOT_SERVED_HIDDEN
+
+
+def without_flags(record: Dict) -> Dict:
+    """``record`` minus the liveness flags: facts to overlay on a lake row
+    without touching its state."""
+    return {k: v for k, v in record.items() if k not in FLAGS}
 
 
 def initial(record: Dict, state: str) -> str:

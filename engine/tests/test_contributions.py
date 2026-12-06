@@ -418,7 +418,7 @@ class TestContributionsCollector(unittest.TestCase):
             )
 
         self.assertTrue(merged[0]["is_live"])
-        self.assertFalse(merged[0]["needs_confirmation"])
+        self.assertFalse(merged[0].get("needs_confirmation"))
         self.assertEqual(merged[0]["last_seen"], now)
         self.assertNotIn("liveness_reason", merged[0])
 
@@ -497,7 +497,7 @@ class TestContributionsCollector(unittest.TestCase):
         self.assertFalse(merged[0]["is_live"])
         self.assertEqual(merged[0]["went_dead_at"], now)
         self.assertFalse(merged[0]["needs_confirmation"])
-        self.assertNotIn("liveness_reason", merged[0])
+        self.assertEqual(merged[0]["liveness_reason"], "ended_or_removed")  # was stale not_reconfirmed
 
     def test_absent_row_from_unfetched_repo_decays_after_reconfirmation_window(self):
         now = "2026-08-18T08:00:00+00:00"
@@ -568,7 +568,7 @@ class TestContributionsCollector(unittest.TestCase):
             )
 
         self.assertTrue(merged[0]["is_live"])
-        self.assertFalse(merged[0]["needs_confirmation"])
+        self.assertFalse(merged[0].get("needs_confirmation"))
         self.assertEqual(merged[0]["last_seen"], now)
         self.assertNotIn("liveness_reason", merged[0])
 

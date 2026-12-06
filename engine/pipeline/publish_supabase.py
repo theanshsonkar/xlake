@@ -53,7 +53,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from core import aggregators, jobmeta, linkcheck, serving_quality, shards
+from core import aggregators, jobmeta, lifecycle, linkcheck, serving_quality, shards
 from categories.programme_enrich import clean_location
 
 LAKE_PATH = Path("data/lake/opportunities.json")
@@ -185,7 +185,7 @@ def is_serving(r: dict) -> bool:
         return False
     if _senior_job(r):  # product scope: students and early-career people
         return False
-    if r.get("hidden_reason") in ("duplicate_other_category", "duplicate_same_category"):  # another category / row owns this programme
+    if lifecycle.withheld(r):  # orphaned seed, duplicate or other owner: never served, whatever its flags
         return False
     if r.get("is_duplicate") is True:  # a fresher twin is serving instead
         return False

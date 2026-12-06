@@ -1033,10 +1033,8 @@ def _reverify_rows(existing_rows, checked_at, skip_ids=None, issue_fetch=None):
                 row.pop(_INTERNAL_GATE_CLOSURE, None)
                 stats["admitted"] += 1
             else:
-                row["is_live"] = False
-                row.pop("needs_confirmation", None)
-                row["went_dead_at"] = checked_at
-                row["liveness_reason"] = reason
+                # A clean issue read fails a gate (closed, assigned, stale...): a verdict.
+                lifecycle.transition(row, lifecycle.SEEN_CLOSED, checked_at, reason=reason)
                 row[_INTERNAL_GATE_CLOSURE] = True
                 stats["closed"] += 1
 
@@ -1083,30 +1081,16 @@ def merge_contributions(rows_by_repo, successful_repos, lake_path=OPPORTUNITIES_
         if old:
             if old.get(_INTERNAL_REVERIFY_UNTOUCHED):
                 continue
-            protected_gate_closure = bool(old.get(_INTERNAL_GATE_CLOSURE))
-            protected_reason = old.get("liveness_reason")
             first_seen = old.get("first_seen", now)
-            old.update(row)
-            old.update({
-                "first_seen": first_seen,
-                "last_seen": now,
-                "is_live": True,
-                "needs_confirmation": False,
-            })
-            old.pop("liveness_reason", None)
-            if protected_gate_closure:
-                old["is_live"] = False
-                old.pop("needs_confirmation", None)
-                old["liveness_reason"] = protected_reason
+            old.update(lifecycle.without_flags(row))
+            old.update({"first_seen": first_seen, "last_seen": now})
+            if not old.get(_INTERNAL_GATE_CLOSURE):
+                # A gate closure from this run's issue read outranks the repo listing.
+                lifecycle.transition(old, lifecycle.SEEN_OPEN, now)
         else:
             row = dict(row)
-            row.update({
-                "first_seen": now,
-                "last_seen": now,
-                "is_live": True,
-                "needs_confirmation": False,
-            })
-            row.pop("liveness_reason", None)
+            row.update({"first_seen": now, "last_seen": now})
+            lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
             contribution_rows[contribution_id] = row
 
     successful_repos = set(successful_repos)
@@ -1120,17 +1104,13 @@ def merge_contributions(rows_by_repo, successful_repos, lake_path=OPPORTUNITIES_
         if row.get(_INTERNAL_GATE_CLOSURE):
             continue
         if row.get("repo") in successful_repos:
-            if row.get(_INTERNAL_GATE_CLOSURE):
-                continue
-            row["is_live"], row["went_dead_at"] = False, now
-            row["needs_confirmation"] = False
-            row.pop("liveness_reason", None)
+            # A clean read of its repo no longer lists it (first death time kept).
+            lifecycle.transition(row, lifecycle.SEEN_CLOSED, now, reason="ended_or_removed")
             continue
         age_days = _last_seen_age_days(row.get("last_seen"), now)
         if age_days is not None and age_days > RECONFIRM_WINDOW_DAYS:
-            row["is_live"] = False
-            row["needs_confirmation"] = True
-            row["liveness_reason"] = "not_reconfirmed"
+            # Its repo failed: a live row needs confirmation, a closed row stays closed.
+            lifecycle.not_reconfirmed(row, now)
 
     now_dt = _parse_timestamp(now)
     for row in unkeyed + list(contribution_rows.values()):
@@ -1139,9 +1119,7 @@ def merge_contributions(rows_by_repo, successful_repos, lake_path=OPPORTUNITIES_
         if row.get("record_type", "contribution") != "contribution" or not row.get("is_live"):
             continue
         if _is_stale(row.get("updated_at"), now_dt, row.get("repo_pushed_at")):
-            row["is_live"] = False
-            row["needs_confirmation"] = True
-            row["liveness_reason"] = "stale_activity"
+            lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION, now, reason="stale_activity")
 
     for row in unkeyed + list(contribution_rows.values()):
         if isinstance(row, dict):

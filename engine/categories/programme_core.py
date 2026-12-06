@@ -1083,6 +1083,12 @@ def _find_verification_row(rows: List[Dict], verification: Dict, category: str, 
     return None
 
 
+# Hand-verified programme_status values that settle a row's liveness (others,
+# e.g. rolling/upcoming/needs_confirmation, leave it to the category's rules).
+VERIFIED_OPEN_STATUSES = ("live", "open", "opening_soon")
+VERIFIED_CLOSED_STATUSES = ("closed", "ended")
+
+
 def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now, *, config: ProgrammeConfig,
                         url_flags: Optional[Dict[str, str]] = None) -> List[Dict]:
     """Overlay valid manual facts, retaining all unrelated lake rows."""
@@ -1162,7 +1168,6 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         if row.get("hidden_reason") == "source_removed":
             # A hand-verified record is its own source; never hide it as an orphan.
             row["hidden_reason"] = None
-            row.pop("went_dead_at", None)
         if config.record_type == "hackathon":
             row["title"] = row.get("title") or row.get("programme_name")
             row["registration_deadline"] = row.get("deadline")
@@ -1174,13 +1179,6 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         row["last_checked_at"] = _later_timestamp(row.get("last_checked_at"), verified_at)
         row["source_mechanism"] = "manual-verification"
         status = row.get("programme_status")
-        if status in ("live", "open", "opening_soon"):
-            if not lifecycle.deadline_passed(row, today=today):
-                row["is_live"] = True
-        elif status in ("closed", "ended"):
-            row["is_live"] = False
-            if not row.get("went_dead_at"):
-                row["went_dead_at"] = now_value
         expiry_reason = None
         if verification_expired(verification, now_value):
             expiry_reason = "verification_expired"
@@ -1193,6 +1191,13 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
             row["verification_flag"] = expiry_reason
         else:
             row.pop("verification_flag", None)
+            # A valid, unexpired hand verification is authoritative: it settles the
+            # row's state (and clears any earlier "check the source" flag).
+            if status in VERIFIED_OPEN_STATUSES:
+                if not lifecycle.deadline_passed(row, today=today):
+                    lifecycle.transition(row, lifecycle.SEEN_OPEN, now_value)
+            elif status in VERIFIED_CLOSED_STATUSES:
+                lifecycle.transition(row, lifecycle.SEEN_CLOSED, now_value)
         if config.record_type == "hackathon":
             row["status"] = row.get("programme_status")
     return result
@@ -1259,6 +1264,18 @@ def _already_closed(row: Dict) -> bool:
     return row.get("lifecycle") == "closed" or (row.get("is_live") is False and bool(row.get("went_dead_at")))
 
 
+def _undo_withdrawal(row: Dict, now: str) -> None:
+    """The seed of a row withdrawn as source_removed is back. WITHDRAWN closed a
+    live row and left an unverified one unverified, so: a row closed only by the
+    withdrawal is live again (its last read said open); an unverified row stays
+    unverified; a row a read or its deadline closed since stays closed."""
+    if lifecycle.infer(row) != lifecycle.CLOSED or row.get("programme_status") == "closed":
+        return
+    if row.get("closed_reason") not in (None, "source_removed"):
+        return
+    lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
+
+
 def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: List[Dict], now: str) -> List[Dict]:
     """Hide retained programme rows whose source seed no longer exists."""
     current_urls = set()
@@ -1317,9 +1334,7 @@ def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: L
         if row_urls.intersection(current_urls):
             if row.get("hidden_reason") == "source_removed":
                 row["hidden_reason"] = None
-                # Allowlisted (tests/test_lifecycle_writers.py): keeps needs_confirmation.
-                row["is_live"] = True
-                row.pop("went_dead_at", None)
+                _undo_withdrawal(row, now)
             continue
         if row.get("hidden_reason") == "source_removed" or _already_closed(row):
             continue
@@ -1673,8 +1688,8 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
             old.update(record)
             if had_last_checked_at and "last_checked_at" in record:
                 old["last_checked_at"] = prior_last_checked_at
-            # Allowlisted (tests/test_lifecycle_writers.py): keeps a stale needs_confirmation.
-            old.update({"first_seen": first_seen, "last_seen": now, "is_live": True})
+            old.update({"first_seen": first_seen, "last_seen": now})
+            lifecycle.transition(old, lifecycle.SEEN_OPEN, now)
         else:
             record = dict(record)
             record.update({"first_seen": now, "last_seen": now})

@@ -31,23 +31,6 @@ ALLOWLIST: Dict[str, str] = {
     "categories/programme_core.py::_follow_hops":
         "hop-promoted record carries needs_confirmation=not dated and no is_live key "
         "(same record shape as parse_programme)",
-    "categories/programme_core.py::apply_verifications":
-        "verified open/closed set is_live but leave needs_confirmation as is "
-        "(SEEN_OPEN/SEEN_CLOSED would clear it for research/open-source/hackathon rows)",
-    "categories/programme_core.py::retire_orphans":
-        "seed-returns revive sets is_live=True without clearing needs_confirmation",
-    "categories/programme_core.py::merge_programmes":
-        "re-read live row keeps a stale needs_confirmation=True (visible in Supabase)",
-    "categories/hackathons/hackathons.py::merge_hackathons":
-        "keeps needs_confirmation=False keys (tests index them), re-stamps went_dead_at "
-        "every run for removed rows, not_reconfirmed keeps went_dead_at",
-    "categories/open_source/contributions.py::_reverify_rows":
-        "gate closure re-stamps went_dead_at with checked_at and drops needs_confirmation",
-    "categories/open_source/contributions.py::merge_contributions":
-        "keeps needs_confirmation=False keys and went_dead_at on revive; protected gate "
-        "closure restore; re-stamps removed rows every run",
-    "categories/internships/lists.py::merge_lists":
-        "delisted rows re-stamp went_dead_at every run and keep a pending needs_confirmation",
     "pipeline/read_url.py::_empty_record":
         "inspection-only CLI output (never stored); is_live mirrors the fetch state",
     "pipeline/publish_supabase.py::Supabase.retire":

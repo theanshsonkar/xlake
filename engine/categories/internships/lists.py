@@ -247,17 +247,16 @@ def merge_lists(rows, fetch_ok, lake_path=OPPORTUNITIES_PATH, now=None):
         if nu in current:
             continue
         if fetch_ok:
-            old["is_live"] = False
-            old["went_dead_at"] = now
-            old["liveness_reason"] = "delisted"
+            # A clean read of the list no longer has it (first death time kept).
+            lifecycle.transition(old, lifecycle.SEEN_CLOSED, now, reason="delisted")
             closed += 1
         else:
             age_days = _age_days(old.get("last_seen"), now)
-            if age_days is not None and age_days > RECONFIRM_WINDOW_DAYS:
-                lifecycle.transition(old, lifecycle.NEEDS_CONFIRMATION, now, reason="not_reconfirmed")
+            if age_days is not None and age_days > RECONFIRM_WINDOW_DAYS \
+                    and lifecycle.infer(old) != lifecycle.CLOSED:
+                # The list fetch failed: a live row needs confirmation; closed stays closed.
+                lifecycle.not_reconfirmed(old, now)
                 closed += 1
-            merged.append(old)
-            continue
         merged.append(old)
 
     _atomic_json(lake_path, preserved + merged)
