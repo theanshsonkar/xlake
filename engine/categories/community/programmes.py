@@ -4,7 +4,7 @@ import json
 import os
 import sys
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
 from core import lifecycle
@@ -105,7 +105,7 @@ def _fact_is_backed(verification: Dict, field: str) -> bool:
     )
 
 
-def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict]) -> List[Dict]:
+def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Optional[date] = None) -> List[Dict]:
     """Keep only quote-backed facts from manual verification."""
     result = deepcopy(list(rows))
     verified_by_id = _verified_by_id(verifications)
@@ -138,7 +138,7 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict]) -> List[Di
                 row.pop(field, None)
 
         status = row.get("programme_status")
-        if status in ("open", "opening_soon", "rolling") and not lifecycle.deadline_passed(row):
+        if status in ("open", "opening_soon", "rolling") and not lifecycle.deadline_passed(row, today=today):
             row["is_live"] = True
             row.pop("needs_confirmation", None)
             row.pop("went_dead_at", None)
@@ -157,6 +157,7 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
     return _postprocess(
         _core.apply_verifications(rows, verifications, now, config=COMMUNITY_CONFIG),
         verifications,
+        _core.clock_date(now),
     )
 
 
@@ -179,7 +180,7 @@ def collect(fetch: Callable[[str], str] = _core._default_fetch, checked_at: Opti
     verifications = load_verifications(COMMUNITY_CONFIG.verifications_path)
     merged = apply_verifications(
         _load_json(lake_path, []), verifications,
-        datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        (checked_at or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
     )
     _atomic_json(lake_path, merged)
     result["merged"] = merged

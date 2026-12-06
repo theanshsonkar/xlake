@@ -985,6 +985,12 @@ def _parse_when(value) -> Optional[datetime]:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
+def clock_date(now) -> Optional[date]:
+    """UTC calendar date of a run clock (datetime or ISO timestamp); None if unparseable."""
+    when = _parse_when(_timestamp(now))
+    return when.astimezone(timezone.utc).date() if when else None
+
+
 def verification_expired(rec: Dict, now) -> bool:
     """True once a record's recheck_after has passed."""
     due = _parse_when(rec.get("recheck_after"))
@@ -1083,6 +1089,7 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
                         url_flags: Optional[Dict[str, str]] = None) -> List[Dict]:
     """Overlay valid manual facts, retaining all unrelated lake rows."""
     now_value = _timestamp(now) or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    today = clock_date(now_value)
     result = deepcopy(list(rows))
     source_by_id = {seed["programme_id"]: seed for seed in config.source_registry}
     overlay_fields = (
@@ -1170,7 +1177,7 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         row["source_mechanism"] = "manual-verification"
         status = row.get("programme_status")
         if status in ("live", "open", "opening_soon"):
-            if not lifecycle.deadline_passed(row):
+            if not lifecycle.deadline_passed(row, today=today):
                 row["is_live"] = True
         elif status in ("closed", "ended"):
             row["is_live"] = False
@@ -1945,7 +1952,7 @@ def _merge_routed_research_seeds(seeds: Iterable[Dict]) -> None:
     )
 
 
-def _due_seeds(config: ProgrammeConfig, lake_path: str) -> List[Dict]:
+def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> List[Dict]:
     """Seeds worth fetching this run (see core.recheck). Skipped seeds stay in
     config.source_registry, so retire_orphans still sees them as current."""
     seeds = list(config.source_registry)
@@ -1959,7 +1966,6 @@ def _due_seeds(config: ProgrammeConfig, lake_path: str) -> List[Dict]:
         key = _normalise_programme_url(r.get("official_url"))
         if key:
             by_url.setdefault(key, r)
-    now = datetime.now(timezone.utc)
     due, counts = [], Counter()
     for seed in seeds:
         row = by_id.get(seed.get("programme_id")) or by_url.get(_normalise_programme_url(seed.get("official_url")))
@@ -1978,7 +1984,12 @@ def _due_seeds(config: ProgrammeConfig, lake_path: str) -> List[Dict]:
     return due
 
 
-def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetch, checked_at: Optional[datetime] = None, lake_path: str = OPPORTUNITIES_PATH, observations_path: Optional[str] = None) -> Dict:
+def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetch, checked_at: Optional[datetime] = None, lake_path: str = OPPORTUNITIES_PATH, observations_path: Optional[str] = None,
+            recheck_fetch: Optional[Callable] = None) -> Dict:
+    """recheck_fetch is the status-aware fetch for re-checking hand-verified URLs (see
+    recheck_official_urls); None uses the real one. Tests inject it to stay offline."""
+    # One clock for the whole run: parsing, merge, retirement, verification expiry and dedupe.
+    checked_at = checked_at or datetime.now(timezone.utc)
     records, observations = [], []
     routed_research = []
     successes = 0
@@ -2020,7 +2031,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                     out["seed"] = seed
                 else:
                     out["title_reason"] = title_reason
-                    checked = (checked_at or datetime.now(timezone.utc)).isoformat(timespec="seconds")
+                    checked = checked_at.isoformat(timespec="seconds")
                     out["observation"] = _observation(
                         seed, checked, "failed", "generated seed rejected: {}".format(title_reason),
                     )
@@ -2039,7 +2050,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
             html, final_url = fetched if isinstance(fetched, tuple) else (fetched, None)
             out["fetch_succeeded"] = bool(html)
             if seed.get("needs_page_noun") and not _page_has_programme_noun(html or ""):
-                checked = (checked_at or datetime.now(timezone.utc)).isoformat(timespec="seconds")
+                checked = checked_at.isoformat(timespec="seconds")
                 observation = _observation(
                     seed, checked, "failed", "missing_programme_noun_page",
                 )
@@ -2065,7 +2076,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                 else:
                     outcome = "ok state={}".format(observation.get("state", "unknown"))
         except Exception as exc:
-            checked = (checked_at or datetime.now(timezone.utc)).isoformat(timespec="seconds")
+            checked = checked_at.isoformat(timespec="seconds")
             exception_name = type(exc).__name__
             exception_message = str(exc)[:200].replace("\\r", " ").replace("\\n", " ")
             out["exception_detail"] = "{}: {}".format(exception_name, exception_message)
@@ -2091,7 +2102,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         return out
 
     workers = _programme_workers()
-    seeds = _due_seeds(config, lake_path)
+    seeds = _due_seeds(config, lake_path, checked_at)
     if workers > 1 and len(seeds) > 1:
         with ThreadPoolExecutor(max_workers=workers) as pool:
             results = pool.map(process, seeds)  # ordered: output stays deterministic
@@ -2143,7 +2154,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         ),
         flush=True,
     )
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    now = checked_at.isoformat(timespec="seconds")
     merged = merge_programmes(records, observations, lake_path, observations_path or config.observations_path, now)
     # Seeds that failed the title gate are not current: their rows must retire.
     current_seed_urls = [
@@ -2155,20 +2166,18 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
             continue
         current_seed_urls.extend(_programme_row_urls(current_item))
     merged = retire_orphans(config.category, current_seed_urls, merged, now)
-    retire_closed(config.category, merged, (checked_at or datetime.now(timezone.utc)).date(), now)
+    retire_closed(config.category, merged, checked_at.date(), now)
     _atomic_json(lake_path, merged)
-    verification_now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     verifications = load_verifications(config.verifications_path)
     try:
-        url_flags = recheck_official_urls(verifications)
+        url_flags = recheck_official_urls(verifications, fetch=recheck_fetch)
     except Exception:
         url_flags = {}
-    merged = apply_verifications(merged, verifications, verification_now, config=config, url_flags=url_flags)
-    stale_today = (checked_at or datetime.now(timezone.utc)).date()
-    retire_stale_needs_confirmation(config.category, merged, stale_today, verification_now)
-    dedupe_across_categories(merged, verification_now)
-    dedupe_within_category(merged, verification_now)
-    hide_non_owned(merged, config.category, load_owners(), verification_now)
+    merged = apply_verifications(merged, verifications, now, config=config, url_flags=url_flags)
+    retire_stale_needs_confirmation(config.category, merged, checked_at.date(), now)
+    dedupe_across_categories(merged, now)
+    dedupe_within_category(merged, now)
+    hide_non_owned(merged, config.category, load_owners(), now)
     _atomic_json(lake_path, merged)
     return {"records": records, "observations": observations, "merged_count": len(merged),
             "routed_research": len(routed_research), "stats": stats}

@@ -575,9 +575,12 @@ class TestGenericProgrammePipeline(unittest.TestCase):
                 json.dump([old], fh)
             def failed_fetch(_url):
                 raise RuntimeError("fixture parser failure")
+            def offline_recheck(url):
+                # Uncertain read (network error): must never flag a hand-verified row.
+                return (None, url, "", "offline")
             result = collect(
                 fetch=failed_fetch, checked_at=datetime(2026, 8, 16, tzinfo=timezone.utc),
-                lake_path=lake, observations_path=obs)
+                lake_path=lake, observations_path=obs, recheck_fetch=offline_recheck)
             self.assertEqual(len(result["records"]), 0)
             self.assertTrue(all(item["state"] == "failed" for item in result["observations"]))
             with open(lake) as fh:

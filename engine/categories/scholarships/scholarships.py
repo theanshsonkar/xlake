@@ -4,7 +4,7 @@ import json
 import os
 import sys
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
 from core import lifecycle
@@ -124,7 +124,7 @@ def _fact_is_backed(verification: Dict, field: str) -> bool:
     )
 
 
-def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict]) -> List[Dict]:
+def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Optional[date] = None) -> List[Dict]:
     """Overlay quote-backed manual verification onto parser output.
 
     Parser facts already carry page quotes as evidence, so they are kept;
@@ -151,7 +151,7 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict]) -> List[Di
                             evidence[key] = deepcopy(verification["official_evidence"][key])
         status = row.get("programme_status")
         if (status in ("open", "opening_soon", "rolling", "upcoming") and not row.get("needs_confirmation")
-                and not lifecycle.deadline_passed(row)):
+                and not lifecycle.deadline_passed(row, today=today)):
             row["is_live"] = True
             row.pop("went_dead_at", None)
         elif status in ("closed", "ended"):
@@ -167,7 +167,7 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict]) -> List[Di
 def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now) -> List[Dict]:
     verifications = list(verifications)
     applied = _core.apply_verifications(rows, verifications, now, config=SCHOLARSHIP_CONFIG)
-    return _postprocess(applied, verifications)
+    return _postprocess(applied, verifications, _core.clock_date(now))
 
 
 def load_verifications(path: str = VERIFICATIONS_PATH) -> List[Dict]:
@@ -189,7 +189,7 @@ def collect(fetch: Callable[[str], str] = _core._default_fetch, checked_at: Opti
     verifications = load_verifications(SCHOLARSHIP_CONFIG.verifications_path)
     merged = apply_verifications(
         _load_json(lake_path, []), verifications,
-        datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        (checked_at or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
     )
     try:
         from categories.scholarships import nsp

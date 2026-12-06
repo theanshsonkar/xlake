@@ -263,3 +263,63 @@ class OfficialOpeningQuoteTest(unittest.TestCase):
         from categories import programme_core as pc
         w = pc.detect_applicant_windows("Junior Application Period:\nJanuary 10 – February 20, 2027\nOther.", d(2026, 11, 13))
         self.assertTrue(any(x["start"].isoformat() == "2027-01-10" for x in w))
+
+
+class RunClockTests(unittest.TestCase):
+    """Liveness and verification expiry follow the clock a run is given, never the wall clock."""
+
+    def test_apply_verifications_judges_deadline_by_given_now(self):
+        rec = record(verified_at="1999-12-20T00:00:00Z", recheck_after="2000-02-01", deadline="2000-01-10")
+        before = core.apply_verifications([], [rec], "2000-01-01T00:00:00Z", config=CFG)[0]
+        self.assertTrue(before["is_live"])
+        after = core.apply_verifications([], [rec], "2000-01-20T00:00:00Z", config=CFG)[0]
+        self.assertNotEqual(after.get("is_live"), True)
+
+    def test_category_postprocess_judges_deadline_by_given_today(self):
+        seed = scholarships.SOURCE_REGISTRY[0]
+        row = {"record_type": "programme", "programme_id": seed["programme_id"], "programme_status": "open",
+               "deadline": "2000-01-10", "is_live": False}
+        self.assertTrue(scholarships._postprocess([row], [], date(2000, 1, 1))[0]["is_live"])
+        self.assertFalse(scholarships._postprocess([row], [], date(2000, 1, 20))[0]["is_live"])
+
+    def _collect(self, td, checked_at, recheck_calls):
+        import json
+        url = "https://clock-test.example/programme"
+        seed = {"source_id": "clock-test", "programme_id": "clock-test", "programme_name": "Clock Test Scholarship",
+                "organizer": "Clock Org", "official_url": url, "allowed_path_hints": ["/programme"],
+                "check_cadence": "daily"}
+        ev = {"quote": "Applications are open until 2000-06-01", "url": url}
+        verification = {"programme_id": "clock-test", "title": "Clock Test Scholarship", "organizer": "Clock Org",
+                        "official_url": url, "verified_by": "manual", "verified_at": "2000-01-01T00:00:00Z",
+                        "recheck_after": "2000-02-01", "programme_status": "open", "deadline": "2000-06-01",
+                        "official_evidence": {"status": ev, "deadline": ev}}
+        verifications_path = os.path.join(td, "verifications.json")
+        with open(verifications_path, "w") as fh:
+            json.dump([verification], fh)
+        cfg = core.ProgrammeConfig(category="scholarship", opportunity_type="scholarship", source_registry=(seed,),
+                                   observations_path=os.path.join(td, "obs.json"), verifications_path=verifications_path)
+
+        def failed_fetch(_url):
+            raise RuntimeError("fixture read failure")
+
+        def recheck_fetch(u):
+            recheck_calls.append(u)
+            return 200, u, "<html></html>", None
+
+        lake = os.path.join(td, "lake-{}.json".format(checked_at.date()))
+        with mock.patch.dict(os.environ, {"XLAKE_GENERATED_SEEDS_DIR": td}):
+            core.collect(cfg, fetch=failed_fetch, checked_at=checked_at, lake_path=lake, recheck_fetch=recheck_fetch)
+        with open(lake) as fh:
+            return next(r for r in json.load(fh) if r.get("programme_id") == "clock-test")
+
+    def test_collect_uses_checked_at_for_verification_expiry(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            calls = []
+            fresh = self._collect(td, datetime(2000, 1, 15, tzinfo=timezone.utc), calls)
+            self.assertTrue(fresh["is_live"])
+            self.assertNotIn("verification_flag", fresh)
+            self.assertEqual(calls, ["https://clock-test.example/programme"])  # injected, never the network
+            expired = self._collect(td, datetime(2000, 3, 1, tzinfo=timezone.utc), [])
+            self.assertFalse(expired["is_live"])
+            self.assertEqual(expired["verification_flag"], "verification_expired")

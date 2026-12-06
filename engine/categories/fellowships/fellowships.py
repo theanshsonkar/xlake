@@ -5,7 +5,7 @@ import os
 import sys
 import time
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
 from core import robots
@@ -139,7 +139,7 @@ def _valid_open_ids(verifications: Iterable[Dict]) -> set:
     }
 
 
-def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict]) -> List[Dict]:
+def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Optional[date] = None) -> List[Dict]:
     """Keep verified facts while repairing Fellowship-local serving metadata."""
     result = deepcopy(list(rows))
     valid_open_ids = _valid_open_ids(verifications)
@@ -167,7 +167,7 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict]) -> List[Di
         if row.get("record_type") != "programme":
             continue
         if row.get("programme_id") in valid_open_ids:
-            if lifecycle.deadline_passed(row):
+            if lifecycle.deadline_passed(row, today=today):
                 continue
             row["is_live"] = True
             row.pop("needs_confirmation", None)
@@ -206,7 +206,7 @@ def _print_fellowship_stats(stats: Dict) -> None:
 def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now) -> List[Dict]:
     verifications = list(verifications)
     applied = _core.apply_verifications(rows, verifications, now, config=FELLOWSHIP_CONFIG)
-    return _postprocess(applied, verifications)
+    return _postprocess(applied, verifications, _core.clock_date(now))
 
 
 def load_verifications(path: str = VERIFICATIONS_PATH) -> List[Dict]:
@@ -242,7 +242,7 @@ def collect(fetch: Callable[[str], str] = _fellowship_fetch, checked_at: Optiona
     verifications = load_verifications(FELLOWSHIP_CONFIG.verifications_path)
     merged = apply_verifications(
         _load_json(lake_path, []), verifications,
-        datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        (checked_at or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
     )
     _atomic_json(lake_path, merged)
     result["merged"] = merged
