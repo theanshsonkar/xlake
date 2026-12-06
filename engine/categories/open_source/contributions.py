@@ -19,6 +19,7 @@ from urllib import request
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 
+from core import lifecycle
 from core.paths import OPPORTUNITIES_PATH
 
 
@@ -1027,10 +1028,7 @@ def _reverify_rows(existing_rows, checked_at, skip_ids=None, issue_fetch=None):
             stats["reverified"] += 1
             row[_INTERNAL_REVERIFY_VERIFIED] = True
             if reason is None:
-                row["is_live"] = True
-                row.pop("needs_confirmation", None)
-                row.pop("liveness_reason", None)
-                row.pop("went_dead_at", None)
+                lifecycle.transition(row, lifecycle.SEEN_OPEN, checked_at)
                 row["last_seen"] = checked_at
                 row.pop(_INTERNAL_GATE_CLOSURE, None)
                 stats["admitted"] += 1

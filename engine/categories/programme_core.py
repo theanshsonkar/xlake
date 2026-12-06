@@ -766,16 +766,14 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             record["programme_status"] = None
             record["opening_date"] = None
             record["deadline"] = None
-            record["needs_confirmation"] = True
-            record["is_live"] = False
+            lifecycle.initial(record, lifecycle.UNVERIFIED)
             _apply_enrichment(record, evidence, enriched, seed, resolved_apply, apply_link, None)
             if config.next_cycle and seed.get("cycle_hint"):
                 # Curated recurring-cycle note: saveable as upcoming, never open.
                 record["programme_status"] = "upcoming"
                 record["next_cycle_hint"] = str(seed["cycle_hint"])[:200]
                 record["deadline_basis"] = "next_cycle"
-                record.pop("needs_confirmation")
-                record["is_live"] = True
+                lifecycle.initial(record, lifecycle.UPCOMING)
                 return record, _observation(seed, checked, "actionable", "recurring programme; curated cycle note", evidence)
             return record, _observation(seed, checked, "needs_confirmation", "official formal programme page; current status or deadline is not stated", evidence)
         if status == "closed" and windows and config.next_cycle and formal:
@@ -814,8 +812,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             record["deadline"] = None
             record["last_deadline"] = last_deadline.isoformat()
             record["application_url"] = resolved_apply
-            record["is_live"] = False
-            record["needs_confirmation"] = False
+            lifecycle.initial(record, lifecycle.CLOSED)
             _apply_enrichment(record, record_evidence, enriched, seed, resolved_apply, apply_link, None)
             return record, _observation(seed, checked, status, "official applicant deadline passed", evidence)
         return None, _observation(seed, checked, status, "no actionable applicant window" if status == "non_actionable" else "official applicant deadline passed", evidence)
@@ -873,6 +870,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         record["deadline_basis"] = "rolling"
     if status == "open" and window is None:
         # A bare "applications are open" sentence has no date to confirm.
+        # Allowlisted (tests/test_lifecycle_writers.py): golden output has no is_live key.
         record["needs_confirmation"] = True
     return record, _observation(seed, checked, "actionable", "generic evidence-based applicant window", evidence)
 
@@ -1191,8 +1189,7 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         if expiry_reason:
             # Stale or unconfirmable hand-verified facts are never presented as open.
             row["programme_status"] = "needs_confirmation"
-            row["needs_confirmation"] = True
-            row["is_live"] = False
+            lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION, now_value)
             row["verification_flag"] = expiry_reason
         else:
             row.pop("verification_flag", None)
@@ -1320,14 +1317,13 @@ def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: L
         if row_urls.intersection(current_urls):
             if row.get("hidden_reason") == "source_removed":
                 row["hidden_reason"] = None
+                # Allowlisted (tests/test_lifecycle_writers.py): keeps needs_confirmation.
                 row["is_live"] = True
                 row.pop("went_dead_at", None)
             continue
         if row.get("hidden_reason") == "source_removed" or _already_closed(row):
             continue
-        row["is_live"] = False
-        row["went_dead_at"] = now
-        row["hidden_reason"] = "source_removed"
+        lifecycle.transition(row, lifecycle.WITHDRAWN, now, reason="source_removed")
         retired += 1
 
     print("retire_orphans {}: retired={} kept={}".format(
@@ -1347,9 +1343,7 @@ def retire_closed(category: str, lake_rows: List[Dict], today: date, now: str) -
         except ValueError:
             continue
         if deadline < today and (row.get("is_live") or row.get("needs_confirmation")):
-            row["is_live"], row["needs_confirmation"] = False, False
-            row.setdefault("went_dead_at", now)
-            row["hidden_reason"] = row.get("hidden_reason") or "closed_deadline_passed"
+            lifecycle.transition(row, lifecycle.HIDDEN, now, reason="closed_deadline_passed")
             retired += 1
     print("retire_closed {}: retired={}".format(category, retired), flush=True)
     return retired
@@ -1389,9 +1383,7 @@ def retire_stale_needs_confirmation(category: str, lake_rows: List[Dict], today:
         first_seen = _parse_when(row.get("first_seen"))
         if first_seen is None or (today - first_seen.date()).days <= max_age_days:
             continue
-        row["is_live"], row["needs_confirmation"] = False, False
-        row.setdefault("went_dead_at", now)
-        row["hidden_reason"] = "stale_needs_confirmation"
+        lifecycle.transition(row, lifecycle.HIDDEN, now, reason="stale_needs_confirmation")
         retired += 1
     print("retire_stale_needs_confirmation {}: retired={}".format(category, retired), flush=True)
     return retired
@@ -1433,9 +1425,7 @@ def dedupe_across_categories(lake_rows: List[Dict], now: str) -> int:
         for row in rows:
             if row is winner or row.get("category") == winner.get("category"):
                 continue
-            row["is_live"] = False
-            row.setdefault("went_dead_at", now)
-            row["hidden_reason"] = "duplicate_category"
+            lifecycle.transition(row, lifecycle.WITHDRAWN, now, reason="duplicate_category")
             row["duplicate_of"] = winner.get("programme_id")
             hidden += 1
     print("dedupe_across_categories: hidden={}".format(hidden), flush=True)
@@ -1519,9 +1509,8 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
             twin = next((b for b in rows if b is not a and not b.get("hidden_reason") and aa
                          and _normalise_programme_url(b.get("application_url") or b.get("official_url")) == aa), None)
             if twin is not None:
-                a["is_live"], a["needs_confirmation"] = False, False
-                a.setdefault("went_dead_at", now)
-                a["hidden_reason"], a["duplicate_of"] = "duplicate_same_category", twin.get("programme_id")
+                lifecycle.transition(a, lifecycle.HIDDEN, now, reason="duplicate_same_category")
+                a["duplicate_of"] = twin.get("programme_id")
                 hidden += 1
         rows = [r for r in rows if not r.get("hidden_reason")]
         parent = list(range(len(rows)))
@@ -1565,9 +1554,7 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
             for row in group:
                 if row is winner:
                     continue
-                row["is_live"], row["needs_confirmation"] = False, False
-                row.setdefault("went_dead_at", now)
-                row["hidden_reason"] = "duplicate_same_category"
+                lifecycle.transition(row, lifecycle.HIDDEN, now, reason="duplicate_same_category")
                 row["duplicate_of"] = winner.get("programme_id")
                 hidden += 1
     print("dedupe_within_category: hidden={}".format(hidden), flush=True)
@@ -1629,9 +1616,7 @@ def hide_non_owned(rows: List[Dict], category: str, owners: Dict[str, str], now:
             continue
         owner = owners.get(programme_owner_key(row))
         if owner and owner != category:
-            row["is_live"], row["needs_confirmation"] = False, False
-            row.setdefault("went_dead_at", now)
-            row["hidden_reason"] = "duplicate_other_category"
+            lifecycle.transition(row, lifecycle.HIDDEN, now, reason="duplicate_other_category")
             row["duplicate_of_category"] = owner
             hidden += 1
     print("hide_non_owned {}: hidden={}".format(category, hidden), flush=True)
@@ -1655,7 +1640,8 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
                     # Still uncertain: refresh facts without changing liveness.
                     first_seen = old.get("first_seen", now)
                     old.update(record)
-                    old.update({"first_seen": first_seen, "last_seen": now, "is_live": False})
+                    old.update({"first_seen": first_seen, "last_seen": now})
+                    lifecycle.transition(old, lifecycle.NEEDS_CONFIRMATION, now)
                 else:
                     # Never overturn a confirmed state; only fill facts we lacked.
                     for key in enrich.ENRICH_KEYS:
@@ -1663,7 +1649,8 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
                             old[key] = record[key]
                 continue
             record = dict(record)
-            record.update({"first_seen": now, "last_seen": now, "is_live": False})
+            record.update({"first_seen": now, "last_seen": now})
+            lifecycle.transition(record, lifecycle.NEEDS_CONFIRMATION, now)
             programme_rows[record["programme_id"]] = record
             continue
         if record.get("programme_status") == "closed" and record.get("is_live") is False:
@@ -1671,11 +1658,12 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
             if old:
                 first_seen = old.get("first_seen", now)
                 old.update(record)
-                old.update({"first_seen": first_seen, "last_seen": now, "is_live": False, "needs_confirmation": False})
-                old.setdefault("went_dead_at", now)
+                old.update({"first_seen": first_seen, "last_seen": now})
+                lifecycle.transition(old, lifecycle.SEEN_CLOSED, now)
             else:
                 record = dict(record)
-                record.update({"first_seen": now, "last_seen": now, "is_live": False, "went_dead_at": now})
+                record.update({"first_seen": now, "last_seen": now})
+                lifecycle.transition(record, lifecycle.SEEN_CLOSED, now)
                 programme_rows[record["programme_id"]] = record
             continue
         if old:
@@ -1685,10 +1673,12 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
             old.update(record)
             if had_last_checked_at and "last_checked_at" in record:
                 old["last_checked_at"] = prior_last_checked_at
+            # Allowlisted (tests/test_lifecycle_writers.py): keeps a stale needs_confirmation.
             old.update({"first_seen": first_seen, "last_seen": now, "is_live": True})
         else:
             record = dict(record)
-            record.update({"first_seen": now, "last_seen": now, "is_live": True})
+            record.update({"first_seen": now, "last_seen": now})
+            lifecycle.transition(record, lifecycle.SEEN_OPEN, now)
             programme_rows[record["programme_id"]] = record
     successful_states = {"actionable", "non_actionable", "closed", "needs_confirmation"}
     for observation in observed:
@@ -1712,7 +1702,7 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
     current_ids = {r.get("programme_id") for r in records}
     for row in programme_rows.values():
         if row.get("official_url") in successful_sources and row.get("programme_id") not in current_ids and row.get("is_live", True):
-            row["is_live"], row["went_dead_at"] = False, now
+            lifecycle.transition(row, lifecycle.WITHDRAWN, now)
     closed_by_url = {o["official_url"]: o for o in observed if o.get("state") == "closed" and o.get("official_url")}
     for row in programme_rows.values():
         observation = closed_by_url.get(row.get("official_url"))
@@ -1720,8 +1710,7 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
             continue
         # The official page now says applications are closed: stop serving it.
         row["programme_status"] = "closed"
-        row["is_live"], row["needs_confirmation"] = False, False
-        row.setdefault("went_dead_at", now)
+        lifecycle.transition(row, lifecycle.SEEN_CLOSED, now)
         quote = ((observation.get("official_evidence") or {}).get("deadline") or {}).get("quote")
         parsed = parse_dates(quote or "", None)
         if parsed and not row.get("deadline"):
@@ -2239,8 +2228,7 @@ def _closed_hop_record(seed: Dict, observation: Dict, checked_at: datetime, hop_
     parsed_window = parse_dates(window_evidence.get("quote", ""), checked_at.date())
     if parsed_window:
         record["opening_date"] = parsed_window[0]["start"].isoformat()
-    record["needs_confirmation"] = False
-    record["is_live"] = False
+    lifecycle.initial(record, lifecycle.CLOSED)
     return record
 
 

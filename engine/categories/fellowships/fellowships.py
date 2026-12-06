@@ -169,9 +169,7 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Opt
         if row.get("programme_id") in valid_open_ids:
             if lifecycle.deadline_passed(row, today=today):
                 continue
-            row["is_live"] = True
-            row.pop("needs_confirmation", None)
-            row.pop("went_dead_at", None)
+            lifecycle.transition(row, lifecycle.SEEN_OPEN)
             continue
         if row.get("programme_id") not in needs_confirmation_ids:
             continue
@@ -180,9 +178,7 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Opt
         if isinstance(evidence, dict):
             evidence.pop("status", None)
             evidence.pop("programme_status", None)
-        row["needs_confirmation"] = True
-        row["is_live"] = False
-        row.pop("went_dead_at", None)
+        lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION)
     return result
 
 

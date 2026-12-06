@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from categories.research import harvest as research_harvest
+from core import lifecycle
 from core.pagetext import to_text
 
 
@@ -412,8 +413,8 @@ class AIReader:
             if _is_opportunity_record(accepted):
                 self.cache_hits += 1
                 if "is_live" not in accepted and "needs_confirmation" not in accepted:
-                    accepted["is_live"] = accepted.get("programme_status") in VALID_STATUSES
-                    accepted["needs_confirmation"] = not accepted["is_live"]
+                    lifecycle.initial(accepted, lifecycle.OPEN if accepted.get("programme_status") in VALID_STATUSES
+                                      else lifecycle.UNVERIFIED)
                 return accepted, "cache_hit", "accepted"
         if isinstance(cached, dict) and cached.get("outcome") == "rejected" and isinstance(cached.get("rejected"), str):
             self.cache_hits += 1
@@ -502,14 +503,12 @@ class AIReader:
         record["evidence_quote"] = quote
         if status in VALID_STATUSES and _status_supported(str(status), quote):
             record["programme_status"] = status
-            record["is_live"] = True
-            record["needs_confirmation"] = False
+            lifecycle.initial(record, lifecycle.OPEN)
         elif _status_closed(quote):
             return None, "status_not_supported_by_evidence", "rejected"
         else:
             record["programme_status"] = None
-            record["is_live"] = False
-            record["needs_confirmation"] = True
+            lifecycle.initial(record, lifecycle.UNVERIFIED)
         for field in ("opening_date", "deadline", "eligibility", "funding"):
             value = data.get(field)
             record[field] = value.strip() if isinstance(value, str) and value.strip() and _contains_exact(value, quote) else None

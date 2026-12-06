@@ -140,16 +140,11 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Opt
 
         status = row.get("programme_status")
         if status in ("open", "opening_soon", "rolling") and not lifecycle.deadline_passed(row, today=today):
-            row["is_live"] = True
-            row.pop("needs_confirmation", None)
-            row.pop("went_dead_at", None)
+            lifecycle.transition(row, lifecycle.SEEN_OPEN)
         elif status in ("closed", "ended"):
-            row["is_live"] = False
-            row.pop("needs_confirmation", None)
+            lifecycle.transition(row, lifecycle.SEEN_CLOSED)
         else:
-            row["needs_confirmation"] = True
-            row["is_live"] = False
-            row.pop("went_dead_at", None)
+            lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION)
     return result
 
 

@@ -31,7 +31,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from typing import Dict, List, Set, Tuple
 
-from core import dedupe, filters, jobmeta, quality, retire, tiering
+from core import dedupe, filters, jobmeta, lifecycle, quality, retire, tiering
 from core.paths import (
     DATA_ROOT, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH,
 )
@@ -269,10 +269,8 @@ def _merge_store(path: str, rows: List[Dict],
                 "hidden_reason": r["hidden_reason"],
                 "location_bucket": r["location_bucket"],
                 "last_seen": now,
-                "is_live": True,
             })
-            for _k in ("went_dead_at", "liveness_reason", "needs_confirmation"):
-                existing.pop(_k, None)  # revived: drop stale dead stamps
+            lifecycle.transition(existing, lifecycle.SEEN_OPEN, now)  # revived: drops stale dead stamps
             if r.get("company_name"):
                 existing["company_name"] = r["company_name"]
             if "is_internship" not in existing:
@@ -286,7 +284,7 @@ def _merge_store(path: str, rows: List[Dict],
             r = dict(r)
             r["first_seen"] = now
             r["last_seen"] = now
-            r["is_live"] = True
+            lifecycle.initial(r, lifecycle.OPEN)
             lake[k] = r
 
     # Liveness: board-scoped, per the fix above. Only a row whose OWN

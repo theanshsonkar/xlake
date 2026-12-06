@@ -29,7 +29,7 @@ import time
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from core import cache, filters, pagetext, quality, robots
+from core import cache, filters, lifecycle, pagetext, quality, robots
 from adapters import extractors
 from core.paths import (
     DATA_ROOT, PAGEREADER_ROWS_PATH, PAGEREADER_STATE_PATH,
@@ -232,7 +232,7 @@ def main() -> None:
         else:
             r["first_seen"] = now
             r["last_seen"] = now
-            r["is_live"] = True
+            lifecycle.initial(r, lifecycle.OPEN)
             existing[k] = r
     all_rows = list(existing.values())
     quality.annotate(all_rows, cap=int(os.environ.get("LAKE_COMPANY_CAP", "10")))

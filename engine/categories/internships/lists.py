@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from urllib import request
 from urllib.parse import urlsplit
 
-from core import filters, jobmeta
+from core import filters, jobmeta, lifecycle
 from core.paths import OPPORTUNITIES_PATH
 
 
@@ -233,16 +233,13 @@ def merge_lists(rows, fetch_ok, lake_path=OPPORTUNITIES_PATH, now=None):
             old.update(row)
             old["first_seen"] = first_seen
             old["last_seen"] = now
-            old["is_live"] = True
-            old.pop("went_dead_at", None)
-            old.pop("needs_confirmation", None)
-            old.pop("liveness_reason", None)
+            lifecycle.transition(old, lifecycle.SEEN_OPEN, now)
             merged.append(old)
         else:
             row = dict(row)
             row["first_seen"] = now
             row["last_seen"] = now
-            row["is_live"] = True
+            lifecycle.initial(row, lifecycle.OPEN)
             merged.append(row)
 
     closed = 0
@@ -257,9 +254,7 @@ def merge_lists(rows, fetch_ok, lake_path=OPPORTUNITIES_PATH, now=None):
         else:
             age_days = _age_days(old.get("last_seen"), now)
             if age_days is not None and age_days > RECONFIRM_WINDOW_DAYS:
-                old["is_live"] = False
-                old["needs_confirmation"] = True
-                old["liveness_reason"] = "not_reconfirmed"
+                lifecycle.transition(old, lifecycle.NEEDS_CONFIRMATION, now, reason="not_reconfirmed")
                 closed += 1
             merged.append(old)
             continue
