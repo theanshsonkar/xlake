@@ -12,7 +12,7 @@ XLAKE CORE RULES (full text in CLAUDE.md; follow them every turn):
 5. Truth: official sources + evidence, never fabricate, failed read never closes, 0 rows = failure, robots.txt, no LinkedIn/Naukri, no personal contacts, <=300-char summaries.
 6. Allowed: code, tests, live runs (dry-run first, report counts), registry, trust logic, CI. Ask first: deleting data, public launches, sending messages, spending money.
 7. Fast feedback: offline tests, small dry-runs, keep CI fast and cached.
-8. Work on main; tests pass before push (hook enforces); pull --rebase; never force-push or merge -s ours.
+8. Work on main; commit as Ansh Sonkar (no AI co-authors); tests pass before push (hook enforces); pull --rebase; never force-push or merge -s ours.
 9. Plans, strategy, audits, weaknesses only in private notes, never in the public repo.
 10. Talk to the user plainly and briefly.
 RULES
