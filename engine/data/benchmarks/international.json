@@ -1,0 +1,4227 @@
+{
+ "region": "international",
+ "updated": "2026-12-06",
+ "items": [
+  {
+   "name": "Chevening Scholarships",
+   "organiser": "UK FCDO",
+   "category": "scholarships",
+   "official_url": "https://www.chevening.org/scholarships/",
+   "domain": "chevening.org",
+   "extra_domains": [],
+   "aliases": [
+    "Chevening"
+   ],
+   "opens_month": 8,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Commonwealth Master's Scholarships",
+   "organiser": "Commonwealth Scholarship Commission",
+   "category": "scholarships",
+   "official_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+   "domain": "cscuk.fcdo.gov.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Commonwealth Scholarships",
+    "Commonwealth Scholarship"
+   ],
+   "opens_month": 8,
+   "closes_month": 10,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Commonwealth PhD Scholarships",
+   "organiser": "Commonwealth Scholarship Commission",
+   "category": "scholarships",
+   "official_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships/",
+   "domain": "cscuk.fcdo.gov.uk",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": 8,
+   "closes_month": 10,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Commonwealth Shared Scholarships",
+   "organiser": "Commonwealth Scholarship Commission",
+   "category": "scholarships",
+   "official_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships/",
+   "domain": "cscuk.fcdo.gov.uk",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": 8,
+   "closes_month": 10,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Commonwealth Distance Learning Scholarships",
+   "organiser": "Commonwealth Scholarship Commission",
+   "category": "scholarships",
+   "official_url": "https://cscuk.fcdo.gov.uk/scholarships/",
+   "domain": "cscuk.fcdo.gov.uk",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Commonwealth Split-site Scholarships",
+   "organiser": "Commonwealth Scholarship Commission",
+   "category": "scholarships",
+   "official_url": "https://cscuk.fcdo.gov.uk/scholarships/",
+   "domain": "cscuk.fcdo.gov.uk",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Fulbright Foreign Student Program",
+   "organiser": "US Department of State",
+   "category": "scholarships",
+   "official_url": "https://foreign.fulbrightonline.org/",
+   "domain": "foreign.fulbrightonline.org",
+   "extra_domains": [
+    "fulbrightprogram.org"
+   ],
+   "aliases": [
+    "Fulbright Program",
+    "Fulbright Scholarship",
+    "Fulbright Foreign Student"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Fulbright-Nehru Master's Fellowships (India)",
+   "organiser": "USIEF",
+   "category": "scholarships",
+   "official_url": "https://www.usief.org.in/",
+   "domain": "usief.org.in",
+   "extra_domains": [],
+   "aliases": [
+    "Fulbright-Nehru",
+    "USIEF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "DAAD Scholarships",
+   "organiser": "DAAD",
+   "category": "scholarships",
+   "official_url": "https://www.daad.de/en/study-and-research-in-germany/scholarships/",
+   "domain": "daad.de",
+   "extra_domains": [],
+   "aliases": [
+    "DAAD",
+    "DAAD Study Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "DAAD EPOS Development-Related Postgraduate Courses",
+   "organiser": "DAAD",
+   "category": "scholarships",
+   "official_url": "https://www.daad.de/en/study-and-research-in-germany/scholarships/scholarship-database/",
+   "domain": "daad.de",
+   "extra_domains": [],
+   "aliases": [
+    "EPOS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "DAAD WISE Scholarships",
+   "organiser": "DAAD",
+   "category": "scholarships",
+   "official_url": "https://www.daad.de/en/study-and-research-in-germany/scholarships/",
+   "domain": "daad.de",
+   "extra_domains": [],
+   "aliases": [
+    "WISE",
+    "Working Internships in Science and Engineering"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Erasmus Mundus Joint Masters",
+   "organiser": "European Commission",
+   "category": "scholarships",
+   "official_url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
+   "domain": "erasmus-plus.ec.europa.eu",
+   "extra_domains": [],
+   "aliases": [
+    "Erasmus Mundus"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "deadlines set by each consortium"
+  },
+  {
+   "name": "Erasmus+ Student Mobility",
+   "organiser": "European Commission",
+   "category": "scholarships",
+   "official_url": "https://erasmus-plus.ec.europa.eu/",
+   "domain": "erasmus-plus.ec.europa.eu",
+   "extra_domains": [],
+   "aliases": [
+    "Erasmus+"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Swedish Institute Scholarships for Global Professionals",
+   "organiser": "Swedish Institute",
+   "category": "scholarships",
+   "official_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+   "domain": "si.se",
+   "extra_domains": [],
+   "aliases": [
+    "SISGP"
+   ],
+   "opens_month": 11,
+   "closes_month": 2,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "NL Scholarship",
+   "organiser": "Nuffic",
+   "category": "scholarships",
+   "official_url": "https://www.studyinnl.org/finances/nl-scholarship",
+   "domain": "studyinnl.org",
+   "extra_domains": [],
+   "aliases": [
+    "Netherlands Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Holland Scholarship",
+   "organiser": "Nuffic",
+   "category": "scholarships",
+   "official_url": "https://www.studyinnl.org/finances/holland-scholarship",
+   "domain": "studyinnl.org",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Orange Knowledge Programme",
+   "organiser": "Nuffic",
+   "category": "scholarships",
+   "official_url": "https://www.nuffic.nl/en/subjects/orange-knowledge-programme",
+   "domain": "nuffic.nl",
+   "extra_domains": [],
+   "aliases": [
+    "OKP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Eiffel Excellence Scholarship",
+   "organiser": "Campus France",
+   "category": "scholarships",
+   "official_url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+   "domain": "campusfrance.org",
+   "extra_domains": [],
+   "aliases": [
+    "Eiffel"
+   ],
+   "opens_month": 10,
+   "closes_month": 1,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Swiss Government Excellence Scholarships",
+   "organiser": "Swiss Confederation",
+   "category": "scholarships",
+   "official_url": "https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html",
+   "domain": "sbfi.admin.ch",
+   "extra_domains": [],
+   "aliases": [
+    "Swiss Government Excellence"
+   ],
+   "opens_month": 9,
+   "closes_month": 12,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Invest Your Talent in Italy",
+   "organiser": "Italian Government (MAECI)",
+   "category": "scholarships",
+   "official_url": "https://www.investyourtalentinitaly.esteri.it/",
+   "domain": "esteri.it",
+   "extra_domains": [],
+   "aliases": [
+    "MAECI Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "connection failed at fetch"
+  },
+  {
+   "name": "Study in Italy MAECI Scholarships",
+   "organiser": "Italian Government (MAECI)",
+   "category": "scholarships",
+   "official_url": "https://studyinitaly.esteri.it/",
+   "domain": "studyinitaly.esteri.it",
+   "extra_domains": [],
+   "aliases": [
+    "MAECI",
+    "Italian Government Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Stipendium Hungaricum",
+   "organiser": "Tempus Public Foundation",
+   "category": "scholarships",
+   "official_url": "https://stipendiumhungaricum.hu/",
+   "domain": "stipendiumhungaricum.hu",
+   "extra_domains": [],
+   "aliases": [
+    "Hungary Scholarship"
+   ],
+   "opens_month": 11,
+   "closes_month": 1,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Turkiye Burslari",
+   "organiser": "Government of Turkiye",
+   "category": "scholarships",
+   "official_url": "https://turkiyeburslari.gov.tr/en",
+   "domain": "turkiyeburslari.gov.tr",
+   "extra_domains": [],
+   "aliases": [
+    "Turkey Scholarships",
+    "Turkiye Scholarships"
+   ],
+   "opens_month": 1,
+   "closes_month": 2,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "MEXT Scholarship",
+   "organiser": "Government of Japan",
+   "category": "scholarships",
+   "official_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/",
+   "domain": "studyinjapan.go.jp",
+   "extra_domains": [],
+   "aliases": [
+    "MEXT",
+    "Japanese Government Scholarship"
+   ],
+   "opens_month": 4,
+   "closes_month": 5,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Japanese Government Embassy Recommended Scholarship (India)",
+   "organiser": "Embassy of Japan in India",
+   "category": "scholarships",
+   "official_url": "https://www.in.emb-japan.go.jp/itpr_en/index.html",
+   "domain": "in.emb-japan.go.jp",
+   "extra_domains": [],
+   "aliases": [
+    "MEXT Embassy Recommended"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "JDS Project for Human Resource Development Scholarship",
+   "organiser": "JICA",
+   "category": "scholarships",
+   "official_url": "https://www.jds-scholarship.org/",
+   "domain": "jds-scholarship.org",
+   "extra_domains": [],
+   "aliases": [
+    "JDS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Global Korea Scholarship (GKS)",
+   "organiser": "NIIED",
+   "category": "scholarships",
+   "official_url": "https://www.studyinkorea.go.kr/en/main.do",
+   "domain": "studyinkorea.go.kr",
+   "extra_domains": [],
+   "aliases": [
+    "GKS",
+    "KGSP",
+    "Korean Government Scholarship",
+    "Korean Government Scholarship GKS",
+    "Global Korea Scholarship"
+   ],
+   "opens_month": 2,
+   "closes_month": 3,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Chinese Government Scholarship CSC",
+   "organiser": "China Scholarship Council",
+   "category": "scholarships",
+   "official_url": "https://www.csc.edu.cn/",
+   "domain": "csc.edu.cn",
+   "extra_domains": [
+    "studyinchina.csc.edu.cn"
+   ],
+   "aliases": [
+    "CSC Scholarship",
+    "CGS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 412,
+   "note": "HTTP 412 to bot fetch"
+  },
+  {
+   "name": "Australia Awards Scholarships",
+   "organiser": "Australian Government",
+   "category": "scholarships",
+   "official_url": "https://www.australiaawards.gov.au/",
+   "domain": "australiaawards.gov.au",
+   "extra_domains": [],
+   "aliases": [
+    "Australia Awards"
+   ],
+   "opens_month": 2,
+   "closes_month": 4,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "connection failed at fetch"
+  },
+  {
+   "name": "Destination Australia",
+   "organiser": "Australian Government",
+   "category": "scholarships",
+   "official_url": "https://www.education.gov.au/destination-australia",
+   "domain": "education.gov.au",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "connection failed at fetch"
+  },
+  {
+   "name": "New Zealand Manaaki Scholarships",
+   "organiser": "NZ Ministry of Foreign Affairs and Trade",
+   "category": "scholarships",
+   "official_url": "https://www.mfat.govt.nz/en/aid-and-development/scholarships/",
+   "domain": "mfat.govt.nz",
+   "extra_domains": [
+    "nzscholarships.govt.nz"
+   ],
+   "aliases": [
+    "Manaaki",
+    "New Zealand Scholarships"
+   ],
+   "opens_month": 2,
+   "closes_month": 3,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "redirects to nzscholarships.govt.nz"
+  },
+  {
+   "name": "Vanier Canada Graduate Scholarships",
+   "organiser": "Government of Canada",
+   "category": "scholarships",
+   "official_url": "https://vanier.gc.ca/en/home-accueil.html",
+   "domain": "vanier.gc.ca",
+   "extra_domains": [],
+   "aliases": [
+    "Vanier CGS"
+   ],
+   "opens_month": 8,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Emerging Leaders in the Americas Program (ELAP)",
+   "organiser": "Government of Canada",
+   "category": "scholarships",
+   "official_url": "https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng",
+   "domain": "educanada.ca",
+   "extra_domains": [],
+   "aliases": [
+    "ELAP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Mastercard Foundation Scholars Program",
+   "organiser": "Mastercard Foundation",
+   "category": "scholarships",
+   "official_url": "https://mastercardfdn.org/all/scholars/",
+   "domain": "mastercardfdn.org",
+   "extra_domains": [],
+   "aliases": [
+    "Mastercard Foundation Scholars"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "applications via partner universities"
+  },
+  {
+   "name": "Gates Cambridge Scholarship",
+   "organiser": "Gates Cambridge Trust",
+   "category": "scholarships",
+   "official_url": "https://www.gatescambridge.org/",
+   "domain": "gatescambridge.org",
+   "extra_domains": [],
+   "aliases": [
+    "Gates Cambridge"
+   ],
+   "opens_month": 10,
+   "closes_month": 12,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Rhodes Scholarship",
+   "organiser": "Rhodes Trust",
+   "category": "scholarships",
+   "official_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+   "domain": "rhodeshouse.ox.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Rhodes"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "global, also US constituency"
+  },
+  {
+   "name": "Clarendon Scholarships",
+   "organiser": "University of Oxford",
+   "category": "scholarships",
+   "official_url": "https://www.ox.ac.uk/clarendon/",
+   "domain": "ox.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Clarendon Scholarship",
+    "Oxford Clarendon Fund"
+   ],
+   "opens_month": null,
+   "closes_month": 1,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Reach Oxford Scholarship",
+   "organiser": "University of Oxford",
+   "category": "scholarships",
+   "official_url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-support/reach-oxford-scholarship",
+   "domain": "ox.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Reach Oxford"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Cambridge Trust Scholarships",
+   "organiser": "Cambridge Trust",
+   "category": "scholarships",
+   "official_url": "https://www.cambridgetrust.org/",
+   "domain": "cambridgetrust.org",
+   "extra_domains": [],
+   "aliases": [
+    "Cambridge Commonwealth European and International Trust"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "University of Edinburgh Global Scholarships",
+   "organiser": "University of Edinburgh",
+   "category": "scholarships",
+   "official_url": "https://registryservices.ed.ac.uk/student-funding",
+   "domain": "ed.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Edinburgh Global Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "University of Manchester Equity and Merit Scholarship",
+   "organiser": "University of Manchester",
+   "category": "scholarships",
+   "official_url": "https://www.manchester.ac.uk/study/international/finance-and-scholarships/",
+   "domain": "manchester.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Manchester Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Imperial College President's PhD Scholarships",
+   "organiser": "Imperial College London",
+   "category": "scholarships",
+   "official_url": "https://www.imperial.ac.uk/study/pg/fees-and-funding/scholarships/",
+   "domain": "imperial.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "President's Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "UCL Global Scholarships",
+   "organiser": "University College London",
+   "category": "scholarships",
+   "official_url": "https://www.ucl.ac.uk/scholarships/",
+   "domain": "ucl.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "UCL Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "LSE Graduate Support Scheme",
+   "organiser": "London School of Economics",
+   "category": "scholarships",
+   "official_url": "https://www.lse.ac.uk/study-at-lse/Graduate/fees-and-funding",
+   "domain": "lse.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "LSE Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Warwick Chancellor's International Scholarship",
+   "organiser": "University of Warwick",
+   "category": "scholarships",
+   "official_url": "https://warwick.ac.uk/services/ex/funding/",
+   "domain": "warwick.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Chancellor's International Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 404,
+   "note": "404 at fetch; URL may have moved"
+  },
+  {
+   "name": "ETH Excellence Scholarship and Opportunity Programme (ESOP)",
+   "organiser": "ETH Zurich",
+   "category": "scholarships",
+   "official_url": "https://ethz.ch/en/studies/financial/scholarships/excellencescholarship.html",
+   "domain": "ethz.ch",
+   "extra_domains": [],
+   "aliases": [
+    "ETH Excellence Masters"
+   ],
+   "opens_month": null,
+   "closes_month": 12,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "EPFL Excellence Fellowships",
+   "organiser": "EPFL",
+   "category": "scholarships",
+   "official_url": "https://www.epfl.ch/education/master/",
+   "domain": "epfl.ch",
+   "extra_domains": [],
+   "aliases": [
+    "EPFL Excellence"
+   ],
+   "opens_month": null,
+   "closes_month": 12,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "KAUST Admissions and Fellowships",
+   "organiser": "KAUST",
+   "category": "scholarships",
+   "official_url": "https://www.kaust.edu.sa/en/study/admissions",
+   "domain": "kaust.edu.sa",
+   "extra_domains": [],
+   "aliases": [
+    "KAUST Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Aga Khan Foundation International Scholarship",
+   "organiser": "Aga Khan Foundation",
+   "category": "scholarships",
+   "official_url": "https://the.akdn/en/what-we-do/education/international-scholarship-programme",
+   "domain": "the.akdn",
+   "extra_domains": [
+    "the.akdn",
+    "akdn.org"
+   ],
+   "aliases": [
+    "Aga Khan Scholarship",
+    "AKF ISP"
+   ],
+   "opens_month": null,
+   "closes_month": 3,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "OPEC Fund for International Development",
+   "organiser": "OPEC Fund",
+   "category": "scholarships",
+   "official_url": "https://opecfund.org/",
+   "domain": "opecfund.org",
+   "extra_domains": [],
+   "aliases": [
+    "OFID Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "ADB-Japan Scholarship Program",
+   "organiser": "Asian Development Bank",
+   "category": "scholarships",
+   "official_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+   "domain": "adb.org",
+   "extra_domains": [],
+   "aliases": [
+    "ADB-JSP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Joint Japan World Bank Graduate Scholarship",
+   "organiser": "World Bank",
+   "category": "scholarships",
+   "official_url": "https://www.worldbank.org/en/programs/scholarships",
+   "domain": "worldbank.org",
+   "extra_domains": [],
+   "aliases": [
+    "JJ/WBGSP",
+    "JJWBGSP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Inlaks Scholarships",
+   "organiser": "Inlaks Shivdasani Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.inlaksfoundation.org/",
+   "domain": "inlaksfoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Inlaks"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India"
+  },
+  {
+   "name": "Felix Scholarship",
+   "organiser": "Felix Scholarship Trust",
+   "category": "scholarships",
+   "official_url": "https://www.felixscholarship.org/",
+   "domain": "felixscholarship.org",
+   "extra_domains": [],
+   "aliases": [
+    "Felix"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Rotary Peace Fellowship",
+   "organiser": "Rotary International",
+   "category": "fellowships",
+   "official_url": "https://www.rotary.org/en/our-programs/peace-fellowships",
+   "domain": "rotary.org",
+   "extra_domains": [],
+   "aliases": [
+    "Rotary Peace Centers"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 429,
+   "note": "429 rate-limited at fetch"
+  },
+  {
+   "name": "Heinrich Boll Foundation Scholarships",
+   "organiser": "Heinrich Boll Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.boell.de/en/scholarships",
+   "domain": "boell.de",
+   "extra_domains": [],
+   "aliases": [
+    "Boell Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Konrad-Adenauer-Stiftung Scholarships",
+   "organiser": "Konrad-Adenauer-Stiftung",
+   "category": "scholarships",
+   "official_url": "https://www.kas.de/en/web/begabtenfoerderung-und-kultur/",
+   "domain": "kas.de",
+   "extra_domains": [],
+   "aliases": [
+    "KAS Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Friedrich Ebert Stiftung Scholarships",
+   "organiser": "Friedrich-Ebert-Stiftung",
+   "category": "scholarships",
+   "official_url": "https://www.fes.de/en/scholarships",
+   "domain": "fes.de",
+   "extra_domains": [],
+   "aliases": [
+    "FES Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Taiwan MOE Scholarship",
+   "organiser": "Taiwan Ministry of Education",
+   "category": "scholarships",
+   "official_url": "https://www.studyintaiwan.org/",
+   "domain": "studyintaiwan.org",
+   "extra_domains": [],
+   "aliases": [
+    "Taiwan Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Taiwan ICDF Scholarship",
+   "organiser": "Taiwan ICDF",
+   "category": "scholarships",
+   "official_url": "https://www.icdf.org.tw/",
+   "domain": "icdf.org.tw",
+   "extra_domains": [],
+   "aliases": [
+    "ICDF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Singapore International Graduate Award (SINGA)",
+   "organiser": "A*STAR",
+   "category": "scholarships",
+   "official_url": "https://www.a-star.edu.sg/scholarships",
+   "domain": "a-star.edu.sg",
+   "extra_domains": [],
+   "aliases": [
+    "SINGA"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "NUS Research Scholarship",
+   "organiser": "National University of Singapore",
+   "category": "scholarships",
+   "official_url": "https://www.nus.edu.sg/nusgs/",
+   "domain": "nus.edu.sg",
+   "extra_domains": [],
+   "aliases": [
+    "NUS Graduate School"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Mexican Government Scholarships for Foreigners",
+   "organiser": "AMEXCID",
+   "category": "scholarships",
+   "official_url": "https://www.gob.mx/amexcid",
+   "domain": "gob.mx",
+   "extra_domains": [],
+   "aliases": [
+    "AMEXCID"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Russian Government Scholarship",
+   "organiser": "Russian Ministry of Education",
+   "category": "scholarships",
+   "official_url": "https://education-in-russia.com/",
+   "domain": "education-in-russia.com",
+   "extra_domains": [],
+   "aliases": [
+    "Russian Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "connection failed at fetch"
+  },
+  {
+   "name": "Government of Ireland International Education Scholarship",
+   "organiser": "Higher Education Authority",
+   "category": "scholarships",
+   "official_url": "https://hea.ie/policy/international/",
+   "domain": "hea.ie",
+   "extra_domains": [],
+   "aliases": [
+    "GOI-IES"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "VLIR-UOS Scholarships",
+   "organiser": "VLIR-UOS",
+   "category": "scholarships",
+   "official_url": "https://www.vliruos.be/",
+   "domain": "vliruos.be",
+   "extra_domains": [],
+   "aliases": [
+    "VLIR-UOS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "ARES Scholarships Belgium",
+   "organiser": "ARES",
+   "category": "scholarships",
+   "official_url": "https://www.ares-ac.be/",
+   "domain": "ares-ac.be",
+   "extra_domains": [],
+   "aliases": [
+    "ARES"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Czech Government Scholarship",
+   "organiser": "Czech Ministry of Education",
+   "category": "scholarships",
+   "official_url": "https://www.msmt.gov.cz/",
+   "domain": "msmt.gov.cz",
+   "extra_domains": [],
+   "aliases": [
+    "Czech Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Slovak National Scholarship Programme",
+   "organiser": "SAIA",
+   "category": "scholarships",
+   "official_url": "https://www.saia.sk/en",
+   "domain": "saia.sk",
+   "extra_domains": [],
+   "aliases": [
+    "SNSP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Romanian Government Scholarships",
+   "organiser": "Romanian Ministry of Education",
+   "category": "scholarships",
+   "official_url": "https://roburse.ro/",
+   "domain": "roburse.ro",
+   "extra_domains": [],
+   "aliases": [
+    "Romania Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "NAWA Poland Scholarships",
+   "organiser": "Polish National Agency for Academic Exchange",
+   "category": "scholarships",
+   "official_url": "https://nawa.gov.pl/en/",
+   "domain": "nawa.gov.pl",
+   "extra_domains": [],
+   "aliases": [
+    "NAWA"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "OeAD Scholarships Austria",
+   "organiser": "OeAD",
+   "category": "scholarships",
+   "official_url": "https://oead.at/en",
+   "domain": "oead.at",
+   "extra_domains": [],
+   "aliases": [
+    "OeAD"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Finland Scholarship Pool",
+   "organiser": "Finnish National Agency for Education",
+   "category": "scholarships",
+   "official_url": "https://www.oph.fi/en",
+   "domain": "oph.fi",
+   "extra_domains": [],
+   "aliases": [
+    "Finnish Government Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Norwegian Quota Scheme",
+   "organiser": "Norwegian Directorate for Higher Education",
+   "category": "scholarships",
+   "official_url": "https://www.hkdir.no/en",
+   "domain": "hkdir.no",
+   "extra_domains": [],
+   "aliases": [
+    "Quota Scheme"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Danish Government Scholarship",
+   "organiser": "Danish Agency for Higher Education",
+   "category": "scholarships",
+   "official_url": "https://ufm.dk/en",
+   "domain": "ufm.dk",
+   "extra_domains": [
+    "fudm.dk"
+   ],
+   "aliases": [
+    "Denmark Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "redirects to fudm.dk"
+  },
+  {
+   "name": "Dora Plus Estonia",
+   "organiser": "Archimedes Foundation",
+   "category": "scholarships",
+   "official_url": "https://dora.archimedes.ee/",
+   "domain": "archimedes.ee",
+   "extra_domains": [],
+   "aliases": [
+    "Dora Plus"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "connection failed at fetch"
+  },
+  {
+   "name": "Study in Lithuania Scholarships",
+   "organiser": "Lithuanian Ministry",
+   "category": "scholarships",
+   "official_url": "https://www.studyin.lt/",
+   "domain": "studyin.lt",
+   "extra_domains": [],
+   "aliases": [
+    "Lithuania Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Latvian State Scholarships",
+   "organiser": "State Education Development Agency",
+   "category": "scholarships",
+   "official_url": "https://www.viaa.gov.lv/en",
+   "domain": "viaa.gov.lv",
+   "extra_domains": [],
+   "aliases": [
+    "Latvia Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Carolina Foundation Scholarships",
+   "organiser": "Fundacion Carolina",
+   "category": "scholarships",
+   "official_url": "https://www.fundacioncarolina.es/en/",
+   "domain": "fundacioncarolina.es",
+   "extra_domains": [],
+   "aliases": [
+    "Beca Carolina"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Malaysian Technical Cooperation Programme",
+   "organiser": "Government of Malaysia",
+   "category": "scholarships",
+   "official_url": "https://www.mtcp.gov.my/",
+   "domain": "mtcp.gov.my",
+   "extra_domains": [],
+   "aliases": [
+    "MTCP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "connection failed at fetch"
+  },
+  {
+   "name": "Indonesian KNB Scholarship",
+   "organiser": "Government of Indonesia",
+   "category": "scholarships",
+   "official_url": "https://knb.kemdikbud.go.id/",
+   "domain": "kemdikbud.go.id",
+   "extra_domains": [],
+   "aliases": [
+    "KNB"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "connection failed at fetch"
+  },
+  {
+   "name": "LPDP Scholarship",
+   "organiser": "Government of Indonesia",
+   "category": "scholarships",
+   "official_url": "https://lpdp.kemenkeu.go.id/",
+   "domain": "kemenkeu.go.id",
+   "extra_domains": [],
+   "aliases": [
+    "LPDP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "ICCR Scholarships (Study in India)",
+   "organiser": "Indian Council for Cultural Relations",
+   "category": "scholarships",
+   "official_url": "https://www.iccr.gov.in/",
+   "domain": "iccr.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "ICCR"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "connection failed at fetch"
+  },
+  {
+   "name": "Study in India",
+   "organiser": "Government of India",
+   "category": "scholarships",
+   "official_url": "https://studyinindia.gov.in/",
+   "domain": "studyinindia.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "SII"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Schwarzman Scholars",
+   "organiser": "Schwarzman Scholars",
+   "category": "scholarships",
+   "official_url": "https://www.schwarzmanscholars.org/",
+   "domain": "schwarzmanscholars.org",
+   "extra_domains": [],
+   "aliases": [
+    "Schwarzman"
+   ],
+   "opens_month": 8,
+   "closes_month": 9,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Yenching Academy Scholarship",
+   "organiser": "Peking University",
+   "category": "scholarships",
+   "official_url": "https://yenchingacademy.pku.edu.cn/",
+   "domain": "yenchingacademy.pku.edu.cn",
+   "extra_domains": [],
+   "aliases": [
+    "Yenching"
+   ],
+   "opens_month": 9,
+   "closes_month": 12,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Reliance Foundation Scholarships",
+   "organiser": "Reliance Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.reliancefoundation.org/",
+   "domain": "reliancefoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Reliance Foundation Undergraduate Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India"
+  },
+  {
+   "name": "KC Mahindra Scholarship for Post Graduate Studies Abroad",
+   "organiser": "KC Mahindra Education Trust",
+   "category": "scholarships",
+   "official_url": "https://kcmet.org/",
+   "domain": "kcmet.org",
+   "extra_domains": [],
+   "aliases": [
+    "KC Mahindra Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India"
+  },
+  {
+   "name": "JN Tata Endowment Loan Scholarship",
+   "organiser": "JN Tata Endowment",
+   "category": "scholarships",
+   "official_url": "https://www.jntataendowment.org/",
+   "domain": "jntataendowment.org",
+   "extra_domains": [],
+   "aliases": [
+    "JN Tata"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "National Overseas Scholarship (India)",
+   "organiser": "Government of India",
+   "category": "scholarships",
+   "official_url": "https://nosmsje.gov.in/",
+   "domain": "nosmsje.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "NOS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "connection failed at fetch"
+  },
+  {
+   "name": "Mandela Rhodes Scholarship",
+   "organiser": "Mandela Rhodes Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.mandelarhodes.org/",
+   "domain": "mandelarhodes.org",
+   "extra_domains": [],
+   "aliases": [
+    "Mandela Rhodes"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Weidenfeld-Hoffmann Scholarships",
+   "organiser": "University of Oxford",
+   "category": "scholarships",
+   "official_url": "https://www.new.ox.ac.uk/weidenfeld-hoffmann-scholarships",
+   "domain": "new.ox.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "WHS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 404,
+   "note": "404 at fetch; URL may have moved"
+  },
+  {
+   "name": "Lester B. Pearson International Scholarship",
+   "organiser": "University of Toronto",
+   "category": "scholarships",
+   "official_url": "https://future.utoronto.ca/pearson/about/",
+   "domain": "utoronto.ca",
+   "extra_domains": [],
+   "aliases": [
+    "Pearson Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "UBC International Major Entrance Scholarship",
+   "organiser": "University of British Columbia",
+   "category": "scholarships",
+   "official_url": "https://you.ubc.ca/financial-planning/",
+   "domain": "ubc.ca",
+   "extra_domains": [],
+   "aliases": [
+    "UBC IMES"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Lund University Global Scholarship",
+   "organiser": "Lund University",
+   "category": "scholarships",
+   "official_url": "https://www.lunduniversity.lu.se/",
+   "domain": "lunduniversity.lu.se",
+   "extra_domains": [],
+   "aliases": [
+    "Lund Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Amsterdam Merit Scholarship",
+   "organiser": "University of Amsterdam",
+   "category": "scholarships",
+   "official_url": "https://www.uva.nl/en",
+   "domain": "uva.nl",
+   "extra_domains": [],
+   "aliases": [
+    "AMS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Hong Kong PhD Fellowship Scheme",
+   "organiser": "Research Grants Council Hong Kong",
+   "category": "scholarships",
+   "official_url": "https://cerg1.ugc.edu.hk/hkpfs/",
+   "domain": "ugc.edu.hk",
+   "extra_domains": [],
+   "aliases": [
+    "HKPFS"
+   ],
+   "opens_month": null,
+   "closes_month": 12,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Marie Sklodowska-Curie Doctoral Networks",
+   "organiser": "European Commission",
+   "category": "fellowships",
+   "official_url": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks",
+   "domain": "marie-sklodowska-curie-actions.ec.europa.eu",
+   "extra_domains": [],
+   "aliases": [
+    "MSCA Doctoral Networks",
+    "MSCA DN"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Marie Sklodowska-Curie Postdoctoral Fellowships",
+   "organiser": "European Commission",
+   "category": "fellowships",
+   "official_url": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships",
+   "domain": "marie-sklodowska-curie-actions.ec.europa.eu",
+   "extra_domains": [],
+   "aliases": [
+    "MSCA Postdoctoral Fellowships"
+   ],
+   "opens_month": null,
+   "closes_month": 9,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Humboldt Research Fellowship",
+   "organiser": "Alexander von Humboldt Foundation",
+   "category": "fellowships",
+   "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/humboldt-research-fellowship",
+   "domain": "humboldt-foundation.de",
+   "extra_domains": [],
+   "aliases": [
+    "Humboldt Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "EMBO Postdoctoral Fellowships",
+   "organiser": "EMBO",
+   "category": "fellowships",
+   "official_url": "https://www.embo.org/funding/fellowships-grants-and-career-support/postdoctoral-fellowships/",
+   "domain": "embo.org",
+   "extra_domains": [],
+   "aliases": [
+    "EMBO Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "EMBL Interdisciplinary Postdoc (EIPOD)",
+   "organiser": "EMBL",
+   "category": "fellowships",
+   "official_url": "https://www.embl.org/about/info/postdoctoral-programme/",
+   "domain": "embl.org",
+   "extra_domains": [],
+   "aliases": [
+    "EIPOD"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "International Max Planck Research Schools",
+   "organiser": "Max Planck Society",
+   "category": "fellowships",
+   "official_url": "https://www.mpg.de/imprs",
+   "domain": "mpg.de",
+   "extra_domains": [],
+   "aliases": [
+    "IMPRS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "OIST PhD Program",
+   "organiser": "OIST",
+   "category": "fellowships",
+   "official_url": "https://admissions.oist.jp/",
+   "domain": "oist.jp",
+   "extra_domains": [],
+   "aliases": [
+    "OIST PhD"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "admissions.oist.jp"
+  },
+  {
+   "name": "Obama Foundation Leaders Program",
+   "organiser": "Obama Foundation",
+   "category": "fellowships",
+   "official_url": "https://www.obama.org/programs/leaders/",
+   "domain": "obama.org",
+   "extra_domains": [],
+   "aliases": [
+    "Obama Foundation Leaders"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Acumen Fellows Program",
+   "organiser": "Acumen",
+   "category": "fellowships",
+   "official_url": "https://acumen.org/fellowship/",
+   "domain": "acumen.org",
+   "extra_domains": [],
+   "aliases": [
+    "Acumen Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Atlas Corps",
+   "organiser": "Atlas Corps",
+   "category": "fellowships",
+   "official_url": "https://www.atlascorps.org/",
+   "domain": "atlascorps.org",
+   "extra_domains": [
+    "culturalvistas.org"
+   ],
+   "aliases": [
+    "Atlas Corps Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "redirects to culturalvistas.org"
+  },
+  {
+   "name": "UN Young Professionals Programme",
+   "organiser": "United Nations",
+   "category": "fellowships",
+   "official_url": "https://careers.un.org/",
+   "domain": "un.org",
+   "extra_domains": [],
+   "aliases": [
+    "YPP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "careers.un.org"
+  },
+  {
+   "name": "UN Junior Professional Officer Programme",
+   "organiser": "UN DESA",
+   "category": "fellowships",
+   "official_url": "https://www.un.org/development/desa/jpo/",
+   "domain": "un.org",
+   "extra_domains": [],
+   "aliases": [
+    "JPO"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Yale World Fellows",
+   "organiser": "Yale University",
+   "category": "fellowships",
+   "official_url": "https://worldfellows.yale.edu/",
+   "domain": "yale.edu",
+   "extra_domains": [],
+   "aliases": [
+    "World Fellows"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Mandela Washington Fellowship (YALI)",
+   "organiser": "US Department of State",
+   "category": "fellowships",
+   "official_url": "https://yali.state.gov/",
+   "domain": "yali.state.gov",
+   "extra_domains": [],
+   "aliases": [
+    "YALI",
+    "Mandela Washington"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Schmidt Science Fellows",
+   "organiser": "Schmidt Sciences",
+   "category": "fellowships",
+   "official_url": "https://schmidtsciencefellows.org/",
+   "domain": "schmidtsciencefellows.org",
+   "extra_domains": [],
+   "aliases": [
+    "Schmidt Science Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Rise",
+   "organiser": "Schmidt Futures and Rhodes Trust",
+   "category": "fellowships",
+   "official_url": "https://www.risefortheworld.org/",
+   "domain": "risefortheworld.org",
+   "extra_domains": [],
+   "aliases": [
+    "Rise for the World"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Young India Fellowship",
+   "organiser": "Ashoka University",
+   "category": "fellowships",
+   "official_url": "https://www.ashoka.edu.in/programme/young-india-fellowship/",
+   "domain": "ashoka.edu.in",
+   "extra_domains": [],
+   "aliases": [
+    "YIF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "India; page 403 to bots"
+  },
+  {
+   "name": "Teach For India Fellowship",
+   "organiser": "Teach For India",
+   "category": "fellowships",
+   "official_url": "https://www.teachforindia.org/",
+   "domain": "teachforindia.org",
+   "extra_domains": [],
+   "aliases": [
+    "Teach For India"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India"
+  },
+  {
+   "name": "Teach For All",
+   "organiser": "Teach For All",
+   "category": "fellowships",
+   "official_url": "https://teachforall.org/",
+   "domain": "teachforall.org",
+   "extra_domains": [],
+   "aliases": [
+    "Teach For All"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Open Philanthropy Fellowship",
+   "organiser": "Open Philanthropy",
+   "category": "fellowships",
+   "official_url": "https://www.openphilanthropy.org/",
+   "domain": "openphilanthropy.org",
+   "extra_domains": [],
+   "aliases": [
+    "Open Philanthropy Career Development"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Ashoka Fellowship",
+   "organiser": "Ashoka",
+   "category": "fellowships",
+   "official_url": "https://www.ashoka.org/en-us/program/ashoka-fellowship",
+   "domain": "ashoka.org",
+   "extra_domains": [],
+   "aliases": [
+    "Ashoka Fellows"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Atlantic Fellows",
+   "organiser": "Atlantic Institute",
+   "category": "fellowships",
+   "official_url": "https://www.atlanticfellows.org/",
+   "domain": "atlanticfellows.org",
+   "extra_domains": [],
+   "aliases": [
+    "Atlantic Fellows"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Reuters Institute Journalist Fellowship",
+   "organiser": "University of Oxford",
+   "category": "fellowships",
+   "official_url": "https://reutersinstitute.politics.ox.ac.uk/journalist-fellowship-programme",
+   "domain": "reutersinstitute.politics.ox.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Reuters Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Women Deliver Young Leaders",
+   "organiser": "Women Deliver",
+   "category": "fellowships",
+   "official_url": "https://womendeliver.org/",
+   "domain": "womendeliver.org",
+   "extra_domains": [],
+   "aliases": [
+    "Young Leaders"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Global Shapers Community",
+   "organiser": "World Economic Forum",
+   "category": "fellowships",
+   "official_url": "https://www.globalshapers.org/",
+   "domain": "globalshapers.org",
+   "extra_domains": [],
+   "aliases": [
+    "Global Shapers"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "European Solidarity Corps",
+   "organiser": "European Union",
+   "category": "fellowships",
+   "official_url": "https://youth.europa.eu/solidarity_en",
+   "domain": "youth.europa.eu",
+   "extra_domains": [],
+   "aliases": [
+    "ESC"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Sylff Fellowships",
+   "organiser": "Tokyo Foundation",
+   "category": "fellowships",
+   "official_url": "https://www.sylff.org/",
+   "domain": "sylff.org",
+   "extra_domains": [],
+   "aliases": [
+    "SYLFF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Jardine Scholarship",
+   "organiser": "Jardine Foundation",
+   "category": "fellowships",
+   "official_url": "https://www.jardine-foundation.org/",
+   "domain": "jardine-foundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Jardine Foundation"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Mo Ibrahim Foundation Leadership Fellowship",
+   "organiser": "Mo Ibrahim Foundation",
+   "category": "fellowships",
+   "official_url": "https://mo.ibrahim.foundation/",
+   "domain": "mo.ibrahim.foundation",
+   "extra_domains": [],
+   "aliases": [
+    "Mo Ibrahim Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "TWAS Fellowships",
+   "organiser": "The World Academy of Sciences",
+   "category": "fellowships",
+   "official_url": "https://twas.org/",
+   "domain": "twas.org",
+   "extra_domains": [],
+   "aliases": [
+    "TWAS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "AIMS Master's in Mathematical Sciences",
+   "organiser": "African Institute for Mathematical Sciences",
+   "category": "fellowships",
+   "official_url": "https://aims.ac.za/",
+   "domain": "aims.ac.za",
+   "extra_domains": [],
+   "aliases": [
+    "AIMS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Meta Research PhD Fellowship",
+   "organiser": "Meta",
+   "category": "fellowships",
+   "official_url": "https://research.facebook.com/fellowship/",
+   "domain": "facebook.com",
+   "extra_domains": [],
+   "aliases": [
+    "Meta PhD Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 400,
+   "note": "HTTP 400 to bot fetch"
+  },
+  {
+   "name": "Qualcomm Innovation Fellowship",
+   "organiser": "Qualcomm",
+   "category": "fellowships",
+   "official_url": "https://www.qualcomm.com/research/university-relations/innovation-fellowship",
+   "domain": "qualcomm.com",
+   "extra_domains": [],
+   "aliases": [
+    "QIF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "IBM PhD Fellowship",
+   "organiser": "IBM",
+   "category": "fellowships",
+   "official_url": "https://research.ibm.com/",
+   "domain": "research.ibm.com",
+   "extra_domains": [],
+   "aliases": [
+    "IBM PhD"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "CERN Summer Student Programme",
+   "organiser": "CERN",
+   "category": "research",
+   "official_url": "https://home.cern/summer-student-programme",
+   "domain": "home.cern",
+   "extra_domains": [],
+   "aliases": [
+    "CERN Summer Student"
+   ],
+   "opens_month": 11,
+   "closes_month": 1,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "CERN openlab Summer Student Programme",
+   "organiser": "CERN",
+   "category": "research",
+   "official_url": "https://openlab.cern/",
+   "domain": "openlab.cern",
+   "extra_domains": [],
+   "aliases": [
+    "openlab"
+   ],
+   "opens_month": null,
+   "closes_month": 12,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "DESY Summer Student Programme",
+   "organiser": "DESY",
+   "category": "research",
+   "official_url": "https://summerstudents.desy.de/",
+   "domain": "desy.de",
+   "extra_domains": [],
+   "aliases": [
+    "DESY Summer Student"
+   ],
+   "opens_month": 1,
+   "closes_month": 2,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "EMBL Summer Student Internships",
+   "organiser": "EMBL",
+   "category": "research",
+   "official_url": "https://www.embl.org/about/info/course-and-conference-office/",
+   "domain": "embl.org",
+   "extra_domains": [],
+   "aliases": [
+    "EMBL Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Mitacs Globalink Research Internship",
+   "organiser": "Mitacs",
+   "category": "research",
+   "official_url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+   "domain": "mitacs.ca",
+   "extra_domains": [],
+   "aliases": [
+    "Globalink"
+   ],
+   "opens_month": 9,
+   "closes_month": 9,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "DAAD RISE Germany",
+   "organiser": "DAAD",
+   "category": "research",
+   "official_url": "https://www.daad.de/rise/en/",
+   "domain": "daad.de",
+   "extra_domains": [],
+   "aliases": [
+    "DAAD RISE",
+    "RISE Germany"
+   ],
+   "opens_month": 11,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "DAAD RISE Worldwide",
+   "organiser": "DAAD",
+   "category": "research",
+   "official_url": "https://www.daad.de/rise/en/rise-worldwide/",
+   "domain": "daad.de",
+   "extra_domains": [],
+   "aliases": [
+    "RISE Worldwide"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "OIST Research Internship",
+   "organiser": "OIST",
+   "category": "research",
+   "official_url": "https://www.oist.jp/education/internship",
+   "domain": "oist.jp",
+   "extra_domains": [],
+   "aliases": [
+    "OIST Research Internship Program"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "KAUST Visiting Student Research Program (VSRP)",
+   "organiser": "KAUST",
+   "category": "research",
+   "official_url": "https://vsrp.kaust.edu.sa/",
+   "domain": "kaust.edu.sa",
+   "extra_domains": [],
+   "aliases": [
+    "VSRP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Max Planck Summer of Science",
+   "organiser": "Max Planck Society",
+   "category": "research",
+   "official_url": "https://www.mpg.de/",
+   "domain": "mpg.de",
+   "extra_domains": [],
+   "aliases": [
+    "MPG Summer of Science"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "ETH Student Summer Research Fellowship (SSRF)",
+   "organiser": "ETH Zurich",
+   "category": "research",
+   "official_url": "https://ethz.ch/en/studies/non-degree-programmes/ssrf.html",
+   "domain": "ethz.ch",
+   "extra_domains": [],
+   "aliases": [
+    "ETH SSRF",
+    "ETH Summer Research Fellowship",
+    "ETH Student Summer Research Fellowship",
+    "SSRF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 404,
+   "note": "404 at fetch; URL may have moved"
+  },
+  {
+   "name": "Summer@EPFL",
+   "organiser": "EPFL",
+   "category": "research",
+   "official_url": "https://summer.epfl.ch/",
+   "domain": "epfl.ch",
+   "extra_domains": [],
+   "aliases": [
+    "EPFL Summer Research Programme",
+    "EPFL Summer in the Lab"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Weizmann Institute Kupcinet-Getz International Summer Science School",
+   "organiser": "Weizmann Institute",
+   "category": "research",
+   "official_url": "https://www.weizmann.ac.il/wsos/",
+   "domain": "weizmann.ac.il",
+   "extra_domains": [],
+   "aliases": [
+    "Weizmann Summer Research Program",
+    "Weizmann Institute Summer Research",
+    "Kupcinet-Getz"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "NUS Summer Research Programme",
+   "organiser": "NUS",
+   "category": "research",
+   "official_url": "https://www.nus.edu.sg/",
+   "domain": "nus.edu.sg",
+   "extra_domains": [],
+   "aliases": [
+    "NUS Undergraduate Research"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "NTU Summer Research",
+   "organiser": "Nanyang Technological University",
+   "category": "research",
+   "official_url": "https://www.ntu.edu.sg/",
+   "domain": "ntu.edu.sg",
+   "extra_domains": [],
+   "aliases": [
+    "NTU Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "A*STAR SIPGA",
+   "organiser": "A*STAR",
+   "category": "research",
+   "official_url": "https://www.a-star.edu.sg/scholarships",
+   "domain": "a-star.edu.sg",
+   "extra_domains": [],
+   "aliases": [
+    "Singapore International Pre-Graduate Award"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "RIKEN International Program Associate",
+   "organiser": "RIKEN",
+   "category": "research",
+   "official_url": "https://www.riken.jp/en/careers/programs/ipa/",
+   "domain": "riken.jp",
+   "extra_domains": [],
+   "aliases": [
+    "RIKEN IPA"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "UTokyo UTRIP",
+   "organiser": "University of Tokyo",
+   "category": "research",
+   "official_url": "https://www.u-tokyo.ac.jp/en/",
+   "domain": "u-tokyo.ac.jp",
+   "extra_domains": [],
+   "aliases": [
+    "UTRIP",
+    "UTokyo Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Kyoto University Summer Programs",
+   "organiser": "Kyoto University",
+   "category": "research",
+   "official_url": "https://www.kyoto-u.ac.jp/en",
+   "domain": "kyoto-u.ac.jp",
+   "extra_domains": [],
+   "aliases": [
+    "Kyoto Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Charpak Lab and Scholarship Programmes",
+   "organiser": "Campus France / INDE",
+   "category": "research",
+   "official_url": "https://www.campusfrance.org/en",
+   "domain": "campusfrance.org",
+   "extra_domains": [],
+   "aliases": [
+    "Charpak"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "ISTernship",
+   "organiser": "Institute of Science and Technology Austria",
+   "category": "research",
+   "official_url": "https://istern.ista.ac.at/",
+   "domain": "ista.ac.at",
+   "extra_domains": [],
+   "aliases": [
+    "IST Austria Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "TUM Global Visiting Student Programs",
+   "organiser": "Technical University of Munich",
+   "category": "research",
+   "official_url": "https://www.tum.de/en/",
+   "domain": "tum.de",
+   "extra_domains": [],
+   "aliases": [
+    "TUM"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Fields Undergraduate Summer Research Program",
+   "organiser": "Fields Institute",
+   "category": "research",
+   "official_url": "https://www.fields.utoronto.ca/",
+   "domain": "fields.utoronto.ca",
+   "extra_domains": [],
+   "aliases": [
+    "Fields USRP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Perimeter Institute Undergraduate Programs",
+   "organiser": "Perimeter Institute",
+   "category": "research",
+   "official_url": "https://perimeterinstitute.ca/",
+   "domain": "perimeterinstitute.ca",
+   "extra_domains": [],
+   "aliases": [
+    "Perimeter"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "UNSW Summer Research",
+   "organiser": "UNSW Sydney",
+   "category": "research",
+   "official_url": "https://www.unsw.edu.au/",
+   "domain": "unsw.edu.au",
+   "extra_domains": [],
+   "aliases": [
+    "UNSW Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "ANU Summer Research Scholarship",
+   "organiser": "Australian National University",
+   "category": "research",
+   "official_url": "https://www.anu.edu.au/study/scholarships",
+   "domain": "anu.edu.au",
+   "extra_domains": [],
+   "aliases": [
+    "ANU Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Monash Summer Research",
+   "organiser": "Monash University",
+   "category": "research",
+   "official_url": "https://www.monash.edu/",
+   "domain": "monash.edu",
+   "extra_domains": [],
+   "aliases": [
+    "Monash Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Tsinghua Summer Research",
+   "organiser": "Tsinghua University",
+   "category": "research",
+   "official_url": "https://www.tsinghua.edu.cn/en/",
+   "domain": "tsinghua.edu.cn",
+   "extra_domains": [],
+   "aliases": [
+    "Tsinghua Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "IISc Summer Research Fellowship",
+   "organiser": "Indian Institute of Science",
+   "category": "research",
+   "official_url": "https://iisc.ac.in/",
+   "domain": "iisc.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IISc Summer Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 301,
+   "note": "India"
+  },
+  {
+   "name": "IAS Summer Research Fellowship Programme",
+   "organiser": "Indian Academy of Sciences",
+   "category": "research",
+   "official_url": "https://www.ias.ac.in/Initiatives/Summer_Research_Fellowship/",
+   "domain": "ias.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "SRFP",
+    "IAS SRFP",
+    "IAS Summer Research Fellowship SRFP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India"
+  },
+  {
+   "name": "TIFR Visiting Students Research Programme",
+   "organiser": "TIFR",
+   "category": "research",
+   "official_url": "https://www.tifr.res.in/",
+   "domain": "tifr.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "VSRP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "JNCASR Summer Research Fellowship",
+   "organiser": "JNCASR",
+   "category": "research",
+   "official_url": "https://www.jncasr.ac.in/",
+   "domain": "jncasr.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "JNCASR SRFP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "IIT Kanpur SURGE",
+   "organiser": "IIT Kanpur",
+   "category": "research",
+   "official_url": "https://surge.iitk.ac.in/",
+   "domain": "iitk.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "SURGE"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Wellcome Sanger Institute Summer Studentship",
+   "organiser": "Wellcome Sanger Institute",
+   "category": "research",
+   "official_url": "https://www.sanger.ac.uk/",
+   "domain": "sanger.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Sanger Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "ESO Summer Research Programme",
+   "organiser": "European Southern Observatory",
+   "category": "research",
+   "official_url": "https://www.eso.org/sci/meetings.html",
+   "domain": "eso.org",
+   "extra_domains": [],
+   "aliases": [
+    "ESO Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Imperial College UROP",
+   "organiser": "Imperial College London",
+   "category": "research",
+   "official_url": "https://www.imperial.ac.uk/urop/",
+   "domain": "imperial.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "UROP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Vienna BioCenter Summer School",
+   "organiser": "Vienna BioCenter",
+   "category": "research",
+   "official_url": "https://www.viennabiocenter.org/",
+   "domain": "viennabiocenter.org",
+   "extra_domains": [],
+   "aliases": [
+    "VBC Summer School"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "ICTP Diploma Programme",
+   "organiser": "ICTP",
+   "category": "research",
+   "official_url": "https://www.ictp.it/",
+   "domain": "ictp.it",
+   "extra_domains": [],
+   "aliases": [
+    "ICTP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "HKUST Summer Research",
+   "organiser": "HKUST",
+   "category": "research",
+   "official_url": "https://hkust.edu.hk/",
+   "domain": "hkust.edu.hk",
+   "extra_domains": [],
+   "aliases": [
+    "HKUST Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "United Nations Internship Programme",
+   "organiser": "United Nations",
+   "category": "internships",
+   "official_url": "https://careers.un.org/internships",
+   "domain": "un.org",
+   "extra_domains": [],
+   "aliases": [
+    "UN Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "World Bank Group Internship Program",
+   "organiser": "World Bank",
+   "category": "internships",
+   "official_url": "https://www.worldbank.org/en/about/careers/programs-and-internships/internship",
+   "domain": "worldbank.org",
+   "extra_domains": [],
+   "aliases": [
+    "World Bank Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "IMF Internship Program",
+   "organiser": "IMF",
+   "category": "internships",
+   "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+   "domain": "imf.org",
+   "extra_domains": [],
+   "aliases": [
+    "IMF Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "WHO Internship Programme",
+   "organiser": "World Health Organization",
+   "category": "internships",
+   "official_url": "https://www.who.int/careers/internship-programme",
+   "domain": "who.int",
+   "extra_domains": [],
+   "aliases": [
+    "WHO Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "UNICEF Internships",
+   "organiser": "UNICEF",
+   "category": "internships",
+   "official_url": "https://www.unicef.org/careers/internships",
+   "domain": "unicef.org",
+   "extra_domains": [],
+   "aliases": [
+    "UNICEF Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "OECD Internships",
+   "organiser": "OECD",
+   "category": "internships",
+   "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+   "domain": "oecd.org",
+   "extra_domains": [],
+   "aliases": [
+    "OECD Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "European Commission Blue Book Traineeships",
+   "organiser": "European Commission",
+   "category": "internships",
+   "official_url": "https://traineeships.ec.europa.eu/",
+   "domain": "traineeships.ec.europa.eu",
+   "extra_domains": [
+    "commission.europa.eu"
+   ],
+   "aliases": [
+    "Blue Book Traineeship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "ECB Internships",
+   "organiser": "European Central Bank",
+   "category": "internships",
+   "official_url": "https://www.ecb.europa.eu/careers/html/index.en.html",
+   "domain": "ecb.europa.eu",
+   "extra_domains": [],
+   "aliases": [
+    "ECB Traineeship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "EPO Internships",
+   "organiser": "European Patent Office",
+   "category": "internships",
+   "official_url": "https://www.epo.org/en/jobs",
+   "domain": "epo.org",
+   "extra_domains": [],
+   "aliases": [
+    "EPO Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "CERN Technical Student Programme",
+   "organiser": "CERN",
+   "category": "internships",
+   "official_url": "https://careers.cern/technical-students",
+   "domain": "careers.cern",
+   "extra_domains": [
+    "home.cern"
+   ],
+   "aliases": [
+    "Technical Student"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "ESA Young Graduate Trainee",
+   "organiser": "European Space Agency",
+   "category": "internships",
+   "official_url": "https://www.esa.int/About_Us/Careers_at_ESA",
+   "domain": "esa.int",
+   "extra_domains": [],
+   "aliases": [
+    "ESA YGT"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "UNESCO Internships",
+   "organiser": "UNESCO",
+   "category": "internships",
+   "official_url": "https://www.unesco.org/en/careers",
+   "domain": "unesco.org",
+   "extra_domains": [],
+   "aliases": [
+    "UNESCO Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "UNDP Internships",
+   "organiser": "UNDP",
+   "category": "internships",
+   "official_url": "https://www.undp.org/careers/internship",
+   "domain": "undp.org",
+   "extra_domains": [],
+   "aliases": [
+    "UNDP Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "ILO Internships",
+   "organiser": "International Labour Organization",
+   "category": "internships",
+   "official_url": "https://jobs.ilo.org/",
+   "domain": "ilo.org",
+   "extra_domains": [],
+   "aliases": [
+    "ILO Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "WTO Internship Programme",
+   "organiser": "World Trade Organization",
+   "category": "internships",
+   "official_url": "https://www.wto.org/english/thewto_e/vacan_e/vacan_e.htm",
+   "domain": "wto.org",
+   "extra_domains": [],
+   "aliases": [
+    "WTO Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Asian Development Bank Internship",
+   "organiser": "Asian Development Bank",
+   "category": "internships",
+   "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+   "domain": "adb.org",
+   "extra_domains": [],
+   "aliases": [
+    "ADB Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "WIPO Internships",
+   "organiser": "WIPO",
+   "category": "internships",
+   "official_url": "https://www.wipo.int/",
+   "domain": "wipo.int",
+   "extra_domains": [],
+   "aliases": [
+    "WIPO Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Google Summer of Code",
+   "organiser": "Google",
+   "category": "open_source",
+   "official_url": "https://summerofcode.withgoogle.com/",
+   "domain": "summerofcode.withgoogle.com",
+   "extra_domains": [],
+   "aliases": [
+    "GSoC"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Outreachy",
+   "organiser": "Software Freedom Conservancy",
+   "category": "open_source",
+   "official_url": "https://www.outreachy.org/",
+   "domain": "outreachy.org",
+   "extra_domains": [],
+   "aliases": [
+    "Outreachy Internships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "LFX Mentorship",
+   "organiser": "Linux Foundation",
+   "category": "open_source",
+   "official_url": "https://lfx.linuxfoundation.org/tools/mentorship/",
+   "domain": "lfx.linuxfoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Linux Foundation Mentorship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Hacktoberfest",
+   "organiser": "DigitalOcean",
+   "category": "open_source",
+   "official_url": "https://hacktoberfest.com/",
+   "domain": "hacktoberfest.com",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Google Season of Docs",
+   "organiser": "Google",
+   "category": "open_source",
+   "official_url": "https://developers.google.com/season-of-docs",
+   "domain": "developers.google.com",
+   "extra_domains": [],
+   "aliases": [
+    "Season of Docs"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Summer of Bitcoin",
+   "organiser": "Summer of Bitcoin",
+   "category": "open_source",
+   "official_url": "https://www.summerofbitcoin.org/",
+   "domain": "summerofbitcoin.org",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "GirlScript Summer of Code",
+   "organiser": "GirlScript Foundation",
+   "category": "open_source",
+   "official_url": "https://gssoc.girlscript.tech/",
+   "domain": "gssoc.girlscript.tech",
+   "extra_domains": [
+    "gssoc.girlscript.org"
+   ],
+   "aliases": [
+    "GSSoC"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "redirects to gssoc.girlscript.org"
+  },
+  {
+   "name": "Hyperledger Mentorship",
+   "organiser": "Linux Foundation",
+   "category": "open_source",
+   "official_url": "https://wiki.hyperledger.org/display/INTERN",
+   "domain": "wiki.hyperledger.org",
+   "extra_domains": [
+    "lf-hyperledger.atlassian.net"
+   ],
+   "aliases": [
+    "Hyperledger"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "redirects to lf-hyperledger.atlassian.net"
+  },
+  {
+   "name": "Rails Girls Summer of Code",
+   "organiser": "Rails Girls Summer of Code",
+   "category": "open_source",
+   "official_url": "https://railsgirlssummerofcode.org/",
+   "domain": "railsgirlssummerofcode.org",
+   "extra_domains": [],
+   "aliases": [
+    "RGSoC"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Open Source Promotion Plan",
+   "organiser": "ISCAS",
+   "category": "open_source",
+   "official_url": "https://summer-ospp.ac.cn/",
+   "domain": "summer-ospp.ac.cn",
+   "extra_domains": [
+    "summer.ospp.ac.cn"
+   ],
+   "aliases": [
+    "OSPP",
+    "Summer 2021"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "redirects to summer.ospp.ac.cn"
+  },
+  {
+   "name": "Season of KDE",
+   "organiser": "KDE",
+   "category": "open_source",
+   "official_url": "https://season.kde.org/",
+   "domain": "season.kde.org",
+   "extra_domains": [
+    "mentorship.kde.org"
+   ],
+   "aliases": [
+    "Season of KDE"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "redirects to mentorship.kde.org"
+  },
+  {
+   "name": "FOSS United Hack",
+   "organiser": "FOSS United",
+   "category": "open_source",
+   "official_url": "https://fossunited.org/",
+   "domain": "fossunited.org",
+   "extra_domains": [],
+   "aliases": [
+    "FOSS United"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "CNCF Mentoring",
+   "organiser": "CNCF",
+   "category": "open_source",
+   "official_url": "https://www.cncf.io/community/mentoring/",
+   "domain": "cncf.io",
+   "extra_domains": [],
+   "aliases": [
+    "CNCF Mentoring Programs"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 404,
+   "note": "404 at fetch; URL may have moved"
+  },
+  {
+   "name": "Apache Summer Mentoring",
+   "organiser": "Apache Software Foundation",
+   "category": "open_source",
+   "official_url": "https://community.apache.org/gsoc/",
+   "domain": "community.apache.org",
+   "extra_domains": [],
+   "aliases": [
+    "Apache Mentoring"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "GNOME Foundation Outreach Internships",
+   "organiser": "GNOME",
+   "category": "open_source",
+   "official_url": "https://www.gnome.org/",
+   "domain": "gnome.org",
+   "extra_domains": [],
+   "aliases": [
+    "GNOME Internships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Wikimedia Hackathon",
+   "organiser": "Wikimedia Foundation",
+   "category": "open_source",
+   "official_url": "https://www.mediawiki.org/wiki/Wikimedia_Hackathon",
+   "domain": "mediawiki.org",
+   "extra_domains": [],
+   "aliases": [
+    "Wikimedia Hackathons"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "JetBrains Student Program",
+   "organiser": "JetBrains",
+   "category": "community",
+   "official_url": "https://www.jetbrains.com/community/education/",
+   "domain": "jetbrains.com",
+   "extra_domains": [],
+   "aliases": [
+    "JetBrains Student"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Microsoft Imagine Cup",
+   "organiser": "Microsoft",
+   "category": "hackathons",
+   "official_url": "https://imaginecup.microsoft.com/",
+   "domain": "imaginecup.microsoft.com",
+   "extra_domains": [],
+   "aliases": [
+    "Imagine Cup"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Google Solution Challenge",
+   "organiser": "Google",
+   "category": "hackathons",
+   "official_url": "https://developers.google.com/community/gdsc-solution-challenge",
+   "domain": "developers.google.com",
+   "extra_domains": [],
+   "aliases": [
+    "Solution Challenge",
+    "GDSC Solution Challenge"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "NASA International Space Apps Challenge",
+   "organiser": "NASA",
+   "category": "hackathons",
+   "official_url": "https://www.spaceappschallenge.org/",
+   "domain": "spaceappschallenge.org",
+   "extra_domains": [],
+   "aliases": [
+    "NASA Space Apps"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "connection failed at fetch"
+  },
+  {
+   "name": "ETHGlobal",
+   "organiser": "ETHGlobal",
+   "category": "hackathons",
+   "official_url": "https://ethglobal.com/",
+   "domain": "ethglobal.com",
+   "extra_domains": [],
+   "aliases": [
+    "ETHGlobal Hackathon"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Smart India Hackathon",
+   "organiser": "Government of India",
+   "category": "hackathons",
+   "official_url": "https://www.sih.gov.in/",
+   "domain": "sih.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "SIH"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "India; page 403 to bots"
+  },
+  {
+   "name": "Hack the North",
+   "organiser": "University of Waterloo",
+   "category": "hackathons",
+   "official_url": "https://hackthenorth.com/",
+   "domain": "hackthenorth.com",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "JunctionX",
+   "organiser": "Junction",
+   "category": "hackathons",
+   "official_url": "https://www.hackjunction.com/",
+   "domain": "hackjunction.com",
+   "extra_domains": [],
+   "aliases": [
+    "Junction"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "HackZurich",
+   "organiser": "HackZurich",
+   "category": "hackathons",
+   "official_url": "https://www.hackzurich.com/",
+   "domain": "hackzurich.com",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Devfolio ETHIndia",
+   "organiser": "Devfolio",
+   "category": "hackathons",
+   "official_url": "https://ethindia.co/",
+   "domain": "ethindia.co",
+   "extra_domains": [],
+   "aliases": [
+    "ETHIndia"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "AngelHack",
+   "organiser": "AngelHack",
+   "category": "hackathons",
+   "official_url": "https://angelhack.com/",
+   "domain": "angelhack.com",
+   "extra_domains": [],
+   "aliases": [
+    "Angelhack"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Global Game Jam",
+   "organiser": "Global Game Jam",
+   "category": "hackathons",
+   "official_url": "https://globalgamejam.org/",
+   "domain": "globalgamejam.org",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Solana Hackathon Colosseum",
+   "organiser": "Colosseum",
+   "category": "hackathons",
+   "official_url": "https://www.colosseum.org/",
+   "domain": "colosseum.org",
+   "extra_domains": [
+    "colosseum.com"
+   ],
+   "aliases": [
+    "Colosseum"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "redirects to colosseum.com"
+  },
+  {
+   "name": "NLnet Funding",
+   "organiser": "NLnet Foundation",
+   "category": "grants",
+   "official_url": "https://nlnet.nl/",
+   "domain": "nlnet.nl",
+   "extra_domains": [],
+   "aliases": [
+    "NGI Zero",
+    "NLnet"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Sovereign Tech Fund",
+   "organiser": "Sovereign Tech Agency",
+   "category": "grants",
+   "official_url": "https://www.sovereign.tech/",
+   "domain": "sovereign.tech",
+   "extra_domains": [],
+   "aliases": [
+    "Sovereign Tech Fund"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Emergent Ventures",
+   "organiser": "Mercatus Center",
+   "category": "grants",
+   "official_url": "https://www.mercatus.org/emergent-ventures",
+   "domain": "mercatus.org",
+   "extra_domains": [],
+   "aliases": [
+    "Emergent Ventures"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "GitHub Secure Open Source Fund",
+   "organiser": "GitHub",
+   "category": "grants",
+   "official_url": "https://github.blog/open-source/maintainers/securing-the-supply-chain-at-scale-github-secure-open-source-fund/",
+   "domain": "github.blog",
+   "extra_domains": [
+    "github.blog",
+    "github.com"
+   ],
+   "aliases": [
+    "Secure Open Source Fund"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 404,
+   "note": "404 at fetch; URL may have moved"
+  },
+  {
+   "name": "Gitcoin Grants",
+   "organiser": "Gitcoin",
+   "category": "grants",
+   "official_url": "https://www.gitcoin.co/",
+   "domain": "gitcoin.co",
+   "extra_domains": [],
+   "aliases": [
+    "Gitcoin"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Open Technology Fund",
+   "organiser": "Open Technology Fund",
+   "category": "grants",
+   "official_url": "https://www.opentech.fund/",
+   "domain": "opentech.fund",
+   "extra_domains": [],
+   "aliases": [
+    "Internet Freedom Fund"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Ethereum Foundation Ecosystem Support Program",
+   "organiser": "Ethereum Foundation",
+   "category": "grants",
+   "official_url": "https://esp.ethereum.foundation/",
+   "domain": "esp.ethereum.foundation",
+   "extra_domains": [],
+   "aliases": [
+    "Ecosystem Support Program"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Prototype Fund",
+   "organiser": "Open Knowledge Foundation Germany",
+   "category": "grants",
+   "official_url": "https://prototypefund.de/en/",
+   "domain": "prototypefund.de",
+   "extra_domains": [],
+   "aliases": [
+    "Prototype Fund"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "page 403 to bots"
+  },
+  {
+   "name": "Wikimedia Foundation Grants",
+   "organiser": "Wikimedia Foundation",
+   "category": "grants",
+   "official_url": "https://meta.wikimedia.org/wiki/Grants:Start",
+   "domain": "meta.wikimedia.org",
+   "extra_domains": [],
+   "aliases": [
+    "Wikimedia Grants"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Python Software Foundation Grants",
+   "organiser": "Python Software Foundation",
+   "category": "grants",
+   "official_url": "https://www.python.org/psf/grants/",
+   "domain": "python.org",
+   "extra_domains": [
+    "python.org",
+    "pyfound.org"
+   ],
+   "aliases": [
+    "PSF Grants"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Shuttleworth Foundation Fellowship",
+   "organiser": "Shuttleworth Foundation",
+   "category": "grants",
+   "official_url": "https://shuttleworthfoundation.org/",
+   "domain": "shuttleworthfoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Shuttleworth Foundation Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Awesome Foundation Grants",
+   "organiser": "Awesome Foundation",
+   "category": "grants",
+   "official_url": "https://www.awesomefoundation.org/",
+   "domain": "awesomefoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Awesome Foundation"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Open Society Foundations Grants",
+   "organiser": "Open Society Foundations",
+   "category": "grants",
+   "official_url": "https://www.opensocietyfoundations.org/",
+   "domain": "opensocietyfoundations.org",
+   "extra_domains": [],
+   "aliases": [
+    "Open Society Foundations Grants"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Filecoin Foundation Grants",
+   "organiser": "Filecoin Foundation",
+   "category": "grants",
+   "official_url": "https://fil.org/grants",
+   "domain": "fil.org",
+   "extra_domains": [],
+   "aliases": [
+    "Filecoin Grants"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 429,
+   "note": "429 rate-limited at fetch"
+  },
+  {
+   "name": "Solana Foundation Grants",
+   "organiser": "Solana Foundation",
+   "category": "grants",
+   "official_url": "https://solana.org/grants-funding",
+   "domain": "solana.org",
+   "extra_domains": [],
+   "aliases": [
+    "Solana Grants"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Protocol Labs Grants",
+   "organiser": "Protocol Labs",
+   "category": "grants",
+   "official_url": "https://www.protocol.ai/",
+   "domain": "protocol.ai",
+   "extra_domains": [
+    "pl.xyz"
+   ],
+   "aliases": [
+    "Protocol Labs Grants"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "redirects to pl.xyz"
+  },
+  {
+   "name": "Horizon Europe EIC Pathfinder",
+   "organiser": "European Commission",
+   "category": "grants",
+   "official_url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-pathfinder_en",
+   "domain": "eic.ec.europa.eu",
+   "extra_domains": [],
+   "aliases": [
+    "EIC Accelerator",
+    "EIC Pathfinder"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Wellcome Trust Grants",
+   "organiser": "Wellcome Trust",
+   "category": "grants",
+   "official_url": "https://wellcome.org/grant-funding",
+   "domain": "wellcome.org",
+   "extra_domains": [],
+   "aliases": [
+    "Wellcome Funding"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Tony Elumelu Foundation Entrepreneurship Programme",
+   "organiser": "Tony Elumelu Foundation",
+   "category": "grants",
+   "official_url": "https://www.tefconnect.com/",
+   "domain": "tefconnect.com",
+   "extra_domains": [],
+   "aliases": [
+    "TEF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Antler Residency",
+   "organiser": "Antler",
+   "category": "startup",
+   "official_url": "https://www.antler.co/",
+   "domain": "antler.co",
+   "extra_domains": [],
+   "aliases": [
+    "Antler"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Entrepreneur First",
+   "organiser": "Entrepreneur First",
+   "category": "startup",
+   "official_url": "https://www.joinef.com/",
+   "domain": "joinef.com",
+   "extra_domains": [],
+   "aliases": [
+    "EF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Google for Startups Accelerator",
+   "organiser": "Google",
+   "category": "startup",
+   "official_url": "https://startup.google.com/accelerator/",
+   "domain": "startup.google.com",
+   "extra_domains": [],
+   "aliases": [
+    "Google for Startups"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Startup India Seed Fund Scheme",
+   "organiser": "DPIIT",
+   "category": "startup",
+   "official_url": "https://seedfund.startupindia.gov.in/",
+   "domain": "startupindia.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Startup India"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India"
+  },
+  {
+   "name": "Sequoia Surge",
+   "organiser": "Sequoia Capital India",
+   "category": "startup",
+   "official_url": "https://surgeahead.com/",
+   "domain": "surgeahead.com",
+   "extra_domains": [
+    "surge.peakxv.com"
+   ],
+   "aliases": [
+    "Surge"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "redirects to surge.peakxv.com"
+  },
+  {
+   "name": "Axilor Ventures Accelerator",
+   "organiser": "Axilor",
+   "category": "startup",
+   "official_url": "https://axilor.com/",
+   "domain": "axilor.com",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Station F Founders Program",
+   "organiser": "Station F",
+   "category": "startup",
+   "official_url": "https://stationf.co/programs/",
+   "domain": "stationf.co",
+   "extra_domains": [],
+   "aliases": [
+    "Founders Program"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Seedcamp",
+   "organiser": "Seedcamp",
+   "category": "startup",
+   "official_url": "https://seedcamp.com/",
+   "domain": "seedcamp.com",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Flat6Labs",
+   "organiser": "Flat6Labs",
+   "category": "startup",
+   "official_url": "https://www.flat6labs.com/",
+   "domain": "flat6labs.com",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Wayra",
+   "organiser": "Telefonica",
+   "category": "startup",
+   "official_url": "https://www.wayra.com/",
+   "domain": "wayra.com",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  },
+  {
+   "name": "Startupbootcamp",
+   "organiser": "Startupbootcamp",
+   "category": "startup",
+   "official_url": "https://www.startupbootcamp.org/",
+   "domain": "startupbootcamp.org",
+   "extra_domains": [],
+   "aliases": [],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": ""
+  }
+ ]
+}

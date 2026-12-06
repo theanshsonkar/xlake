@@ -47,7 +47,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p coverage_shards
-          for CAT in scholarships fellowships research grants hackathons open_source community; do
+          for CAT in scholarships fellowships research grants hackathons open_source community startup; do
             aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/$CAT.json" "coverage_shards/$CAT.json" \
               || echo "::warning::shard $CAT download failed"
           done

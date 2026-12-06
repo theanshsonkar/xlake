@@ -31,7 +31,7 @@ CATEGORIES = ["fellowships", "scholarships", "grants", "research", "startup",
 REGIONS = ("india", "us", "international")
 CORE_CATEGORIES = ("scholarships", "fellowships", "research")
 BENCH_CATEGORIES = ("scholarships", "fellowships", "research", "internships",
-                    "hackathons", "open_source", "community", "grants")
+                    "hackathons", "open_source", "community", "grants", "startup")
 ROWS_FROM_D1 = ("internships",)  # served rows are passed in by the caller, not read from shards
 STALE_DAYS = 14
 DATE_TOLERANCE_MONTHS = 1

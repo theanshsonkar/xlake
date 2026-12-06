@@ -1,0 +1,3891 @@
+{
+ "region": "india",
+ "updated": "2026-12-06",
+ "items": [
+  {
+   "name": "National Scholarship Portal",
+   "organiser": "Ministry of Electronics and IT (NIC)",
+   "category": "scholarships",
+   "official_url": "https://scholarships.gov.in/",
+   "domain": "scholarships.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "NSP"
+   ],
+   "opens_month": 6,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "hosts most central schemes"
+  },
+  {
+   "name": "Post Matric Scholarship for SC Students",
+   "organiser": "Ministry of Social Justice and Empowerment",
+   "category": "scholarships",
+   "official_url": "https://socialjustice.gov.in/",
+   "domain": "socialjustice.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "PMS-SC",
+    "Post-Matric Scholarship SC"
+   ],
+   "opens_month": 6,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "applied via NSP"
+  },
+  {
+   "name": "Post Matric Scholarship for ST Students",
+   "organiser": "Ministry of Tribal Affairs",
+   "category": "scholarships",
+   "official_url": "https://tribal.nic.in/",
+   "domain": "tribal.nic.in",
+   "extra_domains": [],
+   "aliases": [
+    "PMS-ST",
+    "Post-Matric Scholarship ST"
+   ],
+   "opens_month": 6,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "applied via NSP; unreachable from bot"
+  },
+  {
+   "name": "Post Matric Scholarship for Minorities",
+   "organiser": "Ministry of Minority Affairs",
+   "category": "scholarships",
+   "official_url": "https://minorityaffairs.gov.in/",
+   "domain": "minorityaffairs.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "PMS Minorities"
+   ],
+   "opens_month": 6,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "applied via NSP; unreachable from bot"
+  },
+  {
+   "name": "Merit-cum-Means Scholarship for Minorities",
+   "organiser": "Ministry of Minority Affairs",
+   "category": "scholarships",
+   "official_url": "https://minorityaffairs.gov.in/",
+   "domain": "minorityaffairs.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "MCM Scholarship"
+   ],
+   "opens_month": 6,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "applied via NSP; unreachable from bot"
+  },
+  {
+   "name": "Pre-Matric Scholarship for Minorities",
+   "organiser": "Ministry of Minority Affairs",
+   "category": "scholarships",
+   "official_url": "https://minorityaffairs.gov.in/",
+   "domain": "minorityaffairs.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Pre-Matric Minorities"
+   ],
+   "opens_month": 6,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "applied via NSP; unreachable from bot"
+  },
+  {
+   "name": "PM YASASVI (OBC/EBC/DNT)",
+   "organiser": "Ministry of Social Justice and Empowerment",
+   "category": "scholarships",
+   "official_url": "https://socialjustice.gov.in/",
+   "domain": "socialjustice.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "PM YASASVI",
+    "YASASVI Entrance Test",
+    "YET"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "YET (NTA) reportedly discontinued; via NSP"
+  },
+  {
+   "name": "Central Sector Scheme of Scholarships for College and University Students",
+   "organiser": "Ministry of Education",
+   "category": "scholarships",
+   "official_url": "https://www.education.gov.in/",
+   "domain": "education.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "CSSS",
+    "Central Sector Scholarship"
+   ],
+   "opens_month": 8,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "applied via NSP"
+  },
+  {
+   "name": "National Means-cum-Merit Scholarship",
+   "organiser": "Ministry of Education",
+   "category": "scholarships",
+   "official_url": "https://www.education.gov.in/",
+   "domain": "education.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "NMMSS",
+    "NMMS"
+   ],
+   "opens_month": 8,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "class 8 students; via NSP"
+  },
+  {
+   "name": "Prime Minister's Special Scholarship Scheme J&K and Ladakh",
+   "organiser": "AICTE",
+   "category": "scholarships",
+   "official_url": "https://www.aicte-india.org/",
+   "domain": "aicte-india.org",
+   "extra_domains": [],
+   "aliases": [
+    "PM-USP",
+    "PMSSS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "AICTE-run; check status; unreachable from bot"
+  },
+  {
+   "name": "Begum Hazrat Mahal National Scholarship",
+   "organiser": "Maulana Azad Education Foundation",
+   "category": "scholarships",
+   "official_url": "https://maef.nic.in/",
+   "domain": "maef.nic.in",
+   "extra_domains": [],
+   "aliases": [
+    "MAEF Begum Hazrat Mahal"
+   ],
+   "opens_month": 8,
+   "closes_month": 10,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "girls from minorities; unreachable from bot"
+  },
+  {
+   "name": "Maulana Azad National Fellowship for Minority Students",
+   "organiser": "Ministry of Minority Affairs / UGC",
+   "category": "fellowships",
+   "official_url": "https://www.ugc.gov.in/",
+   "domain": "ugc.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "MANF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "check scheme status"
+  },
+  {
+   "name": "ISHAN UDAY",
+   "organiser": "University Grants Commission",
+   "category": "scholarships",
+   "official_url": "https://www.ugc.gov.in/",
+   "domain": "ugc.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Ishan Uday Special Scholarship NE Region"
+   ],
+   "opens_month": 8,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "North East students"
+  },
+  {
+   "name": "PG Indira Gandhi Scholarship for Single Girl Child",
+   "organiser": "University Grants Commission",
+   "category": "scholarships",
+   "official_url": "https://www.ugc.gov.in/",
+   "domain": "ugc.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "PG Indira Gandhi Single Girl Child"
+   ],
+   "opens_month": 8,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "via NSP"
+  },
+  {
+   "name": "Savitribai Jyotirao Phule Single Girl Child Fellowship",
+   "organiser": "University Grants Commission",
+   "category": "fellowships",
+   "official_url": "https://www.ugc.gov.in/",
+   "domain": "ugc.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "SJSGC"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "PhD single girl child"
+  },
+  {
+   "name": "Prime Minister's Scholarship Scheme (CAPF/RPF/Ex-servicemen)",
+   "organiser": "Kendriya Sainik Board",
+   "category": "scholarships",
+   "official_url": "https://ksb.gov.in/",
+   "domain": "ksb.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "PMSS",
+    "KSB PM Scholarship"
+   ],
+   "opens_month": 7,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "wards of ex-servicemen; unreachable from bot"
+  },
+  {
+   "name": "Pragati Scholarship for Girls (Technical Education)",
+   "organiser": "AICTE",
+   "category": "scholarships",
+   "official_url": "https://www.aicte-india.org/schemes/students-development-schemes",
+   "domain": "aicte-india.org",
+   "extra_domains": [],
+   "aliases": [
+    "AICTE Pragati"
+   ],
+   "opens_month": 8,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "via NSP; unreachable from bot"
+  },
+  {
+   "name": "Saksham Scholarship for Specially Abled",
+   "organiser": "AICTE",
+   "category": "scholarships",
+   "official_url": "https://www.aicte-india.org/schemes/students-development-schemes",
+   "domain": "aicte-india.org",
+   "extra_domains": [],
+   "aliases": [
+    "AICTE Saksham"
+   ],
+   "opens_month": 8,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "via NSP; unreachable from bot"
+  },
+  {
+   "name": "Swanath Scholarship",
+   "organiser": "AICTE",
+   "category": "scholarships",
+   "official_url": "https://www.aicte-india.org/schemes/students-development-schemes",
+   "domain": "aicte-india.org",
+   "extra_domains": [],
+   "aliases": [
+    "AICTE Swanath"
+   ],
+   "opens_month": 8,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "orphans, wards of COVID victims; unreachable from bot"
+  },
+  {
+   "name": "AICTE PG (GATE/GPAT) Scholarship",
+   "organiser": "AICTE",
+   "category": "scholarships",
+   "official_url": "https://www.aicte-india.org/schemes/students-development-schemes",
+   "domain": "aicte-india.org",
+   "extra_domains": [],
+   "aliases": [
+    "PG GATE Scholarship",
+    "AICTE PG Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "monthly stipend for M.Tech/M.Pharm; unreachable from bot"
+  },
+  {
+   "name": "DST INSPIRE Scholarship for Higher Education (SHE)",
+   "organiser": "Department of Science and Technology",
+   "category": "scholarships",
+   "official_url": "https://online-inspire.gov.in/",
+   "domain": "online-inspire.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "INSPIRE-SHE",
+    "INSPIRE SHE"
+   ],
+   "opens_month": 8,
+   "closes_month": 12,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "for BSc/MSc natural sciences; unreachable from bot"
+  },
+  {
+   "name": "National Overseas Scholarship for SC Students",
+   "organiser": "Ministry of Social Justice and Empowerment",
+   "category": "scholarships",
+   "official_url": "https://www.nosmsje.gov.in/",
+   "domain": "nosmsje.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "NOS SC"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "overseas Masters/PhD; unreachable from bot"
+  },
+  {
+   "name": "National Overseas Scholarship for ST Students",
+   "organiser": "Ministry of Tribal Affairs",
+   "category": "scholarships",
+   "official_url": "https://tribal.nic.in/",
+   "domain": "tribal.nic.in",
+   "extra_domains": [],
+   "aliases": [
+    "NOS ST"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "overseas study; unreachable from bot"
+  },
+  {
+   "name": "Top Class Education Scheme for SC Students",
+   "organiser": "Ministry of Social Justice and Empowerment",
+   "category": "scholarships",
+   "official_url": "https://socialjustice.gov.in/",
+   "domain": "socialjustice.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Top Class SC"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "premier institutes"
+  },
+  {
+   "name": "Scholarship for Students with Disabilities (Post-Matric and Top Class)",
+   "organiser": "Dept of Empowerment of Persons with Disabilities",
+   "category": "scholarships",
+   "official_url": "https://disabilityaffairs.gov.in/",
+   "domain": "disabilityaffairs.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "PwD Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "via NSP"
+  },
+  {
+   "name": "Scholarship for Children of Beedi/Cine/Mine Workers",
+   "organiser": "Ministry of Labour and Employment",
+   "category": "scholarships",
+   "official_url": "https://labour.gov.in/",
+   "domain": "labour.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Beedi Workers Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "via NSP"
+  },
+  {
+   "name": "PM CARES for Children Scheme",
+   "organiser": "Government of India",
+   "category": "scholarships",
+   "official_url": "https://pmcaresforchildren.in/",
+   "domain": "pmcaresforchildren.in",
+   "extra_domains": [],
+   "aliases": [
+    "PM CARES Children"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "orphaned by COVID; unreachable from bot"
+  },
+  {
+   "name": "Khelo India Athlete Scholarship",
+   "organiser": "Sports Authority of India",
+   "category": "scholarships",
+   "official_url": "https://kheloindia.gov.in/",
+   "domain": "kheloindia.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "KIYG Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "sports talent"
+  },
+  {
+   "name": "CCRT Scholarship for Young Artists",
+   "organiser": "Centre for Cultural Resources and Training",
+   "category": "scholarships",
+   "official_url": "https://ccrtindia.gov.in/",
+   "domain": "ccrtindia.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "CCRT Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "culture/arts; unreachable from bot"
+  },
+  {
+   "name": "National Talent Search Examination",
+   "organiser": "NCERT",
+   "category": "scholarships",
+   "official_url": "https://ncert.nic.in/",
+   "domain": "ncert.nic.in",
+   "extra_domains": [],
+   "aliases": [
+    "NTSE"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "status uncertain, verify; unreachable from bot"
+  },
+  {
+   "name": "PM Vidyalaxmi",
+   "organiser": "Government of India",
+   "category": "scholarships",
+   "official_url": "https://pmvidyalaxmi.co.in/",
+   "domain": "pmvidyalaxmi.co.in",
+   "extra_domains": [],
+   "aliases": [
+    "PM-Vidyalaxmi",
+    "Vidya Lakshmi"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "education loan scheme portal"
+  },
+  {
+   "name": "Jawaharlal Nehru Memorial Fund Scholarship",
+   "organiser": "JN Memorial Fund",
+   "category": "scholarships",
+   "official_url": "https://www.jnmf.in/",
+   "domain": "jnmf.in",
+   "extra_domains": [],
+   "aliases": [
+    "JNMF Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "PhD humanities, social sciences"
+  },
+  {
+   "name": "MahaDBT Scholarships",
+   "organiser": "Government of Maharashtra",
+   "category": "scholarships",
+   "official_url": "https://mahadbt.maharashtra.gov.in/",
+   "domain": "maharashtra.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "MahaDBT"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "Maharashtra portal"
+  },
+  {
+   "name": "Karnataka State Scholarship Portal (SSP)",
+   "organiser": "Government of Karnataka",
+   "category": "scholarships",
+   "official_url": "https://ssp.postmatric.karnataka.gov.in/",
+   "domain": "karnataka.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Karnataka SSP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "Karnataka portal; unreachable from bot"
+  },
+  {
+   "name": "UP Scholarship and Fee Reimbursement",
+   "organiser": "Government of Uttar Pradesh",
+   "category": "scholarships",
+   "official_url": "https://scholarship.up.gov.in/",
+   "domain": "up.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "UP Scholarship"
+   ],
+   "opens_month": 7,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "UP portal; unreachable from bot"
+  },
+  {
+   "name": "Bihar Post Matric Scholarship Portal",
+   "organiser": "Government of Bihar",
+   "category": "scholarships",
+   "official_url": "https://pmsonline.bihar.gov.in/",
+   "domain": "bihar.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Bihar PMS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "Bihar portal; unreachable from bot"
+  },
+  {
+   "name": "Swami Vivekananda Merit-cum-Means Scholarship",
+   "organiser": "Government of West Bengal",
+   "category": "scholarships",
+   "official_url": "https://svmcm.wbhed.gov.in/",
+   "domain": "wbhed.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "SVMCM"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "WB portal; unreachable from bot"
+  },
+  {
+   "name": "Aikyashree Scholarship",
+   "organiser": "West Bengal Minority Development and Finance Corporation",
+   "category": "scholarships",
+   "official_url": "https://wbmdfc.org/",
+   "domain": "wbmdfc.org",
+   "extra_domains": [],
+   "aliases": [
+    "Aikyashree"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "WB minorities; unreachable from bot"
+  },
+  {
+   "name": "Kanyashree Prakalpa",
+   "organiser": "Government of West Bengal",
+   "category": "scholarships",
+   "official_url": "https://wbkanyashree.gov.in/",
+   "domain": "wbkanyashree.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Kanyashree"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "WB girls; unreachable from bot"
+  },
+  {
+   "name": "Kerala Higher Education Scholarships Portal",
+   "organiser": "Directorate of Collegiate Education Kerala",
+   "category": "scholarships",
+   "official_url": "https://dcescholarship.kerala.gov.in/",
+   "domain": "kerala.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Kerala DCE Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "Kerala portal; unreachable from bot"
+  },
+  {
+   "name": "Tamil Nadu Pudhumai Penn Scheme",
+   "organiser": "Government of Tamil Nadu",
+   "category": "scholarships",
+   "official_url": "https://penkalvi.tn.gov.in/",
+   "domain": "tn.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Pudhumai Penn"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "TN girls Rs1000/month; unreachable from bot"
+  },
+  {
+   "name": "Tamil Nadu UMIS Scholarships",
+   "organiser": "Government of Tamil Nadu",
+   "category": "scholarships",
+   "official_url": "https://umis.tn.gov.in/",
+   "domain": "tn.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "TN UMIS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "TN portal"
+  },
+  {
+   "name": "Telangana ePASS Scholarships",
+   "organiser": "Government of Telangana",
+   "category": "scholarships",
+   "official_url": "https://telanganaepass.cgg.gov.in/",
+   "domain": "cgg.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "ePASS Telangana"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "Telangana portal; page 403 to bots"
+  },
+  {
+   "name": "Andhra Pradesh Jnanabhumi Scholarships",
+   "organiser": "Government of Andhra Pradesh",
+   "category": "scholarships",
+   "official_url": "https://jnanabhumi.ap.gov.in/",
+   "domain": "ap.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Jnanabhumi"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "AP portal; page 403 to bots"
+  },
+  {
+   "name": "Rajasthan Scholarship Portal",
+   "organiser": "Government of Rajasthan",
+   "category": "scholarships",
+   "official_url": "https://sje.rajasthan.gov.in/",
+   "domain": "rajasthan.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Rajasthan Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "Rajasthan portal; unreachable from bot"
+  },
+  {
+   "name": "Digital Gujarat Scholarships",
+   "organiser": "Government of Gujarat",
+   "category": "scholarships",
+   "official_url": "https://www.digitalgujarat.gov.in/",
+   "domain": "digitalgujarat.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Digital Gujarat"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "Gujarat portal; unreachable from bot"
+  },
+  {
+   "name": "Madhya Pradesh Scholarship Portal",
+   "organiser": "Government of Madhya Pradesh",
+   "category": "scholarships",
+   "official_url": "https://scholarshipportal.mp.nic.in/",
+   "domain": "mp.nic.in",
+   "extra_domains": [],
+   "aliases": [
+    "MP Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "MP portal; unreachable from bot"
+  },
+  {
+   "name": "Odisha State Scholarship Portal",
+   "organiser": "Government of Odisha",
+   "category": "scholarships",
+   "official_url": "https://scholarship.odisha.gov.in/",
+   "domain": "odisha.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Odisha Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "Odisha portal"
+  },
+  {
+   "name": "Punjab Scholarship Portal",
+   "organiser": "Government of Punjab",
+   "category": "scholarships",
+   "official_url": "https://scholarships.punjab.gov.in/",
+   "domain": "punjab.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Punjab Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "Punjab portal; unreachable from bot"
+  },
+  {
+   "name": "Haryana Scholarship Portal",
+   "organiser": "Government of Haryana",
+   "category": "scholarships",
+   "official_url": "https://harchhatravratti.highereduhry.ac.in/",
+   "domain": "highereduhry.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "Haryana Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "Haryana portal"
+  },
+  {
+   "name": "Chhattisgarh Scholarship Portal",
+   "organiser": "Government of Chhattisgarh",
+   "category": "scholarships",
+   "official_url": "https://postmatric-scholarship.cg.nic.in/",
+   "domain": "cg.nic.in",
+   "extra_domains": [],
+   "aliases": [
+    "CG Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "Chhattisgarh portal; unreachable from bot"
+  },
+  {
+   "name": "Uttarakhand Scholarship Portal",
+   "organiser": "Government of Uttarakhand",
+   "category": "scholarships",
+   "official_url": "https://escholarship.uk.gov.in/",
+   "domain": "uk.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Uttarakhand Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "Uttarakhand portal; unreachable from bot"
+  },
+  {
+   "name": "Himachal Pradesh ePASS Scholarships",
+   "organiser": "Government of Himachal Pradesh",
+   "category": "scholarships",
+   "official_url": "https://hpepass.cgg.gov.in/",
+   "domain": "cgg.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "HP ePASS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "HP portal; unreachable from bot"
+  },
+  {
+   "name": "Reliance Foundation Undergraduate Scholarships",
+   "organiser": "Reliance Foundation",
+   "category": "scholarships",
+   "official_url": "https://scholarships.reliancefoundation.org/",
+   "domain": "reliancefoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Reliance Foundation UG",
+    "Reliance Foundation Scholarships"
+   ],
+   "opens_month": 7,
+   "closes_month": 10,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "UG; official portal"
+  },
+  {
+   "name": "Reliance Foundation Postgraduate Scholarships",
+   "organiser": "Reliance Foundation",
+   "category": "scholarships",
+   "official_url": "https://scholarships.reliancefoundation.org/",
+   "domain": "reliancefoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Reliance Foundation PG"
+   ],
+   "opens_month": 1,
+   "closes_month": 4,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "PG STEM"
+  },
+  {
+   "name": "HDFC Bank Parivartan's ECSS Programme",
+   "organiser": "HDFC Bank",
+   "category": "scholarships",
+   "official_url": "https://www.hdfcbank.com/",
+   "domain": "hdfcbank.com",
+   "extra_domains": [],
+   "aliases": [
+    "HDFC Parivartan ECSS",
+    "Educational Crisis Scholarship Support"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "CSR scholarship"
+  },
+  {
+   "name": "Tata Capital Pankh Scholarship",
+   "organiser": "Tata Capital",
+   "category": "scholarships",
+   "official_url": "https://www.tatacapital.com/",
+   "domain": "tatacapital.com",
+   "extra_domains": [],
+   "aliases": [
+    "Pankh Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "CSR scholarship"
+  },
+  {
+   "name": "Kotak Kanya Scholarship",
+   "organiser": "Kotak Education Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.kotak.com/",
+   "domain": "kotak.com",
+   "extra_domains": [],
+   "aliases": [
+    "Kotak Kanya"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "girls, CSR"
+  },
+  {
+   "name": "Aditya Birla Scholarship",
+   "organiser": "Aditya Birla Group",
+   "category": "scholarships",
+   "official_url": "https://www.adityabirla.com/",
+   "domain": "adityabirla.com",
+   "extra_domains": [],
+   "aliases": [
+    "Aditya Birla Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "top institutes"
+  },
+  {
+   "name": "Sitaram Jindal Foundation Scholarship",
+   "organiser": "Sitaram Jindal Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.sitaramjindalfoundation.org/",
+   "domain": "sitaramjindalfoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Sitaram Jindal Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "own site"
+  },
+  {
+   "name": "LIC Golden Jubilee Scholarship",
+   "organiser": "Life Insurance Corporation of India",
+   "category": "scholarships",
+   "official_url": "https://licindia.in/",
+   "domain": "licindia.in",
+   "extra_domains": [],
+   "aliases": [
+    "LIC HFL Golden Jubilee",
+    "LIC Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "LIC"
+  },
+  {
+   "name": "ONGC Foundation Scholarship",
+   "organiser": "ONGC Foundation",
+   "category": "scholarships",
+   "official_url": "https://ongcscholar.org/",
+   "domain": "ongcscholar.org",
+   "extra_domains": [],
+   "aliases": [
+    "ONGC Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "SC/ST/OBC/girls"
+  },
+  {
+   "name": "NTPC Scholarship",
+   "organiser": "NTPC Limited",
+   "category": "scholarships",
+   "official_url": "https://www.ntpc.co.in/",
+   "domain": "ntpc.co.in",
+   "extra_domains": [],
+   "aliases": [
+    "NTPC Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "PSU CSR"
+  },
+  {
+   "name": "Infosys Foundation STEM Stars",
+   "organiser": "Infosys Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.infosys.org/",
+   "domain": "infosys.org",
+   "extra_domains": [],
+   "aliases": [
+    "STEM Stars",
+    "Infosys Foundation Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "girls in STEM; page 403 to bots"
+  },
+  {
+   "name": "Narotam Sekhsaria Foundation Scholarship",
+   "organiser": "Narotam Sekhsaria Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.nsfoundation.co.in/",
+   "domain": "nsfoundation.co.in",
+   "extra_domains": [],
+   "aliases": [
+    "NSF Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "PG scholarship loan"
+  },
+  {
+   "name": "KC Mahindra Scholarship for Post Graduate Studies Abroad",
+   "organiser": "KC Mahindra Education Trust",
+   "category": "scholarships",
+   "official_url": "https://www.kcmet.org/",
+   "domain": "kcmet.org",
+   "extra_domains": [],
+   "aliases": [
+    "KC Mahindra Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "study abroad"
+  },
+  {
+   "name": "JN Tata Endowment Loan Scholarship",
+   "organiser": "JN Tata Endowment",
+   "category": "scholarships",
+   "official_url": "https://www.jntataendowment.org/",
+   "domain": "jntataendowment.org",
+   "extra_domains": [],
+   "aliases": [
+    "JN Tata Scholarship"
+   ],
+   "opens_month": 1,
+   "closes_month": 3,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "study abroad"
+  },
+  {
+   "name": "Inlaks Shivdasani Scholarships",
+   "organiser": "Inlaks Shivdasani Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.inlaksfoundation.org/",
+   "domain": "inlaksfoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Inlaks Scholarships",
+    "Inlaks"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "study abroad"
+  },
+  {
+   "name": "Foundation for Excellence Scholarship",
+   "organiser": "Foundation for Excellence",
+   "category": "scholarships",
+   "official_url": "https://www.ffe.org/",
+   "domain": "ffe.org",
+   "extra_domains": [],
+   "aliases": [
+    "FFE Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "professional courses"
+  },
+  {
+   "name": "SBI Foundation Asha Scholarship",
+   "organiser": "SBI Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.sbifoundation.in/",
+   "domain": "sbifoundation.in",
+   "extra_domains": [],
+   "aliases": [
+    "SBI Asha",
+    "Asha Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "SBI CSR; page 403 to bots"
+  },
+  {
+   "name": "Bharti Foundation Satya Bharti Scholarship",
+   "organiser": "Bharti Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.bhartifoundation.org/",
+   "domain": "bhartifoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Satya Bharti Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "CSR; unreachable from bot"
+  },
+  {
+   "name": "Azim Premji University Scholarships",
+   "organiser": "Azim Premji University",
+   "category": "scholarships",
+   "official_url": "https://azimpremjiuniversity.edu.in/",
+   "domain": "azimpremjiuniversity.edu.in",
+   "extra_domains": [],
+   "aliases": [
+    "APU Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "university aid"
+  },
+  {
+   "name": "Tata Trusts Scholarships",
+   "organiser": "Tata Trusts",
+   "category": "scholarships",
+   "official_url": "https://www.tatatrusts.org/",
+   "domain": "tatatrusts.org",
+   "extra_domains": [],
+   "aliases": [
+    "Tata Trusts Education Grants"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "check page"
+  },
+  {
+   "name": "Amazon Future Engineer India Scholarship",
+   "organiser": "Amazon",
+   "category": "scholarships",
+   "official_url": "https://www.amazonfutureengineer.in/",
+   "domain": "amazonfutureengineer.in",
+   "extra_domains": [],
+   "aliases": [
+    "AFE India"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "CS scholarship"
+  },
+  {
+   "name": "Power Grid Scholarship",
+   "organiser": "Power Grid Corporation of India",
+   "category": "scholarships",
+   "official_url": "https://www.powergrid.in/",
+   "domain": "powergrid.in",
+   "extra_domains": [],
+   "aliases": [
+    "POWERGRID Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 503,
+   "note": "PSU CSR; HTTP 503 to bots"
+  },
+  {
+   "name": "Fulbright-Nehru Fellowships (USIEF)",
+   "organiser": "United States-India Educational Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.usief.org.in/",
+   "domain": "usief.org.in",
+   "extra_domains": [],
+   "aliases": [
+    "Fulbright-Nehru",
+    "USIEF Fulbright"
+   ],
+   "opens_month": 2,
+   "closes_month": 5,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India office of Fulbright"
+  },
+  {
+   "name": "Chevening Scholarships",
+   "organiser": "UK FCDO",
+   "category": "scholarships",
+   "official_url": "https://www.chevening.org/",
+   "domain": "chevening.org",
+   "extra_domains": [],
+   "aliases": [
+    "Chevening"
+   ],
+   "opens_month": 8,
+   "closes_month": 11,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "India eligible; unreachable from bot"
+  },
+  {
+   "name": "Commonwealth Scholarships (UK)",
+   "organiser": "Commonwealth Scholarship Commission",
+   "category": "scholarships",
+   "official_url": "https://cscuk.fcdo.gov.uk/",
+   "domain": "fcdo.gov.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Commonwealth Scholarship"
+   ],
+   "opens_month": 9,
+   "closes_month": 12,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India eligible"
+  },
+  {
+   "name": "DAAD Scholarships India",
+   "organiser": "DAAD",
+   "category": "scholarships",
+   "official_url": "https://www.daad.in/",
+   "domain": "daad.in",
+   "extra_domains": [],
+   "aliases": [
+    "DAAD India",
+    "DAAD Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "India office; page 403 to bots"
+  },
+  {
+   "name": "Rhodes Scholarship India",
+   "organiser": "Rhodes Trust",
+   "category": "scholarships",
+   "official_url": "https://www.rhodeshouse.ox.ac.uk/",
+   "domain": "ox.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Rhodes Scholarship",
+    "Rhodes"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India constituency"
+  },
+  {
+   "name": "Gates Cambridge Scholarship",
+   "organiser": "Gates Cambridge Trust",
+   "category": "scholarships",
+   "official_url": "https://www.gatescambridge.org/",
+   "domain": "gatescambridge.org",
+   "extra_domains": [],
+   "aliases": [
+    "Gates Cambridge"
+   ],
+   "opens_month": 9,
+   "closes_month": 12,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "Erasmus Mundus Joint Masters",
+   "organiser": "European Commission",
+   "category": "scholarships",
+   "official_url": "https://erasmus-plus.ec.europa.eu/",
+   "domain": "europa.eu",
+   "extra_domains": [],
+   "aliases": [
+    "Erasmus Mundus"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "open to Indians"
+  },
+  {
+   "name": "MEXT Japanese Government Scholarship",
+   "organiser": "Government of Japan",
+   "category": "scholarships",
+   "official_url": "https://www.studyinjapan.go.jp/",
+   "domain": "studyinjapan.go.jp",
+   "extra_domains": [],
+   "aliases": [
+    "MEXT",
+    "Monbukagakusho"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "via embassy"
+  },
+  {
+   "name": "Knight-Hennessy Scholars",
+   "organiser": "Stanford University",
+   "category": "scholarships",
+   "official_url": "https://knight-hennessy.stanford.edu/",
+   "domain": "stanford.edu",
+   "extra_domains": [],
+   "aliases": [
+    "Knight Hennessy"
+   ],
+   "opens_month": 9,
+   "closes_month": 10,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "Schwarzman Scholars",
+   "organiser": "Schwarzman Scholars",
+   "category": "scholarships",
+   "official_url": "https://www.schwarzmanscholars.org/",
+   "domain": "schwarzmanscholars.org",
+   "extra_domains": [],
+   "aliases": [
+    "Schwarzman"
+   ],
+   "opens_month": 4,
+   "closes_month": 9,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "Clarendon Scholarships",
+   "organiser": "University of Oxford",
+   "category": "scholarships",
+   "official_url": "https://www.ox.ac.uk/",
+   "domain": "ox.ac.uk",
+   "extra_domains": [],
+   "aliases": [
+    "Oxford Clarendon Fund"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "graduate; page 403 to bots"
+  },
+  {
+   "name": "Swiss Government Excellence Scholarships",
+   "organiser": "Swiss Confederation",
+   "category": "scholarships",
+   "official_url": "https://www.sbfi.admin.ch/",
+   "domain": "admin.ch",
+   "extra_domains": [],
+   "aliases": [
+    "Swiss Government Excellence"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "postgrad research"
+  },
+  {
+   "name": "Eiffel Excellence Scholarship",
+   "organiser": "Campus France",
+   "category": "scholarships",
+   "official_url": "https://www.campusfrance.org/",
+   "domain": "campusfrance.org",
+   "extra_domains": [],
+   "aliases": [
+    "Eiffel"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "Masters/PhD"
+  },
+  {
+   "name": "Chinese Government Scholarship (CSC)",
+   "organiser": "China Scholarship Council",
+   "category": "scholarships",
+   "official_url": "https://www.csc.edu.cn/",
+   "domain": "csc.edu.cn",
+   "extra_domains": [],
+   "aliases": [
+    "CSC Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 412,
+   "note": "international; HTTP 412 to bots"
+  },
+  {
+   "name": "Global Korea Scholarship (GKS)",
+   "organiser": "NIIED",
+   "category": "scholarships",
+   "official_url": "https://www.studyinkorea.go.kr/",
+   "domain": "studyinkorea.go.kr",
+   "extra_domains": [],
+   "aliases": [
+    "GKS",
+    "Korean Government Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "international; unreachable from bot"
+  },
+  {
+   "name": "Turkiye Burslari",
+   "organiser": "Government of Turkiye",
+   "category": "scholarships",
+   "official_url": "https://turkiyeburslari.gov.tr/",
+   "domain": "turkiyeburslari.gov.tr",
+   "extra_domains": [],
+   "aliases": [
+    "Turkey Scholarships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "Vanier Canada Graduate Scholarships",
+   "organiser": "Government of Canada",
+   "category": "scholarships",
+   "official_url": "https://vanier.gc.ca/",
+   "domain": "vanier.gc.ca",
+   "extra_domains": [],
+   "aliases": [
+    "Vanier CGS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "nomination via university"
+  },
+  {
+   "name": "Joint Japan World Bank Graduate Scholarship",
+   "organiser": "World Bank",
+   "category": "scholarships",
+   "official_url": "https://www.worldbank.org/",
+   "domain": "worldbank.org",
+   "extra_domains": [],
+   "aliases": [
+    "JJ/WBGSP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India eligible"
+  },
+  {
+   "name": "Aga Khan Foundation International Scholarship",
+   "organiser": "Aga Khan Foundation",
+   "category": "scholarships",
+   "official_url": "https://www.akdn.org/",
+   "domain": "akdn.org",
+   "extra_domains": [],
+   "aliases": [
+    "Aga Khan Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India eligible"
+  },
+  {
+   "name": "Yenching Academy Scholarship",
+   "organiser": "Peking University",
+   "category": "scholarships",
+   "official_url": "https://yenchingacademy.pku.edu.cn/",
+   "domain": "pku.edu.cn",
+   "extra_domains": [],
+   "aliases": [
+    "Yenching"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "Australia Awards India",
+   "organiser": "Australian Government",
+   "category": "scholarships",
+   "official_url": "https://www.australiaawards.gov.au/",
+   "domain": "australiaawards.gov.au",
+   "extra_domains": [],
+   "aliases": [
+    "Australia Awards"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "India small programme; unreachable from bot"
+  },
+  {
+   "name": "PMRF Prime Minister's Research Fellowship",
+   "organiser": "Ministry of Education",
+   "category": "fellowships",
+   "official_url": "https://pmrf.in/",
+   "domain": "pmrf.in",
+   "extra_domains": [],
+   "aliases": [
+    "PMRF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "PhD at IITs/IISc; rolling cycles"
+  },
+  {
+   "name": "CSIR-UGC NET JRF",
+   "organiser": "CSIR / NTA",
+   "category": "fellowships",
+   "official_url": "https://csirnet.nta.ac.in/",
+   "domain": "nta.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "CSIR NET",
+    "CSIR UGC JRF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "twice yearly exam"
+  },
+  {
+   "name": "UGC NET JRF",
+   "organiser": "NTA",
+   "category": "fellowships",
+   "official_url": "https://ugcnet.nta.ac.in/",
+   "domain": "nta.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "UGC NET"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "twice yearly exam"
+  },
+  {
+   "name": "DST INSPIRE Fellowship (PhD)",
+   "organiser": "Department of Science and Technology",
+   "category": "fellowships",
+   "official_url": "https://online-inspire.gov.in/",
+   "domain": "online-inspire.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "INSPIRE Fellowship",
+    "INSPIRE JRF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "PhD sciences; unreachable from bot"
+  },
+  {
+   "name": "DBT JRF (BET)",
+   "organiser": "Department of Biotechnology",
+   "category": "fellowships",
+   "official_url": "https://dbtindia.gov.in/",
+   "domain": "dbtindia.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "DBT JRF",
+    "DBT BET"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "biotech fellowship; unreachable from bot"
+  },
+  {
+   "name": "ICMR JRF",
+   "organiser": "Indian Council of Medical Research",
+   "category": "fellowships",
+   "official_url": "https://www.icmr.gov.in/",
+   "domain": "icmr.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "ICMR JRF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 500,
+   "note": "annual exam; HTTP 500 to bots"
+  },
+  {
+   "name": "ICAR JRF/SRF",
+   "organiser": "Indian Council of Agricultural Research",
+   "category": "fellowships",
+   "official_url": "https://icar.org.in/",
+   "domain": "icar.org.in",
+   "extra_domains": [],
+   "aliases": [
+    "ICAR JRF",
+    "ICAR PG Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "agri"
+  },
+  {
+   "name": "NBHM Scholarship",
+   "organiser": "National Board for Higher Mathematics",
+   "category": "fellowships",
+   "official_url": "https://nbhm.dae.gov.in/",
+   "domain": "dae.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "NBHM",
+    "NBHM Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "maths scholarships; unreachable from bot"
+  },
+  {
+   "name": "ICSSR Doctoral Fellowship",
+   "organiser": "Indian Council of Social Science Research",
+   "category": "fellowships",
+   "official_url": "https://icssr.org/",
+   "domain": "icssr.org",
+   "extra_domains": [],
+   "aliases": [
+    "ICSSR Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "social sciences"
+  },
+  {
+   "name": "Young India Fellowship",
+   "organiser": "Ashoka University",
+   "category": "fellowships",
+   "official_url": "https://www.ashoka.edu.in/",
+   "domain": "ashoka.edu.in",
+   "extra_domains": [],
+   "aliases": [
+    "YIF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "1-year liberal arts programme; page 403 to bots"
+  },
+  {
+   "name": "Gandhi Fellowship",
+   "organiser": "Piramal Foundation",
+   "category": "fellowships",
+   "official_url": "https://www.gandhifellowship.org/",
+   "domain": "gandhifellowship.org",
+   "extra_domains": [],
+   "aliases": [
+    "Piramal Gandhi Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "2-year education leadership"
+  },
+  {
+   "name": "Teach For India Fellowship",
+   "organiser": "Teach For India",
+   "category": "fellowships",
+   "official_url": "https://www.teachforindia.org/",
+   "domain": "teachforindia.org",
+   "extra_domains": [],
+   "aliases": [
+    "Teach For India",
+    "TFI"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "2-year"
+  },
+  {
+   "name": "SBI Youth for India Fellowship",
+   "organiser": "SBI Foundation",
+   "category": "fellowships",
+   "official_url": "https://youthforindia.org/",
+   "domain": "youthforindia.org",
+   "extra_domains": [],
+   "aliases": [
+    "Youth for India",
+    "SBI YFI"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "13-month rural fellowship"
+  },
+  {
+   "name": "LAMP Fellowship",
+   "organiser": "PRS Legislative Research",
+   "category": "fellowships",
+   "official_url": "https://www.lampfellowship.org/",
+   "domain": "lampfellowship.org",
+   "extra_domains": [],
+   "aliases": [
+    "LAMP",
+    "Legislative Assistants to Members of Parliament"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "parliamentary fellowship"
+  },
+  {
+   "name": "Azim Premji Fellowship",
+   "organiser": "Azim Premji University",
+   "category": "fellowships",
+   "official_url": "https://azimpremjiuniversity.edu.in/",
+   "domain": "azimpremjiuniversity.edu.in",
+   "extra_domains": [],
+   "aliases": [
+    "APU Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "education fellowship"
+  },
+  {
+   "name": "India Fellow Social Leadership Programme",
+   "organiser": "India Fellow",
+   "category": "fellowships",
+   "official_url": "https://indiafellow.org/",
+   "domain": "indiafellow.org",
+   "extra_domains": [],
+   "aliases": [
+    "India Fellow"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "social sector"
+  },
+  {
+   "name": "Maharashtra CM Fellowship Programme",
+   "organiser": "Government of Maharashtra",
+   "category": "fellowships",
+   "official_url": "https://mahades.maharashtra.gov.in/",
+   "domain": "maharashtra.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "CM Fellowship Maharashtra"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "state governance fellowship; unreachable from bot"
+  },
+  {
+   "name": "Prime Minister's Rural Development Fellows",
+   "organiser": "Ministry of Rural Development",
+   "category": "fellowships",
+   "official_url": "https://rural.gov.in/",
+   "domain": "rural.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "PMRDF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "check status"
+  },
+  {
+   "name": "Jagriti Yatra",
+   "organiser": "Jagriti Sewa Sansthan",
+   "category": "fellowships",
+   "official_url": "https://www.jagritiyatra.com/",
+   "domain": "jagritiyatra.com",
+   "extra_domains": [],
+   "aliases": [
+    "Jagriti Yatra"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "entrepreneurship train journey"
+  },
+  {
+   "name": "ISB Young Leaders Programme",
+   "organiser": "Indian School of Business",
+   "category": "fellowships",
+   "official_url": "https://www.isb.edu/",
+   "domain": "isb.edu",
+   "extra_domains": [],
+   "aliases": [
+    "ISB YLP",
+    "Young Leaders Programme"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "deferred-entry MBA"
+  },
+  {
+   "name": "Shastri Indo-Canadian Institute Fellowships",
+   "organiser": "Shastri Indo-Canadian Institute",
+   "category": "fellowships",
+   "official_url": "https://www.sici.org/",
+   "domain": "sici.org",
+   "extra_domains": [],
+   "aliases": [
+    "SICI"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India-Canada"
+  },
+  {
+   "name": "Microsoft Research India PhD Fellowship",
+   "organiser": "Microsoft Research India",
+   "category": "fellowships",
+   "official_url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/",
+   "domain": "microsoft.com",
+   "extra_domains": [],
+   "aliases": [
+    "MSR India PhD"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "check page"
+  },
+  {
+   "name": "Google PhD Fellowship",
+   "organiser": "Google",
+   "category": "fellowships",
+   "official_url": "https://research.google/",
+   "domain": "research.google",
+   "extra_domains": [],
+   "aliases": [
+    "Google PhD Fellowship Program"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India eligible"
+  },
+  {
+   "name": "Schmidt Science Fellows",
+   "organiser": "Schmidt Sciences",
+   "category": "fellowships",
+   "official_url": "https://schmidtsciencefellows.org/",
+   "domain": "schmidtsciencefellows.org",
+   "extra_domains": [],
+   "aliases": [
+    "Schmidt Science Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "Ashoka Fellowship",
+   "organiser": "Ashoka",
+   "category": "fellowships",
+   "official_url": "https://www.ashoka.org/",
+   "domain": "ashoka.org",
+   "extra_domains": [],
+   "aliases": [
+    "Ashoka Fellows"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "social entrepreneurs"
+  },
+  {
+   "name": "Rotary Peace Fellowship",
+   "organiser": "Rotary International",
+   "category": "fellowships",
+   "official_url": "https://www.rotary.org/",
+   "domain": "rotary.org",
+   "extra_domains": [],
+   "aliases": [
+    "Rotary Peace Centers"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 429,
+   "note": "international; HTTP 429 to bots"
+  },
+  {
+   "name": "Quad Fellowship",
+   "organiser": "Quad Fellowship",
+   "category": "fellowships",
+   "official_url": "https://www.quadfellowship.org/",
+   "domain": "quadfellowship.org",
+   "extra_domains": [],
+   "aliases": [
+    "Quad"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India-US-Japan-Australia"
+  },
+  {
+   "name": "Obama Foundation Leaders",
+   "organiser": "Obama Foundation",
+   "category": "fellowships",
+   "official_url": "https://www.obama.org/",
+   "domain": "obama.org",
+   "extra_domains": [],
+   "aliases": [
+    "Obama Foundation Leaders Program"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "Thiel Fellowship",
+   "organiser": "Thiel Foundation",
+   "category": "fellowships",
+   "official_url": "https://thielfellowship.org/",
+   "domain": "thielfellowship.org",
+   "extra_domains": [],
+   "aliases": [
+    "Thiel"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "Emergent Ventures India",
+   "organiser": "Mercatus Center",
+   "category": "grants",
+   "official_url": "https://www.mercatus.org/emergent-ventures",
+   "domain": "mercatus.org",
+   "extra_domains": [],
+   "aliases": [
+    "Emergent Ventures India",
+    "Emergent Ventures"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "rolling, India chapter; page 403 to bots"
+  },
+  {
+   "name": "Startup India Seed Fund Scheme",
+   "organiser": "DPIIT",
+   "category": "grants",
+   "official_url": "https://www.startupindia.gov.in/",
+   "domain": "startupindia.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "SISFS",
+    "Startup India Seed Fund"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "rolling"
+  },
+  {
+   "name": "Sequoia Surge",
+   "organiser": "Peak XV Partners",
+   "category": "grants",
+   "official_url": "https://www.surgeahead.com/",
+   "domain": "surgeahead.com",
+   "extra_domains": [],
+   "aliases": [
+    "Surge",
+    "Peak XV Surge"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "accelerator, India/SEA"
+  },
+  {
+   "name": "Axilor Ventures",
+   "organiser": "Axilor Ventures",
+   "category": "grants",
+   "official_url": "https://axilor.com/",
+   "domain": "axilor.com",
+   "extra_domains": [],
+   "aliases": [
+    "Axilor Accelerator"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "accelerator"
+  },
+  {
+   "name": "Atal Innovation Mission",
+   "organiser": "NITI Aayog",
+   "category": "grants",
+   "official_url": "https://aim.gov.in/",
+   "domain": "aim.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "AIM",
+    "ATL",
+    "Atal Tinkering Labs"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "innovation programmes"
+  },
+  {
+   "name": "SERB International Travel Support",
+   "organiser": "Science and Engineering Research Board",
+   "category": "grants",
+   "official_url": "https://serb.gov.in/",
+   "domain": "serb.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "SERB ITS"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "conference travel; unreachable from bot"
+  },
+  {
+   "name": "DST Travel Support",
+   "organiser": "Department of Science and Technology",
+   "category": "grants",
+   "official_url": "https://dst.gov.in/",
+   "domain": "dst.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "DST ITS",
+    "DST Travel Grant"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "conference travel"
+  },
+  {
+   "name": "IAS-INSA-NASI Summer Research Fellowship",
+   "organiser": "Indian Academy of Sciences",
+   "category": "research",
+   "official_url": "https://www.ias.ac.in/",
+   "domain": "ias.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IAS SRFP",
+    "SRFP",
+    "Summer Research Fellowship Programme"
+   ],
+   "opens_month": 11,
+   "closes_month": 1,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "applications ~Nov-Jan"
+  },
+  {
+   "name": "IISc Summer Research Fellowship",
+   "organiser": "Indian Institute of Science",
+   "category": "research",
+   "official_url": "https://iisc.ac.in/",
+   "domain": "iisc.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IISc Summer Fellowship"
+   ],
+   "opens_month": 1,
+   "closes_month": 2,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "SURGE IIT Kanpur",
+   "organiser": "IIT Kanpur",
+   "category": "research",
+   "official_url": "https://surge.iitk.ac.in/",
+   "domain": "iitk.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "SURGE",
+    "Summer Undergraduate Research Graduate Excellence"
+   ],
+   "opens_month": 1,
+   "closes_month": 2,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "SPARK IIT Roorkee",
+   "organiser": "IIT Roorkee",
+   "category": "research",
+   "official_url": "https://iitr.ac.in/",
+   "domain": "iitr.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "SPARK",
+    "Summer Programme for Advanced Research"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IIT Bombay Summer Research Fellowship",
+   "organiser": "IIT Bombay",
+   "category": "research",
+   "official_url": "https://www.iitb.ac.in/",
+   "domain": "iitb.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IITB SRF",
+    "SRIP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IIT Madras Summer Fellowship Programme",
+   "organiser": "IIT Madras",
+   "category": "research",
+   "official_url": "https://www.iitm.ac.in/",
+   "domain": "iitm.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IITM SFP",
+    "Summer Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IIT Delhi Summer Research Internship",
+   "organiser": "IIT Delhi",
+   "category": "research",
+   "official_url": "https://home.iitd.ac.in/",
+   "domain": "iitd.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IITD SRI"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IIT Gandhinagar Summer Research Internship",
+   "organiser": "IIT Gandhinagar",
+   "category": "research",
+   "official_url": "https://iitgn.ac.in/",
+   "domain": "iitgn.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IITGN SRIP",
+    "SRIP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IIT Hyderabad Summer Internship",
+   "organiser": "IIT Hyderabad",
+   "category": "research",
+   "official_url": "https://iith.ac.in/",
+   "domain": "iith.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IITH Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IIT Kharagpur Summer Research",
+   "organiser": "IIT Kharagpur",
+   "category": "research",
+   "official_url": "https://www.iitkgp.ac.in/",
+   "domain": "iitkgp.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IITKGP Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IIT Guwahati Summer Research",
+   "organiser": "IIT Guwahati",
+   "category": "research",
+   "official_url": "https://www.iitg.ac.in/",
+   "domain": "iitg.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IITG Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IIT Mandi Summer Research",
+   "organiser": "IIT Mandi",
+   "category": "research",
+   "official_url": "https://www.iitmandi.ac.in/",
+   "domain": "iitmandi.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IIT Mandi Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IISER Pune Summer Programme",
+   "organiser": "IISER Pune",
+   "category": "research",
+   "official_url": "https://www.iiserpune.ac.in/",
+   "domain": "iiserpune.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IISER Pune SSP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "summer; unreachable from bot"
+  },
+  {
+   "name": "IISER Bhopal Summer Internship",
+   "organiser": "IISER Bhopal",
+   "category": "research",
+   "official_url": "https://www.iiserb.ac.in/",
+   "domain": "iiserb.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IISERB Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IISER Kolkata Summer Programme",
+   "organiser": "IISER Kolkata",
+   "category": "research",
+   "official_url": "https://www.iiserkol.ac.in/",
+   "domain": "iiserkol.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IISER Kolkata"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IISER Mohali Summer Programme",
+   "organiser": "IISER Mohali",
+   "category": "research",
+   "official_url": "https://www.iisermohali.ac.in/",
+   "domain": "iisermohali.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IISER Mohali"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IISER Thiruvananthapuram Summer Programme",
+   "organiser": "IISER TVM",
+   "category": "research",
+   "official_url": "https://www.iisertvm.ac.in/",
+   "domain": "iisertvm.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IISER TVM"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IISER Tirupati Summer Programme",
+   "organiser": "IISER Tirupati",
+   "category": "research",
+   "official_url": "https://www.iisertirupati.ac.in/",
+   "domain": "iisertirupati.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "IISER Tirupati"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "NISER Summer Programme",
+   "organiser": "NISER Bhubaneswar",
+   "category": "research",
+   "official_url": "https://www.niser.ac.in/",
+   "domain": "niser.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "NISER Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "TIFR Visiting Students Research Programme",
+   "organiser": "Tata Institute of Fundamental Research",
+   "category": "research",
+   "official_url": "https://www.tifr.res.in/",
+   "domain": "tifr.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "TIFR VSRP",
+    "VSRP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer/winter"
+  },
+  {
+   "name": "NCRA-TIFR Visiting Students Research Programme",
+   "organiser": "National Centre for Radio Astrophysics",
+   "category": "research",
+   "official_url": "https://www.ncra.tifr.res.in/",
+   "domain": "tifr.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "NCRA VSRP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "NCBS Summer Research Programme",
+   "organiser": "National Centre for Biological Sciences",
+   "category": "research",
+   "official_url": "https://www.ncbs.res.in/",
+   "domain": "ncbs.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "NCBS Summer",
+    "NCBS SRP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "JNCASR Summer Research Fellowship Programme",
+   "organiser": "JNCASR",
+   "category": "research",
+   "official_url": "https://www.jncasr.ac.in/",
+   "domain": "jncasr.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "JNCASR SRFP",
+    "POCE"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "RRI Visiting Student Programme",
+   "organiser": "Raman Research Institute",
+   "category": "research",
+   "official_url": "https://www.rri.res.in/",
+   "domain": "rri.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "RRI VSP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IMSc Summer Programme",
+   "organiser": "Institute of Mathematical Sciences",
+   "category": "research",
+   "official_url": "https://www.imsc.res.in/",
+   "domain": "imsc.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "IMSc Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "summer; page 403 to bots"
+  },
+  {
+   "name": "Chennai Mathematical Institute Summer Programme",
+   "organiser": "Chennai Mathematical Institute",
+   "category": "research",
+   "official_url": "https://www.cmi.ac.in/",
+   "domain": "cmi.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "CMI Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "Harish-Chandra Research Institute Summer Programme",
+   "organiser": "Harish-Chandra Research Institute",
+   "category": "research",
+   "official_url": "https://www.hri.res.in/",
+   "domain": "hri.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "HRI Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "summer; unreachable from bot"
+  },
+  {
+   "name": "ICTS Summer Programme",
+   "organiser": "International Centre for Theoretical Sciences",
+   "category": "research",
+   "official_url": "https://www.icts.res.in/",
+   "domain": "icts.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "ICTS Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "CCMB Summer Training",
+   "organiser": "CSIR-CCMB",
+   "category": "research",
+   "official_url": "https://www.ccmb.res.in/",
+   "domain": "ccmb.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "CCMB Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "CSIR-NCL Summer Training",
+   "organiser": "CSIR-National Chemical Laboratory",
+   "category": "research",
+   "official_url": "https://www.ncl-india.org/",
+   "domain": "ncl-india.org",
+   "extra_domains": [],
+   "aliases": [
+    "NCL Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "ISRO Internship and Project Trainee",
+   "organiser": "Indian Space Research Organisation",
+   "category": "research",
+   "official_url": "https://www.isro.gov.in/",
+   "domain": "isro.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "ISRO Internship",
+    "ISRO Student Programme"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "rolling"
+  },
+  {
+   "name": "IIRS Outreach Programme",
+   "organiser": "Indian Institute of Remote Sensing",
+   "category": "research",
+   "official_url": "https://www.iirs.gov.in/",
+   "domain": "iirs.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "IIRS Training"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "courses; page 403 to bots"
+  },
+  {
+   "name": "DRDO Internship",
+   "organiser": "Defence Research and Development Organisation",
+   "category": "research",
+   "official_url": "https://www.drdo.gov.in/",
+   "domain": "drdo.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "DRDO Student Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "rolling per lab; unreachable from bot"
+  },
+  {
+   "name": "BARC Summer Training",
+   "organiser": "Bhabha Atomic Research Centre",
+   "category": "research",
+   "official_url": "https://www.barc.gov.in/",
+   "domain": "barc.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "BARC Training"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IUCAA Visiting Students Programme",
+   "organiser": "Inter-University Centre for Astronomy and Astrophysics",
+   "category": "research",
+   "official_url": "https://www.iucaa.in/",
+   "domain": "iucaa.in",
+   "extra_domains": [],
+   "aliases": [
+    "IUCAA VSP",
+    "IUCAA Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "summer; unreachable from bot"
+  },
+  {
+   "name": "PRL Summer Programme",
+   "organiser": "Physical Research Laboratory",
+   "category": "research",
+   "official_url": "https://www.prl.res.in/",
+   "domain": "prl.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "PRL Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "ISI Summer Internship",
+   "organiser": "Indian Statistical Institute",
+   "category": "research",
+   "official_url": "https://www.isical.ac.in/",
+   "domain": "isical.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "ISI Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "IIA Visiting Students",
+   "organiser": "Indian Institute of Astrophysics",
+   "category": "research",
+   "official_url": "https://www.iiap.res.in/",
+   "domain": "iiap.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "IIA VSP"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "ARIES Summer Training",
+   "organiser": "ARIES Nainital",
+   "category": "research",
+   "official_url": "https://www.aries.res.in/",
+   "domain": "aries.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "ARIES Training"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "summer; unreachable from bot"
+  },
+  {
+   "name": "SINP Summer Programme",
+   "organiser": "Saha Institute of Nuclear Physics",
+   "category": "research",
+   "official_url": "https://www.saha.ac.in/",
+   "domain": "saha.ac.in",
+   "extra_domains": [],
+   "aliases": [
+    "SINP Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "Institute of Physics Bhubaneswar Summer Programme",
+   "organiser": "Institute of Physics Bhubaneswar",
+   "category": "research",
+   "official_url": "https://www.iopb.res.in/",
+   "domain": "iopb.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "IOP Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "summer; unreachable from bot"
+  },
+  {
+   "name": "IGCAR Summer Training",
+   "organiser": "Indira Gandhi Centre for Atomic Research",
+   "category": "research",
+   "official_url": "https://www.igcar.gov.in/",
+   "domain": "igcar.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "IGCAR Training"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "RRCAT Training",
+   "organiser": "Raja Ramanna Centre for Advanced Technology",
+   "category": "research",
+   "official_url": "https://www.rrcat.gov.in/",
+   "domain": "rrcat.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "RRCAT Training"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "CSIR-NIO Training",
+   "organiser": "CSIR-National Institute of Oceanography",
+   "category": "research",
+   "official_url": "https://www.nio.res.in/",
+   "domain": "nio.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "NIO Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "summer; unreachable from bot"
+  },
+  {
+   "name": "CSIR-CDRI Summer Training",
+   "organiser": "CSIR-Central Drug Research Institute",
+   "category": "research",
+   "official_url": "https://cdri.res.in/",
+   "domain": "cdri.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "CDRI Training"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "CSIR-IMTECH Training",
+   "organiser": "CSIR-IMTECH",
+   "category": "research",
+   "official_url": "https://imtech.res.in/",
+   "domain": "imtech.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "IMTECH Training"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "inStem Summer Programme",
+   "organiser": "Institute for Stem Cell Science and Regenerative Medicine",
+   "category": "research",
+   "official_url": "https://instem.res.in/",
+   "domain": "instem.res.in",
+   "extra_domains": [],
+   "aliases": [
+    "inStem Summer"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "ICGEB Summer Research",
+   "organiser": "ICGEB",
+   "category": "research",
+   "official_url": "https://www.icgeb.org/",
+   "domain": "icgeb.org",
+   "extra_domains": [],
+   "aliases": [
+    "ICGEB Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 520,
+   "note": "summer; HTTP 520 to bots"
+  },
+  {
+   "name": "Wildlife Institute of India Internship",
+   "organiser": "Wildlife Institute of India",
+   "category": "research",
+   "official_url": "https://wii.gov.in/",
+   "domain": "wii.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "WII Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "rolling"
+  },
+  {
+   "name": "Microsoft Research India Internship",
+   "organiser": "Microsoft Research India",
+   "category": "research",
+   "official_url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/",
+   "domain": "microsoft.com",
+   "extra_domains": [],
+   "aliases": [
+    "MSR India Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "check page"
+  },
+  {
+   "name": "Mitacs Globalink Research Internship",
+   "organiser": "Mitacs",
+   "category": "research",
+   "official_url": "https://www.mitacs.ca/",
+   "domain": "mitacs.ca",
+   "extra_domains": [],
+   "aliases": [
+    "Globalink"
+   ],
+   "opens_month": 9,
+   "closes_month": 9,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India key partner"
+  },
+  {
+   "name": "DAAD WISE / RISE India",
+   "organiser": "DAAD",
+   "category": "research",
+   "official_url": "https://www.daad.in/",
+   "domain": "daad.in",
+   "extra_domains": [],
+   "aliases": [
+    "DAAD WISE",
+    "RISE Germany"
+   ],
+   "opens_month": 11,
+   "closes_month": 12,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "DAAD India; page 403 to bots"
+  },
+  {
+   "name": "ETH Student Summer Research Fellowship",
+   "organiser": "ETH Zurich",
+   "category": "research",
+   "official_url": "https://ethz.ch/",
+   "domain": "ethz.ch",
+   "extra_domains": [],
+   "aliases": [
+    "SSRF",
+    "ETH SSRF"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "EPFL Summer in the Lab",
+   "organiser": "EPFL",
+   "category": "research",
+   "official_url": "https://www.epfl.ch/",
+   "domain": "epfl.ch",
+   "extra_domains": [],
+   "aliases": [
+    "EPFL Summer Research"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "CERN Summer Student Programme",
+   "organiser": "CERN",
+   "category": "research",
+   "official_url": "https://home.cern/",
+   "domain": "home.cern",
+   "extra_domains": [],
+   "aliases": [
+    "CERN Summer Student"
+   ],
+   "opens_month": 11,
+   "closes_month": 1,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India associate member"
+  },
+  {
+   "name": "EMBL Summer Student Internships",
+   "organiser": "EMBL",
+   "category": "research",
+   "official_url": "https://www.embl.org/",
+   "domain": "embl.org",
+   "extra_domains": [],
+   "aliases": [
+    "EMBL Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "NUS Summer Research Programme",
+   "organiser": "NUS",
+   "category": "research",
+   "official_url": "https://www.nus.edu.sg/",
+   "domain": "edu.sg",
+   "extra_domains": [],
+   "aliases": [
+    "NUS Undergraduate Research"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "Weizmann Summer Research",
+   "organiser": "Weizmann Institute",
+   "category": "research",
+   "official_url": "https://www.weizmann.ac.il/",
+   "domain": "weizmann.ac.il",
+   "extra_domains": [],
+   "aliases": [
+    "Weizmann Summer Research Program"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "OIST Research Internship",
+   "organiser": "OIST",
+   "category": "research",
+   "official_url": "https://www.oist.jp/",
+   "domain": "oist.jp",
+   "extra_domains": [],
+   "aliases": [
+    "OIST Research Internship Program"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "Max Planck Summer of Science",
+   "organiser": "Max Planck",
+   "category": "research",
+   "official_url": "https://www.mpg.de/",
+   "domain": "mpg.de",
+   "extra_domains": [],
+   "aliases": [
+    "MPG Summer of Science"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "international"
+  },
+  {
+   "name": "NITI Aayog Internship Scheme",
+   "organiser": "NITI Aayog",
+   "category": "internships",
+   "official_url": "https://www.niti.gov.in/",
+   "domain": "niti.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "NITI Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "rolling"
+  },
+  {
+   "name": "MEA Internship",
+   "organiser": "Ministry of External Affairs",
+   "category": "internships",
+   "official_url": "https://www.mea.gov.in/",
+   "domain": "mea.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "MEA Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "rolling"
+  },
+  {
+   "name": "RBI Summer Placement Programme",
+   "organiser": "Reserve Bank of India",
+   "category": "internships",
+   "official_url": "https://www.rbi.org.in/",
+   "domain": "rbi.org.in",
+   "extra_domains": [],
+   "aliases": [
+    "RBI Summer Placement"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "summer"
+  },
+  {
+   "name": "SEBI Internship",
+   "organiser": "SEBI",
+   "category": "internships",
+   "official_url": "https://www.sebi.gov.in/",
+   "domain": "sebi.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "SEBI Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "rolling"
+  },
+  {
+   "name": "MyGov Internship",
+   "organiser": "MyGov",
+   "category": "internships",
+   "official_url": "https://www.mygov.in/",
+   "domain": "mygov.in",
+   "extra_domains": [],
+   "aliases": [
+    "MyGov Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "rolling"
+  },
+  {
+   "name": "PM Internship Scheme",
+   "organiser": "Ministry of Corporate Affairs",
+   "category": "internships",
+   "official_url": "https://pminternship.mca.gov.in/",
+   "domain": "mca.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "PMIS",
+    "PM Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "pilot scheme"
+  },
+  {
+   "name": "Google Internships India",
+   "organiser": "Google",
+   "category": "internships",
+   "official_url": "https://www.google.com/about/careers/applications/",
+   "domain": "google.com",
+   "extra_domains": [],
+   "aliases": [
+    "Google STEP",
+    "Google Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "careers site"
+  },
+  {
+   "name": "Microsoft Internships India",
+   "organiser": "Microsoft",
+   "category": "internships",
+   "official_url": "https://careers.microsoft.com/",
+   "domain": "microsoft.com",
+   "extra_domains": [],
+   "aliases": [
+    "Microsoft Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "careers site"
+  },
+  {
+   "name": "Amazon Internships India",
+   "organiser": "Amazon",
+   "category": "internships",
+   "official_url": "https://www.amazon.jobs/",
+   "domain": "amazon.jobs",
+   "extra_domains": [],
+   "aliases": [
+    "Amazon Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "careers site"
+  },
+  {
+   "name": "Flipkart Internships and GRiD",
+   "organiser": "Flipkart",
+   "category": "internships",
+   "official_url": "https://www.flipkartcareers.com/",
+   "domain": "flipkartcareers.com",
+   "extra_domains": [],
+   "aliases": [
+    "Flipkart GRiD",
+    "Flipkart Internship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "careers site"
+  },
+  {
+   "name": "Goldman Sachs India Internships",
+   "organiser": "Goldman Sachs",
+   "category": "internships",
+   "official_url": "https://www.goldmansachs.com/careers/students/",
+   "domain": "goldmansachs.com",
+   "extra_domains": [],
+   "aliases": [
+    "Goldman Sachs Summer Analyst"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "careers"
+  },
+  {
+   "name": "Amazon ML Summer School India",
+   "organiser": "Amazon",
+   "category": "internships",
+   "official_url": "https://www.amazon.science/",
+   "domain": "amazon.science",
+   "extra_domains": [],
+   "aliases": [
+    "Amazon ML Summer School"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "check page"
+  },
+  {
+   "name": "Smart India Hackathon",
+   "organiser": "Government of India (MoE Innovation Cell)",
+   "category": "hackathons",
+   "official_url": "https://www.sih.gov.in/",
+   "domain": "sih.gov.in",
+   "extra_domains": [],
+   "aliases": [
+    "SIH"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "annual; registration ~Aug; page 403 to bots"
+  },
+  {
+   "name": "Toycathon",
+   "organiser": "Government of India (MoE Innovation Cell)",
+   "category": "hackathons",
+   "official_url": "https://innovateindia1.mygov.in/",
+   "domain": "mygov.in",
+   "extra_domains": [],
+   "aliases": [
+    "Toycathon",
+    "India Toycathon"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "check status; page 403 to bots"
+  },
+  {
+   "name": "ETHIndia",
+   "organiser": "Devfolio",
+   "category": "hackathons",
+   "official_url": "https://ethindia.co/",
+   "domain": "ethindia.co",
+   "extra_domains": [],
+   "aliases": [
+    "ETHIndia"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "annual"
+  },
+  {
+   "name": "Google Solution Challenge",
+   "organiser": "Google",
+   "category": "hackathons",
+   "official_url": "https://developers.google.com/community/gdsc-solution-challenge",
+   "domain": "google.com",
+   "extra_domains": [],
+   "aliases": [
+    "Solution Challenge",
+    "GDSC Solution Challenge"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "annual"
+  },
+  {
+   "name": "Microsoft Imagine Cup",
+   "organiser": "Microsoft",
+   "category": "hackathons",
+   "official_url": "https://imaginecup.microsoft.com/",
+   "domain": "microsoft.com",
+   "extra_domains": [],
+   "aliases": [
+    "Imagine Cup"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "annual"
+  },
+  {
+   "name": "NASA International Space Apps Challenge",
+   "organiser": "NASA",
+   "category": "hackathons",
+   "official_url": "https://www.spaceappschallenge.org/",
+   "domain": "spaceappschallenge.org",
+   "extra_domains": [],
+   "aliases": [
+    "NASA Space Apps"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": null,
+   "note": "annual; unreachable from bot"
+  },
+  {
+   "name": "Google Summer of Code",
+   "organiser": "Google",
+   "category": "open_source",
+   "official_url": "https://summerofcode.withgoogle.com/",
+   "domain": "withgoogle.com",
+   "extra_domains": [],
+   "aliases": [
+    "GSoC"
+   ],
+   "opens_month": 1,
+   "closes_month": 4,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "popular in India"
+  },
+  {
+   "name": "Outreachy",
+   "organiser": "Software Freedom Conservancy",
+   "category": "open_source",
+   "official_url": "https://www.outreachy.org/",
+   "domain": "outreachy.org",
+   "extra_domains": [],
+   "aliases": [
+    "Outreachy Internships"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "twice yearly"
+  },
+  {
+   "name": "LFX Mentorship",
+   "organiser": "Linux Foundation",
+   "category": "open_source",
+   "official_url": "https://lfx.linuxfoundation.org/",
+   "domain": "linuxfoundation.org",
+   "extra_domains": [],
+   "aliases": [
+    "Linux Foundation Mentorship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "three terms"
+  },
+  {
+   "name": "MLH Fellowship",
+   "organiser": "Major League Hacking",
+   "category": "open_source",
+   "official_url": "https://fellowship.mlh.io/",
+   "domain": "fellowship.mlh.io",
+   "extra_domains": [],
+   "aliases": [
+    "Major League Hacking Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "cohorts"
+  },
+  {
+   "name": "Hacktoberfest",
+   "organiser": "DigitalOcean",
+   "category": "open_source",
+   "official_url": "https://hacktoberfest.com/",
+   "domain": "hacktoberfest.com",
+   "extra_domains": [],
+   "aliases": [
+    "Hacktoberfest"
+   ],
+   "opens_month": 9,
+   "closes_month": 10,
+   "cycle_basis": "approx",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "annual October"
+  },
+  {
+   "name": "GirlScript Summer of Code",
+   "organiser": "GirlScript Foundation",
+   "category": "open_source",
+   "official_url": "https://gssoc.girlscript.tech/",
+   "domain": "girlscript.tech",
+   "extra_domains": [],
+   "aliases": [
+    "GSSoC"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India-based"
+  },
+  {
+   "name": "FOSS United Hack",
+   "organiser": "FOSS United",
+   "category": "open_source",
+   "official_url": "https://fossunited.org/",
+   "domain": "fossunited.org",
+   "extra_domains": [],
+   "aliases": [
+    "FOSS Hack"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "India-based"
+  },
+  {
+   "name": "Summer of Bitcoin",
+   "organiser": "Summer of Bitcoin",
+   "category": "open_source",
+   "official_url": "https://www.summerofbitcoin.org/",
+   "domain": "summerofbitcoin.org",
+   "extra_domains": [],
+   "aliases": [
+    "SoB"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "annual"
+  },
+  {
+   "name": "Google Developer Groups on Campus",
+   "organiser": "Google",
+   "category": "community",
+   "official_url": "https://developers.google.com/community/gdg",
+   "domain": "google.com",
+   "extra_domains": [],
+   "aliases": [
+    "GDG on Campus",
+    "GDGoC",
+    "GDSC"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "club leads"
+  },
+  {
+   "name": "Microsoft Learn Student Ambassadors",
+   "organiser": "Microsoft",
+   "category": "community",
+   "official_url": "https://studentambassadors.microsoft.com/",
+   "domain": "microsoft.com",
+   "extra_domains": [],
+   "aliases": [
+    "MLSA",
+    "Student Ambassadors"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "rolling"
+  },
+  {
+   "name": "GitHub Campus Experts",
+   "organiser": "GitHub",
+   "category": "community",
+   "official_url": "https://education.github.com/",
+   "domain": "github.com",
+   "extra_domains": [],
+   "aliases": [
+    "Campus Expert"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 403,
+   "note": "rolling; page 403 to bots"
+  },
+  {
+   "name": "AWS Cloud Clubs",
+   "organiser": "Amazon Web Services",
+   "category": "community",
+   "official_url": "https://aws.amazon.com/",
+   "domain": "amazon.com",
+   "extra_domains": [],
+   "aliases": [
+    "Cloud Clubs"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "campus clubs"
+  },
+  {
+   "name": "Postman Student Leaders",
+   "organiser": "Postman",
+   "category": "community",
+   "official_url": "https://www.postman.com/",
+   "domain": "postman.com",
+   "extra_domains": [],
+   "aliases": [
+    "Postman Student Program",
+    "Student Leaders"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "Postman originates in India"
+  },
+  {
+   "name": "Notion Campus Leaders",
+   "organiser": "Notion",
+   "category": "community",
+   "official_url": "https://www.notion.com/",
+   "domain": "notion.com",
+   "extra_domains": [],
+   "aliases": [
+    "Campus Leaders"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "rolling"
+  },
+  {
+   "name": "Women Techmakers Ambassadors",
+   "organiser": "Google",
+   "category": "community",
+   "official_url": "https://www.womentechmakers.com/",
+   "domain": "womentechmakers.com",
+   "extra_domains": [],
+   "aliases": [
+    "Women Techmakers"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-06",
+   "http_status": 200,
+   "note": "rolling"
+  }
+ ]
+}
