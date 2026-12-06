@@ -138,10 +138,24 @@ class TestChecks(unittest.TestCase):
     def test_unreadable_runs_are_a_failed_check_not_a_stale_workflow(self):
         def fetch(url, headers):
             raise RuntimeError("HTTP Error 403")
-        runs = hr.fetch_workflow_runs("o/r", "t", ["a.yml"], fetch=fetch)
+        runs = hr.fetch_workflow_runs("o/r", "t", ["a.yml"], fetch=fetch, now=NOW)
         self.assertEqual(hr.check_workflow_freshness(runs, NOW), [])
         problems = hr.evaluate({}, {}, runs, NOW)
         self.assertEqual(problems, ["workflow run check FAILED for a.yml: HTTP Error 403"])
+
+    def test_one_listing_serves_every_workflow(self):
+        calls = []
+
+        def fetch(url, headers):
+            calls.append(url)
+            return {"workflow_runs": [
+                {"path": ".github/workflows/a.yml", "updated_at": "2026-12-06T10:00:00Z"},
+                {"path": ".github/workflows/a.yml", "updated_at": "2026-12-05T10:00:00Z"},
+                {"path": ".github/workflows/other.yml", "updated_at": "2026-12-06T09:00:00Z"}]}
+        runs = hr.fetch_workflow_runs("o/r", "t", ["a.yml", "b.yml"], fetch=fetch, now=NOW)
+        self.assertEqual(runs, {"a.yml": "2026-12-06T10:00:00Z", "b.yml": None})
+        self.assertEqual(len(calls), 1)
+        self.assertIn("created=%3E%3D2026-12-04T12:00:00Z", calls[0])
 
     def test_workflow_freshness(self):
         runs = {"ok.yml": "2026-12-05T13:00:00Z", "old.yml": "2026-12-03T11:00:00Z", "never.yml": None}

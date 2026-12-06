@@ -318,25 +318,44 @@ def _http_json(url, headers):
         return json.load(response)
 
 
-def fetch_workflow_runs(repo, token, workflows, fetch=_http_json):
-    """workflow file -> ISO ``updated_at`` of the latest successful run on main."""
+RUN_PAGES = 5  # 100 runs a page; stop early once every workflow is found or runs are too old
+
+
+def _http_detail(error):
+    detail = str(error)
+    if isinstance(error, urllib.error.HTTPError):
+        try:
+            detail += " " + error.read(300).decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            pass
+    return detail[:300]
+
+
+def fetch_workflow_runs(repo, token, workflows, fetch=_http_json, now=None, max_age_hours=RUN_MAX_AGE_HOURS):
+    """workflow file -> ISO ``updated_at`` of the latest successful run on main, None when
+    none in the window, or RunReadFailed for every workflow when the runs can't be read.
+    One paged listing of the repo's successful runs (not one call per workflow): the
+    GITHUB_TOKEN rate limit is per repository and shared with every other workflow."""
     headers = {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + token}
-    result = {}
-    for workflow in sorted(set(workflows)):
-        url = ("https://api.github.com/repos/{}/actions/workflows/{}/runs"
-               "?status=success&branch=main&per_page=1").format(repo, workflow)
+    now = now or datetime.now(timezone.utc)
+    since = (now - timedelta(hours=max_age_hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    wanted = set(workflows)
+    result = {w: None for w in wanted}
+    for page in range(1, RUN_PAGES + 1):
+        url = ("https://api.github.com/repos/{}/actions/runs?status=success&branch=main"
+               "&created=%3E%3D{}&per_page=100&page={}").format(repo, since, page)
         try:
             runs = fetch(url, headers).get("workflow_runs") or []
-            result[workflow] = runs[0].get("updated_at") if runs else None
-        except Exception as error:  # noqa: BLE001 - an unreadable run is a failed check
-            detail = str(error)
-            if isinstance(error, urllib.error.HTTPError):
-                try:
-                    detail += " " + error.read(300).decode("utf-8", "replace")
-                except Exception:  # noqa: BLE001
-                    pass
-            print("warning: could not read runs for {}: {}".format(workflow, detail), file=sys.stderr)
-            result[workflow] = RunReadFailed(detail[:300])
+        except Exception as error:  # noqa: BLE001 - an unreadable listing is a failed check
+            detail = _http_detail(error)
+            print("warning: could not read workflow runs: {}".format(detail), file=sys.stderr)
+            return {w: RunReadFailed(detail) for w in wanted}
+        for run in runs:  # newest first
+            name = os.path.basename(run.get("path") or "")
+            if name in wanted and result[name] is None:
+                result[name] = run.get("updated_at")
+        if len(runs) < 100 or all(result.values()):
+            break
     return result
 
 
