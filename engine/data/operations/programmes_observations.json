@@ -135401,5 +135401,730 @@
   "result": "failed",
   "state": "failed",
   "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "linux-kernel-mentorship",
+  "programme_id": "linux-kernel-mentorship",
+  "official_url": "https://wiki.linuxfoundation.org/lkmp",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "open-mainframe-mentorship",
+  "programme_id": "open-mainframe-mentorship",
+  "official_url": "https://www.openmainframeproject.org/projects/mentorship-program",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "24-pull-requests",
+  "programme_id": "24-pull-requests",
+  "official_url": "https://24pullrequests.com/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "24 Pull Requests",
+    "url": "https://24pullrequests.com/"
+   },
+   "organizer": {
+    "quote": "24 Pull Requests",
+    "url": "https://24pullrequests.com/"
+   },
+   "official_url": {
+    "quote": "https://24pullrequests.com/",
+    "url": "https://24pullrequests.com/"
+   }
+  }
+ },
+ {
+  "source_id": "xorg-evoc",
+  "programme_id": "xorg-evoc",
+  "official_url": "https://www.x.org/wiki/XorgEVoC/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "That program provides approximately US$5000 to students to spend their summer developing code for an open source project.",
+    "url": "https://www.x.org/wiki/XorgEVoC/"
+   },
+   "programme_name": {
+    "quote": "X.Org Endless Vacation of Code",
+    "url": "https://www.x.org/wiki/XorgEVoC/"
+   },
+   "organizer": {
+    "quote": "X.Org Foundation",
+    "url": "https://www.x.org/wiki/XorgEVoC/"
+   },
+   "official_url": {
+    "quote": "https://www.x.org/wiki/XorgEVoC/",
+    "url": "https://www.x.org/wiki/XorgEVoC/"
+   },
+   "application_url": {
+    "quote": "X.Org GSoC Application",
+    "url": "https://www.x.org/GSoCApplication/"
+   }
+  }
+ },
+ {
+  "source_id": "processing-foundation-fellowship",
+  "programme_id": "processing-foundation-fellowship",
+  "official_url": "https://processingfoundation.org/fellowships/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Since 2013, the Processing Foundation Fellowship has supported emerging artists, educators, and coders in imagining more just and equitable relationships with technology.",
+    "url": "https://processingfoundation.org/fellowships/"
+   },
+   "programme_name": {
+    "quote": "Processing Foundation Fellowship",
+    "url": "https://processingfoundation.org/fellowships/"
+   },
+   "organizer": {
+    "quote": "Processing Foundation",
+    "url": "https://processingfoundation.org/fellowships/"
+   },
+   "official_url": {
+    "quote": "https://processingfoundation.org/fellowships/",
+    "url": "https://processingfoundation.org/fellowships/"
+   },
+   "application_url": {
+    "quote": "2024 Dorothy Howard, David Isaac Hecht Applying Restorative Practices to Develop an Openly Licensed Conflict Resolution System for Self-Organized Communities",
+    "url": "https://processingfoundation.org/programs/fellowships/2024/dorothy-howard"
+   }
+  }
+ },
+ {
+  "source_id": "social-summer-of-code",
+  "programme_id": "social-summer-of-code",
+  "official_url": "https://socialsummerofcode.com/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "social-winter-of-code",
+  "programme_id": "social-winter-of-code",
+  "official_url": "https://swoc.in/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Registrations close: 1 Jan 2027.",
+    "url": "https://swoc.in/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Registrations close: 1 Jan 2027.",
+    "url": "https://swoc.in/"
+   },
+   "deadline": {
+    "quote": "Registrations close: 1 Jan 2027.",
+    "url": "https://swoc.in/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "devscript-woc",
+  "programme_id": "devscript-woc",
+  "official_url": "https://devscript.tech/woc/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "dwoc",
+  "programme_id": "dwoc",
+  "official_url": "https://dwoc.io/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "foss-overflow",
+  "programme_id": "foss-overflow",
+  "official_url": "https://fossoverflow.dev/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "jgec-woc",
+  "programme_id": "jgec-woc",
+  "official_url": "https://jwoc.tech/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "opencode-iiita",
+  "programme_id": "opencode-iiita",
+  "official_url": "https://opencodeiiita.github.io/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "cross-woc",
+  "programme_id": "cross-woc",
+  "official_url": "https://crosswoc.ieeedtu.in/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "ethereum-protocol-fellowship",
+  "programme_id": "ethereum-protocol-fellowship",
+  "official_url": "https://ps.ethereum.foundation/fellowship",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Next cohort: applications open April 2026.",
+    "url": "https://ps.ethereum.foundation/fellowship"
+   },
+   "application": {
+    "quote": "Apply to EPF \u2197",
+    "url": "https://ps.ethereum.foundation/fellowship"
+   },
+   "application_url": {
+    "quote": "Apply to EPF \u2197",
+    "url": "https://ps.ethereum.foundation/fellowship"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Fellows work on real projects alongside client teams and researchers, with mentorship and a monthly stipend for selected participants.",
+    "url": "https://ps.ethereum.foundation/fellowship"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Ten weeks of live sessions covering execution, consensus, networking, cryptography, and the research roadmap \u2014 open to everyone, no application required.",
+    "url": "https://ps.ethereum.foundation/fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "sovereign-tech-fellowship",
+  "programme_id": "sovereign-tech-fellowship",
+  "official_url": "https://www.sovereign.tech/programs/fellowship",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "We accepted applications until April 6, 2026.",
+    "url": "https://www.sovereign.tech/programs/fellowship"
+   },
+   "deadline": {
+    "quote": "We accepted applications until April 6, 2026.",
+    "url": "https://www.sovereign.tech/programs/fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "djangonaut-space",
+  "programme_id": "djangonaut-space",
+  "official_url": "https://djangonaut.space/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Djangonaut Space is a free, 8-week group mentoring program where individuals will work",
+    "url": "https://djangonaut.space/"
+   },
+   "programme_name": {
+    "quote": "Djangonaut Space",
+    "url": "https://djangonaut.space/"
+   },
+   "organizer": {
+    "quote": "Djangonaut Space",
+    "url": "https://djangonaut.space/"
+   },
+   "official_url": {
+    "quote": "https://djangonaut.space/",
+    "url": "https://djangonaut.space/"
+   }
+  }
+ },
+ {
+  "source_id": "swift-mentorship",
+  "programme_id": "swift-mentorship",
+  "official_url": "https://www.swift.org/mentorship/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Mentee Interest survey deadline: June 29th.",
+    "url": "https://www.swift.org/mentorship/"
+   },
+   "deadline": {
+    "quote": "Mentee Interest survey deadline: June 29th.",
+    "url": "https://www.swift.org/mentorship/"
+   }
+  }
+ },
+ {
+  "source_id": "open-source-research-experience",
+  "programme_id": "open-source-research-experience",
+  "official_url": "https://ucsc-ospo.github.io/osre/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Open Source Research Experience (OSRE) program by the Open Source Program Office (OSPO) UC Santa Cruz provides support for undergraduate and graduate students contributing to open source research efforts.",
+    "url": "https://ucsc-ospo.github.io/osre/"
+   },
+   "programme_name": {
+    "quote": "Open Source Research Experience",
+    "url": "https://ucsc-ospo.github.io/osre/"
+   },
+   "organizer": {
+    "quote": "UC Santa Cruz Open Source Program Office",
+    "url": "https://ucsc-ospo.github.io/osre/"
+   },
+   "official_url": {
+    "quote": "https://ucsc-ospo.github.io/osre/",
+    "url": "https://ucsc-ospo.github.io/osre/"
+   }
+  }
+ },
+ {
+  "source_id": "sktime-mentorship",
+  "programme_id": "sktime-mentorship",
+  "official_url": "https://www.sktime.net/docs/get-involved/mentoring/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We accept applications on a rolling basis and we will be in touch with you shortly!",
+    "url": "https://www.sktime.net/docs/get-involved/mentoring/"
+   },
+   "application": {
+    "quote": "How to apply",
+    "url": "https://www.sktime.net/docs/get-involved/mentoring/#how-to-apply"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://www.sktime.net/docs/get-involved/mentoring/#how-to-apply"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "european-summer-of-code",
+  "programme_id": "european-summer-of-code",
+  "official_url": "https://www.esoc.dev/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "ESoC 2026. About. Program. Timeline. Projects. Organizations. Applications open. February 18. European Summer of Code 2026. Funding stipends for contributors new to open source worldwide, and matching",
+    "url": "https://www.esoc.dev/"
+   },
+   "deadline": {
+    "quote": "ESoC 2026. About. Program. Timeline. Projects. Organizations. Applications open. February 18. European Summer of Code 2026. Funding stipends for contributors new to open source worldwide, and matching",
+    "url": "https://www.esoc.dev/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-open_source-app-lfx-dev-15ec40",
+  "programme_id": "open_source-hub-app-lfx-dev-15ec40",
+  "official_url": "https://app.lfx.dev/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-badges-frapsoft-com-os-v2-5d4714",
+  "programme_id": "open_source-hub-badges-frapsoft-com-os-v2-5d4714",
+  "official_url": "https://badges.frapsoft.com/os/v2/open-source.svg?v=103",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-camo-githubusercontent-com-a1cce763818003a15199f1c975a1d9812-f432a9",
+  "programme_id": "open_source-hub-camo-githubusercontent-com-a1cce763818003a15199f1c975a1d9812-f432a9",
+  "official_url": "https://camo.githubusercontent.com/a1cce763818003a15199f1c975a1d98123822e49efc3b19401908cf10e44fb32/68747470733a2f2f7777772e6e7363632e63612f696d672f61626f75746e7363632f6d682d7363686f6f6c2d746563682d656e7669726f312e6a7067",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-open_source-camo-githubusercontent-com-c9d2d7274a6c76d8765ba039219d6f387-7fb5b2",
+  "programme_id": "open_source-hub-camo-githubusercontent-com-c9d2d7274a6c76d8765ba039219d6f387-7fb5b2",
+  "official_url": "https://camo.githubusercontent.com/c9d2d7274a6c76d8765ba039219d6f38718cf065c2d46322b49af1f12ab0347b/68747470733a2f2f6e6577732e6d6c682e696f2f77702d636f6e74656e742f75706c6f6164732f323032302f30382f66656c6c6f77736869702e6a7067",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-open_source-changelog-lfx-dev-0086fc",
+  "programme_id": "open_source-hub-changelog-lfx-dev-0086fc",
+  "official_url": "https://changelog.lfx.dev/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-dev-to-a015b1",
+  "programme_id": "open_source-hub-dev-to-a015b1",
+  "official_url": "https://dev.to/)**",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-docs-linuxfoundation-org-lfx-mentorship-fd94c6",
+  "programme_id": "open_source-hub-docs-linuxfoundation-org-lfx-mentorship-fd94c6",
+  "official_url": "https://docs.linuxfoundation.org/lfx/mentorship/mentor-guide",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-open_source-egghead-io-courses-how-to-contribute-to-an-open-source-proje-fb82cf",
+  "programme_id": "open_source-hub-egghead-io-courses-how-to-contribute-to-an-open-source-proje-fb82cf",
+  "official_url": "https://egghead.io/courses/how-to-contribute-to-an-open-source-project-on-github",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-freecodecamp-org-news-the-definitive-guide-to-contributi-dd8981",
+  "programme_id": "open_source-hub-www-freecodecamp-org-news-the-definitive-guide-to-contributi-dd8981",
+  "official_url": "https://www.freecodecamp.org/news/the-definitive-guide-to-contributing-to-open-source-900d5f9f2282",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-www-gsocorganizations-dev-7a7fe2",
+  "programme_id": "open_source-hub-www-gsocorganizations-dev-7a7fe2",
+  "official_url": "https://www.gsocorganizations.dev/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-hashnode-com-n-opensource-a55755",
+  "programme_id": "open_source-hub-hashnode-com-n-opensource-a55755",
+  "official_url": "https://hashnode.com/n/opensource",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-huggingface-co-blog-ambassadors-eaace7",
+  "programme_id": "open_source-hub-huggingface-co-blog-ambassadors-eaace7",
+  "official_url": "https://huggingface.co/blog/ambassadors",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-huggingface-co-blog-announcing-project-protostar-e1c742",
+  "programme_id": "open_source-hub-huggingface-co-blog-announcing-project-protostar-e1c742",
+  "official_url": "https://huggingface.co/blog/announcing-project-protostar",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-huggingface-co-blog-meta-muse-spark-open-9d251a",
+  "programme_id": "open_source-hub-huggingface-co-blog-meta-muse-spark-open-9d251a",
+  "official_url": "https://huggingface.co/blog/meta-muse-spark-open",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-huggingface-co-blog-omlx-fb8ad8",
+  "programme_id": "open_source-hub-huggingface-co-blog-omlx-fb8ad8",
+  "official_url": "https://huggingface.co/blog/omlx",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-huggingface-co-login-6b8c4e",
+  "programme_id": "open_source-hub-huggingface-co-login-6b8c4e",
+  "official_url": "https://huggingface.co/login?next=%2Fblog%2Ffellowship",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-huggingface-co-spaces-huggan-c3d553",
+  "programme_id": "open_source-hub-huggingface-co-spaces-huggan-c3d553",
+  "official_url": "https://huggingface.co/spaces/huggan/butterfly-gan",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-img-shields-io-badge-contributions-welcome-brightgreen-svg-2d0cd4",
+  "programme_id": "open_source-hub-img-shields-io-badge-contributions-welcome-brightgreen-svg-2d0cd4",
+  "official_url": "https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-kubestellar-io-en-programs-fc713b",
+  "programme_id": "open_source-hub-kubestellar-io-en-programs-fc713b",
+  "official_url": "https://kubestellar.io/en/programs/ifos",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-lab-codingblocks-com-boss-cd97d1",
+  "programme_id": "open_source-hub-lab-codingblocks-com-boss-cd97d1",
+  "official_url": "https://lab.codingblocks.com/boss",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-microsoft-com-en-us-research-1513c4",
+  "programme_id": "open_source-hub-www-microsoft-com-en-us-research-1513c4",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-opensource-guide-720aa7",
+  "programme_id": "open_source-hub-opensource-guide-720aa7",
+  "official_url": "https://opensource.guide/",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-opensource-guide-how-to-contribute-f4b61b",
+  "programme_id": "open_source-hub-opensource-guide-how-to-contribute-f4b61b",
+  "official_url": "https://opensource.guide/how-to-contribute",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-alums-159506",
+  "programme_id": "open_source-hub-www-outreachy-org-alums-159506",
+  "official_url": "https://www.outreachy.org/alums",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-apply-0526f7",
+  "programme_id": "open_source-hub-www-outreachy-org-apply-0526f7",
+  "official_url": "https://www.outreachy.org/apply",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: malformed_title"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-apply-project-selection-7f614e",
+  "programme_id": "open_source-hub-www-outreachy-org-apply-project-selection-7f614e",
+  "official_url": "https://www.outreachy.org/apply/project-selection",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-blog-f1f3ba",
+  "programme_id": "open_source-hub-www-outreachy-org-blog-f1f3ba",
+  "official_url": "https://www.outreachy.org/blog",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-communities-cfp-5297a8",
+  "programme_id": "open_source-hub-www-outreachy-org-communities-cfp-5297a8",
+  "official_url": "https://www.outreachy.org/communities/cfp",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-contact-contact-us-c0e14f",
+  "programme_id": "open_source-hub-www-outreachy-org-contact-contact-us-c0e14f",
+  "official_url": "https://www.outreachy.org/contact/contact-us",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-dashboard-406ea8",
+  "programme_id": "open_source-hub-www-outreachy-org-dashboard-406ea8",
+  "official_url": "https://www.outreachy.org/dashboard",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-docs-applicant-f2c9e3",
+  "programme_id": "open_source-hub-www-outreachy-org-docs-applicant-f2c9e3",
+  "official_url": "https://www.outreachy.org/docs/applicant",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: malformed_title"
+ },
+ {
+  "source_id": "hub-open_source-www-primary-vc-firstedition-posts-4febc4",
+  "programme_id": "open_source-hub-www-primary-vc-firstedition-posts-4febc4",
+  "official_url": "https://www.primary.vc/firstedition/posts/cohort-four-primary-nyc-founders-fellowship-open-source",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-open_source-private-user-images-githubusercontent-com-114390890-59235492-093c99",
+  "programme_id": "open_source-hub-private-user-images-githubusercontent-com-114390890-59235492-093c99",
+  "official_url": "https://private-user-images.githubusercontent.com/114390890/592354926-4b8f926c-342e-4d1f-9b89-68ec30ef75f3.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTU5NjcyNDIsIm5iZiI6MTc5NTk2Njk0MiwicGF0aCI6Ii8xMTQzOTA4OTAvNTkyMzU0OTI2LTRiOGY5MjZjLTM0MmUtNGQxZi05Yjg5LTY4ZWMzMGVmNzVmMy5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMTI5JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTEyOVQxNTQyMjJaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1kM2M0MzIxOGY1Y2YxZDYyNGRkNTg5OGVmMWQ0MWJjNWI4OWZmNmQ1OGQ1OGJiNDZjMDY1ZDQzMzRmOTE4MzQwJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.eGzGoSt0pm4HqPejx47OxxNCFF4sgRA5t1IqfM2R8b0",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-sigmm-org-resources-software-bdaa1a",
+  "programme_id": "open_source-hub-sigmm-org-resources-software-bdaa1a",
+  "official_url": "http://sigmm.org/Resources/software/ossc",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-stackoverflow-com-questions-tagged-12e2fa",
+  "programme_id": "open_source-hub-stackoverflow-com-questions-tagged-12e2fa",
+  "official_url": "https://stackoverflow.com/questions/tagged/open-source",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-summerofcode-withgoogle-com-how-it-works-a6dffc",
+  "programme_id": "open_source-hub-summerofcode-withgoogle-com-how-it-works-a6dffc",
+  "official_url": "https://summerofcode.withgoogle.com/how-it-works",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-supabase-com-open-source-contributing-d1c08c",
+  "programme_id": "open_source-hub-supabase-com-open-source-contributing-d1c08c",
+  "official_url": "https://supabase.com/open-source/contributing/supasquad",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-tanbirramim-github-io-open-source-radar-1fcad5",
+  "programme_id": "open_source-hub-tanbirramim-github-io-open-source-radar-1fcad5",
+  "official_url": "https://tanbirramim.github.io/open-source-radar",
+  "checked_at": "2026-12-06T05:16:31+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
  }
 ]
