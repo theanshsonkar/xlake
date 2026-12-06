@@ -1,0 +1,66 @@
+# Engine architecture
+
+How the Xlake engine is built. Facts only. Python 3.12, standard library only.
+Run everything from `engine/`: `python3 -m pipeline.<name>`.
+
+## Packages
+| Package | What it does |
+|---|---|
+| `core/` | Shared, mostly pure logic. Fetching and politeness (`webfetch`, `robots`, `cache`, `rendered`); text and dates (`pagetext`, `opportunity_text`, `jobmeta`, `filters`); quality and trust (`quality`, `serving_quality`, `linkcheck`, `retire`, `lifecycle`, `recheck`, `cycles`, `tiering`, `dedupe`); storage helpers (`shards`, `paths`); discovery helpers (`discovery`, `seed_filters`, `unstop_facts`). |
+| `adapters/` | `boards.py`: one reader per job-board platform (Greenhouse, Lever, Ashby, Workable, Workday, SmartRecruiters, Personio, Recruitee, Keka, Amazon, Eightfold, SuccessFactors, Zoho, Darwinbox, Unstop as discovery). Full enumeration; errors are returned, never raised. `extractors.py`: role extraction from careers pages (fixture extractor offline). |
+| `pipeline/` | Run scripts: `sweep` (job boards), `read_pages`, `read_url` (inspect one URL), `publish_supabase`, `sync_d1`, `sync_pages_d1`, `export_d1`, `rowshape` (standard row), registry tools (`resolve`, `resolve_companies`, `enumerate_boards`, `admit_boards`), crawl tools (`crawl`, `crawl_merge`, `crawl_review`), reports and checks (`run_checks`, `health_report`, `scorecard`, `coverage`, `shape_report`), shard tools (`shard_run`, `split_lake`), programme tools (`find_programmes`, `programme_owners`, `backfill_cycles`, `opening_dryrun`), `build_fixtures`. |
+| `crawler/` | General crawler with memory between runs: `frontier` → `fetch` → `extract` → `score` → `store`, with `doors` (sitemaps, Common Crawl), `boards` (job boards it finds), `funding` (dated funding events), `pagerow`, `urls`. Driven by `run.py`. |
+| `categories/` | One folder per category (`fellowships`, `scholarships`, `grants`, `research`, `hackathons`, `internships`, `open_source`, `startup_founder`, `community`) with its seeds, directories and hub lists. Shared: `programme_core.py`, `programme_enrich.py`, `hub_seeds.py`, `stem.py`. |
+| `render/` | Node + Playwright script (`render_pages.mjs`) for JavaScript-heavy pages; output cached for the readers. |
+| `tools/` | One-off maintenance scripts. |
+| `data/` | Working data: `operations/` (registry, observations, verifications, run state), `crawler/` (seeds, deny lists), `benchmarks/`, `measure/`, `raw/` (private recordings), `serving_rules.json`. Lake files are not committed. |
+
+## Data flow
+1. **Sources:** job-board APIs, official programme pages, directories and hubs, the general crawler, aggregators (discovery only).
+2. **Collect:** the sweep (jobs), category collectors (programmes, hackathons, open source) or the crawler (pages).
+3. **Merge:** the category shard is restored from S3, new reads are merged, then the shard is finalised (lifecycle reconcile, dedupe, quality gates).
+4. **Store:** the shard is written back to S3 (canonical lake).
+5. **Serve:** changed rows sync to Cloudflare D1 (`sync_d1`; crawler pages via `sync_pages_d1`). Categories also publish to the legacy Supabase `opportunities` table (`publish_supabase`); jobs publish there only when `SUPABASE_PUBLISH_JOBS` is on. Live D1 writes are switched by repo variables (`D1_SYNC_LIVE`, `D1_SYNC_LIVE_JOBS`); otherwise they run as a plan.
+6. **Commit:** the bot commits operational files (`engine/data/operations/…`) back to git. Lake files are never committed.
+
+## Row shape
+`pipeline/rowshape.py` maps any raw row to one fixed 26-field view:
+`id, type, title, org, logo, url, apply_url, status, deadline, opens, posted_at, last_deadline, next_cycle,
+eligibility, level, skills, location, country, workplace, funding, funding_amount, currency, duration,
+cost_to_apply, proof, last_checked`.
+Required: `id, type, title, org, url, proof, last_checked`. Text values are capped at 300 characters, emails and
+phones are scrubbed, `org`/`logo` are never a job board, descriptions are never emitted, dates are `YYYY-MM-DD`.
+
+Raw lake rows carry more fields, for example `is_live`, `needs_confirmation`, `programme_status`, `source_kind`,
+`listed_on`, `link_fail_count`, `cycles`, `first_seen`, `last_checked_at`.
+
+## Liveness and trust components
+| Module | Role |
+|---|---|
+| `core/retire.py` | Retires a job only when its board was read cleanly and the job is gone, or its board left the registry and it is unconfirmed for 21 days. A failed, partial or truncated read never retires. |
+| `core/lifecycle.py` | Derives one lifecycle per row (`open`, `upcoming`, `unverified`, `closed`) from the liveness flags; `reconcile` runs at finalise and closes open/unverified rows whose ISO deadline has passed. |
+| `core/recheck.py` | When a programme seed is due again: daily if the deadline is within 14 days or unknown, weekly if farther or upcoming, monthly if closed. |
+| `core/linkcheck.py` | Flags homepage, aggregator, vacancy and dead links (`link_dead` after two consecutive definite failures blocks serving). |
+| `core/serving_quality.py` | Serving gate for non-job rows: title, seniority, hackathon and grant gates, plus dedupe. |
+| `core/cycles.py` | Keeps up to 10 past cycles per recurring programme and predicts the next one when spacing is about a year. |
+| `core/tiering.py` | How often each job board is swept (hot 6h, warm 3 days, cold weekly) based on what it produced. |
+
+## Workflows (`.github/workflows/`, times UTC)
+| Workflow | When | What |
+|---|---|---|
+| `_category.yml` | reusable | restore shard → collect → finalise → S3 → publish/sync → commit operational files |
+| `hackathons.yml` | every 6h (`7 */6 * * *`) | hackathons category |
+| `fellowships.yml` / `scholarships.yml` / `grants.yml` / `research.yml` | daily 03:11 / 03:26 / 03:41 / 03:56 | programme categories |
+| `open-source.yml` / `startup.yml` / `community.yml` | daily 04:11 / 04:26 / 04:41 | programme categories |
+| `categories.yml` | manual | run all categories |
+| `sweep.yml` | daily 01:17 (board sweep), 02:37 (page reader) | job boards, matrix by platform; one run at a time |
+| `crawl.yml` | 02:23, 08:23, 14:23, 20:23 | general crawler |
+| `data-health.yml` | daily 07:37 | health report, fails on problems |
+| `checks.yml` | manual and dated one-off runs | SLO checks (`run_checks`) |
+| `hub-seeds.yml` | Sundays 06:17 | generate seeds from hubs |
+| `rendered-pages.yml` | Mondays 05:23 | render JavaScript pages |
+| `discovery-refresh.yml`, `migrate-shards.yml`, `diagnose-fellowships.yml` | manual | board discovery, shard migration, diagnostics |
+
+## Tests
+Offline unit tests in `engine/tests/`: `python3 -m unittest discover -s tests` (from `engine/`).
+`python3 -m pipeline.build_fixtures check` checks the recorded fixtures.

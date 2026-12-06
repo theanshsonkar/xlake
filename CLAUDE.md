@@ -1,23 +1,31 @@
 # CLAUDE.md — Xlake engine
 
-Also read `AGENTS.md`. Full design docs and plans are private, in `../xlake-frontend/notes/` (never add them to this public repo).
+Read this whole file first. It is short on purpose. Then read `AGENTS.md`.
 
-## What this repo is
-The data engine behind xlake.site: Python 3.12, standard library only, **no LLM/API keys** (deterministic crawling and parsing). It writes per-category shards to S3 and publishes to the Supabase table `opportunities`. The frontend is `theanshsonkar/xlake-frontend`.
+## Core rules (the same in every Xlake repo)
+1. **Read order:** CLAUDE.md → AGENTS.md → private notes (`xlake-frontend/notes/README.md`, `DECISIONS.md`, `ROADMAP.md` current phase). Settled decisions in DECISIONS.md are not reopened unless the user asks. Record new decisions there with date and reason.
+2. **Build cleanly.** "Always build code cleanly, modularly, and with proper architecture and separation of concerns. Never simply bolt on a feature because I asked for it. If you can't find an easy way to build it naturally, and you'd recommend a refactor to make the whole thing clean, stop your work ahead of time and say so."
+3. **Explicit state machines.** "Find all of the implicit state machines in my app. Make the best decision that will elevate all three: the user experience (UX), developer experience (DX), and agent experience (AX) always, without breaking anything." Standing rule: status tracked by several loose flags becomes one explicit state field with defined transitions and a test per transition.
+4. **Orchestration:** the main model (Opus) plans, researches and reviews. It delegates coding, reading and writing to at most 3 subagents at the same time, choosing Opus, Sonnet or Haiku per task, always at effort medium. The main model reviews every change before it is pushed.
+5. **Truth rules:** official-first (aggregators are discovery only, never the apply link, org or logo). Every fact has an official source and evidence. Never fabricate. A failed, blocked or partial read never closes or retires anything. A source returning 0 rows, or a sharp drop, is a failure. Respect robots.txt and bot protection; use polite delays. Never LinkedIn or Naukri. Never store personal emails or phones. Facts plus a neutral summary of 300 characters or less.
+6. **Allowed without asking:** read, plan, code, test; live runs (always dry-run first and report keep/retire counts per category, then run live); board registry changes; shared engine and trust-logic changes (with tests, noted in the commit, and in DECISIONS.md if it is a decision); CI and workflow changes. **Ask the user first:** deleting data or files that hold data; public-facing launches (directory listings, switching xlake.site, deploying `next/`); sending any email or message (agents only draft); spending money or paid plans.
+7. **Fast feedback:** never wait hours or days to learn if something works. Keep CI fast on free GitHub Actions: offline unit tests, caching, split/matrix jobs, small dry-run previews, quick checks before full runs.
+8. **Git:** work directly on `main`. Tests must pass before every push (a pre-push hook enforces this). `git pull --rebase origin main` before pushing. Never force-push. Never `merge -s ours` (it throws away the daily bot's data commits).
+9. **Plans stay private:** strategy, plans, audits and known weaknesses live only in the private notes, never in this public repo.
+10. **Talk plainly and briefly** to the user; they often read on a phone.
 
-## How we work
-- The main model plans, researches and reviews. Delegate coding, reading and writing to subagents with model **Sonnet** at **low** effort.
-- Work directly on `main` (no branches/PRs). Before every push: `cd engine && python3 -m unittest discover -s tests` must pass, then `git pull --rebase origin main && git push origin main`.
-- **Always dry-run before a live run**, and ask the user before any live run that writes data (S3/Supabase), especially with `retire_force`. Report keep/retire counts per category first.
-- Category workflows: `hackathons` (every 6h), `fellowships`, `scholarships`, `grants`, `research`, `open-source`, `startup`, `community` (daily) — dispatch with `gh workflow run <name> -R theanshsonkar/xlake -f dry_run=true|false`.
-- Jobs/internships: `sweep.yml` (matrix legs; `-f platform=<leg>|all`). Only ONE sweep run at a time — overlapping dispatches cancel each other.
-- A source must never retire rows unless its read is verifiably complete. Treat a source returning 0 rows (or a sharp drop) as failed.
-- Never bypass bot protection or robots.txt; be polite (delays, caps).
-- Never change the board registry (`engine/data/operations/registry.json`) without the user's explicit OK.
+## This repo
+- The data engine behind xlake.site. Python 3.12, standard library only, no LLM or API keys (deterministic crawling and parsing).
+- S3 holds the canonical lake (one shard per category). Cloudflare D1 is the serving store. Supabase (`opportunities` table) is the legacy serving projection.
+- How it is built: `engine/ARCHITECTURE.md`.
+- Tests (offline): `cd engine && python3 -m unittest discover -s tests`
+- Category workflows: `hackathons` (every 6h), `fellowships`, `scholarships`, `grants`, `research`, `open-source`, `startup`, `community` (daily). Dispatch: `gh workflow run <name> -R theanshsonkar/xlake -f dry_run=true|false`
+- Jobs and internships: `sweep.yml` (matrix legs, `-f platform=<leg>|all`). Only ONE sweep run at a time; overlapping dispatches cancel each other.
+- General crawler: `crawl.yml` (every 6h).
 
 ## Data rules
-- Official-first: store the organiser's official page and real application link; aggregators (Unstop, Devpost, …) are discovery sources (`source_kind`, `listed_on`).
-- A company/organiser name or logo must never be an aggregator or job board.
-- Don't copy long descriptions: store facts plus a neutral 1–2 sentence summary (≤ 300 chars).
-- Past-deadline rows must not be served unless they are `upcoming` (next cycle).
-- Never store personal emails/phones of organisers or users.
+- Store the organiser's official page and real application link. Aggregators (Unstop, Devpost, …) are discovery sources, recorded in `source_kind` / `listed_on`.
+- A company or organiser name or logo is never an aggregator or job board.
+- Don't copy long descriptions: facts plus a neutral 1–2 sentence summary (≤ 300 chars).
+- Past-deadline rows are not served unless they are `upcoming` (next cycle).
+- Never store personal emails or phones of organisers or users.
