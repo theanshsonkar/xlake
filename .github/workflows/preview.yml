@@ -1,0 +1,101 @@
+name: preview
+
+# Serving preview: "if this branch's code served today's data, what would change?"
+# Read-only and fast (minutes, no crawl). Restores the CURRENT shard(s) from S3, then runs
+# the D1 route/plan (read-only against live D1) and the Supabase serving build on this
+# branch's code. Writes nothing to S3, D1, Supabase or git.
+#
+#   gh workflow run preview.yml -R theanshsonkar/xlake --ref <branch> -f category=hackathons
+#   gh workflow run preview.yml -R theanshsonkar/xlake --ref <branch> -f category=jobs-greenhouse
+#   gh workflow run preview.yml -R theanshsonkar/xlake --ref <branch> -f category=all
+#
+# Use this for rule / quality / projection changes. Use `<category>.yml -f dry_run=true`
+# only when the collector itself changed (that re-crawls every seed, ~20 min).
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "Shard to preview, or all"
+        required: true
+        default: hackathons
+        type: choice
+        options:
+          - all
+          - hackathons
+          - fellowships
+          - scholarships
+          - grants
+          - research
+          - open_source
+          - startup
+          - community
+          - jobs-greenhouse
+          - jobs-lever
+          - jobs-ashby
+          - jobs-workable
+          - jobs-workday
+          - jobs-keka
+          - jobs-internships
+          - jobs-other
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: xlake-preview-${{ inputs.category }}
+      cancel-in-progress: true
+    env:
+      CAT: ${{ inputs.category }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+      AWS_DEFAULT_REGION: ap-south-1
+      # Read-only use: preview wraps both clients so only SELECT / GET calls can pass.
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    defaults:
+      run:
+        working-directory: engine
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Download only (s3 cp from S3); nothing is uploaded. A missing shard is skipped
+      # for `all`, and fails the run for a single category.
+      - name: Fetch current shard(s) from S3
+        run: |
+          mkdir -p data/lake/shards
+          if [ "$CAT" = all ]; then
+            aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/" data/lake/shards/ --recursive \
+              --exclude "*" --include "*.json" --exclude "*.hidden.json"
+          else
+            aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/$CAT.json" "data/lake/shards/$CAT.json"
+          fi
+          ls -la data/lake/shards
+
+      - name: Serving preview
+        run: |
+          if [ "$CAT" = all ]; then
+            python3 -u -m pipeline.preview --all
+          else
+            python3 -u -m pipeline.preview --shard "$CAT"
+          fi
+
+      - name: Upload preview JSON
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ inputs.category }}
+          path: engine/data/preview/preview.json
+          retention-days: 3
+          if-no-files-found: ignore

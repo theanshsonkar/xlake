@@ -12,6 +12,7 @@ name: _category
 # still runs the full collector (no seed cap exists; sampling would fake retirements),
 # but writes nothing to S3, Supabase or git. Keep/retire counts per category are in the
 # "Finalize shard + summary" step summary and the `retire_*`/`publish_supabase` log lines.
+# For serving-rule / quality / projection changes (no crawl needed) use preview.yml instead: minutes, read-only.
 on:
   workflow_call:
     inputs:
