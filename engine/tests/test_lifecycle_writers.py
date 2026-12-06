@@ -1,7 +1,10 @@
-"""Architecture guard: only core/lifecycle.py writes the legacy liveness flags.
+"""Architecture guard: only core/lifecycle.py writes a row's liveness.
 
-Every other module changes a row's liveness through ``lifecycle.transition`` (or
-``lifecycle.initial`` for a freshly built record). The scan is offline and uses
+The stored lifecycle fields (``lifecycle``, ``lifecycle_at``, ``lifecycle_reason``)
+are written only by ``lifecycle.transition`` / ``initial`` / ``reconcile``, and the
+pre-phase-4 flags (``is_live``, ``needs_confirmation``, dead stamps) only by
+``lifecycle.migrate`` (which removes them). Every other module changes a row's
+liveness through ``lifecycle.transition``. The scan is offline and uses
 ``ast``. A write is: subscript assignment or ``del`` on a flag key; ``.update({...})`` / ``.update(flag=...)``; ``.setdefault(flag, ...)``;
 ``.pop(flag)``; ``.pop(name)`` or ``row[name] = ...`` inside a ``for name in``
 loop over a literal that names a flag; ``dict(flag=...)``; and a dict literal
@@ -18,15 +21,18 @@ import unittest
 from typing import Dict, Iterator, List, Set, Tuple
 
 ENGINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FLAGS = frozenset({"is_live", "needs_confirmation", "went_dead_at", "closed_reason",
-                   "closed_at", "liveness_reason"})
+LEGACY = frozenset({"is_live", "needs_confirmation", "went_dead_at", "closed_reason",
+                    "closed_at", "liveness_reason"})
+FLAGS = LEGACY | {"lifecycle", "lifecycle_at", "lifecycle_reason"}
 OWNER = "core/lifecycle.py"
 SKIP_DIRS = {"tests", "__pycache__", "node_modules", "data", "render", ".git"}
 
-# "path::function" (top-level function or Class.method) -> why it is not migrated yet.
-# Empty since phase 3: parse records use lifecycle.parse_confidence, read_url uses
-# lifecycle.initial, and the Supabase soft-retire payload is lifecycle.RETIRED_COLUMNS.
+# "path::function" (top-level function or Class.method) -> why it may write. Empty:
+# the Supabase soft-retire payload is lifecycle.RETIRED_COLUMNS.
 ALLOWLIST: Dict[str, str] = {}
+# Inside core/lifecycle.py, the functions that may write a legacy key: migrate
+# removes them, and RETIRED_COLUMNS is the legacy Supabase payload.
+OWNER_LEGACY_WRITERS = frozenset({"migrate", "<module>"})
 
 
 def _const_flag(node) -> str:
@@ -133,6 +139,13 @@ class LifecycleWritersTest(unittest.TestCase):
         new = {k: v for k, v in found.items() if k not in ALLOWLIST}
         self.assertFalse(new, "write liveness flags through core.lifecycle.transition(), "
                               "not directly: {}".format(new))
+
+    def test_inside_lifecycle_only_migrate_touches_legacy_keys(self):
+        with open(os.path.join(ENGINE, OWNER), encoding="utf-8") as handle:
+            writes = flag_writes(handle.read())
+        bad = sorted({(f, flag) for f, _, flag in writes
+                      if (flag in LEGACY or flag.startswith("<loop")) and f not in OWNER_LEGACY_WRITERS})
+        self.assertFalse(bad, "only lifecycle.migrate removes the legacy keys: {}".format(bad))
 
     def test_allowlist_only_shrinks(self):
         found = scan_engine()

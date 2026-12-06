@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from categories.internships import lists  # noqa: E402
 from core import filters  # noqa: E402
 from pipeline import sweep  # noqa: E402
+from tests.liveness import live, pending  # noqa: E402
 
 
 CHECKED_AT = "2026-08-22T00:00:00+00:00"
@@ -149,7 +150,7 @@ class TestInternshipLists(unittest.TestCase):
             "programme_id": "fellowship-1",
             "title": "Fellowship",
             "official_url": "https://programme.example/fellowship",
-            "is_live": True,
+            "lifecycle": "open", "lifecycle_at": "2026-08-01T00:00:00+00:00",
         }
         contribution = {
             "record_type": "contribution",
@@ -217,7 +218,7 @@ class TestInternshipLists(unittest.TestCase):
         ]
         self.assertEqual(len(list_rows), 2)
         for row in list_rows:
-            self.assertTrue(row["is_live"])
+            self.assertTrue(live(row))
             self.assertTrue(row["is_internship"])
             self.assertIn(row["location_bucket"], {
                 filters.US_LOCATED,

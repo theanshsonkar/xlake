@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from urllib import error, request
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 
-from core import lifecycle, robots, unstop_facts
+from core import lifecycle, robots, shards, unstop_facts
 from core.paths import OPERATIONS_DIR, OPPORTUNITIES_PATH
 
 
@@ -1291,16 +1291,6 @@ def _hackathon_sort_key(row):
     return row.get("start_date") or row.get("registration_deadline") or row.get("end_date") or "9999"
 
 
-def _load_json(path, default):
-    if not os.path.exists(path):
-        return default
-    with open(path) as handle:
-        value = json.load(handle)
-    if not isinstance(value, type(default)):
-        raise ValueError("invalid JSON shape in {}".format(path))
-    return value
-
-
 def _atomic_json(path, value):
     directory = os.path.dirname(path) or "."
     os.makedirs(directory, exist_ok=True)
@@ -1465,7 +1455,7 @@ def merge_hackathons(rows_by_id, successful_sources, lake_path=OPPORTUNITIES_PAT
         today = today.date()
     elif not isinstance(today, date):
         today = date.fromisoformat(str(today))
-    lake = _load_json(lake_path, [])
+    lake = shards.read_rows(lake_path)
     preserved = [row for row in lake if row.get("record_type") != "hackathon"]
     hackathon_rows = {
         row.get("hackathon_id"): row
@@ -1493,7 +1483,7 @@ def merge_hackathons(rows_by_id, successful_sources, lake_path=OPPORTUNITIES_PAT
         old = hackathon_rows.get(hackathon_id)
         if old is not None:
             first_seen = old.get("first_seen", now)
-            old.update(row)
+            old.update(lifecycle.without_state(row))
             old.update({"first_seen": first_seen, "last_seen": now})
             lifecycle.transition(old, lifecycle.SEEN_OPEN, now)
         else:
@@ -1524,7 +1514,7 @@ def merge_hackathons(rows_by_id, successful_sources, lake_path=OPPORTUNITIES_PAT
     for row in merged:
         if row.get("record_type", "hackathon") != "hackathon":
             continue
-        if row.get("hackathon_id") in current_ids or row.get("liveness_reason") == "ended_or_removed":
+        if row.get("hackathon_id") in current_ids or lifecycle.reason(row) == "ended_or_removed":
             continue
         # Rows no source returned this run: legacy rows (not live, never given a status) and rows
         # whose last check is older than the stale window are retired so they stop being served.
@@ -1542,7 +1532,7 @@ def merge_hackathons(rows_by_id, successful_sources, lake_path=OPPORTUNITIES_PAT
             continue
         status = compute_status(_iso_date(row.get("start_date")), end, deadline, today, row.get("status"))
         row["status"] = status
-        if status != "ended" or row.get("liveness_reason") == "ended_or_removed":
+        if status != "ended" or lifecycle.reason(row) == "ended_or_removed":
             continue
         # Ended events leave the serving set (closed is never servable, so the
         # soft-retire picks the id up).
@@ -1595,7 +1585,7 @@ def collect(
     successful_sources = set()
     counts = {"devpost": 0, "mlh": 0, "unstop": 0, "devfolio": 0}
     previous = {}
-    for old_row in _load_json(lake_path, []):
+    for old_row in shards.read_rows(lake_path):
         if old_row.get("record_type") == "hackathon" and lifecycle.is_live_state(old_row):
             previous[old_row.get("source")] = previous.get(old_row.get("source"), 0) + 1
 
@@ -1675,7 +1665,7 @@ def collect(
     if limit is not None:
         rows_by_id = dict(list(rows_by_id.items())[:limit])
     cache = {
-        row.get("hackathon_id"): row for row in _load_json(lake_path, [])
+        row.get("hackathon_id"): row for row in shards.read_rows(lake_path)
         if row.get("record_type") == "hackathon" and row.get("hackathon_id")
     }
     enrich_rows(
@@ -1697,7 +1687,7 @@ def collect(
         from categories import programme_core
         rechecked, verification_counts = programme_core.recheck_and_report(
             verifications, "hackathons", checked_at, fetch=recheck_fetch)
-        _atomic_json(lake_path, apply_verifications(_load_json(lake_path, []), verifications, checked_at,
+        _atomic_json(lake_path, apply_verifications(shards.read_rows(lake_path), verifications, checked_at,
                                                     recheck=rechecked))
     return {
         "devpost": counts["devpost"],
@@ -1713,7 +1703,7 @@ def collect(
 
 def list_hackathons(lake_path=OPPORTUNITIES_PATH, online=None, source=None):
     rows = [
-        row for row in _load_json(lake_path, [])
+        row for row in shards.read_rows(lake_path)
         if row.get("record_type") == "hackathon"
         and lifecycle.is_live_state(row)
         and str(row.get("status", "")).casefold() in ("open", "upcoming", "live")

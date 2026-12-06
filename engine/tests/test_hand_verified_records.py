@@ -5,6 +5,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from categories import programme_core as core
 from categories.scholarships import scholarships
+from tests.liveness import live, pending  # noqa: E402
 
 CFG = scholarships.SCHOLARSHIP_CONFIG
 EV = {"quote": "Applications close on 2026-12-01", "url": "https://official.example/apply"}
@@ -32,14 +33,14 @@ class HandVerifiedTests(unittest.TestCase):
         self.assertEqual(row["deadline"], "2026-12-01")
         self.assertEqual(row["requirements"], ["a"])
         self.assertTrue(row["manually_verified"])
-        self.assertTrue(row["is_live"])
+        self.assertTrue(live(row))
         self.assertNotIn("verification_flag", row)
 
     def test_expired_record_becomes_needs_confirmation(self):
         out = core.apply_verifications([], [record()], "2026-11-19T00:00:00Z", config=CFG)
         row = out[0]
         self.assertEqual(row["programme_status"], "needs_confirmation")
-        self.assertFalse(row["is_live"])
+        self.assertFalse(live(row))
         self.assertEqual(row["verification_flag"], "verification_expired")
 
     def test_url_flag_forces_needs_confirmation(self):

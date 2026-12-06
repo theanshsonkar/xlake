@@ -409,7 +409,7 @@ class AIReader:
         digest = _page_hash(source_text)
         cached = self.cache.get(digest)
         if isinstance(cached, dict) and cached.get("outcome") == "accepted" and isinstance(cached.get("accepted"), dict):
-            accepted = dict(cached["accepted"])
+            accepted = lifecycle.migrate(dict(cached["accepted"]))  # cached before the lifecycle field
             if _is_opportunity_record(accepted):
                 self.cache_hits += 1
                 if not lifecycle.has_verdict(accepted):

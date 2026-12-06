@@ -7,14 +7,14 @@ from copy import deepcopy
 from datetime import date, datetime, timezone
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
-from core import lifecycle
+from core import lifecycle, shards
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
 from categories import programme_core as _core
 from categories.programme_core import (
     APPLICANT_ACTION_TOKENS, APPLICANT_DEADLINE_TOKENS, APPLY_LINK_TOKENS,
     FORMAL_PROGRAMME_TOKENS, MONTHS, MONTH_PATTERN, ORGANIZER_WINDOW_TOKENS,
     ROLLING_TOKENS, ProgrammeConfig, _VisibleText, _application_url,
-    _atomic_json, _default_fetch, _evidence, _later_timestamp, _load_json,
+    _atomic_json, _default_fetch, _evidence, _later_timestamp,
     _month_number, _observation, _quote_with, _sentences, _text, _timestamp,
     _year_near, classify_status, detect_applicant_windows, load_generated_seeds,
     parse_date, parse_dates, validate_verification,
@@ -181,7 +181,7 @@ def collect(fetch: Callable[[str], str] = _core._default_fetch, checked_at: Opti
     )
     verifications = load_verifications(STARTUP_FOUNDER_CONFIG.verifications_path)
     merged = apply_verifications(
-        _load_json(lake_path, []), verifications,
+        shards.read_rows(lake_path), verifications,
         (checked_at or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
         recheck=result.get("recheck"),
     )
@@ -191,7 +191,7 @@ def collect(fetch: Callable[[str], str] = _core._default_fetch, checked_at: Opti
 
 
 def _apply_verifications_cli(config: ProgrammeConfig = STARTUP_FOUNDER_CONFIG) -> None:
-    rows = _load_json(OPPORTUNITIES_PATH, [])
+    rows = shards.read_rows(OPPORTUNITIES_PATH)
     verifications = load_verifications(config.verifications_path)
     valid_count = sum(1 for verification in verifications if validate_verification(verification)[0])
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")

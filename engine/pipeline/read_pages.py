@@ -29,7 +29,7 @@ import time
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from core import cache, filters, lifecycle, pagetext, quality, robots
+from core import cache, filters, lifecycle, pagetext, quality, robots, shards
 from adapters import extractors
 from core.paths import (
     DATA_ROOT, PAGEREADER_ROWS_PATH, PAGEREADER_STATE_PATH,
@@ -219,7 +219,7 @@ def main() -> None:
     existing: Dict[str, Dict] = {}
     if os.path.exists(OUT_ROWS):
         try:
-            for r in json.load(open(OUT_ROWS)):
+            for r in shards.read_rows(OUT_ROWS):
                 existing[r.get("url") or r.get("job_id")] = r
         except Exception:  # noqa: BLE001
             pass

@@ -19,6 +19,7 @@ from itertools import combinations
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from categories import programme_core as core  # noqa: E402
+from core import shards  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 
 NAME_SIMILARITY = 0.85
@@ -30,7 +31,7 @@ registrable_host = core.registrable_host
 def load_serving(shards_dir: str) -> list:
     rows = []
     for path in sorted(glob.glob(os.path.join(shards_dir, "*.json"))):
-        for row in json.load(open(path)):
+        for row in shards.read_rows(path):
             if row.get("record_type") == "programme" and ps.is_serving(row):
                 rows.append(row)
     return rows

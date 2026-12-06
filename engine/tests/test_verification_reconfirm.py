@@ -18,6 +18,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from categories import programme_core as core
 from core import lifecycle as L
+from tests.liveness import live, pending  # noqa: E402
 
 CFG = core.ProgrammeConfig(category="research", opportunity_type="research", source_registry=(),
                            observations_path="", verifications_path="")
@@ -155,7 +156,7 @@ class ApplyReconfirmedTest(unittest.TestCase):
                            "official_url": OFFICIAL, "is_live": True}], rec, reconfirmed("rc-1"))
         self.assertEqual(L.infer(row), L.CLOSED)
         self.assertNotEqual(row["programme_status"], "open")
-        self.assertFalse(row["is_live"])
+        self.assertFalse(live(row))
 
     def test_reconfirmation_is_not_carried_to_a_run_that_cannot_read(self):
         first = self.apply([], record(), reconfirmed("rc-1"))
@@ -193,14 +194,14 @@ class VerifiedStatusMappingTest(unittest.TestCase):
             with self.subTest(reconfirmed=bool(recheck)):
                 row = self.apply(self.unverified_row(), "rolling", recheck, **kw)
                 self.assertEqual(L.infer(row), L.OPEN)
-                self.assertTrue(row["is_live"])
+                self.assertTrue(live(row))
 
     def test_upcoming_is_live_upcoming(self):
         for recheck, kw in ((None, {"recheck_after": "2027-01-01"}), (reconfirmed("rc-1"), {})):
             with self.subTest(reconfirmed=bool(recheck)):
                 row = self.apply(self.unverified_row(), "upcoming", recheck, **kw)
                 self.assertEqual(L.infer(row), L.UPCOMING)
-                self.assertTrue(row["is_live"])
+                self.assertTrue(live(row))
 
     def test_needs_confirmation_is_unverified(self):
         for recheck, kw in ((None, {"recheck_after": "2027-01-01"}), (reconfirmed("rc-1"), {})):

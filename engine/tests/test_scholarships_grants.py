@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from categories import programme_enrich as enrich
 from categories.grants import grants
 from categories.scholarships import scholarships
+from tests.liveness import live, pending  # noqa: E402
 
 NOW = datetime(2026, 10, 19, tzinfo=timezone.utc)
 SEED = {"source_id": "scholarship-test", "programme_id": "scholarship-test", "programme_name": "Test Merit Scholarship",
@@ -49,27 +50,27 @@ class ScholarshipParsingTests(unittest.TestCase):
         record, obs = scholarships.parse_programme(seed, html, NOW)
         self.assertEqual(record["programme_status"], "upcoming")
         self.assertIn("October 31", record["next_cycle_hint"])
-        self.assertNotIn("needs_confirmation", record)
-        self.assertTrue(record["is_live"])
+        self.assertFalse(pending(record))
+        self.assertTrue(live(record))
         self.assertEqual(record["region"], "India")
 
     def test_undated_without_hint_stays_unconfirmed(self):
         html = page("<p>The Test Merit Scholarship supports students. Learn about the scholarship program.</p>")
         record, _ = scholarships.parse_programme(SEED, html, NOW)
-        self.assertTrue(record["needs_confirmation"])
-        self.assertFalse(record["is_live"])
+        self.assertTrue(pending(record))
+        self.assertFalse(live(record))
 
     def test_postprocess_keeps_parser_facts_and_upcoming_live(self):
         pid = scholarships.SEEDS[0]["programme_id"]
         rows = [{"record_type": "programme", "programme_id": pid, "programme_status": "upcoming",
                  "deadline": None, "eligibility": "Students", "funding": "$1,000 award", "is_live": False}]
         out = scholarships._postprocess(rows, [])
-        self.assertTrue(out[0]["is_live"])
+        self.assertTrue(live(out[0]))
         self.assertEqual(out[0]["funding"], "$1,000 award")
         self.assertEqual(out[0]["eligibility"], "Students")
         pid = grants.SEEDS[0]["programme_id"]
         rows[0]["programme_id"] = pid
-        self.assertTrue(grants._postprocess(rows, [])[0]["is_live"])
+        self.assertTrue(live(grants._postprocess(rows, [])[0]))
 
 
 class SeedFileTests(unittest.TestCase):

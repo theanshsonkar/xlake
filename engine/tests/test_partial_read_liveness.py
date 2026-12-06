@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adapters.boards import BoardResult  # noqa: E402
 from pipeline import sweep  # noqa: E402
+from tests.liveness import live  # noqa: E402
 
 
 class TestPartialReadLiveness(unittest.TestCase):
@@ -53,7 +54,7 @@ class TestPartialReadLiveness(unittest.TestCase):
                     mock.patch.object(sweep.tiering, "save_tier_state"):
                 sweep.sweep([entry], workers=1)
             with open(jobs_path) as fh:
-                return json.load(fh)[0]["is_live"]
+                return live(json.load(fh)[0])
 
     def test_truncated_read_does_not_mark_absent_row_not_live(self):
         result = BoardResult("greenhouse", "acme", reported_total=1)

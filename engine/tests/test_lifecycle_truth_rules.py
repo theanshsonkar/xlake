@@ -23,6 +23,7 @@ from categories.hackathons import hackathons as H  # noqa: E402
 from categories.open_source import contributions as C  # noqa: E402
 from categories.internships import lists as LI  # noqa: E402
 from pipeline import export_d1, publish_supabase as PS  # noqa: E402
+from tests.liveness import lake, live, pending  # noqa: E402
 
 NOW = "2026-11-20T00:00:00+00:00"
 LAST_SEEN = "2026-11-10T00:00:00+00:00"  # past the 7-day reconfirm window, inside the stale window
@@ -41,17 +42,18 @@ def _lake(rows):
 
 class NotReconfirmedTest(unittest.TestCase):
     def test_closed_row_is_a_no_op(self):
-        r = dict(CLOSED_FLAGS)
+        r = lake(dict(CLOSED_FLAGS))
         self.assertEqual(L.not_reconfirmed(r, NOW), L.CLOSED)
-        self.assertEqual(r, CLOSED_FLAGS)
+        self.assertEqual(r, lake(dict(CLOSED_FLAGS)))
+        self.assertEqual((r["lifecycle_at"], L.reason(r)), (DEAD, "ended_or_removed"))
 
     def test_live_row_needs_confirmation(self):
-        r = {"is_live": True}
+        r = lake({"is_live": True})
         self.assertEqual(L.not_reconfirmed(r, NOW), L.UNVERIFIED)
-        self.assertEqual(r["liveness_reason"], "not_reconfirmed")
+        self.assertEqual(r.get("lifecycle_reason"), "not_reconfirmed")
 
     def test_unverified_row_stays_unverified(self):
-        r = {"is_live": False, "needs_confirmation": True}
+        r = lake({"is_live": False, "needs_confirmation": True})
         self.assertEqual(L.not_reconfirmed(r, NOW), L.UNVERIFIED)
 
 
@@ -69,17 +71,17 @@ class FailedReadKeepsClosedTest(unittest.TestCase):
         merged = {r["hackathon_id"]: r for r in H.merge_hackathons({}, [], lake_path=_lake(rows),
                                                                    now=NOW, today="2026-11-20")}
         self.assertEqual(L.infer(merged["closed"]), L.CLOSED)
-        self.assertEqual(merged["closed"]["went_dead_at"], DEAD)
+        self.assertEqual(merged["closed"]["lifecycle_at"], DEAD)
         self.assertFalse(PS.is_serving(merged["closed"]))
         # Existing policy for live rows: unverified once past the reconfirm window.
         self.assertEqual(L.infer(merged["live"]), L.UNVERIFIED)
-        self.assertEqual(merged["live"]["liveness_reason"], "not_reconfirmed")
+        self.assertEqual(merged["live"].get("lifecycle_reason"), "not_reconfirmed")
 
     def test_hackathon_removed_row_keeps_first_death_time(self):
         rows = [self._hack(hackathon_id="gone", **CLOSED_FLAGS)]
         merged = H.merge_hackathons({}, ["devpost"], lake_path=_lake(rows), now=NOW, today="2026-11-20")
-        self.assertEqual(merged[0]["went_dead_at"], DEAD)
-        self.assertEqual(merged[0]["liveness_reason"], "ended_or_removed")
+        self.assertEqual(merged[0]["lifecycle_at"], DEAD)
+        self.assertEqual(merged[0].get("lifecycle_reason"), "ended_or_removed")
 
     def _contrib(self, **kw):
         r = {"record_type": "contribution", "repo": "owner/repo", "last_seen": LAST_SEEN, "updated_at": NOW}
@@ -90,12 +92,12 @@ class FailedReadKeepsClosedTest(unittest.TestCase):
         rows = [self._contrib(contribution_id="closed", **CLOSED_FLAGS)]
         merged = C.merge_contributions({}, set(), lake_path=_lake(rows), now=NOW)
         self.assertEqual(L.infer(merged[0]), L.CLOSED)
-        self.assertEqual(merged[0]["went_dead_at"], DEAD)
+        self.assertEqual(merged[0]["lifecycle_at"], DEAD)
 
     def test_contribution_removed_row_keeps_first_death_time(self):
         rows = [self._contrib(contribution_id="gone", **CLOSED_FLAGS)]
         merged = C.merge_contributions({}, {"owner/repo"}, lake_path=_lake(rows), now=NOW)
-        self.assertEqual(merged[0]["went_dead_at"], DEAD)
+        self.assertEqual(merged[0]["lifecycle_at"], DEAD)
 
     def _list_row(self, **kw):
         r = {"platform": LI.PLATFORM, "source_mechanism": "community-list",
@@ -109,7 +111,7 @@ class FailedReadKeepsClosedTest(unittest.TestCase):
         with open(path) as f:
             row = json.load(f)[0]
         self.assertEqual(L.infer(row), L.CLOSED)
-        self.assertEqual(row["went_dead_at"], DEAD)
+        self.assertEqual(row["lifecycle_at"], DEAD)
         self.assertEqual(counts["closed"], 0)
 
     def test_lists_delisted_row_keeps_first_death_time(self):
@@ -117,8 +119,8 @@ class FailedReadKeepsClosedTest(unittest.TestCase):
         LI.merge_lists([], True, lake_path=path, now=NOW)
         with open(path) as f:
             row = json.load(f)[0]
-        self.assertEqual(row["went_dead_at"], DEAD)
-        self.assertEqual(row["liveness_reason"], "delisted")
+        self.assertEqual(row["lifecycle_at"], DEAD)
+        self.assertEqual(row.get("lifecycle_reason"), "delisted")
 
 
 RESEARCH = P.ProgrammeConfig(category="research", opportunity_type="research", source_registry=(),
@@ -137,7 +139,7 @@ def _unverified_row(**kw):
     r = {"record_type": "programme", "category": "research", "programme_id": "v1",
          "official_url": "https://o.test/", "is_live": False, "needs_confirmation": True}
     r.update(kw)
-    return r
+    return lake(r)
 
 
 class HandVerificationIsAuthoritativeTest(unittest.TestCase):
@@ -146,7 +148,7 @@ class HandVerificationIsAuthoritativeTest(unittest.TestCase):
     def test_verified_open_clears_stale_needs_confirmation(self):
         row = P.apply_verifications([_unverified_row()], [_verification("open")], NOW, config=RESEARCH)[0]
         self.assertEqual(L.infer(row), L.OPEN)
-        self.assertNotIn("needs_confirmation", row)
+        self.assertFalse(pending(row))
 
     def test_verified_closed_closes_an_unverified_row(self):
         row = P.apply_verifications([_unverified_row()], [_verification("closed")], NOW, config=RESEARCH)[0]
@@ -156,7 +158,7 @@ class HandVerificationIsAuthoritativeTest(unittest.TestCase):
     def test_verified_closed_keeps_first_death_time(self):
         row = _unverified_row(is_live=False, needs_confirmation=False, went_dead_at=DEAD)
         row = P.apply_verifications([row], [_verification("closed")], NOW, config=RESEARCH)[0]
-        self.assertEqual(row["went_dead_at"], DEAD)
+        self.assertEqual(row["lifecycle_at"], DEAD)
 
     def test_verified_open_past_deadline_is_not_revived(self):
         row = P.apply_verifications([_unverified_row()], [_verification("open", deadline="2026-11-01",
@@ -173,7 +175,7 @@ class HandVerificationIsAuthoritativeTest(unittest.TestCase):
     def test_hackathon_verified_open_clears_stale_flag(self):
         row = {"record_type": "hackathon", "hackathon_id": "https://o.test/", "programme_id": "v1",
                "official_url": "https://o.test/", "is_live": False, "needs_confirmation": True}
-        row = H.apply_verifications([row], [_verification("open")], NOW)[0]
+        row = H.apply_verifications([lake(row)], [_verification("open")], NOW)[0]
         self.assertEqual(L.infer(row), L.OPEN)
 
 
@@ -183,7 +185,7 @@ class ExpiredVerificationInPostprocessTest(unittest.TestCase):
     def _check(self, module, config, pid):
         seed = module.SOURCE_BY_ID[pid]
         row = {"record_type": "programme", "category": config.category, "programme_id": pid,
-               "official_url": seed["official_url"], "is_live": True}
+               "official_url": seed["official_url"], "lifecycle": "open"}
         ver = {"programme_id": pid, "programme_status": "open", "official_url": seed["official_url"],
                "official_evidence": {"status": {"quote": "Applications open", "url": seed["official_url"]}},
                "verified_at": "2026-01-01T00:00:00+00:00", "recheck_after": "2026-06-01"}
@@ -210,7 +212,7 @@ def _prog(**kw):
          "official_url": "https://test.org/f", "application_url": "https://test.org/apply",
          "is_live": True, "last_checked_at": "2026-11-12T08:00:00+00:00"}
     r.update(kw)
-    return r
+    return lake(r)
 
 
 class WithheldRowsNeverServedTest(unittest.TestCase):
@@ -266,14 +268,14 @@ class SeenOpenClearsStaleFlagTest(unittest.TestCase):
         r = {"record_type": "programme", "category": "grant", "programme_id": "r",
              "official_url": "https://r.test/", "is_live": False, "hidden_reason": "source_removed"}
         r.update(kw)
-        return r
+        return lake(r)
 
     def test_revive_of_withdrawn_open_row_is_live_without_flag(self):
         row = self._orphan(went_dead_at=DEAD, closed_reason="source_removed", programme_status="open")
         P.retire_orphans("grant", ["https://r.test/"], [row], NOW)
         self.assertEqual(L.infer(row), L.OPEN)
         self.assertIsNone(row["hidden_reason"])
-        self.assertNotIn("needs_confirmation", row)
+        self.assertFalse(pending(row))
 
     def test_revive_keeps_unverified_row_unverified(self):
         row = self._orphan(needs_confirmation=True)
@@ -290,13 +292,13 @@ class SeenOpenClearsStaleFlagTest(unittest.TestCase):
         old = {"record_type": "programme", "programme_id": "p1", "official_url": "https://p.test/",
                "is_live": True, "needs_confirmation": True, "programme_status": "open"}
         record = {"record_type": "programme", "programme_id": "p1", "official_url": "https://p.test/",
-                  "is_live": True, "programme_status": "open"}
+                  "programme_status": "open"}
         d = tempfile.mkdtemp()
         merged = P.merge_programmes([record], [], lake_path=_lake([old]),
                                     observations_path=os.path.join(d, "o.json"), now=NOW)
         row = [r for r in merged if r.get("programme_id") == "p1"][0]
-        self.assertIs(row["is_live"], True)
-        self.assertNotIn("needs_confirmation", row)
+        self.assertIs(live(row), True)
+        self.assertFalse(pending(row))
 
 
 if __name__ == "__main__":

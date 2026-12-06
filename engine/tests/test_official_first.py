@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core import aggregators as A, jobmeta, linkcheck  # noqa: E402
 from pipeline import export_d1 as ex, publish_supabase as ps, rowshape, sync_d1  # noqa: E402
+from tests.liveness import lake  # noqa: E402
 
 NOW = datetime(2026, 12, 6, tzinfo=timezone.utc)
 
@@ -18,7 +19,7 @@ def internship(**kw):
          "company_name": "Cogniza", "url": "https://unstop.com/internships/marketing-internship-cogniza-1729814",
          "last_checked_at": "2026-12-06T00:00:00+00:00"}
     r.update(kw)
-    return r
+    return lake(r)
 
 
 def hackathon(**kw):
@@ -27,7 +28,7 @@ def hackathon(**kw):
          "application_url": "https://big.devpost.com/", "is_live": True, "status": "open",
          "last_checked_at": "2026-12-06T00:00:00+00:00"}
     r.update(kw)
-    return r
+    return lake(r)
 
 
 class HostRuleTests(unittest.TestCase):

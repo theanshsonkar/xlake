@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pipeline.scorecard import score
+from tests.liveness import lake  # noqa: E402
 
 
 class ScorecardTest(unittest.TestCase):
@@ -81,6 +82,7 @@ class ScorecardTest(unittest.TestCase):
                 "is_live": True, "official_url": "https://jobs.example/ignored",
             },
         ]
+        records = [lake(r) for r in records]  # pre-phase-4 lake rows, read as the engine reads them
         now = datetime(2026, 10, 4, tzinfo=timezone.utc)
 
         result = score(records, now)
@@ -90,7 +92,7 @@ class ScorecardTest(unittest.TestCase):
             "total": 4,
             "surfaced": 2,
             "live": 3,
-            "needs_confirmation": 2,
+            "needs_confirmation": 1,  # is_live + needs_confirmation reads as open since phase 4
             "with_deadline": 2,
             "with_status": 3,
             "with_eligibility": 2,

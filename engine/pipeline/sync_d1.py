@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, removal_guard, shards  # noqa: E402
+from core import aggregators, lifecycle, removal_guard, shards  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
@@ -353,6 +353,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
         rows = shards.load_shard(shard)
         if rows is None:
             raise D1Error("shard %s not found" % shard)
+    rows = lifecycle.migrate_rows(rows)  # rows handed in directly may predate the lifecycle field
     gate: Dict[str, Any] = {}
     routed = ex.route(rows, report=gate)
     st.gate = gate

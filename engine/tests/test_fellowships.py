@@ -9,6 +9,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from categories.programme_core import is_quality_evidence
 from categories.fellowships import fellowships
+from tests.liveness import live, pending  # noqa: E402
 
 
 class TestFellowshipRegistry(unittest.TestCase):
@@ -57,8 +58,8 @@ class TestFellowshipRegistry(unittest.TestCase):
         seed = fellowships.SOURCE_BY_ID["fellowship-thiel"]
         record, observation = fellowships.parse_programme(seed, "<html><body><h1>Thiel Fellowship</h1><p>This fellowship programme supports founders.</p></body></html>", datetime(2026, 8, 16, tzinfo=timezone.utc))
         self.assertIsNotNone(record)
-        self.assertTrue(record["needs_confirmation"])
-        self.assertFalse(record["is_live"])
+        self.assertTrue(pending(record))
+        self.assertFalse(live(record))
         self.assertIsNone(record["programme_status"])
         self.assertIsNone(record["opening_date"])
         self.assertIsNone(record["deadline"])
@@ -75,7 +76,7 @@ class TestFellowshipRegistry(unittest.TestCase):
             rows = fellowships.merge_programmes([record], [{"official_url": seed["official_url"], "programme_id": seed["programme_id"], "result": "non_actionable", "state": "needs_confirmation"}], lake, obs)
         row = next(item for item in rows if item.get("programme_id") == seed["programme_id"])
         self.assertEqual(row["programme_status"], "open")
-        self.assertTrue(row["is_live"])
+        self.assertTrue(live(row))
     def test_closed_read_retires_existing_live_row(self):
         seed = fellowships.SOURCE_BY_ID["fellowship-thiel"]
         html = "<html><body><h1>Thiel Fellowship</h1><p>Applications are accepted from June 1 to July 1, 2024.</p></body></html>"
@@ -88,16 +89,16 @@ class TestFellowshipRegistry(unittest.TestCase):
             with open(lake, "w") as handle: json.dump([old], handle)
             rows = fellowships.merge_programmes([], [observation], lake, obs, now="2026-08-16T00:00:00+00:00")
             row = next(item for item in rows if item.get("programme_id") == seed["programme_id"])
-            self.assertFalse(row["is_live"])
-            self.assertEqual(row["went_dead_at"], "2026-08-16T00:00:00+00:00")
+            self.assertFalse(live(row))
+            self.assertEqual(row["lifecycle_at"], "2026-08-16T00:00:00+00:00")
             # The closed record itself also closes an existing live row.
             with open(lake, "w") as handle: json.dump([old], handle)
             rows = fellowships.merge_programmes([record], [observation], lake, obs, now="2026-08-16T00:00:00+00:00")
         row = next(item for item in rows if item.get("programme_id") == seed["programme_id"])
-        self.assertFalse(row["is_live"])
+        self.assertFalse(live(row))
         self.assertEqual(row["programme_status"], "closed")
         self.assertEqual(row["last_deadline"], "2024-07-01")
-        self.assertEqual(row["went_dead_at"], "2026-08-16T00:00:00+00:00")
+        self.assertEqual(row["lifecycle_at"], "2026-08-16T00:00:00+00:00")
         from pipeline.publish_supabase import is_serving
         self.assertFalse(is_serving(row))
 

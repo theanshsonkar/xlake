@@ -10,12 +10,11 @@ import os
 import sqlite3
 import sys
 from collections import Counter
-from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, cycles, lifecycle  # noqa: E402
+from core import aggregators, lifecycle  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from pipeline.rowshape import to_standard  # noqa: E402
 
@@ -85,20 +84,15 @@ def to_record(row: dict) -> Optional[Dict[str, Any]]:
     return {k: rec.get(k) for k in COLUMNS}
 
 
-def route(rows: Iterable[dict], today=None,
+def route(rows: Iterable[dict],
           report: Optional[Dict[str, Counter]] = None) -> Dict[str, List[Dict[str, Any]]]:
     """Serving rows -> {db_name: [records]}, deduped by id (latest last_checked wins).
 
     ``report`` ({db_name: Counter}) is filled with ``served``, ``served_official_over_aggregator``
     (listed on an aggregator, served with the row's official link) and, per quality-gate reason,
-    the serving-eligible rows withheld (e.g. ``aggregator_only``: no official link)."""
-    today = today or datetime.now(timezone.utc).date()
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    rows = [dict(r) for r in rows if isinstance(r, dict)]
-    stale = [r for r in rows if "lifecycle" not in r]
-    if stale:
-        lifecycle.reconcile(stale, today, now)
-        cycles.finalize(stale, today)
+    the serving-eligible rows withheld (e.g. ``aggregator_only``: no official link). Rows
+    pass through ``lifecycle.migrate`` first (a pre-phase-4 shard is read as it was served)."""
+    rows = lifecycle.migrate_rows([dict(r) for r in rows if isinstance(r, dict)])
     best: Dict[str, Dict[str, Any]] = {}
     listed: set = set()
     for r in rows:
@@ -203,7 +197,7 @@ def load_rows(shards_dir: str) -> List[dict]:
             data = json.load(f)
         if isinstance(data, dict):
             data = data.get("rows") or data.get("opportunities") or []
-        rows.extend(x for x in data if isinstance(x, dict))
+        rows.extend(lifecycle.migrate_rows([x for x in data if isinstance(x, dict)]))
     return rows
 
 

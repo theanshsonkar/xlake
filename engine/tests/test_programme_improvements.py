@@ -10,6 +10,7 @@ from categories import programme_enrich as enrich
 from categories.scholarships import scholarships
 from categories.fellowships import fellowships
 from categories.open_source import contributions
+from tests.liveness import live, pending  # noqa: E402
 
 CFG = scholarships.SCHOLARSHIP_CONFIG
 EV = {"quote": "Applications close on 2026-12-01", "url": "https://official.example/apply"}
@@ -35,7 +36,7 @@ class VerifiedCreateTests(unittest.TestCase):
         self.assertEqual(row["category"], CFG.category)
         self.assertEqual(row["source_kind"], "official")
         self.assertIn("official.example", row["logo_url"])
-        self.assertTrue(row["is_live"])
+        self.assertTrue(live(row))
 
     def test_matches_existing_by_url_no_duplicate(self):
         existing = {"record_type": "programme", "category": CFG.category, "programme_id": "seed-x",
@@ -272,16 +273,16 @@ class RunClockTests(unittest.TestCase):
     def test_apply_verifications_judges_deadline_by_given_now(self):
         rec = record(verified_at="1999-12-20T00:00:00Z", recheck_after="2000-02-01", deadline="2000-01-10")
         before = core.apply_verifications([], [rec], "2000-01-01T00:00:00Z", config=CFG)[0]
-        self.assertTrue(before["is_live"])
+        self.assertTrue(live(before))
         after = core.apply_verifications([], [rec], "2000-01-20T00:00:00Z", config=CFG)[0]
-        self.assertNotEqual(after.get("is_live"), True)
+        self.assertNotEqual(live(after), True)
 
     def test_category_postprocess_judges_deadline_by_given_today(self):
         seed = scholarships.SOURCE_REGISTRY[0]
         row = {"record_type": "programme", "programme_id": seed["programme_id"], "programme_status": "open",
-               "deadline": "2000-01-10", "is_live": False}
-        self.assertTrue(scholarships._postprocess([row], [], date(2000, 1, 1))[0]["is_live"])
-        self.assertFalse(scholarships._postprocess([row], [], date(2000, 1, 20))[0]["is_live"])
+               "deadline": "2000-01-10", "lifecycle": "closed"}
+        self.assertTrue(live(scholarships._postprocess([row], [], date(2000, 1, 1))[0]))
+        self.assertFalse(live(scholarships._postprocess([row], [], date(2000, 1, 20))[0]))
 
     def _collect(self, td, checked_at, recheck_calls):
         import json
@@ -318,9 +319,9 @@ class RunClockTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             calls = []
             fresh = self._collect(td, datetime(2000, 1, 15, tzinfo=timezone.utc), calls)
-            self.assertTrue(fresh["is_live"])
+            self.assertTrue(live(fresh))
             self.assertNotIn("verification_flag", fresh)
             self.assertEqual(calls, ["https://clock-test.example/programme"])  # injected, never the network
             expired = self._collect(td, datetime(2000, 3, 1, tzinfo=timezone.utc), [])
-            self.assertFalse(expired["is_live"])
+            self.assertFalse(live(expired))
             self.assertEqual(expired["verification_flag"], "verification_expired")

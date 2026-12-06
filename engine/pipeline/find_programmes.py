@@ -36,7 +36,7 @@ if ENGINE_ROOT not in sys.path:
 
 from categories.hub_seeds import _merge_seed_filter_reason, _clean_seed_name  # noqa: E402
 from categories.stem import is_vacancy_text  # noqa: E402
-from core import discovery, robots  # noqa: E402
+from core import discovery, robots, shards  # noqa: E402
 from core.linkcheck import _is_aggregator, _is_landing  # noqa: E402
 from pipeline import enumerate_boards  # noqa: E402
 from pipeline.publish_supabase import is_serving, quality_reason  # noqa: E402
@@ -338,9 +338,10 @@ def candidates_for_host(host: str, urls: Dict[str, str], default_cat: str, organ
 
 
 def load_shard(path: str) -> List[dict]:
-    with open(path, encoding="utf-8") as h:
-        data = json.load(h)
-    return data if isinstance(data, list) else []
+    try:
+        return shards.read_rows(path)
+    except ValueError:  # not a list of rows
+        return []
 
 
 def _read(path: str) -> List[dict]:

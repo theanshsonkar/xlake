@@ -9,6 +9,7 @@ from categories import programme_core as core
 from categories import programme_enrich as enrich
 from categories.fellowships import fellowships
 from pipeline import publish_supabase as pub
+from tests.liveness import lake, live, pending  # noqa: E402
 
 FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "programme_enrich")
 TODAY = date(2026, 10, 18)
@@ -73,7 +74,7 @@ class TestDeadlineParsing(unittest.TestCase):
             record, observation = fellowships.parse_programme(seed, html, CHECKED)
             if status == "closed":
                 self.assertEqual(record["programme_status"], "closed")
-                self.assertFalse(record["is_live"])
+                self.assertFalse(live(record))
                 self.assertEqual(observation["state"], "closed")
             else:
                 self.assertEqual(record["programme_status"], status, body)
@@ -82,7 +83,8 @@ class TestDeadlineParsing(unittest.TestCase):
         html = "<html><body><h1>Fellowship program</h1><p>Fellowship applications are now open to all.</p></body></html>"
         record, _ = fellowships.parse_programme(fellowships.SEEDS[0], html, CHECKED)
         self.assertEqual(record["programme_status"], "open")
-        self.assertTrue(record["needs_confirmation"])
+        self.assertIs(record["status_dated"], False)  # parse confidence: an undated open status
+        self.assertTrue(core.uncertain_record(record))
         self.assertIsNone(record["deadline"])
 
 
@@ -229,7 +231,7 @@ class TestPublishMapping(unittest.TestCase):
                "eligibility": "needs_confirmation", "international_eligibility": "needs_confirmation",
                "programme_status": None, "needs_confirmation": True}
         row.update(kw)
-        return row
+        return lake(row)
 
     def test_placeholders_become_null_and_defaults_set(self):
         mapped = pub.map_row(self.programme())
@@ -278,11 +280,12 @@ class TestRetirement(unittest.TestCase):
             {"record_type": "programme", "category": "grant", "programme_status": "closed",
              "deadline": "2026-01-01", "is_live": True},
         ]
+        rows = [lake(r) for r in rows]
         self.assertEqual(core.retire_closed("fellowship", rows, TODAY, "now"), 1)
-        self.assertFalse(rows[0]["is_live"])
-        self.assertFalse(rows[0]["needs_confirmation"])
-        self.assertTrue(rows[1]["is_live"])
-        self.assertTrue(rows[2]["is_live"])
+        self.assertFalse(live(rows[0]))
+        self.assertFalse(pending(rows[0]))
+        self.assertTrue(live(rows[1]))
+        self.assertTrue(live(rows[2]))
 
 
 class ApplicationCostTests(unittest.TestCase):

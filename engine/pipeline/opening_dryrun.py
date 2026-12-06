@@ -20,7 +20,7 @@ from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import cycles, lifecycle  # noqa: E402
+from core import cycles, lifecycle, shards  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from pipeline.rowshape import _dated_opens  # noqa: E402
 
@@ -99,7 +99,7 @@ def main(argv=None):
     cat = defaultdict(lambda: defaultdict(list))
     fetched = defaultdict(int)
     for path in a.shards:
-        rows = [r for r in json.load(open(path)) if isinstance(r, dict) and r.get("record_type") == "programme"]
+        rows = [r for r in shards.read_rows(path) if isinstance(r, dict) and r.get("record_type") == "programme"]
         rows = [dict(r) for r in rows]
         before = {id(r): lifecycle.state(r) for r in rows}
         scoped = [r for r in rows if in_scope(r, before[id(r)], today)][:a.max]
@@ -111,7 +111,7 @@ def main(argv=None):
         cycles.finalize(rows, today)
         for r in rows:
             c = cat[r.get("category") or path]
-            if before[id(r)] == "open" and r["lifecycle"] == "upcoming":
+            if before[id(r)] == "open" and lifecycle.state(r) == lifecycle.UPCOMING:
                 c["open_to_upcoming"].append(r)
             if r in scoped:
                 c["scope"].append(r)
@@ -119,7 +119,7 @@ def main(argv=None):
                     c["dated_quote"].append(r)
                 if r.get("opens_pattern"):
                     c["pattern"].append(r)
-            if r["lifecycle"] == "upcoming" and ps.is_serving(r):
+            if lifecycle.state(r) == lifecycle.UPCOMING and ps.is_serving(r):
                 d = r.get("expected_opens") or _dated_opens(r)
                 for days in (60, 180):
                     if d and today < date.fromisoformat(d) <= today + timedelta(days=days):

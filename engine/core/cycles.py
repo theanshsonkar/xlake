@@ -10,6 +10,8 @@ import re
 from datetime import date, timedelta
 from typing import Dict, List, Optional
 
+from core import lifecycle
+
 MAX_CYCLES = 10
 PROGRAMME_TYPES = ("programme", "hackathon")
 _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -150,7 +152,7 @@ def _predict_cycles(row: dict, today) -> Optional[dict]:
     for a, b in zip(dls, dls[1:]):
         if not 330 <= (b - a).days <= 400:
             return None
-    if len(past) < 2 and row.get("lifecycle") != "upcoming":
+    if len(past) < 2 and lifecycle.state(row) != lifecycle.UPCOMING:
         return None
     last = past[-1]
     base = dls[-1]
@@ -187,7 +189,7 @@ def next_cycle_text(pred: Optional[dict]) -> Optional[str]:
 
 def apply_prediction(row: dict, today) -> bool:
     """Set/remove expected_* and fill an empty next_cycle_hint. True if a prediction exists."""
-    pred = predict_next(row, today) if row.get("lifecycle") in ("upcoming", "closed") else None
+    pred = predict_next(row, today) if lifecycle.state(row) in (lifecycle.UPCOMING, lifecycle.CLOSED) else None
     if pred:
         row["expected_opens"] = pred["expected_opens"]
         row.pop("expected_opens_precision", None)
@@ -213,7 +215,7 @@ def _expected_date(row: dict) -> Optional[date]:
 
 def overdue(row: dict, today, grace_days: int = 30) -> bool:
     """A recurring programme predicted to reopen, but not seen open grace_days after."""
-    if row.get("record_type") != "programme" or row.get("lifecycle") not in ("upcoming", "closed"):
+    if row.get("record_type") != "programme" or lifecycle.state(row) not in (lifecycle.UPCOMING, lifecycle.CLOSED):
         return False
     exp = _expected_date(row)
     if exp is None:

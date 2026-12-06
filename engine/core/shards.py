@@ -14,6 +14,7 @@ import json
 import os
 from typing import Dict, Iterable, List, Optional, Tuple
 
+from core import lifecycle
 from core.paths import LAKE_DIR
 
 SHARDS_DIR = os.path.join(LAKE_DIR, "shards")
@@ -111,9 +112,18 @@ def shard_path(name: str, shards_dir: str = SHARDS_DIR) -> str:
     return os.path.join(shards_dir, name + ".json")
 
 
-def _read(path: str):
+def read_rows(path: str) -> List[dict]:
+    """Load a lake file (main lake, shard, hidden store or a collector's working
+    copy); [] when it does not exist. Every row passes through ``lifecycle.migrate``,
+    so rows written before the single lifecycle field enter the engine in the
+    current shape. This is the one way lake rows are read from disk."""
+    if not os.path.exists(path):
+        return []
     with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
+        data = json.load(fh)
+    if not isinstance(data, list):
+        raise ValueError("invalid lake file shape in {}".format(path))
+    return lifecycle.migrate_rows(data)
 
 
 def save_shard_hidden(name: str, rows: List[dict], shards_dir: str = SHARDS_DIR) -> str:
@@ -128,7 +138,7 @@ def save_shard_hidden(name: str, rows: List[dict], shards_dir: str = SHARDS_DIR)
 
 def load_shard(name: str, shards_dir: str = SHARDS_DIR) -> Optional[List[dict]]:
     p = shard_path(name, shards_dir)
-    return _read(p) if os.path.exists(p) else None
+    return read_rows(p) if os.path.exists(p) else None
 
 
 def save_shard(name: str, rows: List[dict], shards_dir: str = SHARDS_DIR) -> str:
@@ -152,7 +162,7 @@ def load_all_shards(shards_dir: str = SHARDS_DIR) -> Dict[str, List[dict]]:
 
 def load_whole_lake(main_path: str, shards_dir: str = SHARDS_DIR) -> List[dict]:
     """Main lake combined with any shards present locally."""
-    main = _read(main_path) if os.path.exists(main_path) else []
+    main = read_rows(main_path) if os.path.exists(main_path) else []
     return combine(main, load_all_shards(shards_dir))
 
 

@@ -12,7 +12,7 @@ from statistics import median
 from typing import Dict, Iterable, List, Mapping, Optional
 from urllib.parse import urlparse
 
-from core import lifecycle
+from core import lifecycle, shards
 from core.paths import DATA_ROOT, OPPORTUNITIES_PATH
 
 
@@ -168,11 +168,10 @@ def score(records: Iterable[Mapping[str, object]], now: datetime) -> Dict[str, D
 def _load(path: str) -> List[Mapping[str, object]]:
     if not os.path.isfile(path):
         raise FileNotFoundError("scorecard input file not found: {}".format(path))
-    with open(path, encoding="utf-8") as handle:
-        data = json.load(handle)
-    if not isinstance(data, list):
-        raise ValueError("scorecard input must contain a JSON list: {}".format(path))
-    return data
+    try:
+        return shards.read_rows(path)
+    except ValueError:
+        raise ValueError("scorecard input must contain a JSON list: {}".format(path)) from None
 
 
 def _flatten_paths(values: Optional[List[List[str]]]) -> List[str]:

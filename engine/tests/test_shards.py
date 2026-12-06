@@ -75,7 +75,7 @@ class ScopedPublishTests(unittest.TestCase):
     def test_build_serving_scoped(self):
         rows = [r for r in lake()]
         for r in rows:
-            r["is_live"] = True
+            r["lifecycle"] = "open"
         m = pub.build_serving(rows, "hackathons")
         self.assertEqual([x["type"] for x in m], ["hackathon"])
 

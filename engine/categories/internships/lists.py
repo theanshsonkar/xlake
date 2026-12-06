@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from urllib import request
 from urllib.parse import urlsplit
 
-from core import filters, jobmeta, lifecycle
+from core import filters, jobmeta, lifecycle, shards
 from core.paths import OPPORTUNITIES_PATH
 
 
@@ -32,16 +32,6 @@ BLOCKED_URL_HOSTS = ("github.com", "github.io", "dreamworkhq.com")
 def _normalize_url(u):
     """Use the same job URL normalization as pipeline.sweep._key."""
     return (u or "").strip().rstrip("/").lower()
-
-
-def _load_json(path, default):
-    if not os.path.exists(path):
-        return default
-    with open(path) as handle:
-        value = json.load(handle)
-    if not isinstance(value, type(default)):
-        raise ValueError("invalid JSON shape in {}".format(path))
-    return value
 
 
 def _atomic_json(path, value):
@@ -195,7 +185,7 @@ def merge_lists(rows, fetch_ok, lake_path=OPPORTUNITIES_PATH, now=None):
     if isinstance(now, datetime):
         now = now.isoformat(timespec="seconds")
 
-    lake = _load_json(lake_path, [])
+    lake = shards.read_rows(lake_path)
     ours_key = lambda row: (
         row.get("platform") == PLATFORM
         and row.get("source_mechanism") == "community-list"
@@ -230,7 +220,7 @@ def merge_lists(rows, fetch_ok, lake_path=OPPORTUNITIES_PATH, now=None):
         if nu in ours_existing:
             old = ours_existing[nu]
             first_seen = old.get("first_seen") or now
-            old.update(row)
+            old.update(lifecycle.without_state(row))
             old["first_seen"] = first_seen
             old["last_seen"] = now
             lifecycle.transition(old, lifecycle.SEEN_OPEN, now)
@@ -303,7 +293,7 @@ def collect(fetch=_default_fetch, checked_at=None, lake_path=OPPORTUNITIES_PATH)
 
 def list_internship_lists(lake_path=OPPORTUNITIES_PATH):
     rows = [
-        row for row in _load_json(lake_path, [])
+        row for row in shards.read_rows(lake_path)
         if row.get("platform") == PLATFORM
         and row.get("source_mechanism") == "community-list"
         and lifecycle.is_live_state(row)

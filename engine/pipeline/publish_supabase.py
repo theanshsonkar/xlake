@@ -273,7 +273,7 @@ def _display_company(r: dict):
 def map_row(r: dict) -> dict:
     t = record_type(r)
     verified = bool(r.get("manually_verified")) or bool(r.get("verified_by"))
-    columns = lifecycle.legacy_columns(r)  # legacy Supabase liveness columns
+    columns = lifecycle.legacy_columns(r)  # legacy Supabase liveness columns, derived from the state
     deadline = _as_date(_first(r.get("deadline"), r.get("registration_deadline")))
 
     extra = {}
@@ -331,11 +331,11 @@ def map_row(r: dict) -> dict:
         "url": aggregators.official_first(
             _first(r.get("url"), r.get("official_url"), r.get("application_url")), None,
             aggregators.row_links(r))[0],
-        "is_live": columns["is_live"],
+        "is_live": columns.is_live,
         "surfaced": bool(r.get("surfaced", True)),
         "is_internship": bool(r.get("is_internship", False)),
         "technical": r.get("technical"),
-        "needs_confirmation": columns["needs_confirmation"],
+        "needs_confirmation": columns.needs_confirmation,
         "last_checked": _first(r.get("last_checked_at"), r.get("last_seen")),
         "verified": verified,
         "description": (
@@ -693,7 +693,7 @@ def summarize(mapped: list):
     nc = 0
     for m in mapped:
         by_type[m["type"]] = by_type.get(m["type"], 0) + 1
-        if m["needs_confirmation"]:
+        if lifecycle.is_pending_projection(m):
             nc += 1
         seen[m["id"]] = seen.get(m["id"], 0) + 1
     dups = {k: v for k, v in seen.items() if v > 1}
@@ -722,7 +722,7 @@ def main():
         return 2
 
     if cat:
-        lake = json.load(open(LAKE_PATH))
+        lake = shards.read_rows(str(LAKE_PATH))
     else:
         # whole lake = main + any local shards (shards override main copies)
         lake = shards.load_whole_lake(str(LAKE_PATH))

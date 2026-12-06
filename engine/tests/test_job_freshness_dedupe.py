@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from adapters import boards  # noqa: E402
 from core import dedupe, retire, shards  # noqa: E402
 from pipeline import sweep  # noqa: E402
+from tests.liveness import lake, live, pending  # noqa: E402
 
 NOW = "2026-10-18T00:00:00+00:00"
 
@@ -19,7 +20,7 @@ def row(url, title="Software Engineer", loc="Austin, TX", platform="greenhouse",
     r = {"platform": platform, "token": token, "job_id": url[-4:], "title": title, "location": loc,
          "url": url, "is_live": True, "last_seen": last_seen, "first_seen": last_seen}
     r.update(kw)
-    return r
+    return lake(r)
 
 
 class RetireGuardTest(unittest.TestCase):
@@ -30,13 +31,13 @@ class RetireGuardTest(unittest.TestCase):
         r = row("https://a/1", needs_confirmation=True)
         st = self.go([r], read=[("greenhouse", "acme")])
         self.assertEqual(st["absent_from_board"], 1)
-        self.assertFalse(r["is_live"])
-        self.assertFalse(r["needs_confirmation"])
+        self.assertFalse(live(r))
+        self.assertFalse(pending(r))
 
     def test_failed_board_never_retires_even_when_ancient(self):
         r = row("https://a/1", last_seen="2025-01-01T00:00:00+00:00")
         st = self.go([r], attempted=[("greenhouse", "acme")], registry={("greenhouse", "acme")})
-        self.assertTrue(r["is_live"])
+        self.assertTrue(live(r))
         self.assertEqual(st["blocked_failed_board"], 1)
 
     def test_orphan_board_retires_only_after_21_days(self):
@@ -45,24 +46,24 @@ class RetireGuardTest(unittest.TestCase):
         undated = row("https://a/3", token="gone", last_seen="")
         reg = {("greenhouse", "acme")}
         self.go([old, fresh, undated], registry=reg)
-        self.assertFalse(old["is_live"])
-        self.assertEqual(old["liveness_reason"], "board_gone_unconfirmed_21d")
-        self.assertTrue(fresh["is_live"])
-        self.assertTrue(undated["is_live"])
+        self.assertFalse(live(old))
+        self.assertEqual(old.get("lifecycle_reason"), "board_gone_unconfirmed_21d")
+        self.assertTrue(live(fresh))
+        self.assertTrue(live(undated))
 
     def test_unknown_registry_never_orphans_and_self_managed_kept(self):
         r = row("https://a/1", token="gone", last_seen="2025-01-01T00:00:00+00:00")
         self.go([r], registry=None)
-        self.assertTrue(r["is_live"])
+        self.assertTrue(live(r))
         z = row("https://a/2", platform="zshah101-list", token="us-tech-internships",
                 last_seen="2025-01-01T00:00:00+00:00")
         self.go([z], registry={("greenhouse", "acme")})
-        self.assertTrue(z["is_live"])
+        self.assertTrue(live(z))
 
     def test_confirmed_rows_untouched(self):
         r = row("https://a/1")
         retire.apply([r], {id(r)}, {("greenhouse", "acme")}, set(), None, NOW)
-        self.assertTrue(r["is_live"])
+        self.assertTrue(live(r))
 
 
 class DedupeTest(unittest.TestCase):
@@ -194,10 +195,10 @@ class SweepIntegrationTest(unittest.TestCase):
         second = {"good": self.board("good", [self.posting("good", "A9", "ML Intern", desc)]),
                   "bad": self.board("bad", [], error="http_503")}
         self.run_sweep(second)
-        live = {r["job_id"]: r["is_live"] for r in json.load(open(self.paths["OUT_JOBS"]))}
-        self.assertFalse(live["A1"])   # absent from a clean read: retired
-        self.assertTrue(live["A9"])
-        self.assertTrue(live["B1"])    # board fetch failed: never retired
+        alive = {r["job_id"]: live(r) for r in json.load(open(self.paths["OUT_JOBS"]))}
+        self.assertFalse(alive["A1"])   # absent from a clean read: retired
+        self.assertTrue(alive["A9"])
+        self.assertTrue(alive["B1"])    # board fetch failed: never retired
 
     def _tier_state(self, token, hours_ago):
         from datetime import datetime, timedelta, timezone
@@ -207,7 +208,7 @@ class SweepIntegrationTest(unittest.TestCase):
             qualifying_last_30d=0, sweeps_run=3, last_swept_at=ts)}  # warm: 72h
 
     def _live(self):
-        return {r["job_id"]: r["is_live"] for r in json.load(open(self.paths["OUT_JOBS"]))}
+        return {r["job_id"]: live(r) for r in json.load(open(self.paths["OUT_JOBS"]))}
 
     def _two_sweeps(self, state, env=None):
         desc = "x" * 200

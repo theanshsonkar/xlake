@@ -33,7 +33,7 @@ from typing import Any, Dict, List, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import shards  # noqa: E402
+from core import lifecycle, shards  # noqa: E402
 from core.paths import DATA_ROOT  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
@@ -162,6 +162,7 @@ def preview_shard(shard: str, rows: Optional[List[dict]], d1=None, d1_note: str 
                   sb=None, sb_note: str = "", sample: int = 3) -> Dict[str, Any]:
     if rows is None:
         return {"shard": shard, "rows": None, "note": "shard file not found locally (restore it from S3 first)"}
+    rows = lifecycle.migrate_rows(rows)  # load_shard already migrates; rows handed in directly too
     return {"shard": shard, "rows": len(rows), "note": "",
             "d1": preview_d1(shard, rows, d1, d1_note),
             "supabase": preview_supabase(shard, rows, sb, sb_note, sample)}

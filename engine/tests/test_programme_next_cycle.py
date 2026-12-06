@@ -4,6 +4,7 @@ from datetime import date, datetime, timezone
 from categories import programme_enrich as enrich
 from categories.fellowships import fellowships
 from categories.research import research
+from tests.liveness import live, pending  # noqa: E402
 
 NOW = datetime(2026, 10, 19, tzinfo=timezone.utc)
 
@@ -27,7 +28,7 @@ class NextCycleTests(unittest.TestCase):
         record, obs = research.parse_programme(seed, page("<p>Application deadline: February 1, 2024. Program applications.</p>"), NOW)
         self.assertEqual(record["programme_status"], "closed")
         self.assertEqual(record["last_deadline"], "2024-02-01")
-        self.assertFalse(record["is_live"])
+        self.assertFalse(live(record))
         self.assertEqual(obs["state"], "closed")
         record, obs = research.parse_programme(seed, page("<p>Application deadline: February 1, 2026. This program has been discontinued.</p>"), NOW)
         self.assertEqual(record["programme_status"], "closed")

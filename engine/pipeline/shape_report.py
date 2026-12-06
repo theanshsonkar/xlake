@@ -16,6 +16,7 @@ import os
 import sys
 from typing import Iterable, List
 
+from core import lifecycle
 from pipeline import rowshape
 from pipeline import publish_supabase
 
@@ -44,7 +45,7 @@ def _complete(std: dict, field: str) -> bool:
 def report(path: str, serving_only: bool) -> str:
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
-    rows = data if isinstance(data, list) else data.get("rows", [])
+    rows = lifecycle.migrate_rows(data if isinstance(data, list) else data.get("rows", []))
     if serving_only:
         rows = [r for r in rows if publish_supabase.is_serving(r)]
     n = len(rows)

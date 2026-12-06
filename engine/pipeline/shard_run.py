@@ -80,11 +80,11 @@ def main(argv=None) -> int:
                 print("ERROR: shard %s missing; restore it or pass --from-full "
                       "with the full lake at %s" % (cat, OPPORTUNITIES_PATH), file=sys.stderr)
                 return 2
-            full = json.load(open(OPPORTUNITIES_PATH, encoding="utf-8"))
+            full = shards.read_rows(OPPORTUNITIES_PATH)
             rows = shards.split_rows(full)[cat]
             print("derived shard %s from full lake: %d rows" % (cat, len(rows)))
             if shards.is_job_shard(cat) and os.path.exists(HIDDEN_PATH):
-                hid = [r for r in json.load(open(HIDDEN_PATH, encoding="utf-8"))
+                hid = [r for r in shards.read_rows(HIDDEN_PATH)
                        if shards.shard_of(r) == cat]
                 shards.save_shard_hidden(cat, hid)
                 print("derived hidden companion: %d rows" % len(hid))
@@ -96,13 +96,13 @@ def main(argv=None) -> int:
         if shards.is_job_shard(cat):
             # The sweep keeps rejected rows in hidden.json; stage this shard's.
             hp = shards.hidden_path(cat)
-            hid = json.load(open(hp, encoding="utf-8")) if os.path.exists(hp) else []
+            hid = shards.read_rows(hp) if os.path.exists(hp) else []
             with open(HIDDEN_PATH, "w", encoding="utf-8") as fh:
                 json.dump(hid, fh, ensure_ascii=False)
         print("staged %s: %d rows" % (cat, len(rows)))
         return 0
 
-    rows = json.load(open(OPPORTUNITIES_PATH, encoding="utf-8"))
+    rows = shards.read_rows(OPPORTUNITIES_PATH)
     mine = [r for r in rows if shards.shard_of(r) == cat]
     foreign = len(rows) - len(mine)
     if foreign:
@@ -115,7 +115,7 @@ def main(argv=None) -> int:
     lq = linkcheck.annotate(mine, now.isoformat(timespec="seconds"))
     text = summary(cat, mine, prev) + (
         "\nlifecycle: open=%(open)d upcoming=%(upcoming)d unverified=%(unverified)d "
-        "closed=%(closed)d revived_cleaned=%(revived_cleaned)d "
+        "closed=%(closed)d no_verdict=%(no_verdict)d "
         "deadline_closed=%(deadline_closed)d deadline_unparsed=%(deadline_unparsed)d" % lc) + (
         "\ncycles: rows_with_history=%(rows_with_history)d changed=%(changed)d "
         "predicted=%(predicted)d overdue=%(overdue)d" % cy)
@@ -141,7 +141,7 @@ def main(argv=None) -> int:
         return 3
     shards.save_shard(cat, mine)
     if shards.is_job_shard(cat) and os.path.exists(HIDDEN_PATH):
-        hid = [r for r in json.load(open(HIDDEN_PATH, encoding="utf-8"))
+        hid = [r for r in shards.read_rows(HIDDEN_PATH)
                if shards.shard_of(r) == cat]
         shards.save_shard_hidden(cat, hid)
     return 0

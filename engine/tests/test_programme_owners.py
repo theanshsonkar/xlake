@@ -6,13 +6,14 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from categories import programme_core as core
 from pipeline import publish_supabase as ps
 from pipeline import programme_owners as owners_mod
+from tests.liveness import live, pending  # noqa: E402
 
 NOW = "2026-10-20T00:00:00Z"
 
 
 def row(category, pid, url="https://gemfellowship.org/", name="GEM Fellowship Program"):
     return {"record_type": "programme", "category": category, "programme_id": pid, "programme_name": name,
-            "official_url": url, "is_live": True, "needs_confirmation": False}
+            "official_url": url, "lifecycle": "open"}
 
 
 class OwnerTests(unittest.TestCase):
@@ -21,7 +22,7 @@ class OwnerTests(unittest.TestCase):
         n = core.hide_non_owned(rows, "scholarship", {"gemfellowship.org/": "fellowship"}, NOW)
         self.assertEqual(n, 1)
         self.assertEqual(rows[0]["hidden_reason"], "duplicate_other_category")
-        self.assertFalse(rows[0]["is_live"])
+        self.assertFalse(live(rows[0]))
 
     def test_owner_row_and_unlisted_rows_kept(self):
         rows = [row("fellowship", "fellowship-gem"), row("scholarship", "s-other", url="https://x.org/y")]
@@ -69,7 +70,7 @@ class SameCategoryAndCrossHostTests(unittest.TestCase):
         b = row("fellowship", "fellowship-thiel", "https://thielfellowship.org/apply", "The Thiel Fellowship Program")
         self.assertEqual(core.dedupe_within_category([a, b], NOW), 1)
         self.assertEqual(b["hidden_reason"], "duplicate_same_category")
-        self.assertFalse(b["is_live"])
+        self.assertFalse(live(b))
         self.assertFalse(ps.is_serving(b))
         self.assertTrue(ps.is_serving(a))
 
