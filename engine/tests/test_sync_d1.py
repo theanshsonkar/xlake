@@ -290,6 +290,17 @@ class DeleteGuardTest(unittest.TestCase):
                          "present=40 (rule: duplicate_of=20; hidden_already: 20) "
                          "newly_unserved=20 (closed=20) missing=30 guarded=50")
 
+    def test_guarded_sample_names_rows_per_class(self):
+        _, st = self._plan(100, 10, range(10, 50))  # 40 newly closed + 50 missing
+        sample = st.plan[0]["guarded_sample"]
+        self.assertEqual(len(sample["newly_unserved"]), 8)
+        self.assertEqual(sample["newly_unserved"][0], "p:10 (closed, )")
+        self.assertTrue(sample["missing"][0].startswith("p:50 ("))
+        _, st = self._plan(100, 95, [97], reason="aggregator_only")
+        self.assertEqual(st.plan[0]["guarded_sample"], {"missing": [
+            "p:95 (, last_checked=None)", "p:96 (, last_checked=None)", "p:98 (, last_checked=None)",
+            "p:99 (, last_checked=None)"]})
+
     def test_explained_deletes_come_first(self):
         ids, _ = self._plan(100, 90, [95, 96], reason="aggregator_only")
         self.assertEqual(ids[:2], ["p:95", "p:96"])

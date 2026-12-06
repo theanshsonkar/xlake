@@ -269,11 +269,14 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
     applied = [d for d in dels if d[1]["id"] not in risky]
     guarded_dels = [d for d in dels if d[1]["id"] in risky]
     guarded = 0
+    sample = guarded_sample(sp, explained, existing)
     if len(guarded_dels) > DELETE_GUARD_MIN and len(guarded_dels) > DELETE_GUARD_RATIO * base:
         guarded = len(guarded_dels)
         print("::warning::d1 sync %s/%s: would remove %d guarded rows (newly unserved or missing from the "
               "shard) vs %d served (>%d%%) - treating as a bad read, skipping those removals; removals %s"
               % (shard, db, guarded, base, int(DELETE_GUARD_RATIO * 100), sp.format(guarded)))
+        for kind, items in sample.items():
+            print("d1 guarded e.g. %s/%s %s: %s" % (shard, db, kind, "; ".join(items)))
         if st:
             st.c["guarded_deletes"] = st.c.get("guarded_deletes", 0) + guarded
         guarded_dels = []
@@ -282,8 +285,27 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
         st.plan.append(dict(db=db, existing=len(existing), current=len(cur), owned=owned,
                             insert=len(ins), update=len(upds), claim=len(claims),
                             touch=len(touches), delete=len(dels), guarded=guarded,
-                            delete_split=sp.format(guarded)))
+                            delete_split=sp.format(guarded), guarded_sample=sample))
     return dels + upds + claims + touches + [(k, r, c) for _, k, r, c in ins]
+
+
+GUARDED_SAMPLE = 8
+
+
+def guarded_sample(sp, explained: Dict[str, Tuple[str, str]], existing: Dict[str, dict],
+                   n: int = GUARDED_SAMPLE) -> Dict[str, List[str]]:
+    """A few guarded removals per class, so a person can judge the guard before forcing it:
+    missing -> 'id (title, last_checked)'; newly_unserved -> 'id (reason, title)'."""
+    def title(i):
+        return str((existing.get(i) or {}).get("title") or "")[:60]
+    out: Dict[str, List[str]] = {}
+    if sp.missing:
+        out["missing"] = ["%s (%s, last_checked=%s)" % (i, title(i), (existing.get(i) or {}).get("last_checked"))
+                          for i in sp.missing[:n]]
+    if sp.newly_unserved:
+        out["newly_unserved"] = ["%s (%s, %s)" % (i, (explained.get(i) or ("", ""))[1], title(i))
+                                 for i in sp.newly_unserved[:n]]
+    return out
 
 
 def _sql_for(kind: str, shard: str, item: dict, ctx: dict) -> List[str]:

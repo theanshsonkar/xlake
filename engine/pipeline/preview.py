@@ -189,6 +189,10 @@ def render_text(results: List[Dict[str, Any]]) -> List[str]:
                                 p["claim"], p["touch"], p["delete"], p["delete_split"]))
         for w in d1["warnings"]:
             lines.append("  D1 GUARD: " + w)
+        if d1["status"] == "ok":
+            for p in d1["plan"]:
+                for kind, items in (p.get("guarded_sample") or {}).items():
+                    lines.append("  D1 guarded e.g. %s %s: %s" % (p["db"], kind, "; ".join(items)))
         if d1["note"]:
             lines.append("  D1 note: " + d1["note"])
         lines.append("  Supabase would-upsert=%d dropped: %s" % (sb["would_upsert"], _wd(sb["dropped"])))
