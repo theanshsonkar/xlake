@@ -200,9 +200,10 @@ def _print_fellowship_stats(stats: Dict) -> None:
     print("records_with_deadline={}".format(stats.get("records_with_deadline", 0)))
 
 
-def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now) -> List[Dict]:
+def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now,
+                        recheck: Optional[_core.RecheckResult] = None) -> List[Dict]:
     verifications = list(verifications)
-    applied = _core.apply_verifications(rows, verifications, now, config=FELLOWSHIP_CONFIG)
+    applied = _core.apply_verifications(rows, verifications, now, config=FELLOWSHIP_CONFIG, recheck=recheck)
     return _postprocess(applied, verifications, _core.clock_date(now))
 
 
@@ -242,6 +243,7 @@ def collect(fetch: Callable[[str], str] = _fellowship_fetch, checked_at: Optiona
     merged = apply_verifications(
         _load_json(lake_path, []), verifications,
         (checked_at or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
+        recheck=result.get("recheck"),
     )
     _atomic_json(lake_path, merged)
     result["merged"] = merged
@@ -253,10 +255,9 @@ def _apply_verifications_cli(config: ProgrammeConfig = FELLOWSHIP_CONFIG) -> Non
     rows = _load_json(OPPORTUNITIES_PATH, [])
     verifications = load_verifications(config.verifications_path)
     valid_count = sum(1 for verification in verifications if validate_verification(verification)[0])
-    updated = apply_verifications(
-        rows, verifications,
-        datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    )
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    rechecked, _counts = _core.recheck_and_report(verifications, config.category, now)
+    updated = apply_verifications(rows, verifications, now, recheck=rechecked)
     _atomic_json(OPPORTUNITIES_PATH, updated)
     print(json.dumps({
         "verification_records": len(verifications),

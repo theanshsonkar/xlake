@@ -72,7 +72,7 @@ class CollectRecheck(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, \
                 mock.patch.dict(os.environ, env or {}), \
                 mock.patch.object(core, "load_verifications", return_value=[]), \
-                mock.patch.object(core, "recheck_official_urls", return_value={}), \
+                mock.patch.object(core, "recheck_official_urls", return_value=core.NO_RECHECK), \
                 mock.patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
             lake = os.path.join(d, "l.json")
             with open(lake, "w") as f:

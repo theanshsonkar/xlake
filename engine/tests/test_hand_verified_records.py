@@ -44,7 +44,8 @@ class HandVerifiedTests(unittest.TestCase):
 
     def test_url_flag_forces_needs_confirmation(self):
         out = core.apply_verifications([], [record()], "2026-10-20T00:00:00Z", config=CFG,
-                                       url_flags={"hand-1": "official_url_http_404"})
+                                       recheck=core.RecheckResult(flags={"hand-1": "official_url_http_404"},
+                                                                  reconfirmed={}))
         self.assertEqual(out[0]["programme_status"], "needs_confirmation")
         self.assertEqual(out[0]["verification_flag"], "official_url_http_404")
 
@@ -64,7 +65,7 @@ class HandVerifiedTests(unittest.TestCase):
         }
         recs = [record(programme_id=k, official_url="https://%s/" % k, recheck_quote=(k in "bc"))
                 for k in "abcde"]
-        flagged = core.recheck_official_urls(recs, fetch=lambda url: pages[url])
+        flagged = core.recheck_official_urls(recs, fetch=lambda url: pages[url]).flags
         self.assertEqual(flagged, {"a": "official_url_http_404", "b": "official_page_changed"})
 
 

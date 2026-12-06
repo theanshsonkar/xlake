@@ -996,32 +996,147 @@ def verification_expired(rec: Dict, now) -> bool:
     return bool(due and current and current > due)
 
 
-def recheck_official_urls(verifications: Iterable[Dict], fetch: Optional[Callable] = None) -> Dict[str, str]:
-    """Re-fetch each official_url; return {programme_id: reason} for 404/410 or a vanished quote.
+@dataclass(frozen=True)
+class RecheckResult:
+    """One run's re-check of hand-verified records (never persisted; re-earned each run).
 
-    Only definitive signals flag a record: HTTP 404/410, or (when the record sets
-    recheck_quote) none of its evidence quotes found on a successfully read page.
-    Network errors and blocks are uncertain and never flag.
+    flags: programme_id -> reason, for definitive bad signals (HTTP 404/410, or a
+      recheck_quote record whose quotes all vanished from its official page).
+    reconfirmed: programme_id -> check time (ISO), for records whose official page and
+      every evidence page read successfully (HTTP 2xx, text) with every evidence quote
+      found on the page it cites. A flagged record is never reconfirmed.
+    """
+    flags: Dict[str, str]
+    reconfirmed: Dict[str, str]
+
+
+NO_RECHECK = RecheckResult(flags={}, reconfirmed={})
+
+
+def _recheck_body(html: str) -> str:
+    """Page text as the recheck compares it: tags dropped, whitespace collapsed, lowercase."""
+    return " ".join(re.sub(r"<[^>]+>", " ", html).split()).lower()
+
+
+def _recheck_quote(quote: str) -> str:
+    return " ".join(str(quote).split()).lower()
+
+
+def _evidence_entries(rec: Dict) -> List[Dict]:
+    evidence = rec.get("official_evidence")
+    return [e for e in (evidence.values() if isinstance(evidence, dict) else ()) if isinstance(e, dict)]
+
+
+def recheck_official_urls(verifications: Iterable[Dict], fetch: Optional[Callable] = None,
+                          checked_at=None) -> RecheckResult:
+    """Re-fetch each hand-verified record's pages; return flags and reconfirmations.
+
+    Flags (unchanged rules): HTTP 404/410 on official_url, or (only when the record sets
+    recheck_quote) none of its evidence quotes found on a successfully read official page.
+    Reconfirmed: the official page and every distinct evidence url read with HTTP 2xx and
+    text, and every evidence quote is found (same normalisation) on the page it cites.
+    Network errors, blocks, robots refusals, partial reads or a missing quote give neither
+    (a failed read never changes state). ``fetch(url) -> (status, final, html, err)``;
+    each url is fetched once per call.
     """
     if fetch is None:
         from core import webfetch
         fetch = webfetch.fetch_page
-    flagged: Dict[str, str] = {}
+    check_time = _timestamp(checked_at) or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    pages: Dict[str, Tuple[Optional[int], str]] = {}
+
+    def read(url: str) -> Tuple[Optional[int], str]:
+        if url not in pages:
+            try:
+                status, _final, html, _err = fetch(url)
+            except Exception:
+                status, html = None, ""
+            pages[url] = (status, html or "")
+        return pages[url]
+
+    def read_ok(url: str) -> Optional[str]:
+        """Normalised page text for a successful (2xx, non-empty) read, else None."""
+        status, html = read(url)
+        if status is None or not 200 <= status < 300 or not html.strip():
+            return None
+        return _recheck_body(html)
+
+    flags: Dict[str, str] = {}
+    reconfirmed: Dict[str, str] = {}
     for rec in verifications:
         if not isinstance(rec, dict) or not rec.get("official_url") or rec.get("recheck_after") in (None, ""):
             continue
-        try:
-            status, _final, html, _err = fetch(rec["official_url"])
-        except Exception:
-            continue
+        programme_id = rec["programme_id"]
+        status, html = read(rec["official_url"])
+        entries = _evidence_entries(rec)
         if status in (404, 410):
-            flagged[rec["programme_id"]] = "official_url_http_{}".format(status)
-        elif rec.get("recheck_quote") and status is not None and status < 400 and html:
-            body = " ".join(re.sub(r"<[^>]+>", " ", html).split()).lower()
-            quotes = [str(e.get("quote", "")) for e in (rec.get("official_evidence") or {}).values() if isinstance(e, dict)]
-            if quotes and not any(" ".join(q.split()).lower() in body for q in quotes if q.strip()):
-                flagged[rec["programme_id"]] = "official_page_changed"
-    return flagged
+            flags[programme_id] = "official_url_http_{}".format(status)
+            continue
+        if rec.get("recheck_quote") and status is not None and status < 400 and html:
+            body = _recheck_body(html)
+            quotes = [str(e.get("quote", "")) for e in entries]
+            if quotes and not any(_recheck_quote(q) in body for q in quotes if q.strip()):
+                flags[programme_id] = "official_page_changed"
+                continue
+        if not entries or read_ok(rec["official_url"]) is None:
+            continue
+        confirmed = True
+        for entry in entries:
+            quote, url = _recheck_quote(entry.get("quote", "")), str(entry.get("url") or "").strip()
+            body = read_ok(url) if quote and url else None
+            if body is None or quote not in body:
+                confirmed = False
+                break
+        if confirmed:
+            reconfirmed[programme_id] = check_time
+    return RecheckResult(flags=flags, reconfirmed=reconfirmed)
+
+
+def verification_counts(verifications: Iterable[Dict], now,
+                        recheck: Optional[RecheckResult] = None) -> Dict[str, int]:
+    """Per-run tally of hand-verified records: total, invalid, valid (fresh), expired
+    (recheck_after passed), reconfirmed (expired but re-earned this run), still_expired,
+    flagged (404/410 or changed page)."""
+    recheck = recheck or NO_RECHECK
+    counts = {"total": 0, "invalid": 0, "valid": 0, "expired": 0, "reconfirmed": 0,
+              "still_expired": 0, "flagged": 0}
+    for rec in verifications:
+        counts["total"] += 1
+        if not validate_verification(rec)[0]:
+            counts["invalid"] += 1
+            continue
+        programme_id = rec["programme_id"]
+        if programme_id in recheck.flags:
+            counts["flagged"] += 1
+        if verification_expired(rec, now):
+            counts["expired"] += 1
+            if programme_id in recheck.reconfirmed:
+                counts["reconfirmed"] += 1
+            else:
+                counts["still_expired"] += 1
+        else:
+            counts["valid"] += 1
+    return counts
+
+
+def format_verification_counts(category: str, counts: Dict[str, int]) -> str:
+    return "verification_summary category={} ".format(category) + " ".join(
+        "{}={}".format(key, counts.get(key, 0))
+        for key in ("total", "valid", "expired", "reconfirmed", "still_expired", "flagged", "invalid"))
+
+
+def recheck_and_report(verifications: List[Dict], category: str, now,
+                       fetch: Optional[Callable] = None) -> Tuple[RecheckResult, Dict[str, int]]:
+    """Run recheck_official_urls for one category and log its verification_summary line.
+    A recheck that raises is a failed read: nothing is reconfirmed or flagged."""
+    try:
+        rechecked = recheck_official_urls(verifications, fetch=fetch, checked_at=now)
+    except Exception as error:
+        print("verification recheck failed: {}".format(error), file=sys.stderr)
+        rechecked = NO_RECHECK
+    counts = verification_counts(verifications, now, rechecked)
+    print(format_verification_counts(category, counts), flush=True)
+    return rechecked, counts
 
 
 def _timestamp(value) -> Optional[str]:
@@ -1083,15 +1198,22 @@ def _find_verification_row(rows: List[Dict], verification: Dict, category: str, 
     return None
 
 
-# Hand-verified programme_status values that settle a row's liveness (others,
-# e.g. rolling/upcoming/needs_confirmation, leave it to the category's rules).
-VERIFIED_OPEN_STATUSES = ("live", "open", "opening_soon")
+# Hand-verified programme_status values that settle a row's liveness (see
+# _settle_verified_state; upcoming and needs_confirmation are handled there too).
+VERIFIED_OPEN_STATUSES = ("live", "open", "opening_soon", "rolling")
 VERIFIED_CLOSED_STATUSES = ("closed", "ended")
 
 
 def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now, *, config: ProgrammeConfig,
-                        url_flags: Optional[Dict[str, str]] = None) -> List[Dict]:
-    """Overlay valid manual facts, retaining all unrelated lake rows."""
+                        recheck: Optional[RecheckResult] = None) -> List[Dict]:
+    """Overlay valid manual facts, retaining all unrelated lake rows.
+
+    ``recheck`` is this run's recheck_official_urls result. A record is expired when its
+    recheck_after has passed and it was not reconfirmed in this run; a reconfirmed record
+    is served as verified with verification_basis "auto_reconfirmed" (reconfirmed_at = the
+    check time). Nothing is carried between runs: without a reconfirmation it expires again.
+    """
+    recheck = recheck or NO_RECHECK
     now_value = _timestamp(now) or datetime.now(timezone.utc).isoformat(timespec="seconds")
     today = clock_date(now_value)
     result = deepcopy(list(rows))
@@ -1179,11 +1301,23 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         row["last_checked_at"] = _later_timestamp(row.get("last_checked_at"), verified_at)
         row["source_mechanism"] = "manual-verification"
         status = row.get("programme_status")
+        reconfirmed_at = recheck.reconfirmed.get(programme_id)
+        date_expired = verification_expired(verification, now_value)
         expiry_reason = None
-        if verification_expired(verification, now_value):
+        if programme_id in recheck.flags:
+            expiry_reason = recheck.flags[programme_id]
+        elif date_expired and not reconfirmed_at:
             expiry_reason = "verification_expired"
-        elif url_flags and programme_id in url_flags:
-            expiry_reason = url_flags[programme_id]
+        if reconfirmed_at and not expiry_reason:
+            row["reconfirmed_at"] = reconfirmed_at
+            row["last_checked_at"] = _later_timestamp(row.get("last_checked_at"), reconfirmed_at)
+        else:
+            row.pop("reconfirmed_at", None)
+        if expiry_reason:
+            row.pop("verification_basis", None)
+        else:
+            # What backs the served facts: the human check, or this run's re-read of every quote.
+            row["verification_basis"] = "auto_reconfirmed" if date_expired else "manual"
         if expiry_reason:
             # Stale or unconfirmable hand-verified facts are never presented as open.
             row["programme_status"] = "needs_confirmation"
@@ -1191,16 +1325,34 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
             row["verification_flag"] = expiry_reason
         else:
             row.pop("verification_flag", None)
-            # A valid, unexpired hand verification is authoritative: it settles the
-            # row's state (and clears any earlier "check the source" flag).
-            if status in VERIFIED_OPEN_STATUSES:
-                if not lifecycle.deadline_passed(row, today=today):
-                    lifecycle.transition(row, lifecycle.SEEN_OPEN, now_value)
-            elif status in VERIFIED_CLOSED_STATUSES:
-                lifecycle.transition(row, lifecycle.SEEN_CLOSED, now_value)
+            # A fresh (or reconfirmed) hand verification is authoritative: it settles
+            # the row's state (and clears any earlier "check the source" flag).
+            _settle_verified_state(row, status, now_value, today)
         if config.record_type == "hackathon":
             row["status"] = row.get("programme_status")
     return result
+
+
+def _settle_verified_state(row: Dict, status: Optional[str], now: str, today: Optional[date]) -> None:
+    """Lifecycle event for a fresh or reconfirmed verification's programme_status.
+
+    open/live/opening_soon/rolling -> SEEN_OPEN (rolling is open); upcoming -> SEEN_OPEN
+    (infer reads programme_status=upcoming as live upcoming); closed/ended -> SEEN_CLOSED;
+    needs_confirmation -> NEEDS_CONFIRMATION. An open/rolling record whose deadline has
+    passed on the run clock is closed (DEADLINE_PASSED), never served as open. Any other
+    status leaves the row's state to the category's rules.
+    """
+    if status in VERIFIED_OPEN_STATUSES:
+        if lifecycle.deadline_passed(row, today=today):
+            lifecycle.transition(row, lifecycle.DEADLINE_PASSED, now)
+        else:
+            lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
+    elif status == "upcoming":
+        lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
+    elif status in VERIFIED_CLOSED_STATUSES:
+        lifecycle.transition(row, lifecycle.SEEN_CLOSED, now)
+    elif status == "needs_confirmation":
+        lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION, now)
 
 
 def _refresh_last_checked_at(row: Dict, checked_at) -> None:
@@ -1991,7 +2143,9 @@ def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> List[D
 def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetch, checked_at: Optional[datetime] = None, lake_path: str = OPPORTUNITIES_PATH, observations_path: Optional[str] = None,
             recheck_fetch: Optional[Callable] = None) -> Dict:
     """recheck_fetch is the status-aware fetch for re-checking hand-verified URLs (see
-    recheck_official_urls); None uses the real one. Tests inject it to stay offline."""
+    recheck_official_urls); None uses the real one. Tests inject it to stay offline.
+    The result's "recheck" (a RecheckResult) lets category wrappers re-apply
+    verifications with this run's flags and reconfirmations."""
     # One clock for the whole run: parsing, merge, retirement, verification expiry and dedupe.
     checked_at = checked_at or datetime.now(timezone.utc)
     records, observations = [], []
@@ -2173,25 +2327,24 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     retire_closed(config.category, merged, checked_at.date(), now)
     _atomic_json(lake_path, merged)
     verifications = load_verifications(config.verifications_path)
-    try:
-        url_flags = recheck_official_urls(verifications, fetch=recheck_fetch)
-    except Exception:
-        url_flags = {}
-    merged = apply_verifications(merged, verifications, now, config=config, url_flags=url_flags)
+    rechecked, stats["verifications"] = recheck_and_report(verifications, config.category, now, recheck_fetch)
+    merged = apply_verifications(merged, verifications, now, config=config, recheck=rechecked)
     retire_stale_needs_confirmation(config.category, merged, checked_at.date(), now)
     dedupe_across_categories(merged, now)
     dedupe_within_category(merged, now)
     hide_non_owned(merged, config.category, load_owners(), now)
     _atomic_json(lake_path, merged)
     return {"records": records, "observations": observations, "merged_count": len(merged),
-            "routed_research": len(routed_research), "stats": stats}
+            "routed_research": len(routed_research), "stats": stats, "recheck": rechecked}
 
 
 def _apply_verifications_cli(config: ProgrammeConfig) -> None:
     rows = _load_json(OPPORTUNITIES_PATH, [])
     verifications = load_verifications(config.verifications_path)
     valid_count = sum(1 for verification in verifications if validate_verification(verification)[0])
-    updated = apply_verifications(rows, verifications, datetime.now(timezone.utc).isoformat(timespec="seconds"), config=config)
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    rechecked, _counts = recheck_and_report(verifications, config.category, now)
+    updated = apply_verifications(rows, verifications, now, config=config, recheck=rechecked)
     _atomic_json(OPPORTUNITIES_PATH, updated)
     print(json.dumps({"verification_records": len(verifications), "valid_records": valid_count, "programme_rows": sum(1 for row in updated if row.get("record_type") == "programme")}, indent=2))
 

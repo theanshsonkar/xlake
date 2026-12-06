@@ -172,7 +172,7 @@ class ConcurrencyTests(unittest.TestCase):
             return "<html><body>Fellowship applications are accepted on a rolling basis. <a href='/apply'>Apply</a></body></html>", url
         with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {core.WORKERS_ENV: "8"}), \
                 mock.patch.object(core, "load_verifications", return_value=[]), \
-                mock.patch.object(core, "recheck_official_urls", return_value={}), \
+                mock.patch.object(core, "recheck_official_urls", return_value=core.NO_RECHECK), \
                 mock.patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
             result = core.collect(cfg, fetch=fetch, lake_path=os.path.join(d, "l.json"),
                                   observations_path=os.path.join(d, "o.json"))

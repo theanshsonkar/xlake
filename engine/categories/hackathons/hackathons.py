@@ -1568,10 +1568,12 @@ def load_verifications(path=HACKATHON_VERIFICATIONS_PATH):
     return programme_core.load_verifications(path)
 
 
-def apply_verifications(rows, verifications, now):
-    """Overlay hand-verified hackathon records (SIH, Flipkart GRiD, ...), creating missing rows."""
+def apply_verifications(rows, verifications, now, recheck=None):
+    """Overlay hand-verified hackathon records (SIH, Flipkart GRiD, ...), creating missing rows.
+    ``recheck``: this run's programme_core.recheck_official_urls result (flags, reconfirmations)."""
     from categories import programme_core
-    return programme_core.apply_verifications(rows, verifications, now, config=_verification_config())
+    return programme_core.apply_verifications(rows, verifications, now, config=_verification_config(),
+                                              recheck=recheck)
 
 
 def collect(
@@ -1583,6 +1585,7 @@ def collect(
     lake_path=OPPORTUNITIES_PATH,
     page_fetch=None,
     limit=None,
+    recheck_fetch=None,
 ):
     checked_datetime = checked_at or datetime.now(timezone.utc)
     if isinstance(checked_datetime, str):
@@ -1689,8 +1692,13 @@ def collect(
         today=_checked_date(checked_at),
     )
     verifications = load_verifications()
+    verification_counts = None
     if verifications:
-        _atomic_json(lake_path, apply_verifications(_load_json(lake_path, []), verifications, checked_at))
+        from categories import programme_core
+        rechecked, verification_counts = programme_core.recheck_and_report(
+            verifications, "hackathons", checked_at, fetch=recheck_fetch)
+        _atomic_json(lake_path, apply_verifications(_load_json(lake_path, []), verifications, checked_at,
+                                                    recheck=rechecked))
     return {
         "devpost": counts["devpost"],
         "mlh": counts["mlh"],
@@ -1699,6 +1707,7 @@ def collect(
         "duplicates_removed": duplicates_removed,
         "total_surfaced": len(rows_by_id),
         "sources_ok": sorted(successful_sources),
+        "verifications": verification_counts,
     }
 
 

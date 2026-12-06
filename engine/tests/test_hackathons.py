@@ -29,6 +29,7 @@ from pipeline.publish_supabase import is_serving, map_row, stable_id
 FIXTURE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fixtures", "hackathons")
 CHECKED_AT = datetime(2026, 8, 21, tzinfo=timezone.utc)
 NO_PAGE = lambda url: None  # noqa: E731 - never touch the network in tests
+OFFLINE_RECHECK = lambda url: (None, url, "", "offline")  # noqa: E731 - verification recheck stays offline
 
 
 def _fixture_json(name):
@@ -472,7 +473,7 @@ class TestHackathonQuality(unittest.TestCase):
                 lambda _c=None: [(_read("mlh_rich.html"), "https://mlh.io/seasons/2026/events")],
                 lambda: {"data": {"current_page": 1, "last_page": 1, "data": _fixture_json("unstop_rich.json")}},
                 checked_at=CHECKED_AT, lake_path=path, page_fetch=lambda url: _read("devpost_page.html"),
-                devfolio_fetch=lambda: [],
+                devfolio_fetch=lambda: [], recheck_fetch=OFFLINE_RECHECK,
             )
             with open(path) as handle:
                 lake = json.load(handle)
@@ -502,7 +503,7 @@ class TestHackathonQuality(unittest.TestCase):
                 json.dump(seeded, handle)
             out = collect(lambda: _fixture_json("devpost_rich.json"), lambda _c=None: None, lambda: [],
                           checked_at=CHECKED_AT, lake_path=path, page_fetch=lambda url: _read("devpost_page.html"),
-                          devfolio_fetch=lambda: [])
+                          devfolio_fetch=lambda: [], recheck_fetch=OFFLINE_RECHECK)
             with open(path) as handle:
                 lake = {r["hackathon_id"]: r for r in json.load(handle)}
         self.assertNotIn("unstop", out["sources_ok"])

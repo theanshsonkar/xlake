@@ -160,9 +160,10 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Opt
     return result
 
 
-def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now) -> List[Dict]:
+def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now,
+                        recheck: Optional[_core.RecheckResult] = None) -> List[Dict]:
     verifications = list(verifications)
-    applied = _core.apply_verifications(rows, verifications, now, config=SCHOLARSHIP_CONFIG)
+    applied = _core.apply_verifications(rows, verifications, now, config=SCHOLARSHIP_CONFIG, recheck=recheck)
     return _postprocess(applied, verifications, _core.clock_date(now))
 
 
@@ -188,6 +189,7 @@ def collect(fetch: Callable[[str], str] = _core._default_fetch, checked_at: Opti
     merged = apply_verifications(
         _load_json(lake_path, []), verifications,
         (checked_at or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
+        recheck=result.get("recheck"),
     )
     try:
         from categories.scholarships import nsp
@@ -203,10 +205,9 @@ def _apply_verifications_cli(config: ProgrammeConfig = SCHOLARSHIP_CONFIG) -> No
     rows = _load_json(OPPORTUNITIES_PATH, [])
     verifications = load_verifications(config.verifications_path)
     valid_count = sum(1 for verification in verifications if validate_verification(verification)[0])
-    updated = apply_verifications(
-        rows, verifications,
-        datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    )
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    rechecked, _counts = _core.recheck_and_report(verifications, config.category, now)
+    updated = apply_verifications(rows, verifications, now, recheck=rechecked)
     _atomic_json(OPPORTUNITIES_PATH, updated)
     print(json.dumps({
         "verification_records": len(verifications),

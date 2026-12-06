@@ -81,8 +81,9 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     return _core.parse_programme(seed, html, checked_at, final_url, config=RESEARCH_CONFIG)
 
 
-def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now) -> List[Dict]:
-    return _core.apply_verifications(rows, verifications, now, config=RESEARCH_CONFIG)
+def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now,
+                        recheck: Optional[_core.RecheckResult] = None) -> List[Dict]:
+    return _core.apply_verifications(rows, verifications, now, config=RESEARCH_CONFIG, recheck=recheck)
 
 
 def load_verifications(path: str = VERIFICATIONS_PATH) -> List[Dict]:
