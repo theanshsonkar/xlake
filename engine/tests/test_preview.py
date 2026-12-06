@@ -73,6 +73,19 @@ class PreviewTest(unittest.TestCase):
         self.assertTrue(all(s.lstrip().upper().startswith("SELECT") for s in d1.statements))
         self.assertTrue(all(c.startswith("fetch_") for c in sb.calls))
 
+    def test_retire_and_delete_split_shown(self):
+        from pipeline import publish_supabase as ps
+        closed = ps.stable_id(prog(3, is_live=False))
+        sb = FakeSupabase(existing={"programme:gone", closed})
+        res = preview.run(["fellowships"], self.sdir, FakeD1(), "", sb, "", 3)[0]
+        self.assertEqual(res["supabase"]["would_retire"], 2)
+        # the closed row is still served in the store (set of ids: nothing read says hidden)
+        self.assertRegex(res["supabase"]["retire_split"],
+                         r"^present=0 \(rule: none; hidden_already: 0\) newly_unserved=1 \(\w+=1\) missing=1 guarded=0$")
+        text = "\n".join(preview.render_text([res]))
+        self.assertIn("would-retire=2 [present=0", text)
+        self.assertIn("[present=0 (rule: none; hidden_already: 0) newly_unserved=0 missing=0 guarded=0]", text)
+
     def test_read_only_wrappers_refuse_writes(self):
         ro = preview.ReadOnlyD1(FakeD1())
         with self.assertRaises(RuntimeError):

@@ -35,11 +35,6 @@ on:
         required: false
         type: string
         default: ''
-      d1_cleanup:
-        description: "D1 one-time cleanup: when the delete guard trips, still remove rows excluded by the serving filter"
-        required: false
-        type: boolean
-        default: false
       recheck_all:
         description: "Re-read every official page this run (not only the due ones)"
         required: false
@@ -64,7 +59,6 @@ jobs:
     env:
       CAT: ${{ inputs.category }}
       DRY_RUN: ${{ inputs.dry_run }}
-      D1_CLEANUP: ${{ inputs.d1_cleanup && '--cleanup' || '' }}
       XLAKE_RECHECK_ALL: ${{ inputs.recheck_all && '1' || '' }}
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -186,10 +180,10 @@ jobs:
         run: |
           # Live D1 writes only after the owner turns on the repo variable D1_SYNC_LIVE=true.
           if [ "${{ vars.D1_SYNC_LIVE }}" = "true" ]; then
-            python3 -u -m pipeline.sync_d1 --shard "$CAT" $D1_CLEANUP
+            python3 -u -m pipeline.sync_d1 --shard "$CAT"
           else
             echo "D1_SYNC_LIVE is not true: plan only"
-            python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run $D1_CLEANUP
+            python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run
           fi
 
       - name: Sync to Cloudflare D1
@@ -198,7 +192,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
-        run: python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run $D1_CLEANUP
+        run: python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run
 
       - name: Commit operational files
         if: ${{ !inputs.dry_run }}

@@ -1,6 +1,6 @@
 """Diff-based sync of one finalized shard into the Cloudflare D1 databases.
 
-    python3 -m pipeline.sync_d1 --shard <shard_name> [--dry-run] [--max-writes 10000] [--cleanup]
+    python3 -m pipeline.sync_d1 --shard <shard_name> [--dry-run] [--max-writes 10000]
 
 Writes only changes (D1 free plan: 100k rows written/day, indexes + FTS count),
 only touches rows this shard owns (column ``src``), and never fails the leg.
@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, shards  # noqa: E402
+from core import aggregators, removal_guard, shards  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
@@ -34,15 +34,16 @@ TOUCH_AFTER_JOBS = timedelta(hours=72)
 NULL_SRC_MAX_AGE = timedelta(days=7)
 COST = {"insert": 9, "update": 4, "touch": 1, "delete": 9, "claim": 4}
 FTS_SRC = ("title", "org", "location", "skills")
-READ_COLS = ("id", "h", "src", "last_checked") + FTS_SRC
+READ_COLS = ("id", "h", "src", "last_checked", "status", "deadline") + FTS_SRC  # status/deadline: removal guard
 PAGE = 2000
-# Never trust a sharp drop: if one run would remove more than this share of the
-# rows a leg owns (and more than DELETE_GUARD_MIN rows), skip all removals.
+# Never trust a sharp drop in what is served: if one run would remove more than this share
+# of the owned rows D1 serves now (and more than DELETE_GUARD_MIN rows), skip the guarded
+# removals: rows missing from the shard and rows newly unserved for a liveness reason.
+# Rule removals (aggregator_only, duplicate, quality gate) and liveness removals of rows D1
+# already hides are always applied (core.removal_guard).
 DELETE_GUARD_RATIO = 0.30
 DELETE_GUARD_MIN = 20
-# Rows still in the shard but excluded by a deterministic serving rule are not a bad read:
-# their removal is always applied and never counts toward the guard (official-first).
-RULE_REASONS = aggregators.RULE_WITHHELD_REASONS
+RULE_REASONS = aggregators.RULE_WITHHELD_REASONS  # counted in Stats for the official-first report
 
 
 PRINT_CAP = 300
@@ -206,12 +207,9 @@ def explain_excluded(rows: List[dict], routed_ids: set) -> Dict[str, Tuple[str, 
     for r in rows:
         if not isinstance(r, dict):
             continue
-        if ex.ps.is_serving(r):
-            why = ex.ps.quality_reason(r)
-            if not why:
-                continue
-        else:
-            why = r.get("hidden_reason") or r.get("lifecycle") or "not_serving"
+        why = ex.ps.unserved_reason(r)
+        if not why:
+            continue
         try:
             id_ = ex.to_standard(r).get("id")
         except Exception:
@@ -223,7 +221,7 @@ def explain_excluded(rows: List[dict], routed_ids: set) -> Dict[str, Tuple[str, 
 
 def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
           now: datetime, foreign: Optional[set] = None, st: Optional["Stats"] = None,
-          cleanup: bool = False, explained: Optional[Dict[str, Tuple[str, str]]] = None) -> List[Tuple[str, dict, dict]]:
+          explained: Optional[Dict[str, Tuple[str, str]]] = None) -> List[Tuple[str, dict, dict]]:
     """-> ordered [(kind, rec_or_row, ctx)] : deletes, updates, claims, touches, inserts."""
     cur = {r["id"]: r for r in recs}
     explained = explained or {}
@@ -260,26 +258,31 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
             if (new and old and new - old >= (TOUCH_AFTER_JOBS if db in MULTI_SOURCE else TOUCH_AFTER)) or (new and not old):
                 touches.append(("touch", rec, {}))
     ins.sort(key=lambda t: t[0])
-    owned = sum(1 for r in existing.values()
-                if r.get("src") == shard or (r.get("src") is None and db not in MULTI_SOURCE))
-    rule_ids = {i for i, (_, why) in explained.items() if why in RULE_REASONS}
-    rule_dels = [d for d in dels if d[1]["id"] in rule_ids]
-    dels = [d for d in dels if d[1]["id"] not in rule_ids]
-    if len(dels) > DELETE_GUARD_MIN and len(dels) > DELETE_GUARD_RATIO * max(owned - len(rule_dels), 1):
-        print("::warning::d1 sync %s/%s: would remove %d of %d owned rows (>%d%%) - treating as a bad read, "
-            "skipping all removals" % (shard, db, len(dels), owned, int(DELETE_GUARD_RATIO * 100)))
-        keep = [d for d in dels if cleanup and d[1]["id"] in explained]
-        if keep:
-            print("d1 sync %s/%s: --cleanup removes %d rows excluded by the serving filter; "
-                  "%d missing-from-shard removals stay blocked" % (shard, db, len(keep), len(dels) - len(keep)))
+    owned_rows = [r for r in existing.values()
+                  if r.get("src") == shard or (r.get("src") is None and db not in MULTI_SOURCE)]
+    owned = len(owned_rows)
+    today = now.date()
+    sp = removal_guard.split([d[1]["id"] for d in dels], {i: why for i, (_, why) in explained.items()},
+                             existing, removal_guard.already_hidden_d1, today)
+    base = removal_guard.guard_base(owned_rows, removal_guard.already_hidden_d1, today, sp)
+    risky = set(sp.guarded_ids)
+    applied = [d for d in dels if d[1]["id"] not in risky]
+    guarded_dels = [d for d in dels if d[1]["id"] in risky]
+    guarded = 0
+    if len(guarded_dels) > DELETE_GUARD_MIN and len(guarded_dels) > DELETE_GUARD_RATIO * base:
+        guarded = len(guarded_dels)
+        print("::warning::d1 sync %s/%s: would remove %d guarded rows (newly unserved or missing from the "
+              "shard) vs %d served (>%d%%) - treating as a bad read, skipping those removals; removals %s"
+              % (shard, db, guarded, base, int(DELETE_GUARD_RATIO * 100), sp.format(guarded)))
         if st:
-            st.c["guarded_deletes"] = st.c.get("guarded_deletes", 0) + len(dels) - len(keep)
-        dels = keep
-    dels = rule_dels + dels
+            st.c["guarded_deletes"] = st.c.get("guarded_deletes", 0) + guarded
+        guarded_dels = []
+    dels = applied + guarded_dels
     if st is not None:
         st.plan.append(dict(db=db, existing=len(existing), current=len(cur), owned=owned,
                             insert=len(ins), update=len(upds), claim=len(claims),
-                            touch=len(touches), delete=len(dels)))
+                            touch=len(touches), delete=len(dels), guarded=guarded,
+                            delete_split=sp.format(guarded)))
     return dels + upds + claims + touches + [(k, r, c) for _, k, r, c in ins]
 
 
@@ -313,7 +316,7 @@ def _fts_insert(rec: dict) -> str:
 
 def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
          now: Optional[datetime] = None, rows: Optional[List[dict]] = None,
-         stats: Optional[Stats] = None, log=print, cleanup: bool = False) -> Stats:
+         stats: Optional[Stats] = None, log=print) -> Stats:
     st = stats or Stats()
     now = now or datetime.now(timezone.utc)
     if rows is None:
@@ -356,7 +359,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
             foreign = _read_all_ids(client, title) - set(existing)
         else:
             existing, foreign = {}, set()
-        plans.append((db, title, _plan(db, shard, routed[db], existing, now, foreign, st, cleanup, explained)))
+        plans.append((db, title, _plan(db, shard, routed[db], existing, now, foreign, st, explained)))
     for db, title, plan in plans:
         pending: List[str] = []
         names = {"delete": "deleted", "update": "updated", "touch": "touched",
@@ -381,9 +384,10 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
                 st.reported += w
         for pl in st.plan:
             if pl["db"] == db:
-                log("d1 plan %s/%s: existing=%d current=%d owned=%d -> insert=%d update=%d claim=%d touch=%d delete=%d"
+                log("d1 plan %s/%s: existing=%d current=%d owned=%d -> insert=%d update=%d claim=%d touch=%d "
+                    "delete=%d [%s]"
                     % (shard, db, pl["existing"], pl["current"], pl["owned"], pl["insert"], pl["update"],
-                       pl["claim"], pl["touch"], pl["delete"]))
+                       pl["claim"], pl["touch"], pl["delete"], pl["delete_split"]))
     return st
 
 
@@ -406,8 +410,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--shard", required=True)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max-writes", type=int, default=10000)
-    ap.add_argument("--cleanup", action="store_true",
-                    help="when the delete guard trips, still remove rows present in the shard but excluded by the serving filter")
+    # Kept so old manual commands still parse: the removal guard decides per row now (no-op).
+    ap.add_argument("--cleanup", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     raw = os.environ.get("CLOUDFLARE_API_TOKEN", "")
     token = clean_token(raw)
@@ -424,7 +428,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     client = Client(token, os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")) if token else None
     st = Stats()
     try:
-        sync(a.shard, client, a.dry_run, a.max_writes, stats=st, cleanup=a.cleanup)
+        sync(a.shard, client, a.dry_run, a.max_writes, stats=st)
     except Exception as e:  # never fail the leg
         print("::warning::d1 sync %s aborted: %s" % (a.shard, e))
     print(st.line(a.shard))

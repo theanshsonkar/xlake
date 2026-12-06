@@ -54,7 +54,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from core import aggregators, jobmeta, lifecycle, linkcheck, serving_quality, shards
+from core import aggregators, jobmeta, lifecycle, linkcheck, removal_guard, serving_quality, shards
 from categories.programme_enrich import clean_location
 
 LAKE_PATH = Path("data/lake/opportunities.json")
@@ -431,23 +431,74 @@ def build_serving(lake: list, category: str = None, foreign=(), report=None) -> 
 
 RETIRE_GUARD_RATIO = 0.5
 RETIRE_GUARD_MIN = 20
-def rule_withheld(dropped: dict) -> set:
-    """Ids build_serving dropped for a deterministic serving rule (not a bad read)."""
-    return {i for i, why in (dropped or {}).items() if why in aggregators.RULE_WITHHELD_REASONS}
+# Stored columns the retire guard reads (core.removal_guard.already_hidden_supabase).
+GUARD_COLS = "is_live,needs_confirmation,deadline"
+
+
+def unserved_reason(r: dict):
+    """Why a lake row is not served, or None if it is. Mirrors is_serving + quality_reason.
+    Serving-rule reasons (senior_job, duplicate, quality-gate reasons) and liveness reasons
+    (withheld hidden_reason, deadline_passed, the lifecycle state) are told apart by
+    core.removal_guard.classify."""
+    if _senior_job(r):
+        return "senior_job"
+    if r.get("is_duplicate") is True:
+        return "duplicate"
+    if lifecycle.withheld(r):
+        return r.get("hidden_reason")
+    if _closed_and_past(r) or _past_deadline_open(r):
+        return lifecycle.DEADLINE_PASSED
+    if not lifecycle.servable(r):
+        return lifecycle.state(r)
+    return quality_reason(r)
+
+
+def explain_unserved(lake: list, category: str = None, serving_ids=(), dropped=None) -> dict:
+    """{id: reason} for rows still in the lake (in ``category``) but not served: a decided state,
+    so retiring them is not a bad read (core.removal_guard). ``dropped``: build_serving's report
+    (quality reasons and duplicates)."""
+    dropped, serving_ids, out = dropped or {}, set(serving_ids), {}
+    for r in lake:
+        if not isinstance(r, dict) or (category is not None and shards.shard_of(r) != category):
+            continue
+        sid = stable_id(r)
+        if sid in serving_ids:
+            continue
+        why = dropped.get(sid) or unserved_reason(r)
+        if why:
+            out[sid] = why
+    return out
 
 
 _SCOPE_ID_PREFIX = {"hackathon": "hackathon:", "contribution": "contribution:",
                     "programme": "programme:"}
 
 
+def _classify_retire(existing, to_retire, explained, today=None):
+    """-> (removal_guard.Split, guard base) for soft-retiring ``to_retire``."""
+    if not isinstance(explained, dict):
+        explained = {i: "explained" for i in explained}
+    stored = existing if isinstance(existing, dict) else {i: {} for i in existing}
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
+    sp = removal_guard.split(sorted(to_retire), explained, stored, removal_guard.already_hidden_supabase, today)
+    return sp, removal_guard.guard_base(stored.values(), removal_guard.already_hidden_supabase, today, sp)
+
+
+def retire_split(existing, to_retire, explained, tripped: bool = False, today=None) -> str:
+    """The removal split line of a retire plan (guarded = the guarded count when the guard trips)."""
+    sp, _ = _classify_retire(existing, to_retire, explained, today)
+    return sp.format(len(sp.guarded_ids) if tripped else 0)
+
+
 def plan_retire(existing, serving_ids, category: str = None,
-                force: bool = False, rule_withheld=()):
+                force: bool = False, explained=(), today=None):
     """Return (ids_to_retire, error). With ``category`` only ids that belong
     to that category's record types (by id prefix) can ever be retired, so a
     scoped run cannot touch another category even if ``existing`` leaked.
-    ``rule_withheld``: ids still in the lake but excluded by a deterministic
-    serving rule (core.aggregators.RULE_WITHHELD_REASONS). Retiring them is
-    not a bad read, so they never count toward the guard."""
+    ``existing``: ids, or {id: stored row} with is_live / needs_confirmation / deadline.
+    ``explained``: {id: reason} still in the lake but not served (explain_unserved).
+    Rule removals and liveness removals of rows the store already hides never count
+    toward the guard; newly unserved and missing rows do (core.removal_guard)."""
     to_retire = set(existing) - set(serving_ids)
     if category is not None and shards.is_job_shard(category):
         prefixes = ("job:",)
@@ -455,14 +506,14 @@ def plan_retire(existing, serving_ids, category: str = None,
     elif category is not None:
         prefixes = tuple(_SCOPE_ID_PREFIX[t] for t, _ in shards.SHARD_SCOPES[category])
         to_retire = {i for i in to_retire if i.startswith(prefixes)}
+    sp, base = _classify_retire(existing, to_retire, explained, today)
+    guarded = sp.guarded_ids
     err = None
-    by_rule = to_retire & set(rule_withheld)
-    guarded = len(to_retire) - len(by_rule)
     if (not force and len(existing) >= RETIRE_GUARD_MIN
-            and guarded > (len(existing) - len(by_rule)) * RETIRE_GUARD_RATIO):
-        err = ("would soft-retire %d of %d existing rows (>%d%%); pass "
-               "--force-retire if intended"
-               % (guarded, len(existing) - len(by_rule), int(RETIRE_GUARD_RATIO * 100)))
+            and len(guarded) > base * RETIRE_GUARD_RATIO):
+        err = ("would soft-retire %d guarded rows (newly unserved or missing from the lake) vs %d "
+               "served (>%d%%); pass --force-retire if intended [%s]"
+               % (len(guarded), base, int(RETIRE_GUARD_RATIO * 100), sp.format(len(guarded))))
     return sorted(to_retire), err
 
 
@@ -508,19 +559,19 @@ class Supabase:
             time.sleep(RETRY_DELAYS[attempt])
 
     def fetch_all_ids(self, scopes=None):
-        """Return the set of ids currently in the table (paginated).
+        """Return {id: stored guard columns} of the serving rows in the table (paginated).
 
         ``scopes`` = [(type, category|None)] restricts the query server-side
         (used by --category so other categories' ids are never even listed).
         """
         if scopes is None:
             return self._fetch_ids("")
-        ids = set()
+        ids = {}
         for t, c in scopes:
             f = "&type=eq.%s" % urllib.parse.quote(t, safe="")
             if c:
                 f += "&category=eq.%s" % urllib.parse.quote(c, safe="")
-            ids |= self._fetch_ids(f)
+            ids.update(self._fetch_ids(f))
         return ids
 
     def fetch_foreign_programmes(self, categories):
@@ -547,33 +598,35 @@ class Supabase:
         return out
 
     def fetch_job_ids(self, shard: str):
-        """SERVING ids (live or needs_confirmation; retired rows are excluded so they are neither
+        """{id: stored guard columns} of SERVING rows (live or needs_confirmation; retired rows are excluded so they are neither
         counted nor re-patched) of job/internship rows whose extra.platform
         belongs to ``shard``
         (filtered client-side so the catch-all shard needs no platform list)."""
-        ids, offset, page = set(), 0, 1000
+        ids, offset, page = {}, 0, 1000
         while True:
             status, hdrs, raw = self._request(
-                "GET", "/%s?select=id,platform:extra->>platform&type=in.(job,internship)"
-                       "&or=(is_live.eq.true,needs_confirmation.eq.true)&limit=%d&offset=%d" % (TABLE, page, offset),
+                "GET", "/%s?select=id,platform:extra->>platform,%s&type=in.(job,internship)"
+                       "&or=(is_live.eq.true,needs_confirmation.eq.true)&limit=%d&offset=%d"
+                       % (TABLE, GUARD_COLS, page, offset),
                 headers={"Range-Unit": "items"})
             rows = json.loads(raw) if raw else []
             for row in rows:
                 if shards.job_shard_of_platform(row.get("platform")) == shard:
-                    ids.add(row["id"])
+                    ids[row["id"]] = row
             if len(rows) < page:
                 break
             offset += page
         return ids
 
     def _fetch_ids(self, flt):
-        ids, offset, page = set(), 0, 1000
+        ids, offset, page = {}, 0, 1000
         while True:
             status, hdrs, raw = self._request(
-                "GET", "/%s?select=id%s&or=(is_live.eq.true,needs_confirmation.eq.true)&limit=%d&offset=%d" % (TABLE, flt, page, offset),
+                "GET", "/%s?select=id,%s%s&or=(is_live.eq.true,needs_confirmation.eq.true)&limit=%d&offset=%d"
+                       % (TABLE, GUARD_COLS, flt, page, offset),
                 headers={"Range-Unit": "items"})
             rows = json.loads(raw) if raw else []
-            ids.update(row["id"] for row in rows)
+            ids.update((row["id"], row) for row in rows)
             if len(rows) < page:
                 break
             offset += page
@@ -731,7 +784,8 @@ def main():
                 existing = (client.fetch_job_ids(cat) if job_shard
                             else client.fetch_all_ids(scopes))
                 serving_ids = {m["id"] for m in mapped}
-                to_retire, _ = plan_retire(existing, serving_ids, cat, True, rule_withheld(dropped))
+                to_retire, _ = plan_retire(existing, serving_ids, cat, True,
+                                           explain_unserved(lake, cat, serving_ids, dropped))
                 print("Supabase reachable (read-only). existing rows: %d"
                       % len(existing))
                 print("would upsert: %d ; would soft-retire (is_live=false): %d"
@@ -758,7 +812,7 @@ def main():
                 else client.fetch_all_ids(scopes))
     serving_ids = {m["id"] for m in mapped}
     to_retire, guard_err = plan_retire(existing, serving_ids, cat, args.force_retire,
-                                       rule_withheld(dropped))
+                                       explain_unserved(lake, cat, serving_ids, dropped))
     if guard_err:
         print("ERROR: " + guard_err, file=sys.stderr)
         return 3

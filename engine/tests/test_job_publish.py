@@ -95,8 +95,8 @@ class JobShardPublishTest(unittest.TestCase):
                 rows = [{"id": "job:1", "platform": "workable"}, {"id": "job:2", "platform": "lever"},
                         {"id": "job:3", "platform": None}]
                 return 200, {}, json.dumps(rows)
-        self.assertEqual(Fake().fetch_job_ids("jobs-workable"), {"job:1"})
-        self.assertEqual(Fake().fetch_job_ids("jobs-other"), {"job:3"})
+        self.assertEqual(set(Fake().fetch_job_ids("jobs-workable")), {"job:1"})
+        self.assertEqual(set(Fake().fetch_job_ids("jobs-other")), {"job:3"})
 
 
 if __name__ == "__main__":

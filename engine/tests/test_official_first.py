@@ -206,26 +206,112 @@ if __name__ == "__main__":
 
 
 class SupabaseRuleAwareRetireGuardTests(unittest.TestCase):
-    """publish_supabase's >50% soft-retire guard ignores rule-withheld rows (like sync_d1)."""
+    """publish_supabase's >50% soft-retire guard: same classes as sync_d1 (core.removal_guard)."""
 
     def setUp(self):
+        from datetime import date
         from pipeline import publish_supabase as pub
         self.pub = pub
-        self.existing = {"hackathon:%d" % i for i in range(40)}
+        self.today = date(2026, 12, 6)
+        self.serving = {"hackathon:%d" % i for i in range(5)}
 
-    def test_rule_withheld_retirements_do_not_trip_the_guard(self):
-        serving = {"hackathon:%d" % i for i in range(5)}
-        withheld = {"hackathon:%d" % i for i in range(5, 40)}
-        retire, err = self.pub.plan_retire(self.existing, serving, "hackathons", False, withheld)
+    def existing(self, deadline=None, retired=()):
+        return {"hackathon:%d" % i: {"id": "hackathon:%d" % i, "deadline": deadline,
+                                     "is_live": i not in retired, "needs_confirmation": False}
+                for i in range(40)}
+
+    def retire(self, existing, explained):
+        return self.pub.plan_retire(existing, self.serving, "hackathons", False, explained, self.today)
+
+    def test_rule_retirements_are_exempt(self):
+        explained = {"hackathon:%d" % i: "aggregator_only" for i in range(5, 40)}
+        retire, err = self.retire(self.existing(), explained)
         self.assertIsNone(err)
-        self.assertEqual(set(retire), withheld)
+        self.assertEqual(set(retire), set(explained))
+
+    def test_already_hidden_liveness_retirements_are_exempt(self):
+        explained = {"hackathon:%d" % i: "closed" for i in range(5, 40)}
+        _, err = self.retire(self.existing(deadline="2026-12-01"), explained)
+        self.assertIsNone(err)
+        _, err = self.retire(self.existing(retired=range(5, 40)), explained)
+        self.assertIsNone(err)
+
+    def test_newly_unserved_liveness_retirements_trip_the_guard(self):
+        explained = {"hackathon:%d" % i: "deadline_passed" for i in range(5, 40)}
+        _, err = self.retire(self.existing(deadline="2026-12-31"), explained)
+        self.assertIsNotNone(err)
+        self.assertIn("newly_unserved=35 (deadline_passed=35)", err)
 
     def test_missing_rows_still_trip_the_guard(self):
-        serving = {"hackathon:%d" % i for i in range(5)}
-        withheld = {"hackathon:%d" % i for i in range(5, 10)}  # 30 rows simply missing
-        _, err = self.pub.plan_retire(self.existing, serving, "hackathons", False, withheld)
+        explained = {"hackathon:%d" % i: "aggregator_only" for i in range(5, 10)}  # 30 rows simply missing
+        _, err = self.retire(self.existing(), explained)
         self.assertIsNotNone(err)
+        self.assertIn("present=5 (rule: aggregator_only=5; hidden_already: 0) newly_unserved=0 missing=30", err)
 
-    def test_rule_withheld_picks_only_rule_reasons(self):
-        dropped = {"a": "aggregator_only", "b": "link_aggregator", "c": "duplicate_of:x"}
-        self.assertEqual(self.pub.rule_withheld(dropped), {"a"})
+    def test_mixed(self):
+        # 15 rule + 10 newly closed + 10 missing: guarded 20 of (40 served - 15 rule) = 25 -> >50%
+        explained = {"hackathon:%d" % i: "duplicate_of:x" for i in range(5, 20)}
+        explained.update({"hackathon:%d" % i: "closed" for i in range(20, 30)})
+        _, err = self.retire(self.existing(), explained)
+        self.assertIsNotNone(err)
+        # the 10 closed rows already retired in the store, 5 more rule rows: guarded 5 missing of
+        # (30 served - 20 rule) = 10 -> not >50%, passes
+        explained.update({"hackathon:%d" % i: "aggregator_only" for i in range(30, 35)})
+        _, err = self.retire(self.existing(retired=range(20, 30)), explained)
+        self.assertIsNone(err)
+
+    def test_plain_id_set_still_works(self):
+        retire, err = self.pub.plan_retire({"hackathon:%d" % i for i in range(40)}, self.serving, "hackathons",
+                                           False, {"hackathon:%d" % i: "aggregator_only" for i in range(5, 40)})
+        self.assertIsNone(err)
+        self.assertEqual(len(retire), 35)
+
+    def test_explain_unserved_covers_closed_and_quality_rows(self):
+        served = hackathon()
+        closed = hackathon(hackathon_id="https://old.org/hack", official_url="https://old.org/hack",
+                           application_url="https://old.org/hack", is_live=False, status="closed",
+                           lifecycle="closed")
+        dup = hackathon(hackathon_id="https://dup.org/hack", official_url="https://dup.org/hack",
+                        application_url="https://dup.org/hack")
+        ids = {r["hackathon_id"]: self.pub.stable_id(r) for r in (served, closed, dup)}
+        out = self.pub.explain_unserved([served, closed, dup], "hackathons", {ids[served["hackathon_id"]]},
+                                        {ids[dup["hackathon_id"]]: "duplicate_of:x"})
+        self.assertEqual(out, {ids[closed["hackathon_id"]]: "closed", ids[dup["hackathon_id"]]: "duplicate_of:x"})
+
+
+class RemovalGuardTests(unittest.TestCase):
+    def setUp(self):
+        from datetime import date
+        from core import removal_guard as rg
+        self.rg, self.today = rg, date(2026, 12, 6)
+
+    def test_classify_from_lifecycle(self):
+        from core import lifecycle
+        for why in ("closed", "unverified", "deadline_passed", "source_removed", "closed_deadline_passed",
+                    "stale_needs_confirmation", "duplicate_category", "not_serving", None):
+            self.assertEqual(self.rg.classify(why), self.rg.LIVENESS, why)
+        for why in ("aggregator_only", "duplicate_of:x", "duplicate", "senior_job", "generic_title"):
+            self.assertEqual(self.rg.classify(why), self.rg.RULE, why)
+        self.assertTrue(lifecycle.NOT_SERVED_HIDDEN <= self.rg.LIVENESS_REASONS)
+
+    def test_already_hidden(self):
+        d1, sb = self.rg.already_hidden_d1, self.rg.already_hidden_supabase
+        self.assertTrue(d1({"status": "closed"}, self.today))
+        self.assertTrue(d1({"status": "open", "deadline": "2026-12-05"}, self.today))
+        self.assertFalse(d1({"status": "open", "deadline": "2026-12-06"}, self.today))
+        self.assertFalse(d1({"status": "upcoming"}, self.today))
+        self.assertFalse(d1({}, self.today))  # nothing read: not assumed hidden
+        self.assertTrue(sb({"is_live": False, "needs_confirmation": False}, self.today))
+        self.assertFalse(sb({"is_live": False, "needs_confirmation": True}, self.today))
+        self.assertTrue(sb({"is_live": True, "deadline": "2026-01-01"}, self.today))
+        self.assertFalse(sb({}, self.today))
+
+    def test_split_and_base(self):
+        stored = {"c": {"status": "closed"}, "d": {"status": "open"}}
+        sp = self.rg.split(["a", "b", "c", "d", "e"], {"a": "aggregator_only", "b": "duplicate_of:z",
+                                                       "c": "closed", "d": "closed"},
+                           stored, self.rg.already_hidden_d1, self.today)
+        self.assertEqual(sp.rule, {"aggregator_only": 1, "duplicate_of": 1})
+        self.assertEqual((sp.hidden_already, sp.newly_unserved, sp.missing), (["c"], ["d"], ["e"]))
+        self.assertEqual(sp.guarded_ids, ["d", "e"])
+        self.assertEqual(self.rg.guard_base(stored.values(), self.rg.already_hidden_d1, self.today, sp), 1)
