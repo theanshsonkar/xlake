@@ -7,7 +7,7 @@ name: preview
 #
 #   gh workflow run preview.yml -R theanshsonkar/xlake --ref <branch> -f category=hackathons
 #   gh workflow run preview.yml -R theanshsonkar/xlake --ref <branch> -f category=jobs-greenhouse
-#   gh workflow run preview.yml -R theanshsonkar/xlake --ref <branch> -f category=all
+#   gh workflow run preview.yml -R theanshsonkar/xlake --ref <branch> -f category=all   (one parallel job per shard)
 #
 # Use this for rule / quality / projection changes. Use `<category>.yml -f dry_run=true`
 # only when the collector itself changed (that re-crawls every seed, ~20 min).
@@ -42,14 +42,44 @@ permissions:
   contents: read
 
 jobs:
+  # The shard list comes from the engine (core.shards.ALL_SHARDS), never a second copy.
+  shards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        env:
+          CAT: ${{ inputs.category }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          from core import shards
+          cat = os.environ["CAT"]
+          names = shards.ALL_SHARDS if cat == "all" else [cat]
+          print("list=" + json.dumps(names))
+          PY
+
   preview:
+    needs: shards
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.shards.outputs.list) }}
     concurrency:
-      group: xlake-preview-${{ inputs.category }}
+      # Per ref and shard: previews of two branches (or two shards) never cancel each other.
+      group: xlake-preview-${{ github.ref }}-${{ matrix.shard }}
       cancel-in-progress: true
     env:
-      CAT: ${{ inputs.category }}
+      CAT: ${{ matrix.shard }}
+      ALL: ${{ inputs.category == 'all' }}
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
@@ -70,32 +100,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Download only (s3 cp from S3); nothing is uploaded. A missing shard is skipped
-      # for `all`, and fails the run for a single category.
-      - name: Fetch current shard(s) from S3
+      # Download only (s3 cp from S3); nothing is uploaded. With `all`, a shard missing
+      # from S3 is skipped with a note; a single named shard that is missing fails the run.
+      - name: Fetch current shard from S3
         run: |
           mkdir -p data/lake/shards
-          if [ "$CAT" = all ]; then
-            aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/" data/lake/shards/ --recursive \
-              --exclude "*" --include "*.json" --exclude "*.hidden.json"
-          else
-            aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/$CAT.json" "data/lake/shards/$CAT.json"
+          if ! aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/$CAT.json" "data/lake/shards/$CAT.json"; then
+            if [ "$ALL" = true ]; then echo "shard $CAT missing in S3: skipped"; echo SKIP=1 >> "$GITHUB_ENV"; exit 0; fi
+            exit 1
           fi
-          ls -la data/lake/shards
 
       - name: Serving preview
-        run: |
-          if [ "$CAT" = all ]; then
-            python3 -u -m pipeline.preview --all
-          else
-            python3 -u -m pipeline.preview --shard "$CAT"
-          fi
+        if: ${{ env.SKIP != '1' }}
+        run: python3 -u -m pipeline.preview --shard "$CAT"
 
       - name: Upload preview JSON
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: preview-${{ inputs.category }}
+          name: preview-${{ matrix.shard }}
           path: engine/data/preview/preview.json
           retention-days: 3
           if-no-files-found: ignore
