@@ -152,3 +152,18 @@ class LoaderTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SharedDomainTest(unittest.TestCase):
+    def test_items_sharing_a_domain_need_a_name_match(self):
+        from pipeline import coverage as cov
+        a = {"name": "Post Matric Scholarship for SC", "domain": "socialjustice.gov.in", "category": "scholarships"}
+        b = {"name": "PM YASASVI", "domain": "socialjustice.gov.in", "category": "scholarships"}
+        cov.mark_shared_domains([a, b])
+        r = {"programme_name": "Post Matric Scholarship for SC students",
+             "official_url": "https://socialjustice.gov.in/schemes/pms"}
+        self.assertEqual(len(cov.match(a, [r])), 1)
+        self.assertEqual(len(cov.match(b, [r])), 0)
+        c = {"name": "Goldwater", "domain": "goldwaterscholarship.gov", "category": "scholarships"}
+        cov.mark_shared_domains([c])
+        self.assertEqual(len(cov.match(c, [{"title": "x", "url": "https://goldwaterscholarship.gov/"}])), 1)

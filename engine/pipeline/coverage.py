@@ -94,7 +94,9 @@ def match(item, rows):
                                          for k in ("official_url", "application_url", "url", "apply_url"))]
         if not hit:
             continue
-        specific = any(d.lower() not in SHARED_DOMAINS for d in hit)
+        # A domain shared by several benchmark items (a ministry site hosting many schemes)
+        # proves nothing alone either: the name must match too.
+        specific = not item.get("shared_domain") and any(d.lower() not in SHARED_DOMAINS for d in hit)
         if specific or name_overlap(item, row_name(r)) >= 0.5:
             out.append(r)
     return out
@@ -150,7 +152,19 @@ def load_benchmarks(bench_dir=BENCH_DIR, region=None):
             p = os.path.join(bench_dir, cat + ".json")
             if os.path.exists(p):
                 items += [_normalise(i, "all", cat) for i in _read_json(p)]
+    mark_shared_domains(items)
     return [i for i in items if region in (None, i["region"])]
+
+
+def mark_shared_domains(items):
+    """Flag items whose official domain another item also uses (``shared_domain``)."""
+    count = {}
+    for i in items:
+        d = str(i.get("domain") or "").lower()
+        count[d] = count.get(d, 0) + 1
+    for i in items:
+        i["shared_domain"] = count.get(str(i.get("domain") or "").lower(), 0) > 1
+    return items
 
 
 def load_benchmark(cat, bench_dir=BENCH_DIR):
