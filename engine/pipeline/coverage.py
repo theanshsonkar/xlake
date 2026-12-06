@@ -213,7 +213,9 @@ def _month_gap(a, b):
 def wrong_reason(item, r):
     """Why a SERVED row is wrong for the benchmark item, else ''."""
     domains = [item["domain"]] + list(item.get("extra_domains") or [])
-    link = r.get("application_url") or r.get("url") or r.get("apply_url") or r.get("official_url")
+    # The served main link must be the programme's own page; applying through a separate
+    # official portal (another host) is normal and not judged here.
+    link = r.get("official_url") or r.get("url")
     if link and not any(host_matches(host(link), d) for d in domains):
         return "wrong:link"
     close = item.get("closes_month")

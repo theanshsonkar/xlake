@@ -81,7 +81,10 @@ class GapClassTest(unittest.TestCase):
         self.assertEqual(gap(item(), [row("https://www.other.org/chevening", programme_name="Chevening")])[0],
                          "missing")  # no domain match at all
         r = row()
-        r["application_url"] = "https://apply.example.com/x"
+        r["application_url"] = "https://apply.example.com/x"  # separate apply portal: fine
+        self.assertEqual(gap(item(), [r])[0], "served")
+        r = row()
+        r["official_url"] = "https://www.other.org/chevening"  # served main link off-domain
         self.assertEqual(gap(item(), [r]), ("wrong", "wrong:link"))
         self.assertEqual(gap(item(), [row(deadline="2027-06-30")]), ("wrong", "wrong:dates"))
         self.assertEqual(gap(item(), [row(deadline=None)]), ("wrong", "wrong:no_deadline"))
