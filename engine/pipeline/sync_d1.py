@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import shards  # noqa: E402
+from core import aggregators, shards  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
@@ -42,7 +42,7 @@ DELETE_GUARD_RATIO = 0.30
 DELETE_GUARD_MIN = 20
 # Rows still in the shard but excluded by a deterministic serving rule are not a bad read:
 # their removal is always applied and never counts toward the guard (official-first).
-RULE_REASONS = ("aggregator_only",)
+RULE_REASONS = aggregators.RULE_WITHHELD_REASONS
 
 
 PRINT_CAP = 300

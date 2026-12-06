@@ -203,3 +203,29 @@ class SyncDeleteTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SupabaseRuleAwareRetireGuardTests(unittest.TestCase):
+    """publish_supabase's >50% soft-retire guard ignores rule-withheld rows (like sync_d1)."""
+
+    def setUp(self):
+        from pipeline import publish_supabase as pub
+        self.pub = pub
+        self.existing = {"hackathon:%d" % i for i in range(40)}
+
+    def test_rule_withheld_retirements_do_not_trip_the_guard(self):
+        serving = {"hackathon:%d" % i for i in range(5)}
+        withheld = {"hackathon:%d" % i for i in range(5, 40)}
+        retire, err = self.pub.plan_retire(self.existing, serving, "hackathons", False, withheld)
+        self.assertIsNone(err)
+        self.assertEqual(set(retire), withheld)
+
+    def test_missing_rows_still_trip_the_guard(self):
+        serving = {"hackathon:%d" % i for i in range(5)}
+        withheld = {"hackathon:%d" % i for i in range(5, 10)}  # 30 rows simply missing
+        _, err = self.pub.plan_retire(self.existing, serving, "hackathons", False, withheld)
+        self.assertIsNotNone(err)
+
+    def test_rule_withheld_picks_only_rule_reasons(self):
+        dropped = {"a": "aggregator_only", "b": "link_aggregator", "c": "duplicate_of:x"}
+        self.assertEqual(self.pub.rule_withheld(dropped), {"a"})

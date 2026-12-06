@@ -429,15 +429,23 @@ def build_serving(lake: list, category: str = None, foreign=(), report=None) -> 
 
 RETIRE_GUARD_RATIO = 0.5
 RETIRE_GUARD_MIN = 20
+def rule_withheld(dropped: dict) -> set:
+    """Ids build_serving dropped for a deterministic serving rule (not a bad read)."""
+    return {i for i, why in (dropped or {}).items() if why in aggregators.RULE_WITHHELD_REASONS}
+
+
 _SCOPE_ID_PREFIX = {"hackathon": "hackathon:", "contribution": "contribution:",
                     "programme": "programme:"}
 
 
 def plan_retire(existing, serving_ids, category: str = None,
-                force: bool = False):
+                force: bool = False, rule_withheld=()):
     """Return (ids_to_retire, error). With ``category`` only ids that belong
     to that category's record types (by id prefix) can ever be retired, so a
-    scoped run cannot touch another category even if ``existing`` leaked."""
+    scoped run cannot touch another category even if ``existing`` leaked.
+    ``rule_withheld``: ids still in the lake but excluded by a deterministic
+    serving rule (core.aggregators.RULE_WITHHELD_REASONS). Retiring them is
+    not a bad read, so they never count toward the guard."""
     to_retire = set(existing) - set(serving_ids)
     if category is not None and shards.is_job_shard(category):
         prefixes = ("job:",)
@@ -446,11 +454,13 @@ def plan_retire(existing, serving_ids, category: str = None,
         prefixes = tuple(_SCOPE_ID_PREFIX[t] for t, _ in shards.SHARD_SCOPES[category])
         to_retire = {i for i in to_retire if i.startswith(prefixes)}
     err = None
+    by_rule = to_retire & set(rule_withheld)
+    guarded = len(to_retire) - len(by_rule)
     if (not force and len(existing) >= RETIRE_GUARD_MIN
-            and len(to_retire) > len(existing) * RETIRE_GUARD_RATIO):
+            and guarded > (len(existing) - len(by_rule)) * RETIRE_GUARD_RATIO):
         err = ("would soft-retire %d of %d existing rows (>%d%%); pass "
                "--force-retire if intended"
-               % (len(to_retire), len(existing), int(RETIRE_GUARD_RATIO * 100)))
+               % (guarded, len(existing) - len(by_rule), int(RETIRE_GUARD_RATIO * 100)))
     return sorted(to_retire), err
 
 
@@ -719,7 +729,7 @@ def main():
                 existing = (client.fetch_job_ids(cat) if job_shard
                             else client.fetch_all_ids(scopes))
                 serving_ids = {m["id"] for m in mapped}
-                to_retire, _ = plan_retire(existing, serving_ids, cat, True)
+                to_retire, _ = plan_retire(existing, serving_ids, cat, True, rule_withheld(dropped))
                 print("Supabase reachable (read-only). existing rows: %d"
                       % len(existing))
                 print("would upsert: %d ; would soft-retire (is_live=false): %d"
@@ -745,7 +755,8 @@ def main():
     existing = (client.fetch_job_ids(cat) if job_shard
                 else client.fetch_all_ids(scopes))
     serving_ids = {m["id"] for m in mapped}
-    to_retire, guard_err = plan_retire(existing, serving_ids, cat, args.force_retire)
+    to_retire, guard_err = plan_retire(existing, serving_ids, cat, args.force_retire,
+                                       rule_withheld(dropped))
     if guard_err:
         print("ERROR: " + guard_err, file=sys.stderr)
         return 3
