@@ -227,7 +227,7 @@ class DeleteGuardTest(unittest.TestCase):
         plan = sd._plan("grants", "grants", cur, existing, now, set(), sd.Stats())
         self.assertEqual(len([k for k, _, _ in plan if k == "delete"]), 5)
 
-    def _plan(self, owned, current, explained, reason="closed", hidden=(), deadline=None):
+    def _plan(self, owned, current, explained, reason="closed", hidden=(), deadline=None, force=False):
         """owned rows p:0..owned-1 (D1 status open; ``hidden`` ids status closed); current
         p:0..current-1 served; ``explained`` ids present in the shard, not served for ``reason``."""
         from datetime import datetime, timezone
@@ -239,7 +239,7 @@ class DeleteGuardTest(unittest.TestCase):
         cur = [{"id": "p:%d" % i} for i in range(current)]
         exp = {"p:%d" % i: ("t", reason) for i in explained}
         st = sd.Stats()
-        plan = sd._plan("grants", "grants", cur, existing, now, set(), st, exp)
+        plan = sd._plan("grants", "grants", cur, existing, now, set(), st, exp, force)
         return [i["id"] for k, i, _ in plan if k == "delete"], st
 
     def test_rule_removals_are_exempt(self):
@@ -289,6 +289,18 @@ class DeleteGuardTest(unittest.TestCase):
         self.assertEqual(st.plan[0]["delete_split"],
                          "present=40 (rule: duplicate_of=20; hidden_already: 20) "
                          "newly_unserved=20 (closed=20) missing=30 guarded=50")
+
+    def test_force_applies_guarded_removals(self):
+        ids, st = self._plan(100, 10, range(10, 50), force=True)  # 40 newly closed + 50 missing
+        self.assertEqual(len(ids), 90)
+        self.assertEqual(st.c.get("forced_deletes"), 90)
+        self.assertNotIn("guarded_deletes", st.c)
+        self.assertEqual(st.plan[0]["guarded"], 0)
+
+    def test_force_changes_nothing_below_the_guard(self):
+        ids, st = self._plan(100, 90, range(90, 100), force=True)
+        self.assertEqual(len(ids), 10)
+        self.assertNotIn("forced_deletes", st.c)
 
     def test_guarded_sample_names_rows_per_class(self):
         _, st = self._plan(100, 10, range(10, 50))  # 40 newly closed + 50 missing

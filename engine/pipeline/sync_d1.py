@@ -221,7 +221,8 @@ def explain_excluded(rows: List[dict], routed_ids: set) -> Dict[str, Tuple[str, 
 
 def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
           now: datetime, foreign: Optional[set] = None, st: Optional["Stats"] = None,
-          explained: Optional[Dict[str, Tuple[str, str]]] = None) -> List[Tuple[str, dict, dict]]:
+          explained: Optional[Dict[str, Tuple[str, str]]] = None,
+          force: bool = False) -> List[Tuple[str, dict, dict]]:
     """-> ordered [(kind, rec_or_row, ctx)] : deletes, updates, claims, touches, inserts."""
     cur = {r["id"]: r for r in recs}
     explained = explained or {}
@@ -277,9 +278,16 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
               % (shard, db, guarded, base, int(DELETE_GUARD_RATIO * 100), sp.format(guarded)))
         for kind, items in sample.items():
             print("d1 guarded e.g. %s/%s %s: %s" % (shard, db, kind, "; ".join(items)))
-        if st:
-            st.c["guarded_deletes"] = st.c.get("guarded_deletes", 0) + guarded
-        guarded_dels = []
+        if force:  # a person reviewed the guarded rows (examples above) and asked for them
+            print("::warning::d1 sync %s/%s: guard overridden (--force): applying %d guarded removals"
+                  % (shard, db, guarded))
+            if st:
+                st.c["forced_deletes"] = st.c.get("forced_deletes", 0) + guarded
+            guarded = 0
+        else:
+            if st:
+                st.c["guarded_deletes"] = st.c.get("guarded_deletes", 0) + guarded
+            guarded_dels = []
     dels = applied + guarded_dels
     if st is not None:
         st.plan.append(dict(db=db, existing=len(existing), current=len(cur), owned=owned,
@@ -338,7 +346,7 @@ def _fts_insert(rec: dict) -> str:
 
 def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
          now: Optional[datetime] = None, rows: Optional[List[dict]] = None,
-         stats: Optional[Stats] = None, log=print) -> Stats:
+         stats: Optional[Stats] = None, log=print, force: bool = False) -> Stats:
     st = stats or Stats()
     now = now or datetime.now(timezone.utc)
     if rows is None:
@@ -381,7 +389,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
             foreign = _read_all_ids(client, title) - set(existing)
         else:
             existing, foreign = {}, set()
-        plans.append((db, title, _plan(db, shard, routed[db], existing, now, foreign, st, explained)))
+        plans.append((db, title, _plan(db, shard, routed[db], existing, now, foreign, st, explained, force)))
     for db, title, plan in plans:
         pending: List[str] = []
         names = {"delete": "deleted", "update": "updated", "touch": "touched",
@@ -434,6 +442,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--max-writes", type=int, default=10000)
     # Kept so old manual commands still parse: the removal guard decides per row now (no-op).
     ap.add_argument("--cleanup", action="store_true", help=argparse.SUPPRESS)
+    ap.add_argument("--force", action="store_true",
+                    help="apply removals the delete guard holds back (one reviewed run; XLAKE_RETIRE_FORCE in CI)")
     a = ap.parse_args(argv)
     raw = os.environ.get("CLOUDFLARE_API_TOKEN", "")
     token = clean_token(raw)
@@ -450,7 +460,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     client = Client(token, os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")) if token else None
     st = Stats()
     try:
-        sync(a.shard, client, a.dry_run, a.max_writes, stats=st)
+        sync(a.shard, client, a.dry_run, a.max_writes, stats=st, force=a.force)
     except Exception as e:  # never fail the leg
         print("::warning::d1 sync %s aborted: %s" % (a.shard, e))
     print(st.line(a.shard))

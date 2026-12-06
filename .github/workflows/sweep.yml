@@ -36,7 +36,11 @@ on:
         type: boolean
         default: false
       retire_force:
-        description: "Comma-separated legs (e.g. workable,other) or 'all' allowed to bypass the drop + retire guards"
+        description: "Comma-separated legs (e.g. workable,other) or 'all' allowed to bypass the drop, retire and D1 delete guards"
+        required: false
+        default: ""
+      d1_max_writes:
+        description: "One-off D1 write budget for this run's leg (blank = the leg's daily default; free plan is 100k/day across everything)"
         required: false
         default: ""
 
@@ -84,6 +88,7 @@ jobs:
       SHARD: jobs-${{ matrix.platform }}
       DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
       XLAKE_RETIRE_FORCE: ${{ github.event.inputs.retire_force }}
+      D1_MAX_WRITES: ${{ github.event.inputs.d1_max_writes }}
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
@@ -187,14 +192,19 @@ jobs:
             workday) B=5500 ;; workable) B=26000 ;; greenhouse) B=6500 ;; internships) B=2500 ;;
             keka) B=4500 ;; other) B=2500 ;; ashby) B=10500 ;; lever) B=1000 ;; *) B=1000 ;;
           esac
+          [ -n "$D1_MAX_WRITES" ] && B="$D1_MAX_WRITES"
+          FORCE=""
+          case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
+            *",$P,"*|*",$SHARD,"*|*",all,"*) FORCE="--force" ;;
+          esac
           # Jobs have their own switch: live D1 writes only with repo variable D1_SYNC_LIVE_JOBS=true.
           # Optional start date (UTC, YYYY-MM-DD) in repo variable D1_SYNC_JOBS_FROM: plan only before it.
           FROM="${{ vars.D1_SYNC_JOBS_FROM }}"
           if [ "${{ vars.D1_SYNC_LIVE_JOBS }}" = "true" ] && { [ -z "$FROM" ] || [ ! "$(date -u +%F)" \< "$FROM" ]; }; then
-            python3 -u -m pipeline.sync_d1 --shard "$SHARD" --max-writes "$B"
+            python3 -u -m pipeline.sync_d1 --shard "$SHARD" --max-writes "$B" $FORCE
           else
             echo "D1_SYNC_LIVE_JOBS is not true or before D1_SYNC_JOBS_FROM: plan only"
-            python3 -u -m pipeline.sync_d1 --shard "$SHARD" --dry-run --max-writes "$B"
+            python3 -u -m pipeline.sync_d1 --shard "$SHARD" --dry-run --max-writes "$B" $FORCE
           fi
 
       - name: Sync to Cloudflare D1
@@ -208,7 +218,12 @@ jobs:
             workday) B=5500 ;; workable) B=26000 ;; greenhouse) B=6500 ;; internships) B=2500 ;;
             keka) B=4500 ;; other) B=2500 ;; ashby) B=10500 ;; lever) B=1000 ;; *) B=1000 ;;
           esac
-          python3 -u -m pipeline.sync_d1 --shard "$SHARD" --dry-run --max-writes "$B"
+          [ -n "$D1_MAX_WRITES" ] && B="$D1_MAX_WRITES"
+          FORCE=""
+          case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
+            *",$P,"*|*",$SHARD,"*|*",all,"*) FORCE="--force" ;;
+          esac
+          python3 -u -m pipeline.sync_d1 --shard "$SHARD" --dry-run --max-writes "$B" $FORCE
 
       # Operational files are merged and committed once, by the commit_ops job.
       - name: Upload operational outputs

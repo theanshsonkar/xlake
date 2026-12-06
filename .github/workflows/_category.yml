@@ -178,12 +178,16 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
         run: |
+          FORCE=""
+          case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
+            *",$CAT,"*|*",all,"*) FORCE="--force" ;;
+          esac
           # Live D1 writes only after the owner turns on the repo variable D1_SYNC_LIVE=true.
           if [ "${{ vars.D1_SYNC_LIVE }}" = "true" ]; then
-            python3 -u -m pipeline.sync_d1 --shard "$CAT"
+            python3 -u -m pipeline.sync_d1 --shard "$CAT" $FORCE
           else
             echo "D1_SYNC_LIVE is not true: plan only"
-            python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run
+            python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run $FORCE
           fi
 
       - name: Sync to Cloudflare D1
@@ -192,7 +196,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
-        run: python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run
+        run: |
+          FORCE=""
+          case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
+            *",$CAT,"*|*",all,"*) FORCE="--force" ;;
+          esac
+          python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run $FORCE
 
       - name: Commit operational files
         if: ${{ !inputs.dry_run }}
