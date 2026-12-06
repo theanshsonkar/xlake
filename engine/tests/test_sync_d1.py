@@ -159,6 +159,49 @@ class SyncD1Test(unittest.TestCase):
         self.assertEqual(self.jobs("SELECT src FROM opportunities"), [(JSHARD,)])
         self.assertEqual(self.jobs("SELECT COUNT(*) FROM opportunities_fts"), [(1,)])
 
+    def test_owned_rows_are_read_through_the_src_index(self):
+        self.run_sync([job(1)])  # a live sync creates ix_src_id after the src column
+        plan = " ".join(str(r) for r in self.jobs(
+            "EXPLAIN QUERY PLAN SELECT id FROM opportunities WHERE src = 'x' AND id > '' ORDER BY id LIMIT 5"))
+        self.assertIn("ix_src_id", plan)
+        plan = " ".join(str(r) for r in self.jobs(
+            "EXPLAIN QUERY PLAN SELECT id FROM opportunities WHERE src IS NULL AND id > '' ORDER BY id LIMIT 5"))
+        self.assertIn("ix_src_id", plan)
+
+    def test_foreign_check_reads_only_candidate_ids(self):
+        self.run_sync([job(1), job(2)], shard="jobs-lever")
+        seen = []
+        real = self.c.query
+
+        def spy(title, sql, params=None):
+            seen.append(sql)
+            return real(title, sql, params)
+        self.c.query = spy
+        s = self.run_sync([job(1), job(3)])
+        self.assertEqual((s.c["foreign"], s.c["inserted"]), (1, 1))
+        selects = [q for q in seen if q.startswith("SELECT")]
+        self.assertTrue(selects)
+        self.assertFalse(any(q.startswith("SELECT id FROM opportunities WHERE id > ?") for q in selects))  # no id scan
+        self.assertTrue(any("id IN (" in q for q in selects))
+
+    def test_huge_candidate_set_falls_back_to_one_id_scan(self):
+        self.run_sync([job(1)], shard="jobs-lever")
+        old = sync_d1.FOREIGN_LOOKUP_MAX
+        sync_d1.FOREIGN_LOOKUP_MAX = 1
+        try:
+            s = self.run_sync([job(1), job(2), job(3)])
+        finally:
+            sync_d1.FOREIGN_LOOKUP_MAX = old
+        self.assertEqual((s.c["foreign"], s.c["inserted"]), (1, 2))
+
+    def test_rows_read_is_counted_from_d1_meta(self):
+        c = sync_d1.Client("t", "a")
+        c._ids["db"] = "uuid"
+        c._call = lambda method, url, body=None: {"result": [{"results": [{"id": 1}], "meta": {"rows_read": 7}}]}
+        c.query("db", "SELECT 1")
+        c.query("db", "SELECT 1")
+        self.assertEqual(c.rows_read, 14)
+
     def test_budget_stops_and_resumes(self):
         rows = [job(i) for i in range(5)]
         s = self.run_sync(rows, max_writes=20)

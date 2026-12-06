@@ -146,10 +146,15 @@ class FakeClient:
 
     def query(self, db, sql, params=None):
         if sql.startswith("SELECT"):
+            have = self.existing.get(db, [])
             if "src = ?" in sql:
-                rows = [r for r in self.existing.get(db, []) if r["id"] > params[1]]
+                rows = [r for r in have if r.get("src") == params[0] and r["id"] > params[1]]
+            elif "src IS NULL" in sql:
+                rows = [r for r in have if r.get("src") is None and r["id"] > params[0]]
+            elif "id IN (" in sql:
+                rows = [{"id": r["id"]} for r in have if r["id"] in set(params)]
             else:
-                rows = [{"id": r["id"]} for r in self.existing.get(db, []) if r["id"] > params[0]]
+                rows = [{"id": r["id"]} for r in have if r["id"] > params[0]]
             return sorted(rows, key=lambda r: r["id"]), 0
         self.sql.append((db, sql))
         return [], 0

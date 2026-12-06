@@ -106,6 +106,7 @@ def preview_d1(shard: str, rows: List[dict], client, no_client_note: str = "") -
     except Exception as e:  # noqa: BLE001  a bad D1 read must not hide the other half
         out["status"], out["note"] = "error", "D1 read failed: %s" % e
     out["gate"] = _gate_json(st.gate)
+    out["rows_read"] = st.rows_read  # billed D1 reads of this preview (free plan: 5M/day, whole account)
     out["warnings"] = [ln.replace("::warning::", "").strip() for ln in buf.getvalue().splitlines()
                        if "warning" in ln]
     if client is None:
@@ -196,6 +197,8 @@ def render_text(results: List[Dict[str, Any]]) -> List[str]:
                     lines.append("  D1 guarded e.g. %s %s: %s" % (p["db"], kind, "; ".join(items)))
         if d1["note"]:
             lines.append("  D1 note: " + d1["note"])
+        if d1.get("rows_read"):
+            lines.append("  D1 rows_read=%d" % d1["rows_read"])
         lines.append("  Supabase would-upsert=%d dropped: %s" % (sb["would_upsert"], _wd(sb["dropped"])))
         if sb["would_retire"] is not None:
             lines.append("  Supabase existing=%d would-retire=%d [%s]"

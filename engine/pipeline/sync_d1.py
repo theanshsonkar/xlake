@@ -79,6 +79,7 @@ class Client:
     def __init__(self, token: str, account_id: str):
         self.token, self.account = token, account_id
         self._ids: Dict[str, str] = {}
+        self.rows_read = 0  # D1 bills rows scanned (free plan: 5M/day for the whole account)
 
     def _call(self, method: str, url: str, body: Optional[dict] = None) -> dict:
         data = json.dumps(body).encode("utf-8") if body is not None else None
@@ -135,7 +136,9 @@ class Client:
         written = 0
         for r in p.get("result") or []:
             rows.extend(r.get("results") or [])
-            written += int((r.get("meta") or {}).get("rows_written") or 0)
+            meta = r.get("meta") or {}
+            written += int(meta.get("rows_written") or 0)
+            self.rows_read += int(meta.get("rows_read") or 0)
         return rows, written
 
 
@@ -146,10 +149,11 @@ class Stats:
         self.gate: Dict[str, Any] = {}  # {db: Counter} served / withheld by reason (export_d1.route)
         self.est = 0
         self.reported = 0
+        self.rows_read = 0  # D1 rows scanned by this sync's reads (billed; see Client.rows_read)
 
     def line(self, shard: str) -> str:
-        return "d1 sync %s: %s est_writes=%d reported_writes=%d" % (
-            shard, " ".join("%s=%d" % kv for kv in self.c.items()), self.est, self.reported)
+        return "d1 sync %s: %s est_writes=%d reported_writes=%d rows_read=%d" % (
+            shard, " ".join("%s=%d" % kv for kv in self.c.items()), self.est, self.reported, self.rows_read)
 
 
 def _pack(stmts: List[str]) -> List[str]:
@@ -166,27 +170,57 @@ def _pack(stmts: List[str]) -> List[str]:
     return out
 
 
+# Owned rows are read through ix_src_id (src, id): one indexed range per owner value, so
+# a sync reads the rows its shard owns, not the whole table (D1 bills rows scanned).
+SRC_INDEX = "CREATE INDEX IF NOT EXISTS ix_src_id ON opportunities(src, id);"  # after the src column exists
+
+
+def _read_page(client, db: str, where: str, params: list, cols: str, dry: bool) -> List[dict]:
+    sql = "SELECT %s FROM opportunities WHERE %s AND id > ? ORDER BY id LIMIT %d" % (cols, where, PAGE)
+    try:
+        rows, _ = client.query(db, sql, params)
+    except D1Error as e:
+        if not (dry and "no such column" in str(e)):
+            raise
+        legacy = "SELECT id, last_checked, title, org, location, skills FROM opportunities " \
+                 "WHERE id > ? ORDER BY id LIMIT %d" % PAGE
+        rows, _ = client.query(db, legacy, params[-1:]) if where != "src IS NULL" else ([], 0)
+    return rows
+
+
 def _read_existing(client, db: str, shard: str, dry: bool) -> Dict[str, dict]:
+    """Rows this shard owns: src = shard, plus unowned rows (src IS NULL)."""
     out: Dict[str, dict] = {}
-    last = ""
     cols = ", ".join(READ_COLS)
-    while True:
-        sql = ("SELECT %s FROM opportunities WHERE (src = ? OR src IS NULL) AND id > ? "
-               "ORDER BY id LIMIT %d" % (cols, PAGE))
-        try:
-            rows, _ = client.query(db, sql, [shard, last])
-        except D1Error as e:
-            if dry and "no such column" in str(e):
-                rows, _ = client.query(
-                    db, "SELECT id, last_checked, title, org, location, skills FROM opportunities "
-                        "WHERE id > ? ORDER BY id LIMIT %d" % PAGE, [last])
-            else:
-                raise
-        for r in rows:
-            out[r["id"]] = r
-        if len(rows) < PAGE:
-            return out
-        last = rows[-1]["id"]
+    for where, fixed in (("src = ?", [shard]), ("src IS NULL", [])):
+        last = ""
+        while True:
+            rows = _read_page(client, db, where, fixed + [last], cols, dry)
+            for r in rows:
+                out[r["id"]] = r
+            if len(rows) < PAGE:
+                break
+            last = rows[-1]["id"]
+    return out
+
+
+FOREIGN_LOOKUP_MAX = 5000  # above this many insert candidates, one id scan is cheaper in requests
+ID_CHUNK = 100  # D1 bound-parameter limit per query
+
+
+def _read_foreign(client, db: str, candidates: List[str], existing: Dict[str, dict]) -> set:
+    """Ids among ``candidates`` (shard rows not owned here) that another source already
+    holds in this DB. Looked up by primary key, so only those rows are read; a very
+    large candidate set (a first sync) falls back to one scan of all ids."""
+    if len(candidates) > FOREIGN_LOOKUP_MAX:
+        return _read_all_ids(client, db) - set(existing)
+    out: set = set()
+    for i in range(0, len(candidates), ID_CHUNK):
+        chunk = candidates[i:i + ID_CHUNK]
+        rows, _ = client.query(db, "SELECT id FROM opportunities WHERE id IN (%s)"
+                               % ",".join("?" * len(chunk)), chunk)
+        out.update(r["id"] for r in rows)
+    return out - set(existing)
 
 
 def _read_all_ids(client, db: str) -> set:
@@ -372,6 +406,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
         log("d1 sync %s: shard serves 0 rows, treating as failed read; nothing synced" % shard)
         return st
     plans = []
+    read_before = getattr(client, "rows_read", 0)
     for db in targets:
         title = db_title(db)
         if client is not None:
@@ -386,11 +421,15 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
                 except D1Error as e:
                     if "duplicate column" not in str(e).lower():
                         raise
+            if not dry_run:
+                client.query(title, SRC_INDEX)  # idempotent; a dry run (read-only) never writes
             existing = _read_existing(client, title, shard, dry_run)
-            foreign = _read_all_ids(client, title) - set(existing)
+            foreign = _read_foreign(client, title, sorted(set(r["id"] for r in routed[db]) - set(existing)),
+                                    existing)
         else:
             existing, foreign = {}, set()
         plans.append((db, title, _plan(db, shard, routed[db], existing, now, foreign, st, explained, force)))
+    st.rows_read += getattr(client, "rows_read", 0) - read_before
     for db, title, plan in plans:
         pending: List[str] = []
         names = {"delete": "deleted", "update": "updated", "touch": "touched",
