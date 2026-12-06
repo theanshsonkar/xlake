@@ -63,7 +63,11 @@ class RowShapeTest(unittest.TestCase):
         self.assertEqual(to_standard(prog(programme_status="upcoming"))["status"], "upcoming")
         self.assertEqual(to_standard(prog(is_live=False))["status"], "closed")
         self.assertEqual(to_standard(prog(is_live=False, needs_confirmation=True))["status"], "unverified")
-        self.assertEqual(to_standard(prog(lifecycle="closed"))["status"], "closed")
+        self.assertEqual(to_standard(prog(is_live=False, lifecycle="closed"))["status"], "closed")
+        # The stored lifecycle wins when the flags agree (open vs upcoming never disagree) ...
+        self.assertEqual(to_standard(prog(lifecycle="upcoming"))["status"], "upcoming")
+        # ... and the flags win when they contradict it (no writer produces such a row).
+        self.assertEqual(to_standard(prog(lifecycle="closed"))["status"], "open")
 
     def test_programme_multiple_levels_kept(self):
         s = to_standard(prog(levels=["undergraduate", "graduate", "phd"]))

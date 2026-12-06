@@ -196,7 +196,7 @@ class CloseAndInitialTest(unittest.TestCase):
                 self.assertIs(rec[k], v)
             if state in (L.OPEN, L.UPCOMING):
                 self.assertNotIn("needs_confirmation", rec)
-            self.assertNotIn("lifecycle", rec)  # parse output shape is pinned by golden tests
+            self.assertEqual(rec["lifecycle"], state)  # every writer stamps lifecycle (step 3)
         with self.assertRaises(ValueError):
             L.initial({}, "gone")
 

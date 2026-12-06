@@ -24,18 +24,9 @@ OWNER = "core/lifecycle.py"
 SKIP_DIRS = {"tests", "__pycache__", "node_modules", "data", "render", ".git"}
 
 # "path::function" (top-level function or Class.method) -> why it is not migrated yet.
-ALLOWLIST: Dict[str, str] = {
-    "categories/programme_core.py::parse_programme":
-        "bare 'applications are open' record sets needs_confirmation with no is_live key; "
-        "golden parse snapshot pins that shape",
-    "categories/programme_core.py::_follow_hops":
-        "hop-promoted record carries needs_confirmation=not dated and no is_live key "
-        "(same record shape as parse_programme)",
-    "pipeline/read_url.py::_empty_record":
-        "inspection-only CLI output (never stored); is_live mirrors the fetch state",
-    "pipeline/publish_supabase.py::Supabase.retire":
-        "legacy Supabase PATCH payload, not a lake row (file owned by the serving work)",
-}
+# Empty since phase 3: parse records use lifecycle.parse_confidence, read_url uses
+# lifecycle.initial, and the Supabase soft-retire payload is lifecycle.RETIRED_COLUMNS.
+ALLOWLIST: Dict[str, str] = {}
 
 
 def _const_flag(node) -> str:

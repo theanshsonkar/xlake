@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Iterable, List
 
-from core import jobmeta, quality
+from core import jobmeta, lifecycle, quality
 
 
 def _loc_key(r: Dict) -> str:
@@ -33,7 +33,7 @@ def _freshness(r: Dict):
 
 
 def _eligible(r: Dict) -> bool:
-    return not r.get("record_type") and r.get("is_live") is not False
+    return not r.get("record_type") and lifecycle.is_live_state(r)
 
 
 def mark_duplicates(rows: Iterable[Dict]) -> Dict[str, int]:

@@ -40,7 +40,7 @@ def programme_due(row: Optional[Dict], now: datetime) -> Tuple[bool, str]:
     last = _parse_ts(row.get("last_checked_at")) if row else None
     if last is None:
         return True, "new"
-    state = row.get("lifecycle") or lifecycle.infer(row)
+    state = lifecycle.state(row)
     if state == lifecycle.CLOSED:
         reason, interval = "closed", INTERVAL_CLOSED
     elif state == lifecycle.UPCOMING:

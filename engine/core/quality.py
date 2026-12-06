@@ -59,7 +59,7 @@ import re
 from datetime import datetime, timezone
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from core import filters, jobmeta
+from core import filters, jobmeta, lifecycle
 
 # --------------------------------------------------------------------------- #
 # A2. Staffing agencies and recruitment firms
@@ -424,7 +424,7 @@ def _is_job_row(row: Dict) -> bool:
 
 def _is_active(row: Dict) -> bool:
     """Live or awaiting confirmation; rows without liveness fields count."""
-    return bool(row.get("is_live", True) or row.get("needs_confirmation"))
+    return lifecycle.is_active(row)
 
 
 def annotate(rows: Iterable[Dict], cap: int = 10,

@@ -253,7 +253,7 @@ def merge_lists(rows, fetch_ok, lake_path=OPPORTUNITIES_PATH, now=None):
         else:
             age_days = _age_days(old.get("last_seen"), now)
             if age_days is not None and age_days > RECONFIRM_WINDOW_DAYS \
-                    and lifecycle.infer(old) != lifecycle.CLOSED:
+                    and not lifecycle.is_closed(old):
                 # The list fetch failed: a live row needs confirmation; closed stays closed.
                 lifecycle.not_reconfirmed(old, now)
                 closed += 1
@@ -264,7 +264,7 @@ def merge_lists(rows, fetch_ok, lake_path=OPPORTUNITIES_PATH, now=None):
         "added_or_updated": len(current),
         "skipped_dup_within": skipped_dup_within,
         "skipped_dup_lake": skipped_dup_lake,
-        "live_total": sum(1 for row in merged if row.get("is_live")),
+        "live_total": sum(1 for row in merged if lifecycle.is_live_state(row)),
         "closed": closed,
     }
 
@@ -306,7 +306,7 @@ def list_internship_lists(lake_path=OPPORTUNITIES_PATH):
         row for row in _load_json(lake_path, [])
         if row.get("platform") == PLATFORM
         and row.get("source_mechanism") == "community-list"
-        and row.get("is_live") is True
+        and lifecycle.is_live_state(row)
     ]
     rows.sort(key=lambda row: row.get("posted_on") or "", reverse=True)
     rows.sort(key=lambda row: filters.access_rank(row.get("location_bucket")))

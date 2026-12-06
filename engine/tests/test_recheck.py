@@ -12,9 +12,11 @@ NOW = datetime(2026, 11, 12, 12, 0, tzinfo=timezone.utc)
 
 
 def row(lifecycle=None, deadline=None, age=timedelta(0), **extra):
-    r = {"is_live": True, "last_checked_at": (NOW - age).isoformat(), "deadline": deadline}
-    if lifecycle:
+    r = {"last_checked_at": (NOW - age).isoformat(), "deadline": deadline}
+    if lifecycle:  # a stored state with no legacy flags to contradict it
         r["lifecycle"] = lifecycle
+    else:
+        r["is_live"] = True
     r.update(extra)
     return r
 

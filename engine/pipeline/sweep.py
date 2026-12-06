@@ -315,7 +315,7 @@ def _merge_store(path: str, rows: List[Dict],
     json.dump(out, open(tmp, "w"), indent=1)
     os.replace(tmp, path)  # atomic; never a half-written lake
     print("   lake: {} rows total, {} live, {} surfaced, {} newly dead".format(
-        len(out), sum(1 for r in out if r.get("is_live")),
+        len(out), sum(1 for r in out if lifecycle.is_live_state(r)),
         sum(1 for r in out if r.get("surfaced")), disappeared))
     return out
 
@@ -341,7 +341,7 @@ def _described_keys() -> Set[str]:
 
 def coverage(rows: List[Dict]) -> Dict:
     """Field coverage over live job rows (used by reports and the dry run)."""
-    live = [r for r in rows if not r.get("record_type") and r.get("is_live")]
+    live = [r for r in rows if not r.get("record_type") and lifecycle.is_live_state(r)]
     n = len(live) or 1
     has = lambda k: round(100.0 * sum(1 for r in live if r.get(k) not in (None, "", [], {})) / n, 1)
     return {"live": len(live),

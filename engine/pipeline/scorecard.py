@@ -12,6 +12,7 @@ from statistics import median
 from typing import Dict, Iterable, List, Mapping, Optional
 from urllib.parse import urlparse
 
+from core import lifecycle
 from core.paths import DATA_ROOT, OPPORTUNITIES_PATH
 
 
@@ -134,9 +135,9 @@ def score(records: Iterable[Mapping[str, object]], now: datetime) -> Dict[str, D
         result[category] = {
             "total": len(rows),
             "surfaced": sum(bool(row.get("surfaced")) for row in rows),
-            "live": sum(bool(row.get("is_live")) for row in rows),
+            "live": sum(lifecycle.is_live_state(row) for row in rows),
             "needs_confirmation": sum(
-                bool(row.get("needs_confirmation")) for row in rows
+                lifecycle.pending_confirmation(row) for row in rows
             ),
             "with_deadline": sum(
                 row.get("deadline") is not None

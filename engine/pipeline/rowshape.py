@@ -422,7 +422,7 @@ def to_standard(row: dict) -> Dict[str, Any]:
     out["id"] = ps.stable_id(row)
     out["type"] = _type_of(row)
     out["title"] = title
-    out["status"] = row.get("lifecycle") or lifecycle.infer(row, date.today())
+    out["status"] = lifecycle.state(row, date.today())
     out["deadline"] = to_date(_first(row.get("deadline"), row.get("registration_deadline")))
     if t == "hackathon" and out["status"] in ("open", "upcoming"):
         # A dated registration opening still ahead (UTC) makes the row upcoming; otherwise the

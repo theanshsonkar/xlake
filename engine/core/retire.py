@@ -8,7 +8,7 @@ Rules (the "never retire on a failed fetch" invariant is the first one):
 * a row whose board is no longer in the registry (and is not a self-managed
   source) and that has not been confirmed for ``days`` days is retired.
 
-Retiring sets ``is_live=False`` and ``needs_confirmation=False`` so the row
+Retiring closes the row (``lifecycle.close``) so it
 stops serving; it is kept in the lake with the reason.
 """
 from __future__ import annotations
@@ -47,7 +47,7 @@ def apply(rows: Iterable[Dict], found_keys_of: Set[int], boards_read: Set[Tuple[
     now_dt = _parse(now) or datetime.now(timezone.utc)
     cutoff = now_dt - timedelta(days=days)
     for r in rows:
-        if id(r) in found_keys_of or not r.get("is_live", True):
+        if id(r) in found_keys_of or not lifecycle.is_live_state(r):
             continue
         board = (r.get("platform"), r.get("token"))
         if board in boards_read:

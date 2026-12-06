@@ -31,8 +31,8 @@ def _pct(rows, pred):
 
 
 def summary(cat, rows, prev):
-    live = [r for r in rows if r.get("is_live") is True]
-    ended = [r for r in rows if r.get("is_live") is False]
+    live = [r for r in rows if lifecycle.is_live_state(r)]
+    ended = [r for r in rows if not lifecycle.is_live_state(r)]
     has = lambda *ks: (lambda r: any(r.get(k) not in (None, "", [], "not_stated", "needs_confirmation") for k in ks))
     if shards.is_job_shard(cat):
         jobs = [r for r in live if not r.get("is_duplicate")]

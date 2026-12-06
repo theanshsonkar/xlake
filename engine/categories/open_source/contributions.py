@@ -941,7 +941,7 @@ def _reverify_rows(existing_rows, checked_at, skip_ids=None, issue_fetch=None):
             continue
         if row.get("record_type") != "contribution":
             continue
-        if row.get("is_live") is not True and row.get("needs_confirmation") is not True:
+        if not lifecycle.servable(row):
             continue
         if not isinstance(row.get("last_seen"), str):
             continue
@@ -1099,7 +1099,7 @@ def merge_contributions(rows_by_repo, successful_repos, lake_path=OPPORTUNITIES_
             continue
         if row.get("contribution_id") in current_ids:
             continue
-        if row.get(_INTERNAL_REVERIFY_VERIFIED) and row.get("is_live") is True:
+        if row.get(_INTERNAL_REVERIFY_VERIFIED) and lifecycle.is_live_state(row):
             continue
         if row.get(_INTERNAL_GATE_CLOSURE):
             continue
@@ -1116,7 +1116,7 @@ def merge_contributions(rows_by_repo, successful_repos, lake_path=OPPORTUNITIES_
     for row in unkeyed + list(contribution_rows.values()):
         if row.get(_INTERNAL_REVERIFY_UNTOUCHED):
             continue
-        if row.get("record_type", "contribution") != "contribution" or not row.get("is_live"):
+        if row.get("record_type", "contribution") != "contribution" or not lifecycle.is_live_state(row):
             continue
         if _is_stale(row.get("updated_at"), now_dt, row.get("repo_pushed_at")):
             lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION, now, reason="stale_activity")
@@ -1206,7 +1206,7 @@ def collect(
             (row.get("repo"), row.get("issue_number")): row.get("updated_at")
             for row in existing_rows
             if isinstance(row, dict) and row.get("record_type") == "contribution"
-            and row.get("is_live") is True and row.get("updated_at")
+            and lifecycle.is_live_state(row) and row.get("updated_at")
         }
     rows_by_repo = {}
     successful_repos = set()

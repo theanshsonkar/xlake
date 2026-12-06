@@ -412,7 +412,7 @@ class AIReader:
             accepted = dict(cached["accepted"])
             if _is_opportunity_record(accepted):
                 self.cache_hits += 1
-                if "is_live" not in accepted and "needs_confirmation" not in accepted:
+                if not lifecycle.has_verdict(accepted):
                     lifecycle.initial(accepted, lifecycle.OPEN if accepted.get("programme_status") in VALID_STATUSES
                                       else lifecycle.UNVERIFIED)
                 return accepted, "cache_hit", "accepted"
@@ -597,8 +597,8 @@ def run(
         "model_http_statuses": dict(sorted(getattr(ai._client, "http_statuses", {}).items())),
         "cache_hits": ai.cache_hits,
         "accepted_evidence_gated_records": len(records),
-        "accepted_live": sum(1 for record in records if record.get("is_live") is True),
-        "accepted_needs_confirmation": sum(1 for record in records if record.get("needs_confirmation") is True),
+        "accepted_live": sum(1 for record in records if lifecycle.is_live_state(record)),
+        "accepted_needs_confirmation": sum(1 for record in records if lifecycle.pending_confirmation(record)),
         "excluded_or_dropped": sum(rejected.values()),
         "rejected": dict(sorted(rejected.items())),
         "ai_reason": ready_reason,
@@ -610,7 +610,7 @@ def run(
         "hub_reasons": reasons,
         "accepted_samples": [
             {
-                "acceptance_tier": "LIVE" if record.get("is_live") is True else "NEEDS_CONFIRMATION",
+                "acceptance_tier": "LIVE" if lifecycle.is_live_state(record) else "NEEDS_CONFIRMATION",
                 "programme_name": record["programme_name"],
                 "opportunity_type": record["opportunity_type"],
                 "programme_status": record["programme_status"],

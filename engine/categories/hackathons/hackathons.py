@@ -1505,7 +1505,7 @@ def merge_hackathons(rows_by_id, successful_sources, lake_path=OPPORTUNITIES_PAT
     successful_sources = set(successful_sources)
     legacy_ids = {
         hid for hid, row in hackathon_rows.items()
-        if hid not in current_ids and not row.get("is_live", True) and not row.get("status")
+        if hid not in current_ids and not lifecycle.is_live_state(row) and not row.get("status")
     }
     for row in hackathon_rows.values():
         if row.get("hackathon_id") in current_ids:
@@ -1544,8 +1544,8 @@ def merge_hackathons(rows_by_id, successful_sources, lake_path=OPPORTUNITIES_PAT
         row["status"] = status
         if status != "ended" or row.get("liveness_reason") == "ended_or_removed":
             continue
-        # Ended events leave the serving set (publish serves is_live OR needs_confirmation, so
-        # both must be false for the soft-retire to pick the id up).
+        # Ended events leave the serving set (closed is never servable, so the
+        # soft-retire picks the id up).
         lifecycle.close(row, now, "event_ended")
     _atomic_json(lake_path, preserved + merged)
     return merged
@@ -1596,7 +1596,7 @@ def collect(
     counts = {"devpost": 0, "mlh": 0, "unstop": 0, "devfolio": 0}
     previous = {}
     for old_row in _load_json(lake_path, []):
-        if old_row.get("record_type") == "hackathon" and old_row.get("is_live"):
+        if old_row.get("record_type") == "hackathon" and lifecycle.is_live_state(old_row):
             previous[old_row.get("source")] = previous.get(old_row.get("source"), 0) + 1
 
     def _healthy(source, n):
@@ -1715,7 +1715,7 @@ def list_hackathons(lake_path=OPPORTUNITIES_PATH, online=None, source=None):
     rows = [
         row for row in _load_json(lake_path, [])
         if row.get("record_type") == "hackathon"
-        and row.get("is_live", True)
+        and lifecycle.is_live_state(row)
         and str(row.get("status", "")).casefold() in ("open", "upcoming", "live")
     ]
     if online is not None:

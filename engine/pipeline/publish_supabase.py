@@ -7,7 +7,8 @@ the merge logic (AGENTS.md guardrail): it only reads
 
 Serving set
 -----------
-A row is *serving* when ``is_live is True`` OR ``needs_confirmation is True``.
+A row is *serving* when ``lifecycle.servable`` (live on a recorded verdict, or
+unverified) and no serving rule withholds it (``is_serving``).
 Dead/hidden rows are retained in the lake only for the collector's internal
 dedup and are never published.
 
@@ -189,7 +190,7 @@ def is_serving(r: dict) -> bool:
         return False
     if r.get("is_duplicate") is True:  # a fresher twin is serving instead
         return False
-    return r.get("is_live") is True or r.get("needs_confirmation") is True
+    return lifecycle.servable(r)
 
 
 def stable_id(r: dict) -> str:
@@ -272,6 +273,7 @@ def _display_company(r: dict):
 def map_row(r: dict) -> dict:
     t = record_type(r)
     verified = bool(r.get("manually_verified")) or bool(r.get("verified_by"))
+    columns = lifecycle.legacy_columns(r)  # legacy Supabase liveness columns
     deadline = _as_date(_first(r.get("deadline"), r.get("registration_deadline")))
 
     extra = {}
@@ -329,11 +331,11 @@ def map_row(r: dict) -> dict:
         "url": aggregators.official_first(
             _first(r.get("url"), r.get("official_url"), r.get("application_url")), None,
             aggregators.row_links(r))[0],
-        "is_live": bool(r.get("is_live", False)),
+        "is_live": columns["is_live"],
         "surfaced": bool(r.get("surfaced", True)),
         "is_internship": bool(r.get("is_internship", False)),
         "technical": r.get("technical"),
-        "needs_confirmation": bool(r.get("needs_confirmation", False)),
+        "needs_confirmation": columns["needs_confirmation"],
         "last_checked": _first(r.get("last_checked_at"), r.get("last_seen")),
         "verified": verified,
         "description": (
@@ -608,7 +610,7 @@ class Supabase:
             try:
                 self._request(
                     "PATCH", "/%s?id=in.(%s)" % (TABLE, in_list),
-                    body={"is_live": False, "needs_confirmation": False},
+                    body=dict(lifecycle.RETIRED_COLUMNS),
                     headers={"Prefer": "return=minimal"})
                 return 0
             except urllib.error.HTTPError as e:

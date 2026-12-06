@@ -15,7 +15,7 @@ import json
 import os
 import sys
 
-from core import shards
+from core import lifecycle, shards
 from core.paths import HIDDEN_PATH, OPPORTUNITIES_PATH
 
 
@@ -51,7 +51,7 @@ def main(argv=None) -> int:
     print("MODE: %s" % ("EXECUTE" if args.execute else "DRY-RUN (nothing written)"))
     print("total rows: %d" % len(rows))
     for name in [shards.MAIN] + list(shards.ALL_SHARDS):
-        live = sum(1 for r in parts[name] if r.get("is_live") is True)
+        live = sum(1 for r in parts[name] if lifecycle.is_live_state(r))
         print("  %-12s rows=%-7d live=%d" % (name, len(parts[name]), live))
     assert sum(len(v) for v in parts.values()) == len(rows)
     if not args.execute:

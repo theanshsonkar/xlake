@@ -101,7 +101,7 @@ def main(argv=None):
     for path in a.shards:
         rows = [r for r in json.load(open(path)) if isinstance(r, dict) and r.get("record_type") == "programme"]
         rows = [dict(r) for r in rows]
-        before = {id(r): lifecycle.infer(r) if "lifecycle" not in r else r["lifecycle"] for r in rows}
+        before = {id(r): lifecycle.state(r) for r in rows}
         scoped = [r for r in rows if in_scope(r, before[id(r)], today)][:a.max]
         if a.refetch:
             for r in scoped:

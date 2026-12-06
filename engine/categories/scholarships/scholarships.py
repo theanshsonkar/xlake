@@ -150,7 +150,7 @@ def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Opt
                         if key in verification.get("official_evidence", {}):
                             evidence[key] = deepcopy(verification["official_evidence"][key])
         status = row.get("programme_status")
-        if (status in ("open", "opening_soon", "rolling", "upcoming") and not row.get("needs_confirmation")
+        if (status in ("open", "opening_soon", "rolling", "upcoming") and not lifecycle.pending_confirmation(row)
                 and not lifecycle.deadline_passed(row, today=today)):
             lifecycle.transition(row, lifecycle.SEEN_OPEN)
         elif status in ("closed", "ended"):

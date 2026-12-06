@@ -17,8 +17,17 @@ rows whose ISO deadline has passed are closed (even if the page fetch failed).
 
 Phase 2 (writers): code that changes a row's liveness calls ``transition(row,
 event, now, reason=...)`` (or ``initial(record, state)`` for a freshly built
-record). This module is the only place that knows how states map to the legacy
-flags; ``tests/test_lifecycle_writers.py`` fails if another module writes them.
+record, ``parse_confidence`` for an actionable parse record). This module is the
+only place that knows how states map to the legacy flags, and every writer here
+stamps ``lifecycle`` too; ``tests/test_lifecycle_writers.py`` fails if another
+module writes them.
+
+Phase 3 (readers): code that decides liveness or serving calls ``state`` /
+``is_live_state`` / ``is_unverified`` / ``is_closed`` / ``is_active`` /
+``servable`` / ``pending_confirmation``; the legacy Supabase columns come from
+``legacy_columns`` / ``RETIRED_COLUMNS``. ``tests/test_lifecycle_readers.py``
+fails if another module reads ``is_live`` / ``needs_confirmation`` (outside a
+listed projection copy) and pins the D1/Supabase output.
 """
 from __future__ import annotations
 
@@ -262,16 +271,102 @@ def withheld(row: Dict) -> bool:
     return row.get("hidden_reason") in NOT_SERVED_HIDDEN
 
 
+# --- Readers (phase 3) --------------------------------------------------------
+# Code outside this module decides liveness through these, never by reading the
+# legacy flags (tests/test_lifecycle_readers.py). The flags are still written (the
+# legacy Supabase columns) and stay the truth this phase: ``state`` returns the
+# stored ``lifecycle`` unless the flags contradict it (open and upcoming never
+# contradict each other: they differ only by the opening date / programme_status).
+# Every writer here stamps ``lifecycle`` and finalize reconciles it, so on lake rows
+# they always agree (tests/test_lifecycle_readers.py checks every writer path).
+LIVE_STATES = (OPEN, UPCOMING)
+
+
+def _coarse(s: str) -> str:
+    return OPEN if s in LIVE_STATES else s
+
+
+def _flag_verdict(row: Dict) -> bool:
+    """The legacy flags record a verdict: is_live is present, or a confirmation is
+    pending. Without one, infer()'s "live" is only its default."""
+    return "is_live" in row or row.get("needs_confirmation") is True
+
+
+def state(row: Dict, today: Optional[date] = None) -> str:
+    """The row's lifecycle: the stored ``lifecycle`` when present and not
+    contradicted by the legacy flags, else ``infer(row, today)`` (a record no
+    writer has stamped yet, such as an actionable parse record)."""
+    stored = row.get("lifecycle")
+    if stored in STATES and not _flag_verdict(row):
+        return stored
+    inferred = infer(row, today)
+    if stored in STATES and _coarse(stored) == _coarse(inferred):
+        return stored
+    return inferred
+
+
+def is_live_state(row: Dict) -> bool:
+    """Open or upcoming (a row with no verdict yet counts as live, as in infer)."""
+    return state(row) in LIVE_STATES
+
+
+def is_unverified(row: Dict) -> bool:
+    return state(row) == UNVERIFIED
+
+
+def is_closed(row: Dict) -> bool:
+    return state(row) == CLOSED
+
+
+def is_active(row: Dict) -> bool:
+    """Live or unverified: anything but closed."""
+    return state(row) != CLOSED
+
+
+def servable(row: Dict) -> bool:
+    """Liveness half of the serving rule: unverified ("check the source"), or live
+    on a recorded verdict. A row whose flags record no verdict (no is_live, no
+    pending confirmation) is never served, although ``infer`` counts it as live so a
+    retire step can close it. Exactly ``is_live is True or needs_confirmation is True``
+    (the serving rule before phase 3)."""
+    if not _flag_verdict(row):
+        return False
+    s = state(row)
+    return s == UNVERIFIED or (s in LIVE_STATES and row.get("is_live") is True)
+
+
+def pending_confirmation(row: Dict) -> bool:
+    """A confirmation is pending, whatever the row's state: unverified rows, a parse
+    record whose open status is undated, and a live row an older writer left with
+    needs_confirmation=True (WITHDRAWN keeps it; see the transition table)."""
+    return row.get("needs_confirmation") is True
+
+
+def has_verdict(row: Dict) -> bool:
+    """A liveness verdict is recorded (``lifecycle`` or a legacy flag is present)."""
+    return any(k in row for k in ("lifecycle", "is_live", "needs_confirmation"))
+
+
+RETIRED_COLUMNS = {"is_live": False, "needs_confirmation": False}
+"""Legacy Supabase columns of a soft-retired (no longer served) row."""
+
+
+def legacy_columns(row: Dict) -> Dict[str, bool]:
+    """The legacy Supabase ``is_live`` / ``needs_confirmation`` columns of a served row
+    (a projection of the flags, copied as they are)."""
+    return {"is_live": bool(row.get("is_live", False)),
+            "needs_confirmation": bool(row.get("needs_confirmation", False))}
+
+
 def without_flags(record: Dict) -> Dict:
-    """``record`` minus the liveness flags: facts to overlay on a lake row
-    without touching its state."""
-    return {k: v for k, v in record.items() if k not in FLAGS}
+    """``record`` minus the liveness flags and ``lifecycle``: facts to overlay on a
+    lake row without touching its state."""
+    return {k: v for k, v in record.items() if k not in FLAGS and k != "lifecycle"}
 
 
 def initial(record: Dict, state: str) -> str:
-    """Flags for a freshly built record (a parse result or a new collector row)
-    before it reaches the lake. Writes no dead stamps and no ``lifecycle`` field
-    (parse output is pinned by golden snapshots; merge/reconcile set lifecycle)."""
+    """Flags and ``lifecycle`` for a freshly built record (a parse result or a new
+    collector row) before it reaches the lake. Writes no dead stamps."""
     if state in (OPEN, UPCOMING):
         record["is_live"] = True
         record.pop("needs_confirmation", None)
@@ -283,6 +378,21 @@ def initial(record: Dict, state: str) -> str:
         record["needs_confirmation"] = False
     else:
         raise ValueError("unknown lifecycle state: {!r}".format(state))
+    record["lifecycle"] = infer(record)
+    return record["lifecycle"]
+
+
+def parse_confidence(record: Dict, dated: bool) -> str:
+    """An actionable parse record (open/rolling/opening soon) says whether its open
+    status is backed by a date: ``needs_confirmation = not dated``. Unlike
+    ``initial`` it writes no ``is_live``: an actionable parse record carries no
+    liveness verdict of its own; merge_programmes decides the lake row's state
+    (an undated one never overturns a confirmed row). ``lifecycle`` is written
+    only when the record already carries one (golden parse snapshots pin the
+    record shape); ``state()`` infers it otherwise."""
+    record["needs_confirmation"] = not dated
+    if "lifecycle" in record:
+        record["lifecycle"] = infer(record)
     return infer(record)
 
 

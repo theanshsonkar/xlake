@@ -15,7 +15,7 @@ import urllib.parse
 from typing import Any, Dict, List, Optional, Tuple
 
 from adapters import boards as fetch
-from core import filters, pagetext, quality, robots
+from core import filters, lifecycle, pagetext, quality, robots
 
 ATS_KINDS = {
     "greenhouse", "lever", "ashby", "keka", "smartrecruiters", "workable",
@@ -86,9 +86,9 @@ def _empty_record(url: str, kind: str, state: str, reason: str = "") -> Dict[str
         },
         "trust": trust, "trust_reasons": trust_reasons,
         "hidden_reason": None, "eligibility_status": filters.ELIG_RULES_UNCLEAR,
-        "first_seen": now, "last_seen": now, "is_live": False,
+        "first_seen": now, "last_seen": now,
         "fetch_state": state,
-    }
+    }  # no liveness verdict: a failed, blocked or unsupported read never closes anything
 
 
 def _allowed(url: str) -> Tuple[bool, str]:
@@ -290,7 +290,7 @@ def extract_record(fields: Dict[str, Any], url: str, kind: str, fetch_state: str
     # Eligibility status says whether rules were stated, not whether the source
     # is trustworthy. A real Razorpay job labelled low_trust would be a scam
     # warning, while the same posting can still have confirmed eligibility.
-    return {
+    record = {
         "kind": _kind(title, resolution.stage_resolved),
         "source_platform": kind, "source_board": fields.get("board") or "",
         "company": fields.get("company") or (fields.get("board") or source_host.split(".")[0]).replace("-", " ").title(),
@@ -314,9 +314,12 @@ def extract_record(fields: Dict[str, Any], url: str, kind: str, fetch_state: str
         },
         "trust": trust, "trust_reasons": trust_reasons,
         "hidden_reason": hidden, "eligibility_status": eligibility_status,
-        "first_seen": now, "last_seen": now, "is_live": fetch_state == "ok",
+        "first_seen": now, "last_seen": now,
         "fetch_state": fetch_state,
     }
+    if fetch_state == "ok":  # a successful read of the posting: open (as a new sweep row)
+        lifecycle.initial(record, lifecycle.OPEN)
+    return record
 
 
 def read_url(url: str) -> Dict[str, Any]:
