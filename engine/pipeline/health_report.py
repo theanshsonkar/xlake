@@ -38,11 +38,12 @@ import argparse
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
-from urllib.parse import urlparse
 
-from core.linkcheck import AGGREGATOR_HOSTS
+from core import aggregators
+from core.aggregators import AGGREGATOR_HOSTS
 from core.paths import OPERATIONS_DIR
 from pipeline import export_d1
 from pipeline import sync_d1
@@ -148,19 +149,11 @@ def aggregator_sqls(today, hosts=AGGREGATOR_HOSTS, per_query=AGG_HOSTS_PER_QUERY
     return [aggregator_sql(today, hosts[i:i + per_query]) for i in range(0, len(hosts), per_query)]
 
 
-def is_aggregator_url(url, hosts=AGGREGATOR_HOSTS):
-    try:
-        host = (urlparse(str(url).strip()).hostname or "").lower().rstrip(".")
-    except ValueError:
-        return False
-    if host.startswith("www."):
-        host = host[4:]
-    return bool(host) and any(host == h or host.endswith("." + h) for h in hosts)
-
-
-def count_aggregator_rows(rows, hosts=AGGREGATOR_HOSTS):
-    return sum(1 for r in rows if is_aggregator_url(r.get("url") or "", hosts)
-               or is_aggregator_url(r.get("apply_url") or "", hosts))
+def count_aggregator_rows(rows):
+    """Exact test with the one official-first rule (organiser-run hosts such as
+    fellowship.mlh.io are not aggregators)."""
+    return sum(1 for r in rows if aggregators.is_aggregator_url(r.get("url") or "")
+               or aggregators.is_aggregator_url(r.get("apply_url") or ""))
 
 
 def _n(value):
@@ -250,11 +243,18 @@ def detect_drops(current, previous, threshold=DROP_THRESHOLD, min_previous=DROP_
     return drops
 
 
+class RunReadFailed(str):
+    """A workflow's runs could not be read: a failed check, never "no success"."""
+
+
 def check_workflow_freshness(runs_by_workflow, now=None, max_age_hours=RUN_MAX_AGE_HOURS):
-    """``runs_by_workflow``: workflow file -> ISO time of last success (or None)."""
+    """``runs_by_workflow``: workflow file -> ISO time of last success, None (no success
+    found) or RunReadFailed (the read failed; reported by ``evaluate`` instead)."""
     now = now or datetime.now(timezone.utc)
     stale = []
     for workflow, finished in sorted(runs_by_workflow.items()):
+        if isinstance(finished, RunReadFailed):
+            continue
         ts = _parse_ts(finished) if finished else None
         if ts is None or now - ts > timedelta(hours=max_age_hours):
             stale.append({"workflow": workflow, "last_success": finished})
@@ -278,6 +278,9 @@ def evaluate(metrics, previous_live, workflow_runs, now=None, failures=None):
         if m.get("aggregator_links", 0) > 0:
             problems.append("served rows linking to an aggregator host in {}: {}".format(
                 name, m["aggregator_links"]))
+    for workflow, value in sorted((workflow_runs or {}).items()):
+        if isinstance(value, RunReadFailed):
+            problems.append("workflow run check FAILED for {}: {}".format(workflow, value))
     for item in check_workflow_freshness(workflow_runs, now):
         problems.append("workflow {workflow} has no success in {h}h (last: {last_success})".format(
             h=RUN_MAX_AGE_HOURS, **item))
@@ -326,8 +329,14 @@ def fetch_workflow_runs(repo, token, workflows, fetch=_http_json):
             runs = fetch(url, headers).get("workflow_runs") or []
             result[workflow] = runs[0].get("updated_at") if runs else None
         except Exception as error:  # noqa: BLE001 - an unreadable run is a failed check
-            print("warning: could not read runs for {}: {}".format(workflow, error), file=sys.stderr)
-            result[workflow] = None
+            detail = str(error)
+            if isinstance(error, urllib.error.HTTPError):
+                try:
+                    detail += " " + error.read(300).decode("utf-8", "replace")
+                except Exception:  # noqa: BLE001
+                    pass
+            print("warning: could not read runs for {}: {}".format(workflow, detail), file=sys.stderr)
+            result[workflow] = RunReadFailed(detail[:300])
     return result
 
 

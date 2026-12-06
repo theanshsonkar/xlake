@@ -120,7 +120,8 @@ class TestChecks(unittest.TestCase):
         rows = [{"url": "https://unstop.com/o/1", "apply_url": None},
                 {"url": "https://a.org/x", "apply_url": "https://www.unstop.com/apply"},
                 {"url": "https://a.org/notunstop.com.evil", "apply_url": "https://a.org/y"},
-                {"url": "https://a.org/z", "apply_url": None}]
+                {"url": "https://a.org/z", "apply_url": None},
+                {"url": "https://fellowship.mlh.io/", "apply_url": "https://ghw.mlh.io/"}]  # organiser-run
         self.assertEqual(hr.count_aggregator_rows(rows), 2)
         client = FakeD1(all_ok(), links={"xlake-hackathons": rows})
         metrics, _ = hr.collect(client, TODAY, NOW)
@@ -133,6 +134,14 @@ class TestChecks(unittest.TestCase):
     def test_clean_run_has_no_problems(self):
         metrics, failures = hr.collect(FakeD1(all_ok()), TODAY, NOW)
         self.assertEqual(hr.evaluate(metrics, {"jobs": 100}, {"ok.yml": "2026-12-05T13:00:00Z"}, NOW, failures), [])
+
+    def test_unreadable_runs_are_a_failed_check_not_a_stale_workflow(self):
+        def fetch(url, headers):
+            raise RuntimeError("HTTP Error 403")
+        runs = hr.fetch_workflow_runs("o/r", "t", ["a.yml"], fetch=fetch)
+        self.assertEqual(hr.check_workflow_freshness(runs, NOW), [])
+        problems = hr.evaluate({}, {}, runs, NOW)
+        self.assertEqual(problems, ["workflow run check FAILED for a.yml: HTTP Error 403"])
 
     def test_workflow_freshness(self):
         runs = {"ok.yml": "2026-12-05T13:00:00Z", "old.yml": "2026-12-03T11:00:00Z", "never.yml": None}
