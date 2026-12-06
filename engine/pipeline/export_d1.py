@@ -15,7 +15,7 @@ from typing import Any, Dict, Iterable, List, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import cycles, lifecycle  # noqa: E402
+from core import aggregators, cycles, lifecycle  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from pipeline.rowshape import to_standard  # noqa: E402
 
@@ -85,8 +85,13 @@ def to_record(row: dict) -> Optional[Dict[str, Any]]:
     return {k: rec.get(k) for k in COLUMNS}
 
 
-def route(rows: Iterable[dict], today=None) -> Dict[str, List[Dict[str, Any]]]:
-    """Serving rows -> {db_name: [records]}, deduped by id (latest last_checked wins)."""
+def route(rows: Iterable[dict], today=None,
+          report: Optional[Dict[str, Counter]] = None) -> Dict[str, List[Dict[str, Any]]]:
+    """Serving rows -> {db_name: [records]}, deduped by id (latest last_checked wins).
+
+    ``report`` ({db_name: Counter}) is filled with ``served``, ``served_official_over_aggregator``
+    (listed on an aggregator, served with the row's official link) and, per quality-gate reason,
+    the serving-eligible rows withheld (e.g. ``aggregator_only``: no official link)."""
     today = today or datetime.now(timezone.utc).date()
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     rows = [dict(r) for r in rows if isinstance(r, dict)]
@@ -95,13 +100,23 @@ def route(rows: Iterable[dict], today=None) -> Dict[str, List[Dict[str, Any]]]:
         lifecycle.reconcile(stale, today, now)
         cycles.finalize(stale, today)
     best: Dict[str, Dict[str, Any]] = {}
+    listed: set = set()
     for r in rows:
         # Same decision as the Supabase publish: serving-eligible AND passes the quality gate.
-        if not ps.is_serving(r) or ps.quality_reason(r):
+        if not ps.is_serving(r):
+            continue
+        why = ps.quality_reason(r)
+        if why:
+            if report is not None:
+                name = _TYPE_DB.get(to_standard(r).get("type") or "")
+                if name:
+                    report.setdefault(name, Counter())[why] += 1
             continue
         rec = to_record(r)
         if rec is None:
             continue
+        if any(aggregators.is_aggregator_url(u) for u in aggregators.row_links(r)):
+            listed.add(rec["id"])
         old = best.get(rec["id"])
         if old is None or (rec["last_checked"] or "") >= (old["last_checked"] or ""):
             best[rec["id"]] = rec
@@ -110,9 +125,27 @@ def route(rows: Iterable[dict], today=None) -> Dict[str, List[Dict[str, Any]]]:
         name = _TYPE_DB.get(rec["type"])
         if name:
             out[name].append(rec)
-    for recs in out.values():
+    for name, recs in out.items():
         recs.sort(key=lambda r: r["id"])
+        if report is not None and recs:
+            c = report.setdefault(name, Counter())
+            c["served"] += len(recs)
+            c["served_official_over_aggregator"] += sum(1 for r in recs if r["id"] in listed)
     return out
+
+
+def format_report(report: Dict[str, Counter], prefix: str = "") -> List[str]:
+    """One line per database: served vs withheld (by reason)."""
+    lines = []
+    for name in DB_NAMES:
+        c = report.get(name)
+        if not c:
+            continue
+        withheld = " ".join("%s=%d" % (k, v) for k, v in sorted(c.items())
+                            if k not in ("served", "served_official_over_aggregator"))
+        lines.append("%sserving %s: served=%d (official link over an aggregator listing=%d) withheld: %s" % (
+            prefix, name, c["served"], c["served_official_over_aggregator"], withheld or "none"))
+    return lines
 
 
 def lit(v: Any) -> str:
@@ -176,7 +209,8 @@ def load_rows(shards_dir: str) -> List[dict]:
 
 def export(shards_dir: str, out_dir: str, sqlite: bool = False) -> Dict[str, Dict[str, Any]]:
     os.makedirs(out_dir, exist_ok=True)
-    routed = route(load_rows(shards_dir))
+    gate: Dict[str, Counter] = {}
+    routed = route(load_rows(shards_dir), report=gate)
     report: Dict[str, Dict[str, Any]] = {}
     for name, recs in routed.items():
         sql = build_sql(recs)
@@ -193,6 +227,8 @@ def export(shards_dir: str, out_dir: str, sqlite: bool = False) -> Dict[str, Dic
             con.close()
         report[name] = {"rows": len(recs), "bytes": os.path.getsize(path),
                         "status": dict(Counter(r["status"] for r in recs))}
+    for line in format_report(gate):
+        print(line)
     return report
 
 

@@ -79,7 +79,6 @@ EXCLUDED_SEGMENTS = frozenset({
 NOISE_SUBSTR = re.compile(r"product-page|faculty-awards|roll-of-honou?r|meet-the|after-your-award|gifted-blog|/fellows/")
 LANGS = frozenset("ar bn cs da de el es fa fi fr he hi hu id it ja ko ms nl no pl pt ro ru sv sw th tr uk vi zh zh-cn zh-tw "
                   "pt-br es-mx fr-ca en-gb en-us de-de fr-fr".split())
-EXTRA_AGGREGATORS = ("bigfuture.collegeboard.org",)
 CATEGORY_TITLE = re.compile(r"fellowship|scholarship|bursar|grant|fund|award|prize|research program|summer research|\breu\b|"
                             r"internship|accelerator|incubator|startup program|mentorship|ambassador|gsoc|summer of code", re.I)
 APPLICANT_CUE = re.compile(r"apply|application|eligib|deadline|nominat", re.I)
@@ -112,8 +111,7 @@ def url_key(url: str) -> str:
 
 
 def is_generic_host(host: str) -> bool:
-    return (any(host == g or host.endswith("." + g) for g in GENERIC_HOSTS) or _is_aggregator(host)
-            or any(host == g or host.endswith("." + g) for g in EXTRA_AGGREGATORS))
+    return any(host == g or host.endswith("." + g) for g in GENERIC_HOSTS) or _is_aggregator(host)
 
 
 def split_lang(path: str) -> Tuple[str, str]:

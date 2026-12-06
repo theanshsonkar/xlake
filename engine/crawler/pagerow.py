@@ -10,6 +10,7 @@ from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from core import aggregators  # noqa: E402
 from crawler import urls  # noqa: E402
 from pipeline import rowshape as rs  # noqa: E402
 
@@ -74,6 +75,10 @@ def rows_from_merged(path) -> Tuple[List[Dict], List[str]]:
             if (rec.get("recheck") and rec.get("status_code") in (404, 410)
                     and (rec.get("final_url") or rec.get("url"))):
                 dead[page_id(rec.get("final_url") or rec["url"])] = rec.get("fetched_at") or ""
+            continue
+        if aggregators.is_aggregator_url(row["url"]):
+            # official-first: an aggregator page is never served; one already in D1 is removed
+            dead[row["id"]] = row["last_checked"] or ""
             continue
         cur = rows.get(row["id"])
         if cur is None or (row["last_checked"] or "") >= (cur["last_checked"] or ""):

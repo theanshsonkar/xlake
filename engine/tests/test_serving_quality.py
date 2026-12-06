@@ -294,24 +294,15 @@ class ServingRuleTests(unittest.TestCase):
         self.assertIsNone(quality_reason(prog("l2", "Some Fellowship", url="https://x.org/Login.do",
                                               application_url="https://x.org/apply")))
 
-    def test_aggregator_only_behind_env_flag(self):
-        import os
+    def test_aggregator_only_never_served_by_default(self):
         from pipeline import publish_supabase as ps
         job = {"record_type": "internship", "is_internship": True, "url": "https://unstop.com/internships/x"}
         hack = {"record_type": "hackathon", "title": "Business Battlefield 2027", "official_url": "https://bb.devpost.com/"}
         self.assertTrue(ps.aggregator_only(job) and ps.aggregator_only(hack))
         self.assertFalse(ps.aggregator_only({**hack, "application_url": "https://bb.org/apply"}))
-        old = os.environ.pop("XLAKE_DROP_AGGREGATOR_ONLY", None)
-        try:
-            self.assertIsNone(quality_reason(job))
-            os.environ["XLAKE_DROP_AGGREGATOR_ONLY"] = "1"
-            self.assertEqual(quality_reason(job), "aggregator_only")
-            self.assertEqual(quality_reason(hack), "aggregator_only")
-            self.assertIsNone(quality_reason({**hack, "application_url": "https://bb.org/apply"}))
-        finally:
-            os.environ.pop("XLAKE_DROP_AGGREGATOR_ONLY", None)
-            if old is not None:
-                os.environ["XLAKE_DROP_AGGREGATOR_ONLY"] = old
+        self.assertEqual(quality_reason(job), "aggregator_only")
+        self.assertEqual(quality_reason(hack), "aggregator_only")
+        self.assertIsNone(quality_reason({**hack, "application_url": "https://bb.org/apply"}))
 
 
 if __name__ == "__main__":
@@ -394,7 +385,11 @@ class GradeRangeTitleTests(unittest.TestCase):
 class LinkAggregatorTests(unittest.TestCase):
     def test_programme_on_aggregator_dropped(self):
         for u in ("https://www.unigo.com/scholarships/x", "https://buddy4study.com/page/y"):
-            self.assertEqual(quality_reason(prog("p1", "Some Scholarship", url=u)), "link_aggregator", u)
+            # only an aggregator link: no official source at all
+            self.assertEqual(quality_reason(prog("p1", "Some Scholarship", url=u)), "aggregator_only", u)
+            # facts read from an aggregator page, even with an official apply link: still not served
+            self.assertEqual(quality_reason(prog("p1", "Some Scholarship", official_url=u,
+                                                 application_url="https://org.example/apply")), "link_aggregator", u)
 
     def test_hackathon_on_devpost_unaffected(self):
         r = {"record_type": "hackathon", "title": "Big Hack", "official_url": "https://big.devpost.com/"}

@@ -53,12 +53,12 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from core import jobmeta, linkcheck, serving_quality, shards
+from core import aggregators, jobmeta, linkcheck, serving_quality, shards
 from categories.programme_enrich import clean_location
 
 LAKE_PATH = Path("data/lake/opportunities.json")
-# Programmes run by the listing site itself (its own page is the official one).
-ORGANISER_RUN_HOSTS = ("fellowship.mlh.io",)
+# Programmes run by the listing site itself (its own page is the official one). Alias of core.aggregators.
+ORGANISER_RUN_HOSTS = aggregators.ORGANISER_RUN_HOSTS
 TABLE = "opportunities"
 UPSERT_BATCH = 500
 UPSERT_MIN_BATCH = 50
@@ -293,6 +293,9 @@ def map_row(r: dict) -> dict:
             if t in PLACEHOLDER_NULL_TYPES and isinstance(v, str) and v.strip().casefold() in HACKATHON_PLACEHOLDERS:
                 continue
             extra[k] = v
+    for k in ("official_url", "application_url"):  # official-first: aggregator links are discovery only
+        if aggregators.is_aggregator_url(extra.get(k)):
+            del extra[k]
     if t in JOB_TYPES and not extra.get("logo_url"):
         logo = jobmeta.favicon_logo(extra.get("company_domain"))
         if logo:
@@ -323,8 +326,9 @@ def map_row(r: dict) -> dict:
         "company": _display_company(r),
         "location": location,
         "location_bucket": r.get("location_bucket"),
-        "url": _first(r.get("url"), r.get("official_url"),
-                      r.get("application_url")),
+        "url": aggregators.official_first(
+            _first(r.get("url"), r.get("official_url"), r.get("application_url")), None,
+            aggregators.row_links(r))[0],
         "is_live": bool(r.get("is_live", False)),
         "surfaced": bool(r.get("surfaced", True)),
         "is_internship": bool(r.get("is_internship", False)),
@@ -344,21 +348,16 @@ def map_row(r: dict) -> dict:
     }
 
 
-_LINK_KEYS = ("url", "official_url", "apply_url", "application_url")
+_LINK_KEYS = aggregators.LINK_KEYS
 
 
 def _links(r: dict) -> list:
-    return [str(r[k]) for k in _LINK_KEYS if r.get(k)]
+    return aggregators.row_links(r)
 
 
 def aggregator_only(r: dict) -> bool:
     """Every link on the row is an aggregator/job board (official-first: discovery only)."""
-    hosts = [linkcheck._split(u)[0] for u in _links(r)]
-    return bool(hosts) and all(h and linkcheck._is_aggregator(h) for h in hosts)
-
-
-def _drop_aggregator_only() -> bool:
-    return os.environ.get("XLAKE_DROP_AGGREGATOR_ONLY", "").strip().lower() in ("1", "true", "yes", "on")
+    return aggregators.aggregator_only(r)
 
 
 def quality_reason(r: dict):
@@ -368,14 +367,14 @@ def quality_reason(r: dict):
         links = _links(r)
         if links and all(serving_quality.is_auth_url(u) for u in links):
             return "link_login"
-        if _drop_aggregator_only() and aggregator_only(r):
+        if aggregator_only(r):  # no official source: never served (the row stays in the lake)
             return "aggregator_only"
     if t in JOB_TYPES or t == "contribution":
         return None
     if "link_dead" in (r.get("link_quality") or ()):
         return "link_dead"
     host = linkcheck._split(str(r.get("official_url") or ""))[0]
-    if t == "programme" and host not in ORGANISER_RUN_HOSTS and linkcheck._is_aggregator(host):
+    if t == "programme" and aggregators.is_aggregator_host(host):
         return "link_aggregator"
     title = _first(r.get("title"), r.get("programme_name"), r.get("organizer"))
     if t == "programme" and serving_quality.event_gate(_first(r.get("programme_name"), r.get("title")), r.get("category")):

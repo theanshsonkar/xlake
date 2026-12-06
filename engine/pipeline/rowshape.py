@@ -6,7 +6,9 @@ present; unknown values are ``None`` / ``[]`` / ``{}``. Nothing is invented:
 this is a mapping, not an inference engine, and it never emits descriptions.
 
 Rules enforced here:
-  * ``org`` / ``logo`` are never a job board or aggregator (``jobmeta``'s list).
+  * ``org`` / ``logo`` are never a job board or aggregator (``core.aggregators``, the one list).
+  * ``url`` / ``apply_url`` are never an aggregator link (``aggregators.official_first``); an
+    aggregator-only row maps to ``url=None`` and is never served.
   * Email addresses and phone numbers are scrubbed from every text value.
   * Dates are ``YYYY-MM-DD`` or ``None``.
 """
@@ -17,7 +19,7 @@ from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from categories.programme_enrich import clean_location, is_placeholder
-from core import cycles, jobmeta, lifecycle, serving_quality
+from core import aggregators, cycles, jobmeta, lifecycle, serving_quality
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -172,8 +174,7 @@ def clean_logo(url: Any) -> Optional[str]:
     """Logo URL unless it is hosted by a job board / aggregator."""
     if not isinstance(url, str) or not url.startswith(("http://", "https://")):
         return None
-    host = (jobmeta.domain_from_url(url) or "").lower()
-    if any(host == h or host.endswith("." + h) for h in jobmeta._AGGREGATOR_LOGO_HOSTS):
+    if aggregators.is_aggregator_url(url):
         return None
     return url
 
@@ -416,6 +417,8 @@ def to_standard(row: dict) -> Dict[str, Any]:
     out["eligibility"] = {"countries": [], "age": None, "level": None, "other": None}
     out["proof"] = {"quote": None, "url": None}
     out.update(part)
+    out["url"], out["apply_url"] = aggregators.official_first(out["url"], out["apply_url"],
+                                                              aggregators.row_links(row))
     out["id"] = ps.stable_id(row)
     out["type"] = _type_of(row)
     out["title"] = title

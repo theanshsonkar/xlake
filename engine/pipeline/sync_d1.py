@@ -40,6 +40,9 @@ PAGE = 2000
 # rows a leg owns (and more than DELETE_GUARD_MIN rows), skip all removals.
 DELETE_GUARD_RATIO = 0.30
 DELETE_GUARD_MIN = 20
+# Rows still in the shard but excluded by a deterministic serving rule are not a bad read:
+# their removal is always applied and never counts toward the guard (official-first).
+RULE_REASONS = ("aggregator_only",)
 
 
 PRINT_CAP = 300
@@ -139,6 +142,7 @@ class Stats:
     def __init__(self):
         self.c = dict(inserted=0, updated=0, touched=0, deleted=0, claimed=0, foreign=0, skipped_budget=0)
         self.plan: List[dict] = []
+        self.gate: Dict[str, Any] = {}  # {db: Counter} served / withheld by reason (export_d1.route)
         self.est = 0
         self.reported = 0
 
@@ -222,6 +226,7 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
           cleanup: bool = False, explained: Optional[Dict[str, Tuple[str, str]]] = None) -> List[Tuple[str, dict, dict]]:
     """-> ordered [(kind, rec_or_row, ctx)] : deletes, updates, claims, touches, inserts."""
     cur = {r["id"]: r for r in recs}
+    explained = explained or {}
     dels, upds, claims, touches, ins = [], [], [], [], []
     for id_, row in existing.items():
         if id_ in cur:
@@ -257,16 +262,20 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
     ins.sort(key=lambda t: t[0])
     owned = sum(1 for r in existing.values()
                 if r.get("src") == shard or (r.get("src") is None and db not in MULTI_SOURCE))
-    if len(dels) > DELETE_GUARD_MIN and len(dels) > DELETE_GUARD_RATIO * max(owned, 1):
+    rule_ids = {i for i, (_, why) in explained.items() if why in RULE_REASONS}
+    rule_dels = [d for d in dels if d[1]["id"] in rule_ids]
+    dels = [d for d in dels if d[1]["id"] not in rule_ids]
+    if len(dels) > DELETE_GUARD_MIN and len(dels) > DELETE_GUARD_RATIO * max(owned - len(rule_dels), 1):
         print("::warning::d1 sync %s/%s: would remove %d of %d owned rows (>%d%%) - treating as a bad read, "
             "skipping all removals" % (shard, db, len(dels), owned, int(DELETE_GUARD_RATIO * 100)))
-        keep = [d for d in dels if cleanup and d[1]["id"] in (explained or {})]
+        keep = [d for d in dels if cleanup and d[1]["id"] in explained]
         if keep:
             print("d1 sync %s/%s: --cleanup removes %d rows excluded by the serving filter; "
                   "%d missing-from-shard removals stay blocked" % (shard, db, len(keep), len(dels) - len(keep)))
         if st:
             st.c["guarded_deletes"] = st.c.get("guarded_deletes", 0) + len(dels) - len(keep)
         dels = keep
+    dels = rule_dels + dels
     if st is not None:
         st.plan.append(dict(db=db, existing=len(existing), current=len(cur), owned=owned,
                             insert=len(ins), update=len(upds), claim=len(claims),
@@ -311,8 +320,15 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
         rows = shards.load_shard(shard)
         if rows is None:
             raise D1Error("shard %s not found" % shard)
-    routed = ex.route(rows)
+    gate: Dict[str, Any] = {}
+    routed = ex.route(rows, report=gate)
+    st.gate = gate
+    for line in ex.format_report(gate, "d1 %s " % shard):
+        log(line)
     explained = explain_excluded(rows, {r["id"] for recs in routed.values() for r in recs})
+    for _, why in explained.values():
+        if why in RULE_REASONS:
+            st.c[why] = st.c.get(why, 0) + 1
     targets = [n for n in ex.DB_NAMES if routed[n]]
     if shards.is_job_shard(shard):
         targets = [n for n in ("jobs", "internships")]

@@ -16,6 +16,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
+from core import aggregators
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
 
@@ -1083,20 +1084,19 @@ def normalise_funding(funding_text: Optional[str]) -> Dict:
     return out
 
 
-_AGGREGATOR_HOSTS = (
-    "pathwaystoscience.org", "buddy4study.com", "scholars4dev.com", "opportunitydesk.org", "opportunitiescorners.com",
-    "scholarshipsads.com", "fastweb.com", "scholarships.com", "studyportals.com", "internshala.com", "unstop.com",
-    "github.com", "githubusercontent.com", "reddit.com", "medium.com", "linkedin.com", "indeed.com", "glassdoor.com",
-    "youthop.com", "opportunitiesforafricans.com", "afterschoolafrica.com", "scholarshipportal.com", "findaphd.com",
-    "jobs.ac.uk", "academicpositions.com", "naukri.com", "freshersworld.com", "letsintern.com", "chegg.com",
-    "careers360.com", "shiksha.com", "collegedunia.com", "ugcnet.nta.ac.in-not",
-)
+# Hosts that are never a programme's official source: every aggregator (core.aggregators, the one
+# list) plus code hosts, forums and blogs.
+_NOT_OFFICIAL_SOURCE_HOSTS = ("github.com", "githubusercontent.com", "reddit.com", "medium.com")
+_AGGREGATOR_HOSTS = aggregators.AGGREGATOR_HOSTS + _NOT_OFFICIAL_SOURCE_HOSTS  # alias
 
 
 def source_kind(url: str) -> str:
     domain = registrable_domain(url) or ""
     host = (urlparse(str(url)).hostname or "").casefold()
-    return "aggregator" if any(host == h or host.endswith("." + h) or domain == h for h in _AGGREGATOR_HOSTS) else "official"
+    if aggregators.is_aggregator_host(host) or any(
+            host == h or host.endswith("." + h) or domain == h for h in _NOT_OFFICIAL_SOURCE_HOSTS):
+        return "aggregator"
+    return "official"
 
 
 _MONTH_RX = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"

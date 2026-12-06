@@ -17,15 +17,9 @@ from typing import Dict, Iterable, List, Set
 from urllib.parse import urlparse
 
 from categories.stem import is_vacancy_text
-from core.jobmeta import _AGGREGATOR_LOGO_HOSTS
+from core import aggregators
 
-AGGREGATOR_HOSTS = _AGGREGATOR_LOGO_HOSTS + ("unstop.com", "linkedin.com", "dorahacks.io", "dare2compete.com",
-                                             "letsintern.com", "cutshort.io", "instahyre.com", "foundit.in",
-                                             "ziprecruiter.com", "simplyhired.com", "joinhandshake.com",
-                                             "freshersworld.com", "youthall.com", "unigo.com", "profellow.com",
-                                             "niche.com", "buddy4study.com", "ioscholarships.com",
-                                             "cirkledin.com", "insidesherpa.com", "opportunitiesforyouth.org",
-                                             "techcrunch.com", "bigfuture.collegeboard.org")
+AGGREGATOR_HOSTS = aggregators.AGGREGATOR_HOSTS  # alias: the one list lives in core.aggregators
 PROGRAMME_CATEGORIES = ("fellowship", "scholarship", "grant", "research", "startup-founder",
                         "community", "open-source-programmes")
 _GENERIC = {"en", "home", "index.html", "index.htm", "index.php", "en-us", "en-gb"}
@@ -58,7 +52,7 @@ def _is_landing(path: str) -> bool:
 
 
 def _is_aggregator(host: str) -> bool:
-    return any(host == h or host.endswith("." + h) for h in AGGREGATOR_HOSTS)
+    return aggregators.is_aggregator_host(host)
 
 
 def deeper_hosts(rows: Iterable[Dict]) -> Set[str]:

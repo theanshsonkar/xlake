@@ -6,7 +6,7 @@ Run everything from `engine/`: `python3 -m pipeline.<name>`.
 ## Packages
 | Package | What it does |
 |---|---|
-| `core/` | Shared, mostly pure logic. Fetching and politeness (`webfetch`, `robots`, `cache`, `rendered`); text and dates (`pagetext`, `opportunity_text`, `jobmeta`, `filters`); quality and trust (`quality`, `serving_quality`, `linkcheck`, `retire`, `lifecycle`, `recheck`, `cycles`, `tiering`, `dedupe`); storage helpers (`shards`, `paths`); discovery helpers (`discovery`, `seed_filters`, `unstop_facts`). |
+| `core/` | Shared, mostly pure logic. Fetching and politeness (`webfetch`, `robots`, `cache`, `rendered`); text and dates (`pagetext`, `opportunity_text`, `jobmeta`, `filters`); quality and trust (`quality`, `serving_quality`, `aggregators`, `linkcheck`, `retire`, `lifecycle`, `recheck`, `cycles`, `tiering`, `dedupe`); storage helpers (`shards`, `paths`); discovery helpers (`discovery`, `seed_filters`, `unstop_facts`). |
 | `adapters/` | `boards.py`: one reader per job-board platform (Greenhouse, Lever, Ashby, Workable, Workday, SmartRecruiters, Personio, Recruitee, Keka, Amazon, Eightfold, SuccessFactors, Zoho, Darwinbox, Unstop as discovery). Full enumeration; errors are returned, never raised. `extractors.py`: role extraction from careers pages (fixture extractor offline). |
 | `pipeline/` | Run scripts: `sweep` (job boards), `read_pages`, `read_url` (inspect one URL), `publish_supabase`, `sync_d1`, `sync_pages_d1`, `export_d1`, `rowshape` (standard row), registry tools (`resolve`, `resolve_companies`, `enumerate_boards`, `admit_boards`), crawl tools (`crawl`, `crawl_merge`, `crawl_review`), reports and checks (`run_checks`, `health_report`, `scorecard`, `coverage`, `shape_report`), shard tools (`shard_run`, `split_lake`), programme tools (`find_programmes`, `programme_owners`, `backfill_cycles`, `opening_dryrun`), `build_fixtures`. |
 | `crawler/` | General crawler with memory between runs: `frontier` → `fetch` → `extract` → `score` → `store`, with `doors` (sitemaps, Common Crawl), `boards` (job boards it finds), `funding` (dated funding events), `pagerow`, `urls`. Driven by `run.py`. |
@@ -30,6 +30,9 @@ eligibility, level, skills, location, country, workplace, funding, funding_amoun
 cost_to_apply, proof, last_checked`.
 Required: `id, type, title, org, url, proof, last_checked`. Text values are capped at 300 characters, emails and
 phones are scrubbed, `org`/`logo` are never a job board, descriptions are never emitted, dates are `YYYY-MM-DD`.
+`url`/`apply_url` are never an aggregator link (`core/aggregators.official_first`, the one aggregator list): an
+aggregator link is replaced by the row's official link, and a row with only aggregator links is not served
+(`aggregator_only`; it stays in the lake, and `sync_d1` removes it from D1 without tripping the delete guard).
 
 Raw lake rows carry more fields, for example `is_live`, `needs_confirmation`, `programme_status`, `source_kind`,
 `listed_on`, `link_fail_count`, `cycles`, `first_seen`, `last_checked_at`.

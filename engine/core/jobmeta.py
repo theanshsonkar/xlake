@@ -14,6 +14,8 @@ from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from core import aggregators
+
 # --------------------------------------------------------------------------- #
 # URL canonicalisation
 # --------------------------------------------------------------------------- #
@@ -393,23 +395,15 @@ def domain_from_text(text: Optional[str], *names: str) -> Optional[str]:
     return None
 
 
-_AGGREGATOR_LOGO_HOSTS = ("devpost.com", "devfolio.co", "mlh.io", "internshala.com", "naukri.com",
-                          "indeed.com", "glassdoor.com", "wellfound.com", "hackerearth.com")
-
-
-AGGREGATOR_NAMES = frozenset({
-    "unstop", "internshala", "devpost", "linkedin", "naukri", "indeed", "glassdoor",
-    "wellfound", "angellist", "hackerearth", "devfolio", "dorahacks", "mlh",
-    "major league hacking", "letsintern", "cutshort", "instahyre", "foundit",
-    "monster", "ziprecruiter", "simplyhired", "handshake", "dare2compete",
-    "hirect", "apna", "freshersworld", "youthall",
-})
+# One list for links, logos and names: core.aggregators (old names kept as aliases).
+_AGGREGATOR_LOGO_HOSTS = aggregators.AGGREGATOR_HOSTS
+AGGREGATOR_NAMES = aggregators.AGGREGATOR_NAMES
 
 
 def real_company(name) -> str:
     """The employer name, or '' when empty or it is a job board/aggregator."""
     name = str(name or "").strip()
-    if not name or re.sub(r"[^a-z0-9 ]+", "", name.lower()).strip() in AGGREGATOR_NAMES:
+    if not name or aggregators.is_aggregator_name(name):
         return ""
     return name
 
@@ -418,8 +412,7 @@ def favicon_logo(domain: Optional[str], size: int = 128) -> Optional[str]:
     """Google favicon URL for a company domain; never for a job board/aggregator,
     whose icon would wrongly stand in for the real organiser's logo."""
     domain = (domain or "").strip().lower()
-    if not domain or is_ats_host(domain) or any(
-            domain == h or domain.endswith("." + h) for h in _AGGREGATOR_LOGO_HOSTS):
+    if not domain or is_ats_host(domain) or aggregators.is_aggregator_host(domain):
         return None
     return "https://www.google.com/s2/favicons?domain={}&sz={}".format(domain, size)
 
