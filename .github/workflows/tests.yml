@@ -1,0 +1,50 @@
+name: tests
+
+# Offline unit tests for the engine. Fast feedback (rule 7): the whole suite runs in
+# seconds because tests/test_00_network_guard.py blocks real network access and
+# tests/test_zz_network_report.py fails the run if anything tried (even if code
+# swallowed the error). No secrets are passed in, so CI also proves the suite is offline.
+# Stdlib-only engine: no pip install and no cache needed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "engine/**"
+      - "!engine/data/**"  # the daily bot's data commits don't change code
+      - ".github/workflows/tests.yml"
+  pull_request:
+    paths:
+      - "engine/**"
+      - "!engine/data/**"  # the daily bot's data commits don't change code
+      - ".github/workflows/tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push or PR update supersedes the run in progress (tests only, no data writes).
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (offline, fail fast)
+        env:
+          # No tokens: a test that needs one must inject a fake instead.
+          GH_PAT: ""
+          GITHUB_TOKEN: ""
+          GH_TOKEN: ""
+        run: python3 -W ignore::ResourceWarning -m unittest discover -s tests -f

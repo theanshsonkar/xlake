@@ -119,9 +119,10 @@ class TestGenericProgrammePipeline(unittest.TestCase):
                 "accepts applications from August 1 to December 1, 2026.</p><a href='/apply'>Apply</a>"
             ),
         }
-        with tempfile.TemporaryDirectory() as td:
+        with tempfile.TemporaryDirectory() as td, patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
             result = core_collect(
                 config, fetch=lambda url: (pages[url], url),
+                recheck_fetch=lambda url: (200, url, "", None),
                 checked_at=datetime(2026, 8, 16, tzinfo=timezone.utc),
                 lake_path=os.path.join(td, "lake.json"),
                 observations_path=os.path.join(td, "observations.json"),
@@ -1180,12 +1181,13 @@ class TestGenericProgrammePipeline(unittest.TestCase):
             "<p>Applications are open from August 1 to December 1, 2026.</p>"
             "<a href='/apply'>Apply</a>"
         )
-        with tempfile.TemporaryDirectory() as td:
+        with tempfile.TemporaryDirectory() as td, patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
             result = core_collect(
                 config, fetch=lambda _url: (html, seed["official_url"]),
                 checked_at=datetime(2026, 8, 16, tzinfo=timezone.utc),
                 lake_path=os.path.join(td, "lake.json"),
                 observations_path=os.path.join(td, "observations.json"),
+                recheck_fetch=lambda url: (200, url, "", None),
             )
         self.assertEqual(len(result["records"]), 1)
         self.assertEqual(result["stats"]["page_noun_accepted"], 1)

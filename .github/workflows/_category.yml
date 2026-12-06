@@ -6,6 +6,12 @@ name: _category
 # Independent per category: concurrency group xlake-cat-<category>; it does NOT
 # share xlake-lake-writer with the jobs sweep (jobs/internships live in the
 # main lake, categories live in shards).
+#
+# Dry-run preview: `gh workflow run <category>.yml -R theanshsonkar/xlake -f dry_run=true`
+# (add `-f recheck_all=false`, the default, so only due pages are re-read). A dry run
+# still runs the full collector (no seed cap exists; sampling would fake retirements),
+# but writes nothing to S3, Supabase or git. Keep/retire counts per category are in the
+# "Finalize shard + summary" step summary and the `retire_*`/`publish_supabase` log lines.
 on:
   workflow_call:
     inputs:

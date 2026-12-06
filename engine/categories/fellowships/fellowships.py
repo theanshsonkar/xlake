@@ -217,7 +217,8 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
     return _core.merge_programmes(records, observations, lake_path, observations_path, now)
 
 
-def collect(fetch: Callable[[str], str] = _fellowship_fetch, checked_at: Optional[datetime] = None, lake_path: str = OPPORTUNITIES_PATH, observations_path: str = OBSERVATIONS_PATH) -> Dict:
+def collect(fetch: Callable[[str], str] = _fellowship_fetch, checked_at: Optional[datetime] = None, lake_path: str = OPPORTUNITIES_PATH, observations_path: str = OBSERVATIONS_PATH,
+            recheck_fetch: Optional[Callable] = None) -> Dict:
     global SOURCE_REGISTRY, SEEDS, SEED_BY_URL, SOURCE_BY_ID, FELLOWSHIP_CONFIG
     SOURCE_REGISTRY = _load_seed_registry()
     SEEDS = SOURCE_REGISTRY
@@ -238,6 +239,7 @@ def collect(fetch: Callable[[str], str] = _fellowship_fetch, checked_at: Optiona
         checked_at=checked_at,
         lake_path=lake_path,
         observations_path=observations_path,
+        recheck_fetch=recheck_fetch,
     )
     verifications = load_verifications(FELLOWSHIP_CONFIG.verifications_path)
     merged = apply_verifications(

@@ -110,13 +110,15 @@ def _print_research_stats(stats: Dict) -> None:
     print("records_with_deadline={}".format(stats.get("records_with_deadline", 0)))
 
 
-def collect(fetch: Callable[[str], str] = _core._default_fetch, checked_at: Optional[datetime] = None, lake_path: str = OPPORTUNITIES_PATH, observations_path: str = OBSERVATIONS_PATH) -> Dict:
+def collect(fetch: Callable[[str], str] = _core._default_fetch, checked_at: Optional[datetime] = None, lake_path: str = OPPORTUNITIES_PATH, observations_path: str = OBSERVATIONS_PATH,
+            recheck_fetch: Optional[Callable] = None) -> Dict:
     result = _core.collect(
         RESEARCH_CONFIG,
         fetch=fetch,
         checked_at=checked_at,
         lake_path=lake_path,
         observations_path=observations_path,
+        recheck_fetch=recheck_fetch,
     )
     _print_research_stats(result.get("stats", {}))
     return result

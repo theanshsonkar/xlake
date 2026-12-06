@@ -472,12 +472,13 @@ class TestHackathonQuality(unittest.TestCase):
                 lambda _c=None: [(_read("mlh_rich.html"), "https://mlh.io/seasons/2026/events")],
                 lambda: {"data": {"current_page": 1, "last_page": 1, "data": _fixture_json("unstop_rich.json")}},
                 checked_at=CHECKED_AT, lake_path=path, page_fetch=lambda url: _read("devpost_page.html"),
+                devfolio_fetch=lambda: [],
             )
             with open(path) as handle:
                 lake = json.load(handle)
         with mock.patch("pipeline.publish_supabase._today", return_value="2026-08-21"):
-            mapped = {m["url"]: m for m in (map_row(r) for r in lake if is_serving(r))}
-        amazon = mapped["https://amazonappdev2026.devpost.com/"]
+            mapped = {m["id"]: m for m in (map_row(r) for r in lake if is_serving(r))}
+        amazon = mapped["hackathon:https://amazonappdev2026.devpost.com/"]
         self.assertEqual(amazon["type"], "hackathon")
         self.assertEqual(amazon["deadline"], "2026-10-23")
         self.assertEqual(amazon["funding"], "$138,000 in prizes")
@@ -488,7 +489,7 @@ class TestHackathonQuality(unittest.TestCase):
                               ("region", "Global/Online"), ("start_date", "2026-08-31"),
                               ("end_date", "2026-10-23"), ("prize", "$138,000")):
             self.assertEqual(amazon["extra"][key], expected, key)
-        zero = mapped["https://zero.devpost.com/"]
+        zero = mapped["hackathon:https://zero.devpost.com/"]
         self.assertIsNone(zero["funding"])
 
     def test_zero_row_source_is_failed_and_rows_kept(self):
@@ -500,7 +501,8 @@ class TestHackathonQuality(unittest.TestCase):
             with open(path, "w") as handle:
                 json.dump(seeded, handle)
             out = collect(lambda: _fixture_json("devpost_rich.json"), lambda _c=None: None, lambda: [],
-                          checked_at=CHECKED_AT, lake_path=path, page_fetch=lambda url: _read("devpost_page.html"))
+                          checked_at=CHECKED_AT, lake_path=path, page_fetch=lambda url: _read("devpost_page.html"),
+                          devfolio_fetch=lambda: [])
             with open(path) as handle:
                 lake = {r["hackathon_id"]: r for r in json.load(handle)}
         self.assertNotIn("unstop", out["sources_ok"])

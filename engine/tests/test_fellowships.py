@@ -46,7 +46,7 @@ class TestFellowshipRegistry(unittest.TestCase):
             calls.append(url)
             return "<html><body>No current application information.</body></html>"
         with tempfile.TemporaryDirectory() as directory:
-            result = fellowships.collect(fetch=fake_fetch, checked_at=datetime(2026, 8, 16, tzinfo=timezone.utc), lake_path=os.path.join(directory, "lake.json"), observations_path=os.path.join(directory, "observations.json"))
+            result = fellowships.collect(fetch=fake_fetch, checked_at=datetime(2026, 8, 16, tzinfo=timezone.utc), lake_path=os.path.join(directory, "lake.json"), observations_path=os.path.join(directory, "observations.json"), recheck_fetch=lambda url: (200, url, "", None))
         expected = [seed["official_url"] for seed in fellowships._load_seed_registry()]
         self.assertEqual(sorted(calls), sorted(expected))  # fetched concurrently: call order is not deterministic
         self.assertEqual([o["official_url"] for o in result["observations"]], expected)
