@@ -142,6 +142,9 @@ jobs:
       # Applies the >50% row-drop guard, keeps only this category's rows and
       # writes the step summary (rows/live/ended/% deadline, logo, description, funding).
       - name: Finalize shard + summary
+        env:
+          # Official-link finder (pipeline/official_links): page fetches per run for this shard.
+          XLAKE_OFFICIAL_LINK_FETCHES: "60"
         run: |
           FORCE=""
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in

@@ -9,7 +9,9 @@ file is missing (first run), it is derived once from the full lake
 (--from-full, expects data/lake/opportunities.json to be the full lake).
 
 finalize: keeps only this shard's rows from opportunities.json, applies the
->50% drop guard against the staged row count, writes data/lake/shards/<cat>.json
+>50% drop guard against the staged row count, recovers official links for
+aggregator-listed rows (pipeline/official_links, capped by
+XLAKE_OFFICIAL_LINK_FETCHES), writes data/lake/shards/<cat>.json
 and a markdown quality summary to stdout (and $GITHUB_STEP_SUMMARY).
 """
 from __future__ import annotations
@@ -22,6 +24,7 @@ from datetime import datetime, timezone
 
 from core import cycles, linkcheck, lifecycle, shards
 from core.paths import HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH
+from pipeline import official_links
 
 PREV_COUNT = os.path.join(LAKE_DIR, "shards", ".prev_count")
 
@@ -110,6 +113,9 @@ def main(argv=None) -> int:
     prev = int(open(PREV_COUNT).read()) if os.path.exists(PREV_COUNT) else None
     err = shards.drop_guard(prev if prev is not None else 0, len(mine), args.force)
     now = datetime.now(timezone.utc)
+    # Official links for aggregator-listed rows (find, confirm, record; capped and polite). The
+    # restored shard (still on disk until save_shard) carries earlier outcomes forward.
+    ol = official_links.recover(mine, cat, now=now, previous=shards.load_shard(cat) or [])
     lc = lifecycle.reconcile(mine, now.date(), now.isoformat(timespec="seconds"))
     cy = cycles.finalize(mine, now.date())
     lq = linkcheck.annotate(mine, now.isoformat(timespec="seconds"))
@@ -118,7 +124,7 @@ def main(argv=None) -> int:
         "closed=%(closed)d no_verdict=%(no_verdict)d "
         "deadline_closed=%(deadline_closed)d deadline_unparsed=%(deadline_unparsed)d" % lc) + (
         "\ncycles: rows_with_history=%(rows_with_history)d changed=%(changed)d "
-        "predicted=%(predicted)d overdue=%(overdue)d" % cy)
+        "predicted=%(predicted)d overdue=%(overdue)d" % cy) + "\n" + official_links.summary_line(cat, ol)
     for _l in cy.get("overdue_lines", []):
         text += "\n" + _l
     if lq["checked"]:

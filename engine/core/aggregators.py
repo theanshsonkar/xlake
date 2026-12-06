@@ -57,9 +57,10 @@ AGGREGATOR_NAMES = frozenset({
 # Like every present-but-unserved row, its removal never counts toward a guard (core/removal_guard).
 RULE_WITHHELD_REASONS: Tuple[str, ...] = ("aggregator_only",)
 
-# Raw lake fields that can hold an opportunity link (``official_site``: the organiser's own site
-# found on a platform listing, e.g. a Devpost hackathon's website).
-LINK_KEYS: Tuple[str, ...] = ("url", "official_url", "apply_url", "application_url", "official_site")
+# Raw lake fields that can hold an opportunity link. ``official_site`` (a site found on an
+# aggregator listing) is NOT one: it is a candidate until ``core/official_link.confirm`` passes on
+# its own page, and only then becomes ``official_url`` (``pipeline/official_links``).
+LINK_KEYS: Tuple[str, ...] = ("url", "official_url", "apply_url", "application_url")
 
 
 def host_of(url: Any) -> str:

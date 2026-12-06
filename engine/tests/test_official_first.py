@@ -96,8 +96,9 @@ class RowshapeTests(unittest.TestCase):
     def test_hackathon_listing_apply_replaced_by_organiser_site(self):
         s = rowshape.to_standard(hackathon(official_url="https://bighack.org/"))
         self.assertEqual((s["url"], s["apply_url"]), ("https://bighack.org/", "https://bighack.org/"))
-        s = rowshape.to_standard(hackathon(official_site="https://bighack.org/"))  # site not yet promoted
-        self.assertEqual((s["url"], s["apply_url"]), ("https://bighack.org/", "https://bighack.org/"))
+        # An unconfirmed candidate site is not a link: the row stays aggregator-only.
+        s = rowshape.to_standard(hackathon(official_site="https://bighack.org/"))
+        self.assertEqual((s["url"], s["apply_url"]), (None, None))
 
     def test_logo_and_org_guards(self):
         s = rowshape.to_standard(internship(company_name="Unstop", logo_url="https://unstop.com/logo.png",
