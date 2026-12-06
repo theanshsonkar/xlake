@@ -12,6 +12,7 @@ Reuses adapters.boards.list_board for verification; no new collection logic.
 Add a platform in ONE line: add it to PLATFORM_POLICY (and optionally EVIDENCE_URL).
 """
 import argparse
+import collections
 import json
 import os
 import re
@@ -126,7 +127,8 @@ def build_entry(platform, token, company, count, note=None):
 
 def run_admission(caches, registry, list_board_fn=list_board,
                   policy=PLATFORM_POLICY, outlier=OUTLIER_COUNT,
-                  rejected=None, max_admit=None, require_early_career=False):
+                  rejected=None, max_admit=None, require_early_career=False,
+                  max_checks=None, check_offset=0):
     rejected = set(rejected or ())
     existing = {_key(e) for e in registry}
     report = {}
@@ -148,6 +150,12 @@ def run_admission(caches, registry, list_board_fn=list_board,
                 uniq.append(t)
         new_tokens = [t for t in uniq if (platform, t) not in existing]
         new_tokens = [t for t in new_tokens if (platform, t) not in rejected]
+        if max_checks is not None and new_tokens:
+            # Rotate the start so scheduled runs verify different candidates
+            # each time (boards that fail a check are retried, not rejected).
+            k = check_offset % len(new_tokens)
+            new_tokens = new_tokens[k:] + new_tokens[:k]
+        checked = 0
         r = {
             "policy": pol,
             "read": len(uniq),
@@ -180,6 +188,9 @@ def run_admission(caches, registry, list_board_fn=list_board,
             for t in new_tokens:
                 if max_admit is not None and len(admit_entries) >= max_admit:
                     break
+                if max_checks is not None and checked >= max_checks:
+                    break
+                checked += 1
                 res = list_board_fn(platform, t)
                 if getattr(res, "error", None):
                     r["dead"] += 1
@@ -229,6 +240,32 @@ def run_admission(caches, registry, list_board_fn=list_board,
         "review_rows": review_rows,
         "pending_rows": pending_rows,
     }
+
+
+def write_step_summary(result, mode, path=None):
+    """Candidates, admitted and rejected-by-reason as markdown, appended to
+    $GITHUB_STEP_SUMMARY when set (no-op locally)."""
+    path = path or os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    rep = result["report"]
+    lines = ["### Board admission ({})".format(mode), "",
+             "| platform | candidates | new | checked-ok | admitted | dead | empty | no early-career | flagged |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    tot = collections.Counter()
+    for p, r in rep.items():
+        new = r["read"] - r["deduped"]
+        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+            p, r["read"], new, r["verified"], r["admit"], r["dead"], r["empty"],
+            r["no_early_career"], r["flagged"]))
+        for k, v in (("read", r["read"]), ("new", new), ("admit", r["admit"]),
+                     ("dead", r["dead"]), ("empty", r["empty"]),
+                     ("no_early_career", r["no_early_career"]), ("flagged", r["flagged"])):
+            tot[k] += v
+    lines += ["", "candidates={read} new={new} admitted={admit}; rejected: dead={dead} "
+              "empty={empty} no_early_career={no_early_career} flagged_for_review={flagged}".format(**tot), ""]
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
 
 
 def merge_registry(existing, new_entries):
@@ -534,6 +571,10 @@ def main(argv=None):
     ap.add_argument("--process-review", dest="process_review", action="store_true")
     ap.add_argument("--max-admit", type=int, default=DEFAULT_MAX_ADMIT,
                     help="stop after admitting N boards this run (default 300)")
+    ap.add_argument("--max-checks", type=int, default=None,
+                    help="verify at most N candidates per platform this run (polite cap)")
+    ap.add_argument("--check-offset", type=int, default=0,
+                    help="rotate the candidate list by this much (e.g. the week number)")
     ap.add_argument("--extra-candidates", metavar="JSONL", action="append", default=[],
                     help="jsonl of {platform, token} rows (crawler boards.jsonl) added to "
                          "the cached candidates; same verification applies")
@@ -634,9 +675,11 @@ def main(argv=None):
     rejected_keys = {(r["platform"], r["token"]) for r in rejected_rows}
     result = run_admission(caches, registry, list_board_fn=list_board,
                            rejected=rejected_keys, max_admit=args.max_admit,
-                           require_early_career=True)
+                           require_early_career=True,
+                           max_checks=args.max_checks, check_offset=args.check_offset)
 
     rep = result["report"]
+    write_step_summary(result, "DRY-RUN" if args.dry_run else "WRITE")
     print("=" * 70)
     print("ADMIT_BOARDS  (mode: {})".format("DRY-RUN" if args.dry_run else "WRITE"))
     print("=" * 70)

@@ -378,6 +378,9 @@ def _fts_insert(rec: dict) -> str:
         ", ".join(ex.lit(rec["id"] if c == "id" else ex._fts_text(rec, c)) for c in ex.FTS_COLUMNS))
 
 
+JOB_SHARD_WRITE_ORDER = ("internships", "jobs")
+
+
 def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
          now: Optional[datetime] = None, rows: Optional[List[dict]] = None,
          stats: Optional[Stats] = None, log=print, force: bool = False) -> Stats:
@@ -399,7 +402,9 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
             st.c[why] = st.c.get(why, 0) + 1
     targets = [n for n in ex.DB_NAMES if routed[n]]
     if shards.is_job_shard(shard):
-        targets = [n for n in ("jobs", "internships")]
+        # Internships first: the write budget below is spent in this order, and
+        # students are the core user. Plans (reads) are the same either way.
+        targets = list(JOB_SHARD_WRITE_ORDER)
     elif shard in ex.DB_NAMES and shard not in targets:
         targets.append(shard)
     if not any(routed[n] for n in targets):

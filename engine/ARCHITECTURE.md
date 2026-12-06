@@ -20,7 +20,7 @@ Run everything from `engine/`: `python3 -m pipeline.<name>`.
 2. **Collect:** the sweep (jobs), category collectors (programmes, hackathons, open source) or the crawler (pages).
 3. **Merge:** the category shard is restored from S3, new reads are merged, then the shard is finalised (lifecycle reconcile, dedupe, quality gates).
 4. **Store:** the shard is written back to S3 (canonical lake).
-5. **Serve:** changed rows sync to Cloudflare D1 (`sync_d1`; crawler pages via `sync_pages_d1`). Categories also publish to the legacy Supabase `opportunities` table (`publish_supabase`); jobs publish there only when `SUPABASE_PUBLISH_JOBS` is on. Live D1 writes are switched by repo variables (`D1_SYNC_LIVE`, `D1_SYNC_LIVE_JOBS`); otherwise they run as a plan.
+5. **Serve:** changed rows sync to Cloudflare D1 (`sync_d1`; crawler pages via `sync_pages_d1`). Categories also publish to the legacy Supabase `opportunities` table (`publish_supabase`); jobs publish there only when `SUPABASE_PUBLISH_JOBS` is on. Live D1 writes are switched by repo variables (`D1_SYNC_LIVE`, `D1_SYNC_LIVE_JOBS`); otherwise they run as a plan. A job shard writes its internships DB first, then jobs, within the per-leg write budget (reads are unchanged).
 6. **Commit:** the bot commits operational files (`engine/data/operations/…`) back to git. Lake files are never committed.
 
 ## Row shape
@@ -56,7 +56,7 @@ Raw lake rows carry more fields, for example `lifecycle`, `lifecycle_at`, `lifec
 | `core/linkcheck.py` | Flags homepage, aggregator, vacancy and dead links (`link_dead` after two consecutive definite failures blocks serving). |
 | `core/serving_quality.py` | Serving gate for non-job rows: title, seniority, hackathon and grant gates, plus dedupe. |
 | `core/cycles.py` | Keeps up to 10 past cycles per recurring programme and predicts the next one when spacing is about a year. |
-| `core/tiering.py` | How often each job board is swept (hot 6h, warm 3 days, cold weekly) based on what it produced. |
+| `core/tiering.py` | How often each job board is swept, from what it produced: hot 6h, warm 3 days, cold weekly (unmeasured boards start cold), dormant monthly (8 clean sweeps, never one qualifying early-career role; back to hot when one appears), dead never (set by the resolver). `tier_for(history)` is the one function; boards are never deleted. |
 
 ## Workflows (`.github/workflows/`, times UTC)
 | Workflow | When | What |
@@ -72,7 +72,8 @@ Raw lake rows carry more fields, for example `lifecycle`, `lifecycle_at`, `lifec
 | `checks.yml` | manual and dated one-off runs | SLO checks (`run_checks`) |
 | `hub-seeds.yml` | Sundays 06:17 | generate seeds from hubs |
 | `rendered-pages.yml` | Mondays 05:23 | render JavaScript pages |
-| `discovery-refresh.yml`, `migrate-shards.yml`, `diagnose-fellowships.yml` | manual | board discovery, shard migration, diagnostics |
+| `discovery-refresh.yml` | Saturdays 03:43 and manual | board discovery: refresh names and Common Crawl leads (cached monthly), admit crawler + Common Crawl boards through `admit_boards` (verified live, early-career role required, cap 150 per run), summary in the job summary; manual dispatch can run `dry` |
+| `migrate-shards.yml`, `diagnose-fellowships.yml` | manual | shard migration, diagnostics |
 
 ## Tests
 Offline unit tests in `engine/tests/`: `python3 -m unittest discover -s tests` (from `engine/`).

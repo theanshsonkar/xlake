@@ -79,6 +79,16 @@ class SyncD1Test(unittest.TestCase):
     def jobs(self, sql="SELECT COUNT(*) FROM opportunities"):
         return self.c.q("xlake-jobs", sql)
 
+    def test_job_shard_spends_write_budget_on_internships_first(self):
+        rows = [job(1), job(2, is_internship=True), job(3)]
+        self.assertEqual(sync_d1.JOB_SHARD_WRITE_ORDER, ("internships", "jobs"))
+        s = self.run_sync(rows, max_writes=sync_d1.COST["insert"])
+        intern_rows = self.c.q("xlake-internships", "SELECT COUNT(*) FROM opportunities")
+        self.assertEqual(intern_rows, [(1,)])
+        self.assertEqual(self.jobs(), [(0,)])
+        self.assertEqual(s.c["inserted"], 1)
+        self.assertGreaterEqual(s.c["skipped_budget"], 1)
+
     def test_first_sync_inserts_second_is_noop(self):
         rows = [job(1), job(2)]
         s = self.run_sync(rows)

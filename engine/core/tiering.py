@@ -6,9 +6,21 @@ PRODUCED, not by platform reputation:
     hot   sweep every  6h   a sweep saw a qualifying early-career role (any
                              country) in the last 30 days (last_qualifying_at)
     warm  sweep every 3 days produced one at some point, just not recently
-    cold  sweep weekly      verified/live, never produced one
-    dead  never             token is wrong (404/422) — resolve.py's job, not
-                             this file's; a dead token should never reach here
+    cold  sweep weekly      verified/live, never produced one (or unmeasured)
+    dormant sweep monthly   DORMANT_AFTER_CLEAN_SWEEPS clean sweeps and never
+                             one qualifying role; back to hot the moment one
+                             appears. Never removed from the registry.
+    dead  never             token is wrong (404/422) — set by resolve.py via
+                             BoardHistory.dead, never inferred from low yield
+
+The tier is ONE function of the history, tier_for(). Transitions:
+    unmeasured -> cold        (sweeps_run == 0)
+    cold -> hot               (a qualifying role seen)
+    hot -> warm               (none for RECENT_WINDOW_DAYS)
+    warm -> hot               (a qualifying role seen again)
+    cold -> dormant           (clean_sweeps >= N, total_qualifying_ever == 0)
+    dormant -> hot            (a qualifying role seen)
+    dead -> dead              (sticky)
 
 "Qualifying" means it passed filters.classify() (career-stage-eligible,
 technical), anywhere in the world — plain job count is not the measure. A board
@@ -41,11 +53,13 @@ REGISTRY = REGISTRY_PATH
 TIER_STATE = TIER_STATE_PATH
 
 RECENT_WINDOW_DAYS = 30
+DORMANT_AFTER_CLEAN_SWEEPS = 8
 
 TIER_SWEEP_HOURS = {
     "hot": 6,
     "warm": 72,  # produced before, not in 30 days: every 3 days is enough
     "cold": 24 * 7,
+    "dormant": 24 * 30,  # never produced in N clean sweeps: monthly, never deleted
     "dead": None,  # never
 }
 
@@ -73,6 +87,11 @@ class BoardHistory:
     # When a sweep last saw at least one qualifying role on this board. This is
     # what "hot" is measured from (a date decays on its own; a counter did not).
     last_qualifying_at: Optional[str] = None
+    # Sweeps that read the board cleanly (no error, not truncated). Only these
+    # count toward dormancy: a failed or partial read says nothing about yield.
+    clean_sweeps: int = 0
+    # Token is wrong (404/422). Set by resolve.py, never by this file. Sticky.
+    dead: bool = False
 
 
 def per_board_yield(history: BoardHistory) -> Optional[float]:
@@ -109,23 +128,22 @@ def _recently_qualifying(history: BoardHistory, now: Optional[datetime]) -> bool
 
 
 def tier_for(history: BoardHistory, now: Optional[datetime] = None) -> str:
-    """The tier a single board earns from its own history.
-
-    Never 'hot' without recent production. Never 'dead' from here — dead is a
-    token-validity fact owned by resolve.py, and this function is not shown
-    that signal on purpose: mixing "board doesn't work" into "board is low
-    yield" is exactly the A2/Citadel bug REGISTRY-PLAN.md section 2.1 exists
-    to fix (a board with zero qualifying jobs is EMPTY-but-alive, not dead).
-    """
+    """The tier a single board earns from its own history (see module doc for
+    the transition table). Low yield alone never makes a board 'dead': a board
+    with zero qualifying jobs is EMPTY-but-alive (REGISTRY-PLAN.md 2.1); it
+    becomes 'dormant' and is swept rarely, never dropped."""
+    if history.dead:
+        return "dead"
     if history.sweeps_run == 0:
         # No measurement yet. Treat like cold — sweep it, but not eagerly,
-        # until it has a real number. This is the deliberate fallback: an
-        # unmeasured board must not default to 'hot'.
+        # until it has a real number. An unmeasured board must not be 'hot'.
         return "cold"
     if _recently_qualifying(history, now):
         return "hot"
     if history.total_qualifying_ever > 0:
         return "warm"
+    if history.clean_sweeps >= DORMANT_AFTER_CLEAN_SWEEPS:
+        return "dormant"
     return "cold"
 
 
@@ -161,6 +179,10 @@ def load_tier_state(path: str = TIER_STATE) -> Dict[str, BoardHistory]:
             sweeps_run=v.get("sweeps_run", 0),
             last_swept_at=v.get("last_swept_at"),
             last_qualifying_at=v.get("last_qualifying_at"),
+            # Old state files predate clean_sweeps; their error-only reads were
+            # never recorded, so sweeps_run is the best available count.
+            clean_sweeps=v.get("clean_sweeps", v.get("sweeps_run", 0)),
+            dead=bool(v.get("dead", False)),
         )
     return out
 
@@ -174,6 +196,8 @@ def save_tier_state(state: Dict[str, BoardHistory], path: str = TIER_STATE) -> N
             "sweeps_run": h.sweeps_run,
             "last_swept_at": h.last_swept_at,
             "last_qualifying_at": h.last_qualifying_at,
+            "clean_sweeps": h.clean_sweeps,
+            "dead": h.dead,
         }
         for key, h in state.items()
     }
@@ -183,7 +207,8 @@ def save_tier_state(state: Dict[str, BoardHistory], path: str = TIER_STATE) -> N
 
 def record_sweep(state: Dict[str, BoardHistory], platform: str, token: str,
                   qualifying_count: int,
-                  swept_at: Optional[datetime] = None) -> None:
+                  swept_at: Optional[datetime] = None,
+                  clean: bool = True) -> None:
     """Update one board's history after a real sweep has fetched it.
 
     Call this from sweep.py (Task 10, not yet written) once per board per
@@ -196,6 +221,8 @@ def record_sweep(state: Dict[str, BoardHistory], platform: str, token: str,
     h.total_qualifying_ever += qualifying_count
     h.qualifying_last_30d = qualifying_count  # latest sweep's count (no longer cumulative)
     h.sweeps_run += 1
+    if clean:
+        h.clean_sweeps += 1
     h.last_swept_at = swept_at.isoformat(timespec="seconds")
     if qualifying_count > 0:
         h.last_qualifying_at = h.last_swept_at
@@ -204,13 +231,14 @@ def record_sweep(state: Dict[str, BoardHistory], platform: str, token: str,
 
 def report(state: Dict[str, BoardHistory]) -> str:
     lines: List[str] = []
-    by_tier: Dict[str, List[BoardHistory]] = {"hot": [], "warm": [], "cold": []}
+    by_tier: Dict[str, List[BoardHistory]] = {
+        "hot": [], "warm": [], "cold": [], "dormant": [], "dead": []}
     for h in state.values():
         by_tier[tier_for(h)].append(h)
     lines.append("{:<8} {:>6}   {:<28} {:>10} {:>12}".format(
         "tier", "boards", "example", "yield/swp", "qualifying"))
     lines.append("-" * 70)
-    for tier in ("hot", "warm", "cold"):
+    for tier in ("hot", "warm", "cold", "dormant", "dead"):
         boards = by_tier[tier]
         example = boards[0].token if boards else "-"
         total_q = sum(b.total_qualifying_ever for b in boards)

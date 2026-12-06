@@ -16,6 +16,10 @@ from core.tiering import (  # noqa: E402
     tier_for,
     sweep_due,
     record_sweep,
+    save_tier_state,
+    load_tier_state,
+    DORMANT_AFTER_CLEAN_SWEEPS,
+    RECENT_WINDOW_DAYS,
 )
 
 
@@ -70,10 +74,13 @@ class TestTierFor(unittest.TestCase):
     def test_verified_but_zero_ever_is_cold_not_dead(self):
         # This is the Citadel bug from REGISTRY-PLAN.md section 2.1: a board
         # that works and returns 0 qualifying roles is EMPTY, not DEAD.
-        # tier_for() must never return 'dead' — that's resolve.py's call.
-        h = BoardHistory(platform="lever", token="citadel", sweeps_run=20,
+        # Low yield alone never makes a board dead (resolve.py sets that).
+        h = BoardHistory(platform="lever", token="citadel", sweeps_run=3,
+                          clean_sweeps=3,
                           total_qualifying_ever=0, qualifying_last_30d=0)
         self.assertEqual(tier_for(h), "cold")
+        h.clean_sweeps = h.sweeps_run = 50
+        self.assertEqual(tier_for(h), "dormant")
         self.assertNotEqual(tier_for(h), "dead")
 
 
@@ -156,3 +163,79 @@ class TestHotDecays(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTierTransitions(unittest.TestCase):
+    """One test per transition of the tier state machine (see core/tiering.py)."""
+
+    NOW = datetime(2026, 12, 1, tzinfo=timezone.utc)
+
+    def _h(self, **kw):
+        return BoardHistory(platform="p", token="t", **kw)
+
+    def test_unmeasured_to_cold(self):
+        self.assertEqual(tier_for(self._h()), "cold")
+
+    def test_cold_to_hot(self):
+        h = self._h()
+        record_sweep({"p|t": h}, "p", "t", 0, swept_at=self.NOW)
+        self.assertEqual(tier_for(h, self.NOW), "cold")
+        state = {"p|t": h}
+        record_sweep(state, "p", "t", 2, swept_at=self.NOW)
+        self.assertEqual(tier_for(state["p|t"], self.NOW), "hot")
+
+    def test_hot_to_warm(self):
+        state = {}
+        record_sweep(state, "p", "t", 1, swept_at=self.NOW)
+        later = self.NOW + timedelta(days=RECENT_WINDOW_DAYS + 1)
+        self.assertEqual(tier_for(state["p|t"], later), "warm")
+
+    def test_warm_to_hot(self):
+        state = {}
+        record_sweep(state, "p", "t", 1, swept_at=self.NOW)
+        later = self.NOW + timedelta(days=RECENT_WINDOW_DAYS + 1)
+        record_sweep(state, "p", "t", 1, swept_at=later)
+        self.assertEqual(tier_for(state["p|t"], later), "hot")
+
+    def test_cold_to_dormant_after_n_clean_sweeps(self):
+        state = {}
+        for i in range(DORMANT_AFTER_CLEAN_SWEEPS - 1):
+            record_sweep(state, "p", "t", 0, swept_at=self.NOW)
+        self.assertEqual(tier_for(state["p|t"], self.NOW), "cold")
+        record_sweep(state, "p", "t", 0, swept_at=self.NOW)
+        self.assertEqual(tier_for(state["p|t"], self.NOW), "dormant")
+
+    def test_unclean_sweeps_do_not_count_toward_dormant(self):
+        state = {}
+        for i in range(DORMANT_AFTER_CLEAN_SWEEPS + 5):
+            record_sweep(state, "p", "t", 0, swept_at=self.NOW, clean=False)
+        self.assertEqual(tier_for(state["p|t"], self.NOW), "cold")
+
+    def test_dormant_to_hot(self):
+        state = {}
+        for i in range(DORMANT_AFTER_CLEAN_SWEEPS):
+            record_sweep(state, "p", "t", 0, swept_at=self.NOW)
+        self.assertEqual(tier_for(state["p|t"], self.NOW), "dormant")
+        record_sweep(state, "p", "t", 1, swept_at=self.NOW)
+        self.assertEqual(tier_for(state["p|t"], self.NOW), "hot")
+
+    def test_dead_stays_dead(self):
+        h = self._h(sweeps_run=20, clean_sweeps=20, total_qualifying_ever=5,
+                    last_qualifying_at=self.NOW.isoformat(), dead=True)
+        self.assertEqual(tier_for(h, self.NOW), "dead")
+        self.assertFalse(sweep_due(h, self.NOW))
+        record_sweep({"p|t": h}, "p", "t", 3, swept_at=self.NOW)
+        self.assertEqual(tier_for(h, self.NOW), "dead")
+
+    def test_dormant_swept_monthly_and_state_roundtrips(self):
+        h = self._h(sweeps_run=9, clean_sweeps=9,
+                    last_swept_at=(self.NOW - timedelta(days=20)).isoformat())
+        self.assertFalse(sweep_due(h, self.NOW))
+        h.last_swept_at = (self.NOW - timedelta(days=31)).isoformat()
+        self.assertTrue(sweep_due(h, self.NOW))
+        import tempfile
+        path = os.path.join(tempfile.mkdtemp(), "s.json")
+        save_tier_state({"p|t": h}, path)
+        back = load_tier_state(path)["p|t"]
+        self.assertEqual((back.clean_sweeps, back.dead), (9, False))
+        self.assertEqual(tier_for(back, self.NOW), "dormant")

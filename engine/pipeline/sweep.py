@@ -361,9 +361,10 @@ def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
     skipped_tiers = collections.Counter(
         tiering.tier_for(tier_state["{}|{}".format(e.get("platform"), e.get("token"))])
         for e in skipped_entries)
-    print("tiering: due={} skipped={} (hot={} warm={} cold={})".format(
+    print("tiering: due={} skipped={} (hot={} warm={} cold={} dormant={}) dormant_total={}".format(
         len(entries), len(skipped_entries), skipped_tiers["hot"],
-        skipped_tiers["warm"], skipped_tiers["cold"]))
+        skipped_tiers["warm"], skipped_tiers["cold"], skipped_tiers["dormant"],
+        sum(1 for h in tier_state.values() if tiering.tier_for(h) == "dormant")))
 
     stats: Dict[str, Dict] = {"_total": {
         "boards": 0, "ok": 0, "empty": 0, "failed": 0, "truncated": 0,
@@ -414,7 +415,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
             if r.count == 0:
                 s["empty"] += 1
                 tiering.record_sweep(tier_state, entry["platform"], entry["token"],
-                                      qualifying_count=0)
+                                      qualifying_count=0,
+                                      clean=not (r.error or r.truncated))
                 continue
             if not r.error:
                 s["ok"] += 1
@@ -548,7 +550,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
                 })
             board_qualifying[board] += kept_this_board
             tiering.record_sweep(tier_state, entry["platform"], entry["token"],
-                                  qualifying_count=kept_this_board)
+                                  qualifying_count=kept_this_board,
+                                  clean=not (r.error or r.truncated))
             if done % 5 == 0 or done == len(entries):
                 print("   {}/{}  postings={}  kept={}".format(
                     done, len(entries), s["postings"], s["kept"]))

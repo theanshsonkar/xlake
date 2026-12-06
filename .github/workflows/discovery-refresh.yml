@@ -1,16 +1,26 @@
 name: discovery-refresh
 
-# Optional board admission from the crawler: with admit_crawler_boards=dry|write, boards
-# the general crawler found in the last 14 days (s3://$BUCKET/lake/crawler/runs/*/boards.jsonl.gz)
-# go through the SAME pipeline.admit_boards checks and cap as Common Crawl candidates.
-# Default off; the crawler itself never edits the registry.
+# Board discovery. Weekly (Saturday 03:43 UTC) and on demand.
+#   1. refresh board names;
+#   2. refresh Common Crawl leads (cached per month, polite delays in core.discovery);
+#   3. admit crawler-found boards (s3://$BUCKET/lake/crawler/runs/*/boards.jsonl.gz, last 14 days)
+#      plus Common Crawl candidates through the SAME pipeline.admit_boards checks:
+#      verified live, early-career role required, agency/outlier review, capped per run.
+# Scheduled runs admit in write mode. Manual dispatch picks off | dry | write (default dry).
+# Boards are never deleted here; boards that never yield are swept rarely by core/tiering.
 on:
+  schedule:
+    - cron: "43 3 * * 6"
   workflow_dispatch:
     inputs:
       admit_crawler_boards:
-        description: "off | dry | write (admit crawler-found boards)"
+        description: "off | dry | write (admit crawler + Common Crawl boards)"
         required: false
-        default: "off"
+        default: "dry"
+      max_admit:
+        description: "Admission cap per run"
+        required: false
+        default: "150"
 
 concurrency:
   group: discovery-refresh-${{ github.ref }}
@@ -35,17 +45,39 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Cache key
+        id: month
+        run: echo "m=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
       - name: Refresh discovery board names
         run: python3 -u -m pipeline.admit_boards --refresh-names --write
 
-      - name: Admit crawler-found boards (same admission checks)
-        if: ${{ github.event.inputs.admit_crawler_boards == 'dry' || github.event.inputs.admit_crawler_boards == 'write' }}
+      - name: Restore Common Crawl lead cache (monthly key)
+        if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
+        id: cc-cache
+        uses: actions/cache@v4
+        with:
+          path: engine/data/raw/discovery-cache
+          key: cc-boards-${{ steps.month.outputs.m }}
+
+      - name: Refresh Common Crawl leads
+        if: ${{ github.event.inputs.admit_crawler_boards != 'off' && steps.cc-cache.outputs.cache-hit != 'true' }}
+        timeout-minutes: 45
+        run: |
+          # One platform at a time; a throttled platform is skipped, never cached empty.
+          for P in greenhouse workable smartrecruiters ashby recruitee keka zohorecruit darwinbox workday; do
+            python3 -u -m pipeline.enumerate_boards "$P" || echo "::warning::common crawl enumeration failed for $P"
+          done
+
+      - name: Admit crawler + Common Crawl boards (same admission checks)
+        if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
           AWS_DEFAULT_REGION: ap-south-1
-          MODE: ${{ github.event.inputs.admit_crawler_boards }}
+          MODE: ${{ github.event.inputs.admit_crawler_boards || 'write' }}
+          MAX_ADMIT: ${{ github.event.inputs.max_admit || '150' }}
         run: |
           mkdir -p out/crawler-boards
           CUTOFF=$(date -u -d '14 days ago' +%Y-%m-%d)
@@ -57,7 +89,10 @@ jobs:
           wc -l out/crawler-boards/all.jsonl
           FLAG=""
           if [ "$MODE" = "write" ]; then FLAG="--write"; fi
-          python3 -u -m pipeline.admit_boards --extra-candidates out/crawler-boards/all.jsonl $FLAG
+          # Early-career is always required (admit_boards). Candidates are verified in a
+          # rotating window (week number) so every run checks different boards.
+          python3 -u -m pipeline.admit_boards --extra-candidates out/crawler-boards/all.jsonl \
+            --max-admit "$MAX_ADMIT" --max-checks 400 --check-offset "$(( 10#$(date -u +%V) * 400 ))" $FLAG
 
       - name: Commit and push registry changes
         working-directory: ${{ github.workspace }}
@@ -69,6 +104,6 @@ jobs:
             echo "No registry changes to commit."
             exit 0
           fi
-          git commit -m "Refresh discovery board names"
+          git commit -m "Board discovery: refresh names, admit verified early-career boards"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

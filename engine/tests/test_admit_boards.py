@@ -62,6 +62,28 @@ class AdmitCapAndFilterTest(unittest.TestCase):
         self.assertEqual(len(res["admit_entries"]), 1)
 
 
+    def test_max_checks_caps_verifications_and_rotates(self):
+        toks = ["a", "b", "c", "d"]
+        mapping = {("lever", t): {"count": 1, "postings": _posts("Software Intern")}
+                   for t in toks}
+        _, v = self._run({"lever": toks}, mapping, max_checks=2, require_early_career=True)
+        self.assertEqual([t for _, t in v.calls], ["a", "b"])
+        _, v = self._run({"lever": toks}, mapping, max_checks=2, check_offset=2,
+                         require_early_career=True)
+        self.assertEqual([t for _, t in v.calls], ["c", "d"])
+
+    def test_step_summary_lists_reasons(self):
+        import tempfile
+        mapping = {("lever", "x"): {"count": 1, "postings": _posts("Senior Associate")},
+                   ("lever", "z"): {"error": "404"}}
+        res, _ = self._run({"lever": ["x", "z"]}, mapping, require_early_career=True)
+        path = os.path.join(tempfile.mkdtemp(), "summary.md")
+        admit_boards.write_step_summary(res, "WRITE", path)
+        text = open(path).read()
+        self.assertIn("no_early_career=1", text)
+        self.assertIn("dead=1", text)
+
+
 class AdmitBoardsTest(unittest.TestCase):
     def _run(self, caches, registry, mapping):
         v = FakeVerifier(mapping)
