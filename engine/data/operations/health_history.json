@@ -394,5 +394,158 @@
    "startup": 77,
    "community": 19
   }
+ },
+ {
+  "ts": "2026-12-07T03:02:47+00:00",
+  "live": {
+   "jobs": 35403,
+   "internships": 4292,
+   "fellowships": 282,
+   "scholarships": 139,
+   "grants": 85,
+   "research": 175,
+   "hackathons": 44,
+   "open_source": 5319,
+   "startup": 77,
+   "community": 19
+  },
+  "coverage": {
+   "india": {
+    "community": [
+     4,
+     7,
+     5
+    ],
+    "fellowships": [
+     7,
+     31,
+     12
+    ],
+    "grants": [
+     2,
+     7,
+     3
+    ],
+    "hackathons": [
+     0,
+     6,
+     3
+    ],
+    "internships": [
+     1,
+     12,
+     1
+    ],
+    "open_source": [
+     4,
+     8,
+     8
+    ],
+    "research": [
+     11,
+     60,
+     22
+    ],
+    "scholarships": [
+     11,
+     94,
+     27
+    ]
+   },
+   "international": {
+    "community": [
+     0,
+     1,
+     0
+    ],
+    "fellowships": [
+     11,
+     35,
+     15
+    ],
+    "grants": [
+     12,
+     19,
+     15
+    ],
+    "hackathons": [
+     0,
+     12,
+     5
+    ],
+    "internships": [
+     0,
+     17,
+     0
+    ],
+    "open_source": [
+     9,
+     16,
+     13
+    ],
+    "research": [
+     11,
+     39,
+     20
+    ],
+    "scholarships": [
+     21,
+     96,
+     47
+    ],
+    "startup": [
+     4,
+     11,
+     8
+    ]
+   },
+   "us": {
+    "community": [
+     5,
+     14,
+     5
+    ],
+    "fellowships": [
+     13,
+     45,
+     26
+    ],
+    "grants": [
+     3,
+     5,
+     4
+    ],
+    "hackathons": [
+     1,
+     8,
+     7
+    ],
+    "internships": [
+     1,
+     21,
+     1
+    ],
+    "open_source": [
+     0,
+     1,
+     1
+    ],
+    "research": [
+     14,
+     43,
+     18
+    ],
+    "scholarships": [
+     14,
+     58,
+     27
+    ],
+    "startup": [
+     8,
+     10,
+     10
+    ]
+   }
+  }
  }
 ]
