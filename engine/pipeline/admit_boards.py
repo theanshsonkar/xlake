@@ -24,6 +24,7 @@ _ENGINE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _ENGINE_ROOT not in sys.path:
     sys.path.insert(0, _ENGINE_ROOT)
 
+from adapters import boards as _boards  # noqa: E402
 from adapters.boards import list_board  # noqa: E402
 from core import jobmeta  # noqa: E402
 
@@ -55,6 +56,47 @@ EVIDENCE_URL = {
 }
 
 DEFAULT_MAX_ADMIT = 300
+# Stop checking a platform after this many consecutive blocked/read_failed
+# results in one run (it is likely throttled or broken); the rest are deferred.
+MAX_CONSECUTIVE_FAILURES = 5
+
+# Outcome classes of one board check.
+ADMITTED, VERIFIED, EMPTY, DEAD = "admitted", "verified", "empty", "dead"
+BLOCKED, READ_FAILED = "blocked", "read_failed"
+_DEAD_STATUSES = (404, 410)
+_DEAD_ERRORS = frozenset({"http_404", "http_410", "invalid_token"})
+_BLOCKED_STATUSES = (401, 403, 429)
+_BLOCKED_ERRORS = frozenset({
+    "platform_robots_disallowed", "unsupported_platform", "rate_limited_429",
+    "rate_limited_backoff", "http_401", "http_403", "http_429",
+})
+
+
+def classify_check(res):
+    """Outcome class of one list_board result: empty | dead | blocked |
+    read_failed | ok (read fine; the caller decides verified/admitted).
+    Only a definite not-found is dead: we may not read a blocked board, and a
+    failed read says nothing about whether the board exists."""
+    error = getattr(res, "error", None)
+    if not error:
+        return EMPTY if not getattr(res, "count", 0) else "ok"
+    status = getattr(res, "status", None)
+    if status in _DEAD_STATUSES or error in _DEAD_ERRORS:
+        return DEAD
+    if (status in _BLOCKED_STATUSES or error in _BLOCKED_ERRORS
+            or str(error).startswith("robots_")):
+        return BLOCKED
+    return READ_FAILED
+
+
+def platform_refusal(platform):
+    """Why list_board refuses a platform before any request, else None."""
+    if platform not in getattr(_boards, "_ADAPTERS", {}):
+        return "unsupported_platform"
+    if (platform in _boards.ROBOTS_FORBIDDEN
+            and os.environ.get("LAKE_IGNORE_ROBOTS") != "1"):
+        return "platform_robots_disallowed"
+    return None
 _EARLY_EXTRA = re.compile(
     r"\b(graduates?|freshers?|apprentice(ship)?s?|campus|working student)\b", re.I)
 _ASSOCIATE = re.compile(r"\bassociate\b", re.I)
@@ -128,7 +170,8 @@ def build_entry(platform, token, company, count, note=None):
 def run_admission(caches, registry, list_board_fn=list_board,
                   policy=PLATFORM_POLICY, outlier=OUTLIER_COUNT,
                   rejected=None, max_admit=None, require_early_career=False,
-                  max_checks=None, check_offset=0):
+                  max_checks=None, check_offset=0, refused_fn=platform_refusal,
+                  max_consecutive_failures=MAX_CONSECUTIVE_FAILURES):
     rejected = set(rejected or ())
     existing = {_key(e) for e in registry}
     report = {}
@@ -161,6 +204,7 @@ def run_admission(caches, registry, list_board_fn=list_board,
             "read": len(uniq),
             "deduped": len(uniq) - len(new_tokens),
             "verified": 0, "empty": 0, "dead": 0,
+            "blocked": 0, "failed": 0, "deferred": 0,
             "admit": 0, "flagged": 0, "pending": 0,
             "no_early_career": 0,
         }
@@ -184,21 +228,37 @@ def run_admission(caches, registry, list_board_fn=list_board,
             report[platform] = r
             continue
 
+        if pol == "admit" and refused_fn(platform):
+            # list_board would refuse every token: report, spend no checks.
+            r["blocked"] = len(new_tokens)
+            report[platform] = r
+            continue
+
         if pol == "admit":
-            for t in new_tokens:
+            streak = 0
+            for i, t in enumerate(new_tokens):
                 if max_admit is not None and len(admit_entries) >= max_admit:
                     break
                 if max_checks is not None and checked >= max_checks:
                     break
+                if streak >= max_consecutive_failures:
+                    r["deferred"] = len(new_tokens) - i
+                    break
                 checked += 1
                 res = list_board_fn(platform, t)
-                if getattr(res, "error", None):
+                outcome = classify_check(res)
+                if outcome in (BLOCKED, READ_FAILED):
+                    streak += 1
+                    r["blocked" if outcome == BLOCKED else "failed"] += 1
+                    continue
+                streak = 0
+                if outcome == DEAD:
                     r["dead"] += 1
                     continue
-                count = getattr(res, "count", 0)
-                if not count:
+                if outcome == EMPTY:
                     r["empty"] += 1
                     continue
+                count = getattr(res, "count", 0)
                 r["verified"] += 1
                 postings = getattr(res, "postings", None) or []
                 if require_early_career and not any(
@@ -250,20 +310,22 @@ def write_step_summary(result, mode, path=None):
         return
     rep = result["report"]
     lines = ["### Board admission ({})".format(mode), "",
-             "| platform | candidates | new | checked-ok | admitted | dead | empty | no early-career | flagged |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "| platform | candidates | new | checked-ok | admitted | dead | blocked | failed | deferred | empty | no early-career | flagged |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     tot = collections.Counter()
     for p, r in rep.items():
         new = r["read"] - r["deduped"]
-        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
-            p, r["read"], new, r["verified"], r["admit"], r["dead"], r["empty"],
-            r["no_early_career"], r["flagged"]))
+        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+            p, r["read"], new, r["verified"], r["admit"], r["dead"], r["blocked"],
+            r["failed"], r["deferred"], r["empty"], r["no_early_career"], r["flagged"]))
         for k, v in (("read", r["read"]), ("new", new), ("admit", r["admit"]),
-                     ("dead", r["dead"]), ("empty", r["empty"]),
+                     ("dead", r["dead"]), ("blocked", r["blocked"]),
+                     ("failed", r["failed"]), ("deferred", r["deferred"]),
+                     ("empty", r["empty"]),
                      ("no_early_career", r["no_early_career"]), ("flagged", r["flagged"])):
             tot[k] += v
     lines += ["", "candidates={read} new={new} admitted={admit}; rejected: dead={dead} "
-              "empty={empty} no_early_career={no_early_career} flagged_for_review={flagged}".format(**tot), ""]
+              "blocked={blocked} failed={failed} deferred={deferred} empty={empty} no_early_career={no_early_career} flagged_for_review={flagged}".format(**tot), ""]
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
@@ -683,22 +745,25 @@ def main(argv=None):
     print("=" * 70)
     print("ADMIT_BOARDS  (mode: {})".format("DRY-RUN" if args.dry_run else "WRITE"))
     print("=" * 70)
-    hdr = "{:<12} {:<11} {:>5} {:>5} {:>4} {:>5} {:>4} {:>5} {:>4} {:>4}"
+    hdr = "{:<12} {:<11} {:>5} {:>5} {:>4} {:>5} {:>4} {:>5} {:>5} {:>5} {:>5} {:>4} {:>4}"
     print(hdr.format("platform", "policy", "read", "dedup", "new", "verif",
-                     "emp", "dead", "adm", "flag"))
+                     "emp", "dead", "blkd", "fail", "defer", "adm", "flag"))
     for p, r in rep.items():
         new = r["read"] - r["deduped"]
         print(hdr.format(p, r["policy"], r["read"], r["deduped"], new,
-                         r["verified"], r["empty"], r["dead"],
+                         r["verified"], r["empty"], r["dead"], r["blocked"],
+                         r["failed"], r["deferred"],
                          r["admit"], r["flagged"]))
     print()
 
     tot = {k: sum(r[k] for r in rep.values())
-           for k in ("verified", "empty", "dead", "no_early_career", "flagged")}
-    print("admission: admitted={} verified={} empty={} dead={} no_early_career={} "
-          "flagged={} per_platform={}".format(
+           for k in ("verified", "empty", "dead", "blocked", "failed", "deferred",
+                     "no_early_career", "flagged")}
+    print("admission: admitted={} verified={} empty={} dead={} blocked={} failed={} "
+          "deferred={} no_early_career={} flagged={} per_platform={}".format(
               len(result["admit_entries"]), tot["verified"], tot["empty"],
-              tot["dead"], tot["no_early_career"], tot["flagged"],
+              tot["dead"], tot["blocked"], tot["failed"], tot["deferred"],
+              tot["no_early_career"], tot["flagged"],
               {p: r["admit"] for p, r in rep.items()}))
     print()
 

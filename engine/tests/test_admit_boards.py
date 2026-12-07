@@ -30,6 +30,10 @@ class FakeVerifier:
                            postings=spec.get("postings"))
 
 
+def _res(error=None, status=None, count=0):
+    return SimpleNamespace(error=error, status=status, count=count, postings=[])
+
+
 def _posts(*titles):
     return [SimpleNamespace(location="", title=t, meta={}) for t in titles]
 
@@ -75,7 +79,7 @@ class AdmitCapAndFilterTest(unittest.TestCase):
     def test_step_summary_lists_reasons(self):
         import tempfile
         mapping = {("lever", "x"): {"count": 1, "postings": _posts("Senior Associate")},
-                   ("lever", "z"): {"error": "404"}}
+                   ("lever", "z"): {"error": "http_404"}}
         res, _ = self._run({"lever": ["x", "z"]}, mapping, require_early_career=True)
         path = os.path.join(tempfile.mkdtemp(), "summary.md")
         admit_boards.write_step_summary(res, "WRITE", path)
@@ -392,6 +396,75 @@ class WorkableNameResolutionTest(unittest.TestCase):
         self.assertEqual(calls, [("workable", token)])
         self.assertEqual(registry[0]["company"], "Acme Corp")
         self.assertEqual(rows[0]["kind"], "workable-widget")
+
+
+class OutcomeClassTest(unittest.TestCase):
+    def test_classes(self):
+        c = admit_boards.classify_check
+        self.assertEqual(c(_res(count=3)), "ok")
+        self.assertEqual(c(_res(count=0)), "empty")
+        self.assertEqual(c(_res("http_404", 404)), "dead")
+        self.assertEqual(c(_res("http_410", 410)), "dead")
+        self.assertEqual(c(_res("http_403", 403)), "blocked")
+        self.assertEqual(c(_res("rate_limited_429", 429)), "blocked")
+        self.assertEqual(c(_res("platform_robots_disallowed")), "blocked")
+        self.assertEqual(c(_res("robots_disallow")), "blocked")
+        self.assertEqual(c(_res("unsupported_platform")), "blocked")
+        self.assertEqual(c(_res("http_500", 500)), "read_failed")
+        self.assertEqual(c(_res("unexpected_shape", 200)), "read_failed")
+        self.assertEqual(c(_res("URLError: timed out")), "read_failed")
+
+
+class BlockedAndStreakTest(unittest.TestCase):
+    def _run(self, caches, mapping, **kw):
+        v = FakeVerifier(mapping)
+        return admit_boards.run_admission(caches, [], list_board_fn=v, **kw), v
+
+    def test_refused_platform_skipped_without_checks(self):
+        toks = ["a", "b", "c"]
+        res, v = self._run({"smartrecruiters": toks}, {},
+                           refused_fn=lambda p: "platform_robots_disallowed")
+        self.assertEqual(v.calls, [])
+        r = res["report"]["smartrecruiters"]
+        self.assertEqual((r["blocked"], r["dead"], r["failed"]), (3, 0, 0))
+
+    def test_default_refusal_knows_smartrecruiters(self):
+        os.environ.pop("LAKE_IGNORE_ROBOTS", None)
+        self.assertEqual(admit_boards.platform_refusal("smartrecruiters"),
+                         "platform_robots_disallowed")
+        self.assertEqual(admit_boards.platform_refusal("nope"), "unsupported_platform")
+        self.assertIsNone(admit_boards.platform_refusal("greenhouse"))
+
+    def test_blocked_and_failed_not_dead(self):
+        mapping = {("greenhouse", "a"): {"error": "http_403"},
+                   ("greenhouse", "b"): {"error": "http_500"},
+                   ("greenhouse", "c"): {"error": "http_404"}}
+        res, _ = self._run({"greenhouse": ["a", "b", "c"]}, mapping,
+                           refused_fn=lambda p: None)
+        r = res["report"]["greenhouse"]
+        self.assertEqual((r["blocked"], r["failed"], r["dead"]), (1, 1, 1))
+
+    def test_consecutive_failures_defer_rest(self):
+        toks = ["t%d" % i for i in range(10)]
+        mapping = {("greenhouse", t): {"error": "http_403"} for t in toks}
+        res, v = self._run({"greenhouse": toks}, mapping, refused_fn=lambda p: None,
+                           max_consecutive_failures=5)
+        r = res["report"]["greenhouse"]
+        self.assertEqual(len(v.calls), 5)
+        self.assertEqual((r["blocked"], r["deferred"], r["dead"]), (5, 5, 0))
+
+    def test_success_resets_streak(self):
+        toks = ["a", "b", "c", "d", "e"]
+        mapping = {("greenhouse", "a"): {"error": "http_500"},
+                   ("greenhouse", "b"): {"error": "http_500"},
+                   ("greenhouse", "c"): {"count": 0},
+                   ("greenhouse", "d"): {"error": "http_500"},
+                   ("greenhouse", "e"): {"error": "http_500"}}
+        res, v = self._run({"greenhouse": toks}, mapping, refused_fn=lambda p: None,
+                           max_consecutive_failures=3)
+        r = res["report"]["greenhouse"]
+        self.assertEqual(len(v.calls), 5)
+        self.assertEqual((r["failed"], r["deferred"], r["empty"]), (4, 0, 1))
 
 
 if __name__ == "__main__":
