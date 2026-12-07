@@ -80,13 +80,54 @@ class HomepageRuleTests(unittest.TestCase):
         self.assertEqual(self.why("Stanford Summer Research Program SSRP-Amgen", "https://ssrp-amgen.stanford.edu/"), "")
         self.assertEqual(self.why("MIT UROP", "https://urop.mit.edu/"), "")
 
-    def test_b_host_must_contain_a_distinctive_name_token(self):
-        self.assertEqual(self.why("CSIR-NCL Summer Training", "https://www.ncl-india.org/"), "host_not_named")
-        self.assertEqual(self.why("DBT JRF (BET)", "https://dbtindia.gov.in/"), "host_not_named")
+    def test_org_front_page_rejected(self):
+        cases = (
+            ("ICMR JRF", "https://www.icmr.gov.in/", "Indian Council of Medical Research"),
+            ("BARC Summer Training", "https://www.barc.gov.in/", "Bhabha Atomic Research Centre"),
+            ("DRDO Internship", "https://www.drdo.gov.in/", "Defence Research and Development Organisation"),
+            ("IGCAR Summer Training", "https://www.igcar.gov.in/", "Indira Gandhi Centre for Atomic Research"),
+            ("ISRO Internship and Project Trainee", "https://www.isro.gov.in/", "Indian Space Research Organisation"),
+            ("RRCAT Training", "https://www.rrcat.gov.in/", "Raja Ramanna Centre for Advanced Technology"),
+            ("IIRS Outreach Programme", "https://www.iirs.gov.in/", "Indian Institute of Remote Sensing"),
+            ("IUCAA Visiting Students Programme", "https://www.iucaa.in/", "Inter-University Centre for Astronomy and Astrophysics"),
+            ("HDFC Bank Parivartan's ECSS Programme", "https://www.hdfcbank.com/", "HDFC Bank"),
+            ("Kotak Kanya Scholarship", "https://www.kotak.com/", "Kotak Mahindra Group"),
+            ("NTPC Scholarship", "https://www.ntpc.co.in/", "NTPC Limited"),
+            ("Power Grid Scholarship", "https://www.powergrid.in/", "Power Grid Corporation of India"),
+            ("Dream Award", "https://scholarshipamerica.org/", "Scholarship America"),
+            ("Tata Capital Pankh Scholarship", "https://www.tatacapital.com/", "Tata Capital"),
+            ("Aditya Birla Scholarship", "https://www.adityabirla.com/", "Aditya Birla Group"),
+            ("Infosys Foundation STEM Stars", "https://www.infosys.org/", "Infosys Foundation"),
+            ("Adobe Research Women-in-Technology Scholarship", "https://research.adobe.com/", "Adobe"),
+            ("TWAS Fellowships", "https://twas.org/", "The World Academy of Sciences"),
+            ("Thomas J. Watson Fellowship", "https://watson.foundation/", "Thomas J. Watson Foundation"),
+        )
+        for name, url, organiser in cases:
+            self.assertEqual(self.why(name, url, organiser=organiser), "org_front_page", url)
+
+    def test_programme_hosts_kept(self):
+        cases = (
+            ("Beinecke Scholarship", "https://www.beineckescholarship.org/", "Sperry Fund", ()),
+            ("Stamps Scholars", "https://www.stampsscholars.org/", "Stamps Foundation", ()),
+            ("Barry Goldwater Scholarship", "https://goldwaterscholarship.gov/", "Barry Goldwater Scholarship and Excellence in Education Foundation", ("Goldwater",)),
+            ("LAMP Fellowship", "https://www.lampfellowship.org/", "PRS Legislative Research", ()),
+            ("ONGC Foundation Scholarship", "https://ongcscholar.org/", "ONGC Foundation", ()),
+            ("Teach For America", "https://www.teachforamerica.org/", "Teach For America", ()),
+            ("Princeton in Asia", "https://princetoninasia.org/", "Princeton in Asia", ()),
+            ("Atlas Corps", "https://www.atlascorps.org/", "Atlas Corps", ()),
+            ("Jagriti Yatra", "https://www.jagritiyatra.com/", "Jagriti Sewa Sansthan", ()),
+            ("Sylff Fellowships", "https://www.sylff.org/", "Tokyo Foundation", ()),
+            ("Yale World Fellows", "https://worldfellows.yale.edu/", "Yale University", ()),
+            ("Chevening Scholarships", "https://www.chevening.org/", "UK FCDO", ("Chevening",)),
+        )
+        for name, url, organiser, aliases in cases:
+            self.assertEqual(self.why(name, url, organiser=organiser, aliases=aliases), "", url)
+
+    def test_dream_award_alias_equal_to_organiser_does_not_count(self):
         self.assertEqual(self.why("Dream Award", "https://scholarshipamerica.org/", organiser="Scholarship America",
-                                  aliases=["Scholarship America"]), "host_not_named")
-        self.assertEqual(self.why("Chevening Scholarships", "https://www.chevening.org/", aliases=["Chevening"]), "")
-        self.assertEqual(self.why("Outreachy", "https://www.outreachy.org/"), "")
+                                  aliases=["Scholarship America"]), "org_front_page")
+        self.assertEqual(self.why("CSIR-NCL Summer Training", "https://www.ncl-india.org/",
+                                  organiser="CSIR-National Chemical Laboratory"), "org_front_page")
 
     def test_c_government_host_must_hold_all_tokens_of_one_name(self):
         self.assertEqual(self.why("Startup India Seed Fund Scheme", "https://www.startupindia.gov.in/"), "gov_partial_name")
