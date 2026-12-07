@@ -1,0 +1,327 @@
+[
+ {
+  "source_id": "bench-fellowships-acumen-org-e23830",
+  "programme_id": "fellowships-bench-acumen-org-e23830",
+  "programme_name": "Acumen Fellows Program",
+  "organizer": "Acumen",
+  "official_url": "https://acumen.org/fellowship/",
+  "allowed_path_hints": [
+   "fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-americorps-gov-ea6dbc",
+  "programme_id": "fellowships-bench-americorps-gov-ea6dbc",
+  "programme_name": "AmeriCorps VISTA",
+  "organizer": "AmeriCorps",
+  "official_url": "https://americorps.gov/serve/americorps-vista",
+  "allowed_path_hints": [
+   "serve/americorps-vista"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-compact-org-e53490",
+  "programme_id": "fellowships-bench-compact-org-e53490",
+  "programme_name": "Newman Civic Fellowship",
+  "organizer": "Campus Compact",
+  "official_url": "https://compact.org/newman-civic-fellowship",
+  "allowed_path_hints": [
+   "newman-civic-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-dbtindia-gov-in-3dcfc9",
+  "programme_id": "fellowships-bench-dbtindia-gov-in-3dcfc9",
+  "programme_name": "DBT JRF (BET)",
+  "organizer": "Department of Biotechnology",
+  "official_url": "https://dbtindia.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-princetoninasia-org-7f4df9",
+  "programme_id": "fellowships-bench-princetoninasia-org-7f4df9",
+  "programme_name": "Princeton in Asia",
+  "organizer": "Princeton in Asia",
+  "official_url": "https://princetoninasia.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-research-facebook-com-7b1cfe",
+  "programme_id": "fellowships-bench-research-facebook-com-7b1cfe",
+  "programme_name": "Meta Research PhD Fellowship",
+  "organizer": "Meta",
+  "official_url": "https://research.facebook.com/fellowship/",
+  "allowed_path_hints": [
+   "fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-reutersinstitute-politics-ox-ac-uk-086bc4",
+  "programme_id": "fellowships-bench-reutersinstitute-politics-ox-ac-uk-086bc4",
+  "programme_name": "Reuters Institute Journalist Fellowship",
+  "organizer": "University of Oxford",
+  "official_url": "https://reutersinstitute.politics.ox.ac.uk/journalist-fellowship-programme",
+  "allowed_path_hints": [
+   "journalist-fellowship-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-seagrant-noaa-gov-5dd90d",
+  "programme_id": "fellowships-bench-seagrant-noaa-gov-5dd90d",
+  "programme_name": "Dean John A. Knauss Marine Policy Fellowship",
+  "organizer": "NOAA Sea Grant",
+  "official_url": "https://seagrant.noaa.gov/knauss/",
+  "allowed_path_hints": [
+   "knauss"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-twas-org-bd60b4",
+  "programme_id": "fellowships-bench-twas-org-bd60b4",
+  "programme_name": "TWAS Fellowships",
+  "organizer": "The World Academy of Sciences",
+  "official_url": "https://twas.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-ventureforamerica-org-16d67f",
+  "programme_id": "fellowships-bench-ventureforamerica-org-16d67f",
+  "programme_name": "Venture for America",
+  "organizer": "Venture for America",
+  "official_url": "https://ventureforamerica.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-worldfellows-yale-edu-2cb2d9",
+  "programme_id": "fellowships-bench-worldfellows-yale-edu-2cb2d9",
+  "programme_name": "Yale World Fellows",
+  "organizer": "Yale University",
+  "official_url": "https://worldfellows.yale.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-albertschweitzerfellowship-org-7386cb",
+  "programme_id": "fellowships-bench-www-albertschweitzerfellowship-org-7386cb",
+  "programme_name": "Albert Schweitzer Fellowship",
+  "organizer": "Albert Schweitzer Fellowship",
+  "official_url": "https://www.albertschweitzerfellowship.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-atlascorps-org-bc1ebe",
+  "programme_id": "fellowships-bench-www-atlascorps-org-bc1ebe",
+  "programme_name": "Atlas Corps",
+  "organizer": "Atlas Corps",
+  "official_url": "https://www.atlascorps.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-clintonfoundation-org-49a7e2",
+  "programme_id": "fellowships-bench-www-clintonfoundation-org-49a7e2",
+  "programme_name": "Clinton Global Initiative University",
+  "organizer": "Clinton Foundation",
+  "official_url": "https://www.clintonfoundation.org/programs/education-youth-development/clinton-global-initiative-university/",
+  "allowed_path_hints": [
+   "programs/education-youth-development/clinton-global-initiative-university"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-embl-org-238b93",
+  "programme_id": "fellowships-bench-www-embl-org-238b93",
+  "programme_name": "EMBL Interdisciplinary Postdoc (EIPOD)",
+  "organizer": "EMBL",
+  "official_url": "https://www.embl.org/about/info/postdoctoral-programme/",
+  "allowed_path_hints": [
+   "about/info/postdoctoral-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-jagritiyatra-com-50bd98",
+  "programme_id": "fellowships-bench-www-jagritiyatra-com-50bd98",
+  "programme_name": "Jagriti Yatra",
+  "organizer": "Jagriti Sewa Sansthan",
+  "official_url": "https://www.jagritiyatra.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-lampfellowship-org-fd6f76",
+  "programme_id": "fellowships-bench-www-lampfellowship-org-fd6f76",
+  "programme_name": "LAMP Fellowship",
+  "organizer": "PRS Legislative Research",
+  "official_url": "https://www.lampfellowship.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-mpg-de-47cfcb",
+  "programme_id": "fellowships-bench-www-mpg-de-47cfcb",
+  "programme_name": "International Max Planck Research Schools",
+  "organizer": "Max Planck Society",
+  "official_url": "https://www.mpg.de/imprs",
+  "allowed_path_hints": [
+   "imprs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-ppiaprogram-org-baa8ab",
+  "programme_id": "fellowships-bench-www-ppiaprogram-org-baa8ab",
+  "programme_name": "Public Policy and International Affairs (PPIA) Fellowship",
+  "organizer": "PPIA Program",
+  "official_url": "https://www.ppiaprogram.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-princetoninafrica-org-f36659",
+  "programme_id": "fellowships-bench-www-princetoninafrica-org-f36659",
+  "programme_name": "Princeton in Africa",
+  "organizer": "Princeton in Africa",
+  "official_url": "https://www.princetoninafrica.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-risefortheworld-org-c113da",
+  "programme_id": "fellowships-bench-www-risefortheworld-org-c113da",
+  "programme_name": "Rise",
+  "organizer": "Schmidt Futures and Rhodes Trust",
+  "official_url": "https://www.risefortheworld.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-sylff-org-ebfb35",
+  "programme_id": "fellowships-bench-www-sylff-org-ebfb35",
+  "programme_name": "Sylff Fellowships",
+  "organizer": "Tokyo Foundation",
+  "official_url": "https://www.sylff.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-teachforamerica-org-b4c581",
+  "programme_id": "fellowships-bench-www-teachforamerica-org-b4c581",
+  "programme_name": "Teach For America",
+  "organizer": "Teach For America",
+  "official_url": "https://www.teachforamerica.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-un-org-d3dd71",
+  "programme_id": "fellowships-bench-www-un-org-d3dd71",
+  "programme_name": "UN Junior Professional Officer Programme",
+  "organizer": "UN DESA",
+  "official_url": "https://www.un.org/development/desa/jpo/",
+  "allowed_path_hints": [
+   "development/desa/jpo"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-youth-europa-eu-2d5e29",
+  "programme_id": "fellowships-bench-youth-europa-eu-2d5e29",
+  "programme_name": "European Solidarity Corps",
+  "organizer": "European Union",
+  "official_url": "https://youth.europa.eu/solidarity_en",
+  "allowed_path_hints": [
+   "solidarity_en"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ }
+]

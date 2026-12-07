@@ -91,6 +91,9 @@ REQUIRED_SEED_FIELDS = (
     "source_id", "programme_id", "programme_name", "organizer", "official_url",
     "allowed_path_hints", "check_cadence",
 )
+# Optional generated-seed fields that reach the collector (region_hint fills a row's region;
+# seed_origin records which generator wrote the seed).
+PASSTHROUGH_SEED_FIELDS = ("region_hint", "seed_origin")
 
 
 def _finder_seeds_kept(stem: str, seeds: list, taken_urls: set) -> list:
@@ -106,7 +109,7 @@ def load_generated_seeds(stem: str) -> tuple:
     if not generated_dir:
         return ()
     seeds = []
-    for name in (stem, "finder_" + stem):
+    for name in (stem, "finder_" + stem, "benchmark_" + stem):
         path = os.path.join(generated_dir, "{}.json".format(name))
         if not os.path.isfile(path):
             continue
@@ -114,14 +117,18 @@ def load_generated_seeds(stem: str) -> tuple:
             loaded = json.load(handle)
         if not isinstance(loaded, list):
             raise ValueError("generated {} seed registry must be a JSON array".format(name))
-        if name != stem:
+        if name == "finder_" + stem:
             loaded = _finder_seeds_kept(stem, loaded, {s.get("official_url") for s in seeds})
+        elif name == "benchmark_" + stem:
+            # Curated from the coverage benchmark (pipeline.benchmark_seeds); only de-duplicated.
+            taken = {s.get("official_url") for s in seeds}
+            loaded = [seed for seed in loaded if isinstance(seed, dict) and seed.get("official_url") not in taken]
         seeds.extend(loaded)
     if not seeds:
         return ()
     for index, seed in enumerate(seeds):
         optional_fields = {"first_seen", "last_seen", "added_at", "generated_at", "needs_page_noun", "dead_strikes", "tech_ok",
-                           "source_kind", "discovered_from"}
+                           "source_kind", "discovered_from"} | set(PASSTHROUGH_SEED_FIELDS)
         if (not isinstance(seed, dict)
                 or set(seed) - set(REQUIRED_SEED_FIELDS) - optional_fields
                 or not set(REQUIRED_SEED_FIELDS) <= set(seed)):
@@ -135,6 +142,9 @@ def load_generated_seeds(stem: str) -> tuple:
             value["dead_strikes"] = int(seed["dead_strikes"])
         if seed.get("tech_ok") is True:
             value["tech_ok"] = True
+        for field in PASSTHROUGH_SEED_FIELDS:
+            if isinstance(seed.get(field), str) and seed[field]:
+                value[field] = seed[field]
         normalized.append(value)
     return tuple(normalized)
 # Shared title/host quality data for generated programme seeds.  Keep this

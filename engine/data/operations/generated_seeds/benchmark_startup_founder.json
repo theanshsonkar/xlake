@@ -1,0 +1,41 @@
+[
+ {
+  "source_id": "bench-startup_founder-startup-google-com-88271d",
+  "programme_id": "startup_founder-bench-startup-google-com-88271d",
+  "programme_name": "Google for Startups Accelerator",
+  "organizer": "Google",
+  "official_url": "https://startup.google.com/accelerator/",
+  "allowed_path_hints": [
+   "accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-startup_founder-stationf-co-d398ea",
+  "programme_id": "startup_founder-bench-stationf-co-d398ea",
+  "programme_name": "Station F Founders Program",
+  "organizer": "Station F",
+  "official_url": "https://stationf.co/programs/",
+  "allowed_path_hints": [
+   "programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-startup_founder-www-microsoft-com-bcbb25",
+  "programme_id": "startup_founder-bench-www-microsoft-com-bcbb25",
+  "programme_name": "Microsoft for Startups Founders Hub",
+  "organizer": "Microsoft",
+  "official_url": "https://www.microsoft.com/en-us/startups",
+  "allowed_path_hints": [
+   "en-us/startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ }
+]
