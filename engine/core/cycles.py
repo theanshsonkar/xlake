@@ -302,7 +302,7 @@ def finalize(rows: List[dict], today, now: Optional[str] = None) -> Dict[str, in
 
 def _anchor(pred: dict) -> Optional[date]:
     """The expected opening: expected_opens, else expected_deadline - 30 days."""
-    return _expected_date(pred)
+    return lifecycle.prediction_anchor(pred)
 
 
 def _expires_after(pred: dict) -> Optional[date]:

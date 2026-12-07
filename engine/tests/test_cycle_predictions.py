@@ -219,15 +219,45 @@ class PredictionLifeTest(unittest.TestCase):
         self.assertNotIn("cycle_prediction", r)
         self.assertEqual(s["upcoming"], 0)
 
-    def test_seen_closed_before_expected_opening_is_rejudged(self):
-        r = pattern_row()
+    @staticmethod
+    def _closed_read(r, when, last_deadline="2026-01-15"):
+        """What merge_programmes does for a page read that still says closed."""
+        r.update(programme_status="closed", deadline=None, last_deadline=last_deadline)
+        L.transition(r, L.SEEN_CLOSED, when)
+
+    def test_closed_reads_before_opening_leave_row_byte_identical(self):
+        r = closed_row()
         run([r])
-        L.transition(r, L.SEEN_CLOSED, "2026-12-01T00:00:00+00:00")
-        r.pop("lifecycle_reason", None)
-        L.reconcile([r], date(2026, 12, 1), "2026-12-01T00:00:00+00:00")
-        s = run([r], date(2026, 12, 1), "2026-12-01T03:00:00+00:00")
-        self.assertEqual(s["predicted"], 1)
-        self.assertTrue(L.is_predicted(r))
+        snap = copy.deepcopy(r)
+        for day in (13, 20):  # two consecutive runs, each with a closed read
+            self._closed_read(r, "2026-11-%dT02:00:00+00:00" % day)
+            L.reconcile([r], date(2026, 11, day), "2026-11-%dT03:00:00+00:00" % day)
+            s = run([r], date(2026, 11, day), "2026-11-%dT03:00:00+00:00" % day)
+            self.assertEqual((s["kept"], s["predicted"]), (1, 0))
+            self.assertEqual(r, snap)  # no lifecycle_at / predicted_on change
+
+    def test_closed_read_with_newer_cycle_is_rejudged(self):
+        r = closed_row()
+        run([r])
+        self._closed_read(r, "2026-11-20T02:00:00+00:00", last_deadline="2026-11-01")
+        self.assertEqual(L.state(r), L.CLOSED)  # newer closed cycle: the read counts
+        L.reconcile([r], date(2026, 11, 20), "2026-11-20T03:00:00+00:00")
+        s = run([r], date(2026, 11, 20), "2026-11-20T03:00:00+00:00")
+        self.assertEqual(s["predicted"], 0)  # 2025-01 -> 2026-01 -> 2026-11 is not yearly
+        self.assertEqual(L.state(r), L.CLOSED)
+        self.assertNotIn("cycle_prediction", r)
+
+    def test_settle_is_idempotent(self):
+        rows = [closed_row(), pattern_row(programme_id="p2"), closed_row(programme_id="p3", cycles=[]),
+                closed_row(programme_id="p4", lifecycle=L.OPEN, lifecycle_reason=None, deadline="2027-02-01")]
+        for day in (TODAY, date(2027, 3, 4)):  # predicts, then expires p2
+            now = day.isoformat() + "T03:00:00+00:00"
+            run(rows, day, now)
+            snap = copy.deepcopy(rows)
+            run(rows, day, now)
+            self.assertEqual(rows, snap, day)
+            cycles.settle_predictions(rows, day, now)
+            self.assertEqual(rows, snap, day)
 
     def test_seen_closed_after_expected_opening_expires(self):
         r = pattern_row()

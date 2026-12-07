@@ -193,10 +193,31 @@ class PredictionTransitionTest(unittest.TestCase):
         self.assertNotIn("lifecycle_basis", r)
         self.assertFalse(L.is_predicted(r))
 
-    def test_predicted__seen_closed_overrides(self):
-        r = predicted_row()
+    def test_predicted__seen_closed_with_newer_cycle_closes(self):
+        r = predicted_row()  # last_deadline 2026-11-01 is newer than based_on (none)
         self.assertEqual(L.transition(r, L.SEEN_CLOSED, NOW), L.CLOSED)
         self.assertNotIn("lifecycle_basis", r)
+
+    def test_predicted__seen_closed_before_opening_is_a_no_op(self):
+        r = predicted_row()
+        r["cycle_prediction"]["based_on"] = "2026-11-01"
+        before = copy.deepcopy(r)
+        self.assertEqual(L.PREDICTED_OVERRIDES[L.SEEN_CLOSED], L.SAME)
+        self.assertEqual(L.transition(r, L.SEEN_CLOSED, "2027-08-31T00:00:00+00:00"), L.UPCOMING)
+        self.assertEqual(r, before)  # marker, lifecycle_at and reason kept
+
+    def test_predicted__seen_closed_on_or_after_opening_closes(self):
+        r = predicted_row()
+        r["cycle_prediction"]["based_on"] = "2026-11-01"
+        self.assertEqual(L.transition(r, L.SEEN_CLOSED, "2027-09-01T00:00:00+00:00"), L.CLOSED)
+        self.assertNotIn("lifecycle_basis", r)
+
+    def test_predicted__removal_events_still_end_it(self):
+        for event, reason in ((L.WITHDRAWN, "source_removed"), (L.HIDDEN, "duplicate_same_category")):
+            r = predicted_row()
+            r["cycle_prediction"]["based_on"] = "2026-11-01"
+            self.assertEqual(L.transition(r, event, NOW, reason=reason), L.CLOSED, event)
+            self.assertNotIn("lifecycle_basis", r)
 
     def test_predicted__read_failed_keeps_prediction(self):
         r = predicted_row()

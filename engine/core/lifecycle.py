@@ -63,7 +63,7 @@ upcoming is re-derived from the row's dates.
 """
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from typing import Dict, Iterable, List, NamedTuple, Optional
 
 OPEN, UPCOMING, UNVERIFIED, CLOSED = "open", "upcoming", "unverified", "closed"
@@ -243,6 +243,49 @@ def _table() -> Dict[tuple, Optional[str]]:
 
 TRANSITIONS: Dict[tuple, Optional[str]] = _table()
 
+# A predicted upcoming row (lifecycle_basis predicted) overrides these entries while
+# the read agrees with the prediction (``_read_agrees``): a page still closed BEFORE
+# the expected opening, with no newer closed cycle than the prediction is based on,
+# says nothing new. No-op: the marker, lifecycle_at and reason are kept (no churn).
+# Otherwise the TRANSITIONS entry applies (closed; core.cycles re-judges or expires).
+PREDICTED_OVERRIDES: Dict[str, str] = {SEEN_CLOSED: SAME}
+
+
+def _iso_date(v) -> Optional[date]:
+    if isinstance(v, str) and len(v) >= 10:
+        try:
+            return date.fromisoformat(v[:10])
+        except ValueError:
+            return None
+    return None
+
+
+def prediction_anchor(pred: Dict) -> Optional[date]:
+    """A prediction's expected opening: expected_opens, else expected_deadline - 30 days."""
+    o = _iso_date(pred.get("expected_opens"))
+    if o:
+        return o
+    d = _iso_date(pred.get("expected_deadline"))
+    return d - timedelta(days=30) if d else None
+
+
+def _read_agrees(row: Dict, on: date) -> bool:
+    """A closed read on ``on`` is consistent with the row's prediction: before the
+    expected opening, and no closed-cycle deadline on the row newer than the one
+    the prediction is based on (``based_on``)."""
+    pred = row.get("cycle_prediction")
+    if not isinstance(pred, dict):
+        return False
+    anchor = prediction_anchor(pred)
+    if anchor is None or on >= anchor:
+        return False
+    based_on = _iso_date(pred.get("based_on"))
+    for key in ("deadline", "registration_deadline", "last_deadline"):
+        d = _iso_date(row.get(key))
+        if d and (based_on is None or d > based_on):
+            return False
+    return True
+
 # Events whose same-state write keeps the row's lifecycle_reason when no reason is
 # given (a closed row closed again, an unverified row withdrawn again).
 _KEEP_REASON = (SEEN_CLOSED, HIDDEN, WITHDRAWN)
@@ -292,6 +335,9 @@ def transition(row: Dict, event: str, now: Optional[str] = None, *,
         raise ValueError("unknown lifecycle event: {!r}".format(event))
     current = infer(row, today)
     target = TRANSITIONS[(current, event)]
+    if event in PREDICTED_OVERRIDES and _predicted(row) and _read_agrees(
+            row, _iso_date(now) or today or date.today()):
+        target = PREDICTED_OVERRIDES[event]
     if target is None:
         raise InvalidTransition("{} is not allowed from {}".format(event, current))
     if event == CYCLE_PREDICTED and not has_verdict(row):
