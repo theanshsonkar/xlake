@@ -1,0 +1,220 @@
+"""Past cycles from archived copies of a programme's OFFICIAL page (pure, no I/O).
+
+A closed recurring programme with exactly one recorded cycle cannot be served as a
+predicted next cycle (``core.cycles.judge``: ``one_cycle``). The Internet Archive
+often holds a copy of the same official page from the previous cycle. This module
+decides which rows to look up, which captures to read, whether a capture shows the
+previous cycle, and stores the outcome; ``pipeline/archive_cycles`` does the I/O.
+
+Rules:
+  * Only the row's own ``official_url`` is looked up, never an aggregator.
+  * Only rows that ``core.cycles`` could predict once they have a second cycle:
+    a closed programme (``cycles.eligible``, a predictable closed reason, not
+    predicted, no official recurring statement) with exactly one past deadline,
+    recent enough that the next cycle still lies ahead (``RECENT_DAYS``).
+  * Captures from about a year before the recorded deadline (+-``WINDOW_DAYS``).
+  * A capture gives a past cycle only when it names the programme (the
+    ``core.official_link`` title rule) and shows a cued applicant deadline
+    ``MIN_GAP``-``MAX_GAP`` days before the recorded one.
+  * The cycle is history only (``cycles.add_archived_cycle``): an archived page
+    never sets the row's status, deadline or lifecycle.
+
+``row["archive_lookup"]`` = {outcome, checked_at, retry_after, [capture, fail_count,
+reason]}. Outcomes (explicit enum, ``OUTCOMES``) and when the row is looked up again:
+``found`` never; ``no_capture`` / ``no_match`` after ``RETRY_DAYS`` (180);
+``blocked`` (robots or the archive refusing us) after 30 days; ``fetch_failed``
+1, 2, 4 ... days up to 30 (like ``pipeline/official_links``).
+"""
+from __future__ import annotations
+
+from datetime import date, datetime, timedelta
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+from urllib.parse import urlencode
+
+from core import aggregators, cycles, lifecycle
+
+FOUND, NO_CAPTURE, NO_MATCH, FETCH_FAILED, BLOCKED = "found", "no_capture", "no_match", "fetch_failed", "blocked"
+OUTCOMES = (FOUND, NO_CAPTURE, NO_MATCH, FETCH_FAILED, BLOCKED)
+RETRY_DAYS = {NO_CAPTURE: 180, NO_MATCH: 180, BLOCKED: 30}
+MAX_BACKOFF_DAYS = 30
+
+YEAR_DAYS = 365
+WINDOW_DAYS = 75          # captures from (recorded deadline - 1 year) +- this
+MIN_GAP, MAX_GAP = 330, 400  # an archived deadline this many days before the recorded one
+# The next cycle (recorded deadline + 1 year, opening ~30 days before) must still be ahead.
+RECENT_DAYS = YEAR_DAYS - 30
+CDX_LIMIT = 20            # rows asked from the CDX index per lookup
+PER_ROW = 2               # captures read per lookup
+CDX_ENDPOINT = "https://web.archive.org/cdx/search/cdx"
+CAPTURE_PREFIX = "https://web.archive.org/web/"
+
+
+def _today(today) -> date:
+    return today if isinstance(today, date) else date.fromisoformat(str(today)[:10])
+
+
+def _record(row: Dict) -> Dict:
+    rec = row.get("archive_lookup")
+    return rec if isinstance(rec, dict) else {}
+
+
+def official_url(row: Dict) -> Optional[str]:
+    """The row's own official page, or None when it is missing or an aggregator."""
+    url = row.get("official_url")
+    if isinstance(url, str) and url.startswith("http") and not aggregators.is_aggregator_url(url):
+        return url
+    return None
+
+
+def due(row: Dict, today) -> bool:
+    rec = _record(row)
+    if rec.get("outcome") == FOUND:
+        return False
+    retry = str(rec.get("retry_after") or "")
+    return not retry or retry <= _today(today).isoformat()
+
+
+def recorded_deadline(row: Dict, today) -> Optional[str]:
+    """The one past deadline of a row that may gain an archived past cycle, else None
+    (ignores ``archive_lookup``; see ``needs_lookup``)."""
+    td = _today(today)
+    if row.get("record_type") != "programme" or not official_url(row) or not cycles.eligible(row):
+        return None
+    if lifecycle.state(row) != lifecycle.CLOSED or lifecycle.is_predicted(row):
+        return None
+    if lifecycle.reason(row) not in cycles.PREDICTABLE_REASONS:
+        return None
+    if row.get("opens_pattern") or row.get("deadline_pattern"):
+        return None  # an official statement already supports the prediction
+    past = cycles.past_deadlines(row, td)
+    if len(past) != 1:
+        return None
+    if (td - date.fromisoformat(past[0])).days > RECENT_DAYS:
+        return None
+    return past[0]
+
+
+def needs_lookup(row: Dict, today) -> bool:
+    return bool(recorded_deadline(row, today)) and due(row, today)
+
+
+def target_date(recorded: str) -> date:
+    return date.fromisoformat(recorded) - timedelta(days=YEAR_DAYS)
+
+
+def cdx_query(url: str, recorded: str) -> str:
+    """CDX index query: 200 captures of exactly ``url`` within the window."""
+    t = target_date(recorded)
+    lo, hi = t - timedelta(days=WINDOW_DAYS), t + timedelta(days=WINDOW_DAYS)
+    return CDX_ENDPOINT + "?" + urlencode({
+        "url": url, "from": lo.strftime("%Y%m%d"), "to": hi.strftime("%Y%m%d"), "output": "json",
+        "filter": "statuscode:200", "limit": CDX_LIMIT})
+
+
+def capture_url(timestamp: str, original: str) -> str:
+    """The raw (``id_``) form of a capture: the page as archived, without the archive's banner."""
+    return "%s%sid_/%s" % (CAPTURE_PREFIX, timestamp, original)
+
+
+def _ts_date(ts: str) -> Optional[date]:
+    try:
+        return datetime.strptime(str(ts)[:8], "%Y%m%d").date()
+    except ValueError:
+        return None
+
+
+def parse_cdx(payload: Any, url: str, recorded: str) -> List[Tuple[str, str]]:
+    """[(timestamp, original)] from a CDX JSON answer (header row first), html 200
+    captures only, one per day, closest to a year before ``recorded`` first. Captures
+    of another URL (or an aggregator) are dropped."""
+    import json
+    try:
+        data = json.loads(payload) if isinstance(payload, str) else payload
+    except ValueError:
+        return []
+    if not isinstance(data, list) or len(data) < 2 or not isinstance(data[0], list):
+        return []
+    head = [str(h) for h in data[0]]
+    idx = {k: head.index(k) for k in ("timestamp", "original", "statuscode", "mimetype") if k in head}
+    if "timestamp" not in idx or "original" not in idx:
+        return []
+    want = _norm(url)
+    t = target_date(recorded)
+    seen, out = set(), []
+    for item in data[1:]:
+        if not isinstance(item, list) or len(item) < len(head):
+            continue
+        ts, orig = str(item[idx["timestamp"]]), str(item[idx["original"]])
+        if "statuscode" in idx and str(item[idx["statuscode"]]) != "200":
+            continue
+        if "mimetype" in idx and "html" not in str(item[idx["mimetype"]]):
+            continue
+        d = _ts_date(ts)
+        if not d or d in seen or _norm(orig) != want or aggregators.is_aggregator_url(orig):
+            continue
+        if abs((d - t).days) > WINDOW_DAYS:
+            continue
+        seen.add(d)
+        out.append((ts, orig))
+    out.sort(key=lambda p: (abs((_ts_date(p[0]) - t).days), p[0]))
+    return out
+
+
+def _norm(url: str) -> str:
+    """Scheme-, www- and trailing-slash-insensitive form (the CDX ``original`` may differ so)."""
+    u = str(url or "").strip().split("#")[0]
+    u = u.split("://", 1)[-1]
+    if u.startswith("www."):
+        u = u[4:]
+    host, _, rest = u.partition("/")
+    return host.lower() + "/" + rest.rstrip("/")
+
+
+def match_cycle(windows: Iterable[Dict], recorded: str) -> Optional[Dict]:
+    """The archived applicant-deadline window that is the previous cycle: its deadline
+    ``MIN_GAP``-``MAX_GAP`` days before ``recorded`` (closest to one year)."""
+    rec = date.fromisoformat(recorded)
+    best = None
+    for w in windows:
+        end = w.get("end")
+        if not isinstance(end, date):
+            continue
+        gap = (rec - end).days
+        if MIN_GAP <= gap <= MAX_GAP and (best is None or abs(gap - YEAR_DAYS) < abs((rec - best["end"]).days - YEAR_DAYS)):
+            best = w
+    return best
+
+
+def backoff_days(fail_count: int) -> int:
+    return min(MAX_BACKOFF_DAYS, 2 ** max(0, fail_count - 1))
+
+
+def record_outcome(row: Dict, outcome: str, checked_at: str, today, capture: Optional[str] = None,
+                   reason: Optional[str] = None) -> Dict:
+    """Store the lookup result. Never touches status, deadline or lifecycle."""
+    if outcome not in OUTCOMES:
+        raise ValueError("unknown archive_lookup outcome: %r" % outcome)
+    td = _today(today)
+    prev = _record(row)
+    rec: Dict[str, Any] = {"outcome": outcome, "checked_at": checked_at, "retry_after": None}
+    if capture:
+        rec["capture"] = capture
+    if reason:
+        rec["reason"] = reason
+    if outcome == FETCH_FAILED:
+        fails = int(prev.get("fail_count") or 0) + 1 if prev.get("outcome") == FETCH_FAILED else 1
+        rec["fail_count"] = fails
+        rec["retry_after"] = (td + timedelta(days=backoff_days(fails))).isoformat()
+    elif outcome != FOUND:
+        rec["retry_after"] = (td + timedelta(days=RETRY_DAYS[outcome])).isoformat()
+    row["archive_lookup"] = rec
+    return rec
+
+
+def accept(row: Dict, window: Dict, recorded: str, capture: str, original: str, today) -> bool:
+    """Add the matched archived window to the row's cycle history (history only)."""
+    ts = capture[len(CAPTURE_PREFIX):].split("id_/", 1)[0] if capture.startswith(CAPTURE_PREFIX) else ""
+    d = _ts_date(ts)
+    evidence = {"quote": str(window.get("quote") or "")[:300], "url": capture, "original_url": original,
+                "captured_at": d.isoformat() if d else None}
+    return cycles.add_archived_cycle(row, window["end"].isoformat(), evidence, today)
