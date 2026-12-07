@@ -1163,8 +1163,13 @@ def next_cycle_hint(text: str, last_deadline: Optional[date], today: date) -> Op
 _DISCONTINUED = re.compile(r"\b(?:discontinued|no longer (?:accept|offer|available|running)|has ended|was ended|final (?:cohort|year)|sunset|cancel+ed|suspended|will not (?:be offered|run))\b", re.I)
 
 
+def is_discontinued(text: str) -> bool:
+    """The page says the programme ended for good (discontinued, final cohort ...)."""
+    return bool(_DISCONTINUED.search(text or ""))
+
+
 def is_recurring_programme(text: str, last_deadline: Optional[date], today: date) -> bool:
-    if _DISCONTINUED.search(text or ""):
+    if is_discontinued(text):
         return False
     if last_deadline is not None and (today - last_deadline).days <= 400:
         return True

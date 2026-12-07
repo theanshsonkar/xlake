@@ -1,6 +1,6 @@
 """Architecture guard: only core/lifecycle.py writes a row's liveness.
 
-The stored lifecycle fields (``lifecycle``, ``lifecycle_at``, ``lifecycle_reason``)
+The stored lifecycle fields (``lifecycle``, ``lifecycle_at``, ``lifecycle_reason``, ``lifecycle_basis``)
 are written only by ``lifecycle.transition`` / ``initial`` / ``reconcile``, and the
 pre-phase-4 flags (``is_live``, ``needs_confirmation``, dead stamps) only by
 ``lifecycle.migrate`` (which removes them). Every other module changes a row's
@@ -23,7 +23,7 @@ from typing import Dict, Iterator, List, Set, Tuple
 ENGINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEGACY = frozenset({"is_live", "needs_confirmation", "went_dead_at", "closed_reason",
                     "closed_at", "liveness_reason"})
-FLAGS = LEGACY | {"lifecycle", "lifecycle_at", "lifecycle_reason"}
+FLAGS = LEGACY | {"lifecycle", "lifecycle_at", "lifecycle_reason", "lifecycle_basis"}
 OWNER = "core/lifecycle.py"
 SKIP_DIRS = {"tests", "__pycache__", "node_modules", "data", "render", ".git"}
 

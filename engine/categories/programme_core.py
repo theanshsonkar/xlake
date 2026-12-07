@@ -822,6 +822,10 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             record["deadline"] = None
             record["last_deadline"] = last_deadline.isoformat()
             record["application_url"] = resolved_apply
+            # Next-cycle evidence for core.cycles: an explicit recurring opening
+            # statement (quoted), and whether the page says the programme ended.
+            record["opens_pattern"] = detect_opens_pattern(text, seed["official_url"])
+            record["discontinued"] = enrich.is_discontinued(text)
             lifecycle.initial(record, lifecycle.CLOSED)
             _apply_enrichment(record, record_evidence, enriched, seed, resolved_apply, apply_link, None)
             return record, _observation(seed, checked, status, "official applicant deadline passed", evidence)
