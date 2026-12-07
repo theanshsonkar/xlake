@@ -205,8 +205,10 @@ def _one(url, user_agent, opener, sleep, polite):
 
 def fetch_page(url: str, opener: Optional[Callable] = None,
                sleep: Callable[[float], None] = time.sleep,
-               polite: Optional[bool] = None
+               polite: Optional[bool] = None, ua_fallback: bool = True
                ) -> Tuple[Optional[int], str, str, Optional[str]]:
+    """GET ``url`` politely (robots, throttle). ``ua_fallback=False`` returns a 403 as is
+    instead of retrying with other user agents (for sources that must never be pushed)."""
     opener = opener or _default_opener
     if polite is None:
         polite = opener is _default_opener
@@ -223,7 +225,7 @@ def fetch_page(url: str, opener: Optional[Callable] = None,
         alt = _www_variant(url)
         if alt:
             status, final, html, err, _ = _one(alt, BOT_UA, opener, sleep, polite)
-    if status == 403 and (not polite or _robots_ok(final)):
+    if status == 403 and ua_fallback and (not polite or _robots_ok(final)):
         s2, f2, h2, e2, _ = _one(final, BROWSER_UA, opener, sleep, polite)
         if s2 is not None and s2 < 400:
             return s2, f2, h2, e2

@@ -34,6 +34,7 @@ from core.opportunity_text import (  # noqa: F401 - re-exported for existing cal
     classify_status,
     closing_from_opening_quote,
     detect_applicant_windows,
+    detect_deadline_pattern,
     detect_opens_pattern,
     is_quality_evidence,
     official_opening_quote,
@@ -823,9 +824,10 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             record["deadline"] = None
             record["last_deadline"] = last_deadline.isoformat()
             record["application_url"] = resolved_apply
-            # Next-cycle evidence for core.cycles: an explicit recurring opening
-            # statement (quoted), and whether the page says the programme ended.
+            # Next-cycle evidence for core.cycles: explicit recurring opening and
+            # deadline statements (quoted), and whether the page says the programme ended.
             record["opens_pattern"] = detect_opens_pattern(text, seed["official_url"])
+            record["deadline_pattern"] = detect_deadline_pattern(text, seed["official_url"])
             record["discontinued"] = enrich.is_discontinued(text)
             lifecycle.initial(record, lifecycle.CLOSED)
             _apply_enrichment(record, record_evidence, enriched, seed, resolved_apply, apply_link, None)
@@ -873,6 +875,9 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     pattern = detect_opens_pattern(text, seed["official_url"])
     if pattern:
         record["opens_pattern"] = pattern
+    deadline_pattern = detect_deadline_pattern(text, seed["official_url"])
+    if deadline_pattern:
+        record["deadline_pattern"] = deadline_pattern
     opening = official_opening_quote((evidence.get("opening_date") or {}).get("quote"), record.get("opening_date"))
     record["opens_quote_dated"] = bool(opening) and seed.get("programme_id") not in opening_date_holds()
     if opening:
@@ -887,6 +892,22 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         # A bare "applications are open" sentence has no date to confirm.
         record["status_dated"] = False
     return record, _observation(seed, checked, "actionable", "generic evidence-based applicant window", evidence)
+
+
+def past_deadline_windows(html: str, captured_on: date) -> List[Dict]:
+    """Cued applicant deadlines on an archived copy of an official page, read with the
+    collector's own window detection as of the capture date: a deadline cue (not an
+    event, result or organiser date), an application word, a year on the page (never
+    inferred), no vacancy or degree-award wording. For past-cycle history only."""
+    text, _links = _text(html or "")
+    out = []
+    for w in detect_applicant_windows(text, captured_on):
+        quote = str(w.get("quote") or "")
+        if (w.get("deadline_cue") and w.get("basis") == "applicant_deadline" and w.get("end")
+                and _APPLY_WORD.search(quote) and not _DEGREE_DATE.search(quote)
+                and not _vacancy_window(text, w)):
+            out.append(w)
+    return out
 
 
 def _default_fetch(url: str) -> Tuple[str, str]:
