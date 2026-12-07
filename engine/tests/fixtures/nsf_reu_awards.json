@@ -1,0 +1,75 @@
+{
+ "response": {
+  "award": [
+   {
+    "id": "2547873",
+    "title": "REU Site: Undergraduate Advanced Manufacturing Research for Biomedical Applications",
+    "awardeeName": "Rochester Institute of Tech",
+    "awardeeCity": "ROCHESTER",
+    "awardeeStateCode": "NY",
+    "startDate": "01/15/2027",
+    "expDate": "12/31/2029",
+    "fundProgramName": "EWFD-Eng Workforce Development",
+    "abstractText": "Students will work in biomedical manufacturing labs.",
+    "piEmail": "pi@example.edu",
+    "piFirstName": "Test",
+    "piLastName": "Person",
+    "awardeePhone": "555-0100",
+    "poEmail": "po@nsf.gov"
+   },
+   {
+    "id": "2548137",
+    "title": "REU Site: Brooklyn Urban Ecology and Environment Program (BUEE)",
+    "awardeeName": "CUNY Brooklyn College",
+    "awardeeCity": "BROOKLYN",
+    "awardeeStateCode": "NY",
+    "startDate": "11/01/2026",
+    "expDate": "10/31/2029",
+    "fundProgramName": "RSCH EXPER FOR UNDERGRAD SITES",
+    "abstractText": "More information about BUEE is available by visiting http://buee.brooklyn.cuny.edu, or by email.",
+    "piEmail": "pi@example.edu",
+    "piFirstName": "Test",
+    "piLastName": "Person",
+    "awardeePhone": "555-0100",
+    "poEmail": "po@nsf.gov"
+   },
+   {
+    "id": "2612481",
+    "title": "The Bipolar Ice Core Chronology: Enabling discovery through synchronized ice core timescales",
+    "awardeeName": "Oregon State University",
+    "awardeeCity": "CORVALLIS",
+    "awardeeStateCode": "OR",
+    "startDate": "11/01/2026",
+    "expDate": "10/31/2029",
+    "fundProgramName": "ANT Glaciology",
+    "abstractText": "Ice core timescales. See https://www.nsf.gov/awardsearch/show-award?AWD_ID=2612481.",
+    "piEmail": "pi@example.edu",
+    "piFirstName": "Test",
+    "piLastName": "Person",
+    "awardeePhone": "555-0100",
+    "poEmail": "po@nsf.gov"
+   },
+   {
+    "id": "2548397",
+    "title": "REU Site: Skill-building for Community College Undergraduates in Plant Chemical Biology Research",
+    "awardeeName": "CUNY Borough of Manhattan Community College",
+    "awardeeCity": "NEW YORK",
+    "awardeeStateCode": "NY",
+    "startDate": "10/01/2026",
+    "expDate": "09/30/2029",
+    "fundProgramName": "RSCH EXPER FOR UNDERGRAD SITES",
+    "abstractText": "For more information, please visit the REU Site website: https://www.bmcc.cuny.edu/academics/departments/science/nsf-research-experience-for-undergraduates/ .",
+    "piEmail": "pi@example.edu",
+    "piFirstName": "Test",
+    "piLastName": "Person",
+    "awardeePhone": "555-0100",
+    "poEmail": "po@nsf.gov"
+   }
+  ],
+  "metadata": {
+   "offset": 0,
+   "rpp": 25,
+   "totalCount": 719
+  }
+ }
+}
