@@ -151,7 +151,12 @@ def parse_dates(text: str, nearby_year: Optional[int] = None, today: Optional[da
         end, inf2 = _infer_date(match.group("em") or match.group("sm"), match.group("ed"), match.group("year"), nearby_year, today, past_hint)
         if start and end:
             if end < start and inf1 and inf2:
-                end = date(end.year + 1, end.month, end.day)
+                # "November 1 - February 10" with no year: the end is the inferred
+                # occurrence, the range began in the year before it.
+                try:
+                    start = date(start.year - 1, start.month, start.day)
+                except ValueError:  # 29 February
+                    start = date(start.year - 1, start.month, 28)
             add(match, (start, end), True, inf1 or inf2)
     iso_re = re.compile(r"\b(?P<year>20\d{2})-(?P<month>\d{2})-(?P<day>\d{2})\b")
     for match in iso_re.finditer(text):
@@ -248,8 +253,43 @@ _APPLY_WORD = re.compile(r"\b(?:applic\w*|apply|nominat\w*|submi\w*|deadline)", 
 
 _DEGREE_DATE = re.compile(r"\b(?:ph\.?d|doctora(?:te|l)|degree|cannot be received before)\b", re.I)
 
+_NOT_A_DEADLINE = ("opening", "event")
+
+
+def _role_of(text: str, value: date, nearby_year: Optional[int], today: Optional[date]) -> Optional[Dict]:
+    """The ``date_roles`` entry of ``text`` whose start or end is ``value``."""
+    return next((d for d in date_roles(text, nearby_year, today) if value in (d["start"], d["end"])), None)
+
+
+def _not_a_deadline(entry: Optional[Dict]) -> bool:
+    """The date is labelled as an opening or an event and does not end a range."""
+    if not entry or entry["role"] not in _NOT_A_DEADLINE:
+        return False
+    return not (entry["role"] == "opening" and entry["range"] in ("range", "end"))
+
+
+def _cued_deadline(text: str, nearby_year: Optional[int], today: Optional[date]) -> Optional[Dict]:
+    """The first single date in ``text`` whose own label is a deadline cue."""
+    return next((d for d in date_roles(text, nearby_year, today)
+                 if d["role"] == "deadline" and d["range"] is None), None)
+
+
+def _bare_date(sentence: str) -> bool:
+    """A short sentence that is only a date ("15th February 2026.")."""
+    dates = parse_dates(sentence, 2000)
+    return (len(sentence) <= 40 and len(dates) == 1
+            and not re.sub(r"[\s.,:;()\-\u2013\u2014]|\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*", "",
+                           sentence.replace(dates[0]["quote"], "")))
+
+
 def detect_applicant_windows(text: str, today: Optional[date] = None) -> List[Dict]:
-    """Find dated applicant windows while rejecting organizer/mentor dates."""
+    """Find dated applicant windows while rejecting organizer/mentor dates.
+
+    Every date keeps the role of its own label (``date_roles``): a date labelled as
+    an opening ("Applications open 7 January") or an event (results, interviews,
+    programme start) never becomes a deadline. A single date labelled only as an
+    opening becomes an ``opening_only`` window (an opening date, never a close),
+    listed after every window that has a close."""
     candidates: List[Dict] = []
     normalized = _ABBREV_DOT.sub(r"\1", text.replace("\xa0", " "))
     sentence_list = list(_sentences(normalized))
@@ -272,6 +312,30 @@ def detect_applicant_windows(text: str, today: Optional[date] = None) -> List[Di
                     candidate = _deadline_candidate(combined, nearby_year, today)
                     if candidate:
                         candidate_sentence = combined
+            if candidate and _not_a_deadline(_role_of(candidate_sentence, candidate["parsed"]["start"], nearby_year, today)):
+                # "Application last date: 10 December: Screening Test" in a date-first
+                # timeline, or "Deadlines: ... Starts 25 January": the date after the cue
+                # labels something else. Use the date the cue labels, if any.
+                cued = _cued_deadline(candidate_sentence, nearby_year, today)
+                candidate = dict(candidate, parsed=cued) if cued else None
+            if not candidate:
+                # "31 Dec 2026 Registrations close": the date before its cue.
+                cued = _cued_deadline(candidate_sentence, nearby_year, today)
+                if cued and cued["label_after"]:
+                    candidate = {"token": deadline_cues[0][2], "parsed": cued}
+            if not candidate and not organizer_positions and index and len(candidate_sentence) <= 60:
+                # "15th February 2026." / "Deadline for applications.": a date-first
+                # timeline rendered as one line per cell. The cells before it decide
+                # the layout: in "Applications open:. 9 February 2026. Application
+                # deadline." the date belongs to the opening label.
+                previous = sentence_list[index - 1][2]
+                if _bare_date(previous):
+                    context = " ".join(item[2] for item in sentence_list[max(0, index - 3):index]) + " " + candidate_sentence
+                    bare = parse_dates(previous, nearby_year, today)[0]["start"]
+                    cued = _role_of(context, bare, nearby_year, today)
+                    if cued and cued["role"] == "deadline" and cued["range"] is None:
+                        candidate = {"token": deadline_cues[0][2], "parsed": cued}
+                        candidate_sentence = previous + " " + candidate_sentence
             if not candidate:
                 continue
             parsed = candidate["parsed"]
@@ -290,18 +354,27 @@ def detect_applicant_windows(text: str, today: Optional[date] = None) -> List[Di
         # A page may put an applicant event and an organizer event in one
         # rendered block. Only the text attached to the applicant token is a
         # candidate; an organizer-only block never reaches this point.
-        dates = parse_dates(candidate_sentence, _year_near(normalized, start), today)
+        nearby_year = _year_near(normalized, start)
+        dated_text = candidate_sentence
+        dates = parse_dates(candidate_sentence, nearby_year, today)
         if not dates:
             # Dates can sit on an adjacent line or heading, but remain close.
             left, right = max(0, start - 120), min(len(normalized), end + 120)
             context = normalized[left:right]
             if any(token in context.lower() for token in ORGANIZER_WINDOW_TOKENS):
                 continue
-            dates = parse_dates(context, _year_near(normalized, start), today)
+            dates = parse_dates(context, nearby_year, today)
+            dated_text = context
             from_context = True
         else:
             from_context = False
+        roles = {(d["start"], d["end"], d["span"]): d for d in date_roles(dated_text, nearby_year, today)}
+        sentence_windows: List[Dict] = []
         for parsed in dates:
+            role = roles.get((parsed["start"], parsed["end"], parsed["span"]))
+            if role and role["role"] == "event":
+                continue  # a results, interview or programme date is not an applicant window
+            opening_only = bool(role and role["role"] == "opening" and role["range"] in (None, "start"))
             quote = candidate_sentence.strip() if candidate_sentence else parsed["quote"]
             if from_context:
                 # The sentence is only a heading ("General Application Period."):
@@ -310,12 +383,25 @@ def detect_applicant_windows(text: str, today: Optional[date] = None) -> List[Di
                 label = quote.rstrip(".:; ")
                 quote = line if parsed["quote"] and label and label.lower() in line.lower() else (label + ": " + line if label else line)
                 quote = quote[:200]
-            candidates.append({"start": parsed["start"], "end": parsed["end"], "quote": quote, "date_quote": parsed["quote"], "exact": parsed["exact"], "token": positive[0], "basis": "application_window"})
+            window = {"start": parsed["start"], "end": parsed["end"], "quote": quote, "date_quote": parsed["quote"], "exact": parsed["exact"], "token": positive[0], "basis": "application_window"}
+            if opening_only:
+                window.update(opening_only=True, basis="application_opens")
+            opened = sentence_windows[-1] if sentence_windows and sentence_windows[-1].get("opening_only") else None
+            if opened and not opening_only and parsed["start"] == parsed["end"] and parsed["start"] > opened["start"]:
+                # "The application period starts 2 November and ends on 24 January":
+                # the opening and the close of one window.
+                opened.update(end=parsed["end"], basis="application_window", date_quote=opened["date_quote"] + " / " + parsed["quote"])
+                opened.pop("opening_only")
+                continue
+            sentence_windows.append(window)
+        candidates.extend(sentence_windows)
     # Preserve order and avoid a duplicated date discovered through adjacent context.
     unique = {}
     for candidate in candidates:
         unique[(candidate["start"], candidate["end"], candidate["quote"])] = candidate
-    return list(unique.values())
+    windows = list(unique.values())
+    # An opening date is never a close: windows that have one come first.
+    return [w for w in windows if not w.get("opening_only")] + [w for w in windows if w.get("opening_only")]
 
 _OPEN_NOW_PATTERNS = (
     re.compile(r"\bapplications?\s+(?:are\s+|is\s+)?(?:now\s+|currently\s+)?open\b(?!\s+(?:on|in|from|soon|for\s+(?:the\s+)?(?:next|upcoming)))", re.I),
@@ -339,6 +425,12 @@ def classify_status(text: str, windows: List[Dict], today: date, formal_programm
         return "rolling"
     for window in windows:
         opening, closing = window["start"], window["end"]
+        if window.get("opening_only"):
+            # Only an opening date: opening soon when it is ahead; a passed opening
+            # date says nothing about whether applications are still open.
+            if opening > today and window.get("exact"):
+                return "opening_soon"
+            continue
         if closing < today:
             return "closed"
         if opening <= today <= closing:
@@ -564,3 +656,128 @@ def closing_from_opening_quote(quote: Optional[str], iso_date: Optional[str]) ->
 def _evidence(quote: Optional[str], url: str) -> Dict:
     cleaned = _clean_quote(quote)
     return {"quote": cleaned, "url": url} if is_quality_evidence(cleaned) else {}
+
+
+# --------------------------------------------------------------------------- #
+# Date roles: what kind of date each date in a quote is (deadline, opening, event)
+# --------------------------------------------------------------------------- #
+# Cue word lists are data. Each date takes the role of the cue nearest to it on its
+# label side (see ``date_roles``). "window" is an application/registration period
+# label: its range end is the close, a single date under it is not a deadline.
+DATE_ROLE_CUES = {
+    "deadline": re.compile(
+        r"\bdeadlines?\b|\blast\s+(?:date|day)\b|\bclos(?:e|es|ed|ing)\b|\bdue\b|\bcut-?\s?off\b"
+        r"|\buntil\b|\btill\b|\bno\s+later\s+than\b"
+        r"|\b(?:apply|submit(?:ted)?|received|register|submissions?)\s+(?:by|before)\b|\bby(?=\s*:?\s*$)"
+        r"|\b(?:applications?|registrations?|submissions?|nominations?)\s+(?:period\s+)?end(?:s|ing)?\b|\bends?\s+on\b", re.I),
+    "window": re.compile(
+        r"\b(?:applications?|registrations?|submissions?|nominations?|enrol?lments?)"
+        r"(?:\s+(?:period|window|dates?)|\s*\.?\s*:)", re.I),
+    "opening": re.compile(
+        r"\bopen(?:s|ed|ing)?\b(?!\s+in\s+(?:a\s+)?new\s+(?:tab|window))|\blaunch(?:es|ed)?\b|\bstarts?\s+accepting\b|\baccepting\s+applications\s+from\b"
+        r"|\bbegin(?:s|ning)?\b|\bstart(?:s)?\b|\bcommenc\w*|\bfrom\b", re.I),
+    "event": re.compile(
+        # Longer phrases first: "screening begins" must not stop at "screening".
+        r"\b(?:screening|review|interviews?|selection|evaluation)\s+(?:will\s+)?(?:starts?|begins?)\b"
+        r"|\b(?:program(?:me)?|fellowship|internship|cohort|course|camp|batch|term)s?\s+"
+        r"(?:will\s+)?(?:starts?|begins?|dates?|period|runs?)\b"
+        r"|\bevents?\b|\bceremon(?:y|ies)\b|\bresults?\b|\binterviews?\b|\bannounce\w*|\bnotif\w*|\bdecisions?\b"
+        r"|\borientation\b|\bconferences?\b|\bworkshops?\b|\bwebinars?\b|\bscreening\b|\bexam(?:s|ination)?\b"
+        r"|\btests?\b|\bselection\b|\bshortlist\w*|\bacceptance\b|\barrival\b|\bkick-?off\b|\bdemo\s+day\b"
+        r"|\bstart\s+dates?\b|\bstarting\b|\bwork\s*:", re.I),
+}
+# Two dates joined by one of these are a range ("from" date, "until" date).
+_ROLE_RANGE_JOIN = re.compile(r"\s*(?:[-\u2013\u2014]|to|through|until|till)\s*", re.I)
+# A label is read from at most this many characters next to its date.
+_ROLE_REACH = 80
+
+
+def _cues_in(gap: str) -> List[Tuple[int, int, str]]:
+    found = []
+    for role, pattern in DATE_ROLE_CUES.items():
+        found.extend((m.start(), m.end(), role) for m in pattern.finditer(gap))
+    return found
+
+
+def _nearest_cue(gap: str, side: str) -> Optional[Tuple[str, str, int]]:
+    """(role, cue text, distance in characters) of the cue nearest to the date. ``side``
+    "before": the gap ends at the date (the last cue wins); "after": the gap starts at
+    the date (the first cue wins). On a tie the longer, more specific cue wins
+    ("programme starts" > "starts")."""
+    if side == "before":
+        window = gap[-_ROLE_REACH:]
+        cues = _cues_in(window)
+        if not cues:
+            return None
+        a, b, role = max(cues, key=lambda c: (c[1], c[1] - c[0]))
+        if role == "window":
+            # "Deadline for the contributors applications: <date>": the window word
+            # names what the deadline is for.
+            a, b, role = max([c for c in cues if c[2] == "deadline"] or [(a, b, role)], key=lambda c: c[1])
+        return role, window[a:b], len(window) - b
+    window = gap[:_ROLE_REACH]
+    cues = _cues_in(window)
+    if not cues:
+        return None
+    a, b, role = min(cues, key=lambda c: (c[0], -(c[1] - c[0])))
+    if role == "window":
+        a, b, role = min([c for c in cues if c[2] == "deadline"] or [(a, b, role)], key=lambda c: c[0])
+    return role, window[a:b], a
+
+
+def _layout_labels(gaps: List[str], label_after: bool) -> List[Optional[Tuple[str, str, int]]]:
+    """The nearest cue on each date's label side under one layout."""
+    if label_after:
+        return [_nearest_cue(gaps[i + 1], "after") for i in range(len(gaps) - 1)]
+    return [_nearest_cue(gaps[i], "before") for i in range(len(gaps) - 1)]
+
+
+def _layout_score(labels: List[Optional[Tuple[str, str, int]]]) -> Tuple[int, float]:
+    found = [label[2] for label in labels if label]
+    return len(found), -(sum(found) / len(found)) if found else 0.0
+
+
+def date_roles(text: str, nearby_year: Optional[int] = None, today: Optional[date] = None) -> List[Dict]:
+    """Every date or range in ``text`` with the role of its label.
+
+    The label of a date is the text on one side of it, up to the next date. Most
+    quotes put the label first ("Deadline: 1 March 2027"); timeline blocks put it
+    after the date ("7 January 2026. Applications open. 15 February 2026. Deadline
+    for applications."). A block is label-after only when nothing labels its first
+    date from the left and that layout labels more dates, or as many more closely.
+    Within a label the cue nearest the date decides; a date with no cue on its label
+    side takes the nearest cue on its free other side (first or last date only).
+    Returns the ``parse_dates`` items (spans index the text with abbreviation dots
+    removed) plus ``role`` (deadline, window, opening, event or None), ``cue``,
+    ``label_after`` and ``range``: "range" for one parsed range, "start"/"end" for
+    two dates joined by a dash, to, through or until (the end shares the start's
+    label), else None."""
+    normalized = _ABBREV_DOT.sub(r"\1", (text or "").replace("\xa0", " "))
+    dates = parse_dates(normalized, nearby_year, today)
+    if not dates:
+        return []
+    bounds = [0] + [d["span"][1] for d in dates]
+    gaps = [normalized[bounds[i]:dates[i]["span"][0]] for i in range(len(dates))] + [normalized[dates[-1]["span"][1]:]]
+    first, after = _layout_labels(gaps, False), _layout_labels(gaps, True)
+    # Label-after needs an unlabelled first date: "Deadline on 1 December. Applications
+    # open two weeks before." keeps its label in front.
+    label_after = first[0] is None and _layout_score(after) > _layout_score(first)
+    labels = after if label_after else first
+    # A date with no label on its side takes the nearest cue on its free other side
+    # (the first date's left in a label-after block, the last date's right otherwise).
+    if label_after and labels[0] is None:
+        labels[0] = _nearest_cue(gaps[0], "before")
+    if not label_after and labels[-1] is None:
+        labels[-1] = _nearest_cue(gaps[-1], "after")
+    out = []
+    for i, (item, label) in enumerate(zip(dates, labels)):
+        role, cue = (label[0], label[1]) if label else (None, None)
+        entry = dict(item, role=role, cue=cue, label_after=label_after,
+                     range="range" if item["start"] != item["end"] else None)
+        if i and _ROLE_RANGE_JOIN.fullmatch(gaps[i]) and out[-1]["range"] is None:
+            # "2026-03-04 – 2026-12-08": two dates joined into one range; the end
+            # date shares the start date's label.
+            out[-1]["range"] = "start"
+            entry.update(range="end", role=out[-1]["role"], cue=out[-1]["cue"])
+        out.append(entry)
+    return out
