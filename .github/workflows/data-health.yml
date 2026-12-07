@@ -52,6 +52,12 @@ jobs:
               || echo "::warning::shard $CAT download failed"
           done
 
+      # Where the D1 read budget goes (free plan: 5M rows/day for the account; when it runs out the
+      # API fails until 00:00 UTC). Cloudflare analytics, not D1: costs no D1 reads. Report only.
+      - name: D1 usage
+        continue-on-error: true
+        run: python3 -u -m pipeline.d1_usage --days 2
+
       - name: Health report
         id: report
         continue-on-error: true
