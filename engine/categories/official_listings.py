@@ -1,0 +1,280 @@
+"""Official listing pages as programme sources (one page, many schemes).
+
+Each listing is data in ``data/official_listings.json`` (rules: ``core/listing_reader``).
+``programme_core.collect`` reads the listings of its category (``ProgrammeConfig.listings``)
+with the same polite fetch as seeds, and every listing row becomes a programme record that
+goes through the same path as a seed record: ``merge_programmes`` and lifecycle
+transitions only via ``core/lifecycle``.
+
+Truth rules:
+  - A row's facts come only from its own block: name, organiser, the dates its labels
+    state (never inferred) and the links it carries. Evidence quotes are verbatim row text
+    (at most 300 characters) with the listing URL.
+  - ``official_url`` is the scheme's own page when the row links one on the listing's host
+    or an ``official_hosts`` host (never an aggregator), else the listing URL. The
+    ``programme_id`` is stable: ``<id_prefix>-<slug of the name>`` (no URL anchor).
+  - A read that fails, returns too few rows (``min_rows``, never 0) or drops more than
+    ``max_drop`` (50%) against the last good read is a FAILED read: it changes nothing.
+    A refused read (HTTP 403/429, robots) labels the listing's rows ``read_blocked`` only.
+  - Rows carry ``listing_id``; the listing owns them. Seed-wide rules (``retire_orphans``,
+    URL-wide withdrawal and close in ``merge_programmes``, same-URL dedupe) skip them. After a
+    GOOD read, a row of that listing the page no longer shows is withdrawn
+    (``source_removed``), and a withdrawn row that is back is un-hidden.
+The last good read is read from the lake: rows stamped with the listing's latest
+``listing_read_at``.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+from typing import Callable, Dict, Iterable, List, Optional, Tuple
+from urllib.parse import urlsplit
+
+from core import aggregators, lifecycle, listing_reader
+
+LISTINGS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                             "data", "official_listings.json")
+CADENCE_DAYS = {"daily": 0, "weekly": 7, "monthly": 30}
+_SLUG_MAX = 80
+
+
+def load_specs(category: Optional[str] = None, path: str = LISTINGS_PATH) -> Tuple[Dict, ...]:
+    """Listing specs (optionally of one category). An invalid spec fails loudly."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            specs = json.load(handle)
+    except FileNotFoundError:
+        return ()
+    if not isinstance(specs, list):
+        raise ValueError("official listings file must be a JSON array")
+    seen = set()
+    for spec in specs:
+        problems = listing_reader.validate_spec(spec)
+        if spec.get("listing_id") in seen:
+            problems.append("duplicate listing_id")
+        if problems:
+            raise ValueError("listing {}: {}".format(spec.get("listing_id"), "; ".join(problems)))
+        seen.add(spec["listing_id"])
+    return tuple(s for s in specs if category in (None, s["category"]))
+
+
+def owned(row: Dict) -> bool:
+    """True for a row a listing owns (its liveness is the listing's, not a seed's)."""
+    return bool(row.get("listing_id"))
+
+
+def _slug(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii").lower()
+    text = re.sub(r"['’]s\b", "s", text)
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")[:_SLUG_MAX].strip("-")
+
+
+def programme_ids(spec: Dict, rows: List[Dict]) -> List[str]:
+    """Stable ids: prefix + name slug; a name repeated on the page adds the organiser."""
+    counts: Dict[str, int] = {}
+    for row in rows:
+        counts[_slug(row["name"])] = counts.get(_slug(row["name"]), 0) + 1
+    ids, taken = [], set()
+    for row in rows:
+        slug = _slug(row["name"])
+        if counts[slug] > 1 and row.get("organiser"):
+            slug = (slug + "-" + _slug(row["organiser"]))[:_SLUG_MAX + 40]
+        pid = "{}-{}".format(spec["id_prefix"], slug)
+        n = 2
+        while pid in taken:
+            pid = "{}-{}-{}".format(spec["id_prefix"], slug, n)
+            n += 1
+        taken.add(pid)
+        ids.append(pid)
+    return ids
+
+
+def _host(url: str) -> str:
+    host = (urlsplit(url or "").hostname or "").lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def official_link(spec: Dict, url: Optional[str]) -> Optional[str]:
+    """The row's own scheme link when it is on the listing's host or an official host."""
+    if not url or aggregators.is_aggregator_url(url):
+        return None
+    host = _host(url)
+    allowed = {_host(spec["official_url"])} | {h.lower() for h in spec.get("official_hosts") or ()}
+    return url if any(host == h or host.endswith("." + h) for h in allowed) else None
+
+
+def row_record(spec: Dict, row: Dict, programme_id: str, checked_at: datetime, config) -> Dict:
+    """One listing row as a programme record (the shape ``parse_programme`` returns)."""
+    from categories import programme_core as core
+    checked = checked_at.isoformat(timespec="seconds")
+    today = checked_at.date()
+    listing_url = spec["official_url"]
+    official_url = official_link(spec, row.get("scheme_url")) or listing_url
+    organiser = row.get("organiser") or spec["organiser"]
+    seed = {"source_id": spec["listing_id"], "programme_id": programme_id, "programme_name": row["name"],
+            "organizer": organiser, "official_url": official_url, "region_hint": spec.get("region_hint"),
+            "source_kind": "official"}
+
+    def ev(quote):
+        return {"quote": quote, "url": listing_url}
+    evidence = {"programme_name": ev(row["name_quote"]), "organizer": ev(organiser),
+                "official_page": ev(row["text"]), "official_url": {"quote": official_url, "url": listing_url}}
+    record = core._base(seed, checked, evidence, config)
+    record.update({"listing_id": spec["listing_id"], "listing_url": listing_url, "listing_read_at": checked,
+                   "source_mechanism": "official_listing"})
+    if row.get("guidelines_url"):
+        record["guidelines_url"] = row["guidelines_url"]
+    if row.get("opens"):
+        record["opening_date"] = row["opens"]
+        record["opens_quote_dated"] = programme_id not in core.opening_date_holds()
+        evidence["opening_date"] = ev(row["opens_quote"])
+    deadline = row.get("deadline")
+    window = None
+    if deadline and deadline < today.isoformat():
+        record.update(programme_status="closed", deadline=None, last_deadline=deadline)
+        evidence["programme_status"] = evidence["last_deadline"] = ev(row["deadline_quote"])
+        state = lifecycle.CLOSED
+    elif deadline:
+        upcoming = bool(row.get("opens") and row["opens"] > today.isoformat())
+        record.update(programme_status="opening_soon" if upcoming else "open", deadline=deadline)
+        evidence["programme_status"] = evidence["deadline"] = ev(row["deadline_quote"])
+        window = {"basis": "applicant_deadline"}
+        state = lifecycle.OPEN
+    else:
+        # The row states no application deadline: kept, never live, until a read shows one.
+        record["programme_status"] = None
+        state = lifecycle.UNVERIFIED
+    lifecycle.initial(record, state)
+    core._apply_enrichment(record, evidence, {}, seed, None, None, window)
+    return record
+
+
+@dataclass
+class ListingRead:
+    listing_id: str
+    outcome: str  # ok | failed | blocked | not_due
+    reason: str = ""
+    rows: int = 0
+    last_good: int = 0
+    ids: List[str] = field(default_factory=list)
+    counts: Dict[str, int] = field(default_factory=dict)
+
+
+@dataclass
+class ListingRun:
+    records: List[Dict] = field(default_factory=list)
+    observations: List[Dict] = field(default_factory=list)
+    reads: List[ListingRead] = field(default_factory=list)
+
+    def current_urls(self, lake_rows: Iterable[Dict]) -> List[str]:
+        return [s for r in lake_rows if isinstance(r, dict) and owned(r)
+                for s in (r.get("official_url"), r.get("listing_url")) if s]
+
+
+def last_good_read(lake_rows: Iterable[Dict], listing_id: str) -> Tuple[int, Optional[str]]:
+    """(rows, timestamp) of the listing's last good read, from the lake's stamps."""
+    stamps = [str(r.get("listing_read_at")) for r in lake_rows
+              if isinstance(r, dict) and r.get("listing_id") == listing_id and r.get("listing_read_at")]
+    if not stamps:
+        return 0, None
+    latest = max(stamps)
+    return stamps.count(latest), latest
+
+
+def is_due(spec: Dict, last_at: Optional[str], now: datetime) -> bool:
+    days = CADENCE_DAYS.get(spec.get("check_cadence") or "daily", 0)
+    if not last_at or days == 0 or os.environ.get("XLAKE_RECHECK_ALL", "").strip() == "1":
+        return True
+    try:
+        last = datetime.fromisoformat(last_at.replace("Z", "+00:00"))
+    except ValueError:
+        return True
+    return now - last >= timedelta(days=days) - timedelta(hours=6)
+
+
+def _observation(spec: Dict, checked: str, read: ListingRead) -> Dict:
+    ok = read.outcome == "ok"
+    return {"source_id": spec["listing_id"], "programme_id": spec["listing_id"], "listing_id": spec["listing_id"],
+            "official_url": spec["official_url"], "checked_at": checked,
+            "result": "actionable" if ok else "failed", "state": "actionable" if ok else "failed",
+            "reason": read.reason or read.outcome, "rows": read.rows}
+
+
+def read_listings(specs: Iterable[Dict], config, fetch: Callable, checked_at: datetime,
+                  lake_rows: List[Dict]) -> ListingRun:
+    """Read each due listing once. Never raises: a failure is a failed read."""
+    from categories import programme_core as core
+    run = ListingRun()
+    checked = checked_at.isoformat(timespec="seconds")
+    for spec in specs:
+        last_good, last_at = last_good_read(lake_rows, spec["listing_id"])
+        read = ListingRead(spec["listing_id"], "failed", last_good=last_good)
+        if not is_due(spec, last_at, checked_at):
+            read.outcome = "not_due"
+            run.reads.append(read)
+            continue
+        try:
+            fetched = fetch(spec["official_url"])
+            html = fetched[0] if isinstance(fetched, tuple) else fetched
+            rows = listing_reader.parse_listing(html or "", spec, today=checked_at.date())
+        except Exception as exc:  # noqa: BLE001 - a failed read changes nothing
+            bucket = core._fetch_failure_bucket("{}: {}".format(type(exc).__name__, exc))
+            read.outcome = "blocked" if bucket in core.BLOCKED_READS else "failed"
+            read.reason = bucket if bucket != "exception" else "{}: {}".format(type(exc).__name__, str(exc)[:120])
+        else:
+            read.rows = len(rows)
+            ok, why = listing_reader.judge_read(len(rows), last_good, spec)
+            read.reason = why
+            if ok:
+                read.outcome = "ok"
+                read.ids = programme_ids(spec, rows)
+                for row, pid in zip(rows, read.ids):
+                    record = row_record(spec, row, pid, checked_at, config)
+                    key = lifecycle.infer(record, checked_at.date())
+                    read.counts[key] = read.counts.get(key, 0) + 1
+                    run.records.append(record)
+        run.reads.append(read)
+        run.observations.append(_observation(spec, checked, read))
+    return run
+
+
+def settle(merged: List[Dict], run: ListingRun, now: str) -> Dict[str, int]:
+    """After ``merge_programmes``: bookkeeping only the listing can do for its rows.
+    Good read: refresh last_checked_at, clear read_blocked, un-hide a row that is back,
+    withdraw a row the page no longer shows. Blocked read: label read_blocked. Failed or
+    not-due read: nothing."""
+    from categories import programme_core as core
+    totals = {"withdrawn": 0, "returned": 0, "blocked_labels": 0}
+    for read in run.reads:
+        rows = [r for r in merged if isinstance(r, dict) and r.get("listing_id") == read.listing_id
+                and r.get("record_type") == "programme"]
+        if read.outcome == "blocked":
+            for row in rows:
+                row["read_blocked"] = read.reason
+                totals["blocked_labels"] += 1
+            continue
+        if read.outcome != "ok":
+            continue
+        seen = set(read.ids)
+        for row in rows:
+            if row.get("programme_id") in seen:
+                core._refresh_last_checked_at(row, now)
+                row.pop("read_blocked", None)
+                if row.get("hidden_reason") == "source_removed":
+                    row["hidden_reason"] = None
+                    totals["returned"] += 1
+            elif row.get("hidden_reason") != "source_removed" and not lifecycle.is_closed(row):
+                lifecycle.transition(row, lifecycle.WITHDRAWN, now, reason="source_removed")
+                totals["withdrawn"] += 1
+    return totals
+
+
+def log_line(category: str, read: ListingRead) -> str:
+    counts = " ".join("{}={}".format(k, read.counts[k]) for k in sorted(read.counts))
+    return "official_listing category={} listing={} outcome={} reason={} rows={} last_good={}{}".format(
+        category, read.listing_id, read.outcome, read.reason or "-", read.rows, read.last_good,
+        (" " + counts) if counts else "")

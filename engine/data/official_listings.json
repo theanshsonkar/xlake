@@ -1,0 +1,188 @@
+[
+ {
+  "listing_id": "nsp-central-sector",
+  "category": "scholarship",
+  "official_url": "https://scholarships.gov.in/All-Scholarships",
+  "organiser": "National Scholarship Portal (Government of India)",
+  "region_hint": "India",
+  "check_cadence": "daily",
+  "id_prefix": "scholarship-nsp",
+  "min_rows": 10,
+  "max_drop": 0.5,
+  "note": "Central sector schemes on NSP, one accordion per ministry. Live read 2026-12-07: 31 schemes, 30 with dates.",
+  "row": {
+   "tag": "div",
+   "class": [
+    "row",
+    "mb-4",
+    "border-bottom"
+   ],
+   "innermost": true
+  },
+  "group": {
+   "tag": "div",
+   "class": [
+    "accordion-item"
+   ],
+   "label": {
+    "tag": "button"
+   }
+  },
+  "fields": {
+   "name": {
+    "tag": "h6"
+   },
+   "organiser": {
+    "from": "group_label"
+   },
+   "deadline": {
+    "label": [
+     "Student Application Open till",
+     "Student Application Closed on"
+    ]
+   },
+   "opens": {
+    "label": [
+     "Scheme Open from"
+    ]
+   },
+   "guidelines": {
+    "anchor_text": [
+     "Specifications"
+    ],
+    "skip_href_suffix": [
+     "not_available.pdf"
+    ]
+   }
+  },
+  "name_drop_suffixes": [
+   "(Merit Based Scheme)",
+   "(Welfare Based Scheme)"
+  ],
+  "date_order": "dmy"
+ },
+ {
+  "listing_id": "nsp-centrally-sponsored",
+  "category": "scholarship",
+  "official_url": "https://scholarships.gov.in/centralsOrsponsoredOrstate?central_sponsored_state=sponserscheme",
+  "organiser": "National Scholarship Portal (Government of India)",
+  "region_hint": "India",
+  "check_cadence": "daily",
+  "id_prefix": "scholarship-nsp-cs",
+  "min_rows": 30,
+  "max_drop": 0.5,
+  "note": "Centrally sponsored schemes run by states/UTs (Post/Pre Matric SC, ST, OBC). Live read 2026-12-07: 104 schemes, 99 with dates.",
+  "row": {
+   "tag": "div",
+   "class": [
+    "row",
+    "mb-4",
+    "border-bottom"
+   ],
+   "innermost": true
+  },
+  "group": {
+   "tag": "div",
+   "class": [
+    "accordion-item"
+   ],
+   "label": {
+    "tag": "button"
+   }
+  },
+  "fields": {
+   "name": {
+    "tag": "h6"
+   },
+   "organiser": {
+    "from": "group_label"
+   },
+   "deadline": {
+    "label": [
+     "Student Application Open till",
+     "Student Application Closed on"
+    ]
+   },
+   "opens": {
+    "label": [
+     "Scheme Open from"
+    ]
+   },
+   "guidelines": {
+    "anchor_text": [
+     "Specifications"
+    ],
+    "skip_href_suffix": [
+     "not_available.pdf"
+    ]
+   }
+  },
+  "name_drop_suffixes": [
+   "(Merit Based Scheme)",
+   "(Welfare Based Scheme)"
+  ],
+  "date_order": "dmy"
+ },
+ {
+  "listing_id": "nsp-state",
+  "category": "scholarship",
+  "official_url": "https://scholarships.gov.in/centralsOrsponsoredOrstate?central_sponsored_state=statescheme",
+  "organiser": "National Scholarship Portal (Government of India)",
+  "region_hint": "India",
+  "check_cadence": "daily",
+  "id_prefix": "scholarship-nsp-state",
+  "min_rows": 10,
+  "max_drop": 0.5,
+  "note": "State schemes on NSP. Live read 2026-12-07: 32 schemes, 30 with dates.",
+  "row": {
+   "tag": "div",
+   "class": [
+    "row",
+    "mb-4",
+    "border-bottom"
+   ],
+   "innermost": true
+  },
+  "group": {
+   "tag": "div",
+   "class": [
+    "accordion-item"
+   ],
+   "label": {
+    "tag": "button"
+   }
+  },
+  "fields": {
+   "name": {
+    "tag": "h6"
+   },
+   "organiser": {
+    "from": "group_label"
+   },
+   "deadline": {
+    "label": [
+     "Student Application Open till",
+     "Student Application Closed on"
+    ]
+   },
+   "opens": {
+    "label": [
+     "Scheme Open from"
+    ]
+   },
+   "guidelines": {
+    "anchor_text": [
+     "Specifications"
+    ],
+    "skip_href_suffix": [
+     "not_available.pdf"
+    ]
+   }
+  },
+  "name_drop_suffixes": [
+   "(Merit Based Scheme)",
+   "(Welfare Based Scheme)"
+  ],
+  "date_order": "dmy"
+ }
+]

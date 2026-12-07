@@ -84,19 +84,35 @@ def name_overlap(item, name):
     return best
 
 
+def name_contained(item, name):
+    """True when every token of the item's name, or of one alias, is in ``name``."""
+    rt = tokens(name)
+    return any(ct and ct <= rt for ct in (tokens(c) for c in [item.get("name")] + list(item.get("aliases") or [])))
+
+
 def match(item, rows):
-    """Rows matching a benchmark item (domain host match + name or specific domain)."""
+    """Rows matching a benchmark item (domain host match + name or specific domain).
+
+    A portal domain (an extra domain that several items list, such as the National
+    Scholarship Portal hosting many schemes) needs the whole name or an alias in the row
+    name: "Post Matric Scholarship for SC" never matches a Post Matric row for OBC students."""
     # A programme can have several official domains (e.g. Fulbright).
     domains = [item["domain"]] + list(item.get("extra_domains") or [])
+    portals = set(item.get("portal_domains") or ())
     out = []
     for r in rows:
         hit = [d for d in domains if any(host_matches(host(r.get(k)), d)
                                          for k in ("official_url", "application_url", "url", "apply_url"))]
         if not hit:
             continue
+        own = [d for d in hit if d.lower() not in portals]
+        if not own:
+            if name_contained(item, row_name(r)):
+                out.append(r)
+            continue
         # A domain shared by several benchmark items (a ministry site hosting many schemes)
         # proves nothing alone either: the name must match too.
-        specific = not item.get("shared_domain") and any(d.lower() not in SHARED_DOMAINS for d in hit)
+        specific = not item.get("shared_domain") and any(d.lower() not in SHARED_DOMAINS for d in own)
         if specific or name_overlap(item, row_name(r)) >= 0.5:
             out.append(r)
     return out
@@ -157,13 +173,16 @@ def load_benchmarks(bench_dir=BENCH_DIR, region=None):
 
 
 def mark_shared_domains(items):
-    """Flag items whose official domain another item also uses (``shared_domain``)."""
+    """Flag items whose official domain another item also uses (``shared_domain``), and
+    list their extra domains that another item also uses (``portal_domains``)."""
     count = {}
     for i in items:
-        d = str(i.get("domain") or "").lower()
-        count[d] = count.get(d, 0) + 1
+        for d in {str(x or "").lower() for x in [i.get("domain")] + list(i.get("extra_domains") or [])}:
+            count[d] = count.get(d, 0) + 1
     for i in items:
         i["shared_domain"] = count.get(str(i.get("domain") or "").lower(), 0) > 1
+        i["portal_domains"] = sorted(d for d in {str(x or "").lower() for x in i.get("extra_domains") or []}
+                                     if count.get(d, 0) > 1)
     return items
 
 
