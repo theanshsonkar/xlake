@@ -7,11 +7,16 @@ official URL about a year before its recorded deadline, read at most ``PER_ROW``
 their raw ``id_`` form, and keep a capture's cued applicant deadline as a past cycle when the
 page names the programme and the deadline is 330-400 days before the recorded one.
 
+The page looked up is ``archive_cycles.lookup_url``: the official page the recorded deadline
+was quoted from, else ``official_url``. A capture answer redirected by the archive (to a nearby
+timestamp) is read only while it stays a raw archived copy of the same page.
+
 Politeness: every request goes through ``core.webfetch.fetch_page`` (robots.txt of
-web.archive.org, per-host throttle) with no user-agent fallback on 403, plus a delay of at
-least ``MIN_DELAY`` seconds between requests. robots, 403 or 429 / 5xx from the archive stops
-the lookups for the rest of the run (the row in hand is recorded ``blocked`` or
-``fetch_failed``; the rest are ``deferred``). Nothing is bypassed.
+web.archive.org, per-host throttle) in ``exact`` mode (no www variant, no other user agent),
+plus a delay of at least ``MIN_DELAY`` seconds between requests. The CDX index is often slow,
+so its read timeout is ``CDX_TIMEOUT``. robots, 403 or 429 / 5xx from the archive, or
+``CDX_FAIL_STOP`` CDX failures in a row, stop the lookups for the rest of the run (the row in
+hand is recorded ``blocked`` or ``fetch_failed``; the rest are ``deferred``). Nothing is bypassed.
 
 Env: ``XLAKE_ARCHIVE_LOOKUPS`` (rows looked up per run per category, default 25),
 ``XLAKE_ARCHIVE_DELAY`` (seconds between requests, default and minimum 2).
@@ -28,6 +33,9 @@ from core import official_link
 
 DEFAULT_CAP = 25
 MIN_DELAY = 2.0
+CDX_TIMEOUT = 45.0   # seconds; capture pages use webfetch.TIMEOUT
+CDX_FAIL_STOP = 3    # CDX failures in a row before the run stops asking
+TOP_REASONS = 3
 COUNT_KEYS = ("looked_up", "found", "no_capture", "no_match", "failed", "blocked", "deferred", "skipped_until",
               "requests")
 
@@ -50,7 +58,8 @@ def lookup_delay() -> float:
 
 def default_fetch(url: str) -> FetchResult:
     from core import webfetch
-    return webfetch.fetch_page(url, ua_fallback=False)
+    timeout = CDX_TIMEOUT if url.startswith(ac.CDX_ENDPOINT) else None
+    return webfetch.fetch_page(url, exact=True, timeout=timeout)
 
 
 class _Stop(Exception):
@@ -65,27 +74,34 @@ class _Archive:
     def __init__(self, fetch: Callable[[str], FetchResult], delay: float, sleep: Callable[[float], None]):
         self.fetch, self.delay, self.sleep = fetch, delay, sleep
         self.requests = 0
+        self.final = ""
 
     def get(self, url: str, allow_empty: bool = False) -> Tuple[str, str, str]:
-        """(kind, body, reason): kind 'ok' | 'miss' (404/410) | 'failed'. Raises ``_Stop`` on
-        robots / 403 (blocked) and 429 / 5xx (fetch_failed)."""
+        """(kind, body, reason): kind 'ok' | 'miss' (404/410) | 'failed'; ``reason`` is
+        ``archive_cycles.reason_kind``. Raises ``_Stop`` on robots / 403 (blocked) and
+        429 / 5xx (fetch_failed). ``self.final`` is the answer's URL after redirects."""
         if self.requests:
             self.sleep(self.delay)
         self.requests += 1
+        self.final = url
         try:
-            status, _final, body, err = self.fetch(url)
-        except Exception:  # noqa: BLE001 - a fetch error is a failed read, never a crash
-            return "failed", "", "exception"
+            status, final, body, err = self.fetch(url)
+        except Exception as exc:  # noqa: BLE001 - a fetch error is a failed read, never a crash
+            return "failed", "", ac.reason_kind(exc) if "time" in str(exc).lower() else "exception"
+        self.final = final or url
+        stage = "cdx:" if url.startswith(ac.CDX_ENDPOINT) else "web:"
         if err and str(err).startswith("robots"):
-            raise _Stop(ac.BLOCKED, "robots")
+            raise _Stop(ac.BLOCKED, stage + "robots")
         if status == 403:
-            raise _Stop(ac.BLOCKED, "http_403")
+            raise _Stop(ac.BLOCKED, stage + "http_403")
         if status == 429 or (status is not None and status >= 500):
-            raise _Stop(ac.FETCH_FAILED, "http_%d" % status)
+            raise _Stop(ac.FETCH_FAILED, stage + "http_%d" % status)
         if status in (404, 410):
             return "miss", "", "http_%d" % status
-        if err or status is None or status >= 400 or not ((body or "").strip() or allow_empty):
-            return "failed", "", str(err or ("http_%s" % status if status else "empty"))[:80]
+        if err or status is None or status >= 400:
+            return "failed", "", ac.reason_kind(err, status)
+        if not ((body or "").strip() or allow_empty):
+            return "failed", "", "empty"
         return "ok", body, ""
 
 
@@ -104,7 +120,7 @@ def _read_capture(html: str, row: Dict, recorded: str, captured_on: date) -> Opt
 def lookup_row(row: Dict, archive: _Archive, today: date, checked_at: str) -> str:
     """Look one row up; returns its outcome (raises ``_Stop`` after recording it)."""
     recorded = ac.recorded_deadline(row, today)
-    url = ac.official_url(row)
+    url = ac.lookup_url(row)
     try:
         kind, body, why = archive.get(ac.cdx_query(url, recorded), allow_empty=True)
         if kind == "miss":
@@ -121,8 +137,10 @@ def lookup_row(row: Dict, archive: _Archive, today: date, checked_at: str) -> st
         for ts, original in captures:
             cap_url = ac.capture_url(ts, original)
             kind, html, why = archive.get(cap_url)
+            if kind == "ok" and not ac.same_capture(archive.final, original):
+                kind, why = "failed", "redirect_off_capture"
             if kind != "ok":
-                fail_reason = fail_reason or why
+                fail_reason = fail_reason or "web:" + why
                 continue
             read_any = True
             window = _read_capture(html, row, recorded, datetime.strptime(ts[:8], "%Y%m%d").date())
@@ -139,6 +157,11 @@ def lookup_row(row: Dict, archive: _Archive, today: date, checked_at: str) -> st
         raise
 
 
+def _fail_reason(row: Dict) -> str:
+    rec = row.get("archive_lookup") or {}
+    return str(rec.get("reason") or "unknown")
+
+
 def run(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str], FetchResult]] = None,
         cap: Optional[int] = None, delay: Optional[float] = None, now: Optional[datetime] = None,
         sleep: Callable[[float], None] = time.sleep) -> Dict[str, Any]:
@@ -150,6 +173,8 @@ def run(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str], Fe
     today, checked_at = now.date(), now.isoformat(timespec="seconds")
     counts: Dict[str, Any] = {k: 0 for k in COUNT_KEYS}
     counts["stopped"] = None
+    reasons: Dict[str, int] = {}
+    cdx_fails = 0
     todo = []
     for row in rows:
         if not ac.recorded_deadline(row, today):
@@ -170,11 +195,19 @@ def run(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str], Fe
         except _Stop as stop:
             outcome, counts["stopped"] = stop.outcome, stop.reason
         counts["failed" if outcome == ac.FETCH_FAILED else outcome] += 1
+        if outcome in (ac.FETCH_FAILED, ac.BLOCKED):
+            why = _fail_reason(row)
+            reasons[why] = reasons.get(why, 0) + 1
+        cdx_fails = cdx_fails + 1 if outcome == ac.FETCH_FAILED and _fail_reason(row).startswith("cdx:") else 0
+        if cdx_fails >= CDX_FAIL_STOP and not counts["stopped"]:
+            counts["stopped"] = "cdx_failing"
     counts["requests"] = archive.requests
+    counts["fail_reasons"] = sorted(reasons.items(), key=lambda kv: (-kv[1], kv[0]))[:TOP_REASONS]
     return counts
 
 
 def summary_line(category: str, counts: Dict[str, Any]) -> str:
     return ("archive_cycles: category=%s " % category
             + " ".join("%s=%d" % (k, counts.get(k, 0)) for k in COUNT_KEYS)
-            + " stopped=%s" % (counts.get("stopped") or "-"))
+            + " stopped=%s" % (counts.get("stopped") or "-")
+            + " fail_reasons=%s" % (",".join("%s:%d" % kv for kv in counts.get("fail_reasons") or ()) or "-"))

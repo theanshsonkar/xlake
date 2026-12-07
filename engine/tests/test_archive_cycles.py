@@ -134,7 +134,7 @@ class OutcomeTest(unittest.TestCase):
         rows = [closed_row(programme_id="a"), closed_row(programme_id="b")]
         web = FakeWeb(err="robots_disallow")
         c = go(rows, web)
-        self.assertEqual((c["blocked"], c["deferred"], c["stopped"], len(web.asked)), (1, 1, "robots", 1))
+        self.assertEqual((c["blocked"], c["deferred"], c["stopped"], len(web.asked)), (1, 1, "cdx:robots", 1))
         self.assertEqual(rows[0]["archive_lookup"]["outcome"], ac.BLOCKED)
         self.assertNotIn("archive_lookup", rows[1])
 
@@ -142,19 +142,98 @@ class OutcomeTest(unittest.TestCase):
         rows = [closed_row(programme_id="a"), closed_row(programme_id="b")]
         web = FakeWeb(cdx_status=403)
         c = go(rows, web)
-        self.assertEqual((c["blocked"], c["stopped"], len(web.asked)), (1, "http_403", 1))
+        self.assertEqual((c["blocked"], c["stopped"], len(web.asked)), (1, "cdx:http_403", 1))
 
     def test_429_and_5xx_stop_the_run(self):
         for status in (429, 503):
             rows = [closed_row(programme_id="a"), closed_row(programme_id="b")]
             web = FakeWeb(page_status=status)
             c = go(rows, web)
-            self.assertEqual((c["failed"], c["deferred"], c["stopped"]), (1, 1, "http_%d" % status))
+            self.assertEqual((c["failed"], c["deferred"], c["stopped"]), (1, 1, "web:http_%d" % status))
             self.assertEqual(len(web.asked), 2)  # CDX + one capture, then stop
 
     def test_unknown_outcome_raises(self):
         with self.assertRaises(ValueError):
             ac.record_outcome(closed_row(), "maybe", "x", TODAY)
+
+
+class DiagnosisTest(unittest.TestCase):
+    """What the first live dry runs showed: CDX timeouts, a redirected capture, the deadline's page."""
+
+    def test_cdx_timeouts_are_named_and_stop_after_three_in_a_row(self):
+        rows = [closed_row(programme_id=str(i)) for i in range(5)]
+        web = FakeWeb(err="URLError: <urlopen error timed out>")
+        c = go(rows, web)
+        self.assertEqual((c["failed"], c["deferred"], c["stopped"], len(web.asked)), (3, 2, "cdx_failing", 3))
+        self.assertEqual(rows[0]["archive_lookup"]["reason"], "cdx:timeout")
+        self.assertEqual(c["fail_reasons"], [("cdx:timeout", 3)])
+        self.assertIn("stopped=cdx_failing fail_reasons=cdx:timeout:3", runner.summary_line("x", c))
+
+    def test_a_good_lookup_resets_the_cdx_failure_run(self):
+        rows = [closed_row(programme_id=str(i)) for i in range(4)]
+        calls = {"n": 0}
+
+        def web(url):
+            calls["n"] += 1
+            if url.startswith(ac.CDX_ENDPOINT) and calls["n"] in (1, 2, 5):
+                return None, url, "", "TimeoutError: The read operation timed out"
+            return FakeWeb()(url)
+        c = go(rows, web)
+        self.assertEqual((c["failed"], c["found"], c["stopped"]), (3, 1, None))
+
+    def test_tls_reason(self):
+        r = closed_row()
+        go([r], FakeWeb(err="tls: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED]>"))
+        self.assertEqual(r["archive_lookup"]["reason"], "cdx:tls")
+
+    def test_redirect_to_nearby_timestamp_of_same_page_is_read(self):
+        def web(url):
+            if url.startswith(ac.CDX_ENDPOINT):
+                return 200, url, cdx("20251001120000"), None
+            return 200, "https://web.archive.org/web/20251003080000id_/http://example-scholarship.org/apply/", page(), None
+        r = closed_row()
+        self.assertEqual(go([r], web)["found"], 1)
+
+    def test_redirect_away_from_the_page_is_not_read(self):
+        for final in ("https://web.archive.org/web/20251003080000id_/https://other.org/",
+                      "https://web.archive.org/web/20251003080000/" + URL,      # not the raw form
+                      "https://www.example-scholarship.org/apply"):
+            def web(url, final=final):
+                if url.startswith(ac.CDX_ENDPOINT):
+                    return 200, url, cdx("20251001120000"), None
+                return 200, final, page(), None
+            r = closed_row()
+            go([r], web)
+            self.assertEqual((r["archive_lookup"]["outcome"], r["archive_lookup"]["reason"]),
+                             (ac.FETCH_FAILED, "web:redirect_off_capture"), final)
+
+    def test_looks_up_the_page_the_deadline_was_quoted_from(self):
+        deep = "https://www.example-scholarship.org/programmes/graduate"
+        r = closed_row(official_url="https://www.example-scholarship.org/programs/",
+                       official_evidence={"deadline": {"quote": "Deadline 15 October 2026.", "url": deep}})
+        self.assertEqual(ac.lookup_url(r), deep)
+        web = FakeWeb(cdx_body=cdx("20251001120000", original=deep))
+        self.assertEqual(go([r], web)["found"], 1)
+        self.assertIn("graduate", web.asked[0])
+        for other in ("https://unstop.com/x", "https://another-site.org/deadline"):
+            r2 = closed_row(official_evidence={"deadline": {"quote": "q", "url": other}})
+            self.assertEqual(ac.lookup_url(r2), URL, other)
+
+    def test_default_fetch_gives_cdx_a_long_timeout_and_exact_mode(self):
+        from unittest import mock
+        with mock.patch("core.webfetch.fetch_page", return_value=(200, "u", "[]", None)) as fp:
+            runner.default_fetch(ac.cdx_query(URL, "2026-10-15"))
+            runner.default_fetch(ac.capture_url("20251001120000", URL))
+        self.assertEqual(fp.call_args_list[0].kwargs, {"exact": True, "timeout": runner.CDX_TIMEOUT})
+        self.assertEqual(fp.call_args_list[1].kwargs, {"exact": True, "timeout": None})
+
+    def test_cdx_query_asks_one_capture_per_day_and_few_fields(self):
+        q = ac.cdx_query(URL, "2026-10-15")
+        self.assertIn("collapse=timestamp%3A8", q)
+        self.assertIn("fl=timestamp%2Coriginal%2Cmimetype%2Cstatuscode", q)
+        body = json.dumps([["timestamp", "original", "mimetype", "statuscode"],
+                           ["20251001120000", URL, "text/html", "200"]])
+        self.assertEqual(ac.parse_cdx(body, URL, "2026-10-15"), [("20251001120000", URL)])
 
 
 class GapRuleTest(unittest.TestCase):

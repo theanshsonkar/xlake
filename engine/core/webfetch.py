@@ -155,7 +155,7 @@ def _robots_ok(url: str) -> bool:
         return True
 
 
-def _one(url, user_agent, opener, sleep, polite):
+def _one(url, user_agent, opener, sleep, polite, timeout=None):
     """GET one URL following redirects and 429/503 retries.
 
     Returns (status, final_url, html, error, tls_exc)."""
@@ -167,7 +167,7 @@ def _one(url, user_agent, opener, sleep, polite):
         try:
             req = urllib.request.Request(current, headers=headers(user_agent))
             try:
-                with opener(req, TIMEOUT) as resp:
+                with opener(req, timeout or TIMEOUT) as resp:
                     return resp.getcode(), current, _read(resp), None, None
             except urllib.error.HTTPError as e:
                 code = e.code
@@ -205,10 +205,11 @@ def _one(url, user_agent, opener, sleep, polite):
 
 def fetch_page(url: str, opener: Optional[Callable] = None,
                sleep: Callable[[float], None] = time.sleep,
-               polite: Optional[bool] = None, ua_fallback: bool = True
+               polite: Optional[bool] = None, exact: bool = False, timeout: Optional[float] = None
                ) -> Tuple[Optional[int], str, str, Optional[str]]:
-    """GET ``url`` politely (robots, throttle). ``ua_fallback=False`` returns a 403 as is
-    instead of retrying with other user agents (for sources that must never be pushed)."""
+    """GET ``url`` politely (robots, throttle). ``exact=True`` fetches only this URL with the
+    bot user agent: no www variant on a TLS error and no other user agent on a 403 (for
+    sources that must never be pushed). ``timeout`` overrides ``TIMEOUT`` (seconds)."""
     opener = opener or _default_opener
     if polite is None:
         polite = opener is _default_opener
@@ -220,12 +221,12 @@ def fetch_page(url: str, opener: Optional[Callable] = None,
     if not ok:
         return None, url, "", why
 
-    status, final, html, err, tls = _one(url, BOT_UA, opener, sleep, polite)
-    if tls is not None:
+    status, final, html, err, tls = _one(url, BOT_UA, opener, sleep, polite, timeout)
+    if tls is not None and not exact:
         alt = _www_variant(url)
         if alt:
             status, final, html, err, _ = _one(alt, BOT_UA, opener, sleep, polite)
-    if status == 403 and ua_fallback and (not polite or _robots_ok(final)):
+    if status == 403 and not exact and (not polite or _robots_ok(final)):
         s2, f2, h2, e2, _ = _one(final, BROWSER_UA, opener, sleep, polite)
         if s2 is not None and s2 < 400:
             return s2, f2, h2, e2
