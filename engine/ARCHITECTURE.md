@@ -101,8 +101,12 @@ An item's `extra_domains` that another item also lists are portal domains (`port
 ## Deadline audit
 `pipeline/deadline_audit.py` checks every served row with a deadline against its own evidence quote (the
 deadline quote, else the status quote, else a hackathon's source date fields) and gives it one class: ok,
-opening_date_as_deadline, event_date_as_deadline, date_not_in_quote, no_quote, range_start, ambiguous (no cue,
-a single date under a window label, or a yearless date inferred more than 273 days after the check). Date labels
+opening_date_as_deadline, event_date_as_deadline, date_not_in_quote, no_quote, range_start, year_rolled (the quote
+states no year and the deadline is not the current cycle `infer_year` gives at the row's check), ambiguous (no cue
+or a single date under a window label). A yearless date is always placed in the current cycle
+(`core/opportunity_text.infer_year`): passed at most 120 days ago it is the past deadline (the row closes,
+`last_deadline` is set and the cycle prediction takes over); passed longer ago it is next year's; a year the page
+states nearby wins. Yearless ranges are placed by their end. Date labels
 come from `core/opportunity_text.date_roles`, the same cue lists the parser uses: each date takes the role
 (deadline, window, opening, event) of the cue nearest it on its label side; a block is label-after-date
 ("7 January. Applications open. 15 February. Deadline.") only when its first date has no label before it.

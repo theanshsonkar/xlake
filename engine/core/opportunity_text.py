@@ -98,9 +98,40 @@ _ORD = r"(?:st|nd|rd|th)?"
 
 _PAST_HINT = re.compile(r"\b(?:closed|ended|passed|expired|concluded|was|were)\b", re.I)
 
+# A yearless date that passed at most this many days ago is the cycle that just
+# closed, never next year's: the page has not stated the next cycle yet.
+RECENT_PAST_DAYS = 120
+
+
+def infer_year(month: int, day: int, today: date, past_hint: bool = False) -> date:
+    """The occurrence of a yearless month/day that a page read on ``today`` means.
+
+    The current cycle, never pushed forward to look live: a date that passed at
+    most ``RECENT_PAST_DAYS`` ago is that past date (across a new year too: "20
+    December" read on 5 January is last December); an earlier passed date is next
+    year's ("15 January" read in November); otherwise this year's coming date.
+    Past-tense text (``past_hint``) always means the last occurrence. Raises
+    ValueError for an impossible date (29 February in a common year)."""
+    def at(year):
+        return date(year, month, day)
+    if past_hint:
+        candidate = at(today.year)
+        return candidate if candidate <= today else at(today.year - 1)
+    for year in (today.year + 1, today.year, today.year - 1):
+        try:
+            candidate = at(year)
+        except ValueError:
+            continue
+        if candidate <= today and (today - candidate).days <= RECENT_PAST_DAYS:
+            return candidate  # the most recent past occurrence, still within reach
+    candidate = at(today.year)
+    return candidate if candidate >= today else at(today.year + 1)
+
+
 def _infer_date(month: str, day: str, year: Optional[str], nearby_year: Optional[int],
                 today: Optional[date], past_hint: bool) -> Tuple[Optional[date], bool]:
-    """Build a date; infer a missing year (nearby year, else next/last occurrence)."""
+    """Build a date; a missing year comes from ``nearby_year`` (the page states it),
+    else ``infer_year`` (when ``today`` is given)."""
     month_no = _month_number(month) if not str(month).isdigit() else int(month)
     try:
         if year:
@@ -109,15 +140,21 @@ def _infer_date(month: str, day: str, year: Optional[str], nearby_year: Optional
             return date(nearby_year, month_no, int(day)), False
         if today is None:
             return None, False
-        candidate = date(today.year, month_no, int(day))
-        if past_hint:
-            if candidate > today:
-                candidate = date(today.year - 1, month_no, int(day))
-        elif candidate < today:
-            candidate = date(today.year + 1, month_no, int(day))
-        return candidate, True
+        return infer_year(month_no, int(day), today, past_hint), True
     except ValueError:
         return None, False
+
+def _range_start(start: date, end: date) -> date:
+    """``start``'s month/day in the latest year that does not put it after ``end``."""
+    for year in (end.year, end.year - 1):
+        try:
+            candidate = date(year, start.month, start.day)
+        except ValueError:  # 29 February
+            candidate = date(year, start.month, 28)
+        if candidate <= end:
+            return candidate
+    return start
+
 
 def parse_dates(text: str, nearby_year: Optional[int] = None, today: Optional[date] = None,
                 past_hint: Optional[bool] = None) -> List[Dict]:
@@ -150,13 +187,10 @@ def parse_dates(text: str, nearby_year: Optional[int] = None, today: Optional[da
         start, inf1 = _infer_date(match.group("sm"), match.group("sd"), match.group("year"), nearby_year, today, past_hint)
         end, inf2 = _infer_date(match.group("em") or match.group("sm"), match.group("ed"), match.group("year"), nearby_year, today, past_hint)
         if start and end:
-            if end < start and inf1 and inf2:
-                # "November 1 - February 10" with no year: the end is the inferred
-                # occurrence, the range began in the year before it.
-                try:
-                    start = date(start.year - 1, start.month, start.day)
-                except ValueError:  # 29 February
-                    start = date(start.year - 1, start.month, 28)
+            if inf1 and inf2:
+                # A yearless range is placed by its end ("November 1 - February 10":
+                # the end is the inferred occurrence, the range began before it).
+                start = _range_start(start, end)
             add(match, (start, end), True, inf1 or inf2)
     iso_re = re.compile(r"\b(?P<year>20\d{2})-(?P<month>\d{2})-(?P<day>\d{2})\b")
     for match in iso_re.finditer(text):

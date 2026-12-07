@@ -18,7 +18,9 @@ class TestOpportunityText(unittest.TestCase):
     def test_date_without_year_needs_hint_or_today(self):
         self.assertEqual(ot.parse_dates("Deadline: October 16"), [])
         self.assertEqual(ot.parse_dates("Deadline: October 16", nearby_year=2027)[0]["start"], date(2027, 10, 16))
-        self.assertEqual(ot.parse_dates("Deadline: October 16", today=TODAY)[0]["start"], date(2027, 10, 16))
+        # October 16 passed 29 days before TODAY: the cycle that just closed, not next year's.
+        self.assertEqual(ot.parse_dates("Deadline: October 16", today=TODAY)[0]["start"], date(2026, 10, 16))
+        self.assertEqual(ot.parse_dates("Deadline: January 16", today=TODAY)[0]["start"], date(2027, 1, 16))
 
     def test_past_hint_rolls_year_back(self):
         got = ot.parse_dates("Applications closed on October 16", today=TODAY)

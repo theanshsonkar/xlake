@@ -17,10 +17,10 @@ source date fields a hackathon row was built from). Each row gets one class:
   date_not_in_quote         the quote does not write the date out
   no_quote                  the row has no evidence quote for its deadline
   range_start               the deadline is the first date of a range
-  ambiguous                 no cue labels the date, a single date under a window label,
-                            or the year is not stated and the inferred date is more than
-                            ``YEAR_SAFE_DAYS`` after the row's check (a passed date rolled
-                            a year ahead)
+  year_rolled               the quote states no year for the date and the deadline is not
+                            the current cycle ``infer_year`` gives at the row's check (a
+                            date that passed weeks ago, served as next year's)
+  ambiguous                 no cue labels the date, or a single date under a window label
 
 Date labels come from ``core.opportunity_text.date_roles`` (the same cue lists the
 parser uses). Benchmark items with ``closes_month`` that match a served row are
@@ -37,14 +37,13 @@ from datetime import date, datetime
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core.opportunity_text import date_roles  # noqa: E402
+from core.opportunity_text import date_roles, infer_year  # noqa: E402
 from pipeline import coverage, rowshape  # noqa: E402
 
 CLASSES = ("ok", "opening_date_as_deadline", "event_date_as_deadline", "date_not_in_quote",
-           "no_quote", "range_start", "ambiguous")
+           "no_quote", "range_start", "year_rolled", "ambiguous")
 CATEGORIES = coverage.CATEGORIES
 EXAMPLES_PER_CLASS = 5
-YEAR_SAFE_DAYS = 273  # a yearless date inferred further ahead than ~9 months is a passed date rolled forward
 BENCH_TOLERANCE_MONTHS = coverage.DATE_TOLERANCE_MONTHS
 _TIMESTAMP = re.compile(r"\b(20\d{2}-\d{2}-\d{2})T[\d:.]+(?:Z|[+-]\d{2}:?\d{2})?")
 _YEAR = re.compile(r"\b20\d{2}\b")
@@ -123,9 +122,13 @@ def classify(row, today=None):
     judged = [(_judge(d, want), d) for d in matches]
     (cls, reason), item = min(judged, key=lambda j: CLASSES.index(j[0][0]))
     if cls == "ok" and not _YEAR.search(item.get("quote") or ""):
-        ahead = (want - _checked(row, today)).days
-        if ahead > YEAR_SAFE_DAYS:
-            return dict(out, cls="ambiguous", reason="year not stated; inferred {} days after the check".format(ahead))
+        checked = _checked(row, today)
+        try:
+            current = infer_year(want.month, want.day, checked)
+        except ValueError:
+            current = want
+        if current != want:
+            return dict(out, cls="year_rolled", reason="year not stated; read on {} it is {}".format(checked, current))
     return dict(out, cls=cls, reason=reason)
 
 
