@@ -142,6 +142,7 @@ jobs:
       # Applies the >50% row-drop guard, keeps only this category's rows and
       # writes the step summary (rows/live/ended/% deadline, logo, description, funding).
       - name: Finalize shard + summary
+        id: finalize
         env:
           # Official-link finder (pipeline/official_links): page fetches per run for this shard.
           XLAKE_OFFICIAL_LINK_FETCHES: "60"
@@ -153,12 +154,17 @@ jobs:
           python3 -m pipeline.shard_run finalize --category "$CAT" $FORCE
 
       - name: Write shard to S3
+        id: s3
         if: ${{ !inputs.dry_run }}
         run: |
           aws s3 cp "data/lake/shards/$CAT.json" "s3://$AWS_S3_BUCKET/lake/shards/$CAT.json"
           aws s3 cp "data/lake/shards/$CAT.json" "s3://$AWS_S3_BUCKET/archive/shards/$CAT-$(date -u +%Y%m%dT%H%M%SZ).json"
 
+      # Supabase is the legacy projection: when it fails (it returns HTTP 500 at times), the
+      # job still fails visibly, but D1 (the serving store) and the operational commit run
+      # whenever the shard itself was written (!cancelled() + the s3 / finalize outcome).
       - name: Publish to Supabase (scoped)
+        id: supabase
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
@@ -175,7 +181,7 @@ jobs:
 
 
       - name: Sync to Cloudflare D1
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !cancelled() && !inputs.dry_run && steps.s3.outcome == 'success' }}
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -194,7 +200,7 @@ jobs:
           fi
 
       - name: Sync to Cloudflare D1
-        if: ${{ inputs.dry_run }}
+        if: ${{ !cancelled() && inputs.dry_run && steps.finalize.outcome == 'success' }}
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -207,7 +213,7 @@ jobs:
           python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run $FORCE
 
       - name: Commit operational files
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !cancelled() && !inputs.dry_run && steps.s3.outcome == 'success' }}
         run: |
           set -euo pipefail
           git config user.name  "opportunity-lake-bot"
