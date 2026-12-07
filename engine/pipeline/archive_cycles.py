@@ -18,7 +18,14 @@ so its read timeout is ``CDX_TIMEOUT``. robots, 403 or 429 / 5xx from the archiv
 ``CDX_FAIL_STOP`` CDX failures in a row, stop the lookups for the rest of the run (the row in
 hand is recorded ``blocked`` or ``fetch_failed``; the rest are ``deferred``). Nothing is bypassed.
 
-Env: ``XLAKE_ARCHIVE_LOOKUPS`` (rows looked up per run per category, default 25),
+Within a run every URL is fetched at most once: rows that share a page (listing rows) share one
+CDX query spanning their windows and the captures it read; each row still does its own name and
+date match. A listing row (``listing_id``) is matched only by its own block on the archived
+listing, read with the listing's rules (``official_listings.archived_row``); a date elsewhere on
+the page is never its deadline.
+
+Env: ``XLAKE_ARCHIVE_LOOKUPS`` (pages looked up per run per category, default 25; rows on a
+page already looked up in the run cost nothing),
 ``XLAKE_ARCHIVE_DELAY`` (seconds between requests, default and minimum 2).
 """
 from __future__ import annotations
@@ -36,7 +43,7 @@ MIN_DELAY = 2.0
 CDX_TIMEOUT = 45.0   # seconds; capture pages use webfetch.TIMEOUT
 CDX_FAIL_STOP = 3    # CDX failures in a row before the run stops asking
 TOP_REASONS = 3
-COUNT_KEYS = ("looked_up", "found", "no_capture", "no_match", "failed", "blocked", "deferred", "skipped_until",
+COUNT_KEYS = ("looked_up", "pages", "found", "no_capture", "no_match", "failed", "blocked", "deferred", "skipped_until",
               "requests")
 
 FetchResult = Tuple[Optional[int], str, str, Optional[str]]  # like core.webfetch.fetch_page
@@ -75,11 +82,22 @@ class _Archive:
         self.fetch, self.delay, self.sleep = fetch, delay, sleep
         self.requests = 0
         self.final = ""
+        self.cache: Dict[str, Tuple[str, str, str, str]] = {}
+
+    def cached(self, url: str) -> bool:
+        return url in self.cache
 
     def get(self, url: str, allow_empty: bool = False) -> Tuple[str, str, str]:
         """(kind, body, reason): kind 'ok' | 'miss' (404/410) | 'failed'; ``reason`` is
         ``archive_cycles.reason_kind``. Raises ``_Stop`` on robots / 403 (blocked) and
-        429 / 5xx (fetch_failed). ``self.final`` is the answer's URL after redirects."""
+        429 / 5xx (fetch_failed). ``self.final`` is the answer's URL after redirects.
+        Each URL is fetched at most once per run (rows sharing a page share its answers)."""
+        if url not in self.cache:
+            self.cache[url] = self._get(url, allow_empty)
+        kind, body, reason, self.final = self.cache[url]
+        return kind, body, reason
+
+    def _get(self, url: str, allow_empty: bool) -> Tuple[str, str, str, str]:
         if self.requests:
             self.sleep(self.delay)
         self.requests += 1
@@ -87,8 +105,8 @@ class _Archive:
         try:
             status, final, body, err = self.fetch(url)
         except Exception as exc:  # noqa: BLE001 - a fetch error is a failed read, never a crash
-            return "failed", "", ac.reason_kind(exc) if "time" in str(exc).lower() else "exception"
-        self.final = final or url
+            return "failed", "", ac.reason_kind(exc) if "time" in str(exc).lower() else "exception", url
+        final = final or url
         stage = "cdx:" if url.startswith(ac.CDX_ENDPOINT) else "web:"
         if err and str(err).startswith("robots"):
             raise _Stop(ac.BLOCKED, stage + "robots")
@@ -97,12 +115,12 @@ class _Archive:
         if status == 429 or (status is not None and status >= 500):
             raise _Stop(ac.FETCH_FAILED, stage + "http_%d" % status)
         if status in (404, 410):
-            return "miss", "", "http_%d" % status
+            return "miss", "", "http_%d" % status, final
         if err or status is None or status >= 400:
-            return "failed", "", ac.reason_kind(err, status)
+            return "failed", "", ac.reason_kind(err, status), final
         if not ((body or "").strip() or allow_empty):
-            return "failed", "", "empty"
-        return "ok", body, ""
+            return "failed", "", "empty", final
+        return "ok", body, "", final
 
 
 def _names_programme(html: str, row: Dict) -> bool:
@@ -110,19 +128,33 @@ def _names_programme(html: str, row: Dict) -> bool:
     return bool(official_link.names_title(html, title, row.get("organizer") or row.get("organiser")))
 
 
+def _listing_window(html: str, row: Dict, captured_on: date) -> Optional[Dict]:
+    """A listing row's deadline from its OWN block on the archived listing (the listing's
+    rules, the same programme_id); never a date from another scheme's block."""
+    from categories import official_listings
+    block = official_listings.archived_row(html, row, captured_on)
+    if not block or not block.get("deadline"):
+        return None
+    return {"end": date.fromisoformat(block["deadline"]), "quote": block.get("deadline_quote") or ""}
+
+
 def _read_capture(html: str, row: Dict, recorded: str, captured_on: date) -> Optional[Dict]:
     from categories import programme_core
+    if row.get("listing_id"):
+        window = _listing_window(html, row, captured_on)
+        return ac.match_cycle([window], recorded) if window else None
     if not _names_programme(html, row):
         return None
     return ac.match_cycle(programme_core.past_deadline_windows(html, captured_on), recorded)
 
 
-def lookup_row(row: Dict, archive: _Archive, today: date, checked_at: str) -> str:
-    """Look one row up; returns its outcome (raises ``_Stop`` after recording it)."""
+def lookup_row(row: Dict, archive: _Archive, today: date, checked_at: str, cdx_url: Optional[str] = None) -> str:
+    """Look one row up; returns its outcome (raises ``_Stop`` after recording it). ``cdx_url``
+    is the page's shared CDX query (default: this row's own window)."""
     recorded = ac.recorded_deadline(row, today)
     url = ac.lookup_url(row)
     try:
-        kind, body, why = archive.get(ac.cdx_query(url, recorded), allow_empty=True)
+        kind, body, why = archive.get(cdx_url or ac.cdx_query(url, recorded), allow_empty=True)
         if kind == "miss":
             ac.record_outcome(row, ac.NO_CAPTURE, checked_at, today)
             return ac.NO_CAPTURE
@@ -184,21 +216,30 @@ def run(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str], Fe
         else:
             counts["skipped_until"] += 1
     todo.sort(key=lambda r: (ac.recorded_deadline(r, today), str(r.get("programme_id") or "")))
+    # Rows on one page (a listing) share one CDX query spanning their windows.
+    span: Dict[str, List[str]] = {}
+    for row in todo:
+        span.setdefault(ac.lookup_url(row), []).append(ac.recorded_deadline(row, today))
+    query = {u: ac.cdx_query(u, min(d), max(d)) for u, d in span.items()}
     archive = _Archive(fetch, delay, sleep)
     for row in todo:
-        if counts["stopped"] or counts["looked_up"] >= cap:
+        cdx_url = query[ac.lookup_url(row)]
+        fresh = not archive.cached(cdx_url)
+        if counts["stopped"] or (fresh and counts["pages"] >= cap):
             counts["deferred"] += 1
             continue
         counts["looked_up"] += 1
+        counts["pages"] += fresh
         try:
-            outcome = lookup_row(row, archive, today, checked_at)
+            outcome = lookup_row(row, archive, today, checked_at, cdx_url)
         except _Stop as stop:
             outcome, counts["stopped"] = stop.outcome, stop.reason
         counts["failed" if outcome == ac.FETCH_FAILED else outcome] += 1
         if outcome in (ac.FETCH_FAILED, ac.BLOCKED):
             why = _fail_reason(row)
             reasons[why] = reasons.get(why, 0) + 1
-        cdx_fails = cdx_fails + 1 if outcome == ac.FETCH_FAILED and _fail_reason(row).startswith("cdx:") else 0
+        if fresh:  # a shared page's cached CDX failure counts once
+            cdx_fails = cdx_fails + 1 if outcome == ac.FETCH_FAILED and _fail_reason(row).startswith("cdx:") else 0
         if cdx_fails >= CDX_FAIL_STOP and not counts["stopped"]:
             counts["stopped"] = "cdx_failing"
     counts["requests"] = archive.requests
