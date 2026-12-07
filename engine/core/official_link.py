@@ -248,6 +248,17 @@ def find_official_site(html: Any, organizer: Any = None, organizer_domain: Any =
 
 
 # --------------------------------------------------------------------------- confirmation
+def names_title(page: Any, title: Any, organiser: Any = None) -> List[str]:
+    """The distinctive title tokens a page carries when it names the opportunity (the fixed
+    threshold ``confirm`` uses), else []. ``page`` is HTML, plain text or a set of page words."""
+    tokens = title_tokens(title, organiser)
+    if not tokens:
+        return []
+    words = page if isinstance(page, (set, frozenset)) else set(_words(_page_text(str(page or ""))))
+    matched = [t for t in tokens if t in words]
+    return matched if len(matched) >= _title_needed(len(tokens)) else []
+
+
 def _page_text(page: str) -> str:
     if "<" not in page:
         return page
@@ -297,12 +308,10 @@ def confirm(page: Any, title: Any, organiser: Any, candidate_url: Any, organiser
     if not url or not isinstance(page, str) or not page.strip() or is_excluded_host(aggregators.host_of(url)):
         return None
     tokens = title_tokens(title, organiser)
-    if not tokens:
-        return None
     text = _page_text(page)
     page_words = set(_words(text))
-    matched = [t for t in tokens if t in page_words]
-    if len(matched) < _title_needed(len(tokens)):
+    matched = names_title(page_words, title, organiser)
+    if not matched:
         return None
     reg = registrable(url)
     org = organiser_tokens(organiser)
