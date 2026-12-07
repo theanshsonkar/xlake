@@ -357,8 +357,11 @@ class TestHackathonQuality(unittest.TestCase):
         self.assertEqual(row["organizer_domain"], "s3.hackprix.tech")
         self.assertEqual((row["region"], row["mode"]), ("India", "in-person"))
         self.assertEqual(row["location"], "Hyderabad, Telangana")
-        self.assertEqual((row["start_date"], row["end_date"], row["deadline"]), ("2026-09-13", "2026-09-14", "2026-09-14"))
-        self.assertEqual(row["deadline_basis"], "event_end")
+        # Only event dates are stated: they are never the deadline.
+        self.assertEqual((row["start_date"], row["end_date"]), ("2026-09-13", "2026-09-14"))
+        self.assertIsNone(row["deadline"])
+        self.assertIsNone(row["registration_deadline"])
+        self.assertIsNone(row["deadline_basis"])
         self.assertEqual(row["status"], "upcoming")
         self.assertIsNone(row["funding"])
         digital = rows["Digital Jam"]
