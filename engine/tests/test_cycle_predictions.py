@@ -160,6 +160,37 @@ class EvidenceRuleTest(unittest.TestCase):
         return r
 
 
+class WhyNotTest(unittest.TestCase):
+    """settle_predictions reports, per closed programme row left closed, the first failing gate."""
+
+    def test_breakdown(self):
+        rows = [closed_row(programme_id="a", cycles=[]),                       # one_cycle (its own deadline)
+                closed_row(programme_id="b", cycles=[], deadline=None),        # no_history
+                closed_row(programme_id="c", cycles=[                          # history_spacing
+                    {"opens": None, "deadline": "2025-03-01", "first_seen": "x"},
+                    {"opens": None, "deadline": "2025-07-01", "first_seen": "x"}]),
+                closed_row(programme_id="d", lifecycle_reason="source_removed"),
+                closed_row(programme_id="e", official_url="https://unstop.com/x"),
+                closed_row(programme_id="f", official_evidence={}),            # no_quote
+                closed_row(programme_id="g", discontinued=True),
+                closed_row(programme_id="h"),                                  # predicted
+                closed_row(programme_id="i", lifecycle=L.OPEN, lifecycle_reason=None, deadline="2027-02-01"),
+                {"record_type": "job"}]
+        s = run(rows)
+        self.assertEqual(s["predicted"], 1)
+        self.assertEqual(s["why_not"], {
+            "one_cycle": 1, "no_history": 1, "history_spacing": 1,
+            "reason_not_predictable:source_removed": 1, "aggregator": 1, "no_quote": 1, "discontinued": 1})
+        self.assertEqual(cycles.why_not_text({"b": 1, "a": 1, "c": 3}, top=2), "c=3 a=1")
+        self.assertEqual(cycles.why_not_text({}), "none")
+
+    def test_expired_before(self):
+        r = pattern_row()
+        run([r])
+        run([r], date(2027, 3, 4))
+        self.assertEqual(run([r], date(2027, 3, 5))["why_not"], {"expired_before": 1})
+
+
 class PredictionLifeTest(unittest.TestCase):
     def test_idempotent_kept(self):
         r = closed_row()

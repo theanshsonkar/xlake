@@ -160,7 +160,7 @@ class IntegrationTest(unittest.TestCase):
         self.assertEqual(s, {"rows_with_history": 1, "changed": 1, "predicted": 1,
                                  "overdue": 0, "overdue_lines": [],
                                  "next_cycle": {"predicted": 0, "kept": 0, "expired": 0,
-                                                "withdrawn": 0, "upcoming": 0}})
+                                                "withdrawn": 0, "upcoming": 0, "why_not": {}}})
         self.assertNotIn("cycles", rows[1])
 
     def test_rowshape(self):

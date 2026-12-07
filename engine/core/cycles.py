@@ -350,19 +350,51 @@ def _evidence(row: dict, pred: dict) -> Optional[dict]:
     return None
 
 
-def build_prediction(row: dict, today) -> Optional[dict]:
-    """The prediction a CLOSED row may be served with, or None (no evidence, or the
-    expected opening is not within (today, today + PREDICT_HORIZON_DAYS])."""
+def _history_gate(row: dict, td: date) -> Optional[str]:
+    """Why the cycle history alone does not support a prediction (None: it does)."""
+    past = sorted(c["deadline"] for c in (row.get("cycles") or [])
+                  if isinstance(c, dict) and _iso(c.get("deadline")) and c["deadline"] < td.isoformat())
+    if not past:
+        return "no_history"
+    if len(past) < 2:
+        return "one_cycle"
+    dls = [date.fromisoformat(d) for d in past]
+    if any(not 330 <= (b - a).days <= 400 for a, b in zip(dls, dls[1:])):
+        return "history_spacing"
+    return None
+
+
+def judge(row: dict, today) -> tuple:
+    """(prediction, None) for a CLOSED row that may be served as a predicted next
+    cycle, else (None, the first gate that fails). Gates in order: aggregator,
+    withheld, duplicate, discontinued, deadline_ahead, no_history / one_cycle /
+    history_spacing (when there is no official statement either), no_quote,
+    opening_past, beyond_horizon."""
     td = _today(today)
-    if not eligible(row):
-        return None
+    if row.get("record_type") != "programme":
+        return None, "not_programme"
+    if not _official(row.get("official_url")):
+        return None, "aggregator"
+    if lifecycle.withheld(row):
+        return None, "withheld"
+    if row.get("is_duplicate") is True:
+        return None, "duplicate"
+    if row.get("discontinued"):
+        return None, "discontinued"
+    cur = _first_iso(row, "deadline", "registration_deadline")
+    if cur and cur >= td.isoformat():
+        return None, "deadline_ahead"
     pred = predict_next(row, td)
     if not pred:
-        return None
+        return None, _history_gate(row, td) or "no_prediction"
     evidence = _evidence(row, pred)
+    if not evidence:
+        return None, "no_quote"
     anchor = _anchor(pred)
-    if not evidence or anchor is None or not td < anchor <= td + timedelta(days=PREDICT_HORIZON_DAYS):
-        return None
+    if anchor is None or anchor <= td:
+        return None, "opening_past"
+    if anchor > td + timedelta(days=PREDICT_HORIZON_DAYS):
+        return None, "beyond_horizon"
     out = {"status": lifecycle.PREDICTED, "basis": BASIS_NAMES[pred["basis"]],
            "expected_opens": pred.get("expected_opens"), "expected_deadline": pred.get("expected_deadline"),
            "cycles_seen": pred.get("cycles_seen") or 0, "evidence": evidence,
@@ -370,7 +402,12 @@ def build_prediction(row: dict, today) -> Optional[dict]:
     if pred.get("expected_opens_precision"):
         out["expected_opens_precision"] = pred["expected_opens_precision"]
     out["expires_after"] = _expires_after(out).isoformat()
-    return out
+    return out, None
+
+
+def build_prediction(row: dict, today) -> Optional[dict]:
+    """The prediction a CLOSED row may be served with, or None (see ``judge``)."""
+    return judge(row, today)[0]
 
 
 def _move_past_deadline(row: dict, td: date) -> None:
@@ -391,9 +428,12 @@ def _end(row: dict, status: str, now: str, reason: str) -> None:
     lifecycle.transition(row, lifecycle.PREDICTION_EXPIRED, now, reason=reason)
 
 
-def settle_prediction(row: dict, today, now: Optional[str] = None) -> Optional[str]:
-    """Settle one row's served prediction. Returns "predicted" (closed -> upcoming
-    now), "kept" (still predicted), "expired" / "withdrawn" (ended), or None."""
+def settle_prediction(row: dict, today, now: Optional[str] = None) -> tuple:
+    """Settle one row's served prediction. Returns (outcome, why): outcome is
+    "predicted" (closed -> upcoming now), "kept" (still predicted), "expired" /
+    "withdrawn" (ended) or None; ``why`` is, for a closed row left closed, the
+    first gate that failed (``judge`` gates, ``reason_not_predictable:<reason>``,
+    ``expired_before``), else None."""
     td = _today(today)
     now = now or td.isoformat()
     pred = row.get("cycle_prediction") if isinstance(row.get("cycle_prediction"), dict) else None
@@ -401,52 +441,63 @@ def settle_prediction(row: dict, today, now: Optional[str] = None) -> Optional[s
         exp = _iso((pred or {}).get("expires_after"))
         if not exp or td > date.fromisoformat(exp):
             _end(row, "expired", now, "prediction_expired")
-            return "expired"
+            return "expired", None
         if not eligible(row):
             _end(row, "withdrawn", now, "prediction_withdrawn")
-            return "withdrawn"
-        return "kept"
+            return "withdrawn", None
+        return "kept", None
     if not lifecycle.has_verdict(row) or lifecycle.state(row) != lifecycle.CLOSED:
         if pred and pred.get("status") == lifecycle.PREDICTED:
             row.pop("cycle_prediction")  # a read showed it live (or unverified): moot
-        return None
+        return None, None
     if pred and pred.get("status") == lifecycle.PREDICTED:
         # A read closed the predicted row (SEEN_CLOSED, WITHDRAWN, HIDDEN ...). Still
         # closed on or after the expected opening: the prediction was wrong.
         anchor = _anchor(pred)
         if anchor is not None and anchor <= td:
             _end(row, "expired", now, "prediction_expired")
-            return "expired"
+            return "expired", None
         row.pop("cycle_prediction")  # closed before the expected opening: re-judged below
         pred = None
     if pred:  # expired or withdrawn: not again until a newer past cycle is seen
         last = _last_past_deadline(row, td)
         if not (last and (not pred.get("based_on") or last > pred["based_on"])):
-            return None
+            return None, "expired_before"
     if lifecycle.reason(row) not in PREDICTABLE_REASONS:
-        return None
-    new = build_prediction(row, td)
+        return None, "reason_not_predictable:%s" % lifecycle.reason(row)
+    new, why = judge(row, td)
     if not new:
-        return None
+        return None, why
     row["cycle_prediction"] = new
     _move_past_deadline(row, td)
     lifecycle.transition(row, lifecycle.CYCLE_PREDICTED, now)
-    return "predicted"
+    return "predicted", None
 
 
-def settle_predictions(rows: List[dict], today, now: Optional[str] = None) -> Dict[str, int]:
+def settle_predictions(rows: List[dict], today, now: Optional[str] = None) -> Dict:
     """``settle_prediction`` for every programme row; counts per outcome plus
-    ``upcoming`` (rows in the predicted upcoming state after this run)."""
+    ``upcoming`` (rows in the predicted upcoming state after this run) and
+    ``why_not`` (closed rows left closed, per first failing gate)."""
     out = {"predicted": 0, "kept": 0, "expired": 0, "withdrawn": 0, "upcoming": 0}
+    why_not: Dict[str, int] = {}
     for r in rows:
         if r.get("record_type") != "programme":
             continue
-        res = settle_prediction(r, today, now)
+        res, why = settle_prediction(r, today, now)
         if res:
             out[res] += 1
+        if why:
+            why_not[why] = why_not.get(why, 0) + 1
         if lifecycle.is_predicted(r):
             out["upcoming"] += 1
+    out["why_not"] = why_not
     return out
+
+
+def why_not_text(why_not: Dict[str, int], top: int = 6) -> str:
+    """``gate=n`` for the most common gates, most first."""
+    items = sorted(why_not.items(), key=lambda kv: (-kv[1], kv[0]))
+    return " ".join("%s=%d" % kv for kv in items[:top]) or "none"
 
 
 def prediction_text(row: dict) -> Optional[str]:

@@ -133,7 +133,8 @@ def main(argv=None) -> int:
         "\ncycles: rows_with_history=%(rows_with_history)d changed=%(changed)d "
         "predicted=%(predicted)d overdue=%(overdue)d" % cy) + (
         "\nnext_cycle: predicted=%(predicted)d served_upcoming=%(served_upcoming)d "
-        "expired=%(expired)d withdrawn=%(withdrawn)d (predicted_upcoming=%(upcoming)d)" % nc) + "\n" + official_links.summary_line(cat, ol)
+        "expired=%(expired)d withdrawn=%(withdrawn)d (predicted_upcoming=%(upcoming)d)" % nc
+        + "\nnext_cycle why_not: " + cycles.why_not_text(nc["why_not"])) + "\n" + official_links.summary_line(cat, ol)
     for _l in cy.get("overdue_lines", []):
         text += "\n" + _l
     if lq["checked"]:
