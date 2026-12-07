@@ -12,13 +12,18 @@ categories and the jobs/internships shards share one rule and one runner:
   3. A confirmed record is (re)applied without fetching: ``official_url`` = the confirmed page,
      ``source_kind`` = ``official``, the aggregator stays in ``listed_on``.
   4. Every other active row that has an aggregator listing and no official link, or an unconfirmed
-     candidate, is checked within the run's fetch cap: stored candidate first, then candidates read
-     from the listing page; at most ``PER_ROW`` candidate pages per row; robots respected.
+     candidate, is checked within the run's fetch cap: never-checked rows before retries, then
+     stored candidate first, then nearest deadline; candidates read from the listing page; at most
+     ``PER_ROW`` candidate pages per row; robots respected.
+  5. A site that refuses us (HTTP 429 once, or HTTP 403 twice with no successful read in the run;
+     counted per registrable domain) is blocked for the rest of the run, like robots: rows behind
+     it are not fetched (``host_blocked``) and keep their record. Nothing is bypassed.
 
 Outcomes (``official_link.outcome``) and when the row is looked at again (``retry_after``):
 ``confirmed`` (kept; not refetched), ``not_confirmed`` / ``no_candidate`` / ``robots_blocked``
-(30 days), ``fetch_failed`` (next run). A failed or blocked fetch never changes liveness (this
-module never touches lifecycle fields) and never removes an official link.
+(30 days), ``fetch_failed`` (backoff: 1 day, doubling per consecutive failure up to 30 days;
+``fail_count`` and the last ``reason`` are stored). A failed or blocked fetch never changes
+liveness (this module never touches lifecycle fields) and never removes an official link.
 
 Env: ``XLAKE_OFFICIAL_LINK_FETCHES`` (fetch cap per run per shard, default 60),
 ``XLAKE_OFFICIAL_LINK_DELAY`` (seconds between fetches, default 1.0).
@@ -35,9 +40,13 @@ from core import official_link as ol
 
 DEFAULT_CAP = 60
 PER_ROW = 2
-RETRY_DAYS = {"not_confirmed": 30, "no_candidate": 30, "robots_blocked": 30, "fetch_failed": 0}
+RETRY_DAYS = {"not_confirmed": 30, "no_candidate": 30, "robots_blocked": 30}
+MAX_BACKOFF_DAYS = 30
 OUTCOMES = ("confirmed", "not_confirmed", "no_candidate", "fetch_failed", "robots_blocked")
 DEFINITE_MISS = (404, 410)
+REFUSED = (403, 429)
+HOST_REFUSALS = 2        # 403s from one domain (with no successful read) before it is blocked for the run
+TOP_FAIL_HOSTS = 3
 
 # (status, final_url, html, error) like core.webfetch.fetch_page
 FetchResult = Tuple[Optional[int], str, str, Optional[str]]
@@ -164,9 +173,15 @@ def due(row: Dict, today: date) -> bool:
     return not retry or retry <= today.isoformat()
 
 
+def backoff_days(fail_count: int) -> int:
+    """Days until a ``fetch_failed`` row is looked at again: 1, 2, 4, ... up to 30."""
+    return min(MAX_BACKOFF_DAYS, 2 ** max(0, fail_count - 1))
+
+
 def record_outcome(row: Dict, outcome: str, checked_at: str, today: date, listing: Optional[str],
-                   evidence: Optional[Dict] = None, tried: Iterable[str] = ()) -> Dict:
+                   evidence: Optional[Dict] = None, tried: Iterable[str] = (), reason: Optional[str] = None) -> Dict:
     """Store the result. Only ``confirmed`` changes links; failures only set a retry date."""
+    prev = _record(row)
     rec: Dict[str, Any] = {"outcome": outcome, "checked_at": checked_at, "listing": listing}
     tried = [u for u in tried if u][:PER_ROW + 1]
     if tried:
@@ -174,6 +189,12 @@ def record_outcome(row: Dict, outcome: str, checked_at: str, today: date, listin
     if outcome == "confirmed" and evidence:
         rec.update({k: evidence[k] for k in ("url", "quote", "deadline", "organiser_basis", "title_tokens")
                     if k in evidence})
+    elif outcome == "fetch_failed":
+        fails = int(prev.get("fail_count") or 0) + 1 if prev.get("outcome") == "fetch_failed" else 1
+        rec["fail_count"] = fails
+        if reason:
+            rec["reason"] = reason
+        rec["retry_after"] = (today + timedelta(days=backoff_days(fails))).isoformat()
     else:
         rec["retry_after"] = (today + timedelta(days=RETRY_DAYS.get(outcome, 30))).isoformat()
     row["official_link"] = rec
@@ -183,32 +204,97 @@ def record_outcome(row: Dict, outcome: str, checked_at: str, today: date, listin
 
 
 # --------------------------------------------------------------------------- runner
-def _fetch_kind(result: Any) -> Tuple[str, str]:
-    """('ok', html) | ('robots', '') | ('miss', '') definite 404/410 | ('failed', '')."""
+def _fetch_kind(result: Any) -> Tuple[str, str, str]:
+    """(kind, html, reason): kind 'ok' | 'robots' | 'miss' (definite 404/410) | 'refused' (403/429)
+    | 'failed'; reason is the error or ``http_<status>`` for anything but 'ok'."""
     try:
         status, _final, html, err = result
     except (TypeError, ValueError):
-        return "failed", ""
+        return "failed", "", "bad_result"
+    reason = str(err) if err else ("http_%d" % status if status else "no_status")
     if err and str(err).startswith("robots_disallow"):
-        return "robots", ""
+        return "robots", "", "robots"
     if status in DEFINITE_MISS:
-        return "miss", ""
-    if err or status is None or status >= 400 or not (html or "").strip():
-        return "failed", ""
-    return "ok", html
+        return "miss", "", reason
+    if status in REFUSED:
+        return "refused", "", "http_%d" % status
+    if err or status is None or status >= 400:
+        return "failed", "", reason
+    if not (html or "").strip():
+        return "failed", "", "empty"
+    return "ok", html, ""
+
+
+class _Fetcher:
+    """One run's fetches: the cap, polite delay, and per-domain refusals (a refusing domain is
+    blocked for the rest of the run and never fetched again in it)."""
+
+    def __init__(self, fetch: Callable[[str], FetchResult], cap: int, delay: float,
+                 sleep: Callable[[float], None]):
+        self.fetch, self.cap, self.delay, self.sleep = fetch, cap, delay, sleep
+        self.fetches = 0
+        self.refusals: Dict[str, int] = {}
+        self.read_ok: set = set()
+        self.blocked: List[str] = []
+        self.failures: Dict[str, Dict[str, int]] = {}  # domain -> reason -> count
+
+    @staticmethod
+    def domain(url: str) -> str:
+        return ol.registrable(url) or aggregators.host_of(url)
+
+    def budget(self) -> bool:
+        return self.fetches < self.cap
+
+    def is_blocked(self, url: Optional[str]) -> bool:
+        return bool(url) and self.domain(url) in self.blocked
+
+    def get(self, url: str) -> Tuple[str, str, str]:
+        dom = self.domain(url)
+        if dom in self.blocked:
+            return "host_blocked", "", "host_blocked"
+        if self.fetches:
+            self.sleep(self.delay)
+        self.fetches += 1
+        try:
+            kind, html, reason = _fetch_kind(self.fetch(url))
+        except Exception:  # noqa: BLE001 - a fetch error is a failed read, never a crash
+            kind, html, reason = "failed", "", "exception"
+        if kind == "ok":
+            self.read_ok.add(dom)
+        elif kind in ("failed", "refused"):
+            by = self.failures.setdefault(dom, {})
+            by[reason] = by.get(reason, 0) + 1
+        if kind == "refused":
+            self.refusals[dom] = self.refusals.get(dom, 0) + 1
+            if reason == "http_429" or (self.refusals[dom] >= HOST_REFUSALS and dom not in self.read_ok):
+                self.blocked.append(dom)
+        return kind, html, reason
+
+    def top_failures(self, n: int = TOP_FAIL_HOSTS) -> List[Tuple[str, int, str]]:
+        """[(domain, failures, most common reason)], most failures first."""
+        rows = [(d, sum(by.values()), max(by, key=lambda k: (by[k], k))) for d, by in self.failures.items()]
+        rows.sort(key=lambda r: (-r[1], r[0]))
+        return rows[:n]
+
+
+def _priority(row: Dict) -> Tuple:
+    """Never-checked rows before retries; then a stored candidate (one fetch); then nearest deadline."""
+    return (bool(_record(row)), not row.get("official_site"),
+            str(row.get("deadline") or row.get("registration_deadline") or "9999"))
 
 
 def recover(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str], FetchResult]] = None,
             cap: Optional[int] = None, delay: Optional[float] = None, now: Optional[datetime] = None,
-            previous: Iterable[Dict] = (), sleep: Callable[[float], None] = time.sleep) -> Dict[str, int]:
-    """Find and confirm official links for ``rows`` in place; returns the run's counts."""
+            previous: Iterable[Dict] = (), sleep: Callable[[float], None] = time.sleep) -> Dict[str, Any]:
+    """Find and confirm official links for ``rows`` in place; returns the run's counts (ints) plus
+    ``fail_hosts`` (top failing domains) and ``blocked_hosts`` (domains blocked for this run)."""
     fetch = fetch or default_fetch
     cap = fetch_cap() if cap is None else cap
     delay = fetch_delay() if delay is None else delay
     now = now or datetime.now(timezone.utc)
     today, checked_at = now.date(), now.isoformat(timespec="seconds")
-    counts = {k: 0 for k in ("candidates", *OUTCOMES, "skipped_until", "deferred", "reapplied", "demoted",
-                             "carried", "fetches")}
+    counts: Dict[str, Any] = {k: 0 for k in ("candidates", *OUTCOMES, "skipped_until", "retry_backoff", "deferred",
+                                             "host_blocked", "reapplied", "demoted", "carried", "fetches")}
     counts["carried"] = carry_forward(rows, previous)
     todo = []
     for row in rows:
@@ -219,38 +305,28 @@ def recover(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str]
         elif needs_check(row):
             if due(row, today):
                 todo.append(row)
+            elif _record(row).get("outcome") == "fetch_failed":
+                counts["retry_backoff"] += 1
             else:
                 counts["skipped_until"] += 1
-    # Rows with a stored candidate first (one fetch each), then by nearest deadline.
-    todo.sort(key=lambda r: (not r.get("official_site"), str(r.get("deadline") or r.get("registration_deadline")
-                                                              or "9999")))
-    state = {"fetches": 0}
-
-    def get(url: str) -> Tuple[str, str]:
-        if state["fetches"]:
-            sleep(delay)
-        state["fetches"] += 1
-        try:
-            return _fetch_kind(fetch(url))
-        except Exception:  # noqa: BLE001 - a fetch error is a failed read, never a crash
-            return "failed", ""
-
+    todo.sort(key=_priority)
+    fetcher = _Fetcher(fetch, cap, delay, sleep)
     for row in todo:
-        if state["fetches"] >= cap:
+        if not fetcher.budget():
             counts["deferred"] += 1
             continue
-        outcome = _check_row(row, get, lambda: state["fetches"] < cap, today, checked_at, counts)
-        if outcome:
-            counts[outcome] += 1
-        else:
-            counts["deferred"] += 1
-    counts["fetches"] = state["fetches"]
+        outcome = _check_row(row, fetcher, today, checked_at, counts)
+        counts[outcome or "deferred"] += 1
+    counts["fetches"] = fetcher.fetches
+    counts["fail_hosts"] = fetcher.top_failures()
+    counts["blocked_hosts"] = list(fetcher.blocked)
     return counts
 
 
-def _check_row(row: Dict, get: Callable[[str], Tuple[str, str]], budget: Callable[[], bool], today: date,
-               checked_at: str, counts: Dict[str, int]) -> Optional[str]:
-    """Check one row; returns its outcome, or None when the cap ran out before any read."""
+def _check_row(row: Dict, fetcher: "_Fetcher", today: date, checked_at: str,
+               counts: Dict[str, Any]) -> Optional[str]:
+    """Check one row; returns its outcome, ``host_blocked`` when every page it needs sits on a
+    domain blocked this run (record kept, nothing fetched), or None when the cap ran out first."""
     title, org, org_domain = _title_org(row)
     listing = listing_url(row)
     queue: List[str] = []
@@ -260,49 +336,71 @@ def _check_row(row: Dict, get: Callable[[str], Tuple[str, str]], budget: Callabl
     listing_read = False
     tried: List[str] = []
     results: List[str] = []
+    reason: Optional[str] = None
     while True:
         if not queue and not listing_read:
-            if not budget():
+            if fetcher.is_blocked(listing) and not tried:
+                return "host_blocked"
+            if not fetcher.budget():
                 break
             listing_read = True
-            kind, html = get(listing)
+            kind, html, why = fetcher.get(listing)
             if kind != "ok":
-                results.append("robots" if kind == "robots" else "listing_failed")
+                if kind == "robots":
+                    results.append("robots")
+                else:
+                    results.append("listing_failed")
+                    reason = why
                 break
             ranked = ol.rank_candidates(ol.extract_candidates(html), org, org_domain, title)
             queue.extend(c["url"] for c in ranked if not any(ol.same_url(c["url"], t) for t in tried + queue))
-        if not queue or len(tried) >= PER_ROW or not budget():
+        if not queue or len(tried) >= PER_ROW or not fetcher.budget():
             break
         url = queue.pop(0)
+        if fetcher.is_blocked(url):
+            results.append("failed")  # not read this run: incomplete, looked at again after backoff
+            reason = "host_blocked"
+            continue
         tried.append(url)
         counts["candidates"] += 1
-        kind, html = get(url)
+        kind, html, why = fetcher.get(url)
         if kind == "ok":
             evidence = ol.confirm(html, title, org, url, org_domain, today)
             if evidence:
                 record_outcome(row, "confirmed", checked_at, today, listing, evidence, tried)
                 return "confirmed"
             results.append("not_confirmed")
+        elif kind in ("robots", "miss"):
+            results.append("robots" if kind == "robots" else "not_confirmed")
         else:
-            results.append({"robots": "robots", "miss": "not_confirmed"}.get(kind, "failed"))
+            results.append("failed")
+            reason = why
     if not results and not tried:
         if listing_read:
             outcome = "no_candidate"
         else:
             return None
     elif "failed" in results or "listing_failed" in results:
-        outcome = "fetch_failed"  # an incomplete read: look again next run
+        outcome = "fetch_failed"  # an incomplete read: look again after the backoff
     elif "not_confirmed" in results:
         outcome = "not_confirmed"
     elif "robots" in results:
         outcome = "robots_blocked"
     else:
         outcome = "no_candidate"
-    record_outcome(row, outcome, checked_at, today, listing, tried=tried)
+    record_outcome(row, outcome, checked_at, today, listing, tried=tried, reason=reason)
     return outcome
 
 
-def summary_line(category: str, counts: Dict[str, int]) -> str:
-    keys = ("candidates", "confirmed", "not_confirmed", "no_candidate", "fetch_failed", "robots_blocked",
-            "skipped_until", "deferred", "reapplied", "demoted", "carried", "fetches")
-    return "official_link category=%s " % category + " ".join("%s=%d" % (k, counts.get(k, 0)) for k in keys)
+SUMMARY_KEYS = ("candidates", "confirmed", "not_confirmed", "no_candidate", "fetch_failed", "robots_blocked",
+                "skipped_until", "retry_backoff", "deferred", "host_blocked", "reapplied", "demoted", "carried",
+                "fetches")
+
+
+def summary_line(category: str, counts: Dict[str, Any]) -> str:
+    """One readable log line: the counts, then the top failing domains and the domains blocked this run."""
+    fails = ",".join("%s:%d(%s)" % f for f in counts.get("fail_hosts") or ()) or "-"
+    blocked = ",".join(counts.get("blocked_hosts") or ()) or "-"
+    return ("official_link category=%s " % category
+            + " ".join("%s=%d" % (k, counts.get(k, 0)) for k in SUMMARY_KEYS)
+            + " fail_hosts=%s blocked_hosts=%s" % (fails, blocked))

@@ -148,7 +148,8 @@ def fetcher(pages, calls=None):
 
 def recover(rows, pages, calls=None, **kw):
     kw.setdefault("cap", 60)
-    return run.recover(rows, "hackathons", fetch=fetcher(pages, calls), delay=0, now=NOW, **kw)
+    kw.setdefault("now", NOW)
+    return run.recover(rows, "hackathons", fetch=fetcher(pages, calls), delay=0, **kw)
 
 
 class Runner(unittest.TestCase):
@@ -201,7 +202,7 @@ class Runner(unittest.TestCase):
             "robots_blocked": {hack_row()["application_url"]: (None, "", "", "robots_disallow")},
         }
         retry = {"no_candidate": "2027-01-05", "not_confirmed": "2027-01-05", "robots_blocked": "2027-01-05",
-                 "fetch_failed": "2026-12-06"}
+                 "fetch_failed": "2026-12-07"}
         for outcome, pages in cases.items():
             row = hack_row()
             counts = recover([row], pages)
@@ -219,7 +220,7 @@ class Runner(unittest.TestCase):
         self.assertEqual((calls, counts["skipped_until"]), ([], 1))
         failed = hack_row(official_link={"outcome": "fetch_failed", "retry_after": "2026-12-06"})
         recover([failed], {}, calls)
-        self.assertEqual(len(calls), 1)  # fetch_failed: looked at again next run
+        self.assertEqual(len(calls), 1)  # fetch_failed: looked at again once its backoff date is reached
 
     def test_failure_never_removes_official_link_or_liveness(self):
         confirmed = hack_row(official_link={"outcome": "confirmed", "url": "https://acme.dev/codestorm",
@@ -280,6 +281,111 @@ class Runner(unittest.TestCase):
         self.assertTrue(line.startswith("official_link category=hackathons candidates=5 confirmed=2 "))
         for key in ("not_confirmed=", "no_candidate=", "fetch_failed=", "skipped_until="):
             self.assertIn(key, line)
+        self.assertTrue(line.endswith(" fail_hosts=- blocked_hosts=-"))
+
+    def test_summary_line_reports_backoff_and_failing_hosts(self):
+        rows = [devpost_row(i) for i in range(3)]
+        refused = {r["application_url"]: (403, r["application_url"], "Just a moment...", "http_403") for r in rows}
+        line = run.summary_line("hackathons", recover(rows, refused))
+        for key in ("retry_backoff=0", "host_blocked=1", "fetch_failed=2",
+                    "fail_hosts=devpost.com:2(http_403)", "blocked_hosts=devpost.com"):
+            self.assertIn(key, line)
+
+
+def devpost_row(i, **kw):
+    url = "https://event%d.devpost.com/" % i
+    return hack_row(hackathon_id=url, official_url=url, application_url=url, title="Event%d Hack" % i,
+                    listed_on=[{"name": "devpost", "url": url}], **kw)
+
+
+class Backoff(unittest.TestCase):
+    """fetch_failed is retried after 1 day, doubling per consecutive failure up to 30 days."""
+
+    def test_backoff_days(self):
+        self.assertEqual([run.backoff_days(n) for n in (1, 2, 3, 4, 5, 6, 9)], [1, 2, 4, 8, 16, 30, 30])
+
+    def test_first_failure_waits_one_day_with_reason(self):
+        row = hack_row()
+        recover([row], {})
+        rec = row["official_link"]
+        self.assertEqual((rec["outcome"], rec["fail_count"], rec["retry_after"], rec["reason"]),
+                         ("fetch_failed", 1, "2026-12-07", "URLError: down"))
+
+    def test_consecutive_failures_double(self):
+        row = hack_row(official_link={"outcome": "fetch_failed", "fail_count": 3, "retry_after": "2026-12-06",
+                                      "listing": hack_row()["application_url"]})
+        recover([row], {})
+        self.assertEqual((row["official_link"]["fail_count"], row["official_link"]["retry_after"]),
+                         (4, "2026-12-14"))
+        row["official_link"].update(fail_count=8, retry_after="2026-12-06")
+        recover([row], {})
+        self.assertEqual(row["official_link"]["retry_after"], "2027-01-05")  # capped at 30 days
+
+    def test_other_outcome_resets_the_count(self):
+        row = hack_row(official_link={"outcome": "fetch_failed", "fail_count": 4, "retry_after": "2026-12-06"})
+        recover([row], {row["application_url"]: "<p>no links</p>"})
+        self.assertEqual(row["official_link"]["outcome"], "no_candidate")
+        self.assertNotIn("fail_count", row["official_link"])
+        recover([row], {}, now=datetime(2027, 1, 6, tzinfo=timezone.utc))
+        self.assertEqual(row["official_link"]["fail_count"], 1)
+
+    def test_not_due_failures_are_counted_as_backoff_not_fetched(self):
+        row = hack_row(official_link={"outcome": "fetch_failed", "fail_count": 2, "retry_after": "2026-12-08"})
+        calls = []
+        counts = recover([row], {}, calls)
+        self.assertEqual((calls, counts["retry_backoff"], counts["skipped_until"]), ([], 1, 0))
+
+    def test_never_checked_rows_go_before_retries(self):
+        retry = hack_row(application_url="https://unstop.com/h/retry", official_url="https://unstop.com/h/retry",
+                         deadline="2026-12-10", official_site="https://acme.dev/codestorm",
+                         official_link={"outcome": "fetch_failed", "fail_count": 1, "retry_after": "2026-12-06"})
+        fresh = hack_row(application_url="https://unstop.com/h/fresh", official_url="https://unstop.com/h/fresh",
+                         deadline="2027-03-01")
+        calls = []
+        counts = recover([retry, fresh], {}, calls, cap=1)
+        self.assertEqual((calls, counts["deferred"]), (["https://unstop.com/h/fresh"], 1))
+
+
+class HostRefusal(unittest.TestCase):
+    """A domain that refuses us (429, or 403 twice with no good read) is blocked for the run, like robots."""
+
+    def test_403_twice_blocks_the_domain_for_the_run(self):
+        rows = [devpost_row(i) for i in range(5)]
+        refused = {r["application_url"]: (403, r["application_url"], "Just a moment...", "http_403") for r in rows}
+        calls = []
+        counts = recover(rows, refused, calls)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual((counts["fetch_failed"], counts["host_blocked"], counts["fetches"]), (2, 3, 2))
+        self.assertEqual(counts["blocked_hosts"], ["devpost.com"])
+        self.assertEqual(counts["fail_hosts"], [("devpost.com", 2, "http_403")])
+        self.assertEqual(rows[0]["official_link"]["reason"], "http_403")
+        for row in rows[2:]:
+            self.assertNotIn("official_link", row)  # not read: no outcome, next run tries again
+            self.assertTrue(A.aggregator_only(row))
+            self.assertEqual(row["lifecycle"], "open")
+
+    def test_other_domains_still_get_the_budget(self):
+        rows = [devpost_row(i) for i in range(4)] + [hack_row()]
+        pages = {r["application_url"]: (403, r["application_url"], "", "http_403") for r in rows[:4]}
+        pages.update({rows[4]["application_url"]: LISTING, "https://acme.dev/codestorm": OFFICIAL_PAGE,
+                      "https://www.acmelabs.io/": "<p>Acme Labs home</p>"})
+        counts = recover(rows, pages, cap=5)  # 2 refused + listing + 2 candidates
+        self.assertEqual((counts["confirmed"], counts["host_blocked"], counts["deferred"]), (1, 2, 0))
+
+    def test_429_blocks_at_once(self):
+        rows = [devpost_row(i) for i in range(3)]
+        pages = {r["application_url"]: (429, r["application_url"], "", "http_429") for r in rows}
+        calls = []
+        counts = recover(rows, pages, calls)
+        self.assertEqual((len(calls), counts["host_blocked"]), (1, 2))
+
+    def test_403_on_a_domain_that_also_served_a_page_is_not_blocked(self):
+        rows = [devpost_row(i) for i in range(4)]
+        pages = {r["application_url"]: (403, r["application_url"], "", "http_403") for r in rows}
+        pages[rows[0]["application_url"]] = "<p>no links</p>"
+        calls = []
+        counts = recover(rows, pages, calls)
+        self.assertEqual((len(calls), counts["host_blocked"], counts["blocked_hosts"]), (4, 0, []))
 
     def test_cap_from_env(self):
         old = os.environ.get("XLAKE_OFFICIAL_LINK_FETCHES")
