@@ -13,6 +13,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-community-ncwit-org-23f4ef",
+  "programme_id": "community-bench-ncwit-org-23f4ef",
+  "programme_name": "NCWIT Collegiate Award",
+  "organizer": "NCWIT",
+  "official_url": "https://ncwit.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-community-tapiaconference-org-1969ca",
   "programme_id": "community-bench-tapiaconference-org-1969ca",
   "programme_name": "Tapia Conference Scholarships",
@@ -62,6 +75,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-community-www-womentechmakers-com-9be501",
+  "programme_id": "community-bench-www-womentechmakers-com-9be501",
+  "programme_name": "Women Techmakers Ambassadors",
+  "organizer": "Google",
+  "official_url": "https://www.womentechmakers.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "benchmark"
  }
 ]

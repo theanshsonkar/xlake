@@ -27,7 +27,7 @@ class SkipReasonTests(unittest.TestCase):
         return bs.skip_reason(it, list(existing), names)
 
     def test_own_domain_homepage_is_generated(self):
-        it = item("Goldwater Scholarship", "https://goldwaterscholarship.gov/")
+        it = item("Goldwater Scholarship", "https://goldwaterscholarship.gov/", aliases=["Goldwater"])
         self.assertEqual(self.reason(it), "")
 
     def test_ministry_homepage_needs_deep_link(self):
@@ -63,6 +63,45 @@ class SkipReasonTests(unittest.TestCase):
     def test_not_covered_by_unrelated_seed(self):
         seed = {"official_url": "https://b.org/x", "programme_name": "B Award"}
         self.assertEqual(self.reason(item("A Award", "https://a.org/x"), [seed]), "")
+
+
+class HomepageRuleTests(unittest.TestCase):
+    def why(self, name, url, organiser="Org", aliases=()):
+        return bs.homepage_reject_reason(item(name, url, organiser=organiser, aliases=list(aliases)))
+
+    def test_a_academic_root_rejected_dedicated_subdomain_kept(self):
+        for name, url in (("IISc Summer Research Fellowship", "https://iisc.ac.in/"),
+                          ("inStem Summer Programme", "https://instem.res.in/"),
+                          ("CSIR-CDRI Summer Training", "https://cdri.res.in/"),
+                          ("IMSc Summer Programme", "https://www.imsc.res.in/"),
+                          ("CSIR-NIO Training", "https://www.nio.res.in/")):
+            self.assertEqual(self.why(name, url), "academic_root", url)
+        self.assertEqual(self.why("Yale World Fellows", "https://worldfellows.yale.edu/"), "")
+        self.assertEqual(self.why("Stanford Summer Research Program SSRP-Amgen", "https://ssrp-amgen.stanford.edu/"), "")
+        self.assertEqual(self.why("MIT UROP", "https://urop.mit.edu/"), "")
+
+    def test_b_host_must_contain_a_distinctive_name_token(self):
+        self.assertEqual(self.why("CSIR-NCL Summer Training", "https://www.ncl-india.org/"), "host_not_named")
+        self.assertEqual(self.why("DBT JRF (BET)", "https://dbtindia.gov.in/"), "host_not_named")
+        self.assertEqual(self.why("Dream Award", "https://scholarshipamerica.org/", organiser="Scholarship America",
+                                  aliases=["Scholarship America"]), "host_not_named")
+        self.assertEqual(self.why("Chevening Scholarships", "https://www.chevening.org/", aliases=["Chevening"]), "")
+        self.assertEqual(self.why("Outreachy", "https://www.outreachy.org/"), "")
+
+    def test_c_government_host_must_hold_all_tokens_of_one_name(self):
+        self.assertEqual(self.why("Startup India Seed Fund Scheme", "https://www.startupindia.gov.in/"), "gov_partial_name")
+        self.assertEqual(self.why("Khelo India Athlete Scholarship", "https://kheloindia.gov.in/"), "gov_partial_name")
+        self.assertEqual(self.why("Study in India", "https://studyinindia.gov.in/"), "")
+        self.assertEqual(self.why("Barry Goldwater Scholarship", "https://goldwaterscholarship.gov/", aliases=["Goldwater"]), "")
+
+    def test_big_org_root_rejected(self):
+        self.assertEqual(self.why("GitHub Campus Experts", "https://github.com/"), "big_org_root")
+
+    def test_homepage_rule_only_applies_to_bare_homepages(self):
+        deep = item("Dream Award", "https://scholarshipamerica.org/dream-award")
+        self.assertEqual(bs.skip_reason(deep, []), "")
+        bare = item("Dream Award", "https://scholarshipamerica.org/")
+        self.assertEqual(bs.skip_reason(bare, []), "needs_deep_link")
 
 
 class GenerateTests(unittest.TestCase):
