@@ -13,13 +13,19 @@ Stored shape:
                     row keeps its first death time); a closed row closed by its
                     deadline is stamped with the deadline date.
   lifecycle_reason  why (closed: deadline_passed, ended_or_removed, source_removed,
-                    a hidden_reason ...; unverified: not_reconfirmed ...).
-                    Never on a live row.
+                    a hidden_reason, prediction_expired ...; unverified:
+                    not_reconfirmed ...). Never on a live row.
+  lifecycle_basis   "predicted" on an upcoming row that no page showed live: a
+                    recurring programme's next cycle predicted from evidence
+                    (``core.cycles``; the prediction itself is ``cycle_prediction``).
+                    Absent on every other row. Only CYCLE_PREDICTED sets it; every
+                    other event that writes the state removes it.
 
 States:
   open        live and accepting applications (or no known deadline)
   upcoming    live next-cycle row (programme_status/status == "upcoming", or a
-              quote-dated opening date still ahead)
+              quote-dated opening date still ahead), or a closed recurring
+              programme whose next cycle is predicted (lifecycle_basis)
   unverified  facts not confirmed: shown only as "check the source"
   closed      not live
 
@@ -64,7 +70,8 @@ OPEN, UPCOMING, UNVERIFIED, CLOSED = "open", "upcoming", "unverified", "closed"
 STATES = (OPEN, UPCOMING, UNVERIFIED, CLOSED)
 LIVE_STATES = (OPEN, UPCOMING)
 # The stored lifecycle fields: the state and its transition metadata.
-LIFECYCLE_KEYS = ("lifecycle", "lifecycle_at", "lifecycle_reason")
+LIFECYCLE_KEYS = ("lifecycle", "lifecycle_at", "lifecycle_reason", "lifecycle_basis")
+PREDICTED = "predicted"  # lifecycle_basis of a predicted next-cycle row
 # Pre-phase-4 liveness keys. Only ``migrate`` reads them on a row.
 LEGACY_KEYS = ("is_live", "needs_confirmation", "went_dead_at", "liveness_reason",
                "closed_reason", "closed_at")
@@ -113,12 +120,17 @@ def _live_state(row: Dict, today: Optional[date] = None) -> str:
     return UPCOMING if _says_upcoming(row) else OPEN
 
 
+def _predicted(row: Dict) -> bool:
+    return row.get("lifecycle") == UPCOMING and row.get("lifecycle_basis") == PREDICTED
+
+
 def infer(row: Dict, today: Optional[date] = None) -> str:
     """The row's state with open vs upcoming re-derived from its facts: unverified
-    and closed are what is stored; a live row, or one with no verdict (counted as
-    live, as in core.retire), is open or upcoming by ``_live_state``."""
+    and closed are what is stored, and so is a predicted upcoming row (no fact makes
+    it live; CYCLE_PREDICTED did); any other live row, or one with no verdict
+    (counted as live, as in core.retire), is open or upcoming by ``_live_state``."""
     stored = row.get("lifecycle")
-    if stored in (UNVERIFIED, CLOSED):
+    if stored in (UNVERIFIED, CLOSED) or _predicted(row):
         return stored
     return _live_state(row, today)
 
@@ -178,8 +190,20 @@ an unverified row stays unverified (its confirmation is still pending). ``reason
 READ_FAILED = "read_failed"
 """A failed, blocked or partial read. Trust rule: it never closes or retires
 anything, so this is an explicit no-op from every state."""
+CYCLE_PREDICTED = "cycle_predicted"
+"""A closed recurring programme's next cycle is predicted from evidence (cycle
+history or an official recurring statement; ``core.cycles.settle_predictions``):
+closed -> upcoming with lifecycle_basis = predicted. The row must carry the
+prediction (``cycle_prediction`` with status predicted). An upcoming row is left
+as it is; an open or unverified row raises (only a closed row is predicted)."""
+PREDICTION_EXPIRED = "prediction_expired"
+"""A predicted next cycle ends without any page showing it live (the expected
+opening passed + grace, or the evidence is gone): a predicted upcoming row is
+closed (lifecycle_reason = ``reason``, default prediction_expired). A closed row
+stays closed; an open, unverified or observed (not predicted) upcoming row raises."""
 
-EVENTS = (SEEN_OPEN, SEEN_CLOSED, DEADLINE_PASSED, NEEDS_CONFIRMATION, HIDDEN, WITHDRAWN, READ_FAILED)
+EVENTS = (SEEN_OPEN, SEEN_CLOSED, DEADLINE_PASSED, NEEDS_CONFIRMATION, HIDDEN, WITHDRAWN, READ_FAILED,
+          CYCLE_PREDICTED, PREDICTION_EXPIRED)
 
 LIVE = "live"  # table target: open or upcoming, read from the row's facts
 SAME = "same"  # table target: no change, nothing is written
@@ -204,6 +228,16 @@ def _table() -> Dict[tuple, Optional[str]]:
     # Disallowed: a next-cycle row has no current deadline to pass (deadline_passed()
     # is False for it, so reconcile never asks). None = raise InvalidTransition.
     t[(UPCOMING, DEADLINE_PASSED)] = None
+    # Predictions: only a closed row is predicted; only a predicted row expires
+    # (transition checks lifecycle_basis for UPCOMING -> CLOSED).
+    t[(CLOSED, CYCLE_PREDICTED)] = UPCOMING
+    t[(UPCOMING, CYCLE_PREDICTED)] = SAME
+    t[(OPEN, CYCLE_PREDICTED)] = None
+    t[(UNVERIFIED, CYCLE_PREDICTED)] = None
+    t[(UPCOMING, PREDICTION_EXPIRED)] = CLOSED
+    t[(CLOSED, PREDICTION_EXPIRED)] = SAME
+    t[(OPEN, PREDICTION_EXPIRED)] = None
+    t[(UNVERIFIED, PREDICTION_EXPIRED)] = None
     return t
 
 
@@ -219,7 +253,12 @@ def _record(row: Dict, new: str, event: str, now: Optional[str], reason: Optiona
     """Write ``new`` and its metadata. lifecycle_at moves only when the state
     changes (``at`` overrides it); with ``fill`` a null one is set to ``now``."""
     changed = row.get("lifecycle") != new
+    keep_basis = event == CYCLE_PREDICTED or (event == "" and new == UPCOMING and _predicted(row))
     row["lifecycle"] = new
+    if keep_basis:
+        row["lifecycle_basis"] = PREDICTED
+    else:
+        row.pop("lifecycle_basis", None)
     if at:
         row["lifecycle_at"] = at
     elif changed or (fill and not row.get("lifecycle_at")):
@@ -255,8 +294,22 @@ def transition(row: Dict, event: str, now: Optional[str] = None, *,
     target = TRANSITIONS[(current, event)]
     if target is None:
         raise InvalidTransition("{} is not allowed from {}".format(event, current))
+    if event == CYCLE_PREDICTED and not has_verdict(row):
+        raise InvalidTransition("cycle_predicted needs a recorded closed verdict")
+    if event == CYCLE_PREDICTED and target is not SAME:
+        pred = row.get("cycle_prediction")
+        if not (isinstance(pred, dict) and pred.get("status") == PREDICTED):
+            raise InvalidTransition("cycle_predicted needs a cycle_prediction with status predicted")
+    if event == PREDICTION_EXPIRED and current == UPCOMING and not _predicted(row):
+        raise InvalidTransition("prediction_expired is not allowed from an observed upcoming row")
     if target == SAME:
         return current
+    if event == CYCLE_PREDICTED:
+        if row.get("hidden_reason") in _LIVENESS_HIDDEN:
+            row["hidden_reason"] = None  # live again, as reconcile does
+        return _record(row, UPCOMING, event, now, None)
+    if event == PREDICTION_EXPIRED:
+        reason = reason or "prediction_expired"
     if target == LIVE:
         return _record(row, _live_state(row, today), event, now, None)
     at = None
@@ -286,9 +339,11 @@ def transition(row: Dict, event: str, now: Optional[str] = None, *,
 def not_reconfirmed(row: Dict, now: Optional[str] = None,
                     reason: str = "not_reconfirmed") -> str:
     """A row its source did not return, past the reconfirm window, after a failed
-    read. A live or unverified row needs confirmation; a closed row stays closed
-    (READ_FAILED: a failed read never revives or closes anything)."""
-    if infer(row) == CLOSED:
+    read. A live or unverified row needs confirmation; a closed row stays closed and
+    a predicted row stays predicted (READ_FAILED: a failed read never revives or
+    closes anything, and a predicted row was never shown live by its source)."""
+    if infer(row) == CLOSED or _predicted(row):
+        # A predicted row was closed; a missing source never makes it "check the source".
         return transition(row, READ_FAILED, now)
     return transition(row, NEEDS_CONFIRMATION, now, reason=reason)
 
@@ -302,6 +357,12 @@ def withheld(row: Dict) -> bool:
 # --- Readers ------------------------------------------------------------------
 # Code outside this module decides liveness through these, never by reading the
 # stored fields or the legacy flags (tests/test_lifecycle_readers.py).
+
+def is_predicted(row: Dict) -> bool:
+    """An upcoming row served from a predicted next cycle (CYCLE_PREDICTED), not
+    from a page that showed it live."""
+    return _predicted(row)
+
 
 def has_verdict(row: Dict) -> bool:
     """A writer has decided the row's state (``lifecycle`` is stored)."""
@@ -397,6 +458,7 @@ def initial(record: Dict, state: str, now: Optional[str] = None) -> str:
     record["lifecycle"] = state
     record["lifecycle_at"] = now
     record.pop("lifecycle_reason", None)
+    record.pop("lifecycle_basis", None)
     return state
 
 

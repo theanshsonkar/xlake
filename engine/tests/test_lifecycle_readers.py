@@ -458,7 +458,7 @@ class ReaderApiTest(unittest.TestCase):
 
 LEGACY_KEYS = frozenset({"is_live", "needs_confirmation", "went_dead_at", "liveness_reason",
                          "closed_reason", "closed_at"})
-READ_FLAGS = LEGACY_KEYS | {"lifecycle", "lifecycle_at", "lifecycle_reason"}
+READ_FLAGS = LEGACY_KEYS | {"lifecycle", "lifecycle_at", "lifecycle_reason", "lifecycle_basis"}
 OWNER = "core/lifecycle.py"
 SKIP_DIRS = {"tests", "__pycache__", "node_modules", "data", "render", ".git"}
 

@@ -336,14 +336,18 @@ def map_programme(row: dict) -> Dict[str, Any]:
         past = [c["deadline"] for c in (row.get("cycles") or [])
                 if isinstance(c, dict) and to_date(c.get("deadline")) and c["deadline"] < today.isoformat()]
         own_last = max(past) if past else None
-    next_cycle = scrub(row.get("next_cycle_hint"), 120) or scrub(
-        cycles.next_cycle_text(cycles.predict_next(row, today)), 120)
+    predicted = lifecycle.is_predicted(row)  # served from a predicted next cycle (core.cycles)
+    if predicted:
+        next_cycle = scrub(cycles.prediction_text(row), 120)
+    else:
+        next_cycle = scrub(row.get("next_cycle_hint"), 120) or scrub(
+            cycles.next_cycle_text(cycles.predict_next(row, today)), 120)
     return {
         "org": real_org_name(ps._display_company(row), row.get("organiser"), row.get("site_name"),
                              row.get("og_site_name")),
         "logo": clean_logo(row.get("logo_url")),
         "url": url, "apply_url": pick_url(row.get("application_url"), url),
-        "opens": _dated_opens(row),
+        "opens": None if predicted else _dated_opens(row),  # last cycle's opening is history
         "last_deadline": own_last,
         "next_cycle": next_cycle,
         "level": _level_of(row.get("levels")),
@@ -354,8 +358,14 @@ def map_programme(row: dict) -> Dict[str, Any]:
         "funding_amount": amount, "currency": currency,
         "duration": scrub(row.get("duration"), 60),
         "cost_to_apply": row.get("application_cost") if row.get("application_cost") in ("free", "fee") else None,
-        "proof": _evidence_proof(row, url),
+        "proof": _prediction_proof(row, url) if predicted else _evidence_proof(row, url),
     }
+
+
+def _prediction_proof(row: dict, url: Optional[str]) -> Dict[str, Any]:
+    """The official evidence behind a predicted next cycle, marked as a prediction."""
+    ev = (row.get("cycle_prediction") or {}).get("evidence") or {}
+    return {"quote": scrub(ev.get("quote")), "url": ev.get("url") or url, "kind": "next_cycle_prediction"}
 
 
 def map_hackathon(row: dict) -> Dict[str, Any]:

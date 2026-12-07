@@ -100,11 +100,138 @@ def _make(src, event):
     return test
 
 
+# Disallowed pairs, and the prediction events (their own tests in PredictionTransitionTest).
+_SPECIAL = {(L.UPCOMING, L.DEADLINE_PASSED)} | {
+    (st, ev) for st in L.STATES for ev in (L.CYCLE_PREDICTED, L.PREDICTION_EXPIRED)}
+
 for _s in L.STATES:
     for _e in L.EVENTS:
-        if (_s, _e) == (L.UPCOMING, L.DEADLINE_PASSED):
-            continue  # disallowed: tested above
+        if (_s, _e) in _SPECIAL:
+            continue
         setattr(TransitionTableTest, "test_%s__%s" % (_s, _e), _make(_s, _e))
+
+
+def predicted_row():
+    """A closed recurring programme whose next cycle was predicted (closed -> upcoming)."""
+    r = row_in(L.CLOSED)
+    r.update(deadline=None, last_deadline="2026-11-01", hidden_reason="closed_deadline_passed",
+             cycle_prediction={"status": "predicted", "expected_opens": "2027-09-01"})
+    L.transition(r, L.CYCLE_PREDICTED, NOW)
+    return r
+
+
+class PredictionTransitionTest(unittest.TestCase):
+    """CYCLE_PREDICTED / PREDICTION_EXPIRED: one test per (state, event) pair, plus how
+    the other events treat a predicted row."""
+
+    def test_closed__cycle_predicted(self):
+        r = predicted_row()
+        self.assertEqual(r["lifecycle"], L.UPCOMING)
+        self.assertEqual(r["lifecycle_basis"], L.PREDICTED)
+        self.assertEqual(r["lifecycle_at"], NOW)
+        self.assertNotIn("lifecycle_reason", r)
+        self.assertIsNone(r["hidden_reason"])  # a liveness hidden_reason is stale on a live row
+        self.assertTrue(L.is_predicted(r))
+        self.assertTrue(L.servable(r))
+        self.assertEqual(L.legacy_columns(r), (True, False))
+
+    def test_closed__cycle_predicted_without_prediction_raises(self):
+        r = row_in(L.CLOSED)
+        with self.assertRaises(L.InvalidTransition):
+            L.transition(r, L.CYCLE_PREDICTED, NOW)
+        self.assertEqual(r, row_in(L.CLOSED))
+
+    def test_no_verdict__cycle_predicted_raises(self):
+        r = {"record_type": "programme", "cycle_prediction": {"status": "predicted"}}
+        with self.assertRaises(L.InvalidTransition):
+            L.transition(r, L.CYCLE_PREDICTED, NOW)
+
+    def test_upcoming__cycle_predicted_is_a_no_op(self):
+        r = row_in(L.UPCOMING)
+        self.assertEqual(L.transition(r, L.CYCLE_PREDICTED, NOW), L.UPCOMING)
+        self.assertEqual(r, row_in(L.UPCOMING))
+        self.assertFalse(L.is_predicted(r))  # an observed upcoming row is not a prediction
+
+    def test_open_and_unverified__cycle_predicted_raise(self):
+        for src in (L.OPEN, L.UNVERIFIED):
+            r = row_in(src)
+            r["cycle_prediction"] = {"status": "predicted"}
+            with self.assertRaises(L.InvalidTransition, msg=src):
+                L.transition(r, L.CYCLE_PREDICTED, NOW)
+
+    def test_predicted_upcoming__prediction_expired(self):
+        r = predicted_row()
+        self.assertEqual(L.transition(r, L.PREDICTION_EXPIRED, "2027-10-02T00:00:00+00:00"), L.CLOSED)
+        check(self, r, L.CLOSED, L.CLOSED, "2027-10-02T00:00:00+00:00", "prediction_expired")
+        self.assertNotIn("lifecycle_basis", r)
+
+    def test_predicted_upcoming__prediction_withdrawn_reason(self):
+        r = predicted_row()
+        L.transition(r, L.PREDICTION_EXPIRED, NOW, reason="prediction_withdrawn")
+        self.assertEqual(L.reason(r), "prediction_withdrawn")
+
+    def test_observed_upcoming__prediction_expired_raises(self):
+        r = row_in(L.UPCOMING)
+        with self.assertRaises(L.InvalidTransition):
+            L.transition(r, L.PREDICTION_EXPIRED, NOW)
+        self.assertEqual(r, row_in(L.UPCOMING))
+
+    def test_closed__prediction_expired_is_a_no_op(self):
+        r = row_in(L.CLOSED)
+        self.assertEqual(L.transition(r, L.PREDICTION_EXPIRED, NOW), L.CLOSED)
+        self.assertEqual(r, row_in(L.CLOSED))
+
+    def test_open_and_unverified__prediction_expired_raise(self):
+        for src in (L.OPEN, L.UNVERIFIED):
+            with self.assertRaises(L.InvalidTransition, msg=src):
+                L.transition(row_in(src), L.PREDICTION_EXPIRED, NOW)
+
+    def test_predicted__seen_open_overrides(self):
+        r = predicted_row()
+        r["programme_status"] = "open"  # the page now shows it open
+        self.assertEqual(L.transition(r, L.SEEN_OPEN, "2027-09-02T00:00:00+00:00"), L.OPEN)
+        self.assertNotIn("lifecycle_basis", r)
+        self.assertFalse(L.is_predicted(r))
+
+    def test_predicted__seen_closed_overrides(self):
+        r = predicted_row()
+        self.assertEqual(L.transition(r, L.SEEN_CLOSED, NOW), L.CLOSED)
+        self.assertNotIn("lifecycle_basis", r)
+
+    def test_predicted__read_failed_keeps_prediction(self):
+        r = predicted_row()
+        before = copy.deepcopy(r)
+        self.assertEqual(L.transition(r, L.READ_FAILED, NOW), L.UPCOMING)
+        self.assertEqual(r, before)
+
+    def test_predicted__not_reconfirmed_keeps_prediction(self):
+        r = predicted_row()
+        before = copy.deepcopy(r)
+        self.assertEqual(L.not_reconfirmed(r, NOW), L.UPCOMING)
+        self.assertEqual(r, before)
+
+    def test_predicted__needs_confirmation_drops_basis(self):
+        r = predicted_row()
+        self.assertEqual(L.transition(r, L.NEEDS_CONFIRMATION, NOW, reason="x"), L.UNVERIFIED)
+        self.assertNotIn("lifecycle_basis", r)
+
+    def test_predicted__deadline_passed_raises(self):
+        r = predicted_row()
+        r["deadline"] = "2026-11-01"
+        with self.assertRaises(L.InvalidTransition):
+            L.transition(r, L.DEADLINE_PASSED, NOW)
+
+    def test_predicted_survives_reconcile(self):
+        r = predicted_row()
+        r["programme_status"] = "closed"
+        L.reconcile([r], date(2026, 12, 1), "2026-12-01T00:00:00+00:00")
+        self.assertTrue(L.is_predicted(r))
+        self.assertEqual(r["lifecycle_at"], NOW)
+
+    def test_initial_drops_basis(self):
+        r = predicted_row()
+        L.initial(r, L.CLOSED)
+        self.assertNotIn("lifecycle_basis", r)
 
 
 class NoVerdictTest(unittest.TestCase):

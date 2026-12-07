@@ -54,7 +54,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from core import aggregators, jobmeta, lifecycle, linkcheck, removal_guard, serving_quality, shards
+from core import aggregators, cycles, jobmeta, lifecycle, linkcheck, removal_guard, serving_quality, shards
 from categories.programme_enrich import clean_location
 
 LAKE_PATH = Path("data/lake/opportunities.json")
@@ -305,6 +305,11 @@ def map_row(r: dict) -> dict:
     if t == "programme":
         extra["programme_status"] = r.get("programme_status") or "unknown"
         extra.setdefault("deadline_basis", "unknown")
+        if lifecycle.is_predicted(r):
+            # Served from a predicted next cycle (core.cycles): say so, never "closed".
+            extra["programme_status"] = "upcoming"
+            extra["deadline_basis"] = "predicted_cycle"
+            extra["next_cycle_hint"] = cycles.prediction_text(r)
 
     eligibility = _first(r.get("eligibility"), r.get("international_eligibility"))
     funding = r.get("funding")

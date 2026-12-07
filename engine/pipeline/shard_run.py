@@ -67,6 +67,12 @@ def summary(cat, rows, prev):
     return "\n".join(lines)
 
 
+def _served_predicted(rows) -> int:
+    """Predicted next-cycle rows that pass the serving rule and quality gate (as D1 does)."""
+    from pipeline import publish_supabase as ps
+    return sum(1 for r in rows if lifecycle.is_predicted(r) and ps.is_serving(r) and not ps.quality_reason(r))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=["stage", "finalize"])
@@ -117,14 +123,17 @@ def main(argv=None) -> int:
     # restored shard (still on disk until save_shard) carries earlier outcomes forward.
     ol = official_links.recover(mine, cat, now=now, previous=shards.load_shard(cat) or [])
     lc = lifecycle.reconcile(mine, now.date(), now.isoformat(timespec="seconds"))
-    cy = cycles.finalize(mine, now.date())
+    cy = cycles.finalize(mine, now.date(), now.isoformat(timespec="seconds"))
     lq = linkcheck.annotate(mine, now.isoformat(timespec="seconds"))
+    nc = dict(cy["next_cycle"], served_upcoming=_served_predicted(mine))
     text = summary(cat, mine, prev) + (
         "\nlifecycle: open=%(open)d upcoming=%(upcoming)d unverified=%(unverified)d "
         "closed=%(closed)d no_verdict=%(no_verdict)d "
         "deadline_closed=%(deadline_closed)d deadline_unparsed=%(deadline_unparsed)d" % lc) + (
         "\ncycles: rows_with_history=%(rows_with_history)d changed=%(changed)d "
-        "predicted=%(predicted)d overdue=%(overdue)d" % cy) + "\n" + official_links.summary_line(cat, ol)
+        "predicted=%(predicted)d overdue=%(overdue)d" % cy) + (
+        "\nnext_cycle: predicted=%(predicted)d served_upcoming=%(served_upcoming)d "
+        "expired=%(expired)d withdrawn=%(withdrawn)d (predicted_upcoming=%(upcoming)d)" % nc) + "\n" + official_links.summary_line(cat, ol)
     for _l in cy.get("overdue_lines", []):
         text += "\n" + _l
     if lq["checked"]:

@@ -3,6 +3,26 @@
 ``record`` keeps ``row["cycles"]``: up to 10 ``{opens, deadline, first_seen}``
 entries sorted by deadline and deduped by deadline. ``predict_next`` guesses the
 next cycle one year after the latest past one (only when spacing is ~annual).
+
+``settle_predictions`` (run at finalize, by the run clock, no fetches) serves a
+CLOSED recurring programme as a predicted next cycle (lifecycle CYCLE_PREDICTED:
+closed -> upcoming, lifecycle_basis predicted) when there is official evidence:
+
+  cycle_history       at least two past cycles about a year apart, read from the
+                      official page, with a quote (``basis: annual``)
+  official_statement  an explicit recurring opening statement quoted from the
+                      official page (``opens_pattern``, ``basis: pattern``)
+
+The prediction is stored as ``row["cycle_prediction"]`` = {status, basis,
+expected_opens, expected_opens_precision, expected_deadline, cycles_seen,
+evidence {quote, url}, based_on, predicted_on, expires_after}. It is served only
+while its expected opening (expected_opens, else expected_deadline - 30 days) is
+after the run date and at most PREDICT_HORIZON_DAYS ahead. It expires
+(PREDICTION_EXPIRED -> closed) PREDICTION_GRACE_DAYS after that opening, or when
+the expected deadline passes, without a page showing it live; an expired or
+withdrawn prediction is not made again until a newer past cycle is seen. A read
+of the official page overrides it (SEEN_OPEN / SEEN_CLOSED in the collectors); a
+page still closed after the expected opening expires it.
 """
 from __future__ import annotations
 
@@ -10,9 +30,15 @@ import re
 from datetime import date, timedelta
 from typing import Dict, List, Optional
 
-from core import lifecycle
+from core import aggregators, lifecycle
 
 MAX_CYCLES = 10
+PREDICT_HORIZON_DAYS = 395  # ~13 months: a next cycle further away is not served
+PREDICTION_GRACE_DAYS = 30  # served this long after the expected opening, unseen
+# Closed reasons after which a next cycle may be predicted: the cycle ended by its
+# deadline or a read said closed. Never after removal, a duplicate or an expired guess.
+PREDICTABLE_REASONS = (None, "unknown", "deadline_passed", "closed_deadline_passed")
+BASIS_NAMES = {"annual": "cycle_history", "pattern": "official_statement"}
 PROGRAMME_TYPES = ("programme", "hackathon")
 _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -152,7 +178,8 @@ def _predict_cycles(row: dict, today) -> Optional[dict]:
     for a, b in zip(dls, dls[1:]):
         if not 330 <= (b - a).days <= 400:
             return None
-    if len(past) < 2 and lifecycle.state(row) != lifecycle.UPCOMING:
+    # A predicted upcoming row is not a crawler verdict: it never vouches for itself.
+    if len(past) < 2 and (lifecycle.state(row) != lifecycle.UPCOMING or lifecycle.is_predicted(row)):
         return None
     last = past[-1]
     base = dls[-1]
@@ -160,10 +187,16 @@ def _predict_cycles(row: dict, today) -> Optional[dict]:
     while _shift(base, n) < td:
         n += 1
     expected_opens, precision = _pattern_opens(row.get("opens_pattern"), td)
+    expected_deadline = _shift(base, n)
+    if not expected_opens and _iso(last.get("opens")) and last.get("opens_quote"):
+        # The last cycle's quote-dated opening, moved by the same number of years.
+        eo = _shift(date.fromisoformat(last["opens"]), n)
+        if eo < expected_deadline:
+            expected_opens, precision = eo.isoformat(), "month"
     return {
         "expected_opens": expected_opens,
         "expected_opens_precision": precision,
-        "expected_deadline": _shift(base, n).isoformat(),
+        "expected_deadline": expected_deadline.isoformat(),
         "basis": "annual",
         "cycles_seen": len(past),
     }
@@ -188,8 +221,12 @@ def next_cycle_text(pred: Optional[dict]) -> Optional[str]:
 
 
 def apply_prediction(row: dict, today) -> bool:
-    """Set/remove expected_* and fill an empty next_cycle_hint. True if a prediction exists."""
-    pred = predict_next(row, today) if lifecycle.state(row) in (lifecycle.UPCOMING, lifecycle.CLOSED) else None
+    """Set/remove expected_* and fill an empty next_cycle_hint. True if a prediction exists.
+    A predicted row carries its stored prediction (never a recomputed one)."""
+    if lifecycle.is_predicted(row):
+        pred = row["cycle_prediction"]
+    else:
+        pred = predict_next(row, today) if lifecycle.state(row) in (lifecycle.UPCOMING, lifecycle.CLOSED) else None
     if pred:
         row["expected_opens"] = pred["expected_opens"]
         row.pop("expected_opens_precision", None)
@@ -233,11 +270,13 @@ def overdue_list(rows: List[dict], today) -> list:
     return sorted(out, key=lambda t: t[2])
 
 
-def finalize(rows: List[dict], today) -> Dict[str, int]:
+def finalize(rows: List[dict], today, now: Optional[str] = None) -> Dict[str, int]:
     have = changed = predicted = 0
     for r in rows:
         if record(r, today):
             changed += 1
+    nc = settle_predictions(rows, today, now)
+    for r in rows:
         if apply_prediction(r, today):
             predicted += 1
         if r.get("cycles"):
@@ -256,4 +295,173 @@ def finalize(rows: List[dict], today) -> Dict[str, int]:
     except Exception as e:  # never fail finalize on an alert
         lines = ["WARNING: overdue check failed: %s" % e]
     return {"rows_with_history": have, "changed": changed, "predicted": predicted,
-            "overdue": od, "overdue_lines": lines}
+            "overdue": od, "overdue_lines": lines, "next_cycle": nc}
+
+
+# --- Served next-cycle predictions (closed -> upcoming) -----------------------
+
+def _anchor(pred: dict) -> Optional[date]:
+    """The expected opening: expected_opens, else expected_deadline - 30 days."""
+    return _expected_date(pred)
+
+
+def _expires_after(pred: dict) -> Optional[date]:
+    a = _anchor(pred)
+    if a is None:
+        return None
+    end = a + timedelta(days=PREDICTION_GRACE_DAYS)
+    dl = _iso(pred.get("expected_deadline"))
+    return min(end, date.fromisoformat(dl)) if dl else end
+
+
+def _last_past_deadline(row: dict, td: date) -> Optional[str]:
+    past = [c["deadline"] for c in (row.get("cycles") or [])
+            if isinstance(c, dict) and _iso(c.get("deadline")) and c["deadline"] < td.isoformat()]
+    return max(past) if past else None
+
+
+def _official(url) -> bool:
+    return isinstance(url, str) and url.startswith("http") and not aggregators.is_aggregator_url(url)
+
+
+def eligible(row: dict) -> bool:
+    """A row whose next cycle may be predicted at all: a programme on an official
+    page, not withheld, a duplicate or stated discontinued."""
+    return (row.get("record_type") == "programme" and _official(row.get("official_url"))
+            and not lifecycle.withheld(row) and row.get("is_duplicate") is not True
+            and not row.get("discontinued"))
+
+
+def _evidence(row: dict, pred: dict) -> Optional[dict]:
+    """{quote, url} from the official page behind the prediction, or None."""
+    if pred.get("basis") == "pattern":
+        pat = row.get("opens_pattern") or {}
+        q, u = pat.get("quote"), pat.get("url")
+        return {"quote": str(q)[:300], "url": u} if q and _official(u) else None
+    td_cycles = [c for c in (row.get("cycles") or []) if isinstance(c, dict)]
+    for c in reversed(td_cycles):
+        if c.get("opens_quote") and _official(c.get("opens_url")):
+            return {"quote": str(c["opens_quote"])[:300], "url": c["opens_url"]}
+    ev = row.get("official_evidence") if isinstance(row.get("official_evidence"), dict) else {}
+    for key in ("last_deadline", "deadline", "programme_status"):
+        item = ev.get(key)
+        if isinstance(item, dict) and item.get("quote") and _official(item.get("url") or row.get("official_url")):
+            return {"quote": str(item["quote"])[:300], "url": item.get("url") or row.get("official_url")}
+    return None
+
+
+def build_prediction(row: dict, today) -> Optional[dict]:
+    """The prediction a CLOSED row may be served with, or None (no evidence, or the
+    expected opening is not within (today, today + PREDICT_HORIZON_DAYS])."""
+    td = _today(today)
+    if not eligible(row):
+        return None
+    pred = predict_next(row, td)
+    if not pred:
+        return None
+    evidence = _evidence(row, pred)
+    anchor = _anchor(pred)
+    if not evidence or anchor is None or not td < anchor <= td + timedelta(days=PREDICT_HORIZON_DAYS):
+        return None
+    out = {"status": lifecycle.PREDICTED, "basis": BASIS_NAMES[pred["basis"]],
+           "expected_opens": pred.get("expected_opens"), "expected_deadline": pred.get("expected_deadline"),
+           "cycles_seen": pred.get("cycles_seen") or 0, "evidence": evidence,
+           "based_on": _last_past_deadline(row, td), "predicted_on": td.isoformat()}
+    if pred.get("expected_opens_precision"):
+        out["expected_opens_precision"] = pred["expected_opens_precision"]
+    out["expires_after"] = _expires_after(out).isoformat()
+    return out
+
+
+def _move_past_deadline(row: dict, td: date) -> None:
+    """The closed cycle's deadline is history: it becomes last_deadline."""
+    for key in ("deadline", "registration_deadline"):
+        d = _iso(row.get(key))
+        if d and d < td.isoformat():
+            if not _iso(row.get("last_deadline")) or row["last_deadline"][:10] < d:
+                row["last_deadline"] = d
+            row[key] = None
+
+
+def _end(row: dict, status: str, now: str, reason: str) -> None:
+    """Mark the stored prediction ended; a predicted row is closed (a closed one stays)."""
+    pred = row.get("cycle_prediction")
+    if isinstance(pred, dict):
+        pred["status"] = status
+    lifecycle.transition(row, lifecycle.PREDICTION_EXPIRED, now, reason=reason)
+
+
+def settle_prediction(row: dict, today, now: Optional[str] = None) -> Optional[str]:
+    """Settle one row's served prediction. Returns "predicted" (closed -> upcoming
+    now), "kept" (still predicted), "expired" / "withdrawn" (ended), or None."""
+    td = _today(today)
+    now = now or td.isoformat()
+    pred = row.get("cycle_prediction") if isinstance(row.get("cycle_prediction"), dict) else None
+    if lifecycle.is_predicted(row):
+        exp = _iso((pred or {}).get("expires_after"))
+        if not exp or td > date.fromisoformat(exp):
+            _end(row, "expired", now, "prediction_expired")
+            return "expired"
+        if not eligible(row):
+            _end(row, "withdrawn", now, "prediction_withdrawn")
+            return "withdrawn"
+        return "kept"
+    if not lifecycle.has_verdict(row) or lifecycle.state(row) != lifecycle.CLOSED:
+        if pred and pred.get("status") == lifecycle.PREDICTED:
+            row.pop("cycle_prediction")  # a read showed it live (or unverified): moot
+        return None
+    if pred and pred.get("status") == lifecycle.PREDICTED:
+        # A read closed the predicted row (SEEN_CLOSED, WITHDRAWN, HIDDEN ...). Still
+        # closed on or after the expected opening: the prediction was wrong.
+        anchor = _anchor(pred)
+        if anchor is not None and anchor <= td:
+            _end(row, "expired", now, "prediction_expired")
+            return "expired"
+        row.pop("cycle_prediction")  # closed before the expected opening: re-judged below
+        pred = None
+    if pred:  # expired or withdrawn: not again until a newer past cycle is seen
+        last = _last_past_deadline(row, td)
+        if not (last and (not pred.get("based_on") or last > pred["based_on"])):
+            return None
+    if lifecycle.reason(row) not in PREDICTABLE_REASONS:
+        return None
+    new = build_prediction(row, td)
+    if not new:
+        return None
+    row["cycle_prediction"] = new
+    _move_past_deadline(row, td)
+    lifecycle.transition(row, lifecycle.CYCLE_PREDICTED, now)
+    return "predicted"
+
+
+def settle_predictions(rows: List[dict], today, now: Optional[str] = None) -> Dict[str, int]:
+    """``settle_prediction`` for every programme row; counts per outcome plus
+    ``upcoming`` (rows in the predicted upcoming state after this run)."""
+    out = {"predicted": 0, "kept": 0, "expired": 0, "withdrawn": 0, "upcoming": 0}
+    for r in rows:
+        if r.get("record_type") != "programme":
+            continue
+        res = settle_prediction(r, today, now)
+        if res:
+            out[res] += 1
+        if lifecycle.is_predicted(r):
+            out["upcoming"] += 1
+    return out
+
+
+def prediction_text(row: dict) -> Optional[str]:
+    """Served next_cycle text of a predicted row, labelled as a prediction."""
+    pred = row.get("cycle_prediction") if lifecycle.is_predicted(row) else None
+    if not pred:
+        return None
+    when = pred.get("expected_opens")
+    if when:
+        d = date.fromisoformat(when)
+        what = "opens around %s %d" % (_MONTHS[d.month - 1], d.year)
+    else:
+        d = date.fromisoformat(pred["expected_deadline"])
+        what = "closes around %s %d" % (_MONTHS[d.month - 1], d.year)
+    n = pred.get("cycles_seen") or 0
+    why = ("official page states the yearly cycle" if pred.get("basis") == "official_statement"
+           else "based on %d past cycles" % n)
+    return "Predicted: next cycle %s (%s)" % (what, why)
