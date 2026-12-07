@@ -9,7 +9,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
 from core import lifecycle, shards
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
-from categories import programme_core as _core
+from categories import official_listings, programme_core as _core
 from categories.programme_core import (
     APPLICANT_ACTION_TOKENS, APPLICANT_DEADLINE_TOKENS, APPLY_LINK_TOKENS,
     FORMAL_PROGRAMME_TOKENS, MONTHS, MONTH_PATTERN, ORGANIZER_WINDOW_TOKENS,
@@ -79,6 +79,7 @@ SCHOLARSHIP_CONFIG = ProgrammeConfig(
     verifications_path=VERIFICATIONS_PATH,
     needs_confirmation_floor=True,
     next_cycle=True,
+    listings=official_listings.load_specs("scholarship"),
 )
 
 
@@ -192,10 +193,10 @@ def collect(fetch: Callable[[str], str] = _core._default_fetch, checked_at: Opti
         recheck=result.get("recheck"),
     )
     try:
-        from categories.scholarships import nsp
-        merged = nsp.enrich_rows(merged)
+        from categories import guideline_funding
+        merged = guideline_funding.enrich_rows(merged)
     except Exception as error:  # enrichment is best-effort; never block collection
-        print("nsp enrichment skipped: {}".format(error), file=sys.stderr)
+        print("guideline funding enrichment skipped: {}".format(error), file=sys.stderr)
     _atomic_json(lake_path, merged)
     result["merged"] = merged
     return result

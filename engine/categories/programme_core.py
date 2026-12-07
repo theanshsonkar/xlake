@@ -84,6 +84,7 @@ class ProgrammeConfig:
     needs_confirmation_floor: bool = False
     next_cycle: bool = False  # past-deadline recurring programmes -> upcoming + next_cycle_hint
     record_type: str = "programme"  # "hackathon" for the hackathons verification overlay
+    listings: tuple = ()  # official listing specs read each run (categories.official_listings)
 
 
 GENERATED_SEEDS_ENV = "XLAKE_GENERATED_SEEDS_DIR"
@@ -1456,6 +1457,7 @@ def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: L
         if isinstance(row, dict)
         and row.get("record_type") == "programme"
         and row.get("category") == category
+        and not row.get("listing_id")  # official listing rows: categories.official_listings owns them
     ]
     if not current_urls:
         print("retire_orphans {}: skipped guard".format(category), flush=True)
@@ -1707,6 +1709,8 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
             for j in range(i + 1, len(rows)):
                 if not (keys[i] and keys[j] and names[i] and names[j]):
                     continue
+                if rows[i].get("listing_id") and rows[i].get("listing_id") == rows[j].get("listing_id"):
+                    continue  # two rows of one official listing are two schemes by definition
                 ratio = difflib.SequenceMatcher(None, names[i], names[j]).ratio()
                 if ratio < 0.85 or variant_conflict(names[i], names[j]):
                     continue
@@ -1895,13 +1899,18 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
         and o.get("state", "non_actionable") in ("non_actionable", "closed")
     }
     current_ids = {r.get("programme_id") for r in records}
+    # A listing URL hosts many schemes: its rows are owned by the listing (see
+    # categories.official_listings), never withdrawn or closed by another row's read of that URL.
+    successful_sources -= {o.get("official_url") for o in observed if o.get("listing_id")}
     for row in programme_rows.values():
+        if row.get("listing_id"):
+            continue
         if row.get("official_url") in successful_sources and row.get("programme_id") not in current_ids and lifecycle.is_live_state(row):
             lifecycle.transition(row, lifecycle.WITHDRAWN, now)
     closed_by_url = {o["official_url"]: o for o in observed if o.get("state") == "closed" and o.get("official_url")}
     for row in programme_rows.values():
         observation = closed_by_url.get(row.get("official_url"))
-        if observation is None or row.get("programme_id") in current_ids:
+        if observation is None or row.get("programme_id") in current_ids or row.get("listing_id"):
             continue
         # The official page now says applications are closed: stop serving it.
         row["programme_status"] = "closed"
@@ -2321,6 +2330,16 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
             failure_counts[outcome.split()[0]] += 1
         _log_fetch_outcome(seed, out["final_url"], outcome, out["exception_detail"])
     records = _dedupe_programme_records(records)
+    listing_run = None
+    if config.listings:
+        # Official listing pages (one page, many schemes): same fetch, same merge path.
+        from categories import official_listings
+        listing_run = official_listings.read_listings(
+            config.listings, config, fetch, checked_at, shards.read_rows(lake_path))
+        for read in listing_run.reads:
+            print(official_listings.log_line(config.category, read), flush=True)
+        records.extend(listing_run.records)
+        observations.extend(listing_run.observations)
     _update_generated_dead_strikes(config, observations)
     _merge_routed_research_seeds(routed_research)
     status_counts = Counter()
@@ -2346,6 +2365,10 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     )
     now = checked_at.isoformat(timespec="seconds")
     merged = merge_programmes(records, observations, lake_path, observations_path or config.observations_path, now)
+    if listing_run is not None:
+        from categories import official_listings
+        print("official_listing settle category={} {}".format(config.category, " ".join(
+            "{}={}".format(k, v) for k, v in sorted(official_listings.settle(merged, listing_run, now).items()))), flush=True)
     # Seeds that failed the title gate are not current: their rows must retire.
     current_seed_urls = [
         seed.get("official_url") for seed in config.source_registry

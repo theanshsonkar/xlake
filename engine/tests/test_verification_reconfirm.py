@@ -258,7 +258,7 @@ class VerificationSummaryTest(unittest.TestCase):
             out = io.StringIO()
             with mock.patch.dict(os.environ, {"XLAKE_GENERATED_SEEDS_DIR": td}), \
                     mock.patch.object(scholarships, "SCHOLARSHIP_CONFIG", cfg), \
-                    mock.patch("categories.scholarships.nsp.enrich_rows", side_effect=lambda rows: rows), \
+                    mock.patch("categories.guideline_funding.enrich_rows", side_effect=lambda rows: rows), \
                     redirect_stdout(out):
                 result = scholarships.collect(
                     fetch=failed_fetch, checked_at=checked_at, lake_path=lake,

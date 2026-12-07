@@ -1,6 +1,6 @@
 {
  "region": "india",
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "items": [
   {
    "name": "National Scholarship Portal",
@@ -25,7 +25,9 @@
    "category": "scholarships",
    "official_url": "https://socialjustice.gov.in/",
    "domain": "socialjustice.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "PMS-SC",
     "Post-Matric Scholarship SC"
@@ -43,7 +45,9 @@
    "category": "scholarships",
    "official_url": "https://tribal.nic.in/",
    "domain": "tribal.nic.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "PMS-ST",
     "Post-Matric Scholarship ST"
@@ -61,7 +65,9 @@
    "category": "scholarships",
    "official_url": "https://minorityaffairs.gov.in/",
    "domain": "minorityaffairs.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "PMS Minorities"
    ],
@@ -78,7 +84,9 @@
    "category": "scholarships",
    "official_url": "https://minorityaffairs.gov.in/",
    "domain": "minorityaffairs.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "MCM Scholarship"
    ],
@@ -95,7 +103,9 @@
    "category": "scholarships",
    "official_url": "https://minorityaffairs.gov.in/",
    "domain": "minorityaffairs.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "Pre-Matric Minorities"
    ],
@@ -112,7 +122,9 @@
    "category": "scholarships",
    "official_url": "https://socialjustice.gov.in/",
    "domain": "socialjustice.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "PM YASASVI",
     "YASASVI Entrance Test",
@@ -131,10 +143,12 @@
    "category": "scholarships",
    "official_url": "https://www.education.gov.in/",
    "domain": "education.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "CSSS",
-    "Central Sector Scholarship"
+    "Central Sector Scheme of Scholarship for College and University Students"
    ],
    "opens_month": 8,
    "closes_month": 11,
@@ -149,7 +163,9 @@
    "category": "scholarships",
    "official_url": "https://www.education.gov.in/",
    "domain": "education.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "NMMSS",
     "NMMS"
@@ -167,9 +183,11 @@
    "category": "scholarships",
    "official_url": "https://www.aicte-india.org/",
    "domain": "aicte-india.org",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
-    "PM-USP",
+    "PM USP Special Scholarship",
     "PMSSS"
    ],
    "opens_month": null,
@@ -219,7 +237,9 @@
    "category": "scholarships",
    "official_url": "https://www.ugc.gov.in/",
    "domain": "ugc.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "Ishan Uday Special Scholarship NE Region"
    ],
@@ -236,7 +256,9 @@
    "category": "scholarships",
    "official_url": "https://www.ugc.gov.in/",
    "domain": "ugc.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "PG Indira Gandhi Single Girl Child"
    ],
@@ -288,7 +310,9 @@
    "category": "scholarships",
    "official_url": "https://www.aicte-india.org/schemes/students-development-schemes",
    "domain": "aicte-india.org",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "AICTE Pragati"
    ],
@@ -305,7 +329,9 @@
    "category": "scholarships",
    "official_url": "https://www.aicte-india.org/schemes/students-development-schemes",
    "domain": "aicte-india.org",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "AICTE Saksham"
    ],
@@ -322,7 +348,9 @@
    "category": "scholarships",
    "official_url": "https://www.aicte-india.org/schemes/students-development-schemes",
    "domain": "aicte-india.org",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "AICTE Swanath"
    ],
@@ -409,7 +437,9 @@
    "category": "scholarships",
    "official_url": "https://socialjustice.gov.in/",
    "domain": "socialjustice.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "Top Class SC"
    ],
@@ -426,9 +456,12 @@
    "category": "scholarships",
    "official_url": "https://disabilityaffairs.gov.in/",
    "domain": "disabilityaffairs.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
-    "PwD Scholarship"
+    "PwD Scholarship",
+    "Post Matric Scholarship for Students with Disabilities"
    ],
    "opens_month": null,
    "closes_month": null,
@@ -443,9 +476,12 @@
    "category": "scholarships",
    "official_url": "https://labour.gov.in/",
    "domain": "labour.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
-    "Beedi Workers Scholarship"
+    "Beedi Workers Scholarship",
+    "Wards of Beedi/Cine"
    ],
    "opens_month": null,
    "closes_month": null,
