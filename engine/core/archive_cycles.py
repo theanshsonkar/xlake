@@ -66,6 +66,23 @@ def official_url(row: Dict) -> Optional[str]:
     return None
 
 
+def lookup_url(row: Dict) -> Optional[str]:
+    """The page to look up: the official page the recorded deadline was quoted from (when it is
+    on the official site's own domain), else ``official_url``. Never an aggregator."""
+    from core import official_link
+    base = official_url(row)
+    if not base:
+        return None
+    ev = row.get("official_evidence") if isinstance(row.get("official_evidence"), dict) else {}
+    for key in ("last_deadline", "deadline", "programme_status"):
+        item = ev.get(key)
+        url = item.get("url") if isinstance(item, dict) and item.get("quote") else None
+        if (isinstance(url, str) and url.startswith("http") and not aggregators.is_aggregator_url(url)
+                and official_link.registrable(url) == official_link.registrable(base)):
+            return url
+    return base
+
+
 def due(row: Dict, today) -> bool:
     rec = _record(row)
     if rec.get("outcome") == FOUND:
@@ -108,12 +125,37 @@ def cdx_query(url: str, recorded: str) -> str:
     lo, hi = t - timedelta(days=WINDOW_DAYS), t + timedelta(days=WINDOW_DAYS)
     return CDX_ENDPOINT + "?" + urlencode({
         "url": url, "from": lo.strftime("%Y%m%d"), "to": hi.strftime("%Y%m%d"), "output": "json",
-        "filter": "statuscode:200", "limit": CDX_LIMIT})
+        "filter": "statuscode:200", "fl": "timestamp,original,mimetype,statuscode",
+        "collapse": "timestamp:8", "limit": CDX_LIMIT})
 
 
 def capture_url(timestamp: str, original: str) -> str:
     """The raw (``id_``) form of a capture: the page as archived, without the archive's banner."""
     return "%s%sid_/%s" % (CAPTURE_PREFIX, timestamp, original)
+
+
+def same_capture(final_url: Optional[str], original: str) -> bool:
+    """A (redirected) capture answer is still a raw archived copy of ``original``: on the
+    archive's host, in the ``id_`` form, of the same page (any timestamp)."""
+    f = str(final_url or "")
+    if not f.startswith(CAPTURE_PREFIX):
+        return False
+    stamp, sep, orig = f[len(CAPTURE_PREFIX):].partition("/")
+    return bool(sep) and stamp.endswith("id_") and _norm(orig) == _norm(original)
+
+
+def reason_kind(err: Any, status: Optional[int] = None) -> str:
+    """A short, stable failure reason for logs: timeout, tls, http_<n>, robots, empty, ..."""
+    text = str(err or "").lower()
+    if "timed out" in text or "timeout" in text:
+        return "timeout"
+    if text.startswith("tls") or "ssl" in text or "certificate" in text:
+        return "tls"
+    if text.startswith("robots"):
+        return "robots"
+    if status:
+        return "http_%d" % status
+    return (text.split(":")[0] or "failed")[:40]
 
 
 def _ts_date(ts: str) -> Optional[date]:
