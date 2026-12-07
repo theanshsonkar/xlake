@@ -436,22 +436,53 @@ _OPENS_VERB = re.compile(r"\b(?:opens?|begins?|launch(?:es)?|starts?|accepting)\
 
 _MONTH_NUM = {m.lower(): i + 1 for i, m in enumerate(MONTHS)}
 
+_MONTH_DAY = re.compile(rf"\b(?:(?P<d1>\d{{1,2}}){_ORD}\s+(?:of\s+)?(?P<m1>{MONTH_PATTERN})|(?P<m2>{MONTH_PATTERN})(?:\s+(?P<d2>\d{{1,2}}){_ORD})?)\b(?!\s+\d{{4}})", re.I)
+
+def _month_day(sentence: str, start: int = 0) -> Optional[Tuple[int, Optional[int]]]:
+    """(month, day|None) of the first undated-year month mention at or after ``start``."""
+    m = _MONTH_DAY.search(sentence, start)
+    if not m:
+        return None
+    month = _MONTH_NUM.get((m.group("m1") or m.group("m2")).lower())
+    day = int(m.group("d1") or m.group("d2") or 0) or None
+    return (month, day) if month and (day is None or 1 <= day <= 31) else None
+
+def _recurring_sentences(text: str):
+    for _, _, sentence in _sentences(_ABBREV_DOT.sub(r"\1", text.replace("\xa0", " "))):
+        if len(sentence) <= 200 and _RECUR.search(sentence):
+            yield sentence
+
 def detect_opens_pattern(text: str, url: str) -> Optional[Dict]:
     """An explicit recurring opening statement ("applications open every September",
     "opens annually on 1 March") as {month, day|None, quote, url}. Only explicit
     every/each year/annually/yearly wording plus a month; never inferred from dates."""
-    for _, _, sentence in _sentences(_ABBREV_DOT.sub(r"\1", text.replace("\xa0", " "))):
-        if len(sentence) > 200 or not _RECUR.search(sentence) or not _OPENS_VERB.search(sentence):
+    for sentence in _recurring_sentences(text):
+        if not _OPENS_VERB.search(sentence) or _DEADLINE_VERB.search(sentence):
             continue
-        if re.search(r"\b(?:deadline|clos(?:e|es|ing)|due)\b", sentence, re.I):
+        found = _month_day(sentence)
+        if found:
+            return {"month": found[0], "day": found[1], "quote": _clean_quote(sentence), "url": url}
+    return None
+
+_DEADLINE_VERB = re.compile(r"\b(?:deadlines?|clos(?:e|es|ing)|due)\b", re.I)
+
+# Dates of what happens after applying, or of events: never an applicant deadline.
+_NOT_DEADLINE = re.compile(r"\b(?:results?|announce\w*|notif\w*|decisions?|interviews?|ceremon\w*|conferences?|"
+                           r"held|takes?\s+place|events?|summits?|orientation|arrival|winners?|selected|"
+                           r"program(?:me)?s?\s+(?:starts?|begins?|runs?)|reports?)\b", re.I)
+
+def detect_deadline_pattern(text: str, url: str) -> Optional[Dict]:
+    """An explicit recurring applicant DEADLINE statement ("the deadline is 15 January each
+    year", "applications close annually in March") as {month, day|None, quote, url}: explicit
+    every/each year/annually/yearly wording, an application word, a deadline/close cue and a
+    month after the cue with no year. Never an event, result or programme date; never inferred."""
+    for sentence in _recurring_sentences(text):
+        cue = _DEADLINE_VERB.search(sentence)
+        if not cue or not _APPLY_WORD.search(sentence) or _NOT_DEADLINE.search(sentence):
             continue
-        m = re.search(rf"\b(?:(?P<d1>\d{{1,2}}){_ORD}\s+(?:of\s+)?(?P<m1>{MONTH_PATTERN})|(?P<m2>{MONTH_PATTERN})(?:\s+(?P<d2>\d{{1,2}}){_ORD})?)\b(?!\s+\d{{4}})", sentence, re.I)
-        if not m:
-            continue
-        month = _MONTH_NUM.get((m.group("m1") or m.group("m2")).lower())
-        day = int(m.group("d1") or m.group("d2") or 0) or None
-        if month and (day is None or 1 <= day <= 31):
-            return {"month": month, "day": day, "quote": _clean_quote(sentence), "url": url}
+        found = _month_day(sentence, cue.start())
+        if found:
+            return {"month": found[0], "day": found[1], "quote": _clean_quote(sentence), "url": url}
     return None
 
 def quote_has_date(quote: Optional[str], iso_date: Optional[str]) -> bool:

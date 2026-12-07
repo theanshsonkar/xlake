@@ -11,7 +11,8 @@ file is missing (first run), it is derived once from the full lake
 finalize: keeps only this shard's rows from opportunities.json, applies the
 >50% drop guard against the staged row count, recovers official links for
 aggregator-listed rows (pipeline/official_links, capped by
-XLAKE_OFFICIAL_LINK_FETCHES), writes data/lake/shards/<cat>.json
+XLAKE_OFFICIAL_LINK_FETCHES), adds past cycles from archived official pages
+(pipeline/archive_cycles, capped by XLAKE_ARCHIVE_LOOKUPS), writes data/lake/shards/<cat>.json
 and a markdown quality summary to stdout (and $GITHUB_STEP_SUMMARY).
 """
 from __future__ import annotations
@@ -24,7 +25,7 @@ from datetime import datetime, timezone
 
 from core import cycles, linkcheck, lifecycle, shards
 from core.paths import HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH
-from pipeline import official_links
+from pipeline import archive_cycles, official_links
 
 PREV_COUNT = os.path.join(LAKE_DIR, "shards", ".prev_count")
 
@@ -123,6 +124,9 @@ def main(argv=None) -> int:
     # restored shard (still on disk until save_shard) carries earlier outcomes forward.
     ol = official_links.recover(mine, cat, now=now, previous=shards.load_shard(cat) or [])
     lc = lifecycle.reconcile(mine, now.date(), now.isoformat(timespec="seconds"))
+    # Past cycles from archived copies of official pages (history only; capped and polite),
+    # so the next-cycle prediction below can see a second cycle.
+    ar = archive_cycles.run(mine, cat, now=now)
     cy = cycles.finalize(mine, now.date(), now.isoformat(timespec="seconds"))
     lq = linkcheck.annotate(mine, now.isoformat(timespec="seconds"))
     nc = dict(cy["next_cycle"], served_upcoming=_served_predicted(mine))
@@ -134,7 +138,7 @@ def main(argv=None) -> int:
         "predicted=%(predicted)d overdue=%(overdue)d" % cy) + (
         "\nnext_cycle: predicted=%(predicted)d served_upcoming=%(served_upcoming)d "
         "expired=%(expired)d withdrawn=%(withdrawn)d (predicted_upcoming=%(upcoming)d)" % nc
-        + "\nnext_cycle why_not: " + cycles.why_not_text(nc["why_not"])) + "\n" + official_links.summary_line(cat, ol)
+        + "\nnext_cycle why_not: " + cycles.why_not_text(nc["why_not"])) + "\n" + official_links.summary_line(cat, ol) + "\n" + archive_cycles.summary_line(cat, ar)
     for _l in cy.get("overdue_lines", []):
         text += "\n" + _l
     if lq["checked"]:

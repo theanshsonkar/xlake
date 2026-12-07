@@ -10,8 +10,15 @@ closed -> upcoming, lifecycle_basis predicted) when there is official evidence:
 
   cycle_history       at least two past cycles about a year apart, read from the
                       official page, with a quote (``basis: annual``)
-  official_statement  an explicit recurring opening statement quoted from the
-                      official page (``opens_pattern``, ``basis: pattern``)
+  official_statement  an explicit recurring opening or deadline statement quoted
+                      from the official page (``opens_pattern`` / ``deadline_pattern``,
+                      ``basis: pattern``)
+
+A past cycle may come from an archived copy of the row's own official page
+(``ARCHIVED_SOURCE``, added by ``pipeline/archive_cycles``): it counts as a past
+cycle like any other, and the prediction records how many did
+(``cycles_archived``) so the served text can say so. An archived page never sets
+current status or deadline.
 
 The prediction is stored as ``row["cycle_prediction"]`` = {status, basis,
 expected_opens, expected_opens_precision, expected_deadline, cycles_seen,
@@ -40,6 +47,7 @@ PREDICTION_GRACE_DAYS = 30  # served this long after the expected opening, unsee
 PREDICTABLE_REASONS = (None, "unknown", "deadline_passed", "closed_deadline_passed")
 BASIS_NAMES = {"annual": "cycle_history", "pattern": "official_statement"}
 PROGRAMME_TYPES = ("programme", "hackathon")
+ARCHIVED_SOURCE = "archived_official_page"  # a past cycle read from an archived copy of the official page
 _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _MONTHS = ["January", "February", "March", "April", "May", "June", "July",
            "August", "September", "October", "November", "December"]
@@ -143,17 +151,40 @@ def _pattern_opens(pattern, td: date):
     return None, None
 
 
+def _pattern_deadline(pattern, td: date) -> Optional[str]:
+    """Next occurrence after ``td`` of an explicit recurring deadline statement
+    (``deadline_pattern``); a month-only statement means the end of that month."""
+    if not isinstance(pattern, dict) or not isinstance(pattern.get("month"), int) \
+            or not 1 <= pattern["month"] <= 12:
+        return None
+    day = pattern.get("day") if isinstance(pattern.get("day"), int) else None
+    for year in (td.year, td.year + 1):
+        if day:
+            try:
+                d = date(year, pattern["month"], day)
+            except ValueError:
+                d = date(year, pattern["month"], 28)
+        else:
+            nxt = date(year + (pattern["month"] == 12), pattern["month"] % 12 + 1, 1)
+            d = nxt - timedelta(days=1)
+        if d > td:
+            return d.isoformat()
+    return None
+
+
 def predict_next(row: dict, today) -> Optional[dict]:
     pred = _predict_cycles(row, today)
     if pred or row.get("record_type") != "programme":
         return pred
-    # An explicit official recurring statement works without cycle history.
+    # An explicit official recurring statement works without cycle history:
+    # an opening statement first, else a deadline statement.
     td = _today(today)
     cur = _first_iso(row, "deadline", "registration_deadline")
     eo, prec = _pattern_opens(row.get("opens_pattern"), td)
-    if not eo or (cur and date.fromisoformat(cur) >= td):
+    ed = None if eo else _pattern_deadline(row.get("deadline_pattern"), td)
+    if not (eo or ed) or (cur and date.fromisoformat(cur) >= td):
         return None
-    return {"expected_opens": eo, "expected_opens_precision": prec, "expected_deadline": None,
+    return {"expected_opens": eo, "expected_opens_precision": prec, "expected_deadline": ed,
             "basis": "pattern", "cycles_seen": 0}
 
 
@@ -208,6 +239,8 @@ def next_cycle_text(pred: Optional[dict]) -> Optional[str]:
     n = pred.get("cycles_seen") or 0
     if not n and pred.get("expected_opens"):
         return "Opens around %s each year (official page)" % _MONTHS[date.fromisoformat(pred["expected_opens"]).month - 1]
+    if not n and pred.get("expected_deadline"):
+        return "Closes around %s each year (official page)" % _MONTHS[date.fromisoformat(pred["expected_deadline"]).month - 1]
     lead = "Usually" if n >= 2 else "Last cycle suggests it"
     if pred.get("expected_opens"):
         d = date.fromisoformat(pred["expected_opens"])
@@ -335,7 +368,8 @@ def eligible(row: dict) -> bool:
 def _evidence(row: dict, pred: dict) -> Optional[dict]:
     """{quote, url} from the official page behind the prediction, or None."""
     if pred.get("basis") == "pattern":
-        pat = row.get("opens_pattern") or {}
+        key = "opens_pattern" if pred.get("expected_opens") else "deadline_pattern"
+        pat = row.get(key) if isinstance(row.get(key), dict) else {}
         q, u = pat.get("quote"), pat.get("url")
         return {"quote": str(q)[:300], "url": u} if q and _official(u) else None
     td_cycles = [c for c in (row.get("cycles") or []) if isinstance(c, dict)]
@@ -348,6 +382,42 @@ def _evidence(row: dict, pred: dict) -> Optional[dict]:
         if isinstance(item, dict) and item.get("quote") and _official(item.get("url") or row.get("official_url")):
             return {"quote": str(item["quote"])[:300], "url": item.get("url") or row.get("official_url")}
     return None
+
+
+def past_deadlines(row: dict, today) -> List[str]:
+    """Sorted distinct past ISO deadlines the row records: its cycles plus its own
+    deadline / last_deadline (what ``record`` would keep)."""
+    td = _today(today).isoformat()
+    out = {c["deadline"] for c in (row.get("cycles") or []) if isinstance(c, dict) and _iso(c.get("deadline"))}
+    out.update(d for d in (_iso(row.get(k)) for k in ("deadline", "registration_deadline", "last_deadline")) if d)
+    return sorted(d for d in out if d < td)
+
+
+def is_archived(cycle) -> bool:
+    return isinstance(cycle, dict) and (cycle.get("evidence") or {}).get("source") == ARCHIVED_SOURCE
+
+
+def add_archived_cycle(row: dict, deadline: str, evidence: dict, today) -> bool:
+    """Add a past cycle read from an archived copy of the official page (history only:
+    never the row's deadline or status). ``evidence`` = {quote, url (capture),
+    original_url, captured_at}. False when the row already has that deadline."""
+    if not _iso(deadline) or not is_programme_like(row):
+        return False
+    t = _today(today).isoformat()
+    cycles = [c for c in row.get("cycles") or [] if isinstance(c, dict)]
+    for k in ("deadline", "registration_deadline", "last_deadline"):  # as record() would keep them
+        d = _iso(row.get(k))
+        if d and not any(c.get("deadline") == d for c in cycles):
+            cycles.append({"opens": None, "deadline": d, "first_seen": t})
+    if any(c.get("deadline") == deadline for c in cycles):
+        return False
+    ev = {"quote": str(evidence.get("quote") or "")[:300], "url": evidence.get("url"),
+          "original_url": evidence.get("original_url"), "captured_at": evidence.get("captured_at"),
+          "source": ARCHIVED_SOURCE}
+    cycles.append({"opens": None, "deadline": deadline, "first_seen": t, "evidence": ev})
+    cycles.sort(key=lambda c: c["deadline"])
+    row["cycles"] = cycles[-MAX_CYCLES:]
+    return True
 
 
 def _history_gate(row: dict, td: date) -> Optional[str]:
@@ -399,6 +469,13 @@ def judge(row: dict, today) -> tuple:
            "expected_opens": pred.get("expected_opens"), "expected_deadline": pred.get("expected_deadline"),
            "cycles_seen": pred.get("cycles_seen") or 0, "evidence": evidence,
            "based_on": _last_past_deadline(row, td), "predicted_on": td.isoformat()}
+    archived = [c["evidence"] for c in (row.get("cycles") or [])
+                if is_archived(c) and _iso(c.get("deadline")) and c["deadline"] < td.isoformat()] \
+        if pred.get("basis") == "annual" else []
+    if archived:
+        out["cycles_archived"] = len(archived)
+        out["archive_evidence"] = [{k: e.get(k) for k in ("quote", "url", "original_url", "captured_at")}
+                                   for e in archived]
     if pred.get("expected_opens_precision"):
         out["expected_opens_precision"] = pred["expected_opens_precision"]
     out["expires_after"] = _expires_after(out).isoformat()
@@ -513,6 +590,12 @@ def prediction_text(row: dict) -> Optional[str]:
         d = date.fromisoformat(pred["expected_deadline"])
         what = "closes around %s %d" % (_MONTHS[d.month - 1], d.year)
     n = pred.get("cycles_seen") or 0
-    why = ("official page states the yearly cycle" if pred.get("basis") == "official_statement"
-           else "based on %d past cycles" % n)
+    k = pred.get("cycles_archived") or 0
+    if pred.get("basis") == "official_statement":
+        why = "official page states the yearly cycle"
+    elif k:
+        why = "based on %d past cycles (%s from an archived copy of the official page)" % (
+            n, "one" if k == 1 else "%d" % k)
+    else:
+        why = "based on %d past cycles" % n
     return "Predicted: next cycle %s (%s)" % (what, why)
