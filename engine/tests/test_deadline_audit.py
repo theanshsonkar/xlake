@@ -57,10 +57,15 @@ class ClassifyTests(unittest.TestCase):
 
     def test_ambiguous(self):
         self.assertEqual(cls("2027-01-20", "Boren Fellowships: January 20, 2027"), "ambiguous")
-        # yearless date that passed days before the check, rolled a year ahead
-        self.assertEqual(cls("2027-11-30", "Deadline: November 30."), "ambiguous")
-        # yearless date a few months ahead is a safe inference
+
+    def test_year_rolled(self):
+        # yearless date that passed days before the check, served as next year's
+        self.assertEqual(cls("2027-11-30", "Deadline: November 30."), "year_rolled")
+        self.assertEqual(cls("2026-11-30", "Deadline: November 30."), "ok")
+        # a yearless date long passed is next year's: a correct inference
         self.assertEqual(cls("2027-03-01", "Deadline: March 1."), "ok")
+        # a stated year is never rolled
+        self.assertEqual(cls("2027-11-30", "Deadline: November 30, 2027."), "ok")
 
     def test_source_fields(self):
         ev = {"source": "x", "start": "2027-01-08T22:00:00Z", "end": "2027-01-10T22:00:00Z"}
