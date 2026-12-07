@@ -671,10 +671,10 @@ def normalize_mlh(html, checked_at, source_url="https://mlh.io/seasons/events"):
             title=title,
             official_url=official_url,
             location=location,
+            # MLH states only the event dates: they stay in start_date/end_date
+            # (the row closes when the event ends) and are never the deadline.
             start_date=start,
             end_date=end,
-            registration_deadline=end,
-            deadline_basis="event_end",
             logo_url=event.get("image"),
             organizer_domain=_domain(site) if site else None,
             country=event.get("country"),

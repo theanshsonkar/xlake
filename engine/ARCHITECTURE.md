@@ -116,4 +116,8 @@ opening followed by a close in one sentence is one window). Benchmark `closes_mo
 reported only. `health_report --shards-dir` adds the audit section and the snapshot key `deadline_audit`
 ({category: [ok, checked]}); a missing or unreadable shard is a failed check, never 100%.
 
+A hackathon's `deadline` is only a stated registration or submission deadline. Event dates stay in `start_date` /
+`end_date` (not served: the row shape has no event-date field); a row with only event dates (MLH) is served with no
+deadline while the event is ahead and closes (`event_ended`) when its end date passes.
+
 `pipeline/benchmark_seeds.py` turns benchmark items no seed covers into `generated_seeds/benchmark_<category>.json` (read by `programme_core.load_generated_seeds` like hub and finder seeds, `seed_origin: benchmark`, no cycle hints). It skips covered items, dead links, discontinued programmes and bare homepages of shared or big-organisation domains (`needs_deep_link`, printed for a manual deep link). Deterministic; `--check` fails if the files would change.
