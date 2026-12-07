@@ -54,7 +54,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.timeout }}
     concurrency:
-      group: xlake-cat-${{ inputs.category }}
+      # Dry runs write nothing, so they get their own group: a queued dry run must never
+      # replace a pending live (scheduled) run of the same category.
+      group: xlake-cat-${{ inputs.category }}${{ inputs.dry_run && '-dry' || '' }}
       cancel-in-progress: false
     env:
       CAT: ${{ inputs.category }}
