@@ -43,7 +43,8 @@ WINDOW_DAYS = 75          # captures from (recorded deadline - 1 year) +- this
 MIN_GAP, MAX_GAP = 330, 400  # an archived deadline this many days before the recorded one
 # The next cycle (recorded deadline + 1 year, opening ~30 days before) must still be ahead.
 RECENT_DAYS = YEAR_DAYS - 30
-CDX_LIMIT = 20            # rows asked from the CDX index per lookup
+CDX_LIMIT = 20            # rows asked from the CDX index per lookup window
+CDX_MAX_LIMIT = 100
 PER_ROW = 2               # captures read per lookup
 CDX_ENDPOINT = "https://web.archive.org/cdx/search/cdx"
 CAPTURE_PREFIX = "https://web.archive.org/web/"
@@ -73,6 +74,9 @@ def lookup_url(row: Dict) -> Optional[str]:
     base = official_url(row)
     if not base:
         return None
+    listing = row.get("listing_url")
+    if row.get("listing_id") and official_url({"official_url": listing}):
+        return listing  # a listing row's dates are read from its listing page
     ev = row.get("official_evidence") if isinstance(row.get("official_evidence"), dict) else {}
     for key in ("last_deadline", "deadline", "programme_status"):
         item = ev.get(key)
@@ -119,14 +123,17 @@ def target_date(recorded: str) -> date:
     return date.fromisoformat(recorded) - timedelta(days=YEAR_DAYS)
 
 
-def cdx_query(url: str, recorded: str) -> str:
-    """CDX index query: 200 captures of exactly ``url`` within the window."""
-    t = target_date(recorded)
-    lo, hi = t - timedelta(days=WINDOW_DAYS), t + timedelta(days=WINDOW_DAYS)
+def cdx_query(url: str, recorded: str, last_recorded: Optional[str] = None) -> str:
+    """CDX index query: 200 captures of exactly ``url``, one per day, within the window of
+    ``recorded`` (or, for rows sharing one page, from ``recorded`` to ``last_recorded``: one
+    query serves them all and each row keeps the captures in its own window)."""
+    lo = target_date(recorded) - timedelta(days=WINDOW_DAYS)
+    hi = target_date(max(recorded, last_recorded or recorded)) + timedelta(days=WINDOW_DAYS)
+    limit = min(CDX_MAX_LIMIT, CDX_LIMIT * max(1, round((hi - lo).days / (2 * WINDOW_DAYS))))
     return CDX_ENDPOINT + "?" + urlencode({
         "url": url, "from": lo.strftime("%Y%m%d"), "to": hi.strftime("%Y%m%d"), "output": "json",
         "filter": "statuscode:200", "fl": "timestamp,original,mimetype,statuscode",
-        "collapse": "timestamp:8", "limit": CDX_LIMIT})
+        "collapse": "timestamp:8", "limit": limit})
 
 
 def capture_url(timestamp: str, original: str) -> str:

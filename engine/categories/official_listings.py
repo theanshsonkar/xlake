@@ -153,6 +153,25 @@ def row_record(spec: Dict, row: Dict, programme_id: str, checked_at: datetime, c
     return record
 
 
+def spec_of(listing_id: Optional[str], specs: Optional[Iterable[Dict]] = None) -> Optional[Dict]:
+    return next((s for s in (load_specs() if specs is None else specs) if s.get("listing_id") == listing_id), None)
+
+
+def archived_row(html: str, row: Dict, today, specs: Optional[Iterable[Dict]] = None) -> Optional[Dict]:
+    """This row's own block on an archived copy of its listing page, read with the listing's
+    rules (``listing_reader.parse_listing`` as of the capture date) and matched by the same
+    stable ``programme_id``; None when the listing is unknown or the page has no such block.
+    A date elsewhere on the page is never this row's."""
+    spec = spec_of(row.get("listing_id"), specs)
+    if not spec:
+        return None
+    parsed = listing_reader.parse_listing(html or "", spec, today=today)
+    for block, pid in zip(parsed, programme_ids(spec, parsed)):
+        if pid == row.get("programme_id"):
+            return block
+    return None
+
+
 @dataclass
 class ListingRead:
     listing_id: str

@@ -32,6 +32,14 @@ def closed_row(**kw):
     return r
 
 
+def own_row(i, **kw):
+    """A row on its own official page (rows on one page share lookups)."""
+    url = "https://www.example-scholarship.org/apply/%s" % i
+    return closed_row(programme_id=str(i), official_url=url,
+                      official_evidence={"deadline": {"quote": "Applications close 15 October 2026.", "url": url}},
+                      **kw)
+
+
 def page(deadline_text="The application deadline is 15 October 2025.", name="Example Scholarship"):
     return "<html><title>%s</title><body><h1>%s</h1><p>%s</p></body></html>" % (name, name, deadline_text)
 
@@ -44,7 +52,7 @@ class FakeWeb:
     """Answers CDX queries and capture URLs; records every URL asked."""
 
     def __init__(self, cdx_body=None, pages=None, cdx_status=200, page_status=200, err=None):
-        self.cdx_body = cdx(["20251001120000"][0]) if cdx_body is None else cdx_body
+        self.cdx_body = cdx_body  # None: one capture of the page asked for
         self.pages = pages if pages is not None else {}
         self.cdx_status, self.page_status, self.err = cdx_status, page_status, err
         self.asked = []
@@ -54,7 +62,10 @@ class FakeWeb:
         if self.err:
             return None, url, "", self.err
         if url.startswith(ac.CDX_ENDPOINT):
-            return self.cdx_status, url, self.cdx_body if self.cdx_status == 200 else "", None
+            from urllib.parse import parse_qs, urlsplit
+            body = self.cdx_body if self.cdx_body is not None else \
+                cdx("20251001120000", original=parse_qs(urlsplit(url).query)["url"][0])
+            return self.cdx_status, url, body if self.cdx_status == 200 else "", None
         if self.page_status != 200:
             return self.page_status, url, "", "http_%d" % self.page_status
         for key, html in self.pages.items():
@@ -161,7 +172,7 @@ class DiagnosisTest(unittest.TestCase):
     """What the first live dry runs showed: CDX timeouts, a redirected capture, the deadline's page."""
 
     def test_cdx_timeouts_are_named_and_stop_after_three_in_a_row(self):
-        rows = [closed_row(programme_id=str(i)) for i in range(5)]
+        rows = [own_row(i) for i in range(5)]
         web = FakeWeb(err="URLError: <urlopen error timed out>")
         c = go(rows, web)
         self.assertEqual((c["failed"], c["deferred"], c["stopped"], len(web.asked)), (3, 2, "cdx_failing", 3))
@@ -170,7 +181,7 @@ class DiagnosisTest(unittest.TestCase):
         self.assertIn("stopped=cdx_failing fail_reasons=cdx:timeout:3", runner.summary_line("x", c))
 
     def test_a_good_lookup_resets_the_cdx_failure_run(self):
-        rows = [closed_row(programme_id=str(i)) for i in range(4)]
+        rows = [own_row(i) for i in range(4)]
         calls = {"n": 0}
 
         def web(url):
@@ -236,6 +247,100 @@ class DiagnosisTest(unittest.TestCase):
         self.assertEqual(ac.parse_cdx(body, URL, "2026-10-15"), [("20251001120000", URL)])
 
 
+NSP = "https://scholarships.gov.in/All-Scholarships"
+NSP_FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "listings", "nsp_central.html")
+
+
+def nsp_row(slug, recorded):
+    """A closed NSP listing row (its dates are read from the shared listing page)."""
+    return closed_row(programme_id="scholarship-nsp-" + slug, programme_name=slug.replace("-", " ").title(),
+                      organizer="National Scholarship Portal (Government of India)", official_url=NSP,
+                      listing_id="nsp-central-sector", listing_url=NSP, deadline=recorded,
+                      cycles=[{"opens": None, "deadline": recorded, "first_seen": "2026-06-01"}],
+                      official_evidence={"last_deadline": {"quote": "Student Application Closed on : x", "url": NSP}})
+
+
+def archived_nsp():
+    """The listing as archived a year earlier (every date one year back)."""
+    with open(NSP_FIXTURE, encoding="utf-8") as fh:
+        return fh.read().replace("2026", "2025").replace("2027", "2026")
+
+
+class SharedPageTest(unittest.TestCase):
+    """Rows on one page cost one CDX query and at most PER_ROW captures per run."""
+
+    def test_rows_on_one_page_share_cdx_and_captures(self):
+        rows = [closed_row(programme_id=str(i), deadline="2026-10-%02d" % (10 + i),
+                           cycles=[{"opens": None, "deadline": "2026-10-%02d" % (10 + i), "first_seen": "x"}])
+                for i in range(5)]
+        rows.append(closed_row(programme_id="other", programme_name="Unrelated Award"))
+        web = FakeWeb(pages={"id_/": page("The application deadline is 12 October 2025.")})
+        c = go(rows, web, cap=1)
+        self.assertEqual(sum(1 for u in web.asked if u.startswith(ac.CDX_ENDPOINT)), 1)
+        self.assertLessEqual(sum(1 for u in web.asked if "id_/" in u), ac.PER_ROW)
+        self.assertEqual((c["looked_up"], c["pages"], c["deferred"]), (6, 1, 0))
+        # each row matched on its own: the name and its own 330-400 day gap
+        self.assertEqual([r["archive_lookup"]["outcome"] for r in rows],
+                         [ac.FOUND] * 5 + [ac.NO_MATCH])
+        self.assertEqual(c["requests"], len(web.asked))
+
+    def test_shared_query_spans_every_rows_window(self):
+        q = ac.cdx_query(URL, "2026-03-01", "2026-10-15")
+        self.assertIn("from=20241216", q)  # 2025-03-01 - 75 days
+        self.assertIn("to=20251229", q)    # 2025-10-15 + 75 days
+        ts = ["20250301000000", "20251001000000"]
+        body = cdx(*ts)
+        self.assertEqual([t for t, _ in ac.parse_cdx(body, URL, "2026-03-01")], ["20250301000000"])
+        self.assertEqual([t for t, _ in ac.parse_cdx(body, URL, "2026-10-15")], ["20251001000000"])
+
+    def test_cached_cdx_failure_counts_once_toward_the_stop_rule(self):
+        rows = [closed_row(programme_id=str(i)) for i in range(5)]
+        c = go(rows, FakeWeb(err="URLError: <urlopen error timed out>"))
+        self.assertEqual((c["failed"], c["pages"], c["requests"], c["stopped"]), (5, 1, 1, None))
+
+
+class ListingRowTest(unittest.TestCase):
+    """A listing row's past deadline comes only from its own block on the archived listing."""
+
+    def web(self, html):
+        return FakeWeb(cdx_body=cdx("20251001120000", original=NSP), pages={"id_/": html})
+
+    def test_listing_rows_take_their_own_blocks_deadline(self):
+        nmms = nsp_row("national-means-cum-merit-scholarship", "2026-11-15")
+        beedi = nsp_row("financial-assistance-for-education-to-the-wards-of-beedi-cine-iomc-lsdm-pre-matr",
+                        "2026-10-31")
+        web = self.web(archived_nsp())
+        c = go([nmms, beedi], web)
+        self.assertEqual((c["found"], c["pages"], len(web.asked)), (2, 1, 2))
+        arch = {r["programme_id"]: [x for x in r["cycles"] if cycles.is_archived(x)][0] for r in (nmms, beedi)}
+        self.assertEqual(arch[nmms["programme_id"]]["deadline"], "2025-11-15")
+        self.assertEqual(arch[nmms["programme_id"]]["evidence"]["quote"], "Student Application Closed on : 15-11-2025")
+        self.assertEqual(arch[beedi["programme_id"]]["deadline"], "2025-10-31")
+        self.assertEqual(arch[nmms["programme_id"]]["evidence"]["original_url"], NSP)
+
+    def test_a_date_in_another_schemes_block_is_never_this_rows(self):
+        # NEC's block states no deadline; NMMS's block on the same page says 15-11-2025.
+        nec = nsp_row("financial-support-to-the-students-of-ner-for-higher-professional-courses-nec-mer",
+                      "2026-11-15")
+        c = go([nec], self.web(archived_nsp()))
+        self.assertEqual(c["no_match"], 1)
+        self.assertFalse(any(cycles.is_archived(x) for x in nec["cycles"]))
+
+    def test_scheme_missing_from_archived_listing_is_no_match(self):
+        row = nsp_row("a-scheme-that-did-not-exist-last-year", "2026-11-15")
+        self.assertEqual(go([row], self.web(archived_nsp()))["no_match"], 1)
+
+    def test_unknown_listing_is_no_match(self):
+        row = nsp_row("national-means-cum-merit-scholarship", "2026-11-15")
+        row["listing_id"] = "no-such-listing"
+        self.assertEqual(go([row], self.web(archived_nsp()))["no_match"], 1)
+
+    def test_listing_row_looks_up_its_listing_page(self):
+        row = nsp_row("national-means-cum-merit-scholarship", "2026-11-15")
+        row["official_url"] = "https://scholarships.gov.in/public/scheme/nmms"
+        self.assertEqual(ac.lookup_url(row), NSP)
+
+
 class GapRuleTest(unittest.TestCase):
     def _found(self, archived_deadline):
         d = date.fromisoformat(archived_deadline)
@@ -285,7 +390,7 @@ class SelectionTest(unittest.TestCase):
             self.assertIsNone(ac.recorded_deadline(closed_row(**kw), TODAY), kw)
 
     def test_cap_limits_lookups(self):
-        rows = [closed_row(programme_id=str(i)) for i in range(3)]
+        rows = [own_row(i) for i in range(3)]
         sleeps = []
         c = go(rows, FakeWeb(), cap=2, sleeps=sleeps)
         self.assertEqual((c["looked_up"], c["found"], c["deferred"]), (2, 2, 1))
