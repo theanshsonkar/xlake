@@ -13,32 +13,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-burgerkingfoundation-org-a9b8e0",
-  "programme_id": "scholarships-bench-burgerkingfoundation-org-a9b8e0",
-  "programme_name": "Burger King Scholars",
-  "organizer": "Burger King Scholars Foundation",
-  "official_url": "https://burgerkingfoundation.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-ccrtindia-gov-in-dd7fe4",
-  "programme_id": "scholarships-bench-ccrtindia-gov-in-dd7fe4",
-  "programme_name": "CCRT Scholarship for Young Artists",
-  "organizer": "Centre for Cultural Resources and Training",
-  "official_url": "https://ccrtindia.gov.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-cobellscholar-org-e6df01",
   "programme_id": "scholarships-bench-cobellscholar-org-e6df01",
   "programme_name": "Cobell Scholarship",
@@ -169,19 +143,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-opecfund-org-86182c",
-  "programme_id": "scholarships-bench-opecfund-org-86182c",
-  "programme_name": "OPEC Fund for International Development",
-  "organizer": "OPEC Fund",
-  "official_url": "https://opecfund.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-pattillmanfoundation-org-bacaf8",
   "programme_id": "scholarships-bench-pattillmanfoundation-org-bacaf8",
   "programme_name": "Pat Tillman Foundation Tillman Scholars",
@@ -208,19 +169,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-pmsonline-bihar-gov-in-f60b8a",
-  "programme_id": "scholarships-bench-pmsonline-bihar-gov-in-f60b8a",
-  "programme_name": "Bihar Post Matric Scholarship Portal",
-  "organizer": "Government of Bihar",
-  "official_url": "https://pmsonline.bihar.gov.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-pmvidyalaxmi-co-in-81532b",
   "programme_id": "scholarships-bench-pmvidyalaxmi-co-in-81532b",
   "programme_name": "PM Vidyalaxmi",
@@ -231,32 +179,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-pointfoundation-org-414c26",
-  "programme_id": "scholarships-bench-pointfoundation-org-414c26",
-  "programme_name": "Point Foundation Scholarship",
-  "organizer": "Point Foundation",
-  "official_url": "https://pointfoundation.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-research-adobe-com-9ccbd0",
-  "programme_id": "scholarships-bench-research-adobe-com-9ccbd0",
-  "programme_name": "Adobe Research Women-in-Technology Scholarship",
-  "organizer": "Adobe",
-  "official_url": "https://research.adobe.com/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
@@ -291,45 +213,6 @@
   "programme_name": "Punjab Scholarship Portal",
   "organizer": "Government of Punjab",
   "official_url": "https://scholarships.punjab.gov.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-shpe-org-cfd1e1",
-  "programme_id": "scholarships-bench-shpe-org-cfd1e1",
-  "programme_name": "SHPE Scholarships",
-  "organizer": "Society of Hispanic Professional Engineers",
-  "official_url": "https://shpe.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-sje-rajasthan-gov-in-6dc28c",
-  "programme_id": "scholarships-bench-sje-rajasthan-gov-in-6dc28c",
-  "programme_name": "Rajasthan Scholarship Portal",
-  "organizer": "Government of Rajasthan",
-  "official_url": "https://sje.rajasthan.gov.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-ssp-postmatric-karnataka-gov-in-f0a25e",
-  "programme_id": "scholarships-bench-ssp-postmatric-karnataka-gov-in-f0a25e",
-  "programme_name": "Karnataka State Scholarship Portal (SSP)",
-  "organizer": "Government of Karnataka",
-  "official_url": "https://ssp.postmatric.karnataka.gov.in/",
   "allowed_path_hints": [
    ""
   ],
@@ -429,19 +312,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-adityabirla-com-ad6ede",
-  "programme_id": "scholarships-bench-www-adityabirla-com-ad6ede",
-  "programme_name": "Aditya Birla Scholarship",
-  "organizer": "Aditya Birla Group",
-  "official_url": "https://www.adityabirla.com/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-www-amazonfutureengineer-com-e61949",
   "programme_id": "scholarships-bench-www-amazonfutureengineer-com-e61949",
   "programme_name": "Amazon Future Engineer Scholarship",
@@ -507,32 +377,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-bhartifoundation-org-89b0ae",
-  "programme_id": "scholarships-bench-www-bhartifoundation-org-89b0ae",
-  "programme_name": "Bharti Foundation Satya Bharti Scholarship",
-  "organizer": "Bharti Foundation",
-  "official_url": "https://www.bhartifoundation.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-bryancameroneducationfoundation-org-f4fcea",
-  "programme_id": "scholarships-bench-www-bryancameroneducationfoundation-org-f4fcea",
-  "programme_name": "Cameron Impact Scholarship",
-  "organizer": "Bryan Cameron Education Foundation",
-  "official_url": "https://www.bryancameroneducationfoundation.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-www-daad-org-69233a",
   "programme_id": "scholarships-bench-www-daad-org-69233a",
   "programme_name": "DAAD Study Scholarships for US Applicants",
@@ -556,19 +400,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-digitalgujarat-gov-in-818898",
-  "programme_id": "scholarships-bench-www-digitalgujarat-gov-in-818898",
-  "programme_name": "Digital Gujarat Scholarships",
-  "organizer": "Government of Gujarat",
-  "official_url": "https://www.digitalgujarat.gov.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
   "seed_origin": "benchmark"
  },
  {
@@ -650,19 +481,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-fundacioncarolina-es-3f0b39",
-  "programme_id": "scholarships-bench-www-fundacioncarolina-es-3f0b39",
-  "programme_name": "Carolina Foundation Scholarships",
-  "organizer": "Fundacion Carolina",
-  "official_url": "https://www.fundacioncarolina.es/en/",
-  "allowed_path_hints": [
-   "en"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-www-gob-mx-41fc6e",
   "programme_id": "scholarships-bench-www-gob-mx-41fc6e",
   "programme_name": "Mexican Government Scholarships for Foreigners",
@@ -670,45 +488,6 @@
   "official_url": "https://www.gob.mx/amexcid",
   "allowed_path_hints": [
    "amexcid"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-hdfcbank-com-29637b",
-  "programme_id": "scholarships-bench-www-hdfcbank-com-29637b",
-  "programme_name": "HDFC Bank Parivartan's ECSS Programme",
-  "organizer": "HDFC Bank",
-  "official_url": "https://www.hdfcbank.com/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-iccr-gov-in-0f7b8a",
-  "programme_id": "scholarships-bench-www-iccr-gov-in-0f7b8a",
-  "programme_name": "ICCR Scholarships (Study in India)",
-  "organizer": "Indian Council for Cultural Relations",
-  "official_url": "https://www.iccr.gov.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-icdf-org-tw-124828",
-  "programme_id": "scholarships-bench-www-icdf-org-tw-124828",
-  "programme_name": "Taiwan ICDF Scholarship",
-  "organizer": "Taiwan ICDF",
-  "official_url": "https://www.icdf.org.tw/",
-  "allowed_path_hints": [
-   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
@@ -725,19 +504,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-infosys-org-20d153",
-  "programme_id": "scholarships-bench-www-infosys-org-20d153",
-  "programme_name": "Infosys Foundation STEM Stars",
-  "organizer": "Infosys Foundation",
-  "official_url": "https://www.infosys.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
   "seed_origin": "benchmark"
  },
  {
@@ -793,19 +559,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-kotak-com-1c83ea",
-  "programme_id": "scholarships-bench-www-kotak-com-1c83ea",
-  "programme_name": "Kotak Kanya Scholarship",
-  "organizer": "Kotak Education Foundation",
-  "official_url": "https://www.kotak.com/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-www-lagrant-com-c4cf6f",
   "programme_id": "scholarships-bench-www-lagrant-com-c4cf6f",
   "programme_name": "Lagrant Foundation Scholarship",
@@ -826,19 +579,6 @@
   "official_url": "https://www.lse.ac.uk/study-at-lse/Graduate/fees-and-funding",
   "allowed_path_hints": [
    "study-at-lse/Graduate/fees-and-funding"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-lunduniversity-lu-se-2e5912",
-  "programme_id": "scholarships-bench-www-lunduniversity-lu-se-2e5912",
-  "programme_name": "Lund University Global Scholarship",
-  "organizer": "Lund University",
-  "official_url": "https://www.lunduniversity.lu.se/",
-  "allowed_path_hints": [
-   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
@@ -868,32 +608,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-nationalmerit-org-a53785",
-  "programme_id": "scholarships-bench-www-nationalmerit-org-a53785",
-  "programme_name": "National Merit Scholarship Program",
-  "organizer": "National Merit Scholarship Corporation",
-  "official_url": "https://www.nationalmerit.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-ntpc-co-in-642226",
-  "programme_id": "scholarships-bench-www-ntpc-co-in-642226",
-  "programme_name": "NTPC Scholarship",
-  "organizer": "NTPC Limited",
-  "official_url": "https://www.ntpc.co.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
   "seed_origin": "benchmark"
  },
  {
@@ -949,32 +663,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-powergrid-in-1a0adb",
-  "programme_id": "scholarships-bench-www-powergrid-in-1a0adb",
-  "programme_name": "Power Grid Scholarship",
-  "organizer": "Power Grid Corporation of India",
-  "official_url": "https://www.powergrid.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-rankinfoundation-org-31307d",
-  "programme_id": "scholarships-bench-www-rankinfoundation-org-31307d",
-  "programme_name": "Jeannette Rankin Women's Scholarship Fund",
-  "organizer": "Rankin Foundation",
-  "official_url": "https://www.rankinfoundation.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-www-stampsscholars-org-0cb827",
   "programme_id": "scholarships-bench-www-stampsscholars-org-0cb827",
   "programme_name": "Stamps Scholars",
@@ -1024,32 +712,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-studyintaiwan-org-ad9b01",
-  "programme_id": "scholarships-bench-www-studyintaiwan-org-ad9b01",
-  "programme_name": "Taiwan MOE Scholarship",
-  "organizer": "Taiwan Ministry of Education",
-  "official_url": "https://www.studyintaiwan.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-tatacapital-com-259ee0",
-  "programme_id": "scholarships-bench-www-tatacapital-com-259ee0",
-  "programme_name": "Tata Capital Pankh Scholarship",
-  "organizer": "Tata Capital",
-  "official_url": "https://www.tatacapital.com/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
   "seed_origin": "benchmark"
  }
 ]

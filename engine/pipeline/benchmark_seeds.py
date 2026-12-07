@@ -56,6 +56,9 @@ GENERIC_TOKENS = {
     "ambassadors", "ambassador", "mentorship", "challenge", "initiative", "centre", "center", "council",
 }
 MIN_TOKEN = 4
+# A host that names the programme with one of these words in a label is its own site (lampfellowship.org).
+PROGRAMME_WORDS = ("scholar", "fellow", "program", "corps", "prize", "award", "yatra", "intern")
+ACRONYM_SKIP = {"of", "and", "the", "for", "in"}
 SECOND_LEVEL = {"ac", "edu", "gov", "co", "com", "org", "net", "res", "nic", "go", "gc", "or", "ne"}
 
 
@@ -124,6 +127,48 @@ def _name_variants(item):
     return [v for v in variants if v]
 
 
+def _organiser_tokens(item):
+    """Organiser words, parenthesised acronyms, and the initials acronym (with and without a leading
+    "The"): Indian Space Research Organisation -> isro; The World Academy of Sciences -> twas."""
+    text = (item.get("organiser") or "").lower()
+    words = re.findall(r"[a-z0-9]+", text)
+    out = set(words)
+    # Run-together forms of the organiser's leading words (powergrid for Power Grid Corporation).
+    out |= {"".join(words[:n]) for n in range(2, len(words) + 1)}
+    for sep in (ACRONYM_SKIP, ACRONYM_SKIP - {"the"}):
+        initials = "".join(w[0] for w in words if w not in sep)
+        if len(initials) >= 3:
+            out.add(initials)
+    return out
+
+
+def _org_is_programme(item, host_text):
+    organiser = coverage.tokens(item.get("organiser"))
+    if not organiser:
+        return False
+    if coverage.tokens(item.get("name")) == organiser:
+        return True
+    # An alias that is the organiser counts only when the name is built on it ("Teach For America Corps"),
+    # not when the programme just belongs to the organisation ("Dream Award" of Scholarship America).
+    name = coverage.tokens(item.get("name"))
+    return any(coverage.tokens(a) == organiser and organiser <= name and all(t in host_text for t in _tokens(a))
+               for a in item.get("aliases") or [])
+
+
+def _names_programme(item, labels, host_text):
+    """The host (not just the organisation) identifies this programme: (i) a distinctive name token
+    that is not an organiser token, (ii) a name token plus a programme word in a label, or (iii) the
+    organisation is the programme (Teach For America)."""
+    variants = _name_variants(item)
+    name_tokens = {t for v in variants for t in v}
+    organiser = _organiser_tokens(item)
+    if any(t in host_text and t not in organiser for t in name_tokens):
+        return True
+    if any(t in host_text for t in name_tokens) and any(w in label for w in PROGRAMME_WORDS for label in labels):
+        return True
+    return _org_is_programme(item, host_text)
+
+
 def homepage_reject_reason(item):
     """Why a bare-homepage seed must wait for a deep link, else ''.
 
@@ -131,7 +176,7 @@ def homepage_reject_reason(item):
     kept only when the host itself names this programme:
       academic_root      host is the root of an academic/research institution (iisc.ac.in); a dedicated
                          subdomain (urop.mit.edu) is fine
-      host_not_named     no distinctive name token (4+ letters, not a generic word) in the host labels
+      org_front_page     the host only names the organisation (isro.gov.in, hdfcbank.com): see _names_programme
       gov_partial_name   government host: every distinctive token of one name variant must be in the host
                          (startupindia.gov.in is not "Startup India Seed Fund Scheme"; studyinindia.gov.in is
                          "Study in India")
@@ -140,9 +185,9 @@ def homepage_reject_reason(item):
     if _is_academic(suffix) and len(names) == 1:
         return "academic_root"
     host_text = "".join(l for l in labels if l not in GENERIC_LABELS)
+    if not _names_programme(item, [l for l in labels if l not in GENERIC_LABELS], host_text):
+        return "org_front_page"
     variants = _name_variants(item)
-    if not any(t in host_text for v in variants for t in v):
-        return "host_not_named"
     if _is_government(suffix) and not any(all(t in host_text for t in v) for v in variants):
         return "gov_partial_name"
     host = ".".join(labels)
