@@ -29,6 +29,11 @@ are not agreed). The compact result is appended to the daily history snapshot un
 ({region: {category: [served, total, tracked]}}); ``live`` already holds the served count per
 category, so the snapshot records the served baseline too.
 
+Deadline audit (same ``--shards-dir``, see ``pipeline/deadline_audit.py``): % of served deadlines
+backed by their own evidence quote, per category, with misparse classes and examples. Snapshot key
+``deadline_audit`` ({category: [ok, checked]}). A missing/unreadable shard is a FAILED check (a
+problem), never 100%; a low % is reported only.
+
 History compatibility: entries are ``{"ts":..., "live": {category: count}}``.
 Keys are now the D1 database names. Older entries used Supabase groups; they
 are mapped by ``LEGACY_KEYS`` (contribution and open-source-programmes both
@@ -54,6 +59,7 @@ from core import aggregators
 from core.aggregators import AGGREGATOR_HOSTS
 from core.paths import OPERATIONS_DIR
 from pipeline import coverage
+from pipeline import deadline_audit
 from pipeline import export_d1
 from pipeline import sync_d1
 
@@ -344,7 +350,7 @@ def evaluate(metrics, previous_live, workflow_runs, now=None, failures=None):
     return problems
 
 
-def render_markdown(metrics, problems, generated_at, failures=None, coverage_md=None):
+def render_markdown(metrics, problems, generated_at, failures=None, coverage_md=None, deadline_md=None):
     def pct(v):
         return "n/a" if v is None else "{:.0f}%".format(v)
     lines = ["# Data health (D1)", "", "Generated {}".format(generated_at), ""]
@@ -365,6 +371,8 @@ def render_markdown(metrics, problems, generated_at, failures=None, coverage_md=
         lines.append("| {} | READ FAILED | | | | | | | | | |".format(name))
     if coverage_md:
         lines += ["", coverage_md.replace("# Coverage benchmark", "## Coverage benchmark", 1)]
+    if deadline_md:
+        lines += ["", deadline_md.replace("# Deadline audit", "## Deadline audit", 1).replace("\n### ", "\n#### ")]
     return "\n".join(lines) + "\n"
 
 
@@ -479,15 +487,23 @@ def main(argv=None, client=None):
             problems.append("coverage check FAILED: {}".format(error))
     else:
         print("note: coverage check skipped (no --shards-dir)", file=sys.stderr)
+    audit = audit_failed = deadline_md = None
+    if args.shards_dir:
+        audit, audit_failed = deadline_audit.run(args.shards_dir, now.date(), bench_dir=args.bench_dir)
+        deadline_md = deadline_audit.render_markdown(audit, audit_failed)
+        for why in audit_failed.values():
+            problems.append("deadline audit FAILED: {}".format(why))
 
     generated = now.isoformat(timespec="seconds")
     report = {"generated_at": generated, "problems": problems, "metrics": metrics,
               "failed_reads": failures, "workflow_last_success": runs}
     if cov_pcts is not None:
         report["coverage"] = {"percentages": cov_pcts, "results": cov_results}
+    if audit is not None:
+        report["deadline_audit"] = deadline_audit.summary(audit, audit_failed)
     with open(args.json_out, "w") as handle:
         json.dump(report, handle, indent=1)
-    markdown = render_markdown(metrics, problems, generated, failures, cov_md)
+    markdown = render_markdown(metrics, problems, generated, failures, cov_md, deadline_md)
     print(markdown)
     if args.summary_out:
         with open(args.summary_out, "a") as handle:
@@ -497,6 +513,8 @@ def main(argv=None, client=None):
         snapshot = {"ts": generated, "live": {k: v["live"] for k, v in metrics.items()}}
         if cov_pcts is not None:
             snapshot["coverage"] = coverage.compact(cov_pcts)
+        if audit:
+            snapshot["deadline_audit"] = deadline_audit.compact(audit)
         save_history(history, snapshot, args.history)
     return 1 if problems else 0
 

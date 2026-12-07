@@ -751,6 +751,9 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             deadline = parse_dates(deadline_quote, _year_near(text, quote_position), today)
             if deadline and deadline[0]["end"] < today:
                 status, windows = "closed", [{"start": deadline[0]["start"], "end": deadline[0]["end"], "quote": deadline_quote, "date_quote": deadline[0]["quote"], "exact": True, "token": APPLICANT_DEADLINE_TOKENS[0], "basis": "applicant_deadline"}]
+    if status == "closed":
+        # A past deadline closes a row; an opening date never stands in for it.
+        windows = [w for w in windows if not w.get("opening_only")]
     enriched = enrich.enrich_fields(html, text, seed["official_url"], final_url, links, structured)
     if status not in ("open", "rolling", "opening_soon"):
         evidence = {}
@@ -766,7 +769,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         # A successful formal programme page is useful even when its current
         # application state is not machine-readable. Keep it explicitly
         # uncertain: never invent a status/date and never treat it as live.
-        if status == "non_actionable" and config.needs_confirmation_floor and formal and not windows:
+        if status == "non_actionable" and config.needs_confirmation_floor and formal and all(w.get("opening_only") for w in windows):
             evidence = {
                 "official_page": _evidence(
                     _quote_with(text, FORMAL_PROGRAMME_TOKENS, prefer_relevant=True),
@@ -856,7 +859,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         if window.get("deadline_cue"):
             record["deadline"] = window["end"].isoformat()
             record["opening_date"] = None
-        if record.get("deadline") is None and record.get("opening_date"):
+        if record.get("deadline") is None and record.get("opening_date") and not window.get("opening_only"):
             deadline_evidence = evidence.get("deadline", {})
             opening_evidence = evidence.get("opening_date", {})
             deadline_quote = str(deadline_evidence.get("quote", ""))
