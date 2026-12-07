@@ -44,19 +44,20 @@ NOT_PROGRAMME = ("hackathons", "internships")
 REGION_HINT = {"india": "India", "us": "US", "international": "Global"}
 DEAD_STATUS = (404, 410)
 DISCONTINUED = re.compile(r"discontinu|\bended\b|no cycle|no longer|defunct|\bsuspended\b|\bwound down\b", re.I)
-# Institution hosts: governments, universities, research bodies. Their bare homepage is the whole
-# organisation, not one programme, unless the host carries a programme-specific label.
-INSTITUTION_HOST = re.compile(
-    r"(\.|^)(?:gov(?:\.[a-z]{2})?|nic\.in|edu(?:\.[a-z]{2})?|ac\.[a-z]{2}|go\.(?:jp|kr)|gc\.ca|res\.in"
-    r"|europa\.eu|cern|embl\.org|ethz\.ch|epfl\.ch|mpg\.de|oist\.jp)$")
+# Bare-homepage rule (see homepage_reject_reason). Generic words never identify a programme.
 BIG_ORG_SUFFIXES = tuple(sorted(coverage.SHARED_DOMAINS))
-GENERIC_LABELS = {"www", "home", "portal", "en", "web", "apply", "online", "main", "site", "gov", "nic", "in"}
+GENERIC_LABELS = {"www", "home", "portal", "en", "web", "apply", "online", "main", "site"}
 GENERIC_TOKENS = {
-    "national", "scholarship", "scholarships", "fellowship", "fellowships", "programme", "program",
-    "scheme", "portal", "education", "rural", "india", "indian", "state", "central", "government",
-    "student", "students", "higher", "research", "summer", "internship", "training", "global",
-    "foundation", "institute", "university", "visiting", "young", "digital",
+    "scholarship", "scholarships", "fellowship", "fellowships", "fellows", "fellow", "scholars", "scholar",
+    "programme", "programmes", "program", "programs", "scheme", "award", "awards", "summer", "research",
+    "training", "foundation", "trust", "society", "national", "international", "india", "indian", "global",
+    "conference", "internship", "internships", "grant", "grants", "portal", "state", "central", "government",
+    "student", "students", "higher", "education", "institute", "university", "visiting", "young", "digital",
+    "ambassadors", "ambassador", "mentorship", "challenge", "initiative", "centre", "center", "council",
 }
+MIN_TOKEN = 4
+SECOND_LEVEL = {"ac", "edu", "gov", "co", "com", "org", "net", "res", "nic", "go", "gc", "or", "ne"}
+
 
 
 def seed_files(seeds_dir=SEEDS_DIR):
@@ -84,52 +85,70 @@ def _distinct_names_by_domain(items):
     return names
 
 
-def _is_institution(host):
-    return (any(coverage.host_matches(host, d) for d in BIG_ORG_SUFFIXES)
-            or bool(INSTITUTION_HOST.search(host)))
+def _suffix_len(labels):
+    """Public-suffix length of a host (2 for ac.in, res.in, gov.in, edu.au, co.uk ...; else 1)."""
+    return 2 if len(labels) > 2 and len(labels[-1]) == 2 and labels[-2] in SECOND_LEVEL else 1
 
 
-PROGRAMME_NOUN_LABEL = re.compile(
-    r"scholar|fellow|grant|award|prize|mentor|ambassador|outreach|hack|accelerat|incubat|bursar|stipend|programme|program")
+def _host_parts(host):
+    labels = [l for l in host.split(".") if l]
+    if labels[:1] == ["www"]:
+        labels = labels[1:]
+    n = _suffix_len(labels)
+    return labels, labels[len(labels) - n:], labels[:len(labels) - n]
 
 
-def _organiser_words(item):
-    """The organiser's words plus its acronym (Indian Space Research Organisation -> isro)."""
-    words = re.findall(r"[a-z0-9]+", (item.get("organiser") or "").lower())
-    initials = "".join(w[0] for w in words if w not in coverage.STOP)
-    return set(words) | ({initials} if len(initials) >= 3 else set())
+def _is_academic(suffix):
+    return suffix[-1] == "edu" or (len(suffix) == 2 and suffix[0] in ("ac", "edu", "res"))
 
 
-def _name_words(item):
-    return [t for t in re.findall(r"[a-z0-9]+", (item.get("name") or "").lower())
-            if len(t) >= 3 and t not in coverage.STOP]
+def _is_government(suffix):
+    return "gov" in suffix or suffix == ["nic", "in"] or (len(suffix) == 2 and suffix[0] in ("go", "gc"))
 
 
-def _specific_tokens(item):
-    """Words that name this programme: not generic, and not just the organiser's own name."""
-    organiser = _organiser_words(item)
-    return [t for t in _name_words(item) if t not in GENERIC_TOKENS and t not in organiser]
+def _tokens(text):
+    return {t for t in re.findall(r"[a-z0-9]+", (text or "").lower())
+            if len(t) >= MIN_TOKEN and t not in GENERIC_TOKENS}
 
 
-def _host_labels(host):
-    return [l for l in host.split(".")[:-1] if l not in GENERIC_LABELS]
+def _name_variants(item):
+    """Distinctive-token sets for the name, each alias and any parenthesised acronym."""
+    organiser = coverage.tokens(item.get("organiser"))
+    # An alias that is just the organiser's name (Scholarship America) names the organisation, not the programme.
+    aliases = [a for a in item.get("aliases") or [] if not organiser or coverage.tokens(a) != organiser]
+    texts = [item.get("name") or ""] + aliases
+    variants = []
+    for text in texts:
+        variants.append(_tokens(re.sub(r"\([^)]*\)", " ", text)))
+        variants += [_tokens(m) for m in re.findall(r"\(([^)]*)\)", text)]
+    return [v for v in variants if v]
 
 
-def _org_homepage(item, host):
-    """True when a bare homepage is an organisation's front page rather than the programme's own site.
+def homepage_reject_reason(item):
+    """Why a bare-homepage seed must wait for a deep link, else ''.
 
-    Institution hosts (governments, universities, research bodies, big platforms) need a host label
-    that names the programme (the organiser's own acronym does not count). Other hosts are the
-    programme's own site when the programme is the organisation itself, or the host names it."""
-    labels = _host_labels(host)
-    words = _specific_tokens(item)
-    if _is_institution(host):
-        return not any(w in label or label in words for label in labels for w in words)
-    if set(_name_words(item)) <= _organiser_words(item):
-        return False  # the programme is the organisation itself (Atlas Corps, Venture for America)
-    if any(PROGRAMME_NOUN_LABEL.search(label) for label in labels):
-        return False
-    return not (words and all(any(w in label for label in labels) for w in words))
+    A homepage page can yield a row from an unrelated notice on an organisation's front page, so it is
+    kept only when the host itself names this programme:
+      academic_root      host is the root of an academic/research institution (iisc.ac.in); a dedicated
+                         subdomain (urop.mit.edu) is fine
+      host_not_named     no distinctive name token (4+ letters, not a generic word) in the host labels
+      gov_partial_name   government host: every distinctive token of one name variant must be in the host
+                         (startupindia.gov.in is not "Startup India Seed Fund Scheme"; studyinindia.gov.in is
+                         "Study in India")
+      big_org_root       the root of a big platform or organisation (github.com)"""
+    labels, suffix, names = _host_parts(coverage.host(item["official_url"]))
+    if _is_academic(suffix) and len(names) == 1:
+        return "academic_root"
+    host_text = "".join(l for l in labels if l not in GENERIC_LABELS)
+    variants = _name_variants(item)
+    if not any(t in host_text for v in variants for t in v):
+        return "host_not_named"
+    if _is_government(suffix) and not any(all(t in host_text for t in v) for v in variants):
+        return "gov_partial_name"
+    host = ".".join(labels)
+    if any(host == d or host == "www." + d for d in BIG_ORG_SUFFIXES):
+        return "big_org_root"
+    return ""
 
 
 def existing_seeds(category):
@@ -187,12 +206,11 @@ def make_seed(item, stem):
     }
 
 
-def _homepage_needs_deep_link(item, distinct_names):
-    host = coverage.host(item["official_url"])
+def _homepage_detail(item, distinct_names):
     domain = str(item.get("domain") or "").lower()
     if len((distinct_names or {}).get(domain, ())) > 1:
-        return True  # several different programmes live on this domain
-    return _org_homepage(item, host)
+        return "shared_domain"  # several different programmes live on this domain
+    return homepage_reject_reason(item)
 
 
 def skip_reason(item, seeds, distinct_names=None):
@@ -204,7 +222,7 @@ def skip_reason(item, seeds, distinct_names=None):
     url = item.get("official_url") or ""
     if not url.startswith(("https://", "http://")) or not item.get("name"):
         return "invalid_item"
-    if _bare_homepage(url) and _homepage_needs_deep_link(item, distinct_names):
+    if _bare_homepage(url) and _homepage_detail(item, distinct_names):
         return "needs_deep_link"
     if covered_by(item, seeds):
         return "covered"
@@ -232,7 +250,7 @@ def generate(benchmarks=None):
         if reason:
             report[cat][reason] += 1
             if reason == "needs_deep_link":
-                deep_links.append(item)
+                deep_links.append(dict(item, deep_link_reason=_homepage_detail(item, distinct_names)))
             continue
         taken.add(key)
         seeds_out[cat].append(make_seed(item, CATEGORY_STEM[cat]))
@@ -286,7 +304,8 @@ def main(argv=None):
         print("{:14} {}".format(cat, " ".join("{}={}".format(k, v) for k, v in sorted(report[cat].items()))))
     print("generated_total={} needs_deep_link={}".format(sum(len(v) for v in seeds.values()), len(deep_links)))
     for item in deep_links:
-        print("needs_deep_link {} | {} | {}".format(item["category"], item["name"], item["official_url"]))
+        print("needs_deep_link {} | {} | {} | {}".format(
+            item["category"], item["name"], item["official_url"], item["deep_link_reason"]))
     if changed:
         print("{} {}".format("would change" if args.check else "wrote", ", ".join(os.path.basename(p) for p in changed)))
     return 1 if (args.check and changed) else 0

@@ -13,6 +13,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-grants-www-gitcoin-co-855dcb",
+  "programme_id": "grants-bench-www-gitcoin-co-855dcb",
+  "programme_name": "Gitcoin Grants",
+  "organizer": "Gitcoin",
+  "official_url": "https://www.gitcoin.co/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-grants-www-mercatus-org-68af5c",
   "programme_id": "grants-bench-www-mercatus-org-68af5c",
   "programme_name": "Emergent Ventures India",
@@ -26,11 +39,11 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-grants-www-startupindia-gov-in-54fbe5",
-  "programme_id": "grants-bench-www-startupindia-gov-in-54fbe5",
-  "programme_name": "Startup India Seed Fund Scheme",
-  "organizer": "DPIIT",
-  "official_url": "https://www.startupindia.gov.in/",
+  "source_id": "bench-grants-www-surgeahead-com-9c566d",
+  "programme_id": "grants-bench-www-surgeahead-com-9c566d",
+  "programme_name": "Sequoia Surge",
+  "organizer": "Peak XV Partners",
+  "official_url": "https://www.surgeahead.com/",
   "allowed_path_hints": [
    ""
   ],

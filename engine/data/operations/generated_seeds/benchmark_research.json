@@ -1,18 +1,5 @@
 [
  {
-  "source_id": "bench-research-cdri-res-in-b194d7",
-  "programme_id": "research-bench-cdri-res-in-b194d7",
-  "programme_name": "CSIR-CDRI Summer Training",
-  "organizer": "CSIR-Central Drug Research Institute",
-  "official_url": "https://cdri.res.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-research-cra-org-fc4a57",
   "programme_id": "research-bench-cra-org-fc4a57",
   "programme_name": "CRA-WP Distributed Research Experiences for Undergraduates (DREU)",
@@ -26,32 +13,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-research-iisc-ac-in-4295d0",
-  "programme_id": "research-bench-iisc-ac-in-4295d0",
-  "programme_name": "IISc Summer Research Fellowship",
-  "organizer": "Indian Institute of Science",
-  "official_url": "https://iisc.ac.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-research-instem-res-in-e07394",
-  "programme_id": "research-bench-instem-res-in-e07394",
-  "programme_name": "inStem Summer Programme",
-  "organizer": "Institute for Stem Cell Science and Regenerative Medicine",
-  "official_url": "https://instem.res.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-research-oge-mit-edu-153284",
   "programme_id": "research-bench-oge-mit-edu-153284",
   "programme_name": "MIT Summer Research Program (MSRP)",
@@ -62,6 +23,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-perimeterinstitute-ca-1d67ec",
+  "programme_id": "research-bench-perimeterinstitute-ca-1d67ec",
+  "programme_name": "Perimeter Institute Undergraduate Programs",
+  "organizer": "Perimeter Institute",
+  "official_url": "https://perimeterinstitute.ca/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
   "seed_origin": "benchmark"
  },
  {
@@ -98,6 +72,32 @@
   "official_url": "https://studentaffairs.jhu.edu/pura/",
   "allowed_path_hints": [
    "pura"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-ual-stanford-edu-65f3a2",
+  "programme_id": "research-bench-ual-stanford-edu-65f3a2",
+  "programme_name": "Stanford Summer Undergraduate Research Institute",
+  "organizer": "Stanford University",
+  "official_url": "https://ual.stanford.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-urop-gatech-edu-4ef416",
+  "programme_id": "research-bench-urop-gatech-edu-4ef416",
+  "programme_name": "Georgia Tech SURE",
+  "organizer": "Georgia Tech",
+  "official_url": "https://urop.gatech.edu/",
+  "allowed_path_hints": [
+   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -143,6 +143,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-research-www-barc-gov-in-2f0b4f",
+  "programme_id": "research-bench-www-barc-gov-in-2f0b4f",
+  "programme_name": "BARC Summer Training",
+  "organizer": "Bhabha Atomic Research Centre",
+  "official_url": "https://www.barc.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-www-broadinstitute-org-2243b3",
   "programme_id": "research-bench-www-broadinstitute-org-2243b3",
   "programme_name": "Broad Institute Summer Research Program in Genomics (SRPG)",
@@ -169,6 +182,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-research-www-drdo-gov-in-c01bdf",
+  "programme_id": "research-bench-www-drdo-gov-in-c01bdf",
+  "programme_name": "DRDO Internship",
+  "organizer": "Defence Research and Development Organisation",
+  "official_url": "https://www.drdo.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-www-eso-org-9ed099",
   "programme_id": "research-bench-www-eso-org-9ed099",
   "programme_name": "ESO Summer Research Programme",
@@ -176,6 +202,19 @@
   "official_url": "https://www.eso.org/sci/meetings.html",
   "allowed_path_hints": [
    "sci/meetings.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-fields-utoronto-ca-6d3678",
+  "programme_id": "research-bench-www-fields-utoronto-ca-6d3678",
+  "programme_name": "Fields Undergraduate Summer Research Program",
+  "organizer": "Fields Institute",
+  "official_url": "https://www.fields.utoronto.ca/",
+  "allowed_path_hints": [
+   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
@@ -195,11 +234,76 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-research-www-imsc-res-in-465be8",
-  "programme_id": "research-bench-www-imsc-res-in-465be8",
-  "programme_name": "IMSc Summer Programme",
-  "organizer": "Institute of Mathematical Sciences",
-  "official_url": "https://www.imsc.res.in/",
+  "source_id": "bench-research-www-icgeb-org-add2f5",
+  "programme_id": "research-bench-www-icgeb-org-add2f5",
+  "programme_name": "ICGEB Summer Research",
+  "organizer": "ICGEB",
+  "official_url": "https://www.icgeb.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-ictp-it-aaf1f2",
+  "programme_id": "research-bench-www-ictp-it-aaf1f2",
+  "programme_name": "ICTP Diploma Programme",
+  "organizer": "ICTP",
+  "official_url": "https://www.ictp.it/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-igcar-gov-in-00bb78",
+  "programme_id": "research-bench-www-igcar-gov-in-00bb78",
+  "programme_name": "IGCAR Summer Training",
+  "organizer": "Indira Gandhi Centre for Atomic Research",
+  "official_url": "https://www.igcar.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-iirs-gov-in-8c396f",
+  "programme_id": "research-bench-www-iirs-gov-in-8c396f",
+  "programme_name": "IIRS Outreach Programme",
+  "organizer": "Indian Institute of Remote Sensing",
+  "official_url": "https://www.iirs.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-isro-gov-in-c41764",
+  "programme_id": "research-bench-www-isro-gov-in-c41764",
+  "programme_name": "ISRO Internship and Project Trainee",
+  "organizer": "Indian Space Research Organisation",
+  "official_url": "https://www.isro.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-iucaa-in-227148",
+  "programme_id": "research-bench-www-iucaa-in-227148",
+  "programme_name": "IUCAA Visiting Students Programme",
+  "organizer": "Inter-University Centre for Astronomy and Astrophysics",
+  "official_url": "https://www.iucaa.in/",
   "allowed_path_hints": [
    ""
   ],
@@ -273,32 +377,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-research-www-ncl-india-org-97da5e",
-  "programme_id": "research-bench-www-ncl-india-org-97da5e",
-  "programme_name": "CSIR-NCL Summer Training",
-  "organizer": "CSIR-National Chemical Laboratory",
-  "official_url": "https://www.ncl-india.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-research-www-nio-res-in-6eca33",
-  "programme_id": "research-bench-www-nio-res-in-6eca33",
-  "programme_name": "CSIR-NIO Training",
-  "organizer": "CSIR-National Institute of Oceanography",
-  "official_url": "https://www.nio.res.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-research-www-nrel-gov-6d0386",
   "programme_id": "research-bench-www-nrel-gov-6d0386",
   "programme_name": "NREL Internships",
@@ -309,6 +387,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-rrcat-gov-in-51d2c6",
+  "programme_id": "research-bench-www-rrcat-gov-in-51d2c6",
+  "programme_name": "RRCAT Training",
+  "organizer": "Raja Ramanna Centre for Advanced Technology",
+  "official_url": "https://www.rrcat.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "benchmark"
  },
  {
@@ -325,6 +416,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-research-www-stjude-org-e9953d",
+  "programme_id": "research-bench-www-stjude-org-e9953d",
+  "programme_name": "St. Jude Summer Plus Program",
+  "organizer": "St. Jude Children's Research Hospital",
+  "official_url": "https://www.stjude.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-www-training-nih-gov-920df9",
   "programme_id": "research-bench-www-training-nih-gov-920df9",
   "programme_name": "NIH Summer Internship Program (SIP)",
@@ -335,6 +439,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-viennabiocenter-org-fb08cf",
+  "programme_id": "research-bench-www-viennabiocenter-org-fb08cf",
+  "programme_name": "Vienna BioCenter Summer School",
+  "organizer": "Vienna BioCenter",
+  "official_url": "https://www.viennabiocenter.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
   "seed_origin": "benchmark"
  }
 ]

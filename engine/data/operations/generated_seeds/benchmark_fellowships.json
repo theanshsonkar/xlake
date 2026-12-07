@@ -39,11 +39,50 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-fellowships-dbtindia-gov-in-3dcfc9",
-  "programme_id": "fellowships-bench-dbtindia-gov-in-3dcfc9",
-  "programme_name": "DBT JRF (BET)",
-  "organizer": "Department of Biotechnology",
-  "official_url": "https://dbtindia.gov.in/",
+  "source_id": "bench-fellowships-icar-org-in-883328",
+  "programme_id": "fellowships-bench-icar-org-in-883328",
+  "programme_name": "ICAR JRF/SRF",
+  "organizer": "Indian Council of Agricultural Research",
+  "official_url": "https://icar.org.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-icssr-org-185ae2",
+  "programme_id": "fellowships-bench-icssr-org-185ae2",
+  "programme_name": "ICSSR Doctoral Fellowship",
+  "organizer": "Indian Council of Social Science Research",
+  "official_url": "https://icssr.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-mo-ibrahim-foundation-32bfca",
+  "programme_id": "fellowships-bench-mo-ibrahim-foundation-32bfca",
+  "programme_name": "Mo Ibrahim Foundation Leadership Fellowship",
+  "organizer": "Mo Ibrahim Foundation",
+  "official_url": "https://mo.ibrahim.foundation/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-nbhm-dae-gov-in-1bd674",
+  "programme_id": "fellowships-bench-nbhm-dae-gov-in-1bd674",
+  "programme_name": "NBHM Scholarship",
+  "organizer": "National Board for Higher Mathematics",
+  "official_url": "https://nbhm.dae.gov.in/",
   "allowed_path_hints": [
    ""
   ],
@@ -130,6 +169,32 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-watson-foundation-e8eadb",
+  "programme_id": "fellowships-bench-watson-foundation-e8eadb",
+  "programme_name": "Thomas J. Watson Fellowship",
+  "organizer": "Watson Foundation",
+  "official_url": "https://watson.foundation/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-womendeliver-org-852667",
+  "programme_id": "fellowships-bench-womendeliver-org-852667",
+  "programme_name": "Women Deliver Young Leaders",
+  "organizer": "Women Deliver",
+  "official_url": "https://womendeliver.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-worldfellows-yale-edu-2cb2d9",
   "programme_id": "fellowships-bench-worldfellows-yale-edu-2cb2d9",
   "programme_name": "Yale World Fellows",
@@ -169,6 +234,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-www-cityyear-org-126d5a",
+  "programme_id": "fellowships-bench-www-cityyear-org-126d5a",
+  "programme_name": "City Year AmeriCorps",
+  "organizer": "City Year",
+  "official_url": "https://www.cityyear.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-www-clintonfoundation-org-49a7e2",
   "programme_id": "fellowships-bench-www-clintonfoundation-org-49a7e2",
   "programme_name": "Clinton Global Initiative University",
@@ -176,6 +254,19 @@
   "official_url": "https://www.clintonfoundation.org/programs/education-youth-development/clinton-global-initiative-university/",
   "allowed_path_hints": [
    "programs/education-youth-development/clinton-global-initiative-university"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-coro-org-62b5c7",
+  "programme_id": "fellowships-bench-www-coro-org-62b5c7",
+  "programme_name": "Coro Fellowship in Public Affairs",
+  "organizer": "Coro",
+  "official_url": "https://www.coro.org/",
+  "allowed_path_hints": [
+   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -195,6 +286,32 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-www-globalshapers-org-f10bd8",
+  "programme_id": "fellowships-bench-www-globalshapers-org-f10bd8",
+  "programme_name": "Global Shapers Community",
+  "organizer": "World Economic Forum",
+  "official_url": "https://www.globalshapers.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-icmr-gov-in-62a49d",
+  "programme_id": "fellowships-bench-www-icmr-gov-in-62a49d",
+  "programme_name": "ICMR JRF",
+  "organizer": "Indian Council of Medical Research",
+  "official_url": "https://www.icmr.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-www-jagritiyatra-com-50bd98",
   "programme_id": "fellowships-bench-www-jagritiyatra-com-50bd98",
   "programme_name": "Jagriti Yatra",
@@ -205,6 +322,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-jardine-foundation-org-809896",
+  "programme_id": "fellowships-bench-www-jardine-foundation-org-809896",
+  "programme_name": "Jardine Scholarship",
+  "organizer": "Jardine Foundation",
+  "official_url": "https://www.jardine-foundation.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
   "seed_origin": "benchmark"
  },
  {
@@ -221,6 +351,32 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-www-leadforamerica-org-dc2179",
+  "programme_id": "fellowships-bench-www-leadforamerica-org-dc2179",
+  "programme_name": "Lead for America Fellowship",
+  "organizer": "Lead for America",
+  "official_url": "https://www.leadforamerica.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-mmuf-org-463276",
+  "programme_id": "fellowships-bench-www-mmuf-org-463276",
+  "programme_name": "Mellon Mays Undergraduate Fellowship",
+  "organizer": "Mellon Mays Fellowship",
+  "official_url": "https://www.mmuf.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-www-mpg-de-47cfcb",
   "programme_id": "fellowships-bench-www-mpg-de-47cfcb",
   "programme_name": "International Max Planck Research Schools",
@@ -231,6 +387,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-peacecorps-gov-01a4c4",
+  "programme_id": "fellowships-bench-www-peacecorps-gov-01a4c4",
+  "programme_name": "Peace Corps",
+  "organizer": "Peace Corps",
+  "official_url": "https://www.peacecorps.gov/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
@@ -270,6 +439,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-sici-org-88a604",
+  "programme_id": "fellowships-bench-www-sici-org-88a604",
+  "programme_name": "Shastri Indo-Canadian Institute Fellowships",
+  "organizer": "Shastri Indo-Canadian Institute",
+  "official_url": "https://www.sici.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "benchmark"
  },
  {
