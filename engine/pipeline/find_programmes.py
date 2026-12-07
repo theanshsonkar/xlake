@@ -386,7 +386,7 @@ def run(shards_dir: str, categories: List[str], max_hosts: int = 200, per_host: 
         all_keys |= keys
         per_cat[cat] = (hosts, rows)
     for cat in CATEGORIES:
-        for name in (cat, "finder_" + cat):
+        for name in (cat, "finder_" + cat, "benchmark_" + cat):
             all_keys |= {url_key(str(s.get("official_url"))) for s in _read(os.path.join(seeds_dir, name + ".json"))
                          if isinstance(s, dict)}
     host_cache: Dict[str, Tuple[Dict[str, str], bool, int, int]] = {}

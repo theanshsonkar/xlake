@@ -1,0 +1,340 @@
+[
+ {
+  "source_id": "bench-research-cdri-res-in-b194d7",
+  "programme_id": "research-bench-cdri-res-in-b194d7",
+  "programme_name": "CSIR-CDRI Summer Training",
+  "organizer": "CSIR-Central Drug Research Institute",
+  "official_url": "https://cdri.res.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-cra-org-fc4a57",
+  "programme_id": "research-bench-cra-org-fc4a57",
+  "programme_name": "CRA-WP Distributed Research Experiences for Undergraduates (DREU)",
+  "organizer": "CRA-WP",
+  "official_url": "https://cra.org/cra-wp/dreu/",
+  "allowed_path_hints": [
+   "cra-wp/dreu"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-iisc-ac-in-4295d0",
+  "programme_id": "research-bench-iisc-ac-in-4295d0",
+  "programme_name": "IISc Summer Research Fellowship",
+  "organizer": "Indian Institute of Science",
+  "official_url": "https://iisc.ac.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-instem-res-in-e07394",
+  "programme_id": "research-bench-instem-res-in-e07394",
+  "programme_name": "inStem Summer Programme",
+  "organizer": "Institute for Stem Cell Science and Regenerative Medicine",
+  "official_url": "https://instem.res.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-oge-mit-edu-153284",
+  "programme_id": "research-bench-oge-mit-edu-153284",
+  "programme_name": "MIT Summer Research Program (MSRP)",
+  "organizer": "MIT",
+  "official_url": "https://oge.mit.edu/msrp/",
+  "allowed_path_hints": [
+   "msrp"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-ssrp-amgen-stanford-edu-23dd0c",
+  "programme_id": "research-bench-ssrp-amgen-stanford-edu-23dd0c",
+  "programme_name": "Stanford Summer Research Program SSRP-Amgen",
+  "organizer": "Stanford University",
+  "official_url": "https://ssrp-amgen.stanford.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-stars-yale-edu-afdaef",
+  "programme_id": "research-bench-stars-yale-edu-afdaef",
+  "programme_name": "Yale STARS Summer Research",
+  "organizer": "Yale University",
+  "official_url": "https://stars.yale.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-studentaffairs-jhu-edu-abc447",
+  "programme_id": "research-bench-studentaffairs-jhu-edu-abc447",
+  "programme_name": "Johns Hopkins PURA",
+  "organizer": "Johns Hopkins University",
+  "official_url": "https://studentaffairs.jhu.edu/pura/",
+  "allowed_path_hints": [
+   "pura"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-a-star-edu-sg-1c9754",
+  "programme_id": "research-bench-www-a-star-edu-sg-1c9754",
+  "programme_name": "A*STAR SIPGA",
+  "organizer": "A*STAR",
+  "official_url": "https://www.a-star.edu.sg/scholarships",
+  "allowed_path_hints": [
+   "scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-anl-gov-75b1cb",
+  "programme_id": "research-bench-www-anl-gov-75b1cb",
+  "programme_name": "Argonne National Laboratory Student Programs",
+  "organizer": "Argonne National Laboratory",
+  "official_url": "https://www.anl.gov/education",
+  "allowed_path_hints": [
+   "education"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-anu-edu-au-91cc47",
+  "programme_id": "research-bench-www-anu-edu-au-91cc47",
+  "programme_name": "ANU Summer Research Scholarship",
+  "organizer": "Australian National University",
+  "official_url": "https://www.anu.edu.au/study/scholarships",
+  "allowed_path_hints": [
+   "study/scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-broadinstitute-org-2243b3",
+  "programme_id": "research-bench-www-broadinstitute-org-2243b3",
+  "programme_name": "Broad Institute Summer Research Program in Genomics (SRPG)",
+  "organizer": "Broad Institute",
+  "official_url": "https://www.broadinstitute.org/education/summer-research-program-genomics",
+  "allowed_path_hints": [
+   "education/summer-research-program-genomics"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-d-umn-edu-bbe826",
+  "programme_id": "research-bench-www-d-umn-edu-bbe826",
+  "programme_name": "Duluth Mathematics REU",
+  "organizer": "University of Minnesota Duluth",
+  "official_url": "https://www.d.umn.edu/math/mathreu/",
+  "allowed_path_hints": [
+   "math/mathreu"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-eso-org-9ed099",
+  "programme_id": "research-bench-www-eso-org-9ed099",
+  "programme_name": "ESO Summer Research Programme",
+  "organizer": "European Southern Observatory",
+  "official_url": "https://www.eso.org/sci/meetings.html",
+  "allowed_path_hints": [
+   "sci/meetings.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-hhmi-org-8e331d",
+  "programme_id": "research-bench-www-hhmi-org-8e331d",
+  "programme_name": "HHMI Exceptional Research Opportunities Program (EXROP)",
+  "organizer": "HHMI",
+  "official_url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program",
+  "allowed_path_hints": [
+   "programs/exceptional-research-opportunities-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-imsc-res-in-465be8",
+  "programme_id": "research-bench-www-imsc-res-in-465be8",
+  "programme_name": "IMSc Summer Programme",
+  "organizer": "Institute of Mathematical Sciences",
+  "official_url": "https://www.imsc.res.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-janelia-org-de6641",
+  "programme_id": "research-bench-www-janelia-org-de6641",
+  "programme_name": "Janelia Undergraduate Scholars Program",
+  "organizer": "HHMI Janelia",
+  "official_url": "https://www.janelia.org/you-janelia/students-postdocs",
+  "allowed_path_hints": [
+   "you-janelia/students-postdocs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-jax-org-6aaa3d",
+  "programme_id": "research-bench-www-jax-org-6aaa3d",
+  "programme_name": "Jackson Laboratory Summer Student Program",
+  "organizer": "The Jackson Laboratory",
+  "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates",
+  "allowed_path_hints": [
+   "education-and-learning/high-school-students-and-undergraduates"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-lanl-gov-551bfc",
+  "programme_id": "research-bench-www-lanl-gov-551bfc",
+  "programme_name": "Los Alamos National Laboratory Student Programs",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/careers",
+  "allowed_path_hints": [
+   "careers"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-llnl-gov-d705e5",
+  "programme_id": "research-bench-www-llnl-gov-d705e5",
+  "programme_name": "Lawrence Livermore National Laboratory Student Programs",
+  "organizer": "Lawrence Livermore National Laboratory",
+  "official_url": "https://www.llnl.gov/join-our-team/students",
+  "allowed_path_hints": [
+   "join-our-team/students"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-mdanderson-org-b1354e",
+  "programme_id": "research-bench-www-mdanderson-org-b1354e",
+  "programme_name": "MD Anderson Summer Undergraduate Research Programs",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training.html",
+  "allowed_path_hints": [
+   "education-training.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-ncl-india-org-97da5e",
+  "programme_id": "research-bench-www-ncl-india-org-97da5e",
+  "programme_name": "CSIR-NCL Summer Training",
+  "organizer": "CSIR-National Chemical Laboratory",
+  "official_url": "https://www.ncl-india.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-nio-res-in-6eca33",
+  "programme_id": "research-bench-www-nio-res-in-6eca33",
+  "programme_name": "CSIR-NIO Training",
+  "organizer": "CSIR-National Institute of Oceanography",
+  "official_url": "https://www.nio.res.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-nrel-gov-6d0386",
+  "programme_id": "research-bench-www-nrel-gov-6d0386",
+  "programme_name": "NREL Internships",
+  "organizer": "National Renewable Energy Laboratory",
+  "official_url": "https://www.nrel.gov/careers/internships.html",
+  "allowed_path_hints": [
+   "careers/internships.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-sandia-gov-4afca0",
+  "programme_id": "research-bench-www-sandia-gov-4afca0",
+  "programme_name": "Sandia National Laboratories Student Internships",
+  "organizer": "Sandia National Laboratories",
+  "official_url": "https://www.sandia.gov/careers/students-postdocs/internships/",
+  "allowed_path_hints": [
+   "careers/students-postdocs/internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-training-nih-gov-920df9",
+  "programme_id": "research-bench-www-training-nih-gov-920df9",
+  "programme_name": "NIH Summer Internship Program (SIP)",
+  "organizer": "NIH",
+  "official_url": "https://www.training.nih.gov/programs/sip",
+  "allowed_path_hints": [
+   "programs/sip"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ }
+]
