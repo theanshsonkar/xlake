@@ -9,7 +9,8 @@ file is missing (first run), it is derived once from the full lake
 (--from-full, expects data/lake/opportunities.json to be the full lake).
 
 finalize: keeps only this shard's rows from opportunities.json, applies the
->50% drop guard against the staged row count, recovers official links for
+>50% drop guard against the staged row count, re-judges stored programme dates with
+the current date rules (core/date_rejudge, no fetch), recovers official links for
 aggregator-listed rows (pipeline/official_links, capped by
 XLAKE_OFFICIAL_LINK_FETCHES), adds past cycles from archived official pages
 (pipeline/archive_cycles, capped by XLAKE_ARCHIVE_LOOKUPS), writes data/lake/shards/<cat>.json
@@ -23,7 +24,7 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from core import cycles, linkcheck, lifecycle, shards
+from core import cycles, date_rejudge, linkcheck, lifecycle, shards
 from core.paths import HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH
 from pipeline import archive_cycles, official_links
 
@@ -123,6 +124,8 @@ def main(argv=None) -> int:
     # Official links for aggregator-listed rows (find, confirm, record; capped and polite). The
     # restored shard (still on disk until save_shard) carries earlier outcomes forward.
     ol = official_links.recover(mine, cat, now=now, previous=shards.load_shard(cat) or [])
+    # Stored dates judged with the current date rules (no fetch), before reconcile closes passed ones.
+    rj = date_rejudge.rejudge_dates(mine, now.date(), now.isoformat(timespec="seconds"))
     lc = lifecycle.reconcile(mine, now.date(), now.isoformat(timespec="seconds"))
     # Past cycles from archived copies of official pages (history only; capped and polite),
     # so the next-cycle prediction below can see a second cycle.
@@ -130,7 +133,7 @@ def main(argv=None) -> int:
     cy = cycles.finalize(mine, now.date(), now.isoformat(timespec="seconds"))
     lq = linkcheck.annotate(mine, now.isoformat(timespec="seconds"))
     nc = dict(cy["next_cycle"], served_upcoming=_served_predicted(mine))
-    text = summary(cat, mine, prev) + (
+    text = summary(cat, mine, prev) + "\n" + date_rejudge.summary_line(cat, rj) + (
         "\nlifecycle: open=%(open)d upcoming=%(upcoming)d unverified=%(unverified)d "
         "closed=%(closed)d no_verdict=%(no_verdict)d "
         "deadline_closed=%(deadline_closed)d deadline_unparsed=%(deadline_unparsed)d" % lc) + (
