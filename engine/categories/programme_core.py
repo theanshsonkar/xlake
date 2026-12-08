@@ -2761,6 +2761,22 @@ def _page_dates(seed: Dict, hop_url: str, hop_html: str, hop_final_url: Optional
     return _promote_hop(seed, hop_record, hop_observation, hop_url, checked_value, config)
 
 
+# A dated call older than this (its latest stated date) describes an old cycle, not the current one.
+PDF_MAX_AGE_DAYS = 400
+
+
+def _old_cycle(record: Optional[Dict], today: date) -> bool:
+    """True when every date a follow-up record states (deadline, last_deadline, opening_date)
+    is more than ``PDF_MAX_AGE_DAYS`` before ``today``."""
+    dates = []
+    for key in ("deadline", "last_deadline", "opening_date"):
+        try:
+            dates.append(date.fromisoformat(str((record or {}).get(key) or "")[:10]))
+        except ValueError:
+            continue
+    return bool(dates) and (today - max(dates)).days > PDF_MAX_AGE_DAYS
+
+
 def _date_followup(seed: Dict, html: str, base_url: str, record: Optional[Dict], observation: Dict,
                    fetch: Callable[[str], str], checked_value: datetime, config: ProgrammeConfig,
                    hop_budget: List[int], cache: Dict, followups: Optional[DeadlineFollowups],
@@ -2826,6 +2842,8 @@ def _date_followup(seed: Dict, html: str, base_url: str, record: Optional[Dict],
         promoted = _page_dates(seed, hop_url, hop_html, hop_final_url, checked_value, config)
         if not promoted or (is_pdf and not promoted[2]):
             continue  # an undated PDF (e.g. last year's "applications are invited") never sets a status
+        if is_pdf and _old_cycle(promoted[0], today):
+            continue  # an old call PDF still linked from the page is not this cycle's evidence
         result_record, result_observation, dated = promoted
         if dated:
             outcome, found_url = "found", hop_url

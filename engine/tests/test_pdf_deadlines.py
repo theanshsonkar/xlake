@@ -249,6 +249,14 @@ class PdfFollowupCollect(unittest.TestCase):
         self.assertEqual((record["programme_status"], record["last_deadline"]), ("upcoming", "2026-11-15"))
         self.assertEqual(state["outcome"], "found")
 
+    def test_an_old_call_pdf_is_not_this_cycle(self):
+        call = self.CALL.replace("15 January 2027", "15 January 2019").replace("1 May 2027", "1 May 2019")
+        with tempfile.TemporaryDirectory() as td:
+            record, state, _ = self.run_collect({self.PDF_URL: pdftext.to_html(call)}, td)
+        self.assertIsNone(record.get("last_deadline"))
+        self.assertIsNone(record["deadline"])
+        self.assertEqual(state["outcome"], "not_found")
+
     def test_an_event_date_alone_is_never_a_deadline(self):
         call = "Alpha Beta Summer Research Fellowship 2027\n\nCourse starts on 1 May 2027.\n"
         with tempfile.TemporaryDirectory() as td:
