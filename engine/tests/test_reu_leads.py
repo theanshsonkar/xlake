@@ -111,6 +111,15 @@ class RankAndConfirmTests(unittest.TestCase):
         self.assertIsNone(rl.confirm_site(BUEE_PAGE, self.lead, "https://www.nsf.gov/awardsearch/show-award?AWD_ID=1", None, TODAY))
 
 
+    def test_news_story_urls_never_confirm(self):
+        for url in ("https://www.x.edu/news-events/x-university-reu-renewal", "https://x.edu/press-releases/reu",
+                    "https://x.edu/news-and-events/reu-site"):
+            self.assertTrue(rl.is_bad_path(url), url)
+            self.assertIsNone(rl.confirm_site(BUEE_PAGE, self.lead, url, None, TODAY))
+        self.assertFalse(rl.is_bad_path("https://x.edu/reu/express-research"))  # "press" inside a word is fine
+        self.assertFalse(rl.is_bad_path("https://x.edu/eco-reu/"))
+
+
 class SeedTests(unittest.TestCase):
     def leads(self):
         return [{"award_id": "2548137", "title": "REU Site: Brooklyn Urban Ecology (BUEE)", "institution": "CUNY Brooklyn College",
@@ -121,7 +130,9 @@ class SeedTests(unittest.TestCase):
                 {"award_id": "3", "title": "REU Site: Ended", "institution": "J", "state": "", "exp_date": "2026-01-01",
                  "official": {"outcome": "confirmed", "url": "https://j.edu/reu"}},
                 {"award_id": "4", "title": "REU Site: Dup", "institution": "CUNY Brooklyn College", "state": "",
-                 "exp_date": "2029-10-31", "official": {"outcome": "confirmed", "url": "http://buee.brooklyn.cuny.edu"}}]
+                 "exp_date": "2029-10-31", "official": {"outcome": "confirmed", "url": "http://buee.brooklyn.cuny.edu"}},
+                {"award_id": "5", "title": "REU Site: Story", "institution": "K", "state": "", "exp_date": "2029-10-31",
+                 "official": {"outcome": "confirmed", "url": "https://k.edu/news-events/k-reu-renewal"}}]
 
     def test_only_confirmed_active_unique_urls(self):
         seeds = rl.build_seeds(self.leads(), TODAY)
@@ -157,6 +168,7 @@ class SeedTests(unittest.TestCase):
     def test_due(self):
         self.assertTrue(rl.due(None, TODAY))
         self.assertFalse(rl.due({"outcome": "confirmed"}, TODAY))
+        self.assertTrue(rl.due({"outcome": "confirmed", "url": "https://x.edu/news-events/reu-renewal"}, TODAY))
         self.assertFalse(rl.due({"outcome": "not_confirmed", "retry_after": "2026-12-08"}, TODAY))
         self.assertTrue(rl.due({"outcome": "not_confirmed", "retry_after": "2026-12-07"}, TODAY))
 

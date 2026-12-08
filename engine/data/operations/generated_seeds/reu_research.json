@@ -286,21 +286,6 @@
  },
  {
   "allowed_path_hints": [
-   "news-events/clarkson-universitys-aset-reu-renewal-strengthens-research-opportunity-north-country"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2244180",
-  "official_url": "https://www.clarkson.edu/news-events/clarkson-universitys-aset-reu-renewal-strengthens-research-opportunity-north-country",
-  "organizer": "Clarkson University",
-  "programme_id": "research-reu-2244180-www-clarkson-edu",
-  "programme_name": "REU Site: Aquatic Sciences, Engineering, and Technology (ASET) REU at Clarkson University",
-  "region_hint": "US",
-  "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2244180",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "camp-reu/index.shtml"
   ],
   "check_cadence": "monthly",

@@ -205,12 +205,15 @@ def _path_tokens(url: str) -> List[str]:
 
 _BAD_PATH = re.compile(r"/(?:news|events?|blog|people|person|profiles?|faculty|staff|calendar|stories|story|"
                        r"press|directory|tag|category|alumni|publications?|wp-content)(?:/|$)", re.I)
+# A path segment joining such words ("news-events", "press-releases", "news-and-events") is a story too.
+_BAD_SEGMENT = re.compile(r"/(?:[a-z0-9]+-)*(?:news|events?|press|stories|story|blog)(?:-[a-z0-9]+)*(?:/|$)", re.I)
 _BAD_EXT = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|svg|zip|mp4|xml|json|ics)$", re.I)
 
 
 def is_bad_path(url: str) -> bool:
     """News, events, people pages and non-HTML files: never a programme's own page."""
-    return bool(_BAD_EXT.search(url) or _BAD_PATH.search(urllib.parse.urlsplit(url).path))
+    path = urllib.parse.urlsplit(url).path
+    return bool(_BAD_EXT.search(url) or _BAD_PATH.search(path) or _BAD_SEGMENT.search(path))
 
 
 def rank_urls(urls: Iterable[str], title: Any, institution: Any = None, limit: int = 3) -> List[str]:
@@ -239,8 +242,8 @@ def confirm_site(page: Any, lead: Dict[str, Any], url: str, domain: Optional[str
 
     Needs ``core.official_link.confirm`` on (site title, institution) and the page must itself say REU or
     'Research Experiences for Undergraduates'; the NSF and other funder or aggregator hosts never pass."""
-    if is_nsf_host(urllib.parse.urlsplit(str(url)).hostname):
-        return None
+    if is_nsf_host(urllib.parse.urlsplit(str(url)).hostname) or is_bad_path(str(url)):
+        return None  # a hint URL from the award abstract can be a news story about the award
     if not isinstance(page, str) or not _REU_PAGE.search(ol._page_text(page)):
         return None
     return ol.confirm(page, site_title(lead.get("title")), lead.get("institution"), url,
@@ -263,7 +266,7 @@ def due(record: Optional[Dict[str, Any]], today: date) -> bool:
     if not record:
         return True
     if record.get("outcome") == "confirmed":
-        return False
+        return is_bad_path(str(record.get("url") or ""))  # confirmed under an older, looser path rule
     return str(record.get("retry_after") or "") <= today.isoformat()
 
 
@@ -294,7 +297,8 @@ def build_seeds(leads: Iterable[Dict[str, Any]], today: date) -> List[Dict[str, 
     seen_urls = set()
     for lead in sorted(leads, key=lambda l: l["award_id"]):
         official = lead.get("official") or {}
-        if official.get("outcome") != "confirmed" or not ol.clean_url(official.get("url")):
+        if official.get("outcome") != "confirmed" or not ol.clean_url(official.get("url")) \
+                or is_bad_path(official["url"]):
             continue
         if str(lead.get("exp_date") or "") < today.isoformat():
             continue
