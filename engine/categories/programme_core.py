@@ -20,7 +20,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from core import deadline_followup as followup
-from core import date_source, lifecycle, pagetext, pdftext, recheck, robots, shards
+from core import cycles, date_source, lifecycle, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -1537,18 +1537,6 @@ def _dates_from_verified_quote(row: Dict, verification: Dict, status: Optional[s
     return status
 
 
-def _passed_cycle_is_history(row: Dict) -> None:
-    """A predicted row that a hand record restates with its closed cycle keeps the
-    prediction: the passed deadline is ``last_deadline`` (as ``core.cycles`` stores it)
-    and the stored status stays closed."""
-    deadline = row.get("deadline")
-    if isinstance(deadline, str) and deadline:
-        if not (isinstance(row.get("last_deadline"), str) and row["last_deadline"][:10] >= deadline[:10]):
-            row["last_deadline"] = deadline[:10]
-        row["deadline"] = None
-    row["programme_status"] = "closed"
-
-
 def _settle_verified_state(row: Dict, status: Optional[str], now: str, today: Optional[date]) -> None:
     """Lifecycle event for a fresh or reconfirmed verification's programme_status.
 
@@ -1565,8 +1553,6 @@ def _settle_verified_state(row: Dict, status: Optional[str], now: str, today: Op
             # it is a closed read (SEEN_CLOSED, which a prediction overrides while it agrees).
             if lifecycle.state(row) == lifecycle.UPCOMING:
                 lifecycle.transition(row, lifecycle.SEEN_CLOSED, now)
-                if lifecycle.is_predicted(row):
-                    _passed_cycle_is_history(row)
             else:
                 lifecycle.transition(row, lifecycle.DEADLINE_PASSED, now)
         else:
@@ -1577,6 +1563,11 @@ def _settle_verified_state(row: Dict, status: Optional[str], now: str, today: Op
         lifecycle.transition(row, lifecycle.SEEN_CLOSED, now)
     elif status == "needs_confirmation":
         lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION, now)
+    if cycles.predicted_history(row, today or clock_date(now)):
+        # The record restated the closed cycle on a row still predicted (an open record whose
+        # deadline passed, or a closed one before the expected opening): history, not the
+        # row's deadline, and the stored status is the closed read's.
+        row["programme_status"] = "closed"
 
 
 def _refresh_last_checked_at(row: Dict, checked_at) -> None:

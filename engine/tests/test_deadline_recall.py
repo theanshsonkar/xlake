@@ -351,6 +351,35 @@ class HandRecordOnUpcomingRow(unittest.TestCase):
         self.assertIsNone(row.get("deadline"))
         self.assertEqual(row["last_deadline"], "2026-11-30")
 
+    def test_closed_record_on_predicted_row_never_leaves_a_past_deadline(self):
+        # Fulbright-Nehru Doctoral: a closed hand record ("July 1, 2026 Application deadline")
+        # applied to the row the prediction already serves. SEEN_CLOSED before the expected
+        # opening keeps the prediction, so the passed date is history: never the deadline.
+        quote = "July 1, 2026 Application deadline"
+        rec = {"programme_status": "closed", "deadline": "2026-11-30",
+               "official_evidence": {"status": {"quote": "Application Deadline: Closed", "url": self.URL},
+                                     "deadline": {"quote": quote, "url": self.URL}}}
+        row = self._apply(self._row(predicted=True), **rec)
+        self.assertTrue(lifecycle.is_predicted(row))
+        self.assertEqual((row["deadline"], row["last_deadline"], row["programme_status"]), (None, "2026-11-30", "closed"))
+        # Same answer when the record is applied again (the next run) and when core.cycles runs after it.
+        row = self._apply(row, **rec)
+        cycles.settle_predictions([row], date(2026, 12, 8), self.NOW)
+        self.assertTrue(lifecycle.is_predicted(row))
+        self.assertEqual((row["deadline"], row["last_deadline"]), (None, "2026-11-30"))
+
+    def test_kept_prediction_moves_a_past_deadline_to_history(self):
+        # Whatever wrote it, a predicted row keeps no past deadline once cycles has run.
+        row = self._row(predicted=True)
+        row["deadline"] = "2026-11-30"
+        out = cycles.settle_predictions([row], date(2026, 12, 8), self.NOW)
+        self.assertEqual(out["kept"], 1)
+        self.assertEqual((row["deadline"], row["last_deadline"]), (None, "2026-11-30"))
+        # A future deadline on it is left alone.
+        row["deadline"] = "2027-11-30"
+        cycles.settle_predictions([row], date(2026, 12, 8), self.NOW)
+        self.assertEqual(row["deadline"], "2027-11-30")
+
     def test_a_newer_closed_cycle_ends_the_prediction(self):
         row = self._row(predicted=True)
         row["cycle_prediction"]["based_on"] = "2025-11-30"
