@@ -1,5 +1,40 @@
 {
+ "scholarship-agbell": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-aist": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-anu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-auckland": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-australia-awards": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-bigfuture": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
  "scholarship-brazil-capes": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-cscuk-india": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
@@ -9,7 +44,83 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "scholarship-cyber-corps": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-czech-gov": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-daad": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
  "scholarship-dod-cyber": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-edinburgh-global": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-erasmus-catalogue": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-erasmus-mundus-joint-masters": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-finland-fgs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-fulbright-foreign-student-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-fulbright-nehru": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-gates-cambridge": {
+  "outcome": "found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-09",
+  "url": "https://www.gatescambridge.org/apply/timeline/"
+ },
+ "scholarship-gks-studyinkorea": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-golden-key": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-gt-schol": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-hdfc-badhte-kadam": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-hku-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
@@ -19,7 +130,125 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "scholarship-iisc-scholar": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
  "scholarship-jasso": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-jkc-college": {
+  "outcome": "found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-09",
+  "url": "https://www.jkcf.org/our-scholarships/college-scholarship-program/faqs/"
+ },
+ "scholarship-jn-tata": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-kcl-intl": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-legion": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-lemelson": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-lic-golden-jubilee": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-09",
+  "fail_count": 1
+ },
+ "scholarship-manchester-equity": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-mastercard-scholars": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-mcgill": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-mit-financial": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-narotam": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-nd-scholars": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-nsbe": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-nsls": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-ntu-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-nz-awards": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-nz-commonwealth": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-poland-nawa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-posse": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-rice-scholars": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-09",
+  "fail_count": 1
+ },
+ "scholarship-shiv-nadar": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-sitaram-jindal": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
@@ -29,7 +258,83 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "scholarship-sweden-sisgp": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-tata-trusts": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-thurgood-marshall": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-trudeau": {
+  "outcome": "found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-09",
+  "url": "https://www.trudeaufoundation.ca/faq/"
+ },
+ "scholarship-tum-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-ucl-global": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-ucl-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-ugc-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-unu-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-utaustin": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-uwash": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-vfw-patriots": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-vidyadhan": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
  "scholarship-vidyasaarathi": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-vlir-uos": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarship-waterloo": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
@@ -44,7 +349,22 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "scholarships-hub-apps-grad-illinois-edu-fellowship-finder-7a2737": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-eatcs-org-index-php-dissertation-award-d69554": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
  "scholarships-hub-pathwaystoscience-org-pdf-enhancingyourfellowshipapplication-e8c2a9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-science-energy-gov-wdts-scgsr-811b1d": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
@@ -54,12 +374,78 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "scholarships-hub-www-eacsl-org-ackermann-award-5b1ffd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-www-fsf-org-volunteer-internships-713bf8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-www-gatescambridge-org-c3ffb7": {
+  "outcome": "found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-09",
+  "url": "https://www.gatescambridge.org/apply/timeline/"
+ },
+ "scholarships-hub-www-geeksforgeeks-org-campus-ambassador-program-by-geeksforg-facbb2": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
  "scholarships-hub-www-hackerrank-com-campus-ambassador-program-c72310": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "scholarships-hub-www-janestreet-com-apply-graduate-research-fellowship-6aa579": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-www-microsoft-com-en-us-research-52d1df": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-www-microsoft-com-en-us-research-7d4d7a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
  "scholarships-hub-www-ndsegfellowships-org-application-362be4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-www-openmainframeproject-org-projects-internship-program-aff82f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-www-openphilanthropy-org-focus-global-catastrophic-risks-e1ecd6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-www-peointernational-org-psa-eligibility-requirements-b8942e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-www-research-ibm-com-university-awards-9332fe": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-www-sigplan-org-awards-dissertation-837fde": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22"
+ },
+ "scholarships-hub-www-wit-university-b19ba7": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
