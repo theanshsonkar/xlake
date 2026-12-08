@@ -11,6 +11,11 @@ Deterministic: sorted output, no timestamps, so a second run changes nothing (``
 when the files on disk differ). Seeds carry no cycle hint: the benchmark has no evidence quote for
 one, and a hint without evidence would be an invented fact.
 
+Alternate routes: an item may list ``alternate_urls`` (official pages on the organiser's own or a partner
+official domain, never an aggregator). When the primary URL's last read was blocked, unreachable or unreadable
+(``core.read_state``), the seed uses the first alternate whose last read was ok or never tried; the choice is data,
+never code, and a seed records ``alternate_for`` (the primary URL).
+
 Skipped (reported by reason): ``covered`` (an existing seed has the same URL, or the same
 registrable domain plus name/alias overlap), ``needs_deep_link`` (bare homepage of a domain shared
 by several benchmark items or of a big organisation; ``pipeline.deep_links`` resolves these to the programme's own page and
@@ -29,7 +34,9 @@ from urllib.parse import urlsplit
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from pipeline import coverage  # noqa: E402
+from core import aggregators, read_state  # noqa: E402
+from core.seed_filters import non_page_host_reason  # noqa: E402
+from pipeline import coverage, source_reads  # noqa: E402
 
 ENGINE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEEDS_DIR = os.path.join(ENGINE_ROOT, "data", "operations", "generated_seeds")
@@ -318,6 +325,62 @@ def make_seed(item, stem):
     }
 
 
+def alternate_urls(item):
+    """The item's usable alternate URLs, in order: http(s), not the primary, not an aggregator, not a
+    placeholder/CDN/asset host. Anything else is ignored, so an aggregator can never become the route."""
+    primary = _url_key(item.get("official_url") or "")
+    out, seen = [], {primary}
+    for url in item.get("alternate_urls") or []:
+        if not isinstance(url, str) or not url.startswith(("https://", "http://")):
+            continue
+        if aggregators.is_aggregator_url(url) or non_page_host_reason(url) or _url_key(url) in seen:
+            continue
+        seen.add(_url_key(url))
+        out.append(url)
+    return out
+
+
+def _read_of_url(reads, item, stem, url):
+    """Last read of ``url`` as this item's seed would be read: by the seed's id or by URL."""
+    return reads.of(item["category"], make_seed(dict(item, official_url=url), stem)["source_id"], url)
+
+
+def choose_url(item, reads):
+    """The URL to seed for ``item``: the primary, or the first alternate whose last read was ok or never
+    tried when the primary is blocked / unreachable / unreadable. ``reads`` is a ``source_reads.Reads``."""
+    stem = CATEGORY_STEM.get(item.get("category"))
+    if reads is None or stem is None:
+        return item["official_url"]
+    primary = _read_of_url(reads, item, stem, item["official_url"])
+    if not primary or primary["state"] not in read_state.OBSTRUCTED:
+        return item["official_url"]
+    for url in alternate_urls(item):
+        last = _read_of_url(reads, item, stem, url)
+        if last is None or last["state"] == read_state.OK:
+            return url
+    return item["official_url"]
+
+
+def item_read(item, reads):
+    """The last read of the sources that serve ``item`` (the seed generated for its primary URL or any
+    alternate, and every existing seed covering it), or None when none was ever read. Used by coverage to
+    say WHY an item has no lake row."""
+    stem = CATEGORY_STEM.get(item.get("category"))
+    if reads is None or stem is None or not item.get("official_url"):
+        return None
+    records = [_read_of_url(reads, item, stem, url) for url in [item["official_url"]] + alternate_urls(item)]
+    for seed in _EXISTING(item["category"]):
+        if covered_by(item, [seed]):
+            records.append(reads.of(item["category"], seed.get("source_id"), seed.get("official_url")))
+    return source_reads.best_of_sources(records)
+
+
+def item_reader(reads=None):
+    """``coverage.evaluate(reads=...)`` callable: benchmark item -> last read record or None."""
+    reads = reads or source_reads.Reads()
+    return lambda item: item_read(item, reads)
+
+
 def _homepage_detail(item, distinct_names):
     domain = str(item.get("domain") or "").lower()
     if len((distinct_names or {}).get(domain, ())) > 1:
@@ -341,11 +404,12 @@ def skip_reason(item, seeds, distinct_names=None):
     return ""
 
 
-def generate(benchmarks=None, deep_links=None):
+def generate(benchmarks=None, deep_links=None, reads=None):
     """-> (seeds_by_category {cat: [seed]}, report {cat: Counter}, deep_links [item]).
 
     ``deep_links`` is an override map {core.deep_links.item_key: confirmed programme URL}
-    (``pipeline.deep_links``): an item with an entry is seeded with that URL instead of its front page."""
+    (``pipeline.deep_links``): an item with an entry is seeded with that URL instead of its front page.
+    ``reads`` (``source_reads.Reads``) lets a blocked/unreachable/unreadable primary fall back to an alternate URL."""
     from core.deep_links import item_key
     items = benchmarks if benchmarks is not None else coverage.load_benchmarks()
     overrides = deep_links or {}
@@ -357,6 +421,10 @@ def generate(benchmarks=None, deep_links=None):
     for item in items:
         if item_key(item) in overrides:
             item = dict(item, official_url=overrides[item_key(item)])
+        if reads is not None and item.get("alternate_urls"):
+            chosen = choose_url(item, reads)
+            if chosen != item["official_url"]:
+                item = dict(item, official_url=chosen, alternate_for=item["official_url"])
         cat = item["category"]
         if cat in NOT_PROGRAMME or cat not in CATEGORY_STEM:
             report[cat]["not_programme_category"] += 1
@@ -372,7 +440,10 @@ def generate(benchmarks=None, deep_links=None):
                 waiting.append(dict(item, deep_link_reason=_homepage_detail(item, distinct_names)))
             continue
         taken.add(key)
-        seeds_out[cat].append(make_seed(item, CATEGORY_STEM[cat]))
+        seed = make_seed(item, CATEGORY_STEM[cat])
+        if item.get("alternate_for"):
+            seed["alternate_for"] = item["alternate_for"]
+        seeds_out[cat].append(seed)
         report[cat]["generated"] += 1
     for cat in seeds_out:
         seeds_out[cat].sort(key=lambda s: s["source_id"])
@@ -422,7 +493,8 @@ def main(argv=None):
     ap.add_argument("--deep-links", default=deep_link_run.STATE_PATH, help="deep-link state file (confirmed URLs)")
     args = ap.parse_args(argv)
     items = coverage.load_benchmarks()
-    seeds, report, deep_links = generate(items, overrides(deep_link_run.load_state(args.deep_links), items))
+    seeds, report, deep_links = generate(
+        items, overrides(deep_link_run.load_state(args.deep_links), items), source_reads.Reads())
     changed = write(seeds, args.seeds_dir, check=args.check)
     for cat in sorted(report):
         print("{:14} {}".format(cat, " ".join("{}={}".format(k, v) for k, v in sorted(report[cat].items()))))

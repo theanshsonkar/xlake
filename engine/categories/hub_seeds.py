@@ -84,6 +84,7 @@ from core.seed_filters import (  # noqa: F401 - re-exported for existing callers
     _is_github_list_url,
     _is_news_style_name,
     _merge_seed_filter_reason,
+    non_page_host_reason,
     _table_row_name,
 )
 try:
@@ -333,6 +334,8 @@ def _seed_url_key(value: object) -> Optional[str]:
 
 
 def _seed_filter_reason(category: str, name: object, url: object) -> Optional[str]:
+    if non_page_host_reason(url):
+        return "asset_host"
     if _is_github_list_url(url):
         return "list_page"
     cleaned = _clean_seed_name(name)

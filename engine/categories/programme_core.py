@@ -22,7 +22,8 @@ from core import lifecycle, pagetext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
-from core.seed_filters import _merge_seed_filter_reason
+from core import read_state
+from core.seed_filters import _merge_seed_filter_reason, non_page_host_reason
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
     APPLICANT_ACTION_TOKENS,
     APPLICANT_DEADLINE_TOKENS,
@@ -94,8 +95,8 @@ REQUIRED_SEED_FIELDS = (
     "allowed_path_hints", "check_cadence",
 )
 # Optional generated-seed fields that reach the collector (region_hint fills a row's region;
-# seed_origin records which generator wrote the seed).
-PASSTHROUGH_SEED_FIELDS = ("region_hint", "seed_origin")
+# seed_origin records which generator wrote the seed, alternate_for the benchmark primary URL an alternate replaces).
+PASSTHROUGH_SEED_FIELDS = ("region_hint", "seed_origin", "alternate_for")
 
 
 def _finder_seeds_kept(stem: str, seeds: list, taken_urls: set) -> list:
@@ -127,6 +128,9 @@ def load_generated_seeds(stem: str) -> tuple:
             # Curated from the coverage benchmark (pipeline.benchmark_seeds); only de-duplicated.
             taken = {s.get("official_url") for s in seeds}
             loaded = [seed for seed in loaded if isinstance(seed, dict) and seed.get("official_url") not in taken]
+        # Every generator's seeds: a placeholder-image/CDN/asset URL is never a programme page.
+        loaded = [seed for seed in loaded
+                  if not (isinstance(seed, dict) and non_page_host_reason(seed.get("official_url")))]
         seeds.extend(loaded)
     if not seeds:
         return ()
@@ -1953,7 +1957,7 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
 
 
 # Fetch-failure buckets that mean the site refused us (bot protection, rate limit, robots).
-BLOCKED_READS = ("http_403", "http_429", "robots_blocked")
+BLOCKED_READS = read_state.BLOCKED_REASONS  # one definition: core/read_state.py
 
 
 def _fetch_failure_bucket(reason: str) -> str:

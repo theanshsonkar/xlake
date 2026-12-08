@@ -58,7 +58,7 @@ from datetime import date, datetime, timedelta, timezone
 from core import aggregators
 from core.aggregators import AGGREGATOR_HOSTS
 from core.paths import OPERATIONS_DIR
-from pipeline import coverage
+from pipeline import benchmark_seeds, coverage
 from pipeline import deadline_audit
 from pipeline import export_d1
 from pipeline import sync_d1
@@ -232,7 +232,7 @@ class CoverageFailed(Exception):
     pass
 
 
-def collect_coverage(client, shards_dir, today, bench_dir=coverage.BENCH_DIR):
+def collect_coverage(client, shards_dir, today, bench_dir=coverage.BENCH_DIR, reads=None):
     """-> (results, percentages, failed {category: why}). A category whose input cannot be read
     (missing/empty shard, failed D1 read) is left out and named in ``failed``: it never looks
     like 0% coverage, and it does not hide the categories that could be read. Raises
@@ -266,7 +266,8 @@ def collect_coverage(client, shards_dir, today, bench_dir=coverage.BENCH_DIR):
         rows_by_cat[cat] = rows
     if not rows_by_cat:
         raise CoverageFailed("; ".join(failed.values()) or "no category readable")
-    results = coverage.evaluate([i for i in items if i["category"] in rows_by_cat], rows_by_cat, today)
+    results = coverage.evaluate([i for i in items if i["category"] in rows_by_cat], rows_by_cat, today,
+                                reads=reads)
     return results, coverage.percentages(results), failed
 
 
@@ -479,7 +480,7 @@ def main(argv=None, client=None):
     if args.shards_dir:
         try:
             cov_results, cov_pcts, cov_failed = collect_coverage(client, args.shards_dir, now.date(),
-                                                                 args.bench_dir)
+                                                                 args.bench_dir, benchmark_seeds.item_reader())
             cov_md = coverage.render_markdown(cov_results, cov_pcts)
             for why in cov_failed.values():
                 problems.append("coverage check FAILED: {}".format(why))

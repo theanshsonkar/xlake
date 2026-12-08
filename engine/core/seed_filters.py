@@ -76,12 +76,46 @@ def _is_news_style_name(name: object) -> bool:
     lowered = _collapsed(name).casefold()
     return lowered.startswith(_NEWS_STYLE_NAME_PREFIXES) or " have been " in lowered or " announced" in lowered
 
+# Hosts that serve placeholder images, CDN assets or other non-pages: never an official programme page.
+_ASSET_HOSTS = frozenset({
+    "placehold.it", "placehold.co", "placeholder.com", "via.placeholder.com", "dummyimage.com",
+    "picsum.photos", "fakeimg.pl", "lorempixel.com", "placekitten.com", "placeimg.com",
+    "imgur.com", "i.imgur.com", "gravatar.com", "shields.io", "img.shields.io",
+    "cloudfront.net", "fbcdn.net", "twimg.com", "ytimg.com", "gstatic.com", "googleusercontent.com",
+    "fonts.googleapis.com", "akamaihd.net", "staticflickr.com", "wp.com", "unsplash.com",
+    "images.unsplash.com", "pexels.com", "images.pexels.com", "cdn.jsdelivr.net", "unpkg.com",
+})
+_ASSET_LABELS = frozenset({"cdn", "img", "image", "images", "static", "assets", "placeholder", "placeholders"})
+_ASSET_PATH = re.compile(r"\.(?:png|jpe?g|gif|svg|webp|ico|bmp|css|js|woff2?|ttf|mp4|mp3)$", re.IGNORECASE)
+
+
+def non_page_host_reason(url: object) -> Optional[str]:
+    """``asset_host`` when ``url`` is a placeholder-image/CDN/static-asset host or points at an asset
+    file; ``None`` otherwise. Generic: host lists and label words, never one site."""
+    try:
+        parts = urlparse.urlsplit(str(url or "").strip())
+    except ValueError:
+        return None
+    host = (parts.hostname or "").lower().rstrip(".")
+    if not host:
+        return None
+    if any(host == d or host.endswith("." + d) for d in _ASSET_HOSTS):
+        return "asset_host"
+    if _ASSET_LABELS & set(host.split(".")[:-2]):
+        return "asset_host"
+    if _ASSET_PATH.search(parts.path or ""):
+        return "asset_host"
+    return None
+
+
 def _merge_seed_filter_reason(category: str, name: object, url: object) -> Optional[str]:
     """Apply only durable name/URL negatives when re-filtering stored seeds.
 
     Page admission may establish technical relevance from body text, so the
     positive category-name gate must never be reapplied during a merge.
     """
+    if non_page_host_reason(url):
+        return "asset_host"
     if _is_github_list_url(url):
         return "list_page"
     cleaned = _clean_seed_name(name)

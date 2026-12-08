@@ -21,6 +21,7 @@ if __package__ in (None, ""):
 
 from core import lifecycle, shards  # noqa: E402
 from categories.programme_core import BLOCKED_READS  # noqa: E402
+from core import read_state  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 
 BENCH_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -37,7 +38,10 @@ STALE_DAYS = 14
 DATE_TOLERANCE_MONTHS = 1
 # Last-read outcomes recorded on a row by programme_core.merge_programmes (``read_blocked``).
 # One class per benchmark item (deterministic; the reason string says why).
-GAP_CLASSES = ("served", "missing", "hidden", "blocked", "stale", "wrong", "closed", "withheld")
+# blocked / unreachable / not_found / unreadable also cover an item with NO lake row whose official
+# page could not be read (``core.read_state``): the reason says why, so "missing" means never tried.
+GAP_CLASSES = ("served", "missing", "hidden", "blocked", "unreachable", "not_found", "unreadable",
+               "stale", "wrong", "closed", "withheld")
 # Domains hosting many unrelated programmes: a host match alone proves nothing.
 SHARED_DOMAINS = {
     "google.com", "developers.google.com", "research.google", "github.com",
@@ -263,11 +267,14 @@ def wrong_reason(item, r):
     return ""
 
 
-def classify(item, rows, today=None, serving=is_served, check_wrong=True):
+def classify(item, rows, today=None, serving=is_served, check_wrong=True, read=None):
     """One gap class for a benchmark item against ``rows`` (junk rows are ignored).
 
     Rules, in order:
-      missing   no matching row
+      missing   no matching row (and no failed read of the item's own source)
+      blocked | unreachable | not_found | unreadable
+                no matching row because the item's own source could not be read (``read`` is the last read
+                record of its seed, ``core.read_state``); the reason names the failure and the date
       served    a matching row is served and has no ``wrong`` finding; reason says
                 "upcoming" when the served row is the next cycle
       stale     every served row is "unverified" with expired/old checks (nothing current served)
@@ -284,6 +291,10 @@ def classify(item, rows, today=None, serving=is_served, check_wrong=True):
            "gap": "missing", "reason": "no matching lake row", "tracked": bool(matched),
            "matched": len(matched)}
     if not matched:
+        state = (read or {}).get("state")
+        if state in read_state.STATES and state != read_state.OK:
+            out.update(gap=state, read_state=state, reason="official page {}: {} (last read {})".format(
+                state.replace("_", " "), read.get("reason") or "no detail", (read.get("checked_at") or "")[:10] or "?"))
         return out
 
     def done(gap, reason):
@@ -332,8 +343,9 @@ def rows_for(category, shards_dir, extra_rows=None):
     return load_category(shards_dir, category)
 
 
-def evaluate(items, rows_by_category, today=None):
-    """-> list of classify results. Categories in ROWS_FROM_D1 hold already-served rows
+def evaluate(items, rows_by_category, today=None, reads=None):
+    """-> list of classify results. ``reads`` (item -> last source read record or None, see
+    ``benchmark_seeds.item_reader``) explains items that have no lake row. Categories in ROWS_FROM_D1 hold already-served rows
     (a D1 row has no lifecycle): only served/missing are decided for them."""
     today = today or date.today()
     results = []
@@ -342,7 +354,8 @@ def evaluate(items, rows_by_category, today=None):
         d1 = cat in ROWS_FROM_D1
         results.append(classify(it, rows_by_category.get(cat, []), today,
                                 serving=(lambda r: True) if d1 else is_served,
-                                check_wrong=not d1))
+                                check_wrong=not d1,
+                                read=reads(it) if reads and not d1 else None))
     return results
 
 
@@ -369,12 +382,12 @@ def compact(pcts):
             for rg, cats in sorted(pcts.items())}
 
 
-def run(shards_dir, bench_dir=BENCH_DIR, region=None, extra_rows=None, today=None):
+def run(shards_dir, bench_dir=BENCH_DIR, region=None, extra_rows=None, today=None, reads=None):
     """-> (results, percentages) for every benchmark item."""
     items = load_benchmarks(bench_dir, region)
     cats = {i["category"] for i in items}
     rows_by_cat = {c: rows_for(c, shards_dir, extra_rows) for c in cats}
-    results = evaluate(items, rows_by_cat, today)
+    results = evaluate(items, rows_by_cat, today, reads)
     return results, percentages(results)
 
 
@@ -442,7 +455,8 @@ def main(argv=None):
     extra = {}
     if args.internships_rows:
         extra["internships"] = _read_json(args.internships_rows)
-    results, pcts = run(args.shards_dir, region=args.region, extra_rows=extra)
+    from pipeline import benchmark_seeds  # lazy: benchmark_seeds imports this module
+    results, pcts = run(args.shards_dir, region=args.region, extra_rows=extra, reads=benchmark_seeds.item_reader())
     if args.json_out:
         with open(args.json_out, "w", encoding="utf-8") as f:
             json.dump({"percentages": pcts, "results": results}, f, indent=1)
