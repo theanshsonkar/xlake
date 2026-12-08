@@ -492,6 +492,17 @@ class FollowupRules(unittest.TestCase):
             fu.next_record("closed", day)
 
 
+    def test_not_found_by_an_older_method_is_due_again(self):
+        day = date(2026, 12, 8)
+        old = {"outcome": "not_found", "checked_on": "2026-12-07", "retry_after": "2026-12-21"}  # no method: v1
+        self.assertTrue(fu.due(old, day))
+        current = fu.next_record("not_found", day)
+        self.assertEqual(current["method"], fu.METHOD)
+        self.assertFalse(fu.due(current, day))
+        failed_old = {"outcome": "fetch_failed", "checked_on": "2026-12-07", "retry_after": "2026-12-09", "fail_count": 2}
+        self.assertFalse(fu.due(failed_old, day))  # backoff of a failed read is kept
+
+
 class FollowupCollect(unittest.TestCase):
     SEED = {"source_id": "a", "programme_id": "alpha-fellowship", "programme_name": "Alpha Beta Fellowship",
             "organizer": "Alpha Org", "official_url": "https://alpha.example/programme"}
