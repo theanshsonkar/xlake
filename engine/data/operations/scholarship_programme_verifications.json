@@ -2467,5 +2467,128 @@
   "mode": "online",
   "application_url": "http://ksb.gov.in/",
   "eligibility": "Widows and wards of deceased or ex-service personnel of the Armed Forces in technical and post-graduate courses."
+ },
+ {
+  "programme_id": "scholarship-vanier-cgs",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://vanier.gc.ca/en/home-accueil.html",
+  "official_evidence": {
+   "status": {
+    "quote": "We are no longer accepting applications for the Vanier Canada Graduate Scholarships.",
+    "url": "https://vanier.gc.ca/en/home-accueil.html"
+   },
+   "funding": {
+    "quote": "Valued at $50,000 per year for three years during doctoral studies",
+    "url": "https://vanier.gc.ca/en/home-accueil.html"
+   }
+  },
+  "title": "Vanier Canada Graduate Scholarships",
+  "organizer": "Government of Canada (Tri-agencies)",
+  "programme_status": "closed",
+  "summary": "Doctoral scholarship valued at $50,000 per year for three years. The programme is no longer accepting applications; it was replaced by the Canada Graduate Research Scholarship - Doctoral.",
+  "region": "Global",
+  "mode": "in_person",
+  "intl_eligible": true,
+  "funding": "$50,000 per year for three years"
+ },
+ {
+  "programme_id": "scholarship-ntpc-utkarsh",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://ntpc.co.in/about-us/corporate-functions/corporate-citizenship/corporate-social-responsibility/ntpc-foundation",
+  "official_evidence": {
+   "status": {
+    "quote": "NTPC UTKARSH - Merit Scholarship Scheme of NTPC",
+    "url": "https://ntpc.co.in/about-us/corporate-functions/corporate-citizenship/corporate-social-responsibility/ntpc-foundation"
+   },
+   "eligibility": {
+    "quote": "In order to encourage and motivate children and youth from neighborhood villages of NTPC Projects / Stations for higher studies",
+    "url": "https://ntpc.co.in/sites/default/files/inline-files/NTPC-Utkarsh-Scholarship-Scheme-latest.pdf"
+   },
+   "scope": {
+    "quote": "The schemes will benefit about 7300 students every year from neighborhood communities pursuing X, XII, ITI, B.E / B.Tech and MBBS studies.",
+    "url": "https://ntpc.co.in/sites/default/files/inline-files/NTPC-Utkarsh-Scholarship-Scheme-latest.pdf"
+   }
+  },
+  "title": "NTPC Utkarsh Merit Scholarship",
+  "organizer": "NTPC Foundation (NTPC Limited)",
+  "programme_status": "needs_confirmation",
+  "summary": "NTPC Foundation merit scholarship for students from villages neighbouring NTPC projects and stations pursuing X, XII, ITI, B.E/B.Tech and MBBS studies. Separate notices exist for each category.",
+  "region": "India",
+  "eligibility": "Students from neighbourhood villages of NTPC projects and stations pursuing X, XII, ITI, B.E/B.Tech or MBBS."
+ },
+ {
+  "programme_id": "scholarship-ccrt-young-artistes",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://ccrtindia.gov.in/notice/advertisement-application-form-and-guidelines-pertaining-to-the-scheme-for-award-of-scholarships-to-young-artists-sya-for-the-year-2026-27/",
+  "official_evidence": {
+   "status": {
+    "quote": "31th July, 2026 is the last date for submission of applications.",
+    "url": "https://ccrtindia.gov.in/wp-content/uploads/2026/06/Advertisement-SYA-English-pdf-1.pdf"
+   },
+   "deadline": {
+    "quote": "31th July, 2026 is the last date for submission of applications.",
+    "url": "https://ccrtindia.gov.in/wp-content/uploads/2026/06/Advertisement-SYA-English-pdf-1.pdf"
+   },
+   "opening_date": {
+    "quote": "Please note that applications are invited for the year 2026-27 with effect from 15 June, 2026.",
+    "url": "https://ccrtindia.gov.in/wp-content/uploads/2026/06/Advertisement-SYA-English-pdf-1.pdf"
+   },
+   "funding": {
+    "quote": "Each scholar will receive ₹5,000/- per month for two years, covering living expenses, travel, books, art materials, training, and tuition charges, if any.",
+    "url": "https://ccrtindia.gov.in/wp-content/uploads/2026/06/Guideline-for-SYA-Scheme-English.pdf"
+   },
+   "eligibility": {
+    "quote": "This Scheme seeks to provide assistance to young artists of outstanding promise for advanced training within India in the fields of Indian Classical Music, Indian Classical Dance, Theatre, Mime, Visual Art",
+    "url": "https://ccrtindia.gov.in/wp-content/uploads/2026/06/Guideline-for-SYA-Scheme-English.pdf"
+   }
+  },
+  "title": "Scheme for Award of Scholarships to Young Artists (SYA) 2026-27",
+  "organizer": "Centre for Cultural Resources and Training (CCRT), Ministry of Culture",
+  "programme_status": "closed",
+  "summary": "CCRT scholarships for young artists in classical music, dance, theatre, visual and folk arts: 400 scholarships of Rs 5,000 per month for two years. The 2026-27 call closed on 31 July 2026.",
+  "region": "India",
+  "opening_date": "2026-06-15",
+  "deadline": "2026-07-31",
+  "funding": "Rs 5,000 per month for two years",
+  "funding_amount": 5000,
+  "funding_currency": "INR",
+  "funding_period": "monthly",
+  "eligibility": "Young artists of outstanding promise in classical music, dance, theatre, mime, visual, folk and light classical arts, born between 1 April 2001 and 31 March 2008.",
+  "mode": "offline",
+  "verification_note": "Applications were offline only. Check the CCRT page for the 2027-28 call."
+ },
+ {
+  "programme_id": "scholarship-khelo-india-athlete",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://dashboard.kheloindia.gov.in/public/front/assets/become_kia/How%20to%20become%20a%20Khelo%20India%20Athlete.pdf",
+  "official_evidence": {
+   "status": {
+    "quote": "Athletes cannot directly apply to become a Khelo India athlete. Instead, they are identified by the Talent Identification and Development Committee (TIDC) under the Khelo India Scheme.",
+    "url": "https://dashboard.kheloindia.gov.in/public/front/assets/become_kia/How%20to%20become%20a%20Khelo%20India%20Athlete.pdf"
+   },
+   "funding": {
+    "quote": "Scholarship: An out-of-pocket allowance of approximately ₹10,000 per month.",
+    "url": "https://dashboard.kheloindia.gov.in/public/front/assets/become_kia/How%20to%20become%20a%20Khelo%20India%20Athlete.pdf"
+   }
+  },
+  "title": "Khelo India Athlete Scholarship",
+  "organizer": "Khelo India (Ministry of Youth Affairs and Sports)",
+  "programme_status": "non_actionable",
+  "summary": "Khelo India athletes selected through talent identification receive an out-of-pocket allowance of about Rs 10,000 per month. Athletes cannot apply directly; they are scouted by the Talent Identification and Development Committee.",
+  "region": "India",
+  "funding": "Out-of-pocket allowance of about Rs 10,000 per month",
+  "funding_amount": 10000,
+  "funding_currency": "INR",
+  "funding_period": "monthly",
+  "application_url": "https://www.kheloindia.gov.in/",
+  "verification_note": "Selection is by scouting at recognised competitions; there is no open application."
  }
 ]
