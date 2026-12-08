@@ -2356,12 +2356,15 @@ def _merge_routed_research_seeds(seeds: Iterable[Dict]) -> None:
     )
 
 
-def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> List[Dict]:
-    """Seeds worth fetching this run (see core.recheck). Skipped seeds stay in
+def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> Tuple[List[Dict], Dict, Dict]:
+    """(seeds worth fetching this run, audit reads, audit plan). Cadence: core.recheck. Served
+    rows the deadline audit calls wrong are read first, ahead of cadence (pipeline.audit_reread;
+    ``audit reads`` maps seed url -> (row key, class)). Skipped seeds stay in
     config.source_registry, so retire_orphans still sees them as current."""
     seeds = list(config.source_registry)
+    no_plan = {"due": {}, "hand_verified": {}}
     if config.record_type != "programme" or os.environ.get("XLAKE_RECHECK_ALL", "").strip() == "1":
-        return seeds
+        return seeds, {}, no_plan
     rows = [r for r in shards.read_rows(lake_path) if isinstance(r, dict)
             and r.get("record_type") == "programme" and r.get("category") == config.category]
     by_id = {r.get("programme_id"): r for r in rows if r.get("programme_id")}
@@ -2385,7 +2388,16 @@ def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> List[D
         counts[("upcoming", False)] + counts[("upcoming", True)],
         counts[("closed", False)] + counts[("closed", True)],
         counts[("new", True)]), flush=True)
-    return due
+    from pipeline import audit_reread
+    audit_plan = audit_reread.plan(rows, now.date())
+
+    def row_key(seed):
+        row = by_id.get(seed.get("programme_id")) or by_url.get(_normalise_programme_url(seed.get("official_url")))
+        return (row or {}).get("programme_id") or (row or {}).get("official_url")
+
+    due, reads, no_seed = audit_reread.queue(due, seeds, row_key, audit_plan, audit_reread.limit_from_env())
+    audit_plan["no_seed"] = no_seed
+    return due, reads, audit_plan
 
 
 def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetch, checked_at: Optional[datetime] = None, lake_path: str = OPPORTUNITIES_PATH, observations_path: Optional[str] = None,
@@ -2515,7 +2527,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         return out
 
     workers = _programme_workers()
-    seeds = _due_seeds(config, lake_path, checked_at)
+    seeds, audit_reads, audit_plan = _due_seeds(config, lake_path, checked_at)
     if workers > 1 and len(seeds) > 1:
         with ThreadPoolExecutor(max_workers=workers) as pool:
             results = pool.map(process, seeds)  # ordered: output stays deterministic
@@ -2580,6 +2592,12 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     )
     now = checked_at.isoformat(timespec="seconds")
     merged = merge_programmes(records, observations, lake_path, observations_path or config.observations_path, now)
+    if audit_reads or audit_plan["hand_verified"] or audit_plan.get("no_seed"):
+        from pipeline import audit_reread
+        read_ok = {out["seed"].get("official_url") for out in results
+                   if out["fetch_succeeded"] and out["outcome"].startswith("ok")}
+        print(audit_reread.log_line(config.category, audit_reread.settle(
+            audit_plan, audit_reads, read_ok, merged, checked_at.date()), audit_plan.get("no_seed", 0)), flush=True)
     if listing_run is not None:
         from categories import official_listings
         print("official_listing settle category={} {}".format(config.category, " ".join(
