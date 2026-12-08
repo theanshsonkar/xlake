@@ -1805,7 +1805,7 @@
    "name": "Caltech WAVE Fellows",
    "organiser": "Caltech",
    "category": "research",
-   "official_url": "https://sfp.caltech.edu/undergraduate-research/programs",
+   "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/wavefellows",
    "domain": "sfp.caltech.edu",
    "extra_domains": [],
    "aliases": [
@@ -1814,9 +1814,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 200,
-   "note": ""
+   "note": "own WAVE Fellows page (was the SFP programmes hub); 10-week summer research for undergraduates"
   },
   {
    "name": "MIT Summer Research Program (MSRP)",
@@ -2136,7 +2136,7 @@
    "name": "Mayo Clinic Summer Undergraduate Research Fellowship",
    "organiser": "Mayo Clinic",
    "category": "research",
-   "official_url": "https://college.mayo.edu/academics/explore-health-care-careers/summer-programs/summer-undergraduate-research-fellowship-surf/",
+   "official_url": "https://college.mayo.edu/academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf/",
    "domain": "college.mayo.edu",
    "extra_domains": [],
    "aliases": [
@@ -2145,9 +2145,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": 404,
-   "note": "404 at fetch; URL may have moved"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "page moved to biomedical-research-training path; title names SURF"
   },
   {
    "name": "MD Anderson Summer Undergraduate Research Programs",
