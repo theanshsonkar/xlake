@@ -1288,5 +1288,63 @@
     "mode": "in-person",
     "region": "India",
     "intl_eligible": false
+  },
+  {
+    "programme_id": "research-csir-imtech-summer-research-fellowship",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.imtech.res.in/en/summer-research-fellowship-official-website-of-csir-institute-of-microbial-technology-ministry-of-science-technology-government-of-india",
+    "official_evidence": {
+      "status": {
+        "quote": "IMTECH does not admit students directly for the summer Training Program and admission to this program is strictly through the National Academy Summer Training Program",
+        "url": "https://www.imtech.res.in/en/summer-research-fellowship-official-website-of-csir-institute-of-microbial-technology-ministry-of-science-technology-government-of-india"
+      },
+      "eligibility": {
+        "quote": "The summer research fellowship program of CSIR-IMTECH is a short term training program designed especially for students of B.Sc. /M.Sc. or teacher in Universities.",
+        "url": "https://www.imtech.res.in/en/summer-research-fellowship-official-website-of-csir-institute-of-microbial-technology-ministry-of-science-technology-government-of-india"
+      }
+    },
+    "title": "CSIR-IMTECH Summer Research Fellowship",
+    "organizer": "CSIR-Institute of Microbial Technology",
+    "programme_status": "needs_confirmation",
+    "summary": "Short summer training at CSIR-IMTECH, Chandigarh, for B.Sc./M.Sc. students and university teachers. Places are filled only through the joint science academies' summer fellowship; IMTECH takes no direct applications. No current dates are stated.",
+    "eligibility": "B.Sc. or M.Sc. students, or teachers, in universities.",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-csir-ncl-project-training",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.ncl-india.org/AcademicProgramme/ProjectTraining",
+    "official_evidence": {
+      "status": {
+        "quote": "प्रशिक्षण की अवधि न्यूनतम दो निरंतर महीनों के लिए होगी।",
+        "url": "https://www.ncl-india.org/AcademicProgramme/ProjectTraining"
+      },
+      "eligibility": {
+        "quote": "वे छात्र जो पहले से ही किसी विशेष कॉलेज / विश्वविद्यालय से पंजीकृत हैं, वे सीएसआईआर-एनसीएल में इंटर्नशिप के लिए आवेदन कर सकते हैं।",
+        "url": "https://www.ncl-india.org/AcademicProgramme/ProjectTraining"
+      }
+    },
+    "title": "CSIR-NCL Summer Training / Project Training",
+    "organizer": "CSIR-National Chemical Laboratory",
+    "programme_status": "needs_confirmation",
+    "summary": "Summer training and project work at CSIR-NCL, Pune, for a limited number of students from recognised Indian institutions in chemistry, chemical engineering and life sciences. Students approach a scientist directly; the stay is at least two months. No dates stated.",
+    "eligibility": "Students registered at a recognised Indian college or university, with a good academic record.",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
   }
 ]
