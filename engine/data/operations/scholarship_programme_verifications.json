@@ -2285,5 +2285,187 @@
   "funding": "Tuition and accommodation expenses",
   "mode": "online",
   "application_url": "https://azimpremjiuniversity.edu.in/need-based-scholarships"
+ },
+ {
+  "programme_id": "scholarship-ugc-pg-indira-gandhi-single-girl-child",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://www.ugc.gov.in/Scholarships/stu_Scholarship4",
+  "official_evidence": {
+   "status": {
+    "quote": "Objective of Scheme: To provide financial assistance to selected candidates being Single Girl Child for pursuing Post-graduation on full time/regular basis in Universities/Institutes/Colleges in India.",
+    "url": "https://www.ugc.gov.in/Scholarships/stu_Scholarship4"
+   },
+   "eligibility": {
+    "quote": "The scheme is applicable to such a single girl child who has taken admission in regular, full-time 1st year Masters Degree course in any recognized university or a post graduate college.",
+    "url": "https://www.ugc.gov.in/Scholarships/stu_Scholarship4"
+   },
+   "funding": {
+    "quote": "Financial Assistance: Scholarship: Rs. 36,200/- per annum",
+    "url": "https://www.ugc.gov.in/Scholarships/stu_Scholarship4"
+   }
+  },
+  "title": "PG Indira Gandhi Scholarship for Single Girl Child",
+  "organizer": "University Grants Commission",
+  "programme_status": "needs_confirmation",
+  "summary": "UGC scholarship of Rs 36,200 per annum for 2 years for single girl children in first-year regular full-time Master's courses; girls up to age 30 at admission. Applications run through the National Scholarship Portal.",
+  "region": "India",
+  "funding": "Rs 36,200 per annum for 2 years",
+  "funding_amount": 36200,
+  "funding_currency": "INR",
+  "funding_period": "yearly",
+  "gender": "female",
+  "levels": [
+   "masters"
+  ],
+  "eligibility": "Single girl child in a regular full-time first-year Master's course, up to age 30 at admission.",
+  "mode": "online"
+ },
+ {
+  "programme_id": "scholarship-moma-begum-hazrat-mahal",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://scholarships.gov.in/public/schemeGuidelines/1053_G.pdf",
+  "official_evidence": {
+   "status": {
+    "quote": "The scheme is implemented through the National Scholarship Portal (NSP). It is mandatory for all students to apply online on the website i.e. www.scholarships.gov.in.",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/1053_G.pdf"
+   },
+   "funding": {
+    "quote": "Amount of scholarship will be provided Rs.5000/each for Class IX & X and Rs.6000/-each for Class XI & XII.",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/1053_G.pdf"
+   },
+   "eligibility": {
+    "quote": "Scholarship will be awarded to minorities’ girl students who are studying in Class 9th to 12th, and have secured at-least 50% marks or equivalent grade in aggregate in previous class/qualifying exam.",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/1053_G.pdf"
+   }
+  },
+  "title": "Begum Hazrat Mahal National Scholarship",
+  "organizer": "Ministry of Minority Affairs",
+  "programme_status": "needs_confirmation",
+  "summary": "Scholarship of Rs 5,000 (Class IX-X) or Rs 6,000 (Class XI-XII) each for meritorious girl students of notified minority communities. Applied online through the National Scholarship Portal.",
+  "region": "India",
+  "funding": "Rs 5,000 (Class IX-X) or Rs 6,000 (Class XI-XII) each",
+  "gender": "female",
+  "levels": [
+   "school"
+  ],
+  "mode": "online",
+  "application_url": "https://scholarships.gov.in/",
+  "eligibility": "Girl students of notified minority communities in Classes 9 to 12 with at least 50% marks, parental income up to Rs 2 lakh."
+ },
+ {
+  "programme_id": "scholarship-moma-merit-cum-means",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://scholarships.gov.in/public/schemeGuidelines/MoMA_MCM_2018-20.pdf",
+  "official_evidence": {
+   "status": {
+    "quote": "The objective of the Scheme is to provide financial assistance to the poor and meritorious students belonging to minority communities to enable them to pursue professional and technical courses.",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/MoMA_MCM_2018-20.pdf"
+   },
+   "eligibility": {
+    "quote": "Scholarship will be awarded to the students who have secured not less than 50% marks or equivalent grade in the previous final examination and the annual income of whose parents/guardians from all sources does not exceed Rs.2.50 lakh.",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/MoMA_MCM_2018-20.pdf"
+   }
+  },
+  "title": "Merit-cum-Means Scholarship for Minorities",
+  "organizer": "Ministry of Minority Affairs",
+  "programme_status": "needs_confirmation",
+  "summary": "Scholarship for poor and meritorious minority-community students in professional and technical courses at undergraduate and postgraduate level; at least 50% marks and parental income up to Rs 2.50 lakh.",
+  "region": "India",
+  "levels": [
+   "bachelors",
+   "masters"
+  ],
+  "mode": "online",
+  "application_url": "https://scholarships.gov.in/",
+  "eligibility": "Minority-community students in professional and technical UG/PG courses with at least 50% marks and parental income up to Rs 2.50 lakh."
+ },
+ {
+  "programme_id": "scholarship-moma-pre-matric",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://scholarships.gov.in/public/schemeGuidelines/MoMA_Pre_Matric_2018-20.pdf",
+  "official_evidence": {
+   "status": {
+    "quote": "The scholarship will be awarded for studies in India in a government or private school from class I to class X,",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/MoMA_Pre_Matric_2018-20.pdf"
+   },
+   "eligibility": {
+    "quote": "Scholarship will be awarded to the students who have secured not less than 50% marks in the previous final examination and annual income of their parents/guardian from all sources does not exceed Rs. 1.00 lakh.",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/MoMA_Pre_Matric_2018-20.pdf"
+   }
+  },
+  "title": "Pre-Matric Scholarship for Minorities",
+  "organizer": "Ministry of Minority Affairs",
+  "programme_status": "needs_confirmation",
+  "summary": "Pre-matric scholarship for minority-community students in Class I to X with at least 50% marks and parental income up to Rs 1 lakh.",
+  "region": "India",
+  "levels": [
+   "school"
+  ],
+  "mode": "online",
+  "application_url": "https://scholarships.gov.in/",
+  "eligibility": "Minority-community students in Class I to X with at least 50% marks and parental income up to Rs 1 lakh."
+ },
+ {
+  "programme_id": "scholarship-moma-post-matric",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://scholarships.gov.in/public/FAQ/FAQ_MOMA.pdf",
+  "official_evidence": {
+   "status": {
+    "quote": "Q.No. 1. Who are eligible to apply for Pre-Matric, Post Matric and Meritcum Means based Scholarship Schemes?",
+    "url": "https://scholarships.gov.in/public/FAQ/FAQ_MOMA.pdf"
+   },
+   "eligibility": {
+    "quote": "Students belonging to six notified minority communities viz. Muslim, Christian, Sikh, Buddhist, Jain, Parsi (Zoroastrian) studying in India only and fulfilling the Scheme guidelines are eligible to apply for these scholarships.",
+    "url": "https://scholarships.gov.in/public/FAQ/FAQ_MOMA.pdf"
+   }
+  },
+  "title": "Post Matric Scholarship for Minorities",
+  "organizer": "Ministry of Minority Affairs",
+  "programme_status": "needs_confirmation",
+  "summary": "Post-matric scholarship for students of the six notified minority communities studying in India. Applications are made on the National Scholarship Portal.",
+  "region": "India",
+  "mode": "online",
+  "application_url": "https://scholarships.gov.in/",
+  "eligibility": "Students of the six notified minority communities studying in India who meet the scheme guidelines."
+ },
+ {
+  "programme_id": "scholarship-pmss-ex-servicemen",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://www.desw.gov.in/prime-ministers-scholarship-scheme-pmss",
+  "official_evidence": {
+   "status": {
+    "quote": "Five thousand five hundred (5500) scholarships are being awarded annually under this scheme.",
+    "url": "https://www.desw.gov.in/prime-ministers-scholarship-scheme-pmss"
+   },
+   "eligibility": {
+    "quote": "to encourage technical and post-graduate education for the widows and wards of the deceased/ex-service personnel of Armed Forces.",
+    "url": "https://www.desw.gov.in/prime-ministers-scholarship-scheme-pmss"
+   },
+   "funding": {
+    "quote": "This has now been increased to Rs.2,500/- per month for boys and Rs.3,000/- per month for girls w.e.f. FY 2019-20.",
+    "url": "https://www.desw.gov.in/prime-ministers-scholarship-scheme-pmss"
+   }
+  },
+  "title": "Prime Minister's Scholarship Scheme (PMSS) for Wards and Widows of Ex-Servicemen",
+  "organizer": "Department of Ex-Servicemen Welfare, Ministry of Defence",
+  "programme_status": "needs_confirmation",
+  "summary": "5,500 scholarships a year for widows and wards of deceased or ex-service personnel of the Armed Forces in technical and post-graduate education; Rs 2,500 per month for boys and Rs 3,000 for girls. Applied online through the Kendriya Sainik Board.",
+  "region": "India",
+  "funding": "Rs 2,500 per month for boys, Rs 3,000 per month for girls",
+  "mode": "online",
+  "application_url": "http://ksb.gov.in/",
+  "eligibility": "Widows and wards of deceased or ex-service personnel of the Armed Forces in technical and post-graduate courses."
  }
 ]
