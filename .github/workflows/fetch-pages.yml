@@ -1,0 +1,61 @@
+name: fetch-pages
+
+# Read official pages from a GitHub runner (the same network as live runs) for hand
+# verification: page text as artifact, and optionally the hand-record checker on given ids.
+# Read-only: writes nothing to the repo, S3 or D1.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "URLs to read (space or comma separated, max 40)"
+        required: false
+        default: ""
+      verifications:
+        description: "Optional: verification file name under engine/data/operations/ to check"
+        required: false
+        default: ""
+      ids:
+        description: "Optional: comma-separated programme_ids for the checker"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fetch-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install poppler-utils (pdftotext for official PDFs)
+        continue-on-error: true
+        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Read pages
+        if: inputs.urls != ''
+        working-directory: engine
+        env:
+          URLS: ${{ inputs.urls }}
+        run: python3 -u -m pipeline.fetch_pages --out "$RUNNER_TEMP/pages" $URLS
+      - name: Check hand records
+        if: inputs.verifications != ''
+        working-directory: engine
+        env:
+          FILE: ${{ inputs.verifications }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          case "$FILE" in *[!A-Za-z0-9_.-]*) echo "bad file name"; exit 1;; esac
+          python3 -u -m pipeline.check_verifications "data/operations/$FILE" ${IDS:+--ids "$IDS"}
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.urls != ''
+        with:
+          name: pages
+          path: ${{ runner.temp }}/pages
+          retention-days: 7
