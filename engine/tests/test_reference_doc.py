@@ -1,0 +1,269 @@
+import copy
+import os
+import sys
+import unittest
+from datetime import date
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from pipeline import reference_doc as rd  # noqa: E402
+from tests.liveness import lake  # noqa: E402
+
+TODAY = date(2026, 12, 8)
+HOME = "https://example.org/fellowship"
+
+
+def prog(**kw):
+    r = {
+        "record_type": "programme", "category": "fellowship", "opportunity_type": "fellowship",
+        "programme_id": "fellowship-example", "programme_name": "Example Research Fellowship 2027",
+        "organizer": "Example Foundation", "official_url": HOME,
+        "application_url": "https://example.org/apply",
+        "programme_status": "open", "deadline": "2027-03-01", "opening_date": None,
+        "eligibility": "Open to undergraduate and PhD students.",
+        "funding": "$10,000 stipend", "levels": ["undergraduate", "phd"],
+        "location": "not_stated", "summary": "A research fellowship for students.",
+        "official_evidence": {
+            "deadline": {"quote": "Applications close on March 1, 2027.", "url": HOME},
+            "eligibility": {"quote": "Open to undergraduate and PhD students.", "url": HOME},
+            "funding": {"quote": "Fellows receive a $10,000 stipend.", "url": HOME},
+        },
+        "last_checked_at": "2026-12-01T10:00:00+00:00", "first_seen": "2026-01-01T00:00:00+00:00",
+        "lifecycle": "open", "lifecycle_at": "2026-01-01T00:00:00+00:00",
+        "source_kind": "official", "link_quality": "ok",
+    }
+    r.update(kw)
+    return lake(r)
+
+
+def predicted_row(**kw):
+    r = prog(
+        programme_status="closed", deadline=None, last_deadline="2026-03-01",
+        lifecycle="upcoming", lifecycle_basis="predicted",
+        cycles=[{"opens": None, "deadline": "2025-03-03", "first_seen": "2025-03-01",
+                 "evidence": {"quote": "Deadline: March 3, 2025", "source": "archived_official_page",
+                              "url": "https://web.archive.org/web/2025id_/" + HOME, "original_url": HOME,
+                              "captured_at": "2025-02-01"}},
+                {"opens": None, "deadline": "2026-03-01", "first_seen": "2026-01-01"}],
+        cycle_prediction={"status": "predicted", "basis": "cycle_history", "expected_opens": None,
+                          "expected_deadline": "2027-03-01", "cycles_seen": 2,
+                          "evidence": {"quote": "Applications close on March 1, 2026.", "url": HOME},
+                          "based_on": "2026-03-01", "predicted_on": "2026-04-01",
+                          "expires_after": "2027-03-01"},
+        last_checked_at="2026-06-01T00:00:00+00:00")
+    r["official_evidence"]["last_deadline"] = {"quote": "Applications close on March 1, 2026.", "url": HOME}
+    del r["official_evidence"]["deadline"]
+    r.update(kw)
+    return r
+
+
+class FactsTest(unittest.TestCase):
+    def test_quoted_facts_with_evidence(self):
+        d = rd.reference_doc(prog(), TODAY)
+        self.assertEqual(d["facts"]["deadline"], {"value": "2027-03-01", "url": HOME,
+                                                  "quote": "Applications close on March 1, 2027."})
+        self.assertEqual(d["facts"]["funding"]["value"], "$10,000 stipend")
+        self.assertEqual(d["facts"]["eligibility"]["quote"], "Open to undergraduate and PhD students.")
+        self.assertEqual(d["facts"]["level"]["value"], ["undergrad", "grad"])
+        self.assertEqual(d["state"], "open")
+        self.assertFalse(d["predicted"])
+        self.assertEqual(d["official_url"], HOME)
+        self.assertEqual(d["summary"], "A research fellowship for students.")
+
+    def test_fact_without_quote_is_omitted(self):
+        r = prog()
+        del r["official_evidence"]["funding"]
+        self.assertNotIn("funding", rd.reference_doc(r, TODAY)["facts"])
+
+    def test_aggregator_evidence_is_not_a_quote(self):
+        r = prog()
+        r["official_evidence"]["funding"]["url"] = "https://unstop.com/o/x"
+        self.assertNotIn("funding", rd.reference_doc(r, TODAY)["facts"])
+
+    def test_deadline_quote_must_state_the_date(self):
+        r = prog()
+        r["official_evidence"]["deadline"]["quote"] = "Apply soon."
+        self.assertNotIn("deadline", rd.reference_doc(r, TODAY)["facts"])
+
+    def test_level_only_when_the_quote_names_it(self):
+        r = prog()
+        r["official_evidence"]["eligibility"]["quote"] = "Open to all."
+        self.assertNotIn("level", rd.reference_doc(r, TODAY)["facts"])
+
+
+class CyclesAndPredictionTest(unittest.TestCase):
+    def test_cycles_with_evidence(self):
+        d = rd.reference_doc(predicted_row(), TODAY)
+        self.assertEqual([c["deadline"] for c in d["cycles"]], ["2025-03-03", "2026-03-01"])
+        old, last = d["cycles"]
+        self.assertTrue(old["evidence"]["archived"])
+        self.assertEqual(old["evidence"]["captured_at"], "2025-02-01")
+        self.assertEqual(last["evidence"], {"quote": "Applications close on March 1, 2026.", "url": HOME})
+
+    def test_cycle_without_a_quote_has_no_evidence(self):
+        r = prog(cycles=[{"opens": None, "deadline": "2025-03-01", "first_seen": "2025-02-01"}])
+        (c,) = rd.reference_doc(r, TODAY)["cycles"]
+        self.assertEqual(c, {"deadline": "2025-03-01", "opens": None, "recorded_on": "2025-02-01",
+                             "evidence": None})
+
+    def test_prediction(self):
+        d = rd.reference_doc(predicted_row(), TODAY)
+        self.assertTrue(d["predicted"])
+        self.assertEqual(d["state"], "upcoming")
+        p = d["prediction"]
+        self.assertEqual((p["expected_deadline"], p["basis"], p["cycles_seen"]),
+                         ("2027-03-01", "cycle_history", 2))
+        self.assertEqual(p["evidence"]["url"], HOME)
+        self.assertNotIn("deadline", d["facts"])
+
+    def test_predicted_row_past_its_own_deadline_reads_closed(self):
+        r = predicted_row(deadline="2026-07-01")
+        d = rd.reference_doc(r, TODAY)
+        self.assertEqual((d["state"], d["predicted"]), ("closed", False))
+        self.assertIsNotNone(d["prediction"])
+
+    def test_no_prediction_unless_the_engine_served_one(self):
+        r = prog(expected_deadline="2027-09-10", next_cycle_hint="next cycle expected around September 2027")
+        self.assertIsNone(rd.reference_doc(r, TODAY)["prediction"])
+        r = predicted_row()
+        r["cycle_prediction"]["status"] = "expired"
+        self.assertIsNone(rd.reference_doc(r, TODAY)["prediction"])
+
+    def test_closed_programme_still_gets_a_doc(self):
+        r = prog(programme_status="closed", deadline="2026-03-01", lifecycle="closed",
+                 lifecycle_reason="deadline_passed")
+        r["official_evidence"]["deadline"]["quote"] = "Applications close on March 1, 2026."
+        d = rd.reference_doc(r, TODAY)
+        self.assertEqual(d["state"], "closed")
+        self.assertTrue(d["indexable"])
+        self.assertEqual([c["deadline"] for c in d["cycles"]], ["2026-03-01"])
+
+    def test_open_row_past_its_deadline_reads_closed(self):
+        r = prog(deadline="2026-11-01")
+        self.assertEqual(rd.reference_doc(r, TODAY)["state"], "closed")
+
+
+class SlugTest(unittest.TestCase):
+    def test_years_and_editions_dropped(self):
+        cases = {
+            "Example Research Fellowship 2027": "example-research-fellowship",
+            "Reliance Foundation Scholarships 2026-27": "reliance-foundation-scholarships",
+            "Swiss Government Excellence Scholarships 2027–2028": "swiss-government-excellence-scholarships",
+            "Scholarship Programme (AY 2026-27)": "scholarship-programme",
+            "Chappell Lougee Scholarship, Summer 2027": "chappell-lougee-scholarship",
+            "Laidlaw Programme — 2027 Cohort": "laidlaw-programme",
+            "Foo Award 27th Edition": "foo-award",
+            "XXVII Edition of the Foo Award": "foo-award",
+            "The Rhodes Scholarship": "rhodes-scholarship",
+            "Pope John Paul II Scholarship": "pope-john-paul-ii-scholarship",
+            "Schmidt Sciences AI2050 Fellows": "schmidt-sciences-ai2050-fellows",
+            "Women’s Fund": "womens-fund",
+        }
+        for name, want in cases.items():
+            self.assertEqual(rd.slug_base(name), want, name)
+
+    def test_long_name_cut_at_a_word(self):
+        s = rd.slug_base("Scheme " * 5 + "for the Education of Students of the Ministry of New and Renewable Energy " * 2)
+        self.assertLessEqual(len(s), rd.SLUG_MAX)
+        self.assertFalse(s.endswith(("-of", "-and", "-the", "-for")))
+
+    def test_collisions_resolved_deterministically(self):
+        a = prog(programme_id="a", first_seen="2025-01-01")
+        b = prog(programme_id="b", organizer="Other Trust (OTR)", first_seen="2026-01-01")
+        c = prog(programme_id="c", organizer="Other Trust (OTR)", first_seen="2026-02-01")
+        want = {"programme:a": "example-research-fellowship",
+                "programme:b": "example-research-fellowship-otr",
+                "programme:c": "example-research-fellowship-otr-" + rd._id_hash("programme:c")}
+        self.assertEqual(rd.slugs_for([c, b, a]), want)
+        self.assertEqual(rd.slugs_for([a, b, c]), want)
+
+    def test_withheld_row_does_not_take_the_bare_slug(self):
+        dup = prog(programme_id="dup", first_seen="2024-01-01", hidden_reason="duplicate_same_category")
+        main = prog(programme_id="main", first_seen="2026-01-01")
+        slugs = rd.slugs_for([dup, main])
+        self.assertEqual(slugs["programme:main"], "example-research-fellowship")
+        self.assertNotEqual(slugs["programme:dup"], "example-research-fellowship")
+
+    def test_hub_paths_are_reserved(self):
+        slugs = rd.slugs_for([prog(programme_name="Open", organizer="Acme")])
+        self.assertEqual(slugs["programme:fellowship-example"], "open-acme")
+
+    def test_docs_for_uses_resolved_slugs(self):
+        docs = rd.docs_for([prog(programme_id="a"), prog(programme_id="b", organizer="Beta Org")], TODAY)
+        self.assertEqual(sorted(d["slug"] for d in docs),
+                         ["example-research-fellowship", "example-research-fellowship-beta-org"])
+
+
+class GateTest(unittest.TestCase):
+    def reason(self, row):
+        d = rd.reference_doc(row, TODAY)
+        self.assertEqual(d["indexable"], d["noindex_reason"] is None)
+        return d["noindex_reason"]
+
+    def test_good_row_is_indexable(self):
+        self.assertIsNone(self.reason(prog()))
+
+    def test_job_posting_never_indexable(self):
+        r = prog(official_url="https://boards.greenhouse.io/acme/jobs/123")
+        self.assertEqual(self.reason(r), "job_posting")
+
+    def test_withheld(self):
+        self.assertEqual(self.reason(prog(hidden_reason="duplicate_other_category")), "withheld")
+        self.assertEqual(self.reason(prog(is_duplicate=True)), "withheld")
+
+    def test_no_verdict(self):
+        r = prog()
+        for k in ("lifecycle", "lifecycle_at"):
+            r.pop(k, None)
+        d = rd.reference_doc(r, TODAY)
+        self.assertEqual((d["noindex_reason"], d["state"]), ("no_verdict", "unverified"))
+
+    def test_official_url_on_an_aggregator(self):
+        self.assertEqual(self.reason(prog(official_url="https://unstop.com/o/example")), "no_official_url")
+
+    def test_quality_gate_reason(self):
+        self.assertEqual(self.reason(prog(link_quality=["link_dead"])), "link_dead")
+
+    def test_few_quoted_facts(self):
+        r = prog()
+        r["official_evidence"] = {"funding": r["official_evidence"]["funding"]}
+        self.assertEqual(self.reason(r), "few_quoted_facts")
+
+    def test_level_and_eligibility_share_one_quote(self):
+        r = prog()
+        del r["official_evidence"]["funding"]
+        r["official_evidence"]["deadline"]["quote"] = "Apply soon."
+        d = rd.reference_doc(r, TODAY)
+        self.assertEqual(sorted(d["facts"]), ["eligibility", "level"])
+        self.assertEqual(d["noindex_reason"], "few_quoted_facts")
+
+    def test_stale(self):
+        self.assertEqual(self.reason(prog(last_checked_at="2026-09-01T00:00:00+00:00")), "stale")
+        self.assertEqual(self.reason(prog(last_checked_at=None, last_seen=None)), "stale")
+
+    def test_read_blocked(self):
+        self.assertEqual(self.reason(prog(read_blocked=True)), "read_blocked")
+
+    def test_evidence_backed_prediction_replaces_a_recent_check(self):
+        r = predicted_row()
+        self.assertEqual(r["last_checked_at"][:7], "2026-06")
+        self.assertIsNone(self.reason(r))
+        r = copy.deepcopy(r)
+        r["cycle_prediction"]["evidence"]["url"] = "https://unstop.com/x"
+        self.assertEqual(self.reason(r), "stale")
+
+
+class NoDocTest(unittest.TestCase):
+    def test_aggregator_only_row_gets_no_doc(self):
+        r = prog(official_url="https://unstop.com/o/1", application_url="https://unstop.com/o/1/apply")
+        self.assertIsNone(rd.reference_doc(r, TODAY))
+        self.assertEqual(rd.slugs_for([r]), {})
+
+    def test_job_row_gets_no_doc(self):
+        job = lake({"platform": "greenhouse", "token": "acme", "job_id": "1", "title": "Engineer",
+                    "url": "https://boards.greenhouse.io/acme/jobs/1", "is_live": True})
+        self.assertIsNone(rd.reference_doc(job, TODAY))
+
+
+if __name__ == "__main__":
+    unittest.main()
