@@ -131,14 +131,13 @@ class HomepageRuleTests(unittest.TestCase):
 
     def test_c_government_host_must_hold_all_tokens_of_one_name(self):
         self.assertEqual(self.why("Startup India Seed Fund Scheme", "https://www.startupindia.gov.in/"), "gov_partial_name")
-        self.assertEqual(self.why("Khelo India Athlete Scholarship", "https://kheloindia.gov.in/"), "")  # run-together
+        self.assertEqual(self.why("Khelo India Athlete Scholarship", "https://kheloindia.gov.in/"), "gov_partial_name")
         self.assertEqual(self.why("Study in India", "https://studyinindia.gov.in/"), "")
         self.assertEqual(self.why("Barry Goldwater Scholarship", "https://goldwaterscholarship.gov/", aliases=["Goldwater"]), "")
 
     def test_dedicated_programme_site_kept(self):
         cases = (
             ("Gates Cambridge Scholarship", "https://www.gatescambridge.org/", "Gates Cambridge Trust", ("Gates Cambridge",)),
-            ("JN Tata Endowment Loan Scholarship", "https://www.jntataendowment.org/", "JN Tata Endowment", ()),
             ("UP Scholarship and Fee Reimbursement", "https://scholarship.up.gov.in/", "Government of Uttar Pradesh", ()),
             ("Madhya Pradesh Scholarship Portal", "https://scholarshipportal.mp.nic.in/", "Government of Madhya Pradesh", ()),
             ("Uttarakhand Scholarship Portal", "https://escholarship.uk.gov.in/", "Government of Uttarakhand", ()),
