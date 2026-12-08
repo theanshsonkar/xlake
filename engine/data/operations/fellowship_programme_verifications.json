@@ -494,5 +494,136 @@
     ],
     "region": "India",
     "intl_eligible": false
+  },
+  {
+    "programme_id": "fellowship-savitribai-phule-single-girl-child",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.ugc.gov.in/Fellowship/stu_Fellowship3",
+    "official_evidence": {
+      "status": {
+        "quote": "Fellowship is available for pursuing research work leading to award of Ph.D degree under ‘SAVITRIBAI JYOTIRAO PHULE FELLOWSHIP FOR SINGLE GIRL CHILD’.",
+        "url": "https://www.ugc.gov.in/Fellowship/stu_Fellowship3"
+      },
+      "eligibility": {
+        "quote": "Any single girl child of her parents pursuing Ph.D. in any stream/subject in recognised Universities/Colleges/ Institutes is eligible to apply under the scheme.",
+        "url": "https://www.ugc.gov.in/Fellowship/stu_Fellowship3"
+      },
+      "funding": {
+        "quote": "Fellowship: JRF @Rs. 37,000/-pm for 2 years SRF @Rs. 42,000/- pm for remaining period",
+        "url": "https://www.ugc.gov.in/Fellowship/stu_Fellowship3"
+      }
+    },
+    "title": "Savitribai Jyotirao Phule Fellowship for Single Girl Child",
+    "organizer": "University Grants Commission",
+    "programme_status": "needs_confirmation",
+    "summary": "UGC fellowship for single girl children pursuing a Ph.D.: JRF at Rs. 37,000 per month for 2 years, then SRF at Rs. 42,000 per month for the remaining period. The UGC page states no current application window.",
+    "eligibility": "Any single girl child of her parents pursuing a Ph.D. in any stream or subject at a recognised university, college or institute.",
+    "funding": "JRF Rs. 37,000 per month for 2 years, SRF Rs. 42,000 per month for the remaining period",
+    "levels": [
+      "phd"
+    ],
+    "mode": "in-person",
+    "gender": "female",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "fellowship-icmr-dhr-bret-jrf",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.icmr.gov.in/icmrobject/uploads/WhatsNew/1764048370_updated_faqs_bret.pdf",
+    "official_evidence": {
+      "status": {
+        "quote": "The entrance examination is usually held once a year, tentatively in first/second week of July, on a Sunday.",
+        "url": "https://www.icmr.gov.in/icmrobject/uploads/WhatsNew/1764048370_updated_faqs_bret.pdf"
+      },
+      "eligibility": {
+        "quote": "You should have a Post Graduate degree M.Sc or equivalent post-graduate (PG) degree (M. Tech/M. Pharma), in Life Sciences",
+        "url": "https://www.icmr.gov.in/icmrobject/uploads/WhatsNew/1764048370_updated_faqs_bret.pdf"
+      }
+    },
+    "title": "ICMR JRF (DHR-ICMR Biomedical Research Eligibility Test, BRET)",
+    "organizer": "Indian Council of Medical Research / Department of Health Research",
+    "programme_status": "needs_confirmation",
+    "summary": "Junior Research Fellowship entrance test (BRET) for ICMR and DHR: the exam is usually held once a year, tentatively in the first or second week of July, with the notice published in March or April. No current notice is on this FAQ.",
+    "eligibility": "Post-graduate degree (M.Sc. or equivalent, M.Tech./M.Pharma) in life sciences and related subjects.",
+    "levels": [
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "fellowship-sbi-youth-for-india",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://register.youthforindia.org/",
+    "official_evidence": {
+      "status": {
+        "quote": "we have temporarily paused the submission of fresh applications.",
+        "url": "https://register.youthforindia.org/"
+      },
+      "eligibility": {
+        "quote": "The candidate must have completed a Bachelor's degree on or before 4th October 2026. The candidate must be an Indian citizen, a citizen of Nepal/Bhutan, an Overseas Citizen of India (OCI) or NRI.",
+        "url": "https://register.youthforindia.org/"
+      },
+      "funding": {
+        "quote": "A monthly allowance of 16000 INR for the duration of the programme to meet your living expenses.",
+        "url": "https://register.youthforindia.org/"
+      }
+    },
+    "title": "SBI Youth for India Fellowship",
+    "organizer": "SBI Foundation",
+    "programme_status": "needs_confirmation",
+    "summary": "Rural fellowship with a monthly living allowance of 16000 INR. The official page says SBI Youth for India has temporarily paused the submission of fresh applications; check the site for updates.",
+    "eligibility": "Bachelor degree completed on or before 4 October 2026; Indian citizen, citizen of Nepal/Bhutan, OCI or NRI.",
+    "funding": "Monthly living allowance of 16000 INR",
+    "funding_amount": 16000,
+    "funding_currency": "INR",
+    "funding_period": "monthly",
+    "levels": [
+      "bachelors"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": true
+  },
+  {
+    "programme_id": "fellowship-maharashtra-cm-fellowship",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://mahaces.maharashtra.gov.in/FELLOWSHIP/",
+    "official_evidence": {
+      "status": {
+        "quote": "27th May 2026 Last date of Application for CM Fellowship 2026",
+        "url": "https://mahaces.maharashtra.gov.in/FELLOWSHIP/"
+      },
+      "deadline": {
+        "quote": "27th May 2026 Last date of Application for CM Fellowship 2026",
+        "url": "https://mahaces.maharashtra.gov.in/FELLOWSHIP/"
+      },
+      "eligibility": {
+        "quote": "The candidate should be a graduate from any discipline with minimum 60% marks.",
+        "url": "https://mahaces.maharashtra.gov.in/FELLOWSHIP/aboutprogram.html"
+      }
+    },
+    "title": "Chief Minister Fellowship Programme (Maharashtra)",
+    "organizer": "Government of Maharashtra",
+    "programme_status": "closed",
+    "summary": "Government of Maharashtra Chief Minister Fellowship. The last date of application for CM Fellowship 2026 was 27 May 2026; applicants needed to be graduates from any discipline with minimum 60% marks.",
+    "deadline": "2026-05-27",
+    "eligibility": "Graduate from any discipline with minimum 60% marks.",
+    "levels": [
+      "bachelors"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
   }
 ]
