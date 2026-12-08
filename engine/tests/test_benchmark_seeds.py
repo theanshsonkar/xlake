@@ -131,9 +131,50 @@ class HomepageRuleTests(unittest.TestCase):
 
     def test_c_government_host_must_hold_all_tokens_of_one_name(self):
         self.assertEqual(self.why("Startup India Seed Fund Scheme", "https://www.startupindia.gov.in/"), "gov_partial_name")
-        self.assertEqual(self.why("Khelo India Athlete Scholarship", "https://kheloindia.gov.in/"), "gov_partial_name")
+        self.assertEqual(self.why("Khelo India Athlete Scholarship", "https://kheloindia.gov.in/"), "")  # run-together
         self.assertEqual(self.why("Study in India", "https://studyinindia.gov.in/"), "")
         self.assertEqual(self.why("Barry Goldwater Scholarship", "https://goldwaterscholarship.gov/", aliases=["Goldwater"]), "")
+
+    def test_dedicated_programme_site_kept(self):
+        cases = (
+            ("Gates Cambridge Scholarship", "https://www.gatescambridge.org/", "Gates Cambridge Trust", ("Gates Cambridge",)),
+            ("JN Tata Endowment Loan Scholarship", "https://www.jntataendowment.org/", "JN Tata Endowment", ()),
+            ("UP Scholarship and Fee Reimbursement", "https://scholarship.up.gov.in/", "Government of Uttar Pradesh", ()),
+            ("Madhya Pradesh Scholarship Portal", "https://scholarshipportal.mp.nic.in/", "Government of Madhya Pradesh", ()),
+            ("Uttarakhand Scholarship Portal", "https://escholarship.uk.gov.in/", "Government of Uttarakhand", ()),
+            ("Chhattisgarh Scholarship Portal", "https://postmatric-scholarship.cg.nic.in/", "Government of Chhattisgarh", ()),
+            ("Karnataka State Scholarship Portal (SSP)", "https://ssp.postmatric.karnataka.gov.in/", "Government of Karnataka", ()),
+            ("Bihar Post Matric Scholarship Portal", "https://pmsonline.bihar.gov.in/", "Government of Bihar", ()),
+            ("Haryana Scholarship Portal", "https://harchhatravratti.highereduhry.ac.in/", "Government of Haryana", ()),
+            ("Commonwealth Scholarships (UK)", "https://cscuk.fcdo.gov.uk/", "Commonwealth Scholarship Commission", ()),
+        )
+        for name, url, organiser, aliases in cases:
+            self.assertEqual(self.why(name, url, organiser=organiser, aliases=aliases), "", url)
+
+    def test_organisation_hosts_not_taken_for_programme_sites(self):
+        cases = (
+            ("ISRO Internship and Project Trainee", "https://www.isro.gov.in/", "Indian Space Research Organisation"),
+            ("HDFC Bank Parivartan's ECSS Programme", "https://www.hdfcbank.com/", "HDFC Bank"),
+            ("Aditya Birla Scholarship", "https://www.adityabirla.com/", "Aditya Birla Group"),
+            ("Tata Trusts Scholarships", "https://www.tatatrusts.org/", "Tata Trusts"),
+            ("LIC Golden Jubilee Scholarship", "https://licindia.in/", "Life Insurance Corporation of India"),
+            ("NTPC Scholarship", "https://www.ntpc.co.in/", "NTPC Limited"),
+            ("Infosys Foundation STEM Stars", "https://www.infosys.org/", "Infosys Foundation"),
+            ("IISc Summer Research Fellowship", "https://iisc.ac.in/", "Indian Institute of Science"),
+            ("National Fellowship for Students", "https://education.gov.in/", "Ministry of Education"),
+            ("UGC Scholarship", "https://ugc.gov.in/", "University Grants Commission"),
+            ("Post Matric Scholarship for SC Students", "https://socialjustice.gov.in/", "Ministry of Social Justice"),
+            ("World Bank Scholarship", "https://www.worldbank.org/", "World Bank"),
+            ("Aga Khan Foundation International Scholarship", "https://www.akdn.org/", "Aga Khan Foundation"),
+            ("Bharti Foundation Satya Bharti Scholarship", "https://www.bhartifoundation.org/", "Bharti Foundation"),
+        )
+        for name, url, organiser in cases:
+            self.assertNotEqual(self.why(name, url, organiser=organiser), "", url)
+
+    def test_run_together_needs_a_scholarship_item(self):
+        grant = item("Chan Zuckerberg Initiative Grants", "https://chanzuckerberg.com/", cat="grants",
+                     organiser="Chan Zuckerberg Initiative")
+        self.assertEqual(bs.skip_reason(grant, []), "needs_deep_link")
 
     def test_big_org_root_rejected(self):
         self.assertEqual(self.why("GitHub Campus Experts", "https://github.com/"), "big_org_root")

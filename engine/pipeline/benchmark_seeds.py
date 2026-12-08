@@ -60,6 +60,18 @@ MIN_TOKEN = 4
 # A host that names the programme with one of these words in a label is its own site (lampfellowship.org).
 PROGRAMME_WORDS = ("scholar", "fellow", "program", "corps", "prize", "award", "yatra", "intern")
 ACRONYM_SKIP = {"of", "and", "the", "for", "in"}
+# Dedicated-programme-site rule (see _is_programme_site).
+TYPE_WORDS = ("scholar", "fellow")  # the item is a scholarship/fellowship, not a grant or a community programme
+# A host label ending in one of these names an organisation (tatatrusts, bhartifoundation), not a programme.
+ORG_WORDS = ("trust", "trusts", "foundation", "foundations", "initiative", "institute", "society", "council",
+             "fund", "bank", "group", "corporation", "ministry", "department", "commission", "university",
+             "philanthropy")
+# An organiser that is a company: its host is the company's front page (adityabirla.com, powergrid.in).
+CORPORATE_WORDS = {"corporation", "limited", "ltd", "company", "group", "bank", "inc", "capital", "industries"}
+SCHOLAR_CATEGORIES = ("scholarships", "fellowships")
+# A scholarship-portal label on a government host (scholarship.up.gov.in, postmatric-scholarship.cg.nic.in).
+PORTAL_WORDS = ("scholar", "postmatric", "pms", "epass", "chhatravratti", "chhatravritti")
+COUNTRY_CODE = re.compile(r"^[a-z]{2}$")
 SECOND_LEVEL = {"ac", "edu", "gov", "co", "com", "org", "net", "res", "nic", "go", "gc", "or", "ne"}
 
 
@@ -170,11 +182,57 @@ def _names_programme(item, labels, host_text):
     return _org_is_programme(item, host_text)
 
 
+def _name_words(item):
+    """Consecutive-word source texts: the name and aliases without parentheses, as lowercase words."""
+    texts = [item.get("name") or ""] + list(item.get("aliases") or [])
+    return [re.findall(r"[a-z0-9]+", re.sub(r"\([^)]*\)", " ", t.lower())) for t in texts]
+
+
+def _is_programme_site(item, labels, suffix):
+    """The host is itself this scholarship/fellowship's own site, not its organisation's front page.
+
+    Only for scholarship and fellowship items (category and name say so). Any one of:
+      run_together   a host label is a run-together of two or more consecutive words of the name or an
+                     alias (gatescambridge.org for "Gates Cambridge Scholarship", jntataendowment.org) and
+                     does not end in an organisation word (tatatrusts, bhartifoundation, openphilanthropy
+                     stay organisation sites) and is not a company's host (adityabirla.com)
+      gov_portal     a government host, or a subdomain of an institution, whose label carries a
+                     scholarship-portal word (scholarship.up.gov.in, postmatric-scholarship.cg.nic.in,
+                     pmsonline.bihar.gov.in, harchhatravratti.highereduhry.ac.in)
+      org_acronym    a government host whose label is the organiser's initials plus a country code
+                     (cscuk.fcdo.gov.uk for Commonwealth Scholarship Commission); the bare initials
+                     (isro.gov.in) are still the organisation"""
+    if item.get("category") not in SCHOLAR_CATEGORIES or \
+            not any(w in (item.get("name") or "").lower() for w in TYPE_WORDS):
+        return False
+    subdomain = len(labels) - len(suffix) >= 2
+    labels = [l.replace("-", "") for l in labels if l not in GENERIC_LABELS]
+    if (_is_government(suffix) or subdomain) and any(w in l for w in PORTAL_WORDS for l in labels):
+        return True
+    if _is_government(suffix):
+        initials = "".join(w[0] for w in re.findall(r"[a-z0-9]+", (item.get("organiser") or "").lower())
+                           if w not in ACRONYM_SKIP)
+        if len(initials) >= 3 and any(l.startswith(initials) and COUNTRY_CODE.match(l[len(initials):])
+                                      for l in labels):
+            return True
+    organiser_words = set(re.findall(r"[a-z0-9]+", (item.get("organiser") or "").lower()))
+    if organiser_words & CORPORATE_WORDS or suffix[0] == "co" or suffix == ["com"]:
+        return False  # a company's own host is its front page
+    for words in _name_words(item):
+        for i in range(len(words)):
+            for j in range(i + 2, len(words) + 1):
+                run = "".join(words[i:j])
+                if run in labels and not run.endswith(ORG_WORDS):
+                    return True
+    return False
+
+
 def homepage_reject_reason(item):
     """Why a bare-homepage seed must wait for a deep link, else ''.
 
     A homepage page can yield a row from an unrelated notice on an organisation's front page, so it is
     kept only when the host itself names this programme:
+      (kept)             the host is the scholarship/fellowship's own site: see _is_programme_site
       academic_root      host is the root of an academic/research institution (iisc.ac.in); a dedicated
                          subdomain (urop.mit.edu) is fine
       org_front_page     the host only names the organisation (isro.gov.in, hdfcbank.com): see _names_programme
@@ -185,6 +243,8 @@ def homepage_reject_reason(item):
     labels, suffix, names = _host_parts(coverage.host(item["official_url"]))
     if _is_academic(suffix) and len(names) == 1:
         return "academic_root"
+    if _is_programme_site(item, labels, suffix):
+        return ""
     host_text = "".join(l for l in labels if l not in GENERIC_LABELS)
     if not _names_programme(item, [l for l in labels if l not in GENERIC_LABELS], host_text):
         return "org_front_page"
