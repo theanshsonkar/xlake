@@ -285,9 +285,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 403,
-   "note": "page 403 to bots"
+   "note": "discontinued: Study in NL (Nuffic) states \"In 2024, the Orange Knowledge Programme ended.\"; no successor named"
   },
   {
    "name": "Eiffel Excellence Scholarship",
@@ -637,9 +637,12 @@
    "opens_month": null,
    "closes_month": 1,
    "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 403,
-   "note": "page 403 to bots"
+   "note": "page 403 to bots",
+   "alternate_urls": [
+    "https://www.law.ox.ac.uk/admissions/scholarships-index/other-sources-funding-index/clarendon-scholarships"
+   ]
   },
   {
    "name": "Reach Oxford Scholarship",
@@ -948,9 +951,12 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 429,
-   "note": "429 rate-limited at fetch"
+   "note": "429 rate-limited at fetch",
+   "alternate_urls": [
+    "https://my-cms.rotary.org/en/peace-fellowship-application?embed=true"
+   ]
   },
   {
    "name": "Heinrich Boll Foundation Scholarships",
@@ -1298,8 +1304,8 @@
    "name": "Dora Plus Estonia",
    "organiser": "Archimedes Foundation",
    "category": "scholarships",
-   "official_url": "https://dora.archimedes.ee/",
-   "domain": "archimedes.ee",
+   "official_url": "https://ut.ee/en/node/113992",
+   "domain": "ut.ee",
    "extra_domains": [],
    "aliases": [
     "Dora Plus"
@@ -1307,9 +1313,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": null,
-   "note": "connection failed at fetch"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "discontinued: University of Tartu page states \"The programme will be implemented from 1 August 2015 to 31 May 2023\"; old dora.archimedes.ee host no longer resolves"
   },
   {
    "name": "Study in Lithuania Scholarships",
@@ -1366,8 +1372,8 @@
    "name": "Malaysian Technical Cooperation Programme",
    "organiser": "Government of Malaysia",
    "category": "scholarships",
-   "official_url": "https://www.mtcp.gov.my/",
-   "domain": "mtcp.gov.my",
+   "official_url": "https://mtcp.kln.gov.my/",
+   "domain": "mtcp.kln.gov.my",
    "extra_domains": [],
    "aliases": [
     "MTCP"
@@ -1375,9 +1381,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": null,
-   "note": "connection failed at fetch"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "moved from mtcp.gov.my (DNS fails) to the Ministry of Foreign Affairs portal"
   },
   {
    "name": "Indonesian KNB Scholarship",
@@ -2229,9 +2235,12 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 200,
-   "note": ""
+   "note": "",
+   "alternate_urls": [
+    "https://www.qualcomm.com/research/university-relations/innovation-fellowship/2027-north-america"
+   ]
   },
   {
    "name": "IBM PhD Fellowship",
@@ -2585,18 +2594,19 @@
    "name": "Charpak Lab and Scholarship Programmes",
    "organiser": "Campus France / INDE",
    "category": "research",
-   "official_url": "https://www.campusfrance.org/en",
-   "domain": "campusfrance.org",
+   "official_url": "https://inde.campusfrance.org/node/92",
+   "domain": "inde.campusfrance.org",
    "extra_domains": [],
    "aliases": [
-    "Charpak"
+    "Charpak",
+    "Charpak Summer Training Scholarship"
    ],
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 200,
-   "note": ""
+   "note": "Campus France India Charpak page; Charpak Lab is now the Summer Training scholarship"
   },
   {
    "name": "ISTernship",

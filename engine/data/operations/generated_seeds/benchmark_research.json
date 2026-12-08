@@ -1,5 +1,18 @@
 [
  {
+  "source_id": "bench-research-biosciences-stanford-edu-e63969",
+  "programme_id": "research-bench-biosciences-stanford-edu-e63969",
+  "programme_name": "Stanford Summer Research Program SSRP-Amgen",
+  "organizer": "Stanford University",
+  "official_url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/",
+  "allowed_path_hints": [
+   "pathways/ssrp-amgen-scholars-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-college-mayo-edu-754614",
   "programme_id": "research-bench-college-mayo-edu-754614",
   "programme_name": "Mayo Clinic Summer Undergraduate Research Fellowship",
@@ -26,6 +39,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-research-hour-jhu-edu-93f8cb",
+  "programme_id": "research-bench-hour-jhu-edu-93f8cb",
+  "programme_name": "Johns Hopkins PURA",
+  "organizer": "Johns Hopkins University",
+  "official_url": "https://hour.jhu.edu/opportunities/pura/",
+  "allowed_path_hints": [
+   "opportunities/pura"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-oge-mit-edu-153284",
   "programme_id": "research-bench-oge-mit-edu-153284",
   "programme_name": "MIT Summer Research Program (MSRP)",
@@ -33,6 +59,19 @@
   "official_url": "https://oge.mit.edu/msrp/",
   "allowed_path_hints": [
    "msrp"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-science-yalecollege-yale-edu-1d30a2",
+  "programme_id": "research-bench-science-yalecollege-yale-edu-1d30a2",
+  "programme_name": "Yale STARS Summer Research",
+  "organizer": "Yale University",
+  "official_url": "https://science.yalecollege.yale.edu/stem-fellowships/funding-stem-opportunities-yale/stars/stars-summer-research-program",
+  "allowed_path_hints": [
+   "stem-fellowships/funding-stem-opportunities-yale/stars/stars-summer-research-program"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -52,39 +91,26 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-research-ssrp-amgen-stanford-edu-23dd0c",
-  "programme_id": "research-bench-ssrp-amgen-stanford-edu-23dd0c",
-  "programme_name": "Stanford Summer Research Program SSRP-Amgen",
-  "organizer": "Stanford University",
-  "official_url": "https://ssrp-amgen.stanford.edu/",
+  "source_id": "bench-research-uraf-harvard-edu-938d70",
+  "programme_id": "research-bench-uraf-harvard-edu-938d70",
+  "programme_name": "Harvard PRISE",
+  "organizer": "Harvard University",
+  "official_url": "https://uraf.harvard.edu/prise",
   "allowed_path_hints": [
-   ""
+   "prise"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-research-stars-yale-edu-afdaef",
-  "programme_id": "research-bench-stars-yale-edu-afdaef",
-  "programme_name": "Yale STARS Summer Research",
-  "organizer": "Yale University",
-  "official_url": "https://stars.yale.edu/",
+  "source_id": "bench-research-uraf-harvard-edu-a39d16",
+  "programme_id": "research-bench-uraf-harvard-edu-a39d16",
+  "programme_name": "Harvard Summer Undergraduate Research Village",
+  "organizer": "Harvard University",
+  "official_url": "https://uraf.harvard.edu/summer-research-programs",
   "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-research-studentaffairs-jhu-edu-abc447",
-  "programme_id": "research-bench-studentaffairs-jhu-edu-abc447",
-  "programme_name": "Johns Hopkins PURA",
-  "organizer": "Johns Hopkins University",
-  "official_url": "https://studentaffairs.jhu.edu/pura/",
-  "allowed_path_hints": [
-   "pura"
+   "summer-research-programs"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -130,13 +156,13 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-research-www-broadinstitute-org-2243b3",
-  "programme_id": "research-bench-www-broadinstitute-org-2243b3",
+  "source_id": "bench-research-www-broadinstitute-org-49a692",
+  "programme_id": "research-bench-www-broadinstitute-org-49a692",
   "programme_name": "Broad Institute Summer Research Program in Genomics (SRPG)",
   "organizer": "Broad Institute",
-  "official_url": "https://www.broadinstitute.org/education/summer-research-program-genomics",
+  "official_url": "https://www.broadinstitute.org/bsrp",
   "allowed_path_hints": [
-   "education/summer-research-program-genomics"
+   "bsrp"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -221,13 +247,13 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-research-www-lanl-gov-551bfc",
-  "programme_id": "research-bench-www-lanl-gov-551bfc",
+  "source_id": "bench-research-www-lanl-gov-2c0c72",
+  "programme_id": "research-bench-www-lanl-gov-2c0c72",
   "programme_name": "Los Alamos National Laboratory Student Programs",
   "organizer": "Los Alamos National Laboratory",
-  "official_url": "https://www.lanl.gov/careers",
+  "official_url": "https://www.lanl.gov/careers/career-options/student-internships/undergraduate/",
   "allowed_path_hints": [
-   "careers"
+   "careers/career-options/student-internships/undergraduate"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -254,19 +280,6 @@
   "official_url": "https://www.mdanderson.org/education-training.html",
   "allowed_path_hints": [
    "education-training.html"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-research-www-nrel-gov-6d0386",
-  "programme_id": "research-bench-www-nrel-gov-6d0386",
-  "programme_name": "NREL Internships",
-  "organizer": "National Renewable Energy Laboratory",
-  "official_url": "https://www.nrel.gov/careers/internships.html",
-  "allowed_path_hints": [
-   "careers/internships.html"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",

@@ -447,9 +447,12 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 200,
-   "note": "check if still running"
+   "note": "check if still running; IIE administers it",
+   "alternate_urls": [
+    "https://www.iie.org/programs/generationgoogle/generation-google-scholarship-canada-united-states-north-america"
+   ]
   },
   {
    "name": "Google Lime Scholarship",
@@ -543,7 +546,7 @@
    "name": "DAAD Study Scholarships for US Applicants",
    "organiser": "DAAD New York",
    "category": "scholarships",
-   "official_url": "https://www.daad.org/en/study-and-research-in-germany/scholarships/",
+   "official_url": "https://www.daad.org/en/find-funding/graduate-opportunities/",
    "domain": "daad.org",
    "extra_domains": [],
    "aliases": [
@@ -553,9 +556,9 @@
    "opens_month": 8,
    "closes_month": 10,
    "cycle_basis": "approx",
-   "checked": "2026-12-06",
-   "http_status": 403,
-   "note": "page 403 to bots"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "old daad.org scholarships page 404; DAAD Office New York graduate opportunities page"
   },
   {
    "name": "Point Foundation Scholarship",
@@ -1625,16 +1628,19 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 200,
-   "note": ""
+   "note": "",
+   "alternate_urls": [
+    "https://www.nationalacademies.org/programs/PGA-FP-18-P-25"
+   ]
   },
   {
    "name": "Albert Schweitzer Fellowship",
    "organiser": "Albert Schweitzer Fellowship",
    "category": "fellowships",
-   "official_url": "https://www.albertschweitzerfellowship.org/",
-   "domain": "albertschweitzerfellowship.org",
+   "official_url": "https://www.schweitzerfellowship.org/",
+   "domain": "schweitzerfellowship.org",
    "extra_domains": [],
    "aliases": [
     "Schweitzer Fellowship"
@@ -1642,9 +1648,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": null,
-   "note": "connection failed at fetch"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "moved from albertschweitzerfellowship.org (DNS fails)"
   },
   {
    "name": "Lead for America Fellowship",
@@ -1857,8 +1863,8 @@
    "name": "Stanford Summer Research Program SSRP-Amgen",
    "organiser": "Stanford University",
    "category": "research",
-   "official_url": "https://ssrp-amgen.stanford.edu/",
-   "domain": "ssrp-amgen.stanford.edu",
+   "official_url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/",
+   "domain": "biosciences.stanford.edu",
    "extra_domains": [],
    "aliases": [
     "SSRP",
@@ -1867,9 +1873,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": null,
-   "note": "connection failed at fetch"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "moved from ssrp-amgen.stanford.edu (DNS fails)"
   },
   {
    "name": "Stanford Summer Undergraduate Research Institute",
@@ -2050,8 +2056,8 @@
    "name": "Harvard PRISE",
    "organiser": "Harvard University",
    "category": "research",
-   "official_url": "https://oue.fas.harvard.edu/prise",
-   "domain": "oue.fas.harvard.edu",
+   "official_url": "https://uraf.harvard.edu/prise",
+   "domain": "uraf.harvard.edu",
    "extra_domains": [],
    "aliases": [
     "PRISE"
@@ -2059,16 +2065,16 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": 404,
-   "note": "404 at fetch; URL may have moved"
+   "checked": "2026-12-08",
+   "http_status": 403,
+   "note": "moved from oue.fas.harvard.edu (404) to the Office of Undergraduate Research and Fellowships; page 403 to bots"
   },
   {
    "name": "Harvard Summer Undergraduate Research Village",
    "organiser": "Harvard University",
    "category": "research",
-   "official_url": "https://oue.fas.harvard.edu/summer-research",
-   "domain": "oue.fas.harvard.edu",
+   "official_url": "https://uraf.harvard.edu/summer-research-programs",
+   "domain": "uraf.harvard.edu",
    "extra_domains": [],
    "aliases": [
     "Harvard SURP"
@@ -2076,16 +2082,16 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": 404,
-   "note": "404 at fetch; URL may have moved"
+   "checked": "2026-12-08",
+   "http_status": 403,
+   "note": "moved from oue.fas.harvard.edu (404) to the Office of Undergraduate Research and Fellowships; page 403 to bots"
   },
   {
    "name": "Yale STARS Summer Research",
    "organiser": "Yale University",
    "category": "research",
-   "official_url": "https://stars.yale.edu/",
-   "domain": "stars.yale.edu",
+   "official_url": "https://science.yalecollege.yale.edu/stem-fellowships/funding-stem-opportunities-yale/stars/stars-summer-research-program",
+   "domain": "science.yalecollege.yale.edu",
    "extra_domains": [],
    "aliases": [
     "Yale STARS"
@@ -2093,9 +2099,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": null,
-   "note": "connection failed at fetch"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "moved from stars.yale.edu (DNS fails)"
   },
   {
    "name": "Berkeley SUPERB",
@@ -2187,18 +2193,20 @@
    "name": "Broad Institute Summer Research Program in Genomics (SRPG)",
    "organiser": "Broad Institute",
    "category": "research",
-   "official_url": "https://www.broadinstitute.org/education/summer-research-program-genomics",
+   "official_url": "https://www.broadinstitute.org/bsrp",
    "domain": "broadinstitute.org",
    "extra_domains": [],
    "aliases": [
-    "Broad SRPG"
+    "Broad SRPG",
+    "BSRP",
+    "Broad Summer Research Program"
    ],
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": 403,
-   "note": "page 403 to bots"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "SRPG is now the Broad Summer Research Program (BSRP); old page 404"
   },
   {
    "name": "Janelia Undergraduate Scholars Program",
@@ -2255,7 +2263,7 @@
    "name": "Los Alamos National Laboratory Student Programs",
    "organiser": "Los Alamos National Laboratory",
    "category": "research",
-   "official_url": "https://www.lanl.gov/careers",
+   "official_url": "https://www.lanl.gov/careers/career-options/student-internships/undergraduate/",
    "domain": "lanl.gov",
    "extra_domains": [],
    "aliases": [
@@ -2264,9 +2272,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 200,
-   "note": ""
+   "note": "old /careers page 404; undergraduate student internship page"
   },
   {
    "name": "Lawrence Livermore National Laboratory Student Programs",
@@ -2306,18 +2314,19 @@
    "name": "NREL Internships",
    "organiser": "National Renewable Energy Laboratory",
    "category": "research",
-   "official_url": "https://www.nrel.gov/careers/internships.html",
-   "domain": "nrel.gov",
+   "official_url": "https://www.nlr.gov/careers/internships.html",
+   "domain": "nlr.gov",
    "extra_domains": [],
    "aliases": [
-    "NREL Internships"
+    "NREL Internships",
+    "NLR Internships"
    ],
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": null,
-   "note": "connection failed at fetch"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "NREL is now the National Laboratory of the Rockies (NLR); old nrel.gov host no longer resolves"
   },
   {
    "name": "PNNL Student Internships",
@@ -2444,8 +2453,8 @@
    "name": "Johns Hopkins PURA",
    "organiser": "Johns Hopkins University",
    "category": "research",
-   "official_url": "https://studentaffairs.jhu.edu/pura/",
-   "domain": "studentaffairs.jhu.edu",
+   "official_url": "https://hour.jhu.edu/opportunities/pura/",
+   "domain": "hour.jhu.edu",
    "extra_domains": [],
    "aliases": [
     "PURA"
@@ -2453,9 +2462,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": 403,
-   "note": "page 403 to bots"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "moved from studentaffairs.jhu.edu (404) to the Hopkins Office for Undergraduate Research"
   },
   {
    "name": "ORISE Internships and Fellowships",

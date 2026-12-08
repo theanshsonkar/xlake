@@ -1517,9 +1517,12 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 403,
-   "note": "graduate; page 403 to bots"
+   "note": "graduate; page 403 to bots",
+   "alternate_urls": [
+    "https://www.law.ox.ac.uk/admissions/scholarships-index/other-sources-funding-index/clarendon-scholarships"
+   ]
   },
   {
    "name": "Swiss Government Excellence Scholarships",
@@ -2139,9 +2142,12 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 429,
-   "note": "international; HTTP 429 to bots"
+   "note": "international; HTTP 429 to bots",
+   "alternate_urls": [
+    "https://my-cms.rotary.org/en/peace-fellowship-application?embed=true"
+   ]
   },
   {
    "name": "Quad Fellowship",
