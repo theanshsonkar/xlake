@@ -71,6 +71,9 @@ CORPORATE_WORDS = {"corporation", "limited", "ltd", "company", "group", "bank", 
 SCHOLAR_CATEGORIES = ("scholarships", "fellowships")
 # A scholarship-portal label on a government host (scholarship.up.gov.in, postmatric-scholarship.cg.nic.in).
 PORTAL_WORDS = ("scholar", "postmatric", "pms", "epass", "chhatravratti", "chhatravritti")
+# Words a run-together host may leave out of the name (gatescambridge for "Gates Cambridge Scholarship";
+# kheloindia is not "Khelo India Athlete Scholarship").
+KIND_WORDS = ("scholar", "fellow", "program", "portal", "award", "scheme")
 COUNTRY_CODE = re.compile(r"^[a-z]{2}$")
 SECOND_LEVEL = {"ac", "edu", "gov", "co", "com", "org", "net", "res", "nic", "go", "gc", "or", "ne"}
 
@@ -192,8 +195,9 @@ def _is_programme_site(item, labels, suffix):
     """The host is itself this scholarship/fellowship's own site, not its organisation's front page.
 
     Only for scholarship and fellowship items (category and name say so). Any one of:
-      run_together   a host label is a run-together of two or more consecutive words of the name or an
-                     alias (gatescambridge.org for "Gates Cambridge Scholarship", jntataendowment.org) and
+      run_together   a host label is a run-together of all the words of the name or an alias except kind
+                     words (gatescambridge.org for "Gates Cambridge Scholarship"; not kheloindia.gov.in for
+                     "Khelo India Athlete Scholarship") and
                      does not end in an organisation word (tatatrusts, bhartifoundation, openphilanthropy
                      stay organisation sites) and is not a company's host (adityabirla.com)
       gov_portal     a government host, or a subdomain of an institution, whose label carries a
@@ -221,6 +225,8 @@ def _is_programme_site(item, labels, suffix):
     for words in _name_words(item):
         for i in range(len(words)):
             for j in range(i + 2, len(words) + 1):
+                if any(not w.startswith(KIND_WORDS) for w in words[:i] + words[j:]):
+                    continue  # the host must carry every word of the name but the kind words
                 run = "".join(words[i:j])
                 if run in labels and not run.endswith(ORG_WORDS):
                     return True
