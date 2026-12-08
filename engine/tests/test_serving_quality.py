@@ -397,3 +397,63 @@ class LinkAggregatorTests(unittest.TestCase):
 
     def test_programme_on_organiser_domain_kept(self):
         self.assertIsNone(quality_reason(prog("p2", "Google Summer of Code", url="https://summerofcode.withgoogle.com/")))
+
+
+class JobPostingGateTests(unittest.TestCase):
+    POSTINGS = (
+        "https://www.amazon.jobs/jobs/10604223/sr-research-scientist-battery?cmpid=bsp-amazon-science",
+        "https://www.amazon.jobs/en/jobs/10604223/x",
+        "https://boards.greenhouse.io/acme/jobs/4012345",
+        "https://job-boards.eu.greenhouse.io/acme/jobs/4012345",
+        "https://jobs.lever.co/acme/0a1b2c3d-1111-2222-3333-444455556666",
+        "https://jobs.ashbyhq.com/acme/0a1b2c3d-1111-2222-3333-444455556666",
+        "https://acme.wd5.myworkdayjobs.com/en-US/External/job/London/Research-Intern_R123",
+        "https://jobs.smartrecruiters.com/Acme/743999912345-research-intern",
+        "https://apply.workable.com/acme/j/ABC123DEF4/",
+    )
+    PROGRAMME_PAGES = (
+        "https://www.amazon.science/academic-engagement/research-internship",
+        "https://www.amazon.jobs/en/teams/university-programs",
+        "https://www.amazon.jobs/content/en/career-programs/university",
+        "https://research.google/programs-and-events/student-researcher/",
+        "https://boards.greenhouse.io/acme",
+        "https://jobs.lever.co/acme",
+        "https://acme.wd5.myworkdayjobs.com/External",
+        "https://example.org/jobs/123",
+    )
+
+    def test_posting_urls_withheld(self):
+        for u in self.POSTINGS:
+            self.assertTrue(Q.is_job_posting_url(u), u)
+            self.assertEqual(Q.job_posting_gate({"official_url": u}), "job_posting", u)
+            self.assertEqual(quality_reason(prog("p", "Research Scientist II", "research", u)), "job_posting", u)
+
+    def test_programme_pages_on_careers_hosts_stay_served(self):
+        for u in self.PROGRAMME_PAGES:
+            self.assertFalse(Q.is_job_posting_url(u), u)
+            self.assertIsNone(Q.job_posting_gate({"official_url": u}), u)
+            self.assertIsNone(quality_reason(prog("p", "Student Researcher Program", "research", u)), u)
+
+    def test_apply_link_on_ats_does_not_withhold_a_programme(self):
+        r = prog("p", "Summer Research Fellowship", "fellowship", "https://example.org/fellowship",
+                 application_url="https://boards.greenhouse.io/acme/jobs/4012345")
+        self.assertIsNone(quality_reason(r))
+
+    def test_build_serving_reports_reason(self):
+        good = prog("g", "Student Researcher Program", "research", "https://research.google/student-researcher/")
+        bad = prog("b", "Research Scientist II", "research", self.POSTINGS[0])
+        report = {}
+        kept = build_serving([good, bad], report=report)
+        self.assertEqual([r["id"] for r in kept], ["programme:g"])
+        self.assertEqual(report, {"programme:b": "job_posting"})
+
+
+class SrTitleTests(unittest.TestCase):
+    def test_sr_is_senior(self):
+        for t in ("Sr Research Scientist, Battery Algorithms", "Sr. Research Scientist , WW Sustainability",
+                  "sr. Communication Systems Research Scientist"):
+            self.assertEqual(Q.senior_gate({}, t, None, None), "senior_only", t)
+
+    def test_sr_not_matched_inside_words(self):
+        for t in ("Srinivasa Ramanujan Fellowship", "SRI International Internship", "Summer Research Program"):
+            self.assertIsNone(Q.senior_gate({}, t, None, None), t)

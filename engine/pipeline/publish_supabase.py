@@ -395,7 +395,8 @@ def quality_reason(r: dict):
         return serving_quality.hackathon_gate(
             title, _first(r.get("organizer"), r.get("company")), eligibility)
     if t == "programme":
-        why = (serving_quality.title_gate(title, url)
+        why = (serving_quality.job_posting_gate(r)
+               or serving_quality.title_gate(title, url)
                or serving_quality.senior_gate(r, serving_quality.clean_title(title), eligibility, r.get("description")))
         if not why and r.get("category") == "grant":
             why = serving_quality.grant_gate(title, eligibility, r.get("description"), usd, r.get("requirements"),

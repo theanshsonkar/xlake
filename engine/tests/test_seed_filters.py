@@ -40,3 +40,15 @@ class TestSeedFiltersImports(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestJobPostingSeeds(unittest.TestCase):
+    def test_posting_seeds_rejected_programme_pages_kept(self):
+        from categories import hub_seeds
+        from core import seed_filters
+        posting = "https://www.amazon.jobs/jobs/10604223/sr-research-scientist?cmpid=bsp-amazon-science"
+        page = "https://www.amazon.science/academic-engagement/research-internship"
+        self.assertEqual(seed_filters._merge_seed_filter_reason("research", "Research Scientist II", posting), "job_posting")
+        self.assertEqual(hub_seeds._seed_filter_reason("research", "Research Scientist II", posting), "job_posting")
+        self.assertNotEqual(seed_filters._merge_seed_filter_reason("research", "Research Internship Program", page), "job_posting")
+        self.assertNotEqual(hub_seeds._seed_filter_reason("research", "Research Internship Program", page), "job_posting")

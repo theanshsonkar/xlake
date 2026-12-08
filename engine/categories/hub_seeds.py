@@ -66,6 +66,7 @@ GENERIC_NAMES = frozenset({
     "info", "register", "sign up",
 })
 from core import pagetext
+from core.serving_quality import is_job_posting_url
 from core.seed_filters import (  # noqa: F401 - re-exported for existing callers
     _ADMISSION_CURRENT_YEAR,
     _ADMISSION_STALE_MARKER,
@@ -336,6 +337,8 @@ def _seed_url_key(value: object) -> Optional[str]:
 def _seed_filter_reason(category: str, name: object, url: object) -> Optional[str]:
     if non_page_host_reason(url):
         return "asset_host"
+    if is_job_posting_url(url):
+        return "job_posting"
     if _is_github_list_url(url):
         return "list_page"
     cleaned = _clean_seed_name(name)
