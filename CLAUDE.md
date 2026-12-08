@@ -13,6 +13,7 @@ Read this whole file first. It is short on purpose. Then read `AGENTS.md`.
 8. **Git:** work directly on `main`. Every commit is authored and committed as the owner, **Ansh Sonkar** (identity in `xlake-frontend/notes/README.md`; set it with `git config user.name` / `user.email` before committing), with no AI co-author lines. Tests must pass before every push (a pre-push hook enforces this). `git pull --rebase origin main` before pushing. Never force-push. Never `merge -s ours` (it throws away the daily bot's data commits).
 9. **Plans stay private:** strategy, plans, audits and known weaknesses live only in the private notes, never in this public repo.
 10. **Talk plainly and briefly** to the user; they often read on a phone.
+11. **No dead ends; make the warehouse real.** Judge every step by what users get: opportunities that are served, correct, and used by AIs, search engines, colleges and builders. Code written, or a score against our own lists, is not the goal. If three steps in a row give small gains, stop that line, write down why, and move to the next biggest gap or the next phase.
 
 ## This repo
 - The data engine behind xlake.site. Python 3.12, standard library only, no LLM or API keys (deterministic crawling and parsing).
