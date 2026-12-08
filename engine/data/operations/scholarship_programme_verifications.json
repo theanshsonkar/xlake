@@ -2477,5 +2477,123 @@
   "funding_period": "monthly",
   "application_url": "https://www.kheloindia.gov.in/",
   "verification_note": "Selection is by scouting at recognised competitions; there is no open application."
+ },
+ {
+   "programme_id": "scholarship-aditya-birla-scholarship",
+   "verified_at": "2026-12-08T00:00:00Z",
+   "verified_by": "manual",
+   "recheck_after": "2027-01-22",
+   "official_url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/",
+   "official_evidence": {
+     "status": {
+       "quote": "The top 20 students (in terms of their entrance exam ranking at the time of admission) are invited to apply through the Dean of the respective institutes.",
+       "url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/"
+     },
+     "funding": {
+       "quote": "IIMs/XLRI: INR 3,00,000 p.a. IITs/BITS Pilani: INR 1,50,000 p.a. Law : INR 1,80,000 p.a. or fees at actuals, whichever is lower",
+       "url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/"
+     },
+     "eligibility": {
+       "quote": "Students from the following institutes can apply for the Scholarship:",
+       "url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/"
+     }
+   },
+   "title": "Aditya Birla Scholarships",
+   "organizer": "Aditya Birla Group",
+   "programme_status": "needs_confirmation",
+   "summary": "Scholarships of up to INR 3 lakh a year for top students at selected IIMs, XLRI, IITs, BITS Pilani and law universities. Eligible students apply through the Dean of their institute; no dates for the next cycle are stated.",
+   "region": "India",
+   "funding": "INR 3,00,000 p.a. (IIMs/XLRI); INR 1,50,000 p.a. (IITs/BITS Pilani); INR 1,80,000 p.a. (law)",
+   "eligibility": "Top 20 students by entrance rank at selected IIMs, XLRI, IITs, BITS Pilani and law universities, invited to apply through the Dean.",
+   "mode": "offline",
+   "application_url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/",
+   "verification_note": "Applications go through the institute Dean; the page states no application window."
+ },
+ {
+   "programme_id": "scholarship-tata-capital-pankh",
+   "verified_at": "2026-12-08T00:00:00Z",
+   "verified_by": "manual",
+   "recheck_after": "2027-01-22",
+   "official_url": "https://www.tatacapital.com/sustainability/education.html",
+   "official_evidence": {
+     "existence": {
+       "quote": "Tata Capital\u2019s Pankh Scholarship programme was initiated in 2013 with an aim to financially support academically bright youth from economically challenged communities to pursue higher education, with special attention to women, SC, ST, PWDs.",
+       "url": "https://www.tatacapital.com/sustainability/education.html"
+     },
+     "status": {
+       "quote": "The applications open from September each year.",
+       "url": "https://www.tatacapital.com/sustainability/education.html"
+     },
+     "eligibility": {
+       "quote": "with special attention to women, SC, ST, PWDs.",
+       "url": "https://www.tatacapital.com/sustainability/education.html"
+     }
+   },
+   "title": "Tata Capital Pankh Scholarship",
+   "organizer": "Tata Capital",
+   "programme_status": "needs_confirmation",
+   "summary": "Tata Capital CSR scholarship for academically bright youth from economically challenged communities, with special attention to women, SC, ST and persons with disabilities. Applications open from September each year; no current deadline is stated.",
+   "region": "India",
+   "eligibility": "Academically bright youth from economically challenged communities, with special attention to women, SC, ST and PWDs.",
+   "application_url": "https://www.tatacapital.com/sustainability/education.html",
+   "mode": "online"
+ },
+ {
+   "programme_id": "scholarship-pm-vidyalaxmi",
+   "verified_at": "2026-12-08T00:00:00Z",
+   "verified_by": "manual",
+   "recheck_after": "2027-01-22",
+   "official_url": "https://pmvidyalaxmi.co.in/",
+   "official_evidence": {
+     "status": {
+       "quote": "PM-Vidyalaxmi is an initiative that stems out of the National Education Policy (NEP 2020).",
+       "url": "https://pmvidyalaxmi.co.in/"
+     },
+     "existence": {
+       "quote": "PM-Vidyalaxmi is an initiative that stems out of the National Education Policy (NEP 2020).",
+       "url": "https://pmvidyalaxmi.co.in/"
+     },
+     "funding": {
+       "quote": "students can avail loans of up to Rs 7.5 lakh with a 75% credit guarantee, making it easier for students to get loans without collateral or guarantors.",
+       "url": "https://pmvidyalaxmi.co.in/"
+     },
+     "eligibility": {
+       "quote": "The scheme will be available to students enroling in the Eligible Quality Higher Education Institutions (QHEIs) in India, as per the National Institutional Ranking Framework (NIRF).",
+       "url": "https://pmvidyalaxmi.co.in/"
+     }
+   },
+   "title": "PM Vidyalaxmi",
+   "organizer": "Government of India (Department of Higher Education)",
+   "programme_status": "needs_confirmation",
+   "summary": "Government education-loan scheme, not a grant: collateral-free loans up to Rs 7.5 lakh with a 75% credit guarantee, plus interest subvention for lower-income families, for students in eligible quality institutions.",
+   "region": "India",
+   "funding": "Education loans up to Rs 7.5 lakh with 75% credit guarantee; interest subvention for eligible families",
+   "mode": "online",
+   "application_url": "https://pmvidyalaxmi.co.in/",
+   "verification_note": "Loan and interest-subvention scheme, not a scholarship grant; kept because the benchmark lists it."
+ },
+ {
+   "programme_id": "scholarship-mahadbt-scholarships",
+   "verified_at": "2026-12-08T00:00:00Z",
+   "verified_by": "manual",
+   "recheck_after": "2027-01-22",
+   "official_url": "https://mahadbt.maharashtra.gov.in/",
+   "official_evidence": {
+     "existence": {
+       "quote": "Post-Matric Scholarship Post-Matric Tuition Fee and Examination Fee (Freeship) Maintenance Allowance for student Studying in professional courses",
+       "url": "https://mahadbt.maharashtra.gov.in/"
+     },
+     "status": {
+       "quote": "Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship",
+       "url": "https://mahadbt.maharashtra.gov.in/"
+     }
+   },
+   "title": "MahaDBT Scholarships",
+   "organizer": "Government of Maharashtra",
+   "programme_status": "needs_confirmation",
+   "summary": "Maharashtra government portal listing scholarship schemes across departments, such as post-matric scholarship, freeship and the Rajarshi Chhatrapati Shahu Maharaj merit scholarship. Dates are set per scheme and are not stated on the home page.",
+   "region": "India",
+   "mode": "online",
+   "application_url": "https://mahadbt.maharashtra.gov.in/"
  }
 ]
