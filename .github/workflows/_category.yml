@@ -84,8 +84,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install poppler-utils (pdftotext for NSP amounts)
-        if: inputs.category == 'scholarships'
+      # pdftotext reads official PDFs: NSP guideline amounts and the deadline follow-up's
+      # call / notification PDFs (core/pdftext.py). Without it, PDFs are skipped, never failed.
+      - name: Install poppler-utils (pdftotext for official PDFs)
+        if: inputs.category != 'hackathons'
         continue-on-error: true
         run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
 
