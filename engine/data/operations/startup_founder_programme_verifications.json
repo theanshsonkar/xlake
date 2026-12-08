@@ -145,9 +145,9 @@
   },
   {
     "programme_id": "startup-microsoft-founders-hub",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://www.microsoft.com/en-us/startups",
     "official_evidence": {
       "status": {
@@ -155,7 +155,7 @@
         "url": "https://www.microsoft.com/en-us/startups"
       },
       "funding": {
-        "quote": "Access cutting-edge AI models, developer tools, and up to $150,000 in credits",
+        "quote": "Startups can unlock up to $150,000 in Startup credits over time as they build and scale on Azure",
         "url": "https://www.microsoft.com/en-us/startups"
       }
     },
@@ -172,13 +172,13 @@
   },
   {
     "programme_id": "startup-antler",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://www.antler.co/apply",
     "official_evidence": {
       "status": {
-        "quote": "GET INVESTMENT FROM ANTLER Tell us who you are and what you're building.",
+        "quote": "GET INVESTMENT FROM ANTLER Tell us who you are and what you’re building.",
         "url": "https://www.antler.co/apply"
       }
     },
@@ -443,34 +443,32 @@
   },
   {
     "programme_id": "startup-nidhi-eir",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://nidhi.dst.gov.in/nidhieir/",
     "official_evidence": {
       "status": {
-        "quote": "The program is announced by the NIDHI-TBI locally.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "Interested Students and Innovators may apply for support under NIDHI – EIR through NIDHI – EIR Centres (at selected TBIs).",
+        "url": "https://nidhi.dst.gov.in/nidhieir/"
       },
       "funding": {
-        "quote": "Grant ranging from ₹10,000 to ₹30,000 per month for a period of 12 months, extendable up to 18 months.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "The NIDHI-EIR recipient is eligible to get financial support of up to INR 30,000/- monthly. The minimum financial support offered is INR 10,000/- monthly.",
+        "url": "https://nidhi.dst.gov.in/nidhieir/"
       },
       "eligibility": {
-        "quote": "The entrepreneur should be an Indian citizen.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "Beneficiaries : Students/ Researchers/ Innovators/ Entrepreneurs",
+        "url": "https://nidhi.dst.gov.in/nidhieir/"
       }
     },
     "title": "NIDHI Entrepreneur in Residence (EIR)",
     "organizer": "Department of Science and Technology (DST)",
     "programme_status": "needs_confirmation",
-    "summary": "DST fellowship giving graduates with startup ideas Rs 10,000 to 30,000 per month for 12 months, with workspace and mentoring at a NIDHI-TBI. Calls are announced locally by each incubator.",
-    "funding": "Rs 10,000 to Rs 30,000 per month for 12 months, extendable to 18 months",
+    "summary": "DST fellowship for graduate students with technology startup ideas, with financial support of INR 10,000 to 30,000 per month plus mentoring at a NIDHI-TBI. Students apply through NIDHI-EIR Centres at selected TBIs.",
+    "funding": "Rs 10,000 to Rs 30,000 per month",
     "funding_currency": "INR",
     "funding_period": "monthly",
-    "eligibility": "Indian citizens who completed at least 4 years of full-time UG/PG education (or a 3-year degree/diploma plus 2 years of full-time work experience).",
-    "citizenship": "Indian citizens",
-    "intl_eligible": false,
+    "eligibility": "Students, researchers, innovators and entrepreneurs applying through NIDHI-EIR Centres at selected TBIs.",
     "region": "India",
     "mode": "in-person",
     "logo_url": "https://cdnbbsr.s3waas.gov.in/s312b1e42dc0746f22cf361267de07073f/uploads/2022/09/2022092191-32x32.png"
@@ -634,29 +632,33 @@
   },
   {
     "programme_id": "startup-nidhi-seed-support-program",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://nidhi.dst.gov.in/nidhissp/",
     "official_evidence": {
       "status": {
-        "quote": "Incubatee should be a DPIIT recognised startup with minimum of three months of residency at the STEPs/TBIs.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "The Startup Incubators/ TBIs announce periodic calls for applications, and innovators and startups are encouraged to visit the website of Startup Incubators regularly to stay informed about these calls.",
+        "url": "https://nidhi.dst.gov.in/nidhissp/"
       },
       "eligibility": {
-        "quote": "Incubatee should be a DPIIT recognised startup with minimum of three months of residency at the STEPs/TBIs.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "Beneficiaries: Entrepreneurs/ Startups/ Students/ Researchers/ Innovators",
+        "url": "https://nidhi.dst.gov.in/nidhissp/"
+      },
+      "funding": {
+        "quote": "The maximum support that will be given to a deserving startup is up to INR 100 lakh.",
+        "url": "https://nidhi.dst.gov.in/nidhissp/"
       }
     },
     "title": "NIDHI Seed Support Program (SSP)",
     "organizer": "Department of Science and Technology (DST)",
     "programme_status": "needs_confirmation",
-    "summary": "DST seed support for DPIIT-recognised incubatee startups at NIDHI STEPs and TBIs for product development, testing, trials, mentoring and IPR. Application details are published on the NIDHI SSP site.",
-    "eligibility": "DPIIT-recognised incubatee startups with at least three months of residency at a NIDHI STEP or TBI and at least 51% Indian promoter shareholding.",
+    "summary": "DST seed support through incubators for startups: up to INR 100 lakh per startup. Startups apply to listed incubators/TBIs, which announce periodic calls for applications.",
+    "eligibility": "Entrepreneurs, startups, students, researchers and innovators applying through listed incubators/TBIs.",
     "region": "India",
     "mode": "in-person",
-    "intl_eligible": false,
-    "logo_url": "https://cdnbbsr.s3waas.gov.in/s312b1e42dc0746f22cf361267de07073f/uploads/2022/09/2022092191-32x32.png"
+    "logo_url": "https://cdnbbsr.s3waas.gov.in/s312b1e42dc0746f22cf361267de07073f/uploads/2022/09/2022092191-32x32.png",
+    "funding": "Up to INR 100 lakh per startup"
   },
   {
     "programme_id": "startup-dsir-prism",
@@ -692,93 +694,65 @@
   },
   {
     "programme_id": "startup-birac-leap-fund",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://birac.nic.in/leapFundNew.php",
     "official_evidence": {
       "status": {
-        "quote": "Apply on: https://birac.nic.in/leapFundNew.php",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
-      },
-      "funding": {
-        "quote": "Funding support of more than ₹30 lakh and up to ₹1 crore per startup.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "LEAP Fund assists potential biotech startups in piloting & commercializing their products & technologies enabling them to raise venture capital investment",
+        "url": "https://birac.nic.in/leapFundNew.php"
       },
       "eligibility": {
-        "quote": "Startups in Biotech/med-tech/life science sectors.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "Startups from PoC Stage to Pilot Stage",
+        "url": "https://birac.nic.in/leapFundNew.php"
       }
     },
     "title": "LEAP Fund (Launching Entrepreneurial Driven Affordable Products)",
     "organizer": "BIRAC",
     "programme_status": "needs_confirmation",
-    "summary": "BIRAC funding of more than Rs 30 lakh and up to Rs 1 crore per startup for piloting and commercialising biotech and medtech products.",
+    "summary": "BIRAC fund that helps potential biotech startups pilot and commercialise their products and technologies so they can raise venture capital investment. The scheme runs through BIRAC LEAP Fund partner incubators.",
     "region": "India",
     "mode": "online",
-    "intl_eligible": false,
-    "funding": "More than Rs 30 lakh and up to Rs 1 crore per startup",
-    "eligibility": "Startups in biotech, med-tech and life science sectors."
+    "eligibility": "Biotech startups from proof-of-concept stage to pilot stage."
   },
   {
     "programme_id": "startup-birac-sparsh",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
-    "official_url": "https://www.birac.nic.in/",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.birac.nic.in/desc_new.php?id=110",
     "official_evidence": {
       "status": {
-        "quote": "The call for Letter of Intent (LoI) is announced twice a year on a thematic area with high societal impact",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
-      },
-      "funding": {
-        "quote": "Grant-in-aid assistance up to ₹50 lakh for a period of up to 18 months.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
-      },
-      "eligibility": {
-        "quote": "Biotechnology Indian startups (less than 3 years old)",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "Sparsh is the Social Innovation programme for Products: Affordable & Relevant to Societal Health.",
+        "url": "https://www.birac.nic.in/desc_new.php?id=110"
       }
     },
     "title": "SPARSH (Social Innovation Programme for Products Affordable and Relevant to Social Health)",
     "organizer": "BIRAC",
     "programme_status": "needs_confirmation",
-    "summary": "BIRAC grant-in-aid of up to Rs 50 lakh for up to 18 months for Indian biotech startups under 3 years old and academic scientists building affordable health products. Letters of intent are invited twice a year.",
+    "summary": "BIRAC social innovation programme for affordable, relevant health products that address societal problems. The page lists past calls for proposals and no open call.",
     "region": "India",
-    "mode": "online",
-    "intl_eligible": false,
-    "funding": "Grant-in-aid up to Rs 50 lakh for up to 18 months",
-    "eligibility": "Indian biotechnology startups and LLPs less than 3 years old and Indian academic scientists and researchers."
+    "mode": "online"
   },
   {
     "programme_id": "startup-meity-c2s",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://www.c2s.gov.in/",
     "official_evidence": {
       "status": {
-        "quote": "Applicants submit project proposals online through the C2S portal in the",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
-      },
-      "funding": {
-        "quote": "Financial and technical support for chip-design projects under approved categories.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
-      },
-      "eligibility": {
-        "quote": "Academic institutions and R&D organisations across India, including IITs, NITs, IIITs, government/private colleges, and R&D bodies.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "Registration for Upcoming Training under the C2S Programme",
+        "url": "https://www.c2s.gov.in/"
       }
     },
     "title": "Chips to Startup (C2S) Programme",
     "organizer": "MeitY",
     "programme_status": "needs_confirmation",
-    "summary": "MeitY programme training VLSI and embedded system design talent and supporting chip-design projects and fabless startups across Indian academic institutions and R&D bodies.",
+    "summary": "MeitY Chips to Startup programme to train specialised VLSI and embedded system design manpower and act as a catalyst for fabless design startups. The site lists registration for upcoming training.",
     "region": "India",
-    "mode": "online",
-    "intl_eligible": false,
-    "funding": "Financial and technical support, EDA tools, IP repository and fabrication support",
-    "eligibility": "Academic institutions and R&D organisations across India, with startups and MSMEs participating through collaborative projects."
+    "mode": "online"
   },
   {
     "programme_id": "startup-atal-community-innovation-centres",

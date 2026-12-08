@@ -1,17 +1,17 @@
 [
   {
     "programme_id": "fellowship-mlh-fellowship",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://fellowship.mlh.io/apply",
     "official_evidence": {
       "status": {
-        "quote": "Fall 2026 Software Engineering: Starts September 14th, 2026 Deadline for Applicants from all regions: August 31, 2026",
+        "quote": "Spring 2027 Software Engineering: Starts January 25th, 2027 Deadline for Applicants from all regions: January 4th, 2027",
         "url": "https://fellowship.mlh.io/apply"
       },
       "deadline": {
-        "quote": "Deadline for Applicants from all regions: August 31, 2026",
+        "quote": "Deadline for Applicants from all regions: January 4th, 2027",
         "url": "https://fellowship.mlh.io/apply"
       },
       "funding": {
@@ -21,20 +21,25 @@
       "eligibility": {
         "quote": "I am over the age of 18.",
         "url": "https://fellowship.mlh.io/apply"
+      },
+      "program_dates": {
+        "quote": "Spring 2027 (January 25th - April 16th, 2027)",
+        "url": "https://fellowship.mlh.io/apply"
       }
     },
     "title": "MLH Fellowship",
     "organizer": "Major League Hacking",
-    "programme_status": "closed",
-    "summary": "Remote programme for aspiring technologists to build software engineering and open source experience, with an educational stipend. The Fall 2026 batch deadline was 31 August 2026; later batches are announced on the application page.",
-    "deadline": "2026-08-31",
+    "programme_status": "open",
+    "summary": "Remote programme for aspiring technologists to build software engineering and open source experience, with an educational stipend. The Spring 2027 batch starts 25 January 2027; the application deadline is 4 January 2027.",
+    "deadline": "2027-01-04",
     "funding": "Educational stipend",
     "eligibility": "Applicants over 18, not residing in a country embargoed by the United States, able to meet the time commitment.",
     "intl_eligible": true,
     "region": "Global",
     "mode": "online",
-    "program_start": "2026-09-14",
-    "logo_url": "https://fellowship.mlh.io/favicon.ico"
+    "program_start": "2027-01-25",
+    "logo_url": "https://fellowship.mlh.io/favicon.ico",
+    "program_end": "2027-04-16"
   },
   {
     "programme_id": "fellowship-thiel-fellowship",
@@ -195,13 +200,13 @@
   },
   {
     "programme_id": "fellowship-gandhi-fellowship",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://www.gandhifellowship.org/faqs",
     "official_evidence": {
       "status": {
-        "quote": "Click on the 'Apply Now' tab on our website and complete the application form with accurate details.",
+        "quote": "Click on the Apply Now tab on the website.",
         "url": "https://www.gandhifellowship.org/faqs"
       },
       "funding": {
@@ -209,7 +214,7 @@
         "url": "https://www.gandhifellowship.org/faqs"
       },
       "eligibility": {
-        "quote": "Applicants must be graduates or completing their degree by June 2027, with a minimum cumulative score of 55% across 10th, 12th, graduation, and post-graduation (if applicable).",
+        "quote": "Candidates who have completed their Graduation or Post- Graduation, or are currently in their final year and will graduate by June 2027, are eligible to apply for the Gandhi Fellowship.",
         "url": "https://www.gandhifellowship.org/faqs"
       }
     },
@@ -221,7 +226,7 @@
     "funding_amount": 24500,
     "funding_currency": "INR",
     "funding_period": "monthly",
-    "eligibility": "Graduates or students completing their degree by June 2027 with at least 55% across 10th, 12th, graduation and post-graduation; age 26 or below on 30 June 2027.",
+    "eligibility": "Graduates, or final-year students who will graduate by June 2027.",
     "levels": [
       "bachelors"
     ],

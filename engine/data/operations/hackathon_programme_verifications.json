@@ -67,14 +67,14 @@
  },
  {
   "programme_id": "hackathon-tcs-codevita-s14",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://www.tcscodevita.com/",
   "title": "TCS CodeVita Season 14",
   "organizer": "Tata Consultancy Services",
   "programme_status": "needs_confirmation",
-  "summary": "Global programming competition for students; the top 3 coders share a USD 20,000 prize pool. The page shows registration but no dates were stated in the page text.",
+  "summary": "Global programming competition for students; the top 3 coders share a USD 20,000 prize pool. The page lists Round 1 Zone 2 on 11-12 DEC 2026 and does not state registration dates.",
   "prize": "USD 20,000 (top 3 coders)",
   "funding": "Top 3 coders to win total prize money of USD 20,000",
   "eligibility": "Students pursuing graduation or post-graduation in science or engineering, expecting to complete in 2027, 2028, 2029 or 2030, from any recognised institute globally.",
@@ -87,7 +87,7 @@
   "mode": "online",
   "official_evidence": {
    "status": {
-    "quote": "TCS CodeVita Season 14 Code beyond imagination Register now",
+    "quote": "TCS CodeVita Season 14 Thank you for participating in Round 1 Zone 1! ZONE 2 | 11-12 DEC 2026",
     "url": "https://www.tcscodevita.com/"
    },
    "funding": {
@@ -244,38 +244,50 @@
  },
  {
   "programme_id": "hackathon-pennapps-xxvii",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://pennapps.com/",
   "title": "PennApps XXVII",
   "organizer": "University of Pennsylvania student organisers",
-  "programme_status": "needs_confirmation",
-  "summary": "Penn's student hackathon, planned for the spring semester. Applications are announced as opening later in October; no dates stated.",
+  "programme_status": "open",
+  "summary": "Penn's student hackathon at the University of Pennsylvania, Philadelphia, on February 5-7, 2027. Priority applications closed December 6, 2026; regular applications close January 6, 2027.",
   "region": "North America",
   "mode": "in_person",
   "official_evidence": {
    "status": {
-    "quote": "PennApps XXVII is happening in Spring Semester now. Applications open later in October .",
+    "quote": "Apply Now Priority applications close : December 6, 2026 Regular applications close : January 6, 2027",
+    "url": "https://pennapps.com/"
+   },
+   "deadline": {
+    "quote": "Regular applications close : January 6, 2027",
+    "url": "https://pennapps.com/"
+   },
+   "program_dates": {
+    "quote": "February 5-7, 2027 University of Pennsylvania · Philadelphia",
     "url": "https://pennapps.com/"
    }
-  }
+  },
+  "deadline": "2027-01-06",
+  "start_date": "2027-02-05",
+  "end_date": "2027-02-07",
+  "location": "University of Pennsylvania, Philadelphia"
  },
  {
   "programme_id": "hackathon-microsoft-imagine-cup-2027",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://imaginecup.microsoft.com/",
   "title": "Microsoft Imagine Cup 2027",
   "organizer": "Microsoft",
-  "programme_status": "needs_confirmation",
-  "summary": "Microsoft's global student technology competition. The official page lists the 2027 edition as coming soon, without dates.",
+  "programme_status": "open",
+  "summary": "Microsoft's global student technology competition. The official page invites startups to apply to Imagine Cup 2027 and does not state dates.",
   "region": "Global",
   "mode": "online",
   "official_evidence": {
    "status": {
-    "quote": "Imagine Cup 2027 - Coming Soon!",
+    "quote": "Your startup's journey to the Imagine Cup stage Apply Now 01 Apply Share your startup, solution, traction, and vision through Award Force.",
     "url": "https://imaginecup.microsoft.com/"
    }
   }

@@ -141,26 +141,26 @@
  },
  {
   "programme_id": "scholarship-udall",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
-  "official_url": "https://www.udall.gov/OurPrograms/Scholarship/Scholarship.aspx",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://www.udall.gov/OurPrograms/Scholarship/Scholarship",
   "official_evidence": {
    "status": {
     "quote": "October 9 The 2027 online application is available.",
-    "url": "https://www.udall.gov/OurPrograms/Scholarship/ImportantDates.aspx"
+    "url": "https://www.udall.gov/OurPrograms/Scholarship/ImportantDates"
    },
    "opening_date": {
     "quote": "October 9 The 2027 online application is available.",
-    "url": "https://www.udall.gov/OurPrograms/Scholarship/ImportantDates.aspx"
+    "url": "https://www.udall.gov/OurPrograms/Scholarship/ImportantDates"
    },
    "deadline": {
     "quote": "March 4, 2027 Applications must be submitted through the online system by 11:59 p.m. MST",
-    "url": "https://www.udall.gov/OurPrograms/Scholarship/ImportantDates.aspx"
+    "url": "https://www.udall.gov/OurPrograms/Scholarship/ImportantDates"
    },
    "funding": {
     "quote": "In 2027, the Udall Foundation anticipates awarding up to 65 scholarships of $7,500 each.",
-    "url": "https://www.udall.gov/OurPrograms/Scholarship/Scholarship.aspx"
+    "url": "https://www.udall.gov/OurPrograms/Scholarship/Scholarship"
    }
   },
   "title": "Udall Undergraduate Scholarship",
@@ -174,7 +174,7 @@
   "funding_currency": "USD",
   "funding_period": "one-time",
   "summary": "Scholarship for undergraduates committed to careers related to the environment, tribal policy or Native health care.",
-  "application_url": "https://www.udall.gov/OurPrograms/Scholarship/ImportantDates.aspx"
+  "application_url": "https://www.udall.gov/OurPrograms/Scholarship/ImportantDates"
  },
  {
   "programme_id": "scholarship-boren",
@@ -281,17 +281,17 @@
  },
  {
   "programme_id": "scholarship-questbridge",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://www.questbridge.org/high-school-students/national-college-match",
   "official_evidence": {
    "status": {
-    "quote": "The deadline for the 2026 QuestBridge National College Match was Thursday, October 1, at 11:59 p.m. Pacific Time.",
+    "quote": "The deadline for the 2026 QuestBridge National College Match was Thursday, October 1, at 11:59 p.m. Pacific Time .",
     "url": "https://www.questbridge.org/high-school-students/national-college-match"
    },
    "deadline": {
-    "quote": "The deadline for the 2026 QuestBridge National College Match was Thursday, October 1, at 11:59 p.m. Pacific Time.",
+    "quote": "The deadline for the 2026 QuestBridge National College Match was Thursday, October 1, at 11:59 p.m. Pacific Time .",
     "url": "https://www.questbridge.org/high-school-students/national-college-match"
    }
   },
@@ -304,17 +304,13 @@
  },
  {
   "programme_id": "scholarship-gates-scholarship",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://www.thegatesscholarship.org/scholarship",
   "official_evidence": {
    "status": {
-    "quote": "Available July 15 2026 Deadline Sept 15 2026",
-    "url": "https://www.thegatesscholarship.org/scholarship"
-   },
-   "opening_date": {
-    "quote": "Available July 15 2026",
+    "quote": "Deadline Sept 15 2026 Semifinalist Phase Dec - Jan 2027",
     "url": "https://www.thegatesscholarship.org/scholarship"
    },
    "deadline": {
@@ -326,28 +322,23 @@
   "organizer": "Gates Foundation",
   "programme_status": "closed",
   "deadline": "2026-09-15",
-  "opening_date": "2026-07-15",
   "region": "US",
   "summary": "Scholarship for high-achieving minority high school seniors from low-income households. The 2026 cycle deadline was 15 September 2026.",
   "verification_note": "Portal page still labelled Open when fetched, though its stated deadline has passed; status derived from the deadline."
  },
  {
   "programme_id": "scholarship-hsf",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://www.hsf.net/scholarship",
   "official_evidence": {
    "status": {
-    "quote": "2026 HSF Scholar Program Application Status: Closed",
+    "quote": "Deadline February 15 2026 Finalist Phase March 2026",
     "url": "https://www.hsf.net/scholarship"
    },
    "deadline": {
     "quote": "Deadline February 15 2026",
-    "url": "https://www.hsf.net/scholarship"
-   },
-   "opening_date": {
-    "quote": "Available January 5 2026",
     "url": "https://www.hsf.net/scholarship"
    }
   },
@@ -355,7 +346,6 @@
   "organizer": "Hispanic Scholarship Fund",
   "programme_status": "closed",
   "deadline": "2026-02-15",
-  "opening_date": "2026-01-05",
   "region": "US",
   "summary": "Scholarships for students of Hispanic heritage. The 2026 application closed on 15 February 2026; the next cycle is not published."
  },
@@ -386,70 +376,79 @@
  },
  {
   "programme_id": "scholarship-nsp-portal",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://scholarships.gov.in/",
   "official_evidence": {
    "status": {
     "quote": "The Portal is open for Academic year 2026-27 from 1'st June 2026 onwards.",
-    "url": "https://scholarships.gov.in/"
-   },
-   "deadline": {
-    "quote": "Closing dates for student application is 31-10-2026 and closing date for institute verification is : 15-11-2026",
     "url": "https://scholarships.gov.in/"
    }
   },
   "title": "National Scholarship Portal",
   "organizer": "Government of India",
   "programme_status": "open",
-  "deadline": "2026-10-31",
   "region": "India",
-  "summary": "Government of India portal for central and state scholarships, open for academic year 2026-27 since 1 June 2026. Shown deadline is for PM-USP merit-based renewal applications.",
-  "verification_note": "Closing date applies to renewals of PM-USP CSSS and PM-USP Special Scholarship for J&K and Ladakh; other schemes have separate dates."
+  "summary": "Government of India portal for central and state scholarships, open for academic year 2026-27 since 1 June 2026. Closing dates differ by scheme.",
+  "verification_note": "Closing dates differ by scheme; see each NSP scheme record for its dates."
  },
  {
   "programme_id": "scholarship-eiffel",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
   "official_evidence": {
    "status": {
-    "quote": "Opening of the call for applications: October 1, 2025 Deadline for the reception of applications by Campus France: January 8, 2026 included.",
+    "quote": "Call for application 2027 is open.",
     "url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence"
    },
    "eligibility": {
-    "quote": "applicants from foreign countries up to 29 years old at master's level, and applicants up to 35 years old at PhD level",
+    "quote": "encourages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level",
+    "url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence"
+   },
+   "deadline": {
+    "quote": "Deadline for the reception of applications by Campus France: January 6, 2027 included .",
     "url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence"
    }
   },
   "title": "Eiffel Excellence Scholarship",
   "organizer": "Campus France",
-  "programme_status": "needs_confirmation",
+  "programme_status": "open",
   "region": "France",
   "summary": "French government excellence scholarship for international master's and PhD students, submitted only by French higher education institutions.",
   "eligibility": "Applicants up to 29 years old at master's level and up to 35 at PhD level; only applications submitted by French institutions are accepted.",
-  "verification_note": "2026 session ran 1 Oct 2025 to 8 Jan 2026; 2027 session dates not shown on page."
+  "verification_note": "2027 call opened October 2026; applications are submitted by French higher education institutions, with the Campus France reception deadline shown.",
+  "deadline": "2027-01-06"
  },
  {
   "programme_id": "scholarship-sweden-si",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
   "official_evidence": {
    "status": {
-    "quote": "Application closed Information about the application round for academic year 2027/2028 will be published on this page on 19 October.",
+    "quote": "8 -2 4 February 2027 : Application portal for the SI Scholarships is open for two weeks.",
+    "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+   },
+   "opening_date": {
+    "quote": "8 -2 4 February 2027 : Application portal for the SI Scholarships is open for two weeks.",
+    "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+   },
+   "deadline": {
+    "quote": "8 -2 4 February 2027 : Application portal for the SI Scholarships is open for two weeks.",
     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
    }
   },
   "title": "SI Scholarship for Global Professionals",
   "organizer": "Swedish Institute",
-  "programme_status": "needs_confirmation",
+  "programme_status": "upcoming",
   "region": "Sweden",
-  "summary": "Swedish Institute scholarship for master's studies in Sweden. Information for academic year 2027/2028 is due on the page on 19 October.",
-  "verification_note": "2026 portal ran 9-25 February; 2027/2028 round not yet published as of fetch."
+  "summary": "Swedish Institute scholarship for master's studies in Sweden. The SI Scholarship application portal is listed as open 8-24 February 2027.",
+  "opening_date": "2027-02-08",
+  "deadline": "2027-02-24"
  },
  {
   "programme_id": "scholarship-nsp-mha-pm-scholarship-police-martyred",
@@ -1647,13 +1646,13 @@
  },
  {
   "programme_id": "scholarship-nl-scholarship",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://www.studyinnl.org/finances/holland-scholarship",
   "official_evidence": {
    "status": {
-    "quote": "The application for the academic year 2026-2027 opened on 1 November 2025.",
+    "quote": "The application period for the 2027-2028 academic year is currently open.",
     "url": "https://www.studyinnl.org/finances/holland-scholarship"
    },
    "funding": {
@@ -1667,8 +1666,8 @@
   },
   "title": "NL Scholarship (formerly Holland Scholarship)",
   "organizer": "Nuffic / Dutch Ministry of Education, Culture and Science",
-  "programme_status": "needs_confirmation",
-  "summary": "EUR 5,000 first-year scholarship for non-EEA students (including Indians) starting a bachelor or master in the Netherlands. Closing dates are set by each participating institution.",
+  "programme_status": "open",
+  "summary": "EUR 5,000 first-year scholarship for non-EEA students (including Indians) starting a bachelor or master in the Netherlands. The 2027-2028 application period is open; closing dates are set by each institution.",
   "funding": "EUR 5,000, paid in the first year of study",
   "funding_amount": 5000,
   "funding_currency": "EUR",
@@ -1686,13 +1685,13 @@
  },
  {
   "programme_id": "scholarship-chevening",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://www.chevening.org/scholarships/india/",
   "official_evidence": {
    "status": {
-    "quote": "Applications for 2027-2028 Chevening Scholarships are now closed.",
+    "quote": "Applications are closed Keep an eye on our channels to be the first to know when applications open again",
     "url": "https://www.chevening.org/scholarships/india/"
    },
    "funding": {
@@ -1700,14 +1699,14 @@
     "url": "https://www.chevening.org/scholarships/"
    },
    "eligibility": {
-    "quote": "Chevening Scholarships allow exceptional individuals to study for a one-year master's degree at a UK university.",
+    "quote": "Chevening Scholarships allow exceptional individuals to study for a one-year master’s degree at a UK university.",
     "url": "https://www.chevening.org/scholarships/who-can-apply/"
    }
   },
   "title": "Chevening Scholarships",
   "organizer": "UK Foreign, Commonwealth & Development Office",
   "programme_status": "closed",
-  "summary": "Fully funded one-year UK master's scholarships for emerging leaders. Applications for the 2027-2028 cycle are now closed.",
+  "summary": "Fully funded one-year UK master's scholarships for emerging leaders. Applications are currently closed; Chevening says to follow its channels for the next opening.",
   "funding": "Fully funded",
   "eligibility": "Exceptional individuals who want to study a one-year master's degree at a UK university and meet Chevening eligibility and work experience requirements.",
   "levels": [
@@ -1870,21 +1869,21 @@
  },
  {
   "programme_id": "scholarship-kotak-kanya",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://kotakeducationfoundation.org/kotak-kanya-scholarship",
   "official_evidence": {
    "status": {
-    "quote": "Application Start Date: 14-07-2026 Application Deadline: 30-09-2026",
+    "quote": "Application Start Date: 14-07-2026 Application Deadline: 15-12-2026",
     "url": "https://kotakeducationfoundation.org/kotak-kanya-scholarship"
    },
    "deadline": {
-    "quote": "Application Start Date: 14-07-2026 Application Deadline: 30-09-2026",
+    "quote": "Application Start Date: 14-07-2026 Application Deadline: 15-12-2026",
     "url": "https://kotakeducationfoundation.org/kotak-kanya-scholarship"
    },
    "opening_date": {
-    "quote": "Application Start Date: 14-07-2026 Application Deadline: 30-09-2026",
+    "quote": "Application Start Date: 14-07-2026 Application Deadline: 15-12-2026",
     "url": "https://kotakeducationfoundation.org/kotak-kanya-scholarship"
    },
    "funding": {
@@ -1898,10 +1897,10 @@
   },
   "title": "Kotak Kanya Scholarship 2026",
   "organizer": "Kotak Education Foundation",
-  "programme_status": "closed",
-  "summary": "Rs 1.5 lakh per year for meritorious girl students entering professional degrees after Class 12 at NIRF/NAAC accredited institutions. The 2026 cycle ran 14 July to 30 September 2026.",
+  "programme_status": "open",
+  "summary": "Rs 1.5 lakh per year for meritorious girl students entering professional degrees after Class 12 at NIRF/IIRF accredited institutions. The 2026 cycle runs 14 July to 15 December 2026.",
   "opening_date": "2026-07-14",
-  "deadline": "2026-09-30",
+  "deadline": "2026-12-15",
   "funding": "Rs 1.5 lakh per year until completion of the degree",
   "funding_amount": 150000,
   "funding_currency": "INR",
@@ -1920,17 +1919,17 @@
  },
  {
   "programme_id": "scholarship-narotam-sekhsaria-pg",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://pg.nsfoundation.co.in/final-call/",
   "official_evidence": {
    "status": {
-    "quote": "Applications are Closed",
+    "quote": "Applications for 2027-28 open on 4 January 2027 and close on 15 March 2027.",
     "url": "https://pg.nsfoundation.co.in/final-call/"
    },
    "deadline": {
-    "quote": "Deadline for this year is 5pm, 23rd March 2026.",
+    "quote": "Applications for 2027-28 open on 4 January 2027 and close on 15 March 2027.",
     "url": "https://pg.nsfoundation.co.in/final-call/"
    },
    "funding": {
@@ -1938,17 +1937,21 @@
     "url": "https://pg.nsfoundation.co.in/final-call/"
    },
    "eligibility": {
-    "quote": "Applicant must be an Indian national, residing in India Applicant must be below 30 years of age as of January 31, 2026",
+    "quote": "Applicant must be an Indian national, residing in India Applicant must be below 30 years of age as of January 31, 2027",
+    "url": "https://pg.nsfoundation.co.in/final-call/"
+   },
+   "opening_date": {
+    "quote": "Applications for 2027-28 open on 4 January 2027 and close on 15 March 2027.",
     "url": "https://pg.nsfoundation.co.in/final-call/"
    }
   },
   "title": "Narotam Sekhsaria Foundation Postgraduate Scholarship",
   "organizer": "Narotam Sekhsaria Foundation",
-  "programme_status": "closed",
-  "summary": "Repayable, interest-free financial assistance for Indian graduates pursuing postgraduate study at top institutions. The 2026 deadline was 23 March 2026; applications are invited each January.",
-  "deadline": "2026-03-23",
+  "programme_status": "upcoming",
+  "summary": "Repayable, interest-free financial assistance for Indian graduates pursuing postgraduate study at top institutions. Applications for 2027-28 open on 4 January 2027 and close on 15 March 2027.",
+  "deadline": "2027-03-15",
   "funding": "Repayable interest-free financial assistance; repayment starts one year after course completion",
-  "eligibility": "Indian nationals residing in India, below 30 years of age as of 31 January 2026, who graduated (or are awaiting final results) from an accredited Indian university and plan postgraduate study from Fall 2026.",
+  "eligibility": "Applicants must be Indian nationals residing in India, below 30 years of age as of 31 January 2027.",
   "levels": [
    "masters"
   ],
@@ -1957,7 +1960,8 @@
   "region": "India",
   "mode": "online",
   "verification_note": "Applications are invited in January each year.",
-  "logo_url": "https://pg.nsfoundation.co.in/wp-content/uploads/2022/01/cropped-NSF-Favicon-32x32.jpg"
+  "logo_url": "https://pg.nsfoundation.co.in/wp-content/uploads/2022/01/cropped-NSF-Favicon-32x32.jpg",
+  "opening_date": "2027-01-04"
  },
  {
   "programme_id": "scholarship-swiss-excellence",
@@ -2001,15 +2005,15 @@
  },
  {
   "programme_id": "scholarship-commonwealth-masters",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
   "title": "Commonwealth Master's Scholarships",
   "organizer": "Commonwealth Scholarship Commission (UK)",
-  "programme_status": "open",
+  "programme_status": "closed",
   "deadline": "2026-10-20",
-  "summary": "Scholarships for Master's study in the UK from September/October 2027 for citizens of eligible Commonwealth countries, which include India. Applications close 20 October 2026 at 16:00 BST.",
+  "summary": "Scholarships for Master's study in the UK from September/October 2027 for citizens of eligible Commonwealth countries, which include India. Applications closed on 20 October 2026 at 16:00 BST.",
   "funding": "Approved airfare, tuition fees, and a stipend of £1,712 per month (£2,000 in the London area)",
   "funding_currency": "GBP",
   "funding_period": "monthly",
@@ -2023,7 +2027,7 @@
   "program_start": "2027-09-01",
   "official_evidence": {
    "status": {
-    "quote": "Applications for Commonwealth Master’s Scholarships for the 2027/28 academic year are now open .",
+    "quote": "Applications for Commonwealth Master’s Scholarships for the 2027/28 academic year are now closed .",
     "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
    },
    "eligibility": {
@@ -2035,7 +2039,7 @@
     "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
    },
    "deadline": {
-    "quote": "The closing date for applications is 16:00 BST on Tuesday 20 October .",
+    "quote": "The closing date for applications was 16:00 BST on Tuesday 20 October .",
     "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
    },
    "program_dates": {
@@ -2046,15 +2050,14 @@
  },
  {
   "programme_id": "scholarship-gates-cambridge",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://www.gatescambridge.org/apply/timeline/",
   "title": "Gates Cambridge Scholarship",
   "organizer": "Gates Cambridge Trust",
   "programme_status": "open",
-  "deadline": "2026-12-08",
-  "summary": "Full-time postgraduate scholarship at the University of Cambridge for entry in 2027/8. Applications opened 11 September 2026; deadline depends on round and course (14 October 2026 for the US-resident round, otherwise 8 December 2026 or 6 January 2027).",
+  "summary": "Full-time postgraduate scholarship at the University of Cambridge for entry in 2027/8. Applications opened 11 September 2026; most applicants apply by their course funding deadline in the University Course Directory.",
   "region": "UK",
   "mode": "in_person",
   "intl_eligible": true,
@@ -2070,17 +2073,18 @@
     "quote": "Applications for entry in the academic year 2027/8 are now open.",
     "url": "https://www.gatescambridge.org/apply/timeline/"
    },
-   "deadline": {
-    "quote": "Dependent on your course – either Tuesday 8th December 2026 or Wednesday 6th January 2027",
+   "opening_date": {
+    "quote": "Applications open 11th September 2026",
     "url": "https://www.gatescambridge.org/apply/timeline/"
    }
-  }
+  },
+  "opening_date": "2026-09-11"
  },
  {
   "programme_id": "scholarship-rhodes",
-  "verified_at": "2026-10-19T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2026-11-18",
+  "recheck_after": "2027-01-22",
   "official_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
   "title": "Rhodes Scholarship",
   "organizer": "Rhodes Trust",
@@ -2101,8 +2105,13 @@
    "funding": {
     "quote": "The Rhodes Scholarship is a fully-funded postgraduate award",
     "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/"
+   },
+   "eligibility": {
+    "quote": "The Rhodes Scholarship is a life-changing postgraduate opportunity to join outstanding people from around the world to study at the University of Oxford.",
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/"
    }
-  }
+  },
+  "eligibility": "Outstanding people from around the world pursuing postgraduate study at the University of Oxford."
  },
  {
   "programme_id": "scholarship-aga-khan-isp",

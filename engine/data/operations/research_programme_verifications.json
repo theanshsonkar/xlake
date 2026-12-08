@@ -250,22 +250,18 @@
   },
   {
     "programme_id": "fellowship-science-academies-srfp",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://webjapps.ias.ac.in/fellowship2027/application_instructions.jsp",
     "official_evidence": {
       "status": {
-        "quote": "The last date for receipt of applications online is 30 November 2026.",
-        "url": "https://webjapps.ias.ac.in/fellowship2027/application_instructions.jsp"
-      },
-      "deadline": {
-        "quote": "The last date for receipt of applications online is 30 November 2026.",
+        "quote": "REGISTRATIONS CLOSED List of selected candidates will start appearing on our website from the last week of April 2027.",
         "url": "https://webjapps.ias.ac.in/fellowship2027/application_instructions.jsp"
       },
       "eligibility": {
-        "quote": "PhD students are not eligible. Applicants who have availed the Academies fellowship twice before are not eligible to apply.",
-        "url": "https://webjapps.ias.ac.in/fellowship2027/application_instructions.jsp"
+        "quote": "Applications are invited from motivated students and teachers from all universities and colleges affiliated to UGC/AICTE/MCI/Accredited Institutions/Private Universities for these Fellowships.",
+        "url": "https://webjapps.ias.ac.in/fellowship2027/index.html"
       },
       "program_dates": {
         "quote": "The selected candidate should work with the assigned guide for two months any time during the calendar year, preferably during the summer.",
@@ -274,10 +270,9 @@
     },
     "title": "Science Academies Summer Research Fellowship Programme 2027",
     "organizer": "Indian Academy of Sciences, INSA and NASI",
-    "programme_status": "open",
-    "summary": "Two-month summer research fellowships for Indian undergraduate students and teachers to work with a scientist linked to the three science academies. Online applications close 30 November 2026.",
-    "deadline": "2026-11-30",
-    "eligibility": "Students (BSc/BE/BTech/BPharm/BArch and similar listed years) and teachers studying or teaching in India; students need at least 65% average marks; PhD students and twice-previous awardees are not eligible.",
+    "programme_status": "closed",
+    "summary": "Two-month summer research fellowships for students and teachers in India to work with a scientist linked to the three science academies. The page says registrations are closed.",
+    "eligibility": "Students and teachers studying or teaching in India at UGC/AICTE/MCI-affiliated or accredited universities and colleges.",
     "levels": [
       "bachelors",
       "masters"
@@ -402,39 +397,33 @@
   },
   {
     "programme_id": "fellowship-jncasr-srfp",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://www.jncasr.ac.in/academic/fandeprogrammes/srfp",
     "official_evidence": {
       "status": {
-        "quote": "Online applications are invited from 22nd Dec. 2025 to 31st Jan. 2026.",
-        "url": "https://www.jncasr.ac.in/academic/fandeprogrammes/srfp"
-      },
-      "deadline": {
-        "quote": "Online applications are invited from 22nd Dec. 2025 to 31st Jan. 2026.",
+        "quote": "Students selected under this programme will be placed with scientists at JNCASR for a continuous period of two months April-July.",
         "url": "https://www.jncasr.ac.in/academic/fandeprogrammes/srfp"
       },
       "funding": {
-        "quote": "The admitted students are given a fellowship of Rs. 10,000/- per month plus minimal travel support.",
+        "quote": "A fellowship of ₹12,500 per month will be provided to cover the cost of stay and boarding during the fellowship period.",
         "url": "https://www.jncasr.ac.in/academic/fandeprogrammes/srfp"
       },
       "eligibility": {
-        "quote": "Students pursuing UG/PG programmes in the disciplines of Science/ Engineering/ Pharmacy/ Technology/ Medicine/ Agriculture / Veterinary Sciences are eligible to apply.",
+        "quote": "Students pursuing undergraduate or postgraduate programmes in Science, Engineering, Pharmacy, Technology, Medicine, Agriculture or Veterinary Sciences are eligible to apply.",
         "url": "https://www.jncasr.ac.in/academic/fandeprogrammes/srfp"
       }
     },
     "title": "Summer Research Fellowship Programme (JNCASR)",
     "organizer": "Jawaharlal Nehru Centre for Advanced Scientific Research",
-    "programme_status": "closed",
-    "summary": "Two-month research placement at JNCASR for Indian UG/PG students in science, engineering and related fields, with a Rs 10,000 monthly fellowship. The 2026 application window ran 22 December 2025 to 31 January 2026.",
-    "opening_date": "2025-12-22",
-    "deadline": "2026-01-31",
-    "funding": "Fellowship of Rs 10,000 per month plus minimal travel support",
-    "funding_amount": 10000,
+    "programme_status": "needs_confirmation",
+    "summary": "Two-month research placement at JNCASR for Indian UG/PG students in science, engineering and related fields, with a fellowship of Rs 12,500 per month. The page states no application window.",
+    "funding": "Fellowship of Rs 12,500 per month plus travel support",
+    "funding_amount": 12500,
     "funding_currency": "INR",
     "funding_period": "monthly",
-    "eligibility": "Students pursuing UG/PG programmes in science, engineering, pharmacy, technology, medicine, agriculture or veterinary sciences with at least 65% in core subjects.",
+    "eligibility": "Students pursuing undergraduate or postgraduate programmes in science, engineering, pharmacy, technology, medicine, agriculture or veterinary sciences.",
     "levels": [
       "bachelors",
       "masters"
@@ -522,17 +511,13 @@
   },
   {
     "programme_id": "fellowship-msr-undergraduate-research-internship",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/",
     "official_evidence": {
       "status": {
-        "quote": "Applications for Summer 2027 are now accepted until October 5th, 2026",
-        "url": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/"
-      },
-      "deadline": {
-        "quote": "Applications for Summer 2027 are now accepted until October 5th, 2026",
+        "quote": "Applications for Summer 2027 are no longer being accepted . Please check back in September for Summer 2028.",
         "url": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/"
       },
       "eligibility": {
@@ -543,8 +528,7 @@
     "title": "Microsoft Research Undergraduate Research Internship (Summer 2027)",
     "organizer": "Microsoft Research",
     "programme_status": "closed",
-    "summary": "Summer research internship for rising junior and senior undergraduates in computing, with research, research software engineering and programme management tracks. Applications for Summer 2027 closed on 5 October 2026.",
-    "deadline": "2026-10-05",
+    "summary": "Summer research internship for rising junior and senior undergraduates in computing, with research, research software engineering and programme management tracks. Applications for Summer 2027 are no longer being accepted.",
     "eligibility": "Rising junior or senior bachelor's students in computer science or related majors with at least two years of programming experience.",
     "levels": [
       "bachelors"
@@ -555,70 +539,61 @@
   },
   {
     "programme_id": "fellowship-birac-e-yuva",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-01-22",
     "official_url": "https://birac.nic.in/e_yuva.php",
     "official_evidence": {
       "status": {
-        "quote": "Two Calls for Applications announced in a year.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
-      },
-      "funding": {
-        "quote": "Monthly fellowship grant provided under the Scheme ranges between ₹30,000-₹50,000.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "Call for Proposals NO ACTIVE CALLS",
+        "url": "https://birac.nic.in/e_yuva.php"
       },
       "eligibility": {
-        "quote": "E-YUVA Fellows: Indian students pursuing under graduation in any domain.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "Categories BIRAC’s Innovation Fellows — For post graduates and above BIRAC’s E-YUVA Fellows — For under graduate students",
+        "url": "https://birac.nic.in/e_yuva.php"
       }
     },
     "title": "BIRAC E-YUVA (Empowering Youth for Undertaking Value Added Innovative Translational Research)",
     "organizer": "Biotechnology Industry Research Assistance Council (BIRAC)",
-    "programme_status": "needs_confirmation",
-    "summary": "BIRAC fellowship and research grant for Indian undergraduates (E-YUVA Fellows) and postgraduates (Innovation Fellows) developing biotech ideas, with Rs 30,000 to 50,000 monthly fellowships and Rs 3 to 5 lakh annual research grants. Two calls are announced each year.",
-    "funding": "Monthly fellowship Rs 30,000-50,000 and annual research grant Rs 3-5 lakh",
-    "funding_currency": "INR",
-    "eligibility": "Indian students pursuing undergraduate study (E-YUVA Fellows) or who have completed a Master's/PhD (Innovation Fellows).",
+    "programme_status": "closed",
+    "summary": "BIRAC scheme giving fellowships and research grants to undergraduate (E-YUVA Fellows) and postgraduate-and-above (Innovation Fellows) students developing biotech ideas. The page shows no active calls.",
+    "eligibility": "Undergraduate students (E-YUVA Fellows) and postgraduate students and above (Innovation Fellows).",
     "levels": [
       "bachelors",
       "masters",
       "phd"
     ],
-    "citizenship": "Indian students",
-    "intl_eligible": false,
     "region": "India",
     "mode": "in-person"
   },
   {
     "programme_id": "fellowship-birac-sitare",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
-    "official_url": "https://www.birac.nic.in/",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.birac.nic.in/desc_new.php?id=261",
     "official_evidence": {
       "status": {
-        "quote": "The call for application opens once a year in",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "Frequency of Call: Once a year Month of announcement: August/September Call Duration: The call is typically open for 45-60 days",
+        "url": "https://www.birac.nic.in/desc_new.php?id=261"
       },
       "funding": {
-        "quote": "SITARE-GYTI: Innovative student projects receive funding support of up to ₹15 lakh each for projects with commercial potential leading to creation of biotech startups.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "15 innovative student projects will receive funding support of upto INR 15 lakhs each.",
+        "url": "https://www.birac.nic.in/desc_new.php?id=261"
       },
       "eligibility": {
-        "quote": "SITARE-GYTI: An Indian Student pursuing Ph.D./Masters in any discipline.",
-        "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+        "quote": "Eligibility: An Indian Student pursuing Ph.D/Masters* in any discipline is eligible to apply for this award grant.",
+        "url": "https://www.birac.nic.in/desc_new.php?id=261"
       }
     },
     "title": "BIRAC SITARE (Students Innovations for Translation and Advancement of Research Explorations)",
     "organizer": "Biotechnology Industry Research Assistance Council (BIRAC)",
     "programme_status": "needs_confirmation",
-    "summary": "BIRAC funding for Indian student biotech innovators: up to Rs 15 lakh for SITARE-GYTI projects and up to Rs 1 lakh for undergraduate appreciation grants. The GYTI call opens once a year around August or September.",
-    "funding": "Up to Rs 15 lakh (GYTI) or up to Rs 1 lakh (Appreciation Grant)",
+    "summary": "BIRAC award grants for Indian postgraduate and doctoral student biotech projects: 15 projects receive up to INR 15 lakh each. The call is announced once a year, in August or September, and is typically open 45-60 days.",
+    "funding": "Up to Rs 15 lakh per project (SITARE-GYTI)",
     "funding_currency": "INR",
-    "eligibility": "Indian students pursuing a PhD/Master's (GYTI) or undergraduate programme (Appreciation Grant).",
+    "eligibility": "Indian students pursuing a PhD or Master's in any discipline (SITARE-GYTI).",
     "levels": [
-      "bachelors",
       "masters",
       "phd"
     ],
