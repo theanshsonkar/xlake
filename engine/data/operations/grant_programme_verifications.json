@@ -186,5 +186,23 @@
     "verified_by": "manual-official-page",
     "official_url": "https://www.simonsfoundation.org/sfari/",
     "application_url": "https://www.simonsfoundation.org/sfari/"
+  },
+  {
+    "programme_id": "grant-startup-india-seed-fund-scheme",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.startupindia.gov.in/",
+    "official_evidence": {
+      "status": {
+        "quote": "The Startup India Seed Fund Scheme (SISFS) aims to provide financial assistance to startups for proof of concept, prototype development, product trials, market entry, and commercialisation.",
+        "url": "https://www.startupindia.gov.in/"
+      }
+    },
+    "title": "Startup India Seed Fund Scheme",
+    "organizer": "DPIIT",
+    "programme_status": "needs_confirmation",
+    "region": "India",
+    "summary": "Government of India scheme run through Startup India that gives startups financial assistance for proof of concept, prototype development, product trials, market entry and commercialisation. Application dates are not stated on the page."
   }
 ]
