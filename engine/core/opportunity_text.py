@@ -40,6 +40,9 @@ APPLICANT_DEADLINE_TOKENS = (
     "last day for applications", "due date", "due by", "due on", "submit by",
     "submitted by", "received by", "apply until", "applications until",
     "open until", "accepted until", "accepting applications until", "available until",
+    "open through", "open thru", "accepted through", "accepting applications through",
+    "closing of online registration", "closing of registration", "closing of applications",
+    "closing of application", "close of applications", "close of application",
     "is due", "are due", "deadline",
     "registration deadline", "registrations close", "registration closes", "registrations closes",
     "registration ends", "registrations end", "registration close", "last date to register",
@@ -103,17 +106,8 @@ _PAST_HINT = re.compile(r"\b(?:closed|ended|passed|expired|concluded|was|were)\b
 RECENT_PAST_DAYS = 120
 
 
-def infer_year(month: int, day: int, today: date, past_hint: bool = False) -> date:
-    """The occurrence of a yearless month/day that a page read on ``today`` means.
-
-    The current cycle, never pushed forward to look live: a date that passed at
-    most ``RECENT_PAST_DAYS`` ago is that past date (across a new year too: "20
-    December" read on 5 January is last December); an earlier passed date is next
-    year's ("15 January" read in November); otherwise this year's coming date.
-    Past-tense text (``past_hint``) always means the last occurrence. Raises
-    ValueError for an impossible date (29 February in a common year)."""
-    def at(year):
-        return date(year, month, day)
+def _infer_occurrence(at, today: date, past_hint: bool = False) -> date:
+    """The occurrence ``at(year)`` a page read on ``today`` means (see ``infer_year``)."""
     if past_hint:
         candidate = at(today.year)
         return candidate if candidate <= today else at(today.year - 1)
@@ -126,6 +120,57 @@ def infer_year(month: int, day: int, today: date, past_hint: bool = False) -> da
             return candidate  # the most recent past occurrence, still within reach
     candidate = at(today.year)
     return candidate if candidate >= today else at(today.year + 1)
+
+
+def infer_year(month: int, day: int, today: date, past_hint: bool = False) -> date:
+    """The occurrence of a yearless month/day that a page read on ``today`` means.
+
+    The current cycle, never pushed forward to look live: a date that passed at
+    most ``RECENT_PAST_DAYS`` ago is that past date (across a new year too: "20
+    December" read on 5 January is last December); an earlier passed date is next
+    year's ("15 January" read in November); otherwise this year's coming date.
+    Past-tense text (``past_hint``) always means the last occurrence. Raises
+    ValueError for an impossible date (29 February in a common year)."""
+    return _infer_occurrence(lambda year: date(year, month, day), today, past_hint)
+
+
+# Official recurring rules: "first Tuesday in September", "last Friday of January".
+_WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+_NTH = {"first": 1, "1st": 1, "second": 2, "2nd": 2, "third": 3, "3rd": 3, "fourth": 4, "4th": 4, "last": -1}
+_RULE_RE = re.compile(
+    r"\b(?P<nth>first|second|third|fourth|last|1st|2nd|3rd|4th)\s+(?P<wd>" + "|".join(_WEEKDAYS) + r")s?"
+    r"\s+(?:in|of)\s+(?P<month>" + MONTH_PATTERN + r")\b(?:,?\s+(?P<year>20\d{2})\b)?", re.I)
+
+
+def rule_date(rule: Dict, year: int) -> date:
+    """The day a weekday rule ({nth, weekday, month}) names in ``year`` ("last Friday in
+    January 2027" -> 2027-01-29). Raises ValueError when the month has no such day."""
+    month, weekday, nth = rule["month"], rule["weekday"], rule["nth"]
+    if nth < 0:
+        last = date(year + (month == 12), month % 12 + 1, 1).toordinal() - 1
+        last_day = date.fromordinal(last)
+        return date.fromordinal(last - (last_day.weekday() - weekday) % 7)
+    first = date(year, month, 1)
+    return date(year, month, 1 + (weekday - first.weekday()) % 7 + 7 * (nth - 1))
+
+
+def infer_rule(rule: Dict, today: date, past_hint: bool = False) -> date:
+    """The current-cycle day of a yearless weekday rule, placed like ``infer_year``."""
+    return _infer_occurrence(lambda year: rule_date(rule, year), today, past_hint)
+
+
+def occurrence_before(item: Dict, end: date) -> date:
+    """The latest occurrence of a yearless parsed date (month/day or weekday rule) that
+    does not fall after ``end`` (an opening placed in the cycle its deadline closes)."""
+    rule = item.get("rule")
+    for year in (end.year, end.year - 1):
+        try:
+            candidate = rule_date(rule, year) if rule else date(year, item["start"].month, item["start"].day)
+        except ValueError:
+            continue
+        if candidate <= end:
+            return candidate
+    return item["start"]
 
 
 def _infer_date(month: str, day: str, year: Optional[str], nearby_year: Optional[int],
@@ -214,6 +259,23 @@ def parse_dates(text: str, nearby_year: Optional[int] = None, today: Optional[da
         except ValueError:
             continue
         add(match, (value, value), True)
+    for match in _RULE_RE.finditer(text):
+        if not free(match):
+            continue
+        rule = {"nth": _NTH[match.group("nth").lower()], "weekday": _WEEKDAYS.index(match.group("wd").lower()),
+                "month": _month_number(match.group("month"))}
+        year = int(match.group("year")) if match.group("year") else nearby_year
+        try:
+            if year is not None:
+                value, inferred = rule_date(rule, year), False
+            elif today is not None:
+                value, inferred = infer_rule(rule, today, past_hint), True
+            else:
+                continue
+        except ValueError:
+            continue
+        add(match, (value, value), bool(match.group("year")), inferred)
+        results[-1]["rule"] = rule
     day_first_re = re.compile(
         rf"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)?\s*"
         rf"(?P<day>\d{{1,2}}){_ORD}\s+(?:of\s+)?(?P<month>{MONTH_PATTERN})(?:,?\s+(?P<year>20\d{{2}}))?\b", re.I)
@@ -240,14 +302,21 @@ def parse_dates(text: str, nearby_year: Optional[int] = None, today: Optional[da
                             **({"inferred": True} if inferred else {})})
     return sorted(results, key=lambda item: item["span"][0])
 
+# "open through 31 January" is a deadline; "accepted throughout the year" is not.
+_WHOLE_WORD_TOKEN_ENDS = ("through", "thru")
+
+
 def _deadline_cue_matches(sentence: str) -> List[Tuple[int, int, str]]:
     lowered = sentence.casefold()
     matches = []
     for token in APPLICANT_DEADLINE_TOKENS:
         value = token.casefold()
+        whole_word = value.endswith(_WHOLE_WORD_TOKEN_ENDS)
         start = lowered.find(value)
         while start >= 0:
-            matches.append((start, start + len(value), token))
+            end = start + len(value)
+            if not (whole_word and end < len(lowered) and lowered[end].isalnum()):
+                matches.append((start, end, token))
             start = lowered.find(value, start + 1)
     return sorted(set(matches), key=lambda item: (item[0], -(item[1] - item[0])))
 
@@ -316,6 +385,39 @@ def _bare_date(sentence: str) -> bool:
                            sentence.replace(dates[0]["quote"], "")))
 
 
+# An opening paired with a deadline is read from the deadline's own sentence plus at most
+# this many short sentences (table cells, label lines) right before it.
+PAIR_CONTEXT_SENTENCES = 3
+PAIR_CONTEXT_CHARS = 90
+_OPENING_SUBJECT = re.compile(r"\b(?:applic\w*|apply|nominat\w*|registration|submissions?)\b", re.I)
+
+
+def _paired_opening(context: str, deadline: date, nearby_year: Optional[int],
+                    today: Optional[date]) -> Optional[Tuple[date, int]]:
+    """(opening, offset of the sentence that labels it) for the applicant opening ``context``
+    states before the deadline ``deadline``, else None.
+
+    The date's own label must be an opening cue (``date_roles``) for an application,
+    nomination, registration or submission; a yearless opening is placed in the cycle the
+    deadline closes (``occurrence_before``); it must fall before the deadline and at most
+    a year before it."""
+    best = None
+    for item in date_roles(context, nearby_year, today):
+        if item["role"] == "deadline" and deadline in (item["start"], item["end"]):
+            break
+        if item["role"] != "opening" or item["range"] is not None:
+            continue
+        label = context[max(0, item["span"][0] - 60):item["span"][0]]
+        if not _OPENING_SUBJECT.search(label):
+            continue
+        opening = occurrence_before(item, deadline) if item.get("inferred") else item["start"]
+        if opening < deadline and (deadline - opening).days <= 366:
+            cue_at = context.rfind(item["cue"] or "", 0, item["span"][0])
+            stop = context.rfind(". ", 0, cue_at) if cue_at > 0 else -1
+            best = (opening, stop + 2 if stop >= 0 else 0)
+    return best
+
+
 def detect_applicant_windows(text: str, today: Optional[date] = None) -> List[Dict]:
     """Find dated applicant windows while rejecting organizer/mentor dates.
 
@@ -373,14 +475,30 @@ def detect_applicant_windows(text: str, today: Optional[date] = None) -> List[Di
             if not candidate:
                 continue
             parsed = candidate["parsed"]
-            candidates.append({
+            window = {
                 "start": parsed["start"], "end": parsed["end"],
                 "quote": candidate_sentence.strip() if candidate_sentence else parsed["quote"],
                 "date_quote": parsed["quote"],
                 "exact": parsed["exact"] or nearby_year is not None or bool(parsed.get("inferred")),
                 "token": candidate["token"], "deadline_cue": True,
-                "basis": "applicant_deadline_inferred_year" if parsed.get("inferred") else "applicant_deadline",
-            })
+                "basis": ("official_recurring_rule" if parsed.get("rule") else
+                          "applicant_deadline_inferred_year" if parsed.get("inferred") else "applicant_deadline"),
+            }
+            if parsed["start"] == parsed["end"]:
+                # "Application opens. First Tuesday in September. Nomination deadline.
+                # Last Friday in January.": the opening the same block states for this
+                # deadline makes one window (open between the two dates).
+                first = index - 1 if candidate_sentence.startswith(sentence_list[index - 1][2]) and index else index
+                previous = []
+                for item in reversed(sentence_list[max(0, first - PAIR_CONTEXT_SENTENCES):first]):
+                    if len(item[2]) > PAIR_CONTEXT_CHARS:
+                        break
+                    previous.insert(0, item[2])
+                context = " ".join(previous + [window["quote"]])
+                paired = _paired_opening(context, parsed["end"], nearby_year, today)
+                if paired:
+                    window.update(start=paired[0], quote=context[paired[1]:][:300].strip(), opening_paired=True)
+            candidates.append(window)
             continue
         positive = [token for token in APPLICANT_ACTION_TOKENS if token in lowered]
         if not positive:
@@ -611,6 +729,33 @@ def detect_deadline_pattern(text: str, url: str) -> Optional[Dict]:
             return {"month": found[0], "day": found[1], "quote": _clean_quote(sentence), "url": url}
     return None
 
+# "Deadlines vary by country", "application deadlines ... by country of origin will be
+# published here", "each university sets its own deadline": the programme has no single
+# deadline to serve. All three parts must be in one sentence.
+_VARIES_DEADLINE = re.compile(r"\b(?:deadlines?|closing\s+dates?|application\s+(?:dates?|periods?))\b", re.I)
+_VARIES_HOW = re.compile(
+    r"\bvar(?:y|ies|ying)\b|\bdiffer(?:s|ent)?\b|\bdepend(?:s|ing)?\s+on\b|\bown\s+deadlines?\b"
+    r"|\b(?:by|per|for\s+each|each)\s+(?:country|countries|nation|institution|university|campus|embassy|state|region)\b"
+    r"|\bcountry[- ]specific\b", re.I)
+_VARIES_SCOPE = re.compile(r"\b(?:country|countries|nationalit\w*|embass\w*|institutions?|universit\w*|campus\w*"
+                           r"|states?|regions?|host\s+(?:institutions?|universit\w*))\b", re.I)
+_VARIES_NOT = re.compile(r"\b(?:recommend\w*|referee|reference|letters?|tuition|fees?|refund)\b", re.I)
+VARIES_QUOTE_MAX = 300
+
+
+def detect_deadline_varies(text: str) -> Optional[str]:
+    """The sentence stating that the applicant deadline differs by country, institution or
+    campus (no single deadline to serve), else None. A deadline word, a varies/by-country
+    phrase and the scope must all be in one sentence; reference-letter and fee deadlines are
+    not the applicant's."""
+    for _, _, sentence in _sentences(_ABBREV_DOT.sub(r"\1", (text or "").replace("\xa0", " "))):
+        if len(sentence) > VARIES_QUOTE_MAX or _VARIES_NOT.search(sentence):
+            continue
+        if _VARIES_DEADLINE.search(sentence) and _VARIES_HOW.search(sentence) and _VARIES_SCOPE.search(sentence):
+            return _clean_quote(sentence)
+    return None
+
+
 def quote_has_date(quote: Optional[str], iso_date: Optional[str]) -> bool:
     """True when ``quote`` writes out ``iso_date`` (month name/abbrev + day, day +
     month, ISO or numeric forms; the year may come from the quote or the date)."""
@@ -702,6 +847,7 @@ DATE_ROLE_CUES = {
     "deadline": re.compile(
         r"\bdeadlines?\b|\blast\s+(?:date|day)\b|\bclos(?:e|es|ed|ing)\b|\bdue\b|\bcut-?\s?off\b"
         r"|\buntil\b|\btill\b|\bno\s+later\s+than\b"
+        r"|\b(?:open|accepted|accepting\s+applications)\s+(?:through|thru)\b"
         r"|\b(?:apply|submit(?:ted)?|received|register|submissions?)\s+(?:by|before)\b|\bby(?=\s*:?\s*$)"
         r"|\b(?:applications?|registrations?|submissions?|nominations?)\s+(?:period\s+)?end(?:s|ing)?\b|\bends?\s+on\b", re.I),
     "window": re.compile(

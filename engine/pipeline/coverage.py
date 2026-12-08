@@ -247,6 +247,22 @@ def _month_gap(a, b):
     return min(d, 12 - d)
 
 
+def no_deadline_basis(r):
+    """Why a served row legitimately has no current deadline, else ''. From explicit fields only:
+    rolling applications; an official statement that deadlines differ by country, institution or
+    campus (``deadline_basis`` "varies"); or the next cycle of a recurring programme (upcoming with
+    a recorded last deadline, a next-cycle note, a next_cycle basis or a predicted cycle)."""
+    if (r.get("programme_status") or r.get("status")) == "rolling" or r.get("deadline_basis") == "rolling":
+        return "rolling"
+    if r.get("deadline_basis") == "varies":
+        return "varies"
+    if lifecycle.state(r) == lifecycle.UPCOMING and (
+            r.get("last_deadline") or r.get("next_cycle_hint") or r.get("deadline_basis") == "next_cycle"
+            or lifecycle.is_predicted(r)):
+        return "next_cycle"
+    return ""
+
+
 def wrong_reason(item, r):
     """Why a SERVED row is wrong for the benchmark item, else ''."""
     domains = [item["domain"]] + list(item.get("extra_domains") or [])
@@ -258,10 +274,9 @@ def wrong_reason(item, r):
     close = item.get("closes_month")
     if close is None:
         return ""
-    rolling = (r.get("programme_status") or r.get("status")) == "rolling"
     d = _as_date(r.get("deadline") or r.get("registration_deadline"))
     if d is None:
-        return "" if rolling else "wrong:no_deadline"
+        return "" if no_deadline_basis(r) else "wrong:no_deadline"
     if item.get("cycle_basis") == "official_page" and _month_gap(d.month, close) > DATE_TOLERANCE_MONTHS:
         return "wrong:dates"
     return ""

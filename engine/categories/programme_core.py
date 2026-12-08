@@ -18,6 +18,7 @@ from html.parser import HTMLParser
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
+from core import deadline_followup as followup
 from core import lifecycle, pagetext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
@@ -36,6 +37,7 @@ from core.opportunity_text import (  # noqa: F401 - re-exported for existing cal
     closing_from_opening_quote,
     detect_applicant_windows,
     detect_deadline_pattern,
+    detect_deadline_varies,
     detect_opens_pattern,
     is_quality_evidence,
     official_opening_quote,
@@ -431,7 +433,8 @@ def _hop_page_matches_seed(seed: Dict, hop_url: str, hop_text: str) -> bool:
 
 
 def _hop_links(html: str, base_url: str, limit: int = HOP_LINK_LIMIT) -> List[str]:
-    """Return a small, same-origin set of likely programme-information links."""
+    """Return a small, same-origin set of likely programme-information links (never a news,
+    blog, press, event or people page: ``deadline_followup.is_news_path``)."""
     parser = _HopLinkParser()
     parser.feed(html or "")
     base = urlparse(base_url)
@@ -461,7 +464,7 @@ def _hop_links(html: str, base_url: str, limit: int = HOP_LINK_LIMIT) -> List[st
         target_url = target._replace(fragment="").geturl()
         if target_url == base_without_fragment or target_url in seen:
             continue
-        if target.path.casefold().endswith(HOP_LINK_EXTENSIONS):
+        if target.path.casefold().endswith(HOP_LINK_EXTENSIONS) or followup.is_news_path(target_url):
             continue
         haystack = "{} {}".format(href, anchor).casefold()
         spaced = _hop_haystack(href, anchor)
@@ -796,6 +799,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
                 record["deadline_basis"] = "next_cycle"
                 lifecycle.initial(record, lifecycle.UPCOMING)
                 return record, _observation(seed, checked, "actionable", "recurring programme; curated cycle note", evidence)
+            _mark_deadline_varies(record, text, seed["official_url"])
             return record, _observation(seed, checked, "needs_confirmation", "official formal programme page; current status or deadline is not stated", evidence)
         if status == "closed" and windows and config.next_cycle and formal:
             last_deadline = windows[0]["end"]
@@ -862,7 +866,8 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         evidence["deadline"] = _evidence(window["quote"], seed["official_url"])
         if window.get("deadline_cue"):
             record["deadline"] = window["end"].isoformat()
-            record["opening_date"] = None
+            # An opening the same block states for this deadline (``opening_paired``) stays.
+            record["opening_date"] = window["start"].isoformat() if window.get("opening_paired") else None
         if record.get("deadline") is None and record.get("opening_date") and not window.get("opening_only"):
             deadline_evidence = evidence.get("deadline", {})
             opening_evidence = evidence.get("opening_date", {})
@@ -900,7 +905,21 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     if status == "open" and window is None:
         # A bare "applications are open" sentence has no date to confirm.
         record["status_dated"] = False
+    if status != "rolling":
+        _mark_deadline_varies(record, text, seed["official_url"])
     return record, _observation(seed, checked, "actionable", "generic evidence-based applicant window", evidence)
+
+
+def _mark_deadline_varies(record: Dict, text: str, url: str) -> None:
+    """A record with no deadline whose page states that deadlines differ by country,
+    institution or campus: ``deadline_basis`` "varies", the sentence as evidence."""
+    if record.get("deadline"):
+        return
+    quote = detect_deadline_varies(text)
+    evidence = _evidence(quote, url) if quote else {}
+    if evidence:
+        record["deadline_basis"] = "varies"
+        record.setdefault("official_evidence", {})["deadline_varies"] = evidence
 
 
 def past_deadline_windows(html: str, captured_on: date) -> List[Dict]:
@@ -1369,12 +1388,50 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
             row["verification_flag"] = expiry_reason
         else:
             row.pop("verification_flag", None)
+            status = _dates_from_verified_quote(row, verification, status, today)
             # A fresh (or reconfirmed) hand verification is authoritative: it settles
             # the row's state (and clears any earlier "check the source" flag).
             _settle_verified_state(row, status, now_value, today)
         if config.record_type == "hackathon":
             row["status"] = row.get("programme_status")
     return result
+
+
+def _dates_from_verified_quote(row: Dict, verification: Dict, status: Optional[str],
+                               today: Optional[date]) -> Optional[str]:
+    """Dates a fresh or reconfirmed record's own status quote states, when the record gives none.
+
+    The quote is re-read on the official page each run (``recheck_official_urls``). Its applicant
+    deadline (the parser's rules: an opening is never a deadline; a yearless date or an official
+    recurring rule such as "last Friday in January" is the current cycle's) becomes the row's
+    deadline with the quote as evidence and the window's ``deadline_basis``. The status then
+    follows from the dates when the quote states both the opening and the deadline, or when the
+    deadline has passed; otherwise the record's status stands. A closed record is left alone.
+    Returns the status to settle."""
+    if today is None or status in VERIFIED_CLOSED_STATUSES:
+        return status
+    if any(verification.get(field) not in (None, "") for field in ("deadline", "opening_date")):
+        return status
+    evidence = verification.get("official_evidence") or {}
+    entry = next((evidence[key] for key in ("status", "programme_status") if isinstance(evidence.get(key), dict)), {})
+    quote, url = str(entry.get("quote") or ""), str(entry.get("url") or "")
+    window = next((w for w in detect_applicant_windows(quote, today) if w.get("deadline_cue")), None) if quote and url else None
+    if window is None:
+        return status
+    row_evidence = row.setdefault("official_evidence", {})
+    row["deadline"] = window["end"].isoformat()
+    row["deadline_basis"] = window.get("basis") or "applicant_deadline"
+    row_evidence["deadline"] = {"quote": quote, "url": url}
+    if window.get("opening_paired"):
+        row["opening_date"] = window["start"].isoformat()
+        opening = official_opening_quote(quote, row["opening_date"])
+        row["opens_quote_dated"] = bool(opening)
+        row_evidence["opening_date"] = {"quote": opening or quote, "url": url}
+    derived = classify_status(quote, [window], today, True, None)
+    if derived == "closed" or (window.get("opening_paired") and derived in ("open", "opening_soon")):
+        status = derived
+        row["programme_status"] = derived
+    return status
 
 
 def _settle_verified_state(row: Dict, status: Optional[str], now: str, today: Optional[date]) -> None:
@@ -2237,6 +2294,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     }
     hop_budget = [0]
     hop_cache: Dict = {}
+    followups = DeadlineFollowups(followups_path(observations_path or config.observations_path))
     rejected_seed_urls = set()
 
     def process(seed: Dict) -> Dict:
@@ -2295,6 +2353,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                     first_record = record
                     record, observation = _follow_hops(
                         seed, html, final_url, record, observation, fetch, checked_at, config, hop_budget, hop_cache,
+                        followups,
                     )
                     if record is not None and first_record is not None and record is not first_record:
                         for key in enrich.ENRICH_KEYS:
@@ -2370,6 +2429,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
             print(official_listings.log_line(config.category, read), flush=True)
         records.extend(listing_run.records)
         observations.extend(listing_run.observations)
+    followups.save()
     _update_generated_dead_strikes(config, observations)
     _merge_routed_research_seeds(routed_research)
     status_counts = Counter()
@@ -2522,15 +2582,159 @@ def _merge_hop_facts(record: Dict, facts: Dict, hop_url: str) -> Dict:
     return record
 
 
+class DeadlineFollowups:
+    """Per-row retry state of the deadline follow-up (``core.deadline_followup``), keyed by
+    programme_id and stored next to the category's observations file
+    (``<stem>_deadline_followups.json``). Thread-safe; ``save`` writes it atomically."""
+
+    def __init__(self, path: Optional[str] = None):
+        self.path = path
+        self._lock = threading.Lock()
+        loaded = _load_json(path, {}) if path else {}
+        self.records: Dict[str, Dict] = loaded if isinstance(loaded, dict) else {}
+
+    def due(self, key: str, today: date) -> bool:
+        with self._lock:
+            return followup.due(self.records.get(key), today)
+
+    def record(self, key: str, outcome: str, today: date, url: Optional[str] = None) -> None:
+        with self._lock:
+            self.records[key] = followup.next_record(outcome, today, self.records.get(key), url)
+
+    def save(self) -> None:
+        if self.path:
+            _atomic_json(self.path, dict(sorted(self.records.items())))
+
+
+def followups_path(observations_path: Optional[str]) -> Optional[str]:
+    """``x_observations.json`` -> ``x_deadline_followups.json`` in the same folder."""
+    if not observations_path:
+        return None
+    folder, name = os.path.split(observations_path)
+    stem = name[:-len("_observations.json")] if name.endswith("_observations.json") else os.path.splitext(name)[0]
+    return os.path.join(folder, stem + "_deadline_followups.json")
+
+
+_HOP_CAPPED = object()
+
+
+def _hop_fetch(hop_url: str, fetch: Callable[[str], str], hop_budget: List[int], cache: Dict):
+    """(html, final_url) of a sub-page through the run's cache and request cap; ``_HOP_CAPPED``
+    when the cap is spent. Fetch errors propagate."""
+    if hop_url in cache:
+        fetched = cache[hop_url]
+    else:
+        with _HOP_LOCK:
+            over_budget = hop_budget[0] >= _hop_fetch_limit()
+            if not over_budget:
+                hop_budget[0] += 1
+        if over_budget:
+            return _HOP_CAPPED
+        fetched = fetch(hop_url)
+        cache[hop_url] = fetched
+    return fetched if isinstance(fetched, tuple) else (fetched, None)
+
+
+def _promote_hop(seed: Dict, hop_record: Optional[Dict], hop_observation: Dict, hop_url: str,
+                 checked_value: datetime, config: ProgrammeConfig) -> Optional[Tuple[Dict, Dict, bool]]:
+    """(record, observation, dated) built from a date page's parse, kept on the seed's
+    official_url with the page's quotes as evidence; None when the page states nothing
+    usable. Open / rolling / opening-soon pages promote (``dated`` when a date backs them);
+    a passed applicant deadline promotes a closed record, or the next cycle (upcoming with
+    ``last_deadline``) when the category tracks recurring programmes."""
+    status = hop_record.get("programme_status") if hop_record else None
+    dated = _has_dated_evidence(hop_record, hop_observation)
+    if status in ("open", "rolling", "opening_soon") or (status == "upcoming" and hop_record.get("last_deadline")):
+        promoted = deepcopy(hop_record)
+        promoted.update({
+            "programme_id": seed["programme_id"],
+            "programme_name": seed["programme_name"],
+            "organizer": seed["organizer"],
+            "official_url": seed["official_url"],
+            "official_evidence": _rewrite_hop_evidence(promoted.get("official_evidence", {}), hop_url),
+        })
+        if status != "upcoming":
+            promoted["status_dated"] = dated
+        reason = "{}; second-hop evidence from {}".format(hop_observation.get("reason", "actionable"), hop_url)
+        observation = _observation(seed, hop_observation["checked_at"], hop_observation["state"], reason, promoted["official_evidence"])
+        return promoted, observation, dated or status == "upcoming"
+    if hop_observation.get("state") == "closed" and dated:
+        promoted = _closed_hop_record(seed, hop_observation, checked_value, hop_url, config)
+        if promoted:
+            reason = "{}; second-hop evidence from {}".format(hop_observation.get("reason", "closed"), hop_url)
+            return promoted, _observation(seed, hop_observation["checked_at"], "closed", reason, promoted["official_evidence"]), True
+    return None
+
+
+def _date_followup(seed: Dict, html: str, base_url: str, record: Optional[Dict], observation: Dict,
+                   fetch: Callable[[str], str], checked_value: datetime, config: ProgrammeConfig,
+                   hop_budget: List[int], cache: Dict, followups: Optional[DeadlineFollowups]) -> Tuple[Optional[Dict], Dict]:
+    """Deadline follow-up for a page that states no dated status: read at most
+    ``followup.DATE_PAGES`` same-site pages linked as dates / deadlines / timeline / how to
+    apply / FAQ (robots respected, the run's request cap and polite fetch), and take the first
+    one about this programme whose own parse states a dated status. The page parse applies the
+    usual date roles: an opening or event date is never a deadline. A failed, refused or capped
+    read changes nothing; the outcome only sets when the row is due again."""
+    today = checked_value.date()
+    key = str(seed.get("programme_id") or seed.get("official_url"))
+    if followups is not None and not followups.due(key, today):
+        return record, observation
+    _text_unused, page_links = _text(html)
+    result_record, result_observation = record, observation
+    outcome, found_url, capped = "not_found", None, False
+    for hop_url in followup.date_links(page_links, base_url, followup.DATE_PAGES):
+        try:
+            allowed, _why = robots.allowed(hop_url)
+        except Exception:
+            allowed = False
+        if not allowed:
+            outcome = "blocked" if outcome == "not_found" else outcome
+            continue
+        try:
+            fetched = _hop_fetch(hop_url, fetch, hop_budget, cache)
+        except Exception as exc:
+            bucket = _fetch_failure_bucket("{}: {}".format(type(exc).__name__, exc))
+            outcome = "blocked" if bucket in BLOCKED_READS else "fetch_failed"
+            continue
+        if fetched is _HOP_CAPPED:
+            capped = True
+            break
+        hop_html, hop_final_url = fetched
+        if not hop_html:
+            outcome = "fetch_failed"
+            continue
+        if not (followup.names_programme(hop_html, hop_url, seed.get("programme_name", ""), seed.get("organizer", ""),
+                                         seed.get("official_url", ""))
+                and _hop_page_matches_seed(seed, hop_url, hop_html)):
+            continue
+        hop_seed = dict(seed, official_url=hop_url)
+        try:
+            hop_record, hop_observation = parse_programme(hop_seed, hop_html, checked_value, hop_final_url, config=config)
+        except Exception:
+            continue
+        promoted = _promote_hop(seed, hop_record, hop_observation, hop_url, checked_value, config)
+        if not promoted:
+            continue
+        result_record, result_observation, dated = promoted
+        if dated:
+            outcome, found_url = "found", hop_url
+            break
+    if followups is not None and not (capped and outcome == "not_found"):
+        followups.record(key, outcome, today, found_url)
+    return result_record, result_observation
+
+
 def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Optional[Dict], observation: Dict,
                  fetch: Callable[[str], str], checked_at: Optional[datetime], config: ProgrammeConfig,
-                 hop_budget: List[int], hop_cache: Optional[Dict] = None) -> Tuple[Optional[Dict], Dict]:
-    """Follow up to HOP_LINK_LIMIT same-origin info sub-pages and merge their facts.
+                 hop_budget: List[int], hop_cache: Optional[Dict] = None,
+                 followups: Optional[DeadlineFollowups] = None) -> Tuple[Optional[Dict], Dict]:
+    """Same-site sub-pages of an official page, in two steps that share one cache and the
+    run's request cap (``XLAKE_PROGRAMME_HOP_LIMIT``):
 
-    Dates/status come from the first sub-page that yields dated evidence (structured
-    data is preferred by parse_programme); eligibility/funding/application_url are
-    filled in from any matching sub-page. official_url always stays the seed page.
-    ``hop_cache`` memoises fetched sub-pages for the run; cached pages are free.
+    1. Dates (``_date_followup``): when the page states no dated status, the deadline
+       follow-up reads its date pages; due per row (``DeadlineFollowups``).
+    2. Facts: up to HOP_LINK_LIMIT same-origin info pages fill still-missing
+       eligibility / funding / application_url. official_url always stays the seed page.
     """
     first_page_needs_hop = (
         observation.get("state") == "non_actionable"
@@ -2548,7 +2752,9 @@ def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Option
     checked_value = checked_at or datetime.now(timezone.utc)
     cache = hop_cache if hop_cache is not None else {}
     result_record, result_observation = record, observation
-    dates_resolved = not first_page_needs_hop
+    if first_page_needs_hop:
+        result_record, result_observation = _date_followup(
+            seed, html, base_url, record, observation, fetch, checked_value, config, hop_budget, cache, followups)
     pending_facts: List[Tuple[str, Dict]] = []
     for hop_url in _hop_links(html, base_url, HOP_LINK_LIMIT):
         try:
@@ -2558,62 +2764,16 @@ def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Option
         if not allowed:
             continue
         try:
-            if hop_url in cache:
-                fetched = cache[hop_url]
-            else:
-                with _HOP_LOCK:
-                    over_budget = hop_budget[0] >= _hop_fetch_limit()
-                    if not over_budget:
-                        hop_budget[0] += 1
-                if over_budget:
-                    break
-                fetched = fetch(hop_url)
-                cache[hop_url] = fetched
-            hop_html, hop_final_url = fetched if isinstance(fetched, tuple) else (fetched, None)
-            if not hop_html:
+            fetched = _hop_fetch(hop_url, fetch, hop_budget, cache)
+            if fetched is _HOP_CAPPED:
+                break
+            hop_html, hop_final_url = fetched
+            if not hop_html or not _hop_page_matches_seed(seed, hop_url, hop_html):
                 continue
-            hop_seed = dict(seed)
-            hop_seed["official_url"] = hop_url
-            hop_record, hop_observation = parse_programme(
-                hop_seed, hop_html, checked_value, hop_final_url, config=config,
-            )
-        except Exception:
-            continue
-        if not _hop_page_matches_seed(seed, hop_url, hop_html):
-            continue
-        try:
             hop_text, hop_links = _text(hop_html)
-            facts = enrich.enrich_fields(hop_html, hop_text, hop_url, hop_final_url, hop_links)
-            pending_facts.append((hop_url, facts))
+            pending_facts.append((hop_url, enrich.enrich_fields(hop_html, hop_text, hop_url, hop_final_url, hop_links)))
         except Exception:
-            pass
-        if dates_resolved:
             continue
-        status = hop_record.get("programme_status") if hop_record else None
-        dated = _has_dated_evidence(hop_record, hop_observation)
-        if status in ("open", "rolling", "opening_soon"):
-            promoted = deepcopy(hop_record)
-            promoted.update({
-                "programme_id": seed["programme_id"],
-                "programme_name": seed["programme_name"],
-                "organizer": seed["organizer"],
-                "official_url": seed["official_url"],
-                "official_evidence": _rewrite_hop_evidence(promoted.get("official_evidence", {}), hop_url),
-            })
-            promoted["status_dated"] = dated
-            reason = "{}; second-hop evidence from {}".format(hop_observation.get("reason", "actionable"), hop_url)
-            result_record = promoted
-            result_observation = _observation(seed, hop_observation["checked_at"], hop_observation["state"], reason, promoted["official_evidence"])
-            if dated:
-                dates_resolved = True
-            continue
-        if hop_observation.get("state") == "closed" and dated:
-            promoted = _closed_hop_record(seed, hop_observation, checked_value, hop_url, config)
-            if promoted:
-                reason = "{}; second-hop evidence from {}".format(hop_observation.get("reason", "closed"), hop_url)
-                result_record = promoted
-                result_observation = _observation(seed, hop_observation["checked_at"], "closed", reason, promoted["official_evidence"])
-                dates_resolved = True
     if result_record is not None:
         for hop_url, facts in pending_facts:
             _merge_hop_facts(result_record, facts, hop_url)

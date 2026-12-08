@@ -18,7 +18,8 @@ source date fields a hackathon row was built from). Each row gets one class:
   no_quote                  the row has no evidence quote for its deadline
   range_start               the deadline is the first date of a range
   year_rolled               the quote states no year for the date and the deadline is not
-                            the current cycle ``infer_year`` gives at the row's check (a
+                            the current cycle ``infer_year`` (or ``infer_rule`` for a
+                            weekday rule) gives at the row's check (a
                             date that passed weeks ago, served as next year's)
   ambiguous                 no cue labels the date, or a single date under a window label
 
@@ -37,7 +38,7 @@ from datetime import date, datetime
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core.opportunity_text import date_roles, infer_year  # noqa: E402
+from core.opportunity_text import date_roles, infer_rule, infer_year  # noqa: E402
 from pipeline import coverage, rowshape  # noqa: E402
 
 CLASSES = ("ok", "opening_date_as_deadline", "event_date_as_deadline", "date_not_in_quote",
@@ -124,7 +125,8 @@ def classify(row, today=None):
     if cls == "ok" and not _YEAR.search(item.get("quote") or ""):
         checked = _checked(row, today)
         try:
-            current = infer_year(want.month, want.day, checked)
+            # An official recurring rule ("last Friday in January") names a different day each year.
+            current = infer_rule(item["rule"], checked) if item.get("rule") else infer_year(want.month, want.day, checked)
         except ValueError:
             current = want
         if current != want:
