@@ -278,7 +278,7 @@ def parse_dates(text: str, nearby_year: Optional[int] = None, today: Optional[da
         results[-1]["rule"] = rule
     day_first_re = re.compile(
         rf"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)?\s*"
-        rf"(?P<day>\d{{1,2}}){_ORD}\s+(?:of\s+)?(?P<month>{MONTH_PATTERN})(?:,?\s+(?P<year>20\d{{2}}))?\b", re.I)
+        rf"(?P<day>\d{{1,2}}){_ORD}(?:\s+(?:of\s+)?|-)(?P<month>{MONTH_PATTERN})(?:(?:,?\s+|-)(?P<year>20\d{{2}}))?\b", re.I)
     for match in day_first_re.finditer(text):
         if not free(match):
             continue
@@ -325,12 +325,27 @@ def _deadline_cue_matches(sentence: str) -> List[Tuple[int, int, str]]:
             start = lowered.find(value, start + 1)
     return sorted(set(matches), key=lambda item: (item[0], -(item[1] - item[0])))
 
+def _closed_not_ahead(parsed: Dict, token: str, nearby_year: Optional[int], today: Optional[date]) -> Dict:
+    """"Applications closed on 2 December" read on 8 December: a deadline the cue itself
+    says has closed is never after the read, even when the page names a later year
+    nearby (a programme year: "Applications for the 2027 programme have closed").
+    The yearless date is then placed as past-tense text (its last occurrence)."""
+    if (today is None or nearby_year is None or "closed" not in token.casefold()
+            or parsed["end"] <= today or re.search(r"\b20\d{2}\b", parsed["quote"])):
+        return parsed
+    redo = parse_dates(parsed["quote"], None, today, True)
+    if len(redo) != 1:
+        return parsed
+    return dict(parsed, start=redo[0]["start"], end=redo[0]["end"], inferred=True)
+
+
 def _deadline_candidate(sentence: str, nearby_year: Optional[int] = None, today: Optional[date] = None) -> Optional[Dict]:
     """Return the first non-excluded deadline cue with a nearby date."""
     for cue_start, cue_end, token in _deadline_cue_matches(sentence):
         tail = sentence[cue_end:min(len(sentence), cue_end + 100)]
         past = bool(_PAST_HINT.search(sentence[max(0, cue_start - 30):cue_end] + " " + tail))
         for parsed in parse_dates(tail, nearby_year, today, past):
+            parsed = _closed_not_ahead(parsed, token, nearby_year, today)
             date_start = cue_end + parsed["span"][0]
             before_date = sentence[max(0, date_start - 60):date_start].casefold()
             if any(exclusion in before_date for exclusion in _DEADLINE_EXCLUSION_TOKENS):
@@ -423,8 +438,12 @@ def _paired_opening(context: str, deadline: date, nearby_year: Optional[int],
     return best
 
 
-def detect_applicant_windows(text: str, today: Optional[date] = None) -> List[Dict]:
+def detect_applicant_windows(text: str, today: Optional[date] = None,
+                             page_year: Optional[int] = None) -> List[Dict]:
     """Find dated applicant windows while rejecting organizer/mentor dates.
+
+    ``page_year``: when ``text`` is a quote cut from a page, a year that page stated
+    near it; used where ``text`` itself states no year (as ``nearby_year``).
 
     Every date keeps the role of its own label (``date_roles``): a date labelled as
     an opening ("Applications open 7 January") or an event (results, interviews,
@@ -443,8 +462,9 @@ def detect_applicant_windows(text: str, today: Optional[date] = None) -> List[Di
         candidate_sentence = sentence[:min(organizer_positions)] if organizer_positions else sentence
         deadline_cues = _deadline_cue_matches(candidate_sentence)
         if deadline_cues:
-            nearby_year = _year_near(normalized, start)
+            nearby_year = _year_near(normalized, start) or page_year
             candidate = _deadline_candidate(candidate_sentence, nearby_year, today)
+            consumed = 1
             if not candidate and not organizer_positions and index + 1 < len(sentence_list):
                 # "Application deadline" / "January 15, 2027" rendered as two table cells.
                 following = sentence_list[index + 1][2]
@@ -453,6 +473,22 @@ def detect_applicant_windows(text: str, today: Optional[date] = None) -> List[Di
                     candidate = _deadline_candidate(combined, nearby_year, today)
                     if candidate:
                         candidate_sentence = combined
+                        consumed = 2
+            if candidate and not organizer_positions and index and _bare_date(sentence_list[index - 1][2]):
+                # "30 November 2026. Application last date. 10 December 2026. Screening
+                # Test.": a date-first timeline, one line per cell. The whole block (the
+                # date cell before, the label cell after) decides which date the cue labels.
+                block = [sentence_list[index - 1][2], candidate_sentence]
+                if index >= 2 and len(sentence_list[index - 2][2]) <= 60 \
+                        and not parse_dates(sentence_list[index - 2][2], 2000):
+                    block.insert(0, sentence_list[index - 2][2])  # the first date's own label cell
+                after = index + consumed
+                if after < len(sentence_list) and len(sentence_list[after][2]) <= 60 \
+                        and not parse_dates(sentence_list[after][2], 2000):
+                    block.append(sentence_list[after][2])
+                block_text = " ".join(block)
+                if _not_a_deadline(_role_of(block_text, candidate["parsed"]["start"], nearby_year, today)):
+                    candidate_sentence = block_text
             if candidate and _not_a_deadline(_role_of(candidate_sentence, candidate["parsed"]["start"], nearby_year, today)):
                 # "Application last date: 10 December: Screening Test" in a date-first
                 # timeline, or "Deadlines: ... Starts 25 January": the date after the cue
@@ -511,7 +547,7 @@ def detect_applicant_windows(text: str, today: Optional[date] = None) -> List[Di
         # A page may put an applicant event and an organizer event in one
         # rendered block. Only the text attached to the applicant token is a
         # candidate; an organizer-only block never reaches this point.
-        nearby_year = _year_near(normalized, start)
+        nearby_year = _year_near(normalized, start) or page_year
         dated_text = candidate_sentence
         dates = parse_dates(candidate_sentence, nearby_year, today)
         if not dates:
