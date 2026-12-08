@@ -14,12 +14,13 @@ from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
+from html import unescape as _html_unescape
 from html.parser import HTMLParser
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from core import deadline_followup as followup
-from core import lifecycle, pagetext, recheck, robots, shards
+from core import lifecycle, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -946,6 +947,23 @@ def _default_fetch(url: str) -> Tuple[str, str]:
     return webfetch.fetch_html(url)
 
 
+def _default_pdf_fetch(url: str) -> Tuple[str, str]:
+    """(page, final_url) of an official PDF read as text (``core.pdftext.to_html``) through the
+    polite fetch (robots, throttle). Raises like ``fetch_html``; a PDF that is too large or
+    has no readable text, or a run without ``pdftotext``, raises ``pdf_skip:<reason>``
+    (no request is made when the binary is missing)."""
+    from core import webfetch
+    if not pdftext.available():
+        raise RuntimeError(pdftext.SKIP_PREFIX + "no_pdftotext")
+    return webfetch.fetch_html(url, read_pdf=True)
+
+
+def _recheck_fetch_default(url: str):
+    """``webfetch.fetch_page`` that reads a PDF evidence page as its text (``read_pdf``)."""
+    from core import webfetch
+    return webfetch.fetch_page(url, read_pdf=pdftext.available())
+
+
 def _atomic_json(path: str, value) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=".programmes-", dir=os.path.dirname(path))
@@ -1083,8 +1101,9 @@ NO_RECHECK = RecheckResult(flags={}, reconfirmed={})
 
 
 def _recheck_body(html: str) -> str:
-    """Page text as the recheck compares it: tags dropped, whitespace collapsed, lowercase."""
-    return " ".join(re.sub(r"<[^>]+>", " ", html).split()).lower()
+    """Page text as the recheck compares it: tags dropped, entities decoded, whitespace
+    collapsed, lowercase."""
+    return " ".join(_html_unescape(re.sub(r"<[^>]+>", " ", html)).split()).lower()
 
 
 def _recheck_quote(quote: str) -> str:
@@ -1106,11 +1125,11 @@ def recheck_official_urls(verifications: Iterable[Dict], fetch: Optional[Callabl
     text, and every evidence quote is found (same normalisation) on the page it cites.
     Network errors, blocks, robots refusals, partial reads or a missing quote give neither
     (a failed read never changes state). ``fetch(url) -> (status, final, html, err)``;
-    each url is fetched once per call.
+    each url is fetched once per call. The default fetch reads a PDF evidence url as its
+    text (``core.pdftext``), so a quote taken from an official PDF is found the same way.
     """
     if fetch is None:
-        from core import webfetch
-        fetch = webfetch.fetch_page
+        fetch = _recheck_fetch_default
     check_time = _timestamp(checked_at) or datetime.now(timezone.utc).isoformat(timespec="seconds")
     pages: Dict[str, Tuple[Optional[int], str]] = {}
 
@@ -2322,9 +2341,11 @@ def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> List[D
 
 
 def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetch, checked_at: Optional[datetime] = None, lake_path: str = OPPORTUNITIES_PATH, observations_path: Optional[str] = None,
-            recheck_fetch: Optional[Callable] = None) -> Dict:
+            recheck_fetch: Optional[Callable] = None, pdf_fetch: Optional[Callable] = None) -> Dict:
     """recheck_fetch is the status-aware fetch for re-checking hand-verified URLs (see
     recheck_official_urls); None uses the real one. Tests inject it to stay offline.
+    pdf_fetch reads a linked official PDF as text for the deadline follow-up
+    (``_default_pdf_fetch`` when None; it makes no request without ``pdftotext``).
     The result's "recheck" (a RecheckResult) lets category wrappers re-apply
     verifications with this run's flags and reconfirmations."""
     # One clock for the whole run: parsing, merge, retirement, verification expiry and dedupe.
@@ -2347,6 +2368,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     }
     hop_budget = [0]
     hop_cache: Dict = {}
+    pdf_fetch = pdf_fetch or _default_pdf_fetch
     followups = DeadlineFollowups(followups_path(observations_path or config.observations_path))
     rejected_seed_urls = set()
 
@@ -2408,7 +2430,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                     first_record = record
                     record, observation = _follow_hops(
                         seed, html, final_url, record, observation, fetch, checked_at, config, hop_budget, hop_cache,
-                        followups,
+                        followups, pdf_fetch,
                     )
                     if record is not None and first_record is not None and record is not first_record:
                         for key in enrich.ENRICH_KEYS:
@@ -2678,11 +2700,13 @@ def followups_path(observations_path: Optional[str]) -> Optional[str]:
 _HOP_CAPPED = object()
 
 
-def _hop_fetch(hop_url: str, fetch: Callable[[str], str], hop_budget: List[int], cache: Dict):
-    """(html, final_url) of a sub-page through the run's cache and request cap; ``_HOP_CAPPED``
-    when the cap is spent. Fetch errors propagate."""
-    if hop_url in cache:
-        fetched = cache[hop_url]
+def _hop_fetch(hop_url: str, fetch: Callable[[str], str], hop_budget: List[int], cache: Dict,
+               key: Optional[str] = None):
+    """(html, final_url) of a sub-page through the run's cache (under ``key``, default the
+    url) and request cap; ``_HOP_CAPPED`` when the cap is spent. Fetch errors propagate."""
+    key = key or hop_url
+    if key in cache:
+        fetched = cache[key]
     else:
         with _HOP_LOCK:
             over_budget = hop_budget[0] >= _hop_fetch_limit()
@@ -2691,7 +2715,7 @@ def _hop_fetch(hop_url: str, fetch: Callable[[str], str], hop_budget: List[int],
         if over_budget:
             return _HOP_CAPPED
         fetched = fetch(hop_url)
-        cache[hop_url] = fetched
+        cache[key] = fetched
     return fetched if isinstance(fetched, tuple) else (fetched, None)
 
 
@@ -2739,15 +2763,19 @@ def _page_dates(seed: Dict, hop_url: str, hop_html: str, hop_final_url: Optional
 
 def _date_followup(seed: Dict, html: str, base_url: str, record: Optional[Dict], observation: Dict,
                    fetch: Callable[[str], str], checked_value: datetime, config: ProgrammeConfig,
-                   hop_budget: List[int], cache: Dict, followups: Optional[DeadlineFollowups]
+                   hop_budget: List[int], cache: Dict, followups: Optional[DeadlineFollowups],
+                   pdf_fetch: Optional[Callable[[str], Tuple[str, str]]] = None
                    ) -> Tuple[Optional[Dict], Dict, bool]:
     """Deadline follow-up for a page that states no dated status: read at most
     ``followup.DATE_PAGES`` same-site pages linked as dates / deadlines / timeline / how to
-    apply / FAQ (robots respected, the run's request cap and polite fetch), and take the first
-    one about this programme whose own parse states a dated status. The page parse applies the
-    usual date roles: an opening or event date is never a deadline. A failed, refused or capped
-    read changes nothing; the outcome only sets when the row is due again.
-    Returns (record, observation, dated)."""
+    apply / FAQ, then (with ``pdf_fetch``) same-site PDFs linked as a call, notification,
+    dates or guidelines (``followup.followup_links``; robots respected, the run's request cap
+    and polite fetch), and take the first one about this programme whose own parse states a
+    dated status. The parse applies the usual date roles: an opening or event date is never a
+    deadline. A PDF counts only when it was read as PDF text, its first pages name the
+    programme (``followup.pdf_names_programme``) and its dates give a dated status; a PDF that
+    is too large or has no text is skipped. A failed, refused or capped read changes nothing;
+    the outcome only sets when the row is due again. Returns (record, observation, dated)."""
     today = checked_value.date()
     key = str(seed.get("programme_id") or seed.get("official_url"))
     if followups is not None and not followups.due(key, today):
@@ -2755,7 +2783,12 @@ def _date_followup(seed: Dict, html: str, base_url: str, record: Optional[Dict],
     _text_unused, page_links = _text(html)
     result_record, result_observation = record, observation
     outcome, found_url, capped = "not_found", None, False
-    for hop_url in followup.date_links(page_links, base_url, followup.DATE_PAGES):
+    if pdf_fetch is None:
+        targets = [(url, "page") for url in followup.date_links(page_links, base_url, followup.DATE_PAGES)]
+    else:
+        targets = followup.followup_links(page_links, base_url, followup.DATE_PAGES)
+    for hop_url, kind in targets:
+        is_pdf = kind == "pdf"
         try:
             allowed, _why = robots.allowed(hop_url)
         except Exception:
@@ -2764,8 +2797,13 @@ def _date_followup(seed: Dict, html: str, base_url: str, record: Optional[Dict],
             outcome = "blocked" if outcome == "not_found" else outcome
             continue
         try:
-            fetched = _hop_fetch(hop_url, fetch, hop_budget, cache)
+            if is_pdf:
+                fetched = _hop_fetch(hop_url, pdf_fetch, hop_budget, cache, key="pdf " + hop_url)
+            else:
+                fetched = _hop_fetch(hop_url, fetch, hop_budget, cache)
         except Exception as exc:
+            if is_pdf and str(exc).startswith(pdftext.SKIP_PREFIX):
+                continue  # too large, a scan or no pdftotext: skipped, never a failed read
             bucket = _fetch_failure_bucket("{}: {}".format(type(exc).__name__, exc))
             outcome = "blocked" if bucket in BLOCKED_READS else "fetch_failed"
             continue
@@ -2776,13 +2814,18 @@ def _date_followup(seed: Dict, html: str, base_url: str, record: Optional[Dict],
         if not hop_html:
             outcome = "fetch_failed"
             continue
-        if not (followup.names_programme(hop_html, hop_url, seed.get("programme_name", ""), seed.get("organizer", ""),
-                                         seed.get("official_url", ""))
-                and _hop_page_matches_seed(seed, hop_url, hop_html)):
+        if is_pdf:
+            if not (pdftext.is_pdf_page(hop_html)
+                    and followup.pdf_names_programme(pdftext.page_head(hop_html), seed.get("programme_name", ""),
+                                                     seed.get("organizer", ""))):
+                continue
+        elif not (followup.names_programme(hop_html, hop_url, seed.get("programme_name", ""), seed.get("organizer", ""),
+                                           seed.get("official_url", ""))
+                  and _hop_page_matches_seed(seed, hop_url, hop_html)):
             continue
         promoted = _page_dates(seed, hop_url, hop_html, hop_final_url, checked_value, config)
-        if not promoted:
-            continue
+        if not promoted or (is_pdf and not promoted[2]):
+            continue  # an undated PDF (e.g. last year's "applications are invited") never sets a status
         result_record, result_observation, dated = promoted
         if dated:
             outcome, found_url = "found", hop_url
@@ -2795,12 +2838,14 @@ def _date_followup(seed: Dict, html: str, base_url: str, record: Optional[Dict],
 def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Optional[Dict], observation: Dict,
                  fetch: Callable[[str], str], checked_at: Optional[datetime], config: ProgrammeConfig,
                  hop_budget: List[int], hop_cache: Optional[Dict] = None,
-                 followups: Optional[DeadlineFollowups] = None) -> Tuple[Optional[Dict], Dict]:
+                 followups: Optional[DeadlineFollowups] = None,
+                 pdf_fetch: Optional[Callable[[str], Tuple[str, str]]] = None) -> Tuple[Optional[Dict], Dict]:
     """Same-site sub-pages of an official page, in two steps that share one cache and the
     run's request cap (``XLAKE_PROGRAMME_HOP_LIMIT``):
 
     1. Dates (``_date_followup``): when the page states no dated status, the deadline
-       follow-up reads its date pages; due per row (``DeadlineFollowups``).
+       follow-up reads its date pages, then its call / notification PDFs (``pdf_fetch``);
+       due per row (``DeadlineFollowups``).
     2. Facts: up to HOP_LINK_LIMIT same-origin info pages fill still-missing
        eligibility / funding / application_url. While dates are still unresolved, each info
        page's own dates are promoted the same way (first dated page wins).
@@ -2825,7 +2870,8 @@ def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Option
     dated = not first_page_needs_hop
     if first_page_needs_hop:
         result_record, result_observation, dated = _date_followup(
-            seed, html, base_url, record, observation, fetch, checked_value, config, hop_budget, cache, followups)
+            seed, html, base_url, record, observation, fetch, checked_value, config, hop_budget, cache, followups,
+            pdf_fetch)
     pending_facts: List[Tuple[str, Dict]] = []
     for hop_url in _hop_links(html, base_url, HOP_LINK_LIMIT):
         try:

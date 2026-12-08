@@ -9,6 +9,15 @@ whether a page is about the programme, and when a row is due again.
   that domain is a generic public suffix such as ``go.kr``) whose anchor text or URL path
   names dates, deadlines, a timeline, applying or an FAQ; never a news, blog, press, event,
   people or file path (``is_news_path``). Date words rank before apply words, apply words before FAQ.
+- ``pdf_links``: same-site PDF links (``.pdf`` path, or "pdf" in the anchor) whose anchor text
+  or file name is a call ("notification", "advertisement", "call for applications"), dates
+  ("important dates", "schedule", "last date") or a guide ("guidelines", "brochure",
+  "prospectus"); never a news, press, tender, result, merit-list or answer-key file
+  (``PDF_EXCLUDE``) nor a file in a press, event, people, tender or results folder.
+- ``followup_links``: both, within one limit: HTML date pages, then dated or call PDFs, then
+  apply pages, guide PDFs, FAQ pages (pages under the official page's own path first).
+- ``pdf_names_programme``: the PDF's first pages carry the distinctive name words (all of
+  one or two, else 60%, as ``official_link`` titles).
 - ``names_programme``: the page's title, og:title or first h1 carries a distinctive word of
   the programme's name, or the page sits under the official page's own path on the same host.
 - ``due`` / ``next_record``: per-row retry state. Found -> read again next day (the row's
@@ -18,10 +27,11 @@ whether a page is about the programme, and when a row is due again.
 from __future__ import annotations
 
 import html as _html
+import math
 import re
 from datetime import date, timedelta
 from typing import Dict, Iterable, List, Optional, Tuple
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 from core import official_link as ol
 from core.reu_leads import is_bad_path
@@ -36,6 +46,20 @@ OUTCOMES = ("found", "not_found", "fetch_failed", "blocked")
 _DATE_WORDS = re.compile(r"\b(?:deadlines?|key\s+dates|important\s+dates|dates|timelines?|schedule)\b", re.I)
 _APPLY_WORDS = re.compile(r"\b(?:how\s+to\s+apply|apply|applications?|applying)\b", re.I)
 _FAQ_WORDS = re.compile(r"\b(?:faqs?|frequently\s+asked\s+questions)\b", re.I)
+# PDF link words (anchor text or file name), by rank: dates, then a call, then a guide.
+_PDF_DATE_WORDS = re.compile(r"\b(?:deadlines?|last\s+dates?|key\s+dates|important\s+dates|timelines?|schedule)\b", re.I)
+_PDF_CALL_WORDS = re.compile(r"\b(?:notifications?|notice|advertisements?|advt|adv|calls?\s+for\s+(?:applications?|proposals?"
+                             r"|nominations?)|call|applications?\s+invited|invitation|announcements?)\b", re.I)
+_PDF_GUIDE_WORDS = re.compile(r"\b(?:guidelines?|brochure|prospectus|information\s+bulletin|bulletin|scheme"
+                              r"|application\s+forms?)\b", re.I)
+# Never a PDF about the call itself: stories, procurement, outcomes of a past round.
+PDF_EXCLUDE = re.compile(r"\b(?:news|newsletters?|press|tenders?|quotations?|bids?|e\s?procurement|results?|merit"
+                         r"|selected|selection\s+list|shortlist(?:ed)?|provisional\s+list|wait\s?list|answer\s+keys?"
+                         r"|admit\s+cards?|hall\s+tickets?|minutes|annual\s+reports?|rti|budget|corrigendum\s+to\s+tender)\b",
+                         re.I)
+_PDF_FILE = re.compile(r"\.pdf$", re.I)
+_PDF_BAD_FOLDER = re.compile(r"(?:^|[-_])(?:press|blogs?|stories|story|events?|webinars?|media|people|person|profiles?"
+                             r"|faculty|staff|alumni|tenders?|results?)(?:[-_]|$)", re.I)
 # Second-level labels that are a public suffix, never one organisation's site.
 _GENERIC_SECOND_LEVEL = frozenset(("ac", "co", "com", "edu", "gc", "go", "gob", "gouv", "gov", "govt", "mil",
                                    "ne", "net", "nic", "or", "org"))
@@ -92,32 +116,95 @@ def _rank(href: str, anchor: str) -> Optional[int]:
     return None
 
 
-def date_links(links: Iterable[Tuple[str, str]], base_url: str, limit: int = DATE_PAGES) -> List[str]:
-    """Up to ``limit`` same-site links (from (anchor, href) pairs) that name dates, applying
-    or an FAQ. Pages under the official page's own path come first (a site-wide menu links
-    other programmes' schedules), then best rank, shortest path, page order. Deterministic."""
+def _link_target(base_url: str, href: str) -> Optional[str]:
+    href = (href or "").strip()
+    if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
+        return None
+    target = urlsplit(urljoin(base_url, href))
+    if target.scheme.lower() not in ("http", "https") or not target.hostname:
+        return None
+    return target._replace(fragment="").geturl()
+
+
+def _file_words(url: str) -> str:
+    name = unquote(urlsplit(url).path.rsplit("/", 1)[-1])
+    return re.sub(r"[-_+.]+|(?<=[a-z])(?=[A-Z])", " ", _PDF_FILE.sub("", name))
+
+
+def is_pdf_link(url: str, anchor: str = "") -> bool:
+    """A link to a PDF: a ``.pdf`` path, or an anchor that says PDF."""
+    return bool(_PDF_FILE.search(urlsplit(url or "").path) or re.search(r"\bpdf\b", anchor or "", re.I))
+
+
+def pdf_rank(url: str, anchor: str) -> Optional[int]:
+    """Rank of a PDF link by its anchor text and file name (dates 0, call 1, guide 2);
+    None when it names none, or names news, a tender, results or a merit list."""
+    hay = "{} {}".format(anchor or "", _file_words(url))
+    if PDF_EXCLUDE.search(hay):
+        return None
+    for rank, words in enumerate((_PDF_DATE_WORDS, _PDF_CALL_WORDS, _PDF_GUIDE_WORDS)):
+        if words.search(hay):
+            return rank
+    return None
+
+
+def _pdf_folder_excluded(url: str) -> bool:
+    """A PDF in a press, blog, event or people folder. A plain "news" folder is allowed: many
+    official sites file their calls there (``/Resources/News/SRFP2027_Announcement.pdf``); a
+    news PDF is still refused by its own anchor or file name (``PDF_EXCLUDE``)."""
+    folder = urlsplit(url).path.rsplit("/", 1)[0]
+    return any(_PDF_BAD_FOLDER.search(seg) for seg in folder.split("/") if seg)
+
+
+def _candidates(links: Iterable[Tuple[str, str]], base_url: str) -> List[Tuple]:
+    """Sorted (not_under, tier, path length, page order, url, kind) of every follow-up link.
+    Tiers: HTML dates 0, PDF dates or call 1, HTML apply 2, PDF guide 3, HTML FAQ 4; pages
+    under the official page's own path first (a site-wide menu links other programmes'
+    schedules). For HTML links alone this is the ``date_links`` order."""
     base = urlsplit(base_url or "")
     if base.scheme.lower() not in ("http", "https") or not base.hostname:
         return []
     own = base._replace(fragment="").geturl()
     scored, seen = [], set()
     for index, (anchor, href) in enumerate(links):
-        href = (href or "").strip()
-        if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
+        url = _link_target(base_url, href)
+        if not url or url == own or url in seen or not same_site(url, base_url):
             continue
-        target = urlsplit(urljoin(base_url, href))
-        if target.scheme.lower() not in ("http", "https") or not target.hostname:
-            continue
-        url = target._replace(fragment="").geturl()
-        if url == own or url in seen or not same_site(url, base_url) or is_news_path(url):
-            continue
-        rank = _rank(url, anchor)
-        if rank is None:
+        if is_pdf_link(url, anchor):
+            if _pdf_folder_excluded(url):
+                continue
+            rank, kind = pdf_rank(url, anchor), "pdf"
+            tier = None if rank is None else (1 if rank < 2 else 3)
+        else:
+            if is_news_path(url):
+                continue
+            rank, kind = _rank(url, anchor), "page"
+            tier = None if rank is None else 2 * rank
+        if tier is None:
             continue
         seen.add(url)
-        scored.append((not _under(url, base_url), rank, len(target.path or "/"), index, url))
+        scored.append((not _under(url, base_url), tier, len(urlsplit(url).path or "/"), index, url, kind))
     scored.sort()
-    return [item[-1] for item in scored[:max(0, limit)]]
+    return scored
+
+
+def pdf_links(links: Iterable[Tuple[str, str]], base_url: str, limit: int = DATE_PAGES) -> List[str]:
+    """Up to ``limit`` same-site PDF links (from (anchor, href) pairs) named as dates, a call
+    or a guide (``pdf_rank``), in ``_candidates`` order. Deterministic."""
+    return [c[4] for c in _candidates(links, base_url) if c[5] == "pdf"][:max(0, limit)]
+
+
+def followup_links(links: Iterable[Tuple[str, str]], base_url: str, limit: int = DATE_PAGES) -> List[Tuple[str, str]]:
+    """Up to ``limit`` (url, kind) to read, kind ``page`` or ``pdf``, in ``_candidates`` order:
+    HTML date pages, then dated or call PDFs, then apply pages, guide PDFs, FAQ pages."""
+    return [(c[4], c[5]) for c in _candidates(links, base_url)][:max(0, limit)]
+
+
+def date_links(links: Iterable[Tuple[str, str]], base_url: str, limit: int = DATE_PAGES) -> List[str]:
+    """Up to ``limit`` same-site HTML links (from (anchor, href) pairs) that name dates,
+    applying or an FAQ (never news, blog, press, event, people or file paths). Pages under the
+    official page's own path come first, then best rank, shortest path, page order."""
+    return [c[4] for c in _candidates(links, base_url) if c[5] == "page"][:max(0, limit)]
 
 
 def name_tokens(name: str, organiser: str = "") -> List[str]:
@@ -154,6 +241,17 @@ def names_programme(page: str, url: str, name: str, organiser: str, official_url
         return True
     words = set(_WORD.findall(page_heads(page).casefold()))
     return any(t in words for t in name_tokens(name, organiser))
+
+
+def pdf_names_programme(head: str, name: str, organiser: str) -> bool:
+    """The PDF is about this programme: its first pages (``head``) carry the distinctive name
+    words, all of one or two, else ``official_link.TITLE_RATIO`` of them (at least two)."""
+    tokens = name_tokens(name, organiser)
+    if not tokens:
+        return False
+    words = set(_WORD.findall((head or "").casefold()))
+    needed = len(tokens) if len(tokens) <= 2 else max(2, math.ceil(ol.TITLE_RATIO * len(tokens)))
+    return sum(t in words for t in tokens) >= needed
 
 
 def due(record: Optional[Dict], today: date) -> bool:

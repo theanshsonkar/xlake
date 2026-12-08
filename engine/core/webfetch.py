@@ -14,7 +14,9 @@ Behaviour:
   - non-ASCII URL parts percent-encoded; seeds containing "…" or ")(" rejected;
   - TLS errors: retry once on the www./non-www variant. Verification is never
     disabled;
-  - per-host politeness delay via adapters.boards._throttle.
+  - per-host politeness delay via adapters.boards._throttle;
+  - ``read_pdf=True``: a PDF response is returned as its text (core.pdftext), a PDF over
+    5 MB or without text is the error ``pdf_skip:<reason>``.
 """
 
 from __future__ import annotations
@@ -28,7 +30,7 @@ import urllib.request
 import zlib
 from typing import Callable, Optional, Tuple
 
-from core import robots
+from core import pdftext, robots
 
 CHROME = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -112,6 +114,28 @@ def _read(resp) -> str:
     return raw.decode("utf-8", errors="replace")
 
 
+def _read_any(resp, pdf_max: int) -> Tuple[str, Optional[str]]:
+    """(page, error) of a response that may be a PDF (``read_pdf``): a PDF (by Content-Type
+    or ``%PDF-`` bytes) becomes its text as ``pdftext.to_html``; a PDF over ``pdf_max``
+    bytes, or one with no readable text, is ``("", "pdf_skip:<reason>")`` (never read in
+    part). Anything else reads like ``_read``."""
+    hdrs = getattr(resp, "headers", None) or getattr(resp, "info", lambda: {})()
+    ctype = str(hdrs.get("Content-Type", "") if hdrs else "").lower()
+    try:
+        declared = int(hdrs.get("Content-Length") or 0) if hdrs else 0
+    except (TypeError, ValueError):
+        declared = 0
+    if "pdf" in ctype and declared > pdf_max:
+        return "", pdftext.SKIP_PREFIX + "too_large"
+    raw = _decode(resp.read(max(MAX_BYTES, pdf_max) + 1), hdrs.get("Content-Encoding", "") if hdrs else "")
+    if "pdf" in ctype or pdftext.looks_like_pdf(raw):
+        result = pdftext.extract(raw, max_bytes=pdf_max)
+        if not result.ok:
+            return "", pdftext.SKIP_PREFIX + result.reason
+        return pdftext.to_html(result.text), None
+    return raw[:MAX_BYTES].decode("utf-8", errors="replace"), None
+
+
 def _retry_after(hdrs, attempt: int) -> float:
     value = hdrs.get("Retry-After") if hdrs else None
     try:
@@ -155,8 +179,9 @@ def _robots_ok(url: str) -> bool:
         return True
 
 
-def _one(url, user_agent, opener, sleep, polite, timeout=None):
-    """GET one URL following redirects and 429/503 retries.
+def _one(url, user_agent, opener, sleep, polite, timeout=None, pdf_max=None):
+    """GET one URL following redirects and 429/503 retries. ``pdf_max`` set: a PDF
+    response is read as text (``_read_any``).
 
     Returns (status, final_url, html, error, tls_exc)."""
     current = url
@@ -168,6 +193,9 @@ def _one(url, user_agent, opener, sleep, polite, timeout=None):
             req = urllib.request.Request(current, headers=headers(user_agent))
             try:
                 with opener(req, timeout or TIMEOUT) as resp:
+                    if pdf_max:
+                        page, error = _read_any(resp, pdf_max)
+                        return resp.getcode(), current, page, error, None
                     return resp.getcode(), current, _read(resp), None, None
             except urllib.error.HTTPError as e:
                 code = e.code
@@ -205,11 +233,15 @@ def _one(url, user_agent, opener, sleep, polite, timeout=None):
 
 def fetch_page(url: str, opener: Optional[Callable] = None,
                sleep: Callable[[float], None] = time.sleep,
-               polite: Optional[bool] = None, exact: bool = False, timeout: Optional[float] = None
-               ) -> Tuple[Optional[int], str, str, Optional[str]]:
+               polite: Optional[bool] = None, exact: bool = False, timeout: Optional[float] = None,
+               read_pdf: bool = False) -> Tuple[Optional[int], str, str, Optional[str]]:
     """GET ``url`` politely (robots, throttle). ``exact=True`` fetches only this URL with the
     bot user agent: no www variant on a TLS error and no other user agent on a 403 (for
-    sources that must never be pushed). ``timeout`` overrides ``TIMEOUT`` (seconds)."""
+    sources that must never be pushed). ``timeout`` overrides ``TIMEOUT`` (seconds).
+    ``read_pdf=True``: a PDF response comes back as its text (``core.pdftext.to_html``,
+    at most ``pdftext.MAX_BYTES``); an oversized or unreadable PDF is an error
+    ``pdf_skip:<reason>`` with an empty page."""
+    pdf_max = pdftext.MAX_BYTES if read_pdf else None
     opener = opener or _default_opener
     if polite is None:
         polite = opener is _default_opener
@@ -221,19 +253,19 @@ def fetch_page(url: str, opener: Optional[Callable] = None,
     if not ok:
         return None, url, "", why
 
-    status, final, html, err, tls = _one(url, BOT_UA, opener, sleep, polite, timeout)
+    status, final, html, err, tls = _one(url, BOT_UA, opener, sleep, polite, timeout, pdf_max)
     if tls is not None and not exact:
         alt = _www_variant(url)
         if alt:
-            status, final, html, err, _ = _one(alt, BOT_UA, opener, sleep, polite)
+            status, final, html, err, _ = _one(alt, BOT_UA, opener, sleep, polite, None, pdf_max)
     if status == 403 and not exact and (not polite or _robots_ok(final)):
-        s2, f2, h2, e2, _ = _one(final, BROWSER_UA, opener, sleep, polite)
+        s2, f2, h2, e2, _ = _one(final, BROWSER_UA, opener, sleep, polite, None, pdf_max)
         if s2 is not None and s2 < 400:
             return s2, f2, h2, e2
         if s2 == 403:
             # Some WAFs flag a Chrome UA without a Chrome TLS fingerprint but
             # accept the plain, honest bot UA. Last try, same robots gate.
-            s3, f3, h3, e3, _ = _one(final, robots.UA, opener, sleep, polite)
+            s3, f3, h3, e3, _ = _one(final, robots.UA, opener, sleep, polite, None, pdf_max)
             if s3 is not None and s3 < 400:
                 return s3, f3, h3, e3
     return status, final, html, err

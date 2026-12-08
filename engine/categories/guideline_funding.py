@@ -13,15 +13,12 @@ from __future__ import annotations
 import json
 import os
 import re
-import shutil
-import subprocess
-import tempfile
 from datetime import datetime, timezone
 from typing import Callable, Dict, Iterable, List, Optional
 from urllib import request
 from urllib.parse import quote
 
-from core import robots
+from core import pdftext, robots
 from core.paths import OPERATIONS_DIR
 from categories import programme_enrich as enrich
 
@@ -29,6 +26,7 @@ from categories import programme_enrich as enrich
 CACHE_PATH = os.path.join(OPERATIONS_DIR, "nsp_schemes.json")
 MAX_PDFS_PER_RUN = 40
 CACHE_DAYS = 30
+MAX_PDF_BYTES = 8_000_000  # guideline PDFs are read up to 8 MB (as before)
 UA = "opportunity-radar (+official-source reader)"
 _RS = re.compile(r"(?:Rs\.?|\u20b9|INR)\s?(?P<num>\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?(?P<mult>lakhs?|lacs?|crores?)?", re.I)
 _PERIOD = re.compile(r"^[^.;]{0,25}?(?:(?P<month>per\s+month|monthly|p\.?m\b|/\s?month)|(?P<year>per\s+annum|per\s+year|p\.?a\b|annually|/\s?year|yearly))", re.I)
@@ -71,19 +69,17 @@ def amount_from_text(text: str):
 
 
 def pdf_text(url: str) -> Optional[str]:
-    if not shutil.which("pdftotext") or not robots.allowed(url)[0]:
+    """Text of a guideline PDF (``core.pdftext``), or None when it cannot be read."""
+    if not pdftext.available() or not robots.allowed(url)[0]:
         return None
     try:
         req = request.Request(quote(url, safe=":/%?=&;()"), headers={"User-Agent": UA})
         with request.urlopen(req, timeout=60) as response:
-            data = response.read(8_000_000)
-        with tempfile.NamedTemporaryFile(suffix=".pdf") as handle:
-            handle.write(data)
-            handle.flush()
-            return subprocess.run(["pdftotext", handle.name, "-"], capture_output=True, text=True,
-                                  timeout=60, check=True).stdout
+            data = response.read(MAX_PDF_BYTES)
     except Exception:
         return None
+    result = pdftext.extract(data, max_bytes=MAX_PDF_BYTES)
+    return result.text if result.ok else None
 
 
 def _fresh(entry: Dict, now: datetime) -> bool:
