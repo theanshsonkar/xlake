@@ -52,6 +52,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-escholarship-uk-gov-in-2dc19b",
+  "programme_id": "scholarships-bench-escholarship-uk-gov-in-2dc19b",
+  "programme_name": "Uttarakhand Scholarship Portal",
+  "organizer": "Government of Uttarakhand",
+  "official_url": "https://escholarship.uk.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-ethz-ch-9b8370",
   "programme_id": "scholarships-bench-ethz-ch-9b8370",
   "programme_name": "ETH Excellence Scholarship and Opportunity Programme (ESOP)",
@@ -62,6 +75,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-harchhatravratti-highereduhry-ac-in-14ae9d",
+  "programme_id": "scholarships-bench-harchhatravratti-highereduhry-ac-in-14ae9d",
+  "programme_name": "Haryana Scholarship Portal",
+  "organizer": "Government of Haryana",
+  "official_url": "https://harchhatravratti.highereduhry.ac.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "benchmark"
  },
  {
@@ -96,6 +122,19 @@
   "programme_name": "Andhra Pradesh Jnanabhumi Scholarships",
   "organizer": "Government of Andhra Pradesh",
   "official_url": "https://jnanabhumi.ap.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-kheloindia-gov-in-15aa73",
+  "programme_id": "scholarships-bench-kheloindia-gov-in-15aa73",
+  "programme_name": "Khelo India Athlete Scholarship",
+  "organizer": "Sports Authority of India",
+  "official_url": "https://kheloindia.gov.in/",
   "allowed_path_hints": [
    ""
   ],
@@ -169,11 +208,37 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-pmsonline-bihar-gov-in-f60b8a",
+  "programme_id": "scholarships-bench-pmsonline-bihar-gov-in-f60b8a",
+  "programme_name": "Bihar Post Matric Scholarship Portal",
+  "organizer": "Government of Bihar",
+  "official_url": "https://pmsonline.bihar.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-pmvidyalaxmi-co-in-81532b",
   "programme_id": "scholarships-bench-pmvidyalaxmi-co-in-81532b",
   "programme_name": "PM Vidyalaxmi",
   "organizer": "Government of India",
   "official_url": "https://pmvidyalaxmi.co.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-postmatric-scholarship-cg-nic-in-28a231",
+  "programme_id": "scholarships-bench-postmatric-scholarship-cg-nic-in-28a231",
+  "programme_name": "Chhattisgarh Scholarship Portal",
+  "organizer": "Government of Chhattisgarh",
+  "official_url": "https://postmatric-scholarship.cg.nic.in/",
   "allowed_path_hints": [
    ""
   ],
@@ -208,11 +273,50 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-scholarship-up-gov-in-259ba0",
+  "programme_id": "scholarships-bench-scholarship-up-gov-in-259ba0",
+  "programme_name": "UP Scholarship and Fee Reimbursement",
+  "organizer": "Government of Uttar Pradesh",
+  "official_url": "https://scholarship.up.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-scholarshipportal-mp-nic-in-ffa03a",
+  "programme_id": "scholarships-bench-scholarshipportal-mp-nic-in-ffa03a",
+  "programme_name": "Madhya Pradesh Scholarship Portal",
+  "organizer": "Government of Madhya Pradesh",
+  "official_url": "https://scholarshipportal.mp.nic.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-scholarships-punjab-gov-in-ac5729",
   "programme_id": "scholarships-bench-scholarships-punjab-gov-in-ac5729",
   "programme_name": "Punjab Scholarship Portal",
   "organizer": "Government of Punjab",
   "official_url": "https://scholarships.punjab.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-ssp-postmatric-karnataka-gov-in-f0a25e",
+  "programme_id": "scholarships-bench-ssp-postmatric-karnataka-gov-in-f0a25e",
+  "programme_name": "Karnataka State Scholarship Portal (SSP)",
+  "organizer": "Government of Karnataka",
+  "official_url": "https://ssp.postmatric.karnataka.gov.in/",
   "allowed_path_hints": [
    ""
   ],
@@ -400,6 +504,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-www-digitalgujarat-gov-in-818898",
+  "programme_id": "scholarships-bench-www-digitalgujarat-gov-in-818898",
+  "programme_name": "Digital Gujarat Scholarships",
+  "organizer": "Government of Gujarat",
+  "official_url": "https://www.digitalgujarat.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "benchmark"
  },
  {

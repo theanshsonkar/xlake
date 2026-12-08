@@ -221,6 +221,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-www-leadforamerica-org-dc2179",
+  "programme_id": "fellowships-bench-www-leadforamerica-org-dc2179",
+  "programme_name": "Lead for America Fellowship",
+  "organizer": "Lead for America",
+  "official_url": "https://www.leadforamerica.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-www-mmuf-org-463276",
   "programme_id": "fellowships-bench-www-mmuf-org-463276",
   "programme_name": "Mellon Mays Undergraduate Fellowship",
