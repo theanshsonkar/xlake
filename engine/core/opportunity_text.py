@@ -300,7 +300,12 @@ def parse_dates(text: str, nearby_year: Optional[int] = None, today: Optional[da
         if value:
             results.append({"start": value, "end": value, "quote": match.group(0), "exact": False, "span": match.span(),
                             **({"inferred": True} if inferred else {})})
+    results = [item for item in results if not _APPROX_BEFORE.search(text[max(0, item["span"][0] - 40):item["span"][0]])]
     return sorted(results, key=lambda item: item["span"][0])
+
+# "the Sunday closest to 1 December", "around 15 March": an anchor, not the date itself.
+# parse_dates drops it; a yearly statement keeps only its month (detect_*_pattern).
+_APPROX_BEFORE = re.compile(r"\b(?:(?:closest|nearest)\s+to|around|approximately|roughly|circa)(?:\s+the)?\s*$", re.I)
 
 # "open through 31 January" is a deadline; "accepted throughout the year" is not.
 _WHOLE_WORD_TOKEN_ENDS = ("through", "thru")
@@ -674,7 +679,7 @@ def _quote_with(text: str, tokens: Iterable[str], minimum_words: int = 1, prefer
         return candidates[0][1]
     return None
 
-_RECUR = re.compile(r"\b(?:every\s+(?:year|january|february|march|april|may|june|july|august|september|october|november|december)|each\s+year|annually|yearly)\b", re.I)
+_RECUR = re.compile(r"\b(?:once\s+a\s+year|every\s+(?:year|january|february|march|april|may|june|july|august|september|october|november|december)|each\s+year|annually|yearly)\b", re.I)
 
 _OPENS_VERB = re.compile(r"\b(?:opens?|begins?|launch(?:es)?|starts?|accepting)\b", re.I)
 
@@ -689,6 +694,8 @@ def _month_day(sentence: str, start: int = 0) -> Optional[Tuple[int, Optional[in
         return None
     month = _MONTH_NUM.get((m.group("m1") or m.group("m2")).lower())
     day = int(m.group("d1") or m.group("d2") or 0) or None
+    if _APPROX_BEFORE.search(sentence[max(0, m.start() - 40):m.start()]):
+        day = None  # "closest to 1 December" states the month, not the day
     return (month, day) if month and (day is None or 1 <= day <= 31) else None
 
 def _recurring_sentences(text: str):
@@ -699,7 +706,8 @@ def _recurring_sentences(text: str):
 def detect_opens_pattern(text: str, url: str) -> Optional[Dict]:
     """An explicit recurring opening statement ("applications open every September",
     "opens annually on 1 March") as {month, day|None, quote, url}. Only explicit
-    every/each year/annually/yearly wording plus a month; never inferred from dates."""
+    every/each year/annually/yearly/once a year wording plus a month; never inferred from
+    dates. A sentence that also states a deadline is left to ``detect_deadline_pattern``."""
     for sentence in _recurring_sentences(text):
         if not _OPENS_VERB.search(sentence) or _DEADLINE_VERB.search(sentence):
             continue
@@ -718,7 +726,7 @@ _NOT_DEADLINE = re.compile(r"\b(?:results?|announce\w*|notif\w*|decisions?|inter
 def detect_deadline_pattern(text: str, url: str) -> Optional[Dict]:
     """An explicit recurring applicant DEADLINE statement ("the deadline is 15 January each
     year", "applications close annually in March") as {month, day|None, quote, url}: explicit
-    every/each year/annually/yearly wording, an application word, a deadline/close cue and a
+    every/each year/annually/yearly/once a year wording, an application word, a deadline/close cue and a
     month after the cue with no year. Never an event, result or programme date; never inferred."""
     for sentence in _recurring_sentences(text):
         cue = _DEADLINE_VERB.search(sentence)

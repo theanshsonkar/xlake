@@ -40,6 +40,7 @@ from typing import Dict, List, Optional
 from core import aggregators, lifecycle
 
 MAX_CYCLES = 10
+MIN_CYCLE_DAYS = 330  # consecutive yearly deadlines are 330-400 days apart
 PREDICT_HORIZON_DAYS = 395  # ~13 months: a next cycle further away is not served
 PREDICTION_GRACE_DAYS = 30  # served this long after the expected opening, unseen
 # Closed reasons after which a next cycle may be predicted: the cycle ended by its
@@ -181,7 +182,12 @@ def predict_next(row: dict, today) -> Optional[dict]:
     td = _today(today)
     cur = _first_iso(row, "deadline", "registration_deadline")
     eo, prec = _pattern_opens(row.get("opens_pattern"), td)
-    ed = None if eo else _pattern_deadline(row.get("deadline_pattern"), td)
+    # One cycle a year: the next deadline is at least MIN_CYCLE_DAYS after the last one
+    # seen ("closes in December" read on 8 December, after the 29 November deadline, is
+    # next December, not this one).
+    past = past_deadlines(row, td)
+    after = max(td, date.fromisoformat(past[-1]) + timedelta(days=MIN_CYCLE_DAYS - 1)) if past else td
+    ed = None if eo else _pattern_deadline(row.get("deadline_pattern"), after)
     if not (eo or ed) or (cur and date.fromisoformat(cur) >= td):
         return None
     return {"expected_opens": eo, "expected_opens_precision": prec, "expected_deadline": ed,

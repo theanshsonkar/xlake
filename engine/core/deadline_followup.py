@@ -94,7 +94,8 @@ def _rank(href: str, anchor: str) -> Optional[int]:
 
 def date_links(links: Iterable[Tuple[str, str]], base_url: str, limit: int = DATE_PAGES) -> List[str]:
     """Up to ``limit`` same-site links (from (anchor, href) pairs) that name dates, applying
-    or an FAQ; best rank first, then shortest path, then page order. Deterministic."""
+    or an FAQ. Pages under the official page's own path come first (a site-wide menu links
+    other programmes' schedules), then best rank, shortest path, page order. Deterministic."""
     base = urlsplit(base_url or "")
     if base.scheme.lower() not in ("http", "https") or not base.hostname:
         return []
@@ -114,9 +115,9 @@ def date_links(links: Iterable[Tuple[str, str]], base_url: str, limit: int = DAT
         if rank is None:
             continue
         seen.add(url)
-        scored.append((rank, len(target.path or "/"), index, url))
+        scored.append((not _under(url, base_url), rank, len(target.path or "/"), index, url))
     scored.sort()
-    return [item[3] for item in scored[:max(0, limit)]]
+    return [item[-1] for item in scored[:max(0, limit)]]
 
 
 def name_tokens(name: str, organiser: str = "") -> List[str]:

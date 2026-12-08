@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from categories import programme_core as pc  # noqa: E402
 from categories.programme_core import ProgrammeConfig, collect as core_collect  # noqa: E402
+from core import cycles  # noqa: E402
 from core import deadline_followup as fu  # noqa: E402
 from core import lifecycle  # noqa: E402
 from core import opportunity_text as ot  # noqa: E402
@@ -158,6 +159,120 @@ class HandRecordQuote(unittest.TestCase):
         self.assertEqual(lifecycle.state(row), lifecycle.CLOSED)
 
 
+class YearlyStatements(unittest.TestCase):
+    """Official yearly statements ("annually", "each year", "every year", "once a year") are
+    recurring evidence: once the cycle closes, core.cycles serves the next one as predicted."""
+    CONFIG = ProgrammeConfig(category="scholarship", opportunity_type="scholarship", source_registry=(),
+                             observations_path="", verifications_path="")
+    ROBERTSON = "The application opens annually on the 15th of August and is due on the 15th of November."
+    EPFL = ("Applications are received once a year (deadline on the Sunday closest to the 1st December, "
+            "each year). The applications may open as late as a couple of weeks before the deadline.")
+    URL = "https://scholars.example/apply/"
+
+    def _apply(self, quote, rows=(), status="needs_confirmation"):
+        rec = {"programme_id": "p", "verified_at": "2026-10-19T00:00:00Z", "programme_status": status,
+               "official_url": self.URL, "title": "Example Scholars Program",
+               "official_evidence": {"status": {"quote": quote, "url": self.URL}}}
+        return pc.apply_verifications([dict(r) for r in rows], [rec], "2026-12-08T03:00:00+00:00", config=self.CONFIG)[0]
+
+    def test_patterns(self):
+        self.assertEqual(ot.detect_deadline_pattern(self.ROBERTSON, self.URL)["month:day".split(":")[0]], 11)
+        self.assertEqual((ot.detect_deadline_pattern(self.ROBERTSON, self.URL) or {}).get("day"), 15)
+        epfl = ot.detect_deadline_pattern(self.EPFL, self.URL)
+        self.assertEqual((epfl["month"], epfl["day"]), (12, None))  # "closest to 1 December": the month only
+        self.assertEqual(ot.detect_deadline_pattern("Applications are due once a year on 1 March.", self.URL)["month"], 3)
+
+    def test_an_approximate_anchor_is_no_date(self):
+        self.assertEqual(ot.parse_dates("deadline on the Sunday closest to the 1st December", None, TODAY), [])
+        self.assertEqual(windows("Applications close around March 3 each year."), [])
+        self.assertEqual(len(windows("Applications are due on or before January 8, 2027.")), 1)
+
+    def test_robertson_is_served_as_the_predicted_next_cycle(self):
+        row = self._apply(self.ROBERTSON)
+        self.assertEqual((row["deadline"], row["programme_status"]), ("2026-11-15", "closed"))
+        self.assertEqual(row["deadline_pattern"]["quote"], self.ROBERTSON)
+        for _ in range(2):  # stable across runs: the next run re-reads the same quote
+            cycles.finalize([row], TODAY, "2026-12-08T03:00:00+00:00")
+            self.assertTrue(lifecycle.is_predicted(row), row.get("lifecycle"))
+            self.assertEqual(lifecycle.state(row), lifecycle.UPCOMING)
+            self.assertEqual(row["cycle_prediction"]["basis"], "official_statement")
+            self.assertEqual(row["cycle_prediction"]["evidence"], {"quote": self.ROBERTSON, "url": self.URL})
+            self.assertEqual(cycles.prediction_text(row), "Predicted: next cycle closes around November 2027 "
+                                                          "(official page states the yearly cycle)")
+            row = self._apply(self.ROBERTSON, rows=[row])
+
+    def test_epfl_keeps_a_dated_next_deadline(self):
+        dated = {"programme_id": "p", "record_type": "programme", "category": "scholarship",
+                 "official_url": self.URL, "programme_status": "opening_soon", "deadline": "2027-11-28",
+                 "official_evidence": {"deadline": {"quote": "Next Deadline: 28th November 2027.", "url": self.URL}}}
+        row = self._apply(self.EPFL, rows=[dated], status="opening_soon")
+        self.assertEqual((row["deadline"], row["programme_status"]), ("2027-11-28", "opening_soon"))
+        self.assertEqual((row["deadline_pattern"]["month"], row["deadline_pattern"]["day"]), (12, None))
+
+    def test_epfl_without_a_dated_deadline_is_predicted_around_december(self):
+        row = self._apply(self.EPFL, status="closed")
+        row["deadline_pattern"] = ot.detect_deadline_pattern(self.EPFL, self.URL)
+        row.update(last_deadline="2026-11-29")
+        cycles.finalize([row], TODAY, "2026-12-08T03:00:00+00:00")
+        self.assertTrue(lifecycle.is_predicted(row))
+        self.assertEqual(cycles.prediction_text(row), "Predicted: next cycle closes around December 2027 "
+                                                      "(official page states the yearly cycle)")
+        self.assertIsNone(row.get("deadline"))  # no invented day
+
+
+class HandRecordNeverOrphaned(unittest.TestCase):
+    """A hand-verified record is its own source: retire_orphans never withdraws its row."""
+    SEEDS = tuple({"source_id": c, "programme_id": "seed-" + c, "programme_name": "Seed %s Fellowship" % c.upper(),
+                   "organizer": "Org", "official_url": "https://%s.example/fellowship" % c} for c in "abc")
+    HAND_URL = "https://hand.example/doctoral/"
+
+    def test_predicted_hand_row_without_a_seed_is_kept(self):
+        hand = {"programme_id": "hand", "verified_at": "2026-10-19T00:00:00Z", "programme_status": "closed",
+                "official_url": self.HAND_URL, "title": "Hand Doctoral Fellowship",
+                "official_evidence": {"status": {"quote": "Applications closed on July 1, 2026.", "url": self.HAND_URL}}}
+        row = {"programme_id": "hand", "record_type": "programme", "category": "fellowship",
+               "programme_name": "Hand Doctoral Fellowship", "official_url": self.HAND_URL,
+               "programme_status": "closed", "last_deadline": "2026-07-01"}
+        lifecycle.transition(row, lifecycle.SEEN_CLOSED, "2026-12-01T00:00:00+00:00")
+        row["cycle_prediction"] = {"status": lifecycle.PREDICTED, "expected_deadline": "2027-07-01",
+                                   "expires_after": "2027-07-01"}
+        lifecycle.transition(row, lifecycle.CYCLE_PREDICTED, "2026-12-01T00:00:00+00:00")
+        page = "<h1>{}</h1><p>Official fellowship programme. Applications open now; apply by January 15, 2027.</p>"
+        with tempfile.TemporaryDirectory() as td:
+            lake = os.path.join(td, "lake.json")
+            ver = os.path.join(td, "fellowship_verifications.json")
+            with open(ver, "w") as handle:
+                json.dump([hand], handle)
+            cfg = ProgrammeConfig(category="fellowship", opportunity_type="fellowship", source_registry=self.SEEDS,
+                                  observations_path="", verifications_path=ver)
+            names = {s["official_url"]: s["programme_name"] for s in self.SEEDS}
+            fetch = lambda url: (page.format(names[url]), url)  # noqa: E731
+            with patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
+                core_collect(cfg, fetch=fetch, checked_at=datetime(2026, 12, 7, tzinfo=timezone.utc), lake_path=lake,
+                             observations_path=os.path.join(td, "fellowship_observations.json"))
+                with open(lake) as handle:
+                    rows = json.load(handle)
+                rows = [r for r in (rows if isinstance(rows, list) else rows["records"]) if r.get("programme_id") != "hand"]
+                rows.append(row)
+                with open(lake, "w") as handle:
+                    json.dump(rows, handle)
+                result = core_collect(cfg, fetch=fetch, checked_at=datetime(2026, 12, 8, tzinfo=timezone.utc),
+                                      lake_path=lake, observations_path=os.path.join(td, "fellowship_observations.json"))
+            with open(lake) as handle:
+                stored = json.load(handle)
+        stored = stored if isinstance(stored, list) else stored["records"]
+        kept = next(r for r in stored if r.get("programme_id") == "hand")
+        self.assertNotEqual(lifecycle.reason(kept), "source_removed")
+        self.assertIsNone(kept.get("hidden_reason"))
+        self.assertTrue(lifecycle.is_predicted(kept) or lifecycle.state(kept) == lifecycle.CLOSED)
+        self.assertNotIn("source_removed", json.dumps(result.get("stats", {})))
+
+    def test_verification_source_urls_need_a_valid_record(self):
+        good = {"programme_id": "a", "official_url": "https://a.example/"}
+        bad = {"programme_id": "b", "official_url": "https://b.example/", "deadline": "2027-01-01"}
+        self.assertEqual(pc.verification_source_urls([good, bad, "x", {}]), ["https://a.example/"])
+
+
 class DeadlineVaries(unittest.TestCase):
     def test_detects_by_country_statements(self):
         for text in ("Information on application deadlines and scholarship available by country of origin will be published here.",
@@ -235,6 +350,16 @@ class FollowupRules(unittest.TestCase):
             "https://portal.alpha.example/dates", "https://www.alpha.example/key-dates",
             "https://www.alpha.example/apply", "https://www.alpha.example/faq"])
         self.assertEqual(len(fu.date_links(links, self.BASE)), fu.DATE_PAGES)
+
+    def test_date_links_prefer_the_programme_subtree(self):
+        # A site-wide menu links other programmes' schedules (Caltech WAVE).
+        base = "https://sfp.example.edu/programs/wave"
+        links = [("Schedule", "/recruitment/other-programme/schedule"),
+                 ("Application information", "/programs/wave/application_information"),
+                 ("Recruitment schedule", "/programs/wave/recruitment-schedule")]
+        self.assertEqual(fu.date_links(links, base), [
+            "https://sfp.example.edu/programs/wave/recruitment-schedule",
+            "https://sfp.example.edu/programs/wave/application_information"])
 
     def test_same_site(self):
         self.assertTrue(fu.same_site("https://surge.iitk.ac.in/x", "https://www.iitk.ac.in/"))
@@ -356,6 +481,27 @@ class FollowupCollect(unittest.TestCase):
         page = "<title>Key dates | Alpha Beta Fellowship</title><p>Applications open first Tuesday in September.</p>"
         with tempfile.TemporaryDirectory() as td:
             record, state, _ = self.run_collect({"https://alpha.example/key-dates": page}, td)
+        self.assertIsNone(record["deadline"])
+
+    def test_info_page_read_for_facts_states_the_dates(self):
+        # No date-named link: an info page under the programme read for facts (Caltech WAVE's
+        # application information) gives the dates, as before the follow-up, with no extra request.
+        page = ("<title>Eligibility</title><p>The fellowship is open to undergraduates. "
+                "Applications are due on or before January 8, 2027.</p>")
+        url = "https://alpha.example/programme/eligibility"
+        with tempfile.TemporaryDirectory() as td:
+            record, _, calls = self.run_collect({url: page}, td, links="<a href='/programme/eligibility'>Eligibility</a>")
+        self.assertEqual(record["deadline"], "2027-01-08")
+        self.assertEqual(record["official_url"], self.SEED["official_url"])
+        self.assertEqual(record["official_evidence"]["deadline"]["url"], url)
+        self.assertEqual(calls.count(url), 1)
+
+    def test_info_page_of_another_programme_gives_no_dates(self):
+        page = ("<title>Gamma Delta Prize eligibility</title><p>The fellowship is open to undergraduates. "
+                "Applications are due on or before January 8, 2027.</p>")
+        with tempfile.TemporaryDirectory() as td:
+            record, _, _ = self.run_collect({"https://alpha.example/eligibility": page}, td,
+                                            links="<a href='/eligibility'>Eligibility</a>")
         self.assertIsNone(record["deadline"])
 
     def test_followups_path(self):
