@@ -41,6 +41,20 @@ CREATE INDEX IF NOT EXISTS ix_opens_coalesce ON opportunities(COALESCE(expected_
 CREATE VIRTUAL TABLE IF NOT EXISTS opportunities_fts USING fts5(id UNINDEXED, title, org, location, skills, tokenize='unicode61 remove_diacritics 2');
 """
 
+# Reference-site programme documents (pipeline.sync_ref_d1), in the scholarships,
+# fellowships, research and grants DBs only. A separate projection: the
+# ``opportunities`` table above (row shape v2) is not touched. ``doc`` is the JSON
+# of ``reference_doc.reference_doc``; ``ref_index`` holds one row per category whose
+# ``doc`` is the JSON list of ``reference_doc.index_entry``.
+REF_SCHEMA = """CREATE TABLE IF NOT EXISTS programme_ref (
+  slug TEXT PRIMARY KEY, id TEXT UNIQUE, category TEXT, state TEXT, indexable INTEGER,
+  doc TEXT, doc_hash TEXT, updated_at TEXT
+);
+CREATE TABLE IF NOT EXISTS ref_index (
+  category TEXT PRIMARY KEY, doc TEXT, doc_hash TEXT, updated_at TEXT
+);
+"""
+
 COLUMNS = (
     "id", "type", "title", "org", "logo", "url", "apply_url", "status",
     "deadline", "opens", "posted_at", "last_deadline", "next_cycle",
