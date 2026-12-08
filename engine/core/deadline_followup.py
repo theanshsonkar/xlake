@@ -254,9 +254,19 @@ def pdf_names_programme(head: str, name: str, organiser: str) -> bool:
     return sum(t in words for t in tokens) >= needed
 
 
+# Version of what a follow-up reads. A "not_found" from an older method is due again at once,
+# so a new reader (2: official call PDFs) is tried without waiting out the old retry date.
+METHOD = 2
+
+
 def due(record: Optional[Dict], today: date) -> bool:
-    """A row is followed up when it has no record or its retry date has come."""
-    return not record or str(record.get("retry_after") or "") <= today.isoformat()
+    """A row is followed up when it has no record, its retry date has come, or it was last
+    not found by an older follow-up method (``METHOD``)."""
+    if not record:
+        return True
+    if record.get("outcome") == "not_found" and int(record.get("method") or 1) < METHOD:
+        return True
+    return str(record.get("retry_after") or "") <= today.isoformat()
 
 
 def next_record(outcome: str, today: date, previous: Optional[Dict] = None, url: Optional[str] = None) -> Dict:
@@ -272,7 +282,7 @@ def next_record(outcome: str, today: date, previous: Optional[Dict] = None, url:
         fails = int((previous or {}).get("fail_count") or 0) + 1
         days = min(2 ** (fails - 1), FAILED_MAX_DAYS)
     record = {"outcome": outcome, "checked_on": today.isoformat(),
-              "retry_after": (today + timedelta(days=days)).isoformat()}
+              "retry_after": (today + timedelta(days=days)).isoformat(), "method": METHOD}
     if fails:
         record["fail_count"] = fails
     if url:
