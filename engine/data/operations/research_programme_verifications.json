@@ -626,5 +626,97 @@
     "intl_eligible": false,
     "region": "India",
     "mode": "online"
+  },
+  {
+    "programme_id": "research-ccmb-summer-training",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-07",
+    "official_url": "https://www.ccmb.res.in/academics/",
+    "official_evidence": {
+      "status": {
+        "quote": "The training tenure is 60 days between May and July every year.",
+        "url": "https://www.ccmb.res.in/academics/"
+      },
+      "eligibility": {
+        "quote": "The program is open to students from all branches of life sciences studying at any Indian University/College/Research Institute.",
+        "url": "https://www.ccmb.res.in/academics/"
+      }
+    },
+    "title": "CCMB Summer Training Programme",
+    "organizer": "CSIR-Centre for Cellular and Molecular Biology",
+    "programme_status": "needs_confirmation",
+    "summary": "60-day summer training in life sciences at CCMB Hyderabad, held between May and July each year, for students at Indian institutions. No current application deadline is stated on the page.",
+    "eligibility": "Students of life sciences studying at an Indian university, college or research institute.",
+    "region": "India",
+    "mode": "in-person"
+  },
+  {
+    "programme_id": "research-iia-visiting-students",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-07",
+    "official_url": "https://www.iiap.res.in/opportunities/visiting-students/internships/",
+    "official_evidence": {
+      "status": {
+        "quote": "The Visiting Students Program (VSP) at the Indian Institute of Astrophysics (IIA), Bengaluru, offers an excellent opportunity to gain first-hand research experience",
+        "url": "https://www.iiap.res.in/opportunities/visiting-students/internships/"
+      },
+      "eligibility": {
+        "quote": "The Visiting Students Program (VSP) is open to students and early-career researchers from Indian universities, colleges, and research institutes",
+        "url": "https://www.iiap.res.in/opportunities/visiting-students/internships/"
+      }
+    },
+    "title": "IIA Visiting Students Programme (Internships)",
+    "organizer": "Indian Institute of Astrophysics",
+    "programme_status": "needs_confirmation",
+    "summary": "Research internships in astronomy and astrophysics at IIA Bengaluru for Indian students and early-career researchers; applicants approach a supervisor by email. The page states no deadline.",
+    "eligibility": "Students and early-career researchers from Indian universities, colleges and research institutes.",
+    "region": "India",
+    "mode": "in-person"
+  },
+  {
+    "programme_id": "research-cdri-short-term-training",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-07",
+    "official_url": "https://cdri.res.in/SkillDevelopment_InternshipPortal.aspx",
+    "official_evidence": {
+      "status": {
+        "quote": "The Short Term Training Program offers students an opportunity to engage in short-term research projects within a dynamic scientific environment.",
+        "url": "https://cdri.res.in/SkillDevelopment_InternshipPortal.aspx"
+      },
+      "eligibility": {
+        "quote": "Designed for Undergraduate (UG) and Postgraduate (PG) students interested in scientific research exposure",
+        "url": "https://cdri.res.in/SkillDevelopment_InternshipPortal.aspx"
+      }
+    },
+    "title": "CSIR-CDRI Short Term Training Programme",
+    "organizer": "CSIR-Central Drug Research Institute",
+    "programme_status": "needs_confirmation",
+    "summary": "Short-term research training projects for UG and PG students at CSIR-CDRI Lucknow; applicants first obtain a scientist's consent. The page states no deadline.",
+    "eligibility": "Undergraduate and postgraduate students.",
+    "region": "India",
+    "mode": "in-person"
+  },
+  {
+    "programme_id": "research-iiser-bhopal-summer-internship",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-07",
+    "official_url": "https://www.iiserb.ac.in/doaa/internship",
+    "official_evidence": {
+      "status": {
+        "quote": "IISER Bhopal Internship Program Title Download Result of Summer Internship Program 2026",
+        "url": "https://www.iiserb.ac.in/doaa/internship"
+      }
+    },
+    "title": "IISER Bhopal Summer Internship Programme",
+    "organizer": "Indian Institute of Science Education and Research Bhopal",
+    "programme_status": "needs_confirmation",
+    "summary": "IISER Bhopal runs a yearly Summer Internship Programme; the 2026 round's results are posted. Details are in PDFs, so the next call must be confirmed on the official page.",
+    "region": "India",
+    "mode": "in-person",
+    "verification_note": "Programme documents are PDFs; confirm the next call on the page."
   }
 ]

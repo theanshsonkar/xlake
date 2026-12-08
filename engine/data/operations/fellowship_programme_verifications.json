@@ -407,5 +407,87 @@
     "mode": "in-person",
     "intl_eligible": false,
     "verification_note": "Latest announcements on the portal date from 2024-25; confirm current call."
+  },
+  {
+    "programme_id": "fellowship-csir-ugc-net-jrf",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-07",
+    "official_url": "https://csirnet.nta.ac.in/",
+    "official_evidence": {
+      "status": {
+        "quote": "Joint CSIR UGC NET is a test being conducted to determine the eligibility of Indian nationals for Junior Research Fellowship (JRF), Assistant Professor and admission to Ph.D.",
+        "url": "https://csirnet.nta.ac.in/"
+      },
+      "eligibility": {
+        "quote": "Joint CSIR UGC NET is a test being conducted to determine the eligibility of Indian nationals for Junior Research Fellowship (JRF), Assistant Professor and admission to Ph.D.",
+        "url": "https://csirnet.nta.ac.in/"
+      }
+    },
+    "title": "CSIR-UGC NET JRF",
+    "organizer": "CSIR / National Testing Agency",
+    "programme_status": "needs_confirmation",
+    "summary": "National test run by NTA for CSIR that sets eligibility of Indian nationals for the Junior Research Fellowship and Assistant Professor posts. The portal shows no current application window.",
+    "eligibility": "Indian nationals; qualifying the Joint CSIR-UGC NET test.",
+    "region": "India",
+    "intl_eligible": false,
+    "verification_note": "Latest cycle on the portal is June 2025; confirm the current call."
+  },
+  {
+    "programme_id": "fellowship-ugc-net-jrf",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-07",
+    "official_url": "https://ugcnet.nta.ac.in/",
+    "official_evidence": {
+      "status": {
+        "quote": "Awarding of Junior Research Fellowship (JRF) and/ or Eligibility for Assistant Professorship depends on the aggregate performance of the candidate in Paper-I and Paper-II of UGC-NET.",
+        "url": "https://ugcnet.nta.ac.in/"
+      },
+      "eligibility": {
+        "quote": "UGC-NET, which is a Test to determine the eligibility of Indian nationals for",
+        "url": "https://ugcnet.nta.ac.in/"
+      }
+    },
+    "title": "UGC NET JRF",
+    "organizer": "University Grants Commission / National Testing Agency",
+    "programme_status": "needs_confirmation",
+    "summary": "National test run by NTA for UGC that decides who is awarded the Junior Research Fellowship and who is eligible for Assistant Professor posts. The portal shows no current application window.",
+    "eligibility": "Indian nationals; qualifying UGC-NET Paper-I and Paper-II.",
+    "region": "India",
+    "intl_eligible": false,
+    "verification_note": "Latest cycle on the portal is June 2025; confirm the current call."
+  },
+  {
+    "programme_id": "fellowship-icssr-doctoral",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-07",
+    "official_url": "https://icssr.org/fellowships",
+    "official_evidence": {
+      "status": {
+        "quote": "The last date of online application was 04-08-2026.",
+        "url": "https://icssr.org/result/declaration-results-icssr-call-doctoral-fellowship-2026-27"
+      },
+      "deadline": {
+        "quote": "The last date of online application was 04-08-2026.",
+        "url": "https://icssr.org/result/declaration-results-icssr-call-doctoral-fellowship-2026-27"
+      },
+      "eligibility": {
+        "quote": "Doctoral Fellowships are open to doctoral students, preferably below the age of 40 years, who have a Master's degree from a recognized university with a first or second class and are registered for a doctoral degree in social sciences.",
+        "url": "https://icssr.org/fellowships"
+      }
+    },
+    "title": "ICSSR Doctoral Fellowship",
+    "organizer": "Indian Council of Social Science Research",
+    "programme_status": "closed",
+    "summary": "Doctoral fellowships for social science PhD students. The 2026-27 call closed on 4 August 2026 and results are declared; ICSSR invites applications once a year, around April-June.",
+    "deadline": "2026-08-04",
+    "eligibility": "Doctoral students registered for a doctoral degree in social sciences, with a Master's degree (first or second class), preferably below 40 years.",
+    "levels": [
+      "phd"
+    ],
+    "region": "India",
+    "intl_eligible": false
   }
 ]
