@@ -74,7 +74,8 @@
  "research-hub-ai-google-research-800bdd": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "research-hub-blog-google-technology-research-0906a3": {
   "outcome": "not_found",
@@ -104,7 +105,8 @@
  "research-hub-huggingface-co-coherelabs-65fbae": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "research-hub-japan-internships-com-9490c4": {
   "outcome": "not_found",
@@ -177,6 +179,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "research-hub-www-amazon-jobs-jobs-10591824-4f13f6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22",
+  "method": 2
+ },
  "research-hub-www-amazon-jobs-jobs-10604223-8ec1b9": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -210,7 +218,8 @@
  "research-hub-www-bvp-com-bessemer-fellows-ee2f77": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "research-hub-www-codingitforward-com-fellowship-1a937f": {
   "outcome": "not_found",
@@ -226,7 +235,8 @@
  "research-hub-www-ggvc-com-ggv-nextgen-fellow-fd1f5f": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "research-hub-www-ipam-ucla-edu-programs-student-research-programs-609661": {
   "outcome": "not_found",
@@ -251,7 +261,8 @@
  "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-a96d55": {
   "outcome": "not_found",
@@ -396,6 +407,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "research-reu-iu-animalbehavior": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22",
+  "method": 2
+ },
  "research-reu-psu-geopeers": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -445,6 +462,13 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
+ },
+ "research-stanford-ssrp": {
+  "outcome": "found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-09",
+  "method": 2,
+  "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/the-ssrp-amgen-scholars-program-application/"
  },
  "research-stanford-surf": {
   "outcome": "not_found",
