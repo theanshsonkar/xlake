@@ -145,5 +145,68 @@
   "company": "snowflake",
   "count": 378,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "urpt",
+  "company": "urpt",
+  "count": 1162,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "vast",
+  "company": "vast",
+  "count": 200,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "veeamsoftware",
+  "company": "veeamsoftware",
+  "count": 210,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "veterinaryemergencygroupst",
+  "company": "veterinaryemergencygroupst",
+  "count": 1235,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "voyagertechnologiesinc",
+  "company": "voyagertechnologiesinc",
+  "count": 202,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "xometry",
+  "company": "xometry",
+  "count": 269,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "zscaler",
+  "company": "zscaler",
+  "count": 364,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "prolificacademicltd",
+  "company": "prolificacademicltd",
+  "count": 4275,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "lever",
+  "token": "jobgether",
+  "company": "jobgether",
+  "count": 3280,
+  "reason": "outlier_count>=200"
  }
 ]
