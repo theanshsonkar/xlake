@@ -10,6 +10,7 @@ Rules (each returns a short reason string, or None to keep the row):
                         README list aggregations.
   * ``senior_gate``     postdoc / faculty / early-career-with-PhD-only programmes
                         and ones demanding >=3 years of experience.
+  * ``job_posting_gate`` a single job posting (ATS/careers posting URL) typed as a programme.
   * ``hackathon_gate``  closed "X vs Y" national-team matches (World Hackathon
                         Federation) that students cannot join.
   * ``grant_gate``      grants aimed at organisations / PIs / institutions or
@@ -156,6 +157,31 @@ _RULE_DATA = _rules()
 _EVENT_RE = _word_re(_RULE_DATA.get("event_title_words"))
 _SCHEME_RE = _word_re(_RULE_DATA.get("scheme_title_words"))
 _EVENT_CATEGORIES = frozenset(_RULE_DATA.get("event_gate_categories") or ())
+# Individual job-posting URL shapes on ATS / careers hosts (data: ``job_posting_urls`` in serving_rules.json).
+_JOB_POSTING_URLS = tuple((str(e["host"]).casefold(), re.compile(e["path"], re.I))
+                          for e in (_RULE_DATA.get("job_posting_urls") or ()) if e.get("host") and e.get("path"))
+
+
+def is_job_posting_url(url: object) -> bool:
+    """True when ``url`` is ONE job posting on an ATS/careers host (``amazon.jobs/jobs/<id>``,
+    ``boards.greenhouse.io/<co>/jobs/<id>``...). The rule is about the posting path, never the host:
+    a programme page on the same host (``amazon.science/.../internship``) is not a posting."""
+    try:
+        parts = urlsplit(str(url or "").strip())
+    except ValueError:
+        return False
+    host = (parts.hostname or "").casefold().rstrip(".")
+    path = parts.path or ""
+    return any((host == h or host.endswith("." + h)) and rx.search(path) for h, rx in _JOB_POSTING_URLS)
+
+
+def job_posting_gate(row: Dict) -> Optional[str]:
+    """A programme-category row whose official page (``official_url`` / ``url``) is a single job posting
+    is a vacancy, not a programme: jobs and internships come from the board sweep. Not served."""
+    for key in ("official_url", "url"):
+        if is_job_posting_url(row.get(key)):
+            return "job_posting"
+    return None
 
 
 def event_gate(title: object, category: object) -> Optional[str]:
@@ -279,7 +305,7 @@ def recover_table_title(title: object) -> Optional[str]:
 # Too-senior programmes (audience: students, 0-2 years experience)
 # --------------------------------------------------------------------------- #
 _SENIOR_TITLE = re.compile(
-    r"\bpost-?\s?doc(?:toral|s)?\b|\bsociety\s+of\s+fellows\b|\bjunior\s+(?:fellow|faculty)\b|"
+    r"(?<![/\w])(?<!or )(?<!and )sr\.?(?=\s)|\bpost-?\s?doc(?:toral|s)?\b|\bsociety\s+of\s+fellows\b|\bjunior\s+(?:fellow|faculty)\b|"
     r"\bearly[- ]career\s+(?:awards?|faculty|investigators?|fellows?)\b|\bstarting\s+grants?\b|"
     r"\bconsolidator\s+grants?\b|\badvanced\s+grants?\b|\bfaculty\s+(?:fellow|award|early)|"
     r"\bvisiting\s+faculty\b|\bfaculty\s+(?:research\s+)?(?:fellowships?|scholars?|programs?|programmes?)\b|"

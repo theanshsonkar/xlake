@@ -2,5 +2,21 @@
   "event_title_words": ["career fair", "job fair", "conference", "webinar", "info session", "information session",
                         "open house", "summit", "meetup", "workshop", "expo", "symposium", "networking event"],
   "event_gate_categories": ["fellowship", "scholarship", "grant", "research"],
-  "scheme_title_words": ["fellowship", "scholarship", "grant", "award", "bursary", "stipend", "studentship"]
+  "scheme_title_words": ["fellowship", "scholarship", "grant", "award", "bursary", "stipend", "studentship"],
+  "job_posting_urls": [
+    {"host": "amazon.jobs", "path": "^/(?:[a-z]{2}(?:-[a-z]{2})?/)?jobs/\\d+"},
+    {"host": "greenhouse.io", "path": "^/[^/]+/jobs/\\d+"},
+    {"host": "lever.co", "path": "^/[^/]+/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"},
+    {"host": "ashbyhq.com", "path": "^/[^/]+/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"},
+    {"host": "myworkdayjobs.com", "path": "/job/"},
+    {"host": "myworkdaysite.com", "path": "/job/"},
+    {"host": "smartrecruiters.com", "path": "^/[^/]+/\\d{6,}"},
+    {"host": "workable.com", "path": "^/[^/]+/j/[0-9A-Za-z]+"},
+    {"host": "icims.com", "path": "^/jobs/\\d+"},
+    {"host": "jobvite.com", "path": "^/[^/]+/job/"},
+    {"host": "recruitee.com", "path": "^/o/[^/]+"},
+    {"host": "teamtailor.com", "path": "^/jobs/\\d+"},
+    {"host": "breezy.hr", "path": "^/p/[0-9a-f]{8,}"},
+    {"host": "bamboohr.com", "path": "^/(?:careers|jobs)/(?:view\\.php|\\d+)"}
+  ]
 }

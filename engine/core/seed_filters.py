@@ -8,6 +8,8 @@ import re
 from typing import List, Optional, Sequence
 from urllib import parse as urlparse
 
+from core.serving_quality import is_job_posting_url
+
 _GRANT_GENERIC_NAME_PREFIXES = re.compile(
     r"^\s*(?:funding schemes|list of|opportunities for)\b", re.IGNORECASE,
 )
@@ -116,6 +118,8 @@ def _merge_seed_filter_reason(category: str, name: object, url: object) -> Optio
     """
     if non_page_host_reason(url):
         return "asset_host"
+    if is_job_posting_url(url):
+        return "job_posting"  # one vacancy, not a programme (the board sweep collects jobs)
     if _is_github_list_url(url):
         return "list_page"
     cleaned = _clean_seed_name(name)
