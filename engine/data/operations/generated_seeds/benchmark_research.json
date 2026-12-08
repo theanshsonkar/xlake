@@ -1,5 +1,18 @@
 [
  {
+  "source_id": "bench-research-college-mayo-edu-754614",
+  "programme_id": "research-bench-college-mayo-edu-754614",
+  "programme_name": "Mayo Clinic Summer Undergraduate Research Fellowship",
+  "organizer": "Mayo Clinic",
+  "official_url": "https://college.mayo.edu/academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf/",
+  "allowed_path_hints": [
+   "academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-cra-org-fc4a57",
   "programme_id": "research-bench-cra-org-fc4a57",
   "programme_name": "CRA-WP Distributed Research Experiences for Undergraduates (DREU)",
@@ -20,6 +33,19 @@
   "official_url": "https://oge.mit.edu/msrp/",
   "allowed_path_hints": [
    "msrp"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-sfp-caltech-edu-5622a9",
+  "programme_id": "research-bench-sfp-caltech-edu-5622a9",
+  "programme_name": "Caltech WAVE Fellows",
+  "organizer": "Caltech",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/wavefellows",
+  "allowed_path_hints": [
+   "undergraduate-research/programs/wavefellows"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",

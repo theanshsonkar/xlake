@@ -764,7 +764,7 @@
    "name": "Warwick Chancellor's International Scholarship",
    "organiser": "University of Warwick",
    "category": "scholarships",
-   "official_url": "https://warwick.ac.uk/services/ex/funding/",
+   "official_url": "https://warwick.ac.uk/fac/sci/med/study/researchdegrees/fundingopportunities/chancellors/",
    "domain": "warwick.ac.uk",
    "extra_domains": [],
    "aliases": [
@@ -773,9 +773,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": 404,
-   "note": "404 at fetch; URL may have moved"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "warwick.ac.uk page titled Chancellor's International Scholarships (hosted under Warwick Medical School, links to the central PGR competitions page); old services/ex/funding path is gone"
   },
   {
    "name": "ETH Excellence Scholarship and Opportunity Programme (ESOP)",
@@ -1570,8 +1570,8 @@
    "name": "Weidenfeld-Hoffmann Scholarships",
    "organiser": "University of Oxford",
    "category": "scholarships",
-   "official_url": "https://www.new.ox.ac.uk/weidenfeld-hoffmann-scholarships",
-   "domain": "new.ox.ac.uk",
+   "official_url": "https://www.law.ox.ac.uk/oxford-weidenfeld-hoffmann-scholarships-leadership-programme",
+   "domain": "law.ox.ac.uk",
    "extra_domains": [],
    "aliases": [
     "WHS"
@@ -1579,9 +1579,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": 404,
-   "note": "404 at fetch; URL may have moved"
+   "checked": "2026-12-08",
+   "http_status": 200,
+   "note": "Oxford Faculty of Law page for the programme; the central ox.ac.uk graduate-funding page answers 403 (bot challenge)"
   },
   {
    "name": "Lester B. Pearson International Scholarship",
@@ -2463,7 +2463,7 @@
    "name": "Weizmann Institute Kupcinet-Getz International Summer Science School",
    "organiser": "Weizmann Institute",
    "category": "research",
-   "official_url": "https://www.weizmann.ac.il/wsos/",
+   "official_url": "https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/",
    "domain": "weizmann.ac.il",
    "extra_domains": [],
    "aliases": [
@@ -2474,9 +2474,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-08",
    "http_status": 200,
-   "note": ""
+   "note": "Weizmann's own Kupcinet-Getz International Summer Program page; the old /wsos/ path is the school's front page"
   },
   {
    "name": "NUS Summer Research Programme",

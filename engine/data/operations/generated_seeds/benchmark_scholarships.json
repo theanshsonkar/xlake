@@ -377,6 +377,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-warwick-ac-uk-08648d",
+  "programme_id": "scholarships-bench-warwick-ac-uk-08648d",
+  "programme_name": "Warwick Chancellor's International Scholarship",
+  "organizer": "University of Warwick",
+  "official_url": "https://warwick.ac.uk/fac/sci/med/study/researchdegrees/fundingopportunities/chancellors/",
+  "allowed_path_hints": [
+   "fac/sci/med/study/researchdegrees/fundingopportunities/chancellors"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-wbkanyashree-gov-in-e3a3dc",
   "programme_id": "scholarships-bench-wbkanyashree-gov-in-e3a3dc",
   "programme_name": "Kanyashree Prakalpa",
@@ -686,6 +699,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-www-law-ox-ac-uk-863d34",
+  "programme_id": "scholarships-bench-www-law-ox-ac-uk-863d34",
+  "programme_name": "Weidenfeld-Hoffmann Scholarships",
+  "organizer": "University of Oxford",
+  "official_url": "https://www.law.ox.ac.uk/oxford-weidenfeld-hoffmann-scholarships-leadership-programme",
+  "allowed_path_hints": [
+   "oxford-weidenfeld-hoffmann-scholarships-leadership-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
   "seed_origin": "benchmark"
  },
  {
