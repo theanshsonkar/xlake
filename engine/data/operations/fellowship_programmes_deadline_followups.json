@@ -200,6 +200,18 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "fellowship-msca-doctoral": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "fellowship-msca-postdoctoral": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22",
+  "method": 2
+ },
  "fellowship-nasa-hubble": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -392,7 +404,8 @@
  "fellowships-hub-apply-commonapp-org-login-a733d6": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-apply-mykaleidoscope-com-program-risingstars2627-9901be": {
   "outcome": "not_found",
@@ -415,6 +428,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "fellowships-hub-buildyourfuture-withgoogle-com-scholarships-generation-googl-7c127a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22",
+  "method": 2
+ },
  "fellowships-hub-citizensandscholars-org-fellowships-newcombe-cefc57": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -428,7 +447,8 @@
  "fellowships-hub-cornell1-my-site-com-stud-createapp-fb1be2": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-eatcs-org-index-php-dissertation-award-d69554": {
   "outcome": "not_found",
@@ -448,7 +468,8 @@
  "fellowships-hub-forms-fillout-com-t-xcmk6hchttus-93d3bf": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-forms-nfmc-music-org-forms-new-005f79": {
   "outcome": "not_found",
@@ -473,7 +494,8 @@
  "fellowships-hub-opportunities-uncf-org-s-program-landing-page-64820f": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-orise-orau-gov-epa-current-research-opportunities-html-9cc996": {
   "outcome": "not_found",
@@ -483,12 +505,14 @@
  "fellowships-hub-ourapps-princeton-edu-signup-php-77bdd8": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-pathwaystoscience-org-pdf-enhancingyourfellowshipapplication-e8c2a9": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-pear-vc-programs-dorm-93facb": {
   "outcome": "not_found",
@@ -498,7 +522,8 @@
  "fellowships-hub-recruiting-paylocity-com-recruiting-jobs-8deae4": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-research-google-outreach-research-scholar-program-fea790": {
   "outcome": "not_found",
@@ -533,7 +558,8 @@
  "fellowships-hub-usm-academicworks-com-users-sign-in-76cfc3": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-web-iitd-ac-in-subrat-summerinternshiprules-htm-c7ff04": {
   "outcome": "not_found",
@@ -573,7 +599,8 @@
  "fellowships-hub-www-bvp-com-bessemer-fellows-ee2f77": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-www-cnio-es-en-education-and-career-development-10ffb3": {
   "outcome": "not_found",
@@ -588,7 +615,8 @@
  "fellowships-hub-www-computer-org-volunteering-awards-aee6f7": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-www-csiro-au-en-careers-834bfb": {
   "outcome": "not_found",
@@ -613,12 +641,14 @@
  "fellowships-hub-www-ggvc-com-ggv-nextgen-fellow-fd1f5f": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-www-hackerrank-com-campus-ambassador-program-c72310": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-www-iie-org-programs-wetech-a642b3": {
   "outcome": "not_found",
@@ -683,7 +713,8 @@
  "fellowships-hub-www-ndsegfellowships-org-application-362be4": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-www-nortonlifelock-com-us-en-04a97a": {
   "outcome": "not_found",
@@ -738,17 +769,26 @@
  "fellowships-hub-www-smartscholarship-org-6fe536": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-www-smartscholarship-org-smart-523440": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "fellowships-hub-www-tn-gov-thecstudentportal-3f5fd4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "fellowships-hub-www-ugc-ac-in-oldpdf-xiplanpdf-a96d55": {
   "outcome": "not_found",
