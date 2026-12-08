@@ -175,7 +175,7 @@ class AlternateTests(unittest.TestCase):
 
 class PlaceholderHostTests(unittest.TestCase):
     def test_rejects_placeholder_cdn_and_asset_urls(self):
-        for url in ("https://placehold.it/15/adff6e/000000?text=+", "https://via.placeholder.com/x",
+        for url in ("https://placehold.it/15/adff6e/000000?text=+", "https://camo.githubusercontent.com/a1cc/6874", "https://via.placeholder.com/x",
                     "https://d1.cloudfront.net/a", "https://cdn.example.org/page", "https://images.example.org/",
                     "https://example.org/logo.png", "https://i.imgur.com/a"):
             self.assertEqual(non_page_host_reason(url), "asset_host", url)

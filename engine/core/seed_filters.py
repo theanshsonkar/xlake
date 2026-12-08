@@ -82,7 +82,7 @@ _ASSET_HOSTS = frozenset({
     "picsum.photos", "fakeimg.pl", "lorempixel.com", "placekitten.com", "placeimg.com",
     "imgur.com", "i.imgur.com", "gravatar.com", "shields.io", "img.shields.io",
     "cloudfront.net", "fbcdn.net", "twimg.com", "ytimg.com", "gstatic.com", "googleusercontent.com",
-    "fonts.googleapis.com", "akamaihd.net", "staticflickr.com", "wp.com", "unsplash.com",
+    "githubusercontent.com", "fonts.googleapis.com", "akamaihd.net", "staticflickr.com", "wp.com", "unsplash.com",
     "images.unsplash.com", "pexels.com", "images.pexels.com", "cdn.jsdelivr.net", "unpkg.com",
 })
 _ASSET_LABELS = frozenset({"cdn", "img", "image", "images", "static", "assets", "placeholder", "placeholders"})
