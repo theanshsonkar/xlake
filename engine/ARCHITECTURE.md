@@ -8,7 +8,7 @@ Run everything from `engine/`: `python3 -m pipeline.<name>`.
 |---|---|
 | `core/` | Shared, mostly pure logic. Source read state (`read_state`). Listing row date owner (`date_source`). Fetching and politeness (`webfetch`, `robots`, `cache`, `rendered`); text and dates (`pagetext`, `pdftext`, `opportunity_text`, `jobmeta`, `filters`); quality and trust (`quality`, `serving_quality`, `aggregators`, `official_link`, `deadline_followup`, `linkcheck`, `retire`, `lifecycle`, `recheck`, `cycles`, `archive_cycles`, `tiering`, `dedupe`); storage helpers (`shards`, `paths`); discovery helpers (`discovery`, `seed_filters`, `unstop_facts`). |
 | `adapters/` | `boards.py`: one reader per job-board platform (Greenhouse, Lever, Ashby, Workable, Workday, SmartRecruiters, Personio, Recruitee, Keka, Amazon, Eightfold, SuccessFactors, Zoho, Darwinbox, Unstop as discovery). Full enumeration; errors are returned, never raised. `extractors.py`: role extraction from careers pages (fixture extractor offline). |
-| `pipeline/` | Run scripts: `sweep` (job boards), `read_pages`, `read_url` (inspect one URL), `publish_supabase`, `sync_d1`, `sync_pages_d1`, `export_d1`, `rowshape` (standard row), registry tools (`resolve`, `resolve_companies`, `enumerate_boards`, `admit_boards`), crawl tools (`crawl`, `crawl_merge`, `crawl_review`), reports and checks (`run_checks`, `health_report`, `scorecard`, `coverage`, `deadline_audit`, `shape_report`), shard tools (`shard_run`, `split_lake`, `official_links`, `archive_cycles`), programme tools (`find_programmes`, `reu_leads`, `programme_owners`, `backfill_cycles`, `opening_dryrun`), reference-site docs (`reference_doc`, `reference_preview`), `build_fixtures`. |
+| `pipeline/` | Run scripts: `sweep` (job boards), `read_pages`, `read_url` (inspect one URL), `publish_supabase`, `sync_d1`, `sync_pages_d1`, `export_d1`, `rowshape` (standard row), registry tools (`resolve`, `resolve_companies`, `enumerate_boards`, `admit_boards`), crawl tools (`crawl`, `crawl_merge`, `crawl_review`), reports and checks (`run_checks`, `health_report`, `scorecard`, `coverage`, `deadline_audit`, `shape_report`), shard tools (`shard_run`, `split_lake`, `official_links`, `archive_cycles`), programme tools (`find_programmes`, `reu_leads`, `programme_owners`, `backfill_cycles`, `opening_dryrun`), reference-site docs (`reference_doc`, `reference_preview`, `sync_ref_d1`), `build_fixtures`. |
 | `crawler/` | General crawler with memory between runs: `frontier` → `fetch` → `extract` → `score` → `store`, with `doors` (sitemaps, Common Crawl), `boards` (job boards it finds), `funding` (dated funding events), `pagerow`, `urls`. Driven by `run.py`. |
 | `categories/` | One folder per category (`fellowships`, `scholarships`, `grants`, `research`, `hackathons`, `internships`, `open_source`, `startup_founder`, `community`) with its seeds, directories and hub lists. Shared: `programme_core.py`, `programme_enrich.py`, `official_listings.py` (official listing pages), `guideline_funding.py` (award amounts from guideline PDFs, text via `core/pdftext`), `hub_seeds.py`, `stem.py`. |
 | `render/` | Node + Playwright script (`render_pages.mjs`) for JavaScript-heavy pages; output cached for the readers. |
@@ -20,7 +20,7 @@ Run everything from `engine/`: `python3 -m pipeline.<name>`.
 2. **Collect:** the sweep (jobs), category collectors (programmes, hackathons, open source) or the crawler (pages).
 3. **Merge:** the category shard is restored from S3, new reads are merged, then the shard is finalised (`shard_run finalize`: official-link recovery, stored dates re-judged (`core/date_rejudge`), lifecycle reconcile, archived past cycles, cycles, link quality; dedupe and quality gates at serving).
 4. **Store:** the shard is written back to S3 (canonical lake).
-5. **Serve:** changed rows sync to Cloudflare D1 (`sync_d1`; crawler pages via `sync_pages_d1`). Categories also publish to the legacy Supabase `opportunities` table (`publish_supabase`); jobs publish there only when `SUPABASE_PUBLISH_JOBS` is on. Live D1 writes are switched by repo variables (`D1_SYNC_LIVE`, `D1_SYNC_LIVE_JOBS`); otherwise they run as a plan. A job shard writes its internships DB first, then jobs, within the per-leg write budget (reads are unchanged).
+5. **Serve:** changed rows sync to Cloudflare D1 (`sync_d1`; crawler pages via `sync_pages_d1`; reference-site programme docs via `sync_ref_d1`). Categories also publish to the legacy Supabase `opportunities` table (`publish_supabase`); jobs publish there only when `SUPABASE_PUBLISH_JOBS` is on. Live D1 writes are switched by repo variables (`D1_SYNC_LIVE`, `D1_SYNC_LIVE_JOBS`); otherwise they run as a plan. A job shard writes its internships DB first, then jobs, within the per-leg write budget (reads are unchanged).
 6. **Commit:** the bot commits operational files (`engine/data/operations/…`) back to git. Lake files are never committed.
 
 ## Row shape
@@ -73,6 +73,22 @@ the standard fields, `core/lifecycle` for the state, `core/cycles` for history a
   every 30).
 - `python3 -m pipeline.reference_preview <shards_dir>` (read-only) prints rows, docs, indexable, noindex reasons and
   sample docs per category.
+- Slug registry: `lake/slugs/<category>.json` in S3 (`core/shards.load_slugs` / `save_slugs`; beside the shards, not
+  in their directory), `{"ids": {id: slug}, "retired": {slug: id}}`. `slugs_for(rows, assigned)` keeps every assigned
+  slug (a renamed programme keeps its URL) and never gives an assigned slug to another id; only new ids get new
+  slugs. `update_registry` only adds; `retired` lists slugs whose id has no doc now (left the lake or lost its
+  official link); an id that returns keeps its slug.
+- Sync (`pipeline/sync_ref_d1`, after `sync_d1` in the category run, same `D1_SYNC_LIVE` gate, else a plan): two
+  tables in the category's existing D1 DB (`export_d1.REF_SCHEMA`; `opportunities` is untouched).
+  `programme_ref(slug PK, id UNIQUE, category, state, indexable, doc JSON, doc_hash, updated_at)`: only docs whose
+  hash changed are written; nothing is deleted. A slug whose id no longer gets a doc is set `withdrawn` in place
+  (doc state `withdrawn`, noindex), so the URL still resolves; a sharp rise (over the `sync_d1` guard ratio) is a bad
+  read and skipped unless `--force`; a shard with 0 docs syncs nothing. `ref_index(category PK, doc JSON list of
+  `index_entry`: slug, id, title, org, state, predicted, deadline, opens, country, level, indexable, lastmod)`: one row,
+  written when its hash changes; it lists only slugs D1 holds. Slugs D1 already serves win over the registry (a lost
+  registry upload never moves a URL). A live run saves the registry before writing D1; the workflow uploads it after.
+  Writes stay within `--max-writes` (estimated rows written with indexes; the index row first, then withdrawals,
+  indexable docs, updates before inserts). Prints `ref sync <cat>: docs= changed= written= rows_read= ...`.
 
 ## Liveness and trust components
 | Module | Role |

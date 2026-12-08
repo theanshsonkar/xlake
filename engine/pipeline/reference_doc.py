@@ -1,11 +1,12 @@
 """Reference document for one programme page (pure, no I/O).
 
 ``reference_doc(row, today, slug=None)`` turns one lake programme row into the
-document a reference-site programme page is rendered from; ``slugs_for(rows)``
-gives every row of a category a stable, unique slug; ``docs_for(rows, today)``
-does both. Nothing is fetched and nothing is written: this is a projection like
-``pipeline/rowshape`` (whose mapping it reuses), not an inference step. No new
-prose is generated; ``summary`` is the row's stored summary.
+document a reference-site programme page is rendered from; ``slugs_for(rows,
+assigned)`` gives every row of a category a stable, unique slug, honouring the
+category's slug registry (``update_registry``); ``docs_for(rows, today, assigned)``
+does both; ``index_entry`` is a doc's line in the category index. Nothing is
+fetched and nothing is written: this is a projection like ``pipeline/rowshape``
+(whose mapping it reuses), not an inference step. No new prose is generated; ``summary`` is the row's stored summary.
 
 Who gets a doc: a programme row (``record_type`` programme) with at least one
 official link (``aggregators.official_first``). An aggregator-only row gets no
@@ -160,17 +161,23 @@ def _slug_order(row: dict):
     return (held, str(row.get("first_seen") or "~"), ps.stable_id(row))
 
 
-def slugs_for(rows: Iterable[dict]) -> Dict[str, str]:
+def slugs_for(rows: Iterable[dict], assigned: Optional[Dict[str, str]] = None) -> Dict[str, str]:
     """{stable id: slug} for every row that gets a doc, unique within the rows given
-    (pass one category). The first row in ``_slug_order`` keeps the bare name slug;
-    a later row with the same slug gets ``-<organiser>``, then ``-<id hash>``. A slug
-    that equals a hub path (``open``, ``closing-<month>-<year>``...) is treated as
-    taken."""
+    (pass one category). ``assigned`` is the slug registry ({id: slug}, every slug
+    ever given out in this category): an id in it keeps its slug whatever its name
+    is now, and no slug in it is given to another id. Unassigned rows, in
+    ``_slug_order``, take the bare name slug, then ``-<organiser>``, then
+    ``-<id hash>``. A slug that equals a hub path (``open``,
+    ``closing-<month>-<year>``...) is treated as taken."""
+    assigned = assigned or {}
     out: Dict[str, str] = {}
-    taken = set()
+    taken = set(assigned.values())
     for r in sorted((r for r in rows if _gets_doc(r)), key=_slug_order):
         rid = ps.stable_id(r)
         if rid in out:
+            continue
+        if assigned.get(rid):
+            out[rid] = assigned[rid]
             continue
         base = slug_base(_name(r)) or _join(_tokens(_name(r))) or _join(_tokens(r.get("programme_id")))
         options = [base]
@@ -178,10 +185,44 @@ def slugs_for(rows: Iterable[dict]) -> Dict[str, str]:
         if org:
             options.append(base + "-" + org)
         options.append(options[-1] + "-" + _id_hash(rid))
-        slug = next(s for s in options if s not in taken and not _RESERVED.match(s))
+        slug = next((s for s in options if s not in taken and not _RESERVED.match(s)), None)
+        if slug is None:  # even the hashed slug is taken (a registry slug): count up
+            n = 2
+            while "%s-%d" % (options[-1], n) in taken:
+                n += 1
+            slug = "%s-%d" % (options[-1], n)
         taken.add(slug)
         out[rid] = slug
     return out
+
+
+# --------------------------------------------------------------------------- #
+# Slug registry: {"ids": {id: slug}, "retired": {slug: id}}
+# --------------------------------------------------------------------------- #
+def registry_ids(registry: Any) -> Dict[str, str]:
+    """The registry's {id: slug}, cleaned: string pairs only, and a slug held by two
+    ids stays with the first id in sorted order (the other id gets a new slug)."""
+    ids = registry.get("ids") if isinstance(registry, dict) else None
+    out: Dict[str, str] = {}
+    held = set()
+    for rid, slug in sorted((ids or {}).items()):
+        if isinstance(rid, str) and isinstance(slug, str) and slug and slug not in held:
+            out[rid] = slug
+            held.add(slug)
+    return out
+
+
+def update_registry(registry: Any, slugs: Dict[str, str]) -> dict:
+    """The registry after a run that gave ``slugs`` ({id: slug} of the ids with a doc
+    now). Assignments are only ever added: an id never loses or changes its slug.
+    ``retired`` lists the slugs whose id has no doc now (the row left the lake or
+    lost its official link), so the site can still resolve them; an id that
+    comes back leaves ``retired`` and keeps its slug."""
+    ids = registry_ids(registry)
+    for rid, slug in slugs.items():
+        ids.setdefault(rid, slug)
+    retired = {slug: rid for rid, slug in ids.items() if rid not in slugs}
+    return {"ids": dict(sorted(ids.items())), "retired": dict(sorted(retired.items()))}
 
 
 # --------------------------------------------------------------------------- #
@@ -402,10 +443,11 @@ def reference_doc(row: dict, today: date, slug: Optional[str] = None) -> Optiona
     return doc
 
 
-def docs_for(rows: Iterable[dict], today: date) -> List[dict]:
-    """Docs for one category's rows, with collision-free slugs, sorted by slug."""
+def docs_for(rows: Iterable[dict], today: date, assigned: Optional[Dict[str, str]] = None) -> List[dict]:
+    """Docs for one category's rows, with collision-free slugs (``assigned``: the slug
+    registry's {id: slug}, see ``slugs_for``), sorted by slug."""
     rows = [r for r in rows if isinstance(r, dict)]
-    slugs = slugs_for(rows)
+    slugs = slugs_for(rows, assigned)
     docs, seen = [], set()
     for r in rows:
         rid = ps.stable_id(r)
@@ -416,3 +458,25 @@ def docs_for(rows: Iterable[dict], today: date) -> List[dict]:
         if doc:
             docs.append(doc)
     return sorted(docs, key=lambda d: d["slug"])
+
+
+def index_entry(doc: dict, row: dict, lastmod: Optional[str]) -> dict:
+    """One ``ref_index`` entry (hubs, sitemap, old-id redirects) for a doc. Dates are
+    the quoted facts, or the prediction's expected dates when the page is predicted
+    (``predicted`` says which); ``country`` is the standard row's country; ``level``
+    only the quoted levels."""
+    facts = doc.get("facts") or {}
+    pred = doc.get("prediction") if doc.get("predicted") else None
+    if pred:
+        deadline, opens = pred.get("expected_deadline"), pred.get("expected_opens")
+    else:
+        deadline = (facts.get("deadline") or {}).get("value")
+        opens = (facts.get("opens") or {}).get("value")
+    return {
+        "slug": doc["slug"], "id": doc["id"], "title": doc.get("title"), "org": doc.get("organizer"),
+        "state": doc["state"], "predicted": bool(doc.get("predicted")),
+        "deadline": deadline, "opens": opens,
+        "country": rowshape.to_standard(row).get("country"),
+        "level": (facts.get("level") or {}).get("value") or [],
+        "indexable": bool(doc.get("indexable")), "lastmod": lastmod,
+    }
