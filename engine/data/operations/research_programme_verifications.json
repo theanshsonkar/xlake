@@ -693,5 +693,590 @@
     "region": "India",
     "mode": "in-person",
     "verification_note": "Programme documents are PDFs; confirm the next call on the page."
+  },
+  {
+    "programme_id": "research-iisc-ipc-summer-research-fellowship",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://ipc.iisc.ac.in/summer_fellowships.php",
+    "official_evidence": {
+      "status": {
+        "quote": "The online application form is now closed . No further applications would be accepted.",
+        "url": "https://ipc.iisc.ac.in/summer_fellowships.php"
+      },
+      "deadline": {
+        "quote": "The deadline for application submission is 31st March 2026",
+        "url": "https://ipc.iisc.ac.in/summer_fellowships.php"
+      },
+      "eligibility": {
+        "quote": "All students studying Chemistry and currently enrolled in the 2 nd year of B. Sc. (3 year programme) 2 nd – 4 th years of Integrated M. Sc. (5 year programme) 2 nd or 3 rd year of a 4-year Bachelor of Science 1 st year of M. Sc. (2 year programme) are eligible to apply",
+        "url": "https://ipc.iisc.ac.in/summer_fellowships.php"
+      },
+      "funding": {
+        "quote": "The fellowship carries a stipend of Rs. 8000 per month for two months, as well as the round trip train fare (IInd class only) or bus (ordinary).",
+        "url": "https://ipc.iisc.ac.in/summer_fellowships.php"
+      }
+    },
+    "title": "IISc Summer Research Fellowship (Inorganic and Physical Chemistry)",
+    "organizer": "Indian Institute of Science, Inorganic and Physical Chemistry",
+    "programme_status": "closed",
+    "summary": "Summer research fellowship in chemistry at IISc for B.Sc., integrated M.Sc. and first-year M.Sc. students, with a stipend of Rs. 8000 per month for two months plus train or bus fare. The 2026 application form is closed (deadline 31 March 2026).",
+    "deadline": "2026-03-31",
+    "eligibility": "Students of chemistry in 2nd year B.Sc., 2nd-4th year integrated M.Sc., 2nd or 3rd year of a 4-year B.Sc., or 1st year M.Sc.",
+    "funding": "Stipend of Rs. 8000 per month for two months plus train or bus fare",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-prl-summer-internship-programme",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.prl.res.in/prl-eng/opportunities/summer_internship_program",
+    "official_evidence": {
+      "status": {
+        "quote": "The application window for SIP 2026 is closed.",
+        "url": "https://www.prl.res.in/prl-eng/opportunities/summer_internship_program"
+      },
+      "deadline": {
+        "quote": "Between 13 March and 06 April 2026 (Extended)",
+        "url": "https://www.prl.res.in/prl-eng/opportunities/summer_internship_program"
+      },
+      "eligibility": {
+        "quote": "The candidate should be pursuing UG/PG at a recognized Indian university/institution.",
+        "url": "https://www.prl.res.in/prl-eng/opportunities/summer_internship_program"
+      },
+      "program_dates": {
+        "quote": "Duration: May 11 to July 10, 2026",
+        "url": "https://www.prl.res.in/prl-eng/opportunities/summer_internship_program"
+      }
+    },
+    "title": "PRL Summer Internship Programme",
+    "organizer": "Physical Research Laboratory (Department of Space)",
+    "programme_status": "closed",
+    "summary": "Summer internship at the Physical Research Laboratory for students pursuing UG or PG at a recognised Indian institution. The 2026 application window (13 March to 6 April 2026) is closed; the 2026 programme ran 11 May to 10 July.",
+    "deadline": "2026-04-06",
+    "eligibility": "Indian citizens pursuing UG or PG at a recognised Indian university or institution.",
+    "program_start": "2026-05-11",
+    "program_end": "2026-07-10",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-iitgn-srip",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://srip.iitgn.ac.in/info/guidelines/",
+    "official_evidence": {
+      "status": {
+        "quote": "The last date for receiving applications is March 5, 2026",
+        "url": "https://srip.iitgn.ac.in/info/guidelines/"
+      },
+      "deadline": {
+        "quote": "The last date for receiving applications is March 5, 2026",
+        "url": "https://srip.iitgn.ac.in/info/guidelines/"
+      },
+      "eligibility": {
+        "quote": "Students pursuing a bachelor’s or master’s degree at a prominent institution in India.",
+        "url": "https://srip.iitgn.ac.in/info/guidelines/"
+      },
+      "funding": {
+        "quote": "Weekly stipend of Rs. 2000 will be paid after completion of the internship.",
+        "url": "https://srip.iitgn.ac.in/info/guidelines/"
+      }
+    },
+    "title": "IIT Gandhinagar Summer Research Internship Program (SRIP)",
+    "organizer": "Indian Institute of Technology Gandhinagar",
+    "programme_status": "closed",
+    "summary": "Summer research internship at IIT Gandhinagar for students pursuing a bachelor or master degree, with a weekly stipend of Rs. 2000. The SRIP 2026 application deadline was 5 March 2026.",
+    "deadline": "2026-03-05",
+    "eligibility": "Students pursuing a bachelor or master degree at a prominent institution in India.",
+    "funding": "Weekly stipend of Rs. 2000",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-iith-sure",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.iith.ac.in/news/2026/03/10/Summer-Undergraduate-Research-Exposure/",
+    "official_evidence": {
+      "status": {
+        "quote": "Last Date Extended to 14 March 2026",
+        "url": "https://www.iith.ac.in/news/2026/03/10/Summer-Undergraduate-Research-Exposure/"
+      },
+      "deadline": {
+        "quote": "Last Date Extended to 14 March 2026",
+        "url": "https://www.iith.ac.in/news/2026/03/10/Summer-Undergraduate-Research-Exposure/"
+      },
+      "eligibility": {
+        "quote": "ONLY NON-IIT HYDERABAD STUDENTS with below mentioned eligibility. Should be a first year MSc (Maths/Physics/Chemistry/Biology) OR MA first Year OR the 2nd/3rd Year B.Tech./B.Des. (All branches)",
+        "url": "https://www.iith.ac.in/news/2026/03/10/Summer-Undergraduate-Research-Exposure/"
+      },
+      "funding": {
+        "quote": "Amount of fellowship: Rs. 15,000 per intern altogether for 2 months.",
+        "url": "https://www.iith.ac.in/news/2026/03/10/Summer-Undergraduate-Research-Exposure/"
+      }
+    },
+    "title": "IIT Hyderabad Summer Undergraduate Research Exposure (SURE)",
+    "organizer": "Indian Institute of Technology Hyderabad",
+    "programme_status": "closed",
+    "summary": "Summer research internship at IIT Hyderabad for non-IITH students, with a fellowship of Rs. 15,000 for 2 months. The SURE 2026 last date was extended to 14 March 2026 and has passed.",
+    "deadline": "2026-03-14",
+    "eligibility": "Non-IIT Hyderabad students: first-year MSc or MA, 2nd/3rd year B.Tech./B.Des., or 3rd/4th year integrated B.Tech.-M.Tech.",
+    "funding": "Rs. 15,000 per intern for 2 months",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-iitkgp-grishma",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://kriti.iitkgp.ac.in/programs/grishma",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications are closed.",
+        "url": "https://kriti.iitkgp.ac.in/programs/grishma"
+      },
+      "deadline": {
+        "quote": "Applications Close 18 Apr 2026",
+        "url": "https://kriti.iitkgp.ac.in/programs/grishma"
+      },
+      "eligibility": {
+        "quote": "UG students in science, engineering, medicine, and humanities disciplines",
+        "url": "https://kriti.iitkgp.ac.in/programs/grishma"
+      },
+      "funding": {
+        "quote": "Fellowship of up to INR 22,000 per month",
+        "url": "https://kriti.iitkgp.ac.in/programs/grishma"
+      },
+      "program_dates": {
+        "quote": "Program dates 16 May – 10 Jul 2026",
+        "url": "https://kriti.iitkgp.ac.in/programs/grishma"
+      }
+    },
+    "title": "GRISHMA Undergraduate Summer Research Program (IIT Kharagpur)",
+    "organizer": "Indian Institute of Technology Kharagpur (KRITI)",
+    "programme_status": "closed",
+    "summary": "Summer research programme at IIT Kharagpur for undergraduates of other institutions, with a fellowship of up to INR 22,000 per month. The 2026 applications closed on 18 April 2026.",
+    "deadline": "2026-04-18",
+    "eligibility": "UG students in science, engineering, medicine and humanities; only non-IIT Kharagpur students.",
+    "funding": "Fellowship of up to INR 22,000 per month",
+    "program_start": "2026-05-16",
+    "program_end": "2026-07-10",
+    "levels": [
+      "bachelors"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-iitg-maths-summer-internship",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://iitg.ac.in/maths/index_page_details.php?page=5e8e29db97249e063eca106ccf5f323ce5865d8b&name=SIP-2026",
+    "official_evidence": {
+      "status": {
+        "quote": "Form submission is closed.",
+        "url": "https://iitg.ac.in/maths/index_page_details.php?page=5e8e29db97249e063eca106ccf5f323ce5865d8b&name=SIP-2026"
+      },
+      "deadline": {
+        "quote": "Last date for online form submission: April 01 , 2026",
+        "url": "https://iitg.ac.in/maths/index_page_details.php?page=5e8e29db97249e063eca106ccf5f323ce5865d8b&name=SIP-2026"
+      },
+      "eligibility": {
+        "quote": "The student must be enrolled in the 2 nd year of B.A./B.Sc./B.C.A. or 2 nd /3 rd year of B.E./B.Tech./B.S./M.Sc(Integrated)/M.Tech(Integrated)/B.S.-M.S.(Dual) or 1 st year of M.A./M.Sc/M.C.A/M.Tech.",
+        "url": "https://iitg.ac.in/maths/index_page_details.php?page=5e8e29db97249e063eca106ccf5f323ce5865d8b&name=SIP-2026"
+      }
+    },
+    "title": "Summer Internship Programme (IIT Guwahati, Department of Mathematics)",
+    "organizer": "Indian Institute of Technology Guwahati, Department of Mathematics",
+    "programme_status": "closed",
+    "summary": "Summer internship in the Department of Mathematics at IIT Guwahati for students of recognised Indian institutions. The 2026 form submission is closed (last date 1 April 2026).",
+    "deadline": "2026-04-01",
+    "eligibility": "Students in 2nd year B.A./B.Sc./B.C.A., 2nd/3rd year B.E./B.Tech./B.S./integrated, or 1st year M.A./M.Sc./M.C.A./M.Tech.",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-iit-mandi-summer-internship",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.iitmandi.ac.in/internships",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications are invited from eligible students for the Summer Internship Programme 2026.",
+        "url": "https://www.iitmandi.ac.in/internships"
+      }
+    },
+    "title": "IIT Mandi Summer Internship Programme",
+    "organizer": "Indian Institute of Technology Mandi",
+    "programme_status": "needs_confirmation",
+    "summary": "IIT Mandi runs a Summer Internship Programme; its official page carries the 2026 call for eligible students. No current application window or deadline is stated on the page.",
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-niser-sopm",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.niser.ac.in/events/sopm/",
+    "official_evidence": {
+      "status": {
+        "quote": "Last date of application is: April 05, 2026 (Sunday)",
+        "url": "https://www.niser.ac.in/events/sopm/"
+      },
+      "deadline": {
+        "quote": "Last date of application is: April 05, 2026 (Sunday)",
+        "url": "https://www.niser.ac.in/events/sopm/"
+      },
+      "eligibility": {
+        "quote": "Students of III rd / IV th year of B.Sc. (H) Mathematics Students of I st year of M.Sc. (Math) Students pursuing any equivalent course curriculum",
+        "url": "https://www.niser.ac.in/events/sopm/"
+      },
+      "funding": {
+        "quote": "All participanting students are entitled for sleeper class train fare via the shortest route from their place of stay.",
+        "url": "https://www.niser.ac.in/events/sopm/"
+      },
+      "program_dates": {
+        "quote": "SOPM 2026 15 June - 11 July, 2026",
+        "url": "https://www.niser.ac.in/events/sopm/"
+      }
+    },
+    "title": "Summer Outreach Programme in Mathematics (SOPM), NISER",
+    "organizer": "National Institute of Science Education and Research Bhubaneswar",
+    "programme_status": "closed",
+    "summary": "Summer programme in mathematics at NISER for B.Sc. (Hons) and first-year M.Sc. students, with sleeper-class train fare. The SOPM 2026 application deadline was 5 April 2026.",
+    "deadline": "2026-04-05",
+    "eligibility": "Students of 3rd/4th year B.Sc. (Hons) Mathematics, 1st year M.Sc. (Math) or equivalent.",
+    "funding": "Sleeper-class train fare and hostel accommodation",
+    "program_start": "2026-06-15",
+    "program_end": "2026-07-11",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-rri-visiting-student-programme",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.rri.res.in/careers/visiting-students",
+    "official_evidence": {
+      "status": {
+        "quote": "Enrollment to the Visiting Student Program is open throughout the year",
+        "url": "https://www.rri.res.in/careers/visiting-students"
+      },
+      "eligibility": {
+        "quote": "Students within 1 or 2 years of the end of their undergraduate science or engineering degrees, or masters in science of engineering, and in particular those students with the intention of pursuing research as a career, are encouraged to apply.",
+        "url": "https://www.rri.res.in/careers/visiting-students"
+      },
+      "funding": {
+        "quote": "A consolidated Stipend of Rs.15,000 (Rupees fifteen thousand only) per month to cover local expenses.",
+        "url": "https://www.rri.res.in/careers/visiting-students"
+      }
+    },
+    "title": "RRI Visiting Student Programme",
+    "organizer": "Raman Research Institute",
+    "programme_status": "rolling",
+    "summary": "Visiting Student Program at the Raman Research Institute: enrolment is open throughout the year, with a consolidated stipend of Rs.15,000 per month for full-time out-station students.",
+    "eligibility": "Students within 1-2 years of finishing an undergraduate or master degree in science or engineering.",
+    "funding": "Stipend of Rs.15,000 per month plus sleeper-class train fare",
+    "funding_amount": 15000,
+    "funding_currency": "INR",
+    "funding_period": "monthly",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-isro-internship-project-trainee",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.isro.gov.in/InternshipAndProjects.html",
+    "official_evidence": {
+      "status": {
+        "quote": "Internship opportunity shall be extended for UG/ PG/ PhD students (a Citizen of India)",
+        "url": "https://www.isro.gov.in/InternshipAndProjects.html"
+      },
+      "eligibility": {
+        "quote": "The student should possess an aggregate of a minimum of 60% or a CGPA of 6.32 on a scale of 10.",
+        "url": "https://www.isro.gov.in/InternshipAndProjects.html"
+      }
+    },
+    "title": "DoS/ISRO Internship and Student Project Trainee Schemes",
+    "organizer": "Department of Space / ISRO",
+    "programme_status": "needs_confirmation",
+    "summary": "DoS/ISRO internship and student project trainee schemes for Indian UG, PG and PhD students; minimum 60% or CGPA 6.32 out of 10. The page states no application window.",
+    "eligibility": "Indian UG, PG or PhD students in science or technology with at least 60% or CGPA 6.32 out of 10.",
+    "levels": [
+      "bachelors",
+      "masters",
+      "phd"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-barc-practical-training-project-work",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.barc.gov.in/student/",
+    "official_evidence": {
+      "status": {
+        "quote": "Practical Training/Project Work opportunities in BARC for Science and Engineering graduate/postgraduate students",
+        "url": "https://www.barc.gov.in/student/"
+      },
+      "eligibility": {
+        "quote": "HRDD, BARC forwards applications from maximum 3 eligible bonafide meritorious (60% and above, no backlogs) students for practical training/projects post 5 th semester in engineering or 1 st year of PG in sciences",
+        "url": "https://www.barc.gov.in/student/"
+      }
+    },
+    "title": "BARC Practical Training and Project Work for Students",
+    "organizer": "Bhabha Atomic Research Centre",
+    "programme_status": "needs_confirmation",
+    "summary": "BARC Student Corner: practical training and project work for science and engineering graduate and postgraduate students; HRDD forwards applications of eligible students with 60% and above. No application window is stated.",
+    "eligibility": "Students after 5th semester in engineering or in the first year of PG in sciences, 60% and above, no backlogs.",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-sinp-summer-students-programme",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.saha.ac.in/web/summer-program",
+    "official_evidence": {
+      "status": {
+        "quote": "The program will typically involve participation in an assigned project, attending seminars, and submitting a report in the prescribed format",
+        "url": "https://www.saha.ac.in/web/summer-program"
+      },
+      "eligibility": {
+        "quote": "First-year M.Sc. or equivalent, B. Tech/MBBS/B.Pharm or equivalent (at the completion of 3rd year) students with excellent academic records in Physical/Chemical/Life Sciences/Engineering/Medicine",
+        "url": "https://www.saha.ac.in/web/summer-program"
+      },
+      "funding": {
+        "quote": "Selected students will receive fixed per diem according to the rules of the institute, which will be approximately Rs 9000/- per month.",
+        "url": "https://www.saha.ac.in/web/summer-program"
+      }
+    },
+    "title": "SINP Summer Students' Programme",
+    "organizer": "Saha Institute of Nuclear Physics",
+    "programme_status": "needs_confirmation",
+    "summary": "Summer programme at the Saha Institute of Nuclear Physics for first-year M.Sc. and B.Tech./MBBS/B.Pharm (after 3rd year) students, with a per diem of about Rs 9000 per month. The page states no current window.",
+    "eligibility": "First-year M.Sc. or equivalent; B.Tech./MBBS/B.Pharm after 3rd year; strong academic record.",
+    "funding": "Per diem of approximately Rs 9000 per month",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-wii-internships",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://wii.gov.in/internships-and-dissertations",
+    "official_evidence": {
+      "status": {
+        "quote": "Internship programme is open for all students starting from undergraduate level onwards but paid internship is only available for students who has completed their Bachelor or Master’s degree.",
+        "url": "https://wii.gov.in/internships-and-dissertations"
+      }
+    },
+    "title": "Wildlife Institute of India Internships and Dissertations",
+    "organizer": "Wildlife Institute of India",
+    "programme_status": "needs_confirmation",
+    "summary": "Wildlife Institute of India internships open to students from undergraduate level onwards; paid internships only for those who have completed a Bachelor or Master degree. No application window is stated.",
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-rrcat-project-training",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.rrcat.gov.in/hrd/advt/project.html",
+    "official_evidence": {
+      "status": {
+        "quote": "Summer project duration : July to December of the calendar year Last date to apply for summer projects : 15 th May of the respective year",
+        "url": "https://www.rrcat.gov.in/hrd/advt/project.html"
+      },
+      "funding": {
+        "quote": "monthly stipend of Rs. 1000/- for the duration of project work",
+        "url": "https://www.rrcat.gov.in/hrd/advt/project.html"
+      }
+    },
+    "title": "Project Work and Training for Students at RRCAT",
+    "organizer": "Raja Ramanna Centre for Advanced Technology",
+    "programme_status": "needs_confirmation",
+    "summary": "RRCAT offers project work for students; summer projects (July to December) have a recurring last date of 15 May and winter projects 15 November of the respective year. Monthly stipend of Rs. 1000 for project work.",
+    "funding": "Monthly stipend of Rs. 1000 for the duration of project work",
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-igcar-stipac",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.igcar.gov.in/recruit/STIPAC_2026_english.pdf",
+    "official_evidence": {
+      "status": {
+        "quote": "Deadline for the submission of the application form is 15 April, 2026",
+        "url": "https://www.igcar.gov.in/recruit/STIPAC_2026_english.pdf"
+      },
+      "deadline": {
+        "quote": "Deadline for the submission of the application form is 15 April, 2026",
+        "url": "https://www.igcar.gov.in/recruit/STIPAC_2026_english.pdf"
+      },
+      "eligibility": {
+        "quote": "students entering their final year of regular or integrated MSc (Physics/Chemistry).",
+        "url": "https://www.igcar.gov.in/recruit/STIPAC_2026_english.pdf"
+      },
+      "funding": {
+        "quote": "Local hospitality ii. Travel expenses by sleeper class train/bus(non-AC)",
+        "url": "https://www.igcar.gov.in/recruit/STIPAC_2026_english.pdf"
+      },
+      "program_dates": {
+        "quote": "SUMMER TRAINING IN PHYSICS AND CHEMISTRY (STIPAC - 26) May-25 to July-7, 2026",
+        "url": "https://www.igcar.gov.in/recruit/STIPAC_2026_english.pdf"
+      }
+    },
+    "title": "Summer Training in Physics and Chemistry (STIPAC), IGCAR",
+    "organizer": "Indira Gandhi Centre for Atomic Research",
+    "programme_status": "closed",
+    "summary": "Summer training in physics (STIP-26) and chemistry (STIC-26) at IGCAR for students entering the final year of MSc, with local hospitality and sleeper-class travel. The 2026 deadline was 15 April 2026.",
+    "deadline": "2026-04-15",
+    "eligibility": "Students entering their final year of regular or integrated MSc (Physics or Chemistry).",
+    "funding": "Local hospitality and sleeper-class train or bus travel expenses",
+    "program_start": "2026-05-25",
+    "program_end": "2026-07-07",
+    "levels": [
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-weizmann-kupcinet-getz-summer",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/",
+    "official_evidence": {
+      "status": {
+        "quote": "20 December 2026 Online Application Begins",
+        "url": "https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/"
+      },
+      "opening_date": {
+        "quote": "20 December 2026 Online Application Begins",
+        "url": "https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/"
+      },
+      "deadline": {
+        "quote": "20 January 2027 Application Deadline",
+        "url": "https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/"
+      },
+      "funding": {
+        "quote": "Stipends Participants receive a stipend of 1,100 USD (will be paid in two instalments)",
+        "url": "https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/"
+      },
+      "program_dates": {
+        "quote": "Program Duration: 8 weeks (15 June – 10 August 2027)",
+        "url": "https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/"
+      }
+    },
+    "title": "Kupcinet-Getz International Summer Program (Weizmann Institute of Science)",
+    "organizer": "Weizmann Institute of Science",
+    "programme_status": "opening_soon",
+    "summary": "Eight-week international summer research programme at the Weizmann Institute (Israel): applications open 20 December 2026 and close 20 January 2027; participants receive a stipend of 1,100 USD.",
+    "opening_date": "2026-12-20",
+    "deadline": "2027-01-20",
+    "funding": "Stipend of 1,100 USD (paid in two instalments)",
+    "funding_amount": 1100,
+    "funding_currency": "USD",
+    "mode": "in-person",
+    "region": "Israel",
+    "intl_eligible": true
+  },
+  {
+    "programme_id": "research-iiser-pune-summer-student-programmes",
+    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-22",
+    "official_url": "https://www.iiserpune.ac.in/SummerStudentProgrammes",
+    "official_evidence": {
+      "status": {
+        "quote": "IISER Pune invites applications from research oriented students to participate in its Summer Student Programmes.",
+        "url": "https://www.iiserpune.ac.in/SummerStudentProgrammes"
+      },
+      "eligibility": {
+        "quote": "This application form is meant for non-IISER Pune students.",
+        "url": "https://www.iiserpune.ac.in/SummerStudentProgrammes"
+      }
+    },
+    "title": "IISER Pune Summer Student Programmes",
+    "organizer": "Indian Institute of Science Education and Research Pune",
+    "programme_status": "needs_confirmation",
+    "summary": "IISER Pune invites research-oriented students to its Summer Student Programmes; the application form is meant for non-IISER Pune students. The page states no current deadline.",
+    "eligibility": "Research-oriented students who are not students of IISER Pune.",
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
   }
 ]
