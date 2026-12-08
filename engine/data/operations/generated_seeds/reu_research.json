@@ -1,0 +1,392 @@
+[
+ {
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349289",
+  "official_url": "http://amps.marshall.edu/",
+  "organizer": "Marshall University Research Corporation",
+  "programme_id": "research-reu-2349289-amps-marshall-edu",
+  "programme_name": "REU Site: Appalachian Mathematics and Physics Site",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349289",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "site/cmds-reuret"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349534",
+  "official_url": "http://www.math.emory.edu/site/cmds-reuret/",
+  "organizer": "Emory University",
+  "programme_id": "research-reu-2349534-www-math-emory-edu",
+  "programme_name": "REU Site: Computational Mathematics for Data Science",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349534",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academics/undergraduate/eco-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349682",
+  "official_url": "https://biology.uark.edu/academics/undergraduate/eco-reu/",
+  "organizer": "University of Arkansas",
+  "programme_id": "research-reu-2349682-biology-uark-edu",
+  "programme_name": "REU Site: Assessment and sustainable management of ecosystem services at the nexus of food, energy, and water systems",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349682",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "interdisciplinary-evolutionary-sciences-research-experiences"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2548111",
+  "official_url": "https://biology.uiowa.edu/interdisciplinary-evolutionary-sciences-research-experiences",
+  "organizer": "University of Iowa",
+  "programme_id": "research-reu-2548111-biology-uiowa-edu",
+  "programme_name": "REU Site: Engaging Undergraduates in Interdisciplinary Evolutionary Science",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2548111",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research-training"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2243955",
+  "official_url": "https://biotech.ncsu.edu/research-training/",
+  "organizer": "North Carolina State University",
+  "programme_id": "research-reu-2243955-biotech-ncsu-edu",
+  "programme_name": "REU Site: Modeling the Dynamics of Biological Systems",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2243955",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "undergraduate/reu-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2548175",
+  "official_url": "https://bsc.ua.edu/undergraduate/reu-program/",
+  "organizer": "University of Alabama Tuscaloosa",
+  "programme_id": "research-reu-2548175-bsc-ua-edu",
+  "programme_name": "REU Site: Summer Undergraduate Research Experiences in Integrative Biology and Ecology",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2548175",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2050828",
+  "official_url": "https://buee.blog.brooklyn.edu",
+  "organizer": "CUNY Brooklyn College",
+  "programme_id": "research-reu-2050828-buee-blog-brooklyn-edu",
+  "programme_name": "REU Site: Brooklyn Urban Ecology and Environment Program (BUEE)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2050828",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349611",
+  "official_url": "https://drums.wordpress.ncsu.edu/",
+  "organizer": "North Carolina State University",
+  "programme_id": "research-reu-2349611-drums-wordpress-ncsu-edu",
+  "programme_name": "REU Site: DRUMS Directed Research for Undergraduates in Math and Statistics",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349611",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "get-involved/coastal-ecosystems-reu-site"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2149700",
+  "official_url": "https://environment.fiu.edu/get-involved/coastal-ecosystems-reu-site/",
+  "organizer": "Florida International University",
+  "programme_id": "research-reu-2149700-environment-fiu-edu",
+  "programme_name": "REU Site: Understanding Coastal Ecosystems",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2149700",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "applied-analysis-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349040",
+  "official_url": "https://mathanddata.wvu.edu/applied-analysis-reu",
+  "organizer": "West Virginia University Research Corporation",
+  "programme_id": "research-reu-2349040-mathanddata-wvu-edu",
+  "programme_name": "REU Site: Undergraduate Research in Applied Analysis at West Virginia University",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349040",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349433",
+  "official_url": "https://mathreu.uconn.edu",
+  "organizer": "University of Connecticut",
+  "programme_id": "research-reu-2349433-mathreu-uconn-edu",
+  "programme_name": "REU Site: Fractals and Stochastics at UConn",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349433",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "undergraduate-education/research-opportunities/summer-undergraduate-research"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2548170",
+  "official_url": "https://microbiology.medicine.uiowa.edu/undergraduate-education/research-opportunities/summer-undergraduate-research",
+  "organizer": "University of Iowa",
+  "programme_id": "research-reu-2548170-microbiology-medicine-uiowa-edu",
+  "programme_name": "REU Site: Microbiology at the host-pathogen interface",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2548170",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academic-programs/undergraduates/spur"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2243400",
+  "official_url": "https://research.sanfordhealth.org/academic-programs/undergraduates/spur",
+  "organizer": "Sanford Research/USD",
+  "programme_id": "research-reu-2243400-research-sanfordhealth-org",
+  "programme_name": "REU Site: in Cellular and Molecular Biology at Sanford Research",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2243400",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "ecologyreu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447410",
+  "official_url": "https://sites.miamioh.edu/ecologyreu/",
+  "organizer": "Miami University",
+  "programme_id": "research-reu-2447410-sites-miamioh-edu",
+  "programme_name": "REU Site: Ecology in Human-Dominated Landscapes",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447410",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447752",
+  "official_url": "https://sites.uwm.edu/reu/",
+  "organizer": "University of Wisconsin-Milwaukee",
+  "programme_id": "research-reu-2447752-sites-uwm-edu",
+  "programme_name": "REU Site: Access to Inquiry in Mathematics Undergraduate Program",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447752",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "nsf-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447443",
+  "official_url": "https://smconservation.gmu.edu/nsf-reu/",
+  "organizer": "George Mason University",
+  "programme_id": "research-reu-2447443-smconservation-gmu-edu",
+  "programme_name": "REU Site: Saving Critically Endangered Species and Habitats: Next-generation Education, Research, and Training for Conservation Biologists",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447443",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447229",
+  "official_url": "https://summerreu.wp.txstate.edu/",
+  "organizer": "Texas State University - San Marcos",
+  "programme_id": "research-reu-2447229-summerreu-wp-txstate-edu",
+  "programme_name": "REU Site: Algebra, Combinatorics, and Statistics",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447229",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "summer-systematics-institute"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2243994",
+  "official_url": "https://www.calacademy.org/summer-systematics-institute",
+  "organizer": "California Academy of Sciences",
+  "programme_id": "research-reu-2243994-www-calacademy-org",
+  "programme_name": "REU Site: The Summer Systematics Institute: training the next generation of scientists for the field, the lab, and sharing their science with the worl",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2243994",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "it-rocs"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2243657",
+  "official_url": "https://www.cipass.cuny.edu/it-rocs/",
+  "organizer": "CUNY City College",
+  "programme_id": "research-reu-2243657-www-cipass-cuny-edu",
+  "programme_name": "REU Site: Interdisciplinary Training for Research and Outreach in Climate Science (IT-ROCS)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2243657",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "news-events/clarkson-universitys-aset-reu-renewal-strengthens-research-opportunity-north-country"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244180",
+  "official_url": "https://www.clarkson.edu/news-events/clarkson-universitys-aset-reu-renewal-strengthens-research-opportunity-north-country",
+  "organizer": "Clarkson University",
+  "programme_id": "research-reu-2244180-www-clarkson-edu",
+  "programme_name": "REU Site: Aquatic Sciences, Engineering, and Technology (ASET) REU at Clarkson University",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244180",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "camp-reu/index.shtml"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2348984",
+  "official_url": "https://www.cpp.edu/camp-reu/index.shtml",
+  "organizer": "Cal Poly Pomona Foundation, Inc.",
+  "programme_id": "research-reu-2348984-www-cpp-edu",
+  "programme_name": "REU Site: Computational and Applied Mathematics Program",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2348984",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "mathstat/reu/index.shtml"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349593",
+  "official_url": "https://www.jmu.edu/mathstat/reu/index.shtml",
+  "organizer": "James Madison University",
+  "programme_id": "research-reu-2349593-www-jmu-edu",
+  "programme_name": "REU Site: Undergraduate Mathematical Science Research at James Madison University",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349593",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "dber/reu-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2348883",
+  "official_url": "https://www.ndsu.edu/dber/reu-program",
+  "organizer": "North Dakota State University Fargo",
+  "programme_id": "research-reu-2348883-www-ndsu-edu",
+  "programme_name": "REU Site: Collaborations in Discipline-Based Education Research: An Interdisciplinary Research Experience in Undergraduate STEM Education",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2348883",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academics/sciences/computer-science-engineering-technology/reu.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244191",
+  "official_url": "https://www.uhd.edu/academics/sciences/computer-science-engineering-technology/reu.html",
+  "organizer": "University of Houston - Downtown",
+  "programme_id": "research-reu-2244191-www-uhd-edu",
+  "programme_name": "REU Site: Research Experiences in Computational Sciences and Engineering",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244191",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "lifesciences/moereu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244087",
+  "official_url": "https://www.unlv.edu/lifesciences/moereu",
+  "organizer": "University of Nevada Las Vegas",
+  "programme_id": "research-reu-2244087-www-unlv-edu",
+  "programme_name": "REU Site: Mechanisms of Evolution",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244087",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "engineering-and-computer-science/programs/undergraduate-programs/computer-science-and-engineering/research/icompbio-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2149956",
+  "official_url": "https://www.utc.edu/engineering-and-computer-science/programs/undergraduate-programs/computer-science-and-engineering/research/icompbio-reu",
+  "organizer": "University of Tennessee Chattanooga",
+  "programme_id": "research-reu-2149956-www-utc-edu",
+  "programme_name": "REU Site: Interdisciplinary Computational Biology (iCompBio)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2149956",
+  "source_kind": "official"
+ }
+]
