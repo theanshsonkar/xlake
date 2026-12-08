@@ -885,7 +885,8 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         self.assertEqual(calls, [seed["official_url"]])
         self.assertTrue(pending(result["records"][0]))
 
-    def test_second_hop_rejects_subdomain(self):
+    def test_second_hop_subdomain_needs_the_programme_name(self):
+        # Same registrable domain: the date page is read, but promoted only when it names the programme.
         seed = dict(SEEDS[0], official_url="https://example.test/programme")
         calls = []
 
@@ -893,6 +894,22 @@ class TestGenericProgrammePipeline(unittest.TestCase):
             calls.append(url)
             if url == seed["official_url"]:
                 return "<h1>Fellowship programme</h1><p>Official programme information.</p><a href='https://apply.example.test/how-to-apply'>Apply</a>", url
+            return "<title>Apply | Gamma Delta Prize</title><h1>Gamma Delta Prize</h1><p>Applications are due October 6, 2026.</p>", url
+
+        with patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
+            result = self._run_hop_collect((seed,), fake_fetch)
+        self.assertEqual(calls, [seed["official_url"], "https://apply.example.test/how-to-apply"])
+        self.assertTrue(pending(result["records"][0]))
+        self.assertIsNone(result["records"][0]["deadline"])
+
+    def test_second_hop_never_reads_a_public_suffix_sibling(self):
+        seed = dict(SEEDS[0], official_url="https://alpha.go.kr/programme")
+        calls = []
+
+        def fake_fetch(url):
+            calls.append(url)
+            if url == seed["official_url"]:
+                return "<h1>Fellowship programme</h1><p>Official programme information.</p><a href='https://beta.go.kr/key-dates'>Key dates</a>", url
             raise AssertionError(url)
 
         with patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
