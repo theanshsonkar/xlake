@@ -503,6 +503,20 @@ def _move_past_deadline(row: dict, td: date) -> None:
             row[key] = None
 
 
+def predicted_history(row: dict, today) -> bool:
+    """A predicted (upcoming) row never carries a past deadline: a passed ``deadline`` /
+    ``registration_deadline`` on it is the closed cycle's, so it moves to
+    ``last_deadline``. Every path that writes dates onto a predicted row (a hand record,
+    a read, this module) ends with this rule, so the served row does not depend on
+    which ran last. Returns True when a date moved."""
+    if not lifecycle.is_predicted(row):
+        return False
+    td = _today(today)
+    before = (row.get("deadline"), row.get("registration_deadline"))
+    _move_past_deadline(row, td)
+    return before != (row.get("deadline"), row.get("registration_deadline"))
+
+
 def _end(row: dict, status: str, now: str, reason: str) -> None:
     """Mark the stored prediction ended; a predicted row is closed (a closed one stays)."""
     pred = row.get("cycle_prediction")
@@ -528,6 +542,7 @@ def settle_prediction(row: dict, today, now: Optional[str] = None) -> tuple:
         if not eligible(row):
             _end(row, "withdrawn", now, "prediction_withdrawn")
             return "withdrawn", None
+        predicted_history(row, td)
         return "kept", None
     if not lifecycle.has_verdict(row) or lifecycle.state(row) != lifecycle.CLOSED:
         if pred and pred.get("status") == lifecycle.PREDICTED:

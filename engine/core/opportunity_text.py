@@ -62,6 +62,8 @@ ORGANIZER_WINDOW_TOKENS = (
     "mentoring organisation", "accepting proposals", "project submission",
     "mentor applications", "organization registration", "organisation registration",
     "call for mentors", "call for projects",
+    "mentor and organization applications", "mentor and organisation applications",
+    "mentors and organizations", "mentors and organisations",
 )
 
 ROLLING_TOKENS = (
@@ -326,7 +328,38 @@ def parse_dates(text: str, nearby_year: NearbyYear = None, today: Optional[date]
             results.append({"start": value, "end": value, "quote": match.group(0), "exact": False, "span": match.span(),
                             **({"inferred": True} if inferred else {})})
     results = [item for item in results if not _APPROX_BEFORE.search(text[max(0, item["span"][0] - 40):item["span"][0]])]
+    for item in results:
+        _match_weekday(text, item)
     return sorted(results, key=lambda item: item["span"][0])
+
+
+_WEEKDAY_BEFORE = re.compile(r"\b(" + "|".join(_WEEKDAYS) + r")\b,?\s*$", re.I)
+_WEEKDAY_START = re.compile(r"^\s*(" + "|".join(_WEEKDAYS) + r")\b", re.I)
+
+
+def _match_weekday(text: str, item: Dict) -> None:
+    """A yearless single date with its weekday ("Wednesday, August 12th", "Friday,
+    December 11") placed in a year where that day is another weekday moves one year
+    back when that year has the weekday: the stated weekday is closer evidence than a
+    year taken from a nearby line ("Spring 2027 Application Deadline. Friday, December
+    11" is 2026-12-11). Never forward: a weekday that fits only a later year is an old
+    page's ("Saturday, August 7" read in 2026 is 2021's, not 2027's)."""
+    if item["start"] != item["end"] or item.get("rule") or re.search(r"\b20\d{2}\b", item["quote"]):
+        return
+    named = _WEEKDAY_START.match(item["quote"]) or _WEEKDAY_BEFORE.search(text[max(0, item["span"][0] - 12):item["span"][0]])
+    if not named:
+        return
+    weekday = _WEEKDAYS.index(named.group(1).lower())
+    value = item["start"]
+    if value.weekday() == weekday:
+        return
+    try:
+        earlier = value.replace(year=value.year - 1)
+    except ValueError:  # 29 February
+        return
+    if earlier.weekday() == weekday:
+        item["start"] = item["end"] = earlier
+        item["inferred"] = True
 
 # "the Sunday closest to 1 December", "around 15 March": an anchor, not the date itself.
 # parse_dates drops it; a yearly statement keeps only its month (detect_*_pattern).
@@ -388,16 +421,25 @@ def parse_date(text: str, nearby_year: NearbyYear = None) -> Optional[Dict]:
 _YEAR_SPAN = re.compile(r"\b(20\d{2})\s*[-\u2013\u2014/]\s*(20\d{2}|\d{2})\b(?!\s*[-/]\s*\d)")
 
 
-def _year_near(text: str, position: int):
-    """The year a page states near ``position`` (the nearest before it, else after it):
-    an int, or (first, last) when that year is part of a two-year span ("2026-2027"),
-    which does not pin one year (see ``_span_occurrence``). None when no year is near."""
+# A year more than this many years after the read is never the year of a deadline the
+# page states for its current cycle: it is a publication, programme-end or history year
+# ("published by Princeton University Press in 2029").
+FAR_YEAR_AHEAD = 1
+
+
+def _year_near(text: str, position: int, today: Optional[date] = None):
+    """The year a page states near ``position`` (the nearest before it, else the nearest
+    after it): an int, or (first, last) when that year is part of a two-year span
+    ("2026-2027"), which does not pin one year (see ``_span_occurrence``). None when no
+    year is near. With ``today`` (the read date), a year more than ``FAR_YEAR_AHEAD``
+    after the read's year is not a candidate."""
     window = text[max(0, position - 320):position + 320]
-    years = list(re.finditer(r"\b(20\d{2})\b", window))
+    years = [m for m in re.finditer(r"\b(20\d{2})\b", window)
+             if today is None or int(m.group(1)) <= today.year + FAR_YEAR_AHEAD]
     if not years:
         return None
     before = [match for match in years if match.start() <= min(320, position)]
-    chosen = (before or years)[-1]
+    chosen = before[-1] if before else years[0]
     for span in _YEAR_SPAN.finditer(window):
         first, second = int(span.group(1)), span.group(2)
         last = int(second) if len(second) == 4 else first // 100 * 100 + int(second)
@@ -526,7 +568,7 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
         candidate_sentence = sentence[:min(organizer_positions)] if organizer_positions else sentence
         deadline_cues = _deadline_cue_matches(candidate_sentence)
         if deadline_cues:
-            nearby_year = _year_near(normalized, start) or page_year
+            nearby_year = _year_near(normalized, start, today) or page_year
             candidate = _deadline_candidate(candidate_sentence, nearby_year, today)
             consumed = 1
             if not candidate and not organizer_positions and index + 1 < len(sentence_list):
@@ -611,7 +653,7 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
         # A page may put an applicant event and an organizer event in one
         # rendered block. Only the text attached to the applicant token is a
         # candidate; an organizer-only block never reaches this point.
-        nearby_year = _year_near(normalized, start) or page_year
+        nearby_year = _year_near(normalized, start, today) or page_year
         dated_text = candidate_sentence
         dates = parse_dates(candidate_sentence, nearby_year, today)
         if not dates:
@@ -659,6 +701,37 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
     windows = [w for w in unique.values() if not _year_period(w)]
     # An opening date is never a close: windows that have one come first.
     return [w for w in windows if not w.get("opening_only")] + [w for w in windows if w.get("opening_only")]
+
+def unbacked_deadline(quote: str, deadline: date, today: Optional[date] = None) -> Optional[str]:
+    """Why ``quote`` states the day of ``deadline`` (month and day, any year) but does
+    not back it as an applicant deadline under the current rules, else None.
+
+    "label:<cue>": every mention is labelled as an opening or an event ("Starts January
+    25th", "Last date for submission of re-exam grades", "Application review starts
+    February 1"); "organizer": a mentor or organisation date ("Mentor and organization
+    applications ... are open until November 30"); "year_period": a whole fiscal or
+    academic year ("April 1 to March 31"). None when the quote does not state the day,
+    or when any mention may still be the deadline (an unlabelled date, a deadline cue):
+    only an explicit rule ever rejects a stored date."""
+    def same_day(value: date) -> bool:
+        return (value.month, value.day) == (deadline.month, deadline.day)
+
+    mentions = [d for d in date_roles(quote, None, today) if same_day(d["start"]) or same_day(d["end"])]
+    if not mentions:
+        return None
+    if any(token in quote.lower() for token in ORGANIZER_WINDOW_TOKENS):
+        return "organizer"
+    reasons = []
+    for item in mentions:
+        if _not_a_deadline(item):
+            reasons.append("label:{}".format(item["cue"]))
+        elif item["range"] == "range" and _year_period({"start": item["start"], "end": item["end"],
+                                                        "quote": quote, "date_quote": item["quote"]}):
+            reasons.append("year_period")
+        else:
+            return None
+    return reasons[0]
+
 
 _OPEN_NOW_PATTERNS = (
     re.compile(r"\bapplications?\s+(?:are\s+|is\s+)?(?:now\s+|currently\s+)?open\b(?!\s+(?:on|in|from|soon|for\s+(?:the\s+)?(?:next|upcoming)))", re.I),
@@ -718,8 +791,8 @@ def is_quality_evidence(quote: Optional[str]) -> bool:
     if len(words) <= 2 and cleaned.endswith((".", "!", "?")):
         return False
     lowered = cleaned.casefold()
-    anchors = ("application", "apply", "deadline", "eligibility", "admission", "enrollment", "enrolment", "registration", "fellowship", "fellows", "programme", "program", "funding", "stipend")
-    strong_anchors = ("application", "apply", "deadline", "eligibility", "admission", "enrollment", "enrolment", "registration", "funding", "stipend")
+    anchors = ("application", "apply", "deadline", "due date", "nominat", "eligibility", "admission", "enrollment", "enrolment", "registration", "fellowship", "fellows", "programme", "program", "funding", "stipend")
+    strong_anchors = ("application", "apply", "deadline", "due date", "nominat", "eligibility", "admission", "enrollment", "enrolment", "registration", "funding", "stipend")
     if len(words) <= 4 and not any(anchor in lowered for anchor in strong_anchors):
         return False
     return any(anchor in lowered for anchor in anchors) or bool(re.search(r"[.!?]$", cleaned) and len(words) >= 8)
@@ -963,7 +1036,9 @@ DATE_ROLE_CUES = {
         r"(?:\s+(?:period|window|dates?)|\s*\.?\s*:)", re.I),
     "opening": re.compile(
         r"\bopen(?:s|ed|ing)?\b(?!\s+in\s+(?:a\s+)?new\s+(?:tab|window))|\blaunch(?:es|ed)?\b|\bstarts?\s+accepting\b|\baccepting\s+applications\s+from\b"
-        r"|\bbegin(?:s|ning)?\b|\bstart(?:s)?\b|\bcommenc\w*|\bfrom\b", re.I),
+        r"|\bbegin(?:s|ning)?\b|\bstart(?:s)?\b|\bcommenc\w*"
+        # "from <date>" opens a period; "Applicants from all regions: <date>" is not a label.
+        r"|\bfrom(?=\s*:?\s*$)", re.I),
     "event": re.compile(
         # Longer phrases first: "screening begins" must not stop at "screening".
         r"\b(?:screening|review|interviews?|selection|evaluation)\s+(?:will\s+)?(?:starts?|begins?)\b"
@@ -972,7 +1047,10 @@ DATE_ROLE_CUES = {
         r"|\bevents?\b|\bceremon(?:y|ies)\b|\bresults?\b|\binterviews?\b|\bannounce\w*|\bnotif\w*|\bdecisions?\b"
         r"|\borientation\b|\bconferences?\b|\bworkshops?\b|\bwebinars?\b|\bscreening\b|\bexam(?:s|ination)?\b"
         r"|\btests?\b|\bselection\b|\bshortlist\w*|\bacceptance\b|\barrival\b|\bkick-?off\b|\bdemo\s+day\b"
-        r"|\bstart\s+dates?\b|\bstarting\b|\bwork\s*:", re.I),
+        r"|\bstart\s+dates?\b|\bstarting\b|\bwork\s*:"
+        # A clock-time range is a session on that day ("Thursday, December 17, from
+        # 7:00-8:00 PM ET"); a deadline has one time ("by 5:00 p.m.").
+        r"|\b\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?\s*)?[-\u2013\u2014]\s*\d{1,2}(?::\d{2})?\s*[ap]\.?m\b", re.I),
 }
 # Two dates joined by one of these are a range ("from" date, "until" date).
 _ROLE_RANGE_JOIN = re.compile(r"\s*(?:[-\u2013\u2014]|to|through|until|till)\s*", re.I)
