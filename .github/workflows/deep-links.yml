@@ -1,0 +1,74 @@
+name: deep-links
+
+# Weekly: benchmark items that only have a front page -> the programme's own page on the organiser's site
+# (sitemap + front-page links, confirmed by the page itself) -> benchmark seeds. Commits
+# data/operations/deep_links.json (per-item outcome and retry date) and generated_seeds/benchmark_*.json.
+on:
+  schedule:
+    - cron: "41 5 * * 4"     # Thursday 11:11 IST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read and report only: write and commit nothing"
+        required: false
+        type: boolean
+        default: false
+      max_items:
+        description: "Items to read this run"
+        required: false
+        default: "60"
+      max_requests:
+        description: "HTTP request cap for the run"
+        required: false
+        default: "400"
+
+concurrency:
+  group: xlake-deep-links
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deep-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find programme pages and regenerate benchmark seeds
+        run: |
+          set -euo pipefail
+          ARGS="--max-items ${{ inputs.max_items || '60' }} --max-requests ${{ inputs.max_requests || '400' }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 -u -m pipeline.deep_links $ARGS
+          python3 -m pipeline.benchmark_seeds --check | tail -3 || true
+      - name: Commit state and seeds
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          git config user.name  "opportunity-lake-bot"
+          git config user.email "bot@users.noreply.github.com"
+          TMP=$(mktemp -d)
+          mkdir -p "$TMP/seeds"
+          cp data/operations/deep_links.json "$TMP/deep_links.json"
+          cp data/operations/generated_seeds/benchmark_*.json "$TMP/seeds/" 2>/dev/null || true
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard HEAD
+            git checkout -B ci-save origin/main
+            cp "$TMP/deep_links.json" data/operations/deep_links.json
+            rm -f data/operations/generated_seeds/benchmark_*.json
+            cp "$TMP/seeds/"* data/operations/generated_seeds/ 2>/dev/null || true
+            git add -A -- data/operations/deep_links.json data/operations/generated_seeds
+            if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
+            git commit -m "deep-links: weekly $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*5 + RANDOM % 10))
+          done
+          exit 1

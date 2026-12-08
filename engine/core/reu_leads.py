@@ -208,13 +208,18 @@ _BAD_PATH = re.compile(r"/(?:news|events?|blog|people|person|profiles?|faculty|s
 _BAD_EXT = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|svg|zip|mp4|xml|json|ics)$", re.I)
 
 
+def is_bad_path(url: str) -> bool:
+    """News, events, people pages and non-HTML files: never a programme's own page."""
+    return bool(_BAD_EXT.search(url) or _BAD_PATH.search(urllib.parse.urlsplit(url).path))
+
+
 def rank_urls(urls: Iterable[str], title: Any, institution: Any = None, limit: int = 3) -> List[str]:
     """Sitemap URLs most likely to be this site's page: the path must name REU (or 'undergraduate research')
     and carry a distinctive title word; ranked by title-word overlap, then shortest path. Pure, deterministic."""
     tokens = set(ol.title_tokens(site_title(title), institution))
     scored: List[Tuple[int, int, str]] = []
     for url in dict.fromkeys(urls):
-        if _BAD_EXT.search(url) or _BAD_PATH.search(urllib.parse.urlsplit(url).path):
+        if is_bad_path(url):
             continue
         words = _path_tokens(url)
         if not ({"reu", "reus"} & set(words) or ("undergraduate" in words and "research" in words)):

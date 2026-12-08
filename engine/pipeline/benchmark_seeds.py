@@ -13,7 +13,8 @@ one, and a hint without evidence would be an invented fact.
 
 Skipped (reported by reason): ``covered`` (an existing seed has the same URL, or the same
 registrable domain plus name/alias overlap), ``needs_deep_link`` (bare homepage of a domain shared
-by several benchmark items or of a big organisation), ``dead_link`` (benchmark http_status 404/410),
+by several benchmark items or of a big organisation; ``pipeline.deep_links`` resolves these to the programme's own page and
+passes the confirmed URLs back as the ``deep_links`` override map), ``dead_link`` (benchmark http_status 404/410),
 ``discontinued`` (note says so), ``duplicate_in_benchmark``, ``not_programme_category``.
 """
 import argparse
@@ -274,15 +275,22 @@ def skip_reason(item, seeds, distinct_names=None):
     return ""
 
 
-def generate(benchmarks=None):
-    """-> (seeds_by_category {cat: [seed]}, report {cat: Counter}, deep_links [item])."""
+def generate(benchmarks=None, deep_links=None):
+    """-> (seeds_by_category {cat: [seed]}, report {cat: Counter}, deep_links [item]).
+
+    ``deep_links`` is an override map {core.deep_links.item_key: confirmed programme URL}
+    (``pipeline.deep_links``): an item with an entry is seeded with that URL instead of its front page."""
+    from core.deep_links import item_key
     items = benchmarks if benchmarks is not None else coverage.load_benchmarks()
+    overrides = deep_links or {}
     seeds_out = {cat: [] for cat in CATEGORY_STEM}
     report = defaultdict(Counter)
-    deep_links = []
+    waiting = []
     distinct_names = _distinct_names_by_domain(items)
     taken = set()
     for item in items:
+        if item_key(item) in overrides:
+            item = dict(item, official_url=overrides[item_key(item)])
         cat = item["category"]
         if cat in NOT_PROGRAMME or cat not in CATEGORY_STEM:
             report[cat]["not_programme_category"] += 1
@@ -295,14 +303,14 @@ def generate(benchmarks=None):
         if reason:
             report[cat][reason] += 1
             if reason == "needs_deep_link":
-                deep_links.append(dict(item, deep_link_reason=_homepage_detail(item, distinct_names)))
+                waiting.append(dict(item, deep_link_reason=_homepage_detail(item, distinct_names)))
             continue
         taken.add(key)
         seeds_out[cat].append(make_seed(item, CATEGORY_STEM[cat]))
         report[cat]["generated"] += 1
     for cat in seeds_out:
         seeds_out[cat].sort(key=lambda s: s["source_id"])
-    return seeds_out, report, deep_links
+    return seeds_out, report, waiting
 
 
 _CACHE = {}
@@ -333,17 +341,22 @@ def write(seeds_by_cat, seeds_dir=SEEDS_DIR, check=False):
         if wanted is None:
             os.remove(path)
         else:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as handle:
                 handle.write(wanted)
     return changed
 
 
 def main(argv=None):
+    from core.deep_links import overrides
+    from pipeline import deep_links as deep_link_run
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="exit 1 if the files on disk differ")
     ap.add_argument("--seeds-dir", default=SEEDS_DIR)
+    ap.add_argument("--deep-links", default=deep_link_run.STATE_PATH, help="deep-link state file (confirmed URLs)")
     args = ap.parse_args(argv)
-    seeds, report, deep_links = generate()
+    items = coverage.load_benchmarks()
+    seeds, report, deep_links = generate(items, overrides(deep_link_run.load_state(args.deep_links), items))
     changed = write(seeds, args.seeds_dir, check=args.check)
     for cat in sorted(report):
         print("{:14} {}".format(cat, " ".join("{}={}".format(k, v) for k, v in sorted(report[cat].items()))))

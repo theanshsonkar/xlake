@@ -38,6 +38,7 @@ from core import official_link as ol  # noqa: E402
 from core import reu_leads as rl  # noqa: E402
 from core import robots  # noqa: E402
 from pipeline import find_programmes as fp  # noqa: E402
+from pipeline.polite_reader import PoliteReader  # noqa: E402
 
 STATE_PATH = os.path.join(ENGINE_ROOT, "data", "operations", "reu_leads.json")
 SEEDS_DIR = fp.SEEDS_DIR
@@ -142,32 +143,15 @@ def merge_leads(state: Dict[str, Any], fresh: Optional[List[Dict]], today: date)
 
 
 # --------------------------------------------------------------------------- finding official pages
-class Finder:
+class Finder(PoliteReader):
     def __init__(self, fetch: Fetch, budget: "fp.Budget", state: Dict[str, Any], today: date,
                  get: Callable[[str], bytes] = fp.http_get):
-        self.fetch, self.budget, self.state, self.today, self.get = fetch, budget, state, today, get
-        self.sitemaps: Dict[str, List[str]] = {}
-        self.refused: Dict[str, int] = {}
+        super().__init__(fetch, budget, get)
+        self.state, self.today = state, today
         self.stats: Dict[str, int] = {}
 
     def count(self, key: str) -> None:
         self.stats[key] = self.stats.get(key, 0) + 1
-
-    # one polite page read; returns (kind, html, final_url): kind ok | robots | failed | skipped
-    def read(self, url: str) -> Tuple[str, str, str]:
-        host = fp.host_of(url)
-        if self.refused.get(host, 0) >= 2:
-            return "skipped", "", url
-        if not self.budget.take(host):
-            return "skipped", "", url
-        status, final, html, err = self.fetch(url)
-        if status is None and err and err.startswith("robots"):
-            return "robots", "", final
-        if status in (403, 429):
-            self.refused[host] = self.refused.get(host, 0) + (2 if status == 429 else 1)
-        if err or status is None or status >= 400 or not html:
-            return "failed", "", final
-        return "ok", html, final
 
     def domain(self, lead: Dict) -> Optional[Dict]:
         inst = lead["institution"]
@@ -194,12 +178,6 @@ class Finder:
         rec = {"domain": "", "retry_after": retry}
         self.state["domains"][key] = rec
         return rec
-
-    def sitemap(self, host: str) -> List[str]:
-        if host not in self.sitemaps:
-            urls, _blocked = fp.sitemap_urls(host, self.budget, self.get, lambda u: robots.allowed(u)[0])
-            self.sitemaps[host] = urls
-        return self.sitemaps[host]
 
     def candidates(self, lead: Dict) -> Tuple[List[str], Optional[str]]:
         urls = list(lead.get("hints") or [])
