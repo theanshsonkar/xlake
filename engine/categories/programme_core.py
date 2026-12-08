@@ -728,7 +728,10 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
                                      and not is_vacancy_text(label) and not is_vacancy_text(urlparse(href or "").path)), None)
     resolved_apply = best_apply[1] if best_apply else (_application_url(seed["official_url"], apply_link[1], final_url) if apply_link else None)
     formal = any(token in text.lower() for token in FORMAL_PROGRAMME_TOKENS)
-    windows = [w for w in detect_applicant_windows(text, today) if not _vacancy_window(text, w)]
+    # A date whose quote is neither evidence nor names an applicant action ("received by
+    # May 1.", cut from an institution-partner FAQ) cannot show whose date it is.
+    windows = [w for w in detect_applicant_windows(text, today) if not _vacancy_window(text, w)
+               and (is_quality_evidence(w["quote"]) or _APPLY_WORD.search(str(w["quote"])))]
     structured_deadline = structured.get("deadline")
     if structured_deadline:
         sd = date.fromisoformat(structured_deadline)
@@ -756,7 +759,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         deadline_quote = _quote_with(text, APPLICANT_DEADLINE_TOKENS, deadline_cues=True)
         if deadline_quote:
             quote_position = text.casefold().find(deadline_quote.casefold())
-            deadline = parse_dates(deadline_quote, _year_near(text, quote_position), today)
+            deadline = parse_dates(deadline_quote, _year_near(text, quote_position, today), today)
             if deadline and deadline[0]["end"] < today:
                 status, windows = "closed", [{"start": deadline[0]["start"], "end": deadline[0]["end"], "quote": deadline_quote, "date_quote": deadline[0]["quote"], "exact": True, "token": APPLICANT_DEADLINE_TOKENS[0], "basis": "applicant_deadline"}]
     if status == "closed":

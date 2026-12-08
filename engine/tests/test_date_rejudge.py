@@ -133,8 +133,8 @@ class TestRejudge(unittest.TestCase):
     def test_summary_line(self):
         stats = run(row("Apply by October 18.", "2027-10-18"), row("x", "2027-01-01", listing_id="l"))
         line = date_rejudge.summary_line("fellowships", stats).splitlines()[0]
-        self.assertEqual(line, "rejudge_dates category=fellowships checked=1 changed=1 closed=1 unchanged=0 "
-                               "page_year=0 unparsed=0 later=0 skipped: listing=1")
+        self.assertEqual(line, "rejudge_dates category=fellowships checked=1 changed=1 closed=1 not_deadline=0 "
+                               "unchanged=0 page_year=0 unparsed=0 later=0 skipped: listing=1")
 
 
 class TestCueRules(unittest.TestCase):
@@ -198,12 +198,15 @@ class TestCueRules(unittest.TestCase):
         self.assertEqual(self._windows("Updated 2026-12-01. Apply by November 30.", date(2026, 12, 5)),
                          [(date(2026, 11, 30),) * 2])
 
-    def test_rejudge_leaves_a_whole_year_range(self):
+    def test_rejudge_clears_a_whole_year_range(self):
+        # NIMS: the fiscal-year sentence is never an applicant window; the stored window it
+        # gave under an older rule is cleared, not kept (a re-read with no dates keeps it).
         r = row("Up to 90 consecutive calendar days for selected applicants, within the fiscal year following the "
                 "application period (April 1 to March 31).", "2028-03-31", read="2026-12-07T13:10:02+00:00",
                 basis="application_window", opening="2027-04-01")
-        self.assertEqual(run(r)["unparsed"], 1)
-        self.assertEqual((r["opening_date"], r["deadline"]), ("2027-04-01", "2028-03-31"))
+        self.assertEqual(run(r)["not_deadline"], 1)
+        self.assertEqual((r["opening_date"], r["deadline"]), (None, None))
+        self.assertEqual(r["date_rejudged"]["why"], "year_period")
 
 
 if __name__ == "__main__":
