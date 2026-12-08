@@ -8,7 +8,7 @@ Run everything from `engine/`: `python3 -m pipeline.<name>`.
 |---|---|
 | `core/` | Shared, mostly pure logic. Source read state (`read_state`). Fetching and politeness (`webfetch`, `robots`, `cache`, `rendered`); text and dates (`pagetext`, `pdftext`, `opportunity_text`, `jobmeta`, `filters`); quality and trust (`quality`, `serving_quality`, `aggregators`, `official_link`, `deadline_followup`, `linkcheck`, `retire`, `lifecycle`, `recheck`, `cycles`, `archive_cycles`, `tiering`, `dedupe`); storage helpers (`shards`, `paths`); discovery helpers (`discovery`, `seed_filters`, `unstop_facts`). |
 | `adapters/` | `boards.py`: one reader per job-board platform (Greenhouse, Lever, Ashby, Workable, Workday, SmartRecruiters, Personio, Recruitee, Keka, Amazon, Eightfold, SuccessFactors, Zoho, Darwinbox, Unstop as discovery). Full enumeration; errors are returned, never raised. `extractors.py`: role extraction from careers pages (fixture extractor offline). |
-| `pipeline/` | Run scripts: `sweep` (job boards), `read_pages`, `read_url` (inspect one URL), `publish_supabase`, `sync_d1`, `sync_pages_d1`, `export_d1`, `rowshape` (standard row), registry tools (`resolve`, `resolve_companies`, `enumerate_boards`, `admit_boards`), crawl tools (`crawl`, `crawl_merge`, `crawl_review`), reports and checks (`run_checks`, `health_report`, `scorecard`, `coverage`, `deadline_audit`, `shape_report`), shard tools (`shard_run`, `split_lake`, `official_links`, `archive_cycles`), programme tools (`find_programmes`, `reu_leads`, `programme_owners`, `backfill_cycles`, `opening_dryrun`), `build_fixtures`. |
+| `pipeline/` | Run scripts: `sweep` (job boards), `read_pages`, `read_url` (inspect one URL), `publish_supabase`, `sync_d1`, `sync_pages_d1`, `export_d1`, `rowshape` (standard row), registry tools (`resolve`, `resolve_companies`, `enumerate_boards`, `admit_boards`), crawl tools (`crawl`, `crawl_merge`, `crawl_review`), reports and checks (`run_checks`, `health_report`, `scorecard`, `coverage`, `deadline_audit`, `shape_report`), shard tools (`shard_run`, `split_lake`, `official_links`, `archive_cycles`), programme tools (`find_programmes`, `reu_leads`, `programme_owners`, `backfill_cycles`, `opening_dryrun`), reference-site docs (`reference_doc`, `reference_preview`), `build_fixtures`. |
 | `crawler/` | General crawler with memory between runs: `frontier` → `fetch` → `extract` → `score` → `store`, with `doors` (sitemaps, Common Crawl), `boards` (job boards it finds), `funding` (dated funding events), `pagerow`, `urls`. Driven by `run.py`. |
 | `categories/` | One folder per category (`fellowships`, `scholarships`, `grants`, `research`, `hackathons`, `internships`, `open_source`, `startup_founder`, `community`) with its seeds, directories and hub lists. Shared: `programme_core.py`, `programme_enrich.py`, `official_listings.py` (official listing pages), `guideline_funding.py` (award amounts from guideline PDFs, text via `core/pdftext`), `hub_seeds.py`, `stem.py`. |
 | `render/` | Node + Playwright script (`render_pages.mjs`) for JavaScript-heavy pages; output cached for the readers. |
@@ -46,6 +46,33 @@ ratio (D1 30%, Supabase 50%) of the owned rows the store serves minus the rule r
 
 Raw lake rows carry more fields, for example `lifecycle`, `lifecycle_at`, `lifecycle_reason`, `programme_status`, `source_kind`,
 `listed_on`, `link_fail_count`, `cycles`, `archive_lookup`, `opens_pattern`, `deadline_pattern`, `first_seen`, `last_checked_at`.
+
+## Reference documents (programme pages)
+`pipeline/reference_doc.py` (pure, no I/O) turns one programme row into the document a reference-site programme page
+is rendered from (shards `scholarships`, `fellowships`, `research`, `grants`). It reuses `rowshape.to_standard` for
+the standard fields, `core/lifecycle` for the state, `core/cycles` for history and the served prediction,
+`deadline_audit.classify` for the deadline quote and `publish_supabase.quality_reason` for the serving quality gate.
+- Who gets a doc: a programme row with an official link. Aggregator-only rows get none. Closed, unverified and
+  withheld rows get one (withheld rows are never indexable).
+- `state`: open / upcoming / closed / unverified (closed once the row's own deadline has passed; no verdict reads
+  unverified), plus `predicted`.
+- `facts` (deadline, opens, eligibility, funding, location, level) are `{value, quote, url}` and present only with
+  an official quote (http(s), non-aggregator URL); a value without a quote is omitted. The deadline needs a
+  deadline-audit `ok` quote; opens only as `rowshape` serves it; level only for levels the eligibility quote names.
+- `cycles`: past deadlines (`cycles.past_deadlines`) with `evidence` when a stored quote states that date (an archived
+  copy of the official page is marked `archived`), else `null`. `prediction`: only the engine's served
+  `cycle_prediction` with an official evidence quote.
+- Slugs: the programme name with years, year spans, "Summer 2027", "2027 Cohort" and edition numbers ("27th
+  edition", "cohort XII") dropped; a Roman numeral not next to an edition word stays. `slugs_for(rows)` keeps one
+  category unique: served rows before withheld ones, then the earliest `first_seen`, keep the bare slug; a later
+  row gets `-<organiser>` (its bracketed acronym when it has one), then `-<id hash>`. Hub paths (`open`,
+  `opening-soon`, `closing-<month>-<year>`, `in-<country>`) are never programme slugs.
+- `indexable` (else `noindex_reason`, first that applies): `job_posting`, `withheld`, `no_verdict`,
+  `no_official_url`, a serving quality reason, `few_quoted_facts` (fewer than 2 distinct quotes), then freshness unless there is an
+  evidence-backed prediction: `read_blocked`, `stale` (not checked within 45 days; closed programmes are re-read
+  every 30).
+- `python3 -m pipeline.reference_preview <shards_dir>` (read-only) prints rows, docs, indexable, noindex reasons and
+  sample docs per category.
 
 ## Liveness and trust components
 | Module | Role |
