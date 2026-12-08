@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from datetime import date
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple, Union
 
 MONTHS = (
     "January", "February", "March", "April", "May", "June",
@@ -173,7 +173,28 @@ def occurrence_before(item: Dict, end: date) -> date:
     return item["start"]
 
 
-def _infer_date(month: str, day: str, year: Optional[str], nearby_year: Optional[int],
+# A year the page states near a date: one year, or a two-year span (``_year_near``).
+NearbyYear = Union[int, Tuple[int, int], None]
+
+
+def _span_occurrence(at, span: Tuple[int, int], today: Optional[date], past_hint: bool) -> date:
+    """The occurrence ``at(year)`` of a yearless date near a stated academic-year span
+    ("2026-2027", "AY 2026-27"): the span names two years, so it does not pin one. The
+    yearless rule at ``today`` places the date (``_infer_occurrence``), kept inside the
+    span's two years: a placement past the span is the span's last year, one before it
+    the first year. Without ``today``, the span's first year."""
+    first, last = span
+    if today is None:
+        return at(first)
+    candidate = _infer_occurrence(at, today, past_hint)
+    if candidate.year > last:
+        return at(last)
+    if candidate.year < first:
+        return at(first)
+    return candidate
+
+
+def _infer_date(month: str, day: str, year: Optional[str], nearby_year: NearbyYear,
                 today: Optional[date], past_hint: bool) -> Tuple[Optional[date], bool]:
     """Build a date; a missing year comes from ``nearby_year`` (the page states it),
     else ``infer_year`` (when ``today`` is given)."""
@@ -181,6 +202,8 @@ def _infer_date(month: str, day: str, year: Optional[str], nearby_year: Optional
     try:
         if year:
             return date(int(year), month_no, int(day)), False
+        if isinstance(nearby_year, tuple):
+            return _span_occurrence(lambda y: date(y, month_no, int(day)), nearby_year, today, past_hint), True
         if nearby_year is not None:
             return date(nearby_year, month_no, int(day)), False
         if today is None:
@@ -201,7 +224,7 @@ def _range_start(start: date, end: date) -> date:
     return start
 
 
-def parse_dates(text: str, nearby_year: Optional[int] = None, today: Optional[date] = None,
+def parse_dates(text: str, nearby_year: NearbyYear = None, today: Optional[date] = None,
                 past_hint: Optional[bool] = None) -> List[Dict]:
     """Parse supported dates/ranges into ``start``, ``end`` and exactness.
 
@@ -266,7 +289,9 @@ def parse_dates(text: str, nearby_year: Optional[int] = None, today: Optional[da
                 "month": _month_number(match.group("month"))}
         year = int(match.group("year")) if match.group("year") else nearby_year
         try:
-            if year is not None:
+            if isinstance(year, tuple):
+                value, inferred = _span_occurrence(lambda y: rule_date(rule, y), year, today, past_hint), True
+            elif year is not None:
                 value, inferred = rule_date(rule, year), False
             elif today is not None:
                 value, inferred = infer_rule(rule, today, past_hint), True
@@ -325,7 +350,7 @@ def _deadline_cue_matches(sentence: str) -> List[Tuple[int, int, str]]:
             start = lowered.find(value, start + 1)
     return sorted(set(matches), key=lambda item: (item[0], -(item[1] - item[0])))
 
-def _closed_not_ahead(parsed: Dict, token: str, nearby_year: Optional[int], today: Optional[date]) -> Dict:
+def _closed_not_ahead(parsed: Dict, token: str, nearby_year: NearbyYear, today: Optional[date]) -> Dict:
     """"Applications closed on 2 December" read on 8 December: a deadline the cue itself
     says has closed is never after the read, even when the page names a later year
     nearby (a programme year: "Applications for the 2027 programme have closed").
@@ -339,7 +364,7 @@ def _closed_not_ahead(parsed: Dict, token: str, nearby_year: Optional[int], toda
     return dict(parsed, start=redo[0]["start"], end=redo[0]["end"], inferred=True)
 
 
-def _deadline_candidate(sentence: str, nearby_year: Optional[int] = None, today: Optional[date] = None) -> Optional[Dict]:
+def _deadline_candidate(sentence: str, nearby_year: NearbyYear = None, today: Optional[date] = None) -> Optional[Dict]:
     """Return the first non-excluded deadline cue with a nearby date."""
     for cue_start, cue_end, token in _deadline_cue_matches(sentence):
         tail = sentence[cue_end:min(len(sentence), cue_end + 100)]
@@ -353,17 +378,32 @@ def _deadline_candidate(sentence: str, nearby_year: Optional[int] = None, today:
             return {"token": token, "parsed": parsed, "cue_start": cue_start, "cue_end": cue_end}
     return None
 
-def parse_date(text: str, nearby_year: Optional[int] = None) -> Optional[Dict]:
+def parse_date(text: str, nearby_year: NearbyYear = None) -> Optional[Dict]:
     """Return the first supported date or range, useful to offline callers."""
     values = parse_dates(text, nearby_year)
     return values[0] if values else None
 
-def _year_near(text: str, position: int) -> Optional[int]:
-    years = list(re.finditer(r"\b(20\d{2})\b", text[max(0, position - 320):position + 320]))
+# "2026-2027", "2026–27", "2026/27", "AY 2026-27": an academic or programme year that
+# names two consecutive years.
+_YEAR_SPAN = re.compile(r"\b(20\d{2})\s*[-\u2013\u2014/]\s*(20\d{2}|\d{2})\b(?!\s*[-/]\s*\d)")
+
+
+def _year_near(text: str, position: int):
+    """The year a page states near ``position`` (the nearest before it, else after it):
+    an int, or (first, last) when that year is part of a two-year span ("2026-2027"),
+    which does not pin one year (see ``_span_occurrence``). None when no year is near."""
+    window = text[max(0, position - 320):position + 320]
+    years = list(re.finditer(r"\b(20\d{2})\b", window))
     if not years:
         return None
     before = [match for match in years if match.start() <= min(320, position)]
-    return int((before or years)[-1].group(1))
+    chosen = (before or years)[-1]
+    for span in _YEAR_SPAN.finditer(window):
+        first, second = int(span.group(1)), span.group(2)
+        last = int(second) if len(second) == 4 else first // 100 * 100 + int(second)
+        if last == first + 1 and span.start() <= chosen.start() < span.end():
+            return first, last
+    return int(chosen.group(1))
 
 def _sentences(text: str) -> Iterable[Tuple[int, int, str]]:
     for match in re.finditer(r"(?:[^.!?\n]|(?<=\d)\.(?=\d))+(?:[.!?]|$)", text, re.M):
@@ -379,7 +419,7 @@ _DEGREE_DATE = re.compile(r"\b(?:ph\.?d|doctora(?:te|l)|degree|cannot be receive
 _NOT_A_DEADLINE = ("opening", "event")
 
 
-def _role_of(text: str, value: date, nearby_year: Optional[int], today: Optional[date]) -> Optional[Dict]:
+def _role_of(text: str, value: date, nearby_year: NearbyYear, today: Optional[date]) -> Optional[Dict]:
     """The ``date_roles`` entry of ``text`` whose start or end is ``value``."""
     return next((d for d in date_roles(text, nearby_year, today) if value in (d["start"], d["end"])), None)
 
@@ -391,7 +431,7 @@ def _not_a_deadline(entry: Optional[Dict]) -> bool:
     return not (entry["role"] == "opening" and entry["range"] in ("range", "end"))
 
 
-def _cued_deadline(text: str, nearby_year: Optional[int], today: Optional[date]) -> Optional[Dict]:
+def _cued_deadline(text: str, nearby_year: NearbyYear, today: Optional[date]) -> Optional[Dict]:
     """The first single date in ``text`` whose own label is a deadline cue."""
     return next((d for d in date_roles(text, nearby_year, today)
                  if d["role"] == "deadline" and d["range"] is None), None)
@@ -412,7 +452,7 @@ PAIR_CONTEXT_CHARS = 90
 _OPENING_SUBJECT = re.compile(r"\b(?:applic\w*|apply|nominat\w*|registration|submissions?)\b", re.I)
 
 
-def _paired_opening(context: str, deadline: date, nearby_year: Optional[int],
+def _paired_opening(context: str, deadline: date, nearby_year: NearbyYear,
                     today: Optional[date]) -> Optional[Tuple[date, int]]:
     """(opening, offset of the sentence that labels it) for the applicant opening ``context``
     states before the deadline ``deadline``, else None.
@@ -436,6 +476,30 @@ def _paired_opening(context: str, deadline: date, nearby_year: Optional[int],
             stop = context.rfind(". ", 0, cue_at) if cue_at > 0 else -1
             best = (opening, stop + 2 if stop >= 0 else 0)
     return best
+
+
+# A stated range of about a whole year ("April 1 to March 31", "1 July - 30 June") or one
+# labelled as a fiscal, financial or academic year is a year, not an applicant window.
+WHOLE_YEAR_DAYS = 330
+_YEAR_PERIOD_LABEL = re.compile(r"\b(?:fiscal|financial|academic|school|budget)\s+years?\b|\bFY\b", re.I)
+
+
+def _year_period(window: Dict) -> bool:
+    """A window that is one stated range (not an opening paired with a separate
+    deadline) spanning about a whole year, or labelled as a fiscal/academic year."""
+    if window["start"] == window["end"] or window.get("opening_paired") or " / " in str(window.get("date_quote") or ""):
+        return False
+    days = (window["end"] - window["start"]).days
+    if (days if days >= 0 else days + 366) >= WHOLE_YEAR_DAYS:  # "July 1 - June 30, 2027" wraps
+        return True
+    quote, date_quote = str(window.get("quote") or ""), str(window.get("date_quote") or "")
+    at = quote.find(date_quote) if date_quote else -1
+    if at < 0:
+        return False
+    label = list(_YEAR_PERIOD_LABEL.finditer(quote[max(0, at - _ROLE_REACH):at]))
+    # The year label is the date's own ("Fiscal year: April 1 - March 31"), not the
+    # subject of an applicant label nearer the date ("Academic year applications: ...").
+    return bool(label) and not _OPENING_SUBJECT.search(quote[max(0, at - _ROLE_REACH):at][label[-1].end():])
 
 
 def detect_applicant_windows(text: str, today: Optional[date] = None,
@@ -592,7 +656,7 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
     unique = {}
     for candidate in candidates:
         unique[(candidate["start"], candidate["end"], candidate["quote"])] = candidate
-    windows = list(unique.values())
+    windows = [w for w in unique.values() if not _year_period(w)]
     # An opening date is never a close: windows that have one come first.
     return [w for w in windows if not w.get("opening_only")] + [w for w in windows if w.get("opening_only")]
 
@@ -961,7 +1025,7 @@ def _layout_score(labels: List[Optional[Tuple[str, str, int]]]) -> Tuple[int, fl
     return len(found), -(sum(found) / len(found)) if found else 0.0
 
 
-def date_roles(text: str, nearby_year: Optional[int] = None, today: Optional[date] = None) -> List[Dict]:
+def date_roles(text: str, nearby_year: NearbyYear = None, today: Optional[date] = None) -> List[Dict]:
     """Every date or range in ``text`` with the role of its label.
 
     The label of a date is the text on one side of it, up to the next date. Most
