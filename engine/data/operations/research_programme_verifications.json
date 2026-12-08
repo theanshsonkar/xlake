@@ -92,9 +92,11 @@
     "programme_id": "research-epfl-summer-research",
     "programme_name": "Summer@EPFL Research Fellowship",
     "organizer": "EPFL – School of Computer and Communication Sciences",
-    "verified_at": "2026-08-25T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual-ai",
+    "recheck_after": "2027-01-22",
     "programme_status": "opening_soon",
+    "deadline": "2027-11-28",
     "eligibility": "Students enrolled in BSc, BTech, MSc, MTech or equivalent in Computer Science, Computer Engineering, Telecommunications or Electrical Engineering; must be 2nd year Bachelor or above; PhD students not eligible",
     "funding": "Living allowance of CHF 1,800 per month (pro rata) and refund of travelling costs (2nd class train or economy airfare)",
     "official_url": "https://summer.epfl.ch/",
@@ -102,11 +104,11 @@
     "international_eligibility": "Open to international students",
     "official_evidence": {
       "status": {
-        "quote": "Applications are received once a year (deadline on the Sunday closest to the 1st December, each year). The applications may open as late as a couple of weeks before the deadline.",
+        "quote": "Next Deadline: 28th November 2027",
         "url": "https://summer.epfl.ch/"
       },
       "deadline": {
-        "quote": "Deadline on the Sunday closest to 1st DECEMBER. Applications open as late as a couple of weeks before the deadline.",
+        "quote": "Next Deadline: 28th November 2027",
         "url": "https://summer.epfl.ch/"
       },
       "funding": {
@@ -170,24 +172,26 @@
     "programme_id": "research-caltech-surf",
     "programme_name": "Caltech Summer Undergraduate Research Fellowships (SURF)",
     "organizer": "Caltech – Student-Faculty Programs",
-    "verified_at": "2026-08-25T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual-ai",
-    "programme_status": "opening_soon",
+    "recheck_after": "2027-01-22",
+    "programme_status": "open",
+    "deadline": "2027-02-22",
     "eligibility": "Undergraduate students, including visiting (non-Caltech) students; requires a Caltech faculty mentor",
-    "funding": "In 2026, Fellows receive an $8,110 award for the ten-week period",
+    "funding": "In 2027, Fellows receive an $8,354 award for the ten-week period",
     "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/surf",
     "application_url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information",
     "official_evidence": {
       "status": {
-        "quote": "The SURF 2027 application will open on November 1st.",
+        "quote": "Click here to access the SURF 2027 application portal.",
         "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
       },
       "deadline": {
-        "quote": "SURF applications are due on March 1.",
+        "quote": "SURF applications are due on February 22.",
         "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
       },
       "funding": {
-        "quote": "In 2026, Fellows will receive an $8,110 award for the ten-week period.",
+        "quote": "Fellows will receive an $8,354 award for the ten-week period.",
         "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf"
       },
       "eligibility": {
@@ -226,9 +230,11 @@
     "programme_id": "research-nsf-reu",
     "programme_name": "NSF Research Experiences for Undergraduates (REU)",
     "organizer": "U.S. National Science Foundation (NSF)",
-    "verified_at": "2026-08-25T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual-ai",
+    "recheck_after": "2027-01-22",
     "programme_status": "open",
+    "deadline": null,
     "eligibility": "Undergraduate (college and university) students applying directly to REU Sites",
     "funding": "REU-supported students receive stipends and in many cases assistance with housing, meals and travel",
     "official_url": "https://www.nsf.gov/funding/initiatives/reu",
@@ -245,6 +251,10 @@
       "eligibility": {
         "quote": "Undergraduates (college and university students) can apply directly to REU Sites to participate in research projects across the United States and the world.",
         "url": "https://www.nsf.gov/funding/initiatives/reu"
+      },
+      "deadline_varies": {
+        "quote": "The vast majority of REU Sites operate during the summer months and have application deadlines during the January–March timeframe.",
+        "url": "https://www.nsf.gov/funding/initiatives/reu/students"
       }
     }
   },

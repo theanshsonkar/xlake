@@ -86,14 +86,16 @@
  },
  {
   "programme_id": "scholarship-stipendium-hungaricum",
-  "verified_at": "2026-08-29T00:00:00Z",
+  "verified_at": "2026-12-08T00:00:00Z",
   "verified_by": "manual-ai",
-  "programme_status": "open",
+  "recheck_after": "2027-01-08",
+  "programme_status": "opening_soon",
+  "deadline": null,
   "funding": "all your tuition fees will be covered, and your accommodation costs will be supported as well.",
   "official_url": "https://stipendiumhungaricum.hu/",
   "official_evidence": {
    "status": {
-    "quote": "Application is On for the 2026/27 Stipendium Hungaricum Scholarship!",
+    "quote": "Application for the 2027/28 academic year will open soon.",
     "url": "https://stipendiumhungaricum.hu/"
    },
    "funding": {
@@ -188,17 +190,17 @@
     "url": "https://www.borenawards.org/"
    },
    "deadline": {
-    "quote": "Boren Fellowships: January 20, 2027 Boren Scholarships: January 27, 2027",
+    "quote": "Boren Scholarships: January 27, 2027",
     "url": "https://www.borenawards.org/"
    }
   },
   "title": "Boren Awards",
   "organizer": "NSEP / IIE",
   "programme_status": "open",
-  "deadline": "2027-01-20",
+  "deadline": "2027-01-27",
   "region": "US",
   "summary": "Awards for US students to study languages and cultures critical to national security abroad. Fellowships are due January 20 and scholarships January 27, 2027.",
-  "verification_note": "Deadline shown is the Boren Fellowships date; Boren Scholarships are due 2027-01-27."
+  "verification_note": "Deadline shown is the Boren Scholarships date; Boren Fellowships are due 2027-01-20."
  },
  {
   "programme_id": "scholarship-cocacola",
