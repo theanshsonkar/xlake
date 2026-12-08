@@ -20,7 +20,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from core import deadline_followup as followup
-from core import cycles, date_source, lifecycle, pagetext, pdftext, recheck, robots, shards
+from core import cycles, date_source, fact_quotes, lifecycle, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -887,7 +887,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     if international:
         record["international_eligibility"], evidence["international_eligibility"] = "confirmed", _evidence(international, seed["official_url"])
     legacy_eligibility = _quote_with(text, ("eligibility", "eligible", "who can apply"), 4)
-    if legacy_eligibility and not enriched.get("eligibility"):
+    if legacy_eligibility and not enriched.get("eligibility") and fact_quotes.eligibility_ok(legacy_eligibility):
         enriched["eligibility"], enriched["_eligibility_quote"] = enrich.truncate(legacy_eligibility, 200), legacy_eligibility
     _apply_enrichment(record, evidence, enriched, seed, resolved_apply, apply_link, window)
     pattern = detect_opens_pattern(text, seed["official_url"])

@@ -1,0 +1,335 @@
+"""Eligibility and funding evidence quotes from an official page's text (pure).
+
+A programme fact counts as quoted only when ``official_evidence`` holds an exact
+quote from the official page for it. The extractors in ``categories.programme_enrich``
+look for eligibility and funding VALUES and often keep a cue sentence that is not a
+statement of the fact (a list intro "students who are:", a question, an
+organisation's yearly total "$30M awarded each year"). This module picks the one
+sentence that states the fact, or nothing: precision over recall, a wrong quote is
+worse than none.
+
+Every quote is an exact substring of ``normalise(text)`` (NFKC, whitespace
+collapsed: the normalisation every stored evidence quote uses), one sentence, at
+most ``MAX_QUOTE`` characters, and a complete statement (``is_fragment``).
+
+* ``eligibility_quote(text)`` -- a sentence that says who can apply: an eligibility
+  cue ("eligible", "open to <people>", "applicants must be", "who can apply", ...)
+  and a WHO word (level, enrolment, citizenship, age, income, field, organisation
+  type). Questions, list intros, mentors' or reviewers' rules and testimonials are
+  refused.
+* ``funding_quote(text)`` -- a sentence that states what one recipient gets: an
+  amount (currency and number) or a covered cost ("full tuition", "stipend of",
+  "covers tuition"), with an award or recipient word. An organisation's totals
+  (``is_org_total``: "in total", "each year we award", "over 10,000 scholarships",
+  millions without a per-recipient unit), fees and loans are refused.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+from typing import Iterator, Optional, Tuple
+
+MAX_QUOTE = 300
+MIN_WORDS = 6
+MAX_WORDS = 60
+
+
+def normalise(text: Optional[str]) -> str:
+    """NFKC with whitespace collapsed: the text every evidence quote is a substring of."""
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", str(text or ""))).strip()
+
+
+# --------------------------------------------------------------------------- #
+# Sentences
+# --------------------------------------------------------------------------- #
+# A "." after one of these words (or after an initial, "U.S", "Ph.D") does not end a sentence.
+_ABBREV = frozenset((
+    "dr", "mr", "mrs", "ms", "prof", "st", "vs", "etc", "rs", "no", "nos", "inc", "ltd", "co",
+    "jr", "sr", "approx", "dept", "govt", "univ", "e.g", "i.e", "u.s", "u.k", "ph.d", "b.tech",
+    "m.tech", "b.sc", "m.sc", "b.e", "m.e", "b.a", "m.a", "b.com", "m.com", "m.phil", "b.ed",
+    "m.ed", "b.s", "m.s", "fig", "vol", "max", "min", "sec", "art", "para",
+))
+_END = re.compile(r"[.!?](?=\s|$)")
+_INITIALS = re.compile(r"^(?:[A-Z]\.)+[A-Z]$")
+
+
+def sentences(text: str) -> Iterator[str]:
+    """Sentences of already normalised ``text``; each one is an exact substring."""
+    start = 0
+    for match in _END.finditer(text):
+        end = match.end()
+        word = text[start:match.start()].rsplit(" ", 1)[-1].lstrip("([\"'“")
+        if match.group() == "." and (word.casefold() in _ABBREV or _INITIALS.match(word)):
+            continue
+        piece = re.sub(r"\.{2,}$", ".", text[start:end].strip())
+        if piece:
+            yield piece
+        start = end
+    tail = text[start:].strip()
+    if tail:
+        yield tail
+
+
+def _continues(sentence: str) -> bool:
+    """The next piece starts in lowercase: inline markup cut the sentence before it."""
+    first = sentence.lstrip("\"'“(")[:1]
+    return bool(first) and first.islower()
+
+
+def whole_sentences(text: str) -> list:
+    """``sentences`` without those the next piece continues (a link or bold word cut them)."""
+    items = list(sentences(text))
+    return [s for s, nxt in zip(items, items[1:] + [""]) if not _continues(nxt)]
+
+
+# --------------------------------------------------------------------------- #
+# Complete statements
+# --------------------------------------------------------------------------- #
+# A sentence ending on one of these words stops mid-clause: inline markup (a link or
+# bold word) split it, or it introduces a list.
+_DANGLING = frozenset((
+    "a", "an", "the", "of", "to", "for", "and", "or", "but", "nor", "who", "whom", "which", "that",
+    "are", "is", "be", "was", "were", "been", "in", "on", "at", "with", "by", "from", "as", "into",
+    "including", "include", "includes", "such", "following", "following:", "than", "per", "via",
+    "their", "your", "our", "its", "his", "her", "if", "while", "whose", "must", "should", "will",
+    "can", "may", "have", "has", "not", "this", "these", "those", "all", "any", "each", "every",
+    "recognized", "recognised", "accredited",
+))
+_BAD_END = re.compile(r"(?:[:;,\-–—/(]|\.\.\.|…)\s*[.!?]?$")
+
+
+def is_fragment(quote: Optional[str]) -> bool:
+    """A quote that is not one complete statement: empty, over ``MAX_QUOTE``, starting
+    mid-sentence (lowercase), ending on a colon, comma or a dangling word (a list intro
+    or a sentence cut by inline markup), a question, unbalanced brackets or quotes."""
+    q = normalise(quote)
+    if not q or len(q) > MAX_QUOTE:
+        return True
+    first = q.lstrip("\"'“(•·*-– ")[:1]
+    if not first or not (first.isupper() or first.isdigit() or first in "$₹€£¥"):
+        return True
+    if q.endswith("?") or _BAD_END.search(q):
+        return True
+    words = q.rstrip(".!? ").split()
+    if not words or words[-1].casefold().strip("\"'”)") in _DANGLING:
+        return True
+    if q.count("(") != q.count(")") or q.count("“") != q.count("”"):
+        return True
+    return False
+
+
+def _statement(sentence: str) -> bool:
+    words = len(sentence.split())
+    return MIN_WORDS <= words <= MAX_WORDS and not is_fragment(sentence)
+
+
+# First-person stories and pointers elsewhere are not statements of the rule ("I" is
+# matched case-sensitively).
+_FIRST_PERSON = re.compile(r"\bI\b|\b(?:my|me)\b")
+_POINTER = re.compile(
+    r"^(?:for (?:more|further)|please|questions?|learn|read|click|see|visit|contact|check|find out|"
+    r"if you have|to learn|sign up|subscribe)\b|cookie|newsletter|privacy|\bFAQs?\b", re.I)
+
+
+def _not_a_rule(sentence: str) -> bool:
+    return bool(_FIRST_PERSON.search(sentence) or _POINTER.search(sentence))
+
+
+# --------------------------------------------------------------------------- #
+# Eligibility
+# --------------------------------------------------------------------------- #
+_PEOPLE = (r"(?:students?|undergrad(?:uate)?s?|graduates?|postgraduates?|scholars?|applicants?|candidates?|"
+           r"researchers?|scientists?|engineers?|women|girls|men|individuals|persons?|people|citizens?|"
+           r"nationals?|residents?|professionals?|faculty|postdocs?|post-docs?|fellows?|youth|"
+           r"entrepreneurs?|founders?|startups?|teams?|organi[sz]ations?|non-?profits?|institutions?|"
+           r"universit(?:y|ies)|colleges?|schools?|teachers?|educators?|majors?|learners?|"
+           r"high[- ]school(?:ers)?|sophomores?|juniors?|seniors?|freshm[ae]n|doctoral|phd|ph\.d\.?)")
+_ELIG_CUE = re.compile(
+    r"\b(?:eligible to apply|are eligible|is eligible|be eligible|(?:not|only|also) eligible|"
+    r"eligible (?:for|if)\b|eligibility(?: criteria| requirements?)?\s*(?::|is\b|are\b|includes?\b)|"
+    r"who can apply|who may apply|"
+    r"open (?:only )?to (?:(?:all|any|both|current|eligible|qualified|full-time|part-time|enrolled|outstanding|"
+    r"exceptional|talented|early-career|international|domestic)\s+)*(?:[\w'.-]+[\s,]+){0,3}?" + _PEOPLE + r"|"
+    r"(?:is|are) (?:only )?(?:available|limited|restricted) to\b|invites? applications from|"
+    r"(?:applicants?|candidates?|nominees?|students?|you|participants?|scholars?|fellows?)\s+(?:must|should|need to|are required to|shall)\s+"
+    r"(?:(?:also|currently|already)\s+)?(?:be|have|hold|possess|reside|belong|demonstrate an?|"
+    r"not be|not have|not exceed|not hold|enrol|enroll|pursue|study)\b|"
+    r"must be (?:a|an|currently|enrolled|pursuing|studying|registered|between|under|over|at least)\b|"
+    r"(?:awarded|given|granted|provided) to (?:(?:\w[\w'-]*)\s+){0,4}?" + _PEOPLE +
+    r"\s+(?:who|whose|with|from|belonging|having|pursuing|studying|enrolled|of)\b)",
+    re.I)
+# What an eligibility statement names about the applicant.
+_WHO = re.compile(
+    r"\b(?:undergrad\w*|graduate|postgraduate|post-graduate|ph\.?\s?d|doctoral|doctorate|postdoc\w*|post-doc\w*|"
+    r"master'?s|bachelor'?s|degree|diploma|enrol(?:l)?(?:ed|ment)|full-time|part-time|"
+    r"citizens?(?:hip)?|nationals?|nationality|permanent residents?|residents?|domicile|"
+    r"aged?|years? old|age of|under \d\d|below \d\d|high[- ]school|secondary school|class (?:x|xi|xii|\d+)|"
+    r"(?:first|second|third|final)[- ]year|sophomores?|juniors?|seniors?|freshm[ae]n|"
+    r"women|female|girls?|minorit\w+|disabilit\w+|SC|ST|OBC|EWS|"
+    r"income|GPA|CGPA|percent(?:age)?|marks|%|"
+    r"early[- ]career|faculty|researchers?|scientists?|professionals?|students?|"
+    r"universit(?:y|ies)|colleges?|institut(?:e|es|ion|ions)|"
+    r"organi[sz]ations?|non-?profits?|for-profit|startups?|companies|individuals|"
+    r"majors?|disciplines?|STEM|engineering|science|sciences|mathematics|computer)\b",
+    re.I)
+# Rules for someone other than the applicant, or for things rather than people.
+_ELIG_OTHER = re.compile(
+    r"^(?:the )?(?:mentors?|reviewers?|supervisors?|hosts?|referees?|recommenders?|advisors?|judges?|"
+    r"faculty mentors?|nominators?|employers?)\b|"
+    r"\b(?:expenses?|costs?|articles?|papers?|publications?|equipment|travel|programs?|programmes?|courses?|activities|"
+    r"proposals?|items?|funds?)\s+(?:are|is)\s+(?:not\s+)?eligible\b|"
+    r"\b(?:salary|vacanc\w+|job opening|pay scale|post of)\b|"
+    # Hedged ("may be eligible"), not about applying ("eligible to receive"), vacuous
+    # ("must meet specific criteria") or addressed to someone already in the programme.
+    r"\b(?:may|might|could) (?:also )?be eligible\b|"
+    r"\beligible to (?!apply|participate|enter|join|compete|be considered|be nominated|submit|register|take part)\w+|"
+    r"\bmeet (?:the |all |specific |certain |these |its |our )?(?:eligibility )?(?:criteria|requirements)\b(?! of\b| set\b)|"
+    r"\bshould have (?:received|been)\b",
+    re.I)
+
+
+def eligibility_ok(sentence: Optional[str]) -> bool:
+    """One complete sentence that states who can apply (see the module docstring)."""
+    s = normalise(sentence)
+    return (_statement(s) and not _not_a_rule(s) and not _ELIG_OTHER.search(s)
+            and bool(_ELIG_CUE.search(s)) and bool(_WHO.search(_ELIG_CUE.sub(" ", s))))
+
+
+def _eligibility_score(sentence: str) -> Tuple[int, int]:
+    lowered = sentence.casefold()
+    who = len({m.group(0).casefold() for m in _WHO.finditer(sentence)})
+    strong = sum(cue in lowered for cue in ("eligible", "who can apply", "open to", "must be", "applicants must"))
+    return (min(who, 4) + strong, -len(sentence))
+
+
+# An eligibility heading: the item right under it states a rule without a cue
+# ("Eligibility:" then "Be enrolled full-time in an undergraduate degree.").
+_ELIG_HEADING = re.compile(
+    r"^(?:eligibility(?: criteria| requirements?)?|who (?:can|may|should) apply|who is eligible|"
+    r"am i eligible|applicant requirements?)\s*[:?]?\s*\.?$", re.I)
+# A list intro after a complete rule: "Applicants must be U.S. citizens and meet one of
+# the following criteria:" keeps "Applicants must be U.S. citizens".
+_LIST_TAIL = re.compile(
+    r",?\s+(?:and|or)\s+(?:must\s+|should\s+)?(?:also\s+)?(?:meet|satisfy|fulfil+|have|be|hold|match)\s+"
+    r"(?:(?:one or more|all|any|each|at least (?:one|two))\s+of\s+)?the following\b[^.]*:\s*\.?$", re.I)
+
+
+_ITEM_START = re.compile(r"^(?:be|must|have|hold|currently|enrolled|open|only|applicants?|candidates?|you)\b", re.I)
+_PEOPLE_WORD = re.compile(r"\b" + _PEOPLE + r"\b", re.I)
+
+
+def _heading_item_ok(sentence: str) -> bool:
+    """An item under an eligibility heading: names the applicant or starts as a rule."""
+    return (_statement(sentence) and not _not_a_rule(sentence) and not _ELIG_OTHER.search(sentence)
+            and bool(_WHO.search(sentence))
+            and bool(_PEOPLE_WORD.search(" ".join(sentence.split()[:3])) or _ITEM_START.match(sentence)))
+
+
+def _eligibility_candidates(text: str) -> Iterator[Tuple[str, int]]:
+    """(quote, bonus): cue sentences, rules before a list tail, items under a heading."""
+    items = whole_sentences(normalise(text))
+    for index, sentence in enumerate(items):
+        tail = _LIST_TAIL.search(sentence)
+        if tail:
+            sentence = sentence[:tail.start()]
+        if eligibility_ok(sentence):
+            yield sentence, 1
+        elif _ELIG_HEADING.match(sentence):
+            for item in items[index + 1:index + 3]:
+                if _heading_item_ok(item):
+                    yield item, 0
+                    break
+
+
+def eligibility_quote(text: Optional[str]) -> Optional[str]:
+    """The sentence of the page that best states who can apply, else None."""
+    best, best_score = None, None
+    for sentence, bonus in _eligibility_candidates(text or ""):
+        who, length = _eligibility_score(sentence)
+        score = (who + bonus, length)
+        if best_score is None or score > best_score:
+            best, best_score = sentence, score
+    return best
+
+
+# --------------------------------------------------------------------------- #
+# Funding
+# --------------------------------------------------------------------------- #
+_CURRENCY = r"(?:[$₹€£¥]|(?:US|CA|C|A|AU|NZ|S|HK)\$|Rs\.?|INR|USD|EUR|GBP|CAD|AUD|CHF|SGD|NZD|JPY|CNY|SEK|NOK|DKK|HKD|KRW|ZAR)"
+_NUMBER = r"\d[\d,]*(?:\.\d+)?"
+_AMOUNT = re.compile(
+    r"(?:" + _CURRENCY + r"\s?" + _NUMBER + r"(?:\s?(?:k|K|lakhs?|lacs?|thousand|million|M|crores?|billion|bn)\b)?"
+    r"|" + _NUMBER + r"\s?(?:lakhs?|lacs?|thousand|million|crores?)?\s?(?:USD|EUR|GBP|INR|CAD|AUD|CHF|SGD|euros?|dollars|rupees|pounds|francs)\b"
+    r"|\b(?:Rs|INR)\.?\s?" + _NUMBER + r")")
+_COVERED = re.compile(
+    r"\b(?:full(?:y)?[- ]?(?:tuition|funded|scholarship)|tuition (?:fees? )?(?:waiver|is covered|are covered|covered|remission)|"
+    r"stipend of|monthly stipend|living (?:allowance|stipend)|receives? (?:a |an )?(?:[\w-]+ ){0,2}(?:stipend|allowance)|(?:covers?|covering|pays?|paid|reimburses?)\s+(?:the\s+)?(?:full\s+|all\s+)?"
+    r"(?:tuition|fees|cost of|living|accommodation|housing|travel|airfare|room and board))\b",
+    re.I)
+# The award or the person it goes to: the amount is what one recipient gets.
+_AWARD = re.compile(
+    r"\b(?:scholarships?|fellowships?|stipends?|awards?|awardees?|grants?|grantees?|bursar(?:y|ies)|allowances?|"
+    r"funding|funded|prizes?|honorari(?:um|a)|studentships?|tuition|recipients?|scholars?|fellows?|"
+    r"participants?|interns?|students?|winners?|selected (?:candidates|students|applicants)|each|per\s+(?:student|"
+    r"fellow|scholar|recipient|awardee|participant|person|team|project))\b(?!\s+(?:year|month|semester|term|cycle|round))",
+    re.I)
+_PER_RECIPIENT = re.compile(
+    r"\b(?:each(?!\s+(?:year|month|semester|term|cycle|round|summer|fall|spring))|per\s+(?:student|fellow|scholar|recipient|awardee|participant|person|individual|head|team|"
+    r"project|grantee|applicant|winner)|every (?:student|fellow|scholar|recipient|awardee|participant|winner))\b",
+    re.I)
+# An organisation's totals, history or budget rather than one recipient's award.
+_TOTAL = re.compile(
+    r"\b(?:in total|a total of|total(?:ling|ing)?\s+(?:of\s+)?(?:over|more than|nearly|about|around)?|overall|to date|so far|"
+    r"since (?:its )?(?:inception|founding|\d{4})|cumulative(?:ly)?|altogether|in aggregate|annual budget|budget|endowment|"
+    r"raised|invested|portfolio|disburs\w+|makes? (?:\w+ )?grants|has (?:awarded|given|granted|distributed|provided|funded)|"
+    r"have (?:awarded|given|granted|distributed|provided|funded|been awarded)|were awarded|was awarded|"
+    r"(?:we|it|the (?:foundation|trust|programme|program|organi[sz]ation)) (?:awards?|gives?|distributes?|provides?|invests?)"
+    r" (?:over|more than|nearly|about|around|approximately|up to)?\s*(?:[$₹€£]|\d))\b"
+    r"|\b(?:thousands|hundreds|millions) of\b"
+    r"|\b(?:were|was|have been|has been) (?:supported|awarded|funded|given|selected|granted)\b|\breceived\b"
+    r"|\b(?:over|more than|nearly|about|around|approximately|some)\s+" + _NUMBER +
+    r"\+?\s+(?:scholarships|fellowships|grants|awards|students|scholars|fellows|recipients|projects|young people)\b"
+    r"|\b" + _NUMBER + r"\+?\s+(?:scholarships|fellowships|grants|awards|recipients|scholars|fellows)\s+"
+    r"(?:have been|were|are|each year|every year|annually|a year|per year)\b",
+    re.I)
+_BIG = re.compile(r"(?:\d\s?(?:million|M|billion|bn|crores?|cr)\b|\d{3,}\s?lakhs?\b|\bmillions\b)", re.I)
+_NOT_AWARD = re.compile(
+    r"\b(?:application|registration|processing|exam(?:ination)?|admission|entrance|late|tuition) fees? (?:is|are|of)\b|"
+    r"\bfee of\b|\bcost of attendance\b|\b(?:costs?|price) (?:is|are|about|approximately|around)\b|"
+    r"\bloans?\b|\brepay\w*\b|\bdonat\w+|\bgifts?\b|\bcharged\b|\bpayable by\b|\bsalary\b|\bproposal\b",
+    re.I)
+
+
+def is_org_total(quote: Optional[str]) -> bool:
+    """An organisation's total, count, history or budget ("$30M awarded each year",
+    "over 10,000 scholarships", "in total"), or a sum in millions with no per-recipient
+    unit: not what one recipient gets."""
+    q = normalise(quote)
+    if _TOTAL.search(q):
+        return True
+    return bool(_BIG.search(q)) and not _PER_RECIPIENT.search(q)
+
+
+def funding_ok(sentence: Optional[str]) -> bool:
+    """One complete sentence that states what one recipient gets (module docstring)."""
+    s = normalise(sentence)
+    if not _statement(s) or _not_a_rule(s) or _NOT_AWARD.search(s) or is_org_total(s):
+        return False
+    return bool(_AWARD.search(s)) and bool(_AMOUNT.search(s) or _COVERED.search(s))
+
+
+def _funding_score(sentence: str) -> Tuple[int, int]:
+    points = 2 * bool(_AMOUNT.search(sentence)) + bool(_COVERED.search(sentence)) + bool(_PER_RECIPIENT.search(sentence))
+    return (points, -len(sentence))
+
+
+def funding_quote(text: Optional[str]) -> Optional[str]:
+    """The sentence of the page that best states one recipient's award, else None."""
+    best, best_score = None, None
+    for sentence in whole_sentences(normalise(text)):
+        if not funding_ok(sentence):
+            continue
+        score = _funding_score(sentence)
+        if best_score is None or score > best_score:
+            best, best_score = sentence, score
+    return best
