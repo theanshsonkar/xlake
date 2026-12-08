@@ -22,6 +22,11 @@ Truth rules:
     (``source_removed``), and a withdrawn row that is back is un-hidden.
 The last good read is read from the lake: rows stamped with the listing's latest
 ``listing_read_at``.
+
+A hand-verification record that describes a listing's scheme (``linked_row``: its
+``listing_programme_id``, else the same listing page and the same normalised scheme name,
+exactly one row) is applied to the listing's row, never to a row of its own; which evidence
+owns the row's dates and status is ``core/date_source``.
 """
 from __future__ import annotations
 
@@ -34,7 +39,7 @@ from datetime import datetime, timedelta
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urlsplit
 
-from core import aggregators, lifecycle, listing_reader
+from core import aggregators, date_source, lifecycle, listing_reader
 
 LISTINGS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                              "data", "official_listings.json")
@@ -125,7 +130,7 @@ def row_record(spec: Dict, row: Dict, programme_id: str, checked_at: datetime, c
                 "official_page": ev(row["text"]), "official_url": {"quote": official_url, "url": listing_url}}
     record = core._base(seed, checked, evidence, config)
     record.update({"listing_id": spec["listing_id"], "listing_url": listing_url, "listing_read_at": checked,
-                   "source_mechanism": "official_listing"})
+                   "source_mechanism": "official_listing", date_source.FIELD: date_source.LISTING})
     if row.get("guidelines_url"):
         record["guidelines_url"] = row["guidelines_url"]
     if row.get("opens"):
@@ -151,6 +156,37 @@ def row_record(spec: Dict, row: Dict, programme_id: str, checked_at: datetime, c
     lifecycle.initial(record, state)
     core._apply_enrichment(record, evidence, {}, seed, None, None, window)
     return record
+
+
+def linked_row(verification: Dict, rows: Iterable[Dict]) -> Optional[Dict]:
+    """The listing row a hand-verification record describes, or None.
+
+    An explicit ``listing_programme_id`` names it. Otherwise the record's ``official_url`` is
+    the row's listing page and the normalised names agree (``programme_name``/``title``/``name``
+    against the row's ``programme_name``); a match that is not exactly one row is no link."""
+    from categories import programme_core as core
+    if not isinstance(verification, dict):
+        return None
+    owned_rows = [r for r in rows if isinstance(r, dict) and owned(r) and r.get("record_type") == "programme"]
+    explicit = verification.get("listing_programme_id")
+    if explicit:
+        return next((r for r in owned_rows if r.get("programme_id") == explicit), None)
+    page = core._normalise_programme_url(verification.get("official_url"))
+    name = core._normalised_programme_name(
+        verification.get("programme_name") or verification.get("title") or verification.get("name"))
+    if not (page and name):
+        return None
+    hits = [r for r in owned_rows if core._normalise_programme_url(r.get("listing_url")) == page
+            and core._row_name_key(r) == name]
+    return hits[0] if len(hits) == 1 else None
+
+
+def evidence_at(row: Dict) -> Optional[str]:
+    """Time of the listing's newest word on this row: its last good read showing the row, or
+    the good read that no longer showed it (``listing_dropped_at``, stamped by ``settle``)."""
+    stamps = [row.get("listing_read_at"), row.get("listing_dropped_at")]
+    dated = [(date_source.when(s), s) for s in stamps if date_source.when(s)]
+    return max(dated)[1] if dated else None
 
 
 def spec_of(listing_id: Optional[str], specs: Optional[Iterable[Dict]] = None) -> Optional[Dict]:
@@ -283,12 +319,15 @@ def settle(merged: List[Dict], run: ListingRun, now: str) -> Dict[str, int]:
             if row.get("programme_id") in seen:
                 core._refresh_last_checked_at(row, now)
                 row.pop("read_blocked", None)
+                row.pop("listing_dropped_at", None)
                 if row.get("hidden_reason") == "source_removed":
                     row["hidden_reason"] = None
                     totals["returned"] += 1
-            elif row.get("hidden_reason") != "source_removed" and not lifecycle.is_closed(row):
-                lifecycle.transition(row, lifecycle.WITHDRAWN, now, reason="source_removed")
-                totals["withdrawn"] += 1
+            else:
+                row["listing_dropped_at"] = now  # a good read that no longer shows the row
+                if row.get("hidden_reason") != "source_removed" and not lifecycle.is_closed(row):
+                    lifecycle.transition(row, lifecycle.WITHDRAWN, now, reason="source_removed")
+                    totals["withdrawn"] += 1
     return totals
 
 

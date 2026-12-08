@@ -20,7 +20,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from core import deadline_followup as followup
-from core import lifecycle, pagetext, pdftext, recheck, robots, shards
+from core import date_source, lifecycle, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -1256,6 +1256,8 @@ def _find_verification_row(rows: List[Dict], verification: Dict, category: str, 
 
     Distinct schemes can share one official URL (e.g. a portal listing page), so a URL match
     only counts when the normalised titles also agree (or the record carries no title).
+    A listing's row is reached only through ``official_listings.linked_row`` (exactly one
+    match), never by these looser fallbacks.
     """
     programme_id = verification["programme_id"]
     programmes = [r for r in rows if r.get("record_type") == record_type]
@@ -1263,6 +1265,7 @@ def _find_verification_row(rows: List[Dict], verification: Dict, category: str, 
                   or (record_type != "programme" and r.get("hackathon_id") == programme_id)), None)
     if by_id is not None:
         return by_id
+    programmes = [r for r in programmes if not r.get("listing_id")]
     name_key = _normalised_programme_name(
         verification.get("programme_name") or verification.get("title") or verification.get("name"))
     wanted = {u for u in (_normalise_programme_url(verification.get("official_url")),
@@ -1300,6 +1303,15 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
     recheck_after has passed and it was not reconfirmed in this run; a reconfirmed record
     is served as verified with verification_basis "auto_reconfirmed" (reconfirmed_at = the
     check time). Nothing is carried between runs: without a reconfirmation it expires again.
+
+    A record that describes an official listing's scheme (``official_listings.linked_row``)
+    is applied to the listing's row: one row per scheme. The record's own earlier row, if
+    any, is withdrawn as ``duplicate_same_category`` (``duplicate_of`` = the listing row);
+    the record itself is never touched. The listing keeps the row's name, organiser and
+    link; the record adds the facts it backs; dates and status come from the newer evidence
+    (``core/date_source``: ``date_source`` listing or hand_record, provenance in
+    ``hand_record``). An expired or flagged record leaves a newer listing read's dates and
+    state; when the record is the newer evidence the row needs confirmation, as usual.
     """
     recheck = recheck or NO_RECHECK
     now_value = _timestamp(now) or datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -1318,9 +1330,31 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
             print("Skipping invalid programme verification {}: {}".format(identifier or "<missing id>", reason), file=sys.stderr)
             continue
         programme_id = verification["programme_id"]
-        row = _find_verification_row(result, verification, config.category, config.record_type)
         verified_at = _timestamp(verification.get("verified_at")) or now_value
         verified_by = verification.get("verified_by") or "manual-verification"
+        reconfirmed_at = recheck.reconfirmed.get(programme_id)
+        date_expired = verification_expired(verification, now_value)
+        expiry_reason = None
+        if programme_id in recheck.flags:
+            expiry_reason = recheck.flags[programme_id]
+        elif date_expired and not reconfirmed_at:
+            expiry_reason = "verification_expired"
+        linked = None
+        if config.record_type == "programme":
+            from categories import official_listings
+            linked = official_listings.linked_row(verification, result)
+        if linked is not None:
+            _supersede_own_row(result, programme_id, linked, now_value)
+            row = linked
+            date_source.transition(row, date_source.judge(
+                official_listings.evidence_at(row), verification.get("verified_at")))
+            row["hand_record"] = {"programme_id": programme_id, "verified_at": verified_at}
+        else:
+            row = _find_verification_row(result, verification, config.category, config.record_type)
+        # On a listing's row the listing keeps its identity; dates only from the newer evidence.
+        record_dates = linked is None or date_source.record_owns_dates(row)
+        skipped = (() if linked is None else date_source.IDENTITY_FIELDS + ("programme_name",)) + (
+            () if record_dates else date_source.DATE_FIELDS + date_source.DATE_EVIDENCE_KEYS)
         seed = source_by_id.get(programme_id, {})
         if row is None:
             official_url = seed.get("official_url") or verification.get("official_url")
@@ -1355,13 +1389,13 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
                 row["source"] = "official"
             result.append(row)
         for field in overlay_fields + (HACKATHON_OVERLAY_FIELDS if config.record_type == "hackathon" else ()):
-            if field in verification:
+            if field in verification and field not in skipped:
                 row[field] = verification[field]
         existing_evidence = row.get("official_evidence")
         merged_evidence = dict(existing_evidence) if isinstance(existing_evidence, dict) else {}
         verification_evidence = verification.get("official_evidence")
         if isinstance(verification_evidence, dict):
-            merged_evidence.update(verification_evidence)
+            merged_evidence.update({k: v for k, v in verification_evidence.items() if k not in skipped})
         row["official_evidence"] = merged_evidence
         if verification.get("title") and not row.get("programme_name"):
             row["programme_name"] = verification["title"]
@@ -1375,8 +1409,9 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
             region = enrich.fallback_region(row)
             if region:
                 row["region"] = region
-        if row.get("hidden_reason") == "source_removed":
-            # A hand-verified record is its own source; never hide it as an orphan.
+        if row.get("hidden_reason") == "source_removed" and record_dates:
+            # A hand-verified record is its own source; never hide it as an orphan (a listing's
+            # row only when the record is newer than the good read that dropped it).
             row["hidden_reason"] = None
         if config.record_type == "hackathon":
             row["title"] = row.get("title") or row.get("programme_name")
@@ -1387,15 +1422,9 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         row["verified_at"] = verified_at
         row["verified_by"] = verified_by
         row["last_checked_at"] = _later_timestamp(row.get("last_checked_at"), verified_at)
-        row["source_mechanism"] = "manual-verification"
+        if linked is None:
+            row["source_mechanism"] = "manual-verification"
         status = row.get("programme_status")
-        reconfirmed_at = recheck.reconfirmed.get(programme_id)
-        date_expired = verification_expired(verification, now_value)
-        expiry_reason = None
-        if programme_id in recheck.flags:
-            expiry_reason = recheck.flags[programme_id]
-        elif date_expired and not reconfirmed_at:
-            expiry_reason = "verification_expired"
         if reconfirmed_at and not expiry_reason:
             row["reconfirmed_at"] = reconfirmed_at
             row["last_checked_at"] = _later_timestamp(row.get("last_checked_at"), reconfirmed_at)
@@ -1407,10 +1436,15 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
             # What backs the served facts: the human check, or this run's re-read of every quote.
             row["verification_basis"] = "auto_reconfirmed" if date_expired else "manual"
         if expiry_reason:
-            # Stale or unconfirmable hand-verified facts are never presented as open.
-            row["programme_status"] = "needs_confirmation"
-            lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION, now_value)
+            if record_dates:
+                # Stale or unconfirmable hand-verified facts are never presented as open.
+                row["programme_status"] = "needs_confirmation"
+                lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION, now_value)
+            # A newer good listing read keeps its own dates and state.
             row["verification_flag"] = expiry_reason
+        elif not record_dates:
+            # A newer good listing read owns dates and state: the record is superseded for them.
+            row.pop("verification_flag", None)
         else:
             row.pop("verification_flag", None)
             status = _dates_from_verified_quote(row, verification, status, today)
@@ -1420,6 +1454,20 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         if config.record_type == "hackathon":
             row["status"] = row.get("programme_status")
     return result
+
+
+def _supersede_own_row(rows: List[Dict], programme_id: str, listing_row: Dict, now: str) -> None:
+    """A record now applied to a listing's row: its own earlier row (same id, not a listing
+    row) is a duplicate of it. Withdrawn, never deleted (the hand record is untouched)."""
+    for row in rows:
+        if (row is listing_row or row.get("record_type") != "programme" or row.get("listing_id")
+                or row.get("programme_id") != programme_id):
+            continue
+        if (row.get("hidden_reason") == "duplicate_same_category"
+                and row.get("duplicate_of") == listing_row.get("programme_id")):
+            continue
+        lifecycle.transition(row, lifecycle.WITHDRAWN, now, reason="duplicate_same_category")
+        row["duplicate_of"] = listing_row.get("programme_id")
 
 
 def _dates_from_verified_quote(row: Dict, verification: Dict, status: Optional[str],
