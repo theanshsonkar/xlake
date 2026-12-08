@@ -167,6 +167,44 @@ class TestCueRules(unittest.TestCase):
         text = "Opens\n1 March 2027.\nApplication deadline: 15 March 2027.\nResults."
         self.assertEqual(self._windows(text), [(date(2027, 3, 15),) * 2])
 
+    def test_whole_year_range_is_not_a_window(self):
+        nims = ("Up to 90 consecutive calendar days for selected applicants, within the fiscal year "
+                "following the application period (April 1 to March 31).")
+        self.assertEqual(self._windows(nims, date(2026, 12, 7)), [])
+        self.assertEqual(self._windows("Application period: July 1 – June 30, 2027."), [])
+        self.assertEqual(self._windows("Fiscal year: application period May 1 - June 30."), [(date(2027, 5, 1), date(2027, 6, 30))])
+        # An ordinary window (under ~330 days) stays.
+        self.assertEqual(self._windows("Application Period: November 1 – February 10", date(2026, 12, 5)),
+                         [(date(2026, 11, 1), date(2027, 2, 10))])
+
+    def test_fiscal_year_label_is_not_a_window(self):
+        self.assertEqual(self._windows("Application period for the financial year (May 1 - June 30)."), [])
+
+    def test_academic_year_span_does_not_pin_one_year(self):
+        uncf = ("Scholarship of the Month 2026-2027 Dr. Erogers Hykes Scholarship provides one-time scholarships. "
+                "Deadline: November 30 Remember")
+        self.assertEqual(self._windows(uncf, date(2026, 12, 5)), [(date(2026, 11, 30),) * 2])  # passed <= 120 days
+        self.assertEqual(self._windows("AY 2026-27 programme. Apply by November 30.", date(2026, 12, 5)),
+                         [(date(2026, 11, 30),) * 2])
+        # Passed > 120 days ago: rolls to next year only while that stays inside the span.
+        self.assertEqual(self._windows("AY 2026–27 programme. Apply by August 1.", date(2026, 12, 5)),
+                         [(date(2027, 8, 1),) * 2])
+        self.assertEqual(self._windows("2025/26 programme. Apply by August 1.", date(2026, 12, 5)),
+                         [(date(2026, 8, 1),) * 2])
+        # A single stated year still wins.
+        self.assertEqual(self._windows("The 2027 programme. Apply by November 30.", date(2026, 12, 5)),
+                         [(date(2027, 11, 30),) * 2])
+        # An ISO date is not a span.
+        self.assertEqual(self._windows("Updated 2026-12-01. Apply by November 30.", date(2026, 12, 5)),
+                         [(date(2026, 11, 30),) * 2])
+
+    def test_rejudge_leaves_a_whole_year_range(self):
+        r = row("Up to 90 consecutive calendar days for selected applicants, within the fiscal year following the "
+                "application period (April 1 to March 31).", "2028-03-31", read="2026-12-07T13:10:02+00:00",
+                basis="application_window", opening="2027-04-01")
+        self.assertEqual(run(r)["unparsed"], 1)
+        self.assertEqual((r["opening_date"], r["deadline"]), ("2027-04-01", "2028-03-31"))
+
 
 if __name__ == "__main__":
     unittest.main()
