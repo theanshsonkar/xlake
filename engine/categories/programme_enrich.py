@@ -16,7 +16,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
-from core import aggregators
+from core import aggregators, fact_quotes
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
 
@@ -1238,6 +1238,35 @@ def extract_details(text: str, today: Optional[date] = None) -> Dict:
     return out
 
 
+def quoted_facts(out: Dict, text: str) -> None:
+    """Eligibility and funding backed by a statement quote (``core.fact_quotes``).
+
+    An extracted eligibility quote that does not state who can apply, or a funding
+    quote that is a fragment or an organisation's total, gives way to the page's own
+    statement sentence; with none, a fragment or total is dropped (a wrong fact is
+    worse than none) and any other extracted value stays. The value then comes from
+    the quote: eligibility is the sentence, funding is ``extract_funding`` of it."""
+    legacy = out.get("_eligibility_quote")
+    if not (legacy and fact_quotes.eligibility_ok(legacy)):
+        quote = fact_quotes.eligibility_quote(text)
+        if quote:
+            out["eligibility"], out["_eligibility_quote"] = truncate(quote, 200), quote
+        elif legacy and fact_quotes.is_fragment(legacy):
+            out.pop("eligibility", None)
+            out.pop("_eligibility_quote", None)
+    legacy = out.get("_funding_quote")
+    if legacy and (fact_quotes.is_fragment(legacy) or fact_quotes.is_org_total(legacy)):
+        for key in ("funding", "_funding_quote", "funding_amount_usd"):
+            out.pop(key, None)
+    if not out.get("funding"):
+        quote = fact_quotes.funding_quote(text)
+        value, usd, _ = extract_funding(quote) if quote else (None, None, None)
+        if value:
+            out["funding"], out["_funding_quote"] = value, quote
+            if usd:
+                out["funding_amount_usd"] = usd
+
+
 ENRICH_KEYS = ("description", "funding", "eligibility", "location", "region", "logo_url",
                "organizer_domain", "application_url", "funding_amount_usd", "intl_eligible",
                "levels", "deadline_basis", "start_date", "end_date") + (
@@ -1273,6 +1302,7 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     if eligibility:
         out["eligibility"] = eligibility
         out["_eligibility_quote"] = eligibility
+    quoted_facts(out, text)
     flag_text = " ".join(cues + [structured.get("audience", ""), out.get("description", "")])
     intl, levels = eligibility_flags(flag_text if flag_text.strip() else "")
     if intl is None:
