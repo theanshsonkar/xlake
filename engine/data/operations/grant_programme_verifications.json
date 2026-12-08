@@ -74,23 +74,30 @@
   },
   {
     "programme_id": "grant-pollination-daily-grants",
-    "verified_at": "2026-08-29T00:00:00Z",
+    "verified_at": "2026-12-08T00:00:00Z",
     "verified_by": "manual-ai",
+    "recheck_after": "2027-01-02",
+    "programme_status": "closed",
+    "opening_date": "2027-01-01",
+    "deadline": null,
     "eligibility": "We fund individuals, informally organized groups and organizations, and formally registered or incorporated not for profit organizations based anywhere in the world.",
-    "eligibility_qualifier": "Early-stage applicants have a group or organization annual budget under $50,000 and a project total under $10,000.",
-    "funding": "one-time seed funding of up to $500",
+    "eligibility_qualifier": "Early-stage: total project budget under $10,000; organizational budget under $50,000.",
     "official_url": "https://thepollinationproject.org/apply/",
     "official_evidence": {
+      "status": {
+        "quote": "Our Daily Grant applications will close for the year on November 30th at 11:59pm US Eastern Time.",
+        "url": "https://thepollinationproject.org/apply/"
+      },
+      "opening_date": {
+        "quote": "They will reopen on January 1st, 2027",
+        "url": "https://thepollinationproject.org/apply/"
+      },
       "eligibility": {
         "quote": "We fund individuals, informally organized groups and organizations, and formally registered or incorporated not for profit organizations based anywhere in the world.",
         "url": "https://thepollinationproject.org/apply/"
       },
       "eligibility_qualifier": {
-        "quote": "Early-stage applicants have a group or organization annual budget under $50,000 and a project total under $10,000.",
-        "url": "https://thepollinationproject.org/apply/"
-      },
-      "funding": {
-        "quote": "one-time seed funding of up to $500",
+        "quote": "Total project budget under $10,000; organizational budget under $50,000",
         "url": "https://thepollinationproject.org/apply/"
       },
       "funding_cadence": {
