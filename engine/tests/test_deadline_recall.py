@@ -267,10 +267,105 @@ class HandRecordNeverOrphaned(unittest.TestCase):
         self.assertTrue(lifecycle.is_predicted(kept) or lifecycle.state(kept) == lifecycle.CLOSED)
         self.assertNotIn("source_removed", json.dumps(result.get("stats", {})))
 
+    def test_a_page_without_a_programme_noun_never_retires_the_row(self):
+        # MaxSIP: a hub seed whose page read lacked the programme noun on one run (a consent,
+        # error or partial page) is not a removed source.
+        seed = {"source_id": "hub-fellowships-maxsip", "programme_id": "fellowships-hub-maxsip",
+                "programme_name": "MaxSIP", "organizer": "imprs.example",
+                "official_url": "https://imprs.example/en/maxsip_application_info"}
+        seeds = self.SEEDS + (seed,)
+        good = "<h1>{}</h1><p>Official fellowship programme. Applications open now; apply by January 15, 2027.</p>"
+        names = {s["official_url"]: s["programme_name"] for s in seeds}
+        with tempfile.TemporaryDirectory() as td:
+            lake = os.path.join(td, "lake.json")
+            cfg = ProgrammeConfig(category="fellowship", opportunity_type="fellowship", source_registry=seeds,
+                                  observations_path="", verifications_path="")
+            with patch("categories.programme_core.robots.allowed", return_value=(True, "ok")), \
+                    patch.dict(os.environ, {"XLAKE_RECHECK_ALL": "1"}):
+                core_collect(cfg, fetch=lambda url: (good.format(names[url]), url),
+                             checked_at=datetime(2026, 12, 7, tzinfo=timezone.utc), lake_path=lake,
+                             observations_path=os.path.join(td, "fellowship_observations.json"))
+                bad = lambda url: (("<title>Cookies</title><p>Please accept cookies.</p>"  # noqa: E731
+                                    if url == seed["official_url"] else good.format(names[url])), url)
+                result = core_collect(cfg, fetch=bad, checked_at=datetime(2026, 12, 8, tzinfo=timezone.utc),
+                                      lake_path=lake, observations_path=os.path.join(td, "fellowship_observations.json"))
+            self.assertEqual(result["stats"]["page_noun_dropped"], 1)
+            with open(lake) as handle:
+                stored = json.load(handle)
+        stored = stored if isinstance(stored, list) else stored["records"]
+        kept = next(r for r in stored if r.get("official_url") == seed["official_url"])
+        self.assertNotEqual(lifecycle.reason(kept), "source_removed")
+        self.assertIsNone(kept.get("hidden_reason"))
+
     def test_verification_source_urls_need_a_valid_record(self):
         good = {"programme_id": "a", "official_url": "https://a.example/"}
         bad = {"programme_id": "b", "official_url": "https://b.example/", "deadline": "2027-01-01"}
         self.assertEqual(pc.verification_source_urls([good, bad, "x", {}]), ["https://a.example/"])
+
+
+class HandRecordOnUpcomingRow(unittest.TestCase):
+    """A hand record whose deadline has passed, on a next-cycle (upcoming) row: never
+    DEADLINE_PASSED (not allowed from upcoming); a closed read through the lifecycle
+    table, which keeps a prediction it agrees with (PREDICTED_OVERRIDES)."""
+    CONFIG = ProgrammeConfig(category="research", opportunity_type="research", source_registry=(),
+                             observations_path="", verifications_path="")
+    URL = "https://rise.example/"
+    QUOTE = "The internship database is open between October 15 to November 30, 2026."
+    CUED = "Application deadline: November 30, 2026."
+    NOW = "2026-12-08T06:45:00+00:00"
+
+    def _row(self, predicted):
+        row = {"programme_id": "p", "record_type": "programme", "category": "research",
+               "official_url": self.URL, "programme_status": "closed", "deadline": "2026-11-30"}
+        lifecycle.transition(row, lifecycle.SEEN_CLOSED, "2026-12-01T00:00:00+00:00")
+        row.update(deadline=None, last_deadline="2026-11-30")
+        if predicted:
+            row["cycle_prediction"] = {"status": lifecycle.PREDICTED, "expected_opens": "2027-10-15",
+                                       "expected_deadline": "2027-11-30", "based_on": "2026-11-30",
+                                       "expires_after": "2027-11-14"}
+            lifecycle.transition(row, lifecycle.CYCLE_PREDICTED, "2026-12-01T00:00:00+00:00")
+        else:
+            row["programme_status"] = "upcoming"
+            lifecycle.transition(row, lifecycle.SEEN_OPEN, "2026-12-01T00:00:00+00:00")
+        self.assertEqual(lifecycle.state(row), lifecycle.UPCOMING)
+        return row
+
+    def _apply(self, row, quote=None, **fields):
+        rec = {"programme_id": "p", "verified_at": "2026-08-25T00:00:00Z", "programme_status": "opening_soon",
+               "official_url": self.URL, "title": "Example RISE",
+               "official_evidence": {"status": {"quote": quote or self.QUOTE, "url": self.URL}}}
+        rec.update(fields)
+        return pc.apply_verifications([row], [rec], self.NOW, config=self.CONFIG)[0]
+
+    def test_predicted_row_with_a_dated_passed_record_keeps_the_prediction(self):
+        rec_dates = {"opening_date": "2026-10-15", "deadline": "2026-11-30",
+                     "official_evidence": {"status": {"quote": self.QUOTE, "url": self.URL},
+                                           "deadline": {"quote": self.QUOTE, "url": self.URL}}}
+        row = self._apply(self._row(predicted=True), **rec_dates)
+        self.assertTrue(lifecycle.is_predicted(row))
+        self.assertEqual((row["deadline"], row["last_deadline"], row["programme_status"]), (None, "2026-11-30", "closed"))
+
+    def test_predicted_row_with_a_quote_of_the_passed_cycle_keeps_the_prediction(self):
+        row = self._apply(self._row(predicted=True), quote=self.CUED)
+        self.assertTrue(lifecycle.is_predicted(row))
+        self.assertIsNone(row.get("deadline"))
+        self.assertEqual(row["last_deadline"], "2026-11-30")
+
+    def test_a_newer_closed_cycle_ends_the_prediction(self):
+        row = self._row(predicted=True)
+        row["cycle_prediction"]["based_on"] = "2025-11-30"
+        row = self._apply(row, quote=self.CUED)
+        self.assertEqual(lifecycle.state(row), lifecycle.CLOSED)  # core.cycles re-judges it
+
+    def test_observed_next_cycle_row_is_not_closed_by_its_past_cycle_quote(self):
+        row = self._apply(self._row(predicted=False), quote=self.CUED, programme_status="upcoming")
+        self.assertIsNone(row.get("deadline"))
+        self.assertEqual(lifecycle.state(row), lifecycle.UPCOMING)
+
+    def test_observed_next_cycle_row_with_a_dated_passed_record_is_a_closed_read(self):
+        row = self._apply(self._row(predicted=False), deadline="2026-11-30", official_evidence={
+            "status": {"quote": self.QUOTE, "url": self.URL}, "deadline": {"quote": self.QUOTE, "url": self.URL}})
+        self.assertEqual(lifecycle.state(row), lifecycle.CLOSED)
 
 
 class DeadlineVaries(unittest.TestCase):

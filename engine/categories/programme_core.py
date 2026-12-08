@@ -1442,6 +1442,16 @@ def _dates_from_verified_quote(row: Dict, verification: Dict, status: Optional[s
     if window is None:
         return status
     row_evidence = row.setdefault("official_evidence", {})
+    if window["end"] < today and lifecycle.state(row) == lifecycle.UPCOMING:
+        # A next-cycle row (predicted, or upcoming with last_deadline): the quote restates a
+        # cycle that has closed. It is history, never the row's deadline. A predicted row
+        # reads it as a closed read (SEEN_CLOSED: kept by PREDICTED_OVERRIDES while it agrees
+        # with the prediction; a newer closed cycle ends it and core.cycles re-judges).
+        passed = window["end"].isoformat()
+        if not (isinstance(row.get("last_deadline"), str) and row["last_deadline"][:10] >= passed):
+            row["last_deadline"] = passed
+            row_evidence["last_deadline"] = {"quote": quote, "url": url}
+        return "closed" if lifecycle.is_predicted(row) else status
     row["deadline"] = window["end"].isoformat()
     row["deadline_basis"] = window.get("basis") or "applicant_deadline"
     row_evidence["deadline"] = {"quote": quote, "url": url}
@@ -1457,18 +1467,38 @@ def _dates_from_verified_quote(row: Dict, verification: Dict, status: Optional[s
     return status
 
 
+def _passed_cycle_is_history(row: Dict) -> None:
+    """A predicted row that a hand record restates with its closed cycle keeps the
+    prediction: the passed deadline is ``last_deadline`` (as ``core.cycles`` stores it)
+    and the stored status stays closed."""
+    deadline = row.get("deadline")
+    if isinstance(deadline, str) and deadline:
+        if not (isinstance(row.get("last_deadline"), str) and row["last_deadline"][:10] >= deadline[:10]):
+            row["last_deadline"] = deadline[:10]
+        row["deadline"] = None
+    row["programme_status"] = "closed"
+
+
 def _settle_verified_state(row: Dict, status: Optional[str], now: str, today: Optional[date]) -> None:
     """Lifecycle event for a fresh or reconfirmed verification's programme_status.
 
     open/live/opening_soon/rolling -> SEEN_OPEN (rolling is open); upcoming -> SEEN_OPEN
     (infer reads programme_status=upcoming as live upcoming); closed/ended -> SEEN_CLOSED;
     needs_confirmation -> NEEDS_CONFIRMATION. An open/rolling record whose deadline has
-    passed on the run clock is closed (DEADLINE_PASSED), never served as open. Any other
+    passed on the run clock is closed (DEADLINE_PASSED; SEEN_CLOSED for an upcoming row), never
+    served as open. Any other
     status leaves the row's state to the category's rules.
     """
     if status in VERIFIED_OPEN_STATUSES:
         if lifecycle.deadline_passed(row, today=today):
-            lifecycle.transition(row, lifecycle.DEADLINE_PASSED, now)
+            # A next-cycle (upcoming) row has no current deadline to pass: a passed date on
+            # it is a closed read (SEEN_CLOSED, which a prediction overrides while it agrees).
+            if lifecycle.state(row) == lifecycle.UPCOMING:
+                lifecycle.transition(row, lifecycle.SEEN_CLOSED, now)
+                if lifecycle.is_predicted(row):
+                    _passed_cycle_is_history(row)
+            else:
+                lifecycle.transition(row, lifecycle.DEADLINE_PASSED, now)
         else:
             lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
     elif status == "upcoming":
@@ -2367,7 +2397,9 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                 record = None
                 outcome = "rejected_missing_programme_noun_page"
                 delta["page_noun_dropped"] += 1
-                out["rejected"] = True
+                # This read is not a programme page (it may be a consent, error or partial
+                # page): no record from it, but the seed stays current, so an existing row
+                # is never retired by one such read (a failed read never retires anything).
             else:
                 if seed.get("needs_page_noun"):
                     delta["page_noun_accepted"] += 1
