@@ -18,6 +18,9 @@ from core import lifecycle
 from core.paths import LAKE_DIR
 
 SHARDS_DIR = os.path.join(LAKE_DIR, "shards")
+# Slug registries (reference-site URLs) live beside the shards, not among them, so
+# tools that read every *.json in the shards directory never see them.
+SLUGS_DIR = os.path.join(LAKE_DIR, "slugs")
 S3_SHARD_PREFIX = "lake/shards"
 MAIN = "main"
 
@@ -104,6 +107,37 @@ def hidden_path(name: str, shards_dir: str = SHARDS_DIR) -> str:
     if not is_job_shard(name):
         raise ValueError("only job shards have a hidden store: %r" % name)
     return os.path.join(shards_dir, name + ".hidden.json")
+
+
+def slugs_path(name: str, slugs_dir: str = SLUGS_DIR) -> str:
+    """Slug registry of a category shard (reference-site URLs; shape in
+    ``pipeline.reference_doc.update_registry``): ``lake/slugs/<name>.json`` in S3."""
+    if name not in CATEGORY_SHARDS:
+        raise ValueError("only category shards have a slug registry: %r" % name)
+    return os.path.join(slugs_dir, name + ".json")
+
+
+def load_slugs(name: str, slugs_dir: str = SLUGS_DIR) -> Optional[dict]:
+    """The slug registry of a category shard, or None when there is none yet."""
+    p = slugs_path(name, slugs_dir)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        data = json.load(fh)
+    if not isinstance(data, dict):
+        raise ValueError("invalid slug registry shape in {}".format(p))
+    return data
+
+
+def save_slugs(name: str, registry: dict, slugs_dir: str = SLUGS_DIR) -> str:
+    p = slugs_path(name, slugs_dir)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(registry, fh, ensure_ascii=False, indent=0, sort_keys=True)
+        fh.write("\n")
+    os.replace(tmp, p)
+    return p
 
 
 def shard_path(name: str, shards_dir: str = SHARDS_DIR) -> str:

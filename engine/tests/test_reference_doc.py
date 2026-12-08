@@ -194,6 +194,76 @@ class SlugTest(unittest.TestCase):
                          ["example-research-fellowship", "example-research-fellowship-beta-org"])
 
 
+class SlugRegistryTest(unittest.TestCase):
+    def test_existing_slug_kept_on_rename(self):
+        reg = {"ids": {"programme:a": "example-research-fellowship"}}
+        renamed = prog(programme_id="a", programme_name="Example Global Scholars Fellowship 2028")
+        self.assertEqual(rd.slugs_for([renamed], rd.registry_ids(reg)),
+                         {"programme:a": "example-research-fellowship"})
+        self.assertEqual(rd.docs_for([renamed], TODAY, rd.registry_ids(reg))[0]["slug"],
+                         "example-research-fellowship")
+
+    def test_new_collision_gets_suffix_and_never_moves_the_registered_row(self):
+        reg = {"ids": {"programme:b": "example-research-fellowship"}}
+        # a was seen first, so without the registry it would take the bare slug
+        a = prog(programme_id="a", organizer="Alpha Trust", first_seen="2020-01-01")
+        b = prog(programme_id="b", first_seen="2026-01-01")
+        slugs = rd.slugs_for([a, b], rd.registry_ids(reg))
+        self.assertEqual(slugs, {"programme:b": "example-research-fellowship",
+                                 "programme:a": "example-research-fellowship-alpha-trust"})
+
+    def test_removed_rows_slug_never_reused(self):
+        reg = rd.update_registry({}, {"programme:old": "example-research-fellowship"})
+        reg = rd.update_registry(reg, {})  # the row left the lake
+        self.assertEqual(reg["retired"], {"example-research-fellowship": "programme:old"})
+        new = prog(programme_id="new")
+        slug = rd.slugs_for([new], rd.registry_ids(reg))["programme:new"]
+        self.assertNotEqual(slug, "example-research-fellowship")
+        self.assertEqual(slug, "example-research-fellowship-foundation")
+        # and it stays reserved after the newcomer is registered
+        reg = rd.update_registry(reg, {"programme:new": slug})
+        self.assertEqual(reg["ids"]["programme:old"], "example-research-fellowship")
+        self.assertEqual(reg["retired"], {"example-research-fellowship": "programme:old"})
+
+    def test_returning_id_keeps_its_slug_and_leaves_retired(self):
+        reg = rd.update_registry({}, {"programme:a": "x-fellowship"})
+        reg = rd.update_registry(reg, {})
+        reg = rd.update_registry(reg, {"programme:a": "other"})  # an assignment never changes
+        self.assertEqual(reg, {"ids": {"programme:a": "x-fellowship"}, "retired": {}})
+
+    def test_all_options_taken_counts_up(self):
+        r = prog(programme_id="z")
+        h = "example-research-fellowship-foundation-" + rd._id_hash("programme:z")
+        reg = {"ids": {"p1": "example-research-fellowship", "p2": "example-research-fellowship-foundation",
+                       "p3": h}}
+        self.assertEqual(rd.slugs_for([r], rd.registry_ids(reg))["programme:z"], h + "-2")
+
+    def test_registry_cleaned_on_read(self):
+        reg = {"ids": {"programme:b": "dup", "programme:a": "dup", "programme:c": 5, "programme:d": ""}}
+        self.assertEqual(rd.registry_ids(reg), {"programme:a": "dup"})
+        self.assertEqual(rd.registry_ids(None), {})
+
+
+class IndexEntryTest(unittest.TestCase):
+    def test_quoted_dates_and_levels(self):
+        row = prog()
+        doc = rd.reference_doc(row, TODAY, "s")
+        e = rd.index_entry(doc, row, "2026-12-08")
+        self.assertEqual((e["slug"], e["state"], e["predicted"], e["deadline"], e["lastmod"]),
+                         ("s", "open", False, "2027-03-01", "2026-12-08"))
+        self.assertEqual(e["level"], doc["facts"]["level"]["value"])
+        self.assertTrue(e["level"])
+        self.assertEqual(sorted(e), sorted(["slug", "id", "title", "org", "state", "predicted", "deadline",
+                                            "opens", "country", "level", "indexable", "lastmod"]))
+
+    def test_predicted_uses_expected_dates(self):
+        row = predicted_row()
+        doc = rd.reference_doc(row, TODAY, "s")
+        self.assertTrue(doc["predicted"])
+        e = rd.index_entry(doc, row, None)
+        self.assertEqual((e["predicted"], e["deadline"]), (True, "2027-03-01"))
+
+
 class GateTest(unittest.TestCase):
     def reason(self, row):
         d = rd.reference_doc(row, TODAY)

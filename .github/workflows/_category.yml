@@ -105,6 +105,21 @@ jobs:
           else
             cat head.err; exit 1
           fi
+          # Reference-site categories: the slug registry (programme page URLs) beside the shard.
+          # Missing (404) means none yet; any other read error marks it, and the reference
+          # sync then stays a plan so a registry it could not read is never overwritten.
+          case "$CAT" in
+            scholarships|fellowships|research|grants)
+              mkdir -p data/lake/slugs
+              if aws s3api head-object --bucket "$AWS_S3_BUCKET" --key "lake/slugs/$CAT.json" >/dev/null 2>slugs.err; then
+                aws s3 cp "s3://$AWS_S3_BUCKET/lake/slugs/$CAT.json" "data/lake/slugs/$CAT.json" || touch data/lake/slugs/.restore_failed
+              elif grep -qE "404|Not Found" slugs.err; then
+                echo "no slug registry for $CAT yet"
+              else
+                cat slugs.err; echo "::warning::slug registry for $CAT not restored: reference sync will plan only"
+                touch data/lake/slugs/.restore_failed
+              fi ;;
+          esac
 
       - name: Generate hub seeds
         if: ${{ inputs.generate_seeds }}
@@ -205,6 +220,30 @@ jobs:
             python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run $FORCE
           fi
 
+      # Reference-site programme docs (programme_ref + ref_index in the category's D1 DB),
+      # after the opportunities sync and under the same D1_SYNC_LIVE gate. A live run saves
+      # the slug registry before writing D1, then uploads it beside the shard.
+      - name: Sync reference docs to Cloudflare D1
+        if: ${{ !cancelled() && !inputs.dry_run && steps.s3.outcome == 'success' && contains(fromJSON('["scholarships","fellowships","research","grants"]'), inputs.category) }}
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
+        run: |
+          FORCE=""
+          case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
+            *",$CAT,"*|*",all,"*) FORCE="--force" ;;
+          esac
+          if [ "${{ vars.D1_SYNC_LIVE }}" = "true" ] && [ ! -e data/lake/slugs/.restore_failed ]; then
+            python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" $FORCE
+            if [ -f "data/lake/slugs/$CAT.json" ]; then
+              aws s3 cp "data/lake/slugs/$CAT.json" "s3://$AWS_S3_BUCKET/lake/slugs/$CAT.json"
+            fi
+          else
+            echo "D1_SYNC_LIVE is not true (or the slug registry was not restored): plan only"
+            python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" --dry-run $FORCE
+          fi
+
       - name: Sync to Cloudflare D1
         if: ${{ !cancelled() && inputs.dry_run && steps.finalize.outcome == 'success' }}
         continue-on-error: true
@@ -217,6 +256,14 @@ jobs:
             *",$CAT,"*|*",all,"*) FORCE="--force" ;;
           esac
           python3 -u -m pipeline.sync_d1 --shard "$CAT" --dry-run $FORCE
+
+      - name: Sync reference docs to Cloudflare D1
+        if: ${{ !cancelled() && inputs.dry_run && steps.finalize.outcome == 'success' && contains(fromJSON('["scholarships","fellowships","research","grants"]'), inputs.category) }}
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
+        run: python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" --dry-run
 
       - name: Commit operational files
         if: ${{ !cancelled() && !inputs.dry_run && steps.s3.outcome == 'success' }}
