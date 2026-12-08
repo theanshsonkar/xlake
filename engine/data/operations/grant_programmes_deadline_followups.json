@@ -79,6 +79,18 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "grant-doe-sbir": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "grant-dst-nidhi-prayas": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-08",
+  "retry_after": "2026-12-22",
+  "method": 2
+ },
  "grant-ea-funds": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -350,7 +362,8 @@
  "grants-hub-handshake-org-9006fd": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "grants-hub-huggingface-co-docs-hub-89740a": {
   "outcome": "not_found",
@@ -380,7 +393,8 @@
  "grants-hub-research-cisco-com-open-rfps-af03de": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "grants-hub-research-google-outreach-4be4f7": {
   "outcome": "not_found",
@@ -415,7 +429,8 @@
  "grants-hub-www-top10vpn-com-research-grant-d51033": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "retry_after": "2026-12-22",
+  "method": 2
  },
  "grants-hub-zcashcommunitygrants-org-e2d75a": {
   "outcome": "not_found",

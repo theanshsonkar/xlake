@@ -221539,5 +221539,324 @@
     "url": "https://www.surgeahead.com/"
    }
   }
+ },
+ {
+  "source_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "programme_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "official_url": "https://funding.nationalgeographic.org/s/fundingopportunity/119Hr000000byRrIAI/understanding-ecosystem-dynamics-ecology-of-the-okavango-river-basin",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-simons-found",
+  "programme_id": "grant-simons-found",
+  "official_url": "https://www.simonsfoundation.org/funding-opportunities/",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply by December 31, 2026.",
+    "url": "https://www.simonsfoundation.org/funding-opportunities/"
+   },
+   "application": {
+    "quote": "SPARK Research Match Expansion \u2014 2026-2027 Request for Applications",
+    "url": "https://www.simonsfoundation.org/funding/spark-research-match-expansion-request-for-applications-2026-2027/"
+   },
+   "application_url": {
+    "quote": "SPARK Research Match Expansion \u2014 2026-2027 Request for Applications",
+    "url": "https://www.simonsfoundation.org/funding/spark-research-match-expansion-request-for-applications-2026-2027/"
+   },
+   "opening_date": {
+    "quote": "Apply by December 31, 2026.",
+    "url": "https://www.simonsfoundation.org/funding-opportunities/"
+   },
+   "deadline": {
+    "quote": "Apply by December 31, 2026.",
+    "url": "https://www.simonsfoundation.org/funding-opportunities/"
+   },
+   "funding": {
+    "quote": "The focus of this program is the $600,000 USD three (3) year faculty research grant.",
+    "url": "https://www.simonsfoundation.org/funding-opportunities/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "In order to be eligible to apply, applicants must:.",
+    "url": "https://www.simonsfoundation.org/funding/fellows-to-faculty-2027/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-moore-foundation",
+  "programme_id": "grant-moore-foundation",
+  "official_url": "https://www.moore.org/grants/grant-opportunities",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-doe-sbir",
+  "programme_id": "grant-doe-sbir",
+  "official_url": "https://science.osti.gov/sbir",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://science.osti.gov/Funding-Opportunities",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications must be submitted by 11:59 PM Eastern on January 12, 2027.",
+    "url": "https://science.osti.gov/Funding-Opportunities"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications must be submitted by 11:59 PM Eastern on January 12, 2027.",
+    "url": "https://science.osti.gov/Funding-Opportunities"
+   },
+   "deadline": {
+    "quote": "Applications must be submitted by 11:59 PM Eastern on January 12, 2027.",
+    "url": "https://science.osti.gov/Funding-Opportunities"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "May be open to one or more institution types.",
+    "url": "https://science.osti.gov/Funding-Opportunities"
+   }
+  }
+ },
+ {
+  "source_id": "grant-usaid-dev",
+  "programme_id": "grant-usaid-dev",
+  "official_url": "https://www.usaid.gov/div",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-prototype-fund",
+  "programme_id": "grant-prototype-fund",
+  "official_url": "https://prototypefund.de/en/",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-erc",
+  "programme_id": "grant-erc",
+  "official_url": "https://erc.europa.eu/apply-grant/starting-grant",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; curated cycle note",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply for a grant.",
+    "url": "https://erc.europa.eu/apply-grant/starting-grant"
+   },
+   "programme_name": {
+    "quote": "ERC Starting Grants",
+    "url": "https://erc.europa.eu/apply-grant/starting-grant"
+   },
+   "organizer": {
+    "quote": "European Research Council",
+    "url": "https://erc.europa.eu/apply-grant/starting-grant"
+   },
+   "official_url": {
+    "quote": "https://erc.europa.eu/apply-grant/starting-grant",
+    "url": "https://erc.europa.eu/apply-grant/starting-grant"
+   },
+   "funding": {
+    "quote": "For Principal Investigators currently based in non-associated third countries re-locating to the EU or an associated country to take up their ERC grant, the maximum additional funding may be up to \u20ac2 million.",
+    "url": "https://erc.europa.eu/apply-grant/starting-grant"
+   },
+   "eligibility": {
+    "quote": "However, an additional \u20ac1 million can be made available to cover further eligible costs when these are necessary to carry out the proposed work.",
+    "url": "https://erc.europa.eu/apply-grant/starting-grant"
+   },
+   "application_url": {
+    "quote": "Apply for a grant",
+    "url": "https://erc.europa.eu/apply-grant"
+   }
+  }
+ },
+ {
+  "source_id": "grant-dst-nidhi-prayas",
+  "programme_id": "grant-dst-nidhi-prayas",
+  "official_url": "https://nidhi.dst.gov.in/nidhi-prayas",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "NIDHI PRAYAS 2.0 Program Guidelines.",
+    "url": "https://nidhi.dst.gov.in/nidhi-prayas"
+   },
+   "programme_name": {
+    "quote": "NIDHI-PRAYAS",
+    "url": "https://nidhi.dst.gov.in/nidhi-prayas"
+   },
+   "organizer": {
+    "quote": "DST India",
+    "url": "https://nidhi.dst.gov.in/nidhi-prayas"
+   },
+   "official_url": {
+    "quote": "https://nidhi.dst.gov.in/nidhi-prayas",
+    "url": "https://nidhi.dst.gov.in/nidhi-prayas"
+   },
+   "application_url": {
+    "quote": "NIDHI PRAYAS 2.0 Program Guidelines",
+    "url": "https://cdnbbsr.s3waas.gov.in/s312b1e42dc0746f22cf361267de07073f/uploads/2026/05/20260520803129779.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "grant-serb-grants",
+  "programme_id": "grant-serb-grants",
+  "official_url": "https://serb.gov.in/",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "grant-icmr",
+  "programme_id": "grant-icmr",
+  "official_url": "https://www.icmr.gov.in/",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Inviting public comments on Indian TPP for Open RT-PCR for Tuberculosis Last Date: December 10, 2026.",
+    "url": "https://www.icmr.gov.in/"
+   },
+   "application": {
+    "quote": "Advertisement No. ICMR/Rectt/Sc-D/02/2026-RPCell - Scientist-D (Non-Medical) at ICMR-NIRBI, Kolkata (The online application portal (https://recruitment.icmr.org.in) for this advertisement shall be live shortly.) Last Date: December 31, 2026",
+    "url": "https://www.icmr.gov.in/post/advertisement-no-icmr-rectt-sc-d-02-2026-rpcell-scientist-d-non-medical-at-icmr-nirbi-kolkata-the-online-application-portal-https-recruitment-icmr-org-in-for-this-advertisement-shall-be-live-shortly-last-date-december-31-2026"
+   },
+   "application_url": {
+    "quote": "Advertisement No. ICMR/Rectt/Sc-D/02/2026-RPCell - Scientist-D (Non-Medical) at ICMR-NIRBI, Kolkata (The online application portal (https://recruitment.icmr.org.in) for this advertisement shall be live shortly.) Last Date: December 31, 2026",
+    "url": "https://www.icmr.gov.in/post/advertisement-no-icmr-rectt-sc-d-02-2026-rpcell-scientist-d-non-medical-at-icmr-nirbi-kolkata-the-online-application-portal-https-recruitment-icmr-org-in-for-this-advertisement-shall-be-live-shortly-last-date-december-31-2026"
+   },
+   "opening_date": {
+    "quote": "Inviting public comments on Indian TPP for Open RT-PCR for Tuberculosis Last Date: December 10, 2026.",
+    "url": "https://www.icmr.gov.in/"
+   },
+   "deadline": {
+    "quote": "Inviting public comments on Indian TPP for Open RT-PCR for Tuberculosis Last Date: December 10, 2026.",
+    "url": "https://www.icmr.gov.in/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Consolidated List Of International Scientists Visited ICMR Hqrs/Divisons.",
+    "url": "https://www.icmr.gov.in/"
+   },
+   "eligibility": {
+    "quote": "List of Eligible & In-Eligible Candidates for the post of Principal (Nursing College) advertised vide Advt.",
+    "url": "https://www.icmr.gov.in/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+  "official_url": "https://gradient.ai/research-grant",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "source_id": "hub-grants-handshake-org-9006fd",
+  "programme_id": "grants-hub-handshake-org-9006fd",
+  "official_url": "https://handshake.org/",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-mozilla-org-en-us-moss-351f7e",
+  "programme_id": "grants-hub-www-mozilla-org-en-us-moss-351f7e",
+  "official_url": "https://www.mozilla.org/en-US/moss",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Update: MOSS Applications Are Closed.",
+    "url": "https://www.mozilla.org/en-US/moss"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+  "official_url": "https://research.cisco.com/open-rfps",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+  "official_url": "https://www.top10vpn.com/research-grant",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-grants-fil-org-06e011",
+  "programme_id": "grants-bench-fil-org-06e011",
+  "official_url": "https://fil.org/grants",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
+ },
+ {
+  "source_id": "bench-grants-www-mercatus-org-68af5c",
+  "programme_id": "grants-bench-www-mercatus-org-68af5c",
+  "official_url": "https://www.mercatus.org/emergent-ventures",
+  "checked_at": "2026-12-08T20:42:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
  }
 ]
