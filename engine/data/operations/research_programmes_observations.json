@@ -375206,5 +375206,1131 @@
     "url": "https://auth0.com/research-program"
    }
   }
+ },
+ {
+  "source_id": "nasa-nspires",
+  "programme_id": "research-nasa-nspires",
+  "official_url": "https://www.nasa.gov/stem/spacegrant/home/index.html",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "National Space Grant College and Fellowship Project.",
+    "url": "https://www.nasa.gov/stem/spacegrant/home/index.html"
+   },
+   "programme_name": {
+    "quote": "NASA Space Grant",
+    "url": "https://www.nasa.gov/stem/spacegrant/home/index.html"
+   },
+   "organizer": {
+    "quote": "NASA",
+    "url": "https://www.nasa.gov/stem/spacegrant/home/index.html"
+   },
+   "official_url": {
+    "quote": "https://www.nasa.gov/stem/spacegrant/home/index.html",
+    "url": "https://www.nasa.gov/stem/spacegrant/home/index.html"
+   },
+   "funding": {
+    "quote": "NASA Awards $4 Million Through New Space Grant KIDS Opportunity.",
+    "url": "https://www.nasa.gov/stem/spacegrant/home/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "allen-institute-internships",
+  "programme_id": "research-allen-institute-internships",
+  "official_url": "https://alleninstitute.org/careers/internships/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for ASPIRE Internship positions starting in Summer 2026 are now closed.",
+    "url": "https://alleninstitute.org/careers/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "era-cambridge",
+  "programme_id": "research-era-cambridge",
+  "official_url": "https://erafellowship.org/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications have now closed.",
+    "url": "https://erafellowship.org/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-umn-cs",
+  "programme_id": "research-reu-umn-cs",
+  "official_url": "https://reu.cs.umn.edu/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application for summer 2026 is now closed.",
+    "url": "https://reu.cs.umn.edu/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-columbia-mrsec",
+  "programme_id": "research-reu-columbia-mrsec",
+  "official_url": "https://mrsec.columbia.edu/content/research-experiences-undergraduates-reu",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "reu-umich-math",
+  "programme_id": "research-reu-umich-math",
+  "official_url": "https://lsa.umich.edu/math/undergraduates/research-and-career-opportunities/research/research-experience-for-undergraduates--reu-.html",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "reu-brandeis-mrsec",
+  "programme_id": "research-reu-brandeis-mrsec",
+  "official_url": "https://www.brandeis.edu/mrsec/education/undergraduates/reu.html",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "surf-scripps",
+  "programme_id": "research-surf-scripps",
+  "official_url": "https://education.scripps.edu/undergraduate/summer-research/surf-program/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "surf-umich-nuro",
+  "programme_id": "research-surf-umich-nuro",
+  "official_url": "https://medschool.umich.edu/interdisciplinary-programs/neuroscience-graduate-program/summer-research-opportunities/nuro-program",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "research-iitgn-srip",
+  "programme_id": "research-iitgn-srip",
+  "official_url": "https://srip.iitgn.ac.in/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "research-iitr-spark",
+  "programme_id": "research-iitr-spark",
+  "official_url": "https://spark.iitr.ac.in/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-ai-google-research-800bdd",
+  "programme_id": "research-hub-ai-google-research-800bdd",
+  "official_url": "https://ai.google/research",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-www-amazon-jobs-jobs-10584990-23fd3c",
+  "programme_id": "research-hub-www-amazon-jobs-jobs-10584990-23fd3c",
+  "official_url": "https://www.amazon.jobs/jobs/10584990/-applied-scientist-internship--masters-amazon-university-talent-acquisition?cmpid=bsp-amazon-science",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-www-amazon-jobs-jobs-10585292-700bad",
+  "programme_id": "research-hub-www-amazon-jobs-jobs-10585292-700bad",
+  "official_url": "https://www.amazon.jobs/jobs/10585292/-applied-scientist-internship--phd-amazon-university-talent-acquisition?cmpid=bsp-amazon-science",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-www-amazon-jobs-jobs-10585615-6e323d",
+  "programme_id": "research-hub-www-amazon-jobs-jobs-10585615-6e323d",
+  "official_url": "https://www.amazon.jobs/jobs/10585615/applied--research-scientist--safe-autonomy-frontiers-saf-lab-safe-autonomy-frontiers-saf-lab?cmpid=bsp-amazon-science",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-www-amazon-jobs-jobs-10604223-8ec1b9",
+  "programme_id": "research-hub-www-amazon-jobs-jobs-10604223-8ec1b9",
+  "official_url": "https://www.amazon.jobs/jobs/10604223/sr-research-scientist-battery-algorithms-energy-storage-project-jewel?cmpid=bsp-amazon-science",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-www-amazon-jobs-jobs-10604778-3d07d6",
+  "programme_id": "research-hub-www-amazon-jobs-jobs-10604778-3d07d6",
+  "official_url": "https://www.amazon.jobs/jobs/10604778/-applied-science-internship--robotics--united-states?cmpid=bsp-amazon-science",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-apply-mpi-sws-org-register-internship-c0ea39",
+  "programme_id": "research-hub-apply-mpi-sws-org-register-internship-c0ea39",
+  "official_url": "https://apply.mpi-sws.org/register/internship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-asta-allen-ai-e6214b",
+  "programme_id": "research-hub-asta-allen-ai-e6214b",
+  "official_url": "https://asta.allen.ai/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-blog-google-translate-goog-intl-de-de-b11f7e",
+  "programme_id": "research-hub-blog-google-translate-goog-intl-de-de-b11f7e",
+  "official_url": "https://blog-google.translate.goog/intl/de-de/unternehmen/technologie/google-tu-munchen-tum-investition-cybersecurity-forschung?_x_tr_hl=de&_x_tr_pto=wapp&_x_tr_sl=auto&_x_tr_tl=en",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-blog-google-technology-research-3e68c2",
+  "programme_id": "research-hub-blog-google-technology-research-3e68c2",
+  "official_url": "https://blog.google/technology/research/rajavi-mishra-becoming-computer-science-researcher",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: malformed_title"
+ },
+ {
+  "source_id": "hub-research-www-bvp-com-bessemer-fellows-ee2f77",
+  "programme_id": "research-hub-www-bvp-com-bessemer-fellows-ee2f77",
+  "official_url": "https://www.bvp.com/bessemer-fellows",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-careers-pruna-ai-jobs-5116044-working-student-master-thesis-1e15db",
+  "programme_id": "research-hub-careers-pruna-ai-jobs-5116044-working-student-master-thesis-1e15db",
+  "official_url": "https://careers.pruna.ai/jobs/5116044-working-student-master-thesis-internship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-careers-smartrecruiters-com-cern-tech-89e81e",
+  "programme_id": "research-hub-careers-smartrecruiters-com-cern-tech-89e81e",
+  "official_url": "https://careers.smartrecruiters.com/CERN/tech",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-www-cse-gatech-edu-research-cruise-9d9e64",
+  "programme_id": "research-hub-www-cse-gatech-edu-research-cruise-9d9e64",
+  "official_url": "https://www.cse.gatech.edu/research/cruise",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-dssg-uchicago-edu-b0d723",
+  "programme_id": "research-hub-dssg-uchicago-edu-b0d723",
+  "official_url": "https://dssg.uchicago.edu/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-dst-gov-in-scientific-programmes-scientific-engineering-rese-ef3a17",
+  "programme_id": "research-hub-dst-gov-in-scientific-programmes-scientific-engineering-rese-ef3a17",
+  "official_url": "https://dst.gov.in/scientific-programmes/scientific-engineering-research/human-resource-development-and-nurturing-young-talent-swarnajayanti-fellowships-scheme",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-fokos-info-en-home-299a9c",
+  "programme_id": "research-hub-fokos-info-en-home-299a9c",
+  "official_url": "https://fokos.info/en/home/stipendium",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-www-ggvc-com-ggv-nextgen-fellow-fd1f5f",
+  "programme_id": "research-hub-www-ggvc-com-ggv-nextgen-fellow-fd1f5f",
+  "official_url": "https://www.ggvc.com/ggv-nextgen-fellow",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-huggingface-co-coherelabs-65fbae",
+  "programme_id": "research-hub-huggingface-co-coherelabs-65fbae",
+  "official_url": "https://huggingface.co/CohereLabs",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-www-iiitd-ac-in-placement-internships-434899",
+  "programme_id": "research-hub-www-iiitd-ac-in-placement-internships-434899",
+  "official_url": "https://www.iiitd.ac.in/placement/internships",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-research-www-iitb-ac-in-en-education-b84b9d",
+  "programme_id": "research-hub-www-iitb-ac-in-en-education-b84b9d",
+  "official_url": "http://www.iitb.ac.in/en/education/research-internship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-iitb-ac-in-en-education-e63d02",
+  "programme_id": "research-hub-www-iitb-ac-in-en-education-e63d02",
+  "official_url": "http://www.iitb.ac.in/en/education/research-internship)(http://www.iitb.ac.in/newacadhome/toTraining.jsp)(https://www.it.iitb.ac.in/summerinternship2020/selectionlist.html",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-www-iitrpr-ac-in-sites-default-51c0e8",
+  "programme_id": "research-hub-www-iitrpr-ac-in-sites-default-51c0e8",
+  "official_url": "https://www.iitrpr.ac.in/sites/default/files/Advertisement%20for%20Summer%20Internship%202021.pdf",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-www-impactlabs-io-fellowship-7f1e15",
+  "programme_id": "research-hub-www-impactlabs-io-fellowship-7f1e15",
+  "official_url": "https://www.impactlabs.io/fellowship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for The 2025 Impact Fellowship are now closed.",
+    "url": "https://www.impactlabs.io/fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-inde-campusfrance-org-en-page-64e379",
+  "programme_id": "research-hub-www-inde-campusfrance-org-en-page-64e379",
+  "official_url": "http://www.inde.campusfrance.org/en/page/charpak-research-internship-program",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-inde-campusfrance-org-charpak-research-interns-986032",
+  "programme_id": "research-hub-www-inde-campusfrance-org-charpak-research-interns-986032",
+  "official_url": "http://www.inde.campusfrance.org/\u2026/charpak-research-interns\u2026",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-www-inria-fr-en-do-internship-98f222",
+  "programme_id": "research-hub-www-inria-fr-en-do-internship-98f222",
+  "official_url": "https://www.inria.fr/en/do-internship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-www-insidesherpa-com-virtual-internships-prototype-17ed83",
+  "programme_id": "research-hub-www-insidesherpa-com-virtual-internships-prototype-17ed83",
+  "official_url": "https://www.insidesherpa.com/virtual-internships/prototype/oRMogWRHeewqHzA7u/College-students%3A-Learn-how-to-work-at-a-YC-startup-",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-www-insidesherpa-com-virtual-internships-theme-f7570a",
+  "programme_id": "research-hub-www-insidesherpa-com-virtual-internships-theme-f7570a",
+  "official_url": "https://www.insidesherpa.com/virtual-internships/theme/m7W4GMqeT3bh9Nb2c/KPMG-Data-Analytics-Virtual-Internship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-www-internships-yesatyale-org-students-beccb8",
+  "programme_id": "research-hub-www-internships-yesatyale-org-students-beccb8",
+  "official_url": "https://www.internships.yesatyale.org/students",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-www-isical-ac-in-rcbose-internship-f53b91",
+  "programme_id": "research-hub-www-isical-ac-in-rcbose-internship-f53b91",
+  "official_url": "https://www.isical.ac.in/~rcbose/internship/index.html",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-research-jobs-cisco-com-jobs-projectdetail-49f5c7",
+  "programme_id": "research-hub-jobs-cisco-com-jobs-projectdetail-49f5c7",
+  "official_url": "https://jobs.cisco.com/jobs/ProjectDetail/Software-Engineer-Bachelor-s-Intern-United-States/1295250?source=Pitt+CSC&tags=CDC+SnNG+students-and-new-graduate-programs",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-jobs-lever-co-trailofbits-5c836c41-04d0-4f16-8f7d-e3cfdc3319-f2fdf4",
+  "programme_id": "research-hub-jobs-lever-co-trailofbits-5c836c41-04d0-4f16-8f7d-e3cfdc3319-f2fdf4",
+  "official_url": "https://jobs.lever.co/trailofbits/5c836c41-04d0-4f16-8f7d-e3cfdc33191b",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-labs-oracle-com-pls-apex-1ca0e5",
+  "programme_id": "research-hub-labs-oracle-com-pls-apex-1ca0e5",
+  "official_url": "https://labs.oracle.com/pls/apex/r/labs/labs/internships",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-mae-osu-edu-riya-5d4581",
+  "programme_id": "research-hub-mae-osu-edu-riya-5d4581",
+  "official_url": "https://mae.osu.edu/RIYA",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-www-mitacs-ca-globa-e18074",
+  "programme_id": "research-hub-www-mitacs-ca-globa-e18074",
+  "official_url": "https://www.mitacs.ca/\u2026/globa\u2026/globalink-research-internship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-oga-nthu-edu-tw-news-php-7dbca8",
+  "programme_id": "research-hub-oga-nthu-edu-tw-news-php-7dbca8",
+  "official_url": "http://oga.nthu.edu.tw/news.php?id=233&lang=en",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-onlineportal-iitrpr-ac-in-sia-21-ccb8f4",
+  "programme_id": "research-hub-onlineportal-iitrpr-ac-in-sia-21-ccb8f4",
+  "official_url": "https://onlineportal.iitrpr.ac.in/sia-21)[",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-pg-ust-hk-prospective-students-programs-6fe9bd",
+  "programme_id": "research-hub-pg-ust-hk-prospective-students-programs-6fe9bd",
+  "official_url": "https://pg.ust.hk/prospective-students/programs/short-term-study/international-visiting-internship-student-program",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-research-adobe-com-adobe-india-women-in-technology-scholarsh-e0dd0b",
+  "programme_id": "research-hub-research-adobe-com-adobe-india-women-in-technology-scholarsh-e0dd0b",
+  "official_url": "https://research.adobe.com/adobe-india-women-in-technology-scholarship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-research-fb-com-programs-fellowship-c0478b",
+  "programme_id": "research-hub-research-fb-com-programs-fellowship-c0478b",
+  "official_url": "https://research.fb.com/programs/fellowship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-research-sfp-iitm-ac-in-540af5",
+  "programme_id": "research-hub-sfp-iitm-ac-in-540af5",
+  "official_url": "https://sfp.iitm.ac.in/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-www-shastriinstitute-org-shastri-research-student-fellowship-4e27a9",
+  "programme_id": "research-hub-www-shastriinstitute-org-shastri-research-student-fellowship-4e27a9",
+  "official_url": "https://www.shastriinstitute.org/shastri-research-student-fellowship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-research-simonsfoundation-wd1-myworkdayjobs-com-en-us-simonsfoundatio-2c149a",
+  "programme_id": "research-hub-simonsfoundation-wd1-myworkdayjobs-com-en-us-simonsfoundatio-2c149a",
+  "official_url": "https://simonsfoundation.wd1.myworkdayjobs.com/en-US/simonsfoundationcareers/job/162-Fifth-Avenue/Data-Visualization-Intern--SCC_R0000579",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-www-smithsonianofi-com-fellowship-opportunities-smithsonian-372c41",
+  "programme_id": "research-hub-www-smithsonianofi-com-fellowship-opportunities-smithsonian-372c41",
+  "official_url": "https://www.smithsonianofi.com/fellowship-opportunities/smithsonian-institution-fellowship-program",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 111] Connection refused>"
+ },
+ {
+  "source_id": "hub-research-spike-unist-ac-kr-main-main-php-a42b4d",
+  "programme_id": "research-hub-spike-unist-ac-kr-main-main-php-a42b4d",
+  "official_url": "http://spike.unist.ac.kr/main/main.php",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-www-sserd-org-internship-e05f59",
+  "programme_id": "research-hub-www-sserd-org-internship-e05f59",
+  "official_url": "https://www.sserd.org/internship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-research-susaventures-com-summer-fellows-236d23",
+  "programme_id": "research-hub-susaventures-com-summer-fellows-236d23",
+  "official_url": "https://susaventures.com/summer-fellows",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb",
+  "programme_id": "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb",
+  "official_url": "https://www.ugc.ac.in/oldpdf/xiplanpdf/JRFE-T.pdf",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-undergraduateresearch-princeton-edu-programs-summer-programs-773fd8",
+  "programme_id": "research-hub-undergraduateresearch-princeton-edu-programs-summer-programs-773fd8",
+  "official_url": "https://undergraduateresearch.princeton.edu/programs/summer-programs?field_class_year_eligibility_value=Juniors&field_division_value=Engineering&field_princeton_status_eligibili_value=Non-Princeton+undergrads",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-research-us-redhat-icims-com-jobs-83084-52c799",
+  "programme_id": "research-hub-us-redhat-icims-com-jobs-83084-52c799",
+  "official_url": "https://us-redhat.icims.com/jobs/83084/remote-us-nc/job",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-www-weizmann-ac-il-feinberg-admissions-c56b6c",
+  "programme_id": "research-hub-www-weizmann-ac-il-feinberg-admissions-c56b6c",
+  "official_url": "https://www.weizmann.ac.il/feinberg/admissions/kupcinet-getz-international-summer-school/about-program-0",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-www8-gsb-columbia-edu-programs-pre-doctoral-research-18922c",
+  "programme_id": "research-hub-www8-gsb-columbia-edu-programs-pre-doctoral-research-18922c",
+  "official_url": "https://www8.gsb.columbia.edu/programs/pre-doctoral-research/summer-research-internship",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-cra-org-fc4a57",
+  "programme_id": "research-bench-cra-org-fc4a57",
+  "official_url": "https://cra.org/cra-wp/dreu/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Programs for Faculty, Gov\u2019t.",
+    "url": "https://cra.org/cra-wp/dreu/"
+   },
+   "programme_name": {
+    "quote": "CRA-WP Distributed Research Experiences for Undergraduates (DREU)",
+    "url": "https://cra.org/cra-wp/dreu/"
+   },
+   "organizer": {
+    "quote": "CRA-WP",
+    "url": "https://cra.org/cra-wp/dreu/"
+   },
+   "official_url": {
+    "quote": "https://cra.org/cra-wp/dreu/",
+    "url": "https://cra.org/cra-wp/dreu/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-oge-mit-edu-153284",
+  "programme_id": "research-bench-oge-mit-edu-153284",
+  "official_url": "https://oge.mit.edu/msrp/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://oge.mit.edu/msrp/application/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Deadline: January 19, 2027.",
+    "url": "https://oge.mit.edu/msrp/application/"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://oge.mit.edu/msrp/application/"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://oge.mit.edu/msrp/application/"
+   },
+   "opening_date": {
+    "quote": "Application Deadline: January 19, 2027.",
+    "url": "https://oge.mit.edu/msrp/application/"
+   },
+   "deadline": {
+    "quote": "Application Deadline: January 19, 2027.",
+    "url": "https://oge.mit.edu/msrp/application/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "citizen with DACA, or international student with appropriate visa and work authorizations.",
+    "url": "https://oge.mit.edu/msrp/application/"
+   },
+   "eligibility": {
+    "quote": "First-year students from select undergraduate institutions may be eligible to apply through the Leadership Alliance\u2019s James H.",
+    "url": "https://oge.mit.edu/msrp/application/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-ssrp-amgen-stanford-edu-23dd0c",
+  "programme_id": "research-bench-ssrp-amgen-stanford-edu-23dd0c",
+  "official_url": "https://ssrp-amgen.stanford.edu/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "bench-research-stars-yale-edu-afdaef",
+  "programme_id": "research-bench-stars-yale-edu-afdaef",
+  "official_url": "https://stars.yale.edu/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "bench-research-studentaffairs-jhu-edu-abc447",
+  "programme_id": "research-bench-studentaffairs-jhu-edu-abc447",
+  "official_url": "https://studentaffairs.jhu.edu/pura/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-www-a-star-edu-sg-1c9754",
+  "programme_id": "research-bench-www-a-star-edu-sg-1c9754",
+  "official_url": "https://www.a-star.edu.sg/scholarships",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-research-www-anl-gov-75b1cb",
+  "programme_id": "research-bench-www-anl-gov-75b1cb",
+  "official_url": "https://www.anl.gov/education",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-www-anu-edu-au-91cc47",
+  "programme_id": "research-bench-www-anu-edu-au-91cc47",
+  "official_url": "https://www.anu.edu.au/study/scholarships",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://study.anu.edu.au/apply/domestic-postgraduate",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Final-year bachelor's degree students can apply now for postgraduate studies in the upcoming semester or year.",
+    "url": "https://study.anu.edu.au/apply/domestic-postgraduate"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "This offer will be for your highest eligible preference.",
+    "url": "https://study.anu.edu.au/apply/domestic-postgraduate"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-broadinstitute-org-2243b3",
+  "programme_id": "research-bench-www-broadinstitute-org-2243b3",
+  "official_url": "https://www.broadinstitute.org/education/summer-research-program-genomics",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-research-www-d-umn-edu-bbe826",
+  "programme_id": "research-bench-www-d-umn-edu-bbe826",
+  "official_url": "https://www.d.umn.edu/math/mathreu/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Undergraduate Research Opportunity Program (UROP).",
+    "url": "https://www.d.umn.edu/math/mathreu/"
+   },
+   "programme_name": {
+    "quote": "Duluth Mathematics REU",
+    "url": "https://www.d.umn.edu/math/mathreu/"
+   },
+   "organizer": {
+    "quote": "University of Minnesota Duluth",
+    "url": "https://www.d.umn.edu/math/mathreu/"
+   },
+   "official_url": {
+    "quote": "https://www.d.umn.edu/math/mathreu/",
+    "url": "https://www.d.umn.edu/math/mathreu/"
+   },
+   "application_url": {
+    "quote": "Application Details",
+    "url": "https://scse.d.umn.edu/about/swenson-college-faculty-searches/application-details"
+   },
+   "eligibility": {
+    "quote": "To be considered for university-wide fellowships, however, candidates are encouraged to apply as early as possible, preferably by the end of January.",
+    "url": "https://scse.d.umn.edu/departments-and-programs/physics-astronomy-department/graduate-program/how-apply"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-eso-org-9ed099",
+  "programme_id": "research-bench-www-eso-org-9ed099",
+  "official_url": "https://www.eso.org/sci/meetings.html",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The call for proposals for ESO Workshops 2026 opened on 10 March 2025 and the deadline to submit proposals was 9 May 2025.",
+    "url": "https://www.eso.org/sci/meetings.html"
+   },
+   "last_deadline": {
+    "quote": "The call for proposals for ESO Workshops 2026 opened on 10 March 2025 and the deadline to submit proposals was 9 May 2025.",
+    "url": "https://www.eso.org/sci/meetings.html"
+   },
+   "programme_name": {
+    "quote": "ESO Summer Research Programme",
+    "url": "https://www.eso.org/sci/meetings.html"
+   },
+   "organizer": {
+    "quote": "European Southern Observatory",
+    "url": "https://www.eso.org/sci/meetings.html"
+   },
+   "official_url": {
+    "quote": "https://www.eso.org/sci/meetings.html",
+    "url": "https://www.eso.org/sci/meetings.html"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-hhmi-org-8e331d",
+  "programme_id": "research-bench-www-hhmi-org-8e331d",
+  "official_url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications close:: Tuesday, December 15, 2026.",
+    "url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications close:: Tuesday, December 15, 2026.",
+    "url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program"
+   },
+   "deadline": {
+    "quote": "Applications close:: Tuesday, December 15, 2026.",
+    "url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Our scientific research programs are open to researchers in basic biological and biomedical sciences in many.",
+    "url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-ictp-it-aaf1f2",
+  "programme_id": "research-bench-www-ictp-it-aaf1f2",
+  "official_url": "https://www.ictp.it/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Workshop of the Probability and Stochastic Analysis Trimester Programm.",
+    "url": "https://www.ictp.it/"
+   },
+   "programme_name": {
+    "quote": "ICTP Diploma Programme",
+    "url": "https://www.ictp.it/"
+   },
+   "organizer": {
+    "quote": "ICTP",
+    "url": "https://www.ictp.it/"
+   },
+   "official_url": {
+    "quote": "https://www.ictp.it/",
+    "url": "https://www.ictp.it/"
+   },
+   "eligibility": {
+    "quote": "Workshop on Open Hardware and Open Science in Engineering and Hydro-Geophysics: Technical Standards for Global Citizen Science | (smr 4394).",
+    "url": "https://www.ictp.it/sti/scientific-calendar?s%5B4%5D=4"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-janelia-org-de6641",
+  "programme_id": "research-bench-www-janelia-org-de6641",
+  "official_url": "https://www.janelia.org/you-janelia/students-postdocs",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Janelia collaborates with Johns Hopkins University School of Medicine on two innovative and collaborative graduate training programs.",
+    "url": "https://www.janelia.org/you-janelia/students-postdocs"
+   },
+   "programme_name": {
+    "quote": "Janelia Undergraduate Scholars Program",
+    "url": "https://www.janelia.org/you-janelia/students-postdocs"
+   },
+   "organizer": {
+    "quote": "HHMI Janelia",
+    "url": "https://www.janelia.org/you-janelia/students-postdocs"
+   },
+   "official_url": {
+    "quote": "https://www.janelia.org/you-janelia/students-postdocs",
+    "url": "https://www.janelia.org/you-janelia/students-postdocs"
+   },
+   "eligibility": {
+    "quote": "In addition to our resident and visiting scientists, we support dedicated graduate students, undergraduate students, and postdocs.",
+    "url": "https://www.janelia.org/you-janelia/students-postdocs"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-jax-org-6aaa3d",
+  "programme_id": "research-bench-www-jax-org-6aaa3d",
+  "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "JAX's programs for high school and undergraduate students and teachers predate the founding of the Jackson Laboratory by six years.",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates"
+   },
+   "programme_name": {
+    "quote": "Jackson Laboratory Summer Student Program",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates"
+   },
+   "organizer": {
+    "quote": "The Jackson Laboratory",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates"
+   },
+   "official_url": {
+    "quote": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-lanl-gov-551bfc",
+  "programme_id": "research-bench-www-lanl-gov-551bfc",
+  "official_url": "https://www.lanl.gov/careers",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-research-www-llnl-gov-d705e5",
+  "programme_id": "research-bench-www-llnl-gov-d705e5",
+  "official_url": "https://www.llnl.gov/join-our-team/students",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We offer a variety of student programs, from undergraduate summer student internships to year-round graduate positions.",
+    "url": "https://www.llnl.gov/join-our-team/students"
+   },
+   "programme_name": {
+    "quote": "Lawrence Livermore National Laboratory Student Programs",
+    "url": "https://www.llnl.gov/join-our-team/students"
+   },
+   "organizer": {
+    "quote": "Lawrence Livermore National Laboratory",
+    "url": "https://www.llnl.gov/join-our-team/students"
+   },
+   "official_url": {
+    "quote": "https://www.llnl.gov/join-our-team/students",
+    "url": "https://www.llnl.gov/join-our-team/students"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-mdanderson-org-b1354e",
+  "programme_id": "research-bench-www-mdanderson-org-b1354e",
+  "official_url": "https://www.mdanderson.org/education-training.html",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Specialized Programs of Research Excellence (SPORE) Grants.",
+    "url": "https://www.mdanderson.org/education-training.html"
+   },
+   "programme_name": {
+    "quote": "MD Anderson Summer Undergraduate Research Programs",
+    "url": "https://www.mdanderson.org/education-training.html"
+   },
+   "organizer": {
+    "quote": "MD Anderson Cancer Center",
+    "url": "https://www.mdanderson.org/education-training.html"
+   },
+   "official_url": {
+    "quote": "https://www.mdanderson.org/education-training.html",
+    "url": "https://www.mdanderson.org/education-training.html"
+   },
+   "eligibility": {
+    "quote": "The Alumni Association is open to all former trainees and students who have successfully completed a UT MD Anderson-based training program.",
+    "url": "https://www.mdanderson.org/education-training.html"
+   },
+   "application_url": {
+    "quote": "Apply to SHP Choose from 12 allied health programs at School of Health Professions.",
+    "url": "https://www.mdanderson.org/education-training/degree-granting-schools/school-of-health-professions/prospective-students.html"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-nrel-gov-6d0386",
+  "programme_id": "research-bench-www-nrel-gov-6d0386",
+  "official_url": "https://www.nrel.gov/careers/internships.html",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "bench-research-www-sandia-gov-4afca0",
+  "programme_id": "research-bench-www-sandia-gov-4afca0",
+  "official_url": "https://www.sandia.gov/careers/students-postdocs/internships/",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Exceptional Warrior Career Development Program.",
+    "url": "https://www.sandia.gov/careers/students-postdocs/internships/"
+   },
+   "programme_name": {
+    "quote": "Sandia National Laboratories Student Internships",
+    "url": "https://www.sandia.gov/careers/students-postdocs/internships/"
+   },
+   "organizer": {
+    "quote": "Sandia National Laboratories",
+    "url": "https://www.sandia.gov/careers/students-postdocs/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.sandia.gov/careers/students-postdocs/internships/",
+    "url": "https://www.sandia.gov/careers/students-postdocs/internships/"
+   },
+   "eligibility": {
+    "quote": "Year-round/co-op intern \u2013 Must be a full-time student during the academic school year (spring, fall, and winter).",
+    "url": "https://www.sandia.gov/careers/students-postdocs/internships/"
+   },
+   "application_url": {
+    "quote": "Research and Applications of Mechanics of Structures",
+    "url": "https://www.sandia.gov/careers/careers/students-and-postdocs/internships-co-ops/institute-programs/research-and-applications-of-mechanics-of-structures/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-training-nih-gov-920df9",
+  "programme_id": "research-bench-www-training-nih-gov-920df9",
+  "official_url": "https://www.training.nih.gov/programs/sip",
+  "checked_at": "2026-12-08T00:03:29+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The application will close on Tuesday, January 26, 2027 at 12 pm (noon) ET.",
+    "url": "https://www.training.nih.gov/programs/sip"
+   },
+   "application": {
+    "quote": "Start your application",
+    "url": "https://www2.training.nih.gov/xfer/nihac"
+   },
+   "application_url": {
+    "quote": "Start your application",
+    "url": "https://www2.training.nih.gov/xfer/nihac"
+   },
+   "opening_date": {
+    "quote": "The application will close on Tuesday, January 26, 2027 at 12 pm (noon) ET.",
+    "url": "https://www.training.nih.gov/programs/sip"
+   },
+   "deadline": {
+    "quote": "The application will close on Tuesday, January 26, 2027 at 12 pm (noon) ET.",
+    "url": "https://www.training.nih.gov/programs/sip"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To apply for the NIH SIP and SIP subprograms in Summer 2027, you must be a U.S. citizen or permanent resident.",
+    "url": "https://www.training.nih.gov/programs/sip"
+   }
+  }
  }
 ]
