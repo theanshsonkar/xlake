@@ -7,6 +7,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from core import lifecycle  # noqa: E402
 from pipeline import coverage  # noqa: E402
 from tests.liveness import lake  # noqa: E402
 
@@ -130,6 +131,38 @@ class PercentTest(unittest.TestCase):
         md = coverage.render_markdown(res, p)
         self.assertIn("### closed (1)", md)
         self.assertIn("### missing (1)", md)
+
+
+class OwnerCategoryTest(unittest.TestCase):
+    """A must-have withheld only because another category owns the programme is judged where it is served."""
+
+    def setUp(self):
+        self.it = item(name="CERN Summer Student Programme", aliases=[], domain="home.cern", category="research",
+                       closes_month=None)
+        self.dup = row("https://home.cern/summer-student-programme/", category="research",
+                       programme_name="CERN Summer Student Programme", duplicate_of_category="fellowship")
+        lifecycle.transition(self.dup, lifecycle.HIDDEN, RECENT, reason="duplicate_other_category")
+        self.alone = coverage.classify(self.it, [self.dup], TODAY)["gap"]
+
+    def owner_row(self, **kw):
+        return row("https://home.cern/summer-student-programme/", category="fellowship",
+                   programme_name="CERN Summer Student Programme", **kw)
+
+    def test_served_in_owner_category(self):
+        res = coverage.evaluate([self.it], {"research": [self.dup], "fellowships": [self.owner_row()]}, TODAY)[0]
+        self.assertEqual(res["gap"], "served")
+        self.assertEqual(res["category"], "research")
+        self.assertIn("as fellowships", res["reason"])
+
+    def test_owner_not_serving_stays_withheld(self):
+        closed = lake(dict(self.owner_row(), lifecycle="closed"))
+        res = coverage.evaluate([self.it], {"research": [self.dup], "fellowships": [closed]}, TODAY)[0]
+        self.assertEqual(res["gap"], self.alone)
+        self.assertNotIn("as fellowships", res["reason"])
+
+    def test_owner_category_absent_stays_withheld(self):
+        res = coverage.evaluate([self.it], {"research": [self.dup]}, TODAY)[0]
+        self.assertEqual(res["gap"], self.alone)
 
 
 class LoaderTest(unittest.TestCase):

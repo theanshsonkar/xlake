@@ -367,11 +367,40 @@ def evaluate(items, rows_by_category, today=None, reads=None):
     for it in items:
         cat = it["category"]
         d1 = cat in ROWS_FROM_D1
-        results.append(classify(it, rows_by_category.get(cat, []), today,
-                                serving=(lambda r: True) if d1 else is_served,
-                                check_wrong=not d1,
-                                read=reads(it) if reads and not d1 else None))
+        out = classify(it, rows_by_category.get(cat, []), today,
+                       serving=(lambda r: True) if d1 else is_served,
+                       check_wrong=not d1,
+                       read=reads(it) if reads and not d1 else None)
+        if out["gap"] in ("withheld", "closed") and not d1:
+            out = _served_by_owner(it, rows_by_category, today) or out
+        results.append(out)
     return results
+
+
+# Row category (programme_core owner names) -> benchmark/shard category.
+OWNER_SHARD = {"fellowship": "fellowships", "scholarship": "scholarships", "research": "research",
+               "grant": "grants"}
+
+
+def _is_other_owner_duplicate(r):
+    return "duplicate_other_category" in (r.get("hidden_reason"), lifecycle.reason(r))
+
+
+def _served_by_owner(item, rows_by_category, today):
+    """A programme withheld here only because another category owns it (``duplicate_other_category``)
+    is judged where it is served: the owner category's rows decide served / wrong / stale. Returns the
+    owner's result (reason names the owner category), or None when the owner does not serve it."""
+    dups = [r for r in rows_by_category.get(item["category"], []) if _is_other_owner_duplicate(r)]
+    owners = {r.get("duplicate_of_category") for r in match(item, dups)}
+    for owner in sorted(o for o in owners if o):
+        shard = OWNER_SHARD.get(owner)
+        if not shard or shard == item["category"] or shard in ROWS_FROM_D1:
+            continue
+        res = classify(item, rows_by_category.get(shard, []), today)
+        if res["gap"] in ("served", "wrong", "stale"):
+            res.update(category=item["category"], reason=res["reason"] + " (as {})".format(shard))
+            return res
+    return None
 
 
 def percentages(results):
