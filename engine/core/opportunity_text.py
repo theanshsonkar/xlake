@@ -942,7 +942,8 @@ def detect_deadline_pattern(text: str, url: str) -> Optional[Dict]:
     return None
 
 # "Deadlines vary by country", "application deadlines ... by country of origin will be
-# published here", "each university sets its own deadline": the programme has no single
+# published here", "each university sets its own deadline", "deadlines differ per Faculty or
+# Graduate School": the programme has no single
 # deadline to serve. All three parts must be in one sentence.
 _VARIES_DEADLINE = re.compile(r"\b(?:deadlines?|closing\s+dates?|application\s+(?:dates?|periods?))\b", re.I)
 _VARIES_HOW = re.compile(
@@ -950,7 +951,7 @@ _VARIES_HOW = re.compile(
     r"|\b(?:by|per|for\s+each|each)\s+(?:country|countries|nation|institution|university|campus|embassy|state|region)\b"
     r"|\bcountry[- ]specific\b", re.I)
 _VARIES_SCOPE = re.compile(r"\b(?:country|countries|nationalit\w*|embass\w*|institutions?|universit\w*|campus\w*"
-                           r"|states?|regions?|host\s+(?:institutions?|universit\w*))\b", re.I)
+                           r"|states?|regions?|host\s+(?:institutions?|universit\w*)|facult(?:y|ies)|graduate\s+schools?)\b", re.I)
 _VARIES_NOT = re.compile(r"\b(?:recommend\w*|referee|reference|letters?|tuition|fees?|refund)\b", re.I)
 VARIES_QUOTE_MAX = 300
 

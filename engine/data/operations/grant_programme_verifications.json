@@ -204,5 +204,34 @@
     "programme_status": "needs_confirmation",
     "region": "India",
     "summary": "Government of India scheme run through Startup India that gives startups financial assistance for proof of concept, prototype development, product trials, market entry and commercialisation. Application dates are not stated on the page."
+  },
+  {
+    "programme_id": "grant-tef",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme",
+    "official_evidence": {
+      "status": {
+        "quote": "Every year, the application portal for our flagship TEF Entrepreneurship Programme opens on the 1st of January till midnight on the 1st of March at Midnight, on our digital platform, www.TEFConnect.com.",
+        "url": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme"
+      },
+      "opening_date": {
+        "quote": "Every year, the application portal for our flagship TEF Entrepreneurship Programme opens on the 1st of January till midnight on the 1st of March at Midnight, on our digital platform, www.TEFConnect.com.",
+        "url": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme"
+      },
+      "deadline": {
+        "quote": "Every year, the application portal for our flagship TEF Entrepreneurship Programme opens on the 1st of January till midnight on the 1st of March at Midnight, on our digital platform, www.TEFConnect.com.",
+        "url": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme"
+      }
+    },
+    "title": "Tony Elumelu Foundation Entrepreneurship Programme",
+    "organizer": "Tony Elumelu Foundation",
+    "programme_status": "upcoming",
+    "opening_date": "2027-01-01",
+    "deadline": "2027-03-01",
+    "summary": "Training, mentorship and seed funding programme for African entrepreneurs, applied for on TEFConnect. The portal opens every year on 1 January and closes on 1 March.",
+    "region": "Africa",
+    "mode": "online"
   }
 ]
