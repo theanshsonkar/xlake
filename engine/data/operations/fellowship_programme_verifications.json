@@ -709,23 +709,22 @@
     "official_url": "https://us.fulbrightonline.org/",
     "official_evidence": {
       "status": {
-        "quote": "The application for the 2027-2028 Competition is now closed.",
-        "url": "https://us.fulbrightonline.org/"
-      },
-      "deadline": {
-        "quote": "Application: Closed October 6, 2026",
+        "quote": "2028–2029 Award Cycle Application: Launching Spring 2027",
         "url": "https://us.fulbrightonline.org/"
       },
       "eligibility": {
         "quote": "United States citizens who are currently enrolled in undergraduate or graduate degree programs are eligible to apply.",
         "url": "https://us.fulbrightonline.org/about/eligibility"
+      },
+      "last_deadline": {
+        "quote": "Application: Closed October 6, 2026",
+        "url": "https://us.fulbrightonline.org/"
       }
     },
     "title": "Fulbright U.S. Student Program",
     "organizer": "Fulbright U.S. Student Program (U.S. Department of State)",
-    "programme_status": "closed",
-    "deadline": "2026-10-06",
-    "summary": "Grants for U.S. students and recent graduates to study, research or teach English abroad. The 2027-2028 competition closed on 6 October 2026; the site says the 2028-2029 application launches in spring 2027.",
+    "programme_status": "upcoming",
+    "summary": "Grants for U.S. students and recent graduates to study, research or teach English abroad. The 2027-2028 competition closed on 6 October 2026; the 2028-2029 application is listed as launching in spring 2027.",
     "eligibility": "U.S. citizens currently enrolled in undergraduate or graduate degree programmes.",
     "levels": [
       "bachelors",
@@ -1001,5 +1000,92 @@
     "programme_status": "closed",
     "summary": "STEM master's and doctoral fellowship for students from the Quad countries and Southeast Asia. The official page lists the 2025-2026 application as closed and announces no later round.",
     "region": "India"
+  },
+  {
+    "programme_id": "fellowship-lee-fellowship",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://wearelee.org/fellowships-at-lee/",
+    "official_evidence": {
+      "status": {
+        "quote": "Application Period: December 1st, 2026 – February 3rd, 2027",
+        "url": "https://wearelee.org/fellowships-at-lee/"
+      },
+      "opening_date": {
+        "quote": "Application Period: December 1st, 2026 – February 3rd, 2027",
+        "url": "https://wearelee.org/fellowships-at-lee/"
+      },
+      "deadline": {
+        "quote": "Application Period: December 1st, 2026 – February 3rd, 2027",
+        "url": "https://wearelee.org/fellowships-at-lee/"
+      }
+    },
+    "title": "LEE Fellowships (Policy and Advocacy Summer; Public Policy)",
+    "organizer": "LEE, Inc.",
+    "programme_status": "open",
+    "summary": "Paid policy and advocacy fellowships hosted by LEE: a summer fellowship (June-August 2027) and a nine-month Public Policy Fellowship. Applications run 1 December 2026 to 3 February 2027.",
+    "region": "US",
+    "opening_date": "2026-12-01",
+    "deadline": "2027-02-03",
+    "mode": "in-person",
+    "verification_note": "Same application period listed for the Summer and Public Policy fellowships; the Policy Advisor Fellowship lists different dates and is not covered."
+  },
+  {
+    "programme_id": "fellowship-twas-fellowships",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://twas.org/opportunities/deadlines",
+    "official_evidence": {
+      "status": {
+        "quote": "OPEN CALLS Fellowships ANSO-CAS-TWAS/UNESCO PhD Scholarship",
+        "url": "https://twas.org/opportunities/deadlines"
+      },
+      "deadline": {
+        "quote": "28 February 2027 ANSO-CAS-TWAS/UNESCO PhD Scholarship Fellowship",
+        "url": "https://twas.org/opportunities/deadlines"
+      }
+    },
+    "title": "TWAS Fellowships",
+    "organizer": "The World Academy of Sciences (TWAS)",
+    "programme_status": "open",
+    "summary": "TWAS fellowships for researchers from developing countries. Open calls include the ANSO-CAS-TWAS/UNESCO PhD Scholarship (deadline 28 Feb 2027) and the TWAS-FAPESP Postdoctoral Fellowship (deadline 1 Apr 2027).",
+    "deadline": "2027-02-28",
+    "region": "Global",
+    "mode": "in-person",
+    "verification_note": "Programme family; each fellowship has its own call. Earliest open deadline recorded."
+  },
+  {
+    "programme_id": "fellowship-gilliam-fellowships-for-advanced-study",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://www.hhmi.org/programs/gilliam-fellows",
+    "official_evidence": {
+      "status": {
+        "quote": "Competition: Held annually; next competition opens September 1, 2027",
+        "url": "https://www.hhmi.org/programs/gilliam-fellows"
+      },
+      "opening_date": {
+        "quote": "next competition opens September 1, 2027",
+        "url": "https://www.hhmi.org/programs/gilliam-fellows"
+      },
+      "eligibility": {
+        "quote": "Second- and third-year PhD students in the basic biological and biomedical sciences at an HHMI eligible institution , applying with their faculty PhD advisor",
+        "url": "https://www.hhmi.org/programs/gilliam-fellows"
+      }
+    },
+    "title": "HHMI Gilliam Fellows Program",
+    "organizer": "Howard Hughes Medical Institute (HHMI)",
+    "programme_status": "upcoming",
+    "summary": "Annual HHMI fellowship giving up to three years of PhD stipend support to second- and third-year PhD students applying together with their faculty advisor. The 2027 competition closed on 27 Oct 2026; the next opens 1 Sep 2027.",
+    "opening_date": "2027-09-01",
+    "eligibility": "Second- and third-year PhD students in the basic biological and biomedical sciences at HHMI eligible institutions, applying with their faculty PhD advisor.",
+    "levels": [
+      "phd"
+    ],
+    "region": "United States",
+    "mode": "in-person"
   }
 ]
