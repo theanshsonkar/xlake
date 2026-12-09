@@ -140,7 +140,7 @@ def bench_check(items, rows):
     for item in items:
         if item.get("closes_month") is None:
             continue
-        for row in coverage.match(item, rows):
+        for row in coverage.best_match(item, rows):
             deadline = served_deadline(row)
             if not deadline:
                 continue
