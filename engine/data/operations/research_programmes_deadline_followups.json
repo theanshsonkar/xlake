@@ -23,6 +23,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-bench-www-embl-org-d4c22c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
  "research-bench-www-ictp-it-aaf1f2": {
   "outcome": "blocked",
   "checked_on": "2026-12-09",
@@ -483,10 +489,54 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "research-reu-2050828-buee-blog-brooklyn-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
+  "url": "https://buee.blog.brooklyn.edu/apply-here/"
+ },
+ "research-reu-2149956-www-utc-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-reu-2243657-www-cipass-cuny-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-reu-2348984-www-cpp-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
  "research-reu-2349433-mathreu-uconn-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
+ },
+ "research-reu-2349611-drums-wordpress-ncsu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-reu-2447410-sites-miamioh-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-reu-2447752-sites-uwm-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
+  "url": "https://sites.uwm.edu/reu/apply/"
  },
  "research-reu-asu-onsa": {
   "outcome": "not_found",
