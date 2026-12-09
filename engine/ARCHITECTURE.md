@@ -6,7 +6,7 @@ Run everything from `engine/`: `python3 -m pipeline.<name>`.
 ## Packages
 | Package | What it does |
 |---|---|
-| `core/` | Shared, mostly pure logic. Source read state (`read_state`). Listing row date owner (`date_source`). Fetching and politeness (`webfetch`, `robots`, `cache`, `rendered`); text and dates (`pagetext`, `pdftext`, `opportunity_text`, `jobmeta`, `filters`); quality and trust (`quality`, `serving_quality`, `aggregators`, `official_link`, `deadline_followup`, `linkcheck`, `retire`, `lifecycle`, `recheck`, `cycles`, `archive_cycles`, `tiering`, `dedupe`); storage helpers (`shards`, `paths`); discovery helpers (`discovery`, `seed_filters`, `unstop_facts`). |
+| `core/` | Shared, mostly pure logic. Source read state (`read_state`). Listing row date owner (`date_source`). Fetching and politeness (`webfetch`, `robots`, `cache`, `rendered`); text and dates (`pagetext`, `pdftext`, `opportunity_text`, `jobmeta`, `filters`); quality and trust (`quality`, `serving_quality`, `aggregators`, `official_link`, `deadline_followup`, `linkcheck`, `retire`, `lifecycle`, `recheck`, `cycles`, `applicant_countries`, `archive_cycles`, `tiering`, `dedupe`); storage helpers (`shards`, `paths`); discovery helpers (`discovery`, `seed_filters`, `unstop_facts`). |
 | `adapters/` | `boards.py`: one reader per job-board platform (Greenhouse, Lever, Ashby, Workable, Workday, SmartRecruiters, Personio, Recruitee, Keka, Amazon, Eightfold, SuccessFactors, Zoho, Darwinbox, Unstop as discovery). Full enumeration; errors are returned, never raised. `extractors.py`: role extraction from careers pages (fixture extractor offline). |
 | `pipeline/` | Run scripts: `sweep` (job boards), `read_pages`, `read_url` (inspect one URL), `publish_supabase`, `sync_d1`, `sync_pages_d1`, `export_d1`, `rowshape` (standard row), registry tools (`resolve`, `resolve_companies`, `enumerate_boards`, `admit_boards`), crawl tools (`crawl`, `crawl_merge`, `crawl_review`), reports and checks (`run_checks`, `health_report`, `scorecard`, `coverage`, `deadline_audit`, `shape_report`), shard tools (`shard_run`, `split_lake`, `official_links`, `archive_cycles`), programme tools (`find_programmes`, `reu_leads`, `programme_owners`, `backfill_cycles`, `opening_dryrun`), reference-site docs (`reference_doc`, `reference_preview`, `sync_ref_d1`), `build_fixtures`. |
 | `crawler/` | General crawler with memory between runs: `frontier` → `fetch` → `extract` → `score` → `store`, with `doors` (sitemaps, Common Crawl), `boards` (job boards it finds), `funding` (dated funding events), `pagerow`, `urls`. Driven by `run.py`. |
@@ -34,6 +34,16 @@ phones are scrubbed, `org`/`logo` are never a job board, descriptions are never 
 aggregator link is replaced by the row's official link, and a row with only aggregator links is not served
 (`aggregator_only`; it stays in the lake, and `sync_d1` removes it from D1). A site found on an aggregator listing
 (`official_site`) is a candidate, not a link, until `core/official_link.confirm` passes on its page.
+
+`eligibility` (a JSON object; the D1 `eligibility` TEXT column) says who may apply by citizenship or residence
+(`core/applicant_countries.py`, programmes only): `countries_mode` is `only` (an official quote restricts applicants
+to the ISO-2 `countries` and/or named `country_groups`: EU, EEA, COMMONWEALTH, LMIC, AFRICA, not expanded),
+`open` (a quote says any nationality may apply, minus `countries_except`) or `unknown` (no explicit statement, or
+official quotes that disagree). `countries_proof` is the `{quote, url, kind}` behind the verdict (`official_quote`;
+an official title naming its applicants counts only when no quote decides: `official_title` / `programme_name`).
+Never inferred from the programme's location, enrolment rules or the quote-less `intl_eligible` flag. Consumer
+semantics (`applicant_countries.matches`): open → yes unless excepted; only → yes if listed, unknown if a group is
+named, else no; unknown → unknown.
 
 Removal guards (`core/removal_guard.py`, used by `sync_d1` deletes and `publish_supabase` soft-retires) are a
 backstop against a sharp drop in what is served. A removal is `rule` (still in the shard, withheld by a serving or

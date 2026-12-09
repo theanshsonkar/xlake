@@ -19,7 +19,7 @@ from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from categories.programme_enrich import clean_location, is_placeholder
-from core import aggregators, cycles, jobmeta, lifecycle, serving_quality
+from core import aggregators, applicant_countries, cycles, jobmeta, lifecycle, serving_quality
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -266,7 +266,24 @@ def _list(value: Any) -> List[str]:
     return [s for s in (scrub(v, 60) for v in value) if s]
 
 
-def _eligibility(row: dict, level: List[str]) -> Dict[str, Any]:
+def _applicants(row: dict, record_type: Optional[str]) -> Dict[str, Any]:
+    """Who may apply by citizenship/residence (``core.applicant_countries``; programmes only).
+
+    ``countries`` lists ISO-2 codes only when ``countries_mode`` is ``only``; ``open``
+    means any nationality (minus ``countries_except``); ``unknown`` means no official
+    statement either way. ``countries_proof`` is the official quote behind the verdict."""
+    v = applicant_countries.applicant_countries(row) if record_type == "programme" else applicant_countries.UNKNOWN
+    proof = v.get("evidence")
+    return {
+        "countries": list(v["countries"]),
+        "countries_mode": v["mode"],
+        "countries_except": list(v["except"]),
+        "country_groups": list(v["groups"]),
+        "countries_proof": {"quote": scrub(proof["quote"]), "url": proof["url"], "kind": proof["kind"]} if proof else None,
+    }
+
+
+def _eligibility(row: dict, level: List[str], record_type: Optional[str] = None) -> Dict[str, Any]:
     other = [scrub(row.get("eligibility"))]
     if row.get("gender"):
         other.append("Gender: {}".format(scrub(row["gender"], 40)))
@@ -274,7 +291,7 @@ def _eligibility(row: dict, level: List[str]) -> Dict[str, Any]:
         other.append("Citizenship: {}".format(scrub(row["citizenship"], 60)))
     other = [o for o in other if o]
     return {
-        "countries": [],
+        **_applicants(row, record_type),
         "age": scrub(row.get("age_limit"), 60),
         "level": level,
         "other": scrub("; ".join(other)) if other else None,
@@ -424,7 +441,6 @@ def to_standard(row: dict) -> Dict[str, Any]:
     out: Dict[str, Any] = {k: None for k in FIELDS}
     out["skills"] = []
     out["level"] = []
-    out["eligibility"] = {"countries": [], "age": None, "level": None, "other": None}
     out["proof"] = {"quote": None, "url": None}
     out.update(part)
     out["url"], out["apply_url"] = aggregators.official_first(out["url"], out["apply_url"],
@@ -447,6 +463,6 @@ def to_standard(row: dict) -> Dict[str, Any]:
             out["status"] = "upcoming"
             if out["deadline"] and out["deadline"] <= opens:
                 out["deadline"] = None
-    out["eligibility"] = _eligibility(row, out["level"])
+    out["eligibility"] = _eligibility(row, out["level"], t)
     out["last_checked"] = _first(row.get("last_checked_at"), row.get("last_seen"), row.get("checked_at"))
     return {k: out[k] for k in FIELDS}
