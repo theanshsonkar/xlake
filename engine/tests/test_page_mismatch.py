@@ -261,7 +261,7 @@ class HubDuplicates(unittest.TestCase):
         # Schwarzman: the hand record says closed; a dateless hub copy must not keep serving it.
         curated = row("Schwarzman Scholars", "https://www.schwarzmanscholars.org/admissions/", pid="scholarship-schwarzman",
                       lifecycle="closed", hidden_reason="closed_deadline_passed", manually_verified=True)
-        hub = row("Schwarzman Scholars", "https://www.schwarzmanscholars.org/",
+        hub = row("Schwarzman Scholarship", "https://www.schwarzmanscholars.org/",
                   pid="scholarships-hub-www-schwarzmanscholars-org-cf9de8", lifecycle="unverified")
         rows = self._rows(curated, hub)
         with contextlib.redirect_stdout(io.StringIO()):
