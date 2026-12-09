@@ -24,7 +24,13 @@ from core import cycles, lifecycle, shards  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from pipeline.rowshape import _dated_opens  # noqa: E402
 
+WINDOWS = (60, 180, 365)  # days ahead; 365 gives the "months with real rows" metric
 KEYS = ("opening_date", "deadline", "opens_quote_dated", "opens_pattern")
+
+
+def months_covered(dates) -> set:
+    """Distinct YYYY-MM of the opening dates served as opening soon within the next 12 months."""
+    return {str(d)[:7] for d in dates if d}
 
 
 def _configs():
@@ -121,7 +127,7 @@ def main(argv=None):
                     c["pattern"].append(r)
             if lifecycle.state(r) == lifecycle.UPCOMING and ps.is_serving(r):
                 d = r.get("expected_opens") or _dated_opens(r)
-                for days in (60, 180):
+                for days in WINDOWS:
                     if d and today < date.fromisoformat(d) <= today + timedelta(days=days):
                         c["soon%d" % days].append((d, r))
     report = {}
@@ -132,6 +138,7 @@ def main(argv=None):
             "opens_pattern": len(c["pattern"]),
             "opening_soon_60": [(d, _name(r), _quote(r)) for d, r in sorted(c["soon60"], key=lambda t: t[0])],
             "opening_soon_180": [(d, _name(r), _quote(r)) for d, r in sorted(c["soon180"], key=lambda t: t[0])],
+            "opening_soon_365": [(d, _name(r), _quote(r)) for d, r in sorted(c["soon365"], key=lambda t: t[0])],
         }
         print("== %s: open->upcoming %d, in scope %d, dated opening quote %d, opens_pattern %d, soon60 %d, soon180 %d" % (
             name, len(c["open_to_upcoming"]), len(c["scope"]), len(c["dated_quote"]), len(c["pattern"]),
@@ -143,6 +150,8 @@ def main(argv=None):
         for days in (60, 180):
             for d, n, q in report[name]["opening_soon_%d" % days]:
                 print("   soon%d: %s | %s | %s" % (days, d, n, q[:120]))
+    months = months_covered(d for c in report.values() for d, _, _ in c["opening_soon_365"])
+    print("opening_soon months (next 12): %d / 12 %s" % (len(months), " ".join(sorted(months))))
     if a.refetch:
         print("refetch:", dict(fetched))
     if a.out:
