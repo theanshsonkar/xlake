@@ -561,6 +561,13 @@ def _span_quote(text: str, lo: int, hi: int, cut_left: bool, limit: int = 300) -
     else:
         begin = 0
     close = text.find(". ", hi)
+    if close >= 0 and not text[hi:close].strip():
+        # The date ends its sentence ("January 14, 2027. Application Due."): its label may
+        # be the short sentence after it.
+        label_close = text.find(". ", close + 2)
+        label_end = label_close if label_close >= 0 else len(text)
+        if label_end - (close + 2) <= 60:
+            close = label_close
     finish = close + 1 if close >= 0 else len(text)
     quote = text[begin:finish].strip()
     return quote if quote and len(quote) <= limit else None

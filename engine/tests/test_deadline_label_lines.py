@@ -44,3 +44,19 @@ class WindowQuoteStatesBothDatesTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DateAboveLabelQuoteTests(unittest.TestCase):
+    """Dates above their labels ("January 14, 2027. Application Due."): the quote keeps the
+    label after the date, so the close is not read as an opening (Jackie Robinson, 2026-12-09)."""
+
+    TEXT = ("The next session is: Thursday, December 17, from 7:00-8:00 PM ET. Apply Now. September 1, 2026. "
+            "Application Open. Application opens. January 14, 2027. Application Due. All materials must be "
+            "submitted by the due date for an application to be complete.")
+
+    def test_close_keeps_its_label(self):
+        from core.opportunity_text import detect_applicant_windows
+        windows = [w for w in detect_applicant_windows(self.TEXT, date(2026, 12, 9)) if not w.get("opening_only")]
+        self.assertTrue(any(w["end"] == date(2027, 1, 14) and "Application Due" in w["quote"] for w in windows),
+                        [w["quote"] for w in windows])
+
