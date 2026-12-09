@@ -127,6 +127,7 @@ def main(argv=None) -> int:
     # Stored dates judged with the current date rules (no fetch), before reconcile closes passed ones.
     rj = date_rejudge.rejudge_dates(mine, now.date(), now.isoformat(timespec="seconds"))
     rl = date_rejudge.rejudge_last_deadlines(mine, now.date(), now.isoformat(timespec="seconds"))
+    so = date_rejudge.rejudge_stated_openings(mine, now.date())
     lc = lifecycle.reconcile(mine, now.date(), now.isoformat(timespec="seconds"))
     # Past cycles from archived copies of official pages (history only; capped and polite),
     # so the next-cycle prediction below can see a second cycle.
@@ -134,7 +135,7 @@ def main(argv=None) -> int:
     cy = cycles.finalize(mine, now.date(), now.isoformat(timespec="seconds"))
     lq = linkcheck.annotate(mine, now.isoformat(timespec="seconds"))
     nc = dict(cy["next_cycle"], served_upcoming=_served_predicted(mine))
-    text = summary(cat, mine, prev) + "\n" + date_rejudge.summary_line(cat, rj) + "\n" + date_rejudge.last_summary_line(cat, rl) + (
+    text = summary(cat, mine, prev) + "\n" + date_rejudge.summary_line(cat, rj) + "\n" + date_rejudge.last_summary_line(cat, rl) + "\n" + date_rejudge.stated_summary_line(cat, so) + (
         "\nlifecycle: open=%(open)d upcoming=%(upcoming)d unverified=%(unverified)d "
         "closed=%(closed)d no_verdict=%(no_verdict)d "
         "deadline_closed=%(deadline_closed)d deadline_unparsed=%(deadline_unparsed)d" % lc) + (

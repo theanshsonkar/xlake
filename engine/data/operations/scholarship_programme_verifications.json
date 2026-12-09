@@ -426,21 +426,21 @@
  },
  {
   "programme_id": "scholarship-sweden-si",
-  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_at": "2026-12-09T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2027-01-22",
+  "recheck_after": "2027-01-23",
   "official_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
   "official_evidence": {
    "status": {
-    "quote": "8 -2 4 February 2027 : Application portal for the SI Scholarships is open for two weeks.",
+    "quote": "Submit your SI Scholarship application here between 8-24 February 2027.",
     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
    },
    "opening_date": {
-    "quote": "8 -2 4 February 2027 : Application portal for the SI Scholarships is open for two weeks.",
+    "quote": "Submit your SI Scholarship application here between 8-24 February 2027.",
     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
    },
    "deadline": {
-    "quote": "8 -2 4 February 2027 : Application portal for the SI Scholarships is open for two weeks.",
+    "quote": "Submit your SI Scholarship application here between 8-24 February 2027.",
     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
    }
   },
@@ -3137,5 +3137,30 @@
   "intl_eligible": true,
   "region": "Canada",
   "mode": "in_person"
+ },
+ {
+  "programme_id": "scholarship-phi-theta-kappa",
+  "verified_at": "2026-12-09T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-23",
+  "official_url": "https://www.ptk.org/scholarships/apply-now/",
+  "official_evidence": {
+   "status": {
+    "quote": "The application is open year-round, but scholarships are reviewed at different times.",
+    "url": "https://www.ptk.org/scholarships/apply-now/"
+   },
+   "deadline": {
+    "quote": "PTK Scholarship Application – Deadline May 17, 2027.",
+    "url": "https://www.ptk.org/scholarships/apply-now/"
+   }
+  },
+  "title": "Phi Theta Kappa Scholarships",
+  "organizer": "Phi Theta Kappa Honor Society",
+  "programme_status": "open",
+  "summary": "Competitive scholarships for community college students administered by Phi Theta Kappa. The application is open year-round; the next review deadline is 17 May 2027.",
+  "region": "US",
+  "deadline": "2027-05-17",
+  "mode": "online",
+  "verification_note": "Applications are open year-round; deadline is the next review date (page also lists Dec 1, 2027 for the following review)."
  }
 ]

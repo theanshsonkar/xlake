@@ -41,6 +41,7 @@ from core.opportunity_text import (  # noqa: F401 - re-exported for existing cal
     detect_applicant_windows,
     detect_deadline_pattern,
     detect_deadline_varies,
+    detect_next_opening,
     detect_opens_pattern,
     is_quality_evidence,
     official_opening_quote,
@@ -916,7 +917,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
                 record["next_cycle_hint"] = hint
                 record["application_url"] = resolved_apply
                 # Next-cycle evidence for core.cycles, as on a closed row.
-                record["opens_pattern"] = detect_opens_pattern(text, seed["official_url"])
+                record["opens_pattern"] = detect_next_opening(text, seed["official_url"], today)
                 record["deadline_pattern"] = detect_deadline_pattern(text, seed["official_url"])
                 _apply_enrichment(record, evidence, enriched, seed, resolved_apply, apply_link, None)
                 record["deadline_basis"] = "next_cycle"
@@ -941,7 +942,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             record["application_url"] = resolved_apply
             # Next-cycle evidence for core.cycles: explicit recurring opening and
             # deadline statements (quoted), and whether the page says the programme ended.
-            record["opens_pattern"] = detect_opens_pattern(text, seed["official_url"])
+            record["opens_pattern"] = detect_next_opening(text, seed["official_url"], today)
             record["deadline_pattern"] = detect_deadline_pattern(text, seed["official_url"])
             record["discontinued"] = enrich.is_discontinued(text)
             lifecycle.initial(record, lifecycle.CLOSED)
@@ -989,7 +990,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             and not page_sections.section_country(html, legacy_eligibility)):
         enriched["eligibility"], enriched["_eligibility_quote"] = enrich.truncate(legacy_eligibility, 200), legacy_eligibility
     _apply_enrichment(record, evidence, enriched, seed, resolved_apply, apply_link, window)
-    pattern = detect_opens_pattern(text, seed["official_url"])
+    pattern = detect_next_opening(text, seed["official_url"], today)
     if pattern:
         record["opens_pattern"] = pattern
     deadline_pattern = detect_deadline_pattern(text, seed["official_url"])
@@ -1568,6 +1569,10 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         else:
             row.pop("verification_flag", None)
             status = _dates_from_verified_quote(row, verification, status, today)
+            if status == "rolling" and not verification.get("deadline"):
+                # A rolling record that states no deadline ("apply any time"): a passed deadline
+                # on the row (an earlier read of another page or cycle) is history.
+                cycles.next_cycle_history(row, today or clock_date(now_value))
             # A fresh (or reconfirmed) hand verification is authoritative: it settles
             # the row's state (and clears any earlier "check the source" flag).
             _settle_verified_state(row, status, now_value, today)
@@ -1621,6 +1626,9 @@ def _dates_from_verified_quote(row: Dict, verification: Dict, status: Optional[s
     - A yearly statement in it ("opens annually on 15 August", "deadline ... each year", "once
       a year") becomes the row's ``opens_pattern`` / ``deadline_pattern``: official recurring
       evidence ``core.cycles`` predicts the next cycle from once this one has closed.
+      A stated next opening with month and year ("will open in June 2027") becomes the
+      ``opens_pattern`` with that ``year``: the row is upcoming until then
+      (``lifecycle``) and the opening is its expected_opens (``core.cycles``).
     - Its applicant deadline (the parser's rules: an opening is never a deadline; a yearless
       date or an official recurring rule such as "last Friday in January" is the current
       cycle's; an approximate anchor such as "the Sunday closest to 1 December" is no date)
@@ -1640,8 +1648,8 @@ def _dates_from_verified_quote(row: Dict, verification: Dict, status: Optional[s
     quote, url = str(entry.get("quote") or ""), str(entry.get("url") or "")
     if not (quote and url):
         return status
-    for key, detect in (("opens_pattern", detect_opens_pattern), ("deadline_pattern", detect_deadline_pattern)):
-        pattern = detect(quote, url)
+    for key, pattern in (("opens_pattern", detect_next_opening(quote, url, today)),
+                         ("deadline_pattern", detect_deadline_pattern(quote, url))):
         if pattern:
             row[key] = pattern
     current = row.get("deadline")

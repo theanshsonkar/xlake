@@ -49,8 +49,8 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from core import lifecycle
-from core.opportunity_text import detect_applicant_windows, unbacked_deadline
+from core import aggregators, lifecycle
+from core.opportunity_text import detect_applicant_windows, detect_stated_opening, unbacked_deadline
 
 INFERRED_BASIS = "applicant_deadline_inferred_year"
 PARSED_MECHANISM = "official_html"
@@ -387,3 +387,63 @@ def summary_line(category: str, stats: Dict) -> str:
         stats["page_year"], stats["unparsed"], stats["later"])
     skipped = " ".join("{}={}".format(k, stats["skipped"][k]) for k in _SKIPS if stats["skipped"].get(k))
     return "\n".join([head + (" skipped: " + skipped if skipped else "")] + stats["examples"])
+
+
+# --- Stated next openings in stored status quotes -------------------------------
+# A page states its next opening as a month and year ("Applications will open in January
+# 2027"). A page is not re-read every run, so a row read before ``detect_stated_opening``
+# existed keeps serving as open. ``rejudge_stated_openings`` (finalize, before
+# ``lifecycle.reconcile``, no fetch) re-reads the row's own official status quote
+# (``official_evidence.programme_status`` / ``status``, the sentence the read or hand record
+# chose) with that detector as of the run date and stores what it finds as the row's
+# ``opens_pattern`` (a year-bound statement wins over a recurring one, as at read time).
+# The consequences are the normal ones: ``lifecycle`` serves the row as upcoming until that
+# month and ``core.cycles`` gives it expected_opens. Live and closed programme rows only (an
+# unverified row's quote is not confirmed; a predicted row keeps its stored prediction);
+# never an aggregator quote. Nothing is removed: a statement whose month has passed stays as
+# history and no longer counts (``lifecycle.stated_opening`` is then in the past).
+STATED_QUOTE_KEYS = ("programme_status", "status")
+STATED_OUTCOMES = ("set", "unchanged", "none")
+
+
+def _status_quote(row: Dict) -> Tuple[str, Optional[str]]:
+    evidence = row.get("official_evidence") or {}
+    for key in STATED_QUOTE_KEYS:
+        item = evidence.get(key)
+        if isinstance(item, dict) and str(item.get("quote") or "").strip():
+            url = item.get("url") or row.get("official_url")
+            if isinstance(url, str) and url.startswith("http") and not aggregators.is_aggregator_url(url):
+                return str(item["quote"]), url
+    return "", None
+
+
+def rejudge_stated_openings(rows: Iterable[Dict], today: date) -> Dict:
+    """Set ``opens_pattern`` from a stated next opening in the row's own official status quote
+    (see above). Returns counts per ``STATED_OUTCOMES``, ``skipped`` and ``examples``."""
+    out: Dict = {**{k: 0 for k in STATED_OUTCOMES}, "skipped": 0, "examples": []}
+    for row in rows:
+        if (row.get("record_type") != "programme" or lifecycle.is_predicted(row)
+                or lifecycle.is_unverified(row)):
+            out["skipped"] += 1
+            continue
+        quote, url = _status_quote(row)
+        found = detect_stated_opening(quote, url, today) if quote else None
+        if not found:
+            out["none"] += 1
+            continue
+        if row.get("opens_pattern") == found:
+            out["unchanged"] += 1
+            continue
+        row["opens_pattern"] = found
+        out["set"] += 1
+        if len(out["examples"]) < EXAMPLES:
+            out["examples"].append("  {} | opens {}-{:02d} | {}".format(
+                str(row.get("programme_name") or row.get("title") or "")[:60], found["year"], found["month"],
+                found["quote"][:120]))
+    return out
+
+
+def stated_summary_line(category: str, stats: Dict) -> str:
+    head = "rejudge_stated_openings category={} {} skipped={}".format(
+        category, " ".join("{}={}".format(k, stats[k]) for k in STATED_OUTCOMES), stats["skipped"])
+    return "\n".join([head] + stats["examples"])

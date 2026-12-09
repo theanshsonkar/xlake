@@ -23,8 +23,9 @@ Stored shape:
 
 States:
   open        live and accepting applications (or no known deadline)
-  upcoming    live next-cycle row (programme_status/status == "upcoming", or a
-              quote-dated opening date still ahead), or a closed recurring
+  upcoming    live next-cycle row (programme_status/status == "upcoming", a
+              quote-dated opening date still ahead, or an opening month the official
+              page states still ahead), or a closed recurring
               programme whose next cycle is predicted (lifecycle_basis)
   unverified  facts not confirmed: shown only as "check the source"
   closed      not live
@@ -110,12 +111,51 @@ def _says_upcoming(row: Dict) -> bool:
     return row.get("programme_status") == "upcoming" or row.get("status") == "upcoming"
 
 
+def stated_opening(pattern) -> Optional[date]:
+    """The opening a year-bound ``opens_pattern`` states ({month, day|None, year}: "applications
+    will open in June 2027", ``opportunity_text.detect_stated_opening``): that day, else the
+    first of the month. None for a recurring statement (no year) or anything malformed."""
+    if not isinstance(pattern, dict):
+        return None
+    month, year, day = pattern.get("month"), pattern.get("year"), pattern.get("day")
+    if not (isinstance(month, int) and isinstance(year, int) and 1 <= month <= 12):
+        return None
+    try:
+        return date(year, month, day if isinstance(day, int) else 1)
+    except ValueError:
+        return date(year, month, 1)
+
+
+# A programme_status that says the current cycle is accepting applications now.
+_OPEN_NOW_STATUSES = ("open", "rolling", "live")
+
+
+def _stated_next_cycle(row: Dict, today: date) -> bool:
+    """The official page states a future opening month (a year-bound ``opens_pattern``), so the
+    programme is not open now, unless the row also holds a current deadline still ahead and
+    before that opening with an open-now status (the current cycle is open; the statement is
+    about the one after). A passed deadline is left to ``deadline_passed`` (closed; then
+    ``core.cycles`` predicts the next cycle from the same statement)."""
+    s = stated_opening(row.get("opens_pattern"))
+    if not (s and s > today):
+        return False
+    d = _deadline(row)
+    if d is None or d >= s:
+        return True
+    if d < today:
+        return False
+    return row.get("programme_status") not in _OPEN_NOW_STATUSES
+
+
 def _live_state(row: Dict, today: Optional[date] = None) -> str:
     """Open or upcoming, from the row's facts. With ``today``, a programme whose
-    official opening date is still ahead is ``upcoming`` (whatever its
-    programme_status says, e.g. "rolling")."""
+    official opening date is still ahead, or whose official page states a future
+    opening month (``_stated_next_cycle``), is ``upcoming`` (whatever its
+    programme_status says, e.g. "rolling" or "opening_soon")."""
     o = _opening(row)
     if today and row.get("record_type") == "programme" and o and o > today:
+        return UPCOMING
+    if today and row.get("record_type") == "programme" and _stated_next_cycle(row, today):
         return UPCOMING
     return UPCOMING if _says_upcoming(row) else OPEN
 

@@ -169,6 +169,19 @@ class HandRecordQuote(unittest.TestCase):
         self.assertEqual(row["deadline"], "2027-02-01")
         self.assertIsNone(row.get("last_deadline"))
 
+    def test_a_rolling_record_moves_a_passed_deadline_to_history(self):
+        row = self._apply(programme_status="rolling", official_evidence={
+            "status": {"quote": "There are no deadlines for applications to this scheme. Applications can be submitted at any time.",
+                       "url": "https://goldwater.example/"}})
+        existing = dict(row, deadline="2026-09-23", programme_status="closed")
+        rec = {"programme_id": "p", "verified_at": "2026-12-08T00:00:00Z", "recheck_after": "2027-01-31",
+               "programme_status": "rolling", "official_url": "https://goldwater.example/", "title": "Barry Goldwater Scholarship",
+               "official_evidence": {"status": {"quote": "Applications can be submitted at any time.", "url": "https://goldwater.example/"}}}
+        row = pc.apply_verifications([existing], [rec], "2026-12-08T03:00:00+00:00", config=self.CONFIG)[0]
+        self.assertIsNone(row.get("deadline"))
+        self.assertEqual(row["last_deadline"], "2026-09-23")
+        self.assertEqual(lifecycle.state(row), lifecycle.OPEN)
+
     def test_a_closed_record_is_left_alone(self):
         row = self._apply(programme_status="closed")
         self.assertIsNone(row.get("deadline"))
