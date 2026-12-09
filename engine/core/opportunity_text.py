@@ -976,6 +976,108 @@ def detect_opens_pattern(text: str, url: str) -> Optional[Dict]:
             return {"month": found[0], "day": found[1], "quote": _clean_quote(sentence), "url": url}
     return None
 
+# --- A stated next opening: month and year, no day ("Applications will open in January 2027") ---
+# An opening verb (``_OPENS_VERB`` plus "reopen"), a month followed by a four-digit year.
+_STATED_VERB = re.compile(_OPENS_VERB.pattern + r"|\bre-?opens?\b", re.I)
+_MONTH_YEAR = re.compile(rf"\b(?P<m>{MONTH_PATTERN})\.?,?\s+(?P<y>20\d{{2}})\b", re.I)
+_DAY_BEFORE = re.compile(rf"\b\d{{1,2}}{_ORD}\s+(?:of\s+)?$", re.I)
+# The application is the subject: an application word before the verb with no clause break
+# between them ("The KHS application to join the 2028 cohort will open"), or the verb takes
+# the applications as its object ("begin accepting applications", "opens for applications").
+_CLAUSE_BREAK = re.compile(r"[;:,]|\b(?:and|but|while|whereas|then)\b", re.I)
+_VERB_TAKES_APPLY = re.compile(r"^\w*\s+(?:(?:accepting|taking|receiving|for)\s+)?(?:\w+\s+)?applic", re.I)
+# "begins"/"starts" with the application word right before it (the programme's start is not
+# an opening): "Applications start in June 2027", "The application cycle begins in May 2027".
+_START_SUBJECT = re.compile(r"\bapplic\w*(?:\s+(?:process|period|window|site|portal|form|cycle|round|system))?"
+                            r"\s+(?:will\s+(?:be\s+)?)?$", re.I)
+# "They will open again in January 2027" after "Applications are now closed ...".
+_PRONOUN_SUBJECT = re.compile(r"^\s*(?:they|it)\b", re.I)
+_PAST_VERB_BEFORE = re.compile(r"\b(?:was|were|had\s+been|has\s+been)\s+(?:\w+\s+)?$", re.I)
+_STATED_GAP_MAX = 40  # characters between the opening verb and the month
+_INITIAL_END = re.compile(r"(?:^|[\s.])[A-Z]\.\s*$")  # "The U." of "The U.S. application"
+
+
+def _stated_sentences(text: str):
+    """(previous sentence, sentence) pairs; abbreviation fragments ("U.S.") and lower-case
+    continuations are joined to the sentence they belong to, verbatim."""
+    clean = _ABBREV_DOT.sub(r"\1", text.replace("\xa0", " "))
+    merged: List[List[int]] = []
+    for start, end, sentence in _sentences(clean):
+        if not sentence:
+            continue
+        joins = merged and (sentence[0].islower() or (bool(_INITIAL_END.search(clean[merged[-1][0]:merged[-1][1]]))
+                                                and bool(re.match(r"[A-Z]\.", sentence))))
+        if joins:
+            merged[-1][1] = end
+        else:
+            merged.append([start, end])
+    previous = ""
+    for start, end in merged:
+        sentence = clean[start:end].strip()
+        yield previous, sentence
+        previous = sentence
+
+
+def _stated_subject(sentence: str, verb, previous: str) -> Optional[str]:
+    """The quote when the application is the subject of the opening verb, else None."""
+    before = sentence[:verb.start()]
+    if _VERB_TAKES_APPLY.match(sentence[verb.start():]):
+        return sentence
+    apply_words = list(_APPLY_WORD.finditer(before))
+    if apply_words:
+        if verb.group(0).lower().startswith(("begin", "start")):
+            return sentence if _START_SUBJECT.search(before) else None
+        return None if _CLAUSE_BREAK.search(before[apply_words[-1].end():]) else sentence
+    if (_PRONOUN_SUBJECT.match(sentence) and _APPLY_WORD.search(previous)
+            and not _NOT_DEADLINE.search(previous) and not verb.group(0).lower().startswith(("begin", "start"))):
+        return previous + " " + sentence
+    return None
+
+
+def detect_stated_opening(text: str, url: str, today: Optional[date] = None) -> Optional[Dict]:
+    """The next opening an official page states with a month and a year and no day ("The KHS
+    application to join the 2028 cohort will open in June 2027", "The application site will
+    open mid-March 2027") as {month, day: None, year, quote, url}: a one-time (year-bound)
+    opening statement, the same fact as ``detect_opens_pattern``'s recurring one. Rules:
+    an opening verb whose subject is the application (or "they"/"it" after a sentence about
+    applications), the first month + four-digit year within ``_STATED_GAP_MAX`` characters
+    after the verb, before any deadline cue (a cue before the verb: no opening); never a
+    result, event or programme date (``_NOT_DEADLINE``), never a recurring statement (left to
+    ``detect_opens_pattern``), never a day ("open on 15 June 2027" is a dated opening for the
+    window parser). With ``today``, a month already past (or more than ``FAR_YEAR_AHEAD``
+    years ahead) gives nothing. Never inferred from dates alone."""
+    for previous, sentence in _stated_sentences(text or ""):
+        if len(sentence) > 300 or _RECUR.search(sentence) or _NOT_DEADLINE.search(sentence):
+            continue
+        verb = _STATED_VERB.search(sentence)
+        if not verb or _PAST_VERB_BEFORE.search(sentence[:verb.start()]):
+            continue
+        cue = _DEADLINE_VERB.search(sentence)
+        if cue and cue.start() < verb.start():
+            continue
+        quote = _stated_subject(sentence, verb, previous)
+        if not quote or len(quote) > 300:
+            continue
+        region = sentence[:cue.start()] if cue else sentence
+        found = _MONTH_YEAR.search(region, verb.end())
+        if not found or found.start() - verb.end() > _STATED_GAP_MAX:
+            continue
+        if _DAY_BEFORE.search(sentence[:found.start()]) or re.match(r"\s*\d{1,2}\b", sentence[found.end():]):
+            continue  # a day: the dated opening path owns it
+        month, year = _month_number(found.group("m")), int(found.group("y"))
+        if today is not None and ((year, month) < (today.year, today.month) or year > today.year + FAR_YEAR_AHEAD):
+            continue
+        return {"month": month, "day": None, "year": year, "quote": _clean_quote(quote), "url": url}
+    return None
+
+
+def detect_next_opening(text: str, url: str, today: Optional[date] = None) -> Optional[Dict]:
+    """The row's ``opens_pattern``: a stated next opening bound to one year
+    (``detect_stated_opening``, it names the next cycle) when the page gives one, else a
+    recurring opening statement (``detect_opens_pattern``)."""
+    return detect_stated_opening(text, url, today) or detect_opens_pattern(text, url)
+
+
 _DEADLINE_VERB = re.compile(r"\b(?:deadlines?|clos(?:e|es|ing)|due)\b", re.I)
 
 # Dates of what happens after applying, or of events: never an applicant deadline.

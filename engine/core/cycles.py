@@ -12,7 +12,9 @@ closed -> upcoming, lifecycle_basis predicted) when there is official evidence:
                       official page, with a quote (``basis: annual``)
   official_statement  an explicit recurring opening or deadline statement quoted
                       from the official page (``opens_pattern`` / ``deadline_pattern``,
-                      ``basis: pattern``)
+                      ``basis: pattern``), or a stated one-time next opening ("will open
+                      in June 2027": ``opens_pattern`` with a ``year``; the prediction
+                      carries ``opens_stated_year`` and is never rolled to another year)
 
 A past cycle may come from an archived copy of the row's own official page
 (``ARCHIVED_SOURCE``, added by ``pipeline/archive_cycles``): it counts as a past
@@ -152,13 +154,26 @@ def _today(today) -> date:
     return today if isinstance(today, date) else date.fromisoformat(str(today)[:10])
 
 
+def stated_year(pattern) -> Optional[int]:
+    """The year a year-bound opening statement names ("will open in June 2027"), else None
+    (a recurring statement, or none)."""
+    return pattern["year"] if lifecycle.stated_opening(pattern) else None
+
+
 def _pattern_opens(pattern, td: date):
-    """Next occurrence after ``td`` of an explicit recurring opening statement
-    (``opens_pattern``); never derived from past opening dates."""
+    """Next occurrence after ``td`` of an official opening statement (``opens_pattern``);
+    never derived from past opening dates. A year-bound statement ("will open in June
+    2027") gives that one opening while it is still ahead and is never rolled to another
+    year; a recurring one gives its next occurrence."""
     if not isinstance(pattern, dict) or not isinstance(pattern.get("month"), int) \
             or not 1 <= pattern["month"] <= 12:
         return None, None
     day = pattern.get("day") if isinstance(pattern.get("day"), int) else None
+    if pattern.get("year") is not None:
+        once = lifecycle.stated_opening(pattern)
+        if once and once > td:
+            return once.isoformat(), None if day else "month"
+        return None, None
     for year in (td.year, td.year + 1):
         try:
             d = date(year, pattern["month"], day or 1)
@@ -211,8 +226,11 @@ def predict_next(row: dict, today) -> Optional[dict]:
         return None
     pat = row.get("opens_pattern") if eo else None
     ev = {"quote": str(pat.get("quote") or "")[:300], "url": pat.get("url")} if pat else None
-    return {"expected_opens": eo, "expected_opens_precision": prec, "expected_deadline": ed,
-            "opens_evidence": ev, "basis": "pattern", "cycles_seen": 0}
+    out = {"expected_opens": eo, "expected_opens_precision": prec, "expected_deadline": ed,
+           "opens_evidence": ev, "basis": "pattern", "cycles_seen": 0}
+    if stated_year(pat):
+        out["opens_stated_year"] = pat["year"]
+    return out
 
 
 def _predict_cycles(row: dict, today) -> Optional[dict]:
@@ -245,7 +263,7 @@ def _predict_cycles(row: dict, today) -> Optional[dict]:
         n += 1
     expected_deadline = _shift(base, n)
     opening = expected_opening(row, expected_deadline, td)
-    return {
+    out = {
         "expected_opens": opening["date"] if opening else None,
         "expected_opens_precision": opening["precision"] if opening else None,
         "opens_evidence": opening["evidence"] if opening else None,
@@ -253,6 +271,9 @@ def _predict_cycles(row: dict, today) -> Optional[dict]:
         "basis": "annual",
         "cycles_seen": len(past),
     }
+    if opening and opening.get("stated_year"):
+        out["opens_stated_year"] = opening["stated_year"]
+    return out
 
 
 # "annually / each year / every year / once a year" next to an application word on the
@@ -274,7 +295,8 @@ def recurring_evidence(row: dict, today) -> Optional[str]:
         return "cycle_history"
     for key in ("opens_pattern", "deadline_pattern"):
         pat = row.get(key)
-        if isinstance(pat, dict) and pat.get("quote") and _official(pat.get("url")):
+        # A year-bound opening ("will open in June 2027") is one cycle's fact, not a yearly one.
+        if isinstance(pat, dict) and pat.get("quote") and _official(pat.get("url")) and pat.get("year") is None:
             return "official_statement"
     for quote, url in _official_quotes(row):
         if _RECUR.search(quote) and _APPLY.search(quote):
@@ -297,8 +319,9 @@ def _official_quotes(row: dict):
 def expected_opening(row: dict, expected_deadline: date, today) -> Optional[dict]:
     """The next cycle's expected opening {date, precision, evidence {quote, url}} for a cycle
     expected to close on ``expected_deadline``, or None. Never inferred from dates alone:
-      1. an explicit recurring opening statement (``opens_pattern``), the day when the
-         statement gives one, else the month;
+      1. an explicit official opening statement (``opens_pattern``), the day when the
+         statement gives one, else the month: a recurring one, or one bound to a year
+         ("will open in June 2027": ``stated_year`` set, only while that opening is ahead);
       2. the opening an official quote states for the latest past cycle that has one, at the
          same distance before its deadline, month only, and only with recurring evidence
          (``recurring_evidence``). A newer cycle whose opening is known but unquoted wins
@@ -309,7 +332,8 @@ def expected_opening(row: dict, expected_deadline: date, today) -> Optional[dict
     if eo:
         pat = row["opens_pattern"]
         if pat.get("quote") and _official(pat.get("url")):
-            return {"date": eo, "precision": prec, "evidence": {"quote": str(pat["quote"])[:300], "url": pat["url"]}}
+            return {"date": eo, "precision": prec, "evidence": {"quote": str(pat["quote"])[:300], "url": pat["url"]},
+                    "stated_year": stated_year(pat)}
     if not recurring_evidence(row, td):
         return None
     opened = [c for c in row.get("cycles") or [] if isinstance(c, dict) and _iso(c.get("opens"))
@@ -331,6 +355,10 @@ def next_cycle_text(pred: Optional[dict]) -> Optional[str]:
     if not pred:
         return None
     n = pred.get("cycles_seen") or 0
+    if pred.get("opens_stated_year") and pred.get("expected_opens"):
+        # One stated opening, not a yearly cycle.
+        d = date.fromisoformat(pred["expected_opens"])
+        return "Opens %s %d (official page)" % (_MONTHS[d.month - 1], d.year)
     if not n and pred.get("expected_opens"):
         return "Opens around %s each year (official page)" % _MONTHS[date.fromisoformat(pred["expected_opens"]).month - 1]
     if not n and pred.get("expected_deadline"):
@@ -582,6 +610,8 @@ def judge(row: dict, today) -> tuple:
         out["expected_opens_precision"] = pred["expected_opens_precision"]
     if pred.get("expected_opens") and pred.get("opens_evidence"):
         out["opens_evidence"] = pred["opens_evidence"]
+    if pred.get("expected_opens") and pred.get("opens_stated_year"):
+        out["opens_stated_year"] = pred["opens_stated_year"]
     out["expires_after"] = _expires_after(out).isoformat()
     return out, None
 
@@ -636,19 +666,25 @@ def _end(row: dict, status: str, now: str, reason: str) -> None:
 
 def statement_holds(pred: Optional[dict]) -> bool:
     """A prediction on an official statement still rests on one under the current rules: its
-    quote gives the same month as a recurring opening statement (when it predicts an opening)
-    or deadline statement (otherwise). Other bases always hold here. A stored prediction whose
-    quote no longer passes (a programme start once read as an opening) is withdrawn."""
+    quote gives the same month as a recurring opening statement (when it predicts an opening),
+    the same month and year as a stated one-time opening (``opens_stated_year``), or the same
+    month as a deadline statement (otherwise). Other bases always hold here. A stored
+    prediction whose quote no longer passes (a programme start once read as an opening) is
+    withdrawn."""
     if not isinstance(pred, dict) or pred.get("basis") != BASIS_NAMES["pattern"]:
         return True
-    from core.opportunity_text import detect_deadline_pattern, detect_opens_pattern
+    from core.opportunity_text import detect_deadline_pattern, detect_opens_pattern, detect_stated_opening
     ev = pred.get("opens_evidence") or pred.get("evidence") or {}
     quote = str(ev.get("quote") or "")
     when = _iso(pred.get("expected_opens")) or _iso(pred.get("expected_deadline"))
     if not quote or not when:
         return False
+    when = date.fromisoformat(when)
+    if _iso(pred.get("expected_opens")) and pred.get("opens_stated_year"):
+        found = detect_stated_opening(quote, ev.get("url"))
+        return bool(found) and (found["year"], found["month"]) == (when.year, when.month)
     found = (detect_opens_pattern if _iso(pred.get("expected_opens")) else detect_deadline_pattern)(quote, ev.get("url"))
-    return bool(found) and found["month"] == date.fromisoformat(when).month
+    return bool(found) and found["month"] == when.month
 
 
 def refine_opening(row: dict, today) -> bool:
@@ -670,6 +706,9 @@ def refine_opening(row: dict, today) -> bool:
     if opening["precision"]:
         pred["expected_opens_precision"] = opening["precision"]
     pred["opens_evidence"] = opening["evidence"]
+    pred.pop("opens_stated_year", None)
+    if opening.get("stated_year"):
+        pred["opens_stated_year"] = opening["stated_year"]
     pred["opens_refined_on"] = td.isoformat()
     pred["expires_after"] = _expires_after(pred).isoformat()
     return True
@@ -757,13 +796,15 @@ def prediction_text(row: dict) -> Optional[str]:
     when = pred.get("expected_opens")
     if when:
         d = date.fromisoformat(when)
-        what = "opens around %s %d" % (_MONTHS[d.month - 1], d.year)
+        what = ("opens %s %d" if pred.get("opens_stated_year") else "opens around %s %d") % (_MONTHS[d.month - 1], d.year)
     else:
         d = date.fromisoformat(pred["expected_deadline"])
         what = "closes around %s %d" % (_MONTHS[d.month - 1], d.year)
     n = pred.get("cycles_seen") or 0
     k = pred.get("cycles_archived") or 0
-    if pred.get("basis") == "official_statement":
+    if pred.get("opens_stated_year") and when:
+        why = "official page states the next opening"
+    elif pred.get("basis") == "official_statement":
         why = "official page states the yearly cycle"
     elif k:
         why = "based on %d past cycles (%s from an archived copy of the official page)" % (
