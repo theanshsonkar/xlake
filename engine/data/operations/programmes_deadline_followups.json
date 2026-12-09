@@ -1,8 +1,9 @@
 {
  "24-pull-requests": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "apache-mentoring": {
   "outcome": "not_found",
@@ -21,23 +22,27 @@
  },
  "djangonaut-space": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "dwoc": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "ethereum-protocol-fellowship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "foss-overflow": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "fossasia-codeheat": {
   "outcome": "not_found",
@@ -74,6 +79,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "kwoc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
  "lfx-mentorship": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -86,8 +97,9 @@
  },
  "open-source-research-experience": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "open_source-bench-gssoc-girlscript-tech-cc02db": {
   "outcome": "not_found",
@@ -120,6 +132,13 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "open_source-hub-www-millenniumfellows-org-702885": {
+  "outcome": "found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
+  "url": "https://www.millenniumfellows.org/apply"
+ },
  "open_source-hub-www-openmainframeproject-org-all-projects-mentorship-program-0d9497": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -132,8 +151,9 @@
  },
  "processing-foundation-fellowship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "rails-girls-summer-of-code": {
   "outcome": "not_found",
@@ -152,7 +172,8 @@
  },
  "xorg-evoc": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  }
 }
