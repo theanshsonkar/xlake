@@ -126,6 +126,7 @@ def main(argv=None) -> int:
     ol = official_links.recover(mine, cat, now=now, previous=shards.load_shard(cat) or [])
     # Stored dates judged with the current date rules (no fetch), before reconcile closes passed ones.
     rj = date_rejudge.rejudge_dates(mine, now.date(), now.isoformat(timespec="seconds"))
+    rl = date_rejudge.rejudge_last_deadlines(mine, now.date(), now.isoformat(timespec="seconds"))
     lc = lifecycle.reconcile(mine, now.date(), now.isoformat(timespec="seconds"))
     # Past cycles from archived copies of official pages (history only; capped and polite),
     # so the next-cycle prediction below can see a second cycle.
@@ -133,7 +134,7 @@ def main(argv=None) -> int:
     cy = cycles.finalize(mine, now.date(), now.isoformat(timespec="seconds"))
     lq = linkcheck.annotate(mine, now.isoformat(timespec="seconds"))
     nc = dict(cy["next_cycle"], served_upcoming=_served_predicted(mine))
-    text = summary(cat, mine, prev) + "\n" + date_rejudge.summary_line(cat, rj) + (
+    text = summary(cat, mine, prev) + "\n" + date_rejudge.summary_line(cat, rj) + "\n" + date_rejudge.last_summary_line(cat, rl) + (
         "\nlifecycle: open=%(open)d upcoming=%(upcoming)d unverified=%(unverified)d "
         "closed=%(closed)d no_verdict=%(no_verdict)d "
         "deadline_closed=%(deadline_closed)d deadline_unparsed=%(deadline_unparsed)d" % lc) + (

@@ -218,6 +218,168 @@ def rejudge_dates(rows: Iterable[Dict], today: date, now: str) -> Dict:
     return out
 
 
+# --- Closed cycles: the stored last_deadline ------------------------------------------
+#
+# A closed cycle's deadline (``last_deadline``, on a closed row or an upcoming next-cycle
+# row) was parsed once and is kept; ``cycles`` and the next-cycle prediction are built on
+# it. Older rules sometimes stored the cycle's OPENING ("Applications open. March 5, 2026.
+# Applications close. April 30, 2026." stored as 2026-03-05). ``rejudge_last_deadlines``
+# re-reads the row's own ``official_evidence.last_deadline`` quote as of the read date:
+#   unchanged      the quote still backs the stored date (no explicit rule rejects it);
+#   opening_added  it backs it, and states the applicant opening of that same window: the
+#                  opening is kept as the cycle's (``last_opening_date`` + its quote);
+#   changed        every mention of the stored day is labelled an opening or event, and the
+#                  quote's deadline cue labels exactly one later date, before the read: that
+#                  date is the cycle's deadline and the stored date, when it opens that same
+#                  window, its opening;
+#   not_deadline   no deadline backs it: the date is dropped (with its ``cycles`` entry); an
+#                  upcoming next-cycle row rested on it, so it needs confirmation (unverified,
+#                  ``deadline_unbacked``); a closed row stays closed;
+#   unparsed       anything else (left as it is).
+LAST_OUTCOMES = ("unchanged", "opening_added", "changed", "not_deadline", "unparsed")
+_LAST_SKIPS = ("not_parsed", "verified", "listing", "state", "no_last_deadline", "no_quote", "no_read_date")
+MAX_WINDOW_DAYS = 300
+
+
+def _last_quote(row: Dict) -> Tuple[str, Optional[str]]:
+    item = (row.get("official_evidence") or {}).get("last_deadline")
+    if not isinstance(item, dict):
+        return "", None
+    return str(item.get("quote") or "").strip(), item.get("url")
+
+
+def last_skip_reason(row: Dict) -> Optional[str]:
+    """Why ``row``'s ``last_deadline`` is out of scope (None: it is re-judged)."""
+    if row.get("record_type") != "programme" or row.get("source_mechanism") != PARSED_MECHANISM:
+        return "not_parsed"
+    if row.get("verification_basis"):
+        return "verified"
+    if row.get("listing_id"):
+        return "listing"
+    if lifecycle.is_predicted(row) or lifecycle.state(row) not in (lifecycle.UPCOMING, lifecycle.CLOSED) \
+            or _iso(row.get("deadline")):
+        return "state"
+    if not _iso(row.get("last_deadline")):
+        return "no_last_deadline"
+    if not _last_quote(row)[0]:
+        return "no_quote"
+    if read_date(row) is None:
+        return "no_read_date"
+    return None
+
+
+def _opening_window(w: Dict) -> bool:
+    """A window from a stated applicant opening to its deadline."""
+    return (w["start"] < w["end"] and not w.get("opening_only")
+            and bool(w.get("opening_paired") or w.get("basis") == "application_window")
+            and (w["end"] - w["start"]).days <= MAX_WINDOW_DAYS)
+
+
+def judge_last(row: Dict) -> Tuple[str, Optional[Tuple[date, date]]]:
+    """(outcome, (opening or None, deadline) or None) for an in-scope row (``LAST_OUTCOMES``)."""
+    stored, read = _iso(row["last_deadline"]), read_date(row)
+    quote = _last_quote(row)[0]
+    windows = detect_applicant_windows(quote, read)
+    if not unbacked_deadline(quote, stored, read):
+        if _iso(row.get("last_opening_date")):
+            return "unchanged", None
+        same = {(w["start"], w["end"]) for w in windows if _opening_window(w)
+                and (w["end"].month, w["end"].day) == (stored.month, stored.day)}
+        if len(same) == 1:
+            start = next(iter(same))[0]
+            return "opening_added", (stored - (next(iter(same))[1] - start), stored)
+        return "unchanged", None
+    # The deadline-cued windows, plus a window the stored day opens ("September 2, 2026: Call
+    # for applications opens. November 4, 2026: Application deadline").
+    same_md = lambda d: (d.month, d.day) == (stored.month, stored.day)  # noqa: E731
+    cued = {(w["start"], w["end"]) for w in windows if not w.get("opening_only")
+            and (w.get("deadline_cue") or (_opening_window(w) and same_md(w["start"])))}
+    if len({end for _, end in cued}) == 1:
+        start, end = min(cued)
+        if stored < end < read:
+            opening = stored if same_md(start) and _opening_window(
+                {"start": stored, "end": end, "opening_paired": True}) else None
+            return "changed", (opening, end)
+        if end >= read and lifecycle.state(row) == lifecycle.CLOSED:
+            return "unparsed", None
+    if any(w["start"] < w["end"] and (w["end"].month, w["end"].day) == (stored.month, stored.day) for w in windows):
+        return "unparsed", None  # the day still ends a window
+    return "not_deadline", None
+
+
+def _drop_cycle(row: Dict, day: str) -> None:
+    if isinstance(row.get("cycles"), list):
+        row["cycles"] = [c for c in row["cycles"] if not (isinstance(c, dict) and c.get("deadline") == day)]
+
+
+def _stale_hint(row: Dict, day: str) -> None:
+    """A "Last deadline <day>; next cycle expected around ..." hint built on the dropped date."""
+    if str(row.get("next_cycle_hint") or "").startswith("Last deadline %s" % day):
+        row["next_cycle_hint"] = None
+
+
+def _apply_last(row: Dict, outcome: str, new: Optional[Tuple[Optional[date], date]], read: date, now: str) -> Dict:
+    was = {k: row.get(k) for k in ("last_deadline", "last_opening_date", "next_cycle_hint")}
+    old = str(row["last_deadline"])[:10]
+    quote, url = _last_quote(row)
+    evidence = row.setdefault("official_evidence", {})
+    if outcome == "opening_added":
+        row["last_opening_date"] = new[0].isoformat()
+        evidence["last_opening_date"] = {"quote": quote, "url": url}
+        return was
+    _drop_cycle(row, old)
+    _stale_hint(row, old)
+    row["last_opening_date"] = None
+    evidence.pop("last_opening_date", None)
+    if outcome == "changed":
+        opening, end = new
+        row["last_deadline"] = end.isoformat()
+        if opening:
+            row["last_opening_date"] = opening.isoformat()
+            evidence["last_opening_date"] = {"quote": quote, "url": url}
+        row["date_rejudged"] = {"at": now, "read_on": read.isoformat(), "was": was}
+        return was
+    row["last_deadline"] = None
+    row["date_rejudged"] = {"at": now, "read_on": read.isoformat(), "was": was,
+                            "why": unbacked_deadline(quote, _iso(old), read) or "no_deadline"}
+    if lifecycle.state(row) == lifecycle.UPCOMING:
+        lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION, now, reason=UNBACKED_REASON)
+    return was
+
+
+def rejudge_last_deadlines(rows: Iterable[Dict], today: date, now: str) -> Dict:
+    """Re-judge every in-scope row's ``last_deadline`` (see above). Returns counts: ``checked``,
+    one per ``LAST_OUTCOMES``, ``unverified`` (upcoming rows that now need confirmation),
+    ``skipped`` {reason: n} and ``examples`` (at most ``EXAMPLES`` lines)."""
+    out: Dict = {"checked": 0, "unverified": 0, **{k: 0 for k in LAST_OUTCOMES}, "skipped": {}, "examples": []}
+    for row in rows:
+        why = last_skip_reason(row)
+        if why:
+            out["skipped"][why] = out["skipped"].get(why, 0) + 1
+            continue
+        out["checked"] += 1
+        outcome, new = judge_last(row)
+        out[outcome] += 1
+        if outcome in ("unchanged", "unparsed"):
+            continue
+        upcoming = lifecycle.state(row) == lifecycle.UPCOMING
+        was = _apply_last(row, outcome, new, read_date(row), now)
+        if outcome == "not_deadline" and upcoming:
+            out["unverified"] += 1
+        if outcome != "opening_added" and len(out["examples"]) < EXAMPLES:
+            out["examples"].append("  {} | last {} -> {} (opens {}) | {}".format(
+                str(row.get("programme_name") or row.get("title") or "")[:60], was["last_deadline"],
+                row.get("last_deadline"), row.get("last_opening_date"), _last_quote(row)[0][:120]))
+    return out
+
+
+def last_summary_line(category: str, stats: Dict) -> str:
+    head = "rejudge_last_deadlines category={} checked={} {} unverified={}".format(
+        category, stats["checked"], " ".join("{}={}".format(k, stats[k]) for k in LAST_OUTCOMES), stats["unverified"])
+    skipped = " ".join("{}={}".format(k, stats["skipped"][k]) for k in _LAST_SKIPS if stats["skipped"].get(k))
+    return "\n".join([head + (" skipped: " + skipped if skipped else "")] + stats["examples"])
+
+
 def summary_line(category: str, stats: Dict) -> str:
     """``rejudge_dates category=… checked= changed= closed= unchanged= …`` plus examples."""
     head = "rejudge_dates category={} checked={} changed={} closed={} not_deadline={} unchanged={} page_year={} unparsed={} later={}".format(

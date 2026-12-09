@@ -2,9 +2,11 @@
 
 Runs in every ``shard_run finalize`` after the lifecycle reconcile and before ``core.cycles``
 settles predictions. For each due row (``archive_cycles.needs_lookup``; soonest next cycle
-first) within the per-run cap: ask the Wayback CDX index for 200 captures of the row's own
-official URL about a year before its recorded deadline, read at most ``PER_ROW`` captures in
-their raw ``id_`` form, and keep a capture's cued applicant deadline as a past cycle when the
+first; closed rows before upcoming next-cycle rows) within the per-run cap: ask the Wayback
+availability API for the capture of the row's own official URL closest to a year before its
+recorded deadline (fast; the CDX index, slow and often failing, only when that gives no 200
+capture in the window or fails, and for pages several rows share), read at most ``PER_ROW``
+captures in their raw ``id_`` form, and keep a capture's cued applicant deadline as a past cycle when the
 page names the programme and the deadline is 330-400 days before the recorded one.
 
 The page looked up is ``archive_cycles.lookup_url``: the official page the recorded deadline
@@ -107,7 +109,7 @@ class _Archive:
         except Exception as exc:  # noqa: BLE001 - a fetch error is a failed read, never a crash
             return "failed", "", ac.reason_kind(exc) if "time" in str(exc).lower() else "exception", url
         final = final or url
-        stage = "cdx:" if url.startswith(ac.CDX_ENDPOINT) else "web:"
+        stage = "cdx:" if url.startswith(ac.CDX_ENDPOINT) else "avail:" if url.startswith(ac.AVAILABLE_ENDPOINT) else "web:"
         if err and str(err).startswith("robots"):
             raise _Stop(ac.BLOCKED, stage + "robots")
         if status == 403:
@@ -148,20 +150,32 @@ def _read_capture(html: str, row: Dict, recorded: str, captured_on: date) -> Opt
     return ac.match_cycle(programme_core.past_deadline_windows(html, captured_on), recorded)
 
 
-def lookup_row(row: Dict, archive: _Archive, today: date, checked_at: str, cdx_url: Optional[str] = None) -> str:
+def _available(archive: _Archive, url: str, recorded: str) -> List[Tuple[str, str]]:
+    """The closest 200 capture from the availability API, or [] (no answer, a failure or no
+    capture in the window: the CDX index is asked then). Never stops the run by itself
+    except as ``_Archive.get`` does (robots, 403, 429/5xx)."""
+    kind, body, _why = archive.get(ac.available_query(url, recorded))
+    return ac.parse_available(body, url, recorded) if kind == "ok" else []
+
+
+def lookup_row(row: Dict, archive: _Archive, today: date, checked_at: str, cdx_url: Optional[str] = None,
+               shared: bool = False) -> str:
     """Look one row up; returns its outcome (raises ``_Stop`` after recording it). ``cdx_url``
-    is the page's shared CDX query (default: this row's own window)."""
+    is the page's shared CDX query (default: this row's own window). A row on its own page
+    asks the availability API first (``shared`` pages use the one CDX query)."""
     recorded = ac.recorded_deadline(row, today)
     url = ac.lookup_url(row)
     try:
-        kind, body, why = archive.get(cdx_url or ac.cdx_query(url, recorded), allow_empty=True)
-        if kind == "miss":
-            ac.record_outcome(row, ac.NO_CAPTURE, checked_at, today)
-            return ac.NO_CAPTURE
-        if kind != "ok":
-            ac.record_outcome(row, ac.FETCH_FAILED, checked_at, today, reason="cdx:" + why)
-            return ac.FETCH_FAILED
-        captures = ac.parse_cdx(body or "[]", url, recorded)[:ac.PER_ROW]
+        captures = [] if shared else _available(archive, url, recorded)
+        if not captures:
+            kind, body, why = archive.get(cdx_url or ac.cdx_query(url, recorded), allow_empty=True)
+            if kind == "miss":
+                ac.record_outcome(row, ac.NO_CAPTURE, checked_at, today)
+                return ac.NO_CAPTURE
+            if kind != "ok":
+                ac.record_outcome(row, ac.FETCH_FAILED, checked_at, today, reason="cdx:" + why)
+                return ac.FETCH_FAILED
+            captures = ac.parse_cdx(body or "[]", url, recorded)[:ac.PER_ROW]
         if not captures:
             ac.record_outcome(row, ac.NO_CAPTURE, checked_at, today)
             return ac.NO_CAPTURE
@@ -215,7 +229,7 @@ def run(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str], Fe
             todo.append(row)
         else:
             counts["skipped_until"] += 1
-    todo.sort(key=lambda r: (ac.recorded_deadline(r, today), str(r.get("programme_id") or "")))
+    todo.sort(key=lambda r: ac.priority(r, today))
     # Rows on one page (a listing) share one CDX query spanning their windows.
     span: Dict[str, List[str]] = {}
     for row in todo:
@@ -231,7 +245,7 @@ def run(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str], Fe
         counts["looked_up"] += 1
         counts["pages"] += fresh
         try:
-            outcome = lookup_row(row, archive, today, checked_at, cdx_url)
+            outcome = lookup_row(row, archive, today, checked_at, cdx_url, shared=len(span[ac.lookup_url(row)]) > 1)
         except _Stop as stop:
             outcome, counts["stopped"] = stop.outcome, stop.reason
         counts["failed" if outcome == ac.FETCH_FAILED else outcome] += 1
