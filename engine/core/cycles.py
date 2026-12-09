@@ -601,6 +601,17 @@ def _move_past_deadline(row: dict, td: date) -> None:
             row[key] = None
 
 
+def next_cycle_history(row: dict, today) -> bool:
+    """An upcoming row (a next cycle ahead) never carries a past deadline: a passed
+    ``deadline`` / ``registration_deadline`` is the closed cycle's and moves to
+    ``last_deadline``. For a hand record whose official status quote says the programme
+    is not open yet but will run again. Returns True when a date moved."""
+    td = _today(today)
+    before = (row.get("deadline"), row.get("registration_deadline"))
+    _move_past_deadline(row, td)
+    return before != (row.get("deadline"), row.get("registration_deadline"))
+
+
 def predicted_history(row: dict, today) -> bool:
     """A predicted (upcoming) row never carries a past deadline: a passed ``deadline`` /
     ``registration_deadline`` on it is the closed cycle's, so it moves to

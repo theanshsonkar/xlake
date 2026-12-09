@@ -153,6 +153,22 @@ class HandRecordQuote(unittest.TestCase):
         self.assertEqual((row["programme_status"], row["deadline"]), ("upcoming", "2027-01-29"))
         self.assertEqual(lifecycle.state(row), lifecycle.UPCOMING)
 
+    def test_an_upcoming_record_moves_a_passed_deadline_to_history(self):
+        row = self._apply(deadline="2026-09-09", official_evidence={
+            "status": {"quote": "Applications are closed. Applications for the next class open in the spring.",
+                       "url": "https://goldwater.example/"},
+            "deadline": {"quote": "The deadline was September 9, 2026.", "url": "https://goldwater.example/"}})
+        self.assertIsNone(row.get("deadline"))
+        self.assertEqual(row["last_deadline"], "2026-09-09")
+        self.assertEqual((row["programme_status"], lifecycle.state(row)), ("upcoming", lifecycle.UPCOMING))
+
+    def test_an_upcoming_record_keeps_a_future_deadline(self):
+        row = self._apply(deadline="2027-02-01", official_evidence={
+            "status": {"quote": self.QUOTE, "url": "https://goldwater.example/"},
+            "deadline": {"quote": "Deadline February 1, 2027", "url": "https://goldwater.example/"}})
+        self.assertEqual(row["deadline"], "2027-02-01")
+        self.assertIsNone(row.get("last_deadline"))
+
     def test_a_closed_record_is_left_alone(self):
         row = self._apply(programme_status="closed")
         self.assertIsNone(row.get("deadline"))
