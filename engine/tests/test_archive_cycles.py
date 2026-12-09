@@ -51,14 +51,17 @@ def cdx(*stamps, original=URL):
 class FakeWeb:
     """Answers CDX queries and capture URLs; records every URL asked."""
 
-    def __init__(self, cdx_body=None, pages=None, cdx_status=200, page_status=200, err=None):
+    def __init__(self, cdx_body=None, pages=None, cdx_status=200, page_status=200, err=None, avail=None):
         self.cdx_body = cdx_body  # None: one capture of the page asked for
         self.pages = pages if pages is not None else {}
         self.cdx_status, self.page_status, self.err = cdx_status, page_status, err
+        self.avail = avail  # availability API answer (dict); None: no snapshot (the CDX index is asked)
         self.asked = []
 
     def __call__(self, url):
         self.asked.append(url)
+        if url.startswith(ac.AVAILABLE_ENDPOINT):
+            return 200, url, json.dumps(self.avail if self.avail is not None else {"archived_snapshots": {}}), None
         if self.err:
             return None, url, "", self.err
         if url.startswith(ac.CDX_ENDPOINT):
@@ -161,7 +164,7 @@ class OutcomeTest(unittest.TestCase):
             web = FakeWeb(page_status=status)
             c = go(rows, web)
             self.assertEqual((c["failed"], c["deferred"], c["stopped"]), (1, 1, "web:http_%d" % status))
-            self.assertEqual(len(web.asked), 2)  # CDX + one capture, then stop
+            self.assertEqual(len(web.asked), 2)  # one shared page: CDX + one capture, then stop
 
     def test_unknown_outcome_raises(self):
         with self.assertRaises(ValueError):
@@ -175,7 +178,8 @@ class DiagnosisTest(unittest.TestCase):
         rows = [own_row(i) for i in range(5)]
         web = FakeWeb(err="URLError: <urlopen error timed out>")
         c = go(rows, web)
-        self.assertEqual((c["failed"], c["deferred"], c["stopped"], len(web.asked)), (3, 2, "cdx_failing", 3))
+        cdx_asked = [u for u in web.asked if u.startswith(ac.CDX_ENDPOINT)]
+        self.assertEqual((c["failed"], c["deferred"], c["stopped"], len(cdx_asked)), (3, 2, "cdx_failing", 3))
         self.assertEqual(rows[0]["archive_lookup"]["reason"], "cdx:timeout")
         self.assertEqual(c["fail_reasons"], [("cdx:timeout", 3)])
         self.assertIn("stopped=cdx_failing fail_reasons=cdx:timeout:3", runner.summary_line("x", c))
@@ -185,8 +189,9 @@ class DiagnosisTest(unittest.TestCase):
         calls = {"n": 0}
 
         def web(url):
-            calls["n"] += 1
-            if url.startswith(ac.CDX_ENDPOINT) and calls["n"] in (1, 2, 5):
+            if url.startswith(ac.CDX_ENDPOINT):
+                calls["n"] += 1
+            if url.startswith(ac.CDX_ENDPOINT) and calls["n"] in (1, 2, 4):
                 return None, url, "", "TimeoutError: The read operation timed out"
             return FakeWeb()(url)
         c = go(rows, web)
@@ -473,7 +478,13 @@ class DeadlinePatternTest(unittest.TestCase):
 
     def test_opens_pattern_unchanged(self):
         self.assertEqual(detect_opens_pattern("Applications open every September.", URL)["month"], 9)
-        self.assertIsNone(detect_opens_pattern("Applications open every September and close in November.", URL))
+        # A sentence with both: only the month between the opening verb and the deadline cue.
+        both = detect_opens_pattern("Applications open every September and close in November.", URL)
+        self.assertEqual((both["month"], both["day"]), (9, None))
+        self.assertIsNone(detect_opens_pattern("Applications close every November and open in September.", URL))
+        # A programme start is not an application opening.
+        self.assertIsNone(detect_opens_pattern(
+            "There is one fellowship position available each year, which usually begins on July 1.", URL))
 
     def test_deadline_statement_predicts(self):
         r = closed_row(cycles=[], deadline=None, last_deadline="2026-01-15", official_evidence={},

@@ -880,11 +880,18 @@ def detect_opens_pattern(text: str, url: str) -> Optional[Dict]:
     """An explicit recurring opening statement ("applications open every September",
     "opens annually on 1 March") as {month, day|None, quote, url}. Only explicit
     every/each year/annually/yearly/once a year wording plus a month; never inferred from
-    dates. A sentence that also states a deadline is left to ``detect_deadline_pattern``."""
+    dates. The sentence must name the application ("which usually begins on July 1" about a
+    fellowship's start is not an opening). In a sentence that also states a deadline only
+    the month between the opening verb and the deadline cue counts ("the application opens
+    annually on the 15th of August and is due on the 15th of November": August)."""
     for sentence in _recurring_sentences(text):
-        if not _OPENS_VERB.search(sentence) or _DEADLINE_VERB.search(sentence):
+        verb = _OPENS_VERB.search(sentence)
+        if not verb or not _APPLY_WORD.search(sentence) or _NOT_DEADLINE.search(sentence):
             continue
-        found = _month_day(sentence)
+        cue = _DEADLINE_VERB.search(sentence)
+        if cue and cue.start() < verb.start():
+            continue
+        found = _month_day(sentence[:cue.start()], verb.end()) if cue else _month_day(sentence)
         if found:
             return {"month": found[0], "day": found[1], "quote": _clean_quote(sentence), "url": url}
     return None
@@ -954,17 +961,36 @@ _OPENING_CUE = re.compile(r"\bopen(?:s|ing)?\b|\bbegin(?:s)?\b|\bstarts?\s+accep
 
 OPENING_QUOTE_MAX = 220
 
+# "open on 4 January 2027 and close on 15 March 2027": the close cue right after the opening
+# date introduces the window's later end date, so it does not make the opening a close.
+_WINDOW_END = re.compile(r"[\s,;]*(?:and\s+)?(?:will\s+)?(?:clos(?:e|es|ing)|ends?)\s+(?:on\s+)?", re.I)
+
+
+def _window_end_after(quote: str, dates: List[Dict], at: int, want: date) -> bool:
+    """The text from ``at`` is "and close(s) on <date>" with that date after ``want``."""
+    m = _WINDOW_END.match(quote, at)
+    if not m:
+        return False
+    def begins(d: Dict) -> int:  # a parsed span may start with the space before the date
+        a, b = d["span"]
+        return a + len(quote[a:b]) - len(quote[a:b].lstrip())
+    return any(begins(d) == m.end() and d["start"] > want for d in dates)
+
+
 def _opening_ok(quote: str, want: date) -> bool:
     if len(quote) > OPENING_QUOTE_MAX:
         return False
-    for p in parse_dates(quote, want.year):
+    dates = parse_dates(quote, want.year)
+    for p in dates:
         if p["start"] != want:
             continue
         a, b = p["span"]
         before, after = quote[max(0, a - 70):a], quote[b:b + 30]
         if re.search(r"(?:[–—-]|\bto\b)\s*$", before):
             continue  # the second date of a window is its end
-        if _NOT_OPENING.search(before[-50:] + " " + after[:25]):
+        if _NOT_OPENING.search(before[-50:]):
+            continue
+        if _NOT_OPENING.search(after[:25]) and not _window_end_after(quote, dates, b, want):
             continue
         if _OPENING_CUE.search(before + " " + after):
             return True
