@@ -428,6 +428,22 @@ class TestContributionsCollector(unittest.TestCase):
         self.assertFalse(source_failure(3, 3))
         self.assertFalse(source_failure(0, 0))
 
+    def test_failure_reason_names_rate_limits(self):
+        from email.message import Message
+        from urllib.error import HTTPError
+        from categories.open_source.contributions import _failure_reason
+
+        def err(code, **headers):
+            msg = Message()
+            for k, v in headers.items():
+                msg[k.replace("_", "-")] = v
+            return HTTPError("https://api.github.com/x", code, "x", msg, None)
+        self.assertEqual(_failure_reason(err(403, X_RateLimit_Remaining="0")), "rate_limited")
+        self.assertEqual(_failure_reason(err(403, Retry_After="60")), "secondary_rate_limit")
+        self.assertEqual(_failure_reason(err(403)), "http_403")
+        self.assertEqual(_failure_reason(err(404)), "http_404")
+        self.assertEqual(_failure_reason(ValueError("x")), "ValueError")
+
     def test_failed_repo_is_not_closed(self):
         repo = "django/django"
         old = {
