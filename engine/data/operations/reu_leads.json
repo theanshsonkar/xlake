@@ -1,13 +1,31 @@
 {
  "domains": {
+  "air force institute tech": {
+   "basis": "guess_verified",
+   "domain": "afit.edu",
+   "host": "afit.edu"
+  },
   "american museum natural history": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "arizona state university": {
+   "basis": "guess_verified",
+   "domain": "asu.edu",
+   "host": "asu.edu"
+  },
+  "association universities research astronomy": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "auburn university": {
    "basis": "abstract_url",
    "domain": "auburn.edu",
    "host": "auburn.edu"
+  },
+  "bigelow laboratory ocean sciences": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "board regents nshe obo university nevada reno": {
    "domain": "",
@@ -16,6 +34,10 @@
   "boise state university": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "boyce thompson institute plant research": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "brigham young university": {
    "basis": "guess_verified",
@@ -51,13 +73,26 @@
    "domain": "case.edu",
    "host": "case.edu"
   },
+  "catholic university america": {
+   "basis": "guess_verified",
+   "domain": "catholic.edu",
+   "host": "catholic.edu"
+  },
   "central state university": {
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "chicago horticultural society": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "chico state enterprises": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "children s hospital philadelphia": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "clarkson university": {
    "basis": "guess_verified",
@@ -74,6 +109,11 @@
    "domain": "cleveland.edu",
    "host": "cleveland.edu"
   },
+  "cold spring harbor laboratory": {
+   "basis": "guess_verified",
+   "domain": "cshl.edu",
+   "host": "cshl.edu"
+  },
   "college william mary virginia institute marine science": {
    "domain": "",
    "retry_after": "2027-01-07"
@@ -88,6 +128,15 @@
    "domain": "mines.edu",
    "host": "mines.edu"
   },
+  "colorado state university": {
+   "basis": "guess_verified",
+   "domain": "csu.edu",
+   "host": "csu.edu"
+  },
+  "columbia university": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "concord university": {
    "basis": "guess_verified",
    "domain": "concord.edu",
@@ -97,6 +146,10 @@
    "basis": "guess_verified",
    "domain": "cornell.edu",
    "host": "cornell.edu"
+  },
+  "cuny baruch college": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "cuny borough manhattan community college": {
    "basis": "abstract_url",
@@ -116,6 +169,14 @@
   "cuny college staten island": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "cuny graduate school university center": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "cuny new york city college technology": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "dartmouth college": {
    "basis": "guess_verified",
@@ -145,6 +206,11 @@
    "domain": "famu.edu",
    "host": "famu.edu"
   },
+  "florida atlantic university": {
+   "basis": "guess_verified",
+   "domain": "fau.edu",
+   "host": "fau.edu"
+  },
   "florida international university": {
    "basis": "abstract_url",
    "domain": "fiu.edu",
@@ -155,19 +221,51 @@
    "domain": "fsu.edu",
    "host": "fsu.edu"
   },
+  "furman university": {
+   "basis": "guess_verified",
+   "domain": "furman.edu",
+   "host": "furman.edu"
+  },
+  "gallaudet university": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "george mason university": {
    "basis": "abstract_url",
    "domain": "gmu.edu",
    "host": "gmu.edu"
   },
+  "georgetown university": {
+   "basis": "guess_verified",
+   "domain": "georgetown.edu",
+   "host": "georgetown.edu"
+  },
+  "georgia state university research foundation": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "georgia tech research corporation": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "gulf maine research institute": {
+   "basis": "guess_verified",
+   "domain": "gmri.org",
+   "host": "gmri.org"
   },
   "harvard university": {
    "basis": "guess_verified",
    "domain": "harvard.edu",
    "host": "harvard.edu"
+  },
+  "hobart william smith colleges": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "howard university": {
+   "basis": "guess_verified",
+   "domain": "howard.edu",
+   "host": "howard.edu"
   },
   "illinois institute technology": {
    "basis": "guess_verified",
@@ -203,6 +301,16 @@
    "domain": "kent.edu",
    "host": "kent.edu"
   },
+  "kettering university": {
+   "basis": "guess_verified",
+   "domain": "kettering.edu",
+   "host": "kettering.edu"
+  },
+  "lehigh university": {
+   "basis": "guess_verified",
+   "domain": "lehigh.edu",
+   "host": "www2.lehigh.edu"
+  },
   "louisiana board regents": {
    "domain": "",
    "retry_after": "2027-01-07"
@@ -211,6 +319,24 @@
    "basis": "guess_verified",
    "domain": "louisiana.edu",
    "host": "louisiana.edu"
+  },
+  "louisiana state university health sciences center": {
+   "basis": "guess_verified",
+   "domain": "lsuhsc.edu",
+   "host": "lsuhsc.edu"
+  },
+  "marine biological laboratory": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "marine environmental sciences consortium": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "marist college": {
+   "basis": "guess_verified",
+   "domain": "marist.edu",
+   "host": "marist.edu"
   },
   "marshall university research corporation": {
    "basis": "abstract_url",
@@ -226,6 +352,10 @@
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "metropolitan state university denver": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "miami university": {
    "basis": "abstract_url",
    "domain": "miamioh.edu",
@@ -235,6 +365,11 @@
    "basis": "guess_verified",
    "domain": "msu.edu",
    "host": "msu.edu"
+  },
+  "middle tennessee state university": {
+   "basis": "guess_verified",
+   "domain": "mtsu.edu",
+   "host": "mtsu.edu"
   },
   "mississippi state university": {
    "basis": "guess_verified",
@@ -250,6 +385,14 @@
    "domain": "montana.edu",
    "host": "montana.edu"
   },
+  "mote marine laboratory": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "nantucket maria mitchell association": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "new jersey institute technology": {
    "basis": "guess_verified",
    "domain": "njit.edu",
@@ -258,6 +401,15 @@
   "new mexico institute mining technology": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "new york institute technology": {
+   "basis": "guess_verified",
+   "domain": "nyit.edu",
+   "host": "nyit.edu"
+  },
+  "new york university": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "north carolina state university": {
    "basis": "abstract_url",
@@ -315,6 +467,11 @@
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "parkland college": {
+   "basis": "guess_verified",
+   "domain": "parkland.edu",
+   "host": "parkland.edu"
+  },
   "pennsylvania state univ university park": {
    "domain": "",
    "retry_after": "2027-01-07"
@@ -340,6 +497,14 @@
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "regents university michigan flint": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "research foundation cuny advanced science research center": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "rochester institute tech": {
    "basis": "guess_verified",
    "domain": "rit.edu",
@@ -353,19 +518,56 @@
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "salisbury university": {
+   "basis": "guess_verified",
+   "domain": "salisbury.edu",
+   "host": "salisbury.edu"
+  },
+  "salish kootenai college": {
+   "basis": "guess_verified",
+   "domain": "skc.edu",
+   "host": "skc.edu"
+  },
   "sanford research usd": {
    "basis": "abstract_url",
    "domain": "sanfordhealth.org",
    "host": "sanfordhealth.org"
   },
+  "santa fe institute": {
+   "basis": "guess_verified",
+   "domain": "santafe.edu",
+   "host": "santafe.edu"
+  },
+  "savannah state university": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "sea research foundation": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "smithsonian institution": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "south dakota school mines technology": {
+   "basis": "guess_verified",
+   "domain": "sdsmt.edu",
+   "host": "sdsmt.edu"
+  },
+  "south dakota state university": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "southern illinois university edwardsville": {
    "basis": "guess_verified",
    "domain": "siue.edu",
    "host": "siue.edu"
+  },
+  "southern methodist university": {
+   "basis": "guess_verified",
+   "domain": "smu.edu",
+   "host": "smu.edu"
   },
   "st mary s university san antonio": {
    "domain": "",
@@ -375,10 +577,27 @@
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "suny binghamton": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "suny buffalo": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "syracuse university": {
+   "basis": "guess_verified",
+   "domain": "syracuse.edu",
+   "host": "syracuse.edu"
+  },
   "temple university": {
    "basis": "guess_verified",
    "domain": "temple.edu",
    "host": "temple.edu"
+  },
+  "tennessee technological university": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "texas christian university": {
    "basis": "guess_verified",
@@ -397,6 +616,14 @@
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "texas m university corpus christi": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "texas m university san antonio": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "texas state university san marcos": {
    "basis": "abstract_url",
    "domain": "txst.edu",
@@ -405,6 +632,21 @@
   "trustees boston university": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "tufts university": {
+   "basis": "guess_verified",
+   "domain": "tufts.edu",
+   "host": "tufts.edu"
+  },
+  "tuskegee university": {
+   "basis": "guess_verified",
+   "domain": "tuskegee.edu",
+   "host": "tuskegee.edu"
+  },
+  "union college": {
+   "basis": "guess_verified",
+   "domain": "union.edu",
+   "host": "union.edu"
   },
   "university alabama huntsville": {
    "basis": "guess_verified",
@@ -415,6 +657,10 @@
    "basis": "abstract_url",
    "domain": "ua.edu",
    "host": "ua.edu"
+  },
+  "university alaska anchorage campus": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "university arizona": {
    "basis": "guess_verified",
@@ -435,18 +681,68 @@
    "domain": "ucdavis.edu",
    "host": "ucdavis.edu"
   },
+  "university california irvine": {
+   "basis": "guess_verified",
+   "domain": "uci.edu",
+   "host": "uci.edu"
+  },
+  "university california los angeles": {
+   "basis": "guess_verified",
+   "domain": "ucla.edu",
+   "host": "ucla.edu"
+  },
+  "university california merced": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "university california riverside": {
+   "basis": "guess_verified",
+   "domain": "ucr.edu",
+   "host": "ucr.edu"
+  },
   "university california san diego": {
    "basis": "guess_verified",
    "domain": "ucsd.edu",
    "host": "ucsd.edu"
   },
+  "university california san diego scripps inst oceanography": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "university california santa barbara": {
+   "basis": "guess_verified",
+   "domain": "ucsb.edu",
+   "host": "ucsb.edu"
+  },
+  "university california santa cruz": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "university central florida board trustees": {
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "university chicago": {
+   "basis": "guess_verified",
+   "domain": "uchicago.edu",
+   "host": "uchicago.edu"
+  },
+  "university cincinnati": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "university colorado boulder": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "university colorado colorado springs": {
+   "basis": "guess_verified",
+   "domain": "uccs.edu",
+   "host": "uccs.edu"
+  },
+  "university colorado denver": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "university connecticut": {
    "basis": "abstract_url",
@@ -465,6 +761,18 @@
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "university delaware": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "university denver": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "university enterprises corporation csusb": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "university florida": {
    "domain": "",
    "retry_after": "2027-01-07"
@@ -473,6 +781,15 @@
    "basis": "abstract_url",
    "domain": "uga.edu",
    "host": "uga.edu"
+  },
+  "university hawaii": {
+   "basis": "guess_verified",
+   "domain": "hawaii.edu",
+   "host": "hawaii.edu"
+  },
+  "university houston": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "university houston clear lake": {
    "basis": "guess_verified",
@@ -493,6 +810,10 @@
    "domain": "uiowa.edu",
    "host": "uiowa.edu"
   },
+  "university kansas center research": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "university kentucky research foundation": {
    "domain": "",
    "retry_after": "2027-01-07"
@@ -501,14 +822,32 @@
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "university maine": {
+   "basis": "guess_verified",
+   "domain": "umaine.edu",
+   "host": "umaine.edu"
+  },
   "university maryland baltimore county": {
    "basis": "guess_verified",
    "domain": "umbc.edu",
    "host": "umbc.edu"
   },
+  "university maryland college park": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "university massachusetts amherst": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "university massachusetts boston": {
+   "basis": "guess_verified",
+   "domain": "umb.edu",
+   "host": "umb.edu"
+  },
+  "university massachusetts dartmouth": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "university massachusetts lowell": {
    "domain": "",
@@ -532,10 +871,19 @@
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "university missouri kansas city": {
+   "basis": "guess_verified",
+   "domain": "umkc.edu",
+   "host": "umkc.edu"
+  },
   "university nebraska lincoln": {
    "basis": "abstract_url",
    "domain": "unl.edu",
    "host": "unl.edu"
+  },
+  "university nebraska omaha": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "university nevada las vegas": {
    "basis": "abstract_url",
@@ -546,6 +894,16 @@
    "basis": "guess_verified",
    "domain": "unh.edu",
    "host": "unh.edu"
+  },
+  "university new haven": {
+   "basis": "guess_verified",
+   "domain": "newhaven.edu",
+   "host": "newhaven.edu"
+  },
+  "university new mexico": {
+   "basis": "guess_verified",
+   "domain": "unm.edu",
+   "host": "unm.edu"
   },
   "university north carolina chapel hill": {
    "domain": "",
@@ -583,14 +941,35 @@
    "domain": "",
    "retry_after": "2027-01-07"
   },
+  "university pittsburgh": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "university puerto rico ponce": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "university puerto rico rio piedras": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "university rochester": {
    "basis": "guess_verified",
    "domain": "rochester.edu",
    "host": "rochester.edu"
+  },
+  "university south alabama": {
+   "basis": "guess_verified",
+   "domain": "southalabama.edu",
+   "host": "southalabama.edu"
+  },
+  "university south carolina columbia": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "university south dakota main campus": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "university south florida": {
    "basis": "guess_verified",
@@ -617,6 +996,11 @@
    "domain": "utk.edu",
    "host": "utk.edu"
   },
+  "university texas arlington": {
+   "basis": "guess_verified",
+   "domain": "uta.edu",
+   "host": "uta.edu"
+  },
   "university texas austin": {
    "domain": "",
    "retry_after": "2027-01-07"
@@ -626,10 +1010,39 @@
    "domain": "utdallas.edu",
    "host": "utdallas.edu"
   },
+  "university texas el paso": {
+   "basis": "guess_verified",
+   "domain": "utep.edu",
+   "host": "utep.edu"
+  },
   "university texas permian basin": {
    "basis": "guess_verified",
    "domain": "utpb.edu",
    "host": "utpb.edu"
+  },
+  "university texas rio grande valley": {
+   "basis": "guess_verified",
+   "domain": "utrgv.edu",
+   "host": "utrgv.edu"
+  },
+  "university toledo": {
+   "basis": "guess_verified",
+   "domain": "utoledo.edu",
+   "host": "utoledo.edu"
+  },
+  "university tulsa": {
+   "basis": "guess_verified",
+   "domain": "utulsa.edu",
+   "host": "utulsa.edu"
+  },
+  "university utah": {
+   "basis": "guess_verified",
+   "domain": "utah.edu",
+   "host": "utah.edu"
+  },
+  "university virginia main campus": {
+   "domain": "",
+   "retry_after": "2027-01-08"
   },
   "university washington": {
    "basis": "guess_verified",
@@ -645,6 +1058,14 @@
    "domain": "uwm.edu",
    "host": "uwm.edu"
   },
+  "university wisconsin stout": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
+  "university wyoming": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "vanderbilt university": {
    "basis": "guess_verified",
    "domain": "vanderbilt.edu",
@@ -653,6 +1074,11 @@
   "vanderbilt university medical center": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "virginia commonwealth university": {
+   "basis": "guess_verified",
+   "domain": "vcu.edu",
+   "host": "vcu.edu"
   },
   "virginia polytechnic institute state university": {
    "domain": "",
@@ -672,6 +1098,10 @@
    "domain": "washington.edu",
    "host": "washington.edu"
   },
+  "wayne state university": {
+   "domain": "",
+   "retry_after": "2027-01-08"
+  },
   "west virginia university research corporation": {
    "basis": "abstract_url",
    "domain": "wvu.edu",
@@ -680,6 +1110,11 @@
   "western michigan university": {
    "domain": "",
    "retry_after": "2027-01-07"
+  },
+  "western washington university": {
+   "basis": "guess_verified",
+   "domain": "wwu.edu",
+   "host": "wwu.edu"
   },
   "william marsh rice university": {
    "basis": "abstract_url",
@@ -695,10 +1130,25 @@
    "domain": "wistar.org",
    "host": "wistar.org"
   },
+  "woods hole oceanographic institution": {
+   "basis": "guess_verified",
+   "domain": "whoi.edu",
+   "host": "whoi.edu"
+  },
   "worcester polytechnic institute": {
    "basis": "guess_verified",
    "domain": "wpi.edu",
    "host": "wpi.edu"
+  },
+  "wright state university": {
+   "basis": "guess_verified",
+   "domain": "wright.edu",
+   "host": "wright.edu"
+  },
+  "yale university": {
+   "basis": "guess_verified",
+   "domain": "yale.edu",
+   "host": "yale.edu"
   }
  },
  "leads": [
@@ -1494,6 +1944,19 @@
    "title": "REU Site: Extremal Graph Theory and Dynamical Systems at RIT"
   },
   {
+   "award_id": "2243953",
+   "exp_date": "2027-04-30",
+   "hints": [],
+   "institution": "University of Arkansas",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "AR",
+   "title": "REU Site: Training in Emerging Biomedical Optics and Imaging Approaches"
+  },
+  {
    "award_id": "2243955",
    "exp_date": "2028-01-31",
    "hints": [
@@ -2129,6 +2592,19 @@
    "title": "REU Site: Beyond Language: Training to Create and Share Vector Embeddings across Applications"
   },
   {
+   "award_id": "2244272",
+   "exp_date": "2028-08-31",
+   "hints": [],
+   "institution": "University of Utah",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "UT",
+   "title": "REU Site: An Inclusive Research Experience in ALpine Meteorology (REALM)"
+  },
+  {
    "award_id": "2244275",
    "exp_date": "2027-02-28",
    "hints": [
@@ -2563,6 +3039,19 @@
    "title": "REU Site: Cryptography and Coding Theory at the University of South Florida"
   },
   {
+   "award_id": "2244490",
+   "exp_date": "2027-08-31",
+   "hints": [],
+   "institution": "Texas A&M University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "TX",
+   "title": "REU Site: Smart and Sustainable Construction in the Digital Era"
+  },
+  {
    "award_id": "2244494",
    "exp_date": "2028-01-31",
    "hints": [],
@@ -2970,7 +3459,7 @@
   },
   {
    "award_id": "2348755",
-   "exp_date": "2027-01-31",
+   "exp_date": "2028-01-31",
    "hints": [],
    "institution": "University of Maryland Baltimore County",
    "official": {
@@ -3280,6 +3769,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "University of Wisconsin-Madison",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WI",
    "title": "REU Site: Psychology Research Experience Program"
   },
@@ -3288,6 +3782,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "University of South Alabama",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-08"
+   },
    "state": "AL",
    "title": "REU Site: Interdisciplinary Research to Address Microplastics in Gulf Coast Region"
   },
@@ -3313,6 +3812,11 @@
    "exp_date": "2027-01-31",
    "hints": [],
    "institution": "Mote Marine Laboratory",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Mote Marine Laboratory Research Experiences for Undergraduates in Estuarine and Coastal Sciences"
   },
@@ -3321,6 +3825,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Wayne State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MI",
    "title": "REU Site: Summer Academy in Sustainable Manufacturing"
   },
@@ -3329,6 +3838,11 @@
    "exp_date": "2027-10-31",
    "hints": [],
    "institution": "Georgia State University Research Foundation, Inc.",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "GA",
    "title": "REU Site: Community-Soil-Air-Water: A Geoscience Learning Ecosystem for Urban Environments"
   },
@@ -3337,6 +3851,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "American Museum Natural History",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "Collaborative Research: REU Site: Earth and Planetary Science and Astrophysics REU at the American Museum of Natural History in Collaboration with the City University of New York"
   },
@@ -3345,6 +3864,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "CUNY Graduate School University Center",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "Collaborative Research: REU Site: Earth and Planetary Science and Astrophysics REU at the American Museum of Natural History in Collaboration with the City University of New York"
   },
@@ -3353,6 +3877,11 @@
    "exp_date": "2028-01-31",
    "hints": [],
    "institution": "Michigan State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MI",
    "title": "REU Site: ACRES: Advanced Computational Research Experience for Students"
   },
@@ -3361,6 +3890,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Association of Universities for Research in Astronomy, Inc.",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AZ",
    "title": "REU Site: Research Experience in Optical-Infrared Astronomy at NOIRLab in Chile"
   },
@@ -3369,6 +3903,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "University of Wisconsin-Madison",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WI",
    "title": "REU Site: Cellular and Molecular Biology of Stress (CMBS): Exploring the Complexities of Adaptation and Resilience"
   },
@@ -3398,6 +3937,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "Boise State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "ID",
    "title": "REU Site: Embracing Blockchain for a Secure and Trustworthy Tomorrow"
   },
@@ -3406,6 +3950,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Santa Fe Institute",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NM",
    "title": "REU Site: Quantitative Rules of Life: General Theories across Biological Systems"
   },
@@ -3414,6 +3963,11 @@
    "exp_date": "2027-05-31",
    "hints": [],
    "institution": "Tufts University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MA",
    "title": "REU Site: Visiting and Early Research Scholars' Experiences in Mathematics (VERSEIM-REU)"
   },
@@ -3422,6 +3976,11 @@
    "exp_date": "2027-07-31",
    "hints": [],
    "institution": "Georgia Tech Research Corporation",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "GA",
    "title": "REU Site: Broadening Participation in Atmospheric Science, Oceanography and Geosciences Research--A Multi-Institution Research Experiences for Undergraduates (REU) Program"
   },
@@ -3430,6 +3989,11 @@
    "exp_date": "2027-09-30",
    "hints": [],
    "institution": "University of Alaska Anchorage Campus",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AK",
    "title": "REU Site: Research Experience in Cold Climate Engineering and Science"
   },
@@ -3438,6 +4002,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "University of Minnesota-Twin Cities",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MN",
    "title": "REU Site: Human-Centered Computing for Social Good"
   },
@@ -3446,6 +4015,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "University of Louisville Research Foundation Inc",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "KY",
    "title": "REU Site: Computer Systems Research"
   },
@@ -3454,6 +4028,11 @@
    "exp_date": "2027-01-31",
    "hints": [],
    "institution": "Savannah State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "GA",
    "title": "REU Site: Bridge to Research in Marine Sciences: A Summer REU Program in Savannah, Georgia"
   },
@@ -3462,6 +4041,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "University of South Florida",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Research Experience in Functional Materials for Undergraduates in Chemistry at the University of South Florida"
   },
@@ -3470,6 +4054,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "University of California-Riverside",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: Materials Connection (MacReu R'Side)"
   },
@@ -3478,6 +4067,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Montana State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MT",
    "title": "REU Site: Our sustainable future: Remote sensing, smart systems, and innovative devices"
   },
@@ -3486,6 +4080,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "Board of Regents, NSHE, obo University of Nevada, Reno",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NV",
    "title": "REU Site: Exploring Intelligent Technologies Shaping Future Smart Cities"
   },
@@ -3494,6 +4093,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "Yale University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CT",
    "title": "REU Site: Computational Insights into Infectious Disease Evolution, Ecology and Epidemiology"
   },
@@ -3502,6 +4106,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "Tennessee Technological University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TN",
    "title": "REU Site: CyberAI: Cybersecurity Solutions Leveraging Artificial Intelligence for Smart Systems"
   },
@@ -3510,6 +4119,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "University of Texas at Austin",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Population Studies and the Legal System"
   },
@@ -3518,6 +4132,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "East Texas A&m University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Summer Research Program for Community College and Liberal Arts College Students in Physics and Astronomy"
   },
@@ -3526,6 +4145,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Montana State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MT",
    "title": "REU Site: Microbiology of Low Oxygen Ecosystems (MLOxE) at Montana State"
   },
@@ -3534,6 +4158,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "University of Iowa",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IA",
    "title": "REU Site: Computing for Health and Well-being"
   },
@@ -3542,6 +4171,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "University of Utah",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "UT",
    "title": "REU Site: Intelligent Systems for Healthcare, Imaging, Communications and Infrastructure"
   },
@@ -3550,6 +4184,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "Arizona State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AZ",
    "title": "REU Site: Marine Research at the Bermuda Institute of Ocean Sciences"
   },
@@ -3558,6 +4197,11 @@
    "exp_date": "2027-09-30",
    "hints": [],
    "institution": "Western Washington University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WA",
    "title": "REU Site: Field and laboratory studies of coastal marine processes at the Shannon Point Marine Center"
   },
@@ -3566,6 +4210,11 @@
    "exp_date": "2027-10-31",
    "hints": [],
    "institution": "Texas A&M University Corpus Christi",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Summer Undergraduate Research Focus (SURF): Anthropogenic Impacts on Coastal and Marine Systems"
   },
@@ -3574,6 +4223,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "Catholic University of America",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "DC",
    "title": "REU Site: Physics Research in the Nation's Capital"
   },
@@ -3582,6 +4236,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site: Sustainable Physics at Penn State: From the Subatomic to the Cosmos"
   },
@@ -3590,6 +4249,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "University of Puerto Rico-Rio Piedras",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PR",
    "title": "REU Site: Puerto Rico-Chemical Learning Integrated in Materials and Biomolecular applications (PR-CLIMB)"
   },
@@ -3598,6 +4262,11 @@
    "exp_date": "2027-12-31",
    "hints": [],
    "institution": "Trustees of Boston University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MA",
    "title": "REU Site: Integrated Nanomanufacturing"
   },
@@ -3621,6 +4290,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "University of Arkansas",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AR",
    "title": "REU Site: Sustainable Chemistry for Integrative Synthesis and Measurements (SCISM)"
   },
@@ -3629,14 +4303,37 @@
    "exp_date": "2027-01-31",
    "hints": [],
    "institution": "North Carolina State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NC",
    "title": "REU Site: Algorithm Design --- Theory and Engineering"
+  },
+  {
+   "award_id": "2349189",
+   "exp_date": "2027-08-31",
+   "hints": [],
+   "institution": "SUNY at Buffalo",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "NY",
+   "title": "REU Site: Interdisciplinary Research Experience for Undergraduates in Atmospheric and Geological Hazards"
   },
   {
    "award_id": "2349202",
    "exp_date": "2027-05-31",
    "hints": [],
    "institution": "Nantucket Maria Mitchell Association",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MA",
    "title": "REU Site: Research Experiences in Astronomy for Undergraduate Students at the Maria Mitchell Observatory"
   },
@@ -3645,6 +4342,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "Virginia Commonwealth University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "VA",
    "title": "REU Site: Mechanobiology at VCU"
   },
@@ -3653,6 +4355,11 @@
    "exp_date": "2028-06-30",
    "hints": [],
    "institution": "University of New Mexico",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NM",
    "title": "REU Site: Physics and Astronomy Summer Research at the University of New Mexico"
   },
@@ -3661,6 +4368,11 @@
    "exp_date": "2027-09-30",
    "hints": [],
    "institution": "Kettering University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MI",
    "title": "REU Site: Control and Sensing in Autonomous Vehicles"
   },
@@ -3669,6 +4381,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "University of Illinois at Urbana-Champaign",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IL",
    "title": "Collaborative Research: REU Site: MICRO-CCS: Microbial Interactions Create Research Opportunities for Community College Students"
   },
@@ -3677,6 +4394,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "Parkland College",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IL",
    "title": "Collaborative Research: REU Site: MICRO-CCS: Microbial Interactions Create Research Opportunities for Community College Students"
   },
@@ -3685,6 +4407,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "The University of Central Florida Board of Trustees",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Research Experiences in Pediatric Prosthetics"
   },
@@ -3693,6 +4420,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "Louisiana State University Health Sciences Center",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "LA",
    "title": "REU Site: Research Experiences for Undergraduates in Genomics and Neuroscience"
   },
@@ -3701,6 +4433,11 @@
    "exp_date": "2027-06-30",
    "hints": [],
    "institution": "Rutgers University New Brunswick",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NJ",
    "title": "REU Site: Cellular Bioengineering: From Biomaterials to Stem Cells"
   },
@@ -3709,6 +4446,13 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "University of Massachusetts Boston",
+   "official": {
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-09",
+    "outcome": "confirmed",
+    "quote": "Research Experiences For Undergraduates",
+    "url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities/"
+   },
    "state": "MA",
    "title": "REU Site: Research Experiences in Integrative and Evolutionary Biology"
   },
@@ -3717,6 +4461,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Bigelow Laboratory for Ocean Sciences",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "ME",
    "title": "REU Site: Bigelow Laboratory for Ocean Sciences - Undergraduate Research Experience in the Gulf of Maine and the World Ocean"
   },
@@ -3725,6 +4474,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "University of Missouri-Kansas City",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MO",
    "title": "REU Site: AI-Empowered Cybersecurity"
   },
@@ -3733,6 +4487,11 @@
    "exp_date": "2029-02-28",
    "hints": [],
    "institution": "University of Utah",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "UT",
    "title": "REU Site: An Inclusive Summer Research Program in Physics and Astronomy at the University of Utah"
   },
@@ -3741,6 +4500,13 @@
    "exp_date": "2027-10-31",
    "hints": [],
    "institution": "Clarkson University",
+   "official": {
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-09",
+    "outcome": "confirmed",
+    "quote": "Sensor Development and Implementation Pipeline (SDIP) REU",
+    "url": "https://www.clarkson.edu/academics/research/research-experience-undergraduate-students"
+   },
    "state": "NY",
    "title": "REU Site: Undergraduate Research in Sensor Development (Design, Manufacture, Analysis) and Implementation Pipeline"
   },
@@ -3749,6 +4515,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "University of Minnesota-Twin Cities",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MN",
    "title": "REU Site: Undergraduate Research Addressing Global Challenges"
   },
@@ -3757,6 +4528,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Florida State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Research Experience for Undergraduates in Resilience Against Extreme Weather Events"
   },
@@ -3765,6 +4541,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "University of Colorado at Denver",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CO",
    "title": "Collaborative Research: REU Site: Summer Undergraduate Research Program in RNA and Genome Biology (REU-RGB)"
   },
@@ -3773,6 +4554,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Metropolitan State University of Denver",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CO",
    "title": "Collaborative Research: REU Site: Summer Undergraduate Research Program in RNA and Genome Biology (REU-RGB)"
   },
@@ -3781,6 +4567,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Montana State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MT",
    "title": "REU Site: Exploring the Limits of Life - Understanding Biofilms in Extreme Environments"
   },
@@ -3789,6 +4580,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "University of Kentucky Research Foundation",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "KY",
    "title": "REU Site: Research in Symmetries at the University of Kentucky"
   },
@@ -3797,6 +4593,11 @@
    "exp_date": "2027-10-31",
    "hints": [],
    "institution": "New Jersey Institute of Technology",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NJ",
    "title": "REU Site: Optics and photonics: Technologies, Systems, and Devices"
   },
@@ -3805,6 +4606,11 @@
    "exp_date": "2029-04-30",
    "hints": [],
    "institution": "Salish Kootenai College",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MT",
    "title": "Collaborative Research: REU Site: Sustainable Land and Water Resources - A Community Based Research Experience for Undergraduates"
   },
@@ -3813,6 +4619,11 @@
    "exp_date": "2029-04-30",
    "hints": [],
    "institution": "University of Minnesota-Twin Cities",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MN",
    "title": "Collaborative Research: REU Site: Sustainable Land and Water Resources - A Community Based Research Experience for Undergraduates"
   },
@@ -3821,6 +4632,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "University of Tennessee Knoxville",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TN",
    "title": "REU Site: Research Experiences for Deaf and Hard of Hearing Students in Molecular Signaling - How Cells and Organisms Make Decisions"
   },
@@ -3850,6 +4666,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Rutgers University New Brunswick",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NJ",
    "title": "REU Site: Research Internships in Ocean Sciences (RIOS)"
   },
@@ -3858,6 +4679,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "South Dakota State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "SD",
    "title": "Collaborative Research: REU Site: C3: Collaboration to Combat Crime - An Interdisciplinary Approach"
   },
@@ -3866,6 +4692,24 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "University of South Dakota Main Campus",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "SD",
+   "title": "Collaborative Research: REU Site: C3: Collaboration to Combat Crime - An Interdisciplinary Approach"
+  },
+  {
+   "award_id": "2349298",
+   "exp_date": "2027-08-31",
+   "hints": [],
+   "institution": "South Dakota School of Mines and Technology",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "SD",
    "title": "Collaborative Research: REU Site: C3: Collaboration to Combat Crime - An Interdisciplinary Approach"
   },
@@ -3874,6 +4718,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Howard University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "DC",
    "title": "REU Site in Physics at Howard University"
   },
@@ -3882,6 +4731,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "University of California-Santa Cruz",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: Materials and Devices for Sustainable Technology Applications"
   },
@@ -3890,6 +4744,11 @@
    "exp_date": "2027-07-31",
    "hints": [],
    "institution": "Emory University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-08"
+   },
    "state": "GA",
    "title": "REU Site: Research Experiences for Undergraduates at Emory: Catalyzing Careers in Chemistry"
   },
@@ -3898,6 +4757,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Cornell University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU SITE: Summer Research Program at SRC JUMP2.0 SUPREME"
   },
@@ -3906,6 +4770,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "SUNY at Binghamton",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Microbial Biofilm Development, Resistance, & Community Structure"
   },
@@ -3914,6 +4783,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "South Dakota School of Mines and Technology",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "SD",
    "title": "REU Site: Black Hills Applied Ceramic Engineering"
   },
@@ -3922,6 +4796,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "University of Southern Mississippi",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MS",
    "title": "REU Site: Sensing and Assembly Based on Non-Covalent Interactions"
   },
@@ -3930,6 +4809,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site: Climate, Air Quality, and Urban Systems Research at The Pennsylvania State University"
   },
@@ -3938,6 +4822,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "University of South Carolina at Columbia",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "SC",
    "title": "REU Site: Undergraduate Research in Physics at the University of South Carolina"
   },
@@ -3946,6 +4835,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "University of Kansas Center for Research Inc",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "KS",
    "title": "REU Site: A Summer Experience for Undergraduates Integrating Research, Education, and Career Development in an Interdisciplinary Environment"
   },
@@ -3954,6 +4848,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "University of Maine",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "ME",
    "title": "REU Site: Sensor Science and Engineering"
   },
@@ -3962,6 +4861,11 @@
    "exp_date": "2027-10-31",
    "hints": [],
    "institution": "Syracuse University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Using Microscopy to understand Form and Function Across Biological Scales (MicroFFABS)"
   },
@@ -3970,14 +4874,50 @@
    "exp_date": "2027-12-31",
    "hints": [],
    "institution": "University of Texas at Dallas",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Software Dependability Centric Research and Application"
+  },
+  {
+   "award_id": "2349353",
+   "exp_date": "2027-03-31",
+   "hints": [],
+   "institution": "Sea Research Foundation",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "CT",
+   "title": "Collaborative Research: REU Site Mystic Aquarium: Plankton to Whales: Consequences of Global Change within Marine Ecosystems"
+  },
+  {
+   "award_id": "2349354",
+   "exp_date": "2027-03-31",
+   "hints": [],
+   "institution": "University of Connecticut",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "CT",
+   "title": "Collaborative Research: REU Site Mystic Aquarium: Plankton to Whales: Consequences of Global Change within Marine Ecosystems"
   },
   {
    "award_id": "2349357",
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Michigan State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MI",
    "title": "REU Site: Early Engagement in Semiconductor Materials and Technologies"
   },
@@ -3986,6 +4926,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "CUNY Baruch College",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: New York City Discrete Mathematics REU"
   },
@@ -3994,6 +4939,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "Clemson University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "SC",
    "title": "REU Site: Nature's machinery through the prism of Physics, Biology, Chemistry and Engineering"
   },
@@ -4002,6 +4952,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Worcester Polytechnic Institute",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MA",
    "title": "REU Site: Applied Artificial Intelligence for Advanced Applications"
   },
@@ -4010,6 +4965,11 @@
    "exp_date": "2028-01-31",
    "hints": [],
    "institution": "Johns Hopkins University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MD",
    "title": "REU Site: Research on Sustainable Energy Technology and Systems (ROSETAS)"
   },
@@ -4018,6 +4978,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Montana State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MT",
    "title": "REU Site: Socio-Ecological Systems (SES) in the American West: Rangelands and Resilience at Montana State"
   },
@@ -4026,6 +4991,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Florida State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Applied Mathematics in Real World Problems"
   },
@@ -4034,6 +5004,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "The University of Central Florida Board of Trustees",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Research Experience for Undergraduates in Computer Vision"
   },
@@ -4042,6 +5017,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Georgetown University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "DC",
    "title": "REU Site: Georgetown University REU for Materials Physics"
   },
@@ -4050,6 +5030,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "Hobart and William Smith Colleges",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "Collaborative Research: REU Site: Microplastic Sources, Sinks, Transport and Environmental Impact across the Finger Lakes Watershed"
   },
@@ -4058,6 +5043,11 @@
    "exp_date": "2027-10-31",
    "hints": [],
    "institution": "CUNY City College",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "Collaborative Research: REU Site: Microplastic Sources, Sinks, Transport and Environmental Impact across the Finger Lakes Watershed"
   },
@@ -4066,6 +5056,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Texas A&M AgriLife Research",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Summer Undergraduate Research in Genetics and Genomics (SURGe)"
   },
@@ -4074,6 +5069,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Iowa State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IA",
    "title": "REU Site: Biological Materials and Processes (BioMaP)"
   },
@@ -4082,6 +5082,11 @@
    "exp_date": "2028-01-31",
    "hints": [],
    "institution": "Washington State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WA",
    "title": "REU Site: The Physics of Waves from the Nanoscale to the Cosmic Scale"
   },
@@ -4107,6 +5112,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Columbia University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Nevis Laboratories Columbia University for Summers 2024-2026"
   },
@@ -4115,6 +5125,11 @@
    "exp_date": "2027-05-31",
    "hints": [],
    "institution": "The University of Central Florida Board of Trustees",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Unleashing the Light: Building the Future of Laser Technologies"
   },
@@ -4123,6 +5138,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Boyce Thompson Institute Plant Research",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Plant Genome Research"
   },
@@ -4131,6 +5151,11 @@
    "exp_date": "2027-01-31",
    "hints": [],
    "institution": "University of Colorado at Colorado Springs",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CO",
    "title": "REU Site: Recent Advances in Natural Language Processing"
   },
@@ -4139,6 +5164,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "Gallaudet University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "DC",
    "title": "REU Site: ASL-English Bilingual Cognitive and Educational Neuroscience Training and Research Experience (ASL-English Bilingual CENTRE)"
   },
@@ -4147,6 +5177,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "University of California-Irvine",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU SITE: UC Irvine Summer Institute in Neuroscience"
   },
@@ -4155,6 +5190,11 @@
    "exp_date": "2027-09-30",
    "hints": [],
    "institution": "University of Virginia Main Campus",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "VA",
    "title": "REU Site: Ecology, Evolution, and Behavior Field Research at Mountain Lake Biological Station"
   },
@@ -4163,6 +5203,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Florida International University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Artificial Intelligence-Driven Resilient Health and Biological Systems"
   },
@@ -4171,6 +5216,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Miami University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-08"
+   },
    "state": "OH",
    "title": "REU Site: Summer Undergraduate Research in Chemistry and Biochemistry at Miami University"
   },
@@ -4179,6 +5229,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Georgia State University Research Foundation, Inc.",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "GA",
    "title": "REU Site: Multidisciplinary Graph Data Analytics"
   },
@@ -4187,6 +5242,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Washington State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WA",
    "title": "REU Site: Robustness and Resilience of Aquatic Biological Systems"
   },
@@ -4195,14 +5255,37 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "Vanderbilt University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TN",
    "title": "REU Site: Program in Chemical Biology"
+  },
+  {
+   "award_id": "2349519",
+   "exp_date": "2027-08-31",
+   "hints": [],
+   "institution": "Georgia Tech Research Corporation",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "GA",
+   "title": "REU Site: Southeastern Undergraduate Internship in Nanotechnology (SUIN)"
   },
   {
    "award_id": "2349522",
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "East Texas A&m University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Research Experiences for Community College Students in Chemistry and Biochemistry at Texas A&M University-Commerce"
   },
@@ -4211,6 +5294,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "Rochester Institute of Tech",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Multimessenger Astrophysics"
   },
@@ -4236,10 +5324,28 @@
    "title": "REU Site: Computational Mathematics for Data Science"
   },
   {
+   "award_id": "2349543",
+   "exp_date": "2028-05-31",
+   "hints": [],
+   "institution": "University of Maryland Baltimore County",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "MD",
+   "title": "REU Site: EXPeriments in Earth and Atmospheric Science: Learning Opportunities and Research Experience (EXPLORE)"
+  },
+  {
    "award_id": "2349546",
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "SUNY at Binghamton",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Renewable Energy Generation and Storage"
   },
@@ -4248,6 +5354,11 @@
    "exp_date": "2027-10-31",
    "hints": [],
    "institution": "Marine Biological Laboratory",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MA",
    "title": "REU Site Biological Discovery in Woods Hole"
   },
@@ -4256,6 +5367,11 @@
    "exp_date": "2027-07-31",
    "hints": [],
    "institution": "Furman University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "SC",
    "title": "REU Site: A PUI Undergraduate Research Accelerator at Furman University"
   },
@@ -4264,6 +5380,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Carnegie Mellon University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site: Human-Computer Interaction at Carnegie Mellon University (HCI REU)"
   },
@@ -4272,6 +5393,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Florida State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Transformational Technologies for Next-Generation Aerospace Systems"
   },
@@ -4280,6 +5406,11 @@
    "exp_date": "2027-12-31",
    "hints": [],
    "institution": "Arizona State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AZ",
    "title": "REU Site: Quantum Machine Learning Algorithm Design and Implementation"
   },
@@ -4288,6 +5419,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "Cornell University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Molecular Biology and Genetics of Cell Signaling"
   },
@@ -4296,6 +5432,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "University of Cincinnati",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OH",
    "title": "REU Site: Research Experiences for American Leadership of Industry with Zero Emissions by 2050 (REALIZE-2050)"
   },
@@ -4304,6 +5445,11 @@
    "exp_date": "2027-06-30",
    "hints": [],
    "institution": "Oklahoma State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OK",
    "title": "REU Site: Multidisciplinary Undergraduate Research Experience in Physics at Oklahoma State University"
   },
@@ -4312,6 +5458,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "University of Toledo",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OH",
    "title": "REU Site: Research Experiences for Undergraduates in Physics and Astronomy at the University of Toledo"
   },
@@ -4358,6 +5509,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "University of Nevada Las Vegas",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NV",
    "title": "REU Site: Smart Cities - Advancing Mobility"
   },
@@ -4366,14 +5522,43 @@
    "exp_date": "2027-05-31",
    "hints": [],
    "institution": "University of California-Los Angeles",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: Enhancing the undergraduate research training experience in mesoscopic functional nanomaterials"
+  },
+  {
+   "award_id": "2349621",
+   "exp_date": "2027-03-31",
+   "hints": [],
+   "institution": "Columbia University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "NY",
+   "title": "REU Site: Research Experience for Undergraduates: Interdisciplinary Cutting-Edge Research through the Analysis of Global Data"
   },
   {
    "award_id": "2349627",
    "exp_date": "2027-09-30",
    "hints": [],
    "institution": "University of Southern Mississippi",
+   "official": {
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-09",
+    "deadline": {
+     "date": "2027-02-22",
+     "quote": "22 February 2027 \u2013 Applications are due by 11:59 pm Eastern Time"
+    },
+    "outcome": "confirmed",
+    "quote": "REU - Gulf Coastal Plain Ecology | The University of Southern Mississippi",
+    "url": "https://www.usm.edu/biological-environmental-earth-sciences/reu-gulf-coastal-plain/index.php"
+   },
    "state": "MS",
    "title": "REU Site: Gulf Coastal Plain Ecology"
   },
@@ -4382,6 +5567,11 @@
    "exp_date": "2027-12-31",
    "hints": [],
    "institution": "Wright State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OH",
    "title": "Collaborative Research: REU Site: TRUST: Training Research for Undergraduate Students in Secure and Trusted Systems"
   },
@@ -4390,6 +5580,11 @@
    "exp_date": "2027-12-31",
    "hints": [],
    "institution": "University of Kansas Center for Research Inc",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "KS",
    "title": "Collaborative Research: REU Site: TRUST: Training Research for Undergraduate Students in Secure and Trusted Systems"
   },
@@ -4398,6 +5593,11 @@
    "exp_date": "2027-12-31",
    "hints": [],
    "institution": "Air Force Institute of Tech",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OH",
    "title": "Collaborative Research: REU Site: TRUST: Training Research for Undergraduate Students in Secure and Trusted Systems"
   },
@@ -4406,6 +5606,24 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Columbia University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "NY",
+   "title": "Collaborative Research: REU Site, NanoNYC"
+  },
+  {
+   "award_id": "2349632",
+   "exp_date": "2027-03-31",
+   "hints": [],
+   "institution": "Research Foundation CUNY - Advanced Science Research Center",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "Collaborative Research: REU Site, NanoNYC"
   },
@@ -4414,6 +5632,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Auburn University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AL",
    "title": "REU Site: Collaborative Approaches among Scientists and Engineers"
   },
@@ -4422,6 +5645,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "University of Texas at El Paso",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Summer Program in Chihuahuan Desert Biodiversity"
   },
@@ -4430,6 +5658,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "University of Houston",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Regulatory Science for Engineering Intuitive, Engaging, Safe and Effective Human-Device Interaction"
   },
@@ -4438,6 +5671,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "Oakland University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-08"
+   },
    "state": "MI",
    "title": "REU Site: Undergraduate Computer Research in Cybersecurity and AI (UnCoRe-CyberAI)"
   },
@@ -4446,6 +5684,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "University of California-Santa Barbara",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: Summer Research in Physics and Astronomy at UC Santa Barbara"
   },
@@ -4454,12 +5697,17 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "Louisiana State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "LA",
    "title": "REU Site: Smart Polymer Composite Materials and Structures"
   },
   {
    "award_id": "2349682",
-   "exp_date": "2027-02-28",
+   "exp_date": "2027-11-30",
    "hints": [
     "http://ecoreu.uark.edu"
    ],
@@ -4499,6 +5747,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "CUNY Brooklyn College",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Intensive Mentored Research Experiences for Undergraduates (REU) in Psychology and Neuroscience"
   },
@@ -4507,6 +5760,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "Virginia Commonwealth University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "VA",
    "title": "REU Site: in Magnetics"
   },
@@ -4515,14 +5773,37 @@
    "exp_date": "2027-07-31",
    "hints": [],
    "institution": "Kansas State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "KS",
    "title": "REU Site: Research Experiences for Undergraduates in Chemistry at Kansas State University"
+  },
+  {
+   "award_id": "2349705",
+   "exp_date": "2028-03-31",
+   "hints": [],
+   "institution": "Texas A&M Engineering Experiment Station",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "TX",
+   "title": "REU Site: Multifunctional Materials"
   },
   {
    "award_id": "2349713",
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "University of Texas at Arlington",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Animal Language Processing and Understanding"
   },
@@ -4531,6 +5812,11 @@
    "exp_date": "2027-05-31",
    "hints": [],
    "institution": "The University of Texas Rio Grande Valley",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU SITE: Interdisciplinary Research Experience for Undergraduates in Materials Science and Engineering at UTRGV"
   },
@@ -4539,6 +5825,11 @@
    "exp_date": "2027-06-30",
    "hints": [],
    "institution": "William Marsh Rice University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU site: Research at the interface between engineering and medicine (ENGMED)"
   },
@@ -4547,6 +5838,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Oregon State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OR",
    "title": "REU Site: Robots in the Real World"
   },
@@ -4555,6 +5851,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Montana State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MT",
    "title": "REU Site: Elevating Culturally Relevant Chemistry"
   },
@@ -4563,6 +5864,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "Oregon State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OR",
    "title": "REU Site: Engineering for Bouncing Back Better \u2014 Integrating Resiliency and Engineering Disciplines Through Systems Thinking"
   },
@@ -4571,6 +5877,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "University of California - Merced",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: Interdisciplinary Biological Engineering and Science Training (I-BEST)"
   },
@@ -4579,6 +5890,11 @@
    "exp_date": "2027-04-30",
    "hints": [],
    "institution": "University of Wyoming",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WY",
    "title": "REU Site: A Community College Based REU Site for the Wyoming Region"
   },
@@ -4587,6 +5903,11 @@
    "exp_date": "2027-05-31",
    "hints": [],
    "institution": "University of Wyoming",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WY",
    "title": "REU Site: Controlled Environment Agriculture (CEAfREU)"
   },
@@ -4611,6 +5932,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "University of California-San Diego Scripps Inst of Oceanography",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: Jane Teranes - Scripps Undergraduate Research Fellowship program"
   },
@@ -4619,6 +5945,11 @@
    "exp_date": "2027-03-31",
    "hints": [],
    "institution": "University of Wyoming",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WY",
    "title": "REU Site: Design, Create, and Innovate 3-Dimensional User Interfaces to Improve Human Sensory and Motor Performance in Virtual Environments (HUMANS MOVE)"
   },
@@ -4627,6 +5958,11 @@
    "exp_date": "2027-02-28",
    "hints": [],
    "institution": "Northern Arizona University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AZ",
    "title": "REU Site: Astronomy and Planetary Science research in Flagstaff, Arizona"
   },
@@ -4635,6 +5971,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "University of Nebraska-Lincoln",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NE",
    "title": "REU Site: Undergraduate Research Opportunities in Biomedical Engineering Devices at the University of Nebraska-Lincoln"
   },
@@ -4643,6 +5984,11 @@
    "exp_date": "2027-08-31",
    "hints": [],
    "institution": "University of Nebraska-Lincoln",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NE",
    "title": "REU Site: Sustainability and Resilience of Civil and Environmental Infrastructure in Rural Areas"
   },
@@ -4651,6 +5997,11 @@
    "exp_date": "2027-01-31",
    "hints": [],
    "institution": "Regents of the University of Michigan - Flint",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MI",
    "title": "Research Experience for Undergraduates in Digital Accessibility"
   },
@@ -4659,6 +6010,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "Purdue University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-08"
+   },
    "state": "IN",
    "title": "REU Site: Enhancing Undergraduate Experiences in Data and Mobile Cloud Security"
   },
@@ -4667,6 +6023,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "Kent State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OH",
    "title": "REU Site: Math REU at Kent State"
   },
@@ -4675,6 +6036,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Colorado State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CO",
    "title": "REU Site: Program in Molecular Biosciences"
   },
@@ -4683,6 +6049,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Washington University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MO",
    "title": "REU Site - Plant and Microbial Bioscience for a Sustainable Future"
   },
@@ -4691,6 +6062,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Rochester Institute of Tech",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Computational Sensing for Human-centered AI"
   },
@@ -4699,6 +6075,11 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "Regents of the University of Michigan - Ann Arbor",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MI",
    "title": "REU Site: Michigan Summer Program in Cognition and Early Development (MSPICED)"
   },
@@ -4707,6 +6088,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "University of South Florida",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Hardware Security"
   },
@@ -4715,6 +6101,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "Boise State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "ID",
    "title": "REU Site: Materials for Society"
   },
@@ -4723,6 +6114,11 @@
    "exp_date": "2028-12-31",
    "hints": [],
    "institution": "Regents of the University of Michigan - Dearborn",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MI",
    "title": "REU Site: Interdisciplinary Research Experiences in Urban Watershed Science"
   },
@@ -4731,6 +6127,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "University of Washington",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WA",
    "title": "REU Site: Novel Genome-Scale Technologies and Big Data Science"
   },
@@ -4739,14 +6140,37 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "The Children's Hospital of Philadelphia",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site: Injury Science Research Experience for Undergraduates"
+  },
+  {
+   "award_id": "2446653",
+   "exp_date": "2028-05-31",
+   "hints": [],
+   "institution": "University of Rochester",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "NY",
+   "title": "REU Site in Physics, Astrophysics, and Optics at Rochester"
   },
   {
    "award_id": "2446660",
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "University of Wisconsin-Stout",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WI",
    "title": "DoD ASSURE-REU Site: Applied Knowledge in Water Quality"
   },
@@ -4755,6 +6179,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "Tuskegee University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AL",
    "title": "REU Site: Tuskegee University Research Experience for Undergraduates in Nano-Bio Materials Science and Engineering"
   },
@@ -4763,6 +6192,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "Lehigh University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site: Research Experience for Undergraduates in Physics at Lehigh University"
   },
@@ -4771,6 +6205,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "Wake Forest University School of Medicine",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NC",
    "title": "REU Site: Imaging and Mechanics-based Projects on Accidental Cases of Trauma (IMPACT)"
   },
@@ -4779,6 +6218,11 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "University of Pennsylvania",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site: Summer Research Experiences in the Interconnected Mind"
   },
@@ -4787,6 +6231,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "Clemson University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "SC",
    "title": "REU Site: DESSA (Deep Eutectic Solvents, from Synthesis to Applications)"
   },
@@ -4795,6 +6244,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "University of Southern California",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: The Face and Mind of Artificial Intelligence"
   },
@@ -4803,6 +6257,11 @@
    "exp_date": "2029-04-30",
    "hints": [],
    "institution": "Michigan State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MI",
    "title": "REU Site: Research Experiences for Undergraduates in Physics"
   },
@@ -4811,6 +6270,11 @@
    "exp_date": "2028-01-31",
    "hints": [],
    "institution": "University of Washington",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WA",
    "title": "REU Site: Quantum Information Science and Engineering"
   },
@@ -4819,6 +6283,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Yale University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CT",
    "title": "REU Site: Research Training in Systems and Quantitative Biology"
   },
@@ -4827,14 +6296,37 @@
    "exp_date": "2028-10-31",
    "hints": [],
    "institution": "Northwestern University at Chicago",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IL",
    "title": "REU SITE: RESEARCH EXPERIENCE FOR UNDERGRADUATES IN NANOSCALE SCIENCE AND ENGINEERING"
+  },
+  {
+   "award_id": "2446952",
+   "exp_date": "2028-09-30",
+   "hints": [],
+   "institution": "Middle Tennessee State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "TN",
+   "title": "REU Site: Advancing InterDisciplinary Education Research in STEM"
   },
   {
    "award_id": "2446983",
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University of Florida",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Engineering for Healthcare"
   },
@@ -4843,6 +6335,11 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "University of Denver",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CO",
    "title": "REU Site: Summer Engineering Research Experiences in Power and Energy Systems for Smart Cities"
   },
@@ -4851,6 +6348,13 @@
    "exp_date": "2028-01-31",
    "hints": [],
    "institution": "Salisbury University",
+   "official": {
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-09",
+    "outcome": "confirmed",
+    "quote": "The National Science Foundation (NSF) Research Experiences for Undergraduates (REU) Explore Emerging Computing in Science and Engineering (EXERCISE) program is an interdisciplinary project that explores emerging paradigms in parallel computing with data and compute-intensive applications in science",
+    "url": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/undergraduate-research.aspx"
+   },
    "state": "MD",
    "title": "REU Site: EXERCISE - Explore Emerging Computing in Science and Engineering"
   },
@@ -4859,6 +6363,11 @@
    "exp_date": "2028-02-29",
    "hints": [],
    "institution": "Worcester Polytechnic Institute",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MA",
    "title": "REU Site: Center for Early Research Experiences in Functional Materials"
   },
@@ -4867,6 +6376,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Purdue University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IN",
    "title": "REU Site: Genetic and Biochemical Analysis of Proteins"
   },
@@ -4875,6 +6389,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Columbia University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Plasma Physics, Plasma Astrophysics, and Fusion at Columbia"
   },
@@ -4883,6 +6402,11 @@
    "exp_date": "2028-12-31",
    "hints": [],
    "institution": "South Dakota State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "SD",
    "title": "REU Site: Pioneering Opportunities Within Energy & Resource Systems for Undergraduate Research (POWER-UP)"
   },
@@ -4891,6 +6415,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Northwestern University at Chicago",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IL",
    "title": "REU Site: Artificial Intelligence, Security, and Privacy"
   },
@@ -4899,6 +6428,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "University of Hawaii",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "HI",
    "title": "REU HIIAKA: Regeneration and Resilience of Socioecological Island Ecosystems"
   },
@@ -4907,6 +6441,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University of Massachusetts, Dartmouth",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MA",
    "title": "REU Site: Advanced Interdisciplinary Materials Research for Maritime Applications"
   },
@@ -4915,6 +6454,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Brown University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "RI",
    "title": "REU Site: Artificial Intelligence for Computational Creativity"
   },
@@ -4923,6 +6467,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Trustees of Boston University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MA",
    "title": "REU Site: Translational Biophotonics"
   },
@@ -4931,6 +6480,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site: Research in Advanced Propulsion and Power Generation Technologies"
   },
@@ -4939,6 +6493,11 @@
    "exp_date": "2028-11-30",
    "hints": [],
    "institution": "West Virginia University Research Corporation",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WV",
    "title": "REU Site: Translational Research in Behavior Science"
   },
@@ -4964,10 +6523,28 @@
    "title": "REU Site: Algebra, Combinatorics, and Statistics"
   },
   {
+   "award_id": "2447234",
+   "exp_date": "2028-09-30",
+   "hints": [],
+   "institution": "Regents of the University of Idaho",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "ID",
+   "title": "REU Site: Research experiences for undergraduates in autonomous unmanned vehicles for environmental monitoring and sampling in a changing climate (REU-AUV)"
+  },
+  {
    "award_id": "2447266",
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Mississippi State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MS",
    "title": "REU Site: Cybersecurity in Emerging Technologies"
   },
@@ -4976,6 +6553,11 @@
    "exp_date": "2028-07-31",
    "hints": [],
    "institution": "University of Nebraska at Omaha",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NE",
    "title": "REU Site: REU@UNO - An REU Site on Security and Artificial Intelligence/Machine Learning for the Internet of Things"
   },
@@ -4984,6 +6566,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Michigan State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MI",
    "title": "REU Site: Plant Genomics @ Michigan State University"
   },
@@ -4992,6 +6579,11 @@
    "exp_date": "2028-10-31",
    "hints": [],
    "institution": "University of New Haven",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CT",
    "title": "REU Site: Building a Greener Future: Sustainable Construction Research for Empowering Students with Learning Disabilities"
   },
@@ -5000,14 +6592,37 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "Texas A&M University-San Antonio",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "NSF REU: INSPIRE: Increasing Student Participation in Research Experiences"
+  },
+  {
+   "award_id": "2447307",
+   "exp_date": "2028-04-30",
+   "hints": [],
+   "institution": "Brigham Young University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
+   "state": "UT",
+   "title": "REU Site: Robotic Pioneers--Empowering Undergraduates to Conquer Extreme Environments"
   },
   {
    "award_id": "2447314",
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "University of Chicago",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IL",
    "title": "REU Site: AI and Science Summer Lab: advancing AI-enabled scientific discovery across the physical and biological sciences"
   },
@@ -5016,6 +6631,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "Woods Hole Oceanographic Institution",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MA",
    "title": "REU Site: Ocean Science & Engineering at Woods Hole Oceanographic Institution, 2025-2027 Program"
   },
@@ -5024,6 +6644,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "University of Wisconsin-Madison",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WI",
    "title": "REU Site: Astronomy and Astrophysics at the University of Wisconsin-Madison"
   },
@@ -5032,6 +6657,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Marist College",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Statistical Mathematics and Research Training (SMART)"
   },
@@ -5040,6 +6670,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "Rutgers University New Brunswick",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NJ",
    "title": "REU Site: DIMACS REU in Algorithms from Foundations to Applications"
   },
@@ -5048,6 +6683,11 @@
    "exp_date": "2028-11-30",
    "hints": [],
    "institution": "University of Pittsburgh",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site: Interdisciplinary Training in the Learning Sciences"
   },
@@ -5056,6 +6696,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "Union College",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "robots_blocked",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Engineering research in a liberal arts and entrepreneurship context"
   },
@@ -5064,6 +6709,11 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "Purdue University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-08"
+   },
    "state": "IN",
    "title": "REU Site: Research Experience for Undergraduates in Built Environment Decarbonization"
   },
@@ -5072,6 +6722,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "University of California-Riverside",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: Next generation plant biology and plant-microbe interactions"
   },
@@ -5080,6 +6735,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University Enterprises Corporation at CSUSB",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "Collaborative Research: REU Site: DEsigning Sedimentation and Tectonics Research Experiences for Student Success (DE-STRESS)"
   },
@@ -5088,6 +6748,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University of Cincinnati",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OH",
    "title": "Collaborative Research: REU Site: DEsigning Sedimentation and Tectonics Research Experiences for Student Success (DE-STRESS)"
   },
@@ -5096,6 +6761,11 @@
    "exp_date": "2027-11-30",
    "hints": [],
    "institution": "University of Southern California",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: Robotics and Autonomous Systems"
   },
@@ -5121,6 +6791,11 @@
    "exp_date": "2028-07-31",
    "hints": [],
    "institution": "University of California-Irvine",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: Chemistry Summer Undergraduate Research Fellowship (Chem-SURF) Program at UCI"
   },
@@ -5129,6 +6804,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "Chicago Horticultural Society",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IL",
    "title": "REU Site: Plant Biology & Conservation Research Experiences for Undergraduates - From Genes to Ecosystems"
   },
@@ -5137,6 +6817,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Syracuse University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Undergraduate Research in Chemistry at Syracuse University"
   },
@@ -5145,6 +6830,17 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "Florida Atlantic University",
+   "official": {
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-09",
+    "deadline": {
+     "date": "2027-03-12",
+     "quote": "Application Deadline: March 12, 2027"
+    },
+    "outcome": "confirmed",
+    "quote": "Florida Atlantic\u2019s REU in Sensing and Smart Systems is supported through National Science Foundation award #CNS-2447437.",
+    "url": "https://www.fau.edu/research/smart/reu/"
+   },
    "state": "FL",
    "title": "REU Site: CNS: Sensing and Smart Systems"
   },
@@ -5153,6 +6849,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University of Massachusetts Amherst",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MA",
    "title": "REU Site: RIDE - Research for Undergraduates in Transportation Engineering"
   },
@@ -5161,6 +6862,11 @@
    "exp_date": "2028-07-31",
    "hints": [],
    "institution": "University of North Carolina at Chapel Hill",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NC",
    "title": "REU Site: Exploring the FABRIC Research Instrument to Catalyze Multi-disciplinary Research in Networks, Distributed Systems, and Emerging CyberInfrastructure (CI) Applications"
   },
@@ -5190,6 +6896,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Cleveland State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OH",
    "title": "REU Site: RE@CSU Rehabilitation Engineering"
   },
@@ -5198,6 +6909,11 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "Virginia Commonwealth University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "VA",
    "title": "REU Site: Digital Forensic Research on Emerging Computing Environments"
   },
@@ -5206,6 +6922,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "Iowa State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IA",
    "title": "REU Site: Launching Aerospace\u2019s Undergraduates into the Next Chapter \u2013 Space Technology (LAUNCH-SPACE)"
   },
@@ -5214,6 +6935,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "University of Maryland, College Park",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MD",
    "title": "REU Site: Combinatorics, Algorithms, and AI applied to Real Problems (CAAR)"
   },
@@ -5222,6 +6948,11 @@
    "exp_date": "2028-01-31",
    "hints": [],
    "institution": "Iowa State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IA",
    "title": "REU SITE: Research Experience for Undergraduates in Translational Applications of AI to Engineering (REU-TrACE)"
   },
@@ -5230,6 +6961,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Texas A&M University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Opportunities for Growth and Research in Nuclear Science at the Texas A&M Cyclotron Institute"
   },
@@ -5238,6 +6974,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "University of Alabama Tuscaloosa",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AL",
    "title": "REU Site: Multidisciplinary Polymer Exploration for Undergraduate STEM Researchers"
   },
@@ -5261,6 +7002,11 @@
    "exp_date": "2028-01-31",
    "hints": [],
    "institution": "Carnegie Mellon University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site in Software Engineering (REUSE) at Carnegie Mellon University"
   },
@@ -5269,6 +7015,13 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "James Madison University",
+   "official": {
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-09",
+    "outcome": "confirmed",
+    "quote": "The Department of Chemistry and Biochemistry at JMU hosts an REU site that integrates Deaf, hearing and sign language interpreting students in chemical research. This program is funded by the National Science Foundation Division of Chemistry ( CHE-2447503 ). Participants include Deaf and hard-of-hea",
+    "url": "https://www.jmu.edu/chemistry/research/reu/index.shtml"
+   },
    "state": "VA",
    "title": "REU Site: A Summer Research Program that Integrates Deaf, Hearing and Sign Language Interpreting Students to Advance Chemistry Research and to Enhance Community Outreach"
   },
@@ -5277,6 +7030,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University of Florida",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "FL",
    "title": "REU Site: Assured Autonomy and Networking"
   },
@@ -5285,6 +7043,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "West Virginia University Research Corporation",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WV",
    "title": "Collaborative Research: REU Site: Research Experience in Digital Twins of Road Infrastructure"
   },
@@ -5293,6 +7056,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University of Wisconsin-Madison",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WI",
    "title": "Collaborative Research: REU Site: Research Experience in Digital Twins of Road Infrastructure"
   },
@@ -5301,6 +7069,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Purdue University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-08"
+   },
    "state": "IN",
    "title": "REU Site: Purdue Undergraduate Research Experiences for Plant Biology and Data Science (PURE-PD)"
   },
@@ -5309,6 +7082,11 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "University of Tulsa",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "OK",
    "title": "REU Site: Materials for Energy Transition"
   },
@@ -5317,6 +7095,11 @@
    "exp_date": "2029-06-30",
    "hints": [],
    "institution": "University of California-San Diego",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: Technologies for Community-Driven Design"
   },
@@ -5325,6 +7108,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University of Colorado at Boulder",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CO",
    "title": "REU Site: Solar and Space Physics with the Boulder Solar Alliance"
   },
@@ -5333,6 +7121,11 @@
    "exp_date": "2028-06-30",
    "hints": [],
    "institution": "Indiana University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IN",
    "title": "REU Site: Research Experiences for Undergraduates in Mathematics at Indiana University"
   },
@@ -5341,6 +7134,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Texas A&M University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Chemistry for a Changing Gulf Coast"
   },
@@ -5349,6 +7147,17 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "New York Institute of Technology",
+   "official": {
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-09",
+    "deadline": {
+     "date": "2026-02-24",
+     "quote": "Application deadline : February 24, 2026"
+    },
+    "outcome": "confirmed",
+    "quote": "Research on Computing and Engineering for Safe and Healthy Digital Environment",
+    "url": "https://www.nyit.edu/academics/engineering-and-computing-sciences/research/research-experiences-for-undergraduates-reu/"
+   },
    "state": "NY",
    "title": "REU Site: Computing and Engineering for Safe and Healthy Digital Environment"
   },
@@ -5357,6 +7166,11 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "Auburn University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AL",
    "title": "REU Site: Applied Terrestrial Ecology of a Biodiversity Hotspot"
   },
@@ -5365,6 +7179,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "University of Kansas Center for Research Inc",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "KS",
    "title": "REU Site: The Stressed Life of Cells"
   },
@@ -5373,6 +7192,11 @@
    "exp_date": "2028-03-31",
    "hints": [],
    "institution": "Syracuse University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Interactive Biomaterials"
   },
@@ -5381,6 +7205,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Indiana University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "IN",
    "title": "REU site: Animal Behavior in Context"
   },
@@ -5389,6 +7218,11 @@
    "exp_date": "2028-07-31",
    "hints": [],
    "institution": "Texas A&M University Corpus Christi",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: Applied Computing Research in Unmanned Aerial Systems"
   },
@@ -5397,6 +7231,11 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "North Carolina State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NC",
    "title": "REU Site: Textiles of Tomorrow: Equipping the Next Generation to Design a Sustainable Future"
   },
@@ -5405,6 +7244,11 @@
    "exp_date": "2028-06-30",
    "hints": [],
    "institution": "CUNY New York City College of Technology",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Research Experiences for Undergraduates in Satellite and Ground-Based Remote Sensing--Fundamental Preparation and Advanced Applications"
   },
@@ -5413,6 +7257,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University of California-Santa Cruz",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: The Lamat Summer Research Program on High Performance Computing in Astrophysics"
   },
@@ -5421,6 +7270,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "University of Rochester",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Computational Methods for Understanding Music, Media and Minds"
   },
@@ -5429,6 +7283,11 @@
    "exp_date": "2028-04-30",
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site: Integration of Biology and Materials in Chemical Engineering"
   },
@@ -5437,6 +7296,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University of Mississippi",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MS",
    "title": "REU Site: Ole Miss Physical Chemistry Summer Research Program REU"
   },
@@ -5445,6 +7309,11 @@
    "exp_date": "2027-12-31",
    "hints": [],
    "institution": "Rochester Institute of Tech",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: Trustworthy AI"
   },
@@ -5453,6 +7322,11 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "North Carolina State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NC",
    "title": "REU Site: Research Experiences in Innovative Computer Science and Artificial Intelligence Education"
   },
@@ -5461,6 +7335,11 @@
    "exp_date": "2028-12-31",
    "hints": [],
    "institution": "Washington University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MO",
    "title": "Collaborative Research: REU Site: Research Opportunities in Rock Deformation"
   },
@@ -5469,6 +7348,11 @@
    "exp_date": "2028-12-31",
    "hints": [],
    "institution": "University of California-Santa Cruz",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "Collaborative Research: REU Site: Research Opportunities in Rock Deformation"
   },
@@ -5477,6 +7361,11 @@
    "exp_date": "2028-12-31",
    "hints": [],
    "institution": "University of Minnesota-Twin Cities",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MN",
    "title": "Collaborative Research: REU Site: Research Opportunities in Rock Deformation"
   },
@@ -5485,6 +7374,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "University of Pittsburgh",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "PA",
    "title": "REU Site: Enhancing Knowledge Integration Through Undergraduate Research - Particle-based Functional Material for Energy, Sustainability, and Biomedicine"
   },
@@ -5493,6 +7387,11 @@
    "exp_date": "2027-12-31",
    "hints": [],
    "institution": "University of Delaware",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "DE",
    "title": "REU Site: Summer REU Program in Marine Science at the University of Delaware"
   },
@@ -5501,6 +7400,11 @@
    "exp_date": "2028-12-31",
    "hints": [],
    "institution": "Clemson University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "SC",
    "title": "REU Site: Integrating Machine Learning and Causal Principles for Civil and Environmental Engineers"
   },
@@ -5509,6 +7413,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "South Dakota School of Mines and Technology",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "SD",
    "title": "REU Site: Back to the Future - Metallurgical and Materials Engineering Summer Program"
   },
@@ -5517,6 +7426,11 @@
    "exp_date": "2028-07-31",
    "hints": [],
    "institution": "West Virginia University Research Corporation",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "WV",
    "title": "REU Site: Rural Appalachia REsearch in bioSensing Technology (RAREST)"
   },
@@ -5525,6 +7439,11 @@
    "exp_date": "2028-09-30",
    "hints": [],
    "institution": "Auburn University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AL",
    "title": "REU Site: Study of transport phenomena in engineered materials"
   },
@@ -5533,6 +7452,11 @@
    "exp_date": "2028-10-31",
    "hints": [],
    "institution": "University of North Dakota Main Campus",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "ND",
    "title": "REU Site: Genes & the Environment"
   },
@@ -5541,6 +7465,13 @@
    "exp_date": "2028-11-30",
    "hints": [],
    "institution": "Southern Methodist University",
+   "official": {
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-09",
+    "outcome": "confirmed",
+    "quote": "Advancing Data Science in the Public Interest",
+    "url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu"
+   },
    "state": "TX",
    "title": "REU Site: Advancing Data Science in the Public Interest"
   },
@@ -5549,6 +7480,11 @@
    "exp_date": "2028-01-31",
    "hints": [],
    "institution": "Marine Environmental Sciences Consortium",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "AL",
    "title": "REU Site: Research experiences in marine and estuarine disturbance ecology of the Gulf Coast"
   },
@@ -5557,6 +7493,11 @@
    "exp_date": "2028-06-30",
    "hints": [],
    "institution": "University of Southern Mississippi",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-08"
+   },
    "state": "MS",
    "title": "REU Site: Deep Learning for Dynamical Systems in Biological and Physical Sciences"
   },
@@ -5565,6 +7506,11 @@
    "exp_date": "2028-11-30",
    "hints": [],
    "institution": "The University of Texas Rio Grande Valley",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "TX",
    "title": "REU Site: UT Rio Grande Valley REU Program on Applied Mathematics and Computational and Data Science (AMCADS)"
   },
@@ -5573,6 +7519,11 @@
    "exp_date": "2027-12-31",
    "hints": [],
    "institution": "Gulf of Maine Research Institute",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "ME",
    "title": "REU Site: Interdisciplinary research in the Gulf of Maine"
   },
@@ -5581,6 +7532,13 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Cold Spring Harbor Laboratory",
+   "official": {
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-09",
+    "outcome": "confirmed",
+    "quote": "NSF funds a large number of research opportunities for undergraduate students through its REU Sites program. An REU Site consists of a group of ten or so undergraduates who work in the research programs of the host institution. Each student is associated with a specific research project, where he/sh",
+    "url": "https://www.cshl.edu/education/undergraduate-research-program/reu-program-alumni/"
+   },
    "state": "NY",
    "title": "REU SITE: CSHL NSF-REU Bioinformatics and Computational Neuroscience Summer Undergraduate Program"
   },
@@ -5589,6 +7547,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "Georgia Tech Research Corporation",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "GA",
    "title": "REU Site: Human Neuroscience Techniques and Training"
   },
@@ -5597,6 +7560,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "Gallaudet University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "DC",
    "title": "REU Accessible Information and Communication Technologies"
   },
@@ -5605,6 +7573,11 @@
    "exp_date": "2028-05-31",
    "hints": [],
    "institution": "New York University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "NY",
    "title": "REU Site: in Neural Science"
   },
@@ -5613,6 +7586,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "Regents of the University of Idaho",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "ID",
    "title": "REU Site: Intelligent Manufacturing for a Sustainable Energy Future"
   },
@@ -5621,6 +7599,11 @@
    "exp_date": "2028-07-31",
    "hints": [],
    "institution": "University of Southern California",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "CA",
    "title": "REU Site: SRAII: Safe and Reliable AI and the Internet"
   },
@@ -5629,6 +7612,11 @@
    "exp_date": "2028-08-31",
    "hints": [],
    "institution": "Mississippi State University",
+   "official": {
+    "checked_at": "2026-12-09",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-08"
+   },
    "state": "MS",
    "title": "REU Site: Environmental Focus in Food, Energy and Water Security"
   },
@@ -5744,6 +7732,14 @@
    "institution": "Louisiana State University",
    "state": "LA",
    "title": "REU Site: Interdisciplinary Research Experience in Computational Sciences"
+  },
+  {
+   "award_id": "2447813",
+   "exp_date": "2028-05-31",
+   "hints": [],
+   "institution": "University of Nebraska-Lincoln",
+   "state": "NE",
+   "title": "REU Site: Research Experiences for Undergraduates in Chemical Assembly at the University of Nebraska"
   },
   {
    "award_id": "2447817",
