@@ -19,16 +19,17 @@
  },
  {
   "programme_id": "scholarship-knight-hennessy",
-  "verified_at": "2026-08-29T00:00:00Z",
-  "verified_by": "manual-ai",
-  "deadline": "2026-10-06",
+  "verified_at": "2026-12-09T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-23",
   "official_url": "https://knight-hennessy.stanford.edu/admission",
   "official_evidence": {
-   "deadline": {
-    "quote": "The application closes on October 6, 2026, at 1 pm, Pacific Time.",
+   "status": {
+    "quote": "The KHS application to join the 2027 cohort is now closed. The KHS application to join the 2028 cohort will open in June 2027.",
     "url": "https://knight-hennessy.stanford.edu/admission"
    }
-  }
+  },
+  "programme_status": "upcoming"
  },
  {
   "programme_id": "scholarship-daad",
@@ -66,8 +67,9 @@
  },
  {
   "programme_id": "scholarship-erasmus-mundus-joint-masters",
-  "verified_at": "2026-08-29T00:00:00Z",
-  "verified_by": "manual-ai",
+  "verified_at": "2026-12-09T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-23",
   "eligibility": "Students from all over the world are welcome.",
   "funding": "Scholarships cover your participation costs and contribute to travel, visa, a living allowance",
   "official_url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters",
@@ -77,7 +79,7 @@
     "url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters"
    },
    "funding": {
-    "quote": "Scholarships cover your participation costs and contribute to travel, visa, a living allowance",
+    "quote": "Scholarships cover your participation costs and contribute to travel visa a living allowance",
     "url": "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters"
    }
   }

@@ -15,48 +15,58 @@
   },
   {
     "programme_id": "sequoia-oss-fellowship",
-    "programme_status": "open",
+    "programme_status": "rolling",
     "official_evidence": {
       "status": {
         "quote": "We will take applications and accept fellows on a rolling basis.",
         "url": "https://www.sequoiacap.com/oss"
       }
-    }
+    },
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://sequoiacap.com/oss"
   },
   {
     "programme_id": "djangonaut-space",
-    "verified_at": "2026-08-25",
-    "verified_by": "manual-verification",
-    "programme_status": "open",
-    "opening_date": "2026-08-14",
-    "deadline": "2026-09-06",
-    "eligibility": "Open to community members who want to level up their Django code contributions; no stipend (free program).",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "programme_status": "opening_soon",
+    "opening_date": "2027-02-01",
+    "deadline": "2027-02-23",
+    "eligibility": "Community members who want to level up their Django code contributions; free programme, no stipend.",
     "funding": "Not stated (free program)",
     "official_url": "https://djangonaut.space/sessions/",
-    "application_url": "https://djangonaut.space/survey/session-7-application/response/create/",
+    "application_url": "https://djangonaut.space/sessions/",
     "official_evidence": {
       "status": {
-        "quote": "These sessions are limited to those who are accepted from an application process. If a session is accepting applications, you'll see an Apply button.",
+        "quote": "Applications Open Feb 01, 2027 Applications Close Feb 23, 2027 Starts Mar 22, 2027",
         "url": "https://djangonaut.space/sessions/"
       },
       "opening_date": {
-        "quote": "2026 Session 7 ... Applications Open Aug 14, 2026",
+        "quote": "Applications Open Feb 01, 2027",
         "url": "https://djangonaut.space/sessions/"
       },
       "deadline": {
-        "quote": "Applications Close Sep 06, 2026",
+        "quote": "Applications Close Feb 23, 2027",
         "url": "https://djangonaut.space/sessions/"
       },
       "eligibility": {
-        "quote": "This is an 8-week group mentoring program where individuals will work self-paced in a semi-structured learning environment.",
+        "quote": "Djangonauts are members of the community who wish to level up their current Django code contributions and potentially take on leadership roles in Django in the future.",
         "url": "https://djangonaut.space/sessions/"
       },
       "funding": {
         "quote": "Djangonaut Space is a free, 8-week group mentoring program where individuals will work self-paced in a semi-structured learning environment.",
         "url": "https://djangonaut.space/"
+      },
+      "program_dates": {
+        "quote": "Applications Open Feb 01, 2027 Applications Close Feb 23, 2027 Starts Mar 22, 2027",
+        "url": "https://djangonaut.space/sessions/"
       }
     },
-    "verification_note": "Session 7 applications open 2026-08-14, close 2026-09-06 (program starts Oct 12, 2026). Verified from official sessions page 2026-08-25."
+    "verification_note": "2027 Session 8: applications open 2027-02-01, close 2027-02-23, programme starts 2027-03-22. Verified from the official sessions page 2026-12-09 (page shows no active session).",
+    "program_start": "2027-03-22"
   },
   {
     "programme_id": "social-winter-of-code",
@@ -94,22 +104,18 @@
   },
   {
     "programme_id": "24-pull-requests",
-    "verified_at": "2026-08-25",
-    "verified_by": "manual-verification",
-    "programme_status": "opening_soon",
-    "opening_date": "2026-12-01",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2026-12-26",
+    "programme_status": "open",
     "official_url": "https://24pullrequests.com/",
     "official_evidence": {
       "status": {
-        "quote": "24 Pull Requests is finished for 2025 ... See you on December 1st, 2026, Happy Hacking!",
-        "url": "https://24pullrequests.com/"
-      },
-      "opening_date": {
-        "quote": "See you on December 1st, 2026",
+        "quote": "This year we are encouraging organisers around the world to hold 24 Pull Requests hack events. Get involved this holiday season.",
         "url": "https://24pullrequests.com/"
       }
     },
-    "verification_note": "Annual Dec 1-24 open-source contribution challenge; 2025 edition finished, next edition announced for December 1, 2026. Verified 2026-08-25."
+    "verification_note": "Annual December open-source contribution challenge; the official page is live for the 2026 edition (no dates stated on it). Re-check due before the edition ends. Verified 2026-12-09."
   },
   {
     "programme_id": "sktime-mentorship",
@@ -138,19 +144,20 @@
   },
   {
     "programme_id": "ethereum-protocol-fellowship",
-    "verified_at": "2026-08-25",
-    "verified_by": "manual-verification",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
     "programme_status": "closed",
-    "eligibility": "Fully permissionless - anyone can join; 5-month commitment.",
+    "eligibility": "Fully permissionless: anyone can participate; 5-month cohort.",
     "funding": "Monthly stipend for selected participants",
     "official_url": "https://ps.ethereum.foundation/fellowship",
     "official_evidence": {
       "status": {
-        "quote": "Applications open annually, typically in April-May for a June cohort start.",
+        "quote": "Applications open annually, typically in April–May for a June cohort start.",
         "url": "https://ps.ethereum.foundation/fellowship"
       },
       "eligibility": {
-        "quote": "EPF is fully permissionless. You can participate, access all resources, and contribute regardless of whether you receive a stipend.",
+        "quote": "You can participate, access all resources, and contribute regardless of whether you receive a stipend.",
         "url": "https://ps.ethereum.foundation/fellowship"
       },
       "funding": {
@@ -158,12 +165,13 @@
         "url": "https://ps.ethereum.foundation/fellowship"
       }
     },
-    "verification_note": "5-month cohort; applications open annually ~April-May for a June start. No open window as of 2026-08-25; recorded closed (next cycle)."
+    "verification_note": "5-month cohort; applications open annually, typically April-May for a June start. No open window as of 2026-12-09; recorded closed (next cycle)."
   },
   {
     "programme_id": "sovereign-tech-fellowship",
-    "verified_at": "2026-08-25",
-    "verified_by": "manual-verification",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
     "programme_status": "closed",
     "deadline": "2026-04-06",
     "eligibility": "Open source maintainers, community managers, and technical writers.",
@@ -183,11 +191,11 @@
         "url": "https://www.sovereign.tech/programs/fellowship"
       },
       "funding": {
-        "quote": "will range from EUR 64,000 to 82,000 per year for a full-time position",
+        "quote": "will range from €64,000 to €82,000 per year for a full-time position",
         "url": "https://www.sovereign.tech/programs/fellowship"
       }
     },
-    "verification_note": "2026 application period ended 2026-04-06; program continues with periodic future recruitment. Recorded closed 2026-08-25."
+    "verification_note": "2026 application period ended 2026-04-06; programme continues with periodic future recruitment. Re-verified closed 2026-12-09."
   },
   {
     "programme_id": "swift-mentorship",
@@ -245,8 +253,9 @@
   },
   {
     "programme_id": "european-summer-of-code",
-    "verified_at": "2026-08-25",
-    "verified_by": "manual-verification",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
     "programme_status": "closed",
     "deadline": "2026-04-30",
     "eligibility": "Contributors new to open source, worldwide.",
@@ -254,11 +263,11 @@
     "official_url": "https://www.esoc.dev/",
     "official_evidence": {
       "status": {
-        "quote": "April 30, 2026 Batch 2 - Applications Close Deadline for Batch 2 applications (18:00 UTC).",
+        "quote": "April 30, 2026 Batch 2 — Applications Close Deadline for Batch 2 applications (18:00 UTC).",
         "url": "https://www.esoc.dev/"
       },
       "deadline": {
-        "quote": "April 30, 2026 Batch 2 - Applications Close",
+        "quote": "April 30, 2026 Batch 2 — Applications Close",
         "url": "https://www.esoc.dev/"
       },
       "eligibility": {
@@ -270,7 +279,7 @@
         "url": "https://www.esoc.dev/"
       }
     },
-    "verification_note": "ESoC 2026 Batch 2 applications closed April 30, 2026; projects started May 25, 2026. Recorded closed 2026-08-25."
+    "verification_note": "ESoC 2026 Batch 2 applications closed April 30, 2026. Re-verified closed 2026-12-09 (page shows only the 2026 timeline)."
   },
   {
     "programme_id": "xorg-evoc",
@@ -302,18 +311,19 @@
   },
   {
     "programme_id": "hacktoberfest",
-    "verified_at": "2026-10-19T00:00:00Z",
-    "verified_by": "manual-official-page",
-    "programme_status": "open",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "programme_status": "closed",
     "official_url": "https://hacktoberfest.com/",
     "application_url": "https://hacktoberfest.com/",
     "official_evidence": {
       "status": {
-        "quote": "Hacktoberfest is a month-long celebration of open source throughout October.",
+        "quote": "Hacktoberfest 2026 wrapped up on October 31st.",
         "url": "https://hacktoberfest.com/"
       }
     },
-    "verification_note": "Hacktoberfest 2026 (October), run by MLH and DEV; swag for online and in-person participation.",
+    "verification_note": "Hacktoberfest 2026 (October, run by MLH and DEV) wrapped up on October 31st; no next date stated on the page.",
     "remote": true,
     "international_eligibility": true
   },
@@ -390,23 +400,29 @@
   },
   {
     "programme_id": "kde-season-of-kde",
-    "verified_at": "2026-10-19T00:00:00Z",
-    "verified_by": "manual-official-page",
-    "programme_status": "closed",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "programme_status": "opening_soon",
     "official_url": "https://season.kde.org/",
     "application_url": "https://season.kde.org/",
     "official_evidence": {
       "status": {
-        "quote": "Deadline for the contributors applications 2026-01-14",
+        "quote": "Start of Season of KDE 2027 2026-12-15 Deadline for the contributors applications 2027-01-14",
+        "url": "https://season.kde.org/"
+      },
+      "opening_date": {
+        "quote": "Start of Season of KDE 2027 2026-12-15",
         "url": "https://season.kde.org/"
       },
       "deadline": {
-        "quote": "Deadline for the contributors applications 2026-01-14",
+        "quote": "Deadline for the contributors applications 2027-01-14",
         "url": "https://season.kde.org/"
       }
     },
-    "verification_note": "Season of KDE 2026 applications closed; the 2026 edition opened 2025-12-15, so expect a similar December window.",
-    "deadline": "2026-01-14"
+    "verification_note": "Season of KDE 2027: start 2026-12-15, contributor applications close 2027-01-14, work starts 2027-01-23.",
+    "opening_date": "2026-12-15",
+    "deadline": "2027-01-14"
   },
   {
     "programme_id": "google-summer-of-code",

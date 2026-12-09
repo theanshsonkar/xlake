@@ -1,17 +1,18 @@
 [
   {
     "programme_id": "grant-otf-internet-freedom-fund",
-    "verified_at": "2026-08-29T00:00:00Z",
-    "verified_by": "manual-ai",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
     "programme_status": "rolling",
-    "eligibility": "Individuals or organizations (for-profit or nonprofit) of all ages irrespective of nationality, creed, or sex are eligible to apply.",
-    "eligibility_qualifier": "Applicants in US trade restriction/export sanction countries are unsupported.",
+    "eligibility": "Individuals aged 18+ or organizations (for-profit or nonprofit), irrespective of nationality, creed or sex.",
+    "eligibility_qualifier": "OTF cannot support applicants in countries under US trade restrictions or export sanctions (OFAC).",
     "funding": "between $10,000 and $900,000 for up to 24 months",
     "official_url": "https://www.opentech.fund/funds/internet-freedom-fund/",
     "application_url": "https://apply.opentech.fund/internet-freedom-fund-concept-note/",
     "official_evidence": {
       "status": {
-        "quote": "Applications are accepted on a rolling basis",
+        "quote": "accepted on a rolling basis",
         "url": "https://www.opentech.fund/funds/internet-freedom-fund/"
       },
       "application": {
@@ -23,25 +24,26 @@
         "url": "https://www.opentech.fund/funds/internet-freedom-fund/"
       },
       "eligibility": {
-        "quote": "Individuals or organizations (for-profit or nonprofit) of all ages irrespective of nationality, creed, or sex are eligible to apply.",
+        "quote": "Individuals ages 18+ or organizations (for-profit or nonprofit) irrespective of nationality, creed, or sex are eligible to apply.",
         "url": "https://www.opentech.fund/funds/internet-freedom-fund/"
       },
       "eligibility_qualifier": {
-        "quote": "Applicants in US trade restriction/export sanction countries are unsupported.",
+        "quote": "OTF is not able to support applicants within countries that the United States has trade restrictions or export sanctions as determined by the U.S. Office of Foreign Assets Control (OFAC).",
         "url": "https://www.opentech.fund/funds/internet-freedom-fund/"
       },
       "funding": {
-        "quote": "between $10,000 and $900,000 for up to 24 months",
+        "quote": "Awards are between $10,000 and $900,000 for up to 24 months.",
         "url": "https://www.opentech.fund/funds/internet-freedom-fund/"
       }
     }
   },
   {
     "programme_id": "grant-ethereum-ecosystem-support-program",
-    "verified_at": "2026-08-29T00:00:00Z",
-    "verified_by": "manual-ai",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
     "eligibility": "We provide support to builders creating public goods for the Ethereum ecosystem.",
-    "eligibility_qualifier": "The program supports free/open-source projects and focuses on builder tools, infrastructure, research, community resources and public goods.",
+    "eligibility_qualifier": "Focuses on infrastructure, research, builder tools and community resources that strengthen the Ethereum protocol and its foundations.",
     "funding": "Financial support is offered through our Wishlist and RFPs",
     "official_url": "https://esp.ethereum.foundation/",
     "official_evidence": {
@@ -50,7 +52,7 @@
         "url": "https://esp.ethereum.foundation/"
       },
       "eligibility_qualifier": {
-        "quote": "The program supports free/open-source projects and focuses on builder tools, infrastructure, research, community resources and public goods.",
+        "quote": "Our focus centers on infrastructure, research, builder tools, and community resources that strengthen Ethereum's protocol and foundations.",
         "url": "https://esp.ethereum.foundation/"
       },
       "funding": {
