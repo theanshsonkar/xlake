@@ -182,6 +182,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-research-www-ccmb-res-in-456643",
+  "programme_id": "research-bench-www-ccmb-res-in-456643",
+  "programme_name": "CCMB Summer Training",
+  "organizer": "CSIR-CCMB",
+  "official_url": "https://www.ccmb.res.in/summer-training-program/",
+  "allowed_path_hints": [
+   "summer-training-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-www-d-umn-edu-bbe826",
   "programme_id": "research-bench-www-d-umn-edu-bbe826",
   "programme_name": "Duluth Mathematics REU",
