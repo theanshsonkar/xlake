@@ -20,7 +20,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from core import deadline_followup as followup
-from core import cycles, date_source, fact_quotes, lifecycle, pagetext, pdftext, recheck, robots, shards
+from core import cycles, date_source, fact_quotes, lifecycle, name_match, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -562,63 +562,10 @@ _PAGE_PROGRAMME_NOUN = re.compile(
 )
 
 
-class _PageEvidence(HTMLParser):
-    """Capture the first title and h1 without changing visible-text parsing."""
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.title = ""
-        self.h1 = ""
-        self._capture = None
-        self._buffer = []
-
-    def handle_starttag(self, tag, attrs):
-        lowered = tag.lower()
-        if lowered == "title" and not self.title and self._capture is None:
-            self._capture = "title"
-            self._buffer = []
-        elif lowered == "h1" and not self.h1 and self._capture is None:
-            self._capture = "h1"
-            self._buffer = []
-
-    def handle_endtag(self, tag):
-        lowered = tag.lower()
-        if self._capture == lowered:
-            value = _clean_quote(" ".join(self._buffer))
-            if self._capture == "title":
-                self.title = value
-            else:
-                self.h1 = value
-            self._capture = None
-            self._buffer = []
-
-    def handle_data(self, data):
-        if self._capture is not None:
-            self._buffer.append(data)
-
-    def finish(self):
-        if self._capture:
-            value = _clean_quote(" ".join(self._buffer))
-            if self._capture == "title":
-                self.title = value
-            else:
-                self.h1 = value
-            self._capture = None
-            self._buffer = []
-
-
 def _page_has_programme_noun(html: str) -> bool:
-    parser = _PageEvidence()
-    try:
-        parser.feed(html or "")
-        parser.close()
-    except (TypeError, ValueError):
-        pass
-    parser.finish()
+    title, h1 = page_subject.headings(html or "")
     visible, _links = _text(html or "")
-    return any(_PAGE_PROGRAMME_NOUN.search(value or "") for value in (
-        parser.title, parser.h1, visible[:3000],
-    ))
+    return any(_PAGE_PROGRAMME_NOUN.search(value or "") for value in (title, h1, visible[:3000]))
 
 
 _MONTH_NUM.update({"jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12})
@@ -911,7 +858,8 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     if international:
         record["international_eligibility"], evidence["international_eligibility"] = "confirmed", _evidence(international, seed["official_url"])
     legacy_eligibility = _quote_with(text, ("eligibility", "eligible", "who can apply"), 4)
-    if legacy_eligibility and not enriched.get("eligibility") and fact_quotes.eligibility_ok(legacy_eligibility):
+    if (legacy_eligibility and not enriched.get("eligibility") and fact_quotes.eligibility_ok(legacy_eligibility)
+            and not page_sections.section_country(html, legacy_eligibility)):
         enriched["eligibility"], enriched["_eligibility_quote"] = enrich.truncate(legacy_eligibility, 200), legacy_eligibility
     _apply_enrichment(record, evidence, enriched, seed, resolved_apply, apply_link, window)
     pattern = detect_opens_pattern(text, seed["official_url"])
@@ -1970,6 +1918,91 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
     return hidden
 
 
+_HUB_GENERIC_WORDS = frozenset(("program", "programme", "scheme"))
+HUB_DUPLICATE_HIDDEN_OK = frozenset(("duplicate_same_category", "duplicate_category", "duplicate_other_category"))
+
+
+def _hub_name_words(row: Dict) -> List[str]:
+    return [w for w in name_match.tokens(row.get("programme_name") or row.get("title")) if w not in _HUB_GENERIC_WORDS]
+
+
+def _url_words(url_key: str) -> List[str]:
+    return name_match.tokens(url_key.split("/", 1)[1] if "/" in url_key else "")
+
+
+def hub_curated_twin(hub: Dict, curated_rows: Iterable[Dict]) -> Optional[Dict]:
+    """The one hand-listed row ``hub`` (a hub-generated seed's row) duplicates, else None.
+
+    Same registrable host, every word of the hub name is a word (or a one-edit typo of a
+    word) of the curated name ("MITACS Gloablink" -> "Mitacs Globalink Research
+    Internship"), and the pages agree: the same official URL, the same name both ways,
+    or the hub URL path names the curated programme (its name words other than the
+    host label; "program"/"programme"/"scheme" are ignored throughout). A level or
+    variant word only the curated name has (Graduate, Post Matric) must also be on the
+    hub name or URL path. Two or more candidates is ambiguous: no twin (a missed
+    duplicate stays served; a wrong merge would hide a real programme)."""
+    hub_key = _normalise_programme_url(hub.get("official_url"))
+    hub_words = _hub_name_words(hub)
+    if not hub_key or len(hub_words) < 2:
+        return None
+    host = registrable_host(hub_key)
+    label = host_label(hub_key)
+    path_words = _url_words(hub_key)
+    found = []
+    for row in curated_rows:
+        key = _normalise_programme_url(row.get("official_url"))
+        if not key or registrable_host(key) != host:
+            continue
+        words = _hub_name_words(row)
+        if not name_match.covers(hub_words, words):
+            continue
+        # A level/variant word only the curated name has must be on the hub page's path too.
+        if any(w in _VARIANT_WORDS and not any(name_match.same_word(w, h) for h in hub_words + path_words)
+               for w in words):
+            continue
+        distinctive = [w for w in words if not name_match.same_word(w, label)]
+        if key == hub_key or name_match.covers(words, hub_words) or name_match.covers(distinctive, path_words):
+            found.append(row)
+    return found[0] if len(found) == 1 else None
+
+
+def hub_curated_duplicates(lake_rows: List[Dict]) -> List[Tuple[Dict, Dict]]:
+    """(hub row, curated row) pairs within one category (``hub_curated_twin``). Hub rows already
+    hidden are skipped. A curated row counts while it is servable (live or unverified) and not
+    hidden, or when it is only hidden as a duplicate (another row serves the programme): a closed
+    curated row never hides a live hub row, so the programme is never left unserved."""
+    by_cat: Dict[str, Tuple[List[Dict], List[Dict]]] = {}
+    for row in lake_rows:
+        if row.get("record_type") != "programme" or row.get("category") not in PROGRAMME_CATEGORIES or row.get("listing_id"):
+            continue
+        hubs, curated = by_cat.setdefault(row["category"], ([], []))
+        if is_hub_discovered(row):
+            if not row.get("hidden_reason"):
+                hubs.append(row)
+        elif ((not row.get("hidden_reason") and lifecycle.servable(row))
+              or row.get("hidden_reason") in HUB_DUPLICATE_HIDDEN_OK):
+            curated.append(row)
+    pairs = []
+    for hubs, curated in by_cat.values():
+        for hub in hubs:
+            twin = hub_curated_twin(hub, curated)
+            if twin is not None:
+                pairs.append((hub, twin))
+    return pairs
+
+
+def hide_hub_duplicates(lake_rows: List[Dict], now: str) -> int:
+    """Withhold a hub-generated row that duplicates a hand-listed programme on the same site
+    (``hub_curated_duplicates``): hidden as duplicate_same_category with ``duplicate_of``. The
+    row stays in the lake; the curated row keeps serving the programme."""
+    pairs = hub_curated_duplicates(lake_rows)
+    for hub, twin in pairs:
+        lifecycle.transition(hub, lifecycle.HIDDEN, now, reason="duplicate_same_category")
+        hub["duplicate_of"] = twin.get("programme_id")
+    print("hide_hub_duplicates: hidden={}".format(len(pairs)), flush=True)
+    return len(pairs)
+
+
 # Owner rule: one owning category per programme, so per-category shards never serve the same programme twice.
 # Fallback order when the name decides nothing: money-for-study (scholarship) before
 # fellowship, so ambiguous programmes (e.g. Fulbright) stay findable as scholarships.
@@ -2514,6 +2547,11 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                         for key in enrich.ENRICH_KEYS:
                             if first_record.get(key) not in (None, "", []) and record.get(key) in (None, "", [], "not_stated", "needs_confirmation"):
                                 record[key] = first_record[key]
+                    if record is not None:
+                        # What the official page itself is about (core.page_subject): only a good
+                        # read of the seed page writes it; the serving gate compares it to the name.
+                        # None (no title or h1) replaces an older record on merge.
+                        record[page_subject.FIELD] = page_subject.capture(html, final_url, seed.get("official_url"))
                 if observation.get("state") == "failed":
                     outcome = "empty"
                 else:
@@ -2643,6 +2681,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     retire_stale_needs_confirmation(config.category, merged, checked_at.date(), now)
     dedupe_across_categories(merged, now)
     dedupe_within_category(merged, now)
+    hide_hub_duplicates(merged, now)
     hide_non_owned(merged, config.category, load_owners(), now)
     _atomic_json(lake_path, merged)
     return {"records": records, "observations": observations, "merged_count": len(merged),
