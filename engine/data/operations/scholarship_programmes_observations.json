@@ -307384,5 +307384,972 @@
   "state": "actionable",
   "reason": "ok",
   "rows": 32
+ },
+ {
+  "source_id": "bench-scholarships-jackierobinson-org-cacba1",
+  "programme_id": "scholarships-bench-jackierobinson-org-cacba1",
+  "official_url": "https://jackierobinson.org/apply/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "on to help answer those questions!. The next session is:. Thursday, December 17, from 7:00-8:00 PM ET. DROP-IN Q&A ROOM. Apply Now. September 1, 2026. Application Open. Application opens. January 14,",
+    "url": "https://jackierobinson.org/apply/"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://connect.jackierobinson.org/apply/?sr=2b0e2158-b8d1-42d8-bf59-cb30db9eb796"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://connect.jackierobinson.org/apply/?sr=2b0e2158-b8d1-42d8-bf59-cb30db9eb796"
+   },
+   "opening_date": {
+    "quote": "September 1, 2026. Application Open.",
+    "url": "https://jackierobinson.org/apply/"
+   },
+   "deadline": {
+    "quote": "on to help answer those questions!. The next session is:. Thursday, December 17, from 7:00-8:00 PM ET. DROP-IN Q&A ROOM. Apply Now. September 1, 2026. Application Open. Application opens. January 14,",
+    "url": "https://jackierobinson.org/apply/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "The Rachel Robinson International Fellowship (RRIF) Program was established in 2008 with a generous grant from the Sheila C.",
+    "url": "https://jackierobinson.org/apply/"
+   },
+   "eligibility": {
+    "quote": "To be eligible to apply for the Jackie Robinson Foundation Scholarship, an applicant must be graduating high school in Spring 2027 and plan to enroll full-time in an accredited four-year college in Fall 2027.",
+    "url": "https://jackierobinson.org/apply/application-faqs/"
+   }
+  }
+ },
+ {
+  "source_id": "scholarship-cls",
+  "programme_id": "scholarship-cls",
+  "official_url": "https://clscholarship.org/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "A Program of the U.",
+    "url": "https://clscholarship.org/"
+   },
+   "programme_name": {
+    "quote": "Critical Language Scholarship Program",
+    "url": "https://clscholarship.org/"
+   },
+   "organizer": {
+    "quote": "U.S. Department of State",
+    "url": "https://clscholarship.org/"
+   },
+   "official_url": {
+    "quote": "https://clscholarship.org/",
+    "url": "https://clscholarship.org/"
+   }
+  }
+ },
+ {
+  "source_id": "scholarship-smart",
+  "programme_id": "scholarship-smart",
+  "official_url": "https://www.smartscholarship.org/smart",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-ieee-pes",
+  "programme_id": "scholarship-ieee-pes",
+  "official_url": "https://ieee-pes.org/pes-scholarship-plus-initiative/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-fulbright-us-student",
+  "programme_id": "scholarship-fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application for the 2027-2028 Competition is now closed.",
+    "url": "https://us.fulbrightonline.org/"
+   }
+  }
+ },
+ {
+  "source_id": "scholarship-ron-brown",
+  "programme_id": "scholarship-ron-brown",
+  "official_url": "https://www.ronbrown.org/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "scholarship-cfl-scholarship",
+  "programme_id": "scholarship-cfl-scholarship",
+  "official_url": "https://www.jkcf.org/our-scholarships/young-scholars-program/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application for the Cooke Young Scholars Program is now closed.",
+    "url": "https://www.jkcf.org/our-scholarships/young-scholars-program/"
+   }
+  }
+ },
+ {
+  "source_id": "scholarship-aauw-intl",
+  "programme_id": "scholarship-aauw-intl",
+  "official_url": "https://www.aauw.org/resources/programs/fellowships-grants/current-opportunities/international/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "scholarship-kc-mahindra",
+  "programme_id": "scholarship-kc-mahindra",
+  "official_url": "https://www.kcmet.org/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed; second-hop evidence from https://www.kcmet.org/what-we-do-Scholarship-Grants.aspx",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The deadline to apply for the scholarship was 30th April 2026, 6 pm.",
+    "url": "https://www.kcmet.org/what-we-do-Scholarship-Grants.aspx"
+   },
+   "deadline": {
+    "quote": "The deadline to apply for the scholarship was 30th April 2026, 6 pm.",
+    "url": "https://www.kcmet.org/what-we-do-Scholarship-Grants.aspx"
+   },
+   "application_url": {
+    "quote": "CLICK HERE TO APPLY",
+    "url": "https://maitsscholarship.kcmet.org/"
+   }
+  }
+ },
+ {
+  "source_id": "scholarship-vidyasaarathi",
+  "programme_id": "scholarship-vidyasaarathi",
+  "official_url": "https://www.vidyasaarathi.co.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-aicte-pragati",
+  "programme_id": "scholarship-aicte-pragati",
+  "official_url": "https://www.aicte-india.org/schemes/students-development-schemes",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 111] Connection refused>"
+ },
+ {
+  "source_id": "scholarship-csir-net",
+  "programme_id": "scholarship-csir-net",
+  "official_url": "https://csirhrdg.res.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-ncert-nts",
+  "programme_id": "scholarship-ncert-nts",
+  "official_url": "https://ncert.nic.in/national-talent-examination.php",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "scholarship-aif-scholarship",
+  "programme_id": "scholarship-aif-scholarship",
+  "official_url": "https://aif.org/our-work/education/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "scholarship-jasso",
+  "programme_id": "scholarship-jasso",
+  "official_url": "https://www.jasso.go.jp/en/ryugaku/scholarship/index.html",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-cambridge-trust",
+  "programme_id": "scholarship-cambridge-trust",
+  "official_url": "https://www.cambridgetrust.org/scholarships/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "scholarship-astar-ngs",
+  "programme_id": "scholarship-astar-ngs",
+  "official_url": "https://www.a-star.edu.sg/Scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "scholarship-denmark-dsp",
+  "programme_id": "scholarship-denmark-dsp",
+  "official_url": "https://ufm.dk/en/education/studying-in-denmark/scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "scholarship-brazil-capes",
+  "programme_id": "scholarship-brazil-capes",
+  "official_url": "https://www.gov.br/capes/en",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-dod-cyber",
+  "programme_id": "scholarship-dod-cyber",
+  "official_url": "https://public.cyber.mil/dcysp/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-aias",
+  "programme_id": "scholarship-aias",
+  "official_url": "https://www.aias.org/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "scholarship-jjwbgsp",
+  "programme_id": "scholarship-jjwbgsp",
+  "official_url": "https://www.worldbank.org/en/programs/scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "This Program is no longer accepting applications.",
+    "url": "https://www.worldbank.org/en/programs/scholarships"
+   }
+  }
+ },
+ {
+  "source_id": "scholarship-unimelb",
+  "programme_id": "scholarship-unimelb",
+  "official_url": "https://scholarships.unimelb.edu.au/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "scholarship-monash",
+  "programme_id": "scholarship-monash",
+  "official_url": "https://www.monash.edu/study/fees-scholarships/scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "scholarship-socialjustice",
+  "programme_id": "scholarship-socialjustice",
+  "official_url": "https://socialjustice.gov.in/schemes/fellowships-and-scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_5xx"
+ },
+ {
+  "source_id": "scholarship-umich-scholar",
+  "programme_id": "scholarship-umich-scholar",
+  "official_url": "https://finaid.umich.edu/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "scholarship-unc-schol",
+  "programme_id": "scholarship-unc-schol",
+  "official_url": "https://studentaid.unc.edu/types-of-aid/scholarships/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-aauw-org-what-we-do-educational-funding-and-awards-c11ce1",
+  "programme_id": "scholarships-hub-www-aauw-org-what-we-do-educational-funding-and-awards-c11ce1",
+  "official_url": "https://www.aauw.org/what-we-do/educational-funding-and-awards/american-fellowships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-abidlabs-github-io-fellowship-1c2af9",
+  "programme_id": "scholarships-hub-abidlabs-github-io-fellowship-1c2af9",
+  "official_url": "https://abidlabs.github.io/fellowship",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-academy-oracle-com-en-about-scholarships-html-969657",
+  "programme_id": "scholarships-hub-academy-oracle-com-en-about-scholarships-html-969657",
+  "official_url": "https://academy.oracle.com/en/about-scholarships.html",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-adobe-com-careers-university-052127",
+  "programme_id": "scholarships-hub-www-adobe-com-careers-university-052127",
+  "official_url": "http://www.adobe.com/careers/university/india-women-tech.html",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-anitaborg-org-awards-grants-pass-it-on-awards-program-f44e0c",
+  "programme_id": "scholarships-hub-anitaborg-org-awards-grants-pass-it-on-awards-program-f44e0c",
+  "official_url": "http://anitaborg.org/awards-grants/pass-it-on-awards-program",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-scholarships-awards-acm-org-doctoral-dissertation-nominations-2df153",
+  "programme_id": "scholarships-hub-awards-acm-org-doctoral-dissertation-nominations-2df153",
+  "official_url": "https://awards.acm.org/doctoral-dissertation/nominations",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-awards-acm-org-hpc-fellows-0b0cd9",
+  "programme_id": "scholarships-hub-awards-acm-org-hpc-fellows-0b0cd9",
+  "official_url": "https://awards.acm.org/hpc-fellows",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-buildyourfuture-withgoogle-com-scholarships-a610b3",
+  "programme_id": "scholarships-hub-buildyourfuture-withgoogle-com-scholarships-a610b3",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-buildyourfuture-withgoogle-com-scholarships-generation-googl-7c127a",
+  "programme_id": "scholarships-hub-buildyourfuture-withgoogle-com-scholarships-generation-googl-7c127a",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-buildyourfuture-withgoogle-com-scholarships-google-travel-sc-df9eb8",
+  "programme_id": "scholarships-hub-buildyourfuture-withgoogle-com-scholarships-google-travel-sc-df9eb8",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/google-travel-scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-buildyourfuture-withgoogle-com-scholarships-venkat-panchapak-93db8d",
+  "programme_id": "scholarships-hub-buildyourfuture-withgoogle-com-scholarships-venkat-panchapak-93db8d",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/venkat-panchapakesan-memorial-scholarship",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-www-computer-org-volunteering-awards-aee6f7",
+  "programme_id": "scholarships-hub-www-computer-org-volunteering-awards-aee6f7",
+  "official_url": "https://www.computer.org/volunteering/awards/scholarships/merwin",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-scholarships-ghc-anitab-org-scholarships-2-923666",
+  "programme_id": "scholarships-hub-ghc-anitab-org-scholarships-2-923666",
+  "official_url": "https://ghc.anitab.org/scholarships-2",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: too_many_redirects"
+ },
+ {
+  "source_id": "hub-scholarships-www-hackerrank-com-campus-ambassador-program-c72310",
+  "programme_id": "scholarships-hub-www-hackerrank-com-campus-ambassador-program-c72310",
+  "official_url": "https://www.hackerrank.com/campus-ambassador-program",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-scholarships-www-hudson-trading-com-fellowship-229bab",
+  "programme_id": "scholarships-hub-www-hudson-trading-com-fellowship-229bab",
+  "official_url": "http://www.hudson-trading.com/fellowship",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-nanog-org-outreach-scholarship-program-95fb43",
+  "programme_id": "scholarships-hub-www-nanog-org-outreach-scholarship-program-95fb43",
+  "official_url": "https://www.nanog.org/outreach/scholarship-program",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-nature-com-collections-jcpghfmqlz-85cc35",
+  "programme_id": "scholarships-hub-www-nature-com-collections-jcpghfmqlz-85cc35",
+  "official_url": "https://www.nature.com/collections/jcpghfmqlz/applynow",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-scholarships-www-ndsegfellowships-org-application-362be4",
+  "programme_id": "scholarships-hub-www-ndsegfellowships-org-application-362be4",
+  "official_url": "https://www.ndsegfellowships.org/application",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-scholarships-www-npsc-org-index-html-f4dfeb",
+  "programme_id": "scholarships-hub-www-npsc-org-index-html-f4dfeb",
+  "official_url": "http://www.npsc.org/index.html",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-scholarships-www-nsfgrfp-org-9f1ebb",
+  "programme_id": "scholarships-hub-www-nsfgrfp-org-9f1ebb",
+  "official_url": "https://www.nsfgrfp.org/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-scholarships-www-nvidia-com-en-us-research-b6f170",
+  "programme_id": "scholarships-hub-www-nvidia-com-en-us-research-b6f170",
+  "official_url": "https://www.nvidia.com/en-us/research/graduate-fellowships/)|",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-www-obama-org-programs-voyager-scholarship-265d00",
+  "programme_id": "scholarships-hub-www-obama-org-programs-voyager-scholarship-265d00",
+  "official_url": "https://www.obama.org/programs/voyager-scholarship",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for the Voyager Scholarship for Public Service are now closed.",
+    "url": "https://www.obama.org/programs/voyager-scholarship"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-ox-ac-uk-clarendon-90b1f9",
+  "programme_id": "scholarships-hub-www-ox-ac-uk-clarendon-90b1f9",
+  "official_url": "https://www.ox.ac.uk/clarendon",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-palantir-com-students-scholarship-ad11c0",
+  "programme_id": "scholarships-hub-www-palantir-com-students-scholarship-ad11c0",
+  "official_url": "https://www.palantir.com/students/scholarship/global-impact",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-www-palantir-com-students-scholarship-857aff",
+  "programme_id": "scholarships-hub-www-palantir-com-students-scholarship-857aff",
+  "official_url": "https://www.palantir.com/students/scholarship/wit-north-america",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-pathwaystoscience-org-pdf-enhancingyourfellowshipapplication-e8c2a9",
+  "programme_id": "scholarships-hub-pathwaystoscience-org-pdf-enhancingyourfellowshipapplication-e8c2a9",
+  "official_url": "https://pathwaystoscience.org/pdf/EnhancingYourFellowshipApplication.pdf",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-scholarships-www-paynefellows-org-5d3ab9",
+  "programme_id": "scholarships-hub-www-paynefellows-org-5d3ab9",
+  "official_url": "https://www.paynefellows.org/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_5xx"
+ },
+ {
+  "source_id": "hub-scholarships-phdfellowship-splashthat-com-5cda95",
+  "programme_id": "scholarships-hub-phdfellowship-splashthat-com-5cda95",
+  "official_url": "https://phdfellowship.splashthat.com/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-qualcomm-com-invention-research-d17790",
+  "programme_id": "scholarships-hub-www-qualcomm-com-invention-research-d17790",
+  "official_url": "https://www.qualcomm.com/invention/research/university-relations/innovation-fellowship",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-rangelprogram-org-7c4170",
+  "programme_id": "scholarships-hub-rangelprogram-org-7c4170",
+  "official_url": "https://rangelprogram.org/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-scholarships-research-fb-com-programs-fellowship-c0478b",
+  "programme_id": "scholarships-hub-research-fb-com-programs-fellowship-c0478b",
+  "official_url": "https://research.fb.com/programs/fellowship",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-scholarships-sites-nationalacademies-org-pga-fordfellowships-0f7325",
+  "programme_id": "scholarships-hub-sites-nationalacademies-org-pga-fordfellowships-0f7325",
+  "official_url": "http://sites.nationalacademies.org/pga/fordfellowships/index.htm",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: ConnectionResetError: [Errno 104] Connection reset by peer"
+ },
+ {
+  "source_id": "hub-scholarships-snapresearchfs-splashthat-com-df0b94",
+  "programme_id": "scholarships-hub-snapresearchfs-splashthat-com-df0b94",
+  "official_url": "https://snapresearchfs.splashthat.com/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-studentpartners-microsoft-com-en-us-6e515e",
+  "programme_id": "scholarships-hub-studentpartners-microsoft-com-en-us-6e515e",
+  "official_url": "https://studentpartners.microsoft.com/en-us",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-www-techatbloomberg-com-bloomberg-data-science-ph-d-fellowsh-56f42a",
+  "programme_id": "scholarships-hub-www-techatbloomberg-com-bloomberg-data-science-ph-d-fellowsh-56f42a",
+  "official_url": "https://www.techatbloomberg.com/bloomberg-data-science-ph-d-fellowship",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-udall-gov-ourprograms-scholarship-c78a56",
+  "programme_id": "scholarships-hub-www-udall-gov-ourprograms-scholarship-c78a56",
+  "official_url": "https://www.udall.gov/ourprograms/scholarship/scholarship.aspx",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-wiki-linuxfoundation-org-lkmp-8b5a2f",
+  "programme_id": "scholarships-hub-wiki-linuxfoundation-org-lkmp-8b5a2f",
+  "official_url": "https://wiki.linuxfoundation.org/lkmp",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-scholarships-astronautscholarship-org-91921d",
+  "programme_id": "scholarships-bench-astronautscholarship-org-91921d",
+  "official_url": "https://astronautscholarship.org/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "bench-scholarships-dcescholarship-kerala-gov-in-0d82e2",
+  "programme_id": "scholarships-bench-dcescholarship-kerala-gov-in-0d82e2",
+  "official_url": "https://dcescholarship.kerala.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-escholarship-uk-gov-in-2dc19b",
+  "programme_id": "scholarships-bench-escholarship-uk-gov-in-2dc19b",
+  "official_url": "https://escholarship.uk.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-jnanabhumi-ap-gov-in-c4b23e",
+  "programme_id": "scholarships-bench-jnanabhumi-ap-gov-in-c4b23e",
+  "official_url": "https://jnanabhumi.ap.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-scholarships-ongcscholar-org-d6df4d",
+  "programme_id": "scholarships-bench-ongcscholar-org-d6df4d",
+  "official_url": "https://ongcscholar.org/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-scholarships-pmcaresforchildren-in-a4de22",
+  "programme_id": "scholarships-bench-pmcaresforchildren-in-a4de22",
+  "official_url": "https://pmcaresforchildren.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "bench-scholarships-pmsonline-bihar-gov-in-f60b8a",
+  "programme_id": "scholarships-bench-pmsonline-bihar-gov-in-f60b8a",
+  "official_url": "https://pmsonline.bihar.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "bench-scholarships-pmvidyalaxmi-co-in-81532b",
+  "programme_id": "scholarships-bench-pmvidyalaxmi-co-in-81532b",
+  "official_url": "https://pmvidyalaxmi.co.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-scholarships-postmatric-scholarship-cg-nic-in-28a231",
+  "programme_id": "scholarships-bench-postmatric-scholarship-cg-nic-in-28a231",
+  "official_url": "https://postmatric-scholarship.cg.nic.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-rmhc-org-809cdd",
+  "programme_id": "scholarships-bench-rmhc-org-809cdd",
+  "official_url": "https://rmhc.org/our-programs/scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-scholarships-scholarship-odisha-gov-in-f9e5b1",
+  "programme_id": "scholarships-bench-scholarship-odisha-gov-in-f9e5b1",
+  "official_url": "https://scholarship.odisha.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-scholarships-scholarship-up-gov-in-259ba0",
+  "programme_id": "scholarships-bench-scholarship-up-gov-in-259ba0",
+  "official_url": "https://scholarship.up.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-scholarshipportal-mp-nic-in-ffa03a",
+  "programme_id": "scholarships-bench-scholarshipportal-mp-nic-in-ffa03a",
+  "official_url": "https://scholarshipportal.mp.nic.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "bench-scholarships-scholarships-punjab-gov-in-ac5729",
+  "programme_id": "scholarships-bench-scholarships-punjab-gov-in-ac5729",
+  "official_url": "https://scholarships.punjab.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-ssp-postmatric-karnataka-gov-in-f0a25e",
+  "programme_id": "scholarships-bench-ssp-postmatric-karnataka-gov-in-f0a25e",
+  "official_url": "https://ssp.postmatric.karnataka.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-studyinindia-gov-in-e470d8",
+  "programme_id": "scholarships-bench-studyinindia-gov-in-e470d8",
+  "official_url": "https://studyinindia.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Study in India",
+    "url": "https://studyinindia.gov.in/"
+   },
+   "organizer": {
+    "quote": "Government of India",
+    "url": "https://studyinindia.gov.in/"
+   },
+   "official_url": {
+    "quote": "https://studyinindia.gov.in/",
+    "url": "https://studyinindia.gov.in/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://studyinindia.gov.in/"
+   },
+   "eligibility": {
+    "quote": "All that the students\u2019 needs are to meet the eligibility criteria set by each of the higher education institutions.",
+    "url": "https://studyinindia.gov.in/Student-Eligibility"
+   }
+  }
+ },
+ {
+  "source_id": "bench-scholarships-svmcm-wbhed-gov-in-842b0b",
+  "programme_id": "scholarships-bench-svmcm-wbhed-gov-in-842b0b",
+  "official_url": "https://svmcm.wbhed.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-wbkanyashree-gov-in-e3a3dc",
+  "programme_id": "scholarships-bench-wbkanyashree-gov-in-e3a3dc",
+  "official_url": "https://wbkanyashree.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 111] Connection refused>"
+ },
+ {
+  "source_id": "bench-scholarships-www-a-star-edu-sg-1c9754",
+  "programme_id": "scholarships-bench-www-a-star-edu-sg-1c9754",
+  "official_url": "https://www.a-star.edu.sg/scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-scholarships-www-adb-org-7ed474",
+  "programme_id": "scholarships-bench-www-adb-org-7ed474",
+  "official_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-scholarships-www-ares-ac-be-fcbdab",
+  "programme_id": "scholarships-bench-www-ares-ac-be-fcbdab",
+  "official_url": "https://www.ares-ac.be/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-scholarships-www-digitalgujarat-gov-in-818898",
+  "programme_id": "scholarships-bench-www-digitalgujarat-gov-in-818898",
+  "official_url": "https://www.digitalgujarat.gov.in/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 101] Network is unreachable>"
+ },
+ {
+  "source_id": "bench-scholarships-www-education-gov-au-cb93d5",
+  "programme_id": "scholarships-bench-www-education-gov-au-cb93d5",
+  "official_url": "https://www.education.gov.au/destination-australia",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-www-in-emb-japan-go-jp-e0b82f",
+  "programme_id": "scholarships-bench-www-in-emb-japan-go-jp-e0b82f",
+  "official_url": "https://www.in.emb-japan.go.jp/itpr_en/index.html",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-scholarships-www-investyourtalentinitaly-esteri-it-132458",
+  "programme_id": "scholarships-bench-www-investyourtalentinitaly-esteri-it-132458",
+  "official_url": "https://www.investyourtalentinitaly.esteri.it/",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "bench-scholarships-www-lagrant-com-c4cf6f",
+  "programme_id": "scholarships-bench-www-lagrant-com-c4cf6f",
+  "official_url": "https://www.lagrant.com/scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "bench-scholarships-www-ox-ac-uk-e5c64c",
+  "programme_id": "scholarships-bench-www-ox-ac-uk-e5c64c",
+  "official_url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-support/reach-oxford-scholarship",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "nsp-central-sector",
+  "programme_id": "nsp-central-sector",
+  "listing_id": "nsp-central-sector",
+  "official_url": "https://scholarships.gov.in/All-Scholarships",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "ok",
+  "rows": 31
+ },
+ {
+  "source_id": "nsp-centrally-sponsored",
+  "programme_id": "nsp-centrally-sponsored",
+  "listing_id": "nsp-centrally-sponsored",
+  "official_url": "https://scholarships.gov.in/centralsOrsponsoredOrstate?central_sponsored_state=sponserscheme",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "ok",
+  "rows": 104
+ },
+ {
+  "source_id": "nsp-state",
+  "programme_id": "nsp-state",
+  "listing_id": "nsp-state",
+  "official_url": "https://scholarships.gov.in/centralsOrsponsoredOrstate?central_sponsored_state=statescheme",
+  "checked_at": "2026-12-09T00:57:57+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "ok",
+  "rows": 32
  }
 ]
