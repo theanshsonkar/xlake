@@ -165,6 +165,32 @@ class OwnerCategoryTest(unittest.TestCase):
         self.assertEqual(res["gap"], self.alone)
 
 
+class ServedElsewhereTest(unittest.TestCase):
+    """A must-have with no row in its own category counts where another programme category serves it."""
+
+    def setUp(self):
+        self.it = item(name="Fulbright U.S. Student Program", aliases=[], domain="fulbrightprogram.org",
+                       category="scholarships", closes_month=None)
+
+    def test_served_in_another_category(self):
+        fel = row("https://fulbrightprogram.org/student", category="fellowship", programme_name="Fulbright U.S. Student Program")
+        res = coverage.evaluate([self.it], {"scholarships": [], "fellowships": [fel]}, TODAY)[0]
+        self.assertEqual(res["gap"], "served")
+        self.assertEqual(res["category"], "scholarships")
+        self.assertIn("as fellowships", res["reason"])
+
+    def test_same_domain_other_programme_does_not_count(self):
+        other = row("https://fulbrightprogram.org/specialist", category="fellowship", programme_name="Specialist Program Roster")
+        res = coverage.evaluate([self.it], {"scholarships": [], "fellowships": [other]}, TODAY)[0]
+        self.assertEqual(res["gap"], "missing")
+
+    def test_closed_elsewhere_stays_missing(self):
+        fel = lake(dict(row("https://fulbrightprogram.org/student", category="fellowship",
+                            programme_name="Fulbright U.S. Student Program"), lifecycle="closed"))
+        res = coverage.evaluate([self.it], {"scholarships": [], "fellowships": [fel]}, TODAY)[0]
+        self.assertEqual(res["gap"], "missing")
+
+
 class LoaderTest(unittest.TestCase):
     def test_region_and_legacy_files(self):
         with tempfile.TemporaryDirectory() as d:
