@@ -1970,8 +1970,12 @@ def hub_curated_duplicates(lake_rows: List[Dict]) -> List[Tuple[Dict, Dict]]:
     """(hub row, curated row) pairs within one category (``hub_curated_twin``). Hub rows already
     hidden are skipped. A curated row counts while it is servable (live or unverified) and not
     hidden, or when it is only hidden as a duplicate (another row serves the programme): a closed
-    curated row never hides a live hub row, so the programme is never left unserved."""
+    curated row never hides a live hub row, so the programme is never left unserved. The one
+    exception is a hand-verified row (closed included) against an ``unverified`` hub copy: the
+    checked status is the truth and a dateless copy would contradict it. A hub copy with its own
+    open/upcoming evidence is still never hidden by a closed row."""
     by_cat: Dict[str, Tuple[List[Dict], List[Dict]]] = {}
+    verified_only: Dict[str, List[Dict]] = {}
     for row in lake_rows:
         if row.get("record_type") != "programme" or row.get("category") not in PROGRAMME_CATEGORIES or row.get("listing_id"):
             continue
@@ -1982,10 +1986,13 @@ def hub_curated_duplicates(lake_rows: List[Dict]) -> List[Tuple[Dict, Dict]]:
         elif ((not row.get("hidden_reason") and lifecycle.servable(row))
               or row.get("hidden_reason") in HUB_DUPLICATE_HIDDEN_OK):
             curated.append(row)
+        elif row.get("manually_verified"):
+            verified_only.setdefault(row["category"], []).append(row)
     pairs = []
-    for hubs, curated in by_cat.values():
+    for cat, (hubs, curated) in by_cat.items():
         for hub in hubs:
-            twin = hub_curated_twin(hub, curated)
+            pool = curated + (verified_only.get(cat, []) if lifecycle.state(hub) == lifecycle.UNVERIFIED else [])
+            twin = hub_curated_twin(hub, pool)
             if twin is not None:
                 pairs.append((hub, twin))
     return pairs
