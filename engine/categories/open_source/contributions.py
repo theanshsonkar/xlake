@@ -394,6 +394,12 @@ _RATE = {"remaining": None}
 def _failure_reason(error):
     """Short, stable label for why a repo read failed (logged, never stored)."""
     if isinstance(error, HTTPError):
+        headers = getattr(error, "headers", None)
+        if error.code in (403, 429) and headers is not None:
+            if str(headers.get("X-RateLimit-Remaining") or "").strip() == "0":
+                return "rate_limited"
+            if headers.get("Retry-After"):
+                return "secondary_rate_limit"
         return "http_{}".format(error.code)
     return type(error).__name__
 
