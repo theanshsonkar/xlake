@@ -200,6 +200,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "fellowship-mlh": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
  "fellowship-msca-doctoral": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -375,10 +381,83 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "fellowships-bench-acumen-org-e23830": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-bench-compact-org-e53490": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-bench-princetoninasia-org-7f4df9": {
+  "outcome": "found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
+  "url": "https://www.princetoninasia.org/fellowship-applications"
+ },
+ "fellowships-bench-www-embl-org-238b93": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-bench-www-globalshapers-org-f10bd8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-bench-www-lampfellowship-org-fd6f76": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-bench-www-mmuf-org-463276": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-bench-www-mpg-de-47cfcb": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-bench-www-risefortheworld-org-c113da": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
  "fellowships-bench-www-schweitzerfellowship-org-34829a": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
+ },
+ "fellowships-bench-www-sylff-org-ebfb35": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-bench-www-teachforamerica-org-b4c581": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-bench-youth-europa-eu-2d5e29": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "fellowships-find-8vc-com-a92511": {
   "outcome": "not_found",
@@ -665,6 +744,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "fellowships-hub-www-iiserpune-ac-in-540607": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
  "fellowships-hub-www-inf-ethz-ch-studies-summer-research-fellowship-html-08c827": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -714,6 +799,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "fellowships-hub-www-nims-go-jp-eng-hr-development-554a5a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
   "method": 2
  },
  "fellowships-hub-www-nortonlifelock-com-us-en-04a97a": {
