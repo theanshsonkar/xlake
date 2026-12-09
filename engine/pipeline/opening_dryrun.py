@@ -20,7 +20,7 @@ from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import cycles, lifecycle, shards  # noqa: E402
+from core import cycles, date_rejudge, lifecycle, shards  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from pipeline.rowshape import _dated_opens  # noqa: E402
 
@@ -112,6 +112,8 @@ def main(argv=None):
         if a.refetch:
             for r in scoped:
                 fetched[refetch(r, configs)] += 1
+        # As shard_run: stated next openings in the stored status quotes, before reconcile.
+        print(date_rejudge.stated_summary_line(path, date_rejudge.rejudge_stated_openings(rows, today)))
         stats = lifecycle.reconcile(rows, today, stamp)
         print("reconcile %s: %s" % (path, stats))
         cycles.finalize(rows, today)
