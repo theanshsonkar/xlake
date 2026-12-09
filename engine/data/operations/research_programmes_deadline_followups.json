@@ -5,6 +5,61 @@
   "retry_after": "2026-12-09",
   "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/"
  },
+ "research-bench-cra-org-fc4a57": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-bench-www-anu-edu-au-91cc47": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-bench-www-d-umn-edu-bbe826": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-bench-www-ictp-it-aaf1f2": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
+  "fail_count": 1
+ },
+ "research-bench-www-janelia-org-de6641": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-bench-www-jax-org-6aaa3d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-bench-www-llnl-gov-d705e5": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-bench-www-mdanderson-org-b1354e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-bench-www-sandia-gov-4afca0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
  "research-bnl-suli": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -34,6 +89,20 @@
   "outcome": "found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-09",
+  "method": 2,
+  "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/application-portal/"
+ },
+ "research-daad-rise-professional": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
+  "fail_count": 1
+ },
+ "research-daad-rise-worldwide": {
+  "outcome": "found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
   "method": 2,
   "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/application-portal/"
  },
@@ -343,6 +412,12 @@
   "retry_after": "2026-12-09",
   "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program"
  },
+ "research-nasa-nspires": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
  "research-nih-cc-sip": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -393,6 +468,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
+ },
+ "research-reu-charlotte": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-cpp-bigdata": {
   "outcome": "not_found",
@@ -469,6 +550,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
+ },
+ "research-spar-research": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-stanford-ssrp": {
   "outcome": "found",
