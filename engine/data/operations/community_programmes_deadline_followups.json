@@ -9,6 +9,18 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "community-bench-developers-google-com-cb2f6f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "community-bench-developers-google-com-f76031": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
  "community-bench-ncwit-org-23f4ef": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -76,8 +88,9 @@
  },
  "community-jetbrains-student-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "community-mongodb-champions": {
   "outcome": "not_found",

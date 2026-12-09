@@ -35694,5 +35694,149 @@
     "url": "https://www.womentechmakers.com/"
    }
   }
+ },
+ {
+  "source_id": "community-microsoft-mvp",
+  "programme_id": "community-microsoft-mvp",
+  "official_url": "https://mvp.microsoft.com/",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "community-gitlab-heroes",
+  "programme_id": "community-gitlab-heroes",
+  "official_url": "https://about.gitlab.com/community/heroes/",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "community-snowflake-data-superheroes",
+  "programme_id": "community-snowflake-data-superheroes",
+  "official_url": "https://www.snowflake.com/en/data-superheroes/",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "community-jetbrains-student-program",
+  "programme_id": "community-jetbrains-student-program",
+  "official_url": "https://www.jetbrains.com/academy/student-pack/",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-community-app-advocu-com-gdg-join-8726e9",
+  "programme_id": "community-hub-app-advocu-com-gdg-join-8726e9",
+  "official_url": "https://app.advocu.com/gdg/join",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-community-discord-com-invite-google-dev-community-8a86f7",
+  "programme_id": "community-hub-discord-com-invite-google-dev-community-8a86f7",
+  "official_url": "https://discord.com/invite/google-dev-community",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-community-www-mongodb-com-community-forums-445268",
+  "programme_id": "community-hub-www-mongodb-com-community-forums-445268",
+  "official_url": "https://www.mongodb.com/community/forums/c/academia/students/42",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "bench-community-anitab-org-d52e62",
+  "programme_id": "community-bench-anitab-org-d52e62",
+  "official_url": "https://anitab.org/scholarships/",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: too_many_redirects"
+ },
+ {
+  "source_id": "bench-community-developers-google-com-cb2f6f",
+  "programme_id": "community-bench-developers-google-com-cb2f6f",
+  "official_url": "https://developers.google.com/community/gdsc",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Google Developer Student Clubs",
+    "url": "https://developers.google.com/community/gdsc"
+   },
+   "organizer": {
+    "quote": "Google",
+    "url": "https://developers.google.com/community/gdsc"
+   },
+   "official_url": {
+    "quote": "https://developers.google.com/community/gdsc",
+    "url": "https://developers.google.com/community/gdsc"
+   }
+  }
+ },
+ {
+  "source_id": "bench-community-developers-google-com-f76031",
+  "programme_id": "community-bench-developers-google-com-f76031",
+  "official_url": "https://developers.google.com/community/gdg/on-campus",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Google Developer Groups on Campus",
+    "url": "https://developers.google.com/community/gdg/on-campus"
+   },
+   "organizer": {
+    "quote": "Google",
+    "url": "https://developers.google.com/community/gdg/on-campus"
+   },
+   "official_url": {
+    "quote": "https://developers.google.com/community/gdg/on-campus",
+    "url": "https://developers.google.com/community/gdg/on-campus"
+   }
+  }
+ },
+ {
+  "source_id": "bench-community-www-acm-org-93fbf7",
+  "programme_id": "community-bench-www-acm-org-93fbf7",
+  "official_url": "https://www.acm.org/special-interest-groups",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-community-www-womentechmakers-com-9be501",
+  "programme_id": "community-bench-www-womentechmakers-com-9be501",
+  "official_url": "https://www.womentechmakers.com/",
+  "checked_at": "2026-12-09T04:35:43+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are closed and expected to open in May.",
+    "url": "https://www.womentechmakers.com/"
+   }
+  }
  }
 ]
