@@ -45,19 +45,17 @@
  },
  {
   "programme_id": "scholarship-schwarzman",
-  "verified_at": "2026-08-29T00:00:00Z",
-  "verified_by": "manual-ai",
-  "programme_status": "open",
-  "deadline": "2026-09-09",
+  "title": "Schwarzman Scholars",
+  "verified_at": "2026-12-09T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-23",
+  "programme_status": "upcoming",
   "eligibility": "Must have an undergraduate degree",
   "official_url": "https://www.schwarzmanscholars.org/admissions/",
+  "summary": "Schwarzman Scholars admissions: the class of 2027-2028 window is closed. The U.S. and Global application for the class of 2028-2029 will be open from April 2027 to September 2027.",
   "official_evidence": {
    "status": {
-    "quote": "The U. S. and Global application for the class of 2027-2028 is now open from April 8, 2026 to September 9, 2026 at 3 p. m. EDT.",
-    "url": "https://www.schwarzmanscholars.org/admissions/"
-   },
-   "deadline": {
-    "quote": "Application Deadline: Sept 9, 2026 at 3 p. m. EDT",
+    "quote": "The application window for the class of 2027-2028 is now closed. The U.S. and Global application for the class of 2028-2029 will be open from April 2027 to September 2027.",
     "url": "https://www.schwarzmanscholars.org/admissions/"
    },
    "eligibility": {

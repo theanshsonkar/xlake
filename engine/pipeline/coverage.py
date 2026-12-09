@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from datetime import date, datetime, timezone
 from urllib.parse import urlparse
 
@@ -20,7 +21,8 @@ if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core import lifecycle, shards  # noqa: E402
-from categories.programme_core import BLOCKED_READS  # noqa: E402
+from categories.programme_core import (  # noqa: E402
+    BLOCKED_READS, _normalise_programme_url as page_key, verified_not_yet_open)
 from core import read_state  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 
@@ -62,6 +64,42 @@ def tokens(s):
     return {t for t in re.findall(r"[a-z0-9]+", (s or "").lower()) if t not in STOP}
 
 
+# Words naming the kind of programme, not which one: they never count toward a name match
+# ("Clarendon Scholarships" is not "Weidenfeld-Hoffmann Scholarships"). Study levels are NOT
+# here: on one site they are what tells siblings apart (Commonwealth Master's vs PhD,
+# Reliance Undergraduate vs Postgraduate).
+GENERIC_WORDS = {
+    "scholarship", "scholarships", "scholar", "scholars", "fellowship", "fellowships", "fellow",
+    "fellows", "programme", "programmes", "program", "programs", "summer", "winter", "student",
+    "students", "research", "internship", "internships", "intern", "interns", "award", "awards",
+    "grant", "grants", "scheme", "schemes", "prize", "prizes", "training", "opportunity",
+    "opportunities", "application", "applications", "with", "at", "by",
+    # the same nouns in the languages of benchmark programme names
+    "burslari", "bourse", "bourses", "beca", "becas", "stipendium", "stipendien",
+}
+_FOLD = str.maketrans({"ł": "l", "ø": "o", "đ": "d", "ß": "ss", "æ": "ae", "œ": "oe", "ı": "i"})
+
+
+def words(s):
+    """Name words for matching: lowercase, accents folded (Skłodowska = Sklodowska), apostrophes
+    dropped (Master's = Masters), runs of single letters joined (J N Tata = JN Tata, U.S. = US),
+    STOP words removed."""
+    text = unicodedata.normalize("NFKD", (s or "").lower().translate(_FOLD))
+    text = re.sub(r"['\u2019]", "", "".join(c for c in text if not unicodedata.combining(c)))
+    text = re.sub(r"\b[a-z](?:[^a-z0-9]+[a-z]\b)+", lambda m: re.sub(r"[^a-z]", "", m.group(0)), text)
+    return {t for t in re.findall(r"[a-z0-9]+", text) if t not in STOP}
+
+
+def distinctive(s):
+    """Name words that say WHICH programme (``words`` minus GENERIC_WORDS)."""
+    return words(s) - GENERIC_WORDS
+
+
+def variant_key(s):
+    """Comparable form of one programme name: its distinctive words, or all words when none are."""
+    return frozenset(distinctive(s) or words(s))
+
+
 def host(url):
     if not isinstance(url, str) or not url:
         return ""
@@ -78,20 +116,58 @@ def row_name(r):
     return r.get("programme_name") or r.get("title") or r.get("name") or ""
 
 
-def name_overlap(item, name):
-    rt = tokens(name)
+def _variants(item):
+    """How each name of the item (its name, then each alias) can identify it.
+
+    ("words", d, own): d = the variant's distinctive words, own = those no other programme on the
+      item's domain uses (``domain_common``); a row must share an own word, and the score is the
+      share of d it holds.
+    ("phrase", w): a variant with no own word ("Commonwealth Scholarships" among Commonwealth
+      siblings, "EPFL Summer Research" on epfl.ch, an all-generic "Summer Research Fellowship
+      Programme"): the row must hold every word of it. Such an alias that sits inside another
+      programme's name on the domain (``domain_siblings``) is ambiguous and never matches."""
+    common = set(item.get("domain_common") or ())
+    siblings = [words(n) for n in item.get("domain_siblings") or ()]
+    out = []
+    for i, text in enumerate([item.get("name")] + list(item.get("aliases") or [])):
+        w = words(text)
+        if not w:
+            continue
+        d = w - GENERIC_WORDS
+        if d - common:
+            out.append(("words", d, d - common))
+        elif i == 0 or not any(w <= sib for sib in siblings):
+            out.append(("phrase", w))
+    return out
+
+
+def name_score(item, name):
+    """How well ``name`` names the item, 0..1 (best variant, see ``_variants``)."""
+    rt = words(name)
     best = 0.0
-    for cand in [item.get("name")] + list(item.get("aliases") or []):
-        ct = tokens(cand)
-        if ct and rt:
-            best = max(best, len(ct & rt) / len(ct))
+    for v in _variants(item) if rt else ():
+        if v[0] == "phrase":
+            score = 1.0 if v[1] <= rt else 0.0
+        else:
+            shared = v[1] & rt
+            score = len(shared) / len(v[1]) if shared & v[2] else 0.0
+        best = max(best, score)
     return best
 
 
+def name_overlap(item, name):
+    return name_score(item, name)
+
+
+def names_item(item, name):
+    """True when ``name`` holds most (more than half) of an item name's distinctive words."""
+    return name_score(item, name) > 0.5
+
+
 def name_contained(item, name):
-    """True when every token of the item's name, or of one alias, is in ``name``."""
-    rt = tokens(name)
-    return any(ct and ct <= rt for ct in (tokens(c) for c in [item.get("name")] + list(item.get("aliases") or [])))
+    """True when every distinctive word of the item's name, or of one alias, is in ``name``."""
+    rt = words(name)
+    return any(v[1] <= rt for v in _variants(item))
 
 
 def match(item, rows):
@@ -99,7 +175,9 @@ def match(item, rows):
 
     A portal domain (an extra domain that several items list, such as the National
     Scholarship Portal hosting many schemes) needs the whole name or an alias in the row
-    name: "Post Matric Scholarship for SC" never matches a Post Matric row for OBC students."""
+    name: "Post Matric Scholarship for SC" never matches a Post Matric row for OBC students.
+    Names are compared on distinctive words only (``name_score``). ``best_match`` narrows
+    the result to the rows that name the item best."""
     # A programme can have several official domains (e.g. Fulbright).
     domains = [item["domain"]] + list(item.get("extra_domains") or [])
     portals = set(item.get("portal_domains") or ())
@@ -117,9 +195,21 @@ def match(item, rows):
         # A domain shared by several benchmark items (a ministry site hosting many schemes)
         # proves nothing alone either: the name must match too.
         specific = not item.get("shared_domain") and any(d.lower() not in SHARED_DOMAINS for d in own)
-        if specific or name_overlap(item, row_name(r)) >= 0.5:
+        if specific or names_item(item, row_name(r)):
             out.append(r)
     return out
+
+
+def best_match(item, rows):
+    """The matching rows that name the item best (highest ``name_score``; ties all kept). On the
+    programme's own domain an unrelated row never stands in for the item when a row naming it
+    exists; when no row names it at all, every domain match is kept."""
+    matched = match(item, rows)
+    if len(matched) < 2:
+        return matched
+    scores = [name_score(item, row_name(r)) for r in matched]
+    top = max(scores)
+    return [r for r, sc in zip(matched, scores) if sc == top]
 
 
 def is_junk(r):
@@ -176,17 +266,57 @@ def load_benchmarks(bench_dir=BENCH_DIR, region=None):
     return [i for i in items if region in (None, i["region"])]
 
 
-def mark_shared_domains(items):
-    """Flag items whose official domain another item also uses (``shared_domain``), and
-    list their extra domains that another item also uses (``portal_domains``)."""
-    count = {}
+def _item_domains(item):
+    return {str(x or "").lower() for x in [item.get("domain")] + list(item.get("extra_domains") or [])}
+
+
+def _programme_groups(items):
+    """Items of one domain grouped into programmes: items that share a name or alias
+    (``variant_key``) are one programme listed twice (e.g. in two regions). -> [[item]]."""
+    groups = []
     for i in items:
-        for d in {str(x or "").lower() for x in [i.get("domain")] + list(i.get("extra_domains") or [])}:
+        keys = {variant_key(t) for t in [i.get("name")] + list(i.get("aliases") or []) if words(t)}
+        joined = [g for g in groups if g[0] & keys]
+        for g in joined:
+            groups.remove(g)
+            keys |= g[0]
+        groups.append((keys, [i] + [x for g in joined for x in g[1]]))
+    return [g[1] for g in groups]
+
+
+def mark_shared_domains(items):
+    """Flag items whose official domain another item also uses (``shared_domain``), list their
+    extra domains that another item also uses (``portal_domains``), and for name matching record,
+    per item, the names of the OTHER programmes on its domains (``domain_siblings``) and the
+    distinctive words two or more programmes there share (``domain_common``): "commonwealth" on
+    cscuk.fcdo.gov.uk says nothing about which Commonwealth scholarship a row is."""
+    count, by_domain = {}, {}
+    for i in items:
+        for d in _item_domains(i):
             count[d] = count.get(d, 0) + 1
+            by_domain.setdefault(d, []).append(i)
+    common = {id(i): set() for i in items}
+    siblings = {id(i): set() for i in items}
+    for members in by_domain.values():
+        groups = _programme_groups(members)
+        if len(groups) < 2:
+            continue
+        seen = {}
+        for g in groups:
+            for w in set().union(*(distinctive(i.get("name")) for i in g)):
+                seen[w] = seen.get(w, 0) + 1
+        shared = {w for w, n in seen.items() if n > 1}
+        for g in groups:
+            others = {o.get("name") for h in groups if h is not g for o in h}
+            for i in g:
+                common[id(i)] |= shared
+                siblings[id(i)] |= others
     for i in items:
         i["shared_domain"] = count.get(str(i.get("domain") or "").lower(), 0) > 1
         i["portal_domains"] = sorted(d for d in {str(x or "").lower() for x in i.get("extra_domains") or []}
                                      if count.get(d, 0) > 1)
+        i["domain_common"] = sorted(common[id(i)])
+        i["domain_siblings"] = sorted(n for n in siblings[id(i)] if n)
     return items
 
 
@@ -251,11 +381,17 @@ def no_deadline_basis(r):
     """Why a served row legitimately has no current deadline, else ''. From explicit fields only:
     rolling applications; an official statement that deadlines differ by country, institution or
     campus (``deadline_basis`` "varies"); or the next cycle of a recurring programme (upcoming with
-    a recorded last deadline, a next-cycle note, a next_cycle basis or a predicted cycle)."""
+    a recorded last deadline, a next-cycle note, a next_cycle basis or a predicted cycle), or a
+    valid hand record whose official status quote says it is not open yet
+    (``programme_core.verified_not_yet_open``)."""
     if (r.get("programme_status") or r.get("status")) == "rolling" or r.get("deadline_basis") == "rolling":
         return "rolling"
     if r.get("deadline_basis") == "varies":
         return "varies"
+    if verified_not_yet_open(r):
+        # A fresh or reconfirmed hand record quoting the official page: closed now, the next
+        # cycle opens later and no date is stated yet. Judged like a next-cycle row.
+        return "next_cycle"
     if lifecycle.state(r) == lifecycle.UPCOMING and (
             r.get("last_deadline") or r.get("next_cycle_hint") or r.get("deadline_basis") == "next_cycle"
             or lifecycle.is_predicted(r)):
@@ -282,7 +418,7 @@ def wrong_reason(item, r):
     return ""
 
 
-def classify(item, rows, today=None, serving=is_served, check_wrong=True, read=None):
+def classify(item, rows, today=None, serving=is_served, check_wrong=True, read=None, identified=()):
     """One gap class for a benchmark item against ``rows`` (junk rows are ignored).
 
     Rules, in order:
@@ -301,7 +437,10 @@ def classify(item, rows, today=None, serving=is_served, check_wrong=True, read=N
       withheld  nothing served for another reason (quality gate, duplicate, no verdict ...)
     """
     today = today or date.today()
-    matched = match(item, [r for r in rows if not is_junk(r)])
+    # The rows that name the item best decide (another programme's row on the same site never does),
+    # plus ``identified`` rows known to be the item by identity (``_served_by_owner``: same page).
+    matched = best_match(item, [r for r in rows if not is_junk(r)])
+    matched += [r for r in identified if not is_junk(r) and not any(r is m for m in matched)]
     out = {"name": item["name"], "region": item.get("region"), "category": item.get("category"),
            "gap": "missing", "reason": "no matching lake row", "tracked": bool(matched),
            "matched": len(matched)}
@@ -390,15 +529,20 @@ def _is_other_owner_duplicate(r):
 
 def _served_by_owner(item, rows_by_category, today):
     """A programme withheld here only because another category owns it (``duplicate_other_category``)
-    is judged where it is served: the owner category's rows decide served / wrong / stale. Returns the
+    is judged where it is served: the owner category's rows decide served / wrong / stale (the rows
+    naming the item, and the owner's rows for the same official page as the duplicate). Returns the
     owner's result (reason names the owner category), or None when the owner does not serve it."""
-    dups = [r for r in rows_by_category.get(item["category"], []) if _is_other_owner_duplicate(r)]
-    owners = {r.get("duplicate_of_category") for r in match(item, dups)}
+    dups = best_match(item, [r for r in rows_by_category.get(item["category"], []) if _is_other_owner_duplicate(r)])
+    owners = {r.get("duplicate_of_category") for r in dups}
     for owner in sorted(o for o in owners if o):
         shard = OWNER_SHARD.get(owner)
         if not shard or shard == item["category"] or shard in ROWS_FROM_D1:
             continue
-        res = classify(item, rows_by_category.get(shard, []), today)
+        # The owner's row for the same official page is the same programme, whatever its name.
+        pages = {page_key(r.get("official_url")) for r in dups if r.get("duplicate_of_category") == owner} - {""}
+        owner_rows = rows_by_category.get(shard, [])
+        same_page = [r for r in owner_rows if page_key(r.get("official_url")) in pages]
+        res = classify(item, owner_rows, today, identified=same_page)
         if res["gap"] in ("served", "wrong", "stale"):
             res.update(category=item["category"], reason=res["reason"] + " (as {})".format(shard))
             return res
@@ -409,11 +553,11 @@ def _served_elsewhere(item, rows_by_category, today):
     """A must-have with no row in its own category, served by another programme category (Fulbright
     U.S. Student is owned by fellowships; the benchmark lists it as a scholarship). Users get it, so it
     counts, judged by that category's rows. Across categories a domain alone proves nothing: the row
-    name must also share half the item's name words. None when no other category serves it."""
+    name must also hold most of the item's distinctive name words (``names_item``). None when no other category serves it."""
     for shard in sorted(set(OWNER_SHARD.values())):
         if shard == item["category"] or shard in ROWS_FROM_D1:
             continue
-        rows = [r for r in rows_by_category.get(shard, []) if name_overlap(item, row_name(r)) >= 0.5]
+        rows = [r for r in rows_by_category.get(shard, []) if names_item(item, row_name(r))]
         if not match(item, rows):
             continue
         res = classify(item, rows, today)

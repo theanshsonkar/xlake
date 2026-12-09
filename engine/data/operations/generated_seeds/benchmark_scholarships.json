@@ -13,6 +13,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-buildyourfuture-withgoogle-com-c81d21",
+  "programme_id": "scholarships-bench-buildyourfuture-withgoogle-com-c81d21",
+  "programme_name": "Google Lime Scholarship",
+  "organizer": "Google",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/google-lime-scholarship",
+  "allowed_path_hints": [
+   "scholarships/google-lime-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-cobellscholar-org-e6df01",
   "programme_id": "scholarships-bench-cobellscholar-org-e6df01",
   "programme_name": "Cobell Scholarship",
@@ -23,6 +36,32 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-cscuk-fcdo-gov-uk-517b42",
+  "programme_id": "scholarships-bench-cscuk-fcdo-gov-uk-517b42",
+  "programme_name": "Commonwealth Distance Learning Scholarships",
+  "organizer": "Commonwealth Scholarship Commission",
+  "official_url": "https://cscuk.fcdo.gov.uk/scholarships/",
+  "allowed_path_hints": [
+   "scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-cscuk-fcdo-gov-uk-586126",
+  "programme_id": "scholarships-bench-cscuk-fcdo-gov-uk-586126",
+  "programme_name": "Commonwealth PhD Scholarships",
+  "organizer": "Commonwealth Scholarship Commission",
+  "official_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships/",
+  "allowed_path_hints": [
+   "scholarships/commonwealth-phd-scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
   "seed_origin": "benchmark"
  },
  {
@@ -572,6 +611,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-www-daad-de-e8f24e",
+  "programme_id": "scholarships-bench-www-daad-de-e8f24e",
+  "programme_name": "DAAD WISE Scholarships",
+  "organizer": "DAAD",
+  "official_url": "https://www.daad.de/en/study-and-research-in-germany/scholarships/",
+  "allowed_path_hints": [
+   "en/study-and-research-in-germany/scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-www-daad-org-3ed98b",
   "programme_id": "scholarships-bench-www-daad-org-3ed98b",
   "programme_name": "DAAD Study Scholarships for US Applicants",
@@ -738,6 +790,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-www-jkcf-org-d4cf0e",
+  "programme_id": "scholarships-bench-www-jkcf-org-d4cf0e",
+  "programme_name": "Jack Kent Cooke Graduate Scholarship",
+  "organizer": "Jack Kent Cooke Foundation",
+  "official_url": "https://www.jkcf.org/our-scholarships/",
+  "allowed_path_hints": [
+   "our-scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {

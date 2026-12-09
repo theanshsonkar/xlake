@@ -128,7 +128,7 @@ class HandRecordQuote(unittest.TestCase):
     QUOTE = "Application opens First Tuesday in September Nomination deadline Last Friday in January"
 
     def _apply(self, **fields):
-        rec = {"programme_id": "p", "verified_at": "2026-10-19T00:00:00Z", "programme_status": "upcoming",
+        rec = {"programme_id": "p", "verified_at": "2026-10-19T00:00:00Z", "recheck_after": "2027-01-31", "programme_status": "upcoming",
                "official_url": "https://goldwater.example/", "title": "Barry Goldwater Scholarship",
                "official_evidence": {"status": {"quote": self.QUOTE, "url": "https://goldwater.example/"}}}
         rec.update(fields)
@@ -170,7 +170,7 @@ class YearlyStatements(unittest.TestCase):
     URL = "https://scholars.example/apply/"
 
     def _apply(self, quote, rows=(), status="needs_confirmation"):
-        rec = {"programme_id": "p", "verified_at": "2026-10-19T00:00:00Z", "programme_status": status,
+        rec = {"programme_id": "p", "verified_at": "2026-10-19T00:00:00Z", "recheck_after": "2027-01-31", "programme_status": status,
                "official_url": self.URL, "title": "Example Scholars Program",
                "official_evidence": {"status": {"quote": quote, "url": self.URL}}}
         return pc.apply_verifications([dict(r) for r in rows], [rec], "2026-12-08T03:00:00+00:00", config=self.CONFIG)[0]
@@ -231,7 +231,7 @@ class HandRecordNeverOrphaned(unittest.TestCase):
     HAND_URL = "https://hand.example/doctoral/"
 
     def test_predicted_hand_row_without_a_seed_is_kept(self):
-        hand = {"programme_id": "hand", "verified_at": "2026-10-19T00:00:00Z", "programme_status": "closed",
+        hand = {"programme_id": "hand", "verified_at": "2026-10-19T00:00:00Z", "recheck_after": "2027-01-31", "programme_status": "closed",
                 "official_url": self.HAND_URL, "title": "Hand Doctoral Fellowship",
                 "official_evidence": {"status": {"quote": "Applications closed on July 1, 2026.", "url": self.HAND_URL}}}
         row = {"programme_id": "hand", "record_type": "programme", "category": "fellowship",
@@ -251,9 +251,11 @@ class HandRecordNeverOrphaned(unittest.TestCase):
                                   observations_path="", verifications_path=ver)
             names = {s["official_url"]: s["programme_name"] for s in self.SEEDS}
             fetch = lambda url: (page.format(names[url]), url)  # noqa: E731
+            offline = lambda url: (None, url, "", "offline")  # noqa: E731  (a failed re-check read)
             with patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
                 core_collect(cfg, fetch=fetch, checked_at=datetime(2026, 12, 7, tzinfo=timezone.utc), lake_path=lake,
-                             observations_path=os.path.join(td, "fellowship_observations.json"))
+                             observations_path=os.path.join(td, "fellowship_observations.json"),
+                             recheck_fetch=offline)
                 with open(lake) as handle:
                     rows = json.load(handle)
                 rows = [r for r in (rows if isinstance(rows, list) else rows["records"]) if r.get("programme_id") != "hand"]
@@ -261,7 +263,8 @@ class HandRecordNeverOrphaned(unittest.TestCase):
                 with open(lake, "w") as handle:
                     json.dump(rows, handle)
                 result = core_collect(cfg, fetch=fetch, checked_at=datetime(2026, 12, 8, tzinfo=timezone.utc),
-                                      lake_path=lake, observations_path=os.path.join(td, "fellowship_observations.json"))
+                                      lake_path=lake, observations_path=os.path.join(td, "fellowship_observations.json"),
+                                      recheck_fetch=offline)
             with open(lake) as handle:
                 stored = json.load(handle)
         stored = stored if isinstance(stored, list) else stored["records"]
@@ -335,7 +338,7 @@ class HandRecordOnUpcomingRow(unittest.TestCase):
         return row
 
     def _apply(self, row, quote=None, **fields):
-        rec = {"programme_id": "p", "verified_at": "2026-08-25T00:00:00Z", "programme_status": "opening_soon",
+        rec = {"programme_id": "p", "verified_at": "2026-08-25T00:00:00Z", "recheck_after": "2027-01-31", "programme_status": "opening_soon",
                "official_url": self.URL, "title": "Example RISE",
                "official_evidence": {"status": {"quote": quote or self.QUOTE, "url": self.URL}}}
         rec.update(fields)
