@@ -33,20 +33,26 @@
     "programme_id": "research-cern-summer-student",
     "programme_name": "CERN Summer Student Programme",
     "organizer": "CERN",
-    "verified_at": "2026-08-25T00:00:00Z",
-    "verified_by": "manual-ai",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
     "programme_status": "open",
+    "deadline": "2027-01-21",
     "eligibility": "Students pursuing bachelor's or master's degrees in physics, computing, engineering and maths; all nationalities welcome to apply",
     "official_url": "https://home.cern/summer-student-programme/",
     "application_url": "https://careers.cern/summer",
     "international_eligibility": "All nationalities welcome to apply",
     "official_evidence": {
+      "deadline": {
+        "quote": "Before 21/01/2027 at 23:59 (Geneva Time)",
+        "url": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/"
+      },
       "status": {
         "quote": "The programme is currently open for applications. All applications should reach us no later than end of January, please check the specific deadline for this year on our website https://careers.cern/summer",
         "url": "https://home.cern/summer-student-programme/"
       },
       "eligibility": {
-        "quote": "The CERN Summer Student Programme offers students pursuing bachelor's or master's degrees in physics, computing, engineering and maths a unique opportunity to join in the day-to-day work of research teams participating in experiments at CERN in Geneva, Switzerland.",
+        "quote": "The CERN Summer Student Programme offers students pursuing bachelor’s or master’s degrees in physics, computing, engineering and maths a unique opportunity to join in the day-to-day work of research teams participating in experiments at CERN in Geneva, Switzerland.",
         "url": "https://home.cern/summer-student-programme/"
       }
     }
@@ -1452,5 +1458,102 @@
     "intl_eligible": false,
     "region": "United States",
     "mode": "in-person"
+  },
+  {
+    "programme_id": "research-cern-openlab-prog",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://openlab.cern/cern-openlab-summer-student-programme/",
+    "official_evidence": {
+      "status": {
+        "quote": "The call for applications for the 2027 CERN openlab summer student programme is now open.",
+        "url": "https://openlab.cern/cern-openlab-summer-student-programme/"
+      },
+      "deadline": {
+        "quote": "Before 21/01/2027 at 23:59 (Geneva Time)",
+        "url": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/"
+      },
+      "eligibility": {
+        "quote": "You are a Bachelor or Master student (not PhD) with a strong computing profile and will have completed, by summer 2027, at least 6 semesters (3 academic years) of full-time studies in the field at university level.",
+        "url": "https://openlab.cern/faqs-summer-student-programme/"
+      },
+      "funding": {
+        "quote": "A 94 CHF per calendar day net subsistence allowance.",
+        "url": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/"
+      }
+    },
+    "title": "CERN openlab Summer Student Programme",
+    "organizer": "CERN openlab",
+    "programme_status": "open",
+    "deadline": "2027-01-21",
+    "summary": "Nine-week summer programme at CERN for bachelor's and master's students in computing, working on openlab projects with a daily allowance. The 2027 call is open until 21 January 2027.",
+    "eligibility": "Bachelor's or master's students (not PhD) with a strong computing profile and at least six semesters of study by summer 2027; all nationalities.",
+    "funding": "CHF 94 per calendar day net subsistence allowance",
+    "region": "Switzerland",
+    "mode": "in_person"
+  },
+  {
+    "programme_id": "research-bench-summercampus-hkust-edu-hk-b16264",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://summercampus.hkust.edu.hk/summer-school-ug-application",
+    "official_evidence": {
+      "status": {
+        "quote": "Application Period Starts Early Jan 2027 Deadline 15 Feb 2027",
+        "url": "https://summercampus.hkust.edu.hk/summer-school-ug-application"
+      },
+      "deadline": {
+        "quote": "Application Period Starts Early Jan 2027 Deadline 15 Feb 2027",
+        "url": "https://summercampus.hkust.edu.hk/summer-school-ug-application"
+      },
+      "eligibility": {
+        "quote": "Full-time undergraduate students enrolled in overseas and non-Chinese institutions.",
+        "url": "https://summercampus.hkust.edu.hk/summer-school-ug-application"
+      }
+    },
+    "title": "HKUST Summer UG Research Program 2027",
+    "organizer": "HKUST",
+    "programme_status": "upcoming",
+    "deadline": "2027-02-15",
+    "summary": "Eight-week summer research placement with HKUST faculty for undergraduates from overseas universities. Applications open in early January 2027 and close on 15 February 2027.",
+    "eligibility": "Full-time undergraduates at overseas, non-Chinese institutions.",
+    "region": "Hong Kong",
+    "mode": "in_person"
+  },
+  {
+    "programme_id": "research-bench-www-tsinghua-edu-cn-4f2b7a",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://www.tsinghua.edu.cn/gjhz/info/1202/2704.htm",
+    "official_evidence": {
+      "status": {
+        "quote": "Application timeline: January 20 – March 31, 2027",
+        "url": "https://www.tsinghua.edu.cn/gjhz/info/1202/2704.htm"
+      },
+      "opening_date": {
+        "quote": "Application timeline: January 20 – March 31, 2027",
+        "url": "https://www.tsinghua.edu.cn/gjhz/info/1202/2704.htm"
+      },
+      "deadline": {
+        "quote": "Application timeline: January 20 – March 31, 2027",
+        "url": "https://www.tsinghua.edu.cn/gjhz/info/1202/2704.htm"
+      },
+      "funding": {
+        "quote": "Tuition and application fees are waived.",
+        "url": "https://www.tsinghua.edu.cn/gjhz/info/1202/2704.htm"
+      }
+    },
+    "title": "Tsinghua University Global Research Program 2027",
+    "organizer": "Tsinghua University",
+    "programme_status": "upcoming",
+    "opening_date": "2027-01-20",
+    "deadline": "2027-03-31",
+    "summary": "Research stay of at least six weeks in a Tsinghua lab between June and September 2027 for students from universities outside mainland China. Applications run 20 January to 31 March 2027.",
+    "funding": "Tuition and application fees waived; other costs paid by the participant",
+    "region": "China",
+    "mode": "in_person"
   }
 ]
