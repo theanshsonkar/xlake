@@ -235,5 +235,61 @@
     "summary": "Training, mentorship and seed funding programme for African entrepreneurs, applied for on TEFConnect. The portal opens every year on 1 January and closes on 1 March.",
     "region": "Africa",
     "mode": "online"
+  },
+  {
+    "programme_id": "grant-psf-grants",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://www.python.org/psf/grants/",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications are open December 14, 2026 – January 4, 2027 for Conferences and Workshops taking place May 1, 2027 – September 30, 2027 .",
+        "url": "https://www.python.org/psf/grants/"
+      },
+      "opening_date": {
+        "quote": "Applications are open December 14, 2026 – January 4, 2027 for Conferences and Workshops taking place May 1, 2027 – September 30, 2027 .",
+        "url": "https://www.python.org/psf/grants/"
+      },
+      "deadline": {
+        "quote": "Applications are open December 14, 2026 – January 4, 2027 for Conferences and Workshops taking place May 1, 2027 – September 30, 2027 .",
+        "url": "https://www.python.org/psf/grants/"
+      }
+    },
+    "title": "PSF Grants Program",
+    "organizer": "Python Software Foundation",
+    "programme_status": "opening_soon",
+    "opening_date": "2026-12-14",
+    "deadline": "2027-01-04",
+    "summary": "Grants for Python conferences and workshops. The next funding round accepts applications 14 December 2026 to 4 January 2027 for events from May to September 2027; the program runs two rounds per year.",
+    "region": "Global",
+    "mode": "online"
+  },
+  {
+    "programme_id": "grant-wellcome",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://wellcome.org/research-funding/schemes/wellcome-discovery-awards",
+    "official_evidence": {
+      "status": {
+        "quote": "There are no deadlines for applications to this scheme. Applications can be submitted at any time.",
+        "url": "https://wellcome.org/research-funding/schemes/wellcome-discovery-awards"
+      },
+      "eligibility": {
+        "quote": "This scheme provides funding for established researchers and teams from any discipline who want to pursue bold and creative research ideas to deliver significant shifts in understanding related to human life, health and wellbeing.",
+        "url": "https://wellcome.org/research-funding/schemes/wellcome-discovery-awards"
+      }
+    },
+    "title": "Wellcome Discovery Awards",
+    "organizer": "Wellcome",
+    "programme_status": "rolling",
+    "summary": "Long-term funding, up to 8 years, for established researchers and teams pursuing bold research ideas on human life, health and wellbeing. The scheme has no deadlines; applications can be sent at any time.",
+    "eligibility": "Established researchers and teams from any discipline.",
+    "levels": [
+      "researcher"
+    ],
+    "region": "UK",
+    "mode": "in_person"
   }
 ]

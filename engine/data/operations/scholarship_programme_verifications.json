@@ -204,18 +204,14 @@
  },
  {
   "programme_id": "scholarship-cocacola",
-  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_at": "2026-12-09T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2027-01-22",
+  "recheck_after": "2027-01-23",
   "official_url": "https://www.coca-colascholarsfoundation.org/apply/",
   "official_evidence": {
    "status": {
-    "quote": "The 2027 Coca-Cola Scholars application is now closed.",
+    "quote": "The Phase 1 application is open August 3 - September 30 each year to students currently enrolled in high school with plans to graduate during the current academic year and who meet the other eligibility criteria listed above.",
     "url": "https://www.coca-colascholarsfoundation.org/apply/"
-   },
-   "deadline": {
-    "quote": "The deadline for the 2027 Coke Scholars application is 5 pm Eastern on September 30, 2026.",
-    "url": "https://www.coca-colascholarsfoundation.org/faq/"
    },
    "funding": {
     "quote": "150 Coca-Cola Scholars are selected each year to receive this $20,000 scholarship.",
@@ -224,12 +220,15 @@
    "eligibility": {
     "quote": "Our application is open only to U.S. Citizens, U.S. Nationals, U.S. Permanent Residents, Refugees, Asylees",
     "url": "https://www.coca-colascholarsfoundation.org/faq/"
+   },
+   "last_deadline": {
+    "quote": "The deadline for the 2027 Coke Scholars application is 5 pm Eastern on September 30, 2026.",
+    "url": "https://www.coca-colascholarsfoundation.org/faq/"
    }
   },
   "title": "Coca-Cola Scholars Program",
   "organizer": "Coca-Cola Scholars Foundation",
-  "programme_status": "closed",
-  "deadline": "2026-09-30",
+  "programme_status": "upcoming",
   "region": "US",
   "funding": "$20,000 scholarship for 150 Coca-Cola Scholars each year",
   "funding_amount": 20000,
@@ -241,7 +240,8 @@
   "levels": [
    "high_school"
   ],
-  "summary": "Scholarship for graduating US high school seniors. The 2027 application closed on 30 September 2026."
+  "summary": "Scholarship for graduating US high school seniors. The 2027 application closed on 30 September 2026; the foundation states Phase 1 opens 3 August to 30 September each year.",
+  "verification_note": "The 2027 application is closed (page banner); the yearly August-September window is stated on the same page."
  },
  {
   "programme_id": "scholarship-dell",
@@ -1688,9 +1688,9 @@
  },
  {
   "programme_id": "scholarship-chevening",
-  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_at": "2026-12-09T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2027-01-22",
+  "recheck_after": "2027-01-23",
   "official_url": "https://www.chevening.org/scholarships/india/",
   "official_evidence": {
    "status": {
@@ -1708,8 +1708,8 @@
   },
   "title": "Chevening Scholarships",
   "organizer": "UK Foreign, Commonwealth & Development Office",
-  "programme_status": "closed",
-  "summary": "Fully funded one-year UK master's scholarships for emerging leaders. Applications are currently closed; Chevening says to follow its channels for the next opening.",
+  "programme_status": "upcoming",
+  "summary": "Fully funded one-year UK master's scholarships for emerging leaders. Applications are closed now; Chevening says to follow its channels to learn when applications open again.",
   "funding": "Fully funded",
   "eligibility": "Exceptional individuals who want to study a one-year master's degree at a UK university and meet Chevening eligibility and work experience requirements.",
   "levels": [
@@ -1829,9 +1829,9 @@
  },
  {
   "programme_id": "scholarship-inlaks",
-  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_at": "2026-12-09T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2027-01-22",
+  "recheck_after": "2027-01-23",
   "official_url": "https://www.inlaksfoundation.org/scholarships/",
   "official_evidence": {
    "status": {
@@ -2008,9 +2008,9 @@
  },
  {
   "programme_id": "scholarship-commonwealth-masters",
-  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_at": "2026-12-09T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2027-01-22",
+  "recheck_after": "2027-01-23",
   "official_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
   "title": "Commonwealth Master's Scholarships",
   "organizer": "Commonwealth Scholarship Commission (UK)",
@@ -2053,9 +2053,9 @@
  },
  {
   "programme_id": "scholarship-gates-cambridge",
-  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_at": "2026-12-09T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2027-01-22",
+  "recheck_after": "2027-01-23",
   "official_url": "https://www.gatescambridge.org/apply/timeline/",
   "title": "Gates Cambridge Scholarship",
   "organizer": "Gates Cambridge Trust",
@@ -2085,14 +2085,14 @@
  },
  {
   "programme_id": "scholarship-rhodes",
-  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_at": "2026-12-09T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2027-01-22",
+  "recheck_after": "2027-01-23",
   "official_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
   "title": "Rhodes Scholarship",
   "organizer": "Rhodes Trust",
-  "programme_status": "closed",
-  "summary": "Fully funded postgraduate study at the University of Oxford. Applications are closed and are due to reopen in 2027 for entry in 2028.",
+  "programme_status": "upcoming",
+  "summary": "Fully funded postgraduate scholarship to study at the University of Oxford. Applications are closed; the Rhodes House page says they reopen in 2027 for entry in 2028.",
   "funding": "The Rhodes Scholarship is a fully-funded postgraduate award",
   "region": "UK",
   "mode": "in_person",
@@ -2102,7 +2102,7 @@
   ],
   "official_evidence": {
    "status": {
-    "quote": "Applications for the Rhodes Scholarship are now closed.",
+    "quote": "Applications for the Rhodes Scholarship are now closed. You can sign up to our mailing list to be notified when applications reopen in 2027, for entry to University of Oxford in 2028.",
     "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/"
    },
    "funding": {
@@ -2357,13 +2357,13 @@
  },
  {
   "programme_id": "scholarship-vanier-cgs",
-  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_at": "2026-12-09T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2027-01-22",
+  "recheck_after": "2027-01-23",
   "official_url": "https://vanier.gc.ca/en/home-accueil.html",
   "official_evidence": {
    "status": {
-    "quote": "We are no longer accepting applications for the Vanier Canada Graduate Scholarships.",
+    "quote": "We are no longer accepting applications for the Vanier Canada Graduate Scholarships. Please refer to the Canada Graduate Research Scholarship - Doctoral program web page for information regarding the new harmonized program.",
     "url": "https://vanier.gc.ca/en/home-accueil.html"
    },
    "funding": {
@@ -2374,11 +2374,12 @@
   "title": "Vanier Canada Graduate Scholarships",
   "organizer": "Government of Canada (Tri-agencies)",
   "programme_status": "closed",
-  "summary": "Doctoral scholarship valued at $50,000 per year for three years. The programme is no longer accepting applications; it was replaced by the Canada Graduate Research Scholarship - Doctoral.",
+  "summary": "Doctoral scholarships valued at $50,000 per year for three years at Canadian institutions. The programme page says it no longer accepts applications and points to a new harmonized doctoral program.",
   "region": "Global",
   "mode": "in_person",
   "intl_eligible": true,
-  "funding": "$50,000 per year for three years"
+  "funding": "$50,000 per year for three years",
+  "verification_note": "Official page says Vanier CGS no longer accepts applications; replaced by the harmonized Canada Graduate Research Scholarship - Doctoral program. Treat as ended, not as a recurring cycle."
  },
  {
   "programme_id": "scholarship-ntpc-utkarsh",
@@ -2479,122 +2480,122 @@
   "verification_note": "Selection is by scouting at recognised competitions; there is no open application."
  },
  {
-   "programme_id": "scholarship-aditya-birla-scholarship",
-   "verified_at": "2026-12-08T00:00:00Z",
-   "verified_by": "manual",
-   "recheck_after": "2027-01-22",
-   "official_url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/",
-   "official_evidence": {
-     "status": {
-       "quote": "The top 20 students (in terms of their entrance exam ranking at the time of admission) are invited to apply through the Dean of the respective institutes.",
-       "url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/"
-     },
-     "funding": {
-       "quote": "IIMs/XLRI: INR 3,00,000 p.a. IITs/BITS Pilani: INR 1,50,000 p.a. Law : INR 1,80,000 p.a. or fees at actuals, whichever is lower",
-       "url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/"
-     },
-     "eligibility": {
-       "quote": "Students from the following institutes can apply for the Scholarship:",
-       "url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/"
-     }
+  "programme_id": "scholarship-aditya-birla-scholarship",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/",
+  "official_evidence": {
+   "status": {
+    "quote": "The top 20 students (in terms of their entrance exam ranking at the time of admission) are invited to apply through the Dean of the respective institutes.",
+    "url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/"
    },
-   "title": "Aditya Birla Scholarships",
-   "organizer": "Aditya Birla Group",
-   "programme_status": "needs_confirmation",
-   "summary": "Scholarships of up to INR 3 lakh a year for top students at selected IIMs, XLRI, IITs, BITS Pilani and law universities. Eligible students apply through the Dean of their institute; no dates for the next cycle are stated.",
-   "region": "India",
-   "funding": "INR 3,00,000 p.a. (IIMs/XLRI); INR 1,50,000 p.a. (IITs/BITS Pilani); INR 1,80,000 p.a. (law)",
-   "eligibility": "Top 20 students by entrance rank at selected IIMs, XLRI, IITs, BITS Pilani and law universities, invited to apply through the Dean.",
-   "mode": "offline",
-   "application_url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/",
-   "verification_note": "Applications go through the institute Dean; the page states no application window."
+   "funding": {
+    "quote": "IIMs/XLRI: INR 3,00,000 p.a. IITs/BITS Pilani: INR 1,50,000 p.a. Law : INR 1,80,000 p.a. or fees at actuals, whichever is lower",
+    "url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/"
+   },
+   "eligibility": {
+    "quote": "Students from the following institutes can apply for the Scholarship:",
+    "url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/"
+   }
+  },
+  "title": "Aditya Birla Scholarships",
+  "organizer": "Aditya Birla Group",
+  "programme_status": "needs_confirmation",
+  "summary": "Scholarships of up to INR 3 lakh a year for top students at selected IIMs, XLRI, IITs, BITS Pilani and law universities. Eligible students apply through the Dean of their institute; no dates for the next cycle are stated.",
+  "region": "India",
+  "funding": "INR 3,00,000 p.a. (IIMs/XLRI); INR 1,50,000 p.a. (IITs/BITS Pilani); INR 1,80,000 p.a. (law)",
+  "eligibility": "Top 20 students by entrance rank at selected IIMs, XLRI, IITs, BITS Pilani and law universities, invited to apply through the Dean.",
+  "mode": "offline",
+  "application_url": "https://www.adityabirlascholars.net/the-scholarship/eligibility-application-process/",
+  "verification_note": "Applications go through the institute Dean; the page states no application window."
  },
  {
-   "programme_id": "scholarship-tata-capital-pankh",
-   "verified_at": "2026-12-08T00:00:00Z",
-   "verified_by": "manual",
-   "recheck_after": "2027-01-22",
-   "official_url": "https://www.tatacapital.com/sustainability/education.html",
-   "official_evidence": {
-     "existence": {
-       "quote": "Tata Capital\u2019s Pankh Scholarship programme was initiated in 2013 with an aim to financially support academically bright youth from economically challenged communities to pursue higher education, with special attention to women, SC, ST, PWDs.",
-       "url": "https://www.tatacapital.com/sustainability/education.html"
-     },
-     "status": {
-       "quote": "The applications open from September each year.",
-       "url": "https://www.tatacapital.com/sustainability/education.html"
-     },
-     "eligibility": {
-       "quote": "with special attention to women, SC, ST, PWDs.",
-       "url": "https://www.tatacapital.com/sustainability/education.html"
-     }
+  "programme_id": "scholarship-tata-capital-pankh",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://www.tatacapital.com/sustainability/education.html",
+  "official_evidence": {
+   "existence": {
+    "quote": "Tata Capital’s Pankh Scholarship programme was initiated in 2013 with an aim to financially support academically bright youth from economically challenged communities to pursue higher education, with special attention to women, SC, ST, PWDs.",
+    "url": "https://www.tatacapital.com/sustainability/education.html"
    },
-   "title": "Tata Capital Pankh Scholarship",
-   "organizer": "Tata Capital",
-   "programme_status": "needs_confirmation",
-   "summary": "Tata Capital CSR scholarship for academically bright youth from economically challenged communities, with special attention to women, SC, ST and persons with disabilities. Applications open from September each year; no current deadline is stated.",
-   "region": "India",
-   "eligibility": "Academically bright youth from economically challenged communities, with special attention to women, SC, ST and PWDs.",
-   "application_url": "https://www.tatacapital.com/sustainability/education.html",
-   "mode": "online"
+   "status": {
+    "quote": "The applications open from September each year.",
+    "url": "https://www.tatacapital.com/sustainability/education.html"
+   },
+   "eligibility": {
+    "quote": "with special attention to women, SC, ST, PWDs.",
+    "url": "https://www.tatacapital.com/sustainability/education.html"
+   }
+  },
+  "title": "Tata Capital Pankh Scholarship",
+  "organizer": "Tata Capital",
+  "programme_status": "needs_confirmation",
+  "summary": "Tata Capital CSR scholarship for academically bright youth from economically challenged communities, with special attention to women, SC, ST and persons with disabilities. Applications open from September each year; no current deadline is stated.",
+  "region": "India",
+  "eligibility": "Academically bright youth from economically challenged communities, with special attention to women, SC, ST and PWDs.",
+  "application_url": "https://www.tatacapital.com/sustainability/education.html",
+  "mode": "online"
  },
  {
-   "programme_id": "scholarship-pm-vidyalaxmi",
-   "verified_at": "2026-12-08T00:00:00Z",
-   "verified_by": "manual",
-   "recheck_after": "2027-01-22",
-   "official_url": "https://pmvidyalaxmi.co.in/",
-   "official_evidence": {
-     "status": {
-       "quote": "PM-Vidyalaxmi is an initiative that stems out of the National Education Policy (NEP 2020).",
-       "url": "https://pmvidyalaxmi.co.in/"
-     },
-     "existence": {
-       "quote": "PM-Vidyalaxmi is an initiative that stems out of the National Education Policy (NEP 2020).",
-       "url": "https://pmvidyalaxmi.co.in/"
-     },
-     "funding": {
-       "quote": "students can avail loans of up to Rs 7.5 lakh with a 75% credit guarantee, making it easier for students to get loans without collateral or guarantors.",
-       "url": "https://pmvidyalaxmi.co.in/"
-     },
-     "eligibility": {
-       "quote": "The scheme will be available to students enroling in the Eligible Quality Higher Education Institutions (QHEIs) in India, as per the National Institutional Ranking Framework (NIRF).",
-       "url": "https://pmvidyalaxmi.co.in/"
-     }
+  "programme_id": "scholarship-pm-vidyalaxmi",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://pmvidyalaxmi.co.in/",
+  "official_evidence": {
+   "status": {
+    "quote": "PM-Vidyalaxmi is an initiative that stems out of the National Education Policy (NEP 2020).",
+    "url": "https://pmvidyalaxmi.co.in/"
    },
-   "title": "PM Vidyalaxmi",
-   "organizer": "Government of India (Department of Higher Education)",
-   "programme_status": "needs_confirmation",
-   "summary": "Government education-loan scheme, not a grant: collateral-free loans up to Rs 7.5 lakh with a 75% credit guarantee, plus interest subvention for lower-income families, for students in eligible quality institutions.",
-   "region": "India",
-   "funding": "Education loans up to Rs 7.5 lakh with 75% credit guarantee; interest subvention for eligible families",
-   "mode": "online",
-   "application_url": "https://pmvidyalaxmi.co.in/",
-   "verification_note": "Loan and interest-subvention scheme, not a scholarship grant; kept because the benchmark lists it."
+   "existence": {
+    "quote": "PM-Vidyalaxmi is an initiative that stems out of the National Education Policy (NEP 2020).",
+    "url": "https://pmvidyalaxmi.co.in/"
+   },
+   "funding": {
+    "quote": "students can avail loans of up to Rs 7.5 lakh with a 75% credit guarantee, making it easier for students to get loans without collateral or guarantors.",
+    "url": "https://pmvidyalaxmi.co.in/"
+   },
+   "eligibility": {
+    "quote": "The scheme will be available to students enroling in the Eligible Quality Higher Education Institutions (QHEIs) in India, as per the National Institutional Ranking Framework (NIRF).",
+    "url": "https://pmvidyalaxmi.co.in/"
+   }
+  },
+  "title": "PM Vidyalaxmi",
+  "organizer": "Government of India (Department of Higher Education)",
+  "programme_status": "needs_confirmation",
+  "summary": "Government education-loan scheme, not a grant: collateral-free loans up to Rs 7.5 lakh with a 75% credit guarantee, plus interest subvention for lower-income families, for students in eligible quality institutions.",
+  "region": "India",
+  "funding": "Education loans up to Rs 7.5 lakh with 75% credit guarantee; interest subvention for eligible families",
+  "mode": "online",
+  "application_url": "https://pmvidyalaxmi.co.in/",
+  "verification_note": "Loan and interest-subvention scheme, not a scholarship grant; kept because the benchmark lists it."
  },
  {
-   "programme_id": "scholarship-mahadbt-scholarships",
-   "verified_at": "2026-12-08T00:00:00Z",
-   "verified_by": "manual",
-   "recheck_after": "2027-01-22",
-   "official_url": "https://mahadbt.maharashtra.gov.in/",
-   "official_evidence": {
-     "existence": {
-       "quote": "Post-Matric Scholarship Post-Matric Tuition Fee and Examination Fee (Freeship) Maintenance Allowance for student Studying in professional courses",
-       "url": "https://mahadbt.maharashtra.gov.in/"
-     },
-     "status": {
-       "quote": "Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship",
-       "url": "https://mahadbt.maharashtra.gov.in/"
-     }
+  "programme_id": "scholarship-mahadbt-scholarships",
+  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-22",
+  "official_url": "https://mahadbt.maharashtra.gov.in/",
+  "official_evidence": {
+   "existence": {
+    "quote": "Post-Matric Scholarship Post-Matric Tuition Fee and Examination Fee (Freeship) Maintenance Allowance for student Studying in professional courses",
+    "url": "https://mahadbt.maharashtra.gov.in/"
    },
-   "title": "MahaDBT Scholarships",
-   "organizer": "Government of Maharashtra",
-   "programme_status": "needs_confirmation",
-   "summary": "Maharashtra government portal listing scholarship schemes across departments, such as post-matric scholarship, freeship and the Rajarshi Chhatrapati Shahu Maharaj merit scholarship. Dates are set per scheme and are not stated on the home page.",
-   "region": "India",
-   "mode": "online",
-   "application_url": "https://mahadbt.maharashtra.gov.in/"
+   "status": {
+    "quote": "Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship",
+    "url": "https://mahadbt.maharashtra.gov.in/"
+   }
+  },
+  "title": "MahaDBT Scholarships",
+  "organizer": "Government of Maharashtra",
+  "programme_status": "needs_confirmation",
+  "summary": "Maharashtra government portal listing scholarship schemes across departments, such as post-matric scholarship, freeship and the Rajarshi Chhatrapati Shahu Maharaj merit scholarship. Dates are set per scheme and are not stated on the home page.",
+  "region": "India",
+  "mode": "online",
+  "application_url": "https://mahadbt.maharashtra.gov.in/"
  },
  {
   "programme_id": "scholarship-australia-awards-india",
@@ -2919,7 +2920,7 @@
     "url": "https://ethz.ch/en/studies/financial/scholarships/excellencescholarship.html"
    },
    "funding": {
-    "quote": "The scholarship covers the full study and living costs during the Master\u2019s degree course.",
+    "quote": "The scholarship covers the full study and living costs during the Master’s degree course.",
     "url": "https://ethz.ch/en/studies/financial/scholarships/excellencescholarship.html"
    }
   },
@@ -2966,11 +2967,11 @@
   "official_evidence": {
    "status": {
     "quote": "Next application deadline, for scholarship stays during the academic year 2027/2028, will be April 30, 2027.",
-    "url": "https://www.scholarships.sk/en/news/call-for-applications\u2013deadline-31-10-26-closed"
+    "url": "https://www.scholarships.sk/en/news/call-for-applications–deadline-31-10-26-closed"
    },
    "deadline": {
     "quote": "Next application deadline, for scholarship stays during the academic year 2027/2028, will be April 30, 2027.",
-    "url": "https://www.scholarships.sk/en/news/call-for-applications\u2013deadline-31-10-26-closed"
+    "url": "https://www.scholarships.sk/en/news/call-for-applications–deadline-31-10-26-closed"
    },
    "eligibility": {
     "quote": "The National Scholarship Programme supports mobility of students, PhD students, university teachers, researchers and artists.",
@@ -2994,15 +2995,15 @@
   "official_url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
   "official_evidence": {
    "status": {
-    "quote": "Submit the TaiwanICDF scholarship application during December 1, 2026 \u2013 March 15, 2027.",
+    "quote": "Submit the TaiwanICDF scholarship application during December 1, 2026 – March 15, 2027.",
     "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733711062.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
    },
    "opening_date": {
-    "quote": "Submit the TaiwanICDF scholarship application during December 1, 2026 \u2013 March 15, 2027.",
+    "quote": "Submit the TaiwanICDF scholarship application during December 1, 2026 – March 15, 2027.",
     "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733711062.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
    },
    "deadline": {
-    "quote": "Submit the TaiwanICDF scholarship application during December 1, 2026 \u2013 March 15, 2027.",
+    "quote": "Submit the TaiwanICDF scholarship application during December 1, 2026 – March 15, 2027.",
     "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733711062.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
    }
   },
@@ -3032,6 +3033,109 @@
   "programme_status": "closed",
   "summary": "OPEC Fund scholarship for master's study in development-related fields by students from developing countries. The programme is being restructured and is not accepting applications.",
   "region": "Global",
+  "mode": "in_person"
+ },
+ {
+  "programme_id": "scholarship-imperial-pres",
+  "verified_at": "2026-12-09T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-23",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/postgraduate-doctoral/grants-scholarships/presidents-phd/",
+  "official_evidence": {
+   "status": {
+    "quote": "Applications for this scholarship scheme will be considered at three points throughout the academic year",
+    "url": "https://www.imperial.ac.uk/study/fees-and-funding/postgraduate-doctoral/grants-scholarships/presidents-phd/"
+   },
+   "deadline": {
+    "quote": "Applicants who apply by 23:59 (UK time) 11 January 2027 and are awarded a scholarship will be notified by 15 April 2027.",
+    "url": "https://www.imperial.ac.uk/study/fees-and-funding/postgraduate-doctoral/grants-scholarships/presidents-phd/"
+   },
+   "funding": {
+    "quote": "A stipend of £27,036 (2027-28 rate) per annum to assist with living costs",
+    "url": "https://www.imperial.ac.uk/study/fees-and-funding/postgraduate-doctoral/grants-scholarships/presidents-phd/"
+   },
+   "eligibility": {
+    "quote": "We accept applications from talented candidates from Imperial College London, the UK and worldwide. There are no restrictions on nationality.",
+    "url": "https://www.imperial.ac.uk/study/fees-and-funding/postgraduate-doctoral/grants-scholarships/presidents-phd/"
+   }
+  },
+  "title": "Imperial College President's PhD Scholarships",
+  "organizer": "Imperial College London",
+  "programme_status": "open",
+  "deadline": "2027-01-11",
+  "summary": "Fully funded 3.5-year PhD places at Imperial with a stipend; 50 awards, open to any nationality. Applications are considered in three rounds; the first closed 2 November 2026 and the next is 11 January 2027.",
+  "funding": "Full tuition fees, stipend of £27,036 per year (2027-28 rate) and £2,000 per year consumables",
+  "eligibility": "Strong first-class or Master's distinction candidates, any nationality, with an agreed Imperial supervisor.",
+  "levels": [
+   "phd"
+  ],
+  "intl_eligible": true,
+  "region": "UK",
+  "mode": "in_person",
+  "verification_note": "Page lists three rounds (2 Nov 2026, 11 Jan 2027, 1 Mar 2027); deadline is the next one still ahead."
+ },
+ {
+  "programme_id": "scholarship-toronto-lester",
+  "verified_at": "2026-12-09T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-23",
+  "official_url": "https://future.utoronto.ca/pearson/about/",
+  "official_evidence": {
+   "status": {
+    "quote": "High schools already verified by University Admissions & Outreach and the University Registrar's Office will be contacted by email each July with a personalized, secure nomination form.",
+    "url": "https://future.utoronto.ca/pearson/about/"
+   },
+   "eligibility": {
+    "quote": "beginning your studies at the University of Toronto in September 2027.",
+    "url": "https://future.utoronto.ca/pearson/about/"
+   },
+   "funding": {
+    "quote": "The Pearson International Student Scholarships cover tuition, books, incidental fees and full residence support for four years.",
+    "url": "https://future.utoronto.ca/pearson/about/"
+   },
+   "last_deadline": {
+    "quote": "The deadline to complete the Pearson International Scholarship application and submit all required documentation is November 6, 2026 .",
+    "url": "https://future.utoronto.ca/pearson/about/"
+   }
+  },
+  "title": "Lester B. Pearson International Scholarship",
+  "organizer": "University of Toronto",
+  "programme_status": "upcoming",
+  "summary": "Undergraduate scholarship at the University of Toronto for international students nominated by their school, covering tuition, books, fees and residence for four years. The 2026 round has closed; schools are contacted each July.",
+  "funding": "Tuition, books, incidental fees and full residence support for four years",
+  "levels": [
+   "undergraduate"
+  ],
+  "intl_eligible": true,
+  "region": "Canada",
+  "mode": "in_person",
+  "verification_note": "Yearly cycle shown by the each-July school nomination statement; no month for the student deadline is stated as a yearly rule."
+ },
+ {
+  "programme_id": "scholarship-ubc-igs",
+  "verified_at": "2026-12-09T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-23",
+  "official_url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+  "official_evidence": {
+   "status": {
+    "quote": "Applications for September 2027 are now closed.",
+    "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
+   },
+   "eligibility": {
+    "quote": "Applicants for 2027 Winter session must have graduated from high school no earlier than June 2026.",
+    "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
+   }
+  },
+  "title": "UBC International Scholars Program",
+  "organizer": "University of British Columbia",
+  "programme_status": "closed",
+  "summary": "Merit-based entrance awards for international undergraduates at UBC, with a school nomination and essays. Applications for September 2027 entry are closed; no next date is stated.",
+  "levels": [
+   "undergraduate"
+  ],
+  "intl_eligible": true,
+  "region": "Canada",
   "mode": "in_person"
  }
 ]

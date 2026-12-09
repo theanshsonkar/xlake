@@ -982,17 +982,13 @@
   },
   {
     "programme_id": "research-niser-sopm",
-    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_at": "2026-12-09T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2027-01-22",
+    "recheck_after": "2027-01-23",
     "official_url": "https://www.niser.ac.in/events/sopm/",
     "official_evidence": {
       "status": {
-        "quote": "Last date of application is: April 05, 2026 (Sunday)",
-        "url": "https://www.niser.ac.in/events/sopm/"
-      },
-      "deadline": {
-        "quote": "Last date of application is: April 05, 2026 (Sunday)",
+        "quote": "Summer Outreach Programme in Mathematics (SOPM) is an annual feature of School of Mathematical Sciences, NISER.",
         "url": "https://www.niser.ac.in/events/sopm/"
       },
       "eligibility": {
@@ -1006,13 +1002,16 @@
       "program_dates": {
         "quote": "SOPM 2026 15 June - 11 July, 2026",
         "url": "https://www.niser.ac.in/events/sopm/"
+      },
+      "last_deadline": {
+        "quote": "Last date of application is: April 05, 2026 (Sunday)",
+        "url": "https://www.niser.ac.in/events/sopm/"
       }
     },
     "title": "Summer Outreach Programme in Mathematics (SOPM), NISER",
     "organizer": "National Institute of Science Education and Research Bhubaneswar",
-    "programme_status": "closed",
-    "summary": "Summer programme in mathematics at NISER for B.Sc. (Hons) and first-year M.Sc. students, with sleeper-class train fare. The SOPM 2026 application deadline was 5 April 2026.",
-    "deadline": "2026-04-05",
+    "programme_status": "upcoming",
+    "summary": "Summer programme in mathematics at NISER for B.Sc. (Hons) and first-year M.Sc. students, with sleeper-class train fare. NISER describes it as an annual feature; the SOPM 2026 deadline was 5 April 2026.",
     "eligibility": "Students of 3rd/4th year B.Sc. (Hons) Mathematics, 1st year M.Sc. (Math) or equivalent.",
     "funding": "Sleeper-class train fare and hostel accommodation",
     "program_start": "2026-06-15",
@@ -1023,7 +1022,8 @@
     ],
     "mode": "in-person",
     "region": "India",
-    "intl_eligible": false
+    "intl_eligible": false,
+    "verification_note": "Page calls SOPM an annual feature (no month stated); 2027 dates not yet announced."
   },
   {
     "programme_id": "research-rri-visiting-student-programme",
@@ -1570,5 +1570,83 @@
     "funding": "Tuition and application fees waived; other costs paid by the participant",
     "region": "China",
     "mode": "in_person"
+  },
+  {
+    "programme_id": "research-bench-college-mayo-edu-754614",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://college.mayo.edu/academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf/",
+    "official_evidence": {
+      "status": {
+        "quote": "Application window: Nov. 1, 2026 - Feb. 3, 2027",
+        "url": "https://college.mayo.edu/academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf/"
+      },
+      "deadline": {
+        "quote": "Application window: Nov. 1, 2026 - Feb. 3, 2027",
+        "url": "https://college.mayo.edu/academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf/"
+      },
+      "opening_date": {
+        "quote": "Application window: Nov. 1, 2026 - Feb. 3, 2027",
+        "url": "https://college.mayo.edu/academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf/"
+      }
+    },
+    "title": "Mayo Clinic Summer Undergraduate Research Fellowship (SURF)",
+    "organizer": "Mayo Clinic College of Medicine and Science",
+    "programme_status": "open",
+    "deadline": "2027-02-03",
+    "opening_date": "2026-11-01",
+    "summary": "Summer research fellowship for undergraduates at Mayo Clinic campuses. The application window runs 1 November 2026 to 3 February 2027 for the programme of 1 June to 6 August 2027.",
+    "region": "US",
+    "verification_note": "Status derived from the stated application window, which contains the verification date."
+  },
+  {
+    "programme_id": "research-utokyo-utrip",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://www.s.u-tokyo.ac.jp/en/utrip/",
+    "official_evidence": {
+      "status": {
+        "quote": "The application period is from November 12, 2026 to December 25, 2026 until 17:00 Japan Standard Time (GMT+0900).",
+        "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/"
+      },
+      "deadline": {
+        "quote": "The application period is from November 12, 2026 to December 25, 2026 until 17:00 Japan Standard Time (GMT+0900).",
+        "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/"
+      },
+      "opening_date": {
+        "quote": "The application period is from November 12, 2026 to December 25, 2026 until 17:00 Japan Standard Time (GMT+0900).",
+        "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/"
+      }
+    },
+    "title": "UTokyo UTRIP (UTokyo Research Internship Program)",
+    "organizer": "University of Tokyo, Graduate School of Science",
+    "programme_status": "open",
+    "deadline": "2026-12-25",
+    "opening_date": "2026-11-12",
+    "application_url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/",
+    "summary": "Six-week research internship at the University of Tokyo's School of Science for undergraduates from abroad. Applications for UTRIP 2027 are open from 12 November to 25 December 2026.",
+    "region": "International",
+    "mode": "in-person"
+  },
+  {
+    "programme_id": "research-reu-berkeley-superb-eecs",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://eecs.berkeley.edu/resources/undergrads/undergraduate-research/superb/",
+    "official_evidence": {
+      "status": {
+        "quote": "The 2025 application is now closed.",
+        "url": "https://eecs.berkeley.edu/resources/undergrads/undergraduate-research/superb/"
+      }
+    },
+    "title": "Berkeley SUPERB",
+    "organizer": "UC Berkeley EECS",
+    "programme_status": "closed",
+    "summary": "Summer research programme in engineering for juniors and seniors at UC Berkeley. The official page still shows only the 2025 cycle as closed and gives no later dates.",
+    "region": "US",
+    "verification_note": "Page appears not to have been updated since 2025; no 2026 or 2027 cycle stated."
   }
 ]

@@ -492,35 +492,35 @@
   },
   {
     "programme_id": "fellowship-icssr-doctoral",
-    "verified_at": "2026-12-08T00:00:00Z",
+    "verified_at": "2026-12-09T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2027-01-07",
+    "recheck_after": "2027-01-23",
     "official_url": "https://icssr.org/fellowships",
     "official_evidence": {
       "status": {
-        "quote": "The last date of online application was 04-08-2026.",
-        "url": "https://icssr.org/result/declaration-results-icssr-call-doctoral-fellowship-2026-27"
-      },
-      "deadline": {
-        "quote": "The last date of online application was 04-08-2026.",
-        "url": "https://icssr.org/result/declaration-results-icssr-call-doctoral-fellowship-2026-27"
+        "quote": "ICSSR invites online applications once a year, around April-June, under its various Fellowship Schemes.",
+        "url": "https://icssr.org/fellowships"
       },
       "eligibility": {
         "quote": "Doctoral Fellowships are open to doctoral students, preferably below the age of 40 years, who have a Master's degree from a recognized university with a first or second class and are registered for a doctoral degree in social sciences.",
         "url": "https://icssr.org/fellowships"
+      },
+      "last_deadline": {
+        "quote": "The last date of online application was 04-08-2026.",
+        "url": "https://icssr.org/result/declaration-results-icssr-call-doctoral-fellowship-2026-27"
       }
     },
     "title": "ICSSR Doctoral Fellowship",
     "organizer": "Indian Council of Social Science Research",
-    "programme_status": "closed",
-    "summary": "Doctoral fellowships for social science PhD students. The 2026-27 call closed on 4 August 2026 and its results are declared.",
-    "deadline": "2026-08-04",
+    "programme_status": "upcoming",
+    "summary": "Doctoral fellowships for social science PhD students. ICSSR says it invites applications once a year, around April-June. The 2026-27 call closed on 4 August 2026 and its results are declared.",
     "eligibility": "Doctoral students registered for a doctoral degree in social sciences, with a Master's degree (first or second class), preferably below 40 years.",
     "levels": [
       "phd"
     ],
     "region": "India",
-    "intl_eligible": false
+    "intl_eligible": false,
+    "verification_note": "Official fellowships page states a yearly call around April-June; the last call closed 4 August 2026."
   },
   {
     "programme_id": "fellowship-savitribai-phule-single-girl-child",
@@ -920,7 +920,7 @@
     "official_url": "https://mo.ibrahim.foundation/fellowships",
     "official_evidence": {
       "status": {
-        "quote": "The application process for the 2027 Fellowships is now closed.",
+        "quote": "Fellowships are open annually to young professionals, mid-career and new executives from Africa with relevant work experience and a master’s degree.",
         "url": "https://mo.ibrahim.foundation/fellowships"
       },
       "eligibility": {
@@ -930,11 +930,12 @@
     },
     "title": "Ibrahim Leadership Fellowships",
     "organizer": "Mo Ibrahim Foundation",
-    "programme_status": "closed",
-    "summary": "Leadership fellowships placing young African professionals with host institutions such as the African Development Bank and the International Trade Centre. Applications for the 2027 Fellowships are closed.",
+    "programme_status": "upcoming",
+    "summary": "Leadership fellowships placing young African professionals with host institutions such as the African Development Bank and the International Trade Centre. The 2027 round is closed; the page says fellowships open annually.",
     "eligibility": "Young professionals, mid-career and new executives from Africa with relevant work experience and a master's degree.",
     "region": "Africa",
-    "mode": "in_person"
+    "mode": "in_person",
+    "verification_note": "Yearly wording without a month; the 2027 application round is stated closed on the same page."
   },
   {
     "programme_id": "fellowships-bench-reutersinstitute-politics-ox-ac-uk-b11c21",
@@ -959,5 +960,46 @@
     "eligibility": "Journalists with at least five years' experience, or equivalent expertise.",
     "region": "UK",
     "mode": "in_person"
+  },
+  {
+    "programme_id": "fellowship-luce-scholars",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://lucescholars.org/selection/",
+    "official_evidence": {
+      "status": {
+        "quote": "The online application portal opens in April each year and remains open through September 8.",
+        "url": "https://lucescholars.org/selection/"
+      },
+      "last_deadline": {
+        "quote": "All application materials must be submitted by September 8, 2026, at 5:00 p.m. Eastern.",
+        "url": "https://lucescholars.org/selection/"
+      }
+    },
+    "title": "Luce Scholars Program",
+    "organizer": "Henry Luce Foundation",
+    "programme_status": "upcoming",
+    "summary": "Leadership fellowship placing US graduating seniors, graduates and young professionals in Asia for a year. The 2027-28 deadline was 8 September 2026; the portal opens each April.",
+    "region": "US",
+    "verification_note": "Page still shows a stale 'now open' banner for 2027-2028, but its stated deadline (8 Sept 2026) has passed."
+  },
+  {
+    "programme_id": "fellowships-hub-www-quadfellowship-org-aa9d11",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://www.quadfellowship.org/apply",
+    "official_evidence": {
+      "status": {
+        "quote": "The application to select the 2025-2026 Fellows is now closed.",
+        "url": "https://www.quadfellowship.org/apply"
+      }
+    },
+    "title": "Quad Fellowship",
+    "organizer": "Institute of International Education (for the governments of Australia, India, Japan and the US)",
+    "programme_status": "closed",
+    "summary": "STEM master's and doctoral fellowship for students from the Quad countries and Southeast Asia. The official page lists the 2025-2026 application as closed and announces no later round.",
+    "region": "India"
   }
 ]
