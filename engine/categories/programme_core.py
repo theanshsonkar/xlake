@@ -19,6 +19,7 @@ from html.parser import HTMLParser
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
+from core import bot_challenge
 from core import deadline_followup as followup
 from core import cycles, date_source, fact_quotes, lifecycle, name_match, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
@@ -34,6 +35,7 @@ from core.opportunity_text import (  # noqa: F401 - re-exported for existing cal
     OPENING_QUOTE_MAX,
     ORGANIZER_WINDOW_TOKENS,
     ROLLING_TOKENS,
+    cell_kind,
     classify_status,
     closing_from_opening_quote,
     detect_applicant_windows,
@@ -488,7 +490,39 @@ _HTML_VOID_TAGS = frozenset((
 ))
 
 
+# Inline elements join their text as a browser renders it ("December 15th, <strong>2026</strong>",
+# "15<sup>th</sup> December"); every other element (p, div, li, td, h1-h6, br, unknown tags)
+# separates sentences.
+_INLINE_TAGS = frozenset((
+    "a", "abbr", "acronym", "b", "bdi", "bdo", "big", "cite", "code", "data", "del", "dfn", "em",
+    "font", "i", "ins", "kbd", "label", "mark", "nobr", "q", "s", "samp", "small", "span", "strike",
+    "strong", "sub", "sup", "time", "tt", "u", "var", "wbr", "img",
+))
+
+
+# Inline text with no whitespace between is one word only when it continues the word
+# ("15<sup>th</sup>", "<b>A</b>pply", "May<b>,</b>"); otherwise the elements are separate
+# words that CSS lays out apart (a "Dec." / "11" date badge, adjacent link buttons).
+_GLUE_NEXT = re.compile(r"^(?:[,.;:!?)\]}%\u2019']|(?:st|nd|rd|th)\b|[a-z])")
+_ORDINAL_NEXT = re.compile(r"^(?:st|nd|rd|th)\b")
+
+
+def _glued(previous: str, following: str) -> bool:
+    last = previous[-1:]
+    if not last or not _GLUE_NEXT.match(following):
+        return False
+    if _ORDINAL_NEXT.match(following):
+        return last.isdigit() or last.isalpha()
+    if following[0].isalpha():
+        return last.isalpha()
+    return True
+
+
 class _VisibleText(HTMLParser):
+    """Visible page text as sentences (``parts``) and links. Text inside one block, split only
+    by inline markup, is one part (joined with a space when the source has whitespace there,
+    else directly); a block boundary starts a new part."""
+
     def __init__(self):
         super().__init__()
         self.parts: List[str] = []
@@ -497,14 +531,31 @@ class _VisibleText(HTMLParser):
         self.anchor: List[str] = []
         self._hidden_depth = 0
         self._tag_stack: List[Tuple[str, bool]] = []
+        self._block_break = True  # the next text starts a new part
+        self._space = False  # whitespace (or an image) since the last text
+        # Open block elements (tag, id); ``paths[i]`` is the block ids around ``parts[i]``.
+        self._blocks: List[Tuple[str, int]] = []
+        self._block_ids = 0
+        self.paths: List[Tuple[int, ...]] = []
+
+    def _boundary(self, tag: str) -> None:
+        if tag in _INLINE_TAGS:
+            if tag == "img":
+                self._space = True
+        else:
+            self._block_break = True
 
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
+        self._boundary(tag)
         if tag in _HTML_VOID_TAGS:
             return
         if tag == "body":
             # HTML implicitly closes an omitted head end tag here.
             self.handle_endtag("head")
+        if tag not in _INLINE_TAGS:
+            self._block_ids += 1
+            self._blocks.append((tag, self._block_ids))
         attributes = dict(attrs)
         style = (attributes.get("style") or "").replace(" ", "").lower()
         hidden = (
@@ -526,14 +577,31 @@ class _VisibleText(HTMLParser):
         self.handle_endtag(tag)
 
     def handle_data(self, data):
-        if self._hidden_depth or not data.strip():
+        if self._hidden_depth:
             return
-        self.parts.append(data.strip())
+        stripped = data.strip()
+        if not stripped:
+            self._space = self._space or bool(data)
+            return
+        if self.parts and not self._block_break:
+            spaced = self._space or data[0].isspace() or not _glued(self.parts[-1], stripped)
+            self.parts[-1] = self.parts[-1] + (" " if spaced else "") + stripped
+        else:
+            self.parts.append(stripped)
+            self.paths.append(tuple(block_id for _, block_id in self._blocks))
+        self._block_break, self._space = False, data[-1].isspace()
         if self.href is not None:
-            self.anchor.append(data.strip())
+            self.anchor.append(stripped)
 
     def handle_endtag(self, tag):
         tag = tag.lower()
+        if tag not in _HTML_VOID_TAGS:
+            self._boundary(tag)
+        if tag not in _INLINE_TAGS and tag not in _HTML_VOID_TAGS:
+            for index in range(len(self._blocks) - 1, -1, -1):
+                if self._blocks[index][0] == tag:
+                    del self._blocks[index:]
+                    break
         if tag == "a" and self.href is not None:
             self.links.append((" ".join(self.anchor), self.href))
             self.href, self.anchor = None, []
@@ -549,10 +617,69 @@ class _VisibleText(HTMLParser):
         return
 
 
+# A run of alternating date / label cells under one parent pairs only from this many cells
+# (two pairs): a lone date heading next to a label line is ambiguous.
+CELL_RUN_MIN = 4
+
+
+def _siblings(a: Tuple[int, ...], b: Tuple[int, ...]) -> bool:
+    return bool(a) and len(a) == len(b) and a[:-1] == b[:-1] and a[-1] != b[-1]
+
+
+def _common_block(a: Tuple[int, ...], b: Tuple[int, ...]) -> Tuple[int, ...]:
+    size = 0
+    while size < min(len(a), len(b)) and a[size] == b[size]:
+        size += 1
+    return a[:size]
+
+
+def _pair_cells(parts: List[str], paths: List[Tuple[int, ...]]) -> List[str]:
+    """Keep each date with its own label when the page prints them as two blocks
+    (``opportunity_text.cell_kind``): a date cell and a label cell are one sentence, label
+    first ("Application Deadline: February 15, 2027"), when
+
+    * they are the only text of their smallest common block (a card, table row, list item); or
+    * they sit in a run of at least ``CELL_RUN_MIN`` alternating date / label blocks under one
+      parent (date headings each followed by a label line): the run's first cell decides
+      whether each date's label comes after it or before it.
+
+    Anything else keeps its order and its own sentence."""
+    kinds = [cell_kind(part) for part in parts]
+    paired = set()  # index i: parts i and i + 1 are one pair
+    i = 0
+    while i < len(parts):
+        j = i
+        while (j + 1 < len(parts) and kinds[j] and kinds[j + 1] and kinds[j] != kinds[j + 1]
+               and _siblings(paths[j], paths[j + 1])):
+            j += 1
+        if j - i + 1 >= CELL_RUN_MIN:
+            paired.update(range(i, j, 2))
+        i = j + 1
+    for i in range(len(parts) - 1):
+        if i in paired or i - 1 in paired or i + 1 in paired or {kinds[i], kinds[i + 1]} != {"date", "label"}:
+            continue
+        block = _common_block(paths[i], paths[i + 1])
+        alone = (block and not (i and paths[i - 1][:len(block)] == block)
+                 and not (i + 2 < len(parts) and paths[i + 2][:len(block)] == block))
+        if alone:
+            paired.add(i)
+    out: List[str] = []
+    i = 0
+    while i < len(parts):
+        if i in paired:
+            date_part, label = (parts[i], parts[i + 1]) if kinds[i] == "date" else (parts[i + 1], parts[i])
+            out.append("{}: {}".format(label.rstrip(" .:;"), date_part))
+            i += 2
+        else:
+            out.append(parts[i])
+            i += 1
+    return out
+
+
 def _text(html: str) -> Tuple[str, List[Tuple[str, str]]]:
     parser = _VisibleText()
     parser.feed(html)
-    return ". ".join(parser.parts), parser.links
+    return ". ".join(_pair_cells(parser.parts, parser.paths)), parser.links
 
 
 _PAGE_PROGRAMME_NOUN = re.compile(
@@ -1103,8 +1230,8 @@ def recheck_official_urls(verifications: Iterable[Dict], fetch: Optional[Callabl
     each url is fetched once per call. The default fetch reads a PDF evidence url as its
     text (``core.pdftext``), so a quote taken from an official PDF is found the same way.
     """
-    if fetch is None:
-        fetch = _recheck_fetch_default
+    # A bot-challenge page is a failed read here too: it neither flags nor reconfirms.
+    fetch = bot_challenge.guard_status(fetch or _recheck_fetch_default)
     check_time = _timestamp(checked_at) or datetime.now(timezone.utc).isoformat(timespec="seconds")
     pages: Dict[str, Tuple[Optional[int], str]] = {}
 
@@ -2197,6 +2324,8 @@ def _fetch_failure_bucket(reason: str) -> str:
         return "robots_blocked"
     if "invalid_seed_url" in lowered:
         return "invalid_seed"
+    if bot_challenge.REASON in lowered:
+        return bot_challenge.REASON
     status = re.search(r"\b(?:http[_ -]?)?(\d{3})\b", lowered)
     if status:
         code = int(status.group(1))
@@ -2479,7 +2608,11 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     }
     hop_budget = [0]
     hop_cache: Dict = {}
-    pdf_fetch = pdf_fetch or _default_pdf_fetch
+    # The read result: a bot-challenge page is a refused read on every path that uses these
+    # fetches (seed page, deadline follow-up, info hops, PDFs, listing pages), so it never
+    # reaches a parse, a page_subject write, a close or a fact overwrite.
+    fetch = bot_challenge.guard(fetch)
+    pdf_fetch = bot_challenge.guard(pdf_fetch or _default_pdf_fetch)
     followups = DeadlineFollowups(followups_path(observations_path or config.observations_path))
     rejected_seed_urls = set()
 
