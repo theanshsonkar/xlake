@@ -91,6 +91,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-research-summercampus-hkust-edu-hk-b16264",
+  "programme_id": "research-bench-summercampus-hkust-edu-hk-b16264",
+  "programme_name": "HKUST Summer Research",
+  "organizer": "HKUST",
+  "official_url": "https://summercampus.hkust.edu.hk/summer-school-ug-application",
+  "allowed_path_hints": [
+   "summer-school-ug-application"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-uraf-harvard-edu-938d70",
   "programme_id": "research-bench-uraf-harvard-edu-938d70",
   "programme_name": "Harvard PRISE",
@@ -189,6 +202,19 @@
   "official_url": "https://www.eso.org/sci/meetings.html",
   "allowed_path_hints": [
    "sci/meetings.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-fields-utoronto-ca-262ab2",
+  "programme_id": "research-bench-www-fields-utoronto-ca-262ab2",
+  "programme_name": "Fields Undergraduate Summer Research Program",
+  "organizer": "Fields Institute",
+  "official_url": "http://www.fields.utoronto.ca/activities/26-27/FUSRP",
+  "allowed_path_hints": [
+   "activities/26-27/FUSRP"
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
@@ -335,6 +361,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-tsinghua-edu-cn-4f2b7a",
+  "programme_id": "research-bench-www-tsinghua-edu-cn-4f2b7a",
+  "programme_name": "Tsinghua Summer Research",
+  "organizer": "Tsinghua University",
+  "official_url": "https://www.tsinghua.edu.cn/gjhz/info/1202/2704.htm",
+  "allowed_path_hints": [
+   "gjhz/info/1202/2704.htm"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
   "seed_origin": "benchmark"
  }
 ]
