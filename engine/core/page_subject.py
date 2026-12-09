@@ -167,8 +167,20 @@ def _path_names(name: str, url: object) -> bool:
         return False
     words = name_words(name)
     pool = name_match.tokens(path.replace("-", " ").replace("_", " "))
-    return bool(words) and (any(name_match.same_word(w, p) for w in words for p in pool)
+    return bool(words) and (any(_word_match(w, p) for w in words for p in pool)
                             or bool(set(_joined(name_match.tokens(name))) & set(pool)))
+
+
+_MIN_STEM = 6
+
+
+def _word_match(w: str, p: str) -> bool:
+    """``name_match.same_word``, or a stem: the shorter word (6+ letters) starts the longer one
+    ("postdoc" ~ "postdoctoral"). Page checks only; a missed mismatch keeps a row served."""
+    if name_match.same_word(w, p):
+        return True
+    short, long_ = (w, p) if len(w) <= len(p) else (p, w)
+    return len(short) >= _MIN_STEM and long_.startswith(short)
 
 
 def _joined(words: List[str]) -> List[str]:
@@ -180,7 +192,7 @@ def names_row(name: str, subject: Dict) -> bool:
     words = name_words(name)
     head = " ".join(str(subject.get(k) or "") for k in ("title", "h1"))
     pool = name_match.tokens(head) + _url_words(subject.get("final_url"))
-    if words and any(name_match.same_word(w, p) for w in words for p in pool):
+    if words and any(_word_match(w, p) for w in words for p in pool):
         return True
     # Run-together forms: "Golden Key" ~ "GoldenKey", "Atlas Corps" ~ "atlascorps".
     if words and (set(_joined(name_match.tokens(name))) & set(pool) or set(words) & set(_joined(pool))):

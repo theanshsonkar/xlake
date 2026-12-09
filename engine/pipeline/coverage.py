@@ -373,6 +373,8 @@ def evaluate(items, rows_by_category, today=None, reads=None):
                        read=reads(it) if reads and not d1 else None)
         if out["gap"] in ("withheld", "closed") and not d1:
             out = _served_by_owner(it, rows_by_category, today) or out
+        elif out["gap"] == "missing" and not d1:
+            out = _served_elsewhere(it, rows_by_category, today) or out
         results.append(out)
     return results
 
@@ -397,6 +399,24 @@ def _served_by_owner(item, rows_by_category, today):
         if not shard or shard == item["category"] or shard in ROWS_FROM_D1:
             continue
         res = classify(item, rows_by_category.get(shard, []), today)
+        if res["gap"] in ("served", "wrong", "stale"):
+            res.update(category=item["category"], reason=res["reason"] + " (as {})".format(shard))
+            return res
+    return None
+
+
+def _served_elsewhere(item, rows_by_category, today):
+    """A must-have with no row in its own category, served by another programme category (Fulbright
+    U.S. Student is owned by fellowships; the benchmark lists it as a scholarship). Users get it, so it
+    counts, judged by that category's rows. Across categories a domain alone proves nothing: the row
+    name must also share half the item's name words. None when no other category serves it."""
+    for shard in sorted(set(OWNER_SHARD.values())):
+        if shard == item["category"] or shard in ROWS_FROM_D1:
+            continue
+        rows = [r for r in rows_by_category.get(shard, []) if name_overlap(item, row_name(r)) >= 0.5]
+        if not match(item, rows):
+            continue
+        res = classify(item, rows, today)
         if res["gap"] in ("served", "wrong", "stale"):
             res.update(category=item["category"], reason=res["reason"] + " (as {})".format(shard))
             return res

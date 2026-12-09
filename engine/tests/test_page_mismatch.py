@@ -105,6 +105,15 @@ class PageSubjectMismatch(unittest.TestCase):
         self.assertIsNone(page_subject.mismatch(yseali))
         self.assertIsNone(page_subject.mismatch(iitb))
 
+    def test_word_stem_names_the_programme(self):
+        # "Postdoc" in the name, "Postdoctoral Programme" on the page: the same programme family.
+        eipod = row("EMBL Interdisciplinary Postdoc (EIPOD)", "https://www.embl.org/about/info/postdoctoral-programme/",
+                    subject("Postdoctoral Programme – Join a dynamic research community of more than 1,000 scientists",
+                            "Postdoctoral Programme"))
+        self.assertIsNone(page_subject.mismatch(eipod))
+        # Stems shorter than 6 letters do not count: "Leader" is not the "Leadership Lab".
+        self.assertEqual(page_subject.mismatch(ATLAS), page_subject.REASON)
+
     def test_run_together_name(self):
         r = row("Golden Key Scholarships", "https://www.goldenkey.org/scholarships",
                 subject("Scholarships – GoldenKey", "Honor Society Scholarships for Academics, Leadership & Service"))
