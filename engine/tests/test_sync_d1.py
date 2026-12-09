@@ -79,15 +79,99 @@ class SyncD1Test(unittest.TestCase):
     def jobs(self, sql="SELECT COUNT(*) FROM opportunities"):
         return self.c.q("xlake-jobs", sql)
 
-    def test_job_shard_spends_write_budget_on_internships_first(self):
-        rows = [job(1), job(2, is_internship=True), job(3)]
+    def intern_count(self):
+        return self.c.q("xlake-internships", "SELECT COUNT(*) FROM opportunities")
+
+    def test_job_shard_writes_internships_db_first(self):
         self.assertEqual(sync_d1.JOB_SHARD_WRITE_ORDER, ("internships", "jobs"))
-        s = self.run_sync(rows, max_writes=sync_d1.COST["insert"])
-        intern_rows = self.c.q("xlake-internships", "SELECT COUNT(*) FROM opportunities")
-        self.assertEqual(intern_rows, [(1,)])
+
+    def test_exhausted_jobs_budget_does_not_block_internships(self):
+        rows = [job(1), job(2, is_internship=True), job(3), job(4, is_internship=True)]
+        s = self.run_sync(rows, max_writes=0, max_internship_writes=100)
+        self.assertEqual(self.intern_count(), [(2,)])
         self.assertEqual(self.jobs(), [(0,)])
-        self.assertEqual(s.c["inserted"], 1)
-        self.assertGreaterEqual(s.c["skipped_budget"], 1)
+        self.assertEqual((s.c["skipped_budget"], s.c["skipped_budget_internships"]), (2, 0))
+        self.assertEqual(s.spent, {"main": 0, "internships": 2 * sync_d1.COST["insert"]})
+
+    def test_exhausted_internship_budget_does_not_block_jobs(self):
+        rows = [job(1), job(2, is_internship=True), job(3), job(4, is_internship=True)]
+        s = self.run_sync(rows, max_writes=100, max_internship_writes=sync_d1.COST["insert"])
+        self.assertEqual(self.intern_count(), [(1,)])
+        self.assertEqual(self.jobs(), [(2,)])
+        self.assertEqual((s.c["skipped_budget"], s.c["skipped_budget_internships"]), (0, 1))
+        self.assertEqual(s.est, 3 * sync_d1.COST["insert"])
+
+    def test_sync_line_shows_both_budgets_and_skips(self):
+        rows = [job(1, is_internship=True), job(2, is_internship=True), job(3)]
+        s = self.run_sync(rows, max_writes=50, max_internship_writes=sync_d1.COST["insert"])
+        line = s.line(JSHARD)
+        for part in ("skipped_budget=0", "skipped_budget_internships=1", "budget=50",
+                     "budget_internships=9", "est_writes=18", "est_writes_internships=9"):
+            self.assertIn(part, line.split())
+
+    def test_default_internship_budget_is_conservative(self):
+        self.assertEqual(sync_d1.DEFAULT_MAX_INTERNSHIP_WRITES, 2000)
+        s = self.run_sync([job(1, is_internship=True)])
+        self.assertEqual(s.budget, {"main": sync_d1.DEFAULT_MAX_WRITES,
+                                    "internships": sync_d1.DEFAULT_MAX_INTERNSHIP_WRITES})
+
+    def test_internship_budget_from_env(self):
+        for env, want in (({}, 2000), ({"D1_MAX_INTERNSHIP_WRITES": ""}, 2000),
+                          ({"D1_MAX_INTERNSHIP_WRITES": "abc"}, 2000), ({"D1_MAX_INTERNSHIP_WRITES": "-5"}, 2000),
+                          ({"D1_MAX_INTERNSHIP_WRITES": " 20000 "}, 20000), ({"D1_MAX_INTERNSHIP_WRITES": "0"}, 0)):
+            with mock.patch.dict(os.environ, env, clear=True):
+                self.assertEqual(sync_d1.internship_budget_from_env(), want, env)
+
+    def test_main_passes_internship_budget(self):
+        seen = {}
+
+        def fake_sync(shard, client, dry_run, max_writes, stats=None, force=False, max_internship_writes=None):
+            seen.update(max_writes=max_writes, intern=max_internship_writes)
+            stats.budget = {"main": max_writes, "internships": max_internship_writes}
+            return stats
+        env = {"CLOUDFLARE_API_TOKEN": "x" * 40, "D1_MAX_INTERNSHIP_WRITES": "7000"}
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sync_d1, "sync", fake_sync), \
+                redirect_stdout(out):
+            sync_d1.main(["--shard", JSHARD, "--max-writes", "500"])
+            self.assertEqual(seen, {"max_writes": 500, "intern": 7000})
+            sync_d1.main(["--shard", JSHARD, "--max-internship-writes", "300"])
+            self.assertEqual(seen, {"max_writes": sync_d1.DEFAULT_MAX_WRITES, "intern": 300})
+        self.assertIn("budget_internships=300", out.getvalue())
+
+    def test_inserts_fresh_pairs_first_then_newest(self):
+        t = lambda h: T0 + timedelta(hours=h)  # noqa: E731
+        rows = [
+            job(1, is_internship=True, title="Pharmacy Intern", company_name="CVS", last_seen=t(1)),
+            job(2, is_internship=True, title="Pharmacy  INTERN", company_name="cvs", last_seen=t(5)),
+            job(3, is_internship=True, title="Pharmacy Intern", company_name="CVS", last_seen=t(3)),
+            job(4, is_internship=True, title="Data Intern", company_name="Acme", last_seen=t(2)),
+            job(5, is_internship=True, title="Design Intern", company_name="Acme", last_seen=t(4)),
+        ]
+        ids = {i: ex.to_standard(r)["id"] for i, r in enumerate(rows, 1)}
+        st = sync_d1.Stats()
+        plan = sync_d1._plan("internships", JSHARD, [ex.to_standard(r) for r in rows], {}, t(6), st=st)
+        got = [item["id"] for kind, item, _ in plan if kind == "insert"]
+        # fresh pairs newest first (CVS via its newest row 2, then 5, then 4), then CVS repeats newest first
+        self.assertEqual(got, [ids[2], ids[5], ids[4], ids[3], ids[1]])
+
+    def test_pair_already_served_in_d1_is_written_last(self):
+        t = lambda h: T0 + timedelta(hours=h)  # noqa: E731
+        served = job(9, is_internship=True, title="Pharmacy Intern", company_name="CVS", last_seen=t(0))
+        self.run_sync([served])
+        rows = [served,
+                job(1, is_internship=True, title="Pharmacy Intern", company_name="CVS", last_seen=t(5)),
+                job(2, is_internship=True, title="Data Intern", company_name="Acme", last_seen=t(1))]
+        s = self.run_sync(rows, now=t(6), max_internship_writes=sync_d1.COST["insert"])
+        self.assertEqual(s.c["skipped_budget_internships"], 1)
+        titles = self.c.q("xlake-internships", "SELECT title FROM opportunities ORDER BY title")
+        self.assertEqual(titles, [("Data Intern",), ("Pharmacy Intern",)])  # the older fresh pair won
+
+    def test_order_inserts_keeps_every_row(self):
+        recs = [{"id": "a", "org": "X", "title": "T", "last_checked": "2026-12-01"},
+                {"id": "b", "org": "X", "title": "T", "last_checked": "2026-12-02"},
+                {"id": "c", "org": "Y", "title": "T", "last_checked": ""}]
+        self.assertEqual([r["id"] for r in sync_d1.order_inserts(recs, {("y", "t")})], ["b", "a", "c"])
 
     def test_first_sync_inserts_second_is_noop(self):
         rows = [job(1), job(2)]

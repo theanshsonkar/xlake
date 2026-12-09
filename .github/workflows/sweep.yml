@@ -40,7 +40,11 @@ on:
         required: false
         default: ""
       d1_max_writes:
-        description: "One-off D1 write budget for this run's leg (blank = the leg's daily default; free plan is 100k/day across everything)"
+        description: "One-off D1 jobs-DB write budget for this run's leg (blank = the leg's daily default; free plan is 100k/day across everything)"
+        required: false
+        default: ""
+      d1_max_internship_writes:
+        description: "One-off D1 internships-DB write budget for this run's leg (blank = the leg's daily default)"
         required: false
         default: ""
 
@@ -89,6 +93,7 @@ jobs:
       DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
       XLAKE_RETIRE_FORCE: ${{ github.event.inputs.retire_force }}
       D1_MAX_WRITES: ${{ github.event.inputs.d1_max_writes }}
+      D1_MAX_INTERNSHIP_WRITES: ${{ github.event.inputs.d1_max_internship_writes }}
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
@@ -190,12 +195,17 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
         run: |
-          # Daily D1 write budget per leg (jobs total ~80k of the 100k/day free limit).
+          # Daily D1 write budgets per leg, in estimated writes (reported runs ~20% higher).
+          # B = jobs DB, BI = internships DB (separate, so internships never wait on jobs).
+          # Caps sum to 52,200 est (~65k reported). The other daily syncs report ~28k (open-source
+          # ~25k, hackathons 4x ~0.4k, categories ~1k), so the account stays under the 100k/day free limit.
           case "$P" in
-            workday) B=5500 ;; workable) B=26000 ;; greenhouse) B=6500 ;; internships) B=2500 ;;
-            keka) B=4500 ;; other) B=2500 ;; ashby) B=10500 ;; lever) B=1000 ;; *) B=1000 ;;
+            workday) B=5500; BI=12000 ;; workable) B=8000; BI=1000 ;; greenhouse) B=6500; BI=2000 ;;
+            internships) B=500; BI=1500 ;; keka) B=2000; BI=300 ;; other) B=2500; BI=300 ;;
+            ashby) B=7000; BI=1500 ;; lever) B=1000; BI=600 ;; *) B=1000; BI=300 ;;
           esac
           [ -n "$D1_MAX_WRITES" ] && B="$D1_MAX_WRITES"
+          [ -n "$D1_MAX_INTERNSHIP_WRITES" ] && BI="$D1_MAX_INTERNSHIP_WRITES"
           FORCE=""
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
             *",$P,"*|*",$SHARD,"*|*",all,"*) FORCE="--force" ;;
@@ -204,10 +214,10 @@ jobs:
           # Optional start date (UTC, YYYY-MM-DD) in repo variable D1_SYNC_JOBS_FROM: plan only before it.
           FROM="${{ vars.D1_SYNC_JOBS_FROM }}"
           if [ "${{ vars.D1_SYNC_LIVE_JOBS }}" = "true" ] && { [ -z "$FROM" ] || [ ! "$(date -u +%F)" \< "$FROM" ]; }; then
-            python3 -u -m pipeline.sync_d1 --shard "$SHARD" --max-writes "$B" $FORCE
+            python3 -u -m pipeline.sync_d1 --shard "$SHARD" --max-writes "$B" --max-internship-writes "$BI" $FORCE
           else
             echo "D1_SYNC_LIVE_JOBS is not true or before D1_SYNC_JOBS_FROM: plan only"
-            python3 -u -m pipeline.sync_d1 --shard "$SHARD" --dry-run --max-writes "$B" $FORCE
+            python3 -u -m pipeline.sync_d1 --shard "$SHARD" --dry-run --max-writes "$B" --max-internship-writes "$BI" $FORCE
           fi
 
       - name: Sync to Cloudflare D1
@@ -217,16 +227,19 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
         run: |
+          # Same budgets as the live step above.
           case "$P" in
-            workday) B=5500 ;; workable) B=26000 ;; greenhouse) B=6500 ;; internships) B=2500 ;;
-            keka) B=4500 ;; other) B=2500 ;; ashby) B=10500 ;; lever) B=1000 ;; *) B=1000 ;;
+            workday) B=5500; BI=12000 ;; workable) B=8000; BI=1000 ;; greenhouse) B=6500; BI=2000 ;;
+            internships) B=500; BI=1500 ;; keka) B=2000; BI=300 ;; other) B=2500; BI=300 ;;
+            ashby) B=7000; BI=1500 ;; lever) B=1000; BI=600 ;; *) B=1000; BI=300 ;;
           esac
           [ -n "$D1_MAX_WRITES" ] && B="$D1_MAX_WRITES"
+          [ -n "$D1_MAX_INTERNSHIP_WRITES" ] && BI="$D1_MAX_INTERNSHIP_WRITES"
           FORCE=""
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
             *",$P,"*|*",$SHARD,"*|*",all,"*) FORCE="--force" ;;
           esac
-          python3 -u -m pipeline.sync_d1 --shard "$SHARD" --dry-run --max-writes "$B" $FORCE
+          python3 -u -m pipeline.sync_d1 --shard "$SHARD" --dry-run --max-writes "$B" --max-internship-writes "$BI" $FORCE
 
       # Operational files are merged and committed once, by the commit_ops job.
       - name: Upload operational outputs
