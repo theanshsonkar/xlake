@@ -56,26 +56,31 @@
   },
   {
     "programme_id": "fellowship-echoing-green",
-    "verified_at": "2026-08-28T00:00:00Z",
-    "verified_by": "manual-ai",
-    "programme_status": "closed",
-    "eligibility": "Echoing Green supports bold leaders from all over the world",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "programme_status": "upcoming",
+    "eligibility": "Bold leaders from all over the world solving the world's toughest problems alongside their communities.",
     "funding": "A stipend over 18 months (100,000 USD).",
     "official_url": "https://echoinggreen.org/fellowship/apply/",
     "official_evidence": {
       "status": {
-        "quote": "Applications for the 2026 Fellowship are now closed",
-        "url": "https://echoinggreen.org/fellowship/apply/"
+        "quote": "We’ll invite you when the application opens.",
+        "url": "https://echoinggreen.org/fellowship/talent-platform/"
       },
       "eligibility": {
-        "quote": "Echoing Green supports bold leaders from all over the world",
-        "url": "https://echoinggreen.org/fellowship/apply/"
+        "quote": "The Echoing Green Fellowship supports bold leaders from all over the world who are solving the world’s toughest problems alongside their communities.",
+        "url": "https://echoinggreen.org/fellowship/talent-platform/"
       },
       "funding": {
         "quote": "A stipend over 18 months (100,000 USD).",
         "url": "https://echoinggreen.org/fellowship/"
       }
-    }
+    },
+    "title": "Echoing Green Fellowship",
+    "organizer": "Echoing Green",
+    "summary": "Fellowship for social entrepreneurs with a stipend over 18 months (100,000 USD). Becoming a Fellow now starts with joining the free Talent Platform; only members are invited to apply when the Fellowship application opens (no date stated).",
+    "intl_eligible": true
   },
   {
     "programme_id": "fellowship-kleiner-perkins-fellows",
@@ -105,16 +110,38 @@
   },
   {
     "programme_id": "fellowship-mozilla",
-    "verified_at": "2026-08-28T00:00:00Z",
-    "verified_by": "manual-ai",
-    "eligibility": "We're looking for technologists who share our belief that a better tech future isn't just possible, it's ours to create.",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "eligibility": "Builders who have shipped work but are not yet known beyond their field, and recognized leaders ready for field-defining work.",
     "official_url": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/",
     "official_evidence": {
+      "status": {
+        "quote": "Mozilla Foundation will award 10 Fellowships for 2027–2028: up to $125,000 each over 12 months, across two tracks, Embedded and Independent. Letters of Intent close Thursday, December 17, 2026 at 11:59 PM Pacific (UTC-8).",
+        "url": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/"
+      },
+      "deadline": {
+        "quote": "Letters of Intent close Thursday, December 17, 2026 at 11:59 PM Pacific (UTC-8).",
+        "url": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/"
+      },
+      "funding": {
+        "quote": "Mozilla Foundation will award 10 Fellowships for 2027–2028: up to $125,000 each over 12 months, across two tracks, Embedded and Independent.",
+        "url": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/"
+      },
       "eligibility": {
-        "quote": "We're looking for technologists who share our belief that a better tech future isn't just possible, it's ours to create.",
+        "quote": "We back builders at two stages: people who’ve shipped work but aren’t yet known beyond their field, and recognized leaders ready for field-defining work.",
         "url": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/"
       }
-    }
+    },
+    "programme_status": "open",
+    "deadline": "2026-12-17",
+    "funding": "Up to $125,000 each over 12 months",
+    "funding_amount": 125000,
+    "funding_currency": "USD",
+    "funding_period": "total",
+    "title": "Mozilla Foundation Fellowship",
+    "organizer": "Mozilla Foundation",
+    "summary": "Mozilla Foundation will award 10 fellowships for 2027-2028, up to $125,000 each over 12 months, in Embedded and Independent tracks. The first stage, a Letter of Intent, closes 17 December 2026; fellowships begin June 2027."
   },
   {
     "programme_id": "fellowship-emergent-ventures",

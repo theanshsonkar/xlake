@@ -1,8 +1,9 @@
 [
   {
     "programme_id": "startup-yc-batch",
-    "verified_at": "2026-10-19T00:00:00Z",
-    "verified_by": "manual-official-page",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
     "programme_status": "open",
     "official_url": "https://www.ycombinator.com/",
     "application_url": "https://www.ycombinator.com/apply",
@@ -11,17 +12,16 @@
         "quote": "Y Combinator is accepting applications for the Winter 2027 Batch funding cycle.",
         "url": "https://www.ycombinator.com/apply"
       },
-      "deadline": {
-        "quote": "The deadline to apply on-time is November 2 at 8pm PT",
-        "url": "https://www.ycombinator.com/apply"
-      },
       "funding": {
         "quote": "We invest $500,000, and our investment gives YC 7% of your company plus an incremental equity amount that will be fixed when you raise money from other investors.",
         "url": "https://www.ycombinator.com/deal"
+      },
+      "late_applications": {
+        "quote": "we are still accepting late applications",
+        "url": "https://www.ycombinator.com/apply"
       }
     },
-    "verification_note": "Winter 2027 batch (Jan-Mar, San Francisco). Decision by December 11 for on-time applicants.",
-    "deadline": "2026-11-02",
+    "verification_note": "Winter 2027 batch (January-March, San Francisco). The on-time deadline passed but the page says late applications are still accepted; applicants who applied on time hear by December 11.",
     "funding": "$500,000 for 7% equity plus an incremental equity amount",
     "remote": false
   },
