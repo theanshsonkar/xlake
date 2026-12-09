@@ -1816,5 +1816,41 @@
     "region": "Europe",
     "mode": "in-person",
     "verification_note": "Official page says the call closes 11 January but gives no year, so no deadline date is recorded."
+  },
+  {
+    "programme_id": "research-ifk-vienna-research-fellowship",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://ifk.ac.at/en/calls/",
+    "official_evidence": {
+      "status": {
+        "quote": "Start of the application period 03 May 2027",
+        "url": "https://ifk.ac.at/en/calls/"
+      },
+      "eligibility": {
+        "quote": "intended for postdoctoral researchers",
+        "url": "https://ifk.ac.at/en/calls/"
+      },
+      "opening_date": {
+        "quote": "Start of the application period 03 May 2027",
+        "url": "https://ifk.ac.at/en/calls/"
+      },
+      "deadline": {
+        "quote": "Application Deadline 04 July 2027",
+        "url": "https://ifk.ac.at/en/calls/"
+      }
+    },
+    "title": "ifk Research Fellowship (Vienna)",
+    "organizer": "International Research Center for Cultural Studies (ifk), Vienna",
+    "programme_status": "upcoming",
+    "summary": "Postdoctoral research fellowship at the ifk cultural-studies research centre in Vienna. The next application period starts 3 May 2027 and the deadline is 4 July 2027.",
+    "eligibility": "Postdoctoral researchers of all nationalities.",
+    "levels": [
+      "postdoc"
+    ],
+    "region": "Austria",
+    "opening_date": "2027-05-03",
+    "deadline": "2027-07-04"
   }
 ]

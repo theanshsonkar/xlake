@@ -1087,5 +1087,42 @@
     ],
     "region": "United States",
     "mode": "in-person"
+  },
+  {
+    "programme_id": "fellowship-febs-short-term",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://www.febs.org/our-activities/fellowships/short-term-fellowships/",
+    "official_evidence": {
+      "status": {
+        "quote": "2nd call : Application period from 1 May to 10 June 2027.",
+        "url": "https://www.febs.org/our-activities/fellowships/short-term-fellowships/"
+      },
+      "eligibility": {
+        "quote": "Applicants must be scientists who either (1) have obtained their PhD degree within the past four years and have a well-recognised track record of publications; or (2) are currently enrolled as a PhD student",
+        "url": "https://www.febs.org/our-activities/fellowships/short-term-fellowships/"
+      },
+      "opening_date": {
+        "quote": "2nd call : Application period from 1 May to 10 June 2027.",
+        "url": "https://www.febs.org/our-activities/fellowships/short-term-fellowships/"
+      },
+      "deadline": {
+        "quote": "2nd call : Application period from 1 May to 10 June 2027.",
+        "url": "https://www.febs.org/our-activities/fellowships/short-term-fellowships/"
+      }
+    },
+    "title": "FEBS Short-Term Fellowships",
+    "organizer": "Federation of European Biochemical Societies (FEBS)",
+    "programme_status": "upcoming",
+    "summary": "FEBS fellowships funding research visits for PhD students and early-career life scientists. The 2nd call for visits from March 2027 to February 2028 opens 1 May 2027 and closes 10 June 2027.",
+    "eligibility": "PhD students and early-career researchers (PhD within the previous four years).",
+    "levels": [
+      "phd",
+      "postdoc"
+    ],
+    "region": "Europe",
+    "opening_date": "2027-05-01",
+    "deadline": "2027-06-10"
   }
 ]
