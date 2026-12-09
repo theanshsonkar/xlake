@@ -52,3 +52,18 @@ class TestJobPostingSeeds(unittest.TestCase):
         self.assertEqual(hub_seeds._seed_filter_reason("research", "Research Scientist II", posting), "job_posting")
         self.assertNotEqual(seed_filters._merge_seed_filter_reason("research", "Research Internship Program", page), "job_posting")
         self.assertNotEqual(hub_seeds._seed_filter_reason("research", "Research Internship Program", page), "job_posting")
+
+
+class TestAggregatorSeeds(unittest.TestCase):
+    def test_aggregator_hosts_never_become_seeds(self):
+        from categories import hub_seeds
+        from core import seed_filters
+        directory = "https://www.profellow.com/"
+        official = "https://www.gatescambridge.org/"
+        self.assertEqual(seed_filters._merge_seed_filter_reason("fellowships", "ProFellow Fellowship Portal", directory),
+                         "aggregator")
+        self.assertEqual(hub_seeds._seed_filter_reason("fellowships", "ProFellow Fellowship Portal", directory), "aggregator")
+        self.assertNotEqual(seed_filters._merge_seed_filter_reason("scholarships", "Gates Cambridge Scholarship", official),
+                            "aggregator")
+        self.assertNotEqual(hub_seeds._seed_filter_reason("scholarships", "Gates Cambridge Scholarship", official),
+                            "aggregator")
