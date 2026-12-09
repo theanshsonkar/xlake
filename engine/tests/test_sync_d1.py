@@ -1,4 +1,5 @@
 import io
+import math
 import os
 import sqlite3
 import sys
@@ -11,15 +12,40 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import sync_d1  # noqa: E402
+from core import write_budget  # noqa: E402
 
 JSHARD = "jobs-greenhouse"
 T0 = datetime(2026, 11, 12, 8, 0, tzinfo=timezone.utc)
+# Real writes of one insert at the prior ratio: the smallest budget that admits it.
+ONE_INSERT = math.ceil(sync_d1.COST["insert"] * sync_d1.write_budget.PRIOR_RATIO)
+
+
+def est_of(sql):
+    """About the static estimate (sync_d1.COST) of one chunk's statements as _sql_for writes
+    them: insert/delete 9, touch 1, update 3 (+1 with FTS); a claim counts 3, not 4."""
+    n, prev = 0, ""
+    for s in sql.split("\n"):
+        if s.startswith("INSERT INTO opportunities (") or s.startswith("DELETE FROM opportunities WHERE"):
+            n += 9
+        elif s.startswith("UPDATE opportunities SET last_checked"):
+            n += 1
+        elif s.startswith("UPDATE opportunities SET"):
+            n += 3
+        elif s.startswith("DELETE FROM opportunities_fts") and not prev.startswith("DELETE FROM opportunities "):
+            n += 1  # an update's FTS refresh; a removal's FTS delete is inside its 9
+        prev = s
+    return n
 
 
 class FakeClient:
-    def __init__(self):
+    """In-memory D1. rows_written is SQLite's change count, or with ``ratio`` set,
+    ceil(ratio x the chunk's static estimate), like D1 counting index rows the estimate misses."""
+
+    def __init__(self, ratio=None):
         self.dbs = {}
         self.fail = None
+        self.ratio = ratio
+        self.chunks = []  # (title, sql) of every write chunk sent
 
     def con(self, title):
         if title not in self.dbs:
@@ -45,6 +71,11 @@ class FakeClient:
         except sqlite3.OperationalError as e:
             raise sync_d1.D1Error(str(e))
         c.commit()
+        if sql.startswith(("CREATE", "ALTER")):
+            return [], 0
+        self.chunks.append((title, sql))
+        if self.ratio is not None:
+            return [], math.ceil(self.ratio * est_of(sql))
         return [], c.total_changes - before
 
     def q(self, title, sql, args=()):
@@ -71,7 +102,7 @@ def prog(pid="f1", **kw):
 
 class SyncD1Test(unittest.TestCase):
     def setUp(self):
-        self.c = FakeClient()
+        self.c = FakeClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
 
     def run_sync(self, rows, shard=JSHARD, now=T0, **kw):
         return sync_d1.sync(shard, self.c, rows=rows, now=now, log=lambda *_: None, **kw)
@@ -95,7 +126,7 @@ class SyncD1Test(unittest.TestCase):
 
     def test_exhausted_internship_budget_does_not_block_jobs(self):
         rows = [job(1), job(2, is_internship=True), job(3), job(4, is_internship=True)]
-        s = self.run_sync(rows, max_writes=100, max_internship_writes=sync_d1.COST["insert"])
+        s = self.run_sync(rows, max_writes=100, max_internship_writes=ONE_INSERT)
         self.assertEqual(self.intern_count(), [(1,)])
         self.assertEqual(self.jobs(), [(2,)])
         self.assertEqual((s.c["skipped_budget"], s.c["skipped_budget_internships"]), (0, 1))
@@ -103,10 +134,12 @@ class SyncD1Test(unittest.TestCase):
 
     def test_sync_line_shows_both_budgets_and_skips(self):
         rows = [job(1, is_internship=True), job(2, is_internship=True), job(3)]
-        s = self.run_sync(rows, max_writes=50, max_internship_writes=sync_d1.COST["insert"])
+        s = self.run_sync(rows, max_writes=50, max_internship_writes=ONE_INSERT)
         line = s.line(JSHARD)
         for part in ("skipped_budget=0", "skipped_budget_internships=1", "budget=50",
-                     "budget_internships=9", "est_writes=18", "est_writes_internships=9"):
+                     "budget_internships=23", "est_writes=18", "est_writes_internships=9",
+                     "reported_writes=46", "reported_writes_internships=23", "write_ratio=2.56",
+                     "write_ratio_internships=2.56"):
             self.assertIn(part, line.split())
 
     def test_default_internship_budget_is_conservative(self):
@@ -162,7 +195,7 @@ class SyncD1Test(unittest.TestCase):
         rows = [served,
                 job(1, is_internship=True, title="Pharmacy Intern", company_name="CVS", last_seen=t(5)),
                 job(2, is_internship=True, title="Data Intern", company_name="Acme", last_seen=t(1))]
-        s = self.run_sync(rows, now=t(6), max_internship_writes=sync_d1.COST["insert"])
+        s = self.run_sync(rows, now=t(6), max_internship_writes=ONE_INSERT)
         self.assertEqual(s.c["skipped_budget_internships"], 1)
         titles = self.c.q("xlake-internships", "SELECT title FROM opportunities ORDER BY title")
         self.assertEqual(titles, [("Data Intern",), ("Pharmacy Intern",)])  # the older fresh pair won
@@ -298,10 +331,10 @@ class SyncD1Test(unittest.TestCase):
 
     def test_budget_stops_and_resumes(self):
         rows = [job(i) for i in range(5)]
-        s = self.run_sync(rows, max_writes=20)
+        s = self.run_sync(rows, max_writes=50)  # real writes: 2 inserts x 23 = 46
         self.assertEqual(s.c["inserted"], 2)
         self.assertEqual(s.c["skipped_budget"], 3)
-        s = self.run_sync(rows, max_writes=20)
+        s = self.run_sync(rows, max_writes=50)
         self.assertEqual(s.c["inserted"], 2)
         s = self.run_sync(rows, max_writes=100)
         self.assertEqual(self.jobs(), [(5,)])
@@ -328,6 +361,120 @@ class SyncD1Test(unittest.TestCase):
         self.assertEqual(s.c["inserted"], 1)
         self.assertEqual(self.jobs(), [(0,)])
 
+
+
+class RealWriteBudgetTest(unittest.TestCase):
+    """Budgets hold in rows written as D1 reports them (core.write_budget)."""
+
+    def sync(self, rows, ratio, **kw):
+        self.c = FakeClient(ratio=ratio)
+        return sync_d1.sync(JSHARD, self.c, rows=rows, now=T0, log=lambda *_: None, **kw)
+
+    def test_stops_at_the_real_budget_when_d1_reports_more_than_the_estimate(self):
+        s = self.sync([job(i) for i in range(200)], 3.0, max_writes=1000)
+        self.assertLessEqual(s.reported, 1000)
+        self.assertGreater(s.reported, 1000 - 3 * sync_d1.COST["insert"])  # stops within one op
+        self.assertEqual(s.c["inserted"], self.c.q("xlake-jobs", "SELECT COUNT(*) FROM opportunities")[0][0])
+        self.assertLess(s.c["inserted"], 1000 // sync_d1.COST["insert"])  # the old estimate would allow 111
+        self.assertEqual(s.c["inserted"] + s.c["skipped_budget"], 200)
+        self.assertIn("write_ratio=3.00", s.line(JSHARD).split())
+
+    def test_pools_are_independent(self):
+        rows = [job(i, is_internship=True) for i in range(50)] + [job(100 + i) for i in range(20)]
+        s = self.sync(rows, 3.0, max_writes=10000, max_internship_writes=200)
+        self.assertLessEqual(s.written("internships"), 200)
+        self.assertEqual((s.c["skipped_budget"], s.c["inserted"] - (50 - s.c["skipped_budget_internships"])),
+                         (0, 20))
+        self.assertGreater(s.c["skipped_budget_internships"], 40)
+        self.assertEqual(s.reported, s.written("main") + s.written("internships"))
+        self.assertIn("reported_writes_internships=%d" % s.written("internships"), s.line(JSHARD).split())
+
+    def test_overshoot_stays_under_two_percent(self):
+        for ratio in (1.2, 3.0, 4.5):  # prior 2.5: D1 far below and far above it
+            s = self.sync([job(i) for i in range(2500)], ratio, max_writes=20000)
+            self.assertGreater(s.c["skipped_budget"], 0, ratio)
+            self.assertLessEqual(s.reported, 20000 * 1.02, ratio)
+            self.assertGreater(s.reported, 20000 * 0.97, ratio)
+
+    def test_chunks_shrink_near_the_limit(self):
+        sent = []
+        pool = write_budget.Pool(10000)
+        ops = [(1, ["s%d;" % i]) for i in range(20000)]
+        write_budget.run(ops, pool, lambda sql: sent.append(sql.count("\n") + 1) or 3 * (sql.count("\n") + 1),
+                         10 ** 9)
+        self.assertTrue(pool.stopped)
+        self.assertLessEqual(pool.written, 10000 * 1.02)
+        self.assertLessEqual(sent[-1] * 3, 10000 * 0.02)  # the last chunk is small
+        self.assertGreater(sent[0], sent[-1])
+
+    def test_dry_run_projects_what_a_live_run_writes(self):
+        rows = [job(i) for i in range(100)]
+        dry = self.sync(rows, None, dry_run=True, max_writes=800)
+        self.assertEqual(self.c.chunks, [])
+        self.assertEqual(dry.reported, 0)
+        self.assertLessEqual(dry.written("main"), 800)
+        line = dry.line(JSHARD).split()
+        self.assertIn("projected_writes=%d" % dry.written("main"), line)
+        self.assertIn("write_ratio=%.2f" % write_budget.PRIOR_RATIO, line)
+        live = self.sync(rows, write_budget.PRIOR_RATIO, max_writes=800)
+        self.assertEqual(live.c["inserted"], dry.c["inserted"])
+        self.assertEqual(live.c["skipped_budget"], dry.c["skipped_budget"])
+        self.assertNotIn("projected_writes=0", live.line(JSHARD))
+
+    def test_an_ops_statements_are_never_split(self):
+        sent = []
+        ops = [(9, ["INSERT a%d;" % i, "FTS a%d;" % i]) for i in range(40)]
+
+        def send(sql):
+            sent.append(sql.split("\n"))
+            return 9 * len(sent[-1])  # ratio 4.5
+        done = write_budget.run(ops, write_budget.Pool(500), send, 60)
+        flat = [x for chunk in sent for x in chunk]
+        self.assertEqual(len(flat), 2 * done)
+        for chunk in sent:
+            self.assertEqual(len(chunk) % 2, 0)
+            self.assertEqual([x.split()[1] for x in chunk[0::2]], [x.split()[1] for x in chunk[1::2]])
+        # via sync: every insert travels with its own FTS row
+        self.sync([job(i) for i in range(60)], 3.0, max_writes=700)
+        for _, sql in self.c.chunks:
+            lines = sql.split("\n")
+            self.assertEqual(sum(x.startswith("INSERT INTO opportunities (") for x in lines),
+                             sum(x.startswith("INSERT INTO opportunities_fts") for x in lines))
+        self.assertEqual(self.c.q("xlake-jobs", "SELECT COUNT(*) FROM opportunities"),
+                         self.c.q("xlake-jobs", "SELECT COUNT(*) FROM opportunities_fts"))
+
+    def test_order_is_kept_and_the_rest_counted_as_skipped(self):
+        old = [job(i, last_seen=T0 - timedelta(days=5)) for i in range(10)]
+        self.sync(old, None)
+        c = self.c
+        # 4 removals (rows gone from the shard), 6 touches (last_checked moved >72h), 30 inserts
+        rows = [job(i) for i in range(4, 10)] + [job(100 + i) for i in range(30)]
+        c.ratio = 2.0
+        st = sync_d1.Stats()
+        s = sync_d1.sync(JSHARD, c, rows=rows, now=T0, log=lambda *_: None, max_writes=150, stats=st)
+        self.assertEqual((s.c["deleted"], s.c["touched"]), (4, 6))  # 4 x 18 + 6 x 2 = 84 real
+        self.assertEqual(s.c["inserted"], 3)  # 84 + 3 x 18 = 138; a 4th would cross 150
+        self.assertEqual(s.c["skipped_budget"], 27)
+        self.assertLessEqual(s.reported, 150)
+
+    def test_ops_after_a_stop_are_skipped_even_if_cheaper(self):
+        ops = [(9, ["d;"]), (9, ["d;"]), (1, ["t;"])]
+        pool = write_budget.Pool(30)
+        self.assertEqual(write_budget.run(ops, pool, lambda sql: 18 * (sql.count("\n") + 1), 10 ** 6), 1)
+        self.assertTrue(pool.stopped)
+
+    def test_zero_budget_sends_nothing(self):
+        s = self.sync([job(1), job(2, is_internship=True)], 2.0, max_writes=0, max_internship_writes=0)
+        self.assertEqual(self.c.chunks, [])
+        self.assertEqual((s.c["skipped_budget"], s.c["skipped_budget_internships"]), (1, 1))
+
+    def test_ratio_never_projects_below_the_estimate(self):
+        pool = write_budget.Pool(1000)
+        self.assertEqual(pool.ratio(), write_budget.PRIOR_RATIO)  # nothing seen yet
+        write_budget.run([(10, ["t;"])], pool, lambda sql: 3, 10 ** 6)
+        self.assertAlmostEqual(pool.observed(), 0.3)
+        self.assertEqual(pool.ratio(), write_budget.MIN_RATIO)
+        self.assertEqual(pool.project(10), 10)
 
 
 class CleanTokenTest(unittest.TestCase):

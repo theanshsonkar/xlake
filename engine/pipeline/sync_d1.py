@@ -4,7 +4,8 @@
                                 [--max-internship-writes 2000]
 
 Writes only changes (D1 free plan: 100k rows written/day, indexes + FTS count),
-only touches rows this shard owns (column ``src``), and never fails the leg.
+only touches rows this shard owns (column ``src``), and never fails the leg. Budgets are
+in rows written as D1 reports them, enforced while sending (core.write_budget).
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, lifecycle, removal_guard, shards  # noqa: E402
+from core import aggregators, lifecycle, removal_guard, shards, write_budget  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
@@ -46,10 +47,13 @@ DELETE_GUARD_RATIO = 0.30
 DELETE_GUARD_MIN = 20
 RULE_REASONS = aggregators.RULE_WITHHELD_REASONS  # counted in Stats for the official-first report
 
-# Write budgets (estimated rows written, COST units). The internships DB has its own budget,
-# so internship writes never compete with job writes in the same leg; --max-writes covers
-# every other DB. The default is conservative: a run without the flag or the
-# D1_MAX_INTERNSHIP_WRITES env var spends at most this much on internships.
+# Write budgets, in rows written as D1 reports them (every table, index and FTS row).
+# COST is only the static per-op estimate; core.write_budget scales it by the ratio D1
+# reports in this run and stops a pool before a chunk would cross its budget. The
+# internships DB has its own budget, so internship writes never compete with job writes in
+# the same leg; --max-writes covers every other DB. The default is conservative: a run
+# without the flag or the D1_MAX_INTERNSHIP_WRITES env var spends at most this much on
+# internships.
 INTERNSHIP_DB = "internships"
 DEFAULT_MAX_WRITES = 10000
 DEFAULT_MAX_INTERNSHIP_WRITES = 2000
@@ -155,19 +159,42 @@ class Stats:
     def __init__(self):
         self.c = dict(inserted=0, updated=0, touched=0, deleted=0, claimed=0, foreign=0, skipped_budget=0,
                       skipped_budget_internships=0)
-        self.budget = {"main": 0, INTERNSHIP_DB: 0}  # pool -> limit, set by sync()
-        self.spent = {"main": 0, INTERNSHIP_DB: 0}  # pool -> estimated writes
+        self.budget = {"main": 0, INTERNSHIP_DB: 0}  # pool -> limit in real writes, set by sync()
+        self.spent = {"main": 0, INTERNSHIP_DB: 0}  # pool -> static estimate of the ops written
+        self.pools: Dict[str, write_budget.Pool] = {}  # pool -> real writes charged (set by sync())
+        self.dry = False
         self.plan: List[dict] = []
         self.gate: Dict[str, Any] = {}  # {db: Counter} served / withheld by reason (export_d1.route)
         self.est = 0
-        self.reported = 0
         self.rows_read = 0  # D1 rows scanned by this sync's reads (billed; see Client.rows_read)
 
+    def written(self, pool: str) -> int:
+        """Real writes charged to a pool: reported by D1, or projected in a dry run."""
+        p = self.pools.get(pool)
+        return p.written if p else 0
+
+    @property
+    def reported(self) -> int:
+        return 0 if self.dry else self.written("main") + self.written(INTERNSHIP_DB)
+
+    def ratio(self, pool: str) -> str:
+        """Reported / estimated writes seen this run (live), else the prior the plan used."""
+        p = self.pools.get(pool)
+        obs = p.observed() if p else None
+        return "%.2f" % (obs if obs is not None else (p.prior if p else write_budget.PRIOR_RATIO))
+
     def line(self, shard: str) -> str:
-        return ("d1 sync %s: %s est_writes=%d est_writes_internships=%d budget=%d budget_internships=%d "
-                "reported_writes=%d rows_read=%d" % (
-                    shard, " ".join("%s=%d" % kv for kv in self.c.items()), self.est, self.spent[INTERNSHIP_DB],
-                    self.budget["main"], self.budget[INTERNSHIP_DB], self.reported, self.rows_read))
+        out = ("d1 sync %s: %s est_writes=%d est_writes_internships=%d budget=%d budget_internships=%d "
+               "reported_writes=%d reported_writes_internships=%d write_ratio=%s write_ratio_internships=%s "
+               "rows_read=%d" % (
+                   shard, " ".join("%s=%d" % kv for kv in self.c.items()), self.est, self.spent[INTERNSHIP_DB],
+                   self.budget["main"], self.budget[INTERNSHIP_DB], self.reported,
+                   0 if self.dry else self.written(INTERNSHIP_DB), self.ratio("main"), self.ratio(INTERNSHIP_DB),
+                   self.rows_read))
+        if self.dry:
+            out += " projected_writes=%d projected_writes_internships=%d" % (
+                self.written("main"), self.written(INTERNSHIP_DB))
+        return out
 
 
 def budget_pool(db: str) -> str:
@@ -201,6 +228,11 @@ def order_inserts(recs: List[dict], served_pairs: set) -> List[dict]:
         (repeats if k in seen else fresh).append(r)
         seen.add(k)
     return fresh + repeats
+
+
+def op_cost(kind: str, ctx: dict) -> int:
+    """Static estimated rows written for one planned op (an update without FTS: 3)."""
+    return 3 if (kind == "update" and not ctx.get("fts")) else COST[kind]
 
 
 def _pack(stmts: List[str]) -> List[str]:
@@ -438,6 +470,11 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     internships DB alone (see budget_pool)."""
     st = stats or Stats()
     st.budget = {"main": max_writes, INTERNSHIP_DB: max_internship_writes}
+    st.dry = dry_run
+    st.pools = {name: write_budget.Pool(b, dry=dry_run) for name, b in st.budget.items()}
+    if dry_run:
+        log("d1 sync %s: dry run, real writes projected as est x %.1f (nothing sent)"
+            % (shard, write_budget.PRIOR_RATIO))
     now = now or datetime.now(timezone.utc)
     if rows is None:
         rows = shards.load_shard(shard)
@@ -488,31 +525,28 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
             existing, foreign = {}, set()
         plans.append((db, title, _plan(db, shard, routed[db], existing, now, foreign, st, explained, force)))
     st.rows_read += getattr(client, "rows_read", 0) - read_before
+    names = {"delete": "deleted", "update": "updated", "touch": "touched",
+             "insert": "inserted", "claim": "claimed"}
     for db, title, plan in plans:
         pool = budget_pool(db)
         skip_key = "skipped_budget_internships" if pool == INTERNSHIP_DB else "skipped_budget"
-        pending: List[str] = []
-        names = {"delete": "deleted", "update": "updated", "touch": "touched",
-                 "insert": "inserted", "claim": "claimed"}
-        shown = 0
-        for kind, item, ctx in plan:
-            if dry_run and kind == "delete" and shown < PRINT_CAP:
-                shown += 1
-                title, why = explained.get(item["id"], (item.get("title") or "", "missing_from_shard"))
-                log("d1 remove %s/%s: %s | %s | %s" % (shard, db, item["id"], str(title)[:60], why))
-            cost = COST[kind] if not (kind == "update" and not ctx.get("fts")) else 3
-            if st.spent[pool] + cost > st.budget[pool]:
-                st.c[skip_key] += 1
-                continue
-            st.spent[pool] += cost
-            st.est += cost
-            st.c[names[kind]] += 1
-            if not dry_run:
-                pending.extend(_sql_for(kind, shard, item, ctx))
-        if not dry_run and pending:
-            for chunk in _pack(pending):
-                _, w = client.query(title, chunk)
-                st.reported += w
+        if dry_run:
+            dels = [item for kind, item, _ in plan if kind == "delete"][:PRINT_CAP]
+            for item in dels:
+                t, why = explained.get(item["id"], (item.get("title") or "", "missing_from_shard"))
+                log("d1 remove %s/%s: %s | %s | %s" % (shard, db, item["id"], str(t)[:60], why))
+        ops = [(op_cost(kind, ctx), _sql_for(kind, shard, item, ctx)) for kind, item, ctx in plan]
+
+        def sent(i: int, j: int, plan=plan, ops=ops, pool=pool) -> None:
+            for k in range(i, j):
+                st.spent[pool] += ops[k][0]
+                st.est += ops[k][0]
+                st.c[names[plan[k][0]]] += 1
+
+        def send(sql: str, title=title) -> int:
+            return client.query(title, sql)[1]
+        done = write_budget.run(ops, st.pools[pool], None if dry_run else send, ex.MAX_STMT_BYTES, sent)
+        st.c[skip_key] += len(plan) - done
         for pl in st.plan:
             if pl["db"] == db:
                 log("d1 plan %s/%s: existing=%d current=%d owned=%d -> insert=%d update=%d claim=%d touch=%d "
