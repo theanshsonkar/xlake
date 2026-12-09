@@ -1697,6 +1697,9 @@ def _settle_verified_state(row: Dict, status: Optional[str], now: str, today: Op
         else:
             lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
     elif status == "upcoming":
+        # The record says the next cycle is ahead: a passed deadline on the row (the record's
+        # or an earlier read's) is the closed cycle's, history and never the served deadline.
+        cycles.next_cycle_history(row, today or clock_date(now))
         lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
     elif status in VERIFIED_CLOSED_STATUSES:
         lifecycle.transition(row, lifecycle.SEEN_CLOSED, now)
