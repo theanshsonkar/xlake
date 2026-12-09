@@ -1,8 +1,9 @@
 {
  "startup-500-global": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup-a16z-speedrun": {
   "outcome": "not_found",
@@ -28,9 +29,10 @@
  },
  "startup-flat6labs": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
-  "fail_count": 1
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "fail_count": 2
  },
  "startup-nsrcel-women-startup-program": {
   "outcome": "not_found",
@@ -39,19 +41,22 @@
  },
  "startup-nvidia-inception": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
-  "fail_count": 1
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "fail_count": 2
  },
  "startup-pioneer": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup-plug-and-play": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup-seedcamp": {
   "outcome": "not_found",
@@ -61,24 +66,28 @@
  },
  "startup-sequoia-surge": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup-techstars": {
   "outcome": "blocked",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
-  "fail_count": 1
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "fail_count": 2
  },
  "startup-village-global": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup-wayra": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup-yc-startup-school": {
   "outcome": "not_found",
@@ -87,13 +96,15 @@
  },
  "startup_founder-bench-startup-google-com-88271d": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-bench-stationf-co-d398ea": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-bench-www-antler-co-1bb140": {
   "outcome": "not_found",
@@ -103,44 +114,52 @@
  },
  "startup_founder-bench-www-microsoft-com-bcbb25": {
   "outcome": "blocked",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
-  "fail_count": 1
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "fail_count": 2
  },
  "startup_founder-find-ati-utexas-edu-79deb8": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-find-canadasmusicincubator-com-2acc97": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-find-canadasmusicincubator-com-e4fc11": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-find-gdhcc-com-3b682c": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-find-newventuresbc-com-3b8631": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-find-newventuresbc-com-dc4fa6": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-find-startupbootcamp-org-a7ad0e": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-accelerator-london-com-8de612": {
   "outcome": "not_found",
@@ -150,23 +169,27 @@
  },
  "startup_founder-hub-alchemistaccelerator-com-7f981f": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-ati-utexas-edu-3d0439": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-auth0-com-startups-vip-3be21b": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-bethnalgreenventures-com-6bcb1f": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-d1-awsstatic-com-onedam-marketing-channels-e576ef": {
   "outcome": "not_found",
@@ -176,13 +199,15 @@
  },
  "startup_founder-hub-dbx4startups-com-436054": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-digitalhealthaccelerator-com-aaaf6c": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-ecomachinesventures-com-dae2cf": {
   "outcome": "not_found",
@@ -192,36 +217,42 @@
  },
  "startup_founder-hub-egbi-org-888878": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-elmspringaccelerator-com-f72279": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-eranyc-com-39e2ca": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
   "url": "https://www.eranyc.com/apply/"
  },
  "startup_founder-hub-fi-co-4b4c62": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
   "url": "https://fi.co/program"
  },
  "startup_founder-hub-fi-co-s-denver-24cf9e": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
   "url": "https://fi.co/program"
  },
  "startup_founder-hub-fi-co-s-seattle-4a1dfa": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
   "url": "https://fi.co/program"
  },
  "startup_founder-hub-foundersfund-com-b75854": {
@@ -232,8 +263,9 @@
  },
  "startup_founder-hub-founderspad-com-53fb1b": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-insightpd-com-accelerator-insight-accelerator-labs-4c60ac": {
   "outcome": "not_found",
@@ -243,38 +275,51 @@
  },
  "startup_founder-hub-kiro-dev-startups-f69490": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-oregonrain-org-65a973": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-salesforceventures-com-543c8f": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-starburst-aero-91672e": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-startupschool-org-f423a5": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-canadasmusicincubator-com-5689ec": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "startup_founder-hub-www-codeforamerica-org-dfd5a9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-creagenincubator-com-3d34ac": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-dreamit-com-66c7ce": {
   "outcome": "not_found",
@@ -284,13 +329,15 @@
  },
  "startup_founder-hub-www-gdhcc-com-7c99cd": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-hubventures-org-6d3b78": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-indexventures-com-b619cf": {
   "outcome": "not_found",
@@ -300,54 +347,64 @@
  },
  "startup_founder-hub-www-joinffl-com-dc9938": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-microsoftaccelerator-com-locations-berlin-d955c6": {
   "outcome": "blocked",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
-  "fail_count": 1
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "fail_count": 2
  },
  "startup_founder-hub-www-newventuresbc-com-ef463f": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-nventures-ai-91a6f6": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-otradi-org-0f9c7d": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-oxygenaccelerator-com-36f23a": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
   "url": "https://www.oxygenaccelerator.com/cee-startups-apply-now-to-oxygen-accelerator/"
  },
  "startup_founder-hub-www-paulgraham-com-growth-html-0bf2ee": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-sfu-ca-io-venture-e7f53d": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-surfincubator-com-d24fb5": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "startup_founder-hub-www-yedinstitute-org-e53e76": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  }
 }
