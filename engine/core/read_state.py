@@ -5,7 +5,8 @@ One explicit state per source, derived from the programme-read observations
 ``checked_at``, ``result``, ``state``, ``reason``):
 
   ok          the page was read (the result may still hold no opportunity)
-  blocked     the site refused us: HTTP 401/403/429, robots, a bot challenge
+  blocked     the site refused us: HTTP 401/403/429, robots, a bot challenge (also one answered
+              with HTTP 200: ``core.bot_challenge``)
   not_found   HTTP 404/410
   unreachable TLS, timeout, DNS, connection refused/reset, 5xx, redirect loop, other HTTP errors
   unreadable  answered but empty or unparsable (for example a JavaScript-only page)
@@ -31,7 +32,8 @@ STATES = (OK, BLOCKED, NOT_FOUND, UNREACHABLE, UNREADABLE)
 OBSTRUCTED = (BLOCKED, UNREACHABLE, UNREADABLE)
 
 # Fetch-failure buckets that mean the site refused us (stored as ``read_blocked`` on a row).
-BLOCKED_REASONS = ("http_403", "http_429", "robots_blocked")
+# ``bot_challenge``: a challenge page answered with HTTP 200 (``core.bot_challenge``).
+BLOCKED_REASONS = ("http_403", "http_429", "robots_blocked", "bot_challenge")
 
 _SUCCESS_RESULTS = ("actionable", "non_actionable", "closed", "needs_confirmation")
 _STATUS = re.compile(r"\bhttp[_ ]?(\d{3}|[1-5]xx)\b|\b(40[134]|410|429|5\d\d)\b")

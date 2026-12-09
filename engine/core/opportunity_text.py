@@ -55,6 +55,9 @@ _DEADLINE_EXCLUSION_TOKENS = (
     "sign-up", "sign up", "host organi", "organisation sign", "organization sign",
     "notif", "announce", "decision", "interview", "webinar", "info session",
     "information session", "orientation", "refund", "payment", "tuition due",
+    # Third parties and current holders, not applicants: a supervisor's confirmation, a
+    # scholarship holder's change / extension request.
+    "supervisor", "the requests", "change request", "extension request",
 )
 
 ORGANIZER_WINDOW_TOKENS = (
@@ -64,7 +67,25 @@ ORGANIZER_WINDOW_TOKENS = (
     "call for mentors", "call for projects",
     "mentor and organization applications", "mentor and organisation applications",
     "mentors and organizations", "mentors and organisations",
+    # Host organisations offering placements (students apply later).
+    "submit an offer", "submit offers", "submit internship offers",
 )
+
+# Applications made by institutions ("considers applications once a year from colleges
+# interested in becoming a participating institution"): their dates are not an applicant's,
+# unless the deadline's own sentence names an individual applicant.
+_INSTITUTION_APPLICANTS = re.compile(
+    r"\bapplications?\b[^.]{0,40}\bfrom\s+(?:colleges|universities|institutions|schools|departments)\b"
+    r"|\bparticipating\s+(?:institutions?|colleges|universities|schools)\b", re.I)
+_INDIVIDUAL_APPLICANT = re.compile(r"\b(?:students?|applicants?|candidates?|you|nominees?|fellows?|scholars?|individuals?)\b", re.I)
+
+
+def _institution_dates(sentence: str, previous: str) -> bool:
+    """The deadline in ``sentence`` is for institutions applying (its own or the previous
+    sentence says so) and the sentence names no individual applicant."""
+    return bool((_INSTITUTION_APPLICANTS.search(sentence) or _INSTITUTION_APPLICANTS.search(previous))
+                and not _INDIVIDUAL_APPLICANT.search(sentence))
+
 
 ROLLING_TOKENS = (
     "rolling basis", "applications are rolling", "rolling application", "processed on a rolling basis",
@@ -567,6 +588,8 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
         organizer_positions = [lowered.find(token) for token in ORGANIZER_WINDOW_TOKENS if token in lowered]
         candidate_sentence = sentence[:min(organizer_positions)] if organizer_positions else sentence
         deadline_cues = _deadline_cue_matches(candidate_sentence)
+        if deadline_cues and _institution_dates(candidate_sentence, sentence_list[index - 1][2] if index else ""):
+            continue
         if deadline_cues:
             nearby_year = _year_near(normalized, start, today) or page_year
             candidate = _deadline_candidate(candidate_sentence, nearby_year, today)
@@ -574,7 +597,8 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
             if not candidate and not organizer_positions and index + 1 < len(sentence_list):
                 # "Application deadline" / "January 15, 2027" rendered as two table cells.
                 following = sentence_list[index + 1][2]
-                if len(following) <= 90 and len(candidate_sentence) <= 60:
+                if (len(following) <= 90 and len(candidate_sentence) <= 60
+                        and not any(token in following.lower() for token in ORGANIZER_WINDOW_TOKENS)):
                     combined = candidate_sentence.rstrip(".") + ": " + following
                     candidate = _deadline_candidate(combined, nearby_year, today)
                     if candidate:
@@ -1173,3 +1197,36 @@ def date_roles(text: str, nearby_year: NearbyYear = None, today: Optional[date] 
             entry.update(range="end", role=out[-1]["role"], cue=out[-1]["cue"])
         out.append(entry)
     return out
+
+
+# --------------------------------------------------------------------------- #
+# Date cells: a page block that is only a date, or only a date label
+# --------------------------------------------------------------------------- #
+# Timelines and date cards often print a date and its label as two blocks ("October 15, 2026"
+# / "Application Opens"). ``cell_kind`` names such blocks so the page text can keep each
+# date with its own label (``programme_core._pair_cells``); a block that labels itself
+# ("Deadline: 1 March 2027") or says more is no cell.
+CELL_MAX = 60
+# A date cell may add a qualifier before the date and a clock time / weekday / time zone.
+_CELL_QUALIFIER = re.compile(
+    r"^\s*(?:no\s+later\s+than|on\s+or\s+before|by|before|until|till|through|on|from|starting|beginning|"
+    r"around|approximately|estimated|est\.?)\b", re.I)
+_CELL_FILLER = re.compile(
+    r"\b(?:at\s+)?\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)(?=\W|$)|\b(?:at\s+)?(?:noon|midnight)\b"
+    r"|\b(?:[ECMP][SD]?T|IST|GMT|UTC|AoE)\b|\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\b|[\s.,:;()\-\u2013\u2014]", re.I)
+
+
+def cell_kind(text: Optional[str]) -> Optional[str]:
+    """``"date"`` for a short block that is only a date (optionally "No later than", a clock
+    time, a weekday or a time zone), ``"label"`` for a short dateless block carrying a date
+    role cue ("Application Deadline", "Decisions on or before"), else None."""
+    cell = (text or "").replace("\xa0", " ").strip()
+    if not cell or len(cell) > CELL_MAX:
+        return None
+    dates = parse_dates(_ABBREV_DOT.sub(r"\1", cell), 2000)
+    if dates:
+        rest = cell
+        for item in dates:
+            rest = rest.replace(item["quote"], " ")
+        return "date" if not _CELL_FILLER.sub("", _CELL_QUALIFIER.sub(" ", rest)) else None
+    return "label" if _cues_in(cell) else None
