@@ -543,6 +543,39 @@ def _paired_opening(context: str, deadline: date, nearby_year: NearbyYear,
 
 # A stated range of about a whole year ("April 1 to March 31", "1 July - 30 June") or one
 # labelled as a fiscal, financial or academic year is a year, not an applicant window.
+def _span_quote(text: str, lo: int, hi: int, cut_left: bool, limit: int = 300) -> Optional[str]:
+    """The whole sentences of ``text`` that cover ``text[lo:hi]``, at most ``limit``
+    chars, else None. A date that opens its sentence ("Deadline:. 15th November 2026")
+    keeps the short label sentence before it. ``cut_left``: ``text`` starts mid-text (a
+    context window), so with no boundary before ``lo`` the quote starts at a whole word."""
+    stop = text.rfind(". ", 0, lo)
+    if stop >= 0 and not text[stop + 2:lo].strip():
+        label_stop = text.rfind(". ", 0, stop)
+        if stop - (label_stop + 2) <= 60 and (label_stop >= 0 or not cut_left):
+            stop = label_stop
+    if stop >= 0:
+        begin = stop + 2
+    elif cut_left:
+        space = text.find(" ")
+        begin = space + 1 if 0 <= space < lo else 0
+    else:
+        begin = 0
+    close = text.find(". ", hi)
+    finish = close + 1 if close >= 0 else len(text)
+    quote = text[begin:finish].strip()
+    return quote if quote and len(quote) <= limit else None
+
+
+def _sentences_quote(text: str, first: str, last: str, cut_left: bool, limit: int = 300) -> Optional[str]:
+    """The whole sentences of ``text`` from the one holding ``first`` through the one
+    holding ``last`` (verbatim date quotes, ``last`` at or after ``first``), else None."""
+    at = text.find(first) if first else -1
+    end_at = text.find(last, at) if at >= 0 and last else -1
+    if at < 0 or end_at < 0:
+        return None
+    return _span_quote(text, at, end_at + len(last), cut_left, limit)
+
+
 WHOLE_YEAR_DAYS = 330
 _YEAR_PERIOD_LABEL = re.compile(r"\b(?:fiscal|financial|academic|school|budget)\s+years?\b|\bFY\b", re.I)
 
@@ -702,10 +735,21 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
             if from_context:
                 # The sentence is only a heading ("General Application Period."):
                 # quote the line that holds the date, with the heading as its label.
-                line = next((ln.strip() for ln in context.split("\n") if parsed["quote"] in ln), parsed["quote"])
-                label = quote.rstrip(".:; ")
-                quote = line if parsed["quote"] and label and label.lower() in line.lower() else (label + ": " + line if label else line)
-                quote = quote[:200]
+                # The context is a raw window: quote the whole sentences from the heading
+                # to the date (verbatim) when they fit, else the line with the heading as label.
+                label_at = context.find(sentence, max(0, start - left)) if sentence else -1
+                date_at = context.find(parsed["quote"]) if parsed["quote"] else -1
+                span = None
+                if date_at >= 0 and label_at >= 0:
+                    span = _span_quote(context, min(label_at, date_at),
+                                       max(label_at + len(sentence), date_at + len(parsed["quote"])), cut_left=left > 0)
+                if span:
+                    quote = span
+                else:
+                    line = next((ln.strip() for ln in context.split("\n") if parsed["quote"] in ln), parsed["quote"])
+                    label = quote.rstrip(".:; ")
+                    quote = line if parsed["quote"] and label and label.lower() in line.lower() else (label + ": " + line if label else line)
+                    quote = quote[:200]
             window = {"start": parsed["start"], "end": parsed["end"], "quote": quote, "date_quote": parsed["quote"], "exact": parsed["exact"], "token": positive[0], "basis": "application_window"}
             if opening_only:
                 window.update(opening_only=True, basis="application_opens")
@@ -713,7 +757,12 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
             if opened and not opening_only and parsed["start"] == parsed["end"] and parsed["start"] > opened["start"]:
                 # "The application period starts 2 November and ends on 24 January":
                 # the opening and the close of one window.
+                # The quote must state the close too: the sentences from the opening to the close.
+                both = None if parsed["quote"] in opened["quote"] else _sentences_quote(
+                    dated_text, opened["date_quote"], parsed["quote"], cut_left=from_context and left > 0)
                 opened.update(end=parsed["end"], basis="application_window", date_quote=opened["date_quote"] + " / " + parsed["quote"])
+                if both:
+                    opened["quote"] = both
                 opened.pop("opening_only")
                 continue
             sentence_windows.append(window)
