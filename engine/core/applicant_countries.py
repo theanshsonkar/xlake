@@ -215,6 +215,11 @@ def _codes(text: str) -> List[str]:
     return out
 
 
+def countries_named(text: Any) -> List[str]:
+    """ISO-2 country codes (named groups left out) a text names, in order, deduplicated."""
+    return _split(_codes(str(text or "")))[0]
+
+
 def _split(codes: List[str]) -> Tuple[List[str], List[str]]:
     return [c for c in codes if c not in _GROUP_CODES], [c for c in codes if c in _GROUP_CODES]
 

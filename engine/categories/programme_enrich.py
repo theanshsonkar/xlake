@@ -16,7 +16,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
-from core import aggregators, fact_quotes
+from core import aggregators, fact_quotes, page_sections
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
 
@@ -1303,6 +1303,10 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         out["eligibility"] = eligibility
         out["_eligibility_quote"] = eligibility
     quoted_facts(out, text)
+    if out.get("_eligibility_quote") and page_sections.section_country(html, out["_eligibility_quote"]):
+        # One partner country's rule on a multi-country page is not the programme's eligibility.
+        out.pop("eligibility", None)
+        out.pop("_eligibility_quote", None)
     flag_text = " ".join(cues + [structured.get("audience", ""), out.get("description", "")])
     intl, levels = eligibility_flags(flag_text if flag_text.strip() else "")
     if intl is None:

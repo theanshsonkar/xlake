@@ -54,7 +54,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from core import aggregators, cycles, jobmeta, lifecycle, linkcheck, removal_guard, serving_quality, shards
+from core import aggregators, cycles, jobmeta, lifecycle, linkcheck, page_subject, removal_guard, serving_quality, shards
 from categories.programme_enrich import clean_location
 
 LAKE_PATH = Path("data/lake/opportunities.json")
@@ -397,6 +397,7 @@ def quality_reason(r: dict):
     if t == "programme":
         why = (serving_quality.job_posting_gate(r)
                or serving_quality.title_gate(title, url)
+               or page_subject.mismatch(r)
                or serving_quality.senior_gate(r, serving_quality.clean_title(title), eligibility, r.get("description")))
         if not why and r.get("category") == "grant":
             why = serving_quality.grant_gate(title, eligibility, r.get("description"), usd, r.get("requirements"),
