@@ -139,7 +139,35 @@ class RowShapeTest(unittest.TestCase):
         self.assertIsNone(s["org"])
         self.assertEqual(s["skills"], [])
         self.assertEqual(s["eligibility"]["countries"], [])
+        self.assertEqual(s["eligibility"]["countries_mode"], "unknown")
+        self.assertIsNone(s["eligibility"]["countries_proof"])
         self.assertIsNone(s["cost_to_apply"])
+
+    def test_applicant_countries_only(self):
+        quote = "Applicants must be U.S. citizens or permanent residents."
+        ev = {"eligibility": {"quote": quote, "url": "https://test.org/elig"}}
+        e = to_standard(prog(official_evidence=ev))["eligibility"]
+        self.assertEqual(list(e), ["countries", "countries_mode", "countries_except", "country_groups",
+                                   "countries_proof", "age", "level", "other"])
+        self.assertEqual((e["countries"], e["countries_mode"], e["countries_except"], e["country_groups"]),
+                         (["US"], "only", [], []))
+        self.assertEqual(e["countries_proof"], {"quote": quote, "url": "https://test.org/elig", "kind": "official_quote"})
+
+    def test_applicant_countries_open_and_except(self):
+        ev = {"eligibility": {"quote": "You are eligible if you are a citizen of any country outside the United Kingdom",
+                              "url": "https://test.org/elig"}}
+        e = to_standard(prog(official_evidence=ev))["eligibility"]
+        self.assertEqual((e["countries"], e["countries_mode"], e["countries_except"]), ([], "open", ["GB"]))
+
+    def test_applicant_countries_never_from_location(self):
+        e = to_standard(prog(location="Boston, USA", region="US", intl_eligible=False))["eligibility"]
+        self.assertEqual((e["countries"], e["countries_mode"]), ([], "unknown"))
+        self.assertEqual(to_standard(prog(location="Boston, USA"))["country"], "US")
+
+    def test_applicant_countries_programmes_only(self):
+        e = to_standard(job(official_evidence={"eligibility": {"quote": "Applicants must be US citizens.",
+                                                               "url": "https://acme.com/x"}}))["eligibility"]
+        self.assertEqual(e["countries_mode"], "unknown")
 
 
 def hack(**kw):
