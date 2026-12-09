@@ -1346,5 +1346,72 @@
     "mode": "in-person",
     "region": "India",
     "intl_eligible": false
+  },
+  {
+    "programme_id": "research-instem-surf",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://instem.res.in/surf-instem/",
+    "official_evidence": {
+      "status": {
+        "quote": "The SuRF applications are now closed.",
+        "url": "https://instem.res.in/surf-instem/"
+      },
+      "eligibility": {
+        "quote": "Students must be currently enrolled in their degree program to be eligible.",
+        "url": "https://instem.res.in/surf-instem/"
+      },
+      "funding": {
+        "quote": "Selected students will also receive a competitive stipend of Rs. 10,000 per month for the duration of the program",
+        "url": "https://instem.res.in/surf-instem/"
+      }
+    },
+    "title": "inStem Summer Research Fellowships (SuRF)",
+    "organizer": "Institute for Stem Cell Science and Regenerative Medicine (BRIC-inStem)",
+    "programme_status": "closed",
+    "summary": "10-week summer research internship in an inStem lab in Bengaluru for students heading towards a PhD in the life sciences, with a stipend of Rs 10,000 per month. The page says applications are closed; no next-cycle dates are stated.",
+    "eligibility": "Students currently enrolled in a degree programme (pre-final year of 4-year B.Sc./B.Tech./B.Pharm., first year of M.Sc./M.Tech., or as listed on the page).",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "funding": "Stipend of Rs 10,000 per month",
+    "funding_amount": 10000,
+    "funding_currency": "INR",
+    "funding_period": "monthly",
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
+  },
+  {
+    "programme_id": "research-ias-srfp-main",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://www.ias.ac.in/Initiatives/Science_Education_Programme/Summer_Research_Fellowship",
+    "official_evidence": {
+      "status": {
+        "quote": "REGISTRATIONS CLOSED List of selected candidates will start appearing on our website from the last week of April 2027.",
+        "url": "https://webjapps.ias.ac.in/fellowship2027/application_instructions.jsp"
+      },
+      "eligibility": {
+        "quote": "Applications are invited from motivated students and teachers from all universities and colleges affiliated to UGC/AICTE/MCI/Accredited Institutions/Private Universities for these Fellowships.",
+        "url": "https://webjapps.ias.ac.in/fellowship2027/index.html"
+      }
+    },
+    "title": "Science Academies Summer Research Fellowship Programme",
+    "organizer": "Indian Academy of Sciences, INSA and NASI",
+    "programme_status": "closed",
+    "application_url": "https://webjapps.ias.ac.in/fellowship2027/index.html",
+    "summary": "Two-month research fellowships with scientists linked to the three Indian science academies, for students and teachers in India. Registration for the 2027 programme is closed; selections are due from late April 2027.",
+    "eligibility": "Students and teachers at UGC/AICTE/MCI-affiliated or accredited universities and colleges in India.",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India",
+    "intl_eligible": false
   }
 ]
