@@ -234,13 +234,13 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-research-www-jax-org-6aaa3d",
-  "programme_id": "research-bench-www-jax-org-6aaa3d",
+  "source_id": "bench-research-www-jax-org-6e7047",
+  "programme_id": "research-bench-www-jax-org-6e7047",
   "programme_name": "Jackson Laboratory Summer Student Program",
   "organizer": "The Jackson Laboratory",
-  "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates",
+  "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore",
   "allowed_path_hints": [
-   "education-and-learning/high-school-students-and-undergraduates"
+   "education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -280,6 +280,32 @@
   "official_url": "https://www.mdanderson.org/education-training.html",
   "allowed_path_hints": [
    "education-training.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-nlr-gov-8c380d",
+  "programme_id": "research-bench-www-nlr-gov-8c380d",
+  "programme_name": "NREL Internships",
+  "organizer": "National Renewable Energy Laboratory",
+  "official_url": "https://www.nlr.gov/careers/undergraduate-internships",
+  "allowed_path_hints": [
+   "careers/undergraduate-internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-rhodes-edu-51e96b",
+  "programme_id": "research-bench-www-rhodes-edu-51e96b",
+  "programme_name": "St. Jude Summer Plus Program",
+  "organizer": "St. Jude Children's Research Hospital",
+  "official_url": "https://www.rhodes.edu/academics/turley-center-community-engagement/undergraduate-fellowships-research/st-jude-summer-plus-fellowship",
+  "allowed_path_hints": [
+   "academics/turley-center-community-engagement/undergraduate-fellowships-research/st-jude-summer-plus-fellowship"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",

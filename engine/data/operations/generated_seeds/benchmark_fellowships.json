@@ -39,6 +39,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-coroca-org-8a564a",
+  "programme_id": "fellowships-bench-coroca-org-8a564a",
+  "programme_name": "Coro Fellowship in Public Affairs",
+  "organizer": "Coro California",
+  "official_url": "https://coroca.org/programs/fppa/",
+  "allowed_path_hints": [
+   "programs/fppa"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-princetoninasia-org-7f4df9",
   "programme_id": "fellowships-bench-princetoninasia-org-7f4df9",
   "programme_name": "Princeton in Asia",
@@ -104,6 +117,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-watson-foundation-ad85a3",
+  "programme_id": "fellowships-bench-watson-foundation-ad85a3",
+  "programme_name": "Thomas J. Watson Fellowship",
+  "organizer": "Watson Foundation",
+  "official_url": "https://watson.foundation/fellowships/tj",
+  "allowed_path_hints": [
+   "fellowships/tj"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-worldfellows-yale-edu-2cb2d9",
   "programme_id": "fellowships-bench-worldfellows-yale-edu-2cb2d9",
   "programme_name": "Yale World Fellows",
@@ -127,6 +153,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-cbcfinc-org-88e861",
+  "programme_id": "fellowships-bench-www-cbcfinc-org-88e861",
+  "programme_name": "Congressional Black Caucus Foundation Internships and Fellowships",
+  "organizer": "CBCF",
+  "official_url": "https://www.cbcfinc.org/programs/fellowships/",
+  "allowed_path_hints": [
+   "programs/fellowships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
