@@ -257,6 +257,18 @@ class HubDuplicates(unittest.TestCase):
             self.assertEqual(core.hide_hub_duplicates(rows, NOW), 0)
         self.assertIsNone(rows[1].get("hidden_reason"))
 
+    def test_closed_hand_verified_row_hides_its_unverified_hub_copy(self):
+        # Schwarzman: the hand record says closed; a dateless hub copy must not keep serving it.
+        curated = row("Schwarzman Scholars", "https://www.schwarzmanscholars.org/admissions/", pid="scholarship-schwarzman",
+                      lifecycle="closed", hidden_reason="closed_deadline_passed", manually_verified=True)
+        hub = row("Schwarzman Scholars", "https://www.schwarzmanscholars.org/",
+                  pid="scholarships-hub-www-schwarzmanscholars-org-cf9de8", lifecycle="unverified")
+        rows = self._rows(curated, hub)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(core.hide_hub_duplicates(rows, NOW), 1)
+        self.assertEqual(rows[1]["hidden_reason"], "duplicate_same_category")
+        self.assertEqual(rows[1]["duplicate_of"], "scholarship-schwarzman")
+
     def test_curated_rows_are_never_hidden_by_this_pass(self):
         rows = self._rows(GRI, dict(GRI, programme_id="research-mitacs-gri-2", programme_name="Mitacs Globalink"))
         with contextlib.redirect_stdout(io.StringIO()):
