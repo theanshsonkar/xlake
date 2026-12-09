@@ -4,8 +4,8 @@ Usage: python3 -m pipeline.check_verifications <verifications.json> [--ids id1,i
 
 For each record prints: valid / invalid reason, reconfirmed yes/no, flags, every evidence
 quote NOT found on the page it cites (same normalisation as the engine's re-check), and the
-benchmark item(s) the resulting row would match (``coverage.match``). Uses the polite
-``webfetch.fetch_page`` the programme collectors use; each URL is fetched once.
+benchmark item(s) the resulting row would match (``coverage.match``). Uses the same polite fetch as
+the run's re-check (``webfetch.fetch_page``, PDF evidence read as text); each URL is fetched once.
 Exit code 1 when any checked record is invalid, not reconfirmed, or matches no benchmark item.
 """
 import argparse
@@ -95,8 +95,9 @@ def main(argv=None, fetch=None):
     args = ap.parse_args(argv)
     records = select(pc.load_verifications(args.path), args.ids.split(",") if args.ids else None)
     if fetch is None:
-        from core import webfetch
-        fetch = webfetch.fetch_page
+        # The engine's own recheck fetch (reads a PDF evidence page as text), so a record the
+        # run would reconfirm is not reported as missing here.
+        fetch = pc._recheck_fetch_default
     reports = check(records, fetch, coverage.load_benchmarks())
     for report in reports:
         print(render(report))

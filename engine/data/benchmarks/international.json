@@ -1,6 +1,6 @@
 {
  "region": "international",
- "updated": "2026-12-06",
+ "updated": "2026-12-09",
  "items": [
   {
    "name": "Chevening Scholarships",
@@ -48,9 +48,9 @@
    "opens_month": 8,
    "closes_month": 10,
    "cycle_basis": "official_page",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "2027/28 applications closed 20 October 2026 (page redirects to the least-developed-countries PhD page)"
   },
   {
    "name": "Commonwealth Shared Scholarships",
@@ -61,11 +61,11 @@
    "extra_domains": [],
    "aliases": [],
    "opens_month": 8,
-   "closes_month": 10,
+   "closes_month": 12,
    "cycle_basis": "official_page",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "deadline extended to 10 December 2026 for 2027/28 (page redirects to commonwealth-shared-scholarships-applications)"
   },
   {
    "name": "Commonwealth Distance Learning Scholarships",
@@ -482,9 +482,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 412,
-   "note": "HTTP 412 to bot fetch"
+   "note": "campuschina.org answers HTTP 412 to the engine fetcher (2026-12-09); not worked around"
   },
   {
    "name": "Australia Awards Scholarships",
@@ -499,9 +499,9 @@
    "opens_month": 2,
    "closes_month": 4,
    "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": null,
-   "note": "connection failed at fetch"
+   "note": "australiaawards.gov.au redirects to dfat.gov.au, which timed out twice (2026-12-09)"
   },
   {
    "name": "Destination Australia",
@@ -801,7 +801,7 @@
    "name": "EPFL Excellence Fellowships",
    "organiser": "EPFL",
    "category": "scholarships",
-   "official_url": "https://www.epfl.ch/education/master/",
+   "official_url": "https://www.epfl.ch/education/master/master-excellence-fellowships/how-to-apply/",
    "domain": "epfl.ch",
    "extra_domains": [],
    "aliases": [
@@ -809,10 +809,10 @@
    ],
    "opens_month": null,
    "closes_month": 12,
-   "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "Master excellence fellowship application page; deadline December 15 (external applicants), January 31 for EPFL consecutive-Master students"
   },
   {
    "name": "KAUST Admissions and Fellowships",
@@ -856,7 +856,7 @@
    "name": "OPEC Fund for International Development",
    "organiser": "OPEC Fund",
    "category": "scholarships",
-   "official_url": "https://opecfund.org/",
+   "official_url": "https://opecfund.org/what-we-do/special-initiatives/scholarship",
    "domain": "opecfund.org",
    "extra_domains": [],
    "aliases": [
@@ -865,9 +865,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "scholarship page: the OPEC Fund is restructuring its scholarship program and is not accepting applications (2026-12-09)"
   },
   {
    "name": "ADB-Japan Scholarship Program",
@@ -1030,18 +1030,18 @@
    "name": "Taiwan ICDF Scholarship",
    "organiser": "Taiwan ICDF",
    "category": "scholarships",
-   "official_url": "https://www.icdf.org.tw/",
+   "official_url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
    "domain": "icdf.org.tw",
    "extra_domains": [],
    "aliases": [
     "ICDF"
    ],
-   "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "opens_month": 12,
+   "closes_month": 3,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "programme page; 2027 guidebook (PDF on the Application Procedure page) states application period December 1, 2026 - March 15, 2027"
   },
   {
    "name": "Singapore International Graduate Award (SINGA)",
@@ -1175,43 +1175,47 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "msmt.gov.cz programme pages render only with JavaScript (51 characters of HTML, 2026-12-09)"
   },
   {
    "name": "Slovak National Scholarship Programme",
    "organiser": "SAIA",
    "category": "scholarships",
-   "official_url": "https://www.saia.sk/en",
-   "domain": "saia.sk",
-   "extra_domains": [],
+   "official_url": "https://www.scholarships.sk/en/",
+   "domain": "scholarships.sk",
+   "extra_domains": [
+    "saia.sk"
+   ],
    "aliases": [
     "SNSP"
    ],
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "programme site run by SAIA; calls with deadlines 30 April and 31 October (31.10.2026 call closed)"
   },
   {
    "name": "Romanian Government Scholarships",
    "organiser": "Romanian Ministry of Education",
    "category": "scholarships",
-   "official_url": "https://roburse.ro/",
-   "domain": "roburse.ro",
-   "extra_domains": [],
+   "official_url": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+   "domain": "studyinromania.gov.ro",
+   "extra_domains": [
+    "roburse.ro"
+   ],
    "aliases": [
     "Romania Scholarships"
    ],
-   "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "opens_month": 2,
+   "closes_month": 3,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "MFA scholarship page on the Study in Romania platform; last enrolment 16 February to 31 March 2026"
   },
   {
    "name": "NAWA Poland Scholarships",
@@ -1260,9 +1264,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "discontinued: oph.fi states the Finnish Government Scholarship Pool merged into EDUFI Fellowship from 1 January 2021, and EDUFI Fellowship \"will cease at the end of 2025\""
   },
   {
    "name": "Norwegian Quota Scheme",
@@ -1338,18 +1342,18 @@
    "name": "Latvian State Scholarships",
    "organiser": "State Education Development Agency",
    "category": "scholarships",
-   "official_url": "https://www.viaa.gov.lv/en",
+   "official_url": "https://www.viaa.gov.lv/en/studies",
    "domain": "viaa.gov.lv",
    "extra_domains": [],
    "aliases": [
     "Latvia Scholarships"
    ],
    "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "closes_month": 4,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "VIAA studies scholarship page; last call open 1 February 2026, deadline 1 April 2026; 2027/2028 call announced on the Latvian state scholarships page"
   },
   {
    "name": "Carolina Foundation Scholarships",
@@ -1364,9 +1368,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "robots.txt disallows the engine fetcher on fundacioncarolina.es (2026-12-09)"
   },
   {
    "name": "Malaysian Technical Cooperation Programme",
@@ -1398,9 +1402,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": null,
-   "note": "connection failed at fetch"
+   "note": "knb.kemdikbud.go.id unreachable from the fetcher (502 at the proxy, 2026-12-09)"
   },
   {
    "name": "LPDP Scholarship",
@@ -1627,24 +1631,24 @@
    "name": "Lund University Global Scholarship",
    "organiser": "Lund University",
    "category": "scholarships",
-   "official_url": "https://www.lunduniversity.lu.se/",
+   "official_url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards/lund-university-global-scholarship",
    "domain": "lunduniversity.lu.se",
    "extra_domains": [],
    "aliases": [
     "Lund Scholarship"
    ],
    "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "closes_month": 2,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "programme page; last deadline 16 February 2026, application now closed"
   },
   {
    "name": "Amsterdam Merit Scholarship",
    "organiser": "University of Amsterdam",
    "category": "scholarships",
-   "official_url": "https://www.uva.nl/en",
+   "official_url": "https://www.uva.nl/en/education/fees-and-funding/masters-scholarships-and-loans/amsterdam-merit-scholarship",
    "domain": "uva.nl",
    "extra_domains": [],
    "aliases": [
@@ -1653,9 +1657,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "UvA page: deadlines for the AMS differ per Faculty or Graduate School"
   },
   {
    "name": "Hong Kong PhD Fellowship Scheme",
@@ -1860,9 +1864,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": "careers.un.org"
+   "note": "careers.un.org renders only with JavaScript (2026-12-09)"
   },
   {
    "name": "UN Junior Professional Officer Programme",
@@ -2056,18 +2060,18 @@
    "name": "Reuters Institute Journalist Fellowship",
    "organiser": "University of Oxford",
    "category": "fellowships",
-   "official_url": "https://reutersinstitute.politics.ox.ac.uk/journalist-fellowship-programme",
+   "official_url": "https://reutersinstitute.politics.ox.ac.uk/our-journalist-fellowship-programme",
    "domain": "reutersinstitute.politics.ox.ac.uk",
    "extra_domains": [],
    "aliases": [
     "Reuters Fellowship"
    ],
-   "opens_month": null,
+   "opens_month": 1,
    "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "programme page; applications closed, will open again in January 2027"
   },
   {
    "name": "Women Deliver Young Leaders",
@@ -2150,15 +2154,15 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "jardine-foundation.org serves a bot challenge page (2026-12-09)"
   },
   {
    "name": "Mo Ibrahim Foundation Leadership Fellowship",
    "organiser": "Mo Ibrahim Foundation",
    "category": "fellowships",
-   "official_url": "https://mo.ibrahim.foundation/",
+   "official_url": "https://mo.ibrahim.foundation/fellowships",
    "domain": "mo.ibrahim.foundation",
    "extra_domains": [],
    "aliases": [
@@ -2167,9 +2171,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "fellowships page; application process for the 2027 Fellowships is closed"
   },
   {
    "name": "TWAS Fellowships",
@@ -2201,9 +2205,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "robots.txt disallows the engine fetcher on aims.ac.za (2026-12-09)"
   },
   {
    "name": "Meta Research PhD Fellowship",
@@ -2265,16 +2269,18 @@
    "category": "research",
    "official_url": "https://home.cern/summer-student-programme",
    "domain": "home.cern",
-   "extra_domains": [],
+   "extra_domains": [
+    "careers.cern"
+   ],
    "aliases": [
     "CERN Summer Student"
    ],
    "opens_month": 11,
    "closes_month": 1,
    "cycle_basis": "official_page",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "served as a fellowship row on careers.cern/summer (programme owners file); 2027 deadline 21/01/2027 on careers.cern"
   },
   {
    "name": "CERN openlab Summer Student Programme",
@@ -2646,18 +2652,18 @@
    "name": "Fields Undergraduate Summer Research Program",
    "organiser": "Fields Institute",
    "category": "research",
-   "official_url": "https://www.fields.utoronto.ca/",
+   "official_url": "http://www.fields.utoronto.ca/activities/26-27/FUSRP",
    "domain": "fields.utoronto.ca",
    "extra_domains": [],
    "aliases": [
     "Fields USRP"
    ],
    "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "closes_month": 1,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "2027 programme page (URL is per academic year); student deadline January 4, 2027"
   },
   {
    "name": "Perimeter Institute Undergraduate Programs",
@@ -2672,9 +2678,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 403,
-   "note": "page 403 to bots"
+   "note": "perimeterinstitute.ca serves a Cloudflare challenge (HTTP 403, 2026-12-09)"
   },
   {
    "name": "UNSW Summer Research",
@@ -2723,26 +2729,27 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 403,
-   "note": "page 403 to bots"
+   "note": "monash.edu serves a Cloudflare challenge (HTTP 403, 2026-12-09)"
   },
   {
    "name": "Tsinghua Summer Research",
    "organiser": "Tsinghua University",
    "category": "research",
-   "official_url": "https://www.tsinghua.edu.cn/en/",
+   "official_url": "https://www.tsinghua.edu.cn/gjhz/info/1202/2704.htm",
    "domain": "tsinghua.edu.cn",
    "extra_domains": [],
    "aliases": [
-    "Tsinghua Summer"
+    "Tsinghua Summer",
+    "Tsinghua University Global Research Program"
    ],
-   "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "opens_month": 1,
+   "closes_month": 3,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "2027 Tsinghua University Global Research Program page; application timeline January 20 - March 31, 2027"
   },
   {
    "name": "IISc Summer Research Fellowship",
@@ -2920,18 +2927,18 @@
    "name": "HKUST Summer Research",
    "organiser": "HKUST",
    "category": "research",
-   "official_url": "https://hkust.edu.hk/",
+   "official_url": "https://summercampus.hkust.edu.hk/summer-school-ug-application",
    "domain": "hkust.edu.hk",
    "extra_domains": [],
    "aliases": [
     "HKUST Summer"
    ],
-   "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "opens_month": 1,
+   "closes_month": 2,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "HKUST Summer UG Research Program 2027 application page; application period starts early January 2027, deadline 15 February 2027"
   },
   {
    "name": "United Nations Internship Programme",
@@ -4041,18 +4048,20 @@
    "name": "Tony Elumelu Foundation Entrepreneurship Programme",
    "organiser": "Tony Elumelu Foundation",
    "category": "grants",
-   "official_url": "https://www.tefconnect.com/",
-   "domain": "tefconnect.com",
-   "extra_domains": [],
+   "official_url": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme",
+   "domain": "tonyelumelufoundation.org",
+   "extra_domains": [
+    "tefconnect.com"
+   ],
    "aliases": [
     "TEF"
    ],
-   "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "opens_month": 1,
+   "closes_month": 3,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "programme page: portal opens every year on 1 January and closes 1 March"
   },
   {
    "name": "Antler Residency",

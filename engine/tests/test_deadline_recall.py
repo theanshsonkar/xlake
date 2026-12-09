@@ -405,13 +405,15 @@ class DeadlineVaries(unittest.TestCase):
     def test_detects_by_country_statements(self):
         for text in ("Information on application deadlines and scholarship available by country of origin will be published here.",
                      "Application deadlines vary by country.",
-                     "Each host university sets its own deadline."):
+                     "Each host university sets its own deadline.",
+                     "Deadlines for the AMS differ per Faculty or Graduate School."):
             self.assertTrue(ot.detect_deadline_varies(text), text)
 
     def test_ignores_other_deadlines_and_plain_deadlines(self):
         for text in ("Recommendation letter deadlines vary by university.",
                      "The application deadline is 15 January 2027.",
-                     "Students from any country may apply."):
+                     "Students from any country may apply.",
+                     "The Faculty of Science application deadline is 1 February 2027."):
             self.assertIsNone(ot.detect_deadline_varies(text), text)
 
     def test_parse_marks_an_undated_record(self):

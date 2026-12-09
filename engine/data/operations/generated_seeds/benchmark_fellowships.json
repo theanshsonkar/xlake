@@ -52,6 +52,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-mo-ibrahim-foundation-a318f2",
+  "programme_id": "fellowships-bench-mo-ibrahim-foundation-a318f2",
+  "programme_name": "Mo Ibrahim Foundation Leadership Fellowship",
+  "organizer": "Mo Ibrahim Foundation",
+  "official_url": "https://mo.ibrahim.foundation/fellowships",
+  "allowed_path_hints": [
+   "fellowships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-princetoninasia-org-7f4df9",
   "programme_id": "fellowships-bench-princetoninasia-org-7f4df9",
   "programme_name": "Princeton in Asia",
@@ -78,13 +91,13 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-fellowships-reutersinstitute-politics-ox-ac-uk-086bc4",
-  "programme_id": "fellowships-bench-reutersinstitute-politics-ox-ac-uk-086bc4",
+  "source_id": "bench-fellowships-reutersinstitute-politics-ox-ac-uk-b11c21",
+  "programme_id": "fellowships-bench-reutersinstitute-politics-ox-ac-uk-b11c21",
   "programme_name": "Reuters Institute Journalist Fellowship",
   "organizer": "University of Oxford",
-  "official_url": "https://reutersinstitute.politics.ox.ac.uk/journalist-fellowship-programme",
+  "official_url": "https://reutersinstitute.politics.ox.ac.uk/our-journalist-fellowship-programme",
   "allowed_path_hints": [
-   "journalist-fellowship-programme"
+   "our-journalist-fellowship-programme"
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
