@@ -175,6 +175,13 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "scholarship-kc-mahindra": {
+  "outcome": "found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
+  "url": "https://www.kcmet.org/what-we-do-Scholarship-Grants.aspx"
+ },
  "scholarship-kcl-intl": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -406,6 +413,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "scholarships-bench-studyinindia-gov-in-e470d8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
   "method": 2
  },
  "scholarships-bench-studyinitaly-esteri-it-dcedf4": {
