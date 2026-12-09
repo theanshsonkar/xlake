@@ -57,8 +57,73 @@ MTS_SENIOR_LEVEL = re.compile(
     r"(?:ii|iii|iv|[2-4])\b", re.I
 )
 
-# "Manager" inside "Product Manager, Intern" would wrongly reject; these win.
-EARLY_OVERRIDE = re.compile(r"\b(intern|internship|trainee|apprentice)\b", re.I)
+# Internship / student-position titles. One question, one pattern: does the
+# TITLE say this is an internship or a student position? It decides
+# ``is_internship`` (classify) and beats seniority words ("Product Manager,
+# Intern", "Stage - Chef de projet"), so it is also the early override.
+#
+# Measured on the 2026-12-08 sweep shards: about 1,100 served job rows were
+# plainly internships in French, Portuguese, German, Spanish, Italian or Dutch.
+# Accents are optional where titles drop them ("Estagio", "Practicas").
+_INTERN_WORDS = (
+    # English, with plural and -ship forms ("Interns", "Traineeship", "Apprenticeship").
+    r"interns?|internships?|trainees?|traineeships?|apprentices?|apprenticeships?|"
+    # Words that only ever mean an internship or a student position.
+    r"stagiaires?|stagiair(?:e|es|s)?|stagist[ae]|"           # FR, NL, IT
+    r"est[aá]gios?|estagi[aá]ri[oa]s?|"                       # PT
+    r"praktik(?:um|a|ant(?:in(?:nen)?|en)?)|"                 # DE (+ LT "praktika")
+    r"werkstudent\w*|working\s+students?|"                    # DE, DE-English
+    r"duale[nrs]?\s+(?:studium|student\w*|studierende\w*)|dual\s+study|"
+    r"alternan(?:ce|te?s?)|"                                  # FR work-study
+    r"pr[aá]cticas|practicantes?|becari[oa]s?|"               # ES
+    r"pasant(?:es?|[ií]as?)|"                                 # ES (LatAm)
+    r"tirocin(?:io|i|ante|anti)|"                             # IT
+    r"afstudeer\w*|"                                          # NL thesis internship
+    # Bachelor/master thesis positions (a PhD thesis is a doctoral job: no).
+    r"(?:bachelor|master)(?:['’´]?s)?(?:\s*/\s*master(?:['’´]?s)?)?[\s-]*thesis|"
+    r"thesis\s+(?:work|student|project|position|opportunit\w*)|"
+    r"(?:bachelor|master|abschluss|diplom)(?:-|\s)?arbeit(?:en)?|abschlu(?:ss|ß)arbeit(?:en)?"
+)
+# French / Italian / Dutch "stage" means internship, but English titles use the
+# same word ("Stage Manager", "Stage Gate", "late-stage", "Stage II"). It counts
+# only in the shapes those languages use, all checked on the real titles:
+#   head:  "STAGE - Ingénieur", "Stage 2027 - ...", "Stage : ...", "Stage en ...",
+#          "Stage Assistant(e) ...", "(STAGE) ...", "Stage-/afstudeeropdracht",
+#          and after a prefix: "ATR - Stage - ...", "R0344329 STAGE – ...",
+#          unless the next word makes it an English role ("Stage Manager",
+#          "Stage Test Engineer", "Stage Training Coördinator", "Stage 2").
+#   inside: "... en stage", "Programme de stage", "Stage de fin d'études",
+#          "Stage H/F", "(stage)", "(Stage, Janv. 2027)", "(Stage 6 mesi)",
+#          "Alternance/Stage", or a title ending "- Stage" / "- Stage (Juillet 2027)".
+_STAGE_ENGLISH_NEXT = (
+    r"manager|managers|management|lead|leads|leader|gate|technician|technicians|"
+    r"tech|techs|crew|hand|hands|director|design|designer|engineer|engineering|"
+    r"test|testing|responsible|training|door|ops|operator|operations|production|"
+    r"coordinator|co[oö]rdinator|supervisor|carpenter|electrician|rigger|show|"
+    r"sound|lighting|performer|actor|combat|construction|separation|integration|"
+    r"fluids?|zero|"
+    r"i|ii|iii|iv|v|[1-9]"
+)
+# English business phrases: "Early Stage - Ventures", "Late Stage: Oncology".
+_STAGE_ENGLISH_BEFORE = "".join(
+    r"(?<!{}\s)".format(w) for w in ("early", "late", "growth", "seed", "final",
+                                      "next", "clinical"))
+_STAGE_INTERN = (
+    r"^[^\w]*stage\b(?!\s+(?:" + _STAGE_ENGLISH_NEXT + r")\b)(?!\s*[1-9]\b)|"
+    r"(?<![\w-])" + _STAGE_ENGLISH_BEFORE + r"stage\s*[-–—:]\s|"
+    r"\b(?:en|de)\s+stage\b|"
+    r"\bstage\s+(?:en|de|chez|per)\s|\bstage\s+d['’]\w|"
+    r"(?<![\w-])stage\s*\)?\s*[-–(\[]?\s*[hf]\s*/\s*[hf]\b|"
+    r"[(\[/]\s*stage\s*(?:[,)\]/]|\d+\s*(?:mesi|mois|meses|maanden)\b)|"
+    r"(?:\s[-–—|:]|[,:(])\s*stage\s*(?:\)|\([^()]*\))?\s*$"
+)
+INTERNSHIP_TITLE = re.compile(
+    r"\b(?:" + _INTERN_WORDS + r")\b|" + _STAGE_INTERN, re.I)
+
+
+def is_internship_title(title: Optional[str]) -> bool:
+    """True when the title says internship / student position (any language)."""
+    return bool(INTERNSHIP_TITLE.search(title or ""))
 
 # Existing early-career vocabulary.
 EARLY = re.compile(
@@ -827,7 +892,7 @@ def resolve_stage(stage_title: str, description: Optional[str],
 
     if stage_title == "senior":
         resolved = "senior"
-    elif senior_signal and not EARLY_OVERRIDE.search(title or ""):
+    elif senior_signal and not is_internship_title(title):
         resolved = "senior"
     elif stage_title == "early":
         resolved = "early"
@@ -970,14 +1035,15 @@ def stage_of(title: str) -> str:
         if MTS_SENIOR_LEVEL.search(t):
             return "senior"
         remainder = MEMBER_TECHNICAL_STAFF.sub(" ", t)
-        if SENIOR.search(remainder) and not EARLY_OVERRIDE.search(t):
+        if SENIOR.search(remainder) and not is_internship_title(t):
             return "senior"
-        return "early" if EARLY.search(t) or EARLY_LEVEL.search(t) else "unknown"
+        return "early" if is_internship_title(t) or EARLY.search(t) or EARLY_LEVEL.search(t) else "unknown"
 
-    is_early = bool(EARLY.search(t) or EARLY_LEVEL.search(t))
-    # An explicit intern/trainee word beats a seniority word: "Intern Manager,
+    internship = is_internship_title(t)
+    is_early = bool(internship or EARLY.search(t) or EARLY_LEVEL.search(t))
+    # An explicit internship word beats a seniority word: "Intern Manager,
     # Growth" is an internship, and "Senior" never co-occurs legitimately.
-    if SENIOR.search(t) and not EARLY_OVERRIDE.search(t):
+    if SENIOR.search(t) and not internship:
         return "senior"
     return "early" if is_early else "unknown"
 
@@ -994,7 +1060,7 @@ def classify(title: str, location: str = "", include_maybe: bool = True,
     del include_maybe
     t = (title or "").strip()
     bucket = location_bucket(location, india_source)
-    internship = bool(EARLY_OVERRIDE.search(t))
+    internship = is_internship_title(t)
 
     if not t:
         return Verdict(False, "unknown", None, bucket, "no_title",
