@@ -2595,5 +2595,43 @@
    "region": "India",
    "mode": "online",
    "application_url": "https://mahadbt.maharashtra.gov.in/"
+ },
+ {
+  "programme_id": "scholarship-australia-awards-india",
+  "verified_at": "2026-12-09T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-23",
+  "official_url": "https://australiaawardsindia.org/opportunities/",
+  "official_evidence": {
+   "status": {
+    "quote": "Applications for Australia Awards Scholarships for India are closed at this time.",
+    "url": "https://australiaawardsindia.org/opportunities/"
+   }
+  },
+  "title": "Australia Awards Scholarships (India)",
+  "organizer": "Australian Government (Australia Awards South Asia and Mongolia)",
+  "programme_status": "closed",
+  "summary": "Australian Government Master's-level scholarships for future Indian business and community leaders to study in Australia. The official India page says applications are closed and future rounds will be posted there.",
+  "mode": "in-person",
+  "region": "India"
+ },
+ {
+  "programme_id": "scholarship-fulbright-nehru",
+  "verified_at": "2026-12-09T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-23",
+  "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/",
+  "official_evidence": {
+   "status": {
+    "quote": "Application Deadline: Closed",
+    "url": "https://usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-doctoral-research-fellowships/"
+   }
+  },
+  "title": "Fulbright-Nehru Fellowships for Indian Citizens",
+  "organizer": "United States-India Educational Foundation (USIEF)",
+  "programme_status": "closed",
+  "summary": "USIEF fellowships for Indian doctoral students, postdocs, faculty, professionals and education administrators to research or teach in the US. Every Fulbright-Nehru category for 2027-28 is closed; deadlines ran from 1 July to 15 September 2026.",
+  "region": "India",
+  "mode": "in-person"
  }
 ]
