@@ -1,6 +1,7 @@
 """Diff-based sync of one finalized shard into the Cloudflare D1 databases.
 
     python3 -m pipeline.sync_d1 --shard <shard_name> [--dry-run] [--max-writes 10000]
+                                [--max-internship-writes 2000]
 
 Writes only changes (D1 free plan: 100k rows written/day, indexes + FTS count),
 only touches rows this shard owns (column ``src``), and never fails the leg.
@@ -44,6 +45,14 @@ PAGE = 2000
 DELETE_GUARD_RATIO = 0.30
 DELETE_GUARD_MIN = 20
 RULE_REASONS = aggregators.RULE_WITHHELD_REASONS  # counted in Stats for the official-first report
+
+# Write budgets (estimated rows written, COST units). The internships DB has its own budget,
+# so internship writes never compete with job writes in the same leg; --max-writes covers
+# every other DB. The default is conservative: a run without the flag or the
+# D1_MAX_INTERNSHIP_WRITES env var spends at most this much on internships.
+INTERNSHIP_DB = "internships"
+DEFAULT_MAX_WRITES = 10000
+DEFAULT_MAX_INTERNSHIP_WRITES = 2000
 
 
 PRINT_CAP = 300
@@ -144,7 +153,10 @@ class Client:
 
 class Stats:
     def __init__(self):
-        self.c = dict(inserted=0, updated=0, touched=0, deleted=0, claimed=0, foreign=0, skipped_budget=0)
+        self.c = dict(inserted=0, updated=0, touched=0, deleted=0, claimed=0, foreign=0, skipped_budget=0,
+                      skipped_budget_internships=0)
+        self.budget = {"main": 0, INTERNSHIP_DB: 0}  # pool -> limit, set by sync()
+        self.spent = {"main": 0, INTERNSHIP_DB: 0}  # pool -> estimated writes
         self.plan: List[dict] = []
         self.gate: Dict[str, Any] = {}  # {db: Counter} served / withheld by reason (export_d1.route)
         self.est = 0
@@ -152,8 +164,43 @@ class Stats:
         self.rows_read = 0  # D1 rows scanned by this sync's reads (billed; see Client.rows_read)
 
     def line(self, shard: str) -> str:
-        return "d1 sync %s: %s est_writes=%d reported_writes=%d rows_read=%d" % (
-            shard, " ".join("%s=%d" % kv for kv in self.c.items()), self.est, self.reported, self.rows_read)
+        return ("d1 sync %s: %s est_writes=%d est_writes_internships=%d budget=%d budget_internships=%d "
+                "reported_writes=%d rows_read=%d" % (
+                    shard, " ".join("%s=%d" % kv for kv in self.c.items()), self.est, self.spent[INTERNSHIP_DB],
+                    self.budget["main"], self.budget[INTERNSHIP_DB], self.reported, self.rows_read))
+
+
+def budget_pool(db: str) -> str:
+    """The write budget a DB's ops are charged to: the internships DB has its own;
+    every other DB (jobs, categories) shares the main one."""
+    return INTERNSHIP_DB if db == INTERNSHIP_DB else "main"
+
+
+def _norm(v: Any) -> str:
+    return " ".join(str(v or "").split()).casefold()
+
+
+def pair_key(rec: dict) -> Tuple[str, str]:
+    """(org, title), casefolded with whitespace collapsed: one posting repeated per
+    location or store shares a key."""
+    return _norm(rec.get("org")), _norm(rec.get("title"))
+
+
+def order_inserts(recs: List[dict], served_pairs: set) -> List[dict]:
+    """Insert order within a budget: fresh and diverse first. The newest row of each
+    (org, title) pair not already served comes first; repeats (of a pair D1 serves or one
+    placed earlier in this list) follow. Each group is newest last_checked first (ties by
+    id). Repeats are only written later, never dropped."""
+    newest = sorted(sorted(recs, key=lambda r: r["id"]),
+                    key=lambda r: r.get("last_checked") or "", reverse=True)
+    seen = set(served_pairs)
+    fresh: List[dict] = []
+    repeats: List[dict] = []
+    for r in newest:
+        k = pair_key(r)
+        (repeats if k in seen else fresh).append(r)
+        seen.add(k)
+    return fresh + repeats
 
 
 def _pack(stmts: List[str]) -> List[str]:
@@ -281,7 +328,7 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
                 if st:
                     st.c["foreign"] += 1
                 continue
-            ins.append((rec.get("last_checked") or "", "insert", rec, {"h": h}))
+            ins.append((rec, {"h": h}))
             continue
         if row.get("src") is None and row.get("h") is None:
             claims.append(("claim", rec, {"h": h}))
@@ -292,7 +339,9 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
             new, old = _parse(rec.get("last_checked")), _parse(row.get("last_checked"))
             if (new and old and new - old >= (TOUCH_AFTER_JOBS if db in MULTI_SOURCE else TOUCH_AFTER)) or (new and not old):
                 touches.append(("touch", rec, {}))
-    ins.sort(key=lambda t: t[0])
+    served_pairs = {pair_key(row) for id_, row in existing.items() if id_ in cur}
+    ctx_of = {rec["id"]: ctx for rec, ctx in ins}
+    ins = [("insert", rec, ctx_of[rec["id"]]) for rec in order_inserts([rec for rec, _ in ins], served_pairs)]
     owned_rows = [r for r in existing.values()
                   if r.get("src") == shard or (r.get("src") is None and db not in MULTI_SOURCE)]
     owned = len(owned_rows)
@@ -328,7 +377,7 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
                             insert=len(ins), update=len(upds), claim=len(claims),
                             touch=len(touches), delete=len(dels), guarded=guarded,
                             delete_split=sp.format(guarded), guarded_sample=sample))
-    return dels + upds + claims + touches + [(k, r, c) for _, k, r, c in ins]
+    return dels + upds + claims + touches + ins
 
 
 GUARDED_SAMPLE = 8
@@ -381,10 +430,14 @@ def _fts_insert(rec: dict) -> str:
 JOB_SHARD_WRITE_ORDER = ("internships", "jobs")
 
 
-def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
+def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MAX_WRITES,
          now: Optional[datetime] = None, rows: Optional[List[dict]] = None,
-         stats: Optional[Stats] = None, log=print, force: bool = False) -> Stats:
+         stats: Optional[Stats] = None, log=print, force: bool = False,
+         max_internship_writes: int = DEFAULT_MAX_INTERNSHIP_WRITES) -> Stats:
+    """max_writes budgets every DB but internships; max_internship_writes budgets the
+    internships DB alone (see budget_pool)."""
     st = stats or Stats()
+    st.budget = {"main": max_writes, INTERNSHIP_DB: max_internship_writes}
     now = now or datetime.now(timezone.utc)
     if rows is None:
         rows = shards.load_shard(shard)
@@ -402,8 +455,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
             st.c[why] = st.c.get(why, 0) + 1
     targets = [n for n in ex.DB_NAMES if routed[n]]
     if shards.is_job_shard(shard):
-        # Internships first: the write budget below is spent in this order, and
-        # students are the core user. Plans (reads) are the same either way.
+        # Internships first (students are the core user); each DB spends its own
+        # budget pool, so the order no longer decides who gets the writes.
         targets = list(JOB_SHARD_WRITE_ORDER)
     elif shard in ex.DB_NAMES and shard not in targets:
         targets.append(shard)
@@ -436,6 +489,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
         plans.append((db, title, _plan(db, shard, routed[db], existing, now, foreign, st, explained, force)))
     st.rows_read += getattr(client, "rows_read", 0) - read_before
     for db, title, plan in plans:
+        pool = budget_pool(db)
+        skip_key = "skipped_budget_internships" if pool == INTERNSHIP_DB else "skipped_budget"
         pending: List[str] = []
         names = {"delete": "deleted", "update": "updated", "touch": "touched",
                  "insert": "inserted", "claim": "claimed"}
@@ -446,9 +501,10 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = 10000,
                 title, why = explained.get(item["id"], (item.get("title") or "", "missing_from_shard"))
                 log("d1 remove %s/%s: %s | %s | %s" % (shard, db, item["id"], str(title)[:60], why))
             cost = COST[kind] if not (kind == "update" and not ctx.get("fts")) else 3
-            if st.est + cost > max_writes:
-                st.c["skipped_budget"] += 1
+            if st.spent[pool] + cost > st.budget[pool]:
+                st.c[skip_key] += 1
                 continue
+            st.spent[pool] += cost
             st.est += cost
             st.c[names[kind]] += 1
             if not dry_run:
@@ -480,16 +536,32 @@ def clean_token(raw: str) -> str:
     return ""
 
 
+def internship_budget_from_env() -> int:
+    """D1_MAX_INTERNSHIP_WRITES when it is a non-negative integer, else the conservative default."""
+    raw = (os.environ.get("D1_MAX_INTERNSHIP_WRITES") or "").strip()
+    try:
+        v = int(raw)
+    except ValueError:
+        return DEFAULT_MAX_INTERNSHIP_WRITES
+    return v if v >= 0 else DEFAULT_MAX_INTERNSHIP_WRITES
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--shard", required=True)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--max-writes", type=int, default=10000)
+    ap.add_argument("--max-writes", type=int, default=DEFAULT_MAX_WRITES,
+                    help="write budget for every DB except internships")
+    ap.add_argument("--max-internship-writes", type=int, default=None,
+                    help="write budget for the internships DB (default: env D1_MAX_INTERNSHIP_WRITES, else %d)"
+                    % DEFAULT_MAX_INTERNSHIP_WRITES)
     # Kept so old manual commands still parse: the removal guard decides per row now (no-op).
     ap.add_argument("--cleanup", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--force", action="store_true",
                     help="apply removals the delete guard holds back (one reviewed run; XLAKE_RETIRE_FORCE in CI)")
     a = ap.parse_args(argv)
+    if a.max_internship_writes is None:
+        a.max_internship_writes = internship_budget_from_env()
     raw = os.environ.get("CLOUDFLARE_API_TOKEN", "")
     token = clean_token(raw)
     if raw and not token:
@@ -505,7 +577,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     client = Client(token, os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")) if token else None
     st = Stats()
     try:
-        sync(a.shard, client, a.dry_run, a.max_writes, stats=st, force=a.force)
+        sync(a.shard, client, a.dry_run, a.max_writes, stats=st, force=a.force,
+             max_internship_writes=a.max_internship_writes)
     except Exception as e:  # never fail the leg
         print("::warning::d1 sync %s aborted: %s" % (a.shard, e))
     print(st.line(a.shard))
