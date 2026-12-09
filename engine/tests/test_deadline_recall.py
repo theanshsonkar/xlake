@@ -197,7 +197,11 @@ class YearlyStatements(unittest.TestCase):
             self.assertEqual(lifecycle.state(row), lifecycle.UPCOMING)
             self.assertEqual(row["cycle_prediction"]["basis"], "official_statement")
             self.assertEqual(row["cycle_prediction"]["evidence"], {"quote": self.ROBERTSON, "url": self.URL})
-            self.assertEqual(cycles.prediction_text(row), "Predicted: next cycle closes around November 2027 "
+            # The same sentence states the opening ("opens annually on the 15th of August"): the
+            # prediction leads with it and keeps the stated deadline.
+            self.assertEqual((row["cycle_prediction"]["expected_opens"], row["cycle_prediction"]["expected_deadline"]),
+                             ("2027-08-15", "2027-11-15"))
+            self.assertEqual(cycles.prediction_text(row), "Predicted: next cycle opens around August 2027 "
                                                           "(official page states the yearly cycle)")
             row = self._apply(self.ROBERTSON, rows=[row])
 

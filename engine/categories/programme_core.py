@@ -707,6 +707,23 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
     record["technical"] = is_stem_programme(record)
 
 
+def _last_opening(window: Dict) -> Optional[str]:
+    """The applicant opening the page states for a closed cycle's deadline (a window from an
+    opening to that deadline: ``opening_paired`` or an application window), else None. History
+    for ``core.cycles`` (``last_opening_date``), never the row's served opening."""
+    start, end = window.get("start"), window.get("end")
+    if not (isinstance(start, date) and isinstance(end, date)) or not start < end or window.get("opening_only"):
+        return None
+    if not (window.get("opening_paired") or window.get("basis") == "application_window"):
+        return None
+    return start.isoformat() if (end - start).days <= cycles.MAX_WINDOW_DAYS else None
+
+
+def _set_last_opening(evidence: Dict, window: Dict, url: str) -> None:
+    if _last_opening(window):
+        evidence["last_opening_date"] = _evidence(window["quote"], url)
+
+
 def _vacancy_window(text: str, window: Dict) -> bool:
     """A window whose quote, or the ~160 characters before it, describes a staff vacancy or tender."""
     quote = window.get("quote") or ""
@@ -816,12 +833,17 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
                     "organizer": {"quote": seed["organizer"], "url": seed["official_url"]},
                     "official_url": {"quote": seed["official_url"], "url": seed["official_url"]},
                 }
+                _set_last_opening(evidence, windows[0], seed["official_url"])
                 record = _base(seed, checked, evidence, config)
                 record["programme_status"] = "upcoming"
                 record["deadline"] = None
                 record["last_deadline"] = last_deadline.isoformat()
+                record["last_opening_date"] = _last_opening(windows[0])
                 record["next_cycle_hint"] = hint
                 record["application_url"] = resolved_apply
+                # Next-cycle evidence for core.cycles, as on a closed row.
+                record["opens_pattern"] = detect_opens_pattern(text, seed["official_url"])
+                record["deadline_pattern"] = detect_deadline_pattern(text, seed["official_url"])
                 _apply_enrichment(record, evidence, enriched, seed, resolved_apply, apply_link, None)
                 record["deadline_basis"] = "next_cycle"
                 return record, _observation(seed, checked, "actionable", "recurring programme; last deadline passed; next cycle expected", evidence)
@@ -836,10 +858,12 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
                 "organizer": {"quote": seed["organizer"], "url": seed["official_url"]},
                 "official_url": {"quote": seed["official_url"], "url": seed["official_url"]},
             }
+            _set_last_opening(record_evidence, windows[0], seed["official_url"])
             record = _base(seed, checked, record_evidence, config)
             record["programme_status"] = "closed"
             record["deadline"] = None
             record["last_deadline"] = last_deadline.isoformat()
+            record["last_opening_date"] = _last_opening(windows[0])
             record["application_url"] = resolved_apply
             # Next-cycle evidence for core.cycles: explicit recurring opening and
             # deadline statements (quoted), and whether the page says the programme ended.

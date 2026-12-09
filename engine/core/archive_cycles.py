@@ -8,16 +8,24 @@ previous cycle, and stores the outcome; ``pipeline/archive_cycles`` does the I/O
 
 Rules:
   * Only the row's own ``official_url`` is looked up, never an aggregator.
-  * Only rows that ``core.cycles`` could predict once they have a second cycle:
-    a closed programme (``cycles.eligible``, a predictable closed reason, not
-    predicted, no official recurring statement) with exactly one past deadline,
-    recent enough that the next cycle still lies ahead (``RECENT_DAYS``).
+  * Only rows that a second cycle helps, with exactly one past deadline recent enough
+    that the next cycle still lies ahead (``RECENT_DAYS``), on an official page
+    (``cycles.eligible``): a closed programme (a predictable closed reason, not
+    predicted, no official recurring statement), which ``core.cycles`` can then predict;
+    then an upcoming next-cycle row (the crawler's verdict on one past deadline), whose
+    expected opening needs recurring evidence (``cycles.expected_opening``). Closed rows
+    are looked up first.
+  * Captures are found with the Wayback availability API (one fast answer: the capture
+    closest to the target day); the CDX index (slow, often failing) is asked only when
+    that gives no 200 capture of the page in the window, or fails.
   * Captures from about a year before the recorded deadline (+-``WINDOW_DAYS``).
   * A capture gives a past cycle only when it names the programme (the
     ``core.official_link`` title rule) and shows a cued applicant deadline
     ``MIN_GAP``-``MAX_GAP`` days before the recorded one.
   * The cycle is history only (``cycles.add_archived_cycle``): an archived page
-    never sets the row's status, deadline or lifecycle.
+    never sets the row's status, deadline or lifecycle. When the matched window states
+    its applicant opening (an opening paired with that deadline), the cycle keeps it
+    with the same quote and capture URL.
 
 ``row["archive_lookup"]`` = {outcome, checked_at, retry_after, [capture, fail_count,
 reason]}. Outcomes (explicit enum, ``OUTCOMES``) and when the row is looked up again:
@@ -47,6 +55,7 @@ CDX_LIMIT = 20            # rows asked from the CDX index per lookup window
 CDX_MAX_LIMIT = 100
 PER_ROW = 2               # captures read per lookup
 CDX_ENDPOINT = "https://web.archive.org/cdx/search/cdx"
+AVAILABLE_ENDPOINT = "https://archive.org/wayback/available"
 CAPTURE_PREFIX = "https://web.archive.org/web/"
 
 
@@ -101,18 +110,35 @@ def recorded_deadline(row: Dict, today) -> Optional[str]:
     td = _today(today)
     if row.get("record_type") != "programme" or not official_url(row) or not cycles.eligible(row):
         return None
-    if lifecycle.state(row) != lifecycle.CLOSED or lifecycle.is_predicted(row):
+    if not target_kind(row):
         return None
-    if lifecycle.reason(row) not in cycles.PREDICTABLE_REASONS:
-        return None
-    if row.get("opens_pattern") or row.get("deadline_pattern"):
-        return None  # an official statement already supports the prediction
     past = cycles.past_deadlines(row, td)
     if len(past) != 1:
         return None
     if (td - date.fromisoformat(past[0])).days > RECENT_DAYS:
         return None
     return past[0]
+
+
+CLOSED_TARGET, NEXT_CYCLE_TARGET = "closed", "next_cycle"
+
+
+def target_kind(row: Dict) -> Optional[str]:
+    """Why a second cycle helps this row: ``closed`` (it can then be predicted), ``next_cycle``
+    (an upcoming next-cycle row: recurring evidence for its expected opening), else None."""
+    if lifecycle.is_predicted(row) or row.get("opens_pattern") or row.get("deadline_pattern"):
+        return None  # predicted already, or an official statement already supports it
+    state = lifecycle.state(row)
+    if state == lifecycle.CLOSED and lifecycle.reason(row) in cycles.PREDICTABLE_REASONS:
+        return CLOSED_TARGET
+    if state == lifecycle.UPCOMING and row.get("deadline_basis") == "next_cycle" and not row.get("deadline"):
+        return NEXT_CYCLE_TARGET
+    return None
+
+
+def priority(row: Dict, today) -> tuple:
+    """Lookup order: closed rows first, then soonest next cycle (oldest recorded deadline)."""
+    return (target_kind(row) != CLOSED_TARGET, recorded_deadline(row, today) or "", str(row.get("programme_id") or ""))
 
 
 def needs_lookup(row: Dict, today) -> bool:
@@ -134,6 +160,34 @@ def cdx_query(url: str, recorded: str, last_recorded: Optional[str] = None) -> s
         "url": url, "from": lo.strftime("%Y%m%d"), "to": hi.strftime("%Y%m%d"), "output": "json",
         "filter": "statuscode:200", "fl": "timestamp,original,mimetype,statuscode",
         "collapse": "timestamp:8", "limit": limit})
+
+
+def available_query(url: str, recorded: str) -> str:
+    """Wayback availability API: the capture of exactly ``url`` closest to a year before ``recorded``."""
+    return AVAILABLE_ENDPOINT + "?" + urlencode({"url": url, "timestamp": target_date(recorded).strftime("%Y%m%d")})
+
+
+def parse_available(payload: Any, url: str, recorded: str) -> List[Tuple[str, str]]:
+    """[(timestamp, original)] of the closest capture when it is a 200 copy of exactly ``url``
+    within the window, else [] (the caller then asks the CDX index)."""
+    import json
+    try:
+        data = json.loads(payload) if isinstance(payload, str) else payload
+    except ValueError:
+        return []
+    closest = ((data or {}).get("archived_snapshots") or {}).get("closest") if isinstance(data, dict) else None
+    if not isinstance(closest, dict) or str(closest.get("status")) != "200" or closest.get("available") is False:
+        return []
+    ts = str(closest.get("timestamp") or "")
+    link = str(closest.get("url") or "")
+    marker = "/web/%s/" % ts
+    original = link.split(marker, 1)[1] if ts and marker in link else ""
+    d = _ts_date(ts)
+    if not d or not original or _norm(original) != _norm(url) or aggregators.is_aggregator_url(original):
+        return []
+    if abs((d - target_date(recorded)).days) > WINDOW_DAYS:
+        return []
+    return [(ts, original)]
 
 
 def capture_url(timestamp: str, original: str) -> str:
@@ -266,4 +320,12 @@ def accept(row: Dict, window: Dict, recorded: str, capture: str, original: str, 
     d = _ts_date(ts)
     evidence = {"quote": str(window.get("quote") or "")[:300], "url": capture, "original_url": original,
                 "captured_at": d.isoformat() if d else None}
-    return cycles.add_archived_cycle(row, window["end"].isoformat(), evidence, today)
+    return cycles.add_archived_cycle(row, window["end"].isoformat(), evidence, today, opens=paired_opening(window))
+
+
+def paired_opening(window: Dict) -> Optional[str]:
+    """The applicant opening the archived window states for its deadline, else None."""
+    start, end = window.get("start"), window.get("end")
+    if not (isinstance(start, date) and isinstance(end, date)) or not start < end or not window.get("opening_paired"):
+        return None
+    return start.isoformat() if (end - start).days <= cycles.MAX_WINDOW_DAYS else None
