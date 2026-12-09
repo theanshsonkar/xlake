@@ -350,6 +350,13 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "scholarship-unc-schol": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarship-unu-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -398,7 +405,20 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-bench-cscuk-fcdo-gov-uk-517b42": {
+  "outcome": "found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
+  "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/"
+ },
  "scholarships-bench-ethz-ch-9b8370": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarships-bench-harchhatravratti-highereduhry-ac-in-14ae9d": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
@@ -516,6 +536,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "scholarships-bench-www-law-ox-ac-uk-863d34": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
+  "fail_count": 1
  },
  "scholarships-bench-www-lse-ac-uk-8d5e69": {
   "outcome": "found",
