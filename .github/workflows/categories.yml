@@ -52,8 +52,11 @@ jobs:
           import json
           t = {"hackathons": 20, "fellowships": 25, "scholarships": 25, "grants": 25,
                "research": 25, "open_source": 25, "startup": 25, "community": 25}
+          # Real D1 rows written per run; same as the scheduled callers (default 3,000).
+          w = {"hackathons": 1000, "open_source": 12000}
           sel = "${{ inputs.category }}"
-          inc = [{"category": c, "timeout": m} for c, m in t.items() if sel in ("all", c)]
+          inc = [{"category": c, "timeout": m, "d1_max_writes": w.get(c, 3000)}
+                 for c, m in t.items() if sel in ("all", c)]
           print("matrix=" + json.dumps({"include": inc}))
           PY
 
@@ -70,4 +73,5 @@ jobs:
       retire_force: ${{ inputs.retire_force }}
       dry_run: ${{ inputs.dry_run }}
       generate_seeds: ${{ inputs.generate_seeds }}
+      d1_max_writes: ${{ matrix.d1_max_writes }}
     secrets: inherit

@@ -33,4 +33,5 @@ jobs:
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       generate_seeds: ${{ inputs.generate_seeds || false }}
+      d1_max_writes: 12000  # real D1 rows written per run (daily: 12,000)
     secrets: inherit
