@@ -385,6 +385,49 @@ class TestContributionsCollector(unittest.TestCase):
         self.assertEqual([row["title"] for row in filtered], ["Python beginner"])
         self.assertEqual(len(all_contributions), 2)
 
+    def test_mostly_failed_read_reports_reasons_and_keeps_rows(self):
+        import io
+        from contextlib import redirect_stdout
+        from urllib.error import HTTPError
+        from categories.open_source.contributions import source_failure
+        old = {
+            "record_type": "contribution",
+            "contribution_id": "https://github.com/django/django/issues/99",
+            "title": "Previously live issue",
+            "repo": "django/django",
+            "is_live": True,
+            "first_seen": "2026-08-16T00:00:00+00:00",
+        }
+
+        def failing_fetch(repo):
+            raise HTTPError("https://api.github.com/repos/%s/issues" % repo, 401, "Bad credentials", None, None)
+
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as td:
+            lake_path = os.path.join(td, "lake.json")
+            with open(lake_path, "w") as handle:
+                json.dump([old], handle)
+            with redirect_stdout(out):
+                result = collect(
+                    fetch=failing_fetch,
+                    checked_at=datetime(2026, 8, 18, 8, 0, tzinfo=timezone.utc),
+                    lake_path=lake_path, token=None, repo_fetch=None, pr_check=None,
+                    issue_fetch=self._no_network_issue_fetch,
+                )
+            with open(lake_path) as handle:
+                lake = json.load(handle)
+        self.assertEqual(result["repos_ok"], 0)
+        self.assertEqual(result["fail_reasons"], {"http_401": len(CURATED_REPOS)})
+        self.assertIn("fail_reasons=http_401:", out.getvalue())
+        self.assertIn("::error::open_source contributions", out.getvalue())
+        kept = [r for r in lake if r.get("contribution_id") == old["contribution_id"]]
+        self.assertTrue(kept and live(kept[0]))
+        self.assertTrue(source_failure(0, 5))
+        self.assertTrue(source_failure(2, 595))
+        self.assertFalse(source_failure(597, 0))
+        self.assertFalse(source_failure(3, 3))
+        self.assertFalse(source_failure(0, 0))
+
     def test_failed_repo_is_not_closed(self):
         repo = "django/django"
         old = {

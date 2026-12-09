@@ -391,6 +391,19 @@ def _fetch_issue(repo, issue_number):
 _RATE = {"remaining": None}
 
 
+def _failure_reason(error):
+    """Short, stable label for why a repo read failed (logged, never stored)."""
+    if isinstance(error, HTTPError):
+        return "http_{}".format(error.code)
+    return type(error).__name__
+
+
+def source_failure(repos_ok, repos_failed):
+    """A read where most repos failed is a source failure (rows stay as they were)."""
+    total = repos_ok + repos_failed
+    return total > 0 and repos_failed * 2 > total
+
+
 def _note_rate(headers):
     try:
         value = headers.get("X-RateLimit-Remaining") if headers else None
@@ -1201,6 +1214,7 @@ def collect(
     rows_by_repo = {}
     successful_repos = set()
     failed_repos = set()
+    fail_reasons = {}
     def _process(spec):
         repo = spec["repo"]
         issues = fetch(repo)
@@ -1229,22 +1243,31 @@ def collect(
             try:
                 rows_by_repo[repo] = future.result()
                 successful_repos.add(repo)
-            except Exception:
+            except Exception as error:
                 failed_repos.add(repo)
+                reason = _failure_reason(error)
+                fail_reasons[reason] = fail_reasons.get(reason, 0) + 1
     seen_ids = {row["contribution_id"] for repo_rows in rows_by_repo.values() for row in repo_rows}
     existing_rows, reverification = _reverify_rows(
         existing_rows, checked_at, skip_ids=seen_ids, issue_fetch=issue_fetch)
     print(
         "open_source budget: repos_fetched={} repos_failed={} reverified={} "
-        "reverify_skipped_budget={} rate_remaining={}".format(
+        "reverify_skipped_budget={} rate_remaining={} fail_reasons={}".format(
             len(successful_repos),
             len(failed_repos),
             reverification["reverified"],
             reverification["skipped_budget"],
             _RATE["remaining"],
+            ",".join("{}:{}".format(k, v) for k, v in sorted(fail_reasons.items())) or "none",
         ),
         flush=True,
     )
+    if source_failure(len(successful_repos), len(failed_repos)):
+        # GitHub Actions annotation: the run stays green (failed repos keep their rows),
+        # but a mostly-failed read is a source failure and must be visible.
+        print("::error::open_source contributions: {} of {} repo reads failed ({}); rows kept as they were".format(
+            len(failed_repos), len(successful_repos) + len(failed_repos),
+            ",".join("{}:{}".format(k, v) for k, v in sorted(fail_reasons.items()))), flush=True)
     rows = merge_contributions(
         rows_by_repo,
         successful_repos,
@@ -1256,6 +1279,7 @@ def collect(
     return {
         "repos_ok": len(successful_repos),
         "repos_failed": len(failed_repos),
+        "fail_reasons": dict(sorted(fail_reasons.items())),
         "repos_curated": len(CURATED_REPOS),
         "repos_discovered": len(discovered),
         "total_issues_collected": total_issues_collected,
