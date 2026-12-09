@@ -9,7 +9,9 @@ page, an academic root or a shared portal). For each such item that is due, this
      tokens, then, when no strong candidate exists, front-page links and the best "programmes" links one level
      below (``core.deep_links.rank``); at most ``PAGES_PER_ITEM`` candidate pages are fetched;
   2. confirms a page only through ``core.deep_links.confirm_page`` (heading names the programme, organiser found,
-     programme page not news/event/tender/PDF, quote <= 300 characters);
+     programme page not news/event/tender/PDF, quote <= 300 characters); the host's homepage is read once so a
+     heading every page carries (the site's name) never confirms a page; if it cannot be read, nothing is confirmed
+     and the item is retried (fetch_failed / blocked);
   3. stores one outcome per item in ``data/operations/deep_links.json``: confirmed / not_found / blocked /
      fetch_failed, with a retry date (not_found and blocked 30 days, fetch_failed 1 day doubling to 30);
   4. regenerates ``generated_seeds/benchmark_*.json``: ``benchmark_seeds.generate`` takes the confirmed URLs as an
@@ -26,6 +28,7 @@ import json
 import os
 import sys
 import time
+import urllib.parse
 from datetime import date
 from typing import Any, Callable, Dict, List, Optional
 
@@ -102,21 +105,36 @@ class DeepLinkFinder(PoliteReader):
         order = sorted(scored.items(), key=lambda kv: (tuple(-x for x in kv[1]), len(kv[0]), kv[0]))
         return [u for u, _ in order[:PAGES_PER_ITEM]]
 
+    def site(self, url: str) -> tuple:
+        """(read kind, ``core.deep_links.site_names``) of the homepage of ``url``'s host, read once per run."""
+        home = urllib.parse.urlsplit(url)
+        kind, html, _final = self.read_cached("%s://%s/" % (home.scheme or "https", home.netloc))
+        return kind, dl.site_names(html) if kind == "ok" else frozenset()
+
     def resolve(self, item: Dict[str, Any], previous: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
         """The item's new record, or None to leave it unchanged (budget exhausted or every host skipped)."""
         kinds: List[str] = []
+        unverified = False  # a candidate was read but its site's homepage was not: it can be neither kept nor ruled out
         urls = self.candidates(item, kinds)
         for url in urls:
             kind, html, final = self.read(url)
             kinds.append(kind)
             if kind == "ok":
-                evidence = dl.confirm_page(html, item, final if dl.is_candidate_url(final, item) else url, self.today)
+                page_url = final if dl.is_candidate_url(final, item) else url
+                site_kind, site = self.site(page_url)
+                if site_kind != "ok":
+                    kinds.append(site_kind)
+                    unverified = True
+                    continue
+                evidence = dl.confirm_page(html, item, page_url, self.today, site)
                 if evidence:
                     return dl.make_record(item, "confirmed", self.today, evidence)
         if kinds and set(kinds) == {"skipped"}:
             return None
         refused = any(self.refused.get(fp.host_of(h if "//" in h else "https://" + h), 0) for h in dl.item_hosts(item))
-        if "ok" in kinds:
+        if unverified:
+            outcome = "blocked" if refused or "robots" in kinds else "fetch_failed"
+        elif "ok" in kinds:
             outcome = "not_found"
         elif refused or "robots" in kinds:
             outcome = "blocked"

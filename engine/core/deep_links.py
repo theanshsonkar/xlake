@@ -7,6 +7,9 @@ and decides whether a fetched page IS the programme's page; ``pipeline/deep_link
 per-item outcome and hands confirmed URLs to ``benchmark_seeds`` as an override map.
 
 Rules (no per-site code):
+  * Candidates are ranked by the name's words in the URL path and link text (a run-together slug such as
+    ``dreamaward`` is the whole name); the host name is not scored, and a variant that is the organiser's own
+    name is never used.
   * Only the item's own domains (``official_url`` host, ``domain``, ``extra_domains``); aggregators and excluded
     hosts never count (``core.official_link.is_excluded_host``).
   * A page is confirmed only when its title, h1 or og:title names the programme (``official_link.names_title``: all
@@ -39,7 +42,8 @@ _ANCHOR = re.compile(r'<a\b[^>]*?\shref\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a\
 _H1 = re.compile(r"<h1\b[^>]*>(.*?)</h1\s*>", re.I | re.S)
 # Paths that are never one programme's page, on top of core.reu_leads.is_bad_path.
 _BAD_EXTRA = re.compile(r"/(?:tenders?|rfps?|notices?|notifications?|circulars?|press[-_ ]?releases?|media|"
-                        r"gallery|vacanc\w*|careers?|jobs?|login|search|sitemap|contact|about(?:-us)?)(?:/|$)|"
+                        r"gallery|vacanc\w*|careers?|jobs?|login|search|sitemap|contact|about(?:-[a-z0-9-]+)?)(?:/|$)|"
+                        r"(?:^|/)(?:our-)?history(?:/|$|-of-)|"
                         r"(?:finalists?|winners?|recipients?|archives?|alumni|testimonials?|faqs?)(?:/|$|[-_.])", re.I)
 _NOT_PROGRAMME_HEADING = re.compile(
     r"\b(?:finalists?|alumni|news|press release|tender|rfp|webinar|winners?|recipients?|announced|announcement|congratulat\w*|"
@@ -55,6 +59,7 @@ _GENERIC = _KINDS | frozenset({"the", "and", "for", "of", "in", "at", "to", "wit
 _KIND_WORD = re.compile(r"\b(?:programmes?|programs?|schemes?|scholarships?|fellowships?|fellows|awards?|grants?|"
                         r"internships?|training|prizes?|challenge|accelerator|bursary|studentships?|corps|yojana)\b", re.I)
 _LANG = re.compile(r"^[a-z]{2}(?:[-_][a-z]{2})?$", re.I)
+_INDEX = re.compile(r"^(?:[a-z]{2}(?:[-_][a-z]{2})?/)?(?:index|default|home)\.(?:html?|php|aspx?|jsp)$", re.I)
 
 
 # --------------------------------------------------------------------------- items
@@ -82,9 +87,10 @@ def own_domains(item: Dict[str, Any]) -> frozenset:
 
 def variants(item: Dict[str, Any]) -> List[str]:
     """Names a page may use for the programme: the name, each alias, and parenthesised acronyms. A variant with
-    one short token (under 4 letters) is dropped: it names nothing reliably. An alias that is only the
-    organiser's name is not a programme name."""
+    one short token (under 4 letters) is dropped: it names nothing reliably. A name or alias that is only the
+    organiser's name ("Scholarship America" for Scholarship America) or only its own words is not a programme name."""
     out: List[str] = []
+    org_seq = _plain(item.get("organiser"))
     for n, text in enumerate([item.get("name")] + list(item.get("aliases") or [])):
         text = str(text or "")
         for v in [re.sub(r"\([^)]*\)", " ", text)] + re.findall(r"\(([^)]*)\)", text):
@@ -93,6 +99,8 @@ def variants(item: Dict[str, Any]) -> List[str]:
                 continue
             if n and not set(_stems(v)) - set(_stems(item.get("organiser"))) - _GENERIC and not set(_stems(v)) & _GENERIC:
                 continue  # an alias made only of the organiser's own words ("Truman") names the organisation
+            if org_seq and _plain(v) == org_seq:
+                continue  # the organiser's own name: every page on its site would "name" it
             v = " ".join(v.split())
             if v and v not in out:
                 out.append(v)
@@ -109,6 +117,17 @@ def _stems(text: Any) -> List[str]:
     return ["programme" if w == "program" else w for w in out]
 
 
+def _plain(text: Any) -> List[str]:
+    """Lower-case words without "the": "The Ford Family Foundation" == "Ford Family Foundation"."""
+    return [w for w in _WORD.findall(str(text or "").casefold()) if w != "the"]
+
+
+def _run_together(variant: str) -> str:
+    """The variant's words written as one ("dreamaward"), when it has two or more; else ""."""
+    words = _plain(variant)
+    return "".join(words) if len(words) >= 2 else ""
+
+
 def _words(text: Any) -> List[str]:
     return [_stem(w) for w in _WORD.findall(urllib.parse.unquote(str(text or "")).casefold())]
 
@@ -116,7 +135,7 @@ def _words(text: Any) -> List[str]:
 def is_homepage(url: str) -> bool:
     p = urllib.parse.urlsplit(url)
     path = (p.path or "/").strip("/")
-    return (path == "" or bool(_LANG.match(path))) and not p.query
+    return (path == "" or bool(_LANG.match(path)) or bool(_INDEX.match(path))) and not p.query
 
 
 def is_candidate_url(url: str, item: Dict[str, Any]) -> bool:
@@ -144,17 +163,23 @@ def extract_anchors(html: Any, base: str) -> List[Tuple[str, str]]:
 
 
 def score_url(url: str, text: str, item: Dict[str, Any], vs: Optional[List[str]] = None) -> Tuple[float, int, int]:
-    """(best share of one name variant's tokens found in the URL words and anchor text, tokens hit, name words
-    of any kind hit: breaks ties toward the page that spells out the whole name)."""
-    words = set(_words(urllib.parse.urlsplit(url).path)) | set(_words(text)) | \
-        set(_words((urllib.parse.urlsplit(url).hostname or "").split(".")[0]))
+    """(best share of one name variant's tokens found in the URL path words and anchor text, tokens hit, name
+    words of any kind hit: breaks ties toward the page that spells out the whole name). A path or anchor word
+    that is the whole variant run together ("/scholarship/dreamaward/") carries every word of it. The host name
+    is not scored: it is the same for every URL on the site, so it would lift them all over ``MIN_SCORE``."""
+    raw = set(_WORD.findall(urllib.parse.unquote(urllib.parse.urlsplit(url).path).casefold())) | \
+        set(_WORD.findall(str(text or "").casefold()))
+    words = {_stem(w) for w in raw}
     best = (0.0, 0, 0)
     for v in vs if vs is not None else variants(item):
         toks = {_stem(t) for t in ol.title_tokens(v, item.get("organiser"))}
-        hits = len(toks & words)
-        if toks and hits:
-            cand = (hits / len(toks), hits, len(set(_words(v)) & words))
-            best = max(best, cand)
+        vwords = set(_words(v))
+        if _run_together(v) in raw:
+            hit_toks, hit_words = toks, vwords
+        else:
+            hit_toks, hit_words = toks & words, vwords & words
+        if toks and hit_toks:
+            best = max(best, (len(hit_toks) / len(toks), len(hit_toks), len(hit_words)))
     return best
 
 
@@ -215,6 +240,8 @@ def _known_words(item: Dict[str, Any]) -> frozenset:
     out |= {w for d in own_domains(item) for w in _stems(d.split(".")[0])}  # the site's short name (zias.ac.in)
     for v in variants(item):
         out |= set(_stems(v))
+        if _run_together(v):
+            out.add(_run_together(v))  # a slug that is the name run together ("dreamaward") is the name
     return frozenset(out)
 
 
@@ -245,11 +272,37 @@ def _segment_names(seg: str, variant: str, item: Dict[str, Any], known: frozense
         return False
     if set(own) & _KINDS and not set(words) & _KINDS:
         return False  # "Summer Students Shine at CERN" is not "CERN Summer Student Programme"
+    if _qualified(own, words):
+        return False  # "Fulbright-Nehru Master's Fellowships" is one of the "Fulbright-Nehru Fellowships"
     if org_only or len(need) == 1:
         if set(own) & _GENERIC or org_only:
             return _side_by_side(own, words)
         return need[0] in set(_words(urllib.parse.urlsplit(url).path)) and bool(_KIND_WORD.search(seg))
     return True
+
+
+def _qualified(own: List[str], words: List[str]) -> bool:
+    """A word that is not the name's sits between the name's words in the heading: it names one programme of a
+    family (in any order, so "France Excellence Eiffel Scholarship" still names "Eiffel Excellence Scholarship")."""
+    names = set(own)
+    present = names & set(words)
+    if len(present) < 2:
+        return False
+    windows = []  # every shortest stretch of the heading, from each start, that holds all the name's words
+    for i in range(len(words)):
+        if words[i] in present:
+            for j in range(i, len(words)):
+                if present <= set(words[i:j + 1]):
+                    windows.append(words[i:j + 1])
+                    break
+    span = min(windows, key=len)
+    return any(w not in names and w not in _SEG_STOP for w in span)
+
+
+def site_names(home: Any) -> frozenset:
+    """The heading segments of a site's homepage, normalised: names every page of the site carries (the site or
+    organisation name), so they never identify one page."""
+    return frozenset(" ".join(_stems(seg)) for seg in _segments(home)) if isinstance(home, str) else frozenset()
 
 
 def _url_is_the_page(url: str, known: frozenset) -> bool:
@@ -271,8 +324,11 @@ def headings(page: str) -> str:
     return "\n".join(p for p in parts if p.strip())
 
 
-def confirm_page(page: Any, item: Dict[str, Any], url: str, today: Optional[date] = None) -> Optional[Dict[str, Any]]:
-    """Evidence that ``url`` is the programme's own page on the organiser's site, else None."""
+def confirm_page(page: Any, item: Dict[str, Any], url: str, today: Optional[date] = None,
+                 site: frozenset = frozenset()) -> Optional[Dict[str, Any]]:
+    """Evidence that ``url`` is the programme's own page on the organiser's site, else None. ``site`` is
+    ``site_names`` of the host's homepage: a heading segment the homepage also carries is the site's name, not
+    this page's subject ("Critical Language Scholarship Program | Languages Offered")."""
     if not isinstance(page, str) or not page.strip() or not is_candidate_url(url, item) or _ARTICLE.search(page):
         return None
     head = headings(page)
@@ -280,7 +336,7 @@ def confirm_page(page: Any, item: Dict[str, Any], url: str, today: Optional[date
     if not head or _NOT_PROGRAMME_HEADING.search(head) or not _APPLICANT_CUE.search(ol._page_text(page)) \
             or not _url_is_the_page(url, known):
         return None
-    segments = _segments(page)
+    segments = [seg for seg in _segments(page) if " ".join(_stems(seg)) not in site]
     for variant in variants(item):
         if not any(_segment_names(seg, variant, item, known, url) for seg in segments):
             continue  # (official_link.confirm below applies names_title to the whole page)
