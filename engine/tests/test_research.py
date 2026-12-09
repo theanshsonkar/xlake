@@ -96,8 +96,9 @@ class TestResearchProgrammeCategory(unittest.TestCase):
         self.assertEqual(row["programme_id"], "research-mitacs-globalink-research-internship")
         self.assertEqual(row["category"], "research")
         self.assertEqual(row["opportunity_type"], "research_programme")
-        self.assertEqual(row["programme_status"], "open")
-        self.assertEqual(row["deadline"], "2026-09-16")
+        # The 2027 call concluded (official page, re-sourced 2026-12-09): closed, no deadline stated.
+        self.assertEqual(row["programme_status"], "closed")
+        self.assertFalse(row.get("deadline"))
         self.assertEqual(row["source_mechanism"], "manual-verification")
 
 

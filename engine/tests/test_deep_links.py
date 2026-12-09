@@ -184,6 +184,139 @@ class PrecisionTests(unittest.TestCase):
         self.assertEqual(dl.variants(item), ["Birla Quantum Scholarship"])
 
 
+class HandCheckedFailureTests(unittest.TestCase):
+    """Failure modes found by replaying hand-checked benchmark items (organiser front page -> programme page)."""
+    BODY = "Eligibility: undergraduates. Applications open in January; how to apply below."
+    DREAM = {"name": "Dream Award", "organiser": "Scholarship America", "category": "scholarships",
+             "official_url": "https://scholarshipamerica.org/", "domain": "scholarshipamerica.org", "extra_domains": [],
+             "aliases": ["Scholarship America"]}
+    SHPE = {"name": "SHPE Scholarships", "organiser": "Society of Hispanic Professional Engineers",
+            "category": "scholarships", "official_url": "https://shpe.org/", "domain": "shpe.org", "extra_domains": [],
+            "aliases": ["SHPE"]}
+    FORD = {"name": "Ford Opportunity Scholarship", "organiser": "Ford Family Foundation", "category": "scholarships",
+            "official_url": "https://www.tfff.org/", "domain": "tfff.org", "extra_domains": [],
+            "aliases": ["Ford Family Foundation Scholarship"]}
+
+    def dream_page(self, name):
+        return page("%s - Scholarship America" % name, "The %s from Scholarship America. %s" % (name, self.BODY), h1=name)
+
+    def test_organiser_name_alias_is_not_a_programme_name(self):
+        self.assertEqual(dl.variants(self.DREAM), ["Dream Award"])
+        self.assertEqual(dl.variants(dict(self.FORD, aliases=["The Ford Family Foundation"])), ["Ford Opportunity Scholarship"])
+        legit = page("Is Scholarship America Legit? What to Know | Scholarship America", self.BODY)
+        self.assertIsNone(dl.confirm_page(legit, self.DREAM, "https://scholarshipamerica.org/is-scholarship-america-legit/", TODAY))
+
+    def test_run_together_slug_ranks_and_confirms(self):
+        urls = ["https://scholarshipamerica.org/is-scholarship-america-legit/",
+                "https://scholarshipamerica.org/how-to-apply-scholarship-america/",
+                "https://scholarshipamerica.org/scholarship/dreamaward/",
+                "https://scholarshipamerica.org/scholarship/nextsteps/"]
+        ranked = [u for u, _ in dl.rank(((u, "") for u in urls), self.DREAM)]
+        self.assertEqual(ranked, ["https://scholarshipamerica.org/scholarship/dreamaward/"])
+        ev = dl.confirm_page(self.dream_page("Scholarship America Dream Award"), self.DREAM,
+                             "https://scholarshipamerica.org/scholarship/dreamaward/", TODAY)
+        self.assertEqual(ev["matched_name"], "Dream Award")
+
+    def test_other_programme_on_the_same_site_does_not_confirm(self):
+        url = "https://scholarshipamerica.org/scholarship/nextsteps/"
+        self.assertIsNone(dl.confirm_page(self.dream_page("Scholarship America Next Steps Scholarship"), self.DREAM, url, TODAY))
+        self.assertIsNone(dl.confirm_page(self.dream_page("Dream Award Recipients"), self.DREAM,
+                                          "https://scholarshipamerica.org/scholarship/dreamaward/", TODAY))
+
+    def test_host_name_does_not_lift_every_url_on_the_site(self):
+        urls = ["https://shpe.org/2023-2/", "https://shpe.org/engage/", "https://shpe.org/about-shpe/",
+                "https://shpe.org/about-shpe/governance/", "https://coro.example.org/visit/casino/"]
+        self.assertEqual(dl.rank(((u, "") for u in urls), self.SHPE), [])
+        self.assertEqual([u for u, _ in dl.rank([("https://shpe.org/engage/shpe-scholarships/", "")], self.SHPE)],
+                         ["https://shpe.org/engage/shpe-scholarships/"])
+
+    def test_history_and_about_pages_are_not_candidates(self):
+        item = dict(self.FORD, name="Jeannette Rankin Scholarship", organiser="Rankin Foundation", aliases=[],
+                    official_url="https://rankinfoundation.org/", domain="rankinfoundation.org")
+        for url in ("https://rankinfoundation.org/history-of-jeannette-rankin-foundation/",
+                    "https://rankinfoundation.org/about/history/", "https://rankinfoundation.org/about-jeannette-rankin/"):
+            self.assertFalse(dl.is_candidate_url(url, item), url)
+        self.assertTrue(dl.is_candidate_url("https://rankinfoundation.org/history-scholarship/", item))
+
+    def test_front_page_link_named_like_the_programme_confirms(self):
+        front = ('<a href="/scholarships/">Scholarships</a><a href="/scholarships/ford-opportunity/">Ford Opportunity</a>'
+                 '<a href="/scholarships/ford-scholars/">Ford Scholars</a>')
+        anchors = dl.extract_anchors(front, "https://www.tfff.org/")
+        self.assertEqual(dl.rank(anchors, self.FORD)[0][0], "https://www.tfff.org/scholarships/ford-opportunity/")
+        good = page("Ford Opportunity Scholarship | The Ford Family Foundation",
+                    "The Ford Opportunity Scholarship from The Ford Family Foundation. " + self.BODY, h1="Ford Opportunity")
+        self.assertIsNotNone(dl.confirm_page(good, self.FORD, "https://www.tfff.org/scholarships/ford-opportunity/", TODAY))
+        sibling = page("Ford Scholars | The Ford Family Foundation", "The Ford Family Foundation. " + self.BODY)
+        self.assertIsNone(dl.confirm_page(sibling, self.FORD, "https://www.tfff.org/scholarships/ford-scholars/", TODAY))
+        hub = page("Scholarships | The Ford Family Foundation", "The Ford Family Foundation. " + self.BODY)
+        self.assertIsNone(dl.confirm_page(hub, self.FORD, "https://www.tfff.org/scholarships/", TODAY))
+
+    def test_page_that_names_a_different_programme_title_stays_unconfirmed(self):
+        """Strict by design: when the organiser titles the page with another name, the benchmark needs an alias."""
+        point = dict(self.FORD, name="Point Foundation Scholarship", organiser="Point Foundation", aliases=["Point Scholarship"],
+                     official_url="https://pointfoundation.org/", domain="pointfoundation.org")
+        flagship = page("Flagship Scholarship | Point Foundation", "Point Foundation. " + self.BODY, h1="Flagship Scholarship")
+        self.assertIsNone(dl.confirm_page(flagship, point, "https://pointfoundation.org/scholarships/flagship", TODAY))
+        self.assertIsNotNone(dl.confirm_page(flagship, dict(point, aliases=["Point Flagship Scholarship", "Flagship Scholarship"]),
+                                             "https://pointfoundation.org/scholarships/flagship", TODAY))
+        pun = page("ScholarSHPE - SHPE", "Society of Hispanic Professional Engineers. " + self.BODY, h1="ScholarSHPE")
+        self.assertIsNone(dl.confirm_page(pun, self.SHPE, "https://shpe.org/engage/programs/scholarshpe/", TODAY))
+
+
+class SiteWideNameTests(unittest.TestCase):
+    """Found reviewing a live run: names every page of the site carries, and a family name on one member's page."""
+    BODY = "Eligibility, deadline and how to apply."
+
+    def test_site_name_in_the_title_does_not_confirm_a_sub_page(self):
+        item = {"name": "Critical Language Scholarship Program", "organiser": "US Department of State",
+                "category": "scholarships", "official_url": "https://clscholarship.org/", "domain": "clscholarship.org",
+                "extra_domains": [], "aliases": ["CLS"]}
+        home = dl.site_names(page("Critical Language Scholarship Program", "US Department of State."))
+        sub = page("Critical Language Scholarship Program | Languages Offered", "US Department of State. " + self.BODY,
+                   h1="Languages Offered")
+        url = "https://clscholarship.org/languages"
+        self.assertIsNotNone(dl.confirm_page(sub, item, url, TODAY))      # without the homepage it would pass
+        self.assertIsNone(dl.confirm_page(sub, item, url, TODAY, home))
+
+    def test_site_wide_heading_on_another_schemes_page_does_not_confirm(self):
+        item = {"name": "Atal Innovation Mission", "organiser": "NITI Aayog", "category": "grants",
+                "official_url": "https://aim.gov.in/", "domain": "aim.gov.in", "extra_domains": [], "aliases": ["AIM"]}
+        header = "<h1>Atal Innovation Mission (AIM)</h1><h1>Atal Innovation Mission</h1>"
+        home = dl.site_names("<html><head><title>AIM</title></head><body>%s</body></html>" % header)
+        acic = ("<html><head><title>AIM</title></head><body>%s<h1>Atal Community Innovation Centre</h1>"
+                "<p>NITI Aayog. %s</p></body></html>" % (header, self.BODY))
+        self.assertIsNone(dl.confirm_page(acic, item, "https://aim.gov.in/acic.php", TODAY, home))
+
+    def test_programme_page_still_confirms_next_to_the_site_name(self):
+        item = dict(ITEM, name="Lund University Global Scholarship", organiser="Lund University", aliases=[],
+                    official_url="https://www.lunduniversity.lu.se/", domain="lunduniversity.lu.se")
+        home = dl.site_names(page("Lund University", "Welcome."))
+        good = page("Lund University Global Scholarship | Lund University", "Lund University. " + self.BODY)
+        url = "https://www.lunduniversity.lu.se/study/scholarships/lund-university-global-scholarship"
+        self.assertIsNotNone(dl.confirm_page(good, item, url, TODAY, home))
+
+    def test_one_member_of_a_family_is_not_the_family(self):
+        family = dict(ITEM, name="Fulbright-Nehru Fellowships", organiser="United States-India Educational Foundation",
+                      aliases=["Fulbright-Nehru"], official_url="https://www.usief.org.in/", domain="usief.org.in")
+        member = dict(family, name="Fulbright-Nehru Master's Fellowships")
+        html = page("2026-2027 Fulbright-Nehru Master's Fellowships - USIEF",
+                    "United States-India Educational Foundation. " + self.BODY)
+        url = "https://usief.org.in/fulbright-fellowships/fulbright-nehru-masters-fellowships/"
+        self.assertIsNone(dl.confirm_page(html, family, url, TODAY))
+        self.assertIsNotNone(dl.confirm_page(html, member, url, TODAY))
+
+    def test_reordered_name_is_not_a_qualifier(self):
+        item = dict(ITEM, name="Eiffel Excellence Scholarship", organiser="Campus France", aliases=[],
+                    official_url="https://www.campusfrance.org/en", domain="campusfrance.org")
+        html = page("France Excellence Eiffel scholarship program | Campus France", "Campus France. " + self.BODY)
+        self.assertIsNotNone(dl.confirm_page(html, item, "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program", TODAY))
+
+    def test_index_file_is_a_homepage(self):
+        for url in ("https://jds-scholarship.org/index.html", "https://x.org/en/index.php", "https://x.org/default.aspx"):
+            self.assertTrue(dl.is_homepage(url), url)
+        self.assertFalse(dl.is_homepage("https://x.org/scholarship/index-of-awards"))
+
+
 class StateTests(unittest.TestCase):
     def test_outcomes_and_retry(self):
         ok = dl.make_record(ITEM, "confirmed", TODAY, {"url": "https://x.org/a", "quote": "q" * 400, "organiser_basis": "organiser_domain"})
@@ -314,6 +447,23 @@ class PipelineTests(unittest.TestCase):
         self.requests.clear()
         self.run_once(max_requests=1, state_path=os.path.join(self.tmp.name, "other.json"))
         self.assertLessEqual(len(self.requests), 1 + 0)
+
+    def test_unreadable_homepage_confirms_nothing_and_retries_soon(self):
+        def fetch(url):
+            self.requests.append(url)
+            if url.rstrip("/") == "https://www.zias.ac.in":
+                return None, url, "", "URLError: timeout"
+            return (200, url, GOOD, None) if url in self.pages else (404, url, "", "http_404")
+        out = self.run_once(fetch=fetch)
+        self.assertEqual((out["confirmed"], out["not_found"], out["fetch_failed"]), (0, 0, 1))
+
+    def test_site_name_from_the_homepage_blocks_a_sub_page(self):
+        self.pages["https://www.zias.ac.in/"] = FRONT.replace("<title>ZIAS</title>", "<title>Zephyr Scholars Research Programme</title>")
+        self.pages["https://www.zias.ac.in/academic/zephyr-scholars-research-programme"] = page(
+            "Zephyr Scholars Research Programme | Hostel rules", "Zephyr Institute of Advanced Studies. Eligibility and apply.",
+            h1="Hostel rules")
+        self.pages["https://www.zias.ac.in/academic/zsrp-apply"] = self.pages["https://www.zias.ac.in/academic/zephyr-scholars-research-programme"]
+        self.assertEqual(self.run_once()["confirmed"], 0)
 
     def test_news_candidate_is_not_confirmed(self):
         self.pages = {"https://www.zias.ac.in/": FRONT, "https://www.zias.ac.in/academic/zsrp-apply": NEWS,

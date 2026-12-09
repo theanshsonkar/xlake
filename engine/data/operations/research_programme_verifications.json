@@ -3,24 +3,20 @@
     "programme_id": "research-mitacs-globalink-research-internship",
     "programme_name": "Mitacs Globalink Research Internship",
     "organizer": "Mitacs",
-    "verified_at": "2026-08-21T00:00:00Z",
-    "verified_by": "manual-ai",
-    "programme_status": "open",
-    "deadline": "2026-09-16",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "programme_status": "closed",
     "eligibility": "Open to undergraduate students in Mitacs' partner countries",
     "funding": "Funding to contribute to the cost of a round-trip airfare to Canada",
     "official_url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
     "official_evidence": {
       "status": {
-        "quote": "Applications are now open for summer 2027!",
-        "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/"
-      },
-      "deadline": {
-        "quote": "Application deadline: Wednesday, September 16, 2026, at 1:00 p.m. (Pacific time). Applications will not be accepted past the deadline.",
+        "quote": "The Globalink Research Internship (GRI) call for Summer 2027 student applications has now concluded, and we are no longer accepting applications.",
         "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/"
       },
       "eligibility": {
-        "quote": "Open to undergraduate students in Mitacs' partner countries",
+        "quote": "Open to undergraduate students in Mitacs’ partner countries",
         "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/"
       },
       "funding": {
@@ -61,9 +57,10 @@
     "programme_id": "research-daad-rise-germany",
     "programme_name": "DAAD RISE Germany (Research Internships in Science and Engineering)",
     "organizer": "DAAD (German Academic Exchange Service)",
-    "verified_at": "2026-08-25T00:00:00Z",
-    "verified_by": "manual-ai",
-    "programme_status": "opening_soon",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "programme_status": "closed",
     "opening_date": "2026-10-15",
     "deadline": "2026-11-30",
     "eligibility": "Undergraduate students enrolled at universities in the United States, Canada, the United Kingdom or Ireland in biology, chemistry, computer science, physics, earth sciences or engineering",
@@ -73,7 +70,7 @@
     "international_eligibility": "Open to students enrolled at US, Canadian, UK and Irish universities (not worldwide)",
     "official_evidence": {
       "status": {
-        "quote": "The internship database is open between October 15 to November 30, 2026.",
+        "quote": "All applications must be submitted by November 30, 2026 online (11:59 pm CET – Central European Time).",
         "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/what-applicants-need-to-know/"
       },
       "opening_date": {
@@ -85,7 +82,7 @@
         "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/what-applicants-need-to-know/"
       },
       "eligibility": {
-        "quote": "currently be enrolled in a bachelor's degree program at a university/ college in the United States, Canada, the United Kingdom or Ireland in the field of biology, chemistry, computer science, physics, earth sciences or engineering (or a closely related field).",
+        "quote": "currently be enrolled in a bachelor’s degree program at a university/ college in the United States, Canada, the United Kingdom or Ireland in the field of biology, chemistry, computer science, physics, earth sciences or engineering (or a closely related field).",
         "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/what-applicants-need-to-know/"
       },
       "funding": {
@@ -131,22 +128,28 @@
     "programme_id": "research-amgen-scholars",
     "programme_name": "Amgen Scholars Program",
     "organizer": "Amgen Foundation",
-    "verified_at": "2026-08-25T00:00:00Z",
-    "verified_by": "manual-ai",
-    "programme_status": "opening_soon",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "programme_status": "open",
     "eligibility": "Undergraduate students; regional programs open to students in the US, Europe, Asia, Canada, and Australia/New Zealand/Oceania",
-    "official_url": "https://amgenscholars.com/",
     "international_eligibility": "International (regional programs across US, Europe, Asia, Canada, Australia)",
     "official_evidence": {
       "status": {
-        "quote": "Summer 2027 applications are now available for Australia; coming November 1 for all other regions.",
+        "quote": "Summer 2027 applications for Asia, Europe, and North America are now open. The application deadline for these regions is February 1, 2027.",
         "url": "https://amgenscholars.com/"
       },
       "eligibility": {
         "quote": "An Undergraduate Summer Research Program in Science and Biotechnology",
         "url": "https://amgenscholars.com/"
+      },
+      "deadline": {
+        "quote": "The application deadline for these regions is February 1, 2027.",
+        "url": "https://amgenscholars.com/"
       }
-    }
+    },
+    "deadline": "2027-02-01",
+    "official_url": "https://amgenscholars.com/"
   },
   {
     "programme_id": "research-riken-ipa",
@@ -210,16 +213,17 @@
     "programme_id": "research-desy-summer-student",
     "programme_name": "DESY Summer Student Programme",
     "organizer": "DESY (Deutsches Elektronen-Synchrotron)",
-    "verified_at": "2026-08-25T00:00:00Z",
-    "verified_by": "manual-ai",
-    "programme_status": "closed",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "programme_status": "upcoming",
     "eligibility": "Undergraduate students in physics or related disciplines such as scientific computing and engineering",
     "funding": "Salary of 28.50 Euro per day, free DESY hostel accommodation for the full programme period, and at least partial travel reimbursement",
     "official_url": "https://summerstudents.desy.de/",
     "international_eligibility": "International students (large international laboratory)",
     "official_evidence": {
       "status": {
-        "quote": "The 2026 programme will take place from 21 July - 10 September 2026.",
+        "quote": "The 2027 Programme is currently in preparation",
         "url": "https://summerstudents.desy.de/"
       },
       "funding": {
@@ -229,8 +233,19 @@
       "eligibility": {
         "quote": "Each summer DESY offers undergraduate students in physics or related disciplines (such as scientific computing and engineering) the opportunity to obtain first-hand research experience at a large international laboratory.",
         "url": "https://summerstudents.desy.de/"
+      },
+      "program_dates": {
+        "quote": "The 2027 edition is planned to run from 20 July - 9 September.",
+        "url": "https://summerstudents.desy.de/"
+      },
+      "expected_application_period": {
+        "quote": "We anticipate that the application period will be open from mid-December 2026 until 31st January 2027.",
+        "url": "https://summerstudents.desy.de/"
       }
-    }
+    },
+    "program_start": "2027-07-20",
+    "program_end": "2027-09-09",
+    "verification_note": "2027 programme in preparation; DESY anticipates applications from mid-December 2026 until 31 January 2027 (not yet confirmed, so no deadline is recorded)."
   },
   {
     "programme_id": "research-nsf-reu",
