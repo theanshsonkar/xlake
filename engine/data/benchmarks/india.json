@@ -292,7 +292,9 @@
    "category": "scholarships",
    "official_url": "https://ksb.gov.in/",
    "domain": "ksb.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "desw.gov.in"
+   ],
    "aliases": [
     "PMSS",
     "KSB PM Scholarship"
@@ -1688,7 +1690,12 @@
    "category": "scholarships",
    "official_url": "https://www.australiaawards.gov.au/",
    "domain": "australiaawards.gov.au",
-   "extra_domains": [],
+   "extra_domains": [
+    "australiaawardsindia.org"
+   ],
+   "alternate_urls": [
+    "https://australiaawardsindia.org/opportunities/"
+   ],
    "aliases": [
     "Australia Awards"
    ],
