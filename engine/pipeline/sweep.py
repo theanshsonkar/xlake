@@ -273,10 +273,14 @@ def _merge_store(path: str, rows: List[Dict],
             lifecycle.transition(existing, lifecycle.SEEN_OPEN, now)  # revived: drops stale dead stamps
             if r.get("company_name"):
                 existing["company_name"] = r["company_name"]
+            # Promote only: this run's read says internship (the title rule in
+            # filters.classify or the ATS employment_type), so a classifier
+            # improvement reclassifies rows already in the lake. Never demote
+            # True -> False here: a row once read as an internship stays one.
             if "is_internship" not in existing:
                 existing["is_internship"] = r.get("is_internship")
-            elif r.get("employment_type") == "internship" and not existing.get("is_internship"):
-                existing["is_internship"] = True  # ATS says internship
+            elif r.get("is_internship") and not existing.get("is_internship"):
+                existing["is_internship"] = True
             for mk in META_KEYS + ("region",):
                 if r.get(mk) not in (None, "", [], {}):
                     existing[mk] = r[mk]
