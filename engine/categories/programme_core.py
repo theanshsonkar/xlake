@@ -13,7 +13,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import unescape as _html_unescape
 from html.parser import HTMLParser
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
@@ -1178,11 +1178,27 @@ def clock_date(now) -> Optional[date]:
     return when.astimezone(timezone.utc).date() if when else None
 
 
+# A record without recheck_after expires this long after verified_at: the gap almost every
+# record states (175 of 200 dated records on 2026-12-09 use verified_at + 45 days).
+DEFAULT_RECHECK_DAYS = 45
+_UNDATED = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
+def verification_due(rec: Dict) -> datetime:
+    """When a hand record stops vouching for its facts on its own: its recheck_after, else
+    verified_at + DEFAULT_RECHECK_DAYS. A record with neither is due already (nothing says
+    when it was true), so only a reconfirmation in the current run can back it."""
+    explicit = _parse_when(rec.get("recheck_after"))
+    if explicit is not None:
+        return explicit
+    verified = _parse_when(rec.get("verified_at"))
+    return verified + timedelta(days=DEFAULT_RECHECK_DAYS) if verified else _UNDATED
+
+
 def verification_expired(rec: Dict, now) -> bool:
-    """True once a record's recheck_after has passed."""
-    due = _parse_when(rec.get("recheck_after"))
+    """True once a record's due date (``verification_due``) has passed. Every record expires."""
     current = _parse_when(_timestamp(now))
-    return bool(due and current and current > due)
+    return bool(current and current > verification_due(rec))
 
 
 @dataclass(frozen=True)
@@ -1254,7 +1270,8 @@ def recheck_official_urls(verifications: Iterable[Dict], fetch: Optional[Callabl
     flags: Dict[str, str] = {}
     reconfirmed: Dict[str, str] = {}
     for rec in verifications:
-        if not isinstance(rec, dict) or not rec.get("official_url") or rec.get("recheck_after") in (None, ""):
+        # Every record is re-checked (every record expires: ``verification_due``).
+        if not isinstance(rec, dict) or not rec.get("official_url") or not rec.get("programme_id"):
             continue
         programme_id = rec["programme_id"]
         status, html = read(rec["official_url"])
@@ -1285,7 +1302,7 @@ def recheck_official_urls(verifications: Iterable[Dict], fetch: Optional[Callabl
 def verification_counts(verifications: Iterable[Dict], now,
                         recheck: Optional[RecheckResult] = None) -> Dict[str, int]:
     """Per-run tally of hand-verified records: total, invalid, valid (fresh), expired
-    (recheck_after passed), reconfirmed (expired but re-earned this run), still_expired,
+    (``verification_due`` passed), reconfirmed (expired but re-earned this run), still_expired,
     flagged (404/410 or changed page)."""
     recheck = recheck or NO_RECHECK
     counts = {"total": 0, "invalid": 0, "valid": 0, "expired": 0, "reconfirmed": 0,
@@ -1402,7 +1419,8 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
     """Overlay valid manual facts, retaining all unrelated lake rows.
 
     ``recheck`` is this run's recheck_official_urls result. A record is expired when its
-    recheck_after has passed and it was not reconfirmed in this run; a reconfirmed record
+    due date (``verification_due``: recheck_after, else verified_at + DEFAULT_RECHECK_DAYS)
+    has passed and it was not reconfirmed in this run; a reconfirmed record
     is served as verified with verification_basis "auto_reconfirmed" (reconfirmed_at = the
     check time). Nothing is carried between runs: without a reconfirmation it expires again.
 
@@ -1556,6 +1574,28 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         if config.record_type == "hackathon":
             row["status"] = row.get("programme_status")
     return result
+
+
+# verification_basis values apply_verifications writes for a fresh or reconfirmed record.
+VERIFIED_BASES = ("manual", "auto_reconfirmed")
+VERIFIED_NOT_OPEN_STATUSES = ("upcoming", "opening_soon")
+
+
+def verified_not_yet_open(row: Dict) -> bool:
+    """True when a row's status is settled by a fresh or reconfirmed hand record (no flag, and
+    not superseded by a newer listing read) whose programme_status says the programme is not
+    open yet (upcoming / opening_soon) and is backed by an official status quote: an honest
+    "closed now, next cycle opens later" with no date to show yet."""
+    if not row.get("manually_verified") or row.get("verification_basis") not in VERIFIED_BASES:
+        return False
+    if row.get("verification_flag") or row.get(date_source.FIELD) == date_source.LISTING:
+        return False
+    if row.get("programme_status") not in VERIFIED_NOT_OPEN_STATUSES:
+        return False
+    evidence = row.get("official_evidence")
+    entry = evidence.get("status") if isinstance(evidence, dict) else None
+    return (isinstance(entry, dict) and bool(str(entry.get("quote") or "").strip())
+            and bool(str(entry.get("url") or "").strip()))
 
 
 def _supersede_own_row(rows: List[Dict], programme_id: str, listing_row: Dict, now: str) -> None:

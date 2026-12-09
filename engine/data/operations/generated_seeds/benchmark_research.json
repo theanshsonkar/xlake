@@ -195,6 +195,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-research-www-embl-org-d4c22c",
+  "programme_id": "research-bench-www-embl-org-d4c22c",
+  "programme_name": "EMBL Summer Student Internships",
+  "organizer": "EMBL",
+  "official_url": "https://www.embl.org/about/info/course-and-conference-office/",
+  "allowed_path_hints": [
+   "about/info/course-and-conference-office"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-www-eso-org-9ed099",
   "programme_id": "research-bench-www-eso-org-9ed099",
   "programme_name": "ESO Summer Research Programme",

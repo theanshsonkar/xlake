@@ -101,10 +101,15 @@ class RecheckReconfirmTest(unittest.TestCase):
         self.assertEqual(result.flags, {"rc-1": "official_url_http_404"})
         self.assertEqual(result.reconfirmed, {})
 
-    def test_record_without_evidence_or_recheck_after_is_not_reconfirmed(self):
-        recs = [record(official_evidence={}), record(programme_id="rc-2", recheck_after=None)]
-        result = core.recheck_official_urls(recs, fetch=fetcher(PAGES), checked_at=CHECK)
+    def test_record_without_evidence_is_not_reconfirmed(self):
+        result = core.recheck_official_urls([record(official_evidence={})], fetch=fetcher(PAGES), checked_at=CHECK)
         self.assertEqual(result.reconfirmed, {})
+
+    def test_record_without_recheck_after_is_rechecked_too(self):
+        # Every record expires (verified_at + DEFAULT_RECHECK_DAYS), so every record can re-earn itself.
+        rec = record(programme_id="rc-2", recheck_after=None)
+        result = core.recheck_official_urls([rec], fetch=fetcher(PAGES), checked_at=CHECK)
+        self.assertEqual(result.reconfirmed, {"rc-2": CHECK})
 
 
 def reconfirmed(*ids):
@@ -275,3 +280,47 @@ class VerificationSummaryTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DefaultExpiryTest(unittest.TestCase):
+    """A record without recheck_after expires DEFAULT_RECHECK_DAYS after verified_at and then
+    takes the same expired path as any other record (reconfirm, or needs confirmation)."""
+
+    def apply(self, rec, recheck=None, now=CHECK):
+        out = core.apply_verifications([], [rec], now, config=CFG, recheck=recheck)
+        return next(r for r in out if r.get("programme_id") == rec["programme_id"])
+
+    def test_due_is_recheck_after_when_set(self):
+        self.assertEqual(core.verification_due(record()).date().isoformat(), "2026-11-01")
+
+    def test_due_defaults_to_verified_at_plus_default_days(self):
+        rec = record(recheck_after=None, verified_at="2026-10-01T00:00:00Z")
+        self.assertEqual(core.DEFAULT_RECHECK_DAYS, 45)
+        self.assertEqual(core.verification_due(rec).date().isoformat(), "2026-11-15")
+        self.assertFalse(core.verification_expired(rec, "2026-11-14T00:00:00+00:00"))
+        self.assertTrue(core.verification_expired(rec, "2026-11-16T00:00:00+00:00"))
+
+    def test_record_with_neither_date_is_due_already(self):
+        rec = record(recheck_after=None, verified_at=None)
+        self.assertTrue(core.verification_expired(rec, "2026-01-01T00:00:00+00:00"))
+
+    def test_undated_old_record_needs_confirmation_without_reconfirmation(self):
+        row = self.apply(record(recheck_after=None), core.NO_RECHECK)  # verified 2026-09-01, run 2026-12-06
+        self.assertEqual(L.infer(row), L.UNVERIFIED)
+        self.assertEqual(row["verification_flag"], "verification_expired")
+        self.assertNotIn("verification_basis", row)
+
+    def test_undated_old_record_reconfirmed_is_served_with_auto_basis(self):
+        row = self.apply(record(recheck_after=None), reconfirmed("rc-1"))
+        self.assertEqual(L.infer(row), L.OPEN)
+        self.assertEqual(row["verification_basis"], "auto_reconfirmed")
+
+    def test_undated_recent_record_is_still_manual(self):
+        row = self.apply(record(recheck_after=None, verified_at="2026-11-20T00:00:00Z"))
+        self.assertEqual(L.infer(row), L.OPEN)
+        self.assertEqual(row["verification_basis"], "manual")
+        self.assertNotIn("verification_flag", row)
+
+    def test_counts_include_undated_records(self):
+        counts = core.verification_counts([record(recheck_after=None)], CHECK, core.NO_RECHECK)
+        self.assertEqual((counts["expired"], counts["still_expired"], counts["valid"]), (1, 1, 0))
