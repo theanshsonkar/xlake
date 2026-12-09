@@ -1568,6 +1568,10 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         else:
             row.pop("verification_flag", None)
             status = _dates_from_verified_quote(row, verification, status, today)
+            if status == "rolling" and not verification.get("deadline"):
+                # A rolling record that states no deadline ("apply any time"): a passed deadline
+                # on the row (an earlier read of another page or cycle) is history.
+                cycles.next_cycle_history(row, today or clock_date(now_value))
             # A fresh (or reconfirmed) hand verification is authoritative: it settles
             # the row's state (and clears any earlier "check the source" flag).
             _settle_verified_state(row, status, now_value, today)
