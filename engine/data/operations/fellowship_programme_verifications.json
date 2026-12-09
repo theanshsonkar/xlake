@@ -673,5 +673,134 @@
     "programme_status": "closed",
     "summary": "Fellowship for student research in India run by the Shastri India Canada Institute. The institute's grants and awards page lists the 2024-25 round as closed and shows no later SSRIF round.",
     "region": "India"
+  },
+  {
+    "programme_id": "fellowship-fulbright-us-student",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://us.fulbrightonline.org/",
+    "official_evidence": {
+      "status": {
+        "quote": "The application for the 2027-2028 Competition is now closed.",
+        "url": "https://us.fulbrightonline.org/"
+      },
+      "deadline": {
+        "quote": "Application: Closed October 6, 2026",
+        "url": "https://us.fulbrightonline.org/"
+      },
+      "eligibility": {
+        "quote": "United States citizens who are currently enrolled in undergraduate or graduate degree programs are eligible to apply.",
+        "url": "https://us.fulbrightonline.org/about/eligibility"
+      }
+    },
+    "title": "Fulbright U.S. Student Program",
+    "organizer": "Fulbright U.S. Student Program (U.S. Department of State)",
+    "programme_status": "closed",
+    "deadline": "2026-10-06",
+    "summary": "Grants for U.S. students and recent graduates to study, research or teach English abroad. The 2027-2028 competition closed on 6 October 2026; the site says the 2028-2029 application launches in spring 2027.",
+    "eligibility": "U.S. citizens currently enrolled in undergraduate or graduate degree programmes.",
+    "levels": [
+      "bachelors",
+      "masters",
+      "phd"
+    ],
+    "citizenship": "U.S. citizens",
+    "intl_eligible": false,
+    "region": "United States",
+    "mode": "in-person"
+  },
+  {
+    "programme_id": "fellowships-hub-www-us-irelandalliance-org-mitchellscholarship-50a1c5",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://us-irelandalliance.org/mitchellscholarship",
+    "official_evidence": {
+      "status": {
+        "quote": "The Scholarship is currently not open",
+        "url": "https://us-irelandalliance.org/mitchellscholarship"
+      },
+      "pause": {
+        "quote": "In March 2024, we announced our decision to pause the selection of future classes of George J. Mitchell Scholars.",
+        "url": "https://us-irelandalliance.org/mitchellscholarship/applicants/process"
+      }
+    },
+    "title": "George J. Mitchell Scholarship",
+    "organizer": "US-Ireland Alliance",
+    "programme_status": "closed",
+    "summary": "One year of postgraduate study in Ireland or Northern Ireland for young Americans. The US-Ireland Alliance paused selection of new classes in March 2024 and the page says the scholarship is currently not open.",
+    "region": "Ireland",
+    "mode": "in-person"
+  },
+  {
+    "programme_id": "fellowships-bench-coroca-org-8a564a",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://coroca.org/programs/fppa/",
+    "official_evidence": {
+      "status": {
+        "quote": "Currently Accepting Applications Decision Deadline January 12, 2027",
+        "url": "https://coroca.org/programs/fppa/"
+      },
+      "deadline": {
+        "quote": "Currently Accepting Applications Decision Deadline January 12, 2027",
+        "url": "https://coroca.org/programs/fppa/"
+      },
+      "opening_date": {
+        "quote": "Application portal opens: September 10, 2026",
+        "url": "https://coroca.org/programs/fppa/"
+      },
+      "eligibility": {
+        "quote": "Early-career professionals with 1-3 years of post-college experience are especially encouraged to apply.",
+        "url": "https://coroca.org/programs/fppa/"
+      },
+      "funding": {
+        "quote": "Coro offers a limited number of monthly stipends, up to $3,000 per participant, to help offset the costs of participating in the fellowship.",
+        "url": "https://coroca.org/programs/fppa/"
+      },
+      "program_dates": {
+        "quote": "Seven-month full-time fellowship running from late-August or early-September through late-March or early-April.",
+        "url": "https://coroca.org/programs/fppa/"
+      }
+    },
+    "title": "Coro Fellows Program in Public Affairs (California)",
+    "organizer": "Coro California",
+    "programme_status": "open",
+    "opening_date": "2026-09-10",
+    "deadline": "2027-01-12",
+    "summary": "Tuition-free, seven-month full-time public affairs leadership fellowship in Los Angeles and the San Francisco Bay Area for early-career professionals and recent graduates. Applications are due 12 January 2027.",
+    "eligibility": "Early-career professionals (1-3 years after college) and recent graduates who will hold a bachelor's degree before the fellowship starts.",
+    "funding": "Tuition-free; limited monthly stipends of up to $3,000 per participant",
+    "levels": [
+      "bachelors"
+    ],
+    "region": "United States",
+    "mode": "in-person"
+  },
+  {
+    "programme_id": "fellowships-bench-www-teachforamerica-org-b4c581",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://www.teachforamerica.org/apply/application-process",
+    "official_evidence": {
+      "status": {
+        "quote": "Apply by February 01.",
+        "url": "https://www.teachforamerica.org/"
+      },
+      "deadline": {
+        "quote": "Deadline #4 March 08 Last Chance to Apply",
+        "url": "https://www.teachforamerica.org/apply/application-process"
+      }
+    },
+    "title": "Teach For America Corps",
+    "organizer": "Teach For America",
+    "programme_status": "open",
+    "deadline": "2027-03-08",
+    "summary": "Two-year paid teaching placement in U.S. schools. Applications run in rounds; the next deadline is 1 February 2027 and the last chance to apply for this corps year is 8 March 2027.",
+    "region": "United States",
+    "mode": "in-person"
   }
 ]

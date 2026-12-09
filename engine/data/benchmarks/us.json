@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-06",
+ "updated": "2026-12-09",
  "items": [
   {
    "name": "Barry Goldwater Scholarship",
@@ -139,9 +139,9 @@
    "opens_month": 8,
    "closes_month": 12,
    "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "smartscholarship.org is a JavaScript-only portal; the HTML has no programme text without rendering (2026-12-09)"
   },
   {
    "name": "Coca-Cola Scholars Program",
@@ -351,7 +351,7 @@
    "name": "Burger King Scholars",
    "organiser": "Burger King Scholars Foundation",
    "category": "scholarships",
-   "official_url": "https://burgerkingfoundation.org/",
+   "official_url": "https://www.burgerkingfoundation.org/programs/burger-king-sm-scholars",
    "domain": "burgerkingfoundation.org",
    "extra_domains": [],
    "aliases": [
@@ -360,9 +360,9 @@
    "opens_month": 10,
    "closes_month": 12,
    "cycle_basis": "official_page",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "programme page; 2027-2028 cycle opens October 15, 2026 and is open until December 15, 2026 (applications on burgerking.scholarsapply.org)"
   },
   {
    "name": "Horatio Alger National Scholarship",
@@ -501,9 +501,9 @@
    "opens_month": 8,
    "closes_month": 9,
    "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "selection of new classes paused since March 2024 (US-Ireland Alliance announcement); page says the scholarship is currently not open"
   },
   {
    "name": "Knight-Hennessy Scholars",
@@ -564,18 +564,19 @@
    "name": "Point Foundation Scholarship",
    "organiser": "Point Foundation",
    "category": "scholarships",
-   "official_url": "https://pointfoundation.org/",
+   "official_url": "https://pointfoundation.org/scholarships/flagship",
    "domain": "pointfoundation.org",
    "extra_domains": [],
    "aliases": [
-    "Point Scholarship"
+    "Point Scholarship",
+    "Point Flagship Scholarship"
    ],
-   "opens_month": 12,
-   "closes_month": 1,
-   "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "opens_month": 9,
+   "closes_month": 11,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "Flagship Scholarship page; open from September through late November (last closed November 19)"
   },
   {
    "name": "APIA Scholars",
@@ -587,12 +588,12 @@
    "aliases": [
     "APIASF"
    ],
-   "opens_month": 12,
+   "opens_month": 11,
    "closes_month": 1,
-   "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "scholarships page: 2027-2028 application open November 15, 2026 until January 15, 2027"
   },
   {
    "name": "Cobell Scholarship",
@@ -604,12 +605,12 @@
    "aliases": [
     "Cobell"
    ],
-   "opens_month": 1,
-   "closes_month": 6,
-   "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "opens_month": 12,
+   "closes_month": 3,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "undergraduate scholarship opens Dec 15, 2026, deadline March 31, 2027 (scholarships/undergraduate page)"
   },
   {
    "name": "AISES Scholarships",
@@ -641,9 +642,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "research.adobe.com lists no such scholarship and /scholarship/ returns 404 (2026-12-09); no current official page found"
   },
   {
    "name": "Amazon Future Engineer Scholarship",
@@ -690,11 +691,11 @@
     "Beinecke"
    ],
    "opens_month": null,
-   "closes_month": 2,
-   "cycle_basis": "approx",
-   "checked": "2026-12-06",
-   "http_status": null,
-   "note": "connection failed at fetch"
+   "closes_month": 3,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
+   "http_status": 200,
+   "note": "nomination by campus liaisons; 2027 nominations due March 26, 2027 (beinecke-scholarship page)"
   },
   {
    "name": "Jackie Robinson Foundation Scholarship",
@@ -757,12 +758,12 @@
    "aliases": [
     "Cameron Scholarship"
    ],
-   "opens_month": 8,
-   "closes_month": 9,
-   "cycle_basis": "approx",
-   "checked": "2026-12-06",
-   "http_status": 403,
-   "note": "page 403 to bots"
+   "opens_month": 2,
+   "closes_month": 5,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
+   "http_status": 200,
+   "note": "front page states the cycle: opens February 1, 2027; closes at 3,000 applications or May 1, 2027"
   },
   {
    "name": "Lagrant Foundation Scholarship",
@@ -802,18 +803,19 @@
    "name": "SHPE Scholarships",
    "organiser": "Society of Hispanic Professional Engineers",
    "category": "scholarships",
-   "official_url": "https://shpe.org/",
+   "official_url": "https://shpe.org/engage/programs/scholarshpe/",
    "domain": "shpe.org",
    "extra_domains": [],
    "aliases": [
-    "SHPE"
+    "SHPE",
+    "ScholarSHPE"
    ],
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "ScholarSHPE page; last stated window February 2-16, 2026"
   },
   {
    "name": "Phi Kappa Phi Fellowship",
@@ -870,18 +872,20 @@
    "name": "Jeannette Rankin Women's Scholarship Fund",
    "organiser": "Rankin Foundation",
    "category": "scholarships",
-   "official_url": "https://www.rankinfoundation.org/",
+   "official_url": "https://rankinfoundation.org/national-scholar-grant/",
    "domain": "rankinfoundation.org",
    "extra_domains": [],
    "aliases": [
-    "Rankin Scholarship"
+    "Rankin Scholarship",
+    "National Scholar Grant",
+    "Jeannette Rankin Foundation"
    ],
-   "opens_month": 1,
+   "opens_month": 10,
    "closes_month": 2,
-   "cycle_basis": "approx",
-   "checked": "2026-12-06",
-   "http_status": 403,
-   "note": "page 403 to bots"
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
+   "http_status": 200,
+   "note": "National Scholar Grant page; 2026-2027 cycle opened Oct. 5, 2026, closes Feb. 12, 2027"
   },
   {
    "name": "Ronald McDonald House Charities Scholarships",
@@ -904,18 +908,18 @@
    "name": "Dream Award",
    "organiser": "Scholarship America",
    "category": "scholarships",
-   "official_url": "https://scholarshipamerica.org/",
+   "official_url": "https://scholarshipamerica.org/scholarship/dreamaward/",
    "domain": "scholarshipamerica.org",
    "extra_domains": [],
    "aliases": [
-    "Scholarship America"
+    "Scholarship America Dream Award"
    ],
    "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "closes_month": 12,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "Scholarship America's own Dream Award page; deadline December 17, 2026"
   },
   {
    "name": "NASA Space Grant Scholarships",
@@ -956,18 +960,19 @@
    "name": "Ford Opportunity Scholarship",
    "organiser": "Ford Family Foundation",
    "category": "scholarships",
-   "official_url": "https://www.tfff.org/",
+   "official_url": "https://www.tfff.org/scholarships/ford-opportunity/",
    "domain": "tfff.org",
    "extra_domains": [],
    "aliases": [
-    "Ford Family Foundation Scholarship"
+    "Ford Family Foundation Scholarship",
+    "Ford Opportunity Scholars Program"
    ],
    "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "closes_month": 3,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "programme page; deadline March 1, 2027"
   },
   {
    "name": "National Merit Scholarship Program",
@@ -982,9 +987,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
-   "http_status": 403,
-   "note": "page 403 to bots"
+   "checked": "2026-12-09",
+   "http_status": null,
+   "note": "nationalmerit.org redirects to a login loop (too many redirects) for our fetcher (2026-12-09)"
   },
   {
    "name": "Marshall Scholarship",
@@ -1089,9 +1094,9 @@
    "opens_month": 9,
    "closes_month": 12,
    "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 403,
-   "note": "verify current status; page 403 to bots"
+   "note": "nationalacademies.org answers our fetcher with an Akamai bot-challenge page (HTTP 200 interstitial) as of 2026-12-09"
   },
   {
    "name": "Paul & Daisy Soros Fellowships for New Americans",
@@ -1168,21 +1173,24 @@
   },
   {
    "name": "Coro Fellowship in Public Affairs",
-   "organiser": "Coro",
+   "organiser": "Coro California",
    "category": "fellowships",
-   "official_url": "https://www.coro.org/",
-   "domain": "coro.org",
-   "extra_domains": [],
+   "official_url": "https://coroca.org/programs/fppa/",
+   "domain": "coroca.org",
+   "extra_domains": [
+    "coro.org"
+   ],
    "aliases": [
     "Coro Fellows",
-    "Coro Fellowship"
+    "Coro Fellowship",
+    "Fellows Program in Public Affairs"
    ],
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "coro.org now serves an unrelated casino site; the Fellows Program in Public Affairs page of Coro California (Los Angeles and Bay Area) is used"
   },
   {
    "name": "Teach For America",
@@ -1196,11 +1204,11 @@
     "Teach For America Corps"
    ],
    "opens_month": 8,
-   "closes_month": 11,
+   "closes_month": 3,
    "cycle_basis": "official_page",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "application-process page lists four deadlines, September to March (final: March 8)"
   },
   {
    "name": "AmeriCorps VISTA",
@@ -1276,7 +1284,7 @@
    "name": "Thomas J. Watson Fellowship",
    "organiser": "Watson Foundation",
    "category": "fellowships",
-   "official_url": "https://watson.foundation/",
+   "official_url": "https://watson.foundation/fellowships/tj",
    "domain": "watson.foundation",
    "extra_domains": [],
    "aliases": [
@@ -1285,9 +1293,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "programme page on watson.foundation; nomination only through partner colleges, which set internal deadlines (no national date stated)"
   },
   {
    "name": "Payne International Development Fellowship",
@@ -1758,7 +1766,7 @@
    "name": "Congressional Black Caucus Foundation Internships and Fellowships",
    "organiser": "CBCF",
    "category": "fellowships",
-   "official_url": "https://www.cbcfinc.org/",
+   "official_url": "https://www.cbcfinc.org/programs/fellowships/",
    "domain": "cbcfinc.org",
    "extra_domains": [],
    "aliases": [
@@ -1767,9 +1775,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "CBCF fellowships page; no application dates stated on the page (applications via cbcfinc.academicworks.com)"
   },
   {
    "name": "NSF Research Experiences for Undergraduates (REU)",
@@ -1890,9 +1898,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": null,
-   "note": "connection failed at fetch"
+   "note": "ual.stanford.edu unreachable through our proxy (2026-12-09); no programme of this name found on undergradresearch.stanford.edu"
   },
   {
    "name": "Amgen Scholars Program",
@@ -2005,18 +2013,18 @@
    "name": "Jackson Laboratory Summer Student Program",
    "organiser": "The Jackson Laboratory",
    "category": "research",
-   "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates",
+   "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore",
    "domain": "jax.org",
    "extra_domains": [],
    "aliases": [
     "JAX Summer Student Program"
    ],
    "opens_month": 11,
-   "closes_month": 2,
-   "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "closes_month": 1,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "SSP page (the parent hub page has no dates); 2027 applications opened November 2, 2026, due January 25, 2027"
   },
   {
    "name": "Cold Spring Harbor Undergraduate Research Program",
@@ -2176,18 +2184,21 @@
    "name": "St. Jude Summer Plus Program",
    "organiser": "St. Jude Children's Research Hospital",
    "category": "research",
-   "official_url": "https://www.stjude.org/",
-   "domain": "stjude.org",
-   "extra_domains": [],
+   "official_url": "https://www.rhodes.edu/academics/turley-center-community-engagement/undergraduate-fellowships-research/st-jude-summer-plus-fellowship",
+   "domain": "rhodes.edu",
+   "extra_domains": [
+    "stjude.org"
+   ],
    "aliases": [
-    "St Jude Summer Plus"
+    "St Jude Summer Plus",
+    "St. Jude Summer Plus Fellowship"
    ],
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": ""
+   "note": "run with Rhodes College for Rhodes students; St. Jude's undergraduate page links to this Rhodes page, which gives no dates"
   },
   {
    "name": "Broad Institute Summer Research Program in Genomics (SRPG)",
@@ -2314,7 +2325,7 @@
    "name": "NREL Internships",
    "organiser": "National Renewable Energy Laboratory",
    "category": "research",
-   "official_url": "https://www.nlr.gov/careers/internships.html",
+   "official_url": "https://www.nlr.gov/careers/undergraduate-internships",
    "domain": "nlr.gov",
    "extra_domains": [],
    "aliases": [
@@ -2324,9 +2335,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": "NREL is now the National Laboratory of the Rockies (NLR); old nrel.gov host no longer resolves"
+   "note": "NREL is now the National Laboratory of the Rockies (NLR) on nlr.gov; undergraduate internships page (Research Participant Program open until filled; SULI/CCI via DOE)"
   },
   {
    "name": "PNNL Student Internships",
@@ -2358,9 +2369,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": null,
-   "note": "connection failed at fetch"
+   "note": "education.fnal.gov links internships to internships.fnal.gov, which returns 403 to bots (2026-12-09)"
   },
   {
    "name": "NASA JPL Internships",
@@ -2417,20 +2428,23 @@
    "name": "Georgia Tech SURE",
    "organiser": "Georgia Tech",
    "category": "research",
-   "official_url": "https://urop.gatech.edu/",
-   "domain": "urop.gatech.edu",
+   "official_url": "https://sure.gatech.edu/",
+   "domain": "sure.gatech.edu",
    "extra_domains": [
+    "urop.gatech.edu",
     "experiential.learning.gatech.edu"
    ],
    "aliases": [
-    "Georgia Tech Undergraduate Research"
+    "Georgia Tech Undergraduate Research",
+    "SURE",
+    "S.U.R.E."
    ],
-   "opens_month": null,
-   "closes_month": null,
-   "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "opens_month": 10,
+   "closes_month": 2,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-09",
    "http_status": 200,
-   "note": "redirects to experiential.learning.gatech.edu"
+   "note": "SURE programme site; 2027 dates: application opens October 15, 2026, deadline February 15, 2027"
   },
   {
    "name": "Big Ten Academic Alliance Summer Research Opportunities Program (SROP)",
@@ -3356,9 +3370,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-09",
    "http_status": 404,
-   "note": "404 at fetch; URL may have moved"
+   "note": "fastgrants.org returns 404 (2026-12-09); no official page describes a current programme"
   },
   {
    "name": "Y Combinator",

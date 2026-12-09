@@ -221,6 +221,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-pointfoundation-org-34eb33",
+  "programme_id": "scholarships-bench-pointfoundation-org-34eb33",
+  "programme_name": "Point Foundation Scholarship",
+  "organizer": "Point Foundation",
+  "official_url": "https://pointfoundation.org/scholarships/flagship",
+  "allowed_path_hints": [
+   "scholarships/flagship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-postmatric-scholarship-cg-nic-in-28a231",
   "programme_id": "scholarships-bench-postmatric-scholarship-cg-nic-in-28a231",
   "programme_name": "Chhattisgarh Scholarship Portal",
@@ -231,6 +244,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-rankinfoundation-org-472dae",
+  "programme_id": "scholarships-bench-rankinfoundation-org-472dae",
+  "programme_name": "Jeannette Rankin Women's Scholarship Fund",
+  "organizer": "Rankin Foundation",
+  "official_url": "https://rankinfoundation.org/national-scholar-grant/",
+  "allowed_path_hints": [
+   "national-scholar-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
@@ -273,6 +299,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-scholarshipamerica-org-bdb317",
+  "programme_id": "scholarships-bench-scholarshipamerica-org-bdb317",
+  "programme_name": "Dream Award",
+  "organizer": "Scholarship America",
+  "official_url": "https://scholarshipamerica.org/scholarship/dreamaward/",
+  "allowed_path_hints": [
+   "scholarship/dreamaward"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-scholarshipportal-mp-nic-in-ffa03a",
   "programme_id": "scholarships-bench-scholarshipportal-mp-nic-in-ffa03a",
   "programme_name": "Madhya Pradesh Scholarship Portal",
@@ -296,6 +335,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-shpe-org-0cfd4b",
+  "programme_id": "scholarships-bench-shpe-org-0cfd4b",
+  "programme_name": "SHPE Scholarships",
+  "organizer": "Society of Hispanic Professional Engineers",
+  "official_url": "https://shpe.org/engage/programs/scholarshpe/",
+  "allowed_path_hints": [
+   "engage/programs/scholarshpe"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
@@ -475,6 +527,19 @@
   "official_url": "https://www.beineckescholarship.org/",
   "allowed_path_hints": [
    ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-www-burgerkingfoundation-org-a6afe4",
+  "programme_id": "scholarships-bench-www-burgerkingfoundation-org-a6afe4",
+  "programme_name": "Burger King Scholars",
+  "organizer": "Burger King Scholars Foundation",
+  "official_url": "https://www.burgerkingfoundation.org/programs/burger-king-sm-scholars",
+  "allowed_path_hints": [
+   "programs/burger-king-sm-scholars"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -816,6 +881,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-www-tfff-org-8a2d8f",
+  "programme_id": "scholarships-bench-www-tfff-org-8a2d8f",
+  "programme_name": "Ford Opportunity Scholarship",
+  "organizer": "Ford Family Foundation",
+  "official_url": "https://www.tfff.org/scholarships/ford-opportunity/",
+  "allowed_path_hints": [
+   "scholarships/ford-opportunity"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "benchmark"
  }
 ]
