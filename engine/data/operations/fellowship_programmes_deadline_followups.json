@@ -67,6 +67,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "fellowship-daad-research": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
  "fellowship-dalai-lama": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -474,6 +480,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-09",
   "fail_count": 1
+ },
+ "fellowships-hub-admissions-kaust-edu-sa-study-internships-70c7bd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "fellowships-hub-allenai-org-internships-2e5e04": {
   "outcome": "not_found",
