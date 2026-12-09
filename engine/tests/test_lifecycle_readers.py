@@ -222,6 +222,37 @@ def _patched(payload: str, **changes) -> str:
     return json.dumps(d, sort_keys=False, default=str)
 
 
+# Row shape v2, additive (2026-12-09): ``eligibility`` gains the applicant-country
+# verdict (``core.applicant_countries``) right after ``countries``. No fixture row carries
+# a citizenship quote, so every row reads ``unknown``; nothing else changes.
+APPLICANT_DEFAULTS = (("countries_mode", "unknown"), ("countries_except", []),
+                      ("country_groups", []), ("countries_proof", None))
+
+
+def _with_applicants(elig: Dict) -> Dict:
+    out: Dict = {}
+    for k, v in elig.items():
+        out[k] = v
+        if k == "countries":
+            out.update(APPLICANT_DEFAULTS)
+    return out
+
+
+def upgrade_golden(golden: Dict) -> Dict:
+    """The stored golden with the additive eligibility keys of row shape v2."""
+    g = copy.deepcopy(golden)
+    for out in g["rows"].values():
+        std = json.loads(out["to_standard"])
+        std["eligibility"] = _with_applicants(std["eligibility"])
+        out["to_standard"] = json.dumps(std, sort_keys=False, default=str)
+    routed = json.loads(g["d1_route"])
+    for records in routed.values():
+        for rec in records:
+            rec["eligibility"] = export_d1._json(_with_applicants(json.loads(rec["eligibility"])))
+    g["d1_route"] = json.dumps(routed, sort_keys=True, default=str)
+    return g
+
+
 def expected_projection(golden: Dict) -> Dict:
     """The stored golden with the listed phase-4 changes applied."""
     want = copy.deepcopy(golden)
@@ -249,7 +280,7 @@ class ProjectionIdentityTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         with open(GOLDEN, encoding="utf-8") as handle:
-            cls.golden = json.load(handle)
+            cls.golden = upgrade_golden(json.load(handle))
         cls.want = expected_projection(cls.golden)
         cls.actual = project(projection_rows())
 
