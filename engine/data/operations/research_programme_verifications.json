@@ -1413,5 +1413,44 @@
     "mode": "in-person",
     "region": "India",
     "intl_eligible": false
+  },
+  {
+    "programme_id": "research-nist-surf",
+    "verified_at": "2026-12-09T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-23",
+    "official_url": "https://www.nist.gov/surf",
+    "official_evidence": {
+      "status": {
+        "quote": "2027 SURF Vacancy Announcements are open!",
+        "url": "https://www.nist.gov/surf"
+      },
+      "deadline": {
+        "quote": "Student applications & all supporting documents must be submitted by 11:59 pm ET on Tues, Jan 26, 2027.",
+        "url": "https://www.nist.gov/surf"
+      },
+      "eligibility": {
+        "quote": "You must be a U.S. citizen or U.S. permanent resident able to provide proof on your application.",
+        "url": "https://www.nist.gov/surf"
+      },
+      "funding": {
+        "quote": "In 2026, we expect to provide $7,810 for the 11-week summer stipend ($710 per week).",
+        "url": "https://www.nist.gov/surf"
+      }
+    },
+    "title": "NIST Summer Undergraduate Research Fellowship (SURF)",
+    "organizer": "National Institute of Standards and Technology (NIST)",
+    "programme_status": "open",
+    "deadline": "2027-01-26",
+    "summary": "Paid 11-week summer research at NIST in Gaithersburg, MD or Boulder, CO for full-time U.S. undergraduates. Apply through USAJOBS by 26 January 2027.",
+    "eligibility": "U.S. citizens or U.S. permanent residents (with proof on the application).",
+    "funding": "Summer stipend ($7,810 for 11 weeks in 2026)",
+    "levels": [
+      "bachelors"
+    ],
+    "citizenship": "U.S. citizens or permanent residents",
+    "intl_eligible": false,
+    "region": "United States",
+    "mode": "in-person"
   }
 ]
