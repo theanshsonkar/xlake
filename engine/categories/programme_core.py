@@ -1922,12 +1922,18 @@ _HUB_GENERIC_WORDS = frozenset(("program", "programme", "scheme"))
 HUB_DUPLICATE_HIDDEN_OK = frozenset(("duplicate_same_category", "duplicate_category", "duplicate_other_category"))
 
 
+# "Schwarzman Scholarship" and "Schwarzman Scholars" name one programme.
+_HUB_WORD_FORMS = {"scholarship": "scholar", "fellowship": "fellow"}
+
+
 def _hub_name_words(row: Dict) -> List[str]:
-    return [w for w in name_match.tokens(row.get("programme_name") or row.get("title")) if w not in _HUB_GENERIC_WORDS]
+    words = name_match.tokens(row.get("programme_name") or row.get("title"))
+    return [_HUB_WORD_FORMS.get(w, w) for w in words if w not in _HUB_GENERIC_WORDS]
 
 
 def _url_words(url_key: str) -> List[str]:
-    return name_match.tokens(url_key.split("/", 1)[1] if "/" in url_key else "")
+    words = name_match.tokens(url_key.split("/", 1)[1] if "/" in url_key else "")
+    return [_HUB_WORD_FORMS.get(w, w) for w in words]
 
 
 def hub_curated_twin(hub: Dict, curated_rows: Iterable[Dict]) -> Optional[Dict]:
