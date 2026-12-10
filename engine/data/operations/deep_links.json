@@ -10,12 +10,11 @@
   },
   "community|github campus experts|education.github.com": {
    "category": "community",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
    "from_url": "https://education.github.com/",
    "name": "GitHub Campus Experts",
-   "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "outcome": "not_found",
+   "retry_after": "2027-01-09"
   },
   "community|microsoft learn student ambassadors|studentambassadors.microsoft.com": {
    "category": "community",
@@ -116,12 +115,12 @@
   },
   "fellowships|dbt jrf (bet)|dbtindia.gov.in": {
    "category": "fellowships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://dbtindia.gov.in/",
    "name": "DBT JRF (BET)",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "fellowships|dst inspire fellowship (phd)|online-inspire.gov.in": {
    "category": "fellowships",
@@ -233,21 +232,21 @@
   },
   "fellowships|national physical science consortium fellowship|npsc.org": {
    "category": "fellowships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.npsc.org/",
    "name": "National Physical Science Consortium Fellowship",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "fellowships|nbhm scholarship|nbhm.dae.gov.in": {
    "category": "fellowships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://nbhm.dae.gov.in/",
    "name": "NBHM Scholarship",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "fellowships|obama foundation leaders|obama.org": {
    "basis": "organiser_domain",
@@ -541,12 +540,12 @@
   },
   "research|aries summer training|aries.res.in": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.aries.res.in/",
    "name": "ARIES Summer Training",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "research|barc summer training|barc.gov.in": {
    "category": "research",
@@ -577,12 +576,11 @@
   },
   "research|chennai mathematical institute summer programme|cmi.ac.in": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
    "from_url": "https://www.cmi.ac.in/",
    "name": "Chennai Mathematical Institute Summer Programme",
-   "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "outcome": "not_found",
+   "retry_after": "2027-01-09"
   },
   "research|csir-cdri summer training|cdri.res.in": {
    "category": "research",
@@ -634,12 +632,12 @@
   },
   "research|drdo internship|drdo.gov.in": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.drdo.gov.in/",
    "name": "DRDO Internship",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "research|embl summer student internships|embl.org": {
    "category": "research",
@@ -691,12 +689,12 @@
   },
   "research|harish-chandra research institute summer programme|hri.res.in": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.hri.res.in/",
    "name": "Harish-Chandra Research Institute Summer Programme",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "research|hkust summer research|hkust.edu.hk": {
    "category": "research",
@@ -716,12 +714,11 @@
   },
   "research|icgeb summer research|icgeb.org": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
    "from_url": "https://www.icgeb.org/",
    "name": "ICGEB Summer Research",
-   "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "outcome": "not_found",
+   "retry_after": "2027-01-09"
   },
   "research|icts summer programme|icts.res.in": {
    "category": "research",
@@ -789,12 +786,12 @@
   },
   "research|iiser pune summer programme|iiserpune.ac.in": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.iiserpune.ac.in/",
    "name": "IISER Pune Summer Programme",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "research|iiser thiruvananthapuram summer programme|iisertvm.ac.in": {
    "category": "research",
@@ -846,12 +843,11 @@
   },
   "research|iit kharagpur summer research|iitkgp.ac.in": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
    "from_url": "https://www.iitkgp.ac.in/",
    "name": "IIT Kharagpur Summer Research",
-   "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "outcome": "not_found",
+   "retry_after": "2027-01-09"
   },
   "research|iit madras summer fellowship programme|iitm.ac.in": {
    "category": "research",
@@ -887,12 +883,12 @@
   },
   "research|institute of physics bhubaneswar summer programme|iopb.res.in": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.iopb.res.in/",
    "name": "Institute of Physics Bhubaneswar Summer Programme",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "research|isi summer internship|isical.ac.in": {
    "category": "research",
@@ -920,12 +916,12 @@
   },
   "research|iucaa visiting students programme|iucaa.in": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.iucaa.in/",
    "name": "IUCAA Visiting Students Programme",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "research|jncasr summer research fellowship programme|jncasr.ac.in": {
    "basis": "organiser_domain",
@@ -974,13 +970,15 @@
    "retry_after": "2027-01-07"
   },
   "research|mitacs globalink research internship|mitacs.ca": {
+   "basis": "organiser_domain",
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
    "from_url": "https://www.mitacs.ca/",
+   "matched_name": "Mitacs Globalink Research Internship",
    "name": "Mitacs Globalink Research Internship",
-   "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "outcome": "confirmed",
+   "quote": "Globalink Research Internship for International Students",
+   "url": "https://www.mitacs.ca/our-programs/globalink-research-internship/"
   },
   "research|monash summer research|monash.edu": {
    "category": "research",
@@ -1088,12 +1086,12 @@
   },
   "research|sinp summer programme|saha.ac.in": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.saha.ac.in/",
    "name": "SINP Summer Programme",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "research|spark iit roorkee|iitr.ac.in": {
    "category": "research",
@@ -1113,12 +1111,12 @@
   },
   "research|stanford summer undergraduate research institute|ual.stanford.edu": {
    "category": "research",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://ual.stanford.edu/",
    "name": "Stanford Summer Undergraduate Research Institute",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "research|summer@epfl|summer.epfl.ch": {
    "category": "research",
@@ -1226,12 +1224,12 @@
   },
   "scholarships|aikyashree scholarship|wbmdfc.org": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://wbmdfc.org/",
    "name": "Aikyashree Scholarship",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|amsterdam merit scholarship|uva.nl": {
    "category": "scholarships",
@@ -1243,21 +1241,21 @@
   },
   "scholarships|australia awards india|australiaawards.gov.au": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.australiaawards.gov.au/",
    "name": "Australia Awards India",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|australia awards scholarships|australiaawards.gov.au": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.australiaawards.gov.au/",
    "name": "Australia Awards Scholarships",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|azim premji university scholarships|azimpremjiuniversity.edu.in": {
    "category": "scholarships",
@@ -1269,12 +1267,12 @@
   },
   "scholarships|begum hazrat mahal national scholarship|maef.nic.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://maef.nic.in/",
    "name": "Begum Hazrat Mahal National Scholarship",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|bharti foundation satya bharti scholarship|bhartifoundation.org": {
    "category": "scholarships",
@@ -1298,12 +1296,11 @@
   },
   "scholarships|cambridge trust scholarships|cambridgetrust.org": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
    "from_url": "https://www.cambridgetrust.org/",
    "name": "Cambridge Trust Scholarships",
-   "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "outcome": "not_found",
+   "retry_after": "2027-01-09"
   },
   "scholarships|cameron impact scholarship|bryancameroneducationfoundation.org": {
    "category": "scholarships",
@@ -1340,21 +1337,21 @@
   },
   "scholarships|chinese government scholarship (csc)|csc.edu.cn": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.csc.edu.cn/",
    "name": "Chinese Government Scholarship (CSC)",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|chinese government scholarship csc|csc.edu.cn": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.csc.edu.cn/",
    "name": "Chinese Government Scholarship CSC",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|clarendon scholarships|ox.ac.uk": {
    "category": "scholarships",
@@ -1401,12 +1398,12 @@
   },
   "scholarships|danish government scholarship|ufm.dk": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://ufm.dk/en",
    "name": "Danish Government Scholarship",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|dream award|scholarshipamerica.org": {
    "basis": "organiser_domain",
@@ -1421,12 +1418,12 @@
   },
   "scholarships|dst inspire scholarship for higher education (she)|online-inspire.gov.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://online-inspire.gov.in/",
    "name": "DST INSPIRE Scholarship for Higher Education (SHE)",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|eiffel excellence scholarship|campusfrance.org": {
    "basis": "organiser_domain",
@@ -1519,30 +1516,30 @@
   },
   "scholarships|himachal pradesh epass scholarships|hpepass.cgg.gov.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://hpepass.cgg.gov.in/",
    "name": "Himachal Pradesh ePASS Scholarships",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|iccr scholarships (study in india)|iccr.gov.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.iccr.gov.in/",
    "name": "ICCR Scholarships (Study in India)",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|indonesian knb scholarship|knb.kemdikbud.go.id": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://knb.kemdikbud.go.id/",
    "name": "Indonesian KNB Scholarship",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|infosys foundation stem stars|infosys.org": {
    "category": "scholarships",
@@ -1625,11 +1622,11 @@
   },
   "scholarships|kc mahindra scholarship for post graduate studies abroad|kcmet.org": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "from_url": "https://www.kcmet.org/",
+   "checked_at": "2026-12-10",
+   "from_url": "https://kcmet.org/",
    "name": "KC Mahindra Scholarship for Post Graduate Studies Abroad",
    "outcome": "not_found",
-   "retry_after": "2027-01-08"
+   "retry_after": "2027-01-09"
   },
   "scholarships|khelo india athlete scholarship|kheloindia.gov.in": {
    "category": "scholarships",
@@ -1687,12 +1684,12 @@
   },
   "scholarships|merit-cum-means scholarship for minorities|minorityaffairs.gov.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://minorityaffairs.gov.in/",
    "name": "Merit-cum-Means Scholarship for Minorities",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|mext japanese government scholarship|studyinjapan.go.jp": {
    "category": "scholarships",
@@ -1728,48 +1725,48 @@
   },
   "scholarships|national merit scholarship program|nationalmerit.org": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.nationalmerit.org/",
    "name": "National Merit Scholarship Program",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|national overseas scholarship (india)|nosmsje.gov.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://nosmsje.gov.in/",
    "name": "National Overseas Scholarship (India)",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|national overseas scholarship for sc students|nosmsje.gov.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.nosmsje.gov.in/",
    "name": "National Overseas Scholarship for SC Students",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|national overseas scholarship for st students|tribal.nic.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://tribal.nic.in/",
    "name": "National Overseas Scholarship for ST Students",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|national talent search examination|ncert.nic.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://ncert.nic.in/",
    "name": "National Talent Search Examination",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|norwegian quota scheme|hkdir.no": {
    "category": "scholarships",
@@ -1830,21 +1827,21 @@
   },
   "scholarships|post matric scholarship for st students|tribal.nic.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://tribal.nic.in/",
    "name": "Post Matric Scholarship for ST Students",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|power grid scholarship|powergrid.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.powergrid.in/",
    "name": "Power Grid Scholarship",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|pre-matric scholarship for minorities|minorityaffairs.gov.in": {
    "category": "scholarships",
@@ -1857,30 +1854,30 @@
   },
   "scholarships|prime minister's scholarship scheme (capf/rpf/ex-servicemen)|ksb.gov.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://ksb.gov.in/",
    "name": "Prime Minister's Scholarship Scheme (CAPF/RPF/Ex-servicemen)",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|prime minister's special scholarship scheme j&k and ladakh|aicte-india.org": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://www.aicte-india.org/",
    "name": "Prime Minister's Special Scholarship Scheme J&K and Ladakh",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|rajasthan scholarship portal|sje.rajasthan.gov.in": {
    "category": "scholarships",
-   "checked_at": "2026-12-09",
-   "fail_count": 1,
+   "checked_at": "2026-12-10",
+   "fail_count": 2,
    "from_url": "https://sje.rajasthan.gov.in/",
    "name": "Rajasthan Scholarship Portal",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-10"
+   "retry_after": "2026-12-12"
   },
   "scholarships|reliance foundation postgraduate scholarships|scholarships.reliancefoundation.org": {
    "category": "scholarships",
@@ -1990,6 +1987,14 @@
    "name": "Slovak National Scholarship Programme",
    "outcome": "not_found",
    "retry_after": "2027-01-08"
+  },
+  "scholarships|slovak national scholarship programme|scholarships.sk": {
+   "category": "scholarships",
+   "checked_at": "2026-12-10",
+   "from_url": "https://www.scholarships.sk/en/",
+   "name": "Slovak National Scholarship Programme",
+   "outcome": "not_found",
+   "retry_after": "2027-01-09"
   },
   "scholarships|swiss government excellence scholarships|sbfi.admin.ch": {
    "basis": "organiser_domain",
