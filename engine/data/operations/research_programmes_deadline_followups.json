@@ -31,10 +31,10 @@
  },
  "research-bench-www-ictp-it-aaf1f2": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-12",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-bench-www-janelia-org-de6641": {
   "outcome": "not_found",
@@ -171,10 +171,10 @@
  },
  "research-hub-admissions-kaust-edu-sa-study-internships-70c7bd": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-12",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hub-ai-google-research-800bdd": {
   "outcome": "not_found",
@@ -360,6 +360,12 @@
   "retry_after": "2026-12-09",
   "fail_count": 1
  },
+ "research-hub-www-engineering-unsw-edu-au-civil-engineering-study-with-us-e934dd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
+ },
  "research-hub-www-ggvc-com-ggv-nextgen-fellow-fd1f5f": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -456,10 +462,10 @@
  },
  "research-kaust-vsrp": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-12",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-lincoln-lab-internships": {
   "outcome": "not_found",
@@ -527,6 +533,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-nsf-reu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
+ },
  "research-nsf-reu-main": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -574,6 +586,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-reu-2349228-www-umb-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "research-reu-2349238-www-clarkson-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
   "method": 2
  },
  "research-reu-2349433-mathreu-uconn-edu": {
@@ -667,6 +691,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-reu-stanford-mse": {
+  "outcome": "found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "url": "https://mse.stanford.edu/academics-admissions/timelines-and-decisions"
+ },
  "research-reu-tufts-bio": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -704,8 +735,9 @@
  },
  "research-riken-ipa": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "research-riken-junior": {
   "outcome": "not_found",
