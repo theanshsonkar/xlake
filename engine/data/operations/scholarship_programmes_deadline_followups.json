@@ -115,8 +115,9 @@
  },
  "scholarship-erasmus-mundus-joint-masters": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "scholarship-finland-fgs": {
   "outcome": "not_found",
@@ -126,8 +127,9 @@
  },
  "scholarship-fulbright-foreign-student-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "scholarship-fulbright-nehru": {
   "outcome": "not_found",
@@ -162,6 +164,13 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
+ },
+ "scholarship-hkpfs": {
+  "outcome": "found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "url": "https://cerg1.ugc.edu.hk/hkpfs/apply.html"
  },
  "scholarship-hku-scholarships": {
   "outcome": "not_found",
@@ -338,8 +347,9 @@
  },
  "scholarship-sitaram-jindal": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "scholarship-smart": {
   "outcome": "not_found",
@@ -347,11 +357,24 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "scholarship-stipendium-hungaricum": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
+ },
  "scholarship-sweden-sisgp": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "scholarship-swiss-excellence": {
+  "outcome": "found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "url": "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
  },
  "scholarship-tata-trusts": {
   "outcome": "not_found",
@@ -457,8 +480,8 @@
  },
  "scholarships-bench-cscuk-fcdo-gov-uk-517b42": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
   "method": 2,
   "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/"
  },
@@ -656,6 +679,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-find-aalto-fi-7eeab9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
+ },
  "scholarships-hub-apps-grad-illinois-edu-fellowship-finder-7a2737": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -717,6 +746,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarships-hub-thielfellowship-org-41d873": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
   "method": 2
  },
  "scholarships-hub-www-computer-org-volunteering-awards-aee6f7": {
@@ -821,10 +856,23 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-hub-www-quadfellowship-org-aa9d11": {
+  "outcome": "found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "url": "https://www.quadfellowship.org/apply"
+ },
  "scholarships-hub-www-research-ibm-com-university-awards-9332fe": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarships-hub-www-schwarzmanscholars-org-cf9de8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
   "method": 2
  },
  "scholarships-hub-www-sigplan-org-awards-dissertation-837fde": {
@@ -832,6 +880,19 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "scholarships-hub-www-toptal-com-scholarships-166557": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "scholarships-hub-www-udacity-com-scholarships-474763": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "fail_count": 1
  },
  "scholarships-hub-www-wit-university-b19ba7": {
   "outcome": "not_found",
