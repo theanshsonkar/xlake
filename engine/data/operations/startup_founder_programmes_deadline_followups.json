@@ -7,13 +7,15 @@
  },
  "startup-a16z-speedrun": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "startup-aws-activate": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "startup-axilor": {
   "outcome": "not_found",
@@ -23,8 +25,9 @@
  },
  "startup-entrepreneurs-first": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
+  "method": 2,
   "url": "https://apply.joinef.com"
  },
  "startup-flat6labs": {
@@ -36,8 +39,9 @@
  },
  "startup-nsrcel-women-startup-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "startup-nvidia-inception": {
   "outcome": "fetch_failed",
@@ -89,10 +93,17 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "startup-yc-batch": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
+ },
  "startup-yc-startup-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "startup_founder-bench-startup-google-com-88271d": {
   "outcome": "not_found",
@@ -229,29 +240,29 @@
  },
  "startup_founder-hub-eranyc-com-39e2ca": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
   "method": 2,
   "url": "https://www.eranyc.com/apply/"
  },
  "startup_founder-hub-fi-co-4b4c62": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
   "method": 2,
   "url": "https://fi.co/program"
  },
  "startup_founder-hub-fi-co-s-denver-24cf9e": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
   "method": 2,
   "url": "https://fi.co/program"
  },
  "startup_founder-hub-fi-co-s-seattle-4a1dfa": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
   "method": 2,
   "url": "https://fi.co/program"
  },
@@ -378,8 +389,8 @@
  },
  "startup_founder-hub-www-oxygenaccelerator-com-36f23a": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
   "method": 2,
   "url": "https://www.oxygenaccelerator.com/cee-startups-apply-now-to-oxygen-accelerator/"
  },
