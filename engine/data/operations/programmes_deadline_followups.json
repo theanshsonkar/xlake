@@ -7,18 +7,21 @@
  },
  "apache-mentoring": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "c4gt": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "cncf-mentoring": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "djangonaut-space": {
   "outcome": "not_found",
@@ -46,23 +49,27 @@
  },
  "fossasia-codeheat": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "fossunited-hack": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "google-season-of-docs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "gssoc": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "hacktoberfest": {
   "outcome": "not_found",
@@ -71,13 +78,15 @@
  },
  "julia-summer-of-code": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "kubernetes-release-shadow": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "kwoc": {
   "outcome": "not_found",
@@ -87,13 +96,15 @@
  },
  "lfx-mentorship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "njack-woc": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "open-source-research-experience": {
   "outcome": "not_found",
@@ -103,34 +114,40 @@
  },
  "open_source-bench-gssoc-girlscript-tech-cc02db": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "open_source-bench-www-mediawiki-org-29a734": {
   "outcome": "blocked",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
-  "fail_count": 1
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "fail_count": 2
  },
  "open_source-hub-app-codeforgovtech-in-46f8bd": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "open_source-hub-ethereum-org-contributing-translation-program-8fb22d": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "open_source-hub-numfocus-org-programs-john-hunter-technology-fellowship-565dfe": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "open_source-hub-taione-org-fellowship-about-e2c2d9": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "open_source-hub-www-millenniumfellows-org-702885": {
   "outcome": "found",
@@ -141,13 +158,15 @@
  },
  "open_source-hub-www-openmainframeproject-org-all-projects-mentorship-program-0d9497": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "ospp": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "processing-foundation-fellowship": {
   "outcome": "not_found",
@@ -157,18 +176,21 @@
  },
  "rails-girls-summer-of-code": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "summer-of-bitcoin": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "summer-of-nix": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "xorg-evoc": {
   "outcome": "not_found",

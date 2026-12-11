@@ -286,6 +286,21 @@
  },
  {
   "allowed_path_hints": [
+   "academics/research/research-experience-undergraduate-students"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349238",
+  "official_url": "https://www.clarkson.edu/academics/research/research-experience-undergraduate-students",
+  "organizer": "Clarkson University",
+  "programme_id": "research-reu-2349238-www-clarkson-edu",
+  "programme_name": "REU Site: Undergraduate Research in Sensor Development (Design, Manufacture, Analysis) and Implementation Pipeline",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349238",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "camp-reu/index.shtml"
   ],
   "check_cadence": "monthly",
@@ -297,6 +312,51 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2348984",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education/undergraduate-research-program/reu-program-alumni"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447694",
+  "official_url": "https://www.cshl.edu/education/undergraduate-research-program/reu-program-alumni/",
+  "organizer": "Cold Spring Harbor Laboratory",
+  "programme_id": "research-reu-2447694-www-cshl-edu",
+  "programme_name": "REU Site: CSHL NSF-REU Bioinformatics and Computational Neuroscience Summer Undergraduate Program",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447694",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/smart/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447437",
+  "official_url": "https://www.fau.edu/research/smart/reu/",
+  "organizer": "Florida Atlantic University",
+  "programme_id": "research-reu-2447437-www-fau-edu",
+  "programme_name": "REU Site: CNS: Sensing and Smart Systems",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447437",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "chemistry/research/reu/index.shtml"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447503",
+  "official_url": "https://www.jmu.edu/chemistry/research/reu/index.shtml",
+  "organizer": "James Madison University",
+  "programme_id": "research-reu-2447503-www-jmu-edu",
+  "programme_name": "REU Site: A Summer Research Program that Integrates Deaf, Hearing and Sign Language Interpreting Students to Advance Chemistry Research and to Enhance",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447503",
   "source_kind": "official"
  },
  {
@@ -331,6 +391,51 @@
  },
  {
   "allowed_path_hints": [
+   "academics/engineering-and-computing-sciences/research/research-experiences-for-undergraduates-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447577",
+  "official_url": "https://www.nyit.edu/academics/engineering-and-computing-sciences/research/research-experiences-for-undergraduates-reu/",
+  "organizer": "New York Institute of Technology",
+  "programme_id": "research-reu-2447577-www-nyit-edu",
+  "programme_name": "REU Site: Computing and Engineering for Safe and Healthy Digital Environment",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447577",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academic-offices/science-and-technology/computer-science/undergraduate-research.aspx"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447041",
+  "official_url": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/undergraduate-research.aspx",
+  "organizer": "Salisbury University",
+  "programme_id": "research-reu-2447041-www-salisbury-edu",
+  "programme_name": "REU Site: EXERCISE - Explore Emerging Computing in Science and Engineering",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447041",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447670",
+  "official_url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu",
+  "organizer": "Southern Methodist University",
+  "programme_id": "research-reu-2447670-www-smu-edu",
+  "programme_name": "REU Site: Advancing Data Science in the Public Interest",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447670",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "academics/sciences/computer-science-engineering-technology/reu.html"
   ],
   "check_cadence": "monthly",
@@ -346,6 +451,21 @@
  },
  {
   "allowed_path_hints": [
+   "science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349228",
+  "official_url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities/",
+  "organizer": "University of Massachusetts Boston",
+  "programme_id": "research-reu-2349228-www-umb-edu",
+  "programme_name": "REU Site: Research Experiences in Integrative and Evolutionary Biology",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349228",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "lifesciences/moereu"
   ],
   "check_cadence": "monthly",
@@ -357,6 +477,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2244087",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "biological-environmental-earth-sciences/reu-gulf-coastal-plain/index.php"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349627",
+  "official_url": "https://www.usm.edu/biological-environmental-earth-sciences/reu-gulf-coastal-plain/index.php",
+  "organizer": "University of Southern Mississippi",
+  "programme_id": "research-reu-2349627-www-usm-edu",
+  "programme_name": "REU Site: Gulf Coastal Plain Ecology",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349627",
   "source_kind": "official"
  },
  {

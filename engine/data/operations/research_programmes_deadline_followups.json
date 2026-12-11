@@ -31,10 +31,10 @@
  },
  "research-bench-www-ictp-it-aaf1f2": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-12",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-bench-www-janelia-org-de6641": {
   "outcome": "not_found",
@@ -80,13 +80,15 @@
  },
  "research-bnl-suli": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-cern-doctoral": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-cern-openlab-prog": {
   "outcome": "not_found",
@@ -100,8 +102,9 @@
  },
  "research-cern-technical-student": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-daad-rise-germany": {
   "outcome": "found",
@@ -126,8 +129,9 @@
  },
  "research-embl-ebi-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-embl-epfl-phd": {
   "outcome": "found",
@@ -137,33 +141,40 @@
  },
  "research-epa-orise": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-eth-zurich-summer-research-fellowship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-find-auth0-com-d4c671": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-find-cc-nih-gov-524de4": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hbcse-nius": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-admissions-kaust-edu-sa-study-internships-70c7bd": {
-  "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "outcome": "blocked",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "fail_count": 2
  },
  "research-hub-ai-google-research-800bdd": {
   "outcome": "not_found",
@@ -173,28 +184,33 @@
  },
  "research-hub-blog-google-technology-research-0906a3": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-blog-google-technology-research-4b0da1": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-blog-google-technology-research-815346": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-cohere-com-research-scholars-program-586f4f": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-eng-en-site-nthu-edu-tw-p-412-1060-3215-php-d15ff3": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-huggingface-co-coherelabs-65fbae": {
   "outcome": "not_found",
@@ -204,28 +220,33 @@
  },
  "research-hub-japan-internships-com-9490c4": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-nigintern-nig-ac-jp-1e26aa": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-research-google-50efb5": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-researcher-watson-ibm-com-researcher-view-group-subpage-php-e64921": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-rig-internships-de-b856a1": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-sure-gatech-edu-apply-400d26": {
   "outcome": "found",
@@ -235,33 +256,45 @@
  },
  "research-hub-swiss-sspp-program-phys-ethz-ch-374d1c": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-thielfellowship-org-41d873": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-hub-tusur-ru-en-research-762ad3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-websim-worldquantchallenge-com-en-cms-a7c16f": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-www-8vc-com-fellowships-8396f8": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-www-aalto-fi-en-aalto-science-institute-9a782f": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-www-aises-org-content-aire-57a382": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-www-amazon-jobs-jobs-10585615-6e323d": {
   "outcome": "not_found",
@@ -317,14 +350,21 @@
  },
  "research-hub-www-codingitforward-com-fellowship-1a937f": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-www-crg-eu-en-content-04a66c": {
   "outcome": "blocked",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-09",
   "fail_count": 1
+ },
+ "research-hub-www-engineering-unsw-edu-au-civil-engineering-study-with-us-e934dd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "research-hub-www-ggvc-com-ggv-nextgen-fellow-fd1f5f": {
   "outcome": "not_found",
@@ -334,8 +374,9 @@
  },
  "research-hub-www-ipam-ucla-edu-programs-student-research-programs-609661": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-www-isical-ac-in-rcbose-internship-f53b91": {
   "outcome": "not_found",
@@ -350,13 +391,21 @@
  },
  "research-hub-www-research-gov-research-web-986731": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-www-research-ibm-com-university-awards-9332fe": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-hub-www-ugc-ac-in-ef-434256": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb": {
   "outcome": "not_found",
@@ -366,13 +415,15 @@
  },
  "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-a96d55": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-hub-www-ugc-ac-in-oldpdf-xplanpdf-fc020c": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-ias-srfp-main": {
   "outcome": "not_found",
@@ -381,8 +432,9 @@
  },
  "research-icts-summer-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-iitk-surge": {
   "outcome": "found",
@@ -392,48 +444,58 @@
  },
  "research-iitm-summer": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-imperial-urop": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-jsps-summer": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-kaust-vsrp": {
-  "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "outcome": "blocked",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "fail_count": 2
  },
  "research-lincoln-lab-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-microsoft-research-india-internship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-mitacs-accelerate": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-msr-india-academic": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-nasa-jpl-internships": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-10",
+  "method": 2,
   "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program"
  },
  "research-nasa-nspires": {
@@ -444,8 +506,9 @@
  },
  "research-nih-cc-sip": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-nist-surf": {
   "outcome": "not_found",
@@ -460,13 +523,21 @@
  },
  "research-nserc-usra": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-nsf-ire": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-nsf-reu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "research-nsf-reu-main": {
   "outcome": "not_found",
@@ -476,18 +547,21 @@
  },
  "research-orise-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-ornl-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-pnnl-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-2050828-buee-blog-brooklyn-edu": {
   "outcome": "found",
@@ -514,10 +588,23 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-reu-2349228-www-umb-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "research-reu-2349238-www-clarkson-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
+ },
  "research-reu-2349433-mathreu-uconn-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-2349611-drums-wordpress-ncsu-edu": {
   "outcome": "not_found",
@@ -540,8 +627,9 @@
  },
  "research-reu-asu-onsa": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-brandeis-mrsec": {
   "outcome": "not_found",
@@ -557,23 +645,27 @@
  },
  "research-reu-cpp-bigdata": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-csi-cuny": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-cu-math": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-isnap-nd": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-iu-animalbehavior": {
   "outcome": "not_found",
@@ -583,23 +675,34 @@
  },
  "research-reu-psu-geopeers": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-psu-physics": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-stanford-med": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-reu-stanford-mse": {
+  "outcome": "found",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
+  "method": 2,
+  "url": "https://mse.stanford.edu/academics-admissions/timelines-and-decisions"
  },
  "research-reu-tufts-bio": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-uah-math": {
   "outcome": "not_found",
@@ -614,28 +717,33 @@
  },
  "research-reu-umces": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-ut-astronomy": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-reu-utexas-esi": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-riken-ipa": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-24",
+  "method": 2
  },
  "research-riken-junior": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-spar-research": {
   "outcome": "not_found",
@@ -652,27 +760,32 @@
  },
  "research-stanford-surf": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-surf-uab-medicine": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-ucar-sparc": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-utaustin-fri": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  },
  "research-wellcome-vacation": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-09",
+  "retry_after": "2026-12-23",
+  "method": 2
  }
 }
