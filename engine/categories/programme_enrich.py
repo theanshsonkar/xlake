@@ -1126,18 +1126,6 @@ def extract_program_dates(text: str, today: Optional[date] = None) -> Tuple[Opti
     return None, None
 
 
-_PDF_LINK = re.compile(r"\.pdf(?:$|[?#])", re.I)
-_PDF_LABEL = re.compile(r"\b(?:deadline|brochure|call for applications?|application (?:guide|guidelines|form)|guidelines|announcement|notification|advert)", re.I)
-
-
-def find_pdf_application_doc(links: Optional[List[Tuple[str, str]]], base_url: str) -> Optional[Tuple[str, str]]:
-    """A PDF labelled deadline/brochure/call: recorded as a link only, never parsed."""
-    for label, href in links or []:
-        if href and _PDF_LINK.search(href) and _PDF_LABEL.search((label or "") + " " + href):
-            return clean_text(label), urljoin(base_url, href)
-    return None
-
-
 _RECURRING = re.compile(
     r"\b(?:annual(?:ly)?|each year|every year|yearly|next (?:year|cycle|round|intake|cohort)|upcoming (?:cycle|round|intake|cohort)|"
     r"applications? (?:will )?(?:re-?open|open again|open in)|check back|stay tuned|future (?:cycles?|cohorts?|rounds?)|"
@@ -1344,12 +1332,9 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     out["source_kind"] = source_kind(url)
     if links:
         apply_link = find_application_link(links, url, final_url)
+        # No Apply link: the official page stays the action link. A PDF found by its label
+        # (holiday notices, director appointments, passport guides) is never the application.
         if apply_link:
             out["application_url"] = apply_link[1]
             out["_application_label"] = apply_link[0]
-        else:
-            pdf = find_pdf_application_doc(links, base)
-            if pdf:
-                out["application_url"] = pdf[1]
-                out["_application_label"] = pdf[0]
     return out

@@ -170,6 +170,18 @@ def pick_url(*urls: Any) -> Optional[str]:
     return next((u for u in urls if not serving_quality.is_auth_url(u)), urls[0] if urls else None)
 
 
+_PDF_URL = re.compile(r"\.pdf(?:$|[?#])", re.I)
+
+
+def programme_apply_url(application_url: Any, url: Optional[str]) -> Optional[str]:
+    """A programme's apply link: its application URL unless that is a PDF other than the official
+    page itself (a stored label-matched PDF is a document, not an application: holiday notices,
+    guidebooks, a city's poster), else the official page."""
+    if isinstance(application_url, str) and _PDF_URL.search(application_url) and application_url != url:
+        application_url = None
+    return pick_url(application_url, url)
+
+
 def clean_logo(url: Any) -> Optional[str]:
     """Logo URL unless it is hosted by a job board / aggregator."""
     if not isinstance(url, str) or not url.startswith(("http://", "https://")):
@@ -363,7 +375,7 @@ def map_programme(row: dict) -> Dict[str, Any]:
         "org": real_org_name(ps._display_company(row), row.get("organiser"), row.get("site_name"),
                              row.get("og_site_name")),
         "logo": clean_logo(row.get("logo_url")),
-        "url": url, "apply_url": pick_url(row.get("application_url"), url),
+        "url": url, "apply_url": programme_apply_url(row.get("application_url"), url),
         "opens": None if predicted else _dated_opens(row),  # last cycle's opening is history
         "last_deadline": own_last,
         "next_cycle": next_cycle,
