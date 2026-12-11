@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from core import fts_rowids  # noqa: E402
 from crawler import pagerow  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline.sync_d1 import API, COST, TOUCH_AFTER, Client, D1Error, _pack, _parse, clean_token  # noqa: E402
@@ -28,6 +29,7 @@ COLUMNS = ("id", "url", "site", "title", "org", "kind", "tags", "status", "statu
            "first_seen", "last_checked", "h")
 HASH_COLS = tuple(c for c in COLUMNS if c not in ("last_checked", "first_seen", "h"))
 FTS_COLS = ("title", "org", "summary", "kind", "tags")
+FTS_TABLE = "pages_fts"  # id is UNINDEXED: delete its rows by rowid (core.fts_rowids)
 PENDING_FILE = "pages-pending.jsonl"
 PENDING_CAP = 50000
 PROGRAMME_KINDS = ("fellowship", "scholarship", "grant", "internship", "hackathon", "accelerator")
@@ -69,11 +71,16 @@ class Stats:
         self.writes = 0
         self.reported = 0
         self.pending: List[dict] = []
+        self.rows_read = 0  # D1 rows scanned reading the run's existing rows (billed; Client.rows_read)
+        self.rows_read_fts_map = 0  # rows scanned reading the FTS id -> rowid map (core.fts_rowids)
+        self.rows_read_writes = 0  # rows D1 charged as read while running the write statements
 
     def line(self, dry: bool) -> str:
-        return "pages sync: rows=%d insert=%d update=%d touch=%d delete=%d deferred=%d writes=%d pending=%d dry_run=%s" % (
-            self.rows, self.c["insert"], self.c["update"], self.c["touch"], self.c["delete"],
-            self.c["deferred"], self.writes, len(self.pending), str(bool(dry)).lower())
+        return ("pages sync: rows=%d insert=%d update=%d touch=%d delete=%d deferred=%d writes=%d pending=%d "
+                "rows_read=%d rows_read_fts_map=%d rows_read_writes=%d dry_run=%s" % (
+                    self.rows, self.c["insert"], self.c["update"], self.c["touch"], self.c["delete"],
+                    self.c["deferred"], self.writes, len(self.pending), self.rows_read, self.rows_read_fts_map,
+                    self.rows_read_writes, str(bool(dry)).lower()))
 
 
 def value_group(r: Dict[str, Any]) -> int:
@@ -129,22 +136,30 @@ def merge_pending(rows: List[dict], dead_ids: List[str], pending: List[dict]) ->
 
 
 def _fts_insert(r: Dict[str, Any]) -> str:
-    return "INSERT INTO pages_fts (id, %s) VALUES (%s, %s);" % (
-        ", ".join(FTS_COLS), ex.lit(r["id"]), ", ".join(ex.lit(r.get(c)) for c in FTS_COLS))
+    return "INSERT INTO %s (id, %s) VALUES (%s, %s);" % (
+        FTS_TABLE, ", ".join(FTS_COLS), ex.lit(r["id"]), ", ".join(ex.lit(r.get(c)) for c in FTS_COLS))
 
 
-def _sql(kind: str, r: Dict[str, Any], h: str = "") -> List[str]:
+def needs_fts_delete(kind: str, r: Dict[str, Any]) -> bool:
+    """A removal, or an update that changes FTS text: its old FTS rows must go."""
+    return kind == "delete" or (kind == "update" and bool(r.get("_fts")))
+
+
+def _sql(kind: str, r: Dict[str, Any], h: str, fts_map: Dict[str, List[int]]) -> List[str]:
+    """``fts_map`` is pages_fts id -> rowids (core.fts_rowids.read_map); FTS rows are deleted
+    by rowid only, never filtered by the UNINDEXED id (a full scan)."""
     lit, i = ex.lit, ex.lit(r["id"])
+    old_fts = fts_rowids.delete_sql(FTS_TABLE, i, fts_map.get(r["id"], []))
     if kind == "delete":
-        return ["DELETE FROM pages WHERE id = %s;" % i, "DELETE FROM pages_fts WHERE id = %s;" % i]
+        return ["DELETE FROM pages WHERE id = %s;" % i] + old_fts
     if kind == "touch":
         return ["UPDATE pages SET last_checked = %s WHERE id = %s;" % (lit(r["last_checked"]), i)]
     if kind == "update":
         cols = [c for c in COLUMNS if c not in ("id", "first_seen", "h")]
         sets = ", ".join("%s = %s" % (c, lit(r.get(c))) for c in cols) + ", h = %s" % lit(h)
         out = ["UPDATE pages SET %s WHERE id = %s;" % (sets, i)]
-        if r.get("_fts"):
-            out += ["DELETE FROM pages_fts WHERE id = %s;" % i, _fts_insert(r)]
+        if needs_fts_delete(kind, r):
+            out += old_fts + [_fts_insert(r)]
         return out
     full = dict(r, first_seen=r["last_checked"], h=h)
     return ["INSERT INTO pages (%s) VALUES (%s);" % (", ".join(COLUMNS), ", ".join(lit(full.get(c)) for c in COLUMNS)),
@@ -234,6 +249,7 @@ def sync(rows: List[dict], dead_ids: List[str], client, db: str = "xlake-communi
         rows = merge_pending(rows, dead_ids, pending_rows)
     existing: Dict[str, dict] = {}
     ids = [r["id"] for r in rows] + list(dead_ids)
+    read_before = getattr(client, "rows_read", 0)
     if not dry_run:
         ensure_db(client, db)
         for stmt in SCHEMA:
@@ -245,13 +261,22 @@ def sync(rows: List[dict], dead_ids: List[str], client, db: str = "xlake-communi
         except D1Error as e:  # db or table not created yet: everything is new
             log("pages sync: dry-run could not read %s (%s); assuming empty" % (db, str(e)[:80]))
     items, st = plan(rows, dead_ids, existing, max_writes)
+    st.rows_read = getattr(client, "rows_read", 0) - read_before
+    fts_map: Dict[str, List[int]] = {}
+    if any(needs_fts_delete(kind, r) for kind, r, _ in items):
+        before = getattr(client, "rows_read", 0)
+        # A bounded read (one pass of pages_fts), in dry runs too so they report the real cost.
+        fts_map = fts_rowids.read_map(lambda sql, params: client.query(db, sql, params)[0], FTS_TABLE)
+        st.rows_read_fts_map = getattr(client, "rows_read", 0) - before
     if not dry_run:
+        before = getattr(client, "rows_read", 0)
         stmts: List[str] = []
         for kind, r, h in items:
-            stmts.extend(_sql(kind, r, h))
+            stmts.extend(_sql(kind, r, h, fts_map))
         for chunk in _pack(stmts):
             _, w = client.query(db, chunk)
             st.reported += w
+        st.rows_read_writes = getattr(client, "rows_read", 0) - before
     return st
 
 
