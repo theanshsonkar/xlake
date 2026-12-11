@@ -112,9 +112,18 @@ def _finder_seeds_kept(stem: str, seeds: list, taken_urls: set) -> list:
             and not _merge_seed_filter_reason(stem, seed.get("programme_name"), seed.get("official_url"))]
 
 
+def generated_seeds_dir() -> Optional[str]:
+    """The generated-seed registry directory (``XLAKE_GENERATED_SEEDS_DIR``), or None when unset.
+
+    One rule for reading and writing: without the setting no generated seed is loaded and none is
+    persisted (dead strikes, routed research seeds), so a local run or a test never rewrites the
+    committed registry. The CI workflows always set it."""
+    return os.environ.get(GENERATED_SEEDS_ENV, "").strip() or None
+
+
 def load_generated_seeds(stem: str) -> tuple:
     """Load an optional canonical generated-seed registry for a category."""
-    generated_dir = os.environ.get(GENERATED_SEEDS_ENV, "").strip()
+    generated_dir = generated_seeds_dir()
     if not generated_dir:
         return ()
     seeds = []
@@ -2567,9 +2576,9 @@ def _fetch_with_404_retry(fetch: Callable[[str], str], url: str):
 
 def _update_generated_dead_strikes(config: ProgrammeConfig, observations: Iterable[Dict]) -> None:
     """Persist consecutive generated-seed 404/DNS failures for hub generation."""
-    generated_dir = os.environ.get(GENERATED_SEEDS_ENV, "").strip()
+    generated_dir = generated_seeds_dir()
     if not generated_dir:
-        generated_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", "operations", "generated_seeds"))
+        return
     stem = {"fellowship": "fellowships", "scholarship": "scholarships", "grant": "grants"}.get(config.category, config.category)
     path = os.path.join(generated_dir, stem + ".json")
     if not os.path.isfile(path):
@@ -2614,11 +2623,9 @@ def _merge_routed_research_seeds(seeds: Iterable[Dict]) -> None:
         from categories.hub_seeds import merge_generated_seeds
     except ImportError:  # pragma: no cover - supports package-root imports
         from engine.categories.hub_seeds import merge_generated_seeds
-    generated_dir = os.environ.get(GENERATED_SEEDS_ENV, "").strip()
+    generated_dir = generated_seeds_dir()
     if not generated_dir:
-        generated_dir = os.path.abspath(os.path.join(
-            os.path.dirname(__file__), "..", "data", "operations", "generated_seeds",
-        ))
+        return
     merge_generated_seeds(
         "research", routed, os.path.join(generated_dir, "research.json"),
         raw_links=len(routed), admitted=len(routed), successful_fetches=0,
