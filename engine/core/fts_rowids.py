@@ -22,13 +22,20 @@ Query = Callable[[str, list], List[dict]]
 
 def read_map(query: Query, table: str, page: int = PAGE) -> Dict[str, List[int]]:
     """{id: [rowid, ...]} for every row of the FTS ``table``, read in rowid order with
-    keyset pagination (``rowid > last``), so the whole read costs one pass of the table.
+    keyset pagination, so the whole read costs one pass of the table.
+
+    Read from the FTS5 content shadow table ``<table>_content`` (``id`` = the FTS rowid,
+    ``c0`` = the first declared column, our ``id``): an ordinary rowid table that D1 bills
+    one row per row, where a pass over the virtual table bills ~3.7 (measured 2026-12-11:
+    149k rows read for ~40k FTS rows). Requires ``id`` to stay the first FTS column
+    (export_d1 SCHEMA, sync_pages_d1 schema).
+
     An id can hold several rowids (duplicates left by past bugs); all are kept so all
     are deleted."""
     out: Dict[str, List[int]] = {}
     last = _MIN_ROWID
     while True:
-        rows = query("SELECT rowid AS rid, id FROM %s WHERE rowid > ? ORDER BY rowid LIMIT %d"
+        rows = query("SELECT id AS rid, c0 AS id FROM %s_content WHERE id > ? ORDER BY id LIMIT %d"
                      % (table, page), [last])
         for r in rows:
             out.setdefault(r["id"], []).append(int(r["rid"]))
