@@ -348,10 +348,10 @@
  },
  "scholarship-rice-scholars": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarship-shiv-nadar": {
   "outcome": "not_found",
@@ -843,6 +843,13 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "scholarships-hub-wtp-mit-edu-b0615e": {
+  "outcome": "found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "url": "https://wtp.mit.edu/wtp-me-key-dates/"
+ },
  "scholarships-hub-www-chinesescholarshipcouncil-com-be8456": {
   "outcome": "not_found",
   "checked_on": "2026-12-11",
@@ -997,6 +1004,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-hub-www-pdsoros-org-070a3e": {
+  "outcome": "found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "url": "https://pdsoros.org/apply"
+ },
  "scholarships-hub-www-peointernational-org-psa-eligibility-requirements-b8942e": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1042,10 +1056,10 @@
  },
  "scholarships-hub-www-udacity-com-scholarships-474763": {
   "outcome": "blocked",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-13",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-hub-www-wit-university-b19ba7": {
   "outcome": "not_found",
