@@ -25,17 +25,17 @@
  },
  "startup-entrepreneurs-first": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
   "method": 2,
   "url": "https://apply.joinef.com"
  },
  "startup-flat6labs": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup-nsrcel-women-startup-program": {
   "outcome": "not_found",
@@ -45,10 +45,10 @@
  },
  "startup-nvidia-inception": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup-pioneer": {
   "outcome": "not_found",
@@ -76,10 +76,10 @@
  },
  "startup-techstars": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup-village-global": {
   "outcome": "not_found",
@@ -105,6 +105,12 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "startup_founder-bench-alchemistaccelerator-com-8af5d4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "startup_founder-bench-startup-google-com-88271d": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -125,10 +131,10 @@
  },
  "startup_founder-bench-www-microsoft-com-bcbb25": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-find-ati-utexas-edu-79deb8": {
   "outcome": "not_found",
@@ -240,29 +246,29 @@
  },
  "startup_founder-hub-eranyc-com-39e2ca": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
   "method": 2,
   "url": "https://www.eranyc.com/apply/"
  },
  "startup_founder-hub-fi-co-4b4c62": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
   "method": 2,
   "url": "https://fi.co/program"
  },
  "startup_founder-hub-fi-co-s-denver-24cf9e": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
   "method": 2,
   "url": "https://fi.co/program"
  },
  "startup_founder-hub-fi-co-s-seattle-4a1dfa": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
   "method": 2,
   "url": "https://fi.co/program"
  },
@@ -364,10 +370,10 @@
  },
  "startup_founder-hub-www-microsoftaccelerator-com-locations-berlin-d955c6": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-hub-www-newventuresbc-com-ef463f": {
   "outcome": "not_found",
@@ -389,8 +395,8 @@
  },
  "startup_founder-hub-www-oxygenaccelerator-com-36f23a": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
   "method": 2,
   "url": "https://www.oxygenaccelerator.com/cee-startups-apply-now-to-oxygen-accelerator/"
  },
