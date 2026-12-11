@@ -378,13 +378,17 @@
  },
  {
   "programme_id": "scholarship-nsp-portal",
-  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_at": "2026-12-11T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2027-01-22",
+  "recheck_after": "2026-12-31",
   "official_url": "https://scholarships.gov.in/",
   "official_evidence": {
    "status": {
     "quote": "The Portal is open for Academic year 2026-27 from 1'st June 2026 onwards.",
+    "url": "https://scholarships.gov.in/"
+   },
+   "deadline": {
+    "quote": "Closing dates for student application is 31-12-2026 and closing date for institute verification is : 15-01-2027",
     "url": "https://scholarships.gov.in/"
    }
   },
@@ -392,8 +396,9 @@
   "organizer": "Government of India",
   "programme_status": "open",
   "region": "India",
-  "summary": "Government of India portal for central and state scholarships, open for academic year 2026-27 since 1 June 2026. Closing dates differ by scheme.",
-  "verification_note": "Closing dates differ by scheme; see each NSP scheme record for its dates."
+  "summary": "Government of India portal for central and state scholarships, open for academic year 2026-27 since 1 June 2026. Student applications for the open central schemes close 31 December 2026.",
+  "verification_note": "Closing dates differ by scheme; 31-12-2026 is the student closing date the portal states for its open central schemes (checked 2026-12-11).",
+  "deadline": "2026-12-31"
  },
  {
   "programme_id": "scholarship-eiffel",
