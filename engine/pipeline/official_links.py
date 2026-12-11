@@ -15,7 +15,17 @@ categories and the jobs/internships shards share one rule and one runner:
      candidate, is checked within the run's fetch cap: never-checked rows before retries, then
      stored candidate first, then nearest deadline; candidates read from the listing page; at most
      ``PER_ROW`` candidate pages per row; robots respected.
-  5. A site that refuses us (HTTP 429 once, or HTTP 403 twice with no successful read in the run;
+  5. Fallback for hackathon rows when the listing gives no confirmed link (blocked, failed, no candidate, or its
+     candidates did not confirm): the event's own domain guessed from its title, organiser and
+     listing slug (``core/event_domains``). Each guessed host is resolved in DNS first (no HTTP
+     request for a name that does not exist; at most ``GUESS_DNS_CAP`` lookups per run), at most
+     ``GUESS_PER_ROW`` existing hosts are fetched within the same run cap, and a page counts only
+     through ``event_domains.confirm_guess`` (``confirm`` plus the parked, host-mention, event-year
+     and organiser-or-date guards). The final URL after redirects is what is confirmed and stored.
+     A row whose listing is blocked and whose guesses fetched nothing keeps ``host_blocked`` (no
+     record); one whose guessed pages were read but did not confirm is ``not_confirmed`` with
+     ``reason`` ``listing_host_blocked``.
+  6. A site that refuses us (HTTP 429 once, or HTTP 403 twice with no successful read in the run;
      counted per registrable domain) is blocked for the rest of the run, like robots: rows behind
      it are not fetched (``host_blocked``) and keep their record. Nothing is bypassed.
 
@@ -25,21 +35,28 @@ Outcomes (``official_link.outcome``) and when the row is looked at again (``retr
 ``fail_count`` and the last ``reason`` are stored). A failed or blocked fetch never changes
 liveness (this module never touches lifecycle fields) and never removes an official link.
 
-Env: ``XLAKE_OFFICIAL_LINK_FETCHES`` (fetch cap per run per shard, default 60),
-``XLAKE_OFFICIAL_LINK_DELAY`` (seconds between fetches, default 1.0).
+Env: ``XLAKE_OFFICIAL_LINK_FETCHES`` (fetch cap per run per shard, default 60, shared by listing,
+candidate and guessed pages), ``XLAKE_OFFICIAL_LINK_DELAY`` (seconds between fetches, default 1.0).
 """
 from __future__ import annotations
 
 import os
+import socket
 import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
-from core import aggregators, lifecycle
+from core import aggregators, event_domains, lifecycle
 from core import official_link as ol
 
 DEFAULT_CAP = 60
 PER_ROW = 2
+GUESS_PER_ROW = 2        # guessed event-domain pages fetched per row
+GUESS_DNS_CAP = 400      # DNS lookups for guessed hosts per run per shard
+DNS_TIMEOUT = 3.0
+GUESS_KEYS = ("guess_rows", "guess_no_label", "guess_no_dns", "guess_dns", "guess_fetched", "guess_confirmed",
+              "guess_not_confirmed")
 RETRY_DAYS = {"not_confirmed": 30, "no_candidate": 30, "robots_blocked": 30}
 MAX_BACKOFF_DAYS = 30
 OUTCOMES = ("confirmed", "not_confirmed", "no_candidate", "fetch_failed", "robots_blocked")
@@ -73,6 +90,19 @@ def default_fetch(url: str) -> FetchResult:
     if cached:
         return 200, url, cached[0], None
     return webfetch.fetch_page(url)
+
+
+_DNS_POOL = ThreadPoolExecutor(max_workers=4)
+
+
+def default_resolve(host: str) -> bool:
+    """True when ``host`` resolves in DNS (a timeout or any error is False). No HTTP request."""
+    try:
+        return bool(_DNS_POOL.submit(socket.getaddrinfo, host, 443).result(timeout=DNS_TIMEOUT))
+    except (OSError, FutureTimeout, UnicodeError):
+        return False
+    except Exception:  # noqa: BLE001 - a lookup error is "does not resolve", never a crash
+        return False
 
 
 # --------------------------------------------------------------------------- row accessors
@@ -183,12 +213,12 @@ def record_outcome(row: Dict, outcome: str, checked_at: str, today: date, listin
     """Store the result. Only ``confirmed`` changes links; failures only set a retry date."""
     prev = _record(row)
     rec: Dict[str, Any] = {"outcome": outcome, "checked_at": checked_at, "listing": listing}
-    tried = [u for u in tried if u][:PER_ROW + 1]
+    tried = [u for u in tried if u][:PER_ROW + GUESS_PER_ROW + 1]
     if tried:
         rec["tried"] = tried
     if outcome == "confirmed" and evidence:
-        rec.update({k: evidence[k] for k in ("url", "quote", "deadline", "organiser_basis", "title_tokens")
-                    if k in evidence})
+        rec.update({k: evidence[k] for k in ("url", "quote", "deadline", "organiser_basis", "title_tokens",
+                                             "candidate_source", "guess_basis") if k in evidence})
     elif outcome == "fetch_failed":
         fails = int(prev.get("fail_count") or 0) + 1 if prev.get("outcome") == "fetch_failed" else 1
         rec["fail_count"] = fails
@@ -196,6 +226,8 @@ def record_outcome(row: Dict, outcome: str, checked_at: str, today: date, listin
             rec["reason"] = reason
         rec["retry_after"] = (today + timedelta(days=backoff_days(fails))).isoformat()
     else:
+        if reason:
+            rec["reason"] = reason
         rec["retry_after"] = (today + timedelta(days=RETRY_DAYS.get(outcome, 30))).isoformat()
     row["official_link"] = rec
     if outcome == "confirmed":
@@ -230,8 +262,12 @@ class _Fetcher:
     blocked for the rest of the run and never fetched again in it)."""
 
     def __init__(self, fetch: Callable[[str], FetchResult], cap: int, delay: float,
-                 sleep: Callable[[float], None]):
+                 sleep: Callable[[float], None], resolve: Callable[[str], bool] = default_resolve,
+                 dns_cap: Optional[int] = None):
         self.fetch, self.cap, self.delay, self.sleep = fetch, cap, delay, sleep
+        self.resolve, self.dns_cap = resolve, GUESS_DNS_CAP if dns_cap is None else dns_cap
+        self.dns_lookups = 0
+        self.final_url = ""      # final URL (after redirects) of the last successful read
         self.fetches = 0
         self.refusals: Dict[str, int] = {}
         self.read_ok: set = set()
@@ -248,6 +284,16 @@ class _Fetcher:
     def is_blocked(self, url: Optional[str]) -> bool:
         return bool(url) and self.domain(url) in self.blocked
 
+    def resolves(self, host: str) -> Optional[bool]:
+        """DNS check for a guessed host; None when the run's lookup cap is spent."""
+        if self.dns_lookups >= self.dns_cap:
+            return None
+        self.dns_lookups += 1
+        try:
+            return bool(self.resolve(host))
+        except Exception:  # noqa: BLE001 - a lookup error is "does not resolve"
+            return False
+
     def get(self, url: str) -> Tuple[str, str, str]:
         dom = self.domain(url)
         if dom in self.blocked:
@@ -255,8 +301,12 @@ class _Fetcher:
         if self.fetches:
             self.sleep(self.delay)
         self.fetches += 1
+        self.final_url = ""
         try:
-            kind, html, reason = _fetch_kind(self.fetch(url))
+            result = self.fetch(url)
+            kind, html, reason = _fetch_kind(result)
+            if kind == "ok":
+                self.final_url = ol.clean_url(result[1]) or url
         except Exception:  # noqa: BLE001 - a fetch error is a failed read, never a crash
             kind, html, reason = "failed", "", "exception"
         if kind == "ok":
@@ -285,7 +335,8 @@ def _priority(row: Dict) -> Tuple:
 
 def recover(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str], FetchResult]] = None,
             cap: Optional[int] = None, delay: Optional[float] = None, now: Optional[datetime] = None,
-            previous: Iterable[Dict] = (), sleep: Callable[[float], None] = time.sleep) -> Dict[str, Any]:
+            previous: Iterable[Dict] = (), sleep: Callable[[float], None] = time.sleep,
+            resolve: Callable[[str], bool] = default_resolve) -> Dict[str, Any]:
     """Find and confirm official links for ``rows`` in place; returns the run's counts (ints) plus
     ``fail_hosts`` (top failing domains) and ``blocked_hosts`` (domains blocked for this run)."""
     fetch = fetch or default_fetch
@@ -294,7 +345,8 @@ def recover(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str]
     now = now or datetime.now(timezone.utc)
     today, checked_at = now.date(), now.isoformat(timespec="seconds")
     counts: Dict[str, Any] = {k: 0 for k in ("candidates", *OUTCOMES, "skipped_until", "retry_backoff", "deferred",
-                                             "host_blocked", "reapplied", "demoted", "carried", "fetches")}
+                                             "host_blocked", "reapplied", "demoted", "carried", "fetches",
+                                             *GUESS_KEYS)}
     counts["carried"] = carry_forward(rows, previous)
     todo = []
     for row in rows:
@@ -310,7 +362,7 @@ def recover(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str]
             else:
                 counts["skipped_until"] += 1
     todo.sort(key=_priority)
-    fetcher = _Fetcher(fetch, cap, delay, sleep)
+    fetcher = _Fetcher(fetch, cap, delay, sleep, resolve)
     for row in todo:
         if not fetcher.budget():
             counts["deferred"] += 1
@@ -318,6 +370,7 @@ def recover(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str]
         outcome = _check_row(row, fetcher, today, checked_at, counts)
         counts[outcome or "deferred"] += 1
     counts["fetches"] = fetcher.fetches
+    counts["guess_dns"] = fetcher.dns_lookups
     counts["fail_hosts"] = fetcher.top_failures()
     counts["blocked_hosts"] = list(fetcher.blocked)
     return counts
@@ -326,7 +379,8 @@ def recover(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str]
 def _check_row(row: Dict, fetcher: "_Fetcher", today: date, checked_at: str,
                counts: Dict[str, Any]) -> Optional[str]:
     """Check one row; returns its outcome, ``host_blocked`` when every page it needs sits on a
-    domain blocked this run (record kept, nothing fetched), or None when the cap ran out first."""
+    domain blocked this run (record kept, nothing fetched), or None when the cap ran out first.
+    The listing's candidates come first; guessed event domains are the fallback (step 5)."""
     title, org, org_domain = _title_org(row)
     listing = listing_url(row)
     queue: List[str] = []
@@ -334,13 +388,15 @@ def _check_row(row: Dict, fetcher: "_Fetcher", today: date, checked_at: str,
     if stored and not ol.is_excluded_host(aggregators.host_of(stored)):
         queue.append(stored)
     listing_read = False
+    listing_blocked = False
     tried: List[str] = []
     results: List[str] = []
     reason: Optional[str] = None
     while True:
         if not queue and not listing_read:
             if fetcher.is_blocked(listing) and not tried:
-                return "host_blocked"
+                listing_blocked = True
+                break
             if not fetcher.budget():
                 break
             listing_read = True
@@ -375,6 +431,17 @@ def _check_row(row: Dict, fetcher: "_Fetcher", today: date, checked_at: str,
         else:
             results.append("failed")
             reason = why
+    guessed = _check_guesses(row, title, org, org_domain, fetcher, today, counts, tried)
+    if guessed and guessed[0] == "confirmed":
+        record_outcome(row, "confirmed", checked_at, today, listing, guessed[1], tried)
+        return "confirmed"
+    if listing_blocked:
+        if not guessed:
+            return "host_blocked"
+        record_outcome(row, guessed[0], checked_at, today, listing, tried=tried, reason="listing_host_blocked")
+        return guessed[0]
+    if guessed and guessed[0] == "not_confirmed":
+        results.append("not_confirmed")
     if not results and not tried:
         if listing_read:
             outcome = "no_candidate"
@@ -392,9 +459,60 @@ def _check_row(row: Dict, fetcher: "_Fetcher", today: date, checked_at: str,
     return outcome
 
 
+def _check_guesses(row: Dict, title: Any, org: Any, org_domain: Any, fetcher: "_Fetcher", today: date,
+                   counts: Dict[str, Any], tried: List[str]) -> Optional[Tuple[str, Optional[Dict]]]:
+    """Fallback candidates: the event's own domain guessed from its name (``core/event_domains``).
+
+    Hosts are resolved in DNS before any request; at most ``GUESS_PER_ROW`` existing hosts are
+    fetched (run cap shared). Returns ("confirmed", evidence); ("not_confirmed", None) when a
+    guessed page was read and did not confirm; ("no_candidate", None) when every guessed host was
+    looked up and none exists; None when there is nothing to guess or the stage is incomplete
+    (lookups or fetches spent, or every read failed). Tried URLs are appended to ``tried``."""
+    if not event_domains.applies(row):
+        return None
+    hosts = event_domains.candidate_hosts(title, org, org_domain, listing_url(row))
+    if not hosts:
+        counts["guess_no_label"] += 1
+        return None
+    counts["guess_rows"] += 1
+    dates = [row.get("start_date"), row.get("end_date"), row.get("deadline") or row.get("registration_deadline")]
+    fetched = read = 0
+    for host in hosts:
+        if fetched >= GUESS_PER_ROW:
+            break
+        if not fetcher.budget():
+            return None
+        url = "https://%s/" % host
+        if fetcher.is_blocked(url) or any(ol.same_url(url, t) for t in tried):
+            continue
+        exists = fetcher.resolves(host)
+        if exists is None:
+            return None
+        if not exists:
+            continue
+        fetched += 1
+        counts["guess_fetched"] += 1
+        tried.append(url)
+        kind, html, _why = fetcher.get(url)
+        if kind != "ok":
+            continue
+        read += 1
+        evidence = event_domains.confirm_guess(html, title, org, fetcher.final_url or url, dates, org_domain, today)
+        if evidence:
+            counts["guess_confirmed"] += 1
+            return "confirmed", evidence
+    if not fetched:
+        counts["guess_no_dns"] += 1
+        return "no_candidate", None
+    if read:
+        counts["guess_not_confirmed"] += 1
+        return "not_confirmed", None
+    return None
+
+
 SUMMARY_KEYS = ("candidates", "confirmed", "not_confirmed", "no_candidate", "fetch_failed", "robots_blocked",
                 "skipped_until", "retry_backoff", "deferred", "host_blocked", "reapplied", "demoted", "carried",
-                "fetches")
+                "fetches") + GUESS_KEYS
 
 
 def summary_line(category: str, counts: Dict[str, Any]) -> str:

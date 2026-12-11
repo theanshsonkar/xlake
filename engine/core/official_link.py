@@ -16,8 +16,9 @@ its organiser. ``pipeline/official_links.py`` does the fetching; this module onl
   * ``confirm(page, title, organiser, candidate_url)``: evidence or None. The page must name the
     opportunity (enough distinctive title tokens, see ``_title_needed``) AND the organiser
     (a name token on the page, or the candidate's domain matching the organiser / declared domain /
-    a title token). Evidence is a quote of at most 300 characters from the page, the URL, and a
-    deadline the page states next to deadline words (``core/opportunity_text``), when there is one.
+    a title token). A parked or for-sale domain page (``is_parked``) never confirms. Evidence is
+    a quote of at most 300 characters from the page, the URL, and a deadline the page states next
+    to deadline words (``core/opportunity_text``), when there is one.
 """
 from __future__ import annotations
 
@@ -50,6 +51,7 @@ EXCLUDED_HOSTS = frozenset(h for group in _RULES["excluded_hosts"].values() for 
 FREE_MAIL_DOMAINS = frozenset(_RULES["free_mail_domains"])
 GENERIC_ORG_WORDS = frozenset(_RULES["generic_org_words"])
 TITLE_STOP_WORDS = frozenset(_RULES["title_stop_words"])
+PARKED_PHRASES = tuple(_RULES["parked_page_phrases"])
 
 _TRACKING_PARAMS = ("utm_", "ref=", "fbclid", "gclid", "source=", "mc_")
 _HREF = re.compile(r'<a\b[^>]*?\shref\s*=\s*["\']([^"\']+)["\']', re.I)
@@ -296,16 +298,24 @@ def _deadline(text: str, today: Optional[date]) -> Optional[Dict[str, str]]:
     return None
 
 
+def is_parked(page: Any) -> bool:
+    """A parked, for-sale or expired domain page (phrases in the rules file): never an official page."""
+    text = " ".join(_page_text(str(page or "")).casefold().split())
+    return any(p in text for p in PARKED_PHRASES)
+
+
 def confirm(page: Any, title: Any, organiser: Any, candidate_url: Any, organiser_domain: Any = None,
             today: Optional[date] = None) -> Optional[Dict[str, Any]]:
     """Evidence that ``candidate_url``'s page is this opportunity's official page, else None.
 
     Needs (1) the title: ``_title_needed`` of its distinctive tokens appear on the page, and
     (2) the organiser: a name token on the page, or the candidate's registrable domain matching
-    the declared organiser domain, an organiser token or a distinctive title token. Aggregator and
-    excluded candidates are never confirmed. Deterministic; no per-site rules."""
+    the declared organiser domain, an organiser token or a distinctive title token. Aggregator,
+    excluded (including domain marketplaces) and parked pages are never confirmed. Deterministic; no per-site rules."""
     url = clean_url(candidate_url)
     if not url or not isinstance(page, str) or not page.strip() or is_excluded_host(aggregators.host_of(url)):
+        return None
+    if is_parked(page):
         return None
     tokens = title_tokens(title, organiser)
     text = _page_text(page)
