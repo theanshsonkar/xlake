@@ -1,1 +1,834 @@
-[]
+[
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-mea-internship-programme",
+  "programme_id": "internship-mea-internship-programme",
+  "official_url": "https://internship.mea.gov.in/internship",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Click here to download Candidates Shortlisted for Interview for MEA Internship Program 2026-27 Term II.",
+    "url": "https://internship.mea.gov.in/internship"
+   },
+   "programme_name": {
+    "quote": "MEA Internship Programme",
+    "url": "https://internship.mea.gov.in/internship"
+   },
+   "organizer": {
+    "quote": "Ministry of External Affairs",
+    "url": "https://internship.mea.gov.in/internship"
+   },
+   "official_url": {
+    "quote": "https://internship.mea.gov.in/internship",
+    "url": "https://internship.mea.gov.in/internship"
+   },
+   "funding": {
+    "quote": "An honorarium of INR 10,000 per month will be paid to each intern to defray basic costs.",
+    "url": "https://internship.mea.gov.in/internship"
+   },
+   "eligibility": {
+    "quote": "Internships at MEA headquarters shall generally be open to Indian citizens with a minimum educational qualification of a graduate degree from a recognized university at the time of applying.",
+    "url": "https://internship.mea.gov.in/internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-rbi-summer-placement",
+  "programme_id": "internship-rbi-summer-placement",
+  "official_url": "https://opportunities.rbi.org.in/scripts/summer.aspx",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://opportunities.rbi.org.in/scripts/applicationform.aspx",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Last date for receipt of application for summer placement \u2013 15th December 2026.",
+    "url": "https://opportunities.rbi.org.in/scripts/applicationform.aspx"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Last date for receipt of application for summer placement \u2013 15th December 2026.",
+    "url": "https://opportunities.rbi.org.in/scripts/applicationform.aspx"
+   },
+   "deadline": {
+    "quote": "Last date for receipt of application for summer placement \u2013 15th December 2026.",
+    "url": "https://opportunities.rbi.org.in/scripts/applicationform.aspx"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {},
+   "application_cost": {
+    "quote": "There are no application fees for applying for the summer placement scheme.",
+    "url": "https://opportunities.rbi.org.in/scripts/applicationform.aspx"
+   }
+  }
+ },
+ {
+  "source_id": "internship-sebi-internship",
+  "programme_id": "internship-sebi-internship",
+  "official_url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doInternships=yes",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Invitation for Expression of Interest for SEBI ITD Internship Program.",
+    "url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doInternships=yes"
+   },
+   "programme_name": {
+    "quote": "SEBI Young Professional Program / Internship",
+    "url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doInternships=yes"
+   },
+   "organizer": {
+    "quote": "Securities and Exchange Board of India (SEBI)",
+    "url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doInternships=yes"
+   },
+   "official_url": {
+    "quote": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doInternships=yes",
+    "url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doInternships=yes"
+   },
+   "application_url": {
+    "quote": "Invitation of Applications for SEBI Young Professional Program",
+    "url": "https://www.sebi.gov.in/sebiweb/other/careerdetail.jsp?careerId=196"
+   }
+  }
+ },
+ {
+  "source_id": "internship-mygov-internship",
+  "programme_id": "internship-mygov-internship",
+  "official_url": "https://innovateindia.mygov.in/mygov-internship/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We also partner with different Ministries in order to promote their various policies, collect public feedback and ensure citizen participation in various government programmes.",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   },
+   "programme_name": {
+    "quote": "MyGov Internship",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   },
+   "organizer": {
+    "quote": "MyGov (Ministry of Electronics and IT)",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   },
+   "official_url": {
+    "quote": "https://innovateindia.mygov.in/mygov-internship/",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   },
+   "eligibility": {
+    "quote": "MyGov is the citizen engagement platform of the Government of India (GoI).",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-cern-1776c2",
+  "programme_id": "internship_programmes-bench-careers-cern-1776c2",
+  "official_url": "https://careers.cern/technical-students",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Whether you're an aspiring engineer, physicist, or developer, this programme will provide you with unparalleled exposure to cutting-edge technology and the chance to work alongside top experts in your field.",
+    "url": "https://careers.cern/technical-students"
+   },
+   "programme_name": {
+    "quote": "CERN Technical Student Programme",
+    "url": "https://careers.cern/technical-students"
+   },
+   "organizer": {
+    "quote": "CERN",
+    "url": "https://careers.cern/technical-students"
+   },
+   "official_url": {
+    "quote": "https://careers.cern/technical-students",
+    "url": "https://careers.cern/technical-students"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-jpmorgan-com-e1eeb0",
+  "programme_id": "internship_programmes-bench-careers-jpmorgan-com-e1eeb0",
+  "official_url": "https://careers.jpmorgan.com/us/en/students",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Gain new skills and find what you love \u2014 with programs designed for those early in their careers.",
+    "url": "https://careers.jpmorgan.com/us/en/students"
+   },
+   "programme_name": {
+    "quote": "J.P. Morgan Internships",
+    "url": "https://careers.jpmorgan.com/us/en/students"
+   },
+   "organizer": {
+    "quote": "JPMorgan Chase",
+    "url": "https://careers.jpmorgan.com/us/en/students"
+   },
+   "official_url": {
+    "quote": "https://careers.jpmorgan.com/us/en/students",
+    "url": "https://careers.jpmorgan.com/us/en/students"
+   },
+   "eligibility": {
+    "quote": "Our full-time programs are available to undergraduate, postgraduate, PhD- and MBA-level candidates and run from 24 to 36 months, depending on the role.",
+    "url": "https://careers.jpmorgan.com/us/en/students"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-microsoft-com-3a154c",
+  "programme_id": "internship_programmes-bench-careers-microsoft-com-3a154c",
+  "official_url": "https://careers.microsoft.com/v2/global/en/exploremicrosoft",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "If you aspire to be in tech and have an interest in a technical discipline like Computer Science, Computer Engineering, Information Technology, Data Science, Electrical Engineering, Cybersecurity, or a related field, apply for the Explore Microsoft program.",
+    "url": "https://careers.microsoft.com/v2/global/en/exploremicrosoft"
+   },
+   "programme_name": {
+    "quote": "Microsoft Explore Program",
+    "url": "https://careers.microsoft.com/v2/global/en/exploremicrosoft"
+   },
+   "organizer": {
+    "quote": "Microsoft",
+    "url": "https://careers.microsoft.com/v2/global/en/exploremicrosoft"
+   },
+   "official_url": {
+    "quote": "https://careers.microsoft.com/v2/global/en/exploremicrosoft",
+    "url": "https://careers.microsoft.com/v2/global/en/exploremicrosoft"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adobe-com-d063cf",
+  "programme_id": "internship_programmes-bench-www-adobe-com-d063cf",
+  "official_url": "https://www.adobe.com/careers/university.html",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-apple-com-b42ec7",
+  "programme_id": "internship_programmes-bench-www-apple-com-b42ec7",
+  "official_url": "https://www.apple.com/careers/us/students.html",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apple participates in the E-Verify program in certain locations as required by law.",
+    "url": "https://www.apple.com/careers/us/students.html"
+   },
+   "programme_name": {
+    "quote": "Apple Internships",
+    "url": "https://www.apple.com/careers/us/students.html"
+   },
+   "organizer": {
+    "quote": "Apple",
+    "url": "https://www.apple.com/careers/us/students.html"
+   },
+   "official_url": {
+    "quote": "https://www.apple.com/careers/us/students.html",
+    "url": "https://www.apple.com/careers/us/students.html"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-cia-gov-80afe4",
+  "programme_id": "internship_programmes-bench-www-cia-gov-80afe4",
+  "official_url": "https://www.cia.gov/careers/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our year-round internship programs allow undergraduate students to work in several areas before they graduate.",
+    "url": "https://www.cia.gov/careers/"
+   },
+   "programme_name": {
+    "quote": "CIA Undergraduate Internships",
+    "url": "https://www.cia.gov/careers/"
+   },
+   "organizer": {
+    "quote": "Central Intelligence Agency",
+    "url": "https://www.cia.gov/careers/"
+   },
+   "official_url": {
+    "quote": "https://www.cia.gov/careers/",
+    "url": "https://www.cia.gov/careers/"
+   },
+   "eligibility": {
+    "quote": "A U.S. citizen (dual U.S. citizens also eligible).",
+    "url": "https://www.cia.gov/careers/"
+   },
+   "application_url": {
+    "quote": "The Directorate of Mission Systems (DMS) powers integrated intelligence, ensuring data, infrastructure, cybersecurity, applications, and SI operate as a single system for intelligence advantage-getting the right information to the right decision-maker at the right moment. Learn More Directorate of Mission Systems",
+    "url": "https://www.cia.gov/about/organization/directorate-of-mission-systems/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-ecb-europa-eu-5942b2",
+  "programme_id": "internship_programmes-bench-www-ecb-europa-eu-5942b2",
+  "official_url": "https://www.ecb.europa.eu/careers/html/index.en.html",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Opportunities for recent university graduates include traineeships and our Graduate Programme.",
+    "url": "https://www.ecb.europa.eu/careers/html/index.en.html"
+   },
+   "programme_name": {
+    "quote": "ECB Internships",
+    "url": "https://www.ecb.europa.eu/careers/html/index.en.html"
+   },
+   "organizer": {
+    "quote": "European Central Bank",
+    "url": "https://www.ecb.europa.eu/careers/html/index.en.html"
+   },
+   "official_url": {
+    "quote": "https://www.ecb.europa.eu/careers/html/index.en.html",
+    "url": "https://www.ecb.europa.eu/careers/html/index.en.html"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://www.ecb.europa.eu/careers/before-you-apply/how-to-apply/html/index.en.html"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-esa-int-8c505c",
+  "programme_id": "internship_programmes-bench-www-esa-int-8c505c",
+  "official_url": "https://www.esa.int/About_Us/Careers_at_ESA",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "With a passion for both space systems engineering and emerging technologies, Ilja Skrypnyk's journey at the European Space Agency showcases the breadth of opportunities offered through the Junior Professional (JP) Programme.",
+    "url": "https://www.esa.int/About_Us/Careers_at_ESA"
+   },
+   "programme_name": {
+    "quote": "ESA Young Graduate Trainee",
+    "url": "https://www.esa.int/About_Us/Careers_at_ESA"
+   },
+   "organizer": {
+    "quote": "European Space Agency",
+    "url": "https://www.esa.int/About_Us/Careers_at_ESA"
+   },
+   "official_url": {
+    "quote": "https://www.esa.int/About_Us/Careers_at_ESA",
+    "url": "https://www.esa.int/About_Us/Careers_at_ESA"
+   },
+   "eligibility": {
+    "quote": "Find out who can apply, where to find vacancies, and what to expect from ESA\u2019s contracts, benefits and employment conditions.",
+    "url": "https://www.esa.int/careers/careers/launch-your-career/professionals/faq"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-fbijobs-gov-d295b1",
+  "programme_id": "internship_programmes-bench-www-fbijobs-gov-d295b1",
+  "official_url": "https://www.fbijobs.gov/students-and-graduates",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications Are Closed.",
+    "url": "https://www.fbijobs.gov/students-and-graduates"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-ibm-com-5a9e09",
+  "programme_id": "internship_programmes-bench-www-ibm-com-5a9e09",
+  "official_url": "https://www.ibm.com/careers/early-careers",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Learn about our entry-level programs, including internships, and how you can shape your career and contribute to impactful projects.",
+    "url": "https://www.ibm.com/careers/early-careers"
+   },
+   "programme_name": {
+    "quote": "IBM Internships",
+    "url": "https://www.ibm.com/careers/early-careers"
+   },
+   "organizer": {
+    "quote": "IBM",
+    "url": "https://www.ibm.com/careers/early-careers"
+   },
+   "official_url": {
+    "quote": "https://www.ibm.com/careers/early-careers",
+    "url": "https://www.ibm.com/careers/early-careers"
+   },
+   "application_url": {
+    "quote": "Explore our Application Steps and Tips",
+    "url": "https://www.ibm.com/careers/application-process"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-janestreet-com-9c295e",
+  "programme_id": "internship_programmes-bench-www-janestreet-com-9c295e",
+  "official_url": "https://www.janestreet.com/join-jane-street/internships/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We're looking for the next wave of curious and passionate individuals to join our Jane Street internship program.",
+    "url": "https://www.janestreet.com/join-jane-street/internships/"
+   },
+   "programme_name": {
+    "quote": "Jane Street Internships",
+    "url": "https://www.janestreet.com/join-jane-street/internships/"
+   },
+   "organizer": {
+    "quote": "Jane Street",
+    "url": "https://www.janestreet.com/join-jane-street/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.janestreet.com/join-jane-street/internships/",
+    "url": "https://www.janestreet.com/join-jane-street/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-nvidia-com-304814",
+  "programme_id": "internship_programmes-bench-www-nvidia-com-304814",
+  "official_url": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-salesforce-com-a58640",
+  "programme_id": "internship_programmes-bench-www-salesforce-com-a58640",
+  "official_url": "https://www.salesforce.com/company/careers/university/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This program is for computer science and business-tech students who want to work with Fortune 500 companies.",
+    "url": "https://www.salesforce.com/company/careers/university/"
+   },
+   "programme_name": {
+    "quote": "Salesforce Futureforce",
+    "url": "https://www.salesforce.com/company/careers/university/"
+   },
+   "organizer": {
+    "quote": "Salesforce",
+    "url": "https://www.salesforce.com/company/careers/university/"
+   },
+   "official_url": {
+    "quote": "https://www.salesforce.com/company/careers/university/",
+    "url": "https://www.salesforce.com/company/careers/university/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-si-edu-d84b4a",
+  "programme_id": "internship_programmes-bench-www-si-edu-d84b4a",
+  "official_url": "https://www.si.edu/ofi/intern",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-twosigma-com-32b418",
+  "programme_id": "internship_programmes-bench-www-twosigma-com-32b418",
+  "official_url": "https://www.twosigma.com/careers/students/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "As a recent graduate, you\u2019ll take part in a month-long onboarding program focused on technical productivity, networking, and career development, all designed to deepen your understanding of what Two Sigma does and how your team fits in.",
+    "url": "https://www.twosigma.com/careers/students/"
+   },
+   "programme_name": {
+    "quote": "Two Sigma Internships",
+    "url": "https://www.twosigma.com/careers/students/"
+   },
+   "organizer": {
+    "quote": "Two Sigma",
+    "url": "https://www.twosigma.com/careers/students/"
+   },
+   "official_url": {
+    "quote": "https://www.twosigma.com/careers/students/",
+    "url": "https://www.twosigma.com/careers/students/"
+   },
+   "eligibility": {
+    "quote": "Benefits include premium free medical and dental insurance for employees and eligible dependents, life and disability insurance, and flexible spending healthcare and commuter accounts.",
+    "url": "https://www.twosigma.com/careers/students/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unesco-org-f46be9",
+  "programme_id": "internship_programmes-bench-www-unesco-org-f46be9",
+  "official_url": "https://www.unesco.org/en/careers",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unicef-org-6ba459",
+  "programme_id": "internship_programmes-bench-www-unicef-org-6ba459",
+  "official_url": "https://www.unicef.org/careers/internships",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The UNICEF Internship Programme offers students and recent graduates from diverse academic backgrounds the opportunity to gain hands-on experience with UNICEF through global internship opportunities.",
+    "url": "https://www.unicef.org/careers/internships"
+   },
+   "programme_name": {
+    "quote": "UNICEF Internships",
+    "url": "https://www.unicef.org/careers/internships"
+   },
+   "organizer": {
+    "quote": "UNICEF",
+    "url": "https://www.unicef.org/careers/internships"
+   },
+   "official_url": {
+    "quote": "https://www.unicef.org/careers/internships",
+    "url": "https://www.unicef.org/careers/internships"
+   },
+   "funding": {
+    "quote": "\u2022 Expenses we cover: UNICEF provides a monthly stipend to interns.",
+    "url": "https://www.unicef.org/careers/internships"
+   },
+   "eligibility": {
+    "quote": "What we offer | Requirements | How to apply | Our interns say | FAQs.",
+    "url": "https://www.unicef.org/careers/internships"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://www.unicef.org/careers/internships#HowToApply"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-whitehouse-gov-a16c75",
+  "programme_id": "internship_programmes-bench-www-whitehouse-gov-a16c75",
+  "official_url": "https://www.whitehouse.gov/get-involved/internships/",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://whitehouse.gov/internships/apply",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Deadline \u2013 January 4, 2027.",
+    "url": "https://whitehouse.gov/internships/apply"
+   },
+   "application": {
+    "quote": "Apply for an Internship",
+    "url": "https://whitehouse.gov/internships/apply"
+   },
+   "application_url": {
+    "quote": "Apply for an Internship",
+    "url": "https://whitehouse.gov/internships/apply"
+   },
+   "opening_date": {
+    "quote": "Application Deadline \u2013 January 4, 2027.",
+    "url": "https://whitehouse.gov/internships/apply"
+   },
+   "deadline": {
+    "quote": "Application Deadline \u2013 January 4, 2027.",
+    "url": "https://whitehouse.gov/internships/apply"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-who-int-8e94ce",
+  "programme_id": "internship_programmes-bench-www-who-int-8e94ce",
+  "official_url": "https://www.who.int/careers/internship-programme",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "WHO's Internship Programme offers a wide range of opportunities for students and recent graduates to gain insight into the",
+    "url": "https://www.who.int/careers/internship-programme"
+   },
+   "programme_name": {
+    "quote": "WHO Internship Programme",
+    "url": "https://www.who.int/careers/internship-programme"
+   },
+   "organizer": {
+    "quote": "World Health Organization",
+    "url": "https://www.who.int/careers/internship-programme"
+   },
+   "official_url": {
+    "quote": "https://www.who.int/careers/internship-programme",
+    "url": "https://www.who.int/careers/internship-programme"
+   },
+   "funding": {
+    "quote": "As of January 2020, WHO provides living allowance to eligible selected interns who need financial support.",
+    "url": "https://www.who.int/careers/internship-programme"
+   },
+   "eligibility": {
+    "quote": "Provide a framework for assigning eligible students from diverse academic backgrounds to WHO programmes where their educational experience can be enhanced through capacity building opportunities.",
+    "url": "https://www.who.int/careers/internship-programme"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://careers.who.int/careersection/intern/jobsearch.ftl?lang=en"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-worldbank-org-2f0e5b",
+  "programme_id": "internship_programmes-bench-www-worldbank-org-2f0e5b",
+  "official_url": "https://www.worldbank.org/en/about/careers/programs-and-internships/internship",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "org/ext/en/careers/talent-programs.",
+    "url": "https://www.worldbank.org/en/about/careers/programs-and-internships/internship"
+   },
+   "programme_name": {
+    "quote": "World Bank Group Internship Program",
+    "url": "https://www.worldbank.org/en/about/careers/programs-and-internships/internship"
+   },
+   "organizer": {
+    "quote": "World Bank",
+    "url": "https://www.worldbank.org/en/about/careers/programs-and-internships/internship"
+   },
+   "official_url": {
+    "quote": "https://www.worldbank.org/en/about/careers/programs-and-internships/internship",
+    "url": "https://www.worldbank.org/en/about/careers/programs-and-internships/internship"
+   },
+   "funding": {
+    "quote": "Letter confirming that the internship fulfills academic requirements for at least one term of study or students receive a stipend from the university at least equivalent to minimum fee level in effect at the start of the assignment.",
+    "url": "https://www.worldbank.org/en/about/careers/programs-and-internships/internship"
+   },
+   "eligibility": {
+    "quote": "Must be a citizen of a WBG member country.",
+    "url": "https://www.worldbank.org/en/about/careers/programs-and-internships/internship"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-wto-org-673dad",
+  "programme_id": "internship_programmes-bench-www-wto-org-673dad",
+  "official_url": "https://www.wto.org/english/thewto_e/vacan_e/vacan_e.htm",
+  "checked_at": "2026-12-11T07:52:57+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The WTO Secretariat maintains a variety of internship programmes for post-graduate students and recent graduates with an advanced university degree wishing to gain practical experience and deeper knowledge of the multilateral trading system, and a Young Professional Programme for professionals from members under-represented in the WTO Secretariat.",
+    "url": "https://www.wto.org/english/thewto_e/vacan_e/vacan_e.htm"
+   },
+   "programme_name": {
+    "quote": "WTO Internship Programme",
+    "url": "https://www.wto.org/english/thewto_e/vacan_e/vacan_e.htm"
+   },
+   "organizer": {
+    "quote": "World Trade Organization",
+    "url": "https://www.wto.org/english/thewto_e/vacan_e/vacan_e.htm"
+   },
+   "official_url": {
+    "quote": "https://www.wto.org/english/thewto_e/vacan_e/vacan_e.htm",
+    "url": "https://www.wto.org/english/thewto_e/vacan_e/vacan_e.htm"
+   },
+   "eligibility": {
+    "quote": "Internship selections are based on merit, taking account of eligibility criteria, academic qualifications and expertise.",
+    "url": "https://www.wto.org/english/thewto_e/vacan_e/vacan_e.htm"
+   },
+   "application_url": {
+    "quote": "How to apply?",
+    "url": "https://www.wto.org/english/thewto_e/vacan_e/application_e.htm"
+   }
+  }
+ }
+]
