@@ -4,7 +4,8 @@
                                 [--max-internship-writes 2000]
 
 Writes only changes (D1 free plan: 100k rows written/day, indexes + FTS count),
-only touches rows this shard owns (column ``src``), and never fails the leg. Budgets are
+only touches rows this shard owns (column ``src``; unowned legacy rows only in the shard's
+home DBs, see ``home_dbs``), and never fails the leg. Budgets are
 in rows written as D1 reports them, enforced while sending (core.write_budget), and are
 daily caps per pool held in the D1 write ledger (core.write_ledger; ``--runs-per-day``,
 ``--account-daily-cap``).
@@ -317,11 +318,27 @@ def _read_page(client, db: str, where: str, params: list, cols: str, dry: bool) 
     return rows
 
 
-def _read_existing(client, db: str, shard: str, dry: bool) -> Dict[str, dict]:
-    """Rows this shard owns: src = shard, plus unowned rows (src IS NULL)."""
+def home_dbs(shard: str) -> Tuple[str, ...]:
+    """The DBs a shard is the home writer of. A job shard's homes are the jobs and
+    internships DBs; a category shard's home is the DB with its own name (none when no DB
+    has it). Only in a home DB does a shard also read, claim and delete the legacy
+    unowned rows (src IS NULL); in any other DB it is a guest and touches only its own
+    rows (src = shard)."""
+    if shards.is_job_shard(shard):
+        return JOB_SHARD_WRITE_ORDER
+    return (shard,) if shard in ex.DB_NAMES else ()
+
+
+def is_home(db: str, shard: str) -> bool:
+    return db in home_dbs(shard)
+
+
+def _read_existing(client, db: str, shard: str, dry: bool, home: bool = True) -> Dict[str, dict]:
+    """Rows this shard owns: src = shard, plus (in a home DB only) unowned rows (src IS NULL)."""
     out: Dict[str, dict] = {}
     cols = ", ".join(READ_COLS)
-    for where, fixed in (("src = ?", [shard]), ("src IS NULL", [])):
+    wheres = [("src = ?", [shard])] + ([("src IS NULL", [])] if home else [])
+    for where, fixed in wheres:
         last = ""
         while True:
             rows = _read_page(client, db, where, fixed + [last], cols, dry)
@@ -385,10 +402,13 @@ def explain_excluded(rows: List[dict], routed_ids: set) -> Dict[str, Tuple[str, 
 def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
           now: datetime, foreign: Optional[set] = None, st: Optional["Stats"] = None,
           explained: Optional[Dict[str, Tuple[str, str]]] = None,
-          force: bool = False) -> List[Tuple[str, dict, dict]]:
+          force: bool = False, home: Optional[bool] = None) -> List[Tuple[str, dict, dict]]:
     """-> ordered [(kind, rec_or_row, ctx)] : deletes, claims, touches, then updates and
     inserts alternating (``interleave``), so a budget stop never starves new rows behind
-    an update backlog."""
+    an update backlog. ``home`` (default: ``is_home(db, shard)``): only a home writer
+    deletes or claims unowned (src IS NULL) rows or counts them as owned."""
+    if home is None:
+        home = is_home(db, shard)
     cur = {r["id"]: r for r in recs}
     explained = explained or {}
     dels, upds, claims, touches, ins = [], [], [], [], []
@@ -397,7 +417,7 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
             continue
         if row.get("src") == shard:
             dels.append(("delete", row, {}))
-        elif row.get("src") is None:
+        elif row.get("src") is None and home:
             if db not in MULTI_SOURCE:
                 dels.append(("delete", row, {}))
             else:
@@ -414,6 +434,8 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
                 continue
             ins.append((rec, {"h": h}))
             continue
+        if row.get("src") is None and not home:
+            continue  # a guest never claims an unowned row
         if row.get("src") is None and row.get("h") is None:
             claims.append(("claim", rec, {"h": h}))
         elif row.get("h") != h:
@@ -427,7 +449,7 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
     ctx_of = {rec["id"]: ctx for rec, ctx in ins}
     ins = [("insert", rec, ctx_of[rec["id"]]) for rec in order_inserts([rec for rec, _ in ins], served_pairs)]
     owned_rows = [r for r in existing.values()
-                  if r.get("src") == shard or (r.get("src") is None and db not in MULTI_SOURCE)]
+                  if r.get("src") == shard or (r.get("src") is None and home and db not in MULTI_SOURCE)]
     owned = len(owned_rows)
     today = now.date()
     sp = removal_guard.split([d[1]["id"] for d in dels], {i: why for i, (_, why) in explained.items()},
@@ -489,21 +511,23 @@ def needs_fts_delete(kind: str, ctx: dict) -> bool:
 
 
 def _sql_for(kind: str, shard: str, item: dict, ctx: dict,
-             fts_map: Dict[str, List[int]]) -> List[str]:
+             fts_map: Dict[str, List[int]], home: bool = True) -> List[str]:
     """``fts_map`` is the DB's FTS id -> rowids (core.fts_rowids.read_map); FTS rows are
-    deleted by rowid only, never filtered by the UNINDEXED id (a full scan)."""
+    deleted by rowid only, never filtered by the UNINDEXED id (a full scan). A guest
+    (``home`` False) changes only rows with src = shard."""
     lit = ex.lit
-    if kind == "delete":
-        i = lit(item["id"])
-        return (["DELETE FROM opportunities WHERE id = %s AND (src = %s OR src IS NULL);" % (i, lit(shard))]
-                + fts_rowids.delete_sql(FTS_TABLE, i, fts_map.get(item["id"], [])))
     i = lit(item["id"])
+    guest = "" if home else " AND src = %s" % lit(shard)
+    if kind == "delete":
+        owner = "(src = %s OR src IS NULL)" % lit(shard) if home else "src = %s" % lit(shard)
+        return (["DELETE FROM opportunities WHERE id = %s AND %s;" % (i, owner)]
+                + fts_rowids.delete_sql(FTS_TABLE, i, fts_map.get(item["id"], [])))
     if kind == "touch":
-        return ["UPDATE opportunities SET last_checked = %s WHERE id = %s;" % (lit(item["last_checked"]), i)]
+        return ["UPDATE opportunities SET last_checked = %s WHERE id = %s%s;" % (lit(item["last_checked"]), i, guest)]
     if kind in ("update", "claim"):
         sets = ", ".join("%s = %s" % (c, lit(item[c])) for c in ex.COLUMNS if c != "id")
         sets += ", src = %s, h = %s" % (lit(shard), lit(ctx["h"]))
-        out = ["UPDATE opportunities SET %s WHERE id = %s;" % (sets, i)]
+        out = ["UPDATE opportunities SET %s WHERE id = %s%s;" % (sets, i, guest)]
         if needs_fts_delete(kind, ctx):
             out += fts_rowids.delete_sql(FTS_TABLE, i, fts_map.get(item["id"], []))
             out.append(_fts_insert(item))
@@ -562,9 +586,9 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     if shards.is_job_shard(shard):
         # Internships first (students are the core user); each DB spends its own
         # budget pool, so the order no longer decides who gets the writes.
-        targets = list(JOB_SHARD_WRITE_ORDER)
-    elif shard in ex.DB_NAMES and shard not in targets:
-        targets.append(shard)
+        targets = list(home_dbs(shard))
+    else:
+        targets += [db for db in home_dbs(shard) if db not in targets]
     if not any(routed[n] for n in targets):
         log("d1 sync %s: shard serves 0 rows, treating as failed read; nothing synced" % shard)
         return st
@@ -586,7 +610,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
                         raise
             if not dry_run:
                 client.query(title, SRC_INDEX)  # idempotent; a dry run (read-only) never writes
-            existing = _read_existing(client, title, shard, dry_run)
+            existing = _read_existing(client, title, shard, dry_run, is_home(db, shard))
             foreign = _read_foreign(client, title, sorted(set(r["id"] for r in routed[db]) - set(existing)),
                                     existing)
         else:
@@ -609,7 +633,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
             fts_map = fts_rowids.read_map(lambda sql, params, title=title: client.query(title, sql, params)[0],
                                           FTS_TABLE)  # a bounded read: in dry runs too, to report the real cost
             st.rows_read_fts_map += getattr(client, "rows_read", 0) - before
-        ops = [(op_cost(kind, ctx), _sql_for(kind, shard, item, ctx, fts_map)) for kind, item, ctx in plan]
+        home = is_home(db, shard)
+        ops = [(op_cost(kind, ctx), _sql_for(kind, shard, item, ctx, fts_map, home)) for kind, item, ctx in plan]
 
         def sent(i: int, j: int, plan=plan, ops=ops, pool=pool) -> None:
             for k in range(i, j):
