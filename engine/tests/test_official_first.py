@@ -148,6 +148,8 @@ class FakeClient:
     def query(self, db, sql, params=None):
         if sql.startswith("SELECT"):
             have = self.existing.get(db, [])
+            if "_fts" in sql:  # the FTS id -> rowid map (core.fts_rowids): not modelled here
+                return [], 0
             if "src = ?" in sql:
                 rows = [r for r in have if r.get("src") == params[0] and r["id"] > params[1]]
             elif "src IS NULL" in sql:

@@ -363,6 +363,93 @@ class SyncD1Test(unittest.TestCase):
 
 
 
+class ReadCountingClient(FakeClient):
+    """FakeClient that bills reads like D1: every returned SELECT row counts 1 and every
+    write chunk counts 1 (a stand-in for the meta.rows_read D1 reports). Records SELECTs."""
+
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        self.rows_read = 0
+        self.selects = []
+
+    def query(self, title, sql, params=None):
+        rows, w = super().query(title, sql, params)
+        if params is not None:
+            self.selects.append(sql)
+            self.rows_read += len(rows)
+        elif not sql.startswith(("CREATE", "ALTER")):
+            self.rows_read += 1
+        return rows, w
+
+
+class FtsDeleteByRowidTest(unittest.TestCase):
+    """opportunities_fts.id is UNINDEXED: filtering FTS by id scans the whole table, so FTS
+    rows are deleted by the rowids read once per DB (core.fts_rowids)."""
+
+    def setUp(self):
+        self.c = ReadCountingClient()
+
+    def run_sync(self, rows, **kw):
+        return sync_d1.sync(JSHARD, self.c, rows=rows, now=T0, log=lambda *_: None, **kw)
+
+    def fts(self, sql):
+        return self.c.q("xlake-jobs", sql)
+
+    def map_reads(self):
+        return [s for s in self.c.selects if "_fts" in s]
+
+    def test_delete_and_fts_update_use_every_rowid_of_the_id(self):
+        self.run_sync([job(1), job(2)])
+        ids = dict(self.fts("SELECT title, id FROM opportunities"))
+        gone, changed = ids["Software Engineer 2"], ids["Software Engineer 1"]
+        con = self.c.con("xlake-jobs")
+        for i in (gone, changed):  # a duplicate FTS row, as past bugs left
+            con.execute("INSERT INTO opportunities_fts (id, title) VALUES (?, 'dup')", [i])
+        con.commit()
+        rowids = {i: sorted(r for (r,) in self.fts("SELECT rowid FROM opportunities_fts WHERE id = '%s'" % i))
+                  for i in (gone, changed)}
+        self.c.chunks = []
+        s = self.run_sync([job(1, title="Platform Engineer")])
+        self.assertEqual((s.c["deleted"], s.c["updated"]), (1, 1))
+        sql = "\n".join(chunk for _, chunk in self.c.chunks)
+        self.assertNotRegex(sql, r"_fts WHERE id")
+        for i in (gone, changed):
+            for r in rowids[i]:
+                self.assertIn("DELETE FROM opportunities_fts WHERE rowid = %d AND id = '%s';" % (r, i), sql)
+        self.assertEqual(self.fts("SELECT id, title FROM opportunities_fts"), [(changed, "Platform Engineer")])
+        self.assertEqual(len(self.map_reads()), 1)  # one keyset pass for the jobs DB
+
+    def test_no_fts_delete_op_no_map_read(self):
+        self.run_sync([job(1), job(2)])  # inserts only
+        self.run_sync([job(1, workplace="remote"), job(2, last_seen=T0 + timedelta(hours=73))])  # update w/o FTS, touch
+        self.assertEqual(self.map_reads(), [])
+
+    def test_id_without_fts_row_gets_no_fts_delete_but_new_fts_row(self):
+        self.run_sync([job(1)])
+        self.c.con("xlake-jobs").execute("DELETE FROM opportunities_fts")
+        self.c.chunks = []
+        self.run_sync([job(1, title="Platform Engineer")])
+        sql = "\n".join(chunk for _, chunk in self.c.chunks)
+        self.assertNotIn("DELETE FROM opportunities_fts", sql)
+        self.assertEqual(self.fts("SELECT title FROM opportunities_fts"), [("Platform Engineer",)])
+
+    def test_dry_run_reads_the_map_and_writes_nothing(self):
+        self.run_sync([job(1), job(2)])
+        self.c.chunks = []
+        s = self.run_sync([job(1)], dry_run=True)
+        self.assertEqual(self.c.chunks, [])
+        self.assertEqual(len(self.map_reads()), 1)
+        self.assertEqual((s.rows_read_fts_map, s.rows_read_writes), (2, 0))
+
+    def test_log_line_splits_read_costs(self):
+        self.run_sync([job(1), job(2)])
+        self.c.rows_read = 0
+        s = self.run_sync([job(1, title="Platform Engineer")])
+        # read phase: 2 owned rows; map: 2 FTS rows; writes: the one chunk sent
+        self.assertEqual((s.rows_read, s.rows_read_fts_map, s.rows_read_writes), (2, 2, 1))
+        self.assertIn("rows_read=2 rows_read_fts_map=2 rows_read_writes=1", s.line(JSHARD))
+
+
 class RealWriteBudgetTest(unittest.TestCase):
     """Budgets hold in rows written as D1 reports them (core.write_budget)."""
 
