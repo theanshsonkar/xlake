@@ -22188,5 +22188,14 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "(discovery-cache boards_workday.json, verified 78 live jobs)"
+ },
+ {
+  "platform": "amazon",
+  "token": "IND|intern",
+  "company": "Amazon",
+  "segment": "big_tech",
+  "source": "manual-verified",
+  "evidence": "amazon.jobs/search.json?country=IND&base_query=intern (read 2026-12-11: HTTP 200, 2 postings incl. Financial Analyst Intern, Bengaluru)",
+  "company_domain": "amazon.com"
  }
 ]

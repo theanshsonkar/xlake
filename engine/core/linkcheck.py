@@ -20,7 +20,7 @@ from categories.stem import is_vacancy_text
 from core import aggregators
 
 AGGREGATOR_HOSTS = aggregators.AGGREGATOR_HOSTS  # alias: the one list lives in core.aggregators
-PROGRAMME_CATEGORIES = ("fellowship", "scholarship", "grant", "research", "startup-founder",
+PROGRAMME_CATEGORIES = ("fellowship", "scholarship", "grant", "research", "internship", "startup-founder",
                         "community", "open-source-programmes")
 _GENERIC = {"en", "home", "index.html", "index.htm", "index.php", "en-us", "en-gb"}
 DEAD_AFTER = 2

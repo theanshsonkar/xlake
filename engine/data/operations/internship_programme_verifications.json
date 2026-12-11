@@ -1,0 +1,44 @@
+[
+  {
+    "programme_id": "internship-rbi-summer-placement",
+    "programme_name": "RBI Summer Placement Programme",
+    "organizer": "Reserve Bank of India",
+    "verified_at": "2026-12-11T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-03-11",
+    "eligibility": "Students must be in their penultimate year of their course as on date of the application",
+    "funding": "Monthly stipend of ₹25,000 from April 2027",
+    "official_url": "https://opportunities.rbi.org.in/scripts/summer.aspx",
+    "official_evidence": {
+      "eligibility": {
+        "quote": "Students must be in their penultimate year of their course as on date of the application",
+        "url": "https://opportunities.rbi.org.in/scripts/summer.aspx"
+      },
+      "funding": {
+        "quote": "Summer trainees are eligible to receive a monthly stipend of ₹25,000/- per month w.e.f from April 2027.",
+        "url": "https://opportunities.rbi.org.in/scripts/summer.aspx"
+      }
+    }
+  },
+  {
+    "programme_id": "internship-mea-internship-programme",
+    "programme_name": "MEA Internship Programme",
+    "organizer": "Ministry of External Affairs",
+    "verified_at": "2026-12-11T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-03-11",
+    "eligibility": "Indian citizens with a graduate degree from a recognized university at the time of applying",
+    "funding": "Honorarium of INR 10,000 per month",
+    "official_url": "https://internship.mea.gov.in/internship",
+    "official_evidence": {
+      "eligibility": {
+        "quote": "Internships at MEA headquarters shall generally be open to Indian citizens with a minimum educational qualification of a graduate degree from a recognized university at the time of applying",
+        "url": "https://internship.mea.gov.in/internship"
+      },
+      "funding": {
+        "quote": "An honorarium of INR 10,000 per month will be paid to each intern to defray basic costs.",
+        "url": "https://internship.mea.gov.in/internship"
+      }
+    }
+  }
+]

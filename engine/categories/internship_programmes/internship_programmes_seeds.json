@@ -1,0 +1,93 @@
+[
+  {
+    "source_id": "internship-niti-aayog-internship-scheme",
+    "programme_id": "internship-niti-aayog-internship-scheme",
+    "programme_name": "NITI Aayog Internship Scheme",
+    "organizer": "NITI Aayog",
+    "official_url": "https://www.niti.gov.in/internship",
+    "allowed_path_hints": [
+      "internship"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "internship-mea-internship-programme",
+    "programme_id": "internship-mea-internship-programme",
+    "programme_name": "MEA Internship Programme",
+    "organizer": "Ministry of External Affairs",
+    "official_url": "https://internship.mea.gov.in/internship",
+    "allowed_path_hints": [
+      "internship",
+      "Notice"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "internship-rbi-summer-placement",
+    "programme_id": "internship-rbi-summer-placement",
+    "programme_name": "RBI Summer Placement Programme",
+    "organizer": "Reserve Bank of India",
+    "official_url": "https://opportunities.rbi.org.in/scripts/summer.aspx",
+    "allowed_path_hints": [
+      "scripts/summer",
+      "scripts/applic"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "internship-sebi-internship",
+    "programme_id": "internship-sebi-internship",
+    "programme_name": "SEBI Young Professional Program / Internship",
+    "organizer": "Securities and Exchange Board of India (SEBI)",
+    "official_url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doInternships=yes",
+    "allowed_path_hints": [
+      "sebiweb/about",
+      "sebi_data/careerfiles"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "internship-mygov-internship",
+    "programme_id": "internship-mygov-internship",
+    "programme_name": "MyGov Internship",
+    "organizer": "MyGov (Ministry of Electronics and IT)",
+    "official_url": "https://innovateindia.mygov.in/mygov-internship/",
+    "allowed_path_hints": [
+      "mygov-internship"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "internship-pm-internship-scheme",
+    "programme_id": "internship-pm-internship-scheme",
+    "programme_name": "PM Internship Scheme",
+    "organizer": "Ministry of Corporate Affairs",
+    "official_url": "https://pminternship.mca.gov.in/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+    "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+    "programme_name": "Goldman Sachs India Engineering Campus Hiring Program",
+    "organizer": "Goldman Sachs",
+    "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+    "allowed_path_hints": [
+      "careers/students/programs/india"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "internship-google-step",
+    "programme_id": "internship-google-step",
+    "programme_name": "Google STEP Internship",
+    "organizer": "Google",
+    "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+    "allowed_path_hints": [
+      "programs/step"
+    ],
+    "check_cadence": "monthly"
+  }
+]

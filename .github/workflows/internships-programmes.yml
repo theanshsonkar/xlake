@@ -1,0 +1,41 @@
+name: internships-programmes
+
+# Internship programmes (category internship, shard internship_programmes): schemes with an
+# application window. Served as type internship in the internships D1 DB, beside the board
+# sweep's postings, from the internships write pool (1,000 real writes/day). No Supabase publish.
+on:
+  schedule:
+    - cron: "53 4 * * *"
+  workflow_dispatch:
+    inputs:
+      retire_force:
+        description: "Comma-separated categories allowed to bypass the retirement/drop guards"
+        required: false
+        type: string
+        default: ''
+      dry_run:
+        description: "Collect only: no S3 write, publish or commit"
+        required: false
+        type: boolean
+        default: false
+      recheck_all:
+        description: "Re-read every official page this run (not only the due ones)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    uses: ./.github/workflows/_category.yml
+    with:
+      category: internship_programmes
+      timeout: 25
+      retire_force: ${{ inputs.retire_force || '' }}
+      dry_run: ${{ inputs.dry_run || false }}
+      recheck_all: ${{ inputs.recheck_all || false }}
+      d1_max_writes: 0
+      d1_max_internship_writes: 1000
+    secrets: inherit

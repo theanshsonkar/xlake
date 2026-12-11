@@ -208,7 +208,7 @@ class GenerateTests(unittest.TestCase):
         self.assertNotIn("cycle_hint", seed)
         self.assertTrue(seeds["startup"][0]["programme_id"].startswith("startup_founder-"))
         self.assertEqual(report["hackathons"]["not_programme_category"], 1)
-        self.assertEqual(report["internships"]["not_programme_category"], 1)
+        self.assertNotIn("not_programme_category", report["internships"])
         self.assertEqual(report["scholarships"]["duplicate_in_benchmark"], 1)
 
     def test_idempotent(self):
@@ -220,6 +220,54 @@ class GenerateTests(unittest.TestCase):
             self.assertEqual(bs.write(seeds, td), [])
             self.assertEqual(bs.write(seeds, td, check=True), [])
             self.assertEqual(first, {f: open(os.path.join(td, f)).read() for f in sorted(os.listdir(td))})
+
+
+class InternshipItemTests(unittest.TestCase):
+    """Internship benchmark items seed the internship programmes collector."""
+    HAND = [{"source_id": "internship-x", "programme_id": "internship-x", "programme_name": "X Internship Scheme",
+             "organizer": "X", "official_url": "https://x.gov.in/internship", "allowed_path_hints": ["internship"],
+             "check_cadence": "monthly"}]
+
+    def test_internship_items_generate_into_their_own_file(self):
+        self.assertEqual(bs.CATEGORY_STEM["internships"], "internship_programmes")
+        self.assertNotIn("internships", bs.NOT_PROGRAMME)
+        items = [item("UN Internship Programme", "https://careers.un.org/internships", cat="internships",
+                      region="international")]
+        seeds, report, _ = run(items)
+        self.assertEqual(report["internships"]["generated"], 1)
+        seed = seeds["internships"][0]
+        self.assertTrue(seed["source_id"].startswith("bench-internship_programmes-"))
+        self.assertTrue(seed["programme_id"].startswith("internship_programmes-"))
+        with tempfile.TemporaryDirectory() as td:
+            bs.write(seeds, td)
+            self.assertTrue(os.path.isfile(os.path.join(td, "benchmark_internship_programmes.json")))
+            with patch.dict(os.environ, {core.GENERATED_SEEDS_ENV: td}):
+                self.assertEqual(len(core.load_generated_seeds("internship_programmes")), 1)
+
+    def test_hand_seed_covers_its_item(self):
+        it = item("X Internship Scheme", "https://x.gov.in/internship", cat="internships", region="india")
+        seeds, report, _ = run([it], existing=self.HAND)
+        self.assertEqual((seeds["internships"], report["internships"]["covered"]), ([], 1))
+
+    def test_seed_false_is_board_postings(self):
+        it = item("Acme Internships India", "https://careers.acme.com/jobs?q=intern", cat="internships",
+                  region="india", seed=False)
+        self.assertEqual(bs.skip_reason(it, []), "board_postings")
+        seeds, report, _ = run([it])
+        self.assertEqual((seeds["internships"], report["internships"]["board_postings"]), ([], 1))
+
+    def test_bare_front_page_needs_deep_link(self):
+        it = item("MEA Internship", "https://www.mea.gov.in/", cat="internships", region="india",
+                  organiser="Ministry of External Affairs")
+        seeds, report, waiting = run([it])
+        self.assertEqual(report["internships"]["needs_deep_link"], 1)
+        self.assertEqual([w["name"] for w in waiting], ["MEA Internship"])
+
+    def test_committed_postings_items_are_not_seeded(self):
+        items = {i["name"]: i for i in bs.coverage.load_benchmarks() if i["category"] == "internships"}
+        for name in ("Google Internships India", "Microsoft Internships India", "Amazon Internships India",
+                     "Flipkart Internships and GRiD", "EPO Internships"):
+            self.assertIs(items[name].get("seed"), False, name)
 
 
 class LoaderTests(unittest.TestCase):

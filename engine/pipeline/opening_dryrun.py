@@ -37,12 +37,14 @@ def _configs():
     from categories.community.programmes import COMMUNITY_CONFIG
     from categories.fellowships.fellowships import FELLOWSHIP_CONFIG
     from categories.grants.grants import GRANT_CONFIG
+    from categories.internship_programmes.programmes import INTERNSHIP_CONFIG
     from categories.open_source.programmes import OPEN_SOURCE_CONFIG
     from categories.research.research import RESEARCH_CONFIG
     from categories.scholarships.scholarships import SCHOLARSHIP_CONFIG
     from categories.startup_founder.programmes import STARTUP_FOUNDER_CONFIG
-    return {c.category: c for c in (COMMUNITY_CONFIG, FELLOWSHIP_CONFIG, GRANT_CONFIG, OPEN_SOURCE_CONFIG,
-                                    RESEARCH_CONFIG, SCHOLARSHIP_CONFIG, STARTUP_FOUNDER_CONFIG)}
+    return {c.category: c for c in (COMMUNITY_CONFIG, FELLOWSHIP_CONFIG, GRANT_CONFIG, INTERNSHIP_CONFIG,
+                                    OPEN_SOURCE_CONFIG, RESEARCH_CONFIG, SCHOLARSHIP_CONFIG,
+                                    STARTUP_FOUNDER_CONFIG)}
 
 
 def _name(r):

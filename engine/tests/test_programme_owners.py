@@ -45,6 +45,31 @@ class OwnerTests(unittest.TestCase):
         g = "GEM Fellowship Program"
         self.assertEqual(core.choose_owner([row("scholarship", "scholarship-gem", name=g), row("fellowship", "fellowship-hub-gem-1", name=g)]), "fellowship")
 
+    def test_internship_scheme_owned_by_internship_research_internship_by_research(self):
+        niti = ("NITI Aayog Internship Scheme", "https://www.niti.gov.in/internship")
+        mitacs = ("Mitacs Globalink Research Internship",
+                  "https://www.mitacs.ca/our-programs/globalink-research-internship-students/")
+        for (name, url), want in ((niti, "internship"), (mitacs, "research")):
+            group = [row("research", "research-x", url=url, name=name),
+                     row("internship", "internship-x", url=url, name=name)]
+            self.assertEqual(core.choose_owner(group), want, name)
+            self.assertEqual(core.choose_owner(list(reversed(group))), want, name)
+            primary = core._primary_category(group[0])
+            self.assertEqual([c for c, _ in core._PRIMARY_CATEGORY_KEYWORDS][primary], want, name)
+            for r in group:
+                r.pop("hidden_reason", None)
+            self.assertEqual(core.dedupe_across_categories(group, NOW), 1)
+            self.assertEqual([r["category"] for r in group if not r.get("duplicate_of")], [want], name)
+
+    def test_internship_name_word_changes_no_owner_without_an_internship_row(self):
+        n = "IIT Summer Internship"  # research vs fellowship: decided exactly as before
+        self.assertEqual(core.choose_owner([row("fellowship", "f-1", name=n), row("research", "r-1", name=n)]),
+                         "fellowship")
+        group = [row("fellowship", "f-1", name=n, url="https://iit.ac.in/summer"),
+                 row("research", "r-1", name=n, url="https://iit.ac.in/summer")]
+        self.assertEqual(core.dedupe_across_categories(group, NOW), 1)
+        self.assertEqual([r["category"] for r in group if not r.get("duplicate_of")], ["research"])
+
     def test_ambiguous_name_prefers_scholarship(self):
         n = "Fulbright Foreign Student Program"
         self.assertEqual(core.choose_owner([row("fellowship", "f-1", name=n), row("scholarship", "s-1", name=n)]), "scholarship")

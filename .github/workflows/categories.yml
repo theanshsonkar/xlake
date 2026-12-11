@@ -21,6 +21,7 @@ on:
           - open_source
           - startup
           - community
+          - internship_programmes
       retire_force:
         description: "Comma-separated categories allowed to bypass the retirement/drop guards"
         required: false
@@ -52,11 +53,15 @@ jobs:
           import json
           # Programme shards get 35: finalize may spend up to XLAKE_ARCHIVE_SECONDS on archived pages.
           t = {"hackathons": 20, "fellowships": 35, "scholarships": 35, "grants": 35,
-               "research": 35, "open_source": 25, "startup": 25, "community": 25}
+               "research": 35, "open_source": 25, "startup": 25, "community": 25,
+               "internship_programmes": 25}
           # Real D1 rows written per run; same as the scheduled callers (default 3,000).
-          w = {"hackathons": 1000, "open_source": 12000}
+          w = {"hackathons": 1000, "open_source": 12000, "internship_programmes": 0}
+          # The internships DB pool (sync_d1 --max-internship-writes); default 2,000.
+          wi = {"internship_programmes": 1000}
           sel = "${{ inputs.category }}"
-          inc = [{"category": c, "timeout": m, "d1_max_writes": w.get(c, 3000)}
+          inc = [{"category": c, "timeout": m, "d1_max_writes": w.get(c, 3000),
+                  "d1_max_internship_writes": wi.get(c, 2000)}
                  for c, m in t.items() if sel in ("all", c)]
           print("matrix=" + json.dumps({"include": inc}))
           PY
@@ -75,4 +80,5 @@ jobs:
       dry_run: ${{ inputs.dry_run }}
       generate_seeds: ${{ inputs.generate_seeds }}
       d1_max_writes: ${{ matrix.d1_max_writes }}
+      d1_max_internship_writes: ${{ matrix.d1_max_internship_writes }}
     secrets: inherit

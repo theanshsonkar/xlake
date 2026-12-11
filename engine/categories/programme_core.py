@@ -198,7 +198,24 @@ _CATEGORY_PROGRAMME_NOUNS = {
         "ventures", "demo day", "cohort", "batch", "credits", "studio",
         "pre-accelerator", "for startups", "startup school",
     ),
+    "internship": (
+        "internship", "internships", "traineeship", "traineeships", "trainee",
+        "placement", "summer analyst", "technical student", "young graduate trainee",
+    ),
 }
+# Categories whose official programme pages often live on an organisation's own careers./jobs.
+# host (careers.un.org, careers.cern, jobs.ilo.org): the host-prefix rule does not reject them
+# there. Real ATS hosts (JOB_BOARD_HOSTS) stay rejected for every category.
+_CAREERS_HOST_CATEGORIES = frozenset(("internship", "internships", "internship-programmes"))
+
+
+def _category_key(category: str) -> str:
+    return str(category or "").casefold().replace("_", "-")
+
+
+def _noun_category(category: str) -> str:
+    key = _category_key(category)
+    return "internship" if key in _CAREERS_HOST_CATEGORIES else key
 JOB_BOARD_HOSTS = (
     "lever", "greenhouse", "workable", "linkedin", "naukri", "indeed", "hanzilla",
     "myworkdayjobs", "myworkdaysite", "icims", "taleo", "smartrecruiters",
@@ -269,21 +286,24 @@ def _routed_research_seed(seed: Dict) -> Dict:
     return routed
 
 
-def _programme_host_is_job_board(url: str) -> bool:
+def _programme_host_is_job_board(url: str, careers_host_ok: bool = False) -> bool:
+    """An ATS / job-board host, or (unless ``careers_host_ok``) any jobs./careers. host."""
     try:
         parsed = urlparse(url)
         host = (parsed.hostname or "").casefold().rstrip(".")
     except (TypeError, ValueError):
         return False
-    if not host or host.startswith(("jobs.", "careers.")):
-        return bool(host)
+    if not host:
+        return False
+    if host.startswith(("jobs.", "careers.")) and not careers_host_ok:
+        return True
     labels = set(host.split("."))
     return any(board in labels for board in JOB_BOARD_HOSTS)
 
 
 def _programme_has_noun(title: str, category: str = "") -> bool:
     lowered = str(title or "").casefold()
-    category_key = str(category or "").casefold().replace("_", "-")
+    category_key = _noun_category(category)
     if category_key == "community":
         return re.search(COMMUNITY_SPECIFIC_NOUN_PATTERN, lowered) is not None
     nouns = PROGRAMME_NOUNS + _CATEGORY_PROGRAMME_NOUNS.get(category_key, ())
@@ -323,7 +343,7 @@ def programme_title_ok(title: str, url: str, category: str = "") -> Tuple[bool, 
         path_segments = set()
     if path_segments & _PROGRAMME_ADVICE_PATH_SEGMENTS:
         return False, "advice_page"
-    if _programme_host_is_job_board(url):
+    if _programme_host_is_job_board(url, careers_host_ok=_category_key(category) in _CAREERS_HOST_CATEGORIES):
         return False, "job_board_host"
     category_key = category.casefold()
     if category_key in {"fellowship", "fellowships"} and re.match(r"^internship\b", title_text, re.I):
@@ -1919,6 +1939,10 @@ _PRIMARY_CATEGORY_KEYWORDS = (
     ("grant", ("grant", "funding program", "fund")),
     ("startup-founder", ("accelerator", "incubator", "founder", "startup")),
     ("research", ("research", "internship", "summer school")),
+    # After research, so a tie stays research ("Research Internship"); "internship scheme"
+    # gives a government internship scheme its second hit.
+    ("internship", ("internship", "internship scheme", "traineeship", "trainee", "summer analyst",
+                    "technical student", "placement")),
     ("community", ("ambassador", "community", "campus", "club")),
     ("open-source-programmes", ("open source", "summer of code", "outreachy", "mentorship")),
 )
@@ -2226,7 +2250,7 @@ def hide_hub_duplicates(lake_rows: List[Dict], now: str) -> int:
 # Owner rule: one owning category per programme, so per-category shards never serve the same programme twice.
 # Fallback order when the name decides nothing: money-for-study (scholarship) before
 # fellowship, so ambiguous programmes (e.g. Fulbright) stay findable as scholarships.
-OWNER_CATEGORY_PRIORITY = ("scholarship", "fellowship", "grant", "research", "startup-founder",
+OWNER_CATEGORY_PRIORITY = ("scholarship", "fellowship", "grant", "research", "internship", "startup-founder",
                            "community", "open-source-programmes")
 # The programme's own name decides first: "Knight-Hennessy Scholars" is a scholarship,
 # "GEM Fellowship" a fellowship, wherever else it was also found.
@@ -2235,6 +2259,9 @@ _OWNER_NAME_WORDS = (
     ("fellowship", re.compile(r"\bfellow(?:s|ships?)\b", re.I)),
     ("grant", re.compile(r"\bgrants?\b", re.I)),
     ("startup-founder", re.compile(r"\b(?:accelerator|incubator)\b", re.I)),
+    # A research internship stays research (it is never named an internship scheme here).
+    ("internship", re.compile(r"^(?!.*\bresearch\b).*\b(?:internships?|traineeships?|trainees?|"
+                              r"summer\s+analysts?|technical\s+students?)\b", re.I)),
 )
 
 

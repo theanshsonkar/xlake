@@ -74,19 +74,27 @@ AGG_SAMPLE_LIMIT = 5000
 UA = "Mozilla/5.0 (xlake-health-report)"
 SERVED_STATUSES = ("open", "unverified", "upcoming")
 
-# D1 database name -> workflow file whose success is expected within 48h.
+# D1 database name -> workflow files whose success is expected within 48h (the internships
+# DB is written by the board sweep and by the internship programmes category).
 CATEGORY_WORKFLOWS = {
-    "jobs": "sweep.yml",
-    "internships": "sweep.yml",
-    "hackathons": "hackathons.yml",
-    "open_source": "open-source.yml",
-    "fellowships": "fellowships.yml",
-    "scholarships": "scholarships.yml",
-    "grants": "grants.yml",
-    "research": "research.yml",
-    "startup": "startup.yml",
-    "community": "community.yml",
+    "jobs": ("sweep.yml",),
+    "internships": ("sweep.yml", "internships-programmes.yml"),
+    "hackathons": ("hackathons.yml",),
+    "open_source": ("open-source.yml",),
+    "fellowships": ("fellowships.yml",),
+    "scholarships": ("scholarships.yml",),
+    "grants": ("grants.yml",),
+    "research": ("research.yml",),
+    "startup": ("startup.yml",),
+    "community": ("community.yml",),
 }
+
+
+def expected_workflows():
+    """Every workflow file the freshness check expects, once each, sorted."""
+    return sorted({w for files in CATEGORY_WORKFLOWS.values() for w in files})
+
+
 # Old (Supabase-era) history key -> D1 category key.
 LEGACY_KEYS = {
     "job": "jobs", "internship": "internships", "hackathon": "hackathons",
@@ -232,6 +240,20 @@ class CoverageFailed(Exception):
     pass
 
 
+def _read_shard(shards_dir, name):
+    """-> (rows, '') or ([], why): a missing, unreadable or empty shard is a failed read."""
+    paths = [os.path.join(shards_dir, f) for f in (name + ".json", name.replace("_", "-") + ".json")]
+    if not any(os.path.exists(p) for p in paths):
+        return [], "shard {} not found in {}".format(name, shards_dir)
+    try:
+        rows = coverage.load_category(shards_dir, name)
+    except Exception as error:  # noqa: BLE001
+        return [], "shard {} unreadable: {}".format(name, str(error)[:200])
+    if not rows:
+        return [], "shard {} has 0 rows".format(name)
+    return rows, ""
+
+
 def collect_coverage(client, shards_dir, today, bench_dir=coverage.BENCH_DIR, reads=None):
     """-> (results, percentages, failed {category: why}). A category whose input cannot be read
     (missing/empty shard, failed D1 read) is left out and named in ``failed``: it never looks
@@ -251,19 +273,18 @@ def collect_coverage(client, shards_dir, today, bench_dir=coverage.BENCH_DIR, re
                 continue
             rows_by_cat[cat] = rows
             continue
-        paths = [os.path.join(shards_dir, f) for f in (cat + ".json", cat.replace("_", "-") + ".json")]
-        if not any(os.path.exists(p) for p in paths):
-            failed[cat] = "shard {} not found in {}".format(cat, shards_dir)
-            continue
-        try:
-            rows = coverage.load_category(shards_dir, cat)
-        except Exception as error:  # noqa: BLE001
-            failed[cat] = "shard {} unreadable: {}".format(cat, str(error)[:200])
-            continue
-        if not rows:
-            failed[cat] = "shard {} has 0 rows".format(cat)
+        rows, why = _read_shard(shards_dir, cat)
+        if why:
+            failed[cat] = why
             continue
         rows_by_cat[cat] = rows
+    # A D1 category's explanation shard: unreadable is a failure, but D1 still decides served.
+    for shard in coverage.explain_shards(rows_by_cat):
+        rows, why = _read_shard(shards_dir, shard)
+        if why:
+            failed[shard] = why
+            continue
+        rows_by_cat[shard] = rows
     if not rows_by_cat:
         raise CoverageFailed("; ".join(failed.values()) or "no category readable")
     results = coverage.evaluate([i for i in items if i["category"] in rows_by_cat], rows_by_cat, today,
@@ -473,7 +494,7 @@ def main(argv=None, client=None):
         runs = {}
         print("note: workflow freshness check skipped", file=sys.stderr)
     else:
-        runs = fetch_workflow_runs(repo, token, CATEGORY_WORKFLOWS.values())
+        runs = fetch_workflow_runs(repo, token, expected_workflows())
     problems = evaluate(metrics, previous, runs, now, failures)
     cov_results = cov_pcts = None
     cov_md = None

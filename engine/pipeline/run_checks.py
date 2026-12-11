@@ -14,7 +14,7 @@ import urllib.request
 
 MCP_URL = "https://api.xlake.site/mcp"
 WORKFLOW_FILES = ["fellowships", "scholarships", "grants", "research", "startup",
-                  "community", "open-source", "hackathons", "sweep"]
+                  "community", "open-source", "hackathons", "internships-programmes", "sweep"]
 GRACE_HOURS = 3
 CF_API = "https://api.cloudflare.com/client/v4"
 

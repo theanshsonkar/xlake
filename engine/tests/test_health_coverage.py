@@ -36,6 +36,16 @@ def shard(d):
               "official_url": "https://alpha.org/", "programme_status": "open", "is_live": True,
               "last_checked_at": "2026-12-05T00:00:00+00:00"})
     json.dump([r], open(os.path.join(d, "fellowships.json"), "w"))
+    intern_shard(d)
+
+
+def intern_shard(d, rows=None):
+    """The internship programmes shard: explains D1 misses of internship items."""
+    rows = rows if rows is not None else [lake({
+        "record_type": "programme", "category": "internship", "opportunity_type": "internship_programme",
+        "programme_name": "Other Internship Scheme", "official_url": "https://other.gov.in/internship",
+        "programme_status": "open", "is_live": True, "last_checked_at": "2026-12-05T00:00:00+00:00"})]
+    json.dump(rows, open(os.path.join(d, "internship_programmes.json"), "w"))
 
 
 class HealthCoverageTest(unittest.TestCase):
@@ -71,6 +81,18 @@ class HealthCoverageTest(unittest.TestCase):
         results, pcts, failed = hr.collect_coverage(Broken(all_ok()), s, TODAY, b)
         self.assertEqual(set(failed), {"internships"})
         self.assertEqual(pcts["us"]["fellowships"]["pct"], 100.0)
+
+    def test_unreadable_internship_shard_is_failed_d1_still_measured(self):
+        b, s = tempfile.mkdtemp(), tempfile.mkdtemp()
+        bench(b)
+        shard(s)
+        os.remove(os.path.join(s, "internship_programmes.json"))
+        results, pcts, failed = hr.collect_coverage(CovD1(all_ok()), s, TODAY, b)
+        self.assertEqual(set(failed), {"internship_programmes"})
+        self.assertEqual(pcts["us"]["internships"]["pct"], 100.0)  # D1 decides; never 0%
+        intern_shard(s, rows=[])
+        _, _, failed = hr.collect_coverage(CovD1(all_ok()), s, TODAY, b)
+        self.assertEqual(failed, {"internship_programmes": "shard internship_programmes has 0 rows"})
 
     def test_nothing_readable_raises(self):
         b, s = tempfile.mkdtemp(), tempfile.mkdtemp()

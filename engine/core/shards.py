@@ -34,6 +34,7 @@ SHARD_SCOPES: Dict[str, List[Tuple[str, Optional[str]]]] = {
     "open_source": [("programme", "open-source-programmes"), ("contribution", None)],
     "startup": [("programme", "startup-founder")],
     "community": [("programme", "community")],
+    "internship_programmes": [("programme", "internship")],
 }
 
 # Jobs/internships shard by ATS platform (the row's own `platform`, which is

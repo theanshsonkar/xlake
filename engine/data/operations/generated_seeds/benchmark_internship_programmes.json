@@ -1,0 +1,418 @@
+[
+ {
+  "source_id": "bench-internship_programmes-careers-cern-1776c2",
+  "programme_id": "internship_programmes-bench-careers-cern-1776c2",
+  "programme_name": "CERN Technical Student Programme",
+  "organizer": "CERN",
+  "official_url": "https://careers.cern/technical-students",
+  "allowed_path_hints": [
+   "technical-students"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-jpmorgan-com-e1eeb0",
+  "programme_id": "internship_programmes-bench-careers-jpmorgan-com-e1eeb0",
+  "programme_name": "J.P. Morgan Internships",
+  "organizer": "JPMorgan Chase",
+  "official_url": "https://careers.jpmorgan.com/us/en/students",
+  "allowed_path_hints": [
+   "us/en/students"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-microsoft-com-3a154c",
+  "programme_id": "internship_programmes-bench-careers-microsoft-com-3a154c",
+  "programme_name": "Microsoft Explore Program",
+  "organizer": "Microsoft",
+  "official_url": "https://careers.microsoft.com/v2/global/en/exploremicrosoft",
+  "allowed_path_hints": [
+   "v2/global/en/exploremicrosoft"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "programme_name": "U.S. Department of State Student Internship Program",
+  "organizer": "US Department of State",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "allowed_path_hints": [
+   "intern-fellow/student-internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "programme_name": "United Nations Internship Programme",
+  "organizer": "United Nations",
+  "official_url": "https://careers.un.org/internships",
+  "allowed_path_hints": [
+   "internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "programme_name": "European Commission Blue Book Traineeships",
+  "organizer": "European Commission",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "programme_name": "Asian Development Bank Internship",
+  "organizer": "Asian Development Bank",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "allowed_path_hints": [
+   "work-with-us/careers/internship-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adobe-com-d063cf",
+  "programme_id": "internship_programmes-bench-www-adobe-com-d063cf",
+  "programme_name": "Adobe University Internships",
+  "organizer": "Adobe",
+  "official_url": "https://www.adobe.com/careers/university.html",
+  "allowed_path_hints": [
+   "careers/university.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-apple-com-b42ec7",
+  "programme_id": "internship_programmes-bench-www-apple-com-b42ec7",
+  "programme_name": "Apple Internships",
+  "organizer": "Apple",
+  "official_url": "https://www.apple.com/careers/us/students.html",
+  "allowed_path_hints": [
+   "careers/us/students.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "programme_name": "Bloomberg Early Careers",
+  "organizer": "Bloomberg",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "allowed_path_hints": [
+   "company/careers/early-careers"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-cia-gov-80afe4",
+  "programme_id": "internship_programmes-bench-www-cia-gov-80afe4",
+  "programme_name": "CIA Undergraduate Internships",
+  "organizer": "Central Intelligence Agency",
+  "official_url": "https://www.cia.gov/careers/",
+  "allowed_path_hints": [
+   "careers"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "programme_name": "Citadel Internships",
+  "organizer": "Citadel",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "allowed_path_hints": [
+   "careers/students"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-ecb-europa-eu-5942b2",
+  "programme_id": "internship_programmes-bench-www-ecb-europa-eu-5942b2",
+  "programme_name": "ECB Internships",
+  "organizer": "European Central Bank",
+  "official_url": "https://www.ecb.europa.eu/careers/html/index.en.html",
+  "allowed_path_hints": [
+   "careers/html/index.en.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-esa-int-8c505c",
+  "programme_id": "internship_programmes-bench-www-esa-int-8c505c",
+  "programme_name": "ESA Young Graduate Trainee",
+  "organizer": "European Space Agency",
+  "official_url": "https://www.esa.int/About_Us/Careers_at_ESA",
+  "allowed_path_hints": [
+   "About_Us/Careers_at_ESA"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-fbijobs-gov-d295b1",
+  "programme_id": "internship_programmes-bench-www-fbijobs-gov-d295b1",
+  "programme_name": "FBI Honors Internship Program",
+  "organizer": "FBI",
+  "official_url": "https://www.fbijobs.gov/students-and-graduates",
+  "allowed_path_hints": [
+   "students-and-graduates"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-ibm-com-5a9e09",
+  "programme_id": "internship_programmes-bench-www-ibm-com-5a9e09",
+  "programme_name": "IBM Internships",
+  "organizer": "IBM",
+  "official_url": "https://www.ibm.com/careers/early-careers",
+  "allowed_path_hints": [
+   "careers/early-careers"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "programme_name": "IMF Internship Program",
+  "organizer": "IMF",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "allowed_path_hints": [
+   "en/About/Recruitment/Internship-Program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-janestreet-com-9c295e",
+  "programme_id": "internship_programmes-bench-www-janestreet-com-9c295e",
+  "programme_name": "Jane Street Internships",
+  "organizer": "Jane Street",
+  "official_url": "https://www.janestreet.com/join-jane-street/internships/",
+  "allowed_path_hints": [
+   "join-jane-street/internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "programme_name": "Meta University",
+  "organizer": "Meta",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "allowed_path_hints": [
+   "careerprograms/students"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "programme_name": "Morgan Stanley Internships",
+  "organizer": "Morgan Stanley",
+  "official_url": "https://www.morganstanley.com/careers",
+  "allowed_path_hints": [
+   "careers"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-nvidia-com-304814",
+  "programme_id": "internship_programmes-bench-www-nvidia-com-304814",
+  "programme_name": "NVIDIA University Recruiting",
+  "organizer": "NVIDIA",
+  "official_url": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/",
+  "allowed_path_hints": [
+   "en-us/about-nvidia/careers/university-recruiting"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "programme_name": "OECD Internships",
+  "organizer": "OECD",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "allowed_path_hints": [
+   "en/about/careers/internships.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-salesforce-com-a58640",
+  "programme_id": "internship_programmes-bench-www-salesforce-com-a58640",
+  "programme_name": "Salesforce Futureforce",
+  "organizer": "Salesforce",
+  "official_url": "https://www.salesforce.com/company/careers/university/",
+  "allowed_path_hints": [
+   "company/careers/university"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-si-edu-d84b4a",
+  "programme_id": "internship_programmes-bench-www-si-edu-d84b4a",
+  "programme_name": "Smithsonian Internships",
+  "organizer": "Smithsonian Institution",
+  "official_url": "https://www.si.edu/ofi/intern",
+  "allowed_path_hints": [
+   "ofi/intern"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-twosigma-com-32b418",
+  "programme_id": "internship_programmes-bench-www-twosigma-com-32b418",
+  "programme_name": "Two Sigma Internships",
+  "organizer": "Two Sigma",
+  "official_url": "https://www.twosigma.com/careers/students/",
+  "allowed_path_hints": [
+   "careers/students"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "programme_name": "UNDP Internships",
+  "organizer": "UNDP",
+  "official_url": "https://www.undp.org/careers/internship",
+  "allowed_path_hints": [
+   "careers/internship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unesco-org-f46be9",
+  "programme_id": "internship_programmes-bench-www-unesco-org-f46be9",
+  "programme_name": "UNESCO Internships",
+  "organizer": "UNESCO",
+  "official_url": "https://www.unesco.org/en/careers",
+  "allowed_path_hints": [
+   "en/careers"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unicef-org-6ba459",
+  "programme_id": "internship_programmes-bench-www-unicef-org-6ba459",
+  "programme_name": "UNICEF Internships",
+  "organizer": "UNICEF",
+  "official_url": "https://www.unicef.org/careers/internships",
+  "allowed_path_hints": [
+   "careers/internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-whitehouse-gov-a16c75",
+  "programme_id": "internship_programmes-bench-www-whitehouse-gov-a16c75",
+  "programme_name": "White House Internship Program",
+  "organizer": "The White House",
+  "official_url": "https://www.whitehouse.gov/get-involved/internships/",
+  "allowed_path_hints": [
+   "get-involved/internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-who-int-8e94ce",
+  "programme_id": "internship_programmes-bench-www-who-int-8e94ce",
+  "programme_name": "WHO Internship Programme",
+  "organizer": "World Health Organization",
+  "official_url": "https://www.who.int/careers/internship-programme",
+  "allowed_path_hints": [
+   "careers/internship-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-worldbank-org-2f0e5b",
+  "programme_id": "internship_programmes-bench-www-worldbank-org-2f0e5b",
+  "programme_name": "World Bank Group Internship Program",
+  "organizer": "World Bank",
+  "official_url": "https://www.worldbank.org/en/about/careers/programs-and-internships/internship",
+  "allowed_path_hints": [
+   "en/about/careers/programs-and-internships/internship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-wto-org-673dad",
+  "programme_id": "internship_programmes-bench-www-wto-org-673dad",
+  "programme_name": "WTO Internship Programme",
+  "organizer": "World Trade Organization",
+  "official_url": "https://www.wto.org/english/thewto_e/vacan_e/vacan_e.htm",
+  "allowed_path_hints": [
+   "english/thewto_e/vacan_e/vacan_e.htm"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ }
+]

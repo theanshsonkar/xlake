@@ -723,5 +723,106 @@ class FairOrderTest(SyncD1Test):
         self.assertEqual((s.c["updated"], s.c["inserted"]), (2, 2))
 
 
+GUEST = "internship_programmes"  # its rows live in the internships DB, whose home writers are the job shards
+
+
+class SpyClient(FakeClient):
+    """FakeClient that keeps every SQL text it was asked to run."""
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.sql = []
+
+    def query(self, title, sql, params=None):
+        self.sql.append((title, sql))
+        return super().query(title, sql, params)
+
+
+class HomeDbTest(SyncD1Test):
+    """A shard writing a DB that is not its home touches only rows with src = shard."""
+
+    def setUp(self):
+        self.c = SpyClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
+
+    def intern(self, i, **kw):
+        return job(i, is_internship=True, **kw)
+
+    def null_rows(self, idx, age=timedelta(days=30)):
+        """Internship rows in D1 with src/h cleared (legacy, unowned) and an old last_checked."""
+        self.run_sync([self.intern(i) for i in idx])
+        c = self.c.con("xlake-internships")
+        c.execute("UPDATE opportunities SET src=NULL, h=NULL, last_checked=?", ((T0 - age).isoformat(),))
+        c.commit()
+        return {r[0] for r in c.execute("SELECT id FROM opportunities")}
+
+    def test_home_dbs(self):
+        self.assertEqual(sync_d1.home_dbs(JSHARD), ("internships", "jobs"))
+        self.assertEqual(sync_d1.home_dbs("fellowships"), ("fellowships",))
+        self.assertEqual(sync_d1.home_dbs("open_source"), ("open_source",))
+        self.assertEqual(sync_d1.home_dbs(GUEST), ())
+        self.assertFalse(sync_d1.is_home("internships", GUEST))
+        self.assertTrue(sync_d1.is_home("internships", JSHARD))
+
+    def test_guest_never_reads_claims_or_deletes_null_src_rows(self):
+        legacy = self.null_rows(range(1, 4))
+        self.c.sql.clear()
+        s = self.run_sync([self.intern(i) for i in range(1, 3)] + [self.intern(9)], shard=GUEST)
+        reads = [sql for title, sql in self.c.sql if title == "xlake-internships" and sql.startswith("SELECT")]
+        self.assertTrue(reads)
+        self.assertFalse(any("src IS NULL" in sql for sql in reads))
+        self.assertEqual((s.c["claimed"], s.c["deleted"], s.c["inserted"], s.c["foreign"]), (0, 0, 1, 2))
+        c = self.c.con("xlake-internships")
+        left_null = {r[0] for r in c.execute("SELECT id FROM opportunities WHERE src IS NULL")}
+        self.assertEqual(left_null, legacy)  # stale (30 days) and still never deleted by a guest
+        self.assertEqual(c.execute("SELECT COUNT(*) FROM opportunities WHERE src=?", (GUEST,)).fetchall(), [(1,)])
+
+    def test_guest_writes_carry_its_own_src(self):
+        self.run_sync([self.intern(1), self.intern(2)], shard=GUEST)
+        self.c.chunks.clear()
+        self.run_sync([self.intern(1, title="Renamed Intern")], shard=GUEST)
+        sent = "\n".join(sql for _, sql in self.c.chunks)
+        self.assertIn("DELETE FROM opportunities WHERE id = ", sent)
+        self.assertNotIn("src IS NULL", sent)
+        for line in sent.split("\n"):
+            if line.startswith(("DELETE FROM opportunities WHERE", "UPDATE opportunities SET")):
+                self.assertTrue(line.endswith("AND src = '%s';" % GUEST), line)
+
+    def test_guest_deletes_its_own_missing_rows(self):
+        self.null_rows(range(100, 103))
+        self.run_sync([self.intern(i) for i in range(1, 6)], shard=GUEST)
+        s = self.run_sync([self.intern(i) for i in range(1, 5)], shard=GUEST)
+        self.assertEqual(s.c["deleted"], 1)
+        c = self.c.con("xlake-internships")
+        self.assertEqual(c.execute("SELECT COUNT(*) FROM opportunities WHERE src=?", (GUEST,)).fetchall(), [(4,)])
+        self.assertEqual(c.execute("SELECT COUNT(*) FROM opportunities WHERE src IS NULL").fetchall(), [(3,)])
+
+    def test_guest_removal_guard_counts_only_its_own_rows(self):
+        self.null_rows(range(1000, 1200))  # 200 unowned rows must not dilute the guard
+        self.run_sync([self.intern(i) for i in range(1, 31)], shard=GUEST)
+        s = self.run_sync([self.intern(i) for i in range(1, 6)], shard=GUEST)  # 25 of 30 vanish
+        self.assertEqual(s.c["deleted"], 0)
+        self.assertEqual(s.c.get("guarded_deletes"), 25)
+        self.assertEqual(s.plan[0]["owned"], 30)
+
+    def test_sweep_owned_ids_are_foreign_to_the_guest(self):
+        self.run_sync([self.intern(1)])  # the sweep shard owns job:<sha1>
+        s = self.run_sync([self.intern(1)], shard=GUEST)
+        self.assertEqual((s.c["foreign"], s.c["inserted"], s.c["claimed"]), (1, 0, 0))
+        self.assertEqual(self.c.q("xlake-internships", "SELECT src FROM opportunities"), [(JSHARD,)])
+
+    def test_guest_ledger_key_and_internships_pool(self):
+        s = self.run_sync([self.intern(1)], shard=GUEST, max_writes=0, max_internship_writes=1000)
+        self.assertEqual(s.meters["internships"].key, "d1:%s:internships" % GUEST)
+        self.assertEqual(s.spent, {"main": 0, "internships": sync_d1.COST["insert"]})
+        self.assertEqual(self.intern_count(), [(1,)])
+
+    def test_job_shard_still_owns_null_src_rows(self):
+        self.null_rows(range(1, 4))
+        s = self.run_sync([self.intern(1)])
+        self.assertEqual((s.c["claimed"], s.c["deleted"]), (1, 2))  # stale unowned rows: home removes them
+        self.assertEqual(self.c.q("xlake-internships", "SELECT id, src FROM opportunities"),
+                         [(ex.to_standard(self.intern(1))["id"], JSHARD)])
+
+
 if __name__ == "__main__":
     unittest.main()
