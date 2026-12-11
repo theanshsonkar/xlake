@@ -4,9 +4,9 @@ name: crawl
 # archive (lake/crawler/runs/<ts>/) and the D1 `pages` table (in xlake-community) are written only
 # when the repo variable CRAWL_PUBLISH_LIVE is 'true' (scheduled runs, or manual runs
 # with publish=live); otherwise the publish job is a dry run. No Supabase, no commits.
-# D1 budget: ~2,000 real rows written per run (4 runs/day = ~8k of the 100k/day free limit;
-# see sweep.yml for the daily total). sync_pages_d1 still budgets in static estimates
-# (sync_d1.COST), so the step passes 800 est x ~2.5 (real/est, write_budget.PRIOR_RATIO).
+# D1 budget: 2,000 real rows written per run (indexes and FTS included, enforced while
+# sending as sync_d1 does), capped by the D1 write ledger at 4 runs/day = 8k of the
+# 100k/day free limit (see sweep.yml for the daily total).
 #
 # - robots.txt is always honoured; polite per-site delays come from core.webfetch;
 #   LinkedIn / Naukri are never fetched (deny list).
@@ -243,7 +243,7 @@ jobs:
           DRY="--dry-run"
           if [ "$LIVE" = "true" ]; then DRY=""; fi
           mkdir -p out/pending
-          python3 -u -m pipeline.sync_pages_d1 --in out/result --max-writes 800 --pending out/pending $DRY | tee out/pages-sync.log
+          python3 -u -m pipeline.sync_pages_d1 --in out/result --max-writes 2000 --runs-per-day 4 --pending out/pending $DRY | tee out/pages-sync.log
           {
             echo '### pages sync (xlake-community.pages)'
             grep '^pages sync:' out/pages-sync.log | tail -1 || echo 'no summary'

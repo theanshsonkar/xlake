@@ -34,4 +34,5 @@ jobs:
       dry_run: ${{ inputs.dry_run || false }}
       generate_seeds: ${{ inputs.generate_seeds || false }}
       d1_max_writes: 1000  # real D1 rows written per run; 4 runs/day = 4,000
+      d1_runs_per_day: 4  # the write ledger caps hackathons at 1,000 x 4 per UTC day
     secrets: inherit

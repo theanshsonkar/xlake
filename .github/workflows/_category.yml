@@ -50,6 +50,11 @@ on:
         required: false
         type: number
         default: 3000
+      d1_runs_per_day:
+        description: "Scheduled runs per UTC day. The D1 write ledger caps this category's writes per day at d1_max_writes x this, so a late or hand-dispatched run the same day gets only the remainder (core/write_ledger)."
+        required: false
+        type: number
+        default: 1
 
 permissions:
   contents: write
@@ -219,10 +224,10 @@ jobs:
           esac
           # Live D1 writes only after the owner turns on the repo variable D1_SYNC_LIVE=true.
           if [ "${{ vars.D1_SYNC_LIVE }}" = "true" ]; then
-            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" $FORCE
+            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" $FORCE
           else
             echo "D1_SYNC_LIVE is not true: plan only"
-            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --dry-run $FORCE
+            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --dry-run $FORCE
           fi
 
       # Reference-site programme docs (programme_ref + ref_index in the category's D1 DB),
@@ -260,7 +265,7 @@ jobs:
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
             *",$CAT,"*|*",all,"*) FORCE="--force" ;;
           esac
-          python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --dry-run $FORCE
+          python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --dry-run $FORCE
 
       - name: Sync reference docs to Cloudflare D1
         if: ${{ !cancelled() && inputs.dry_run && steps.finalize.outcome == 'success' && contains(fromJSON('["scholarships","fellowships","research","grants"]'), inputs.category) }}

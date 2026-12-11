@@ -16,6 +16,11 @@ the budget.
 A dry run sends nothing: each chunk is charged its projection at the prior, so the plan
 predicts what a live run would write under the same budget.
 
+Daily caps: a pool may carry a ``meter`` (``core.write_ledger.Meter``). After each sent
+chunk the meter records its real writes in the day's ledger and answers how many rows the
+key may still write today; the pool's budget shrinks to fit, so a pool also stops when the
+day is spent (by this run or by another leg running at the same time).
+
 Pure: the caller passes ``send(sql) -> rows_written``; no I/O here.
 """
 from __future__ import annotations
@@ -38,8 +43,9 @@ Op = Tuple[int, List[str]]  # (static estimated writes, the op's SQL statements)
 class Pool:
     """One write budget, in real (reported) rows written, and what this run spent of it."""
 
-    def __init__(self, budget: int, prior: float = PRIOR_RATIO, dry: bool = False):
+    def __init__(self, budget: int, prior: float = PRIOR_RATIO, dry: bool = False, meter=None):
         self.budget = budget
+        self.meter = meter  # optional core.write_ledger.Meter: written(n) -> rows left today or None
         self.prior = prior
         self.dry = dry
         self.est_sent = 0   # static estimate of the ops sent (dry run: charged)
@@ -101,6 +107,10 @@ def run(ops: Sequence[Op], pool: Pool, send: Optional[Callable[[str], int]], max
             w = send("\n".join(stmts))
         pool.est_sent += est
         pool.written += w
+        if pool.meter is not None and not pool.dry:
+            left_today = pool.meter.written(w)
+            if left_today is not None:
+                pool.budget = min(pool.budget, pool.written + left_today)
         if on_chunk:
             on_chunk(i, j)
         i = j
