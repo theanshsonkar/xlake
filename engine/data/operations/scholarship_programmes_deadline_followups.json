@@ -711,6 +711,18 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-hub-canberra-com-au-study-where-you-can-study-f73732": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "scholarships-hub-clscholarship-org-applicants-b9c737": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "scholarships-hub-eatcs-org-index-php-dissertation-award-d69554": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -736,6 +748,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-hub-inquiry-vba-va-gov-weamspub-buildsearchcountrycriteria-do-606307": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "scholarships-hub-knight-hennessy-stanford-edu-758d02": {
   "outcome": "found",
   "checked_on": "2026-12-09",
@@ -749,6 +767,13 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "scholarships-hub-pattillmanfoundation-org-apply-eligibility-and-compensation-9d3ba1": {
+  "outcome": "found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "url": "https://pattillmanfoundation.org/apply/"
+ },
  "scholarships-hub-pickeringfellowship-org-0cbef1": {
   "outcome": "found",
   "checked_on": "2026-12-09",
@@ -756,10 +781,29 @@
   "method": 2,
   "url": "https://apply.pickeringfellowship.org/"
  },
+ "scholarships-hub-pointfoundation-org-scholarships-2d7062": {
+  "outcome": "found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "url": "https://pointfoundation.org/scholarships/cte"
+ },
+ "scholarships-hub-rfkhumanrights-org-our-impact-education-4e952a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "scholarships-hub-science-energy-gov-wdts-scgsr-811b1d": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarships-hub-scoville-org-e0a13a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
   "method": 2
  },
  "scholarships-hub-sites-nationalacademies-org-pga-fellowships-83341e": {
@@ -768,10 +812,28 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-hub-studyadelaide-com-study-scholarships-5454cd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "scholarships-hub-thielfellowship-org-41d873": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
   "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "scholarships-hub-us-irelandalliance-org-mitchellscholarship-105914": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "scholarships-hub-www-chinesescholarshipcouncil-com-be8456": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
   "method": 2
  },
  "scholarships-hub-www-computer-org-volunteering-awards-aee6f7": {
@@ -792,10 +854,49 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-hub-www-eit-org-education-and-scholarships-16fb71": {
+  "outcome": "found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "url": "https://eit.org/education-and-scholarships/faqs"
+ },
+ "scholarships-hub-www-eit-org-scholars-bd7d2e": {
+  "outcome": "found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "url": "https://eit.org/education-and-scholarships/faqs"
+ },
+ "scholarships-hub-www-faitfellowship-org-ca281f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "scholarships-hub-www-finneganfoundation-org-43fbb6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "scholarships-hub-www-fsf-org-volunteer-internships-713bf8": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarships-hub-www-fulbright-ca-programs-killam-fellowships-73f049": {
+  "outcome": "found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "url": "https://www.fulbright.ca/programs/apply-now"
+ },
+ "scholarships-hub-www-fulbright-org-au-applicants-us-applicants-097f06": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
   "method": 2
  },
  "scholarships-hub-www-gatescambridge-org-c3ffb7": {
@@ -809,6 +910,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "scholarships-hub-www-govforamerica-org-fellowship-program-1f2db3": {
+  "outcome": "found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "url": "https://www.govforamerica.org/apply-now-fellows"
  },
  "scholarships-hub-www-hackerrank-com-campus-ambassador-program-c72310": {
   "outcome": "not_found",
@@ -852,6 +960,12 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "scholarships-hub-www-nsf-gov-funding-pgm-summ-jsp-05e71a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "scholarships-hub-www-nutanix-com-scholarships-f2a77e": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -887,6 +1001,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarships-hub-www-rhodeshouse-ox-ac-uk-scholarships-9723ab": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
   "method": 2
  },
  "scholarships-hub-www-schwarzmanscholars-org-cf9de8": {
