@@ -75,6 +75,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-chevening": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "fellowship-clscholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -274,10 +280,10 @@
  },
  "fellowship-macarthur": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowship-mandela-washington": {
   "outcome": "not_found",
@@ -415,8 +421,8 @@
  },
  "fellowship-prs-lamp": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
   "method": 2,
   "url": "https://prsindia.org/lamp/how-to-apply"
  },
@@ -433,8 +439,8 @@
  },
  "fellowship-recurse": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
   "method": 2,
   "url": "https://www.recurse.com/apply"
  },
@@ -633,6 +639,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "fellowships-bench-www-siebelscholars-com-e8788e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "fellowships-bench-www-sylff-org-ebfb35": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -661,6 +673,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-find-cc-nih-gov-59b9db": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "fellowships-find-cc-nih-gov-fee3db": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
   "method": 2
  },
  "fellowships-hub-aaai-org-awards-dissertation-award-php-af2746": {
@@ -761,6 +785,12 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "fellowships-hub-dssg-uchicago-edu-b0d723": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "fellowships-hub-eatcs-org-index-php-dissertation-award-d69554": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -833,10 +863,28 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-hub-luddy-indiana-edu-research-student-research-565ba1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "fellowships-hub-machinelearning-apple-com-updates-introducing-apple-scholars-b24ef4": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-hub-naeducation-org-naedspencer-dissertation-fellowship-program-16d19e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "fellowships-hub-ndseg-sysplus-com-ndseg-about-bf091d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
   "method": 2
  },
  "fellowships-hub-opportunities-uncf-org-s-program-landing-page-64820f": {
@@ -1123,6 +1171,30 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-hub-www-jpl-nasa-gov-edu-intern-af57b7": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "fellowships-hub-www-krellinst-org-csgf-about-doe-csgf-0e89e2": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "fellowships-hub-www-madisontrust-com-client-resources-articles-87cf2b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "fellowships-hub-www-metp-olemiss-edu-transfer-d2679a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "fellowships-hub-www-microsoft-com-en-us-research-52d1df": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1223,6 +1295,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "fellowships-hub-www-sony-com-en-sonyinfo-6e25ff": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
   "method": 2
  },
  "fellowships-hub-www-tn-gov-thecstudentportal-3f5fd4": {
