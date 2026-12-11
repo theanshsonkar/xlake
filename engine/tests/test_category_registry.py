@@ -43,6 +43,37 @@ class CategoryRegistryTest(unittest.TestCase):
         self.assertIn("sweep.yml", health_report.CATEGORY_WORKFLOWS["internships"])
 
 
+WORKFLOWS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                         ".github", "workflows")
+
+
+def workflow(name):
+    with open(os.path.join(WORKFLOWS, name), encoding="utf-8") as handle:
+        return handle.read()
+
+
+class WorkflowRegistryTest(unittest.TestCase):
+    def test_every_programme_shard_is_wired_into_the_category_workflows(self):
+        category, dispatcher, health = workflow("_category.yml"), workflow("categories.yml"), workflow("data-health.yml")
+        loop = next(line for line in health.splitlines() if "for CAT in" in line).replace(";", " ").split()
+        for shard in programme_categories():
+            self.assertIn("            %s)" % shard, category, shard)  # collector case
+            self.assertIn("          - %s\n" % shard, dispatcher, shard)  # dispatch option
+            self.assertIn('"%s":' % shard, dispatcher, shard)  # timeout
+            self.assertIn(shard, loop, shard)  # coverage download
+
+    def test_internship_programmes_workflow(self):
+        from pipeline import run_checks
+        self.assertIn("internships-programmes", run_checks.WORKFLOW_FILES)
+        text = workflow("internships-programmes.yml")
+        self.assertIn("category: internship_programmes", text)
+        self.assertIn("d1_max_internship_writes: 1000", text)
+        self.assertIn("timeout: 25", text)
+        category = workflow("_category.yml")
+        self.assertIn("if: ${{ inputs.category != 'internship_programmes' }}", category)  # no Supabase publish
+        self.assertEqual(category.count('--max-internship-writes "${{ inputs.d1_max_internship_writes }}"'), 3)
+
+
 class CareersHostTest(unittest.TestCase):
     def test_careers_and_jobs_hosts_are_official_for_internships(self):
         for url in ("https://careers.un.org/internships", "https://careers.cern/technical-student",

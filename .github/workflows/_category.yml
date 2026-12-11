@@ -2,7 +2,8 @@ name: _category
 
 # Reusable single-category pipeline. Restores ONLY this category's lake shard
 # from S3, runs the collector, writes the shard back, publishes only this
-# category to Supabase and commits only this category's operational files.
+# category to Supabase (not internship_programmes: D1 only) and commits only
+# this category's operational files.
 # Independent per category: concurrency group xlake-cat-<category>; it does NOT
 # share xlake-lake-writer with the jobs sweep (jobs/internships live in the
 # main lake, categories live in shards).
@@ -17,7 +18,7 @@ on:
   workflow_call:
     inputs:
       category:
-        description: "hackathons|fellowships|scholarships|grants|research|open_source|startup|community"
+        description: "hackathons|fellowships|scholarships|grants|research|open_source|startup|community|internship_programmes"
         required: true
         type: string
       timeout:
@@ -50,6 +51,11 @@ on:
         required: false
         type: number
         default: 3000
+      d1_max_internship_writes:
+        description: "D1 write budget per run for the internships DB (its own pool, sync_d1 --max-internship-writes). Only internship_programmes writes there; its rows are a guest beside the board sweep's (sync_d1.home_dbs)."
+        required: false
+        type: number
+        default: 2000
       d1_runs_per_day:
         description: "Scheduled runs per UTC day. The D1 write ledger caps this category's writes per day at d1_max_writes x this, so a late or hand-dispatched run the same day gets only the remainder (core/write_ledger)."
         required: false
@@ -139,7 +145,8 @@ jobs:
         run: |
           mkdir -p data/operations/generated_seeds
           HUB="$CAT"; [ "$CAT" = startup ] && HUB=startup_founder
-          if [ "$CAT" != hackathons ]; then
+          # hackathons and internship_programmes have no hub lists.
+          if [ "$CAT" != hackathons ] && [ "$CAT" != internship_programmes ]; then
             python3 -u -m categories.hub_seeds --category "$HUB" --out "data/operations/generated_seeds/$HUB.json"
           fi
 
@@ -165,6 +172,8 @@ jobs:
               python3 -u -m categories.community.programmes ;;
             research)
               python3 -u -m categories.research.research ;;
+            internship_programmes)
+              python3 -u -m categories.internship_programmes.programmes ;;
             *) echo "unknown category $CAT"; exit 1 ;;
           esac
 
@@ -196,8 +205,10 @@ jobs:
       # Supabase is the legacy projection: when it fails (it returns HTTP 500 at times), the
       # job still fails visibly, but D1 (the serving store) and the operational commit run
       # whenever the shard itself was written (!cancelled() + the s3 / finalize outcome).
+      # internship_programmes serves only in D1: the legacy Supabase internships rows are the sweep's.
       - name: Publish to Supabase (scoped)
         id: supabase
+        if: ${{ inputs.category != 'internship_programmes' }}
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
@@ -226,10 +237,10 @@ jobs:
           esac
           # Live D1 writes only after the owner turns on the repo variable D1_SYNC_LIVE=true.
           if [ "${{ vars.D1_SYNC_LIVE }}" = "true" ]; then
-            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" $FORCE
+            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" $FORCE
           else
             echo "D1_SYNC_LIVE is not true: plan only"
-            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --dry-run $FORCE
+            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --dry-run $FORCE
           fi
 
       # Reference-site programme docs (programme_ref + ref_index in the category's D1 DB),
@@ -267,7 +278,7 @@ jobs:
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
             *",$CAT,"*|*",all,"*) FORCE="--force" ;;
           esac
-          python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --dry-run $FORCE
+          python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --dry-run $FORCE
 
       - name: Sync reference docs to Cloudflare D1
         if: ${{ !cancelled() && inputs.dry_run && steps.finalize.outcome == 'success' && contains(fromJSON('["scholarships","fellowships","research","grants"]'), inputs.category) }}
@@ -293,6 +304,7 @@ jobs:
             research)    FILES=(data/operations/research_programmes_observations.json data/operations/research_programmes_deadline_followups.json data/operations/research_programme_verifications.json data/operations/generated_seeds/research.json) ;;
             startup)     FILES=(data/operations/startup_founder_programmes_observations.json data/operations/startup_founder_programmes_deadline_followups.json data/operations/startup_founder_programme_verifications.json data/operations/generated_seeds/startup_founder.json) ;;
             community)   FILES=(data/operations/community_programmes_observations.json data/operations/community_programmes_deadline_followups.json data/operations/community_programme_verifications.json data/operations/generated_seeds/community.json) ;;
+            internship_programmes) FILES=(data/operations/internship_programmes_observations.json data/operations/internship_programmes_deadline_followups.json data/operations/internship_programme_verifications.json) ;;
           esac
           TMP=$(mktemp -d)
           paths=()

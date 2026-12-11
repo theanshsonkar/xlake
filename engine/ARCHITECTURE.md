@@ -138,6 +138,7 @@ Lifecycle transitions (`core/lifecycle.TRANSITIONS`; "live" = open or upcoming f
 | `hackathons.yml` | every 6h (`7 */6 * * *`) | hackathons category |
 | `fellowships.yml` / `scholarships.yml` / `grants.yml` / `research.yml` | daily 03:11 / 03:26 / 03:41 / 03:56 | programme categories |
 | `open-source.yml` / `startup.yml` / `community.yml` | daily 04:11 / 04:26 / 04:41 | programme categories |
+| `internships-programmes.yml` | daily 04:53 | internship programmes (shard `internship_programmes`): D1 internships DB only, internships write pool 1,000/day, no Supabase |
 | `categories.yml` | manual | run all categories |
 | `sweep.yml` | daily 01:17 (board sweep), 02:37 (page reader) | job boards, matrix by platform; one run at a time |
 | `crawl.yml` | 02:23, 08:23, 14:23, 20:23 | general crawler |

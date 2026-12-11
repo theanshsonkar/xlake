@@ -58,7 +58,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           T=$(date -u +%F)
-          for w in fellowships scholarships grants research startup community open-source hackathons; do
+          for w in fellowships scholarships grants research startup community open-source hackathons internships-programmes; do
             id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow "$w.yml" --created ">=$T" -L 1 --json databaseId -q '.[0].databaseId')
             [ -z "$id" ] && { echo "$w: no run today" | tee -a "$GITHUB_STEP_SUMMARY"; continue; }
             log=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --log 2>/dev/null || true)
