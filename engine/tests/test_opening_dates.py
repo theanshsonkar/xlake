@@ -281,12 +281,18 @@ class ArchiveTest(unittest.TestCase):
         self.assertTrue(web.asked[0].startswith(AV_HEAD) and "timestamp=20251015" in web.asked[0])
 
     def test_availability_miss_falls_back_to_the_cdx_index(self):
-        for avail in (None, snapshot("20250301000000"), snapshot("20251010000000", status="302"),
+        for avail in (None, snapshot("20251010000000", status="302"),
                       snapshot("20251010000000", original="https://other.org/apply")):
             r = closed_row()
             web = Web(avail=avail)
             self.assertEqual(go([r], web)["found"], 1, avail)
             self.assertTrue(any(u.startswith(ac.CDX_ENDPOINT) for u in web.asked), avail)
+
+    def test_closest_capture_outside_the_window_means_none_in_it(self):
+        r = closed_row()
+        web = Web(avail=snapshot("20250301000000"))
+        self.assertEqual(go([r], web)["no_capture"], 1)
+        self.assertFalse(any(u.startswith(ac.CDX_ENDPOINT) for u in web.asked))
 
     def test_archived_window_keeps_its_opening(self):
         r = closed_row()

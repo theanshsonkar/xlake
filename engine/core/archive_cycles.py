@@ -16,8 +16,9 @@ Rules:
     expected opening needs recurring evidence (``cycles.expected_opening``). Closed rows
     are looked up first.
   * Captures are found with the Wayback availability API (one fast answer: the capture
-    closest to the target day); the CDX index (slow, often failing) is asked only when
-    that gives no 200 capture of the page in the window, or fails.
+    closest to the target day); when that closest capture lies outside the window there is
+    none in it (``no_capture``, no CDX query); the CDX index (slow, often failing) is asked
+    only when the answer is empty, failed, or its closest capture in the window is not a 200.
   * Captures from about a year before the recorded deadline (+-``WINDOW_DAYS``).
   * A capture gives a past cycle only when it names the programme (the
     ``core.official_link`` title rule) and shows a cued applicant deadline
@@ -30,8 +31,9 @@ Rules:
 ``row["archive_lookup"]`` = {outcome, checked_at, retry_after, [capture, fail_count,
 reason]}. Outcomes (explicit enum, ``OUTCOMES``) and when the row is looked up again:
 ``found`` never; ``no_capture`` / ``no_match`` after ``RETRY_DAYS`` (180);
-``blocked`` (robots or the archive refusing us) after 30 days; ``fetch_failed``
-1, 2, 4 ... days up to 30 (like ``pipeline/official_links``).
+``blocked`` (robots, the archive refusing us, or the page excluded from the archive) after 30
+days; ``fetch_failed`` 1, 2, 4, then every 7 days (``MAX_BACKOFF_DAYS``): a failure is the
+archive being slow or unreachable, not a fact about the page, so a row is never parked for weeks.
 """
 from __future__ import annotations
 
@@ -44,7 +46,7 @@ from core import aggregators, cycles, lifecycle
 FOUND, NO_CAPTURE, NO_MATCH, FETCH_FAILED, BLOCKED = "found", "no_capture", "no_match", "fetch_failed", "blocked"
 OUTCOMES = (FOUND, NO_CAPTURE, NO_MATCH, FETCH_FAILED, BLOCKED)
 RETRY_DAYS = {NO_CAPTURE: 180, NO_MATCH: 180, BLOCKED: 30}
-MAX_BACKOFF_DAYS = 30
+MAX_BACKOFF_DAYS = 7
 
 YEAR_DAYS = 365
 WINDOW_DAYS = 75          # captures from (recorded deadline - 1 year) +- this
@@ -190,6 +192,31 @@ def parse_available(payload: Any, url: str, recorded: str) -> List[Tuple[str, st
     return [(ts, original)]
 
 
+def available_none_in_window(payload: Any, url: str, recorded: str) -> bool:
+    """True when the availability API's answer proves there is no capture of ``url`` in the
+    window: the capture closest to the target day (any status) is of this page and lies outside
+    the window, so none is closer. Empty or failed answers (its own "client timeout" error, no
+    snapshot) prove nothing: the CDX index is asked then."""
+    import json
+    try:
+        data = json.loads(payload) if isinstance(payload, str) else payload
+    except ValueError:
+        return False
+    if not isinstance(data, dict) or data.get("error"):
+        return False
+    closest = (data.get("archived_snapshots") or {}).get("closest")
+    if not isinstance(closest, dict):
+        return False
+    ts = str(closest.get("timestamp") or "")
+    link = str(closest.get("url") or "")
+    marker = "/web/%s/" % ts
+    original = link.split(marker, 1)[1] if ts and marker in link else ""
+    d = _ts_date(ts)
+    if not d or not original or _norm(original) != _norm(url):
+        return False
+    return abs((d - target_date(recorded)).days) > WINDOW_DAYS
+
+
 def capture_url(timestamp: str, original: str) -> str:
     """The raw (``id_``) form of a capture: the page as archived, without the archive's banner."""
     return "%s%sid_/%s" % (CAPTURE_PREFIX, timestamp, original)
@@ -205,8 +232,20 @@ def same_capture(final_url: Optional[str], original: str) -> bool:
     return bool(sep) and stamp.endswith("id_") and _norm(orig) == _norm(original)
 
 
+# Connection-level failures, by the words urllib / socket put in the error text.
+_CONN_REASONS = (("refused", "refused"), ("reset", "reset"), ("remotedisconnected", "closed"),
+                 ("closed connection", "closed"), ("unreachable", "unreachable"),
+                 ("name or service not known", "dns"), ("nodename", "dns"), ("getaddrinfo", "dns"),
+                 ("temporary failure in name resolution", "dns"))
+# Failures of the archive itself (slow, overloaded, dropping connections): worth a retry
+# after a wait, and never a fact about the page.
+TRANSIENT = frozenset({"timeout", "tls", "refused", "reset", "closed", "unreachable", "dns", "empty", "incompleteread",
+                       "exception"})
+
+
 def reason_kind(err: Any, status: Optional[int] = None) -> str:
-    """A short, stable failure reason for logs: timeout, tls, http_<n>, robots, empty, ..."""
+    """A short, stable failure reason for logs: timeout, tls, refused, reset, closed, dns,
+    http_<n>, robots, empty, ..."""
     text = str(err or "").lower()
     if "timed out" in text or "timeout" in text:
         return "timeout"
@@ -216,7 +255,29 @@ def reason_kind(err: Any, status: Optional[int] = None) -> str:
         return "robots"
     if status:
         return "http_%d" % status
+    for needle, kind in _CONN_REASONS:
+        if needle in text:
+            return kind
     return (text.split(":")[0] or "failed")[:40]
+
+
+def transient(kind: str, status: Optional[int] = None) -> bool:
+    """A failure worth one more try after a wait: a timeout, a dropped connection or a 5xx.
+    429 and 503 are not: ``core.webfetch`` already waited on them (Retry-After)."""
+    if status is not None and status >= 500:
+        return status != 503
+    return kind in TRANSIENT
+
+
+# The archive answers 403 with this text for a page its owner excluded: a fact about that
+# page (``blocked`` for this row), not the archive refusing us (which stops the run).
+_EXCLUDED_MARKERS = ("blocked site error", "administrativeaccessexception", "excluded from the wayback machine",
+                     "this url has been excluded", "robots.txt query exclusion")
+
+
+def excluded_page(body: str) -> bool:
+    text = str(body or "")[:20000].lower()
+    return any(m in text for m in _EXCLUDED_MARKERS)
 
 
 def _ts_date(ts: str) -> Optional[date]:
@@ -264,13 +325,18 @@ def parse_cdx(payload: Any, url: str, recorded: str) -> List[Tuple[str, str]]:
 
 
 def _norm(url: str) -> str:
-    """Scheme-, www- and trailing-slash-insensitive form (the CDX ``original`` may differ so)."""
+    """Scheme-, www-, default-port- and trailing-slash-insensitive form (the CDX ``original``
+    may differ so)."""
     u = str(url or "").strip().split("#")[0]
     u = u.split("://", 1)[-1]
     if u.startswith("www."):
         u = u[4:]
     host, _, rest = u.partition("/")
-    return host.lower() + "/" + rest.rstrip("/")
+    host = host.lower()
+    for port in (":80", ":443"):
+        if host.endswith(port):
+            host = host[:-len(port)]
+    return host + "/" + rest.rstrip("/")
 
 
 def match_cycle(windows: Iterable[Dict], recorded: str) -> Optional[Dict]:

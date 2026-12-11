@@ -142,7 +142,8 @@ class OutcomeTest(unittest.TestCase):
         r["archive_lookup"]["retry_after"] = "2026-12-07"
         go([r], FakeWeb(page_status=404))
         self.assertEqual((r["archive_lookup"]["fail_count"], r["archive_lookup"]["retry_after"]), (2, "2026-12-09"))
-        self.assertEqual(ac.backoff_days(9), 30)
+        # a failure is the archive's, not the page's: never parked for more than a week
+        self.assertEqual([ac.backoff_days(n) for n in range(1, 10)], [1, 2, 4, 7, 7, 7, 7, 7, 7])
 
     def test_robots_blocks_and_stops_run(self):
         rows = [closed_row(programme_id="a"), closed_row(programme_id="b")]
@@ -158,13 +159,25 @@ class OutcomeTest(unittest.TestCase):
         c = go(rows, web)
         self.assertEqual((c["blocked"], c["stopped"], len(web.asked)), (1, "cdx:http_403", 1))
 
-    def test_429_and_5xx_stop_the_run(self):
-        for status in (429, 503):
-            rows = [closed_row(programme_id="a"), closed_row(programme_id="b")]
+    def test_a_persisting_429_stops_the_run(self):
+        rows = [own_row("a"), own_row("b")]
+        web = FakeWeb(page_status=429)
+        c = go(rows, web)
+        self.assertEqual((c["failed"], c["deferred"], c["stopped"]), (1, 1, "web:http_429"))
+        self.assertEqual(len(web.asked), 3)  # availability + CDX + one capture (webfetch waited), then stop
+        self.assertNotIn("archive_lookup", rows[1])  # deferred rows are not recorded
+
+    def test_5xx_is_retried_then_a_failed_lookup_not_a_stop(self):
+        for status, tries in ((500, 3), (502, 3), (503, 1)):  # 503: webfetch already waited on Retry-After
+            rows = [own_row("a"), own_row("b")]
             web = FakeWeb(page_status=status)
-            c = go(rows, web)
-            self.assertEqual((c["failed"], c["deferred"], c["stopped"]), (1, 1, "web:http_%d" % status))
-            self.assertEqual(len(web.asked), 2)  # one shared page: CDX + one capture, then stop
+            sleeps = []
+            c = go(rows, web, sleeps=sleeps)
+            self.assertEqual((c["failed"], c["deferred"], c["stopped"]), (2, 0, None), status)
+            caps = [u for u in web.asked if "id_/" in u]
+            self.assertEqual(len(caps), 2 * tries, status)
+            self.assertEqual(c["retries"], 2 * (tries - 1), status)
+            self.assertEqual(rows[0]["archive_lookup"]["reason"], "web:http_%d" % status)
 
     def test_unknown_outcome_raises(self):
         with self.assertRaises(ValueError):
@@ -174,28 +187,34 @@ class OutcomeTest(unittest.TestCase):
 class DiagnosisTest(unittest.TestCase):
     """What the first live dry runs showed: CDX timeouts, a redirected capture, the deadline's page."""
 
-    def test_cdx_timeouts_are_named_and_stop_after_three_in_a_row(self):
-        rows = [own_row(i) for i in range(5)]
+    def test_cdx_timeouts_are_retried_named_and_stop_after_four_lookups_in_a_row(self):
+        rows = [own_row(i) for i in range(6)]
         web = FakeWeb(err="URLError: <urlopen error timed out>")
-        c = go(rows, web)
+        sleeps = []
+        c = go(rows, web, sleeps=sleeps)
         cdx_asked = [u for u in web.asked if u.startswith(ac.CDX_ENDPOINT)]
-        self.assertEqual((c["failed"], c["deferred"], c["stopped"], len(cdx_asked)), (3, 2, "cdx_failing", 3))
+        self.assertEqual((c["failed"], c["deferred"], c["stopped"]), (4, 2, "archive_failing"))
+        self.assertEqual(len(cdx_asked), 4 * 3)  # each query tried 3 times
+        self.assertEqual(c["retries"], 4 * 2)
+        self.assertEqual(sorted(set(s for s in sleeps if s > 2.0)), list(runner.RETRY_WAITS))
         self.assertEqual(rows[0]["archive_lookup"]["reason"], "cdx:timeout")
-        self.assertEqual(c["fail_reasons"], [("cdx:timeout", 3)])
-        self.assertIn("stopped=cdx_failing fail_reasons=cdx:timeout:3", runner.summary_line("x", c))
+        self.assertEqual(c["fail_reasons"], [("cdx:timeout", 4)])
+        self.assertIn("stopped=archive_failing fail_reasons=cdx:timeout:4", runner.summary_line("x", c))
 
-    def test_a_good_lookup_resets_the_cdx_failure_run(self):
-        rows = [own_row(i) for i in range(4)]
+    def test_a_good_lookup_resets_the_failure_run(self):
         calls = {"n": 0}
 
         def web(url):
             if url.startswith(ac.CDX_ENDPOINT):
                 calls["n"] += 1
-            if url.startswith(ac.CDX_ENDPOINT) and calls["n"] in (1, 2, 4):
-                return None, url, "", "TimeoutError: The read operation timed out"
+                if calls["n"] <= 9 or 11 <= calls["n"] <= 13:  # lookups 1-3 and 5 fail (3 tries each)
+                    return None, url, "", "TimeoutError: The read operation timed out"
             return FakeWeb()(url)
+        rows = [own_row(i) for i in range(6)]
         c = go(rows, web)
-        self.assertEqual((c["failed"], c["found"], c["stopped"]), (3, 1, None))
+        self.assertEqual((c["failed"], c["found"], c["stopped"]), (4, 2, None))
+        self.assertEqual([r["archive_lookup"]["outcome"] for r in rows],
+                         [ac.FETCH_FAILED] * 3 + [ac.FOUND, ac.FETCH_FAILED, ac.FOUND])
 
     def test_tls_reason(self):
         r = closed_row()
@@ -241,7 +260,7 @@ class DiagnosisTest(unittest.TestCase):
             runner.default_fetch(ac.cdx_query(URL, "2026-10-15"))
             runner.default_fetch(ac.capture_url("20251001120000", URL))
         self.assertEqual(fp.call_args_list[0].kwargs, {"exact": True, "timeout": runner.CDX_TIMEOUT})
-        self.assertEqual(fp.call_args_list[1].kwargs, {"exact": True, "timeout": None})
+        self.assertEqual(fp.call_args_list[1].kwargs, {"exact": True, "timeout": runner.PAGE_TIMEOUT})
 
     def test_cdx_query_asks_one_capture_per_day_and_few_fields(self):
         q = ac.cdx_query(URL, "2026-10-15")
@@ -250,6 +269,176 @@ class DiagnosisTest(unittest.TestCase):
         body = json.dumps([["timestamp", "original", "mimetype", "statuscode"],
                            ["20251001120000", URL, "text/html", "200"]])
         self.assertEqual(ac.parse_cdx(body, URL, "2026-10-15"), [("20251001120000", URL)])
+
+
+class FakeClock:
+    """A clock that the fake sleep (and each request) moves forward."""
+
+    def __init__(self, per_request=0.0):
+        self.t, self.per_request = 1000.0, per_request
+
+    def __call__(self):
+        return self.t
+
+    def sleep(self, s):
+        self.t += s
+
+
+class ResilienceTest(unittest.TestCase):
+    """Retries with backoff, the time budget, per-page exclusions and the stop rules."""
+
+    def test_a_timeout_then_an_answer_is_retried_after_a_wait(self):
+        calls = {"n": 0}
+
+        def web(url):
+            if url.startswith(ac.CDX_ENDPOINT):
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    return None, url, "", "TimeoutError: The read operation timed out"
+            return FakeWeb()(url)
+        r, sleeps = closed_row(), []
+        c = go([r], web, sleeps=sleeps)
+        self.assertEqual((c["found"], c["retries"], c["failed"]), (1, 1, 0))
+        self.assertIn(runner.RETRY_WAITS[0], sleeps)
+
+    def test_connection_errors_and_exceptions_are_retried(self):
+        for err in ("URLError: <urlopen error [Errno 111] Connection refused>",
+                    "ConnectionResetError: [Errno 104] Connection reset by peer", ConnectionResetError("reset")):
+            calls = {"n": 0}
+
+            def web(url, err=err):
+                calls["n"] += url.startswith(ac.CDX_ENDPOINT)
+                if calls["n"] <= 2 and url.startswith(ac.CDX_ENDPOINT):
+                    if isinstance(err, Exception):
+                        raise err
+                    return None, url, "", err
+                return FakeWeb()(url)
+            r = closed_row()
+            c = go([r], web)
+            self.assertEqual((c["found"], c["retries"]), (1, 2), err)
+
+    def test_permanent_answers_are_not_retried(self):
+        for status in (404, 400):
+            web = FakeWeb(page_status=status)
+            c = go([closed_row()], web)
+            self.assertEqual((c["failed"], c["retries"]), (1, 0), status)
+
+    def test_time_budget_stops_starting_lookups_and_defers_the_rest(self):
+        clock = FakeClock()
+        rows = [own_row(i) for i in range(5)]
+        c = runner.run(rows, "x", fetch=FakeWeb(), cap=40, delay=2.0, now=NOW, sleep=clock.sleep,
+                       seconds=10.0, clock=clock)
+        # each lookup: availability, CDX, one capture = 3 requests, 2 delays of 2 s after the first
+        self.assertEqual(c["stopped"], "time_budget")
+        self.assertGreaterEqual(c["looked_up"], 1)
+        self.assertEqual(c["looked_up"] + c["deferred"], 5)
+        self.assertTrue(all("archive_lookup" not in r for r in rows[c["looked_up"]:]))
+        self.assertIn("seconds=", runner.summary_line("x", c))
+
+    def test_no_retry_past_the_budget(self):
+        clock = FakeClock()
+        web = FakeWeb(err="URLError: <urlopen error timed out>")
+        c = runner.run([closed_row()], "x", fetch=web, cap=40, delay=2.0, now=NOW, sleep=clock.sleep,
+                       seconds=3.0, clock=clock)
+        self.assertEqual((c["failed"], c["retries"]), (1, 0))
+
+    def test_a_page_the_archive_excludes_is_blocked_for_that_row_only(self):
+        rows = [own_row("a"), own_row("b")]
+
+        def web(url):
+            if url.startswith(ac.CDX_ENDPOINT) and "apply%2Fa" in url:
+                return 403, url, "org.archive.wayback.exception.AdministrativeAccessException: Blocked Site Error", "http_403"
+            return FakeWeb()(url)
+        c = go(rows, web)
+        self.assertEqual((c["blocked"], c["found"], c["stopped"]), (1, 1, None))
+        rec = rows[0]["archive_lookup"]
+        self.assertEqual((rec["outcome"], rec["reason"], rec["retry_after"]), (ac.BLOCKED, "cdx:excluded", "2027-01-06"))
+
+    def test_availability_api_failure_falls_back_to_cdx(self):
+        for answer in ((502, "", "http_502"), (None, "", "TimeoutError: timed out"),
+                       (200, json.dumps({"archived_snapshots": {}, "error": {"code": "timeout"}}), None)):
+            def web(url, answer=answer):
+                if url.startswith(ac.AVAILABLE_ENDPOINT):
+                    return answer[0], url, answer[1], answer[2]
+                return FakeWeb()(url)
+            c = go([closed_row()], web)
+            self.assertEqual((c["found"], c["stopped"]), (1, None), answer)
+
+    def test_a_failed_lookup_never_closes_or_changes_the_row(self):
+        r = closed_row(lifecycle=L.UPCOMING, programme_status="upcoming", deadline_basis="next_cycle", deadline=None)
+        before = {k: copy.deepcopy(v) for k, v in r.items()}
+        go([r], FakeWeb(err="URLError: <urlopen error [Errno 111] Connection refused>"))
+        self.assertEqual(r["archive_lookup"]["reason"], "cdx:refused")
+        self.assertEqual({k: v for k, v in r.items() if k != "archive_lookup"}, before)
+
+    def test_reason_kinds(self):
+        cases = {"URLError: <urlopen error [Errno 111] Connection refused>": "refused",
+                 "ConnectionResetError: [Errno 104] Connection reset by peer": "reset",
+                 "RemoteDisconnected: Remote end closed connection without response": "closed",
+                 "URLError: <urlopen error [Errno -2] Name or service not known>": "dns",
+                 "URLError: <urlopen error [Errno 101] Network is unreachable>": "unreachable",
+                 "TimeoutError: The read operation timed out": "timeout"}
+        for err, kind in cases.items():
+            self.assertEqual(ac.reason_kind(err), kind, err)
+            self.assertTrue(ac.transient(kind))
+        self.assertTrue(ac.transient("http_502", 502))
+        self.assertFalse(ac.transient("http_503", 503))  # webfetch already honoured Retry-After
+        self.assertFalse(ac.transient("http_404", 404))
+        self.assertTrue(ac.excluded_page("<p>This URL has been excluded from the Wayback Machine.</p>"))
+        self.assertFalse(ac.excluded_page("<p>Forbidden</p>"))
+
+    def test_capture_with_a_default_port_is_the_same_page(self):
+        body = cdx("20251001120000", original="http://www.example-scholarship.org:80/apply")
+        self.assertEqual(len(ac.parse_cdx(body, URL, "2026-10-15")), 1)
+
+    def test_closest_capture_outside_the_window_is_no_capture_without_cdx(self):
+        far = {"archived_snapshots": {"closest": {"status": "200", "available": True, "timestamp": "20240515161951",
+                                                  "url": "http://web.archive.org/web/20240515161951/" + URL}}}
+        r, web = closed_row(), FakeWeb(avail=far)
+        c = go([r], web)
+        self.assertEqual((c["no_capture"], c["requests"]), (1, 1))
+        self.assertFalse(any(u.startswith(ac.CDX_ENDPOINT) for u in web.asked))
+
+    def test_availability_answers_that_prove_nothing_ask_cdx(self):
+        near_302 = {"archived_snapshots": {"closest": {"status": "302", "timestamp": "20251001000000",
+                                                       "url": "http://web.archive.org/web/20251001000000/" + URL}}}
+        other_page = {"archived_snapshots": {"closest": {"status": "200", "timestamp": "20240101000000",
+                                                         "url": "http://web.archive.org/web/20240101000000/https://x.org/"}}}
+        timed_out = {"archived_snapshots": {}, "error": {"code": "timeout", "message": "client timeout at 5.0 seconds"}}
+        for answer in (near_302, other_page, timed_out, {"archived_snapshots": {}}):
+            self.assertFalse(ac.available_none_in_window(answer, URL, "2026-10-15"), answer)
+            r, web = closed_row(), FakeWeb(avail=answer)
+            self.assertEqual(go([r], web)["found"], 1, answer)
+            self.assertTrue(any(u.startswith(ac.CDX_ENDPOINT) for u in web.asked))
+
+    def test_availability_answers_neither_count_nor_reset_the_failure_streak(self):
+        def web(url):
+            if url.startswith(ac.AVAILABLE_ENDPOINT):
+                if "n&timestamp" in url:  # these pages: closest capture far outside the window
+                    page_url = url.split("url=")[1].split("&")[0].replace("%3A", ":").replace("%2F", "/")
+                    return 200, url, json.dumps({"archived_snapshots": {"closest": {
+                        "status": "200", "timestamp": "20200101000000",
+                        "url": "http://web.archive.org/web/20200101000000/" + page_url}}}), None
+                return 200, url, json.dumps({"archived_snapshots": {}}), None
+            return None, url, "", "ConnectionResetError: [Errno 104] Connection reset by peer"
+        rows = [own_row("%d%s" % (i, "f" if i % 2 else "n")) for i in range(10)]  # interleaved
+        c = go(rows, web)
+        self.assertEqual(c["stopped"], "archive_failing")
+        self.assertEqual(c["failed"], 4)
+        self.assertGreaterEqual(c["no_capture"], 3)
+
+    def test_budget_env(self):
+        old = os.environ.get("XLAKE_ARCHIVE_SECONDS")
+        try:
+            os.environ["XLAKE_ARCHIVE_SECONDS"] = "bad"
+            self.assertEqual(runner.lookup_seconds(), runner.DEFAULT_SECONDS)
+            os.environ["XLAKE_ARCHIVE_SECONDS"] = "120"
+            self.assertEqual(runner.lookup_seconds(), 120.0)
+        finally:
+            if old is None:
+                os.environ.pop("XLAKE_ARCHIVE_SECONDS", None)
+            else:
+                os.environ["XLAKE_ARCHIVE_SECONDS"] = old
 
 
 NSP = "https://scholarships.gov.in/All-Scholarships"
@@ -301,7 +490,8 @@ class SharedPageTest(unittest.TestCase):
     def test_cached_cdx_failure_counts_once_toward_the_stop_rule(self):
         rows = [closed_row(programme_id=str(i)) for i in range(5)]
         c = go(rows, FakeWeb(err="URLError: <urlopen error timed out>"))
-        self.assertEqual((c["failed"], c["pages"], c["requests"], c["stopped"]), (5, 1, 1, None))
+        # one query, tried 3 times, shared by all five rows: one failed page, no stop
+        self.assertEqual((c["failed"], c["pages"], c["requests"], c["stopped"]), (5, 1, 3, None))
 
 
 class ListingRowTest(unittest.TestCase):
@@ -401,13 +591,13 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual((c["looked_up"], c["found"], c["deferred"]), (2, 2, 1))
         self.assertTrue(sleeps and all(s >= 2.0 for s in sleeps))
 
-    def test_delay_has_a_two_second_floor(self):
+    def test_delay_has_a_four_second_floor(self):
         old = os.environ.get("XLAKE_ARCHIVE_DELAY")
         try:
             os.environ["XLAKE_ARCHIVE_DELAY"] = "0.1"
-            self.assertEqual(runner.lookup_delay(), 2.0)
+            self.assertEqual(runner.lookup_delay(), 4.0)  # at most 15 requests a minute
             os.environ["XLAKE_ARCHIVE_LOOKUPS"] = "bad"
-            self.assertEqual(runner.lookup_cap(), 25)
+            self.assertEqual(runner.lookup_cap(), 40)
         finally:
             os.environ.pop("XLAKE_ARCHIVE_LOOKUPS", None)
             if old is None:
