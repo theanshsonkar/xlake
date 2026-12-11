@@ -404030,5 +404030,3930 @@
   "result": "non_actionable",
   "state": "dead",
   "reason": "http_404"
+ },
+ {
+  "source_id": "bu-urop",
+  "programme_id": "research-bu-urop",
+  "official_url": "https://www.bu.edu/urop/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Spring 2027 UROP Application Deadline: Dec 11.",
+    "url": "https://www.bu.edu/urop/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Spring 2027 UROP Application Deadline: Dec 11.",
+    "url": "https://www.bu.edu/urop/"
+   },
+   "deadline": {
+    "quote": "Spring 2027 UROP Application Deadline: Dec 11.",
+    "url": "https://www.bu.edu/urop/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Any undergraduate student enrolled full-time at Boston University is eligible to apply for UROP funding.",
+    "url": "https://www.bu.edu/urop/"
+   }
+  }
+ },
+ {
+  "source_id": "eth-zurich-ssrf",
+  "programme_id": "research-eth-zurich-summer-research-fellowship",
+  "official_url": "https://www.inf.ethz.ch/studies/summer-research-fellowship.html",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "ETH Student Summer Research Fellowship.",
+    "url": "https://www.inf.ethz.ch/studies/summer-research-fellowship.html"
+   },
+   "programme_name": {
+    "quote": "ETH Zurich Student Summer Research Fellowship",
+    "url": "https://www.inf.ethz.ch/studies/summer-research-fellowship.html"
+   },
+   "organizer": {
+    "quote": "ETH Zurich \u2013 Department of Computer Science",
+    "url": "https://www.inf.ethz.ch/studies/summer-research-fellowship.html"
+   },
+   "official_url": {
+    "quote": "https://www.inf.ethz.ch/studies/summer-research-fellowship.html",
+    "url": "https://www.inf.ethz.ch/studies/summer-research-fellowship.html"
+   },
+   "eligibility": {
+    "quote": "The fellowship provided by the Computer Science Department of ETH takes place during two summer months and is open to all students worldwide, except for students enrolled at ETH Zurich.",
+    "url": "https://www.inf.ethz.ch/studies/summer-research-fellowship.html"
+   }
+  }
+ },
+ {
+  "source_id": "stanford-surf",
+  "programme_id": "research-stanford-surf",
+  "official_url": "https://undergradresearch.stanford.edu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Gaither Junior Fellows Program at the Carnegie Endowment for International Peace.",
+    "url": "https://undergradresearch.stanford.edu/"
+   },
+   "programme_name": {
+    "quote": "Stanford Summer Undergraduate Research Fellowship",
+    "url": "https://undergradresearch.stanford.edu/"
+   },
+   "organizer": {
+    "quote": "Stanford University",
+    "url": "https://undergradresearch.stanford.edu/"
+   },
+   "official_url": {
+    "quote": "https://undergradresearch.stanford.edu/",
+    "url": "https://undergradresearch.stanford.edu/"
+   },
+   "eligibility": {
+    "quote": "Eligibility Requirements for All Applicants.",
+    "url": "https://undergradresearch.stanford.edu/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://vpuesubmit.stanford.edu/app/Grants/login.asp"
+   }
+  }
+ },
+ {
+  "source_id": "cmu-riss",
+  "programme_id": "research-cmu-riss",
+  "official_url": "https://riss.ri.cmu.edu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The research and skills you develop during RISS will open doors to new opportunities and build pathways to top graduate school programs and fellowships.",
+    "url": "https://riss.ri.cmu.edu/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "RISS alumni have received millions of dollars in scholarships to attend graduate school at top-ranked universities worldwide, including Carnegie Mellon\u2019s School of Computer Science.",
+    "url": "https://riss.ri.cmu.edu/"
+   },
+   "eligibility": {
+    "quote": "Read the RISS Frequently Asked Questions (FAQs) for program eligibility and details.",
+    "url": "https://riss.ri.cmu.edu/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "utaustin-fri",
+  "programme_id": "research-utaustin-fri",
+  "official_url": "https://cns.utexas.edu/fri",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://fri.cns.utexas.edu/students/apply-fall",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "This application will open again in Spring 2027.",
+    "url": "https://fri.cns.utexas.edu/students/apply-fall"
+   },
+   "application": {
+    "quote": "Apply to FRI",
+    "url": "https://fri.cns.utexas.edu/students/apply-fall"
+   },
+   "application_url": {
+    "quote": "Apply to FRI",
+    "url": "https://fri.cns.utexas.edu/students/apply-fall"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "In order to join FRI during the fall semester, you must have been accepted to the College of Natural Sciences as a first-year student.",
+    "url": "https://fri.cns.utexas.edu/students/apply-fall"
+   }
+  }
+ },
+ {
+  "source_id": "rutgers-dimacs-reu",
+  "programme_id": "research-rutgers-dimacs-reu",
+  "official_url": "http://reu.dimacs.rutgers.edu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The application portal for 2027 will open by the end of December 2026.",
+    "url": "http://reu.dimacs.rutgers.edu/"
+   },
+   "application": {
+    "quote": "Apply to the DIMACS REU",
+    "url": "https://dimacs.rutgers.edu/apply-to-the-dimacs-reu"
+   },
+   "application_url": {
+    "quote": "Apply to the DIMACS REU",
+    "url": "https://dimacs.rutgers.edu/apply-to-the-dimacs-reu"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "You will receive a stipend for the duration of the program.",
+    "url": "https://dimacs.rutgers.edu/apply-to-the-dimacs-reu"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Only U.S. Citizens and Permanent Residents are eligible to apply.",
+    "url": "https://dimacs.rutgers.edu/apply-to-the-dimacs-reu"
+   }
+  }
+ },
+ {
+  "source_id": "nih-cc-sip",
+  "programme_id": "research-nih-cc-sip",
+  "official_url": "https://www.cc.nih.gov/training",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The NIH Clinical Electives Program is Now Accepting Applications.",
+    "url": "https://www.cc.nih.gov/training"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "epa-orise",
+  "programme_id": "research-epa-orise",
+  "official_url": "https://orise.orau.gov/epa/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "ORISE Research Participation Programs at the U.",
+    "url": "https://orise.orau.gov/epa/"
+   },
+   "programme_name": {
+    "quote": "EPA ORISE Research Participation",
+    "url": "https://orise.orau.gov/epa/"
+   },
+   "organizer": {
+    "quote": "EPA / ORISE",
+    "url": "https://orise.orau.gov/epa/"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/epa/",
+    "url": "https://orise.orau.gov/epa/"
+   },
+   "funding": {
+    "quote": "Stipend: Participants receive a monthly stipend to help defray living and other expenses during the appointment.",
+    "url": "https://orise.orau.gov/epa/"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in an accredited U.S. pre-college, college or university pursuing a degree in a science, technology, engineering or math (STEM), and must maintain satisfactory progress in academic coursework.",
+    "url": "https://orise.orau.gov/epa/"
+   }
+  }
+ },
+ {
+  "source_id": "orise-programs",
+  "programme_id": "research-orise-programs",
+  "official_url": "https://orise.orau.gov/internships-fellowships/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Internship and Fellowship Programs Managed by ORISE.",
+    "url": "https://orise.orau.gov/internships-fellowships/"
+   },
+   "programme_name": {
+    "quote": "ORISE Research Participation Programs",
+    "url": "https://orise.orau.gov/internships-fellowships/"
+   },
+   "organizer": {
+    "quote": "Oak Ridge Institute for Science and Education",
+    "url": "https://orise.orau.gov/internships-fellowships/"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/internships-fellowships/",
+    "url": "https://orise.orau.gov/internships-fellowships/"
+   }
+  }
+ },
+ {
+  "source_id": "allen-institute-internships",
+  "programme_id": "research-allen-institute-internships",
+  "official_url": "https://alleninstitute.org/careers/internships/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for ASPIRE Internship positions starting in Summer 2026 are now closed.",
+    "url": "https://alleninstitute.org/careers/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "ornl-internships",
+  "programme_id": "research-ornl-internships",
+  "official_url": "https://www.ornl.gov/internships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "ORNL provides short- and long-term research programs for either faculty or faculty-student teams to collaborate with world-class science and engineering mentors.",
+    "url": "https://www.ornl.gov/internships"
+   },
+   "programme_name": {
+    "quote": "Oak Ridge National Laboratory Internships",
+    "url": "https://www.ornl.gov/internships"
+   },
+   "organizer": {
+    "quote": "Oak Ridge National Laboratory",
+    "url": "https://www.ornl.gov/internships"
+   },
+   "official_url": {
+    "quote": "https://www.ornl.gov/internships",
+    "url": "https://www.ornl.gov/internships"
+   },
+   "application_url": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "pnnl-internships",
+  "programme_id": "research-pnnl-internships",
+  "official_url": "https://www.pnnl.gov/internships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The High School Intern program allows students to work closely with experienced PNNL professionals, whether in a business or research setting and receive guidance from dedicated mentors.",
+    "url": "https://www.pnnl.gov/internships"
+   },
+   "programme_name": {
+    "quote": "PNNL Internships",
+    "url": "https://www.pnnl.gov/internships"
+   },
+   "organizer": {
+    "quote": "Pacific Northwest National Laboratory",
+    "url": "https://www.pnnl.gov/internships"
+   },
+   "official_url": {
+    "quote": "https://www.pnnl.gov/internships",
+    "url": "https://www.pnnl.gov/internships"
+   },
+   "eligibility": {
+    "quote": "Internships are open to high school, undergraduate, and graduate students, with opportunities either during the summer or academic year.",
+    "url": "https://www.pnnl.gov/internships"
+   }
+  }
+ },
+ {
+  "source_id": "bnl-suli",
+  "programme_id": "research-bnl-suli",
+  "official_url": "https://www.bnl.gov/education/programs/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "controls at left to filter the list of programs.",
+    "url": "https://www.bnl.gov/education/programs/"
+   },
+   "programme_name": {
+    "quote": "Brookhaven National Laboratory Student Programs",
+    "url": "https://www.bnl.gov/education/programs/"
+   },
+   "organizer": {
+    "quote": "Brookhaven National Laboratory",
+    "url": "https://www.bnl.gov/education/programs/"
+   },
+   "official_url": {
+    "quote": "https://www.bnl.gov/education/programs/",
+    "url": "https://www.bnl.gov/education/programs/"
+   }
+  }
+ },
+ {
+  "source_id": "lincoln-lab-internships",
+  "programme_id": "research-lincoln-lab-internships",
+  "official_url": "https://www.ll.mit.edu/careers/student-opportunities",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "MIT 6-A Master of Engineering Thesis Program.",
+    "url": "https://www.ll.mit.edu/careers/student-opportunities"
+   },
+   "programme_name": {
+    "quote": "MIT Lincoln Laboratory Internships",
+    "url": "https://www.ll.mit.edu/careers/student-opportunities"
+   },
+   "organizer": {
+    "quote": "MIT Lincoln Laboratory",
+    "url": "https://www.ll.mit.edu/careers/student-opportunities"
+   },
+   "official_url": {
+    "quote": "https://www.ll.mit.edu/careers/student-opportunities",
+    "url": "https://www.ll.mit.edu/careers/student-opportunities"
+   },
+   "eligibility": {
+    "quote": "Some programs fulfill a student's academic requirement, while others support thesis work at specific universities or offer paid internships.",
+    "url": "https://www.ll.mit.edu/careers/student-opportunities"
+   }
+  }
+ },
+ {
+  "source_id": "nsf-reu-main",
+  "programme_id": "research-nsf-reu-main",
+  "official_url": "https://new.nsf.gov/funding/initiatives/reu",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "National Science Foundation Research Experiences for Undergraduates (NSF REU) program supports intensive research by undergraduate students in any area of research funded by NSF.",
+    "url": "https://new.nsf.gov/funding/initiatives/reu"
+   },
+   "programme_name": {
+    "quote": "NSF REU Overview",
+    "url": "https://new.nsf.gov/funding/initiatives/reu"
+   },
+   "organizer": {
+    "quote": "NSF",
+    "url": "https://new.nsf.gov/funding/initiatives/reu"
+   },
+   "official_url": {
+    "quote": "https://new.nsf.gov/funding/initiatives/reu",
+    "url": "https://new.nsf.gov/funding/initiatives/reu"
+   },
+   "eligibility": {
+    "quote": "Citizens and permanent residents of the United States who have recently earned a Ph.D. are eligible to apply.",
+    "url": "https://www.nsf.gov/funding/postdocs"
+   },
+   "funding": {
+    "quote": "Fellows receive an annual stipend of $78,000, optional individual health and life insurance benefits, relocation assistance to the approved host company, a professional conference travel allowance, and scripted professional development training.",
+    "url": "https://www.nsf.gov/funding/postdocs"
+   }
+  }
+ },
+ {
+  "source_id": "nsf-ire",
+  "programme_id": "research-nsf-ire",
+  "official_url": "https://new.nsf.gov/funding/opportunities/international-research-experiences-students-ires",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The International Research Experiences for Students (IRES) program supports international research and research-related activities for U.",
+    "url": "https://new.nsf.gov/funding/opportunities/international-research-experiences-students-ires"
+   },
+   "programme_name": {
+    "quote": "NSF IRES International Research Experiences",
+    "url": "https://new.nsf.gov/funding/opportunities/international-research-experiences-students-ires"
+   },
+   "organizer": {
+    "quote": "NSF",
+    "url": "https://new.nsf.gov/funding/opportunities/international-research-experiences-students-ires"
+   },
+   "official_url": {
+    "quote": "https://new.nsf.gov/funding/opportunities/international-research-experiences-students-ires",
+    "url": "https://new.nsf.gov/funding/opportunities/international-research-experiences-students-ires"
+   },
+   "eligibility": {
+    "quote": "Student participants supported by IRES funds must be citizens, nationals, or permanent residents of the United States.",
+    "url": "https://new.nsf.gov/funding/opportunities/international-research-experiences-students-ires"
+   }
+  }
+ },
+ {
+  "source_id": "ucar-sparc",
+  "programme_id": "research-ucar-sparc",
+  "official_url": "https://soars.ucar.edu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "National Science Foundation Significant Opportunities in Atmospheric Research and Science (NSF SOARS) is an undergraduate-to-graduate bridge and career pathways program designed to promote and support research, mentoring, and community in the atmospheric and Earth system sciences.",
+    "url": "https://soars.ucar.edu/"
+   },
+   "programme_name": {
+    "quote": "UCAR SOARS",
+    "url": "https://soars.ucar.edu/"
+   },
+   "organizer": {
+    "quote": "UCAR",
+    "url": "https://soars.ucar.edu/"
+   },
+   "official_url": {
+    "quote": "https://soars.ucar.edu/",
+    "url": "https://soars.ucar.edu/"
+   }
+  }
+ },
+ {
+  "source_id": "nserc-usra",
+  "programme_id": "research-nserc-usra",
+  "official_url": "https://www.nserc-crsng.gc.ca/students-etudiants/ug-pc/usra-brpc_eng.asp",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Form 202, Part I \u2013 Application for an Undergraduate Student Research Award (to be completed by the applicant).",
+    "url": "https://www.nserc-crsng.gc.ca/students-etudiants/ug-pc/usra-brpc_eng.asp"
+   },
+   "programme_name": {
+    "quote": "NSERC Undergraduate Student Research Awards",
+    "url": "https://www.nserc-crsng.gc.ca/students-etudiants/ug-pc/usra-brpc_eng.asp"
+   },
+   "organizer": {
+    "quote": "NSERC",
+    "url": "https://www.nserc-crsng.gc.ca/students-etudiants/ug-pc/usra-brpc_eng.asp"
+   },
+   "official_url": {
+    "quote": "https://www.nserc-crsng.gc.ca/students-etudiants/ug-pc/usra-brpc_eng.asp",
+    "url": "https://www.nserc-crsng.gc.ca/students-etudiants/ug-pc/usra-brpc_eng.asp"
+   },
+   "eligibility": {
+    "quote": "Your institution will decide if your proposed supervisor is eligible.",
+    "url": "https://www.nserc-crsng.gc.ca/students-etudiants/ug-pc/usra-brpc_eng.asp"
+   }
+  }
+ },
+ {
+  "source_id": "mitacs-accelerate",
+  "programme_id": "research-mitacs-accelerate",
+  "official_url": "https://www.mitacs.ca/our-programs/accelerate/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This research-based internship program brings together post-secondary students, postdoctoral fellows, industry partners, and academic researchers to solve complex challenges and advance new ideas.",
+    "url": "https://www.mitacs.ca/our-programs/accelerate/"
+   },
+   "programme_name": {
+    "quote": "Mitacs Accelerate",
+    "url": "https://www.mitacs.ca/our-programs/accelerate/"
+   },
+   "organizer": {
+    "quote": "Mitacs",
+    "url": "https://www.mitacs.ca/our-programs/accelerate/"
+   },
+   "official_url": {
+    "quote": "https://www.mitacs.ca/our-programs/accelerate/",
+    "url": "https://www.mitacs.ca/our-programs/accelerate/"
+   },
+   "funding": {
+    "quote": "This research award provides leveraged funding of $15,000 CAD per four- or six-month internship, where interns will work collaboratively with their academic supervisor and partner organization on a research project.",
+    "url": "https://www.mitacs.ca/our-programs/accelerate/"
+   },
+   "eligibility": {
+    "quote": "Recent graduates (must be within two years of graduation at the start of their project), and non-degree students (diploma, certificate, etc) are eligible at the academic institution\u2019s discretion.",
+    "url": "https://www.mitacs.ca/our-programs/accelerate/"
+   },
+   "application_url": {
+    "quote": "How To Apply",
+    "url": "https://www.mitacs.ca/our-programs/accelerate/#how_to_apply"
+   }
+  }
+ },
+ {
+  "source_id": "kaust-vsrp",
+  "programme_id": "research-kaust-vsrp",
+  "official_url": "https://vsrp.kaust.edu.sa/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Visiting Student Research Program (VSRP) at KAUST offers internships for 3rd and 4th-year bachelor\u2019s and master\u2019s students in science, technology, engineering, and mathematics (STEM).",
+    "url": "https://vsrp.kaust.edu.sa/"
+   },
+   "programme_name": {
+    "quote": "KAUST Visiting Student Research Program",
+    "url": "https://vsrp.kaust.edu.sa/"
+   },
+   "organizer": {
+    "quote": "KAUST",
+    "url": "https://vsrp.kaust.edu.sa/"
+   },
+   "official_url": {
+    "quote": "https://vsrp.kaust.edu.sa/",
+    "url": "https://vsrp.kaust.edu.sa/"
+   },
+   "funding": {
+    "quote": "USD $1000 Monthly Stipend.",
+    "url": "https://vsrp.kaust.edu.sa/"
+   },
+   "application_cost": {
+    "quote": "There is no application fee for internship applications.",
+    "url": "https://vsrp.kaust.edu.sa/"
+   },
+   "eligibility": {
+    "quote": "Current PhD candidates, KAUST students or KAUST alumni are not eligible to apply.",
+    "url": "https://vsrp.kaust.edu.sa/"
+   }
+  }
+ },
+ {
+  "source_id": "jsps-summer",
+  "programme_id": "research-jsps-summer",
+  "official_url": "https://www.jsps.go.jp/english/e-summer/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Promoting Gender Equality in JSPS Programs.",
+    "url": "https://www.jsps.go.jp/english/e-summer/"
+   },
+   "programme_name": {
+    "quote": "JSPS Summer Program",
+    "url": "https://www.jsps.go.jp/english/e-summer/"
+   },
+   "organizer": {
+    "quote": "JSPS",
+    "url": "https://www.jsps.go.jp/english/e-summer/"
+   },
+   "official_url": {
+    "quote": "https://www.jsps.go.jp/english/e-summer/",
+    "url": "https://www.jsps.go.jp/english/e-summer/"
+   },
+   "eligibility": {
+    "quote": "Candidates must be citizens of the United States, the United Kingdom, France, Germany, Canada, or Sweden.",
+    "url": "https://www.jsps.go.jp/english/e-summer/"
+   },
+   "application_url": {
+    "quote": "Application Procedure (Overseas Nominating Authority)",
+    "url": "https://www.jsps.go.jp/english/e-fellow/e-summer/appli.html"
+   }
+  }
+ },
+ {
+  "source_id": "riken-junior",
+  "programme_id": "research-riken-junior",
+  "official_url": "https://www.riken.jp/en/careers/programs/jra/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Junior Research Associate (JRA) program provides part-time positions at RIKEN for energetic and open-minded graduate students enrolled in the Japanese university PhD programs for the purpose of giving them the opportunity to carry out research alongside RIKEN scientists, enhancing RIKEN\u2019s creative and basic research capabilities, and fostering talented young researchers who will play an active role in science both in Japan and abroad, as well as strengthening ties between RIKEN and universities in Japan.",
+    "url": "https://www.riken.jp/en/careers/programs/jra/"
+   },
+   "programme_name": {
+    "quote": "RIKEN Junior Research Associate",
+    "url": "https://www.riken.jp/en/careers/programs/jra/"
+   },
+   "organizer": {
+    "quote": "RIKEN",
+    "url": "https://www.riken.jp/en/careers/programs/jra/"
+   },
+   "official_url": {
+    "quote": "https://www.riken.jp/en/careers/programs/jra/",
+    "url": "https://www.riken.jp/en/careers/programs/jra/"
+   },
+   "eligibility": {
+    "quote": "Candidates must be enrolled (or scheduled to be enrolled) in a doctorate course at a Japanese graduate school at the time of employment.",
+    "url": "https://www.riken.jp/en/careers/programs/jra/"
+   }
+  }
+ },
+ {
+  "source_id": "cern-doctoral",
+  "programme_id": "research-cern-doctoral",
+  "official_url": "https://careers.cern/doctoral",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Doctoral Student Programme at CERN is an exceptional opportunity designed for PhD students to engage in cutting-edge research at one of the world\u2019s most prestigious scientific institutions.",
+    "url": "https://careers.cern/doctoral"
+   },
+   "programme_name": {
+    "quote": "CERN Doctoral Student Programme",
+    "url": "https://careers.cern/doctoral"
+   },
+   "organizer": {
+    "quote": "CERN",
+    "url": "https://careers.cern/doctoral"
+   },
+   "official_url": {
+    "quote": "https://careers.cern/doctoral",
+    "url": "https://careers.cern/doctoral"
+   },
+   "eligibility": {
+    "quote": "You are a national of a CERN Member or Associate Member State.",
+    "url": "https://careers.cern/doctoral"
+   }
+  }
+ },
+ {
+  "source_id": "embl-ebi-internships",
+  "programme_id": "research-embl-ebi-internships",
+  "official_url": "https://www.ebi.ac.uk/about/jobs/internships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "In most cases we are not able to offer financial support for short-term visitors, but we do encourage applicants to apply to the European Molecular Biology Organization\u2019s (EMBO) Short Term Fellowships for help covering a stay at EMBL-EBI under the standard EMBO conditions.",
+    "url": "https://www.ebi.ac.uk/about/jobs/internships"
+   },
+   "programme_name": {
+    "quote": "EMBL-EBI Internships",
+    "url": "https://www.ebi.ac.uk/about/jobs/internships"
+   },
+   "organizer": {
+    "quote": "EMBL-EBI",
+    "url": "https://www.ebi.ac.uk/about/jobs/internships"
+   },
+   "official_url": {
+    "quote": "https://www.ebi.ac.uk/about/jobs/internships",
+    "url": "https://www.ebi.ac.uk/about/jobs/internships"
+   },
+   "funding": {
+    "quote": "In exceptional circumstances, EMBL-EBI may be able to provide a small stipend, but this is decided on a case-by-case basis.",
+    "url": "https://www.ebi.ac.uk/about/jobs/internships"
+   },
+   "eligibility": {
+    "quote": "To apply for a PhD position at EMBL-EBI, applicants must apply through the EMBL International PhD Programme.",
+    "url": "https://www.ebi.ac.uk/about/faq"
+   }
+  }
+ },
+ {
+  "source_id": "imperial-urop",
+  "programme_id": "research-imperial-urop",
+  "official_url": "https://www.imperial.ac.uk/urop/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.imperial.ac.uk/students/undergraduate-research-opportunities-programme/how-to-get-involved/how-to-apply/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "While there are generally no deadlines associated with \"applying\" to a member of staff for a UROP, some staff may be pursuing research which is very popular amongst students (especially those seeking a summer opportunity) so \"applying\" early can be important as a member of staff \u2013 if they are responsive to providing an opportunity \u2013 might agree to take the first student who contacts them.",
+    "url": "https://www.imperial.ac.uk/students/undergraduate-research-opportunities-programme/how-to-get-involved/how-to-apply/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Please note that bursary competitions normally have a deadline associated with them, and that to be considered for a bursary an applicant must have organised a research experience beforehand.",
+    "url": "https://www.imperial.ac.uk/students/undergraduate-research-opportunities-programme/how-to-get-involved/how-to-apply/"
+   }
+  }
+ },
+ {
+  "source_id": "wellcome-vacation",
+  "programme_id": "research-wellcome-vacation",
+  "official_url": "https://wellcome.org/grant-funding/schemes/biomedical-vacation-scholarships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The remaining Biomedical Vacation Scholarship programmes will end in summer 2025 unless otherwise indicated.",
+    "url": "https://wellcome.org/grant-funding/schemes/biomedical-vacation-scholarships"
+   },
+   "programme_name": {
+    "quote": "Wellcome Trust Biomedical Vacation Scholarships",
+    "url": "https://wellcome.org/grant-funding/schemes/biomedical-vacation-scholarships"
+   },
+   "organizer": {
+    "quote": "Wellcome Trust",
+    "url": "https://wellcome.org/grant-funding/schemes/biomedical-vacation-scholarships"
+   },
+   "official_url": {
+    "quote": "https://wellcome.org/grant-funding/schemes/biomedical-vacation-scholarships",
+    "url": "https://wellcome.org/grant-funding/schemes/biomedical-vacation-scholarships"
+   },
+   "eligibility": {
+    "quote": "You're eligible to apply in the middle year(s) of your degree, when you have not yet undertaken a substantial period of research.",
+    "url": "https://wellcome.org/grant-funding/schemes/biomedical-vacation-scholarships"
+   },
+   "application_url": {
+    "quote": "Prepare to apply",
+    "url": "https://wellcome.org/research-funding/guidance/prepare-to-apply"
+   }
+  }
+ },
+ {
+  "source_id": "hbcse-nius",
+  "programme_id": "research-hbcse-nius",
+  "official_url": "https://nius.hbcse.tifr.res.in/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "With thrust on promoting undergraduate research and learning, the NIUS programme has been contributing towards training of students and teachers in theoretical and experimental science, preparation of pedagogical material and R&D in science education/laboratory training.",
+    "url": "https://nius.hbcse.tifr.res.in/"
+   },
+   "programme_name": {
+    "quote": "HBCSE NIUS",
+    "url": "https://nius.hbcse.tifr.res.in/"
+   },
+   "organizer": {
+    "quote": "HBCSE-TIFR",
+    "url": "https://nius.hbcse.tifr.res.in/"
+   },
+   "official_url": {
+    "quote": "https://nius.hbcse.tifr.res.in/",
+    "url": "https://nius.hbcse.tifr.res.in/"
+   }
+  }
+ },
+ {
+  "source_id": "spar-research",
+  "programme_id": "research-spar-research",
+  "official_url": "https://sparai.org/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "While applications are open, your confirmation email includes a personal edit link for updating your answers, replacing your resume, and adding or removing project applications.",
+    "url": "https://sparai.org/"
+   },
+   "application": {
+    "quote": "Advice for applying",
+    "url": "https://sparai.org/advice/"
+   },
+   "application_url": {
+    "quote": "Advice for applying",
+    "url": "https://sparai.org/advice/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": ", law, international relations, public policy, political science, economics, etc.",
+    "url": "https://sparai.org/"
+   },
+   "eligibility": {
+    "quote": "Open to undergraduate students and experienced professionals with relevant background.",
+    "url": "https://sparai.org/"
+   },
+   "deadline_varies": {
+    "quote": "Each request states its own deadline.",
+    "url": "https://sparai.org/"
+   }
+  }
+ },
+ {
+  "source_id": "era-cambridge",
+  "programme_id": "research-era-cambridge",
+  "official_url": "https://erafellowship.org/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications have now closed.",
+    "url": "https://erafellowship.org/"
+   }
+  }
+ },
+ {
+  "source_id": "icts-summer-programs",
+  "programme_id": "research-icts-summer-programs",
+  "official_url": "https://www.icts.res.in/programs",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Long Term Visiting Students Program.",
+    "url": "https://www.icts.res.in/programs"
+   },
+   "programme_name": {
+    "quote": "ICTS Summer Programs",
+    "url": "https://www.icts.res.in/programs"
+   },
+   "organizer": {
+    "quote": "ICTS-TIFR",
+    "url": "https://www.icts.res.in/programs"
+   },
+   "official_url": {
+    "quote": "https://www.icts.res.in/programs",
+    "url": "https://www.icts.res.in/programs"
+   }
+  }
+ },
+ {
+  "source_id": "bits-sip",
+  "programme_id": "research-bits-sip",
+  "official_url": "https://www.bits-pilani.ac.in/research/summer-research",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply by 23/12/2026.",
+    "url": "https://www.bits-pilani.ac.in/research/summer-research"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Apply by 23/12/2026.",
+    "url": "https://www.bits-pilani.ac.in/research/summer-research"
+   },
+   "deadline": {
+    "quote": "Apply by 23/12/2026.",
+    "url": "https://www.bits-pilani.ac.in/research/summer-research"
+   },
+   "funding": {
+    "quote": "Consolidated fellowship: \u20b937,000/month.",
+    "url": "https://www.bits-pilani.ac.in/careers/junior-research-fellow-192/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "msr-india-academic",
+  "programme_id": "research-msr-india-academic",
+  "official_url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/academic-programs/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Data platforms and analytics Hardware & devices Programming languages & software engineering Quantum computing Security, privacy & cryptography Systems & networking.",
+    "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/academic-programs/"
+   },
+   "programme_name": {
+    "quote": "Microsoft Research India Academic Programs",
+    "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/academic-programs/"
+   },
+   "organizer": {
+    "quote": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/academic-programs/"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/academic-programs/",
+    "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/academic-programs/"
+   }
+  }
+ },
+ {
+  "source_id": "microsoft-research-india-internship",
+  "programme_id": "research-microsoft-research-india-internship",
+  "official_url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/opportunities/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Data platforms and analytics Hardware & devices Programming languages & software engineering Quantum computing Security, privacy & cryptography Systems & networking.",
+    "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/opportunities/"
+   },
+   "programme_name": {
+    "quote": "Microsoft Research India Research Internship",
+    "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/opportunities/"
+   },
+   "organizer": {
+    "quote": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/opportunities/"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/opportunities/",
+    "url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/opportunities/"
+   }
+  }
+ },
+ {
+  "source_id": "cern-technical-student",
+  "programme_id": "research-cern-technical-student",
+  "official_url": "https://careers.cern/students/technical",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Whether you're an aspiring engineer, physicist, or developer, this programme will provide you with unparalleled exposure to cutting-edge technology and the chance to work alongside top experts in your field.",
+    "url": "https://careers.cern/students/technical"
+   },
+   "programme_name": {
+    "quote": "CERN Technical Student Programme",
+    "url": "https://careers.cern/students/technical"
+   },
+   "organizer": {
+    "quote": "CERN",
+    "url": "https://careers.cern/students/technical"
+   },
+   "official_url": {
+    "quote": "https://careers.cern/students/technical",
+    "url": "https://careers.cern/students/technical"
+   }
+  }
+ },
+ {
+  "source_id": "reu-umn-cs",
+  "programme_id": "research-reu-umn-cs",
+  "official_url": "https://reu.cs.umn.edu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application for summer 2026 is now closed.",
+    "url": "https://reu.cs.umn.edu/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-csi-cuny",
+  "programme_id": "research-reu-csi-cuny",
+  "official_url": "https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Program registration starts 1/18/2027.",
+    "url": "https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu"
+   },
+   "programme_name": {
+    "quote": "REU Computer Science",
+    "url": "https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu"
+   },
+   "organizer": {
+    "quote": "CUNY College of Staten Island",
+    "url": "https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu"
+   },
+   "official_url": {
+    "quote": "https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu",
+    "url": "https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu"
+   },
+   "funding": {
+    "quote": "$6,000 stipend, up to $500 for travel expenses, with lodging and meals provided.",
+    "url": "https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu"
+   },
+   "eligibility": {
+    "quote": "A citizen or permanent resident of the United States.",
+    "url": "https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu"
+   },
+   "application_url": {
+    "quote": "Apply to CSI",
+    "url": "https://www.csi.cuny.edu/admissions/applying-csi"
+   }
+  }
+ },
+ {
+  "source_id": "reu-columbia-mrsec",
+  "programme_id": "research-reu-columbia-mrsec",
+  "official_url": "https://mrsec.columbia.edu/content/research-experiences-undergraduates-reu",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "reu-asu-onsa",
+  "programme_id": "research-reu-asu-onsa",
+  "official_url": "https://onsa.asu.edu/scholarship/research-experiences-undergraduates-reu",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Research Experiences for Undergraduates (REU) Sites Program supports a summer, 10-week active research participation by undergraduate students in any of the areas of research funded by the National Science Foundation.",
+    "url": "https://onsa.asu.edu/scholarship/research-experiences-undergraduates-reu"
+   },
+   "programme_name": {
+    "quote": "Research Experiences for Undergraduates",
+    "url": "https://onsa.asu.edu/scholarship/research-experiences-undergraduates-reu"
+   },
+   "organizer": {
+    "quote": "Arizona State University",
+    "url": "https://onsa.asu.edu/scholarship/research-experiences-undergraduates-reu"
+   },
+   "official_url": {
+    "quote": "https://onsa.asu.edu/scholarship/research-experiences-undergraduates-reu",
+    "url": "https://onsa.asu.edu/scholarship/research-experiences-undergraduates-reu"
+   },
+   "funding": {
+    "quote": "Students participating in REU sites are generally provided with a modest stipend ($4,000\u2013$6,000 for 10 weeks of work), housing, transportation to and from the site, and often arrangements for food.",
+    "url": "https://onsa.asu.edu/scholarship/research-experiences-undergraduates-reu"
+   },
+   "eligibility": {
+    "quote": "Must be a U.S. citizen, U.S. national, or permanent resident of the United States.",
+    "url": "https://onsa.asu.edu/scholarship/research-experiences-undergraduates-reu"
+   }
+  }
+ },
+ {
+  "source_id": "reu-stanford-med",
+  "programme_id": "research-reu-stanford-med",
+  "official_url": "https://med.stanford.edu/rsl/education/2025-research-experience-for-undergraduates--reu-1.html",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This is a 10-week program starting June 22 and ending August 28, 2026 (40 hours per week).",
+    "url": "https://med.stanford.edu/rsl/education/2025-research-experience-for-undergraduates--reu-1.html"
+   },
+   "programme_name": {
+    "quote": "REU Research Experience for Undergraduates",
+    "url": "https://med.stanford.edu/rsl/education/2025-research-experience-for-undergraduates--reu-1.html"
+   },
+   "organizer": {
+    "quote": "Stanford Medicine",
+    "url": "https://med.stanford.edu/rsl/education/2025-research-experience-for-undergraduates--reu-1.html"
+   },
+   "official_url": {
+    "quote": "https://med.stanford.edu/rsl/education/2025-research-experience-for-undergraduates--reu-1.html",
+    "url": "https://med.stanford.edu/rsl/education/2025-research-experience-for-undergraduates--reu-1.html"
+   },
+   "funding": {
+    "quote": "Selected Stanford students are eligible to receive a stipend for the 10-week (40 hours per week) summer session of full-time research work.",
+    "url": "https://med.stanford.edu/rsl/education/2025-research-experience-for-undergraduates--reu-1.html"
+   },
+   "eligibility": {
+    "quote": "Limited funding support is available to non-Stanford students.",
+    "url": "https://med.stanford.edu/rsl/education/2025-research-experience-for-undergraduates--reu-1.html"
+   }
+  }
+ },
+ {
+  "source_id": "reu-tufts-bio",
+  "programme_id": "research-reu-tufts-bio",
+  "official_url": "https://as.tufts.edu/biology/research/undergraduate-research-opportunities/nsf-research-experience-undergraduates-reu-program",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "NSF Research Experience (REU Program).",
+    "url": "https://as.tufts.edu/biology/research/undergraduate-research-opportunities/nsf-research-experience-undergraduates-reu-program"
+   },
+   "programme_name": {
+    "quote": "NSF REU Biology",
+    "url": "https://as.tufts.edu/biology/research/undergraduate-research-opportunities/nsf-research-experience-undergraduates-reu-program"
+   },
+   "organizer": {
+    "quote": "Tufts University",
+    "url": "https://as.tufts.edu/biology/research/undergraduate-research-opportunities/nsf-research-experience-undergraduates-reu-program"
+   },
+   "official_url": {
+    "quote": "https://as.tufts.edu/biology/research/undergraduate-research-opportunities/nsf-research-experience-undergraduates-reu-program",
+    "url": "https://as.tufts.edu/biology/research/undergraduate-research-opportunities/nsf-research-experience-undergraduates-reu-program"
+   },
+   "funding": {
+    "quote": "Students in this 10-week program will receive a stipend of $575 per week and $100 per week for food.",
+    "url": "https://as.tufts.edu/biology/research/undergraduate-research-opportunities/nsf-research-experience-undergraduates-reu-program"
+   },
+   "eligibility": {
+    "quote": "Participants must be U.S. citizens or permanent residents enrolled in an accredited institution.",
+    "url": "https://as.tufts.edu/biology/research/undergraduate-research-opportunities/nsf-research-experience-undergraduates-reu-program"
+   }
+  }
+ },
+ {
+  "source_id": "reu-ut-astronomy",
+  "programme_id": "research-reu-ut-astronomy",
+  "official_url": "https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "UT Austin Astronomy NSF REU Program.",
+    "url": "https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program"
+   },
+   "programme_name": {
+    "quote": "UT Austin Astronomy NSF REU",
+    "url": "https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program"
+   },
+   "organizer": {
+    "quote": "UT Austin",
+    "url": "https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program"
+   },
+   "official_url": {
+    "quote": "https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program",
+    "url": "https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program"
+   },
+   "funding": {
+    "quote": "We also provide an allowance of $800 per week (which includes the NSF stipend of $700 and an additional supplement) for ten weeks.",
+    "url": "https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program"
+   },
+   "eligibility": {
+    "quote": "Eligibility: As per NSF rules, eligible applicants must be a U.S. citizen, U.S. national or permanent resident.",
+    "url": "https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program#apply"
+   }
+  }
+ },
+ {
+  "source_id": "reu-isnap-nd",
+  "programme_id": "research-reu-isnap-nd",
+  "official_url": "https://isnap.nd.edu/outreach/reu-program/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Nuclear Science Lab is a strong participant of the University of Notre Dame\u2019s Research Experiences for Undergraduates (REU) Program.",
+    "url": "https://isnap.nd.edu/outreach/reu-program/"
+   },
+   "programme_name": {
+    "quote": "REU ISNAP",
+    "url": "https://isnap.nd.edu/outreach/reu-program/"
+   },
+   "organizer": {
+    "quote": "University of Notre Dame",
+    "url": "https://isnap.nd.edu/outreach/reu-program/"
+   },
+   "official_url": {
+    "quote": "https://isnap.nd.edu/outreach/reu-program/",
+    "url": "https://isnap.nd.edu/outreach/reu-program/"
+   },
+   "eligibility": {
+    "quote": "National Science Foundation and is available only to physics majors who are U.S. citizens or permanent residents.",
+    "url": "https://isnap.nd.edu/outreach/reu-program/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-psu-physics",
+  "programme_id": "research-reu-psu-physics",
+  "official_url": "https://sites.psu.edu/physicsreu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Penn State students can also apply to participate using the same link for separate summer scholarships (see below).",
+    "url": "https://sites.psu.edu/physicsreu/"
+   },
+   "programme_name": {
+    "quote": "REU Sustainable Physics",
+    "url": "https://sites.psu.edu/physicsreu/"
+   },
+   "organizer": {
+    "quote": "Penn State",
+    "url": "https://sites.psu.edu/physicsreu/"
+   },
+   "official_url": {
+    "quote": "https://sites.psu.edu/physicsreu/",
+    "url": "https://sites.psu.edu/physicsreu/"
+   },
+   "eligibility": {
+    "quote": "Students who are 18 years old and US Citizens from across the country are eligible to apply.",
+    "url": "https://sites.psu.edu/physicsreu/"
+   },
+   "application_url": {
+    "quote": "Apply 2027",
+    "url": "https://sites.psu.edu/physicsreu/apply/"
+   },
+   "funding": {
+    "quote": "Students will receive a stipend of $7,000 for the summer for the NSF funded Physics and MRSEC REU Programs.",
+    "url": "https://sites.psu.edu/physicsreu/program-details/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-umich-math",
+  "programme_id": "research-reu-umich-math",
+  "official_url": "https://lsa.umich.edu/math/undergraduates/research-and-career-opportunities/research/research-experience-for-undergraduates--reu-.html",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "reu-uah-math",
+  "programme_id": "research-reu-uah-math",
+  "official_url": "https://www.uah.edu/science/departments/math/ma-undergraduate-programs/summer-reu",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications Open: February 9, 2026.",
+    "url": "https://www.uah.edu/science/departments/math/ma-undergraduate-programs/summer-reu"
+   },
+   "application": {
+    "quote": "Apply to UAH",
+    "url": "https://www.uah.edu/admissions"
+   },
+   "application_url": {
+    "quote": "Apply to UAH",
+    "url": "https://www.uah.edu/admissions"
+   },
+   "opening_date": {
+    "quote": "Applications Open: February 9, 2026.",
+    "url": "https://www.uah.edu/science/departments/math/ma-undergraduate-programs/summer-reu"
+   },
+   "deadline": {
+    "quote": "Applications Open: February 9, 2026.",
+    "url": "https://www.uah.edu/science/departments/math/ma-undergraduate-programs/summer-reu"
+   },
+   "funding": {
+    "quote": "$4,000 stipend.",
+    "url": "https://www.uah.edu/science/departments/math/ma-undergraduate-programs/summer-reu"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Be U.S. citizens or permanent residents of the United States.",
+    "url": "https://www.uah.edu/science/departments/math/ma-undergraduate-programs/summer-reu"
+   }
+  }
+ },
+ {
+  "source_id": "reu-cu-math",
+  "programme_id": "research-reu-cu-math",
+  "official_url": "https://www.colorado.edu/math/undergraduate-program/summer-research-undergraduate",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Part of the project will involve numerical simulations, but no previous programming experience is required.",
+    "url": "https://www.colorado.edu/math/undergraduate-program/summer-research-undergraduate"
+   },
+   "programme_name": {
+    "quote": "Summer Research for Undergraduates",
+    "url": "https://www.colorado.edu/math/undergraduate-program/summer-research-undergraduate"
+   },
+   "organizer": {
+    "quote": "CU Boulder Mathematics",
+    "url": "https://www.colorado.edu/math/undergraduate-program/summer-research-undergraduate"
+   },
+   "official_url": {
+    "quote": "https://www.colorado.edu/math/undergraduate-program/summer-research-undergraduate",
+    "url": "https://www.colorado.edu/math/undergraduate-program/summer-research-undergraduate"
+   },
+   "eligibility": {
+    "quote": "This program is not funded with federal money, so all students are welcome to apply regardless of eligibility for federal support or immigration status.",
+    "url": "https://www.colorado.edu/math/undergraduate-program/summer-research-undergraduate"
+   }
+  }
+ },
+ {
+  "source_id": "reu-uchicago-pme",
+  "programme_id": "research-reu-uchicago-pme",
+  "official_url": "https://pme.uchicago.edu/educational-outreach/research-experiences-undergraduates",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for the Summer 2027 REU Program in Molecular Engineering will open in early November.",
+    "url": "https://pme.uchicago.edu/educational-outreach/research-experiences-undergraduates"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "$7,000 stipend.",
+    "url": "https://pme.uchicago.edu/educational-outreach/research-experiences-undergraduates"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To be an REU participant, you must be a US citizen or permanent resident enrolled in (but not yet graduated from) an accredited undergraduate college degree program with a major in a STEM field.",
+    "url": "https://pme.uchicago.edu/educational-outreach/research-experiences-undergraduates"
+   }
+  }
+ },
+ {
+  "source_id": "reu-umces",
+  "programme_id": "research-reu-umces",
+  "official_url": "https://www.umces.edu/undergraduate",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Learn More About the AL Undergraduate Internship Program.",
+    "url": "https://www.umces.edu/undergraduate"
+   },
+   "programme_name": {
+    "quote": "UMCES Undergraduate Research",
+    "url": "https://www.umces.edu/undergraduate"
+   },
+   "organizer": {
+    "quote": "University of Maryland Center for Environmental Science",
+    "url": "https://www.umces.edu/undergraduate"
+   },
+   "official_url": {
+    "quote": "https://www.umces.edu/undergraduate",
+    "url": "https://www.umces.edu/undergraduate"
+   },
+   "eligibility": {
+    "quote": "Freshman and sophomore students at the College of Southern Maryland are eligible to apply.",
+    "url": "https://www.umces.edu/undergraduate"
+   }
+  }
+ },
+ {
+  "source_id": "reu-utexas-esi",
+  "programme_id": "research-reu-utexas-esi",
+  "official_url": "https://www.esi.utexas.edu/education/undergraduate-students/current-summer-reu-program/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Pending Program: New REU Site: Environmental Resilience and Water Sustainability in Urbanizing Landscapes.",
+    "url": "https://www.esi.utexas.edu/education/undergraduate-students/current-summer-reu-program/"
+   },
+   "programme_name": {
+    "quote": "REU Environmental Science",
+    "url": "https://www.esi.utexas.edu/education/undergraduate-students/current-summer-reu-program/"
+   },
+   "organizer": {
+    "quote": "UT Austin",
+    "url": "https://www.esi.utexas.edu/education/undergraduate-students/current-summer-reu-program/"
+   },
+   "official_url": {
+    "quote": "https://www.esi.utexas.edu/education/undergraduate-students/current-summer-reu-program/",
+    "url": "https://www.esi.utexas.edu/education/undergraduate-students/current-summer-reu-program/"
+   },
+   "eligibility": {
+    "quote": "They shared their findings with the public and residents of Austin\u2019s Colony by co-hosting a community meeting.",
+    "url": "https://www.esi.utexas.edu/community-engagement/bridges/bridges-project-updatess/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-psu-geopeers",
+  "programme_id": "research-reu-psu-geopeers",
+  "official_url": "https://www.geosc.psu.edu/beyond-classroom/geopeers-reu",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Meet the Associate Head for Undergraduate Programs.",
+    "url": "https://www.geosc.psu.edu/beyond-classroom/geopeers-reu"
+   },
+   "programme_name": {
+    "quote": "GeoPEERS REU",
+    "url": "https://www.geosc.psu.edu/beyond-classroom/geopeers-reu"
+   },
+   "organizer": {
+    "quote": "Penn State",
+    "url": "https://www.geosc.psu.edu/beyond-classroom/geopeers-reu"
+   },
+   "official_url": {
+    "quote": "https://www.geosc.psu.edu/beyond-classroom/geopeers-reu",
+    "url": "https://www.geosc.psu.edu/beyond-classroom/geopeers-reu"
+   },
+   "funding": {
+    "quote": "Participants will be provided with on-campus housing, a meal plan, and stipend of $600 / week, as well as travel to and from University Park, PA.",
+    "url": "https://www.geosc.psu.edu/beyond-classroom/geopeers-reu"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.geosc.psu.edu/apply-now"
+   },
+   "eligibility": {
+    "quote": "Penn State Undergraduate Admissions is where you can find out all you need to know about the admission requirements and what documents you will need to supply to apply to Penn State.",
+    "url": "https://www.geosc.psu.edu/undergraduate/admissions-and-aid/how-apply"
+   }
+  }
+ },
+ {
+  "source_id": "reu-charlotte",
+  "programme_id": "research-reu-charlotte",
+  "official_url": "https://reu.charlotte.edu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Check back in early 2027 to see if applications are open.",
+    "url": "https://reu.charlotte.edu/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "reu-cpp-bigdata",
+  "programme_id": "research-reu-cpp-bigdata",
+  "official_url": "https://www.cpp.edu/bigdatasec-reu/overview.shtml",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Develop students\u2019 research skills through training and mentoring.",
+    "url": "https://www.cpp.edu/bigdatasec-reu/overview.shtml"
+   },
+   "programme_name": {
+    "quote": "REU Big Data Security and Privacy",
+    "url": "https://www.cpp.edu/bigdatasec-reu/overview.shtml"
+   },
+   "organizer": {
+    "quote": "Cal Poly Pomona",
+    "url": "https://www.cpp.edu/bigdatasec-reu/overview.shtml"
+   },
+   "official_url": {
+    "quote": "https://www.cpp.edu/bigdatasec-reu/overview.shtml",
+    "url": "https://www.cpp.edu/bigdatasec-reu/overview.shtml"
+   },
+   "eligibility": {
+    "quote": "Must be enrolled in an undergraduate institution and graduate after September 2023.",
+    "url": "https://www.cpp.edu/bigdatasec-reu/application.shtml"
+   }
+  }
+ },
+ {
+  "source_id": "surf-colorado-sleep",
+  "programme_id": "research-surf-colorado-sleep",
+  "official_url": "https://www.colorado.edu/iphy/research/sleep-and-chronobiology/nih-r25-sleep-and-circadian-training-grant",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Call for Applications for Summer 2027 will open in December 2026.",
+    "url": "https://www.colorado.edu/iphy/research/sleep-and-chronobiology/nih-r25-sleep-and-circadian-training-grant"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Summer stipend - $5,280.",
+    "url": "https://www.colorado.edu/iphy/research/sleep-and-chronobiology/nih-r25-sleep-and-circadian-training-grant"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "(Note: Individuals on temporary or student visas are not eligible).",
+    "url": "https://www.colorado.edu/iphy/research/sleep-and-chronobiology/nih-r25-sleep-and-circadian-training-grant"
+   }
+  }
+ },
+ {
+  "source_id": "surf-umich-nuro",
+  "programme_id": "research-surf-umich-nuro",
+  "official_url": "https://medschool.umich.edu/interdisciplinary-programs/neuroscience-graduate-program/summer-research-opportunities/nuro-program",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "surf-uab-medicine",
+  "programme_id": "research-surf-uab-medicine",
+  "official_url": "https://www.uab.edu/medicine/home/education/undergraduate-programs/summer-programs",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Virtual Immersion Pre-Med Program (VIPMed).",
+    "url": "https://www.uab.edu/medicine/home/education/undergraduate-programs/summer-programs"
+   },
+   "programme_name": {
+    "quote": "UAB Summer Programs",
+    "url": "https://www.uab.edu/medicine/home/education/undergraduate-programs/summer-programs"
+   },
+   "organizer": {
+    "quote": "University of Alabama at Birmingham",
+    "url": "https://www.uab.edu/medicine/home/education/undergraduate-programs/summer-programs"
+   },
+   "official_url": {
+    "quote": "https://www.uab.edu/medicine/home/education/undergraduate-programs/summer-programs",
+    "url": "https://www.uab.edu/medicine/home/education/undergraduate-programs/summer-programs"
+   },
+   "funding": {
+    "quote": "Students will receive a stipend.",
+    "url": "https://www.uab.edu/medicine/home/education/undergraduate-programs/summer-programs"
+   },
+   "eligibility": {
+    "quote": "Applicants must be US citizens or permanent residents.",
+    "url": "https://www.uab.edu/medicine/home/education/undergraduate-programs/summer-programs"
+   },
+   "application_url": {
+    "quote": "Apply to UAB opens a new website",
+    "url": "https://www.uab.edu/admissions/apply"
+   }
+  }
+ },
+ {
+  "source_id": "research-iitm-summer",
+  "programme_id": "research-iitm-summer",
+  "official_url": "https://www.iitm.ac.in/announcements/summer-fellowship-2026",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "PG Programme Admissions 2026.",
+    "url": "https://www.iitm.ac.in/announcements/summer-fellowship-2026"
+   },
+   "programme_name": {
+    "quote": "IIT Madras Summer Fellowship",
+    "url": "https://www.iitm.ac.in/announcements/summer-fellowship-2026"
+   },
+   "organizer": {
+    "quote": "IIT Madras",
+    "url": "https://www.iitm.ac.in/announcements/summer-fellowship-2026"
+   },
+   "official_url": {
+    "quote": "https://www.iitm.ac.in/announcements/summer-fellowship-2026",
+    "url": "https://www.iitm.ac.in/announcements/summer-fellowship-2026"
+   }
+  }
+ },
+ {
+  "source_id": "research-iitr-spark",
+  "programme_id": "research-iitr-spark",
+  "official_url": "https://spark.iitr.ac.in/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-www-8vc-com-fellowships-8396f8",
+  "programme_id": "research-hub-www-8vc-com-fellowships-8396f8",
+  "official_url": "https://www.8vc.com/fellowships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The 8VC Fellowship is a unique, immersive, three-month internship program that places undergraduate students in contributing roles at some of the world's most innovative startups.",
+    "url": "https://www.8vc.com/fellowships"
+   },
+   "programme_name": {
+    "quote": "8VC Fellowship",
+    "url": "https://www.8vc.com/fellowships"
+   },
+   "organizer": {
+    "quote": "8vc.com",
+    "url": "https://www.8vc.com/fellowships"
+   },
+   "official_url": {
+    "quote": "https://www.8vc.com/fellowships",
+    "url": "https://www.8vc.com/fellowships"
+   },
+   "funding": {
+    "quote": "The Fellowship program includes a partial housing stipend on top of our competitive salaries.",
+    "url": "https://www.8vc.com/fellowships"
+   },
+   "application_url": {
+    "quote": "Apply to Bio-IT Fellowship Apply to Bio-IT Fellowship",
+    "url": "https://8vc.com/bio-it-fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-aalto-fi-en-aalto-science-institute-9a782f",
+  "programme_id": "research-hub-www-aalto-fi-en-aalto-science-institute-9a782f",
+  "official_url": "https://www.aalto.fi/en/aalto-science-institute/aalto-science-institute-asci-internship-programme",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply to Aalto Find a study programme How to apply Scholarships and tuition fees Bachelor's admissions (programmes in Finnish and Swedish) Bachelor\u2019s admissions (programmes in English) Master's admissions Doctoral admissions Campus life Events for applicants Chat with students Subscribe to newsletter.",
+    "url": "https://www.aalto.fi/en/aalto-science-institute/aalto-science-institute-asci-internship-programme"
+   },
+   "programme_name": {
+    "quote": "Aalto Univerity, Finland",
+    "url": "https://www.aalto.fi/en/aalto-science-institute/aalto-science-institute-asci-internship-programme"
+   },
+   "organizer": {
+    "quote": "aalto.fi",
+    "url": "https://www.aalto.fi/en/aalto-science-institute/aalto-science-institute-asci-internship-programme"
+   },
+   "official_url": {
+    "quote": "https://www.aalto.fi/en/aalto-science-institute/aalto-science-institute-asci-internship-programme",
+    "url": "https://www.aalto.fi/en/aalto-science-institute/aalto-science-institute-asci-internship-programme"
+   },
+   "application_url": {
+    "quote": "Apply to Aalto",
+    "url": "https://www.aalto.fi/en/study-at-aalto"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-admissions-kaust-edu-sa-study-internships-70c7bd",
+  "programme_id": "research-hub-admissions-kaust-edu-sa-study-internships-70c7bd",
+  "official_url": "https://admissions.kaust.edu.sa/study/internships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Visiting Student Research Program (VSRP) at KAUST offers internships for 3rd and 4th-year bachelor\u2019s and master\u2019s students in science, technology, engineering, and mathematics (STEM).",
+    "url": "https://admissions.kaust.edu.sa/study/internships"
+   },
+   "programme_name": {
+    "quote": "KAUST",
+    "url": "https://admissions.kaust.edu.sa/study/internships"
+   },
+   "organizer": {
+    "quote": "admissions.kaust.edu.sa",
+    "url": "https://admissions.kaust.edu.sa/study/internships"
+   },
+   "official_url": {
+    "quote": "https://admissions.kaust.edu.sa/study/internships",
+    "url": "https://admissions.kaust.edu.sa/study/internships"
+   },
+   "funding": {
+    "quote": "USD $1000 Monthly Stipend.",
+    "url": "https://admissions.kaust.edu.sa/study/internships"
+   },
+   "application_cost": {
+    "quote": "There is no application fee for internship applications.",
+    "url": "https://admissions.kaust.edu.sa/study/internships"
+   },
+   "eligibility": {
+    "quote": "Current PhD candidates, KAUST students or KAUST alumni are not eligible to apply.",
+    "url": "https://admissions.kaust.edu.sa/study/internships"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-ai-google-research-800bdd",
+  "programme_id": "research-hub-ai-google-research-800bdd",
+  "official_url": "https://ai.google/research",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-www-aises-org-content-aire-57a382",
+  "programme_id": "research-hub-www-aises-org-content-aire-57a382",
+  "official_url": "https://www.aises.org/content/aire",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Through resources, scholarships, internships, mentorship programming, helpful webinars, and networking opportunities, AISES provides Indigenous STEM students with all of the tools to succeed.",
+    "url": "https://www.aises.org/content/aire"
+   },
+   "programme_name": {
+    "quote": "AISES Increasing awareness and interest in computer science research among 130+ Indigenous undergraduate students across",
+    "url": "https://www.aises.org/content/aire"
+   },
+   "organizer": {
+    "quote": "aises.org",
+    "url": "https://www.aises.org/content/aire"
+   },
+   "official_url": {
+    "quote": "https://www.aises.org/content/aire",
+    "url": "https://www.aises.org/content/aire"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-apply-mpi-sws-org-register-internship-c0ea39",
+  "programme_id": "research-hub-apply-mpi-sws-org-register-internship-c0ea39",
+  "official_url": "https://apply.mpi-sws.org/register/internship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-asta-allen-ai-e6214b",
+  "programme_id": "research-hub-asta-allen-ai-e6214b",
+  "official_url": "https://asta.allen.ai/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-blog-google-translate-goog-intl-de-de-b11f7e",
+  "programme_id": "research-hub-blog-google-translate-goog-intl-de-de-b11f7e",
+  "official_url": "https://blog-google.translate.goog/intl/de-de/unternehmen/technologie/google-tu-munchen-tum-investition-cybersecurity-forschung?_x_tr_hl=de&_x_tr_pto=wapp&_x_tr_sl=auto&_x_tr_tl=en",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-blog-google-technology-research-815346",
+  "programme_id": "research-hub-blog-google-technology-research-815346",
+  "official_url": "https://blog.google/technology/research/meet-phd-students-changing-face-computing",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "program, I taught introductory programming and human-computer interaction at a private, alternative high school.",
+    "url": "https://blog.google/technology/research/meet-phd-students-changing-face-computing"
+   },
+   "programme_name": {
+    "quote": "Meet the Ph.D. students changing the face of computing Read blog post Opportunities that support the research community",
+    "url": "https://blog.google/technology/research/meet-phd-students-changing-face-computing"
+   },
+   "organizer": {
+    "quote": "blog.google",
+    "url": "https://blog.google/technology/research/meet-phd-students-changing-face-computing"
+   },
+   "official_url": {
+    "quote": "https://blog.google/technology/research/meet-phd-students-changing-face-computing",
+    "url": "https://blog.google/technology/research/meet-phd-students-changing-face-computing"
+   },
+   "eligibility": {
+    "quote": "However, in 2020, less than 10% of computer science Ph.D. degrees in the United States were awarded to researchers from historically marginalized groups in computing.",
+    "url": "https://blog.google/technology/research/meet-phd-students-changing-face-computing"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-blog-google-technology-research-4b0da1",
+  "programme_id": "research-hub-blog-google-technology-research-4b0da1",
+  "official_url": "https://blog.google/technology/research/mentorship-inspires-deyrel-diaz-and-future-researchers",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are now open for the September 2021 mentorship cycle \u2013 apply by July 28, 2021.",
+    "url": "https://blog.google/technology/research/mentorship-inspires-deyrel-diaz-and-future-researchers"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "hub-research-blog-google-technology-research-0906a3",
+  "programme_id": "research-hub-blog-google-technology-research-0906a3",
+  "official_url": "https://blog.google/technology/research/our-first-trust-safety-research-awards-grantees",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "In August, we invited researchers studying the societal impact of technology to apply for the Trust & Safety Research Awards.",
+    "url": "https://blog.google/technology/research/our-first-trust-safety-research-awards-grantees"
+   },
+   "programme_name": {
+    "quote": "Supporting academics working to create positive societal impact with technology Google's T&S Research team collaborates",
+    "url": "https://blog.google/technology/research/our-first-trust-safety-research-awards-grantees"
+   },
+   "organizer": {
+    "quote": "blog.google",
+    "url": "https://blog.google/technology/research/our-first-trust-safety-research-awards-grantees"
+   },
+   "official_url": {
+    "quote": "https://blog.google/technology/research/our-first-trust-safety-research-awards-grantees",
+    "url": "https://blog.google/technology/research/our-first-trust-safety-research-awards-grantees"
+   },
+   "funding": {
+    "quote": "These awards provide grants of up to $100,000 each to support research efforts across disciplines and areas of interest related to Trust & Safety in technology.",
+    "url": "https://blog.google/technology/research/our-first-trust-safety-research-awards-grantees"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-blog-google-technology-research-3e68c2",
+  "programme_id": "research-hub-blog-google-technology-research-3e68c2",
+  "official_url": "https://blog.google/technology/research/rajavi-mishra-becoming-computer-science-researcher",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: malformed_title"
+ },
+ {
+  "source_id": "hub-research-www-bvp-com-bessemer-fellows-ee2f77",
+  "programme_id": "research-hub-www-bvp-com-bessemer-fellows-ee2f77",
+  "official_url": "https://www.bvp.com/bessemer-fellows",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-careers-pruna-ai-jobs-5116044-working-student-master-thesis-1e15db",
+  "programme_id": "research-hub-careers-pruna-ai-jobs-5116044-working-student-master-thesis-1e15db",
+  "official_url": "https://careers.pruna.ai/jobs/5116044-working-student-master-thesis-internship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-careers-smartrecruiters-com-cern-tech-89e81e",
+  "programme_id": "research-hub-careers-smartrecruiters-com-cern-tech-89e81e",
+  "official_url": "https://careers.smartrecruiters.com/CERN/tech",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-www-codingitforward-com-fellowship-1a937f",
+  "programme_id": "research-hub-www-codingitforward-com-fellowship-1a937f",
+  "official_url": "https://www.codingitforward.com/fellowship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "WHO WE ARE Fellowship Overview Apply Partner with Us.",
+    "url": "https://www.codingitforward.com/fellowship"
+   },
+   "programme_name": {
+    "quote": "Civic Digital Fellowship",
+    "url": "https://www.codingitforward.com/fellowship"
+   },
+   "organizer": {
+    "quote": "codingitforward.com",
+    "url": "https://www.codingitforward.com/fellowship"
+   },
+   "official_url": {
+    "quote": "https://www.codingitforward.com/fellowship",
+    "url": "https://www.codingitforward.com/fellowship"
+   },
+   "eligibility": {
+    "quote": "Reviewing security features for potential vulnerabilities and recommending policies and requirements.",
+    "url": "https://www.codingitforward.com/fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-cohere-com-research-scholars-program-586f4f",
+  "programme_id": "research-hub-cohere-com-research-scholars-program-586f4f",
+  "official_url": "https://cohere.com/research/scholars-program",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Explore our open internship opportunities and take your next step with Cohere.",
+    "url": "https://cohere.com/research/scholars-program"
+   },
+   "programme_name": {
+    "quote": "Cohere",
+    "url": "https://cohere.com/research/scholars-program"
+   },
+   "organizer": {
+    "quote": "cohere.com",
+    "url": "https://cohere.com/research/scholars-program"
+   },
+   "official_url": {
+    "quote": "https://cohere.com/research/scholars-program",
+    "url": "https://cohere.com/research/scholars-program"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-cse-gatech-edu-research-cruise-9d9e64",
+  "programme_id": "research-hub-www-cse-gatech-edu-research-cruise-9d9e64",
+  "official_url": "https://www.cse.gatech.edu/research/cruise",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-dssg-uchicago-edu-b0d723",
+  "programme_id": "research-hub-dssg-uchicago-edu-b0d723",
+  "official_url": "https://dssg.uchicago.edu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-dst-gov-in-scientific-programmes-scientific-engineering-rese-ef3a17",
+  "programme_id": "research-hub-dst-gov-in-scientific-programmes-scientific-engineering-rese-ef3a17",
+  "official_url": "https://dst.gov.in/scientific-programmes/scientific-engineering-research/human-resource-development-and-nurturing-young-talent-swarnajayanti-fellowships-scheme",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-emmabowenfoundation-org-apply-460ba2",
+  "programme_id": "research-hub-www-emmabowenfoundation-org-apply-460ba2",
+  "official_url": "https://www.emmabowenfoundation.org/apply",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are reviewed on a rolling basis based on our partners\u2019 requests, placement locations, and their individual hiring timelines.",
+    "url": "https://www.emmabowenfoundation.org/apply"
+   },
+   "application": {
+    "quote": "Folder: Apply",
+    "url": "https://www.emmabowenfoundation.org/apply-1"
+   },
+   "application_url": {
+    "quote": "Folder: Apply",
+    "url": "https://www.emmabowenfoundation.org/apply-1"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "High school senior or undergraduate student graduating Spring 2027 or later.",
+    "url": "https://www.emmabowenfoundation.org/apply"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-eng-en-site-nthu-edu-tw-p-412-1060-3215-php-d15ff3",
+  "programme_id": "research-hub-eng-en-site-nthu-edu-tw-p-412-1060-3215-php-d15ff3",
+  "official_url": "http://eng-en.site.nthu.edu.tw/p/412-1060-3215.php",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "NTHU Summer Internship Program",
+    "url": "http://eng-en.site.nthu.edu.tw/p/412-1060-3215.php"
+   },
+   "organizer": {
+    "quote": "eng-en.site.nthu.edu.tw",
+    "url": "http://eng-en.site.nthu.edu.tw/p/412-1060-3215.php"
+   },
+   "official_url": {
+    "quote": "http://eng-en.site.nthu.edu.tw/p/412-1060-3215.php",
+    "url": "http://eng-en.site.nthu.edu.tw/p/412-1060-3215.php"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-fokos-info-en-home-299a9c",
+  "programme_id": "research-hub-fokos-info-en-home-299a9c",
+  "official_url": "https://fokos.info/en/home/stipendium",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-www-ggvc-com-ggv-nextgen-fellow-fd1f5f",
+  "programme_id": "research-hub-www-ggvc-com-ggv-nextgen-fellow-fd1f5f",
+  "official_url": "https://www.ggvc.com/ggv-nextgen-fellow",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-huggingface-co-coherelabs-65fbae",
+  "programme_id": "research-hub-huggingface-co-coherelabs-65fbae",
+  "official_url": "https://huggingface.co/CohereLabs",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-www-iitb-ac-in-en-education-b84b9d",
+  "programme_id": "research-hub-www-iitb-ac-in-en-education-b84b9d",
+  "official_url": "http://www.iitb.ac.in/en/education/research-internship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-iitb-ac-in-en-education-e63d02",
+  "programme_id": "research-hub-www-iitb-ac-in-en-education-e63d02",
+  "official_url": "http://www.iitb.ac.in/en/education/research-internship)(http://www.iitb.ac.in/newacadhome/toTraining.jsp)(https://www.it.iitb.ac.in/summerinternship2020/selectionlist.html",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-www-iitrpr-ac-in-sites-default-51c0e8",
+  "programme_id": "research-hub-www-iitrpr-ac-in-sites-default-51c0e8",
+  "official_url": "https://www.iitrpr.ac.in/sites/default/files/Advertisement%20for%20Summer%20Internship%202021.pdf",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-www-impactlabs-io-fellowship-7f1e15",
+  "programme_id": "research-hub-www-impactlabs-io-fellowship-7f1e15",
+  "official_url": "https://www.impactlabs.io/fellowship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for The 2025 Impact Fellowship are now closed.",
+    "url": "https://www.impactlabs.io/fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-inde-campusfrance-org-en-page-64e379",
+  "programme_id": "research-hub-www-inde-campusfrance-org-en-page-64e379",
+  "official_url": "http://www.inde.campusfrance.org/en/page/charpak-research-internship-program",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-inde-campusfrance-org-charpak-research-interns-986032",
+  "programme_id": "research-hub-www-inde-campusfrance-org-charpak-research-interns-986032",
+  "official_url": "http://www.inde.campusfrance.org/\u2026/charpak-research-interns\u2026",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-www-inria-fr-en-do-internship-98f222",
+  "programme_id": "research-hub-www-inria-fr-en-do-internship-98f222",
+  "official_url": "https://www.inria.fr/en/do-internship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "hub-research-www-internships-yesatyale-org-students-beccb8",
+  "programme_id": "research-hub-www-internships-yesatyale-org-students-beccb8",
+  "official_url": "https://www.internships.yesatyale.org/students",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-www-ipam-ucla-edu-programs-student-research-programs-609661",
+  "programme_id": "research-hub-www-ipam-ucla-edu-programs-student-research-programs-609661",
+  "official_url": "http://www.ipam.ucla.edu/programs/student-research-programs",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "IPAM offers several versions of its Research in Industrial Projects for Students (RIPS) program, a summer research experience for students of math and related disciplines.",
+    "url": "http://www.ipam.ucla.edu/programs/student-research-programs"
+   },
+   "programme_name": {
+    "quote": "IPAM UCLA, RIPS Program",
+    "url": "http://www.ipam.ucla.edu/programs/student-research-programs"
+   },
+   "organizer": {
+    "quote": "ipam.ucla.edu",
+    "url": "http://www.ipam.ucla.edu/programs/student-research-programs"
+   },
+   "official_url": {
+    "quote": "http://www.ipam.ucla.edu/programs/student-research-programs",
+    "url": "http://www.ipam.ucla.edu/programs/student-research-programs"
+   },
+   "eligibility": {
+    "quote": "The reports are written according to NSF reporting requirements for an NSF reader.",
+    "url": "https://www.ipam.ucla.edu/about-ipam/annual-report/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-isical-ac-in-rcbose-internship-f53b91",
+  "programme_id": "research-hub-www-isical-ac-in-rcbose-internship-f53b91",
+  "official_url": "https://www.isical.ac.in/~rcbose/internship/index.html",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-research-japan-internships-com-9490c4",
+  "programme_id": "research-hub-japan-internships-com-9490c4",
+  "official_url": "https://japan-internships.com/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "You may be eligible for many opportunities through our program!",
+    "url": "https://japan-internships.com/"
+   },
+   "programme_name": {
+    "quote": "Sakae Japan Internship Program",
+    "url": "https://japan-internships.com/"
+   },
+   "organizer": {
+    "quote": "japan-internships.com",
+    "url": "https://japan-internships.com/"
+   },
+   "official_url": {
+    "quote": "https://japan-internships.com/",
+    "url": "https://japan-internships.com/"
+   },
+   "eligibility": {
+    "quote": "You may be eligible for many opportunities through our program!",
+    "url": "https://japan-internships.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-jobs-cisco-com-jobs-projectdetail-49f5c7",
+  "programme_id": "research-hub-jobs-cisco-com-jobs-projectdetail-49f5c7",
+  "official_url": "https://jobs.cisco.com/jobs/ProjectDetail/Software-Engineer-Bachelor-s-Intern-United-States/1295250?source=Pitt+CSC&tags=CDC+SnNG+students-and-new-graduate-programs",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-labs-oracle-com-pls-apex-1ca0e5",
+  "programme_id": "research-hub-labs-oracle-com-pls-apex-1ca0e5",
+  "official_url": "https://labs.oracle.com/pls/apex/r/labs/labs/internships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-mae-osu-edu-riya-5d4581",
+  "programme_id": "research-hub-mae-osu-edu-riya-5d4581",
+  "official_url": "https://mae.osu.edu/RIYA",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-www-mitacs-ca-globa-e18074",
+  "programme_id": "research-hub-www-mitacs-ca-globa-e18074",
+  "official_url": "https://www.mitacs.ca/\u2026/globa\u2026/globalink-research-internship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-nigintern-nig-ac-jp-1e26aa",
+  "programme_id": "research-hub-nigintern-nig-ac-jp-1e26aa",
+  "official_url": "https://nigintern.nig.ac.jp/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Due to the overwhelming number of internship applications, we cannot reply to individual queries.",
+    "url": "https://nigintern.nig.ac.jp/"
+   },
+   "programme_name": {
+    "quote": "NIG Summer Internship, JAPAN",
+    "url": "https://nigintern.nig.ac.jp/"
+   },
+   "organizer": {
+    "quote": "nigintern.nig.ac.jp",
+    "url": "https://nigintern.nig.ac.jp/"
+   },
+   "official_url": {
+    "quote": "https://nigintern.nig.ac.jp/",
+    "url": "https://nigintern.nig.ac.jp/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-oga-nthu-edu-tw-news-php-7dbca8",
+  "programme_id": "research-hub-oga-nthu-edu-tw-news-php-7dbca8",
+  "official_url": "http://oga.nthu.edu.tw/news.php?id=233&lang=en",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-onlineportal-iitrpr-ac-in-sia-21-ccb8f4",
+  "programme_id": "research-hub-onlineportal-iitrpr-ac-in-sia-21-ccb8f4",
+  "official_url": "https://onlineportal.iitrpr.ac.in/sia-21",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-pg-ust-hk-prospective-students-programs-6fe9bd",
+  "programme_id": "research-hub-pg-ust-hk-prospective-students-programs-6fe9bd",
+  "official_url": "https://pg.ust.hk/prospective-students/programs/short-term-study/international-visiting-internship-student-program",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-research-adobe-com-adobe-india-women-in-technology-scholarsh-e0dd0b",
+  "programme_id": "research-hub-research-adobe-com-adobe-india-women-in-technology-scholarsh-e0dd0b",
+  "official_url": "https://research.adobe.com/adobe-india-women-in-technology-scholarship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-research-fb-com-programs-fellowship-c0478b",
+  "programme_id": "research-hub-research-fb-com-programs-fellowship-c0478b",
+  "official_url": "https://research.fb.com/programs/fellowship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-research-research-google-50efb5",
+  "programme_id": "research-hub-research-google-50efb5",
+  "official_url": "https://research.google/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Supporting the next generation of researchers through a wide range of programming.",
+    "url": "https://research.google/"
+   },
+   "programme_name": {
+    "quote": "Google Research Explore our research",
+    "url": "https://research.google/"
+   },
+   "organizer": {
+    "quote": "research.google",
+    "url": "https://research.google/"
+   },
+   "official_url": {
+    "quote": "https://research.google/",
+    "url": "https://research.google/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-research-gov-research-web-986731",
+  "programme_id": "research-hub-www-research-gov-research-web-986731",
+  "official_url": "https://www.research.gov/research-web",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply to fellowships & training.",
+    "url": "https://www.research.gov/research-web"
+   },
+   "programme_name": {
+    "quote": "Research.gov",
+    "url": "https://www.research.gov/research-web"
+   },
+   "organizer": {
+    "quote": "research.gov",
+    "url": "https://www.research.gov/research-web"
+   },
+   "official_url": {
+    "quote": "https://www.research.gov/research-web",
+    "url": "https://www.research.gov/research-web"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-research-ibm-com-university-awards-9332fe",
+  "programme_id": "research-hub-www-research-ibm-com-university-awards-9332fe",
+  "official_url": "https://www.research.ibm.com/university/awards/fellowships.html",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "IBM PhD Fellowship Award promote research, innovation, and the building of social, scientific, and technology-based collaboration with universities.",
+    "url": "https://www.research.ibm.com/university/awards/fellowships.html"
+   },
+   "programme_name": {
+    "quote": "IBM PhD Fellowship",
+    "url": "https://www.research.ibm.com/university/awards/fellowships.html"
+   },
+   "organizer": {
+    "quote": "research.ibm.com",
+    "url": "https://www.research.ibm.com/university/awards/fellowships.html"
+   },
+   "official_url": {
+    "quote": "https://www.research.ibm.com/university/awards/fellowships.html",
+    "url": "https://www.research.ibm.com/university/awards/fellowships.html"
+   },
+   "funding": {
+    "quote": "Awards for other countries vary between $6,000 and $25,000.",
+    "url": "https://www.research.ibm.com/university/awards/fellowships.html"
+   },
+   "eligibility": {
+    "quote": "Must be enrolled full-time in a PhD program over the academic year of the award or forfeit the fellowship.",
+    "url": "https://www.research.ibm.com/university/awards/fellowships.html"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-researcher-watson-ibm-com-researcher-view-group-subpage-php-e64921",
+  "programme_id": "research-hub-researcher-watson-ibm-com-researcher-view-group-subpage-php-e64921",
+  "official_url": "https://researcher.watson.ibm.com/researcher/view_group_subpage.php?id=8101",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We\u2019re building AI models, designing program analysis techniques, optimizing software engineering, and contributing to the field of AI for Code.",
+    "url": "https://researcher.watson.ibm.com/researcher/view_group_subpage.php?id=8101"
+   },
+   "programme_name": {
+    "quote": "IBM Blue Mix",
+    "url": "https://researcher.watson.ibm.com/researcher/view_group_subpage.php?id=8101"
+   },
+   "organizer": {
+    "quote": "researcher.watson.ibm.com",
+    "url": "https://researcher.watson.ibm.com/researcher/view_group_subpage.php?id=8101"
+   },
+   "official_url": {
+    "quote": "https://researcher.watson.ibm.com/researcher/view_group_subpage.php?id=8101",
+    "url": "https://researcher.watson.ibm.com/researcher/view_group_subpage.php?id=8101"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-rig-internships-de-b856a1",
+  "programme_id": "research-hub-rig-internships-de-b856a1",
+  "official_url": "https://rig-internships.de/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Robotics Institute Germany Internships (RIGI) program invites students from all over the world to join a world-class research environment at the Max Planck Institute for Intelligent Systems in Stuttgart, a leading institution for robotics and AI.",
+    "url": "https://rig-internships.de/"
+   },
+   "programme_name": {
+    "quote": "Robotics Institute Germany",
+    "url": "https://rig-internships.de/"
+   },
+   "organizer": {
+    "quote": "rig-internships.de",
+    "url": "https://rig-internships.de/"
+   },
+   "official_url": {
+    "quote": "https://rig-internships.de/",
+    "url": "https://rig-internships.de/"
+   },
+   "eligibility": {
+    "quote": "Applicants must be actively enrolled in a bachelor\u2019s or master\u2019s program during the internship.",
+    "url": "https://rig-internships.de/faq"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-science-unsw-edu-au-student-life-student-opportunities-2c3d36",
+  "programme_id": "research-hub-www-science-unsw-edu-au-student-life-student-opportunities-2c3d36",
+  "official_url": "https://www.science.unsw.edu.au/student-life/student-opportunities/research-internships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-sfp-iitm-ac-in-540af5",
+  "programme_id": "research-hub-sfp-iitm-ac-in-540af5",
+  "official_url": "https://sfp.iitm.ac.in/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-www-shastriinstitute-org-shastri-research-student-fellowship-4e27a9",
+  "programme_id": "research-hub-www-shastriinstitute-org-shastri-research-student-fellowship-4e27a9",
+  "official_url": "https://www.shastriinstitute.org/shastri-research-student-fellowship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-research-www-smithsonianofi-com-fellowship-opportunities-smithsonian-372c41",
+  "programme_id": "research-hub-www-smithsonianofi-com-fellowship-opportunities-smithsonian-372c41",
+  "official_url": "https://www.smithsonianofi.com/fellowship-opportunities/smithsonian-institution-fellowship-program",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 111] Connection refused>"
+ },
+ {
+  "source_id": "hub-research-spike-unist-ac-kr-main-main-php-a42b4d",
+  "programme_id": "research-hub-spike-unist-ac-kr-main-main-php-a42b4d",
+  "official_url": "http://spike.unist.ac.kr/main/main.php",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-www-sserd-org-internship-e05f59",
+  "programme_id": "research-hub-www-sserd-org-internship-e05f59",
+  "official_url": "https://www.sserd.org/internship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-research-summer-yonsei-ac-kr-home-program-b6ee66",
+  "programme_id": "research-hub-summer-yonsei-ac-kr-home-program-b6ee66",
+  "official_url": "https://summer.yonsei.ac.kr/home/program/internship02.asp",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-susaventures-com-summer-fellows-236d23",
+  "programme_id": "research-hub-susaventures-com-summer-fellows-236d23",
+  "official_url": "https://susaventures.com/summer-fellows",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-swiss-sspp-program-phys-ethz-ch-374d1c",
+  "programme_id": "research-hub-swiss-sspp-program-phys-ethz-ch-374d1c",
+  "official_url": "https://swiss.sspp.program.phys.ethz.ch/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Swiss Summer Student Program in Particle Physics.",
+    "url": "https://swiss.sspp.program.phys.ethz.ch/"
+   },
+   "programme_name": {
+    "quote": "Swiss Summer Student Particle Physics",
+    "url": "https://swiss.sspp.program.phys.ethz.ch/"
+   },
+   "organizer": {
+    "quote": "swiss.sspp.program.phys.ethz.ch",
+    "url": "https://swiss.sspp.program.phys.ethz.ch/"
+   },
+   "official_url": {
+    "quote": "https://swiss.sspp.program.phys.ethz.ch/",
+    "url": "https://swiss.sspp.program.phys.ethz.ch/"
+   },
+   "application_url": {
+    "quote": "HOW TO APPLY",
+    "url": "https://swiss.sspp.program.phys.ethz.ch/HowToApplySwissSchool.html"
+   },
+   "eligibility": {
+    "quote": "To be considered, applicants must be registered as a student at a university for the duration of the program (July - September 2026).",
+    "url": "https://swiss.sspp.program.phys.ethz.ch/HowToApplySwissSchool.html"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-thielfellowship-org-41d873",
+  "programme_id": "research-hub-thielfellowship-org-41d873",
+  "official_url": "http://thielfellowship.org/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Thiel Fellowship gives $250,000 to young people who want to build new things instead of sitting in a classroom.",
+    "url": "http://thielfellowship.org/"
+   },
+   "programme_name": {
+    "quote": "Thiel Fellowship for young innovators",
+    "url": "http://thielfellowship.org/"
+   },
+   "organizer": {
+    "quote": "thielfellowship.org",
+    "url": "http://thielfellowship.org/"
+   },
+   "official_url": {
+    "quote": "http://thielfellowship.org/",
+    "url": "http://thielfellowship.org/"
+   },
+   "funding": {
+    "quote": "The Thiel Fellowship gives $250,000 to young people who want to build new things instead of sitting in a classroom.",
+    "url": "http://thielfellowship.org/"
+   },
+   "eligibility": {
+    "quote": "Anyone aged 22 or younger (and without a university degree) is eligible to apply.",
+    "url": "https://thielfellowship.org/faq"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-tusur-ru-en-research-762ad3",
+  "programme_id": "research-hub-tusur-ru-en-research-762ad3",
+  "official_url": "https://tusur.ru/en/research/research-internships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The practical experience obtained in the course of internships must be compatible with students\u2019 degree programs at their home universities.",
+    "url": "https://tusur.ru/en/research/research-internships"
+   },
+   "programme_name": {
+    "quote": "TUSUR University",
+    "url": "https://tusur.ru/en/research/research-internships"
+   },
+   "organizer": {
+    "quote": "tusur.ru",
+    "url": "https://tusur.ru/en/research/research-internships"
+   },
+   "official_url": {
+    "quote": "https://tusur.ru/en/research/research-internships",
+    "url": "https://tusur.ru/en/research/research-internships"
+   },
+   "eligibility": {
+    "quote": "Internships are open to current students only, and all applicants must be registered as students for the duration of the internship.",
+    "url": "https://tusur.ru/en/research/research-internships"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-ualberta-ca-admissions-programs-visiting-student-and-int-ffe209",
+  "programme_id": "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-ffe209",
+  "official_url": "https://www.ualberta.ca/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline for student applicants is at 11:59 PM Mountain Time on Sunday, December 20th.",
+    "url": "https://www.ualberta.ca/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://www.ualberta.ca/en/admissions/how-to-apply/index.html"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.ualberta.ca/en/admissions/how-to-apply/index.html"
+   },
+   "opening_date": {
+    "quote": "Deadline for student applicants is at 11:59 PM Mountain Time on Sunday, December 20th.",
+    "url": "https://www.ualberta.ca/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
+   },
+   "deadline": {
+    "quote": "Deadline for student applicants is at 11:59 PM Mountain Time on Sunday, December 20th.",
+    "url": "https://www.ualberta.ca/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To be considered for admission, you must meet the course requirements listed on the program search tool, the minimum average and language proficiencies.",
+    "url": "https://www.ualberta.ca/en/admissions/how-to-apply/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-ugc-ac-in-ef-434256",
+  "programme_id": "research-hub-www-ugc-ac-in-ef-434256",
+  "official_url": "https://www.ugc.ac.in/ef",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Malaviya Mission Teacher Training Programme (MMTTP).",
+    "url": "https://www.ugc.ac.in/ef"
+   },
+   "programme_name": {
+    "quote": "Emeritus fellowship",
+    "url": "https://www.ugc.ac.in/ef"
+   },
+   "organizer": {
+    "quote": "ugc.ac.in",
+    "url": "https://www.ugc.ac.in/ef"
+   },
+   "official_url": {
+    "quote": "https://www.ugc.ac.in/ef",
+    "url": "https://www.ugc.ac.in/ef"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb",
+  "programme_id": "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb",
+  "official_url": "https://www.ugc.ac.in/oldpdf/xiplanpdf/JRFE-T.pdf",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-www-ugc-ac-in-oldpdf-xiplanpdf-a96d55",
+  "programme_id": "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-a96d55",
+  "official_url": "https://www.ugc.ac.in/oldpdf/xiplanpdf/meritorious%20students.pdf",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Microsoft Word - UGC Research Fellowship in Science for meritorious students.",
+    "url": "https://www.ugc.ac.in/oldpdf/xiplanpdf/meritorious%20students.pdf"
+   },
+   "programme_name": {
+    "quote": "UGC research fellowships in science for meritorious students",
+    "url": "https://www.ugc.ac.in/oldpdf/xiplanpdf/meritorious%20students.pdf"
+   },
+   "organizer": {
+    "quote": "ugc.ac.in",
+    "url": "https://www.ugc.ac.in/oldpdf/xiplanpdf/meritorious%20students.pdf"
+   },
+   "official_url": {
+    "quote": "https://www.ugc.ac.in/oldpdf/xiplanpdf/meritorious%20students.pdf",
+    "url": "https://www.ugc.ac.in/oldpdf/xiplanpdf/meritorious%20students.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-ugc-ac-in-oldpdf-xplanpdf-fc020c",
+  "programme_id": "research-hub-www-ugc-ac-in-oldpdf-xplanpdf-fc020c",
+  "official_url": "https://www.ugc.ac.in/oldpdf/xplanpdf/JRFscience.pdf",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Junior research fellowship in science, humanities and social science",
+    "url": "https://www.ugc.ac.in/oldpdf/xplanpdf/JRFscience.pdf"
+   },
+   "organizer": {
+    "quote": "ugc.ac.in",
+    "url": "https://www.ugc.ac.in/oldpdf/xplanpdf/JRFscience.pdf"
+   },
+   "official_url": {
+    "quote": "https://www.ugc.ac.in/oldpdf/xplanpdf/JRFscience.pdf",
+    "url": "https://www.ugc.ac.in/oldpdf/xplanpdf/JRFscience.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-undergraduateresearch-princeton-edu-programs-summer-programs-773fd8",
+  "programme_id": "research-hub-undergraduateresearch-princeton-edu-programs-summer-programs-773fd8",
+  "official_url": "https://undergraduateresearch.princeton.edu/programs/summer-programs?field_class_year_eligibility_value=Juniors&field_division_value=Engineering&field_princeton_status_eligibili_value=Non-Princeton+undergrads",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-research-websim-worldquantchallenge-com-en-cms-a7c16f",
+  "programme_id": "research-hub-websim-worldquantchallenge-com-en-cms-a7c16f",
+  "official_url": "https://websim.worldquantchallenge.com/en/cms/wqc/summerprograms/india",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our BRAIN Research Consultant Program is now available in Mainland China, Hong Kong, Taiwan, Kenya, South Korea, Indonesia, India, Malaysia, Singapore, UK, Vietnam, Thailand, US, Armenia, Hungary, Nigeria and Georgia.",
+    "url": "https://websim.worldquantchallenge.com/en/cms/wqc/summerprograms/india"
+   },
+   "programme_name": {
+    "quote": "Quantitative Research Summer Internship",
+    "url": "https://websim.worldquantchallenge.com/en/cms/wqc/summerprograms/india"
+   },
+   "organizer": {
+    "quote": "websim.worldquantchallenge.com",
+    "url": "https://websim.worldquantchallenge.com/en/cms/wqc/summerprograms/india"
+   },
+   "official_url": {
+    "quote": "https://websim.worldquantchallenge.com/en/cms/wqc/summerprograms/india",
+    "url": "https://websim.worldquantchallenge.com/en/cms/wqc/summerprograms/india"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-weizmann-ac-il-feinberg-admissions-c56b6c",
+  "programme_id": "research-hub-www-weizmann-ac-il-feinberg-admissions-c56b6c",
+  "official_url": "https://www.weizmann.ac.il/feinberg/admissions/kupcinet-getz-international-summer-school/about-program-0",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-www8-gsb-columbia-edu-programs-pre-doctoral-research-18922c",
+  "programme_id": "research-hub-www8-gsb-columbia-edu-programs-pre-doctoral-research-18922c",
+  "official_url": "https://www8.gsb.columbia.edu/programs/pre-doctoral-research/summer-research-internship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "find-research-cc-nih-gov-524de4",
+  "programme_id": "research-find-cc-nih-gov-524de4",
+  "official_url": "https://www.cc.nih.gov/bioethics/courses/mentored-research-program",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Mentored Research Program for Early Career Bioethics Scholars From Low- and Middle-Income Countries.",
+    "url": "https://www.cc.nih.gov/bioethics/courses/mentored-research-program"
+   },
+   "programme_name": {
+    "quote": "Mentored Research Program for Early Career Bioethics Scholars | Clinical Center",
+    "url": "https://www.cc.nih.gov/bioethics/courses/mentored-research-program"
+   },
+   "organizer": {
+    "quote": "NIH Clinical Center",
+    "url": "https://www.cc.nih.gov/bioethics/courses/mentored-research-program"
+   },
+   "official_url": {
+    "quote": "https://www.cc.nih.gov/bioethics/courses/mentored-research-program",
+    "url": "https://www.cc.nih.gov/bioethics/courses/mentored-research-program"
+   },
+   "eligibility": {
+    "quote": "If you are interested in applying to this program, please ensure you are eligible and review the information on how to write a bioethics research proposal for our bioethics research training programs.",
+    "url": "https://www.cc.nih.gov/bioethics/courses/mentored-research-program"
+   }
+  }
+ },
+ {
+  "source_id": "find-research-auth0-com-d4c671",
+  "programme_id": "research-find-auth0-com-d4c671",
+  "official_url": "https://auth0.com/research-program",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Auth0 Research Program is an opportunity to give direct input towards our product improvements and be the first choice for research recruiting opportunities.",
+    "url": "https://auth0.com/research-program"
+   },
+   "programme_name": {
+    "quote": "Auth0 Research Program | Auth0",
+    "url": "https://auth0.com/research-program"
+   },
+   "organizer": {
+    "quote": "auth0.com",
+    "url": "https://auth0.com/research-program"
+   },
+   "official_url": {
+    "quote": "https://auth0.com/research-program",
+    "url": "https://auth0.com/research-program"
+   },
+   "eligibility": {
+    "quote": "Membership is open to all current Auth0 users.",
+    "url": "https://auth0.com/research-program"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-cra-org-fc4a57",
+  "programme_id": "research-bench-cra-org-fc4a57",
+  "official_url": "https://cra.org/cra-wp/dreu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Programs for Faculty, Gov\u2019t.",
+    "url": "https://cra.org/cra-wp/dreu/"
+   },
+   "programme_name": {
+    "quote": "CRA-WP Distributed Research Experiences for Undergraduates (DREU)",
+    "url": "https://cra.org/cra-wp/dreu/"
+   },
+   "organizer": {
+    "quote": "CRA-WP",
+    "url": "https://cra.org/cra-wp/dreu/"
+   },
+   "official_url": {
+    "quote": "https://cra.org/cra-wp/dreu/",
+    "url": "https://cra.org/cra-wp/dreu/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-hour-jhu-edu-93f8cb",
+  "programme_id": "research-bench-hour-jhu-edu-93f8cb",
+  "official_url": "https://hour.jhu.edu/opportunities/pura/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-uraf-harvard-edu-938d70",
+  "programme_id": "research-bench-uraf-harvard-edu-938d70",
+  "official_url": "https://uraf.harvard.edu/prise",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-uraf-harvard-edu-a39d16",
+  "programme_id": "research-bench-uraf-harvard-edu-a39d16",
+  "official_url": "https://uraf.harvard.edu/summer-research-programs",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-www-anl-gov-75b1cb",
+  "programme_id": "research-bench-www-anl-gov-75b1cb",
+  "official_url": "https://www.anl.gov/education",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-www-anu-edu-au-91cc47",
+  "programme_id": "research-bench-www-anu-edu-au-91cc47",
+  "official_url": "https://www.anu.edu.au/study/scholarships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our scholarship opportunities cater to students from various backgrounds and abilities - and you will be automatically considered you for some when you apply.",
+    "url": "https://www.anu.edu.au/study/scholarships"
+   },
+   "programme_name": {
+    "quote": "ANU Summer Research Scholarship",
+    "url": "https://www.anu.edu.au/study/scholarships"
+   },
+   "organizer": {
+    "quote": "Australian National University",
+    "url": "https://www.anu.edu.au/study/scholarships"
+   },
+   "official_url": {
+    "quote": "https://www.anu.edu.au/study/scholarships",
+    "url": "https://www.anu.edu.au/study/scholarships"
+   },
+   "funding": {
+    "quote": "Domestic students facing financial hardship or socioeconomic disadvantage can receive $5,000 to support their transition to uni \u2014 no separate application needed.",
+    "url": "https://www.anu.edu.au/study/scholarships"
+   },
+   "eligibility": {
+    "quote": "It provides eligible domestic undergraduate and postgraduate students with financial and practical support to overcome barriers, transition to university and thrive at ANU.",
+    "url": "https://www.anu.edu.au/study/scholarships"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-d-umn-edu-bbe826",
+  "programme_id": "research-bench-www-d-umn-edu-bbe826",
+  "official_url": "https://www.d.umn.edu/math/mathreu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Undergraduate Research Opportunity Program (UROP).",
+    "url": "https://www.d.umn.edu/math/mathreu/"
+   },
+   "programme_name": {
+    "quote": "Duluth Mathematics REU",
+    "url": "https://www.d.umn.edu/math/mathreu/"
+   },
+   "organizer": {
+    "quote": "University of Minnesota Duluth",
+    "url": "https://www.d.umn.edu/math/mathreu/"
+   },
+   "official_url": {
+    "quote": "https://www.d.umn.edu/math/mathreu/",
+    "url": "https://www.d.umn.edu/math/mathreu/"
+   },
+   "application_url": {
+    "quote": "Application Details",
+    "url": "https://scse.d.umn.edu/about/swenson-college-faculty-searches/application-details"
+   },
+   "eligibility": {
+    "quote": "To be considered for university-wide fellowships, however, candidates are encouraged to apply as early as possible, preferably by the end of January.",
+    "url": "https://scse.d.umn.edu/departments-and-programs/physics-astronomy-department/graduate-program/how-apply"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-embl-org-d4c22c",
+  "programme_id": "research-bench-www-embl-org-d4c22c",
+  "official_url": "https://www.embl.org/about/info/course-and-conference-office/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The annual programme of onsite courses and conferences is centred on EMBL\u2019s dedicated Advanced Training Centre in Heidelberg but extends to events at the EMBL\u2019s other sites and online.",
+    "url": "https://www.embl.org/about/info/course-and-conference-office/"
+   },
+   "programme_name": {
+    "quote": "EMBL Summer Student Internships",
+    "url": "https://www.embl.org/about/info/course-and-conference-office/"
+   },
+   "organizer": {
+    "quote": "EMBL",
+    "url": "https://www.embl.org/about/info/course-and-conference-office/"
+   },
+   "official_url": {
+    "quote": "https://www.embl.org/about/info/course-and-conference-office/",
+    "url": "https://www.embl.org/about/info/course-and-conference-office/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-hhmi-org-8e331d",
+  "programme_id": "research-bench-www-hhmi-org-8e331d",
+  "official_url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications close: Tuesday, December 15, 2026.",
+    "url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications close: Tuesday, December 15, 2026.",
+    "url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program"
+   },
+   "deadline": {
+    "quote": "Applications close: Tuesday, December 15, 2026.",
+    "url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Our scientific research programs are open to researchers in basic biological and biomedical sciences in many scientific disciplines, at hundreds of institutions across the US.",
+    "url": "https://www.hhmi.org/programs/exceptional-research-opportunities-program"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-ictp-it-aaf1f2",
+  "programme_id": "research-bench-www-ictp-it-aaf1f2",
+  "official_url": "https://www.ictp.it/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Nomination deadline: 30 April 2027.",
+    "url": "https://www.ictp.it/"
+   },
+   "application": {
+    "quote": "Check your application status",
+    "url": "https://www.ictp.it/"
+   },
+   "application_url": {
+    "quote": "Check your application status",
+    "url": "https://www.ictp.it/"
+   },
+   "opening_date": {
+    "quote": "Nomination deadline: 30 April 2027.",
+    "url": "https://www.ictp.it/"
+   },
+   "deadline": {
+    "quote": "Nomination deadline: 30 April 2027.",
+    "url": "https://www.ictp.it/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "ICTP is a unique institution that explores fundamental scientific questions at the highest level, promotes active engagement with scientists in developing countries, and advances international cooperation through science.",
+    "url": "https://www.ictp.it/"
+   },
+   "eligibility": {
+    "quote": "Workshop on Open Hardware and Open Science in Engineering and Hydro-Geophysics: Technical Standards for Global Citizen Science | (smr 4394).",
+    "url": "https://www.ictp.it/sti/scientific-calendar?s%5B4%5D=4"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-janelia-org-de6641",
+  "programme_id": "research-bench-www-janelia-org-de6641",
+  "official_url": "https://www.janelia.org/you-janelia/students-postdocs",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Janelia collaborates with Johns Hopkins University School of Medicine on two innovative and collaborative graduate training programs.",
+    "url": "https://www.janelia.org/you-janelia/students-postdocs"
+   },
+   "programme_name": {
+    "quote": "Janelia Undergraduate Scholars Program",
+    "url": "https://www.janelia.org/you-janelia/students-postdocs"
+   },
+   "organizer": {
+    "quote": "HHMI Janelia",
+    "url": "https://www.janelia.org/you-janelia/students-postdocs"
+   },
+   "official_url": {
+    "quote": "https://www.janelia.org/you-janelia/students-postdocs",
+    "url": "https://www.janelia.org/you-janelia/students-postdocs"
+   },
+   "eligibility": {
+    "quote": "In addition to our resident and visiting scientists, we support dedicated graduate students, undergraduate students, and postdocs.",
+    "url": "https://www.janelia.org/you-janelia/students-postdocs"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-lanl-gov-2c0c72",
+  "programme_id": "research-bench-www-lanl-gov-2c0c72",
+  "official_url": "https://www.lanl.gov/careers/career-options/student-internships/undergraduate/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-research-www-llnl-gov-d705e5",
+  "programme_id": "research-bench-www-llnl-gov-d705e5",
+  "official_url": "https://www.llnl.gov/join-our-team/students",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We offer a variety of student programs, from undergraduate summer student internships to year-round graduate positions.",
+    "url": "https://www.llnl.gov/join-our-team/students"
+   },
+   "programme_name": {
+    "quote": "Lawrence Livermore National Laboratory Student Programs",
+    "url": "https://www.llnl.gov/join-our-team/students"
+   },
+   "organizer": {
+    "quote": "Lawrence Livermore National Laboratory",
+    "url": "https://www.llnl.gov/join-our-team/students"
+   },
+   "official_url": {
+    "quote": "https://www.llnl.gov/join-our-team/students",
+    "url": "https://www.llnl.gov/join-our-team/students"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-mdanderson-org-b1354e",
+  "programme_id": "research-bench-www-mdanderson-org-b1354e",
+  "official_url": "https://www.mdanderson.org/education-training.html",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Specialized Programs of Research Excellence (SPORE) Grants.",
+    "url": "https://www.mdanderson.org/education-training.html"
+   },
+   "programme_name": {
+    "quote": "MD Anderson Summer Undergraduate Research Programs",
+    "url": "https://www.mdanderson.org/education-training.html"
+   },
+   "organizer": {
+    "quote": "MD Anderson Cancer Center",
+    "url": "https://www.mdanderson.org/education-training.html"
+   },
+   "official_url": {
+    "quote": "https://www.mdanderson.org/education-training.html",
+    "url": "https://www.mdanderson.org/education-training.html"
+   },
+   "eligibility": {
+    "quote": "The Alumni Association is open to former and current faculty members, educational trainees, students and administrators.",
+    "url": "https://www.mdanderson.org/education-training.html"
+   },
+   "application_url": {
+    "quote": "Apply to SHP Choose from 12 allied health programs at School of Health Professions.",
+    "url": "https://www.mdanderson.org/education-training/degree-granting-schools/school-of-health-professions/prospective-students.html"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-nlr-gov-8c380d",
+  "programme_id": "research-bench-www-nlr-gov-8c380d",
+  "official_url": "https://www.nlr.gov/careers/undergraduate-internships",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "No deadline \u2013 Open until the position is filled.",
+    "url": "https://www.nlr.gov/careers/undergraduate-internships"
+   },
+   "application": {
+    "quote": "Apply to the Community College Internships",
+    "url": "https://www.nlr.gov/careers/community-college-internship"
+   },
+   "application_url": {
+    "quote": "Apply to the Community College Internships",
+    "url": "https://www.nlr.gov/careers/community-college-internship"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "bench-research-www-oist-jp-3ff46e",
+  "programme_id": "research-bench-www-oist-jp-3ff46e",
+  "official_url": "https://www.oist.jp/education/internship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-www-rhodes-edu-51e96b",
+  "programme_id": "research-bench-www-rhodes-edu-51e96b",
+  "official_url": "https://www.rhodes.edu/academics/turley-center-community-engagement/undergraduate-fellowships-research/st-jude-summer-plus-fellowship",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Foundations Programs In The Humanities.",
+    "url": "https://www.rhodes.edu/academics/turley-center-community-engagement/undergraduate-fellowships-research/st-jude-summer-plus-fellowship"
+   },
+   "programme_name": {
+    "quote": "St. Jude Summer Plus Program",
+    "url": "https://www.rhodes.edu/academics/turley-center-community-engagement/undergraduate-fellowships-research/st-jude-summer-plus-fellowship"
+   },
+   "organizer": {
+    "quote": "St. Jude Children's Research Hospital",
+    "url": "https://www.rhodes.edu/academics/turley-center-community-engagement/undergraduate-fellowships-research/st-jude-summer-plus-fellowship"
+   },
+   "official_url": {
+    "quote": "https://www.rhodes.edu/academics/turley-center-community-engagement/undergraduate-fellowships-research/st-jude-summer-plus-fellowship",
+    "url": "https://www.rhodes.edu/academics/turley-center-community-engagement/undergraduate-fellowships-research/st-jude-summer-plus-fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "bench-research-www-sandia-gov-4afca0",
+  "programme_id": "research-bench-www-sandia-gov-4afca0",
+  "official_url": "https://www.sandia.gov/careers/students-postdocs/internships/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Exceptional Warrior Career Development Program.",
+    "url": "https://www.sandia.gov/careers/students-postdocs/internships/"
+   },
+   "programme_name": {
+    "quote": "Sandia National Laboratories Student Internships",
+    "url": "https://www.sandia.gov/careers/students-postdocs/internships/"
+   },
+   "organizer": {
+    "quote": "Sandia National Laboratories",
+    "url": "https://www.sandia.gov/careers/students-postdocs/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.sandia.gov/careers/students-postdocs/internships/",
+    "url": "https://www.sandia.gov/careers/students-postdocs/internships/"
+   },
+   "eligibility": {
+    "quote": "Year-round/co-op intern \u2013 Must be a full-time student during the academic school year (spring, fall, and winter).",
+    "url": "https://www.sandia.gov/careers/students-postdocs/internships/"
+   },
+   "application_url": {
+    "quote": "Research and Applications of Mechanics of Structures",
+    "url": "https://www.sandia.gov/careers/careers/students-and-postdocs/internships-co-ops/institute-programs/research-and-applications-of-mechanics-of-structures/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2243955",
+  "programme_id": "research-reu-2243955-biotech-ncsu-edu",
+  "official_url": "https://biotech.ncsu.edu/research-training/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The BIT SURE 2026 Application will open later this Fall 2025.",
+    "url": "https://biotech.ncsu.edu/research-training/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Funding may be available for some eligible students.",
+    "url": "https://biotech.ncsu.edu/research-training/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2349611",
+  "programme_id": "research-reu-2349611-drums-wordpress-ncsu-edu",
+  "official_url": "https://drums.wordpress.ncsu.edu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "NC State University DRUMS Program.",
+    "url": "https://drums.wordpress.ncsu.edu/"
+   },
+   "programme_name": {
+    "quote": "REU Site: DRUMS Directed Research for Undergraduates in Math and Statistics",
+    "url": "https://drums.wordpress.ncsu.edu/"
+   },
+   "organizer": {
+    "quote": "North Carolina State University",
+    "url": "https://drums.wordpress.ncsu.edu/"
+   },
+   "official_url": {
+    "quote": "https://drums.wordpress.ncsu.edu/",
+    "url": "https://drums.wordpress.ncsu.edu/"
+   },
+   "application_url": {
+    "quote": "Apply for 2026 DRUMS",
+    "url": "https://drums.wordpress.ncsu.edu/application-for-summer-2024/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2349433",
+  "programme_id": "research-reu-2349433-mathreu-uconn-edu",
+  "official_url": "https://mathreu.uconn.edu",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://mathreu.uconn.edu/apply/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {},
+   "application": {
+    "quote": "General information and Applying",
+    "url": "https://mathreu.uconn.edu/apply/"
+   },
+   "application_url": {
+    "quote": "General information and Applying",
+    "url": "https://mathreu.uconn.edu/apply/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "You do have to be currently enrolled in an undergraduate degree program to be eligible for NSF funding.",
+    "url": "https://mathreu.uconn.edu/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2447410",
+  "programme_id": "research-reu-2447410-sites-miamioh-edu",
+  "official_url": "https://sites.miamioh.edu/ecologyreu/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://sites.miamioh.edu/ecologyreu/application/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline: Applications are open.",
+    "url": "https://sites.miamioh.edu/ecologyreu/application/"
+   },
+   "application": {
+    "quote": "Application Guidelines",
+    "url": "https://sites.miamioh.edu/ecologyreu/application/"
+   },
+   "application_url": {
+    "quote": "Application Guidelines",
+    "url": "https://sites.miamioh.edu/ecologyreu/application/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "You must be enrolled in a U.S. undergraduate college or university and must be a United States citizen or permanent resident.",
+    "url": "https://sites.miamioh.edu/ecologyreu/application/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2243657",
+  "programme_id": "research-reu-2243657-www-cipass-cuny-edu",
+  "official_url": "https://www.cipass.cuny.edu/it-rocs/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "IT-ROCS is a 10-week NSF-sponsored Research Experiences for Undergraduates (REU) program at The City College of New York, a CUNY campus located in NYC.",
+    "url": "https://www.cipass.cuny.edu/it-rocs/"
+   },
+   "programme_name": {
+    "quote": "REU Site: Interdisciplinary Training for Research and Outreach in Climate Science (IT-ROCS)",
+    "url": "https://www.cipass.cuny.edu/it-rocs/"
+   },
+   "organizer": {
+    "quote": "CUNY City College",
+    "url": "https://www.cipass.cuny.edu/it-rocs/"
+   },
+   "official_url": {
+    "quote": "https://www.cipass.cuny.edu/it-rocs/",
+    "url": "https://www.cipass.cuny.edu/it-rocs/"
+   },
+   "funding": {
+    "quote": "Students are provided with a $6,250 stipend, travel, housing and food allowances, and relocation support for those traveling to NYC from outside the area.",
+    "url": "https://www.cipass.cuny.edu/it-rocs/"
+   },
+   "eligibility": {
+    "quote": "Check the requirements and application process.",
+    "url": "https://www.cipass.cuny.edu/it-rocs/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.cipass.cuny.edu/it-rocs/application-requirements/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2349238",
+  "programme_id": "research-reu-2349238-www-clarkson-edu",
+  "official_url": "https://www.clarkson.edu/academics/research/research-experience-undergraduate-students",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Clarkson School: Early College Program.",
+    "url": "https://www.clarkson.edu/academics/research/research-experience-undergraduate-students"
+   },
+   "programme_name": {
+    "quote": "REU Site: Undergraduate Research in Sensor Development (Design, Manufacture, Analysis) and Implementation Pipeline",
+    "url": "https://www.clarkson.edu/academics/research/research-experience-undergraduate-students"
+   },
+   "organizer": {
+    "quote": "Clarkson University",
+    "url": "https://www.clarkson.edu/academics/research/research-experience-undergraduate-students"
+   },
+   "official_url": {
+    "quote": "https://www.clarkson.edu/academics/research/research-experience-undergraduate-students",
+    "url": "https://www.clarkson.edu/academics/research/research-experience-undergraduate-students"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2348984",
+  "programme_id": "research-reu-2348984-www-cpp-edu",
+  "official_url": "https://www.cpp.edu/camp-reu/index.shtml",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Summer Computational and Applied Mathematics Program (CAMP) REU.",
+    "url": "https://www.cpp.edu/camp-reu/index.shtml"
+   },
+   "programme_name": {
+    "quote": "REU Site: Computational and Applied Mathematics Program",
+    "url": "https://www.cpp.edu/camp-reu/index.shtml"
+   },
+   "organizer": {
+    "quote": "Cal Poly Pomona Foundation, Inc.",
+    "url": "https://www.cpp.edu/camp-reu/index.shtml"
+   },
+   "official_url": {
+    "quote": "https://www.cpp.edu/camp-reu/index.shtml",
+    "url": "https://www.cpp.edu/camp-reu/index.shtml"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2447694",
+  "programme_id": "research-reu-2447694-www-cshl-edu",
+  "official_url": "https://www.cshl.edu/education/undergraduate-research-program/reu-program-alumni/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Office of Sponsored Programs/Grants.",
+    "url": "https://www.cshl.edu/education/undergraduate-research-program/reu-program-alumni/"
+   },
+   "programme_name": {
+    "quote": "REU Site: CSHL NSF-REU Bioinformatics and Computational Neuroscience Summer Undergraduate Program",
+    "url": "https://www.cshl.edu/education/undergraduate-research-program/reu-program-alumni/"
+   },
+   "organizer": {
+    "quote": "Cold Spring Harbor Laboratory",
+    "url": "https://www.cshl.edu/education/undergraduate-research-program/reu-program-alumni/"
+   },
+   "official_url": {
+    "quote": "https://www.cshl.edu/education/undergraduate-research-program/reu-program-alumni/",
+    "url": "https://www.cshl.edu/education/undergraduate-research-program/reu-program-alumni/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2447503",
+  "programme_id": "research-reu-2447503-www-jmu-edu",
+  "official_url": "https://www.jmu.edu/chemistry/research/reu/index.shtml",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This program is funded by the National Science Foundation Division of Chemistry ( CHE-2447503).",
+    "url": "https://www.jmu.edu/chemistry/research/reu/index.shtml"
+   },
+   "programme_name": {
+    "quote": "REU Site: A Summer Research Program that Integrates Deaf, Hearing and Sign Language Interpreting Students to Advance Chemistry Research and to Enhance",
+    "url": "https://www.jmu.edu/chemistry/research/reu/index.shtml"
+   },
+   "organizer": {
+    "quote": "James Madison University",
+    "url": "https://www.jmu.edu/chemistry/research/reu/index.shtml"
+   },
+   "official_url": {
+    "quote": "https://www.jmu.edu/chemistry/research/reu/index.shtml",
+    "url": "https://www.jmu.edu/chemistry/research/reu/index.shtml"
+   },
+   "funding": {
+    "quote": "Students in ten week positions (Chemistry & ASL interpreting students) will receive a stipend for full participation.",
+    "url": "https://www.jmu.edu/chemistry/research/reu/index.shtml"
+   },
+   "application_url": {
+    "quote": "Chemistry Research students apply here:",
+    "url": "https://form.jotform.com/262805002523143"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2447041",
+  "programme_id": "research-reu-2447041-www-salisbury-edu",
+  "official_url": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/undergraduate-research.aspx",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Eastern Shore High School Computer Programming Competition.",
+    "url": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/undergraduate-research.aspx"
+   },
+   "programme_name": {
+    "quote": "REU Site: EXERCISE - Explore Emerging Computing in Science and Engineering",
+    "url": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/undergraduate-research.aspx"
+   },
+   "organizer": {
+    "quote": "Salisbury University",
+    "url": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/undergraduate-research.aspx"
+   },
+   "official_url": {
+    "quote": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/undergraduate-research.aspx",
+    "url": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/undergraduate-research.aspx"
+   },
+   "funding": {
+    "quote": "The 10-week summer undergraduate research program includes a $6,000 stipend and $600 travel allowance, an on-campus housing and meal allowance, field trips, social activities and research opportunities in emerging computing with applications in science and engineering.",
+    "url": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/undergraduate-research.aspx"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.salisbury.edu/admissions/apply-now.aspx"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2447670",
+  "programme_id": "research-reu-2447670-www-smu-edu",
+  "official_url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The program is supported by the National Science Foundation under Award Number 2447670.",
+    "url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu"
+   },
+   "programme_name": {
+    "quote": "REU Site: Advancing Data Science in the Public Interest",
+    "url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu"
+   },
+   "organizer": {
+    "quote": "Southern Methodist University",
+    "url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu"
+   },
+   "official_url": {
+    "quote": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu",
+    "url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu"
+   },
+   "application_url": {
+    "quote": "Apply to SMU",
+    "url": "https://www.smu.edu/Admission/Apply"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2349228",
+  "programme_id": "research-reu-2349228-www-umb-edu",
+  "official_url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities/",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The McNair Program at the University of Massachusetts Boston has received funding for the next year.",
+    "url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities/"
+   },
+   "programme_name": {
+    "quote": "REU Site: Research Experiences in Integrative and Evolutionary Biology",
+    "url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities/"
+   },
+   "organizer": {
+    "quote": "University of Massachusetts Boston",
+    "url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities/"
+   },
+   "official_url": {
+    "quote": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities/",
+    "url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities/"
+   },
+   "funding": {
+    "quote": "The program has a $2,800 yearly stipend support and partial tuition remission.",
+    "url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities/"
+   },
+   "application_url": {
+    "quote": "McNair Application 2026",
+    "url": "https://www.umb.edu/media/umassboston/editor-uploads/college-of-science-and-mathematics/biology/0.-Ronald-McNair-Fellowship-Program-Application-new.doc"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2244087",
+  "programme_id": "research-reu-2244087-www-unlv-edu",
+  "official_url": "https://www.unlv.edu/lifesciences/moereu",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will open in early 2027.",
+    "url": "https://www.unlv.edu/lifesciences/moereu"
+   },
+   "application": {
+    "quote": "Apply for the program",
+    "url": "https://www.unlv.edu/lifesciences/moereu"
+   },
+   "application_url": {
+    "quote": "Apply for the program",
+    "url": "https://www.unlv.edu/lifesciences/moereu"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Undergraduates (college and university students) pursuing an associate or bachelor's degree and who are U.S. citizens, permanent residents or U.S. nationals are eligible to apply.",
+    "url": "https://www.unlv.edu/lifesciences/moereu"
+   }
+  }
+ },
+ {
+  "source_id": "reu-2149956",
+  "programme_id": "research-reu-2149956-www-utc-edu",
+  "official_url": "https://www.utc.edu/engineering-and-computer-science/programs/undergraduate-programs/computer-science-and-engineering/research/icompbio-reu",
+  "checked_at": "2026-12-11T20:16:43+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Summer 2027 REU application is now open.",
+    "url": "https://www.utc.edu/engineering-and-computer-science/programs/undergraduate-programs/computer-science-and-engineering/research/icompbio-reu"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://www.utc.edu/apply"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.utc.edu/apply"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "$7,000 stipend + housing and meal plan.",
+    "url": "https://www.utc.edu/engineering-and-computer-science/programs/undergraduate-programs/computer-science-and-engineering/research/icompbio-reu"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
  }
 ]
