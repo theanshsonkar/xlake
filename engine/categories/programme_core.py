@@ -1569,10 +1569,8 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         else:
             row.pop("verification_flag", None)
             status = _dates_from_verified_quote(row, verification, status, today)
-            if status == "rolling" and not verification.get("deadline"):
-                # A rolling record that states no deadline ("apply any time"): a passed deadline
-                # on the row (an earlier read of another page or cycle) is history.
-                cycles.next_cycle_history(row, today or clock_date(now_value))
+            if status in VERIFIED_OPEN_STATUSES:
+                _verified_open_dates(row, verification, today or clock_date(now_value))
             # A fresh (or reconfirmed) hand verification is authoritative: it settles
             # the row's state (and clears any earlier "check the source" flag).
             _settle_verified_state(row, status, now_value, today)
@@ -1682,6 +1680,27 @@ def _dates_from_verified_quote(row: Dict, verification: Dict, status: Optional[s
         status = derived
         row["programme_status"] = derived
     return status
+
+
+def _verified_open_dates(row: Dict, verification: Dict, today: date) -> None:
+    """Dates on a row a fresh record verifies open (or rolling, live, opening soon).
+
+    When the record states no deadline, a passed deadline on the row is not one a person
+    stated now (an earlier read's, a crawled next-cycle read's, or an earlier version of the
+    record): it is the closed cycle's history (``last_deadline``, with its quote), never the
+    current deadline and never a reason to close the row. A deadline still ahead stays (a
+    dated read of this cycle). A ``deadline_basis`` of ``next_cycle`` (a crawled "last
+    deadline passed, next cycle expected" read) never describes a row verified open: it goes."""
+    if not verification.get("deadline"):
+        moved = row.get("deadline")
+        if cycles.next_cycle_history(row, today):
+            evidence = row.get("official_evidence")
+            if isinstance(evidence, dict) and "deadline" in evidence:
+                quote = evidence.pop("deadline")
+                if str(row.get("last_deadline") or "")[:10] == str(moved)[:10]:
+                    evidence.setdefault("last_deadline", quote)
+    if row.get("deadline_basis") == "next_cycle":
+        row.pop("deadline_basis")
 
 
 def _settle_verified_state(row: Dict, status: Optional[str], now: str, today: Optional[date]) -> None:

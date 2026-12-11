@@ -182,6 +182,66 @@ class HandRecordQuote(unittest.TestCase):
         self.assertEqual(row["last_deadline"], "2026-09-23")
         self.assertEqual(lifecycle.state(row), lifecycle.OPEN)
 
+    NSP_URL = "https://portal.example/"
+    NSP_CLOSING = "Closing dates for student application is 31-10-2026 and closing date for institute verification is : 15-11-2026"
+
+    def _next_cycle_row(self, **extra):
+        """A crawled next-cycle read (programme_core's closed+formal+next_cycle branch)."""
+        row = {"record_type": "programme", "category": "scholarship", "programme_id": "p", "programme_name": "Portal",
+               "official_url": self.NSP_URL, "programme_status": "upcoming", "deadline": None,
+               "last_deadline": "2026-10-31", "deadline_basis": "next_cycle", "source_mechanism": "official_html",
+               "official_evidence": {"last_deadline": {"quote": self.NSP_CLOSING, "url": self.NSP_URL}}}
+        lifecycle.initial(row, lifecycle.UPCOMING)
+        row.update(extra)
+        return row
+
+    def _open_record(self):
+        return {"programme_id": "p", "verified_at": "2026-12-08T00:00:00Z", "recheck_after": "2027-01-22",
+                "programme_status": "open", "official_url": self.NSP_URL, "title": "Portal",
+                "official_evidence": {"status": {"quote": "The Portal is open for Academic year 2026-27 from 1'st June 2026 onwards.",
+                                                 "url": self.NSP_URL}}}
+
+    def _assert_open_without_deadline(self, row):
+        self.assertEqual(row["programme_status"], "open")
+        self.assertIsNone(row.get("deadline"))
+        self.assertEqual(row["last_deadline"], "2026-10-31")
+        self.assertEqual(lifecycle.state(row), lifecycle.OPEN)
+        self.assertNotEqual(row.get("deadline_basis"), "next_cycle")
+        self.assertNotIn("deadline", row["official_evidence"])
+
+    def test_an_open_record_without_deadline_keeps_a_next_cycle_read_open(self):
+        row = pc.apply_verifications([self._next_cycle_row()], [self._open_record()],
+                                     "2026-12-11T01:00:00+00:00", config=self.CONFIG)[0]
+        self._assert_open_without_deadline(row)
+
+    def test_an_open_record_without_deadline_never_closes_on_a_deadline_it_does_not_state(self):
+        # The lake row still carries a past deadline an earlier version of the record stated (or
+        # an earlier read): the record now states none, so that date is the closed cycle's history.
+        stale = self._next_cycle_row(deadline="2026-10-31")
+        stale["official_evidence"]["deadline"] = {"quote": self.NSP_CLOSING, "url": self.NSP_URL}
+        row = pc.apply_verifications([stale], [self._open_record()], "2026-12-11T01:00:00+00:00", config=self.CONFIG)[0]
+        self._assert_open_without_deadline(row)
+        self.assertEqual(row["official_evidence"]["last_deadline"]["quote"], self.NSP_CLOSING)
+
+    def test_an_open_record_keeps_an_unstated_deadline_still_ahead(self):
+        row = pc.apply_verifications([self._next_cycle_row(deadline="2027-01-31")], [self._open_record()],
+                                     "2026-12-11T01:00:00+00:00", config=self.CONFIG)[0]
+        self.assertEqual((row["deadline"], lifecycle.state(row)), ("2027-01-31", lifecycle.OPEN))
+
+    def test_an_open_record_with_its_own_deadline_drops_a_next_cycle_basis(self):
+        rec = dict(self._open_record(), deadline="2027-02-15")
+        rec["official_evidence"] = dict(rec["official_evidence"], deadline={"quote": "Deadline: February 15, 2027", "url": self.NSP_URL})
+        row = pc.apply_verifications([self._next_cycle_row()], [rec], "2026-12-11T01:00:00+00:00", config=self.CONFIG)[0]
+        self.assertEqual((row["deadline"], row["last_deadline"], lifecycle.state(row)), ("2027-02-15", "2026-10-31", lifecycle.OPEN))
+        self.assertNotEqual(row.get("deadline_basis"), "next_cycle")
+
+    def test_an_open_record_that_states_a_passed_deadline_closes(self):
+        rec = dict(self._open_record(), deadline="2026-10-31")
+        rec["official_evidence"] = dict(rec["official_evidence"], deadline={"quote": self.NSP_CLOSING, "url": self.NSP_URL})
+        row = pc.apply_verifications([self._next_cycle_row()], [rec], "2026-12-11T01:00:00+00:00", config=self.CONFIG)[0]
+        self.assertEqual(row["deadline"], "2026-10-31")
+        self.assertTrue(lifecycle.is_closed(row))
+
     def test_a_closed_record_is_left_alone(self):
         row = self._apply(programme_status="closed")
         self.assertIsNone(row.get("deadline"))
