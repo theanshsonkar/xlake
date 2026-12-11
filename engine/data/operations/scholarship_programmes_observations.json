@@ -327757,5 +327757,2387 @@
   "state": "actionable",
   "reason": "ok",
   "rows": 32
+ },
+ {
+  "source_id": "scholarship-cls",
+  "programme_id": "scholarship-cls",
+  "official_url": "https://clscholarship.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "A Program of the U.",
+    "url": "https://clscholarship.org/"
+   },
+   "programme_name": {
+    "quote": "Critical Language Scholarship Program",
+    "url": "https://clscholarship.org/"
+   },
+   "organizer": {
+    "quote": "U.S. Department of State",
+    "url": "https://clscholarship.org/"
+   },
+   "official_url": {
+    "quote": "https://clscholarship.org/",
+    "url": "https://clscholarship.org/"
+   }
+  }
+ },
+ {
+  "source_id": "scholarship-smart",
+  "programme_id": "scholarship-smart",
+  "official_url": "https://www.smartscholarship.org/smart",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-ieee-pes",
+  "programme_id": "scholarship-ieee-pes",
+  "official_url": "https://ieee-pes.org/pes-scholarship-plus-initiative/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-fulbright-us-student",
+  "programme_id": "scholarship-fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application for the 2027-2028 Competition is now closed.",
+    "url": "https://us.fulbrightonline.org/"
+   }
+  }
+ },
+ {
+  "source_id": "scholarship-ron-brown",
+  "programme_id": "scholarship-ron-brown",
+  "official_url": "https://www.ronbrown.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "scholarship-aauw-intl",
+  "programme_id": "scholarship-aauw-intl",
+  "official_url": "https://www.aauw.org/resources/programs/fellowships-grants/current-opportunities/international/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "scholarship-vidyasaarathi",
+  "programme_id": "scholarship-vidyasaarathi",
+  "official_url": "https://www.vidyasaarathi.co.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-aicte-pragati",
+  "programme_id": "scholarship-aicte-pragati",
+  "official_url": "https://www.aicte-india.org/schemes/students-development-schemes",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 111] Connection refused>"
+ },
+ {
+  "source_id": "scholarship-csir-net",
+  "programme_id": "scholarship-csir-net",
+  "official_url": "https://csirhrdg.res.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-aif-scholarship",
+  "programme_id": "scholarship-aif-scholarship",
+  "official_url": "https://aif.org/our-work/education/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "scholarship-jasso",
+  "programme_id": "scholarship-jasso",
+  "official_url": "https://www.jasso.go.jp/en/ryugaku/scholarship/index.html",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-cambridge-trust",
+  "programme_id": "scholarship-cambridge-trust",
+  "official_url": "https://www.cambridgetrust.org/scholarships/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "scholarship-denmark-dsp",
+  "programme_id": "scholarship-denmark-dsp",
+  "official_url": "https://ufm.dk/en/education/studying-in-denmark/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "scholarship-brazil-capes",
+  "programme_id": "scholarship-brazil-capes",
+  "official_url": "https://www.gov.br/capes/en",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-dod-cyber",
+  "programme_id": "scholarship-dod-cyber",
+  "official_url": "https://public.cyber.mil/dcysp/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "scholarship-aias",
+  "programme_id": "scholarship-aias",
+  "official_url": "https://www.aias.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "scholarship-jjwbgsp",
+  "programme_id": "scholarship-jjwbgsp",
+  "official_url": "https://www.worldbank.org/en/programs/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Japan Indonesia Presidential Scholarship Program (JIPS): This Program is no longer accepting applications.",
+    "url": "https://www.worldbank.org/en/programs/scholarships"
+   }
+  }
+ },
+ {
+  "source_id": "scholarship-unimelb",
+  "programme_id": "scholarship-unimelb",
+  "official_url": "https://scholarships.unimelb.edu.au/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "scholarship-monash",
+  "programme_id": "scholarship-monash",
+  "official_url": "https://www.monash.edu/study/fees-scholarships/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "scholarship-socialjustice",
+  "programme_id": "scholarship-socialjustice",
+  "official_url": "https://socialjustice.gov.in/schemes/fellowships-and-scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "scholarship-umich-scholar",
+  "programme_id": "scholarship-umich-scholar",
+  "official_url": "https://finaid.umich.edu/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-aauw-org-what-we-do-educational-funding-and-awards-c11ce1",
+  "programme_id": "scholarships-hub-www-aauw-org-what-we-do-educational-funding-and-awards-c11ce1",
+  "official_url": "https://www.aauw.org/what-we-do/educational-funding-and-awards/american-fellowships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-abidlabs-github-io-fellowship-1c2af9",
+  "programme_id": "scholarships-hub-abidlabs-github-io-fellowship-1c2af9",
+  "official_url": "https://abidlabs.github.io/fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-academy-oracle-com-en-about-scholarships-html-969657",
+  "programme_id": "scholarships-hub-academy-oracle-com-en-about-scholarships-html-969657",
+  "official_url": "https://academy.oracle.com/en/about-scholarships.html",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-adobe-com-careers-university-052127",
+  "programme_id": "scholarships-hub-www-adobe-com-careers-university-052127",
+  "official_url": "http://www.adobe.com/careers/university/india-women-tech.html",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-anitaborg-org-awards-grants-pass-it-on-awards-program-f44e0c",
+  "programme_id": "scholarships-hub-anitaborg-org-awards-grants-pass-it-on-awards-program-f44e0c",
+  "official_url": "http://anitaborg.org/awards-grants/pass-it-on-awards-program",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-scholarships-www-astronautscholarship-org-2f2a64",
+  "programme_id": "scholarships-hub-www-astronautscholarship-org-2f2a64",
+  "official_url": "https://www.astronautscholarship.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-scholarships-awards-acm-org-doctoral-dissertation-nominations-2df153",
+  "programme_id": "scholarships-hub-awards-acm-org-doctoral-dissertation-nominations-2df153",
+  "official_url": "https://awards.acm.org/doctoral-dissertation/nominations",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-awards-acm-org-hpc-fellows-0b0cd9",
+  "programme_id": "scholarships-hub-awards-acm-org-hpc-fellows-0b0cd9",
+  "official_url": "https://awards.acm.org/hpc-fellows",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-beineckescholarship-org-program-93624f",
+  "programme_id": "scholarships-hub-beineckescholarship-org-program-93624f",
+  "official_url": "https://beineckescholarship.org/program",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Nominations are due from campus liaisons via the online portal by 5pm ET on Friday, March 26, 2027.",
+    "url": "https://beineckescholarship.org/program"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Nominations are due from campus liaisons via the online portal by 5pm ET on Friday, March 26, 2027.",
+    "url": "https://beineckescholarship.org/program"
+   },
+   "deadline": {
+    "quote": "Nominations are due from campus liaisons via the online portal by 5pm ET on Friday, March 26, 2027.",
+    "url": "https://beineckescholarship.org/program"
+   },
+   "funding": {
+    "quote": "Yes, the most that Scholars can receive from the Beinecke Scholarship in a fiscal year is $15,000, exclusive of the $5,000 start-up funds.",
+    "url": "https://beineckescholarship.org/beinecke-scholarship/scholar-faqs/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Only currently enrolled students at participating institutions are eligible for nomination.",
+    "url": "https://beineckescholarship.org/program"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-britain-australia-org-uk-northcote-e23ee4",
+  "programme_id": "scholarships-hub-www-britain-australia-org-uk-northcote-e23ee4",
+  "official_url": "https://www.britain-australia.org.uk/northcote",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for 2026 are now CLOSED.",
+    "url": "https://www.britain-australia.org.uk/northcote"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-buildyourfuture-withgoogle-com-scholarships-a610b3",
+  "programme_id": "scholarships-hub-buildyourfuture-withgoogle-com-scholarships-a610b3",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-buildyourfuture-withgoogle-com-scholarships-generation-googl-7c127a",
+  "programme_id": "scholarships-hub-buildyourfuture-withgoogle-com-scholarships-generation-googl-7c127a",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-buildyourfuture-withgoogle-com-scholarships-google-travel-sc-df9eb8",
+  "programme_id": "scholarships-hub-buildyourfuture-withgoogle-com-scholarships-google-travel-sc-df9eb8",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/google-travel-scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-buildyourfuture-withgoogle-com-scholarships-venkat-panchapak-93db8d",
+  "programme_id": "scholarships-hub-buildyourfuture-withgoogle-com-scholarships-venkat-panchapak-93db8d",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/venkat-panchapakesan-memorial-scholarship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-canberra-com-au-study-where-you-can-study-f73732",
+  "programme_id": "scholarships-hub-canberra-com-au-study-where-you-can-study-f73732",
+  "official_url": "https://canberra.com.au/study/where-you-can-study/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Depending on the program, you can use financial support to cover:.",
+    "url": "https://canberra.com.au/study/where-you-can-study/scholarships"
+   },
+   "programme_name": {
+    "quote": "Scholarships in Canberra",
+    "url": "https://canberra.com.au/study/where-you-can-study/scholarships"
+   },
+   "organizer": {
+    "quote": "canberra.com.au",
+    "url": "https://canberra.com.au/study/where-you-can-study/scholarships"
+   },
+   "official_url": {
+    "quote": "https://canberra.com.au/study/where-you-can-study/scholarships",
+    "url": "https://canberra.com.au/study/where-you-can-study/scholarships"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-chinesescholarshipcouncil-com-be8456",
+  "programme_id": "scholarships-hub-www-chinesescholarshipcouncil-com-be8456",
+  "official_url": "https://www.chinesescholarshipcouncil.com/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "CSC Scholarships online application system or admission process is started from December to April every year (generally).",
+    "url": "https://www.chinesescholarshipcouncil.com/"
+   },
+   "programme_name": {
+    "quote": "Chinese Scholars Council",
+    "url": "https://www.chinesescholarshipcouncil.com/"
+   },
+   "organizer": {
+    "quote": "chinesescholarshipcouncil.com",
+    "url": "https://www.chinesescholarshipcouncil.com/"
+   },
+   "official_url": {
+    "quote": "https://www.chinesescholarshipcouncil.com/",
+    "url": "https://www.chinesescholarshipcouncil.com/"
+   },
+   "application_cost": {
+    "quote": "Universities No Application fee.",
+    "url": "https://www.chinesescholarshipcouncil.com/"
+   },
+   "eligibility": {
+    "quote": "As of now, if you need a part-time job, you must have a student visa or X \u2013 Visa.",
+    "url": "https://www.chinesescholarshipcouncil.com/"
+   },
+   "application_url": {
+    "quote": "Universities No Application fee",
+    "url": "https://www.chinesescholarshipcouncil.com/chinese-universities-with-no-application-fee"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-clscholarship-org-applicants-b9c737",
+  "programme_id": "scholarships-hub-clscholarship-org-applicants-b9c737",
+  "official_url": "https://clscholarship.org/applicants",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "A Program of the U.",
+    "url": "https://clscholarship.org/applicants"
+   },
+   "programme_name": {
+    "quote": "Critical Language Scholarship",
+    "url": "https://clscholarship.org/applicants"
+   },
+   "organizer": {
+    "quote": "clscholarship.org",
+    "url": "https://clscholarship.org/applicants"
+   },
+   "official_url": {
+    "quote": "https://clscholarship.org/applicants",
+    "url": "https://clscholarship.org/applicants"
+   },
+   "eligibility": {
+    "quote": "Details on who is eligible to apply for CLS, including citizenship, enrollment status, and other baseline qualifications.",
+    "url": "https://clscholarship.org/applicants"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-cmu-edu-graduate-rales-fellows-711f41",
+  "programme_id": "scholarships-hub-www-cmu-edu-graduate-rales-fellows-711f41",
+  "official_url": "https://www.cmu.edu/graduate/rales-fellows",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The priority review deadline is on December 15.",
+    "url": "https://www.cmu.edu/graduate/rales-fellows"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://apply-dc-mcs.mcs.cmu.edu/portal/rales-apply"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://apply-dc-mcs.mcs.cmu.edu/portal/rales-apply"
+   },
+   "opening_date": {
+    "quote": "The priority review deadline is on December 15.",
+    "url": "https://www.cmu.edu/graduate/rales-fellows"
+   },
+   "deadline": {
+    "quote": "The priority review deadline is on December 15.",
+    "url": "https://www.cmu.edu/graduate/rales-fellows"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "* Reported first-destination outcomes of Rales-eligible master\u2019s programs.",
+    "url": "https://www.cmu.edu/graduate/rales-fellows"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-code2040-org-fellows-program-5fa481",
+  "programme_id": "scholarships-hub-www-code2040-org-fellows-program-5fa481",
+  "official_url": "http://www.code2040.org/fellows-program",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-www-computer-org-volunteering-awards-aee6f7",
+  "programme_id": "scholarships-hub-www-computer-org-volunteering-awards-aee6f7",
+  "official_url": "https://www.computer.org/volunteering/awards/scholarships/merwin",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-scholarships-www-daad-org-7a09c4",
+  "programme_id": "scholarships-hub-www-daad-org-7a09c4",
+  "official_url": "http://www.daad.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply by 15 January to study at one of Germany\u2019s top private universities for future global professionals.",
+    "url": "http://www.daad.org/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Apply by 15 January to study at one of Germany\u2019s top private universities for future global professionals.",
+    "url": "http://www.daad.org/"
+   },
+   "deadline": {
+    "quote": "Apply by 15 January to study at one of Germany\u2019s top private universities for future global professionals.",
+    "url": "http://www.daad.org/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "German universities, as is the case all over the world, have broad networks of international partners.",
+    "url": "http://www.daad.org/"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-daad-org-en-find-funding-d83618",
+  "programme_id": "scholarships-hub-www-daad-org-en-find-funding-d83618",
+  "official_url": "https://www.daad.org/en/find-funding/scholarship-database",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply by 15 January to study at one of Germany\u2019s top private universities for future global professionals.",
+    "url": "https://www.daad.org/en/find-funding/scholarship-database"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Apply by 15 January to study at one of Germany\u2019s top private universities for future global professionals.",
+    "url": "https://www.daad.org/en/find-funding/scholarship-database"
+   },
+   "deadline": {
+    "quote": "Apply by 15 January to study at one of Germany\u2019s top private universities for future global professionals.",
+    "url": "https://www.daad.org/en/find-funding/scholarship-database"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "An Elite Network program that prepares students for roles in research, industry & non-profit sectors, with support for fieldtrips & international conferences.",
+    "url": "https://www.daad.org/en/find-funding/scholarship-database"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-daad-org-en-find-funding-bd52b9",
+  "programme_id": "scholarships-hub-www-daad-org-en-find-funding-bd52b9",
+  "official_url": "https://www.daad.org/en/find-funding/undergraduate-opportunities/gilman-daad-germany-scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply by 15 January to study at one of Germany\u2019s top private universities for future global professionals.",
+    "url": "https://www.daad.org/en/find-funding/undergraduate-opportunities/gilman-daad-germany-scholarships"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Apply by 15 January to study at one of Germany\u2019s top private universities for future global professionals.",
+    "url": "https://www.daad.org/en/find-funding/undergraduate-opportunities/gilman-daad-germany-scholarships"
+   },
+   "deadline": {
+    "quote": "Apply by 15 January to study at one of Germany\u2019s top private universities for future global professionals.",
+    "url": "https://www.daad.org/en/find-funding/undergraduate-opportunities/gilman-daad-germany-scholarships"
+   },
+   "funding": {
+    "quote": "Successful applicants will receive a study grant of up to $5,000 to be used toward tuition, housing, travel, and related costs for up to one academic year in Germany.",
+    "url": "https://www.daad.org/en/find-funding/undergraduate-opportunities/gilman-daad-germany-scholarships"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "This scholarship supports a wider effort between the United States and Germany to increase and diversify international student mobility among German and American higher education institutions.",
+    "url": "https://www.daad.org/en/find-funding/undergraduate-opportunities/gilman-daad-germany-scholarships"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-dfat-gov-au-people-to-people-australia-awards-e811ac",
+  "programme_id": "scholarships-hub-www-dfat-gov-au-people-to-people-australia-awards-e811ac",
+  "official_url": "https://www.dfat.gov.au/people-to-people/australia-awards",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-dfat-gov-au-people-to-people-australia-awards-13ada8",
+  "programme_id": "scholarships-hub-www-dfat-gov-au-people-to-people-australia-awards-13ada8",
+  "official_url": "https://www.dfat.gov.au/people-to-people/australia-awards/australia-asean-scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-scholarships-www-eit-org-education-and-scholarships-16fb71",
+  "programme_id": "scholarships-hub-www-eit-org-education-and-scholarships-16fb71",
+  "official_url": "https://www.eit.org/education-and-scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed; second-hop evidence from https://eit.org/education-and-scholarships/faqs",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Undergraduate applicants who are shortlisted as semi-finalists for the Undergraduate Ellison Scholars programme will be invited to apply to the University of Oxford by the deadline of 15 October 2026.",
+    "url": "https://eit.org/education-and-scholarships/faqs"
+   },
+   "deadline": {
+    "quote": "Undergraduate applicants who are shortlisted as semi-finalists for the Undergraduate Ellison Scholars programme will be invited to apply to the University of Oxford by the deadline of 15 October 2026.",
+    "url": "https://eit.org/education-and-scholarships/faqs"
+   },
+   "eligibility": {
+    "quote": "Yes, Undergraduate Ellison Scholars must be at least eighteen years old by the end of their first academic year at the University of Oxford.",
+    "url": "https://eit.org/education-and-scholarships/faqs"
+   },
+   "application_url": {
+    "quote": "apply directly through this link.",
+    "url": "https://airtable.com/appnJnkzdIYsiZHEC/pagoVdhHSzS4Vmh88/form"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-eit-org-scholars-bd7d2e",
+  "programme_id": "scholarships-hub-www-eit-org-scholars-bd7d2e",
+  "official_url": "https://www.eit.org/scholars",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed; second-hop evidence from https://eit.org/education-and-scholarships/faqs",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Undergraduate applicants who are shortlisted as semi-finalists for the Undergraduate Ellison Scholars programme will be invited to apply to the University of Oxford by the deadline of 15 October 2026.",
+    "url": "https://eit.org/education-and-scholarships/faqs"
+   },
+   "deadline": {
+    "quote": "Undergraduate applicants who are shortlisted as semi-finalists for the Undergraduate Ellison Scholars programme will be invited to apply to the University of Oxford by the deadline of 15 October 2026.",
+    "url": "https://eit.org/education-and-scholarships/faqs"
+   },
+   "eligibility": {
+    "quote": "Yes, Undergraduate Ellison Scholars must be at least eighteen years old by the end of their first academic year at the University of Oxford.",
+    "url": "https://eit.org/education-and-scholarships/faqs"
+   },
+   "application_url": {
+    "quote": "apply directly through this link.",
+    "url": "https://airtable.com/appnJnkzdIYsiZHEC/pagoVdhHSzS4Vmh88/form"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-faitfellowship-org-ca281f",
+  "programme_id": "scholarships-hub-www-faitfellowship-org-ca281f",
+  "official_url": "https://www.faitfellowship.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "FAIT Fellowship FAIT Fellowship Staff 2026-10-24T20:54:07-04:00.",
+    "url": "https://www.faitfellowship.org/"
+   },
+   "programme_name": {
+    "quote": "Foreign Affairs I.T. (Information Technology) Fellowship",
+    "url": "https://www.faitfellowship.org/"
+   },
+   "organizer": {
+    "quote": "faitfellowship.org",
+    "url": "https://www.faitfellowship.org/"
+   },
+   "official_url": {
+    "quote": "https://www.faitfellowship.org/",
+    "url": "https://www.faitfellowship.org/"
+   },
+   "eligibility": {
+    "quote": "If you want to use your tech skills to make a difference in the world, see if you\u2019re eligible to become a FAIT Fellow.",
+    "url": "https://www.faitfellowship.org/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-faoschwarzfellowship-org-60a684",
+  "programme_id": "scholarships-hub-www-faoschwarzfellowship-org-60a684",
+  "official_url": "https://www.faoschwarzfellowship.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Learn more about the 2027-2029 Fellowship positions by clicking the logos above and apply by the February 1, 2027 deadline.",
+    "url": "https://www.faoschwarzfellowship.org/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Learn more about the 2027-2029 Fellowship positions by clicking the logos above and apply by the February 1, 2027 deadline.",
+    "url": "https://www.faoschwarzfellowship.org/"
+   },
+   "deadline": {
+    "quote": "Learn more about the 2027-2029 Fellowship positions by clicking the logos above and apply by the February 1, 2027 deadline.",
+    "url": "https://www.faoschwarzfellowship.org/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "I have been able to take that investment with me into a more formal international school setting to strengthen my overall teaching and curriculum development.",
+    "url": "https://www.faoschwarzfellowship.org/"
+   },
+   "eligibility": {
+    "quote": "Applicants must be college seniors at accredited four-year institutions at the time of application and be eligible to work in the United States for the duration of the Fellowship.",
+    "url": "https://www.faoschwarzfellowship.org/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-finneganfoundation-org-43fbb6",
+  "programme_id": "scholarships-hub-www-finneganfoundation-org-43fbb6",
+  "official_url": "https://www.finneganfoundation.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "\"Students gain real-world policy experience in Pennsylvania state government\" - Gettysburg College features our Internship Program with first hand accounts.",
+    "url": "https://www.finneganfoundation.org/"
+   },
+   "programme_name": {
+    "quote": "James A. Finnegan Foundation Fellowship",
+    "url": "https://www.finneganfoundation.org/"
+   },
+   "organizer": {
+    "quote": "finneganfoundation.org",
+    "url": "https://www.finneganfoundation.org/"
+   },
+   "official_url": {
+    "quote": "https://www.finneganfoundation.org/",
+    "url": "https://www.finneganfoundation.org/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-form-jotform-com-82684907930164-f4bb16",
+  "programme_id": "scholarships-hub-form-jotform-com-82684907930164-f4bb16",
+  "official_url": "https://form.jotform.com/82684907930164",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-frontera-portal-tacc-utexas-edu-fellowship-d3eb7a",
+  "programme_id": "scholarships-hub-frontera-portal-tacc-utexas-edu-fellowship-d3eb7a",
+  "official_url": "https://frontera-portal.tacc.utexas.edu/fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "TypeError: 'datetime.date' object cannot be interpreted as an integer"
+ },
+ {
+  "source_id": "hub-scholarships-www-fulbright-ca-programs-killam-fellowships-73f049",
+  "programme_id": "scholarships-hub-www-fulbright-ca-programs-killam-fellowships-73f049",
+  "official_url": "https://www.fulbright.ca/programs/killam-fellowships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://www.fulbright.ca/programs/apply-now",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Opens August 6, 2025. Competition Closes September 17, 2025. How to Apply. ARE YOU READY TO START YOUR JOURNEY?. Programs Or Apply Now. About Fulbright.",
+    "url": "https://www.fulbright.ca/programs/apply-now"
+   },
+   "last_deadline": {
+    "quote": "Opens August 6, 2025. Competition Closes September 17, 2025. How to Apply. ARE YOU READY TO START YOUR JOURNEY?. Programs Or Apply Now. About Fulbright.",
+    "url": "https://www.fulbright.ca/programs/apply-now"
+   },
+   "programme_name": {
+    "quote": "Fulbright Canada Killam Fellowships Program",
+    "url": "https://www.fulbright.ca/programs/apply-now"
+   },
+   "organizer": {
+    "quote": "fulbright.ca",
+    "url": "https://www.fulbright.ca/programs/apply-now"
+   },
+   "official_url": {
+    "quote": "https://www.fulbright.ca/programs/apply-now",
+    "url": "https://www.fulbright.ca/programs/apply-now"
+   },
+   "last_opening_date": {
+    "quote": "Opens August 6, 2025. Competition Closes September 17, 2025. How to Apply. ARE YOU READY TO START YOUR JOURNEY?. Programs Or Apply Now. About Fulbright.",
+    "url": "https://www.fulbright.ca/programs/apply-now"
+   },
+   "funding": {
+    "quote": "Fulbright Canada Research Chair Awards (US$25,000 per academic semester).",
+    "url": "https://www.fulbright.ca/programs/apply-now"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://www.fulbright.ca/programs/apply-now"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-fulbright-org-au-applicants-us-applicants-097f06",
+  "programme_id": "scholarships-hub-www-fulbright-org-au-applicants-us-applicants-097f06",
+  "official_url": "https://www.fulbright.org.au/applicants/us-applicants",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Fulbright Scholar In Residence Program.",
+    "url": "https://www.fulbright.org.au/applicants/us-applicants"
+   },
+   "programme_name": {
+    "quote": "Fulbright program",
+    "url": "https://www.fulbright.org.au/applicants/us-applicants"
+   },
+   "organizer": {
+    "quote": "fulbright.org.au",
+    "url": "https://www.fulbright.org.au/applicants/us-applicants"
+   },
+   "official_url": {
+    "quote": "https://www.fulbright.org.au/applicants/us-applicants",
+    "url": "https://www.fulbright.org.au/applicants/us-applicants"
+   },
+   "eligibility": {
+    "quote": "Applicants must have completed an undergraduate degree or equivalent at the time of application.",
+    "url": "https://www.fulbright.org.au/applicants/us-applicants"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.fulbright.org.au/apply-now/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-ghc-anitab-org-scholarships-2-923666",
+  "programme_id": "scholarships-hub-ghc-anitab-org-scholarships-2-923666",
+  "official_url": "https://ghc.anitab.org/scholarships-2",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: too_many_redirects"
+ },
+ {
+  "source_id": "hub-scholarships-www-govforamerica-org-fellowship-program-1f2db3",
+  "programme_id": "scholarships-hub-www-govforamerica-org-fellowship-program-1f2db3",
+  "official_url": "https://www.govforamerica.org/fellowship-program",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.govforamerica.org/apply-now-fellows",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We strongly encourage you to apply as early as possible because applications are reviewed on a rolling basis and review capacity is limited.",
+    "url": "https://www.govforamerica.org/apply-now-fellows"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://www.govforamerica.org/apply-now-fellows"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.govforamerica.org/apply-now-fellows"
+   },
+   "opening_date": {
+    "quote": "The 2027 Govern For America Fellowship Application will open on December 14th, 2026..",
+    "url": "https://www.govforamerica.org/apply-now-fellows"
+   },
+   "deadline": {
+    "quote": "Donate. Apply now. The 2027 Govern For America Fellowship Application will open on December 14th, 2026..",
+    "url": "https://www.govforamerica.org/apply-now-fellows"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "While we will do our best to review all applications submitted by the deadline, applying earlier gives your application the best opportunity to be considered.",
+    "url": "https://www.govforamerica.org/apply-now-fellows"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-hackerrank-com-campus-ambassador-program-c72310",
+  "programme_id": "scholarships-hub-www-hackerrank-com-campus-ambassador-program-c72310",
+  "official_url": "https://www.hackerrank.com/campus-ambassador-program",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-scholarships-www-hudson-trading-com-fellowship-229bab",
+  "programme_id": "scholarships-hub-www-hudson-trading-com-fellowship-229bab",
+  "official_url": "http://www.hudson-trading.com/fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-humanityinaction-org-fellowship-20aab5",
+  "programme_id": "scholarships-hub-humanityinaction-org-fellowship-20aab5",
+  "official_url": "https://humanityinaction.org/fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-humboldt-foundation-de-en-apply-ab8bcd",
+  "programme_id": "scholarships-hub-www-humboldt-foundation-de-en-apply-ab8bcd",
+  "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/german-chancellor-fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application deadline 15 October 2023.",
+    "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/german-chancellor-fellowship"
+   },
+   "last_deadline": {
+    "quote": "Application deadline 15 October 2023.",
+    "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/german-chancellor-fellowship"
+   },
+   "programme_name": {
+    "quote": "German Chancellor Fellowships",
+    "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/german-chancellor-fellowship"
+   },
+   "organizer": {
+    "quote": "humboldt-foundation.de",
+    "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/german-chancellor-fellowship"
+   },
+   "official_url": {
+    "quote": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/german-chancellor-fellowship",
+    "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/german-chancellor-fellowship"
+   },
+   "funding": {
+    "quote": "To cover the additional costs of the stay in Germany, the host usually will receive a monthly allowance for research costs of \u20ac500.",
+    "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/german-chancellor-fellowship"
+   },
+   "eligibility": {
+    "quote": "Furthermore, any persons who are (co-)founders of a startup (or other institution) in Germany, regardless of their country of residence, are not eligible to apply if they intend to carry out the project applied for at that startup/institution.",
+    "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/german-chancellor-fellowship"
+   },
+   "application_url": {
+    "quote": "My Humboldt Applications and Services",
+    "url": "https://www.humboldt-foundation.de/en/login?redirect_id=%2Fen%2Fmy-humboldt"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-inquiry-vba-va-gov-weamspub-buildsearchcountrycriteria-do-606307",
+  "programme_id": "scholarships-hub-inquiry-vba-va-gov-weamspub-buildsearchcountrycriteria-do-606307",
+  "official_url": "https://inquiry.vba.va.gov/weamspub/buildSearchCountryCriteria.do",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-scholarships-lafayette-villa-albertine-org-b0bf8e",
+  "programme_id": "scholarships-hub-lafayette-villa-albertine-org-b0bf8e",
+  "official_url": "https://lafayette.villa-albertine.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications due by December 1 at 11:59am ET!",
+    "url": "https://lafayette.villa-albertine.org/"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://candidatures.villa-albertine.org/en/applications/lafayette-fellowship-2027"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://candidatures.villa-albertine.org/en/applications/lafayette-fellowship-2027"
+   },
+   "opening_date": {
+    "quote": "Applications due by December 1 at 11:59am ET!",
+    "url": "https://lafayette.villa-albertine.org/"
+   },
+   "deadline": {
+    "quote": "Applications due by December 1 at 11:59am ET!",
+    "url": "https://lafayette.villa-albertine.org/"
+   },
+   "funding": {
+    "quote": "An annual stipend of \u20ac18,000 for 2027\u20132028, i.e. \u20ac1,500 paid monthly from July 2027 to June 2028, to cover living expenses including accommodations.",
+    "url": "https://lafayette.villa-albertine.org/faq/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Applicants must be 27 years old or younger as of July 1, 2027, and in possession of a bachelor\u2019s degree from a U.S. institution (completed between January 2024 and June 2027) with a GPA of no less than 3.70 on a 4.00 scale.",
+    "url": "https://lafayette.villa-albertine.org/how-to-apply/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-lucescholars-org-6531b5",
+  "programme_id": "scholarships-hub-lucescholars-org-6531b5",
+  "official_url": "https://lucescholars.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Uncategorized. July 01, 2025. Luce Scholars FAQ with Frank Najarro-Izquierdo. Read More. Take the Next Step into Your Future Apply Now!.",
+    "url": "https://lucescholars.org/"
+   },
+   "deadline": {
+    "quote": "Uncategorized. July 01, 2025. Luce Scholars FAQ with Frank Najarro-Izquierdo. Read More. Take the Next Step into Your Future Apply Now!.",
+    "url": "https://lucescholars.org/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-nanog-org-outreach-scholarship-program-95fb43",
+  "programme_id": "scholarships-hub-www-nanog-org-outreach-scholarship-program-95fb43",
+  "official_url": "https://www.nanog.org/outreach/scholarship-program",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-nature-com-collections-jcpghfmqlz-85cc35",
+  "programme_id": "scholarships-hub-www-nature-com-collections-jcpghfmqlz-85cc35",
+  "official_url": "https://www.nature.com/collections/jcpghfmqlz/applynow",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-scholarships-www-ndsegfellowships-org-application-362be4",
+  "programme_id": "scholarships-hub-www-ndsegfellowships-org-application-362be4",
+  "official_url": "https://www.ndsegfellowships.org/application",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-scholarships-www-npsc-org-index-html-f4dfeb",
+  "programme_id": "scholarships-hub-www-npsc-org-index-html-f4dfeb",
+  "official_url": "http://www.npsc.org/index.html",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-scholarships-www-nsf-gov-cise-csgrad4us-0dbf82",
+  "programme_id": "scholarships-hub-www-nsf-gov-cise-csgrad4us-0dbf82",
+  "official_url": "https://www.nsf.gov/cise/CSGrad4US",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-www-nsf-gov-funding-pgm-summ-jsp-05e71a",
+  "programme_id": "scholarships-hub-www-nsf-gov-funding-pgm-summ-jsp-05e71a",
+  "official_url": "https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=6201",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "NSF Graduate Research Fellowship Program (GRFP).",
+    "url": "https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=6201"
+   },
+   "programme_name": {
+    "quote": "National Science Foundation Graduate Research Fellowship",
+    "url": "https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=6201"
+   },
+   "organizer": {
+    "quote": "nsf.gov",
+    "url": "https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=6201"
+   },
+   "official_url": {
+    "quote": "https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=6201",
+    "url": "https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=6201"
+   },
+   "funding": {
+    "quote": "For each of the three years of support, NSF provides a $37,000 stipend and a $16,000 Cost of Education allowance provided to the institution of higher education (IHE) in lieu of all tuition and mandatory fees for each Fellow using the support in a Fellowship year.",
+    "url": "https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=6201"
+   },
+   "eligibility": {
+    "quote": "All proposals must be submitted in accordance with the requirements specified in the funding opportunity and in the Proposal & Award Policies & Procedures Guide (PAPPG) and its supplements.",
+    "url": "https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=6201"
+   },
+   "application_url": {
+    "quote": "Access comprehensive information on how to apply",
+    "url": "https://www.nsf.gov/funding/initiatives/grfp"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-nsfgrfp-org-9f1ebb",
+  "programme_id": "scholarships-hub-www-nsfgrfp-org-9f1ebb",
+  "official_url": "https://www.nsfgrfp.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-scholarships-www-nywici-org-students-scholarships-13c5af",
+  "programme_id": "scholarships-hub-www-nywici-org-students-scholarships-13c5af",
+  "official_url": "http://www.nywici.org/students/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications will close on February 28.",
+    "url": "http://www.nywici.org/students/scholarships"
+   },
+   "deadline": {
+    "quote": "Applications will close on February 28.",
+    "url": "http://www.nywici.org/students/scholarships"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-obama-org-programs-voyager-scholarship-265d00",
+  "programme_id": "scholarships-hub-www-obama-org-programs-voyager-scholarship-265d00",
+  "official_url": "https://www.obama.org/programs/voyager-scholarship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for the Voyager Scholarship for Public Service are now closed.",
+    "url": "https://www.obama.org/programs/voyager-scholarship"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-ox-ac-uk-admissions-graduate-94b86d",
+  "programme_id": "scholarships-hub-www-ox-ac-uk-admissions-graduate-94b86d",
+  "official_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-ox-ac-uk-clarendon-90b1f9",
+  "programme_id": "scholarships-hub-www-ox-ac-uk-clarendon-90b1f9",
+  "official_url": "https://www.ox.ac.uk/clarendon",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-palantir-com-students-scholarship-ad11c0",
+  "programme_id": "scholarships-hub-www-palantir-com-students-scholarship-ad11c0",
+  "official_url": "https://www.palantir.com/students/scholarship/global-impact",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-www-palantir-com-students-scholarship-857aff",
+  "programme_id": "scholarships-hub-www-palantir-com-students-scholarship-857aff",
+  "official_url": "https://www.palantir.com/students/scholarship/wit-north-america",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-pattillmanfoundation-org-apply-eligibility-and-compensation-9d3ba1",
+  "programme_id": "scholarships-hub-pattillmanfoundation-org-apply-eligibility-and-compensation-9d3ba1",
+  "official_url": "https://pattillmanfoundation.org/apply/eligibility-and-compensation",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://pattillmanfoundation.org/apply/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications close February 1, 2027, start yours today.",
+    "url": "https://pattillmanfoundation.org/apply/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications close February 1, 2027, start yours today.",
+    "url": "https://pattillmanfoundation.org/apply/"
+   },
+   "deadline": {
+    "quote": "Applications close February 1, 2027, start yours today.",
+    "url": "https://pattillmanfoundation.org/apply/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Applicants must be enrolled full-time at an accredited U.S. college or university.",
+    "url": "https://pattillmanfoundation.org/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-paynefellows-org-5d3ab9",
+  "programme_id": "scholarships-hub-www-paynefellows-org-5d3ab9",
+  "official_url": "https://www.paynefellows.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_5xx"
+ },
+ {
+  "source_id": "hub-scholarships-pdsoros-org-application-process-d6e327",
+  "programme_id": "scholarships-hub-pdsoros-org-application-process-d6e327",
+  "official_url": "https://pdsoros.org/application-process",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply Now. 2027 Fellowship Application Deadline. October 29, 2026 at 2 pm ET.",
+    "url": "https://pdsoros.org/application-process"
+   },
+   "last_deadline": {
+    "quote": "Apply Now. 2027 Fellowship Application Deadline. October 29, 2026 at 2 pm ET.",
+    "url": "https://pdsoros.org/application-process"
+   },
+   "programme_name": {
+    "quote": "Learn more about the Paul & Daisy Soros Fellowships for New Americans",
+    "url": "https://pdsoros.org/application-process"
+   },
+   "organizer": {
+    "quote": "pdsoros.org",
+    "url": "https://pdsoros.org/application-process"
+   },
+   "official_url": {
+    "quote": "https://pdsoros.org/application-process",
+    "url": "https://pdsoros.org/application-process"
+   },
+   "funding": {
+    "quote": "27 and they will begin to receive stipend and tuition support from the program in the fall of 2027, and they will also attend the Fellowship\u2019s Fall Conference, all expenses paid, that October.",
+    "url": "https://pdsoros.org/application-process"
+   },
+   "application_cost": {
+    "quote": "You can apply more than once and the application is free.",
+    "url": "https://pdsoros.org/application-process"
+   },
+   "eligibility": {
+    "quote": "Our eligibility requirements include your status as an immigrant or a child of immigrants, your age, and your academic standing.",
+    "url": "https://pdsoros.org/application-process"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://pdsoros.org/apply"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-pdsoros-org-apply-4f11de",
+  "programme_id": "scholarships-hub-www-pdsoros-org-apply-4f11de",
+  "official_url": "https://www.pdsoros.org/apply",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply Now. 2027 Fellowship Application Deadline. October 29, 2026 at 2 pm ET.",
+    "url": "https://www.pdsoros.org/apply"
+   },
+   "last_deadline": {
+    "quote": "Apply Now. 2027 Fellowship Application Deadline. October 29, 2026 at 2 pm ET.",
+    "url": "https://www.pdsoros.org/apply"
+   },
+   "programme_name": {
+    "quote": "The Paul & Daisy Soros Fellowships for New Americans",
+    "url": "https://www.pdsoros.org/apply"
+   },
+   "organizer": {
+    "quote": "pdsoros.org",
+    "url": "https://www.pdsoros.org/apply"
+   },
+   "official_url": {
+    "quote": "https://www.pdsoros.org/apply",
+    "url": "https://www.pdsoros.org/apply"
+   },
+   "funding": {
+    "quote": "27 and they will begin to receive stipend and tuition support from the program in the fall of 2027, and they will also attend the Fellowship\u2019s Fall Conference, all expenses paid, that October.",
+    "url": "https://www.pdsoros.org/apply"
+   },
+   "application_cost": {
+    "quote": "You can apply more than once and the application is free.",
+    "url": "https://www.pdsoros.org/apply"
+   },
+   "eligibility": {
+    "quote": "Our eligibility requirements include your status as an immigrant or a child of immigrants, your age, and your academic standing.",
+    "url": "https://www.pdsoros.org/apply"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://pdsoros.org/apply"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-phdfellowship-splashthat-com-5cda95",
+  "programme_id": "scholarships-hub-phdfellowship-splashthat-com-5cda95",
+  "official_url": "https://phdfellowship.splashthat.com/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-phikappaphi-org-grants-awards-fellowship-4f1a4e",
+  "programme_id": "scholarships-hub-www-phikappaphi-org-grants-awards-fellowship-4f1a4e",
+  "official_url": "https://www.phikappaphi.org/grants-awards/fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "April 22, 2027: National deadline.",
+    "url": "https://www.phikappaphi.org/grants-awards/fellowship"
+   },
+   "application": {
+    "quote": "Apply December 2026",
+    "url": "https://apply.phikappaphi.org/Awards/SignIn.aspx?ReturnUrl=/Awards/Programs"
+   },
+   "application_url": {
+    "quote": "Apply December 2026",
+    "url": "https://apply.phikappaphi.org/Awards/SignIn.aspx?ReturnUrl=/Awards/Programs"
+   },
+   "opening_date": {
+    "quote": "April 22, 2027: National deadline.",
+    "url": "https://www.phikappaphi.org/grants-awards/fellowship"
+   },
+   "deadline": {
+    "quote": "April 22, 2027: National deadline.",
+    "url": "https://www.phikappaphi.org/grants-awards/fellowship"
+   },
+   "funding": {
+    "quote": "The Honor Society of Phi Kappa Phi currently awards 40 Fellowships of $8,500 each, six at $15,000 each, and two at $35,000 each to members entering the first year of graduate or professional study.",
+    "url": "https://www.phikappaphi.org/grants-awards/fellowship"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Late March/Early April 2027: Applicants must apply through their local chapter.",
+    "url": "https://www.phikappaphi.org/grants-awards/fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-phikappaphi-org-grants-awards-study-abroad-2e8217",
+  "programme_id": "scholarships-hub-www-phikappaphi-org-grants-awards-study-abroad-2e8217",
+  "official_url": "https://www.phikappaphi.org/grants-awards/study-abroad",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply December 2026. Timeline. Dec 15, 2026: Application portal opens. March 15, 2027: Application deadline: May 1, 2027: Recipients will be notified.",
+    "url": "https://www.phikappaphi.org/grants-awards/study-abroad"
+   },
+   "application": {
+    "quote": "Apply December 2026",
+    "url": "https://apply.phikappaphi.org/Awards/SignIn.aspx?ReturnUrl=/Awards/Programs"
+   },
+   "application_url": {
+    "quote": "Apply December 2026",
+    "url": "https://apply.phikappaphi.org/Awards/SignIn.aspx?ReturnUrl=/Awards/Programs"
+   },
+   "opening_date": {
+    "quote": "Dec 15, 2026: Application portal opens.",
+    "url": "https://www.phikappaphi.org/grants-awards/study-abroad"
+   },
+   "deadline": {
+    "quote": "Apply December 2026. Timeline. Dec 15, 2026: Application portal opens. March 15, 2027: Application deadline: May 1, 2027: Recipients will be notified.",
+    "url": "https://www.phikappaphi.org/grants-awards/study-abroad"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Graduate and professional students must have completed at least 18 semester hours/ 27 quarter hours at their institution and rank in the top 10% of their class.",
+    "url": "https://www.phikappaphi.org/members/eligibility-requirements"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-pointfoundation-org-scholarships-2d7062",
+  "programme_id": "scholarships-hub-pointfoundation-org-scholarships-2d7062",
+  "official_url": "https://pointfoundation.org/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://pointfoundation.org/scholarships/cte",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Closed: December 3, 5:00 p.",
+    "url": "https://pointfoundation.org/scholarships/cte"
+   },
+   "last_deadline": {
+    "quote": "Application Closed: December 3, 5:00 p.",
+    "url": "https://pointfoundation.org/scholarships/cte"
+   },
+   "programme_name": {
+    "quote": "Learn more about the Point Foundation Scholarships",
+    "url": "https://pointfoundation.org/scholarships/cte"
+   },
+   "organizer": {
+    "quote": "pointfoundation.org",
+    "url": "https://pointfoundation.org/scholarships/cte"
+   },
+   "official_url": {
+    "quote": "https://pointfoundation.org/scholarships/cte",
+    "url": "https://pointfoundation.org/scholarships/cte"
+   },
+   "eligibility": {
+    "quote": "Individuals and their immediate family members who have had a formal relationship with Point Foundation as an employee, board member, or volunteer are not eligible to apply.",
+    "url": "https://pointfoundation.org/scholarships/cte"
+   },
+   "application_url": {
+    "quote": "Apply for Scholarship",
+    "url": "https://pointfoundation.org/scholarships/cte"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-qualcomm-com-invention-research-d17790",
+  "programme_id": "scholarships-hub-www-qualcomm-com-invention-research-d17790",
+  "official_url": "https://www.qualcomm.com/invention/research/university-relations/innovation-fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-rangelprogram-org-7c4170",
+  "programme_id": "scholarships-hub-rangelprogram-org-7c4170",
+  "official_url": "http://www.rangelprogram.org/?contentid=0",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-scholarships-rangelprogram-org-graduate-fellowship-program-a9943b",
+  "programme_id": "scholarships-hub-rangelprogram-org-graduate-fellowship-program-a9943b",
+  "official_url": "https://rangelprogram.org/graduate-fellowship-program",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-scholarships-research-adobe-com-adobe-india-women-in-technology-scholarsh-e0dd0b",
+  "programme_id": "scholarships-hub-research-adobe-com-adobe-india-women-in-technology-scholarsh-e0dd0b",
+  "official_url": "https://research.adobe.com/adobe-india-women-in-technology-scholarship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-research-adobe-com-fellowship-68d538",
+  "programme_id": "scholarships-hub-research-adobe-com-fellowship-68d538",
+  "official_url": "https://research.adobe.com/fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-research-adobe-com-scholarship-7503c7",
+  "programme_id": "scholarships-hub-research-adobe-com-scholarship-7503c7",
+  "official_url": "https://research.adobe.com/scholarship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-research-fb-com-programs-fellowship-c0478b",
+  "programme_id": "scholarships-hub-research-fb-com-programs-fellowship-c0478b",
+  "official_url": "https://research.fb.com/programs/fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-scholarships-www-research-ibm-com-university-awards-775314",
+  "programme_id": "scholarships-hub-www-research-ibm-com-university-awards-775314",
+  "official_url": "https://www.research.ibm.com/university/awards/masters_fellowship.html",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-rfkhumanrights-org-our-impact-education-4e952a",
+  "programme_id": "scholarships-hub-rfkhumanrights-org-our-impact-education-4e952a",
+  "official_url": "https://rfkhumanrights.org/our-impact/education/john-lewis-young-leaders",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The John Lewis Young Leaders (JLYL) program is an undergraduate fellowship that equips students with the necessary skills to become effective social justice and civic leaders.",
+    "url": "https://rfkhumanrights.org/our-impact/education/john-lewis-young-leaders"
+   },
+   "programme_name": {
+    "quote": "Learn more about the JLYL Program",
+    "url": "https://rfkhumanrights.org/our-impact/education/john-lewis-young-leaders"
+   },
+   "organizer": {
+    "quote": "rfkhumanrights.org",
+    "url": "https://rfkhumanrights.org/our-impact/education/john-lewis-young-leaders"
+   },
+   "official_url": {
+    "quote": "https://rfkhumanrights.org/our-impact/education/john-lewis-young-leaders",
+    "url": "https://rfkhumanrights.org/our-impact/education/john-lewis-young-leaders"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-rhodeshouse-ox-ac-uk-scholarships-9723ab",
+  "programme_id": "scholarships-hub-www-rhodeshouse-ox-ac-uk-scholarships-9723ab",
+  "official_url": "https://www.rhodeshouse.ox.ac.uk/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Thinking about applying for the Rhodes Scholarship, or supporting someone who is?",
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships"
+   },
+   "programme_name": {
+    "quote": "Learn more about the Rhodes Scholarship",
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships"
+   },
+   "organizer": {
+    "quote": "rhodeshouse.ox.ac.uk",
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships"
+   },
+   "official_url": {
+    "quote": "https://www.rhodeshouse.ox.ac.uk/scholarships",
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships"
+   },
+   "funding": {
+    "quote": "The Rhodes Scholarship is a fully-funded postgraduate award which enables talented people from around the world to study at the University of Oxford.",
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships"
+   },
+   "eligibility": {
+    "quote": "Check Your Eligibility and Apply.",
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships"
+   },
+   "application_url": {
+    "quote": "Check Your Eligibility and Apply",
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-scholarships-swe-org-applications-login-asp-880aca",
+  "programme_id": "scholarships-hub-scholarships-swe-org-applications-login-asp-880aca",
+  "official_url": "https://scholarships.swe.org/applications/login.asp",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-scholarships-scholarships-uncf-org-program-details-149886",
+  "programme_id": "scholarships-hub-scholarships-uncf-org-program-details-149886",
+  "official_url": "https://scholarships.uncf.org/Program/Details/9eb15008-3567-45ed-b62f-aa14c784b09a",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-scholarships-scoville-org-e0a13a",
+  "programme_id": "scholarships-hub-scoville-org-e0a13a",
+  "official_url": "http://scoville.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We will soon announce details regarding the fall 2027 fellowship.",
+    "url": "http://scoville.org/"
+   },
+   "programme_name": {
+    "quote": "Scoville Peace Fellowship in Washington",
+    "url": "http://scoville.org/"
+   },
+   "organizer": {
+    "quote": "scoville.org",
+    "url": "http://scoville.org/"
+   },
+   "official_url": {
+    "quote": "http://scoville.org/",
+    "url": "http://scoville.org/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-sighpc-org-fellowships-05c526",
+  "programme_id": "scholarships-hub-www-sighpc-org-fellowships-05c526",
+  "official_url": "https://www.sighpc.org/fellowships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-sites-nationalacademies-org-pga-fellowships-83341e",
+  "programme_id": "scholarships-hub-sites-nationalacademies-org-pga-fellowships-83341e",
+  "official_url": "https://sites.nationalacademies.org/PGA/Fellowships/AFRL/index.htm",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "hub-scholarships-sites-nationalacademies-org-pga-fordfellowships-0f7325",
+  "programme_id": "scholarships-hub-sites-nationalacademies-org-pga-fordfellowships-0f7325",
+  "official_url": "http://sites.nationalacademies.org/pga/fordfellowships/index.htm",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: ConnectionResetError: [Errno 104] Connection reset by peer"
+ },
+ {
+  "source_id": "hub-scholarships-smartscholarshipprod-service-now-com-smart-472d06",
+  "programme_id": "scholarships-hub-smartscholarshipprod-service-now-com-smart-472d06",
+  "official_url": "https://smartscholarshipprod.service-now.com/smart",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-scholarships-snapresearchfs-splashthat-com-df0b94",
+  "programme_id": "scholarships-hub-snapresearchfs-splashthat-com-df0b94",
+  "official_url": "https://snapresearchfs.splashthat.com/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-societyofwomenengineers-swe-org-swe-scholarships-e1060a",
+  "programme_id": "scholarships-hub-societyofwomenengineers-swe-org-swe-scholarships-e1060a",
+  "official_url": "http://societyofwomenengineers.swe.org/swe-scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-scholarships-www-ssrc-org-programs-data-fluencies-5dba1c",
+  "programme_id": "scholarships-hub-www-ssrc-org-programs-data-fluencies-5dba1c",
+  "official_url": "https://www.ssrc.org/programs/data-fluencies/data-fluencies-dissertation-grants",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-studentpartners-microsoft-com-en-us-6e515e",
+  "programme_id": "scholarships-hub-studentpartners-microsoft-com-en-us-6e515e",
+  "official_url": "https://studentpartners.microsoft.com/en-us",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-scholarships-studyadelaide-com-study-scholarships-5454cd",
+  "programme_id": "scholarships-hub-studyadelaide-com-study-scholarships-5454cd",
+  "official_url": "https://studyadelaide.com/study/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "With the Australian Government allocating approximately AUD $270 million to fund programs across universities and other tertiary institutions in 2023-241, Adelaide's prestigious institutions offer a range of scholarships combining academic excellence with an affordable, vibrant lifestyle.",
+    "url": "https://studyadelaide.com/study/scholarships"
+   },
+   "programme_name": {
+    "quote": "Scholarships in Adelaide",
+    "url": "https://studyadelaide.com/study/scholarships"
+   },
+   "organizer": {
+    "quote": "studyadelaide.com",
+    "url": "https://studyadelaide.com/study/scholarships"
+   },
+   "official_url": {
+    "quote": "https://studyadelaide.com/study/scholarships",
+    "url": "https://studyadelaide.com/study/scholarships"
+   },
+   "eligibility": {
+    "quote": "Certain scholarships are restricted to students from specific countries or regions, often targeting applicants from developing nations.",
+    "url": "https://studyadelaide.com/study/scholarships"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-studynt-nt-gov-au-scholarships-study-in-australias-northern-643263",
+  "programme_id": "scholarships-hub-studynt-nt-gov-au-scholarships-study-in-australias-northern-643263",
+  "official_url": "https://studynt.nt.gov.au/scholarships/study-in-australias-northern-territory-scholarship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Study in Australia's Northern Territory Scholarship (VET/TAFE, ELICOS, School): APPLY NOW. Study in Australia's Northern Territory Scholarship (Higher Education, round 1, for enrolments up to 31 December 2026):",
+    "url": "https://studynt.nt.gov.au/scholarships/study-in-australias-northern-territory-scholarship"
+   },
+   "application": {
+    "quote": "APPLY NOW",
+    "url": "https://grantsnt.nt.gov.au/grants/202627-scholarship-program-study-in-australias-northern-territory"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://grantsnt.nt.gov.au/grants/202627-scholarship-program-study-in-australias-northern-territory"
+   },
+   "opening_date": {
+    "quote": "Study in Australia's Northern Territory Scholarship (VET/TAFE, ELICOS, School): APPLY NOW. Study in Australia's Northern Territory Scholarship (Higher Education, round 1, for enrolments up to 31 December 2026):",
+    "url": "https://studynt.nt.gov.au/scholarships/study-in-australias-northern-territory-scholarship"
+   },
+   "deadline": {
+    "quote": "Study in Australia's Northern Territory Scholarship (VET/TAFE, ELICOS, School): APPLY NOW. Study in Australia's Northern Territory Scholarship (Higher Education, round 1, for enrolments up to 31 December 2026):",
+    "url": "https://studynt.nt.gov.au/scholarships/study-in-australias-northern-territory-scholarship"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Study in Australia\u2019s Northern Territory Scholarships are provided by the Northern Territory Government to talented international students to study in Australia\u2019s Northern Territory.",
+    "url": "https://studynt.nt.gov.au/scholarships/study-in-australias-northern-territory-scholarship"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-studyperth-com-au-student-support-incentives-4be3c2",
+  "programme_id": "scholarships-hub-www-studyperth-com-au-student-support-incentives-4be3c2",
+  "official_url": "https://www.studyperth.com.au/student-support/incentives/government-incentives",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "As at October 2026, the Premier\u2019s WACE Scholarship accepts applications on a rolling basis, while the Semester 2, 2026 Premier\u2019s University Scholarship round has closed and the WA Government advises students to check back for Semester 1, 2027 information.",
+    "url": "https://www.studyperth.com.au/student-support/incentives/government-incentives"
+   },
+   "application": {
+    "quote": "How to Apply",
+    "url": "https://www.studyperth.com.au/study-in-perth/how-to-apply/"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://www.studyperth.com.au/study-in-perth/how-to-apply/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "$5,000 Regional Bursary for TAFE International Students.",
+    "url": "https://www.studyperth.com.au/student-support/incentives/government-incentives"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Perth is the ideal place for international students to find their perfect job.",
+    "url": "https://www.studyperth.com.au/student-support/incentives/government-incentives"
+   },
+   "eligibility": {
+    "quote": "This Scholarship is open to talented international students who have completed the Western Australian Certificate of Education (WACE) qualification outside of Australia and are looking to pursue their studies at one of Western Australia's five universities or tertiary pathway providers.",
+    "url": "https://www.studyperth.com.au/student-support/incentives/government-incentives"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-studytasmania-tas-gov-au-study-accordion-6ff20e",
+  "programme_id": "scholarships-hub-www-studytasmania-tas-gov-au-study-accordion-6ff20e",
+  "official_url": "https://www.studytasmania.tas.gov.au/study/accordion/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-symantec-com-about-careers-298f65",
+  "programme_id": "scholarships-hub-www-symantec-com-about-careers-298f65",
+  "official_url": "https://www.symantec.com/about/careers/graduate-fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-www-techatbloomberg-com-bloomberg-data-science-ph-d-fellowsh-56f42a",
+  "programme_id": "scholarships-hub-www-techatbloomberg-com-bloomberg-data-science-ph-d-fellowsh-56f42a",
+  "official_url": "https://www.techatbloomberg.com/bloomberg-data-science-ph-d-fellowship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-scholarships-www-training-nih-gov-programs-ugsp-c2fa3e",
+  "programme_id": "scholarships-hub-www-training-nih-gov-programs-ugsp-c2fa3e",
+  "official_url": "http://www.training.nih.gov/programs/ugsp",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The UGSP application opens on Tuesday, January 5, 2027 at 9 am ET. The UGSP application closes on Wednesday, March 31, 2027 at 12 noon ET.",
+    "url": "http://www.training.nih.gov/programs/ugsp"
+   },
+   "application": {
+    "quote": "Before you apply",
+    "url": "https://www.training.nih.gov/research-training/pb/ugsp/#before-you-apply"
+   },
+   "application_url": {
+    "quote": "Before you apply",
+    "url": "https://www.training.nih.gov/research-training/pb/ugsp/#before-you-apply"
+   },
+   "opening_date": {
+    "quote": "The UGSP application opens on Tuesday, January 5, 2027 at 9 am ET.",
+    "url": "http://www.training.nih.gov/programs/ugsp"
+   },
+   "deadline": {
+    "quote": "The UGSP application opens on Tuesday, January 5, 2027 at 9 am ET. The UGSP application closes on Wednesday, March 31, 2027 at 12 noon ET.",
+    "url": "http://www.training.nih.gov/programs/ugsp"
+   },
+   "funding": {
+    "quote": "The program provides scholarship recipients up to $20,000 per academic year for tuition, educational, and reasonable living expenses.",
+    "url": "http://www.training.nih.gov/programs/ugsp"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To apply for UGSP, you must be a U.S. citizen or permanent resident.",
+    "url": "http://www.training.nih.gov/programs/ugsp"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-training-nih-gov-research-training-pb-e571b6",
+  "programme_id": "scholarships-hub-www-training-nih-gov-research-training-pb-e571b6",
+  "official_url": "https://www.training.nih.gov/research-training/pb/ugsp",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The UGSP application opens on Tuesday, January 5, 2027 at 9 am ET. The UGSP application closes on Wednesday, March 31, 2027 at 12 noon ET.",
+    "url": "https://www.training.nih.gov/research-training/pb/ugsp"
+   },
+   "application": {
+    "quote": "Before you apply",
+    "url": "https://www.training.nih.gov/research-training/pb/ugsp/#before-you-apply"
+   },
+   "application_url": {
+    "quote": "Before you apply",
+    "url": "https://www.training.nih.gov/research-training/pb/ugsp/#before-you-apply"
+   },
+   "opening_date": {
+    "quote": "The UGSP application opens on Tuesday, January 5, 2027 at 9 am ET.",
+    "url": "https://www.training.nih.gov/research-training/pb/ugsp"
+   },
+   "deadline": {
+    "quote": "The UGSP application opens on Tuesday, January 5, 2027 at 9 am ET. The UGSP application closes on Wednesday, March 31, 2027 at 12 noon ET.",
+    "url": "https://www.training.nih.gov/research-training/pb/ugsp"
+   },
+   "funding": {
+    "quote": "The program provides scholarship recipients up to $20,000 per academic year for tuition, educational, and reasonable living expenses.",
+    "url": "https://www.training.nih.gov/research-training/pb/ugsp"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To apply for UGSP, you must be a U.S. citizen or permanent resident.",
+    "url": "https://www.training.nih.gov/research-training/pb/ugsp"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-twosigma-com-community-academic-partnerships-e53a2c",
+  "programme_id": "scholarships-hub-www-twosigma-com-community-academic-partnerships-e53a2c",
+  "official_url": "https://www.twosigma.com/community/academic-partnerships/graduate-students/phd-fellowships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-us-irelandalliance-org-mitchellscholarship-105914",
+  "programme_id": "scholarships-hub-us-irelandalliance-org-mitchellscholarship-105914",
+  "official_url": "https://us-irelandalliance.org/mitchellscholarship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The US-Ireland Alliance Scholarship Program is a national, competitive scholarship sponsored by the US-Ireland Alliance.",
+    "url": "https://us-irelandalliance.org/mitchellscholarship"
+   },
+   "programme_name": {
+    "quote": "George J. Mitchell Scholarship",
+    "url": "https://us-irelandalliance.org/mitchellscholarship"
+   },
+   "organizer": {
+    "quote": "us-irelandalliance.org",
+    "url": "https://us-irelandalliance.org/mitchellscholarship"
+   },
+   "official_url": {
+    "quote": "https://us-irelandalliance.org/mitchellscholarship",
+    "url": "https://us-irelandalliance.org/mitchellscholarship"
+   },
+   "eligibility": {
+    "quote": "Completing the Application.",
+    "url": "https://us-irelandalliance.org/mitchellscholarship"
+   },
+   "application_url": {
+    "quote": "application system",
+    "url": "http://mitchell.us-irelandalliance.org"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-us-fulbrightonline-org-applicants-types-of-awards-20e759",
+  "programme_id": "scholarships-hub-us-fulbrightonline-org-applicants-types-of-awards-20e759",
+  "official_url": "https://us.fulbrightonline.org/applicants/types-of-awards/english-teaching-assistant-awards",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application for the 2027-2028 Competition is now closed.",
+    "url": "https://us.fulbrightonline.org/applicants/types-of-awards/english-teaching-assistant-awards"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-us-fulbrightonline-org-applicants-types-of-awards-0a4e23",
+  "programme_id": "scholarships-hub-us-fulbrightonline-org-applicants-types-of-awards-0a4e23",
+  "official_url": "https://us.fulbrightonline.org/applicants/types-of-awards/study-research",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application for the 2027-2028 Competition is now closed.",
+    "url": "https://us.fulbrightonline.org/applicants/types-of-awards/study-research"
+   }
+  }
+ },
+ {
+  "source_id": "hub-scholarships-www-whs-mil-about-whs-directorates-c76d15",
+  "programme_id": "scholarships-hub-www-whs-mil-about-whs-directorates-c76d15",
+  "official_url": "https://www.whs.mil/About-WHS/Directorates/Human-Resources-Directorate-HRD/Careers/John-S-McCain-Strategic-Defense-Fellowship-Program",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-wiki-lfnetworking-org-display-ln-3f0a86",
+  "programme_id": "scholarships-hub-wiki-lfnetworking-org-display-ln-3f0a86",
+  "official_url": "https://wiki.lfnetworking.org/display/LN/LF+Networking+Internships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-scholarships-wiki-linuxfoundation-org-lkmp-8b5a2f",
+  "programme_id": "scholarships-hub-wiki-linuxfoundation-org-lkmp-8b5a2f",
+  "official_url": "https://wiki.linuxfoundation.org/lkmp",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-scholarships-astronautscholarship-org-91921d",
+  "programme_id": "scholarships-bench-astronautscholarship-org-91921d",
+  "official_url": "https://astronautscholarship.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "bench-scholarships-buildyourfuture-withgoogle-com-c81d21",
+  "programme_id": "scholarships-bench-buildyourfuture-withgoogle-com-c81d21",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/google-lime-scholarship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-scholarships-dcescholarship-kerala-gov-in-0d82e2",
+  "programme_id": "scholarships-bench-dcescholarship-kerala-gov-in-0d82e2",
+  "official_url": "https://dcescholarship.kerala.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-escholarship-uk-gov-in-2dc19b",
+  "programme_id": "scholarships-bench-escholarship-uk-gov-in-2dc19b",
+  "official_url": "https://escholarship.uk.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-jnanabhumi-ap-gov-in-c4b23e",
+  "programme_id": "scholarships-bench-jnanabhumi-ap-gov-in-c4b23e",
+  "official_url": "https://jnanabhumi.ap.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-scholarships-ongcscholar-org-d6df4d",
+  "programme_id": "scholarships-bench-ongcscholar-org-d6df4d",
+  "official_url": "https://ongcscholar.org/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-scholarships-pmsonline-bihar-gov-in-f60b8a",
+  "programme_id": "scholarships-bench-pmsonline-bihar-gov-in-f60b8a",
+  "official_url": "https://pmsonline.bihar.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "bench-scholarships-postmatric-scholarship-cg-nic-in-28a231",
+  "programme_id": "scholarships-bench-postmatric-scholarship-cg-nic-in-28a231",
+  "official_url": "https://postmatric-scholarship.cg.nic.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-rmhc-org-809cdd",
+  "programme_id": "scholarships-bench-rmhc-org-809cdd",
+  "official_url": "https://rmhc.org/our-programs/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-scholarships-scholarship-odisha-gov-in-f9e5b1",
+  "programme_id": "scholarships-bench-scholarship-odisha-gov-in-f9e5b1",
+  "official_url": "https://scholarship.odisha.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-scholarships-scholarship-up-gov-in-259ba0",
+  "programme_id": "scholarships-bench-scholarship-up-gov-in-259ba0",
+  "official_url": "https://scholarship.up.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-scholarshipportal-mp-nic-in-ffa03a",
+  "programme_id": "scholarships-bench-scholarshipportal-mp-nic-in-ffa03a",
+  "official_url": "https://scholarshipportal.mp.nic.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "bench-scholarships-scholarships-punjab-gov-in-ac5729",
+  "programme_id": "scholarships-bench-scholarships-punjab-gov-in-ac5729",
+  "official_url": "https://scholarships.punjab.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-ssp-postmatric-karnataka-gov-in-f0a25e",
+  "programme_id": "scholarships-bench-ssp-postmatric-karnataka-gov-in-f0a25e",
+  "official_url": "https://ssp.postmatric.karnataka.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-svmcm-wbhed-gov-in-842b0b",
+  "programme_id": "scholarships-bench-svmcm-wbhed-gov-in-842b0b",
+  "official_url": "https://svmcm.wbhed.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-wbkanyashree-gov-in-e3a3dc",
+  "programme_id": "scholarships-bench-wbkanyashree-gov-in-e3a3dc",
+  "official_url": "https://wbkanyashree.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 111] Connection refused>"
+ },
+ {
+  "source_id": "bench-scholarships-www-adb-org-7ed474",
+  "programme_id": "scholarships-bench-www-adb-org-7ed474",
+  "official_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-scholarships-www-ares-ac-be-fcbdab",
+  "programme_id": "scholarships-bench-www-ares-ac-be-fcbdab",
+  "official_url": "https://www.ares-ac.be/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-scholarships-www-digitalgujarat-gov-in-818898",
+  "programme_id": "scholarships-bench-www-digitalgujarat-gov-in-818898",
+  "official_url": "https://www.digitalgujarat.gov.in/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 101] Network is unreachable>"
+ },
+ {
+  "source_id": "bench-scholarships-www-education-gov-au-cb93d5",
+  "programme_id": "scholarships-bench-www-education-gov-au-cb93d5",
+  "official_url": "https://www.education.gov.au/destination-australia",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-scholarships-www-in-emb-japan-go-jp-e0b82f",
+  "programme_id": "scholarships-bench-www-in-emb-japan-go-jp-e0b82f",
+  "official_url": "https://www.in.emb-japan.go.jp/itpr_en/index.html",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-scholarships-www-investyourtalentinitaly-esteri-it-132458",
+  "programme_id": "scholarships-bench-www-investyourtalentinitaly-esteri-it-132458",
+  "official_url": "https://www.investyourtalentinitaly.esteri.it/",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "bench-scholarships-www-lagrant-com-c4cf6f",
+  "programme_id": "scholarships-bench-www-lagrant-com-c4cf6f",
+  "official_url": "https://www.lagrant.com/scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "bench-scholarships-www-ox-ac-uk-e5c64c",
+  "programme_id": "scholarships-bench-www-ox-ac-uk-e5c64c",
+  "official_url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-support/reach-oxford-scholarship",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "nsp-central-sector",
+  "programme_id": "nsp-central-sector",
+  "listing_id": "nsp-central-sector",
+  "official_url": "https://scholarships.gov.in/All-Scholarships",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "ok",
+  "rows": 31
+ },
+ {
+  "source_id": "nsp-centrally-sponsored",
+  "programme_id": "nsp-centrally-sponsored",
+  "listing_id": "nsp-centrally-sponsored",
+  "official_url": "https://scholarships.gov.in/centralsOrsponsoredOrstate?central_sponsored_state=sponserscheme",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "ok",
+  "rows": 104
+ },
+ {
+  "source_id": "nsp-state",
+  "programme_id": "nsp-state",
+  "listing_id": "nsp-state",
+  "official_url": "https://scholarships.gov.in/centralsOrsponsoredOrstate?central_sponsored_state=statescheme",
+  "checked_at": "2026-12-11T04:07:10+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "ok",
+  "rows": 32
  }
 ]
