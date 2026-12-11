@@ -74,19 +74,27 @@ AGG_SAMPLE_LIMIT = 5000
 UA = "Mozilla/5.0 (xlake-health-report)"
 SERVED_STATUSES = ("open", "unverified", "upcoming")
 
-# D1 database name -> workflow file whose success is expected within 48h.
+# D1 database name -> workflow files whose success is expected within 48h (the internships
+# DB is written by the board sweep and by the internship programmes category).
 CATEGORY_WORKFLOWS = {
-    "jobs": "sweep.yml",
-    "internships": "sweep.yml",
-    "hackathons": "hackathons.yml",
-    "open_source": "open-source.yml",
-    "fellowships": "fellowships.yml",
-    "scholarships": "scholarships.yml",
-    "grants": "grants.yml",
-    "research": "research.yml",
-    "startup": "startup.yml",
-    "community": "community.yml",
+    "jobs": ("sweep.yml",),
+    "internships": ("sweep.yml", "internships-programmes.yml"),
+    "hackathons": ("hackathons.yml",),
+    "open_source": ("open-source.yml",),
+    "fellowships": ("fellowships.yml",),
+    "scholarships": ("scholarships.yml",),
+    "grants": ("grants.yml",),
+    "research": ("research.yml",),
+    "startup": ("startup.yml",),
+    "community": ("community.yml",),
 }
+
+
+def expected_workflows():
+    """Every workflow file the freshness check expects, once each, sorted."""
+    return sorted({w for files in CATEGORY_WORKFLOWS.values() for w in files})
+
+
 # Old (Supabase-era) history key -> D1 category key.
 LEGACY_KEYS = {
     "job": "jobs", "internship": "internships", "hackathon": "hackathons",
@@ -473,7 +481,7 @@ def main(argv=None, client=None):
         runs = {}
         print("note: workflow freshness check skipped", file=sys.stderr)
     else:
-        runs = fetch_workflow_runs(repo, token, CATEGORY_WORKFLOWS.values())
+        runs = fetch_workflow_runs(repo, token, expected_workflows())
     problems = evaluate(metrics, previous, runs, now, failures)
     cov_results = cov_pcts = None
     cov_md = None

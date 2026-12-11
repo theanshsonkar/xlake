@@ -26,6 +26,7 @@ OBSERVATION_FILES = {
     "community": "community_programmes_observations.json",
     "open_source": "programmes_observations.json",
     "startup": "startup_founder_programmes_observations.json",
+    "internships": "internship_programmes_observations.json",
 }
 
 

@@ -518,7 +518,7 @@ def same_programme(a: Dict, b: Dict) -> bool:
     return bool(a["org"] and a["org"] == b["org"] and a["org"] not in _GENERIC_ORG)
 
 
-_CATEGORY_PRIORITY = ["open-source-programmes", "fellowship", "research", "scholarship",
+_CATEGORY_PRIORITY = ["open-source-programmes", "fellowship", "research", "internship", "scholarship",
                       "grant", "startup-founder", "community"]
 
 

@@ -39,12 +39,12 @@ _EXTRA_PLACEHOLDERS = {"nill", "nil", "null", "tbd", "not specified", "not_speci
 _PROGRAMME_TYPES = {
     "fellowship": "fellowship", "scholarship": "scholarship", "grant": "grant",
     "research": "research", "open-source-programmes": "open_source",
-    "startup-founder": "startup", "community": "community",
+    "startup-founder": "startup", "community": "community", "internship": "internship",
 }
 _OPPORTUNITY_TYPES = {
     "fellowship": "fellowship", "scholarship": "scholarship", "grant": "grant",
     "research": "research", "open_source_programme": "open_source",
-    "startup": "startup", "community": "community",
+    "startup": "startup", "community": "community", "internship_programme": "internship",
 }
 
 # Country name / region label -> ISO 3166-1 alpha-2 (only unambiguous names).
