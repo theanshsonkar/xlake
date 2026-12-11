@@ -703,3 +703,28 @@ class DeadlinePatternTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DueUnderCurrentBackoffTests(unittest.TestCase):
+    """A fetch_failed record written under an older, longer backoff is due by today's rule."""
+
+    def _row(self, rec):
+        return {"archive_lookup": rec}
+
+    def test_old_long_retry_is_clamped(self):
+        from core import archive_cycles as ac
+        rec = {"outcome": ac.FETCH_FAILED, "checked_at": "2026-12-01T00:00:00Z", "fail_count": 6,
+               "retry_after": "2026-12-31"}
+        self.assertFalse(ac.due(self._row(rec), date(2026, 12, 7)))
+        self.assertTrue(ac.due(self._row(rec), date(2026, 12, 8)))   # 2026-12-01 + 7 days
+
+    def test_shorter_stored_retry_wins(self):
+        from core import archive_cycles as ac
+        rec = {"outcome": ac.FETCH_FAILED, "checked_at": "2026-12-01T00:00:00Z", "fail_count": 1,
+               "retry_after": "2026-12-02"}
+        self.assertTrue(ac.due(self._row(rec), date(2026, 12, 2)))
+
+    def test_other_outcomes_keep_their_retry(self):
+        from core import archive_cycles as ac
+        rec = {"outcome": ac.NO_CAPTURE, "checked_at": "2026-12-01T00:00:00Z", "retry_after": "2027-05-30"}
+        self.assertFalse(ac.due(self._row(rec), date(2026, 12, 20)))
