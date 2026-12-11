@@ -65,6 +65,31 @@ class SkipReasonTests(unittest.TestCase):
         self.assertEqual(self.reason(item("A Award", "https://a.org/x"), [seed]), "")
 
 
+class ExistingSeedsTests(unittest.TestCase):
+    """Only hand seeds suppress a benchmark seed: generated hub/finder seeds churn with every
+    regeneration, and a must-have "covered" by one lost its own seed (and its served row)."""
+
+    def test_only_hand_seeds_count(self):
+        import importlib
+        hub = {"source_id": "hub-x", "programme_id": "scholarships-hub-x", "programme_name": "Hub Award",
+               "official_url": "https://hub.example/award"}
+        for cat, stem in bs.CATEGORY_STEM.items():
+            with self.subTest(cat=cat):
+                bs._CACHE.clear()
+                with patch.object(bs, "SEEDS_DIR", tempfile.mkdtemp()):
+                    for name in (stem, "finder_" + stem):
+                        with open(os.path.join(bs.SEEDS_DIR, name + ".json"), "w", encoding="utf-8") as handle:
+                            json.dump([hub], handle)
+                    urls = {s.get("official_url") for s in bs.existing_seeds(cat)}
+                self.assertNotIn(hub["official_url"], urls)
+        bs._CACHE.clear()
+
+    def test_every_collector_exposes_its_hand_seeds(self):
+        for cat in bs.CATEGORY_STEM:
+            with self.subTest(cat=cat):
+                self.assertIsInstance(bs.existing_seeds(cat), list)
+
+
 class HomepageRuleTests(unittest.TestCase):
     def why(self, name, url, organiser="Org", aliases=()):
         return bs.homepage_reject_reason(item(name, url, organiser=organiser, aliases=list(aliases)))
@@ -304,7 +329,8 @@ class LoaderTests(unittest.TestCase):
             for seed in json.load(open(path, encoding="utf-8")):
                 self.assertTrue(set(core.REQUIRED_SEED_FIELDS) <= set(seed), seed)
                 self.assertTrue(all(seed[f] for f in core.REQUIRED_SEED_FIELDS if f != "allowed_path_hints"), seed)
-                self.assertEqual(set(seed) - set(core.REQUIRED_SEED_FIELDS), {"region_hint", "seed_origin"})
+                self.assertTrue({"region_hint", "seed_origin"} <= set(seed), seed)
+                self.assertTrue(set(seed) - set(core.REQUIRED_SEED_FIELDS) <= set(core.PASSTHROUGH_SEED_FIELDS), seed)
                 self.assertTrue(seed["official_url"].startswith(("https://", "http://")))
                 self.assertTrue(seed["source_id"].startswith("bench-" + stem + "-"))
                 self.assertTrue(seed["programme_id"].startswith(stem + "-"))

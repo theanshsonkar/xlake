@@ -52,6 +52,32 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-research-inde-campusfrance-org-f8fbf5",
+  "programme_id": "research-bench-inde-campusfrance-org-f8fbf5",
+  "programme_name": "Charpak Lab and Scholarship Programmes",
+  "organizer": "Campus France / INDE",
+  "official_url": "https://inde.campusfrance.org/node/92",
+  "allowed_path_hints": [
+   "node/92"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-info-weizmann-ac-il-1465ca",
+  "programme_id": "research-bench-info-weizmann-ac-il-1465ca",
+  "programme_name": "Weizmann Institute Kupcinet-Getz International Summer Science School",
+  "organizer": "Weizmann Institute",
+  "official_url": "https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/",
+  "allowed_path_hints": [
+   "en/kupcinet-getz-international-summer-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-oge-mit-edu-153284",
   "programme_id": "research-bench-oge-mit-edu-153284",
   "programme_name": "MIT Summer Research Program (MSRP)",
@@ -101,6 +127,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-sure-gatech-edu-9d691e",
+  "programme_id": "research-bench-sure-gatech-edu-9d691e",
+  "programme_name": "Georgia Tech SURE",
+  "organizer": "Georgia Tech",
+  "official_url": "https://sure.gatech.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
@@ -348,6 +387,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-research-www-oist-jp-3ff46e",
+  "programme_id": "research-bench-www-oist-jp-3ff46e",
+  "programme_name": "OIST Research Internship",
+  "organizer": "OIST",
+  "official_url": "https://www.oist.jp/education/internship",
+  "allowed_path_hints": [
+   "education/internship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
   "seed_origin": "benchmark"
  },
  {
