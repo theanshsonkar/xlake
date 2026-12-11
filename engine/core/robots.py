@@ -54,6 +54,8 @@ import urllib.parse
 import urllib.request
 from typing import Dict, List, Optional, Tuple
 
+from core import tls
+
 # Kept in one place so fetch.py, resolve.py and the page reader all present the
 # same identity. A contact address is what makes good faith checkable by a
 # sysadmin reading their logs.
@@ -232,7 +234,7 @@ def _fetch_rules(origin: str) -> Rules:
         headers={"User-Agent": UA, "Accept": "text/plain,*/*;q=0.5"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=ROBOTS_TIMEOUT) as resp:
+        with urllib.request.urlopen(req, timeout=ROBOTS_TIMEOUT, context=tls.context()) as resp:
             body = resp.read(1_000_000).decode("utf-8", errors="replace")
             r = _parse(body)
             r.status = resp.getcode()

@@ -12,8 +12,9 @@ Behaviour:
   - redirects 301/302/303/307/308 followed manually (max 5), final URL kept;
   - 429/503: honour Retry-After (capped at 20s), up to 2 retries with backoff;
   - non-ASCII URL parts percent-encoded; seeds containing "…" or ")(" rejected;
-  - TLS errors: retry once on the www./non-www variant. Verification is never
-    disabled;
+  - TLS: verifying context from core.tls (system roots plus shipped public
+    intermediates for servers that omit theirs); on a TLS error, retry once on
+    the www./non-www variant. Verification is never disabled;
   - per-host politeness delay via adapters.boards._throttle;
   - ``read_pdf=True``: a PDF response is returned as its text (core.pdftext), a PDF over
     5 MB or without text is the error ``pdf_skip:<reason>``.
@@ -30,7 +31,7 @@ import urllib.request
 import zlib
 from typing import Callable, Optional, Tuple
 
-from core import pdftext, robots
+from core import pdftext, robots, tls
 
 CHROME = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -89,7 +90,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def _default_opener(req, timeout):
-    return urllib.request.build_opener(_NoRedirect).open(req, timeout=timeout)
+    return urllib.request.build_opener(_NoRedirect, tls.https_handler()).open(req, timeout=timeout)
 
 
 def _decode(raw: bytes, enc: str) -> bytes:

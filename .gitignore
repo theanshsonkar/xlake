@@ -5,6 +5,8 @@
 .env
 .env.*
 *.pem
+# Public CA intermediates (no private keys), loaded by engine/core/tls.py.
+!engine/data/certs/intermediates.pem
 *.key
 credentials.json
 secrets.json
