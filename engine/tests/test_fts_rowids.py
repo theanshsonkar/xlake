@@ -1,4 +1,5 @@
 import os
+import sqlite3
 import sys
 import unittest
 
@@ -17,7 +18,7 @@ class PagedFts:
     def __call__(self, sql, params):
         self.calls.append((sql, params))
         limit = int(sql.rsplit("LIMIT", 1)[1])
-        return [{"rid": r, "id": i} for r, i in self.pairs if r > params[0]][:limit]
+        return [{"rid": r, "fid": i} for r, i in self.pairs if r > params[0]][:limit]
 
 
 class ReadMapTest(unittest.TestCase):
@@ -47,6 +48,27 @@ class DeleteSqlTest(unittest.TestCase):
 
     def test_no_fts_row_no_statement(self):
         self.assertEqual(fts_rowids.delete_sql("pages_fts", "'p:1'", []), [])
+
+
+class RealFts5Test(unittest.TestCase):
+    """The keyset query against a real SQLite FTS5 table: rowid order, not id order."""
+
+    def test_pages_in_rowid_order_and_reads_every_row_once(self):
+        con = sqlite3.connect(":memory:")
+        con.row_factory = sqlite3.Row
+        con.execute("CREATE VIRTUAL TABLE t USING fts5(id UNINDEXED, title)")
+        # Text ids in the reverse of rowid order, plus a duplicate id, so a sort by id
+        # (the alias trap) would page wrongly.
+        for i, title in [("z", "a"), ("y", "b"), ("x", "c"), ("z", "d"), ("w", "e")]:
+            con.execute("INSERT INTO t (id, title) VALUES (?, ?)", (i, title))
+        calls = []
+
+        def query(sql, params):
+            calls.append(params[0])
+            return [dict(r) for r in con.execute(sql, params)]
+        got = fts_rowids.read_map(query, "t", page=2)
+        self.assertEqual(got, {"z": [1, 4], "y": [2], "x": [3], "w": [5]})
+        self.assertEqual(calls, [fts_rowids._MIN_ROWID, 2, 4])
 
 
 if __name__ == "__main__":

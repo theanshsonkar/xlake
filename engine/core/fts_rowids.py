@@ -35,10 +35,11 @@ def read_map(query: Query, table: str, page: int = PAGE) -> Dict[str, List[int]]
     out: Dict[str, List[int]] = {}
     last = _MIN_ROWID
     while True:
-        rows = query("SELECT id AS rid, c0 AS id FROM %s_content WHERE id > ? ORDER BY id LIMIT %d"
+        # No output alias may be named "id": ORDER BY would bind to it (a full sort by text).
+        rows = query("SELECT id AS rid, c0 AS fid FROM %s_content WHERE id > ? ORDER BY id LIMIT %d"
                      % (table, page), [last])
         for r in rows:
-            out.setdefault(r["id"], []).append(int(r["rid"]))
+            out.setdefault(r["fid"], []).append(int(r["rid"]))
         if len(rows) < page:
             return out
         last = int(rows[-1]["rid"])
