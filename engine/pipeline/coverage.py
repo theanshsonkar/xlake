@@ -30,12 +30,15 @@ BENCH_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
                          "data", "benchmarks")
 # Programme shards (the lake has one per category); internships come from D1 rows.
 CATEGORIES = ["fellowships", "scholarships", "grants", "research", "startup",
-              "community", "open_source", "hackathons"]
+              "community", "open_source", "hackathons", "internship_programmes"]
 REGIONS = ("india", "us", "international")
 CORE_CATEGORIES = ("scholarships", "fellowships", "research")
 BENCH_CATEGORIES = ("scholarships", "fellowships", "research", "internships",
                     "hackathons", "open_source", "community", "grants", "startup")
 ROWS_FROM_D1 = ("internships",)  # served rows are passed in by the caller, not read from shards
+# D1-judged category -> the lake shard whose rows explain a D1 miss (blocked, closed, withheld, or
+# "served in shard, not yet in D1"). Its rows never make an item served: D1 alone decides that.
+EXPLAIN_SHARDS = {"internships": "internship_programmes"}
 STALE_DAYS = 14
 DATE_TOLERANCE_MONTHS = 1
 # Last-read outcomes recorded on a row by programme_core.merge_programmes (``read_blocked``).
@@ -500,7 +503,8 @@ def rows_for(category, shards_dir, extra_rows=None):
 def evaluate(items, rows_by_category, today=None, reads=None):
     """-> list of classify results. ``reads`` (item -> last source read record or None, see
     ``benchmark_seeds.item_reader``) explains items that have no lake row. Categories in ROWS_FROM_D1 hold already-served rows
-    (a D1 row has no lifecycle): only served/missing are decided for them."""
+    (a D1 row has no lifecycle): only served/missing are decided by them; a D1 miss is explained by the
+    category's EXPLAIN_SHARDS rows when ``rows_by_category`` holds them (``_explained_by_shard``)."""
     today = today or date.today()
     results = []
     for it in items:
@@ -514,13 +518,43 @@ def evaluate(items, rows_by_category, today=None, reads=None):
             out = _served_by_owner(it, rows_by_category, today) or out
         elif out["gap"] == "missing" and not d1:
             out = _served_elsewhere(it, rows_by_category, today) or out
+        elif out["gap"] == "missing" and d1:
+            out = _explained_by_shard(it, rows_by_category, today, reads) or out
         results.append(out)
     return results
 
 
+SHARD_SERVED = ("served", "wrong", "stale")  # the shard serves a row: D1 should hold it
+
+
+def _explained_by_shard(item, rows_by_category, today, reads=None):
+    """Why a D1-judged item has no D1 row, from its explanation shard (EXPLAIN_SHARDS): the shard's
+    gap (blocked / unreachable / not_found / unreadable / closed / withheld / hidden) with the shard
+    named, or "served in shard, not yet in D1", which stays ``missing``: only a D1 row is served.
+    None when the category has no explanation shard, its rows were not given, or the shard explains
+    nothing (no row and no failed read)."""
+    shard = EXPLAIN_SHARDS.get(item["category"])
+    if not shard or shard not in rows_by_category:
+        return None
+    res = classify(item, rows_by_category[shard], today, read=reads(item) if reads else None)
+    if res["gap"] == "missing":
+        return None
+    if res["gap"] in SHARD_SERVED:
+        res.update(gap="missing", reason="served in shard {} ({}), not yet in D1".format(shard, res["reason"]))
+    else:
+        res.update(reason="{} (shard {})".format(res["reason"], shard))
+    res.update(category=item["category"])
+    return res
+
+
+def explain_shards(categories):
+    """Explanation shards (EXPLAIN_SHARDS) of the given benchmark categories."""
+    return sorted({EXPLAIN_SHARDS[c] for c in categories if c in EXPLAIN_SHARDS})
+
+
 # Row category (programme_core owner names) -> benchmark/shard category.
 OWNER_SHARD = {"fellowship": "fellowships", "scholarship": "scholarships", "research": "research",
-               "grant": "grants"}
+               "grant": "grants", "internship": "internship_programmes"}
 
 
 def _is_other_owner_duplicate(r):
@@ -595,6 +629,8 @@ def run(shards_dir, bench_dir=BENCH_DIR, region=None, extra_rows=None, today=Non
     items = load_benchmarks(bench_dir, region)
     cats = {i["category"] for i in items}
     rows_by_cat = {c: rows_for(c, shards_dir, extra_rows) for c in cats}
+    for shard in explain_shards(cats):
+        rows_by_cat[shard] = load_category(shards_dir, shard)
     results = evaluate(items, rows_by_cat, today, reads)
     return results, percentages(results)
 
@@ -654,7 +690,8 @@ def main(argv=None):
     ap.add_argument("--region", choices=REGIONS)
     ap.add_argument("--internships-rows", help="JSON list of served D1 internship rows")
     args = ap.parse_args(argv)
-    cats = {i["category"] for i in load_benchmarks(region=args.region)} - set(ROWS_FROM_D1)
+    bench_cats = {i["category"] for i in load_benchmarks(region=args.region)}
+    cats = (bench_cats - set(ROWS_FROM_D1)) | set(explain_shards(bench_cats))
     absent = sorted(c for c in cats if not any(os.path.exists(os.path.join(args.shards_dir, f))
                                                for f in (c + ".json", c.replace("_", "-") + ".json")))
     if absent:  # a shard we cannot read is a failure, never 0% coverage

@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from categories import programme_core as core  # noqa: E402
 from core import linkcheck, serving_quality, shards  # noqa: E402
-from pipeline import export_d1, health_report, rowshape  # noqa: E402
+from pipeline import coverage, export_d1, health_report, rowshape  # noqa: E402
 
 
 def programme_categories():
@@ -31,6 +31,7 @@ class CategoryRegistryTest(unittest.TestCase):
             db = export_d1._TYPE_DB.get(rowshape._PROGRAMME_TYPES[category])
             self.assertIn(db, export_d1.DB_NAMES, shard)
             self.assertIn(db, health_report.CATEGORY_WORKFLOWS, shard)
+            self.assertIn(shard, coverage.CATEGORIES, shard)  # deadline audit reads every programme shard
 
     def test_internship_programmes_serve_into_the_internships_db(self):
         self.assertEqual(shards.SHARD_SCOPES["internship_programmes"], [("programme", "internship")])
