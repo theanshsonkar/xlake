@@ -20,7 +20,9 @@ Skipped (reported by reason): ``covered`` (an existing seed has the same URL, or
 registrable domain plus name/alias overlap), ``needs_deep_link`` (bare homepage of a domain shared
 by several benchmark items or of a big organisation; ``pipeline.deep_links`` resolves these to the programme's own page and
 passes the confirmed URLs back as the ``deep_links`` override map), ``dead_link`` (benchmark http_status 404/410),
-``discontinued`` (note says so), ``duplicate_in_benchmark``, ``not_programme_category``.
+``discontinued`` (note says so), ``duplicate_in_benchmark``, ``not_programme_category``, ``board_postings``
+(the item says ``"seed": false``: its official URL is a job-postings search, whose single postings the
+board sweep reads; e.g. a company's "Internships India" job search).
 """
 import argparse
 import hashlib
@@ -46,9 +48,9 @@ SOURCE_PREFIX = "bench-"
 CATEGORY_STEM = {
     "scholarships": "scholarships", "fellowships": "fellowships", "research": "research",
     "grants": "grants", "community": "community", "open_source": "open_source",
-    "startup": "startup_founder",
+    "startup": "startup_founder", "internships": "internship_programmes",
 }
-NOT_PROGRAMME = ("hackathons", "internships")
+NOT_PROGRAMME = ("hackathons",)
 REGION_HINT = {"india": "India", "us": "US", "international": "Global"}
 DEAD_STATUS = (404, 410)
 DISCONTINUED = re.compile(r"discontinu|\bended\b|no cycle|no longer|defunct|\bsuspended\b|\bwound down\b", re.I)
@@ -280,6 +282,7 @@ def existing_seeds(category):
         "research": "categories.research.research", "grants": "categories.grants.grants",
         "community": "categories.community.programmes", "open_source": "categories.open_source.programmes",
         "startup_founder": "categories.startup_founder.programmes",
+        "internship_programmes": "categories.internship_programmes.programmes",
     }[stem]
     mod = importlib.import_module(module)
     seeds = list(getattr(mod, "STATIC_SOURCE_REGISTRY", None) or mod.SOURCE_REGISTRY)
@@ -390,6 +393,8 @@ def _homepage_detail(item, distinct_names):
 
 def skip_reason(item, seeds, distinct_names=None):
     """Why an item gets no seed, else ''. First match wins."""
+    if item.get("seed") is False:
+        return "board_postings"
     if item.get("http_status") in DEAD_STATUS:
         return "dead_link"
     if DISCONTINUED.search(item.get("note") or ""):
