@@ -1,5 +1,18 @@
 [
  {
+  "source_id": "bench-grants-chanzuckerberg-com-f00769",
+  "programme_id": "grants-bench-chanzuckerberg-com-f00769",
+  "programme_name": "Chan Zuckerberg Initiative Grants",
+  "organizer": "Chan Zuckerberg Initiative",
+  "official_url": "https://chanzuckerberg.com/grants-ventures/",
+  "allowed_path_hints": [
+   "grants-ventures"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-grants-fil-org-06e011",
   "programme_id": "grants-bench-fil-org-06e011",
   "programme_name": "Filecoin Foundation Grants",

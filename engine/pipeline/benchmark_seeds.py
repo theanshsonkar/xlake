@@ -16,7 +16,7 @@ official domain, never an aggregator). When the primary URL's last read was bloc
 (``core.read_state``), the seed uses the first alternate whose last read was ok or never tried; the choice is data,
 never code, and a seed records ``alternate_for`` (the primary URL).
 
-Skipped (reported by reason): ``covered`` (an existing seed has the same URL, or the same
+Skipped (reported by reason): ``covered`` (a hand seed has the same URL, or the same
 registrable domain plus name/alias overlap), ``needs_deep_link`` (bare homepage of a domain shared
 by several benchmark items or of a big organisation; ``pipeline.deep_links`` resolves these to the programme's own page and
 passes the confirmed URLs back as the ``deep_links`` override map), ``dead_link`` (benchmark http_status 404/410),
@@ -273,8 +273,11 @@ def homepage_reject_reason(item):
 
 
 def existing_seeds(category):
-    """Seeds the readers already have for a collector category (static + hub + finder), excluding
-    anything this generator wrote."""
+    """Hand seeds (the collector's static registry) a collector category already has, excluding
+    anything this generator wrote. Generated hub and finder seeds never count: they change with
+    every regeneration, so a must-have "covered" by one today loses its own seed (and its served row
+    is retired as an orphan) when that hub link moves, and the hub row's title is the link text
+    ("Learn more about ..."). Twins of one programme are resolved downstream (duplicate rules)."""
     import importlib
     stem = CATEGORY_STEM[category]
     module = {
@@ -285,12 +288,7 @@ def existing_seeds(category):
         "internship_programmes": "categories.internship_programmes.programmes",
     }[stem]
     mod = importlib.import_module(module)
-    seeds = list(getattr(mod, "STATIC_SOURCE_REGISTRY", None) or mod.SOURCE_REGISTRY)
-    for name in (stem, "finder_" + stem):
-        path = os.path.join(SEEDS_DIR, name + ".json")
-        if os.path.isfile(path):
-            with open(path, encoding="utf-8") as handle:
-                seeds += [s for s in json.load(handle) if isinstance(s, dict)]
+    seeds = list(mod.STATIC_SOURCE_REGISTRY)
     return [s for s in seeds
             if s.get("seed_origin") != SEED_ORIGIN and not str(s.get("source_id", "")).startswith(SOURCE_PREFIX)]
 

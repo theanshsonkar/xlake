@@ -29,12 +29,17 @@ GENERATED_SEEDS_ENV = _core.GENERATED_SEEDS_ENV
 REQUIRED_SEED_FIELDS = _core.REQUIRED_SEED_FIELDS
 
 
-def _load_seed_registry(path: str = SEED_PATH) -> tuple:
-    """Load static fellowship seeds plus an optional generated-seed overlay."""
+def _read_static_seeds(path: str = SEED_PATH) -> list:
     with open(path, encoding="utf-8") as handle:
         static_seeds = json.load(handle)
     if not isinstance(static_seeds, list):
         raise ValueError("fellowship seed registry must be a JSON array")
+    return static_seeds
+
+
+def _load_seed_registry(path: str = SEED_PATH) -> tuple:
+    """Load static fellowship seeds plus an optional generated-seed overlay."""
+    static_seeds = _read_static_seeds(path)
     static_urls = {seed.get("official_url") for seed in static_seeds if isinstance(seed, dict)}
     generated_seeds = tuple(
         seed for seed in load_generated_seeds("fellowships")
@@ -62,6 +67,9 @@ def _load_seed_registry(path: str = SEED_PATH) -> tuple:
 
 
 SOURCE_REGISTRY = _load_seed_registry()
+# The hand seeds alone (validated, no generated overlay), as every programme collector exposes them.
+_STATIC_URLS = {seed.get("official_url") for seed in _read_static_seeds() if isinstance(seed, dict)}
+STATIC_SOURCE_REGISTRY = tuple(seed for seed in SOURCE_REGISTRY if seed["official_url"] in _STATIC_URLS)
 SEEDS = SOURCE_REGISTRY
 SEED_BY_URL = {seed["official_url"]: seed for seed in SOURCE_REGISTRY}
 SOURCE_BY_ID = {seed["programme_id"]: seed for seed in SOURCE_REGISTRY}

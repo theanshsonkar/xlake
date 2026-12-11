@@ -117,6 +117,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-sites-nationalacademies-org-8523f9",
+  "programme_id": "fellowships-bench-sites-nationalacademies-org-8523f9",
+  "programme_name": "Jefferson Science Fellows",
+  "organizer": "National Academies",
+  "official_url": "https://sites.nationalacademies.org/PGA/jsf/",
+  "allowed_path_hints": [
+   "PGA/jsf"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-ventureforamerica-org-16d67f",
   "programme_id": "fellowships-bench-ventureforamerica-org-16d67f",
   "programme_name": "Venture for America",
@@ -247,6 +260,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-www-krellinst-org-0e2609",
+  "programme_id": "fellowships-bench-www-krellinst-org-0e2609",
+  "programme_name": "DOE Computational Science Graduate Fellowship",
+  "organizer": "US Department of Energy / Krell Institute",
+  "official_url": "https://www.krellinst.org/csgf/",
+  "allowed_path_hints": [
+   "csgf"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-www-lampfellowship-org-fd6f76",
   "programme_id": "fellowships-bench-www-lampfellowship-org-fd6f76",
   "programme_name": "LAMP Fellowship",
@@ -351,6 +377,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-fellowships-www-quadfellowship-org-aa9d11",
+  "programme_id": "fellowships-bench-www-quadfellowship-org-aa9d11",
+  "programme_name": "Quad Fellowship",
+  "organizer": "Quad Fellowship",
+  "official_url": "https://www.quadfellowship.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-fellowships-www-risefortheworld-org-c113da",
   "programme_id": "fellowships-bench-www-risefortheworld-org-c113da",
   "programme_name": "Rise",
@@ -369,6 +408,32 @@
   "programme_name": "Albert Schweitzer Fellowship",
   "organizer": "Albert Schweitzer Fellowship",
   "official_url": "https://www.schweitzerfellowship.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-shastriinstitute-org-99a518",
+  "programme_id": "fellowships-bench-www-shastriinstitute-org-99a518",
+  "programme_name": "Shastri Indo-Canadian Institute Fellowships",
+  "organizer": "Shastri Indo-Canadian Institute",
+  "official_url": "https://www.shastriinstitute.org/grants-awards-and-opportunities-for-indian-canadian-scholars",
+  "allowed_path_hints": [
+   "grants-awards-and-opportunities-for-indian-canadian-scholars"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-fellowships-www-siebelscholars-com-e8788e",
+  "programme_id": "fellowships-bench-www-siebelscholars-com-e8788e",
+  "programme_name": "Siebel Scholars",
+  "organizer": "Siebel Foundation",
+  "official_url": "https://www.siebelscholars.com/",
   "allowed_path_hints": [
    ""
   ],

@@ -780,6 +780,20 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-www-iie-org-84c6e9",
+  "programme_id": "scholarships-bench-www-iie-org-84c6e9",
+  "programme_name": "Generation Google Scholarship",
+  "organizer": "Google",
+  "official_url": "https://www.iie.org/programs/generationgoogle/generation-google-scholarship-canada-united-states-north-america",
+  "allowed_path_hints": [
+   "programs/generationgoogle/generation-google-scholarship-canada-united-states-north-america"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark",
+  "alternate_for": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship"
+ },
+ {
   "source_id": "bench-scholarships-www-in-emb-japan-go-jp-e0b82f",
   "programme_id": "scholarships-bench-www-in-emb-japan-go-jp-e0b82f",
   "programme_name": "Japanese Government Embassy Recommended Scholarship (India)",
@@ -882,6 +896,20 @@
   "check_cadence": "monthly",
   "region_hint": "Global",
   "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-www-law-ox-ac-uk-ad9824",
+  "programme_id": "scholarships-bench-www-law-ox-ac-uk-ad9824",
+  "programme_name": "Clarendon Scholarships",
+  "organizer": "University of Oxford",
+  "official_url": "https://www.law.ox.ac.uk/admissions/scholarships-index/other-sources-funding-index/clarendon-scholarships",
+  "allowed_path_hints": [
+   "admissions/scholarships-index/other-sources-funding-index/clarendon-scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark",
+  "alternate_for": "https://www.ox.ac.uk/clarendon/"
  },
  {
   "source_id": "bench-scholarships-www-lse-ac-uk-8d5e69",
