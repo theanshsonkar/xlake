@@ -187,10 +187,10 @@
  },
  "grant-macarthur": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-mellon": {
   "outcome": "not_found",
@@ -313,10 +313,10 @@
  },
  "grant-sovereign-tech": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-stellar-community": {
   "outcome": "not_found",
