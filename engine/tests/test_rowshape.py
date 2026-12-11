@@ -218,6 +218,22 @@ class OrgAndUrlShapeTest(unittest.TestCase):
         self.assertEqual(s["apply_url"], "https://www.nsf.gov/grfp")
 
 
+class ProgrammeApplyUrlTests(unittest.TestCase):
+    def test_pdf_application_url_falls_back_to_the_official_page(self):
+        from pipeline import rowshape as rs
+        page = "https://www.iisermohali.ac.in/"
+        self.assertEqual(rs.programme_apply_url(page + "files/Notification_of_Holidays.pdf", page), page)
+        self.assertEqual(rs.programme_apply_url("https://www.sf.gov/x/FCO%20poster.pdf?a=1", page), page)
+
+    def test_pdf_official_page_and_real_apply_links_are_kept(self):
+        from pipeline import rowshape as rs
+        pdf = "https://www.ugc.ac.in/oldpdf/xplanpdf/JRFscience.pdf"
+        self.assertEqual(rs.programme_apply_url(pdf, pdf), pdf)
+        self.assertEqual(rs.programme_apply_url("https://x.smapply.io/apply", "https://x.org/p"), "https://x.smapply.io/apply")
+        self.assertEqual(rs.programme_apply_url(None, "https://x.org/p"), "https://x.org/p")
+
+
+
 if __name__ == "__main__":
     unittest.main()
 
