@@ -830,5 +830,217 @@
     "url": "https://www.wto.org/english/thewto_e/vacan_e/application_e.htm"
    }
   }
+ },
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adobe-com-d063cf",
+  "programme_id": "internship_programmes-bench-www-adobe-com-d063cf",
+  "official_url": "https://www.adobe.com/careers/university.html",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-fbijobs-gov-d295b1",
+  "programme_id": "internship_programmes-bench-www-fbijobs-gov-d295b1",
+  "official_url": "https://www.fbijobs.gov/students-and-graduates",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications Are Closed.",
+    "url": "https://www.fbijobs.gov/students-and-graduates"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-nvidia-com-304814",
+  "programme_id": "internship_programmes-bench-www-nvidia-com-304814",
+  "official_url": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The NVIDIA Ignite program gives you everything you need to start building your career\u2014a whole lot earlier than you might expect.",
+    "url": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/"
+   },
+   "programme_name": {
+    "quote": "NVIDIA University Recruiting",
+    "url": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/"
+   },
+   "organizer": {
+    "quote": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/"
+   },
+   "official_url": {
+    "quote": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/",
+    "url": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://jobs.nvidia.com/careers?filter_job_type=intern+%28fixed+term%29%2Cnew+college+graduate"
+   },
+   "eligibility": {
+    "quote": "The platform provides maximum flexibility and programmability to choose the optimal configuration for evolving workload and business requirements.",
+    "url": "https://www.nvidia.com/en-us/solutions/ai/inference/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-si-edu-d84b4a",
+  "programme_id": "internship_programmes-bench-www-si-edu-d84b4a",
+  "official_url": "https://www.si.edu/ofi/intern",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unesco-org-f46be9",
+  "programme_id": "internship_programmes-bench-www-unesco-org-f46be9",
+  "official_url": "https://www.unesco.org/en/careers",
+  "checked_at": "2026-12-11T08:13:07+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
  }
 ]
