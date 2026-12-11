@@ -50,8 +50,9 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
-          t = {"hackathons": 20, "fellowships": 25, "scholarships": 25, "grants": 25,
-               "research": 25, "open_source": 25, "startup": 25, "community": 25}
+          # Programme shards get 35: finalize may spend up to XLAKE_ARCHIVE_SECONDS on archived pages.
+          t = {"hackathons": 20, "fellowships": 35, "scholarships": 35, "grants": 35,
+               "research": 35, "open_source": 25, "startup": 25, "community": 25}
           # Real D1 rows written per run; same as the scheduled callers (default 3,000).
           w = {"hackathons": 1000, "open_source": 12000}
           sel = "${{ inputs.category }}"

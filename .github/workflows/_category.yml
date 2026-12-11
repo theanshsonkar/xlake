@@ -175,8 +175,10 @@ jobs:
         env:
           # Official-link finder (pipeline/official_links): page fetches per run for this shard.
           XLAKE_OFFICIAL_LINK_FETCHES: "60"
-          # Archived official pages for past cycles (pipeline/archive_cycles): rows looked up per run.
-          XLAKE_ARCHIVE_LOOKUPS: "25"
+          # Archived official pages for past cycles (pipeline/archive_cycles): pages looked up per
+          # run, and the wall-clock budget (seconds) for starting lookups, so finalize stays bounded.
+          XLAKE_ARCHIVE_LOOKUPS: "40"
+          XLAKE_ARCHIVE_SECONDS: "600"
         run: |
           FORCE=""
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
