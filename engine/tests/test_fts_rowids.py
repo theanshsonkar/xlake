@@ -26,7 +26,7 @@ class ReadMapTest(unittest.TestCase):
         got = fts_rowids.read_map(q, "opportunities_fts", page=2)
         self.assertEqual(got, {"a": [1, 5], "b": [2], "c": [7], "d": [9]})
         self.assertEqual([p[0] for _, p in q.calls], [fts_rowids._MIN_ROWID, 2, 7])
-        self.assertTrue(all("WHERE rowid > ? ORDER BY rowid LIMIT 2" in s for s, _ in q.calls))
+        self.assertTrue(all("_content WHERE id > ? ORDER BY id LIMIT 2" in s for s, _ in q.calls))
 
     def test_exact_multiple_of_page_ends_on_an_empty_page(self):
         q = PagedFts([(1, "a"), (2, "b"), (3, "c"), (4, "d")])
