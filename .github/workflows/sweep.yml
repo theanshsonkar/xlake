@@ -201,6 +201,9 @@ jobs:
           # Legs sum to 29,000 + 23,300 = 52,300 a day. Other syncs: categories 6 x 3,000 + open-source
           # 12,000 + hackathons 4 x 1,000 = 34,000; crawl pages 4 x ~2,000 = 8,000. Total ~94k of the
           # 100k/day free limit (reference docs come on top; see sync_ref_d1).
+          # Each budget is also a DAILY cap per leg and pool, held in the D1 write ledger
+          # (core/write_ledger, table write_ledger in xlake-community): a late or re-dispatched
+          # run the same UTC day gets only the remainder, and every sync stops at 95k/day in all.
           case "$P" in
             workday) B=5000; BI=14000 ;; workable) B=6000; BI=1000 ;; greenhouse) B=6000; BI=2500 ;;
             internships) B=500; BI=2000 ;; keka) B=2000; BI=500 ;; other) B=2500; BI=500 ;;

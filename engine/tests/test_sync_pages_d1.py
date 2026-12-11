@@ -131,9 +131,10 @@ class T(unittest.TestCase):
             env = {"CLOUDFLARE_API_TOKEN": "t" * 40, "CLOUDFLARE_ACCOUNT_ID": "a"}
             with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sp, "Client", lambda *a: fake), \
                     redirect_stdout(io.StringIO()):
-                sp.main(["--in", d, "--pending", pd, "--dry-run", "--max-writes", "27"])
+                # a dry run projects each insert at 9 x PRIOR_RATIO (2.5) -> 23 real: 69 admits 3 of 6
+                sp.main(["--in", d, "--pending", pd, "--dry-run", "--max-writes", "69"])
                 self.assertFalse(os.path.exists(os.path.join(pd, "pages-pending.jsonl")))
-                sp.main(["--in", d, "--pending", pd, "--dry-run", "--write-pending", "--max-writes", "27"])
+                sp.main(["--in", d, "--pending", pd, "--dry-run", "--write-pending", "--max-writes", "69"])
                 self.assertEqual(len(open(os.path.join(pd, "pages-pending.jsonl")).read().splitlines()), 3)
 
     def test_zero_rows(self):

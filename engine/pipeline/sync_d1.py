@@ -5,7 +5,9 @@
 
 Writes only changes (D1 free plan: 100k rows written/day, indexes + FTS count),
 only touches rows this shard owns (column ``src``), and never fails the leg. Budgets are
-in rows written as D1 reports them, enforced while sending (core.write_budget).
+in rows written as D1 reports them, enforced while sending (core.write_budget), and are
+daily caps per pool held in the D1 write ledger (core.write_ledger; ``--runs-per-day``,
+``--account-daily-cap``).
 """
 from __future__ import annotations
 
@@ -24,7 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, fts_rowids, lifecycle, removal_guard, shards, write_budget  # noqa: E402
+from core import aggregators, fts_rowids, lifecycle, removal_guard, shards, write_budget, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
@@ -163,6 +165,8 @@ class Stats:
         self.budget = {"main": 0, INTERNSHIP_DB: 0}  # pool -> limit in real writes, set by sync()
         self.spent = {"main": 0, INTERNSHIP_DB: 0}  # pool -> static estimate of the ops written
         self.pools: Dict[str, write_budget.Pool] = {}  # pool -> real writes charged (set by sync())
+        self.meters: Dict[str, write_ledger.Meter] = {}  # pool -> its daily ledger key (set by sync())
+        self.ledger = write_ledger.OFF  # ledger state for the line: off | ok | unavailable
         self.dry = False
         self.plan: List[dict] = []
         self.gate: Dict[str, Any] = {}  # {db: Counter} served / withheld by reason (export_d1.route)
@@ -197,7 +201,39 @@ class Stats:
         if self.dry:
             out += " projected_writes=%d projected_writes_internships=%d" % (
                 self.written("main"), self.written(INTERNSHIP_DB))
+        out += " ledger=%s" % self.ledger
+        for pool, suffix in (("main", ""), (INTERNSHIP_DB, "_internships")):
+            if pool in self.meters:
+                out += " " + self.meters[pool].fields(suffix)
         return out
+
+
+def ledger_key(shard: str, pool: str) -> str:
+    """The write-ledger key of one budget pool of one shard's sync."""
+    return "d1:%s:%s" % (shard, pool)
+
+
+def open_ledger(client, dry_run: bool, account_cap: int = write_ledger.ACCOUNT_DAILY_CAP,
+                log=print) -> Optional[write_ledger.Ledger]:
+    """The day's write ledger in write_ledger.DB through ``client`` (None without a client)."""
+    if client is None:
+        return None
+    return write_ledger.Ledger(lambda sql, params: client.query(write_ledger.DB, sql, params)[0],
+                               dry=dry_run, account_cap=account_cap, log=log)
+
+
+def add_ledger_args(ap: argparse.ArgumentParser) -> None:
+    """CLI flags every D1 sync shares for its daily caps (core.write_ledger)."""
+    ap.add_argument("--runs-per-day", type=int, default=1,
+                    help="scheduled runs per UTC day: each budget's daily cap is budget x this (default 1)")
+    ap.add_argument("--account-daily-cap", type=int, default=None,
+                    help="real rows written per UTC day across every sync (default: env %s, else %d)"
+                    % (write_ledger.ACCOUNT_CAP_ENV, write_ledger.ACCOUNT_DAILY_CAP))
+
+
+def ledger_from_args(a: argparse.Namespace, client, log=print) -> Optional[write_ledger.Ledger]:
+    cap = a.account_daily_cap if a.account_daily_cap is not None else write_ledger.account_cap_from_env()
+    return open_ledger(client, a.dry_run, cap, log)
 
 
 def budget_pool(db: str) -> str:
@@ -214,6 +250,17 @@ def pair_key(rec: dict) -> Tuple[str, str]:
     """(org, title), casefolded with whitespace collapsed: one posting repeated per
     location or store shares a key."""
     return _norm(rec.get("org")), _norm(rec.get("title"))
+
+
+def interleave(a: List, b: List) -> List:
+    """a[0], b[0], a[1], b[1], ... then the rest of the longer list. Budgets send a prefix
+    of the plan, so updates (fresher facts on served rows) and inserts (new rows) share
+    every day's budget instead of inserts waiting until the update backlog is gone."""
+    out: List = []
+    for x, y in zip(a, b):
+        out += [x, y]
+    n = min(len(a), len(b))
+    return out + a[n:] + b[n:]
 
 
 def order_inserts(recs: List[dict], served_pairs: set) -> List[dict]:
@@ -339,7 +386,9 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
           now: datetime, foreign: Optional[set] = None, st: Optional["Stats"] = None,
           explained: Optional[Dict[str, Tuple[str, str]]] = None,
           force: bool = False) -> List[Tuple[str, dict, dict]]:
-    """-> ordered [(kind, rec_or_row, ctx)] : deletes, updates, claims, touches, inserts."""
+    """-> ordered [(kind, rec_or_row, ctx)] : deletes, claims, touches, then updates and
+    inserts alternating (``interleave``), so a budget stop never starves new rows behind
+    an update backlog."""
     cur = {r["id"]: r for r in recs}
     explained = explained or {}
     dels, upds, claims, touches, ins = [], [], [], [], []
@@ -412,7 +461,7 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
                             insert=len(ins), update=len(upds), claim=len(claims),
                             touch=len(touches), delete=len(dels), guarded=guarded,
                             delete_split=sp.format(guarded), guarded_sample=sample))
-    return dels + upds + claims + touches + ins
+    return dels + claims + touches + interleave(upds, ins)
 
 
 GUARDED_SAMPLE = 8
@@ -477,13 +526,20 @@ JOB_SHARD_WRITE_ORDER = ("internships", "jobs")
 def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MAX_WRITES,
          now: Optional[datetime] = None, rows: Optional[List[dict]] = None,
          stats: Optional[Stats] = None, log=print, force: bool = False,
-         max_internship_writes: int = DEFAULT_MAX_INTERNSHIP_WRITES) -> Stats:
+         max_internship_writes: int = DEFAULT_MAX_INTERNSHIP_WRITES,
+         ledger: Optional[write_ledger.Ledger] = None, runs_per_day: int = 1) -> Stats:
     """max_writes budgets every DB but internships; max_internship_writes budgets the
-    internships DB alone (see budget_pool)."""
+    internships DB alone (see budget_pool). With a ``ledger`` each pool's budget is also a
+    daily cap (x ``runs_per_day``) under the account cap (core.write_ledger)."""
     st = stats or Stats()
     st.budget = {"main": max_writes, INTERNSHIP_DB: max_internship_writes}
     st.dry = dry_run
-    st.pools = {name: write_budget.Pool(b, dry=dry_run) for name, b in st.budget.items()}
+    st.meters = {name: (ledger.meter(ledger_key(shard, name), b, runs_per_day) if ledger
+                        else write_ledger.unmetered(ledger_key(shard, name), b))
+                 for name, b in st.budget.items()}
+    st.pools = {name: write_budget.Pool(m.budget, dry=dry_run, meter=m) for name, m in st.meters.items()}
+    if ledger is not None:
+        st.ledger = ledger.state
     if dry_run:
         log("d1 sync %s: dry run, real writes projected as est x %.1f (nothing sent)"
             % (shard, write_budget.PRIOR_RATIO))
@@ -565,7 +621,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
             return client.query(title, sql)[1]
         before = getattr(client, "rows_read", 0)
         done = write_budget.run(ops, st.pools[pool], None if dry_run else send, ex.MAX_STMT_BYTES, sent)
-        st.rows_read_writes += getattr(client, "rows_read", 0) - before
+        st.rows_read_writes += getattr(client, "rows_read", 0) - before  # ledger reads included
         st.c[skip_key] += len(plan) - done
         for pl in st.plan:
             if pl["db"] == db:
@@ -573,6 +629,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
                     "delete=%d [%s]"
                     % (shard, db, pl["existing"], pl["current"], pl["owned"], pl["insert"], pl["update"],
                        pl["claim"], pl["touch"], pl["delete"], pl["delete_split"]))
+    if ledger is not None:
+        st.ledger = ledger.state
     return st
 
 
@@ -613,6 +671,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--cleanup", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--force", action="store_true",
                     help="apply removals the delete guard holds back (one reviewed run; XLAKE_RETIRE_FORCE in CI)")
+    add_ledger_args(ap)
     a = ap.parse_args(argv)
     if a.max_internship_writes is None:
         a.max_internship_writes = internship_budget_from_env()
@@ -632,7 +691,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     st = Stats()
     try:
         sync(a.shard, client, a.dry_run, a.max_writes, stats=st, force=a.force,
-             max_internship_writes=a.max_internship_writes)
+             max_internship_writes=a.max_internship_writes, ledger=ledger_from_args(a, client),
+             runs_per_day=a.runs_per_day)
     except Exception as e:  # never fail the leg
         print("::warning::d1 sync %s aborted: %s" % (a.shard, e))
     print(st.line(a.shard))

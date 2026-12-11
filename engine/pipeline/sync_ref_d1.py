@@ -19,7 +19,9 @@ id. D1 is read first: a slug it already serves stays with its id even if the
 registry lost it (a failed registry upload). A live run saves the updated registry before it writes to D1.
 
 Writes stay inside ``--max-writes`` (estimated rows written, indexes included, as
-``sync_d1``); a sharp rise in withdrawals is treated as a bad read and skipped (the
+``sync_d1``; with no FTS here the estimate is about what D1 reports), which is also a
+daily cap held in the D1 write ledger (core.write_ledger, key ``ref:<category>``, every
+sent chunk recorded); a sharp rise in withdrawals is treated as a bad read and skipped (the
 ``sync_d1`` delete guard ratio) unless ``--force``. A shard with no docs is a failed
 read: nothing is synced. ``--dry-run`` writes nothing; without credentials it plans
 against an empty D1. Never fails the leg.
@@ -36,7 +38,7 @@ from typing import Any, Callable, Dict, List, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import lifecycle, shards  # noqa: E402
+from core import lifecycle, shards, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from pipeline import reference_doc as rd  # noqa: E402
@@ -71,6 +73,8 @@ class Stats:
         self.reported = 0
         self.rows_read = 0
         self.d1 = "read"
+        self.ledger = write_ledger.OFF
+        self.meter: Optional[write_ledger.Meter] = None
 
     def line(self, shard: str) -> str:
         return ("ref sync %s: docs=%d changed=%d written=%d rows_read=%d indexable=%d new=%d updated=%d "
@@ -78,7 +82,8 @@ class Stats:
                 "reported_writes=%d d1=%s" % (
                     shard, self.c["docs"], self.changed, self.written, self.rows_read, self.c["indexable"],
                     self.c["new"], self.c["updated"], self.c["withdrawn"], self.c["guarded"],
-                    self.c["skipped_budget"], self.index, self.index_bytes, self.est, self.reported, self.d1))
+                    self.c["skipped_budget"], self.index, self.index_bytes, self.est, self.reported, self.d1)
+                + " ledger=%s" % self.ledger + (" " + self.meter.fields() if self.meter else ""))
 
 
 # --------------------------------------------------------------------------- #
@@ -256,7 +261,10 @@ def read_index_hash(client, title: str, shard: str) -> Optional[str]:
 def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MAX_WRITES,
          now: Optional[datetime] = None, today: Optional[date] = None, rows: Optional[List[dict]] = None,
          registry: Any = None, save_registry: Optional[Callable[[dict], Any]] = None,
-         stats: Optional[Stats] = None, log=print, force: bool = False) -> Stats:
+         stats: Optional[Stats] = None, log=print, force: bool = False,
+         ledger: Optional[write_ledger.Ledger] = None, runs_per_day: int = 1) -> Stats:
+    """With a ``ledger``, ``max_writes`` is also a daily cap (x ``runs_per_day``) under the
+    account cap (core.write_ledger); each sent chunk is recorded there."""
     st = stats or Stats()
     if client is None:
         st.d1 = "unread"
@@ -289,7 +297,12 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
                 raise
             st.d1 = "no_table"
     st.rows_read += getattr(client, "rows_read", 0) - read_before
-    p = plan(shard, rows, registry, existing, today, now_iso, max_writes, force, index_hash, st, log)
+    key = "ref:%s" % shard
+    meter = ledger.meter(key, max_writes, runs_per_day) if ledger else write_ledger.unmetered(key, max_writes)
+    st.meter = meter
+    if ledger is not None:
+        st.ledger = ledger.state
+    p = plan(shard, rows, registry, existing, today, now_iso, meter.budget, force, index_hash, st, log)
     if p is None or dry_run:
         return st
     # The registry is saved before any D1 write: a slug D1 serves is always in it
@@ -300,10 +313,14 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     for chunk in sync_d1._pack(stmts):
         _, w = client.query(title, chunk)
         st.reported += w
+        meter.written(w)  # the plan already fits the budget; recorded so other legs see it
     st.written = len(p["writes"]) + len(p["withdraws"])
     if p["index"]:
         _, w = client.query(title, INDEX_SQL, [shard, p["index"][0], p["index"][1], now_iso])
         st.reported += w
+        meter.written(w)
+    if ledger is not None:
+        st.ledger = ledger.state
     return st
 
 
@@ -314,6 +331,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--max-writes", type=int, default=DEFAULT_MAX_WRITES)
     ap.add_argument("--force", action="store_true",
                     help="apply withdrawals the guard holds back (one reviewed run; XLAKE_RETIRE_FORCE in CI)")
+    sync_d1.add_ledger_args(ap)
     ap.add_argument("--today", default=None, help="YYYY-MM-DD (default: today, UTC)")
     a = ap.parse_args(argv)
     token = sync_d1.clean_token(os.environ.get("CLOUDFLARE_API_TOKEN", ""))
@@ -324,7 +342,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     st = Stats()
     try:
         sync(a.shard, client, a.dry_run, a.max_writes, stats=st, force=a.force,
-             today=date.fromisoformat(a.today) if a.today else None)
+             today=date.fromisoformat(a.today) if a.today else None,
+             ledger=sync_d1.ledger_from_args(a, client), runs_per_day=a.runs_per_day)
     except Exception as e:  # never fail the leg
         print("::warning::ref sync %s aborted: %s" % (a.shard, e))
     print(st.line(a.shard))
