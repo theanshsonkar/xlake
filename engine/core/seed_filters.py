@@ -9,6 +9,7 @@ from typing import List, Optional, Sequence
 from urllib import parse as urlparse
 
 from core.aggregators import is_aggregator_url
+from core.url_clean import clean_url
 from core.serving_quality import is_job_posting_url
 
 _GRANT_GENERIC_NAME_PREFIXES = re.compile(
@@ -197,3 +198,34 @@ def _clean_seed_name(value: object) -> str:
     if name.count("(") > name.count(")"):
         name = name[:name.rfind("(")].rstrip(" -–—:;,.)|[")
     return name
+
+
+def heal_seed_urls(seeds: Sequence[dict]) -> List[dict]:
+    """Seeds whose ``official_url`` carries markdown/punctuation junk, repaired in place of the junk.
+
+    The seed keeps its ``programme_id``/``source_id`` (the id is the row's identity; the clean URL claims it, so
+    the old junk row is never served next to a new one). ``dead_strikes`` earned by the junk URL is dropped: a
+    clean URL gets a fresh read. When the clean URL already belongs to another seed, the junk seed is dropped.
+    """
+    healed: List[dict] = []
+    for seed in seeds:
+        url = seed.get("official_url") if isinstance(seed, dict) else None
+        cleaned = clean_url(url) if isinstance(url, str) else url
+        if cleaned and cleaned != url:
+            seed = dict(seed)
+            seed["official_url"] = cleaned
+            seed.pop("dead_strikes", None)
+            if isinstance(seed.get("allowed_path_hints"), list):
+                seed["allowed_path_hints"] = [clean_url(h) if isinstance(h, str) and h else h
+                                              for h in seed["allowed_path_hints"]]
+        healed.append(seed)
+    claimed = {s["official_url"] for s, o in zip(healed, seeds)
+               if isinstance(s, dict) and s is o and isinstance(s.get("official_url"), str)}
+    out: List[dict] = []
+    for seed, original in zip(healed, seeds):
+        if seed is not original and seed["official_url"] in claimed:
+            continue  # the clean URL is already another seed's
+        if seed is not original:
+            claimed.add(seed["official_url"])
+        out.append(seed)
+    return out

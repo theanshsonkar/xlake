@@ -18,6 +18,7 @@ from datetime import date, datetime, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from core import official_link as ol
+from core.url_clean import find_urls
 
 API_URL = "https://api.nsf.gov/services/v1/awards.json"
 SEED_ORIGIN = "nsf_reu_lead"
@@ -31,8 +32,6 @@ FETCH_BACKOFF_START_DAYS, FETCH_BACKOFF_MAX_DAYS = 1, 30
 _REU_TITLE = re.compile(r"\bREU\s+Sites?\b", re.I)
 _REU_PROGRAM = re.compile(r"UNDERGRAD\w*\s+SITES", re.I)
 _REU_PAGE = re.compile(r"\bREUs?\b|research\s+experiences?\s+(?:for|in)\s+undergraduates?", re.I)
-_URL = re.compile(r"https?://[^\s<>\"')\]]+", re.I)
-_TRAIL = ".,;:!?)]}>'\""
 _WORD = re.compile(r"[a-z0-9]+")
 _STOP = frozenset({"of", "the", "at", "and", "in", "for", "a", "an", "inc", "llc"})
 _GENERIC = frozenset({"university", "college", "institute", "school", "state", "technology", "tech", "research",
@@ -77,8 +76,8 @@ def hint_urls(abstract: Any) -> List[str]:
     """Programme URLs the award abstract names (non-NSF, non-excluded hosts), at most MAX_HINTS. The abstract
     itself is never stored."""
     found: List[str] = []
-    for raw in _URL.findall(str(abstract or "")):
-        url = ol.clean_url(raw.rstrip(_TRAIL))
+    for raw in find_urls(abstract):
+        url = ol.clean_url(raw)
         if not url:
             continue
         host = urllib.parse.urlsplit(url).hostname or ""

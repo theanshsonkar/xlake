@@ -38,6 +38,7 @@ from urllib import parse as urllib_parse
 from urllib import request as urllib_request
 
 from core import robots
+from core.url_clean import clean_url
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -562,13 +563,13 @@ def parse_markdown_links(text: str) -> List[Tuple[str, str]]:
     seen: Set[str] = set()
 
     def add(target: str, title: str) -> None:
-        target = clean_text(target)
+        target = clean_url(clean_text(target))
         if target and target not in seen:
             seen.add(target)
             links.append((target, clean_text(title)))
 
     pattern = re.compile(
-        r"(?<!!)(?:\[([^\]]+)\])\(\s*(?:<([^>]+)>|([^\s)]+))[^)]*\)",
+        r"(?<!!)(?:\[([^\]]+)\])\(\s*(?:<([^>]+)>|((?:[^\s()]|\([^\s()]*\))+))[^)]*\)",
         re.MULTILINE,
     )
     for match in pattern.finditer(text or ""):
@@ -583,7 +584,7 @@ def parse_markdown_links(text: str) -> List[Tuple[str, str]]:
     for target, title in parse_html_links(text or ""):
         add(target, title)
     for match in _BARE_HTTP_URL.finditer(text or ""):
-        target = match.group(0).rstrip(".,;:!?)]}>")
+        target = clean_url(match.group(0))
         add(target, _bare_url_title(text or "", match.start(), match.end()))
     return links
 
@@ -595,7 +596,7 @@ def parse_bare_urls(text: str) -> List[Tuple[str, str]]:
     """Extract bare HTTP(S) URLs from plain-text hub bodies."""
     links: List[Tuple[str, str]] = []
     for match in _BARE_HTTP_URL.finditer(text or ""):
-        target = match.group(0).rstrip(".,;:!?)]}>")
+        target = clean_url(match.group(0))
         if target:
             links.append((target, ""))
     return links
@@ -624,7 +625,7 @@ def parse_csv_links(text: str) -> List[Tuple[str, str]]:
         )
         for cell in url_cells:
             for match in _BARE_HTTP_URL.finditer(cell):
-                target = match.group(0).rstrip(".,;:!?)]}>")
+                target = clean_url(match.group(0))
                 if target and target not in seen:
                     seen.add(target)
                     links.append((target, title))

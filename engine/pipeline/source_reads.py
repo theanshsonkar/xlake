@@ -15,6 +15,7 @@ if __package__ in (None, ""):
 
 from core import read_state  # noqa: E402
 from core.paths import OPERATIONS_DIR  # noqa: E402
+from core.url_clean import is_clean_url  # noqa: E402
 
 # Benchmark category -> observation file written by that category's collector.
 OBSERVATION_FILES = {
@@ -62,7 +63,10 @@ class Reads:
                 with open(path, encoding="utf-8") as handle:
                     observations = json.load(handle)
                 if isinstance(observations, list):
-                    observations = [o for o in observations if isinstance(o, dict)]
+                    # A read of a junk-suffixed URL (markdown dragged in by link extraction) is not a read of
+                    # the real page: the healed URL gets a fresh read instead of inheriting its failures.
+                    observations = [o for o in observations if isinstance(o, dict)
+                                    and is_clean_url(o.get("official_url") or "")]
                     by_source = read_state.latest_by_source(observations)
                     by_url = read_state.latest_by(observations, lambda o: url_key(o.get("official_url")))
             except (OSError, ValueError):

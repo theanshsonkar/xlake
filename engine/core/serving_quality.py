@@ -29,6 +29,8 @@ import unicodedata
 from typing import Dict, Iterable, List, Optional
 from urllib.parse import urlsplit
 
+from core.url_clean import clean_url
+
 # --------------------------------------------------------------------------- #
 # Title / URL gate
 # --------------------------------------------------------------------------- #
@@ -127,7 +129,7 @@ def title_gate(title: object, url: object = None) -> Optional[str]:
     if _bad_host(url):
         return "index_host"
     u = str(url or "")
-    if "**" in u or (u.rstrip().endswith(")") and "(" not in u):
+    if u.strip() != clean_url(u) or "**" in u:
         return "malformed_url"
     if is_github_list_url(u):
         return "github_list_url"

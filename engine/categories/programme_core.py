@@ -26,7 +26,7 @@ from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
 from core import read_state
-from core.seed_filters import _merge_seed_filter_reason, non_page_host_reason
+from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
     APPLICANT_ACTION_TOKENS,
     APPLICANT_DEADLINE_TOKENS,
@@ -140,6 +140,7 @@ def load_generated_seeds(stem: str) -> tuple:
         seeds.extend(loaded)
     if not seeds:
         return ()
+    seeds = heal_seed_urls(seeds)
     for index, seed in enumerate(seeds):
         optional_fields = {"first_seen", "last_seen", "added_at", "generated_at", "needs_page_noun", "dead_strikes", "tech_ok",
                            "source_kind", "discovered_from"} | set(PASSTHROUGH_SEED_FIELDS)
@@ -2291,6 +2292,11 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
     records, observed = list(records), list(observations)
     for record in records:
         old = programme_rows.get(record["programme_id"])
+        if old and old.get("official_url") != record.get("official_url"):
+            # The row moved to a new URL (e.g. a junk-suffixed link healed): the old URL's dead/blocked marks
+            # say nothing about the new one.
+            old.pop("link_fail_count", None)
+            old.pop("read_blocked", None)
         # An uncertain parse is not evidence that an existing live row ended.
         # Keep the prior row untouched; new uncertain seeds are retained but
         # explicitly non-live until a status is confirmed.
@@ -2752,6 +2758,11 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
             else:
                 if seed.get("needs_page_noun"):
                     delta["page_noun_accepted"] += 1
+                if html:
+                    # A generic link-text name ("Apply / details") is replaced by the page's own programme name.
+                    named = page_subject.name_for_generic_seed(seed.get("programme_name"), html)
+                    if named != seed.get("programme_name"):
+                        seed = dict(seed, programme_name=named)
                 record, observation = parse_programme(seed, html, checked_at, final_url, config=config)
                 if out["fetch_succeeded"]:
                     first_record = record

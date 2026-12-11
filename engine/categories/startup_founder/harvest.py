@@ -35,6 +35,7 @@ from urllib import parse as urllib_parse
 from urllib import request as urllib_request
 
 from core import robots
+from core.url_clean import clean_url
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -496,11 +497,11 @@ def parse_html_links(text: str) -> List[Tuple[str, str]]:
 def parse_markdown_links(text: str) -> List[Tuple[str, str]]:
     links: List[Tuple[str, str]] = []
     pattern = re.compile(
-        r"(?<!!)(?:\[([^\]]+)\])\(\s*(?:<([^>]+)>|([^\s)]+))[^)]*\)",
+        r"(?<!!)(?:\[([^\]]+)\])\(\s*(?:<([^>]+)>|((?:[^\s()]|\([^\s()]*\))+))[^)]*\)",
         re.MULTILINE,
     )
     for match in pattern.finditer(text):
-        target = match.group(2) or match.group(3) or ""
+        target = clean_url(match.group(2) or match.group(3) or "")
         links.append((target, clean_text(match.group(1))))
     return links
 
