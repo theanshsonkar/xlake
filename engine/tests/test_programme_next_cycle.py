@@ -37,9 +37,16 @@ class NextCycleTests(unittest.TestCase):
         hint = enrich.next_cycle_hint("Applications will reopen in January 2027.", date(2026, 2, 1), date(2026, 10, 19))
         self.assertIn("January 2027", hint)
 
-    def test_pdf_deadline_link_is_application_url(self):
-        links = [("Application deadlines (PDF)", "/files/deadlines.pdf")]
-        self.assertEqual(enrich.find_pdf_application_doc(links, "https://x.edu/a")[1], "https://x.edu/files/deadlines.pdf")
+    def test_label_matched_pdf_is_never_the_application_url(self):
+        html = ('<html><body><h1>X Summer Research Programme</h1>'
+                '<a href="/files/Notification_of_Holidays_2026.pdf">Notification of holidays</a>'
+                '<a href="https://www.sf.gov/files/FCO%20poster.pdf">Fair Chance Ordinance notification</a>'
+                '</body></html>')
+        text = "X Summer Research Programme"
+        links = [("Notification of holidays", "/files/Notification_of_Holidays_2026.pdf"),
+                 ("Fair Chance Ordinance notification", "https://www.sf.gov/files/FCO%20poster.pdf")]
+        out = enrich.enrich_fields(html, text, "https://x.edu/a", links=links)
+        self.assertNotIn("application_url", out)
 
 
 class DetailExtractorTests(unittest.TestCase):
