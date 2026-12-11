@@ -54,6 +54,13 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "scholarship-cfl-scholarship": {
+  "outcome": "found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "url": "https://www.jkcf.org/our-scholarships/young-scholars-program/how-to-apply/"
+ },
  "scholarship-cls": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -86,8 +93,9 @@
  },
  "scholarship-daad": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
  },
  "scholarship-daad-epos": {
   "outcome": "not_found",
