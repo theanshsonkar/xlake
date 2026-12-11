@@ -631,6 +631,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-bench-www-iie-org-84c6e9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "scholarships-bench-www-jnmf-in-9a6f7f": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -647,6 +653,13 @@
   "outcome": "blocked",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-10",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarships-bench-www-law-ox-ac-uk-ad9824": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
   "method": 2,
   "fail_count": 1
  },
