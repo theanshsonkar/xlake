@@ -158,7 +158,7 @@ class SyncD1Test(unittest.TestCase):
     def test_main_passes_internship_budget(self):
         seen = {}
 
-        def fake_sync(shard, client, dry_run, max_writes, stats=None, force=False, max_internship_writes=None):
+        def fake_sync(shard, client, dry_run, max_writes, stats=None, force=False, max_internship_writes=None, **kw):
             seen.update(max_writes=max_writes, intern=max_internship_writes)
             stats.budget = {"main": max_writes, "internships": max_internship_writes}
             return stats
@@ -699,6 +699,28 @@ class DeleteGuardTest(unittest.TestCase):
         from pipeline import sync_d1 as sd
         self.assertIn("status", sd.READ_COLS)
         self.assertIn("deadline", sd.READ_COLS)
+
+
+class InterleaveTest(unittest.TestCase):
+    def test_alternates_then_appends_the_rest(self):
+        from pipeline.sync_d1 import interleave
+        self.assertEqual(interleave([1, 2, 3], ["a"]), [1, "a", 2, 3])
+        self.assertEqual(interleave([1], ["a", "b", "c"]), [1, "a", "b", "c"])
+        self.assertEqual(interleave([], ["a"]), ["a"])
+        self.assertEqual(interleave([1, 2], []), [1, 2])
+
+
+
+class FairOrderTest(SyncD1Test):
+    """A budget that covers only part of the plan still lets new rows in."""
+
+    def test_budget_stop_splits_between_updates_and_inserts(self):
+        self.run_sync([job(i) for i in range(4)], max_writes=10000)
+        changed = [job(i, title="Senior Software Engineer %d" % i) for i in range(4)]  # 4 updates
+        fresh = [job(i, company_name="Newco") for i in range(10, 14)]  # 4 inserts
+        upd = math.ceil(4 * write_budget.PRIOR_RATIO)  # an update with an FTS refresh, est 4
+        s = self.run_sync(changed + fresh, max_writes=2 * (upd + ONE_INSERT))
+        self.assertEqual((s.c["updated"], s.c["inserted"]), (2, 2))
 
 
 if __name__ == "__main__":

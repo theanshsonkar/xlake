@@ -1,10 +1,13 @@
 """Publish crawler starting-point pages to the `pages` table in D1 (default host db: xlake-community;
 the free plan allows only 10 databases, so pages share the community db like the API key tables).
 
-    python3 -m pipeline.sync_pages_d1 --in <crawl-result dir> [--dry-run] [--max-writes 4000] [--db xlake-community]
-        [--pending DIR] [--write-pending]
+    python3 -m pipeline.sync_pages_d1 --in <crawl-result dir> [--dry-run] [--max-writes 2000] [--db xlake-community]
+        [--pending DIR] [--write-pending] [--runs-per-day N] [--account-daily-cap N]
 
 Incremental: only this run's rows are read/written (never a full replace). Always exits 0.
+The budget is in rows written as D1 reports them, enforced while sending (core.write_budget,
+as sync_d1), and is a daily cap held in the D1 write ledger (core.write_ledger, key
+``pages:<db>``). Ops the budget leaves out are deferred to the pending file.
 """
 from __future__ import annotations
 
@@ -19,10 +22,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import fts_rowids  # noqa: E402
+from core import fts_rowids, write_budget, write_ledger  # noqa: E402
 from crawler import pagerow  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
-from pipeline.sync_d1 import API, COST, TOUCH_AFTER, Client, D1Error, _pack, _parse, clean_token  # noqa: E402
+from pipeline.sync_d1 import (API, COST, TOUCH_AFTER, Client, D1Error, _parse, add_ledger_args,  # noqa: E402
+                              clean_token, ledger_from_args)
 
 COLUMNS = ("id", "url", "site", "title", "org", "kind", "tags", "status", "status_quote", "deadline",
            "summary", "language", "funding_date", "funding_quote", "funding_proof",
@@ -33,6 +37,7 @@ FTS_TABLE = "pages_fts"  # id is UNINDEXED: delete its rows by rowid (core.fts_r
 PENDING_FILE = "pages-pending.jsonl"
 PENDING_CAP = 50000
 PROGRAMME_KINDS = ("fellowship", "scholarship", "grant", "internship", "hackathon", "accelerator")
+DEFAULT_MAX_WRITES = 2000  # real rows written per run (indexes and FTS included)
 CHUNK = 90  # D1 allows 100 bound parameters per statement
 
 SCHEMA = [
@@ -68,19 +73,27 @@ class Stats:
     def __init__(self):
         self.rows = 0
         self.c = dict(insert=0, update=0, touch=0, delete=0, deferred=0)
-        self.writes = 0
-        self.reported = 0
+        self.writes = 0  # static estimate (sync_d1.COST) of the ops sent
+        self.reported = 0  # rows written as D1 reported them (dry run: projected, see write_budget)
+        self.budget = 0
+        self.ledger = write_ledger.OFF
+        self.meter: Optional[write_ledger.Meter] = None
         self.pending: List[dict] = []
+        self.originals: Dict[str, dict] = {}  # id -> the input row (deferred rows go to pending as-is)
         self.rows_read = 0  # D1 rows scanned reading the run's existing rows (billed; Client.rows_read)
         self.rows_read_fts_map = 0  # rows scanned reading the FTS id -> rowid map (core.fts_rowids)
         self.rows_read_writes = 0  # rows D1 charged as read while running the write statements
 
     def line(self, dry: bool) -> str:
-        return ("pages sync: rows=%d insert=%d update=%d touch=%d delete=%d deferred=%d writes=%d pending=%d "
-                "rows_read=%d rows_read_fts_map=%d rows_read_writes=%d dry_run=%s" % (
-                    self.rows, self.c["insert"], self.c["update"], self.c["touch"], self.c["delete"],
-                    self.c["deferred"], self.writes, len(self.pending), self.rows_read, self.rows_read_fts_map,
-                    self.rows_read_writes, str(bool(dry)).lower()))
+        out = ("pages sync: rows=%d insert=%d update=%d touch=%d delete=%d deferred=%d writes=%d %s=%d budget=%d "
+               "pending=%d rows_read=%d rows_read_fts_map=%d rows_read_writes=%d dry_run=%s ledger=%s" % (
+                   self.rows, self.c["insert"], self.c["update"], self.c["touch"], self.c["delete"],
+                   self.c["deferred"], self.writes, "projected_writes" if dry else "reported_writes",
+                   self.reported, self.budget, len(self.pending), self.rows_read, self.rows_read_fts_map,
+                   self.rows_read_writes, str(bool(dry)).lower(), self.ledger))
+        if self.meter is not None:
+            out += " " + self.meter.fields()
+        return out
 
 
 def value_group(r: Dict[str, Any]) -> int:
@@ -177,8 +190,14 @@ def _read_existing(client, db: str, ids: List[str]) -> Dict[str, dict]:
     return out
 
 
-def plan(rows: List[dict], dead_ids: List[str], existing: Dict[str, dict],
-         max_writes: int) -> Tuple[List[Tuple[str, dict, str]], Stats]:
+def op_cost(kind: str, r: Dict[str, Any]) -> int:
+    """Static estimated rows written for one op (an update without FTS: 3)."""
+    return 3 if (kind == "update" and not r.get("_fts")) else COST[kind]
+
+
+def plan(rows: List[dict], dead_ids: List[str], existing: Dict[str, dict]) -> Tuple[List[Tuple[str, dict, str]], Stats]:
+    """-> (ordered ops [(kind, db row, hash)]: deletes, updates, touches, inserts (best first), Stats).
+    The budget is applied while sending (``sync``)."""
     st = Stats()
     st.rows = len(rows)
     items: List[Tuple[str, dict, str]] = []
@@ -206,20 +225,8 @@ def plan(rows: List[dict], dead_ids: List[str], existing: Dict[str, dict],
     ins.sort(key=lambda it: it[1].get("last_checked") or "", reverse=True)
     ins.sort(key=lambda it: value_group(it[1]))
     items += upd + touch + ins
-    kept: List[Tuple[str, dict, str]] = []
-    cost_total = 0
-    for kind, r, h in items:
-        cost = 3 if (kind == "update" and not r.get("_fts")) else COST[kind]
-        if cost_total + cost > max_writes:
-            st.c["deferred"] += 1
-            if kind != "delete":
-                st.pending.append(orig[r["id"]])
-            continue
-        cost_total += cost
-        st.c[kind] += 1
-        kept.append((kind, r, h))
-    st.writes = cost_total
-    return kept, st
+    st.originals = orig
+    return items, st
 
 
 def ensure_db(client, name: str) -> None:
@@ -235,8 +242,11 @@ def ensure_db(client, name: str) -> None:
 
 
 def sync(rows: List[dict], dead_ids: List[str], client, db: str = "xlake-community", dry_run: bool = False,
-         max_writes: int = 4000, log=print,
-         pending_rows: Optional[List[dict]] = None) -> Stats:
+         max_writes: int = DEFAULT_MAX_WRITES, log=print,
+         pending_rows: Optional[List[dict]] = None,
+         ledger: Optional[write_ledger.Ledger] = None, runs_per_day: int = 1) -> Stats:
+    """``max_writes`` is in real rows written; with a ``ledger`` it is also a daily cap
+    (x ``runs_per_day``) under the account cap (core.write_ledger)."""
     if not rows:
         log("pages sync: 0 rows, treating as failed read; nothing synced")
         return Stats()
@@ -260,7 +270,7 @@ def sync(rows: List[dict], dead_ids: List[str], client, db: str = "xlake-communi
             existing = _read_existing(client, db, ids)
         except D1Error as e:  # db or table not created yet: everything is new
             log("pages sync: dry-run could not read %s (%s); assuming empty" % (db, str(e)[:80]))
-    items, st = plan(rows, dead_ids, existing, max_writes)
+    items, st = plan(rows, dead_ids, existing)
     st.rows_read = getattr(client, "rows_read", 0) - read_before
     fts_map: Dict[str, List[int]] = {}
     if any(needs_fts_delete(kind, r) for kind, r, _ in items):
@@ -268,15 +278,30 @@ def sync(rows: List[dict], dead_ids: List[str], client, db: str = "xlake-communi
         # A bounded read (one pass of pages_fts), in dry runs too so they report the real cost.
         fts_map = fts_rowids.read_map(lambda sql, params: client.query(db, sql, params)[0], FTS_TABLE)
         st.rows_read_fts_map = getattr(client, "rows_read", 0) - before
+    key = "pages:%s" % db
+    meter = ledger.meter(key, max_writes, runs_per_day) if ledger else write_ledger.unmetered(key, max_writes)
+    st.meter, st.budget = meter, meter.budget
+    pool = write_budget.Pool(meter.budget, dry=dry_run, meter=meter)
+    ops = [(op_cost(kind, r), _sql(kind, r, h, fts_map)) for kind, r, h in items]
+
+    def sent(i: int, j: int) -> None:
+        for k in range(i, j):
+            st.c[items[k][0]] += 1
+            st.writes += ops[k][0]
+
+    def send(sql: str) -> int:
+        return client.query(db, sql)[1]
+    before = getattr(client, "rows_read", 0)
+    done = write_budget.run(ops, pool, None if dry_run else send, ex.MAX_STMT_BYTES, sent)
     if not dry_run:
-        before = getattr(client, "rows_read", 0)
-        stmts: List[str] = []
-        for kind, r, h in items:
-            stmts.extend(_sql(kind, r, h, fts_map))
-        for chunk in _pack(stmts):
-            _, w = client.query(db, chunk)
-            st.reported += w
-        st.rows_read_writes = getattr(client, "rows_read", 0) - before
+        st.rows_read_writes = getattr(client, "rows_read", 0) - before  # ledger reads included
+    st.reported = pool.written
+    for kind, r, _ in items[done:]:
+        st.c["deferred"] += 1
+        if kind != "delete":
+            st.pending.append(st.originals[r["id"]])
+    if ledger is not None:
+        st.ledger = ledger.state
     return st
 
 
@@ -284,10 +309,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--in", dest="inp", required=True)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--max-writes", type=int, default=4000)
+    ap.add_argument("--max-writes", type=int, default=DEFAULT_MAX_WRITES,
+                    help="real rows written per run (default %d)" % DEFAULT_MAX_WRITES)
     ap.add_argument("--db", default="xlake-community")
     ap.add_argument("--pending", default=None, help="dir holding pages-pending.jsonl (deferred rows)")
     ap.add_argument("--write-pending", action="store_true", help="write the pending file even in --dry-run")
+    add_ledger_args(ap)
     a = ap.parse_args(argv)
     st = Stats()
     try:
@@ -295,7 +322,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         token = clean_token(os.environ.get("CLOUDFLARE_API_TOKEN", ""))
         client = Client(token, os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")) if token else None
         pend = load_pending(a.pending)
-        st = sync(rows, dead, client, a.db, a.dry_run, a.max_writes, pending_rows=pend)
+        st = sync(rows, dead, client, a.db, a.dry_run, a.max_writes, pending_rows=pend,
+                  ledger=ledger_from_args(a, client), runs_per_day=a.runs_per_day)
         if a.pending and client is not None and rows and (not a.dry_run or a.write_pending):
             write_pending(a.pending, st.pending)
     except Exception as e:  # never fail the workflow
