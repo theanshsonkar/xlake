@@ -149,6 +149,7 @@ def fetcher(pages, calls=None):
 def recover(rows, pages, calls=None, **kw):
     kw.setdefault("cap", 60)
     kw.setdefault("now", NOW)
+    kw.setdefault("resolve", lambda host: False)  # offline: no guessed event domain exists
     return run.recover(rows, "hackathons", fetch=fetcher(pages, calls), delay=0, **kw)
 
 
@@ -287,7 +288,7 @@ class Runner(unittest.TestCase):
         rows = [devpost_row(i) for i in range(3)]
         refused = {r["application_url"]: (403, r["application_url"], "Just a moment...", "http_403") for r in rows}
         line = run.summary_line("hackathons", recover(rows, refused))
-        for key in ("retry_backoff=0", "host_blocked=1", "fetch_failed=2",
+        for key in ("retry_backoff=0", "no_candidate=1", "guess_no_dns=3", "fetch_failed=2",
                     "fail_hosts=devpost.com:2(http_403)", "blocked_hosts=devpost.com"):
             self.assertIn(key, line)
 
@@ -355,14 +356,30 @@ class HostRefusal(unittest.TestCase):
         calls = []
         counts = recover(rows, refused, calls)
         self.assertEqual(len(calls), 2)
-        self.assertEqual((counts["fetch_failed"], counts["host_blocked"], counts["fetches"]), (2, 3, 2))
+        self.assertEqual((counts["fetch_failed"], counts["host_blocked"], counts["fetches"]), (2, 0, 2))
         self.assertEqual(counts["blocked_hosts"], ["devpost.com"])
         self.assertEqual(counts["fail_hosts"], [("devpost.com", 2, "http_403")])
         self.assertEqual(rows[0]["official_link"]["reason"], "http_403")
+        # Listing not read, but every guessed event domain was looked up and none exists.
+        self.assertEqual((counts["no_candidate"], counts["guess_no_dns"]), (3, 5))
         for row in rows[2:]:
-            self.assertNotIn("official_link", row)  # not read: no outcome, next run tries again
+            rec = row["official_link"]
+            self.assertEqual((rec["outcome"], rec["reason"], rec["retry_after"]),
+                             ("no_candidate", "listing_host_blocked", "2027-01-05"))
             self.assertTrue(A.aggregator_only(row))
             self.assertEqual(row["lifecycle"], "open")
+
+    def test_blocked_listing_with_guesses_unchecked_keeps_no_record(self):
+        rows = [devpost_row(i) for i in range(3)]
+        refused = {r["application_url"]: (403, r["application_url"], "", "http_403") for r in rows}
+        old = run.GUESS_DNS_CAP
+        try:
+            run.GUESS_DNS_CAP = 0
+            counts = recover(rows, refused)
+        finally:
+            run.GUESS_DNS_CAP = old
+        self.assertEqual((counts["fetch_failed"], counts["host_blocked"]), (2, 1))
+        self.assertNotIn("official_link", rows[2])  # not read: no outcome, next run tries again
 
     def test_other_domains_still_get_the_budget(self):
         rows = [devpost_row(i) for i in range(4)] + [hack_row()]
@@ -370,14 +387,14 @@ class HostRefusal(unittest.TestCase):
         pages.update({rows[4]["application_url"]: LISTING, "https://acme.dev/codestorm": OFFICIAL_PAGE,
                       "https://www.acmelabs.io/": "<p>Acme Labs home</p>"})
         counts = recover(rows, pages, cap=5)  # 2 refused + listing + 2 candidates
-        self.assertEqual((counts["confirmed"], counts["host_blocked"], counts["deferred"]), (1, 2, 0))
+        self.assertEqual((counts["confirmed"], counts["no_candidate"], counts["deferred"]), (1, 2, 0))
 
     def test_429_blocks_at_once(self):
         rows = [devpost_row(i) for i in range(3)]
         pages = {r["application_url"]: (429, r["application_url"], "", "http_429") for r in rows}
         calls = []
         counts = recover(rows, pages, calls)
-        self.assertEqual((len(calls), counts["host_blocked"]), (1, 2))
+        self.assertEqual((len(calls), counts["fetch_failed"], counts["no_candidate"]), (1, 1, 2))
 
     def test_403_on_a_domain_that_also_served_a_page_is_not_blocked(self):
         rows = [devpost_row(i) for i in range(4)]
