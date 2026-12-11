@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, lifecycle, removal_guard, shards, write_budget  # noqa: E402
+from core import aggregators, fts_rowids, lifecycle, removal_guard, shards, write_budget  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
@@ -36,6 +36,7 @@ TOUCH_AFTER_JOBS = timedelta(hours=72)
 NULL_SRC_MAX_AGE = timedelta(days=7)
 COST = {"insert": 9, "update": 4, "touch": 1, "delete": 9, "claim": 4}
 FTS_SRC = ("title", "org", "location", "skills")
+FTS_TABLE = "opportunities_fts"  # id is UNINDEXED: delete its rows by rowid (core.fts_rowids)
 READ_COLS = ("id", "h", "src", "last_checked", "status", "deadline") + FTS_SRC  # status/deadline: removal guard
 PAGE = 2000
 # Never trust a sharp drop in what is served: if one run would remove more than this share
@@ -167,6 +168,8 @@ class Stats:
         self.gate: Dict[str, Any] = {}  # {db: Counter} served / withheld by reason (export_d1.route)
         self.est = 0
         self.rows_read = 0  # D1 rows scanned by this sync's reads (billed; see Client.rows_read)
+        self.rows_read_fts_map = 0  # rows scanned reading the FTS id -> rowid map (core.fts_rowids)
+        self.rows_read_writes = 0  # rows D1 charged as read while running the write statements
 
     def written(self, pool: str) -> int:
         """Real writes charged to a pool: reported by D1, or projected in a dry run."""
@@ -186,11 +189,11 @@ class Stats:
     def line(self, shard: str) -> str:
         out = ("d1 sync %s: %s est_writes=%d est_writes_internships=%d budget=%d budget_internships=%d "
                "reported_writes=%d reported_writes_internships=%d write_ratio=%s write_ratio_internships=%s "
-               "rows_read=%d" % (
+               "rows_read=%d rows_read_fts_map=%d rows_read_writes=%d" % (
                    shard, " ".join("%s=%d" % kv for kv in self.c.items()), self.est, self.spent[INTERNSHIP_DB],
                    self.budget["main"], self.budget[INTERNSHIP_DB], self.reported,
                    0 if self.dry else self.written(INTERNSHIP_DB), self.ratio("main"), self.ratio(INTERNSHIP_DB),
-                   self.rows_read))
+                   self.rows_read, self.rows_read_fts_map, self.rows_read_writes))
         if self.dry:
             out += " projected_writes=%d projected_writes_internships=%d" % (
                 self.written("main"), self.written(INTERNSHIP_DB))
@@ -431,12 +434,20 @@ def guarded_sample(sp, explained: Dict[str, Tuple[str, str]], existing: Dict[str
     return out
 
 
-def _sql_for(kind: str, shard: str, item: dict, ctx: dict) -> List[str]:
+def needs_fts_delete(kind: str, ctx: dict) -> bool:
+    """A removal, or an update that changes FTS text: its old FTS rows must go."""
+    return kind == "delete" or (kind == "update" and bool(ctx.get("fts")))
+
+
+def _sql_for(kind: str, shard: str, item: dict, ctx: dict,
+             fts_map: Dict[str, List[int]]) -> List[str]:
+    """``fts_map`` is the DB's FTS id -> rowids (core.fts_rowids.read_map); FTS rows are
+    deleted by rowid only, never filtered by the UNINDEXED id (a full scan)."""
     lit = ex.lit
     if kind == "delete":
         i = lit(item["id"])
-        return ["DELETE FROM opportunities WHERE id = %s AND (src = %s OR src IS NULL);" % (i, lit(shard)),
-                "DELETE FROM opportunities_fts WHERE id = %s;" % i]
+        return (["DELETE FROM opportunities WHERE id = %s AND (src = %s OR src IS NULL);" % (i, lit(shard))]
+                + fts_rowids.delete_sql(FTS_TABLE, i, fts_map.get(item["id"], [])))
     i = lit(item["id"])
     if kind == "touch":
         return ["UPDATE opportunities SET last_checked = %s WHERE id = %s;" % (lit(item["last_checked"]), i)]
@@ -444,8 +455,8 @@ def _sql_for(kind: str, shard: str, item: dict, ctx: dict) -> List[str]:
         sets = ", ".join("%s = %s" % (c, lit(item[c])) for c in ex.COLUMNS if c != "id")
         sets += ", src = %s, h = %s" % (lit(shard), lit(ctx["h"]))
         out = ["UPDATE opportunities SET %s WHERE id = %s;" % (sets, i)]
-        if kind == "update" and ctx.get("fts"):
-            out.append("DELETE FROM opportunities_fts WHERE id = %s;" % i)
+        if needs_fts_delete(kind, ctx):
+            out += fts_rowids.delete_sql(FTS_TABLE, i, fts_map.get(item["id"], []))
             out.append(_fts_insert(item))
         return out
     cols = ", ".join(ex.COLUMNS) + ", src, h"
@@ -454,7 +465,8 @@ def _sql_for(kind: str, shard: str, item: dict, ctx: dict) -> List[str]:
 
 
 def _fts_insert(rec: dict) -> str:
-    return "INSERT INTO opportunities_fts (%s) VALUES (%s);" % (
+    return "INSERT INTO %s (%s) VALUES (%s);" % (
+        FTS_TABLE,
         ", ".join(ex.FTS_COLUMNS),
         ", ".join(ex.lit(rec["id"] if c == "id" else ex._fts_text(rec, c)) for c in ex.FTS_COLUMNS))
 
@@ -535,7 +547,13 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
             for item in dels:
                 t, why = explained.get(item["id"], (item.get("title") or "", "missing_from_shard"))
                 log("d1 remove %s/%s: %s | %s | %s" % (shard, db, item["id"], str(t)[:60], why))
-        ops = [(op_cost(kind, ctx), _sql_for(kind, shard, item, ctx)) for kind, item, ctx in plan]
+        fts_map: Dict[str, List[int]] = {}
+        if client is not None and any(needs_fts_delete(kind, ctx) for kind, _, ctx in plan):
+            before = getattr(client, "rows_read", 0)
+            fts_map = fts_rowids.read_map(lambda sql, params, title=title: client.query(title, sql, params)[0],
+                                          FTS_TABLE)  # a bounded read: in dry runs too, to report the real cost
+            st.rows_read_fts_map += getattr(client, "rows_read", 0) - before
+        ops = [(op_cost(kind, ctx), _sql_for(kind, shard, item, ctx, fts_map)) for kind, item, ctx in plan]
 
         def sent(i: int, j: int, plan=plan, ops=ops, pool=pool) -> None:
             for k in range(i, j):
@@ -545,7 +563,9 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
 
         def send(sql: str, title=title) -> int:
             return client.query(title, sql)[1]
+        before = getattr(client, "rows_read", 0)
         done = write_budget.run(ops, st.pools[pool], None if dry_run else send, ex.MAX_STMT_BYTES, sent)
+        st.rows_read_writes += getattr(client, "rows_read", 0) - before
         st.c[skip_key] += len(plan) - done
         for pl in st.plan:
             if pl["db"] == db:

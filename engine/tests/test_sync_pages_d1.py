@@ -167,5 +167,67 @@ class T(unittest.TestCase):
         self.assertIn("rows=0", buf.getvalue())
 
 
+
+class CountingFake(Fake):
+    """Bills reads like D1: each returned SELECT row 1, each write chunk 1."""
+
+    def __init__(self):
+        super().__init__()
+        self.rows_read = 0
+
+    def query(self, db, sql, params=None):
+        rows, w = super().query(db, sql, params)
+        self.rows_read += len(rows) if params is not None else (0 if sql.startswith("CREATE") else 1)
+        return rows, w
+
+
+class FtsDeleteByRowidTest(unittest.TestCase):
+    """pages_fts.id is UNINDEXED: FTS rows are deleted by rowid (core.fts_rowids)."""
+
+    def run_sync(self, f, rows, dead=(), **kw):
+        return sp.sync(rows, list(dead), f, log=lambda *_: None, **kw)
+
+    def map_reads(self, f):
+        return [c for c in f.calls if c.startswith("SELECT") and "pages_fts" in c]
+
+    def test_delete_and_update_by_every_rowid(self):
+        f = CountingFake()
+        self.run_sync(f, [row(1), row(2), row(3)])
+        for i in ("page:001", "page:002"):
+            f.con.execute("INSERT INTO pages_fts (id, title) VALUES (?, 'dup')", [i])
+        rowids = {i: sorted(r for (r,) in q(f, "SELECT rowid FROM pages_fts WHERE id = ?", [i]))
+                  for i in ("page:001", "page:002")}
+        f.calls = []
+        later = "2026-11-16T00:00:00+00:00"
+        st = self.run_sync(f, [row(1, title="Changed", last_checked=later), row(3)], dead=["page:002"])
+        self.assertEqual((st.c["update"], st.c["delete"]), (1, 1))
+        sql = "\n".join(f.writes())
+        self.assertNotRegex(sql, r"_fts WHERE id")
+        for i in ("page:001", "page:002"):
+            for r in rowids[i]:
+                self.assertIn("DELETE FROM pages_fts WHERE rowid = %d AND id = '%s';" % (r, i), sql)
+        self.assertEqual(sorted(q(f, "SELECT id, title FROM pages_fts")),
+                         [("page:001", "Changed"), ("page:003", "Fellowship 3")])
+        self.assertEqual(len(self.map_reads(f)), 1)
+        # read phase: 3 existing rows; map: 5 FTS rows; writes: 1 chunk
+        self.assertEqual((st.rows_read, st.rows_read_fts_map, st.rows_read_writes), (3, 5, 1))
+        self.assertIn("rows_read=3 rows_read_fts_map=5 rows_read_writes=1", st.line(False))
+
+    def test_no_fts_delete_op_no_map_read(self):
+        f = Fake()
+        self.run_sync(f, [row(1)])
+        self.run_sync(f, [row(1, status="closed"), row(2)])  # update without FTS change + insert
+        self.assertEqual(self.map_reads(f), [])
+
+    def test_dry_run_reads_map_writes_nothing(self):
+        f = CountingFake()
+        self.run_sync(f, [row(1)])
+        f.calls = []
+        st = self.run_sync(f, [row(1)], dead=["page:001"], dry_run=True)
+        self.assertEqual(f.writes(), [])
+        self.assertEqual(len(self.map_reads(f)), 1)
+        self.assertEqual((st.rows_read_fts_map, st.rows_read_writes), (1, 0))
+
+
 if __name__ == "__main__":
     unittest.main()
