@@ -44,6 +44,7 @@ from urllib.parse import urlsplit
 
 from core import name_match
 from core.opportunity_text import _clean_quote
+from core.serving_quality import title_gate
 
 REASON = "page_about_other_programme"
 FIELD = "page_subject"
@@ -112,6 +113,38 @@ def headings(html: str) -> Tuple[str, str]:
         pass
     parser.finish()
     return parser.title, parser.h1
+
+
+_CALL_TO_ACTION = re.compile(
+    r"^(?:apply|become|join|learn|get|why|how|what|about|welcome|meet|explore|see|view|start|sign|register)\b", re.I)
+_NAME_MAX = 80
+
+
+def name_from_headings(title: str, h1: str) -> Optional[str]:
+    """The programme's own name from a page's h1 / <title> segments, or None.
+
+    For a seed whose name is generic ("Apply / details", "Overview": link text from a hub). The h1 is tried first,
+    then each <title> segment ("Become a Fellow | Horizon Fellowship" -> "Horizon Fellowship"). A segment counts
+    only when it passes the serving title gate, names a programme (a programme noun), is not a site or
+    organisation name and is not a call to action. None when no heading does: the generic name then stays and
+    the serving gate withholds it, never an invented name.
+    """
+    for segment in [h1] + _SPLIT.split(title or ""):
+        name = re.sub(r"\s+", " ", segment or "").strip(" .:-–—|")
+        if not (4 <= len(name) <= _NAME_MAX) or title_gate(name) or _CALL_TO_ACTION.match(name):
+            continue
+        words = set(name_match.tokens(name))
+        if words & _PROGRAMME_NOUNS and not words & _SITE_WORDS:
+            return name
+    return None
+
+
+def name_for_generic_seed(name: object, html: str) -> str:
+    """``name`` unchanged unless the serving gate calls it generic and the page's headings name the programme."""
+    current = str(name or "")
+    if title_gate(current) != "generic_title":
+        return current
+    return name_from_headings(*headings(html)) or current
 
 
 def _url_key(url: object) -> str:

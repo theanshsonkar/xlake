@@ -67,8 +67,10 @@ GENERIC_NAMES = frozenset({
 })
 from core import pagetext
 from core.aggregators import is_aggregator_url
+from core.url_clean import clean_url
 from core.serving_quality import is_job_posting_url
 from core.seed_filters import (  # noqa: F401 - re-exported for existing callers
+    heal_seed_urls,
     _ADMISSION_CURRENT_YEAR,
     _ADMISSION_STALE_MARKER,
     _ADMISSION_YEAR,
@@ -757,7 +759,7 @@ _FILTER_COUNTERS = {
 def _normalise_url(value: object) -> Optional[str]:
     if not isinstance(value, str):
         return None
-    parsed = research_harvest.parse_http_url(value.strip())
+    parsed = research_harvest.parse_http_url(clean_url(value))
     if parsed is None:
         return None
     host = (parsed.hostname or "").lower().rstrip(".")
@@ -1140,7 +1142,7 @@ def merge_generated_seeds(
                 loaded = json.load(handle)
             if not isinstance(loaded, list) or not all(isinstance(item, dict) for item in loaded):
                 raise ValueError("generated seeds must be a list of objects")
-            existing = loaded
+            existing = heal_seed_urls(loaded)
         except (OSError, ValueError, TypeError, json.JSONDecodeError):
             backup = destination.with_name(destination.stem + ".bak" + destination.suffix)
             shutil.copyfile(destination, backup)
@@ -1176,6 +1178,10 @@ def merge_generated_seeds(
                 continue
             if old_key == url_key:
                 current = dict(entry)
+                # The id stays with the first row for this URL (a healed junk-URL seed keeps its id).
+                for id_field in ("programme_id", "source_id"):
+                    if old.get(id_field):
+                        current[id_field] = old[id_field]
                 current["first_seen"] = old.get("first_seen") or old.get("added_at") or run_at
                 current["last_seen"] = run_at
                 if old.get("dead_strikes"):
