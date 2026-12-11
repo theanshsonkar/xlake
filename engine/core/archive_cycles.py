@@ -103,6 +103,17 @@ def due(row: Dict, today) -> bool:
     if rec.get("outcome") == FOUND:
         return False
     retry = str(rec.get("retry_after") or "")
+    if rec.get("outcome") == FETCH_FAILED:
+        # The current backoff rule, not the one in force when the record was written: a failure
+        # recorded under an older, longer backoff is not parked past today's limit.
+        checked = str(rec.get("checked_at") or "")[:10]
+        try:
+            limit = (date.fromisoformat(checked)
+                     + timedelta(days=backoff_days(int(rec.get("fail_count") or 1)))).isoformat()
+        except ValueError:
+            limit = ""
+        if limit and (not retry or limit < retry):
+            retry = limit
     return not retry or retry <= _today(today).isoformat()
 
 
