@@ -8,7 +8,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adapters import boards  # noqa: E402
-from core import dedupe, retire, shards  # noqa: E402
+from core import dedupe, lifecycle, retire, shards  # noqa: E402
 from pipeline import sweep  # noqa: E402
 from tests.liveness import lake, live, pending  # noqa: E402
 
@@ -37,7 +37,8 @@ class RetireGuardTest(unittest.TestCase):
     def test_failed_board_never_retires_even_when_ancient(self):
         r = row("https://a/1", last_seen="2025-01-01T00:00:00+00:00")
         st = self.go([r], attempted=[("greenhouse", "acme")], registry={("greenhouse", "acme")})
-        self.assertTrue(live(r))
+        self.assertFalse(lifecycle.is_closed(r))
+        self.assertTrue(pending(r))  # not confirmed for 14+ days: check the source, never closed
         self.assertEqual(st["blocked_failed_board"], 1)
 
     def test_orphan_board_retires_only_after_21_days(self):
@@ -54,7 +55,8 @@ class RetireGuardTest(unittest.TestCase):
     def test_unknown_registry_never_orphans_and_self_managed_kept(self):
         r = row("https://a/1", token="gone", last_seen="2025-01-01T00:00:00+00:00")
         self.go([r], registry=None)
-        self.assertTrue(live(r))
+        self.assertFalse(lifecycle.is_closed(r))
+        self.assertTrue(pending(r))  # not orphaned, but unconfirmed: check the source
         z = row("https://a/2", platform="zshah101-list", token="us-tech-internships",
                 last_seen="2025-01-01T00:00:00+00:00")
         self.go([z], registry={("greenhouse", "acme")})

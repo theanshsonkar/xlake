@@ -14,7 +14,8 @@ Stored shape:
                     deadline is stamped with the deadline date.
   lifecycle_reason  why (closed: deadline_passed, ended_or_removed, source_removed,
                     a hidden_reason, prediction_expired ...; unverified:
-                    not_reconfirmed ...). Never on a live row.
+                    not_reconfirmed, unconfirmed_14d (core.retire) ...).
+                    Never on a live row.
   lifecycle_basis   "predicted" on an upcoming row that no page showed live: a
                     recurring programme's next cycle predicted from evidence
                     (``core.cycles``; the prediction itself is ``cycle_prediction``).

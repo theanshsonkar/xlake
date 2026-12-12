@@ -28,12 +28,14 @@ def _company_key(r: Dict) -> str:
 
 
 def _freshness(r: Dict):
-    return (r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
+    # A live row beats an unverified twin (core.retire: not confirmed in time).
+    return (lifecycle.is_live_state(r), r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
             r.get("first_seen") or "")
 
 
 def _eligible(r: Dict) -> bool:
-    return not r.get("record_type") and lifecycle.is_live_state(r)
+    """Served candidates: live or unverified (both are served, so both are deduped)."""
+    return not r.get("record_type") and lifecycle.is_active(r)
 
 
 def mark_duplicates(rows: Iterable[Dict]) -> Dict[str, int]:
