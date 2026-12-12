@@ -208,5 +208,54 @@
   "company": "jobgether",
   "count": 3280,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "bayada",
+  "company": "bayada",
+  "count": 2542,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "brex",
+  "company": "brex",
+  "count": 285,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "canonical",
+  "company": "canonical",
+  "count": 320,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "capco",
+  "company": "capco",
+  "count": 698,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "carvana",
+  "company": "carvana",
+  "count": 1547,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "centriaautism",
+  "company": "centriaautism",
+  "count": 977,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "charliehealth",
+  "company": "charliehealth",
+  "count": 288,
+  "reason": "outlier_count>=200"
  }
 ]
