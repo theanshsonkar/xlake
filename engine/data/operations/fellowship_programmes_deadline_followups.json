@@ -317,8 +317,8 @@
  },
  "fellowship-mozilla": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
   "method": 2,
   "url": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/"
  },
@@ -421,8 +421,8 @@
  },
  "fellowship-prs-lamp": {
   "outcome": "found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
   "method": 2,
   "url": "https://prsindia.org/lamp/how-to-apply"
  },
@@ -439,8 +439,8 @@
  },
  "fellowship-recurse": {
   "outcome": "found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
   "method": 2,
   "url": "https://www.recurse.com/apply"
  },
@@ -464,8 +464,8 @@
  },
  "fellowship-schmidt-science": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
   "method": 2,
   "url": "https://schmidtsciencefellows.org/selection/how-to-apply/"
  },
@@ -695,10 +695,10 @@
  },
  "fellowships-hub-aaai-org-conferences-aaai-21-236147": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-16",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-admissions-kaust-edu-sa-study-internships-70c7bd": {
   "outcome": "not_found",
@@ -732,10 +732,10 @@
  },
  "fellowships-hub-applymd-mssm-edu-f77dbd": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-16",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-apps-grad-illinois-edu-fellowship-finder-7a2737": {
   "outcome": "not_found",
@@ -1107,10 +1107,10 @@
  },
  "fellowships-hub-www-iiserb-ac-in-fb7b98": {
   "outcome": "blocked",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-16",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-www-iiserkol-ac-in-07e7f1": {
   "outcome": "not_found",
