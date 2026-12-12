@@ -29,7 +29,10 @@ jobs:
     uses: ./.github/workflows/_category.yml
     with:
       category: hackathons
-      timeout: 20
+      timeout: 30
+      # Most surfaced events are known only from an aggregator listing; each confirmed organiser
+      # site serves one more real event (12-11: 7 confirmed per 60 fetches, 61 rows deferred).
+      official_link_fetches: 120
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       generate_seeds: ${{ inputs.generate_seeds || false }}
