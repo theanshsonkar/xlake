@@ -118,6 +118,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-eit": {
+  "outcome": "found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-12",
+  "method": 2,
+  "url": "https://www.eit.europa.eu/our-activities/call-for-eit-communities/2021/faq"
+ },
  "grant-ethereum-ecosystem-support-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -172,12 +179,18 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-google-research-scholar": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
+  "method": 2
+ },
  "grant-macarthur": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-mellon": {
   "outcome": "not_found",
@@ -300,10 +313,10 @@
  },
  "grant-sovereign-tech": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-15",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-stellar-community": {
   "outcome": "not_found",
@@ -344,6 +357,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grants-bench-chanzuckerberg-com-f00769": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-11",
+  "retry_after": "2026-12-25",
   "method": 2
  },
  "grants-bench-www-gitcoin-co-855dcb": {
