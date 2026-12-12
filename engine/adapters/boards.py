@@ -94,7 +94,8 @@ _locks_guard = threading.Lock()
 
 
 def _host_of(url: str) -> str:
-    return urllib.parse.urlsplit(url).netloc.lower()
+    """Politeness key: the host, or its shared service cluster (robots.politeness_key)."""
+    return robots.politeness_key(url)
 
 
 def _throttle(url: str) -> threading.Lock:

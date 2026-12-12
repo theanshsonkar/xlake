@@ -294,6 +294,22 @@ class TestRateLimitBackoff(unittest.TestCase):
         # A site asking for LESS than our own back-off does not get hammered.
         self.assertAlmostEqual(shorter, base, delta=5)
 
+    def test_a_429_from_one_workday_tenant_backs_off_its_cluster(self):
+        robots.note_rate_limited("https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/X/jobs")
+        self.assertTrue(robots.is_rate_limited("https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/Y/jobs"))
+        # Another cluster, and other platforms, are not touched.
+        self.assertFalse(robots.is_rate_limited("https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/Z/jobs"))
+        self.assertFalse(robots.is_rate_limited("https://api.lever.co/v0/postings/x"))
+        self.assertIn("wd5.myworkdayjobs.com", robots.penalty_report())
+
+    def test_politeness_key(self):
+        k = robots.politeness_key
+        self.assertEqual(k("https://nvidia.wd5.myworkdayjobs.com/en-US/X"), "wd5.myworkdayjobs.com")
+        self.assertEqual(k("https://Accenture.WD103.myworkdayjobs.com:443/x"), "wd103.myworkdayjobs.com")
+        self.assertEqual(k("https://wd1.myworkdayjobs.com/x"), "wd1.myworkdayjobs.com")
+        self.assertEqual(k("https://apply.workable.com/x"), "apply.workable.com")
+        self.assertEqual(k("https://notmyworkdayjobs.com/x"), "notmyworkdayjobs.com")
+
     def test_penalty_report_lists_the_host(self):
         robots.note_rate_limited("https://apply.workable.com/x")
         self.assertIn("apply.workable.com", robots.penalty_report())

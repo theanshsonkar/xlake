@@ -81,6 +81,29 @@ HOST_DELAY_OVERRIDES = {
     "micron.eightfold.ai": 2.0,
 }
 
+# Hosts that are tenants of one shared service share one politeness budget: one
+# request at a time and one 429 back-off for the whole service cluster, not per
+# tenant. Value = how many trailing DNS labels name the cluster. Workday serves
+# every tenant from wdN.myworkdayjobs.com (e.g. nvidia.wd5.myworkdayjobs.com is
+# cluster wd5.myworkdayjobs.com) and rate-limits the cluster: on 2026-12-11, with
+# eight workers on eight tenants at once, 49 of 60 Workday boards answered 429,
+# most on their very first request.
+SHARED_SERVICE_LABELS = {
+    "myworkdayjobs.com": 3,
+}
+
+
+def politeness_key(url: str) -> str:
+    """The key requests are serialised and backed off under: the lowercase netloc,
+    or the service cluster for a tenant host of a SHARED_SERVICE_LABELS service."""
+    parts = urllib.parse.urlsplit(url)
+    host, name = parts.netloc.lower(), (parts.hostname or "").lower()
+    for suffix, labels in SHARED_SERVICE_LABELS.items():
+        if name == suffix or name.endswith("." + suffix):
+            return ".".join(name.split(".")[-labels:])
+    return host
+
+
 # A site asking for a very long delay effectively asks us not to sweep it in
 # bulk. Cap what we will wait inline, and report the site as too-slow instead of
 # stalling a whole sweep for an hour on one host.
@@ -319,7 +342,7 @@ def note_rate_limited(url: str, retry_after: Optional[str] = None) -> float:
             wait = max(wait, float(retry_after.strip()))
         except ValueError:
             pass  # HTTP-date form; the default is already longer than typical
-    host = urllib.parse.urlsplit(url).netloc.lower()
+    host = politeness_key(url)
     until = time.time() + wait
     with _penalty_lock:
         _penalty_until[host] = max(_penalty_until.get(host, 0.0), until)
@@ -327,7 +350,7 @@ def note_rate_limited(url: str, retry_after: Optional[str] = None) -> float:
 
 
 def rate_limited_until(url: str) -> float:
-    host = urllib.parse.urlsplit(url).netloc.lower()
+    host = politeness_key(url)
     with _penalty_lock:
         return _penalty_until.get(host, 0.0)
 

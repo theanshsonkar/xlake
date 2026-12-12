@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import sync_d1  # noqa: E402
-from core import write_budget  # noqa: E402
+from core import jobmeta, write_budget  # noqa: E402
 
 JSHARD = "jobs-greenhouse"
 T0 = datetime(2026, 11, 12, 8, 0, tzinfo=timezone.utc)
@@ -98,6 +98,48 @@ def prog(pid="f1", **kw):
          "is_live": True, "last_checked_at": T0.isoformat()}
     r.update(kw)
     return r
+
+
+def workday_read(day, **kw):
+    """One Workday intern posting as the sweep stores it after a read on ``day``: the list
+    API states its age relative to that day ("Posted N Days Ago"), so the raw text moves
+    every day while the posting date it stands for does not."""
+    posted = datetime(2026, 11, 9, tzinfo=timezone.utc)
+    ago = "Posted %d Days Ago" % (day - posted).days
+    r = job(7, last_seen=day, platform="workday", token="acme.wd5.myworkdayjobs.com|acme|Careers",
+            url="https://acme.wd5.myworkdayjobs.com/Careers/job/Pune/Intern_R1", title="Software Intern",
+            location="Pune", intern=True, is_internship=True, posted_on=ago,
+            posted_at=jobmeta.to_iso(ago, now=day))
+    r.update(kw)
+    return r
+
+
+class WorkdayRereadTest(unittest.TestCase):
+    """An unchanged Workday posting re-read days later is a cheap touch; a real change is an update."""
+
+    def setUp(self):
+        self.c = FakeClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
+
+    def sync(self, row, now):
+        return sync_d1.sync("jobs-workday", self.c, rows=[row], now=now, log=lambda *_: None)
+
+    def test_same_posting_read_on_a_later_day_is_a_touch(self):
+        self.sync(workday_read(T0), T0)
+        later = T0 + timedelta(days=4)
+        s = self.sync(workday_read(later), later)
+        self.assertEqual((s.c["touched"], s.c["updated"], s.c["inserted"]), (1, 0, 0))
+        self.assertEqual(self.c.q("xlake-internships", "SELECT posted_at, last_checked FROM opportunities"),
+                         [("2026-11-09", later.isoformat())])
+
+    def test_real_changes_are_updates(self):
+        later = T0 + timedelta(days=4)
+        for change in ({"title": "Software Engineering Intern"}, {"deadline": "2026-12-31"},
+                       {"location": "Bengaluru"}):
+            with self.subTest(change=change):
+                self.c = FakeClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
+                self.sync(workday_read(T0), T0)
+                s = self.sync(workday_read(later, **change), later)
+                self.assertEqual((s.c["updated"], s.c["touched"]), (1, 0))
 
 
 class SyncD1Test(unittest.TestCase):
