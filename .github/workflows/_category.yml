@@ -56,6 +56,11 @@ on:
         required: false
         type: number
         default: 2000
+      official_link_fetches:
+        description: "Official-link finder page fetches per run for this shard (pipeline/official_links; each fetch is a different organiser site, >= 1 s apart)."
+        required: false
+        type: number
+        default: 60
       d1_runs_per_day:
         description: "Scheduled runs per UTC day. The D1 write ledger caps this category's writes per day at d1_max_writes x this, so a late or hand-dispatched run the same day gets only the remainder (core/write_ledger)."
         required: false
@@ -183,7 +188,7 @@ jobs:
         id: finalize
         env:
           # Official-link finder (pipeline/official_links): page fetches per run for this shard.
-          XLAKE_OFFICIAL_LINK_FETCHES: "60"
+          XLAKE_OFFICIAL_LINK_FETCHES: ${{ inputs.official_link_fetches }}
           # Archived official pages for past cycles (pipeline/archive_cycles): pages looked up per
           # run, and the wall-clock budget (seconds) for starting lookups, so finalize stays bounded.
           XLAKE_ARCHIVE_LOOKUPS: "40"
