@@ -6,6 +6,12 @@
   "method": 2,
   "url": "https://www.afrotc.com/scholarships/enlisted/application/"
  },
+ "scholarship-afsa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-26",
+  "method": 2
+ },
  "scholarship-agbell": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -29,6 +35,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "scholarship-asu": {
+  "outcome": "found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
+  "method": 2,
+  "url": "https://tuition.asu.edu/billing-finances/deadlines"
  },
  "scholarship-auckland": {
   "outcome": "not_found",
@@ -56,8 +69,8 @@
  },
  "scholarship-cfl-scholarship": {
   "outcome": "found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
   "method": 2,
   "url": "https://www.jkcf.org/our-scholarships/young-scholars-program/how-to-apply/"
  },
@@ -103,10 +116,23 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "scholarship-davidson": {
+  "outcome": "found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
+  "method": 2,
+  "url": "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/eligibility/how-to-apply/"
+ },
  "scholarship-dod-cyber": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "scholarship-doe-csgf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-26",
   "method": 2
  },
  "scholarship-edinburgh-global": {
@@ -146,8 +172,9 @@
  },
  "scholarship-gates-cambridge": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
+  "method": 2,
   "url": "https://www.gatescambridge.org/apply/timeline/"
  },
  "scholarship-gks-studyinkorea": {
@@ -208,6 +235,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "scholarship-jefferson": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-26",
   "method": 2
  },
  "scholarship-jkc-college": {
@@ -279,6 +312,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-mext": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-26",
   "method": 2
  },
  "scholarship-mit-financial": {
@@ -385,8 +424,8 @@
  },
  "scholarship-swiss-excellence": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
   "method": 2,
   "url": "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
  },
@@ -407,6 +446,13 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-09",
   "url": "https://www.trudeaufoundation.ca/faq/"
+ },
+ "scholarship-truman": {
+  "outcome": "found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
+  "method": 2,
+  "url": "https://www.truman.gov/apply/applying/important-dates"
  },
  "scholarship-tum-scholarships": {
   "outcome": "not_found",
@@ -430,6 +476,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "scholarship-uiuc-schol": {
+  "outcome": "found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
+  "method": 2,
+  "url": "https://www.osfa.illinois.edu/veteran-education-benefits/important-information/"
  },
  "scholarship-unc-schol": {
   "outcome": "blocked",
@@ -931,6 +984,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-hub-www-gemfellowship-org-6de8bd": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarships-hub-www-govforamerica-org-fellowship-program-1f2db3": {
   "outcome": "found",
   "checked_on": "2026-12-11",
@@ -948,6 +1008,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarships-hub-www-krellinst-org-csgf-300943": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-26",
   "method": 2
  },
  "scholarships-hub-www-madisontrust-com-client-resources-articles-87cf2b": {
