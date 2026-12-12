@@ -142,5 +142,8 @@ class LiveOnlyAndRotationTest(unittest.TestCase):
         reg = {(e["platform"], e["token"]) for e in entries}
         stats = retire.apply([row], set(), {("workable", "t000")}, {("workable", "t000")},
                              reg, "2026-10-19T00:00:00+00:00")
-        self.assertTrue(live(row))
-        self.assertEqual(sum(stats.values()), 0)
+        # Never closed; unconfirmed for years, so "check the source" (core.retire.UNCONFIRMED_DAYS).
+        self.assertTrue(pending(row))
+        self.assertEqual(row["lifecycle_reason"], retire.UNCONFIRMED_REASON)
+        self.assertEqual(stats["absent_from_board"] + stats["board_gone_unconfirmed"], 0)
+        self.assertEqual(stats["unconfirmed"], 1)

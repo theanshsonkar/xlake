@@ -142,6 +142,29 @@ class WorkdayRereadTest(unittest.TestCase):
                 self.assertEqual((s.c["updated"], s.c["touched"]), (1, 0))
 
 
+class UnconfirmedPostingTest(unittest.TestCase):
+    """A posting turned unverified by core.retire (not confirmed for 14+ days) is a status-only
+    D1 update: the row stays served, its FTS rows are not rewritten (3 rows written, not 4)."""
+
+    def test_status_only_update_without_fts(self):
+        from core import lifecycle, retire
+        c = FakeClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
+        row = lifecycle.migrate(workday_read(T0))
+        sync_d1.sync("jobs-workday", c, rows=[row], now=T0, log=lambda *_: None)
+        later = T0 + timedelta(days=15)
+        board = (row["platform"], row["token"])
+        retire.apply([row], set(), set(), {board}, {board}, later.isoformat())  # board answers 429
+        self.assertEqual(lifecycle.reason(row), retire.UNCONFIRMED_REASON)
+        c.chunks = []
+        s = sync_d1.sync("jobs-workday", c, rows=[row], now=later, log=lambda *_: None)
+        self.assertEqual((s.c["updated"], s.c["touched"], s.c["inserted"]), (1, 0, 0))
+        self.assertEqual(c.q("xlake-internships", "SELECT status, last_checked FROM opportunities"),
+                         [("unverified", T0.isoformat())])
+        sql = "\n".join(q for _, q in c.chunks)
+        self.assertNotIn("opportunities_fts", sql)
+        self.assertEqual(est_of(sql), 3)
+
+
 class SyncD1Test(unittest.TestCase):
     def setUp(self):
         self.c = FakeClient(ratio=sync_d1.write_budget.PRIOR_RATIO)

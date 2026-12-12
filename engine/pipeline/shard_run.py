@@ -47,7 +47,8 @@ def summary(cat, rows, prev):
             "| rows (prev -> now) | %s -> %d |" % (prev if prev is not None else "new", len(rows)),
             "| live | %d |" % len(live),
             "| live duplicates (not served) | %d |" % (len(live) - len(jobs)),
-            "| ended | %d |" % len(ended),
+            "| unverified (served as check the source) | %d |" % sum(1 for r in ended if lifecycle.is_unverified(r)),
+            "| closed | %d |" % sum(1 for r in ended if lifecycle.is_closed(r)),
         ]
         for label, keys in (("description", ("description",)), ("employment_type", ("employment_type",)),
                             ("workplace", ("workplace",)), ("salary", ("salary_min", "salary_text")),

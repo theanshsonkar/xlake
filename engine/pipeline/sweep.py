@@ -223,7 +223,9 @@ def _merge_store(path: str, rows: List[Dict],
     A row seen again updates last_seen. A row that has disappeared from a
     board we actually READ WITHOUT ERROR this run is closed (lifecycle) but
     KEPT, so a dead posting never resurfaces later as new, and history
-    survives. The same merge is used for public rows and private rejects.
+    survives. A row no read has confirmed for retire.UNCONFIRMED_DAYS becomes
+    unverified (never closed) until a read lists it again. The same merge is
+    used for public rows and private rejects.
     """
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -301,6 +303,9 @@ def _merge_store(path: str, rows: List[Dict],
     if rstats["blocked_failed_board"]:
         print("   retire guard: {} unconfirmed rows kept (board fetch failed)".format(
             rstats["blocked_failed_board"]))
+    if rstats["unconfirmed"]:
+        print("   retire guard: {} rows not confirmed for {}+ days -> unverified (kept, served as check the source)".format(
+            rstats["unconfirmed"], retire.UNCONFIRMED_DAYS))
 
     job_rows = list(lake.values())
 
