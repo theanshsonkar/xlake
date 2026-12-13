@@ -9,8 +9,8 @@ fetched and nothing is written: this is a projection like ``pipeline/rowshape``
 (whose mapping it reuses), not an inference step. No new prose is generated; ``summary`` is the row's stored summary.
 
 Who gets a doc: a programme row (``record_type`` programme) with at least one
-official link (``aggregators.official_first``). An aggregator-only row gets no
-doc (None). Closed and unverified programmes get a doc; whether search engines
+official link (``aggregators.official_first``). An aggregator-only or
+platform-only row (``aggregators.withheld_reason``) gets no doc (None). Closed and unverified programmes get a doc; whether search engines
 may index it is ``indexable``.
 
 Document shape::
@@ -44,7 +44,7 @@ Indexable gate (first failing reason is ``noindex_reason``):
   job_posting      the official page is one job posting (``serving_quality``)
   withheld         a duplicate, removed source or other owner (``lifecycle.withheld``)
   no_verdict       no lifecycle verdict yet
-  no_official_url  ``official_url`` is missing or on an aggregator host
+  no_official_url  ``official_url`` is missing or on an aggregator or application-platform host
   <quality reason> the serving quality gate (``publish_supabase.quality_reason``)
   few_quoted_facts facts backed by fewer than MIN_QUOTED_FACTS distinct quotes
   read_blocked     the last official read was blocked, and no prediction
@@ -381,7 +381,7 @@ def noindex_reason(row: dict, doc: dict, today: date) -> Optional[str]:
         return "withheld"
     if not lifecycle.has_verdict(row):
         return "no_verdict"
-    if not _official(row.get("official_url")):
+    if not _official(row.get("official_url")) or not aggregators.is_official_url(row.get("official_url")):
         return "no_official_url"
     why = ps.quality_reason(row)
     if why:
@@ -404,7 +404,7 @@ def noindex_reason(row: dict, doc: dict, today: date) -> Optional[str]:
 # Entry points
 # --------------------------------------------------------------------------- #
 def _gets_doc(row: Any) -> bool:
-    if not isinstance(row, dict) or ps.record_type(row) != "programme" or aggregators.aggregator_only(row):
+    if not isinstance(row, dict) or ps.record_type(row) != "programme" or aggregators.withheld_reason(row):
         return False
     url, _ = aggregators.official_first(row.get("official_url"), row.get("application_url"),
                                         aggregators.row_links(row))

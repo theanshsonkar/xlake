@@ -910,7 +910,7 @@ _APPLY_PORTAL_HOSTS = (
     "grants.gov", "formstack.com", "jotform.com", "workable.com", "ashbyhq.com",
     "lever.co", "greenhouse.io", "apply.", "wufoo.com", "cognitoforms.com", "surveymonkey.com",
     "zohoforms", "forms.office.com", "interfolio.com", "embark.", "smartsheet.com",
-)
+) + aggregators.PLATFORM_HOSTS  # an organiser's application portal is a trusted apply target
 
 
 def find_application_link(links: Iterable[Tuple[str, str]], seed_url: str,

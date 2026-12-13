@@ -198,7 +198,7 @@ def event_gate(title: object, category: object) -> Optional[str]:
 
 
 _AUTH_PATH = re.compile(
-    r"(?:^|[/._-])(?:log-?in|sign-?in|signon|sign-on|sso|auth|oauth|authenticate|"
+    r"(?:^|[/._-])(?:log[-_]?in|sign[-_]?in|sign[-_]?on|sso|auth|oauth|authenticate|"
     r"account/login|users?/login)(?:\.\w+)?(?:[/._-]|$)", re.I)
 _AUTH_HOST = re.compile(r"^(?:login|signin|sso|auth|accounts?|id)\.", re.I)
 

@@ -6,9 +6,10 @@ present; unknown values are ``None`` / ``[]`` / ``{}``. Nothing is invented:
 this is a mapping, not an inference engine, and it never emits descriptions.
 
 Rules enforced here:
-  * ``org`` / ``logo`` are never a job board or aggregator (``core.aggregators``, the one list).
-  * ``url`` / ``apply_url`` are never an aggregator link (``aggregators.official_first``); an
-    aggregator-only row maps to ``url=None`` and is never served.
+  * ``org`` / ``logo`` are never a job board, aggregator or application platform (``core.aggregators``).
+  * ``url`` / ``apply_url`` are never an aggregator link and ``url`` is never an application
+    platform (``aggregators.official_first``); an aggregator-only or platform-only row maps to
+    ``url=None`` and is never served.
   * Email addresses and phone numbers are scrubbed from every text value.
   * Dates are ``YYYY-MM-DD`` or ``None``.
 """
@@ -152,7 +153,7 @@ def _currency(value: Any) -> Optional[str]:
 
 
 def real_org(name: Any) -> Optional[str]:
-    """Organisation name, or None when empty/placeholder/hostname/aggregator."""
+    """Organisation name, or None when empty/placeholder/aggregator/application-platform host."""
     text = scrub(name, 120)
     if not text or not jobmeta.real_company(text):
         return None
@@ -184,10 +185,10 @@ def programme_apply_url(application_url: Any, url: Optional[str]) -> Optional[st
 
 
 def clean_logo(url: Any) -> Optional[str]:
-    """Logo URL unless it is hosted by a job board / aggregator or is a page share banner."""
+    """Logo URL unless it is hosted by a job board / aggregator / application platform or is a page share banner."""
     if not isinstance(url, str) or not url.startswith(("http://", "https://")):
         return None
-    if aggregators.is_aggregator_url(url) or logos.is_share_banner(url):
+    if aggregators.is_aggregator_url(url) or aggregators.is_platform_url(url) or logos.is_share_banner(url):
         return None
     return url
 
