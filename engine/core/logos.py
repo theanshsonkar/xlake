@@ -13,8 +13,7 @@ from urllib.parse import urlparse
 
 _BANNER_TOKENS = (
     "social", "socials", "og", "og-image", "ogimage", "open-graph", "opengraph",
-    "share", "sharing", "banner", "hero", "cover", "header", "featured", "thumbnail",
-    "card", "twitter",
+    "share", "sharing", "banner", "hero", "cover", "featured", "thumbnail", "twitter",
 )
 _BANNER = re.compile(
     r"(?:^|[/_\-.])(?:" + "|".join(re.escape(t) for t in _BANNER_TOKENS) + r")(?=$|[/_\-.])",

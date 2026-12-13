@@ -14,7 +14,7 @@ BANNERS = (
     "https://vfw-org-x.azurefd.net/-/media/VFWSite/Images/VFW-Logos/VFW-Red-Logo-on-White_Open-Graph.png",
     "https://x.org/og.png", "https://x.org/img/OG-Image.png", "https://x.org/ogimage.png",
     "https://x.org/share/a.png", "https://x.org/a/hero_1.jpg", "https://x.org/Cover.jpg",
-    "https://x.org/twitter-card.png", "https://x.org/featured.jpg", "https://x.org/header.png",
+    "https://x.org/twitter-card.png", "https://x.org/featured.jpg",
     "https://x.org/thumbnail.png", "https://x.org/opengraph.png", "https://x.org/sharing.png",
 )
 GOOD = (
@@ -22,7 +22,7 @@ GOOD = (
     "https://x.org/cropped-Sq-logo-full-colour-1.jpg", "https://x.org/ksj_2015_logo_COLOR.png",
     "https://x.org/favicon.ico", "https://x.org/512x512.png",
     "https://www.google.com/s2/favicons?domain=x.org&sz=128",
-    "https://x.org/discover.png", "https://x.org/recovery-logo.png", "https://x.org/cardinal.png",
+    "https://x.org/discover.png", "https://x.org/recovery-logo.png", "https://x.org/cardinal.png", "https://x.org/images/header-logo.png",
     "https://x.org/photo.png?ref=banner", "https://banner.example.org/logo.png",
 )
 
