@@ -60,22 +60,67 @@ CAREERS_PATHS = (
     "/work-with-us",
 )
 
-# Anchor text / href fragments that lead from a careers marketing page to the
-# actual listing. Used for ONE extra hop — see _follow_links. This is what a
-# person does when a careers page is all photographs and values statements.
-LINK_HINTS = re.compile(
-    r"(open[\s-]?(?:role|position|job)|current[\s-]?(?:opening|vacanc)|"
-    r"view[\s-]?(?:all[\s-]?)?(?:job|role|opening)|search[\s-]?job|"
-    r"job[\s-]?(?:board|search|opening|listing)|all[\s-]?(?:job|role)|"
-    r"apply|vacanc|opening|students|university|campus|graduate|intern|"
-    # From a homepage (fallback when no careers path loads): the careers link.
-    r"careers?|we'?re[\s-]?hiring|join[\s-]?(?:us|our[\s-]?team)|work[\s-]?with[\s-]?us)",
+# Links that lead from a careers marketing page (or a homepage) to the actual
+# listing, scored by link_score. This is what a person does when a careers page
+# is all photographs and values statements: click "View open roles".
+#
+# Measured 2026-12-13 on 111 Indian companies: the old single pattern matched
+# "intern" inside "International" (PhonePe and Acko hopped to travel-insurance
+# pages), ranked /careers/life-at-x above /careers/jobs, and missed anchors
+# whose inner markup ran past 120 characters (Webflow/Framer cards).
+#   LISTING_HINT  the listing itself: open roles, current openings, job openings
+#   CAREERS_HINT  the way in: careers, jobs, we're hiring, join us
+#   AWAY_HINT     careers-adjacent pages that never hold the listing
+LISTING_HINT = re.compile(
+    r"\b(?:open[\s_-]?(?:roles?|positions?|jobs?|opportunities)|"
+    r"current[\s_-]?(?:openings?|vacanc\w*|roles?|jobs?)|"
+    r"job[\s_-]?(?:openings?|board|search|listings?)|"
+    r"(?:view|see|explore|browse|search)[\s_-]+(?:all[\s_-]+|our[\s_-]+)?(?:open[\s_-]+)?"
+    r"(?:jobs?|roles?|openings?|positions?|opportunities)|"
+    r"openings|vacanc\w*|positions)\b",
+    re.I,
+)
+CAREERS_HINT = re.compile(
+    r"\b(?:careers?|jobs|hiring|join[\s_-]?(?:us|our[\s_-]?team)|joinus|work[\s_-]?with[\s_-]?us|"
+    r"students?|university|campus|graduates?|interns?|internships?)\b",
+    re.I,
+)
+AWAY_HINT = re.compile(
+    r"\b(?:life[\s_-]?at|culture|how[\s_-]?we[\s_-]?hire|hiring[\s_-]?process|benefits|polic(?:y|ies)|"
+    r"testimonials?|gallery|blog|news|press|faq|talent[\s_-]?(?:community|form|network|pool)|"
+    r"privacy|terms|insurance|diversity|inclusion|learning|events?|stories)\b",
     re.I,
 )
 
-# How many candidate links to follow per company. Kept small: this multiplies
+# What a followed page must call itself to count as a careers page (title,
+# path), and hosts that are careers sites by name.
+PAGE_HINT = re.compile(
+    r"\b(?:careers?|join[\s_-]?(?:us|our[\s_-]?team)|joinus|work[\s_-]?with[\s_-]?us|"
+    r"we'?re[\s_-]?hiring|openings|open[\s_-]?(?:roles|positions)|vacanc\w*)\b",
+    re.I,
+)
+CAREERS_HOSTS = ("careers.", "career.", "jobs.")
+
+# How many candidate pages to follow per company, across every page that
+# loaded, and how many careers scripts to read. Kept small: this multiplies
 # requests, and the per-host delay means each one costs real time.
-MAX_FOLLOW = 3
+MAX_FOLLOW = 4
+MAX_SCRIPTS = 2
+# A link found on a followed page may be followed once more (homepage ->
+# careers page -> "View openings"), within the same MAX_FOLLOW budget.
+MAX_DEPTH = 2
+
+# Bot-protection interstitials. A challenge page is a refusal, not a careers
+# page and not a homepage: Zepto's /careers answered 202 with an AWS WAF
+# challenge (recorded as "bespoke"), and Persistent's redirected to a Radware
+# validation host (recorded as "redirects to homepage"). Never solved or
+# bypassed; the company is reported as bot_blocked.
+CHALLENGE_PAGE = re.compile(
+    r"awsWafCookieDomainList|\.token\.awswaf\.com/|window\._cf_chl_opt|"
+    r"<title>\s*Just a moment\.\.\.\s*</title>|id=[\"']px-captcha[\"']",
+    re.I,
+)
+CHALLENGE_HOSTS = ("validate.perfdrive.com",)
 
 # Careers pages are not APIs; a slow one is usually a dead one. 9 paths at a
 # 25s timeout meant a single unreachable company could burn 3+ minutes.
@@ -131,7 +176,9 @@ UNREADABLE = {
 PATTERNS: Tuple[Tuple[str, str], ...] = (
     ("greenhouse", r"greenhouse\.io/embed/job_board(?:/js)?\?for=([a-zA-Z0-9_-]+)"),
     ("greenhouse", r"boards-api\.greenhouse\.io/v1/boards/([a-zA-Z0-9_-]+)"),
-    ("greenhouse", r"(?:job-boards|boards)\.greenhouse\.io/([a-zA-Z0-9_-]+)"),
+    # EU-hosted boards (job-boards.eu.greenhouse.io/groww) are read through the
+    # same boards-api host; the token is the same slug.
+    ("greenhouse", r"(?:job-boards|boards)(?:\.eu)?\.greenhouse\.io/([a-zA-Z0-9_-]+)"),
     ("lever", r"jobs\.(?:eu\.)?lever\.co/([a-zA-Z0-9_-]+)"),
     ("lever", r"api\.lever\.co/v0/postings/([a-zA-Z0-9_-]+)"),
     ("ashby", r"jobs\.ashbyhq\.com/([a-zA-Z0-9_.-]+?)(?=[/\"'?#\s]|$)"),
@@ -353,12 +400,16 @@ def _fetch_page(url: str, user_agent: str = UA) -> Tuple[Optional[int], str, str
         _release(url, lock)
 
 
-def _scan(text: str, final_url: str,
-          eightfold_domain: str = "") -> Tuple[Optional[str], Optional[str], str]:
+def _scan(text: str, final_url: str, eightfold_domain: str = "",
+          vendor_urls_only: bool = False) -> Tuple[Optional[str], Optional[str], str]:
     """Find an ATS reference in a page. Returns (platform, token, evidence).
 
     `eightfold_domain` is the company's own domain, needed because Eightfold's
     board token is "tenant|domain" and only the tenant is in the URL.
+
+    `vendor_urls_only` skips the two signals that describe the PAGE rather than
+    a board URL (Phenom runtime, SuccessFactors assets). Used for JavaScript
+    files, where only a vendor board URL means anything.
     """
     haystack = final_url + "\n" + text
 
@@ -366,7 +417,7 @@ def _scan(text: str, final_url: str,
     # board's apply links, and the site's own country-filtered search is the
     # cheaper read. Admission still refuses a Phenom site whose fronted board is
     # already registered (pipeline.admit_boards.fronted_keys).
-    token, evidence = phenom_token(text, final_url)
+    token, evidence = (None, "") if vendor_urls_only else phenom_token(text, final_url)
     if token:
         return "phenom", token, evidence
 
@@ -398,7 +449,7 @@ def _scan(text: str, final_url: str,
     # SuccessFactors last: its signal is an asset host rather than a board URL,
     # so a page that ALSO carries a real board link should resolve to that board
     # instead. Checked here so it never shadows a more specific match.
-    if SUCCESSFACTORS_HINT.search(haystack):
+    if not vendor_urls_only and SUCCESSFACTORS_HINT.search(haystack):
         host = urllib.parse.urlsplit(final_url).netloc.lower()
         if host:
             m = SUCCESSFACTORS_HINT.search(haystack)
@@ -419,42 +470,115 @@ def _same_site(netloc: str, base_netloc: str) -> bool:
     return bool(host) and (host == base or host.endswith("." + base))
 
 
-def _candidate_links(html: str, base_url: str) -> List[str]:
-    """Same-site links that look like they lead to the real job listing.
+def is_challenge(final_url: str, html: str) -> bool:
+    """True when the page is a bot-protection interstitial, not content."""
+    if _bare_host(urllib.parse.urlsplit(final_url or "").netloc) in CHALLENGE_HOSTS:
+        return True
+    return bool(CHALLENGE_PAGE.search((html or "")[:20000]))
 
-    Ordered by how promising the anchor text is, deduped, and restricted to the
-    company's own host so this never wanders onto an aggregator.
+
+def _get(url: str) -> Tuple[Optional[int], str, str, Optional[str]]:
+    """_fetch_page, with a bot challenge reported as a refusal and no body."""
+    status, final_url, html, err = _fetch_page(url)
+    if html and is_challenge(final_url, html):
+        return status, final_url, "", "bot_challenge"
+    return status, final_url, html, err
+
+
+_ANCHOR_RE = re.compile(r"<a\b([^>]*)>(.*?)</a\s*>", re.I | re.S)
+_HREF_RE = re.compile(r"""(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", re.I)
+_LABEL_RE = re.compile(r"""(?:^|\s)(?:aria-label|title)\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+_SCRIPT_SRC_RE = re.compile(r"""<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']""", re.I)
+_LISTING_PATH = re.compile(r"(?:^|/)(?:jobs?|openings|open-(?:roles|positions)|job-openings|"
+                           r"current-openings|positions|vacancies)(?:/|\.html?$|$)", re.I)
+_SCRIPT_HINT = re.compile(r"career|jobs?\b|job[-_.]|opening|hiring|vacanc", re.I)
+
+
+def link_score(text: str, path: str, host: str = "") -> int:
+    """How likely a link (anchor text + URL host and path) leads to the job
+    listing.
+
+    0 means "not a careers link at all". Words are matched separately in the
+    text and the path, the path with separators read as spaces. A careers.* or
+    jobs.* host counts like a listing path: ReNew links "Apply Now" to
+    careers.renew.com/, which has no path to read."""
+    words = urllib.parse.unquote(path).replace("/", " ").replace("-", " ").replace("_", " ")
+    score = 0
+    if LISTING_HINT.search(text):
+        score += 4
+    elif CAREERS_HINT.search(text):
+        score += 2
+    if (_LISTING_PATH.search(path) or LISTING_HINT.search(words)
+            or _bare_host(host).startswith(CAREERS_HOSTS)):
+        score += 3
+    elif CAREERS_HINT.search(words):
+        score += 1
+    if score and (AWAY_HINT.search(text) or AWAY_HINT.search(words)):
+        score -= 3
+    return max(score, 0)
+
+
+def _anchors(html: str, base_url: str) -> List[Tuple[str, str]]:
+    """(absolute url without fragment, visible text) for every http(s) anchor."""
+    out = []
+    for m in _ANCHOR_RE.finditer(html or ""):
+        hm = _HREF_RE.search(m.group(1))
+        if not hm:
+            continue
+        href = (hm.group(1) or hm.group(2) or hm.group(3) or "").strip()
+        if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
+            continue
+        full = urllib.parse.urljoin(base_url, href.replace("&amp;", "&"))
+        if urllib.parse.urlsplit(full).scheme not in ("http", "https"):
+            continue
+        text = re.sub(r"<[^>]+>", " ", m.group(2))
+        lm = _LABEL_RE.search(m.group(1))
+        if lm:
+            text += " " + (lm.group(1) or lm.group(2) or "")
+        out.append((full.split("#")[0], " ".join(text.split())[:200]))
+    return out
+
+
+def _candidate_links(html: str, base_url: str) -> List[Tuple[int, str]]:
+    """Same-site links that look like they lead to the real job listing, as
+    (score, url), best first, deduped.
+
+    Restricted to the company's own host and its subdomains so this never
+    wanders onto an aggregator; an off-site ATS link is already caught by _scan.
     """
     base = urllib.parse.urlsplit(base_url)
-    scored: List[Tuple[int, str]] = []
-    seen = set()
-    for m in re.finditer(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.{0,120}?)</a>',
-                         html, re.I | re.S):
-        href, text = m.group(1), re.sub(r"<[^>]+>", " ", m.group(2))
-        if href.startswith(("#", "mailto:", "tel:", "javascript:")):
-            continue
-        full = urllib.parse.urljoin(base_url, href)
+    here = urllib.parse.urlunsplit(
+        (base.scheme, base.netloc, base.path.rstrip("/"), "", ""))
+    best: Dict[str, int] = {}
+    for full, text in _anchors(html, base_url):
         parts = urllib.parse.urlsplit(full)
-        if parts.scheme not in ("http", "https"):
-            continue
-        # The company's own site only: the same host or one of its subdomains
-        # (careers.acme.com from acme.com). An off-site link here is either an
-        # ATS (already caught by _scan) or an aggregator, which the rules forbid.
         if not _same_site(parts.netloc, base.netloc):
             continue
-        norm = full.split("#")[0].rstrip("/")
-        if norm in seen or norm.rstrip("/") == base_url.split("#")[0].rstrip("/"):
+        # One entry per page: filter queries (?department=...) and a trailing
+        # slash name the same listing and would spend the follow budget on it.
+        norm = urllib.parse.urlunsplit(
+            (parts.scheme, parts.netloc, parts.path.rstrip("/"), "", ""))
+        if norm == here:
             continue
-        seen.add(norm)
-        score = 0
-        if LINK_HINTS.search(text):
-            score += 2
-        if LINK_HINTS.search(parts.path):
-            score += 1
-        if score:
-            scored.append((score, norm))
-    scored.sort(key=lambda x: -x[0])
-    return [u for _s, u in scored[:MAX_FOLLOW]]
+        score = link_score(text, parts.path, parts.netloc)
+        if score > best.get(norm, 0):
+            best[norm] = score
+    return sorted(((s, u) for u, s in best.items()), key=lambda x: -x[0])
+
+
+def _careers_scripts(html: str, base_url: str) -> List[str]:
+    """Same-site scripts named for careers or jobs (us-careers.js,
+    pages/careers-<hash>.js). Zeta's careers page loads its Lever board from
+    one; the board URL is in no HTML page."""
+    base = urllib.parse.urlsplit(base_url)
+    out: List[str] = []
+    for src in _SCRIPT_SRC_RE.findall(html or ""):
+        full = urllib.parse.urljoin(base_url, src.replace("&amp;", "&"))
+        parts = urllib.parse.urlsplit(full)
+        if (parts.scheme in ("http", "https") and _same_site(parts.netloc, base.netloc)
+                and _SCRIPT_HINT.search(parts.path.rsplit("/", 1)[-1]) and full not in out):
+            out.append(full)
+    return out
 
 
 def _is_real_careers_page(status: Optional[int], final_url: str, html: str) -> bool:
@@ -466,8 +590,29 @@ def _is_real_careers_page(status: Optional[int], final_url: str, html: str) -> b
     """
     if not (status and 200 <= status < 300 and len(html) > 2000):
         return False
-    path = urllib.parse.urlsplit(final_url).path.strip("/")
-    return bool(path)
+    parts = urllib.parse.urlsplit(final_url)
+    # The root of a careers.* / jobs.* host is a careers page, not a homepage.
+    return bool(parts.path.strip("/")) or _bare_host(parts.netloc).startswith(CAREERS_HOSTS)
+
+
+def _names_careers(final_url: str, html: str) -> bool:
+    """A followed page is a careers page only when its own path, host or title
+    says so. Following "Jobs" off a field-service homepage reaches a product
+    page (/solutions/work-order-jobs); "Campus" off a shop reaches shoes."""
+    parts = urllib.parse.urlsplit(final_url)
+    m = re.search(r"<title[^>]*>(.*?)</title>", html[:200000], re.I | re.S)
+    said = " ".join([urllib.parse.unquote(parts.path).replace("-", " ").replace("_", " ")
+                     .replace("/", " "), m.group(1) if m else ""])
+    return bool(PAGE_HINT.search(said)) or _bare_host(parts.netloc).startswith(CAREERS_HOSTS)
+
+
+def _found(res: Resolution, platform: str, token: str, evidence: str,
+           careers_url: str, via_hop: bool = False) -> Resolution:
+    res.platform, res.token, res.evidence = platform, token, evidence
+    res.readable = platform in READABLE
+    res.careers_url = careers_url
+    res.found_via_hop = via_hop
+    return res
 
 
 def resolve(company: str, domain: str) -> Resolution:
@@ -475,37 +620,32 @@ def resolve(company: str, domain: str) -> Resolution:
     res = Resolution(company=company, domain=domain)
     domain = domain.replace("https://", "").replace("http://", "").strip("/")
 
-    # Pages that were reachable but held no board link, kept so the second hop
+    # Pages that were reachable but held no board link, kept so the follow step
     # has somewhere to start. A redirect to the homepage still belongs here: it
     # is a bad careers page but a fine place to look for a link to the real one.
     landed: List[Tuple[str, str]] = []  # (final_url, html)
-    saw_real_careers_page = False
+    careers_pages: List[str] = []       # real careers pages reached, in order
 
     for path in CAREERS_PATHS:
         url = "https://{}{}".format(domain, path)
-        status, final_url, html, err = _fetch_page(url)
-        res.tried.append("{} -> {}".format(path, status or err))
+        status, final_url, html, err = _get(url)
+        res.tried.append("{} -> {}".format(path, err if err == "bot_challenge" else (status or err)))
         if not html:
             continue
 
         platform, token, evidence = _scan(html, final_url, domain)
         if platform:
-            res.platform = platform
-            res.token = token
-            res.readable = platform in READABLE
-            res.evidence = evidence
-            res.careers_url = final_url
-            return res
+            return _found(res, platform, token, evidence, final_url)
 
         if status and 200 <= status < 300 and len(html) > 2000:
             if _is_real_careers_page(status, final_url, html):
-                saw_real_careers_page = True
+                careers_pages.append(final_url)
                 landed.append((final_url, html))
                 # Two REAL careers pages is plenty to hunt through. Counting
                 # homepage bounces here stopped Jump Trading after /careers and
                 # /jobs, so the deeper paths that might have worked were never
                 # tried.
-                if sum(1 for _ in landed) >= 2:
+                if len(careers_pages) >= 2:
                     break
             elif len(landed) < 4:
                 # A homepage bounce is a poor careers page but a fine place to
@@ -515,47 +655,75 @@ def resolve(company: str, domain: str) -> Resolution:
     # No careers path loaded at all: the homepage is where a person would look
     # next (many startups link "Careers" to a subdomain or straight to an ATS).
     if not landed:
-        status, final_url, html, err = _fetch_page("https://{}/".format(domain))
-        res.tried.append("/ -> {}".format(status or err))
+        status, final_url, html, err = _get("https://{}/".format(domain))
+        res.tried.append("/ -> {}".format(err if err == "bot_challenge" else (status or err)))
         if html:
             platform, token, evidence = _scan(html, final_url, domain)
             if platform:
-                res.platform, res.token, res.evidence = platform, token, evidence
-                res.readable = platform in READABLE
-                res.careers_url = final_url
-                return res
+                return _found(res, platform, token, evidence, final_url)
             if status and 200 <= status < 300:
                 landed.append((final_url, html))
 
-    # Second hop: follow the most promising in-site links from the pages that did
-    # load. This is the step that turns "bespoke" into a real board for companies
+    # Follow step: the most promising in-site links across every page that
+    # loaded, best first, one level further from a followed page, plus scripts
+    # named for careers. This turns "bespoke" into a real board for companies
     # whose /careers page is marketing copy with a "View open roles" button.
-    for final_url, html in landed:
-        for link in _candidate_links(html, final_url):
-            status, f2, h2, err = _fetch_page(link)
-            res.tried.append("hop {} -> {}".format(
-                urllib.parse.urlsplit(link).path[:40], status or err))
-            if not h2:
-                continue
-            platform, token, evidence = _scan(h2, f2, domain)
-            if platform:
-                res.platform = platform
-                res.token = token
-                res.readable = platform in READABLE
-                res.evidence = evidence
-                res.careers_url = f2
-                res.found_via_hop = True
-                return res
+    seen = {urllib.parse.urlunsplit((p.scheme, p.netloc, p.path.rstrip("/"), "", ""))
+            for p in (urllib.parse.urlsplit(u) for u, _h in landed)}
+    frontier: List[Tuple[int, int, str]] = []  # (score, depth, url)
+    scripts: List[str] = []
 
-    if saw_real_careers_page:
-        # Reached a real careers page and still found no known ATS after a hop:
-        # genuinely bespoke or JS-only. A page-reader target.
+    def add_links(html: str, page_url: str, depth: int) -> None:
+        for score, link in _candidate_links(html, page_url):
+            if link not in seen:
+                seen.add(link)
+                frontier.append((score, depth, link))
+        for s in _careers_scripts(html, page_url):
+            if s not in scripts:
+                scripts.append(s)
+
+    for final_url, html in landed:
+        add_links(html, final_url, 1)
+
+    hops = 0
+    while frontier and hops < MAX_FOLLOW:
+        frontier.sort(key=lambda x: (-x[0], x[1]))
+        _score, depth, link = frontier.pop(0)
+        hops += 1
+        status, f2, h2, err = _get(link)
+        res.tried.append("hop {} -> {}".format(
+            urllib.parse.urlsplit(link).path[:40], err if err == "bot_challenge" else (status or err)))
+        if not h2:
+            continue
+        platform, token, evidence = _scan(h2, f2, domain)
+        if platform:
+            return _found(res, platform, token, evidence, f2, via_hop=True)
+        if (_is_real_careers_page(status, f2, h2) and _names_careers(f2, h2)
+                and _same_site(urllib.parse.urlsplit(f2).netloc, domain)):
+            careers_pages.append(f2)
+            if depth < MAX_DEPTH:
+                add_links(h2, f2, depth + 1)
+            else:
+                scripts.extend(s for s in _careers_scripts(h2, f2) if s not in scripts)
+
+    for src in scripts[:MAX_SCRIPTS]:
+        status, f2, body, err = _fetch_page(src)
+        res.tried.append("script {} -> {}".format(
+            urllib.parse.urlsplit(src).path[-40:], status or err))
+        platform, token, evidence = _scan(body or "", "", domain, vendor_urls_only=True)
+        if platform:
+            return _found(res, platform, token, evidence, careers_pages[0] if careers_pages
+                          else src, via_hop=True)
+
+    if careers_pages:
+        # Reached a real careers page (by path or by following a careers link)
+        # and still found no known ATS: genuinely bespoke or JS-only. A
+        # page-reader target.
         res.platform = "bespoke"
         res.token = None
         res.readable = False
-        res.careers_url = landed[0][0]
-        res.evidence = "careers page reachable, no known ATS reference after {} hops".format(
-            MAX_FOLLOW)
+        res.careers_url = careers_pages[0]
+        res.evidence = "careers page reachable, no known ATS reference after {} hops".format(hops)
         return res
 
     if landed:
@@ -567,9 +735,9 @@ def resolve(company: str, domain: str) -> Resolution:
         res.careers_url = landed[0][0]
         return res
 
-    # Nothing loaded at all. Distinguish blocked from absent: a 403 on every path
-    # is bot protection, which is a different problem from a company having no
-    # careers page, and the two need different handling.
+    # Nothing loaded at all. Distinguish blocked from absent: a 403 or a bot
+    # challenge is bot protection, which is a different problem from a company
+    # having no careers page, and the two need different handling.
     statuses = [t.rsplit(" -> ", 1)[-1] for t in res.tried]
     if statuses and all("nodename nor servname" in s or "Name or service not known" in s
                         or "getaddrinfo" in s for s in statuses):
@@ -577,7 +745,7 @@ def resolve(company: str, domain: str) -> Resolution:
         # defect in data/operations/companies.txt, not a fact about the employer, and
         # conflating them would quietly under-report coverage.
         res.error = "domain_does_not_resolve"
-    elif any(s in ("403", "406", "429") for s in statuses):
+    elif any(s in ("403", "406", "429", "bot_challenge") for s in statuses):
         res.error = "bot_blocked"
     else:
         res.error = "no_careers_page_found"
