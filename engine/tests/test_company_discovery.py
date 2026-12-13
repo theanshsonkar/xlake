@@ -548,3 +548,25 @@ class TestAdmitHints(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResolveBudgetTest(unittest.TestCase):
+    def test_time_budget_leaves_the_rest_unresolved_for_next_run(self):
+        from pipeline import discover_companies as dc
+        ticks = iter(range(100))
+        companies = [{"name": n, "domain": n + ".com", "source": "yc"} for n in "abcd"]
+        calls = []
+
+        def fake(name, domain):
+            calls.append(domain)
+            return None
+
+        orig = dc.resolution_record
+        dc.resolution_record = lambda res: {"error": "bespoke"}
+        try:
+            out = dc.resolve_all(companies, {}, fake, workers=1, max_seconds=2,
+                                 clock=lambda: next(ticks))
+        finally:
+            dc.resolution_record = orig
+        self.assertEqual(calls, ["a.com"])
+        self.assertEqual(set(out), {"a.com"})  # b, c, d are not cached: read next run

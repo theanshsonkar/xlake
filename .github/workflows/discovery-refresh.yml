@@ -108,7 +108,10 @@ jobs:
 
       - name: Company lists -> official careers boards (YC worldwide, India, large employers)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
-        timeout-minutes: 60
+        timeout-minutes: 70
+        # Admission still runs if this step fails or times out (it reads whatever
+        # candidate files exist).
+        continue-on-error: true
         # YC directory + Wikipedia lists (data/operations/company_sources.json) -> each
         # company's own careers page (pipeline.resolve) -> candidate boards. Lists and
         # resolutions are cached (above), so only new companies are read.
@@ -125,8 +128,10 @@ jobs:
           # manual company_limit applies to every region. Resolutions are cached, so
           # later runs go on where this one stopped.
           for R in yc india large_employers; do
-            case "$R" in yc) DEFAULT=120 ;; *) DEFAULT=80 ;; esac
-            LIMIT="--resolve-limit ${COMPANY_LIMIT:-$DEFAULT}"
+            # Each region also has a time budget for careers pages (yc 15, others 13 min;
+            # about 12 s per company), so the three fit the step with the monthly list read.
+            case "$R" in yc) DEFAULT=120; SECS=900 ;; *) DEFAULT=80; SECS=780 ;; esac
+            LIMIT="--resolve-limit ${COMPANY_LIMIT:-$DEFAULT} --max-seconds $SECS"
             python3 -u -m pipeline.discover_companies --region "$R" $LIMIT --out "out/company-boards-$R.jsonl" \
               || { echo "::warning::company-list discovery failed for $R"; : > "out/company-boards-$R.jsonl"; }
           done

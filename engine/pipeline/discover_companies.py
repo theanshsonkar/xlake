@@ -241,9 +241,15 @@ def direct_resolution(c: dict) -> dict:
             "error": None, "at": time.strftime("%Y-%m-%d", time.gmtime())}
 
 
+_SKIPPED = object()
+
+
 def resolve_all(companies: List[dict], cached: Dict[str, dict], resolve_fn: Callable,
-                workers: int = 8) -> Dict[str, dict]:
-    """domain -> resolution record; cached domains are not fetched again."""
+                workers: int = 8, max_seconds: Optional[float] = None,
+                clock: Callable[[], float] = time.monotonic) -> Dict[str, dict]:
+    """domain -> resolution record; cached domains are not fetched again. Past
+    `max_seconds` no new company is started: those stay unresolved (not cached), so
+    the next run reads them."""
     out = dict(cached)
     for c in companies:  # the listed website is itself a board: nothing to fetch
         if c.get("direct_board") and c["domain"] not in out:
@@ -251,6 +257,23 @@ def resolve_all(companies: List[dict], cached: Dict[str, dict], resolve_fn: Call
     todo = [c for c in companies if c["domain"] not in out]
     if not todo:
         return out
+    started = clock()
+
+    def one(c):
+        if max_seconds is not None and clock() - started >= max_seconds:
+            return _SKIPPED
+        return resolve_fn(c["name"], c["domain"])
+
+    skipped = 0
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for c, res in zip(todo, pool.map(one, todo)):
+            if res is _SKIPPED:
+                skipped += 1
+                continue
+            out[c["domain"]] = resolution_record(res)
+    if skipped:
+        print("careers pages not reached (time budget, next run): {}".format(skipped))
+    return out
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         for c, res in zip(todo, pool.map(lambda c: resolve_fn(c["name"], c["domain"]), todo)):
             out[c["domain"]] = resolution_record(res)
@@ -320,6 +343,8 @@ def main(argv=None) -> int:
                     help="resolve at most N companies not yet in the resolution cache (the lists are "
                          "still read and cached in full; later runs continue where this one stopped)")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--max-seconds", type=float, default=None,
+                    help="wall-clock budget for reading careers pages; the rest wait for the next run")
     args = ap.parse_args(argv)
 
     cfg = (_load(CONFIG_PATH, {}) or {}).get(args.region)
@@ -355,7 +380,7 @@ def main(argv=None) -> int:
         fresh = [c for c in sample if c["domain"] not in cached and not c.get("direct_board")
                  ][:max(0, args.resolve_limit)]
         sample = [c for c in sample if c["domain"] in cached or c.get("direct_board")] + fresh
-    resolved = resolve_all(sample, cached, resolve.resolve, args.workers)
+    resolved = resolve_all(sample, cached, resolve.resolve, args.workers, args.max_seconds)
     _dump(resolved_path, resolved)
 
     registry = _load(REGISTRY_PATH, [])
