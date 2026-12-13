@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import lifecycle, shards  # noqa: E402
+from core import aggregators, lifecycle, shards  # noqa: E402
 from categories.programme_core import (  # noqa: E402
     BLOCKED_READS, _normalise_programme_url as page_key, verified_not_yet_open)
 from core import read_state  # noqa: E402
@@ -433,7 +433,7 @@ def classify(item, rows, today=None, serving=is_served, check_wrong=True, read=N
                 "upcoming" when the served row is the next cycle
       stale     every served row is "unverified" with expired/old checks (nothing current served)
       wrong     served rows exist but all fail: wrong:link, wrong:no_deadline, wrong:dates
-      hidden    nothing served; a matched row is withheld only as aggregator_only
+      hidden    nothing served; a matched row is withheld only as aggregator_only / platform_only
       blocked   nothing served; a matched row's last official read was 403/429/robots
       stale     nothing served; a matched row has an expired verification / old last_checked
       closed    nothing served; the latest verdict is closed (next cycle not yet predicted)
@@ -476,8 +476,9 @@ def classify(item, rows, today=None, serving=is_served, check_wrong=True, read=N
         return done("stale", "served only as unverified: " + stale[0])
     rest = [r for r in matched if not serving(r)]
     for r in rest:
-        if ps.is_serving(r) and ps.quality_reason(r) == "aggregator_only":
-            return done("hidden", "withheld: aggregator_only (no official link)")
+        why = ps.quality_reason(r) if ps.is_serving(r) else None
+        if why in aggregators.RULE_WITHHELD_REASONS:
+            return done("hidden", "withheld: %s (no official link)" % why)
     for r in rest:
         if read_blocked(r):
             return done("blocked", "last official read refused: " + read_blocked(r))

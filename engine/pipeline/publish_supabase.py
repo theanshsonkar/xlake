@@ -298,6 +298,8 @@ def map_row(r: dict) -> dict:
     for k in ("official_url", "application_url"):  # official-first: aggregator links are discovery only
         if aggregators.is_aggregator_url(extra.get(k)):
             del extra[k]
+    if aggregators.is_platform_url(extra.get("official_url")):  # a platform is an apply link only
+        del extra["official_url"]
     if t in JOB_TYPES and not extra.get("logo_url"):
         logo = jobmeta.favicon_logo(extra.get("company_domain"))
         if logo:
@@ -374,8 +376,9 @@ def quality_reason(r: dict):
         links = _links(r)
         if links and all(serving_quality.is_auth_url(u) for u in links):
             return "link_login"
-        if aggregator_only(r):  # no official source: never served (the row stays in the lake)
-            return "aggregator_only"
+        why = aggregators.withheld_reason(r)  # no official source: never served (the row stays in the lake)
+        if why:
+            return why
     if t in JOB_TYPES or t == "contribution":
         return None
     if "link_dead" in (r.get("link_quality") or ()):

@@ -8,9 +8,21 @@ import re
 from typing import List, Optional, Sequence
 from urllib import parse as urlparse
 
-from core.aggregators import is_aggregator_url
+from core.aggregators import is_aggregator_url, is_platform_url
 from core.url_clean import clean_url
-from core.serving_quality import is_job_posting_url
+from core.serving_quality import is_auth_url, is_job_posting_url
+
+def link_trust_reason(url: object) -> Optional[str]:
+    """Why a seed URL can never be a programme's official page (``core.aggregators`` rules), else None.
+    A seed on one would only produce a withheld row (aggregator_only / platform_only / link_login)."""
+    if is_aggregator_url(url):
+        return "aggregator"  # a directory of other organisers' programmes: discovery only, never a seed
+    if is_platform_url(url):
+        return "platform"  # an application portal (AcademicWorks, Submittable ...): apply link only
+    if is_auth_url(url):
+        return "login"
+    return None
+
 
 _GRANT_GENERIC_NAME_PREFIXES = re.compile(
     r"^\s*(?:funding schemes|list of|opportunities for)\b", re.IGNORECASE,
@@ -120,8 +132,9 @@ def _merge_seed_filter_reason(category: str, name: object, url: object) -> Optio
     """
     if non_page_host_reason(url):
         return "asset_host"
-    if is_aggregator_url(url):
-        return "aggregator"  # a directory of other organisers' programmes: discovery only, never a seed
+    trust = link_trust_reason(url)
+    if trust:
+        return trust
     if is_job_posting_url(url):
         return "job_posting"  # one vacancy, not a programme (the board sweep collects jobs)
     if _is_github_list_url(url):

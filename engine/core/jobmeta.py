@@ -401,18 +401,19 @@ AGGREGATOR_NAMES = aggregators.AGGREGATOR_NAMES
 
 
 def real_company(name) -> str:
-    """The employer name, or '' when empty or it is a job board/aggregator."""
+    """The employer name, or '' when empty, a job board/aggregator, or just an application-platform host."""
     name = str(name or "").strip()
-    if not name or aggregators.is_aggregator_name(name):
+    if not name or aggregators.is_unofficial_org(name):
         return ""
     return name
 
 
 def favicon_logo(domain: Optional[str], size: int = 128) -> Optional[str]:
-    """Google favicon URL for a company domain; never for a job board/aggregator,
-    whose icon would wrongly stand in for the real organiser's logo."""
+    """Google favicon URL for a company domain; never for a job board/aggregator or an
+    application platform, whose icon would wrongly stand in for the real organiser's logo."""
     domain = (domain or "").strip().lower()
-    if not domain or is_ats_host(domain) or aggregators.is_aggregator_host(domain):
+    if (not domain or is_ats_host(domain) or aggregators.is_aggregator_host(domain)
+            or aggregators.is_platform_host(domain)):
         return None
     return "https://www.google.com/s2/favicons?domain={}&sz={}".format(domain, size)
 
