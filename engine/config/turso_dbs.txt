@@ -1,0 +1,6 @@
+# Serving databases that live on Turso (core.backends). One name per line or a comma list,
+# "all" or "none". The repo variable XLAKE_TURSO_DBS, or a workflow's turso_dbs input,
+# overrides this file for a run. Keep it in step with TURSO_DBS in xlake-frontend
+# mcp/wrangler.toml (the API reads the same databases from the same store).
+# Moved after a dry run, a live load and a row-for-row check against D1.
+xlake-grants

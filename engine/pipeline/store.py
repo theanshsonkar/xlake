@@ -9,7 +9,7 @@ and ledger keys follow the store a DB is on.
 
     CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID   the D1 client (and the write ledger)
     TURSO_TOKEN                                   the Turso group token
-    XLAKE_TURSO_DBS                               DBs on Turso (core.backends)
+    XLAKE_TURSO_DBS                               DBs on Turso (core.backends); blank = config/turso_dbs.txt
 
 A DB named in ``XLAKE_TURSO_DBS`` without ``TURSO_TOKEN`` is a ``backends.ConfigError``:
 never a silent fall back to D1. A query to a backend with no client raises ``D1Error``
@@ -61,7 +61,9 @@ def client_from_env(env=None) -> Optional[RoutingClient]:
     """The routing client, or None when no backend has a token. Raises
     ``backends.ConfigError`` when XLAKE_TURSO_DBS is invalid or names DBs without TURSO_TOKEN."""
     env = os.environ if env is None else env
-    turso_dbs = backends.parse_turso_dbs(env.get(backends.TURSO_DBS_ENV))
+    if not env.get("CLOUDFLARE_API_TOKEN") and not env.get(backends.TURSO_TOKEN_ENV):
+        return None  # offline (tests, local runs): no store at all, whatever the config names
+    turso_dbs = backends.parse_turso_dbs(backends.configured(env.get(backends.TURSO_DBS_ENV)))
     d1_token = sync_d1.clean_token(env.get("CLOUDFLARE_API_TOKEN", ""))
     turso_token = turso.clean_token(env.get(backends.TURSO_TOKEN_ENV, "")) if turso_dbs else ""
     if turso_dbs and not turso_token:

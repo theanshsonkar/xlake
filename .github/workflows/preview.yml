@@ -39,7 +39,7 @@ on:
           - jobs-internships
           - jobs-other
       turso_dbs:
-        description: "Serving DBs on Turso for this run only (e.g. xlake-scholarships,xlake-jobs, all, or none). Blank = the repo variable XLAKE_TURSO_DBS"
+        description: "Serving DBs on Turso for this run only (e.g. xlake-scholarships,xlake-jobs, all, or none). Blank = the repo variable XLAKE_TURSO_DBS, else engine/config/turso_dbs.txt"
         required: false
         type: string
         default: ''

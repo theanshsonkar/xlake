@@ -288,7 +288,7 @@ class RoutingTest(unittest.TestCase):
             store.RoutingClient(d1=object(), turso_dbs=frozenset({"xlake-jobs"}))
 
     def test_no_turso_dbs_is_d1_only(self):
-        c = store.client_from_env(dict(self.ENV, TURSO_TOKEN=JWT))
+        c = store.client_from_env(dict(self.ENV, TURSO_TOKEN=JWT, XLAKE_TURSO_DBS="none"))
         self.assertIsNone(c.turso)
         self.assertEqual(c.backend("xlake-jobs"), "d1")
         self.assertIsNone(store.client_from_env({}))
@@ -450,3 +450,30 @@ class StoreErrorIdentityTest(unittest.TestCase):
         self.assertTrue(issubclass(turso.TursoError, copy.D1Error))
         with self.assertRaises(copy.D1Error):
             raise turso.TursoError("SQLite error: duplicate column name: family")
+
+
+class ConfigFileTest(unittest.TestCase):
+    def _file(self, text):
+        import tempfile
+        f = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False)
+        f.write(text); f.close()
+        self.addCleanup(os.unlink, f.name)
+        return f.name
+
+    def test_file_lists_dbs_and_comments_are_ignored(self):
+        p = self._file("# header\nxlake-grants  # moved\n\nscholarships\n")
+        self.assertEqual(backends.configured("", p), "xlake-grants,scholarships")
+        self.assertEqual(backends.parse_turso_dbs(backends.configured(None, p)),
+                         frozenset({"xlake-grants", "xlake-scholarships"}))
+
+    def test_env_overrides_the_file(self):
+        p = self._file("xlake-grants\n")
+        self.assertEqual(backends.configured("none", p), "none")
+        self.assertEqual(backends.configured("jobs", p), "jobs")
+        self.assertEqual(backends.configured("  ", p), "xlake-grants")
+
+    def test_missing_file_is_all_d1(self):
+        self.assertEqual(backends.configured("", "/nonexistent/turso_dbs.txt"), "")
+
+    def test_committed_file_parses(self):
+        backends.parse_turso_dbs(backends.read_config())  # a typo there must fail CI, not a run

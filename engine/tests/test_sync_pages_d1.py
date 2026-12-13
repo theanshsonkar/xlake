@@ -128,7 +128,7 @@ class T(unittest.TestCase):
             open(os.path.join(d, "pages-merged.jsonl"), "w").write("".join(json.dumps(
                 {"final_url": "https://a.org/%d" % i, "outcome": "ok", "title": "T%d" % i, "type_guess": "grant",
                  "fetched_at": "2026-11-15T00:00:00+00:00"}) + "\n" for i in range(6)))
-            env = {"CLOUDFLARE_API_TOKEN": "t" * 40, "CLOUDFLARE_ACCOUNT_ID": "a"}
+            env = {"CLOUDFLARE_API_TOKEN": "t" * 40, "CLOUDFLARE_ACCOUNT_ID": "a", "XLAKE_TURSO_DBS": "none"}
             with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sp.store.sync_d1, "Client", lambda *a: fake), \
                     redirect_stdout(io.StringIO()):
                 # a dry run projects each insert at 9 x PRIOR_RATIO (2.5) -> 23 real: 69 admits 3 of 6

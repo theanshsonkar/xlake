@@ -31,6 +31,8 @@ TURSO_DBS_ENV = "XLAKE_TURSO_DBS"
 TURSO_TOKEN_ENV = "TURSO_TOKEN"
 MULTIPLIER_ENV = "TURSO_BUDGET_MULTIPLIER"
 DEFAULT_MULTIPLIER = 3.0
+# The committed list (engine/config/turso_dbs.txt); a non-blank XLAKE_TURSO_DBS overrides it.
+CONFIG_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "turso_dbs.txt")
 
 # The serving DB titles (pipeline.export_d1.DB_NAMES as titles). Kept here so this module
 # stays import-free; tests check it matches export_d1.
@@ -69,6 +71,23 @@ def parse_turso_dbs(raw: Optional[str], known: Iterable[str] = SERVING_DBS) -> F
             raise ConfigError("%s: unknown database %r (known: %s)" % (TURSO_DBS_ENV, w, ", ".join(known)))
         out.add(t)
     return frozenset(out)
+
+
+def read_config(path: str = CONFIG_FILE) -> str:
+    """The committed DB list as one comma string ("" when the file is missing): comments
+    (#) and blank lines dropped."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = [ln.split("#", 1)[0].strip() for ln in f]
+    except FileNotFoundError:
+        return ""
+    return ",".join(ln for ln in lines if ln)
+
+
+def configured(env_value: Optional[str], path: str = CONFIG_FILE) -> str:
+    """What decides the Turso DBs: a non-blank ``XLAKE_TURSO_DBS`` (repo variable or a
+    workflow input, ``none`` included) wins; blank means the committed file."""
+    return env_value.strip() if env_value and env_value.strip() else read_config(path)
 
 
 def of(client, db: str) -> str:

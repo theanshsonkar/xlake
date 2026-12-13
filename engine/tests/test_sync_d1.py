@@ -266,7 +266,7 @@ class SyncD1Test(unittest.TestCase):
             seen.update(max_writes=max_writes, intern=max_internship_writes)
             stats.budget = {"main": max_writes, "internships": max_internship_writes}
             return stats
-        env = {"CLOUDFLARE_API_TOKEN": "x" * 40, "D1_MAX_INTERNSHIP_WRITES": "7000"}
+        env = {"CLOUDFLARE_API_TOKEN": "x" * 40, "D1_MAX_INTERNSHIP_WRITES": "7000", "XLAKE_TURSO_DBS": "none"}
         out = io.StringIO()
         with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sync_d1, "sync", fake_sync), \
                 redirect_stdout(out):
@@ -502,7 +502,7 @@ class SyncD1Test(unittest.TestCase):
     def test_api_error_exits_zero(self):
         out = io.StringIO()
         self.c.fail = "daily limit"
-        env = {"CLOUDFLARE_API_TOKEN": "t" * 40, "CLOUDFLARE_ACCOUNT_ID": "a"}
+        env = {"CLOUDFLARE_API_TOKEN": "t" * 40, "CLOUDFLARE_ACCOUNT_ID": "a", "XLAKE_TURSO_DBS": "none"}
         with mock.patch.dict(os.environ, env), \
                 mock.patch.object(sync_d1, "Client", lambda *a: self.c), \
                 mock.patch.object(sync_d1.shards, "load_shard", lambda n: [job(1)]), \

@@ -259,7 +259,7 @@ class SyncD1LedgerTest(unittest.TestCase):
         def fake_sync(shard, client, dry_run, max_writes, stats=None, ledger=None, runs_per_day=1, **kw):
             seen.update(cap=ledger.account_cap, runs=runs_per_day, dry=ledger.dry)
             return stats
-        env = {"CLOUDFLARE_API_TOKEN": "x" * 40, wl.ACCOUNT_CAP_ENV: "60000"}
+        env = {"CLOUDFLARE_API_TOKEN": "x" * 40, wl.ACCOUNT_CAP_ENV: "60000", "XLAKE_TURSO_DBS": "none"}
         with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sync_d1, "sync", fake_sync), \
                 redirect_stdout(io.StringIO()):
             sync_d1.main(["--shard", "hackathons", "--runs-per-day", "4", "--dry-run"])
