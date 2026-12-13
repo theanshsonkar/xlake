@@ -7,7 +7,10 @@ Unknown is a valid answer: a fact is only set when a rule names it, never guesse
 
 ``facts(row)`` is the one entry point the D1 projection uses (``pipeline.rowshape``).
 
-* ``family``: one of ``FAMILIES`` (``other`` when no rule matches).
+* ``family``: one of ``FAMILIES`` (``other`` when no rule matches). Only
+  ``TECH_FAMILIES`` (and ``other``) are served (``served_family``).
+* ``country_of``: an ISO-2 country from the location text (rowshape uses it
+  when the sweep's US/India bucket names none).
 * ``level``: one of ``LEVELS`` or ``None``. The early-career vocabulary is the
   sweep's own (``core.filters``: internship words, EARLY, EARLY_LEVEL) so the
   served level agrees with what the sweep admitted; senior words outrank weak
@@ -43,6 +46,17 @@ FAMILIES = (
     "healthcare", "education", "skilled_trades", "hospitality_retail",
     "other",
 )
+# Owner decision 2026-12-13: job and internship listings are tech-only. A row whose
+# family is outside this set stays in the lake but is not served (D1, API, site);
+# ``other`` (no family named) is still served, so a missed tech title is never hidden.
+# Reversible: widen this set (or drop the gate in publish_supabase.is_serving).
+TECH_FAMILIES = frozenset((
+    "sde_backend", "sde_frontend", "sde_fullstack", "sde_general", "mobile",
+    "ml_ai", "data_science", "data_engineering", "data_analytics",
+    "devops_sre_cloud", "security", "qa_testing", "embedded_hardware", "it_support",
+    "product_management", "design", "research_science", "core_engineering",
+))
+UNKNOWN_FAMILY = "other"
 LEVELS = ("intern", "entry", "mid", "senior", "lead_staff", "manager", "director_plus")
 WORKPLACES = ("onsite", "hybrid", "remote")
 
@@ -79,21 +93,22 @@ def _rx(words: str, cjk: str = "") -> "re.Pattern[str]":
 _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
     # --- 1. compound role nouns that name the job outright -------------------
     ("security", _rx(
-        r"cyber\s*-?\s*security|cybersecurity|cyber|infosec|information\s+security|information\s+protection|"
+        r"cyber\s*-?\s*security|cyber\w*|infosec|security\s+research\w*|sicurezza\s+informatica|securite\s+informatique|ciberseguridad|seguridad\s+informatica|"
+        r"network\s+(?:defen[cs]e|exploitation)|identity\s+(?:(?:and|&)\s+)?access\s+management|information\s+security|information\s+protection|"
         r"appsec|application\s+security|information\s+assurance|analyst,?\s+(?:cyber\s+)?security|product\s+security|cloud\s+security|network\s+security|"
         r"security\s+(?:engineer\w*|analyst|architect|researcher|scientist|operations|specialist|consultant|"
         r"software|developer|automation)|"
         r"penetration\s+test\w*|pen\s*tester|red\s+team|blue\s+team|soc\s+analyst|threat\s+\w+|malware|"
         r"vulnerability|security\s+(?:control|assessor|compliance)|detection\s+(?:and|&)\s+response|identity\s+(?:and|&)\s+access|iam\s+engineer|"
-        r"devsecops|ciso|ai\s+security|security\s+engineering",
+        r"devsecops|ciso|edr|xdr|siem|soar|data\s+(?:loss\s+)?protection\s+engineer\w*|ai\s+security|security\s+engineering",
         r"セキュリティ|信息安全|网络安全")),
-    ("devops_sre_cloud", _rx(r"site\s+reliability|sre|devops|dev\s+ops")),
+    ("devops_sre_cloud", _rx(r"site\s+reliab\w*|sre|devops|dev\s+ops")),
     ("finance", _rx(r"credit\s+(?:analyst|risk|officer|underwrit\w*)|market\s+risk|risk\s+associate|financial\s+(?:reporting|analyst|planning|controller)|"
                     r"pricing\s+(?:specialist|analyst)|insurance\s+(?:advisor|agent|broker)")),
     ("it_support", _rx(r"it\s+asset|it\s+support|help\s*desk|service\s+desk|desktop\s+support|collaboration\s+platforms?|pc\s+(?:network\s+)?support|network\s+support|"
                        r"sap\s+[\w\s]{0,30}administrator|m365|office\s+365\s+administrator")),
     ("data_science", _rx(
-        r"data\s+scien\w+|decision\s+scien\w+|statistician|biostatistic\w*|"
+        r"data\s+scien\w+|decision\s+scien\w+|statistician|biostatistic\w*|bioinformati\w*|computational\s+biolog\w*|"
         r"(?:product|marketing|research)\s+scientist,?\s+(?:analytics|data)",
         r"データサイエンティスト|数据科学")),
     ("data_engineering", _rx(
@@ -119,13 +134,13 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
     # --- 2. non-technical role nouns (they beat technical adjectives) --------
     ("legal", _rx(
         r"lawyer|attorney|counsel|paralegal|legal|patent\w*|intellectual\s+property|solicitor|barrister|advocate|notary|jurist\w*|"
-        r"litigation|ethics|compliance\s+(?:partner|manager|specialist|analyst)|compliance\s+(?:officer|counsel)|company\s+secretary|privacy\s+(?:counsel|officer)|dpo|"
+        r"litigation|ethics|data\s+protection\s+(?:officer|counsel|lead|manager|specialist|analyst)|compliance\s+(?:partner|manager|specialist|analyst)|compliance\s+(?:officer|counsel)|company\s+secretary|privacy\s+(?:counsel|officer)|dpo|"
         r"abogad[oa]|avvocat[oa]|avocat\w*|rechtsanwalt\w*|anwalt\w*|juriste|"
         r"contracts?\s+(?:manager|specialist|administrator)|pqe",
         r"法務|弁護士|律师")),
     ("hr_people", _rx(
         r"recruit\w*|recrut\w*|reclut\w*|talent\s+(?:acquisition|partner|sourc\w+|management)|sourcer|headhunt\w*|"
-        r"hr|hrbp|human\s+resources?|people\s+(?:partner|operations|ops|team|business\s+partner|experience)|"
+        r"hr|hrbp|human\s+resources?|people\s+(?:partner|operations|ops|team|business\s+partner|experience)|people\s+(?:&|and)\s+(?:workplace|culture)|"
         r"payroll|compensation|benefits\s+(?:specialist|analyst|administrator)|learning\s+(?:and|&)\s+development|"
         r"l&d|trainer|training\s+officer|training\s+(?:specialist|coordinator|manager)|onboarding\s+specialist|"
         r"recursos\s+humanos|ressources\s+humaines|personalreferent\w*|personalwesen",
@@ -138,14 +153,18 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"physiotherap\w*|chiropract\w*|audiolog\w*|dietitian|nutritionist|pediatric\w*|cardiac|oncolog\w*|"
         r"behavior\s+technician|behaviou?r\s+therapist|counsel(?:l)?or\s+\(?(?:lcsw|lpc|lmft)|lcsw|lmft|"
         r"social\s+work\w*|msw|community\s+health|care\s+management|case\s+manager|dermatolog\w*|surgical|histotech\w*|clinical\s+provider|healthcare\s+assistant|pca|home\s+health|hospice|clinic\s+(?:assistant|manager)|medical\s+examiner|"
-        r"krankenpfleg\w*|pflege\w*|arzt|arztin|enfermer[oa]|infirmi\w*|medico|sjukskoterska|"
+        r"bcba|behavio(?:u)?r\s+analyst|intensivist|internal\s+medicine|primary\s+care\s+(?:provider|physician|doctor)|pcp|endocrinologist|neurologist|urologist|cardiologist|nephrologist|"
+        r"gastroenterologist|cytotech\w*|pharmacien\w*|dialys\w*|behavio(?:u)?ral\s+health|mflc|care\s+partner|"
+        r"(?:mri|ct|ultrasound|mammography|vascular|cardiovascular|echocardiography|nuclear\s+medicine|special\s+procedures|"
+        r"cytogenetic\w*|cytology|histology|polysomnographic|eeg|interventional|radiologic\w*|surgical|medical)\s+technologist|"
+        r"krankenpfleg\w*|pflege\w*|\w*arzt|\w*arztin|sestra|enfermer[oa]|infirmi\w*|medico|sjukskoterska|"
         r"forskningssjukskoterska|apotheker\w*|zahnarzt\w*",
         r"看護|医師|薬剤師|醫療|医疗|护士")),
     ("education", _rx(
         r"teacher|teaching|instructional\s+design\w*|tutor|instructor|lecturer|professor|faculty|educator|preschool|kindergarten|"
         r"(?:sports?|basketball|football|soccer|swim\w*|tennis|fitness|youth|instructional|academic|life|lifestyle|career)\s+coach|"
         r"coach|academic\s+counsel(?:l)?or|camp\s+counsel(?:l)?or|student\s+(?:life|success|affairs)|"
-        r"curriculum|school\s+(?:counsel\w*|psycholog\w*)|admissions\s+counsel\w*|"
+        r"curriculum|school\s+(?:counsel\w*|psycholog\w*)|special\s+education|intervention\s+specialist|after\s*-?\s*school|iep|admissions\s+counsel\w*|"
         r"lehrer\w*|profesor\w*|enseignant\w*|docente|maestr[oa]|insegnante",
         r"講師|教師|教员|老师")),
     ("customer_success_support", _rx(
@@ -158,7 +177,8 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"atencion\s+al\s+cliente|servicio\s+al\s+cliente|service\s+client\w*|kundenservice|kundenbetreuer\w*",
         r"カスタマーサクセス|カスタマーサポート|客服|客户成功")),
     ("sales", _rx(
-        r"sales\w*|vendas|handelsvertreter\w*|project\s+developer|business\s+developer|account\s+executive|ae|sdr|bdr|business\s+development|biz\s*dev|bd\s+(?:executive|manager|associate)|"
+        r"sales\w*|telesales|wholesaler\w*|kam|promotor\w*|promoter|account\s+(?:representative|specialist|manger)|venta|vendita|venditor\w*|"
+        r"\w*pharmaceutical\s+rep\w*|medical\s+rep(?:resentative)?|on\s+premise\s+representative|πωλησ\w*|vendas|handelsvertreter\w*|project\s+developer|business\s+developer|account\s+executive|ae|sdr|bdr|business\s+development|biz\s*dev|bd\s+(?:executive|manager|associate)|"
         r"presales|pre-?sales|solutions?\s+(?:engineer|consultant|architect|specialist)|sales\s+engineer|"
         r"inside\s+sales|lead\s+generation|key\s+account\w*|territory\s+manager|channel\s+partner\w*|"
         r"partnerships?\s+(?:manager|lead|associate|executive)|go[\s-]?to[\s-]?market|gtm|revenue\s+(?:associate|representative)|"
@@ -167,7 +187,7 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"ejecutivo\s+de\s+cuentas|account\s+manager\s+sales|salesperson",
         r"(?<!非)営業|プリセールス|销售|銷售|医药代表")),
     ("marketing_growth", _rx(
-        r"marketing|marketer|growth|retail\s+media|media\s+relations|spokes\w+|events?\s+(?:specialist|manager|coordinator|associate|lead)|seo|sem|ppc|performance\s+marketing|brand\s+(?:manager|strategist|marketing|associate)|"
+        r"marketing|marketer|growth|market\s+research|community\s+(?:relations|impact)|retail\s+media|media\s+relations|spokes\w+|events?\s+(?:specialist|manager|coordinator|associate|lead)|seo|sem|ppc|performance\s+marketing|brand\s+(?:manager|strategist|marketing|associate)|"
         r"social\s+media|community\s+(?:manager|specialist|lead|associate)|(?:corporate|internal|external|marketing)\s+communications?|communications?\s+(?:manager|specialist|associate|intern|lead|director|officer|coordinator|executive|advisor)|public\s+relations|pr\s+(?:manager|specialist|executive)|"
         r"influencer|affiliate|demand\s+generation|lifecycle|crm\s+(?:manager|specialist|executive)|events?\s+(?:manager|coordinator|marketing)|"
         r"media\s+(?:buyer|planner)|advertising|campaign",
@@ -175,13 +195,14 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
     ("content", _rx(
         r"copywriter|copy\s+writer|writer|editor|editorial|content|journalist|reporter|translator|translation|"
         r"interpret\w*|locali[sz]ation(?!\s+(?:and|&)\s+mapping)|videograph\w*|subtitl\w*|proofread\w*|transcri\w*|technical\s+writ\w*|"
-        r"documentation\s+(?:engineer|specialist)|video\s+editor|podcast|redacteur\w*|redactor\w*|traduct\w*|ubersetzer\w*",
+        r"documentation\s+(?:engineer|specialist)|video\s+editor|monteur\w*\s+video|podcast|periodist\w*|photograph\w*|linguist\w*|caption\w*|note\s*-?\s*taker|newsroom|news\s+(?:curator|anchor|desk)|"
+        r"(?:video|content|creative|music|audio|executive|integrated|news|tv|film|experiential|social|ads?)\s+producer|redacteur\w*|redactor\w*|traduct\w*|ubersetzer\w*",
         r"ライター|編集|翻訳|转录|轉錄|翻译")),
     ("design", _rx(
         r"\w*designer\w*|ux|ui\s*/?\s*ux|ui\s+design\w*|user\s+experience|user\s+interface|interaction\s+design|"
         r"visual\s+design|graphic|illustrat\w*|art\s+director|creative\s+director|animator|motion\s+design\w*|"
         r"3d\s+artist|concept\s+artist|artist|ux\s+research\w*|design\s+(?:lead|manager|director|system\w*)|"
-        r"disenador\w*|designer\w*|gestalter\w*|diseno",
+        r"interior\s+(?:decorator|design\w*)|disenador\w*|designer\w*|gestalter\w*|diseno",
         r"デザイナー|设计师")),
     ("product_management", _rx(
         r"product\s+(?:manager|owner|management|lead|director|head|strategist|operations\s+manager)|"
@@ -203,21 +224,25 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"banking|banker|equity|private\s+equity|venture\s+capital|portfolio\s+(?:manager|analyst)|trader|trading|"
         r"quant\w*|wealth|asset\s+management|billing|collections?\s+(?:specialist|agent|analyst)|"
         r"chartered\s+accountant|claims?\s+(?:examiner|adjuster|processor|specialist|analyst)|insurance\s+(?:processor|analyst|specialist|graduate)|risk\s+management|internal\s+control|client\s+advisor|private\s+(?:client|banker)|relationship\s+banker|personal\s+banker|cpa|acca|reconciliation|financial\s+close|"
+        r"(?:claims?|fraud|aml|kyc|credit|mortgage|loan|lending|escrow|collections?)\s+(?:[\w&]+\s+){0,2}?(?:analyst|specialist|officer|"
+        r"representative|rep|associate|handler|adjuster|processor|examiner|checker|technician|agent|advisor|administrat\w*|"
+        r"support|consultant|investigator|underwriter|estimator|coordinator|clerk|reviewer|servic\w*|operations)|"
+        r"\w*adjuster|apprais\w*|capital\s+markets\s+(?:analyst|specialist|associate)|teller|revenue\s+recognition|souscript\w*|cash\s+(?:application|control|management)|"
         r"buchhalt\w*|contabl\w*|contador\w*|comptab\w*|finanz\w*",
         r"経理|財務|会计|财务")),
     ("consulting", _rx(
-        r"consult\w*|advisory|strategy\s+(?:analyst|associate|consultant|manager)|management\s+consult\w*|"
+        r"consult\w*|advisory|corporate\s+strategy|strategy\s+(?:analyst|associate|consultant|manager)|management\s+consult\w*|"
         r"berater\w*|consultor\w*",
         r"コンサルタント|顾问")),
     ("hospitality_retail", _rx(
         r"waiter|waitress|waiter\s*/\s*tress|(?:food|banquet|restaurant|cocktail)\s+server|^server$|bartender|barista|chef(?!\s+de\s+(?:departement|projet|produit|service|equipe|mission))|cook|sous\s+chef|kitchen|culinary|"
         r"housekeep\w*|room\s+attendant|front\s+desk|receptionist|concierge|guest\s+(?:relations|services|experience)|"
         r"host(?:ess)?|hotel|restaurant|retail|store\s+(?:associate|manager|assistant)|shop\s+assistant|cashier|"
-        r"beauty\s+(?:consultant|advisor)|visual\s+merchandis\w*|merchandiser|attendant|rezeption\w*|(?:bakery|sushi|produce|deli|grocery|meat|seafood|floral|dairy|frozen)\s+(?:foods?\s+)?(?:clerk|associate|manager|team\s+member)|cake\s+decorator|stocker|stocking|store\s+supervisor|shift\s+supervisor|restaurant\s+team\s+member|team\s+member|crew\s+member|sales\s+assistant|stylist|cabin\s+crew|flight\s+attendant|"
+        r"beauty\s+(?:consultant|advisor)|merchandis\w*|magasin|outfitter|apparel|stock\s*room|shopper|clothing|porter|attendant|rezeption\w*|(?:bakery|sushi|produce|deli|grocery|meat|seafood|floral|dairy|frozen)\s+(?:foods?\s+)?(?:clerk|associate|manager|team\s+member)|cake\s+decorator|stocker|stocking|store\s+supervisor|shift\s+supervisor|restaurant\s+team\s+member|team\s+member|crew\s+member|sales\s+assistant|stylist|cabin\s+crew|flight\s+attendant|"
         r"camarer[oa]|cocinero|kellner\w*|koch|serveur\w*|cuisinier\w*",
         r"接客|店員|服务员|販売")),
     ("research_science", _rx(
-        r"postdoc\w*|\w*laborant\w*|post-?doctoral|research\s+(?:associate|assistant|fellow|scientist|technologist|technician|coordinator|"
+        r"postdoc\w*|\w*laborant\w*|post-?doctoral|geneticist|virolog\w*|research\s+(?:resident|intern\w*|associate|assistant|fellow|scientist|technologist|technician|coordinator|"
         r"engineer|specialist|officer|analyst)|researcher|scientist|chemist|biologist|physicist|geologist|"
         r"microbiolog\w*|biochem\w*|laboratory|lab\s+(?:technician|assistant|manager|scientist)|clinical\s+research|"
         r"phd\s+(?:position|student|candidate|researcher)|doctoral|doktorand\w*|wissenschaftl\w*|investigador\w*|chercheur\w*",
@@ -255,7 +280,7 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"elektronik\w*|hardwareentwickl\w*",
         r"組込み|組み込み|ハードウェア|硬件|嵌入式|半導体")),
     ("qa_testing", _rx(
-        r"qa|quality\s+assurance|software\s+quality|"
+        r"qa|sqa|quality\s+assurance|software\s+quality|"
         r"sdet|test\s+(?:engineer\w*|automation|analyst|lead)|tester|testing|automation\s+test\w*|"
         r"engineer\s+in\s+test|qe\s+engineer|quality\s+engineering\s+teams?|testautomat\w*",
         r"テストエンジニア|品質保証|测试")),
@@ -270,7 +295,7 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"aerospace|propulsion\s+engineer\w*|thermal\s+engineer\w*|mass\s+properties|ndt|cnd|non-?destructive|bio-?medical\s+engineer\w*|continuous\s+improvement|materials?\s+engineer|metallurg\w*|piping|hvac\s+engineer|"
         r"electrical\s+(?:engineer\w*|design)|energy\s+engineer|power\s+(?:systems|plant)|"
         r"validation\s+engineer|reliability\s+engineer|field\s+engineer|maintenance\s+engineer|"
-        r"automotive\s+engineer|cad|cae|design\s+engineer|npi|cmp|cleanroom|contamination\s+control|"
+        r"automotive\s+engineer|cad|drafter|draftsman|drafting|revit|autocad|cae|design\s+engineer|npi|cmp|cleanroom|contamination\s+control|"
         r"environmental\s+(?:engineer|scientist)|geotechnical|surveyor|estimator|site\s+engineer|"
         r"construction\s+(?:engineer|manager)|plant\s+engineer|facilit\w+\s+engineer|factory|"
         r"integration\s+engineer|(?:equipment|nuclear|reliability|installation|commissioning|safety|ehs|hse|transmission|packaging|test|space|systems)\s+engineer\w*|systems\s+engineering|ehs|hse|lidar|flight\s+physics|launch\s+engineer|fuel\s+systems|human\s+factors|"
@@ -280,6 +305,10 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
 
     # --- 4. remaining non-technical role nouns -------------------------------
     ("skilled_trades", _rx(
+        r"(?:stationary|operating|building|locomotive|boiler)\s+engineer\w*|groundskeeper|greenskeeper|meat\s+cutter|butcher|warehouse\w*|"
+        r"general\s+lab(?:o|ou)r|craft\s+worker|\w*finisher|woodworker|\w*helper|powder\s+coat\w*|stock\s+handler|montador\w*|monteur\w*|"
+        r"montierer\w*|karosseriebauer\w*|helfer\w*|\w*zusteller\w*|\w*zustellung|handyman|janitor\w*|almoxarifado|καθαριστ\w*|εργατοτεχνιτ\w*|"
+        r"maintenance\s+(?:specialist|helper|mechanic|lead|supervisor|worker)|repair\s*(?:&|and)\s*maintenance|tool\s*(?:&|and)\s*die|"
         r"technician\w*|technicien\w*|\w*techniker\w*|tecnico|tech|toolmaker|mechanic|electrician|plumb\w*|welder|welding|fitter|"
         r"machinist|die\s+(?:maker|setter)|bindery|capataz|\w*bezorger|warehouse\s+\w+|operator|operative|driver|courier|delivery\s+(?:driver|associate|rider|executive|partner|boy|helper)|foreman|guarda|forklift|warehouse\s+(?:associate|worker|operative|operator)|"
         r"fabricat\w*|installer|installation\s+(?:specialist|technician)|inspector|assembler|assembly|"
@@ -290,7 +319,8 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"lager\w*|freight|shipping\s+associate|checker|operario|soldador|elektriker\w*|mecanicien\w*",
         r"作業員|技術員|技工|司机")),
     ("operations", _rx(
-        r"operations?|ops|supply\s+chain|logistic\w*|procurement|purchas\w*|buyer|sourcing|planner|planning|"
+        r"operations?|ops|supply\s+chain|logisti\w*|approvisionnement|comercio\s+exterior|business\s+support|"
+        r"trust\s*(?:&|and)\s*safety|moderator|workplace\s+specialist|value\s+stream|procurement|purchas\w*|buyer|sourcing|planner|planning|"
         r"inventory|order\s+management|fulfil{1,2}ment|supplier\w*|dispatch\w*|scheduler|coordinator|administrat\w*|admin|office\s+manager|"
         r"executive\s+assistant|personal\s+assistant|assistant|clerk|secretary|data\s+entry|back\s+office|"
         r"facilities|workplace\s+(?:manager|experience)|business\s+operations|strategy\s+(?:and|&)\s+operations|"
@@ -301,10 +331,36 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
     ("sde_general", _rx(
         r"software|sde|swe|sde\s*-?\s*(?:i{1,3}|[1-3])|programmer|programming|developer|coder|"
         r"member\s+of\s+(?:the\s+)?technical\s+staff|mts|founding\s+engineer|product\s+engineer|"
-        r"forward\s+deployed\s+engineer|applications?\s+engineer|"
+        r"forward[\s-]+deployed\s+(?:\w+\s+)?engineer\w*|applications?\s+(?:engineer\w*|develop\w*)|compiler|sw\s+(?:engineer\w*|develop\w*)|anwendungsentwickl\w*|"
         r"entwickler\w*|softwareentwickl\w*|desarrollador\w*|developpeur\w*|sviluppatore|programador\w*|"
         r"ingeniero\s+de\s+software|ingenieur\s+logiciel|\w*logiciel\w*|engenheiro\s+de\s+software",
         r"ソフトウェア|エンジニア|プログラマ|开发|開発|程序员|软件")),
+)
+
+# Weak title signals: a technical word with no role noun the rules above name
+# ("Intern, AI Innovation", "IT Intern", "Engineer I", "Ingénieur Conception 3D",
+# "Automation Engineer"). Read only after the title's role nouns AND the board's
+# department found nothing, so "Data Entry Clerk" stays operations and "AI-Enabled
+# Copywriter" stays content. A bare engineering title is core_engineering unless a
+# word names a software, data or AI specialty; engineering management alone names none.
+_ENG_MANAGEMENT = re.compile(r"\bengineering\s+(?:manager|director|leader|lead)\b|"
+                             r"\b(?:director|vp|svp|evp|head|chief)\s+(?:of\s+)?engineering\b")
+_WEAK_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
+    ("ml_ai", _rx(r"ai|ml|a\.i\.|ki|ia|algorithm\w*|neural|prompt\s+engineer\w*")),
+    ("embedded_hardware", _rx(r"robot\w*|gpu|cpu|hbm|mosfet|optic\w*|optique|optronique|laser|radar|signal\s+processing|"
+                              r"traitement\s+du\s+signal|5g|vran|microsystem\w*|avionique|servomecan\w*")),
+    ("data_analytics", _rx(r"data(?!\s+cent(?:er|re))|datos|donnees|daten|analytics|gis|geospatial|geoint|reporting\s+(?:specialist|analyst)")),
+    ("devops_sre_cloud", _rx(r"(?<!talent\s)(?<!provider\s)network(?!\s+company)\w*|storage|virtuali[sz]ation|reseaux?|redes|data\s+cent(?:er|re)s?|"
+                             r"server\s+administ\w*")),
+    ("it_support", _rx(r"it|information\s+(?:systems?|services|technology)|is\s+technology|sap|servicenow|erp|informati\w*|"
+                       r"systems?\s+analyst|tech(?:nology)?\s+support")),
+    ("sde_general", _rx(r"technology\s+(?:analyst|associate|intern\w*|program\w*|leadership)|"
+                        r"digital\s+technology|technology\s*-\s*entry")),
+    ("core_engineering", _rx(
+        r"\w*engineer\w*|ingenieur\w*|ingenierie|ingenier[oa]s?|ingegner\w*|engenheir[oa]s?|engenharia|inzynier\w*|"
+        r"\w*mernok\w*|μηχανικ\w*|engr|simulation|modell?ing|modelisation|automation|automatisation|automatisierung|"
+        r"r\s*&\s*d|rnd|cfd|systems?\s+integrat\w*",
+        r"工程师|工程師|技术员|研发")),
 )
 
 # Department/team names a board gives (Greenhouse departments, Workday job
@@ -315,8 +371,19 @@ _DEPT_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = tuple(
 _DEPT_GENERIC = re.compile(r"\b(?:engineering|r&d|technology|tech|product\s+development)\b")
 
 
+def row_family(row: dict) -> str:
+    """The family of one job or internship lake row (its title, then its board department)."""
+    return family_of(row.get("title") or "", row.get("team") or row.get("department"))
+
+
+def served_family(family: Optional[str]) -> bool:
+    """A job or internship of this family is served: a tech family, or no family named."""
+    return family in TECH_FAMILIES or family in (None, UNKNOWN_FAMILY)
+
+
 def family_of(title: Optional[str], department: Optional[str] = None) -> str:
-    """The role family named by the title; else by the department; else ``other``."""
+    """The role family named by the title; else by the department; else by a weak
+    technical word in the title (``_WEAK_RULES``); else ``other``."""
     t = fold(title)
     for fam, rx in _FAMILY_RULES:
         if rx.search(t):
@@ -326,7 +393,12 @@ def family_of(title: Optional[str], department: Optional[str] = None) -> str:
         for fam, rx in _DEPT_RULES:
             if rx.search(d):
                 return fam
-    return "other"
+    for fam, rx in _WEAK_RULES:
+        if rx.search(t):
+            if fam == "core_engineering" and _ENG_MANAGEMENT.search(t):
+                continue
+            return fam
+    return UNKNOWN_FAMILY
 
 
 # --------------------------------------------------------------------------- #
@@ -533,13 +605,20 @@ _GLOBAL = {
     "IE": {"dublin": "Dublin", "cork": "Cork"},
     "DE": {"berlin": "Berlin", "munich": "Munich", "munchen": "Munich", "hamburg": "Hamburg",
            "frankfurt": "Frankfurt", "cologne": "Cologne", "koln": "Cologne", "stuttgart": "Stuttgart",
-           "dusseldorf": "Dusseldorf", "walldorf": "Walldorf"},
+           "dusseldorf": "Dusseldorf", "walldorf": "Walldorf",
+           "dresden": "Dresden", "leipzig": "Leipzig", "bremen": "Bremen", "hannover": "Hannover", "nuremberg": "Nuremberg",
+           "nurnberg": "Nuremberg", "karlsruhe": "Karlsruhe", "manching": "Manching", "ulm": "Ulm"},
     "FR": {"paris": "Paris", "lyon": "Lyon", "toulouse": "Toulouse", "bordeaux": "Bordeaux", "grenoble": "Grenoble",
-           "marseille": "Marseille"},
+           "marseille": "Marseille", "nantes": "Nantes", "rennes": "Rennes", "lille": "Lille", "strasbourg": "Strasbourg",
+           "montpellier": "Montpellier", "brest": "Brest", "cannes": "Cannes", "saint nazaire": "Saint-Nazaire",
+           "saint-nazaire": "Saint-Nazaire", "velizy-villacoublay": "Velizy-Villacoublay", "gennevilliers": "Gennevilliers",
+           "palaiseau": "Palaiseau", "elancourt": "Elancourt", "sophia antipolis": "Sophia Antipolis", "marignane": "Marignane"},
     "NL": {"amsterdam": "Amsterdam", "rotterdam": "Rotterdam", "eindhoven": "Eindhoven", "utrecht": "Utrecht",
            "the hague": "The Hague"},
     "CH": {"zurich": "Zurich", "geneva": "Geneva", "geneve": "Geneva", "lausanne": "Lausanne", "basel": "Basel"},
-    "ES": {"madrid": "Madrid", "barcelona": "Barcelona", "valencia, spain": "Valencia"},
+    "ES": {"madrid": "Madrid", "barcelona": "Barcelona", "valencia, spain": "Valencia", "getafe": "Getafe",
+           "sevilla": "Seville", "seville": "Seville", "albacete": "Albacete", "bilbao": "Bilbao", "malaga": "Malaga",
+           "zaragoza": "Zaragoza"},
     "IT": {"milan": "Milan", "milano": "Milan", "rome": "Rome", "roma": "Rome", "turin": "Turin", "torino": "Turin"},
     "PT": {"lisbon": "Lisbon", "lisboa": "Lisbon", "porto": "Porto"},
     "SE": {"stockholm": "Stockholm", "gothenburg": "Gothenburg", "goteborg": "Gothenburg"},
@@ -550,7 +629,7 @@ _GLOBAL = {
     "AT": {"vienna": "Vienna", "wien": "Vienna"}, "BE": {"brussels": "Brussels", "bruxelles": "Brussels"},
     "GR": {"athens": "Athens", "thessaloniki": "Thessaloniki"},
     "IL": {"tel aviv": "Tel Aviv", "haifa": "Haifa", "jerusalem": "Jerusalem"},
-    "AE": {"dubai": "Dubai", "abu dhabi": "Abu Dhabi"}, "SA": {"riyadh": "Riyadh", "jeddah": "Jeddah"},
+    "AE": {"dubai": "Dubai", "abu dhabi": "Abu Dhabi", "al ain": "Al Ain", "sharjah": "Sharjah"}, "SA": {"riyadh": "Riyadh", "jeddah": "Jeddah"},
     "SG": {"singapore": "Singapore"}, "HK": {"hong kong": "Hong Kong"},
     "JP": {"tokyo": "Tokyo", "osaka": "Osaka", "kyoto": "Kyoto", "東京": "Tokyo", "大阪": "Osaka"},
     "KR": {"seoul": "Seoul", "pangyo": "Seongnam", "seongnam": "Seongnam"},
@@ -563,9 +642,12 @@ _GLOBAL = {
            "waterloo": "Waterloo", "calgary": "Calgary"},
     "BR": {"sao paulo": "Sao Paulo", "rio de janeiro": "Rio de Janeiro", "campinas": "Campinas"},
     "MX": {"mexico city": "Mexico City", "ciudad de mexico": "Mexico City", "cdmx": "Mexico City",
-           "guadalajara": "Guadalajara", "monterrey": "Monterrey"},
+           "guadalajara": "Guadalajara", "monterrey": "Monterrey", "queretaro": "Queretaro",
+           "tijuana": "Tijuana", "saltillo": "Saltillo"},
     "AR": {"buenos aires": "Buenos Aires"}, "CO": {"bogota": "Bogota", "medellin": "Medellin"},
-    "CL": {"santiago": "Santiago"}, "PH": {"manila": "Manila", "makati": "Makati", "cebu": "Cebu"},
+    "CL": {"santiago": "Santiago"}, "PH": {"manila": "Manila", "makati": "Makati", "cebu": "Cebu",
+                                       "quezon city": "Quezon City", "taguig": "Taguig", "pasig": "Pasig"},
+    "RO": {"bucharest": "Bucharest", "bucuresti": "Bucharest", "cluj-napoca": "Cluj-Napoca"},
     "MY": {"kuala lumpur": "Kuala Lumpur", "penang": "Penang"}, "TH": {"bangkok": "Bangkok"},
     "ID": {"jakarta": "Jakarta"}, "VN": {"ho chi minh city": "Ho Chi Minh City", "hanoi": "Hanoi"},
     "PK": {"karachi": "Karachi", "lahore": "Lahore", "islamabad": "Islamabad"},
@@ -639,6 +721,139 @@ def _us_town(raw: str) -> Optional[str]:
 
 
 # --------------------------------------------------------------------------- #
+# Country
+# --------------------------------------------------------------------------- #
+# ``country_of`` reads an ISO-2 country from a posting's location text when the
+# sweep's region bucket (core.filters.location_bucket: US / India only) names
+# none. It reads only explicit forms, one location part at a time, in this order:
+#   1. India: the sweep's own India words (filters.INDIA_RE: cities, states, "India").
+#   2. A country name or ISO-3 code ("Taichung, Taiwan", "Dresden,DEU", "JPN - TOKYO").
+#   3. An ISO-2 country prefix with a region code ("CA.ON.Mississauga", "US-CA-San Jose").
+#   4. US shapes: a ZIP after a state code, "Town, ST", "Town-ST", "ST - Town",
+#      "Town, State", "USA" / "United States". A US state code wins over a
+#      world city of the same name ("Rome, NY", "Melbourne, FL").
+#   5. A region that names its country (Ontario, Baden-Wurttemberg, Scotland, NSW).
+#   6. A known city (the city table above: "London", "Mountain View"); then the
+#      weak no-comma forms: "Town ST" (filters.US_CODE_NOCOMMA_RE, never an Indian
+#      state code) is US, an Indian state code alone ("Hosur Krishnagiri TN") is IN.
+# A location whose parts name different countries gives None, as does one with no
+# explicit form ("2 Locations", "Remote").
+_COUNTRY_NAMES = {
+    "india": "IN", "united states": "US", "united states of america": "US", "usa": "US", "u.s.a.": "US",
+    "united kingdom": "GB", "great britain": "GB", "canada": "CA", "germany": "DE", "deutschland": "DE",
+    "france": "FR", "australia": "AU", "singapore": "SG", "ireland": "IE", "netherlands": "NL",
+    "the netherlands": "NL", "nederland": "NL", "japan": "JP", "switzerland": "CH", "schweiz": "CH", "suisse": "CH",
+    "spain": "ES", "espana": "ES", "italy": "IT", "italia": "IT", "brazil": "BR", "brasil": "BR", "china": "CN",
+    "israel": "IL", "sweden": "SE", "sverige": "SE", "norway": "NO", "norge": "NO", "denmark": "DK",
+    "danmark": "DK", "finland": "FI", "poland": "PL", "polska": "PL", "south africa": "ZA", "nigeria": "NG",
+    "kenya": "KE", "united arab emirates": "AE", "new zealand": "NZ", "south korea": "KR", "korea": "KR",
+    "republic of korea": "KR", "portugal": "PT", "belgium": "BE", "belgique": "BE", "austria": "AT",
+    "osterreich": "AT", "indonesia": "ID", "philippines": "PH", "pakistan": "PK", "bangladesh": "BD",
+    "sri lanka": "LK", "nepal": "NP", "egypt": "EG", "greece": "GR", "taiwan": "TW", "malaysia": "MY",
+    "saudi arabia": "SA", "kingdom of saudi arabia": "SA", "hong kong": "HK", "thailand": "TH",
+    "colombia": "CO", "bulgaria": "BG", "czechia": "CZ", "czech republic": "CZ", "argentina": "AR",
+    "vietnam": "VN", "viet nam": "VN", "chile": "CL", "lithuania": "LT", "costa rica": "CR", "hungary": "HU",
+    "ukraine": "UA", "turkey": "TR", "turkiye": "TR", "romania": "RO", "croatia": "HR", "qatar": "QA",
+    "puerto rico": "PR", "slovakia": "SK", "slovenia": "SI", "serbia": "RS", "estonia": "EE", "latvia": "LV",
+    "luxembourg": "LU", "morocco": "MA", "maroc": "MA", "uruguay": "UY", "ecuador": "EC",
+    "guatemala": "GT", "dominican republic": "DO", "kuwait": "KW", "bahrain": "BH", "oman": "OM",
+    "tunisia": "TN", "ghana": "GH", "uganda": "UG", "tanzania": "TZ", "rwanda": "RW", "ethiopia": "ET",
+    "cyprus": "CY", "malta": "MT", "iceland": "IS", "mexico": "MX", "united arab emirates (uae)": "AE",
+    "macau": "MO", "macao": "MO", "el salvador": "SV", "honduras": "HN", "nicaragua": "NI",
+    "bosnia and herzegovina": "BA", "north macedonia": "MK", "albania": "AL", "moldova": "MD",
+    "kazakhstan": "KZ", "uzbekistan": "UZ", "algeria": "DZ", "senegal": "SN", "ivory coast": "CI",
+    "cote d'ivoire": "CI", "cameroon": "CM", "zambia": "ZM", "zimbabwe": "ZW", "mauritius": "MU",
+    # longer names that contain a country name: matched first (longest wins)
+    "new mexico": "US", "northern ireland": "GB",
+}
+# Names a US place also carries are left out: Georgia, Jersey, Lebanon (IN, PA),
+# Jordan (UT), Panama (City, FL), Peru (IN), Lima (OH), Mexico (NY).
+_COUNTRY_SHORT = {"us": "US", "uk": "GB", "uae": "AE", "ksa": "SA", "prc": "CN"}  # a whole part only
+_ISO3 = {
+    "USA": "US", "IND": "IN", "GBR": "GB", "CAN": "CA", "DEU": "DE", "FRA": "FR", "AUS": "AU", "SGP": "SG",
+    "IRL": "IE", "NLD": "NL", "JPN": "JP", "CHE": "CH", "ESP": "ES", "ITA": "IT", "BRA": "BR", "CHN": "CN",
+    "ISR": "IL", "SWE": "SE", "NOR": "NO", "DNK": "DK", "FIN": "FI", "POL": "PL", "ZAF": "ZA", "MEX": "MX",
+    "KOR": "KR", "TWN": "TW", "PRT": "PT", "BEL": "BE", "AUT": "AT", "IDN": "ID", "PHL": "PH", "MYS": "MY",
+    "THA": "TH", "VNM": "VN", "HKG": "HK", "ARE": "AE", "SAU": "SA", "CZE": "CZ", "HUN": "HU", "ROU": "RO",
+    "GRC": "GR", "TUR": "TR", "ARG": "AR", "COL": "CO", "CHL": "CL", "CRI": "CR", "NZL": "NZ", "PRI": "PR",
+    "BGR": "BG", "LTU": "LT", "UKR": "UA", "EGY": "EG", "MAR": "MA", "PAK": "PK", "SVK": "SK", "HRV": "HR",
+}
+_ISO2_PREFIX = {"US", "CA", "IN", "GB", "DE", "FR", "AU", "MX", "BR", "CN", "JP"}
+_COUNTRY_NAME_RE = re.compile(r"(?<!\w)(" + "|".join(
+    re.escape(n) for n in sorted(_COUNTRY_NAMES, key=len, reverse=True)) + r")(?!\w)")
+# ISO-2 codes written after the last comma ("Graz, AT", "Ramos Arizpe, MX"); a US
+# state code there is read as the state (US shapes), never as a country.
+_ISO2_LAST = (set(_COUNTRY_NAMES.values()) | {"UK"}) - set(_US_CODES)
+_ISO3_RE = re.compile(r"(?<![A-Za-z])(" + "|".join(_ISO3) + r")(?![A-Za-z])")
+_ISO2_PREFIX_RE = re.compile(r"^\s*(" + "|".join(sorted(_ISO2_PREFIX)) + r")\s*[.\-]\s*[A-Z]{2,3}\s*[.\-]")
+_US_CODE = "|".join(_US_CODES)
+_US_SHAPES = (
+    re.compile(r"\b(?:" + _US_CODE + r")\s*,?\s+\d{5}(?:-\d{4})?\b"),            # "Grimes, IA 50111", "Erie PA, 16502"
+    re.compile(r",\s*(?:" + _US_CODE + r")(?![A-Za-z])"),                           # "Plano, TX", "Boise, ID - Main"
+    re.compile(r"[a-z]-(?:" + _US_CODE + r")\s*$"),                                  # "Newton-MA"
+    re.compile(r"^\s*(?:" + _US_CODE + r")\s+-\s+[A-Z][a-z]"),                       # "KS - Topeka"
+    re.compile(r"(?i)\b(?:" + "|".join(sorted(filters.US_STATES, key=len, reverse=True)) + r")\s*$"),  # "Boise, Idaho"
+    re.compile(r"(?i)\b(?:united\s+states|usa|u\.s\.a?\.?)(?![\w.])"),
+)
+_REGIONS = {
+    "CA": r"ontario|quebec|british\s+columbia|alberta|manitoba|saskatchewan|nova\s+scotia|new\s+brunswick|"
+          r"newfoundland(?:\s+and\s+labrador)?|prince\s+edward\s+island",
+    "AU": r"new\s+south\s+wales|nsw|queensland|qld|western\s+australia|south\s+australia|tasmania",
+    "GB": r"england|scotland|wales|northern\s+ireland",
+    "DE": r"baden-?\s*wurttemberg|bayern|bavaria|nordrhein-?\s*westfalen|north\s+rhine-?\s*westphalia|hessen|hesse|"
+          r"niedersachsen|lower\s+saxony|sachsen|saxony|rheinland-?\s*pfalz|thuringen|brandenburg|schleswig-?\s*holstein",
+}
+_REGION_RE = tuple((cc, re.compile(r"(?<![\w-])(?:" + rx + r")(?![\w-])")) for cc, rx in _REGIONS.items())
+_CA_PROVINCE_CODE = re.compile(r",\s*(?:ON|QC|BC|AB|MB|SK|NS|NB|NL|PE)(?![A-Za-z])")
+_PART_SPLIT = re.compile(r"\s*(?:;|\||•|\n|\s/\s|\s+or\s+)\s*")
+
+
+def _part_country(raw: str) -> Optional[str]:
+    t = fold(raw)
+    if not t:
+        return None
+    if filters.INDIA_RE.search(raw):
+        return "IN"
+    m = _COUNTRY_NAME_RE.search(t)
+    if m:
+        return _COUNTRY_NAMES[m.group(1)]
+    last = t.split(",")[-1].strip(" .")
+    if last in _COUNTRY_SHORT:  # "Remote, US", "Worksop, UK"
+        return _COUNTRY_SHORT[last]
+    last_raw = raw.split(",")[-1].strip(" .")
+    if len(raw.split(",")) > 1 and last_raw in _ISO2_LAST:
+        return "GB" if last_raw == "UK" else last_raw
+    m = _ISO2_PREFIX_RE.match(raw)
+    if m:
+        return m.group(1)
+    m = _ISO3_RE.search(raw)
+    if m:
+        return _ISO3[m.group(1)]
+    if _CA_PROVINCE_CODE.search(raw):
+        return "CA"
+    if any(rx.search(raw) for rx in _US_SHAPES):
+        return "US"
+    for cc, rx in _REGION_RE:
+        if rx.search(t):
+            return cc
+    m = _CITY_RE.search(t)
+    city_cc = _CITY[m.group(0)][1] if m else None
+    if city_cc and city_cc != "US":  # "Abu Dhabi Abu Dhabi AZ": a known city beats a code with no comma
+        return city_cc
+    if filters.US_CODE_NOCOMMA_RE.search(raw) and not filters.INDIA_STATE_CODE_RE.search(raw):
+        return "US"
+    if filters.INDIA_STATE_CODE_RE.search(raw):  # "Hosur Krishnagiri TN", as location_bucket reads it
+        return "IN"
+    return city_cc
+
+
+def country_of(location: Optional[str]) -> Optional[str]:
+    """ISO-2 country named by a location, or None (see the rules above)."""
+    found = {c for c in (_part_country(p) for p in _PART_SPLIT.split(str(location or ""))) if c}
+    return found.pop() if len(found) == 1 else None
+
+
+# --------------------------------------------------------------------------- #
 # One row
 # --------------------------------------------------------------------------- #
 def facts(row: dict, country: Optional[str] = None, record_type: Optional[str] = None) -> Dict[str, Optional[str]]:
@@ -648,7 +863,7 @@ def facts(row: dict, country: Optional[str] = None, record_type: Optional[str] =
     title = row.get("title") or ""
     internship = record_type == "internship" or row.get("is_internship") is True
     return {
-        "family": family_of(title, row.get("team") or row.get("department")),
+        "family": row_family(row),
         "level": level_of(title, internship=internship, employment_type=row.get("employment_type"),
                           experience_min=row.get("experience_min"), stage=row.get("stage_resolved"),
                           board_level=row.get("level")),

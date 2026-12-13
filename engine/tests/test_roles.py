@@ -186,6 +186,87 @@ TITLES = [
     ("プロダクトマネージャー", "product_management", None),
     ("データサイエンティスト", "data_science", None),
     ("新卒採用 エンジニア", "sde_general", "entry"),
+    # recall on titles that named no family before (weak signals read after the department)
+    ("Engineer II", "core_engineering", "mid"),
+    ("Engineer I", "core_engineering", "entry"),
+    ("Automation Engineer", "core_engineering", None),
+    ("Controls Engineer", "core_engineering", None),
+    ("System Engineer", "core_engineering", None),
+    ("Process and Equipment Development Engineer", "core_engineering", None),
+    ("Ingénieur Conception 3D", "core_engineering", None),
+    ("Inżynier ds. Testowania i Walidacji", "core_engineering", None),
+    ("Junior projektmérnök", "core_engineering", "entry"),
+    ("Πολιτικός Μηχανικός", "core_engineering", None),
+    ("製程工程師", "core_engineering", None),
+    ("Simulation Engineer", "core_engineering", None),
+    ("Revit Drafter - Data Center", "core_engineering", None),
+    ("Engineering Manager", "other", "manager"),  # engineering management names no specialty
+    ("Intern, AI Innovation", "ml_ai", "intern"),
+    ("STAGE - Optimisation d'un agent IA (F/H)", "ml_ai", "intern"),
+    ("Werkstudent Digitalisierung und KI (m/w/d)", "ml_ai", "intern"),
+    ("Algorithm Engineering Intern (GPU/CUDA)", "ml_ai", "intern"),
+    ("ML and Optimization Engineer", "ml_ai", None),
+    ("Data Intern", "data_analytics", "intern"),
+    ("GIS Analyst", "data_analytics", None),
+    ("Stage – Analyse Topologique de Données Acoustiques H/F", "data_analytics", "intern"),
+    ("Network Specialist", "devops_sre_cloud", None),
+    ("Analista de Redes", "devops_sre_cloud", None),
+    ("Talent Network", "other", None),
+    ("Storage Engineer", "devops_sre_cloud", None),
+    ("IT Intern", "it_support", "intern"),
+    ("IT Infrastructure Specialist", "it_support", None),
+    ("Business Systems Analyst", "it_support", None),
+    ("Systems Analyst", "it_support", None),
+    ("SAP Trainee", "it_support", "entry"),
+    ("Robot Learning Engineer", "embedded_hardware", None),
+    ("Radar Signal Processing Engineer", "embedded_hardware", None),
+    ("Intern, RISC-V CPU (USA)", "embedded_hardware", "intern"),
+    ("Mechanical Engineer - Radar", "core_engineering", None),  # the role noun decides
+    ("Software Engineer, GPU Infrastructure", "sde_general", None),
+    ("Site Reliablity Engineer", "devops_sre_cloud", None),
+    ("Forward-Deployed Engineer (FDE)", "sde_general", None),
+    ("Forward Deployed Creatives", None, None),
+    ("Applications Development Engineer", "sde_general", None),
+    ("Intern, Compiler Engineer", "sde_general", "intern"),
+    ("Edge AI SW Engineer", "sde_general", None),
+    ("Security Research Intern", "security", "intern"),
+    ("Ingénieur Intégration Applications de Cybersécurité OT H/F", "security", None),
+    ("Computer Network Defense Analyst (CNDA) Level 1", "security", "entry"),
+    ("Identity and Access Management Engineer", "security", None),
+    ("SQA Engineer", "qa_testing", None),
+    ("Bioinformatics Specialist III", "data_science", "senior"),
+    ("Research Intern", "research_science", "intern"),
+    # tech titles a finance or healthcare domain word must not take
+    ("Backend Engineer, Fraud Protection", "sde_backend", None),
+    ("Software Engineering Intern, AML Platform", "sde_general", "intern"),
+    ("Full Stack Developer – Capital Markets", "sde_fullstack", None),
+    ("QA Engineer - Mortgage", "qa_testing", None),
+    # non-tech titles that named no family before
+    ("Claims Representative, Auto", "finance", None),
+    ("Property Adjuster", "finance", None),
+    ("Part-Time Teller", "finance", None),
+    ("Fraud Operations Specialist", "finance", None),
+    ("Board Certified Behavior Analyst", "healthcare", None),
+    ("Vascular Ultrasound Technologist 3", "healthcare", "senior"),
+    ("Facharzt (m/w/d) für Innere Medizin", "healthcare", None),
+    ("Board-Certified Neurologist", "healthcare", None),
+    ("Project Coordinator, Neurology", "program_project", None),
+    ("Intervention Specialist", "education", None),
+    ("Telesales Representatives HK, SMB", "sales", None),
+    ("Bilingual Internal Wholesaler", "sales", None),
+    ("Athlete / Asesor.a de Venta FT 40H", "sales", None),
+    ("Data Protection Sales Specialist", "sales", None),
+    ("Market Research Intern", "marketing_growth", "intern"),
+    ("Kurdish Linguist", "content", None),
+    ("Video Ads Producer", "content", None),
+    ("Monteur vidéo - stage", "content", "intern"),
+    ("Clothing Outfitter", "hospitality_retail", None),
+    ("General Warehouse- 1st shift", "skilled_trades", None),
+    ("Maintenance Helper", "skilled_trades", None),
+    ("Stationary Engineer", "skilled_trades", None),
+    ("Helfer in der Paketzustellung (m/w/d)", "skilled_trades", None),
+    ("Trust & Safety Specialist", "operations", None),
+    ("Agent logistique (réception/expédition) H/F", "operations", None),
 ]
 
 
@@ -318,6 +399,36 @@ class CityTest(unittest.TestCase):
         self.assertIsNone(roles.city_of(None))
         self.assertIsNone(roles.city_of("Remote"))
         self.assertIsNone(roles.city_of("Multiple Locations"))
+
+
+class CountryTest(unittest.TestCase):
+    CASES = [
+        # Workday and other US board shapes
+        ("Plano, TX", "US"), ("Herndon, VA", "US"), ("KS - Topeka", "US"), ("Newton-MA", "US"),
+        ("Burlington NC", "US"), ("Grimes, IA 50111", "US"), ("Erie PA, 16502, 232 West 25th St", "US"),
+        ("13329 FM 1488 Rd Magnolia TX 77354", "US"), ("Boise, ID - Main Site", "US"), ("US-CA-San Jose", "US"),
+        ("Springfield, Illinois", "US"), ("Albuquerque, New Mexico", "US"), ("Remote, US", "US"),
+        ("Rome, NY", "US"), ("Melbourne, FL", "US"),  # a US state code beats a world city of the same name
+        # India keeps the sweep's own rule (filters.INDIA_RE / state codes)
+        ("Bengaluru, Karnataka", "IN"), ("IND-Bangalore", "IN"), ("Bangalore, IN", "IN"),
+        ("Hosur Krishnagiri TN", "IN"), ("Gurgaon", "IN"),
+        # country names, ISO codes, regions and known cities
+        ("Taichung, Taiwan", "TW"), ("Romania, Cluj-Napoca, Decembrie", "RO"), ("Dresden,DEU", "DE"),
+        ("SGP - Woodlands", "SG"), ("JPN - TOKYO", "JP"), ("Japan - Tokyo", "JP"), ("Graz, AT", "AT"),
+        ("Ramos Arizpe, MX", "MX"), ("Worksop, UK", "GB"), ("Belfast, Northern Ireland", "GB"),
+        ("Nisku-Alberta-Canada", "CA"), ("CA.ON.Mississauga.2251 Speakman Drive", "CA"),
+        ("CA-QC-LONGUEUIL-J01", "CA"), ("Toronto, ON", "CA"), ("Surrey, British Columbia", "CA"),
+        ("Stuttgart, Baden-Wurttemberg", "DE"), ("London", "GB"), ("Getafe Area", "ES"),
+        ("Healthway Medical Center - Abu Dhabi Abu Dhabi AZ", "AE"), ("Barcelona, CT, Spain", "ES"),
+        # nothing explicit, or parts that disagree: unknown, never guessed
+        ("2 Locations", None), ("Remote", None), ("", None), (None, None), ("Europe", None),
+        ("Bengaluru; London", None), ("Hong Kong, Hong Kong; Singapore, Singapore", None),
+        ("Austin, TX; Seattle, WA", "US"),
+    ]
+
+    def test_cases(self):
+        bad = [(loc, roles.country_of(loc), want) for loc, want in self.CASES if roles.country_of(loc) != want]
+        self.assertEqual(bad, [])
 
 
 class FactsTest(unittest.TestCase):

@@ -350,7 +350,7 @@ def map_job(row: dict) -> Dict[str, Any]:
     org = real_org(_first(row.get("company_display_name"), row.get("company_name")))
     logo = clean_logo(_first(row.get("logo_url"), jobmeta.favicon_logo(row.get("company_domain"))))
     amount = _number(_first(row.get("salary_min"), row.get("salary_max")))
-    country = _BUCKET_COUNTRY.get(row.get("location_bucket")) or _country(row.get("location"))
+    country = _BUCKET_COUNTRY.get(row.get("location_bucket")) or roles.country_of(row.get("location"))
     role = roles.facts(row, country, ps.record_type(row))
     return {
         "org": org, "logo": logo, "url": url, "apply_url": url,

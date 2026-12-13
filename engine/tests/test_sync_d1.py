@@ -259,11 +259,11 @@ class SyncD1Test(unittest.TestCase):
     def test_inserts_fresh_pairs_first_then_newest(self):
         t = lambda h: T0 + timedelta(hours=h)  # noqa: E731
         rows = [
-            job(1, is_internship=True, title="Pharmacy Intern", company_name="CVS", last_seen=t(1)),
-            job(2, is_internship=True, title="Pharmacy  INTERN", company_name="cvs", last_seen=t(5)),
-            job(3, is_internship=True, title="Pharmacy Intern", company_name="CVS", last_seen=t(3)),
+            job(1, is_internship=True, title="Firmware Intern", company_name="CVS", last_seen=t(1)),
+            job(2, is_internship=True, title="Firmware  INTERN", company_name="cvs", last_seen=t(5)),
+            job(3, is_internship=True, title="Firmware Intern", company_name="CVS", last_seen=t(3)),
             job(4, is_internship=True, title="Data Intern", company_name="Acme", last_seen=t(2)),
-            job(5, is_internship=True, title="Design Intern", company_name="Acme", last_seen=t(4)),
+            job(5, is_internship=True, title="UX Design Intern", company_name="Acme", last_seen=t(4)),
         ]
         ids = {i: ex.to_standard(r)["id"] for i, r in enumerate(rows, 1)}
         st = sync_d1.Stats()
@@ -274,21 +274,55 @@ class SyncD1Test(unittest.TestCase):
 
     def test_pair_already_served_in_d1_is_written_last(self):
         t = lambda h: T0 + timedelta(hours=h)  # noqa: E731
-        served = job(9, is_internship=True, title="Pharmacy Intern", company_name="CVS", last_seen=t(0))
+        served = job(9, is_internship=True, title="Firmware Intern", company_name="CVS", last_seen=t(0))
         self.run_sync([served])
         rows = [served,
-                job(1, is_internship=True, title="Pharmacy Intern", company_name="CVS", last_seen=t(5)),
+                job(1, is_internship=True, title="Firmware Intern", company_name="CVS", last_seen=t(5)),
                 job(2, is_internship=True, title="Data Intern", company_name="Acme", last_seen=t(1))]
         s = self.run_sync(rows, now=t(6), max_internship_writes=ONE_INSERT)
         self.assertEqual(s.c["skipped_budget_internships"], 1)
         titles = self.c.q("xlake-internships", "SELECT title FROM opportunities ORDER BY title")
-        self.assertEqual(titles, [("Data Intern",), ("Pharmacy Intern",)])  # the older fresh pair won
+        self.assertEqual(titles, [("Data Intern",), ("Firmware Intern",)])  # the older fresh pair won
 
     def test_order_inserts_keeps_every_row(self):
         recs = [{"id": "a", "org": "X", "title": "T", "last_checked": "2026-12-01"},
                 {"id": "b", "org": "X", "title": "T", "last_checked": "2026-12-02"},
                 {"id": "c", "org": "Y", "title": "T", "last_checked": ""}]
         self.assertEqual([r["id"] for r in sync_d1.order_inserts(recs, {("y", "t")})], ["b", "a", "c"])
+
+    def test_order_inserts_tiers_tech_then_early_then_india(self):
+        def rec(i, family, level, country, lc="2026-12-01"):
+            return {"id": i, "type": "job", "org": "O" + i, "title": "T", "family": family, "level": level,
+                    "country": country, "last_checked": lc}
+        recs = [rec("rest", "sales", "[]", "US", "2026-12-09"),
+                rec("india", "sales", "[]", "IN", "2026-12-08"),
+                rec("early", "sales", '["entry","early_career"]', "US", "2026-12-07"),
+                rec("tech", "other", "[]", "US", "2026-12-06"),  # other is not a tech family
+                rec("tech_any", "sde_backend", '["mid"]', "US", "2026-12-02"),
+                rec("tech_in", "ml_ai", "[]", "IN", "2026-12-03"),
+                rec("tech_early", "data_science", '["intern"]', "DE", "2026-12-01")]
+        got = [r["id"] for r in sync_d1.order_inserts(recs, set())]
+        self.assertEqual(got, ["tech_early", "tech_in", "tech_any", "early", "india", "rest", "tech"])
+
+    def test_order_inserts_keeps_freshness_and_diversity_inside_a_tier(self):
+        recs = [{"id": "a", "org": "X", "title": "T", "family": "mobile", "last_checked": "2026-12-01"},
+                {"id": "b", "org": "X", "title": "T", "family": "mobile", "last_checked": "2026-12-03"},
+                {"id": "c", "org": "Y", "title": "T", "family": "mobile", "last_checked": "2026-12-02"},
+                {"id": "d", "org": "Z", "title": "T", "family": "other", "last_checked": "2026-12-04"}]
+        for r in recs:
+            r["type"] = "internship"
+        # tier 1: b (newest X), c (fresh Y), a (X repeat); then the unknown-family tier
+        self.assertEqual([r["id"] for r in sync_d1.order_inserts(recs, set())], ["b", "c", "a", "d"])
+        # a pair placed in an earlier tier is a repeat in a later one
+        recs[3].update(org="X")
+        self.assertEqual([r["id"] for r in sync_d1.order_inserts(recs, set())], ["b", "c", "a", "d"])
+
+    def test_insert_tier_reads_level_json(self):
+        self.assertEqual(sync_d1.insert_tier({"type": "internship", "family": "security",
+                                              "level": '["intern","undergrad"]', "country": "IN"}), (0, 0, 0))
+        # programmes are untouched: one tier whatever their level or country
+        self.assertEqual(sync_d1.insert_tier({"type": "fellowship", "level": '["early_career"]', "country": "IN"}),
+                         (1, 1, 1))
 
     def test_first_sync_inserts_second_is_noop(self):
         rows = [job(1), job(2)]

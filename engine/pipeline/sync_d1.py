@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, fts_rowids, lifecycle, removal_guard, shards, write_budget, write_ledger  # noqa: E402
+from core import aggregators, fts_rowids, lifecycle, removal_guard, roles, shards, write_budget, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
@@ -267,21 +267,52 @@ def interleave(a: List, b: List) -> List:
     return out + a[n:] + b[n:]
 
 
+EARLY_LEVELS = ("intern", "entry", "early_career")
+
+
+def _levels(rec: dict) -> List[str]:
+    v = rec.get("level")
+    if isinstance(v, str):
+        try:
+            v = json.loads(v)
+        except ValueError:
+            return []
+    return [x for x in v if isinstance(x, str)] if isinstance(v, list) else []
+
+
+def insert_tier(rec: dict) -> Tuple[int, int, int]:
+    """Insert priority tier (lower first): a tech family (core.roles.TECH_FAMILIES), then an
+    early-career or intern level, then India, each ahead of the rest. Jobs and internships
+    only: every other row shares one tier, so category DBs keep their order."""
+    if rec.get("type") not in ("job", "internship"):
+        return (1, 1, 1)
+    return (0 if rec.get("family") in roles.TECH_FAMILIES else 1,
+            0 if any(lv in EARLY_LEVELS for lv in _levels(rec)) else 1,
+            0 if rec.get("country") == "IN" else 1)
+
+
 def order_inserts(recs: List[dict], served_pairs: set) -> List[dict]:
-    """Insert order within a budget: fresh and diverse first. The newest row of each
-    (org, title) pair not already served comes first; repeats (of a pair D1 serves or one
-    placed earlier in this list) follow. Each group is newest last_checked first (ties by
-    id). Repeats are only written later, never dropped."""
+    """Insert order within a budget: by ``insert_tier`` (tech, then early-career, then India
+    first); inside each tier fresh and diverse first. The newest row of each (org, title)
+    pair not already served comes first; repeats (of a pair D1 serves or one placed earlier
+    in this list, an earlier tier included) follow. Each group is newest last_checked first
+    (ties by id). Repeats are only written later, never dropped."""
     newest = sorted(sorted(recs, key=lambda r: r["id"]),
                     key=lambda r: r.get("last_checked") or "", reverse=True)
-    seen = set(served_pairs)
-    fresh: List[dict] = []
-    repeats: List[dict] = []
+    tiers: Dict[Tuple[int, int, int], List[dict]] = {}
     for r in newest:
-        k = pair_key(r)
-        (repeats if k in seen else fresh).append(r)
-        seen.add(k)
-    return fresh + repeats
+        tiers.setdefault(insert_tier(r), []).append(r)
+    seen = set(served_pairs)
+    out: List[dict] = []
+    for tier in sorted(tiers):
+        fresh: List[dict] = []
+        repeats: List[dict] = []
+        for r in tiers[tier]:
+            k = pair_key(r)
+            (repeats if k in seen else fresh).append(r)
+            seen.add(k)
+        out += fresh + repeats
+    return out
 
 
 def op_cost(kind: str, ctx: dict) -> int:

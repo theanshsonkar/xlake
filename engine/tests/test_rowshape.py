@@ -69,6 +69,15 @@ class RowShapeTest(unittest.TestCase):
         self.assertEqual((s["family"], s["city"], s["workplace"]), ("data_analytics", "Gurugram", "hybrid"))
         self.assertEqual(s["level"], [])  # no level word, no board level: unknown
 
+    def test_job_country_from_location_when_bucket_names_none(self):
+        # the sweep's bucket names only US / India; any other bucket reads the location (core.roles.country_of)
+        s = to_standard(job(location="Plano, TX", location_bucket="global_hiring"))
+        self.assertEqual((s["country"], s["city"]), ("US", "Plano"))
+        self.assertEqual(to_standard(job(location="Taichung, Taiwan", location_bucket="global_hiring"))["country"], "TW")
+        self.assertIsNone(to_standard(job(location="2 Locations", location_bucket="global_hiring"))["country"])
+        # the bucket still wins when it names a country
+        self.assertEqual(to_standard(job(location="Remote", location_bucket="india_remote"))["country"], "IN")
+
     def test_early_career_never_looser(self):
         # entry from the title alone ("Associate") is a level, not the old early_career tag
         s = to_standard(job(title="Associate Analyst"))

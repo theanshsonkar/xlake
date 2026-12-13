@@ -15,7 +15,7 @@ NOW = datetime(2026, 12, 6, tzinfo=timezone.utc)
 
 
 def internship(**kw):
-    r = {"platform": "unstop", "is_internship": True, "is_live": True, "title": "Marketing Internship",
+    r = {"platform": "unstop", "is_internship": True, "is_live": True, "title": "Software Engineering Internship",
          "company_name": "Cogniza", "url": "https://unstop.com/internships/marketing-internship-cogniza-1729814",
          "last_checked_at": "2026-12-06T00:00:00+00:00"}
     r.update(kw)
@@ -175,9 +175,9 @@ class SyncDeleteTests(unittest.TestCase):
     def test_row_that_became_aggregator_only_is_deleted(self):
         before = [internship(url="https://jobs.lever.co/acme/%d" % i, title="Intern %d" % i) for i in range(3)]
         # served yesterday from its official link (an older rule); today only the Unstop link is left
-        became = internship(official_url="https://acme.org/careers/x", title="Ops Intern")
+        became = internship(official_url="https://acme.org/careers/x", title="QA Intern")
         existing = self._existing(before + [became], "jobs-internships")
-        today = before + [internship(title="Ops Intern")]
+        today = before + [internship(title="QA Intern")]
         gone = rowshape.to_standard(became)["id"]
         client = FakeClient(existing)
         logs = []
@@ -299,7 +299,7 @@ class RemovalGuardTests(unittest.TestCase):
         for why in ("closed", "unverified", "deadline_passed", "source_removed", "closed_deadline_passed",
                     "stale_needs_confirmation", "duplicate_category", "not_serving", None):
             self.assertEqual(self.rg.classify(why), self.rg.LIVENESS, why)
-        for why in ("aggregator_only", "duplicate_of:x", "duplicate", "senior_job", "generic_title"):
+        for why in ("aggregator_only", "duplicate_of:x", "duplicate", "senior_job", "non_tech", "generic_title"):
             self.assertEqual(self.rg.classify(why), self.rg.RULE, why)
         self.assertTrue(lifecycle.NOT_SERVED_HIDDEN <= self.rg.LIVENESS_REASONS)
 
