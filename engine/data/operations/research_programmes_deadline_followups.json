@@ -90,6 +90,19 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-btaa-srop": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-26",
+  "method": 2
+ },
+ "research-caltech-surf-sfp": {
+  "outcome": "found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
+  "method": 2,
+  "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
+ },
  "research-cern-doctoral": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -132,6 +145,18 @@
   "retry_after": "2026-12-10",
   "method": 2,
   "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/application-portal/"
+ },
+ "research-doe-csgf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-26",
+  "method": 2
+ },
+ "research-doe-nnsa-sscgf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-26",
+  "method": 2
  },
  "research-embl-ebi-internships": {
   "outcome": "not_found",
@@ -474,10 +499,10 @@
  },
  "research-kaust-vsrp": {
   "outcome": "blocked",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-16",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-lincoln-lab-internships": {
   "outcome": "not_found",
@@ -514,6 +539,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-ncar-siparcs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-26",
   "method": 2
  },
  "research-nih-cc-sip": {
@@ -679,6 +710,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-reu-cornell-astro": {
+  "outcome": "found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
+  "method": 2,
+  "url": "https://astro.cornell.edu/graduate-how-to-apply"
+ },
  "research-reu-cpp-bigdata": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -805,6 +843,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "research-surf-rochester-scholars": {
+  "outcome": "found",
+  "checked_on": "2026-12-12",
+  "retry_after": "2026-12-13",
+  "method": 2,
+  "url": "https://www.urmc.rochester.edu/education/graduate/summer-scholars/how-to-apply"
  },
  "research-surf-uab-medicine": {
   "outcome": "not_found",
