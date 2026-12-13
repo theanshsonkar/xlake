@@ -254,7 +254,27 @@ class IndexEntryTest(unittest.TestCase):
         self.assertEqual(e["level"], doc["facts"]["level"]["value"])
         self.assertTrue(e["level"])
         self.assertEqual(sorted(e), sorted(["slug", "id", "title", "org", "state", "predicted", "deadline",
-                                            "opens", "country", "level", "indexable", "lastmod"]))
+                                            "opens", "country", "level", "indexable", "lastmod", "logo"]))
+
+    def test_logo_official_carried_to_doc_and_index(self):
+        logo = "https://example.org/static/logo.png"
+        row = prog(logo_url=logo)
+        doc = rd.reference_doc(row, TODAY, "s")
+        self.assertEqual(doc["logo"], logo)
+        self.assertEqual(rd.index_entry(doc, row, None)["logo"], logo)
+
+    def test_logo_on_aggregator_host_is_dropped(self):
+        row = prog(logo_url="https://d8it4huxumps7.unstop.com/logo.png")
+        doc = rd.reference_doc(row, TODAY, "s")
+        self.assertIsNone(doc["logo"])
+        self.assertIsNone(rd.index_entry(doc, row, None)["logo"])
+
+    def test_no_logo_is_none(self):
+        row = prog()
+        doc = rd.reference_doc(row, TODAY, "s")
+        self.assertIn("logo", doc)
+        self.assertIsNone(doc["logo"])
+        self.assertIsNone(rd.index_entry(doc, row, None)["logo"])
 
     def test_predicted_uses_expected_dates(self):
         row = predicted_row()
