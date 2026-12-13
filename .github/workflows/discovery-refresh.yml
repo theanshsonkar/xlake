@@ -120,12 +120,15 @@ jobs:
           if [ "$MODE" = "write" ]; then FLAG="--write"; fi
           # Early-career is always required (admit_boards). Candidates are verified in a
           # rotating window (week number) so every run checks different boards; a manual
-          # dispatch can set the window to drain the backlog faster.
+          # dispatch can set the window to drain the backlog faster. Each platform gets
+          # 270 s (about 10 platforms, so the step stays inside its 60-minute limit and
+          # always ends with its results written); boards not reached are deferred.
           OFFSET="${CHECK_OFFSET:-$(( 10#$(date -u +%V) * MAX_CHECKS ))}"
           [ -f out/company-boards.jsonl ] || : > out/company-boards.jsonl
           python3 -u -m pipeline.admit_boards --extra-candidates out/crawler-boards/all.jsonl \
             --extra-candidates out/company-boards.jsonl \
-            --max-admit "$MAX_ADMIT" --max-checks "$MAX_CHECKS" --check-offset "$OFFSET" $FLAG
+            --max-admit "$MAX_ADMIT" --max-checks "$MAX_CHECKS" --check-offset "$OFFSET" \
+            --max-seconds-per-platform 270 $FLAG
 
       - name: Commit and push registry changes
         working-directory: ${{ github.workspace }}

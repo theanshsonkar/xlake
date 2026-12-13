@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 from typing import Optional
 
@@ -212,7 +213,8 @@ def run_admission(caches, registry, list_board_fn=list_board,
                   policy=PLATFORM_POLICY, outlier=OUTLIER_COUNT,
                   rejected=None, max_admit=None, require_early_career=False,
                   max_checks=None, check_offset=0, refused_fn=platform_refusal,
-                  max_consecutive_failures=MAX_CONSECUTIVE_FAILURES, hints=None):
+                  max_consecutive_failures=MAX_CONSECUTIVE_FAILURES, hints=None,
+                  max_seconds_per_platform=None, clock=time.monotonic):
     """`hints` maps (platform, token) to company-list facts. Hinted candidates
     were found on the company's own careers page, so they are checked first,
     before the rotating window over the bulk Common Crawl leads."""
@@ -288,10 +290,18 @@ def run_admission(caches, registry, list_board_fn=list_board,
             # wd1 or wd5, and must not stop the run from checking them.
             streaks = collections.Counter()
             limited = set()
+            # Each platform gets its own wall-clock budget, so one slow platform
+            # cannot use up the run and the job always ends with results written.
+            started = clock()
             for i, t in enumerate(new_tokens):
                 if max_admit is not None and len(admit_entries) >= max_admit:
                     break
                 if max_checks is not None and checked >= max_checks:
+                    break
+                if (max_seconds_per_platform is not None
+                        and clock() - started >= max_seconds_per_platform):
+                    # Out of time: the rest are deferred to the next run, not failed.
+                    r["deferred"] += len(new_tokens) - i
                     break
                 svc = service_key(platform, t)
                 if (rate_limit_key(platform, t) in limited
@@ -700,6 +710,8 @@ def main(argv=None):
     ap.add_argument("--process-review", dest="process_review", action="store_true")
     ap.add_argument("--max-admit", type=int, default=DEFAULT_MAX_ADMIT,
                     help="stop after admitting N boards this run (default 300)")
+    ap.add_argument("--max-seconds-per-platform", type=float, default=None,
+                    help="wall-clock budget for checking each platform; the rest are deferred")
     ap.add_argument("--max-checks", type=int, default=None,
                     help="verify at most N candidates per platform this run (polite cap)")
     ap.add_argument("--check-offset", type=int, default=0,
@@ -808,6 +820,7 @@ def main(argv=None):
                            rejected=rejected_keys, max_admit=args.max_admit,
                            require_early_career=True,
                            max_checks=args.max_checks, check_offset=args.check_offset,
+                           max_seconds_per_platform=args.max_seconds_per_platform,
                            hints=hints)
 
     rep = result["report"]

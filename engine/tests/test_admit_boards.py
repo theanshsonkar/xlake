@@ -76,6 +76,19 @@ class AdmitCapAndFilterTest(unittest.TestCase):
                          require_early_career=True)
         self.assertEqual([t for _, t in v.calls], ["c", "d"])
 
+    def test_time_budget_defers_the_rest_per_platform(self):
+        toks = ["a", "b", "c", "d"]
+        mapping = {(p, t): {"count": 1, "postings": _posts("Software Intern")}
+                   for p in ("lever", "ashby") for t in toks}
+        ticks = iter(range(100))  # each clock() call advances one second
+        res, v = self._run({"lever": toks, "ashby": toks}, mapping, require_early_career=True,
+                           max_seconds_per_platform=3, clock=lambda: next(ticks))
+        # Every platform gets its own budget: both are checked, neither to the end.
+        for platform in ("ashby", "lever"):
+            checked = [t for p, t in v.calls if p == platform]
+            self.assertTrue(0 < len(checked) < len(toks), (platform, checked))
+            self.assertEqual(res["report"][platform]["deferred"], len(toks) - len(checked))
+
     def test_step_summary_lists_reasons(self):
         import tempfile
         mapping = {("lever", "x"): {"count": 1, "postings": _posts("Senior Associate")},
