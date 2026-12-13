@@ -788,6 +788,9 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
         record["location"] = enriched["location"]
         if enriched.get("remote"):
             record["remote"] = True
+        quote = enriched.get("_location_quote")
+        if quote and _evidence(quote, url):
+            evidence["location"] = _evidence(quote, url)
     if not record.get("application_url"):
         record["application_url"] = resolved_apply or enriched.get("application_url")
     if record.get("application_url") and "application_url" not in evidence:
@@ -1606,6 +1609,74 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
             _settle_verified_state(row, status, now_value, today)
         if config.record_type == "hackathon":
             row["status"] = row.get("programme_status")
+    return result
+
+
+# The official evidence keys that back each hand-verified fact (overlay_verifications).
+FACT_EVIDENCE_KEYS = {
+    "programme_status": ("status", "programme_status"),
+    "opening_date": ("opening_date", "status"),
+    "deadline": ("deadline",),
+    "eligibility": ("eligibility",),
+    "funding": ("funding",),
+    "international_eligibility": ("international_eligibility",),
+}
+_LIVE_STATUSES = ("open", "opening_soon", "rolling", "upcoming")
+
+
+def _fact_is_backed(verification: Dict, field: str) -> bool:
+    """The verification states ``field`` and quotes it (a quote and a URL) from the official page."""
+    if verification.get(field) in (None, ""):
+        return False
+    evidence = verification.get("official_evidence")
+    if not isinstance(evidence, dict):
+        return False
+    return any(
+        isinstance(evidence.get(key), dict)
+        and str(evidence[key].get("quote", "")).strip()
+        and str(evidence[key].get("url", "")).strip()
+        for key in FACT_EVIDENCE_KEYS[field]
+    )
+
+
+def overlay_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], source_by_id: Dict[str, Dict],
+                          today: Optional[date] = None) -> List[Dict]:
+    """Overlay quote-backed manual verification onto parser output (after ``apply_verifications``).
+
+    Parser facts already carry official page quotes as evidence (``parse_programme``), so they
+    are kept; a valid verification record only overrides the fields it backs with a quote. Then
+    the row's lifecycle follows its status: live statuses (not past the deadline, no pending
+    confirmation) are seen open, closed/ended seen closed, anything else needs confirmation.
+    Shared by the programme categories whose rows come only from their seed registry."""
+    result = deepcopy(list(rows))
+    verified = {}
+    for verification in verifications:
+        programme_id = verification.get("programme_id")
+        if programme_id in source_by_id and validate_verification(verification)[0]:
+            verified[programme_id] = verification
+    for row in result:
+        if row.get("record_type") != "programme" or row.get("programme_id") not in source_by_id:
+            continue
+        verification = verified.get(row["programme_id"])
+        if verification:
+            evidence = row.get("official_evidence")
+            if not isinstance(evidence, dict):
+                evidence = {}
+                row["official_evidence"] = evidence
+            for field in FACT_EVIDENCE_KEYS:
+                if _fact_is_backed(verification, field):
+                    row[field] = verification[field]
+                    for key in FACT_EVIDENCE_KEYS[field]:
+                        if key in verification.get("official_evidence", {}):
+                            evidence[key] = deepcopy(verification["official_evidence"][key])
+        status = row.get("programme_status")
+        if (status in _LIVE_STATUSES and not lifecycle.pending_confirmation(row)
+                and not lifecycle.deadline_passed(row, today=today)):
+            lifecycle.transition(row, lifecycle.SEEN_OPEN)
+        elif status in ("closed", "ended"):
+            lifecycle.transition(row, lifecycle.SEEN_CLOSED)
+        elif status not in _LIVE_STATUSES:
+            lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION)
     return result
 
 

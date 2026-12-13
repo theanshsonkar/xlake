@@ -113,11 +113,11 @@ class ReconcileTest(unittest.TestCase):
 
 class VerificationGuardTest(unittest.TestCase):
     def test_past_deadline_not_forced_live(self):
-        from categories.scholarships import scholarships
+        from categories import programme_core  # the shared overlay (overlay_verifications) guards it
         self.assertTrue(lifecycle.deadline_passed({"deadline": "2000-01-01", "programme_status": "open"}))
         self.assertFalse(lifecycle.deadline_passed({"deadline": "2000-01-01", "programme_status": "upcoming"}))
         self.assertFalse(lifecycle.deadline_passed({"deadline": "2999-01-01"}))
-        self.assertTrue(hasattr(scholarships, "lifecycle"))
+        self.assertTrue(hasattr(programme_core, "lifecycle"))
 
 
 class ServingInvariantTest(unittest.TestCase):

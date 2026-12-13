@@ -3,11 +3,10 @@ from __future__ import annotations
 import json
 import os
 import sys
-from copy import deepcopy
 from datetime import date, datetime, timezone
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
-from core import lifecycle, shards
+from core import shards
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
 from categories import programme_core as _core
 from categories.programme_core import (
@@ -82,74 +81,9 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     return _core.parse_programme(seed, html, checked_at, final_url, config=GRANT_CONFIG)
 
 
-_FACT_EVIDENCE_KEYS = {
-    "programme_status": ("status", "programme_status"),
-    "opening_date": ("opening_date", "status"),
-    "deadline": ("deadline",),
-    "eligibility": ("eligibility",),
-    "funding": ("funding",),
-    "international_eligibility": ("international_eligibility",),
-}
-
-
-def _verified_by_id(verifications: Iterable[Dict]) -> Dict[str, Dict]:
-    verified = {}
-    for verification in verifications:
-        programme_id = verification.get("programme_id")
-        if programme_id in SOURCE_BY_ID and validate_verification(verification)[0]:
-            verified[programme_id] = verification
-    return verified
-
-
-def _fact_is_backed(verification: Dict, field: str) -> bool:
-    value = verification.get(field)
-    if value in (None, ""):
-        return False
-    evidence = verification.get("official_evidence")
-    if not isinstance(evidence, dict):
-        return False
-    return any(
-        isinstance(evidence.get(key), dict)
-        and str(evidence[key].get("quote", "")).strip()
-        and str(evidence[key].get("url", "")).strip()
-        for key in _FACT_EVIDENCE_KEYS[field]
-    )
-
-
 def _postprocess(rows: Iterable[Dict], verifications: Iterable[Dict], today: Optional[date] = None) -> List[Dict]:
-    """Overlay quote-backed manual verification onto parser output.
-
-    Parser facts already carry page quotes as evidence, so they are kept;
-    a valid verification record only overrides the fields it backs.
-    """
-    result = deepcopy(list(rows))
-    verified_by_id = _verified_by_id(verifications)
-    fact_fields = ("programme_status", "opening_date", "deadline", "eligibility", "funding", "international_eligibility")
-
-    for row in result:
-        if row.get("record_type") != "programme" or row.get("programme_id") not in SOURCE_BY_ID:
-            continue
-        verification = verified_by_id.get(row["programme_id"])
-        if verification:
-            evidence = row.get("official_evidence")
-            if not isinstance(evidence, dict):
-                evidence = {}
-                row["official_evidence"] = evidence
-            for field in fact_fields:
-                if _fact_is_backed(verification, field):
-                    row[field] = verification[field]
-                    for key in _FACT_EVIDENCE_KEYS[field]:
-                        if key in verification.get("official_evidence", {}):
-                            evidence[key] = deepcopy(verification["official_evidence"][key])
-        status = row.get("programme_status")
-        if (status in ("open", "opening_soon", "rolling", "upcoming") and not lifecycle.pending_confirmation(row)
-                and not lifecycle.deadline_passed(row, today=today)):
-            lifecycle.transition(row, lifecycle.SEEN_OPEN)
-        elif status in ("closed", "ended"):
-            lifecycle.transition(row, lifecycle.SEEN_CLOSED)
-        elif status not in ("open", "opening_soon", "rolling", "upcoming"):
-            lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION)
-    return result
+    """Quote-backed manual verification over parser output (``programme_core.overlay_verifications``)."""
+    return _core.overlay_verifications(rows, verifications, SOURCE_BY_ID, today)
 
 
 def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now,

@@ -163,7 +163,7 @@ _WHO = re.compile(
     r"\b(?:undergrad\w*|graduate|postgraduate|post-graduate|ph\.?\s?d|doctoral|doctorate|postdoc\w*|post-doc\w*|"
     r"master'?s|bachelor'?s|degree|diploma|enrol(?:l)?(?:ed|ment)|full-time|part-time|"
     r"citizens?(?:hip)?|nationals?|nationality|permanent residents?|residents?|domicile|"
-    r"aged?|years? old|age of|under \d\d|below \d\d|high[- ]school|secondary school|class (?:x|xi|xii|\d+)|"
+    r"aged?|years? old|age of|under \d\d|below \d\d|(?:high|middle)[- ]school(?:ers?)?|secondary school|class (?:x|xi|xii|\d+)|"
     r"(?:first|second|third|final)[- ]year|sophomores?|juniors?|seniors?|freshm[ae]n|"
     r"women|female|girls?|minorit\w+|disabilit\w+|SC|ST|OBC|EWS|"
     r"income|GPA|CGPA|percent(?:age)?|marks|%|"
@@ -207,6 +207,11 @@ def _eligibility_score(sentence: str) -> Tuple[int, int]:
 _ELIG_HEADING = re.compile(
     r"^(?:eligibility(?: criteria| requirements?)?|who (?:can|may|should) apply|who is eligible|"
     r"am i eligible|applicant requirements?)\s*[:?]?\s*\.?$", re.I)
+# An event FAQ question (hackathons): "Who can attend HackBI?", "Who can participate?". Only the
+# answer right under it counts (the next sentence; a later one is about something else).
+_EVENT_HEADING = re.compile(
+    r"^who (?:can|may|should) (?:attend|participate|join|compete|enter|register|take part)(?: in)?"
+    r"(?: [\w' .-]{1,40})?\s*[:?]?\s*\.?$", re.I)
 # A list intro after a complete rule: "Applicants must be U.S. citizens and meet one of
 # the following criteria:" keeps "Applicants must be U.S. citizens".
 _LIST_TAIL = re.compile(
@@ -214,7 +219,9 @@ _LIST_TAIL = re.compile(
     r"(?:(?:one or more|all|any|each|at least (?:one|two))\s+of\s+)?the following\b[^.]*:\s*\.?$", re.I)
 
 
-_ITEM_START = re.compile(r"^(?:be|must|have|hold|currently|enrolled|open|only|applicants?|candidates?|you)\b", re.I)
+_ITEM_START = re.compile(r"^(?:be|must|have|hold|currently|enrolled|open|only|applicants?|candidates?|you)\b"
+                         # "<Event> is open to ..." answering the heading
+                         r"|^[\w'.-]+(?: [\w'.-]+){0,3} (?:is|are) open to\b", re.I)
 _PEOPLE_WORD = re.compile(r"\b" + _PEOPLE + r"\b", re.I)
 
 
@@ -234,8 +241,8 @@ def _eligibility_candidates(text: str) -> Iterator[Tuple[str, int]]:
             sentence = sentence[:tail.start()]
         if eligibility_ok(sentence):
             yield sentence, 1
-        elif _ELIG_HEADING.match(sentence):
-            for item in items[index + 1:index + 3]:
+        elif _ELIG_HEADING.match(sentence) or _EVENT_HEADING.match(sentence):
+            for item in items[index + 1:index + (2 if _EVENT_HEADING.match(sentence) else 3)]:
                 if _heading_item_ok(item):
                     yield item, 0
                     break
