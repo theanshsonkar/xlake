@@ -114,24 +114,30 @@ def classify(row, today=None):
     title = str(row.get("programme_name") or row.get("title") or row.get("name") or "")[:80]
     quote = deadline_quote(row)
     out = {"deadline": deadline, "quote": quote[:300], "title": title}
+    cls, reason = judge_quote(quote, deadline, _checked(row, today))
+    return dict(out, cls=cls, reason=reason)
+
+
+def judge_quote(quote, deadline, checked):
+    """(class, reason) for one evidence quote behind the ISO ``deadline``, read on ``checked``
+    (the classes above; ``classify`` judges a row's own deadline quote with it)."""
     if not quote:
-        return dict(out, cls="no_quote", reason="no evidence quote")
+        return "no_quote", "no evidence quote"
     want = date.fromisoformat(deadline)
     matches = [d for d in date_roles(quote, want.year) if want in (d["start"], d["end"])]
     if not matches:
-        return dict(out, cls="date_not_in_quote", reason="quote does not state {}".format(deadline))
+        return "date_not_in_quote", "quote does not state {}".format(deadline)
     judged = [(_judge(d, want), d) for d in matches]
     (cls, reason), item = min(judged, key=lambda j: CLASSES.index(j[0][0]))
     if cls == "ok" and not _YEAR.search(item.get("quote") or ""):
-        checked = _checked(row, today)
         try:
             # An official recurring rule ("last Friday in January") names a different day each year.
             current = infer_rule(item["rule"], checked) if item.get("rule") else infer_year(want.month, want.day, checked)
         except ValueError:
             current = want
         if current != want:
-            return dict(out, cls="year_rolled", reason="year not stated; read on {} it is {}".format(checked, current))
-    return dict(out, cls=cls, reason=reason)
+            return "year_rolled", "year not stated; read on {} it is {}".format(checked, current)
+    return cls, reason
 
 
 def bench_check(items, rows):

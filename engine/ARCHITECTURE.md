@@ -61,17 +61,26 @@ Raw lake rows carry more fields, for example `lifecycle`, `lifecycle_at`, `lifec
 `listed_on`, `link_fail_count`, `cycles`, `archive_lookup`, `opens_pattern`, `deadline_pattern`, `first_seen`, `last_checked_at`.
 
 ## Reference documents (programme pages)
-`pipeline/reference_doc.py` (pure, no I/O) turns one programme row into the document a reference-site programme page
-is rendered from (shards `scholarships`, `fellowships`, `research`, `grants`). It reuses `rowshape.to_standard` for
+`pipeline/reference_doc.py` (pure, no I/O) turns one programme or hackathon row into the document a reference-site
+page is rendered from. `CATEGORY_DB` is the one list of reference categories and the D1 DB each lives in (the DB its
+rows serve from): `scholarships`, `fellowships`, `research`, `grants`, `startup`, `community`, `hackathons` in the DB
+of their own name, `internship_programmes` in `xlake-internships` (type internship, beside the board sweep's postings,
+which never get pages). One reference category per DB, so slugs never collide in a DB. It reuses `rowshape.to_standard` for
 the standard fields, `core/lifecycle` for the state, `core/cycles` for history and the served prediction,
 `deadline_audit.classify` for the deadline quote and `publish_supabase.quality_reason` for the serving quality gate.
-- Who gets a doc: a programme row with an official link. Aggregator-only rows get none. Closed, unverified and
+- Who gets a doc: a programme or hackathon row with an official link. Aggregator-only rows get none. Closed, unverified and
   withheld rows get one (withheld rows are never indexable).
 - `state`: open / upcoming / closed / unverified (closed once the row's own deadline has passed; no verdict reads
   unverified), plus `predicted`.
 - `facts` (deadline, opens, eligibility, funding, location, level) are `{value, quote, url}` and present only with
   an official quote (http(s), non-aggregator URL); a value without a quote is omitted. The deadline needs a
-  deadline-audit `ok` quote; opens only as `rowshape` serves it; level only for levels the eligibility quote names.
+  deadline-audit `ok` quote (the row's own evidence, else the deadline the confirmed official page states,
+  `official_link.deadline`, when it is the served date); opens only as `rowshape` serves it; level only for levels the
+  eligibility quote names. Hackathon facts: `deadline` (registration/submission), `opens`, `event_dates`
+  `{start, end|null}` (an official dates quote, `program_dates`/`event_dates`/`dates` or the confirmed official page's
+  quote, writes the start out; end only when stated too), `eligibility`, `prizes` (the prize text, when an official
+  `prizes`/`prize`/`funding` quote states every amount in it), `location` (also the place alone when the dates quote
+  names it), `level`; no `funding`. Platform source date fields (Devpost, Unstop, Devfolio) are never quotes.
 - `cycles`: past deadlines (`cycles.past_deadlines`) with `evidence` when a stored quote states that date (an archived
   copy of the official page is marked `archived`), else `null`. `prediction`: only the engine's served
   `cycle_prediction` with an official evidence quote.
@@ -91,8 +100,9 @@ the standard fields, `core/lifecycle` for the state, `core/cycles` for history a
   slug (a renamed programme keeps its URL) and never gives an assigned slug to another id; only new ids get new
   slugs. `update_registry` only adds; `retired` lists slugs whose id has no doc now (left the lake or lost its
   official link); an id that returns keeps its slug.
-- Sync (`pipeline/sync_ref_d1`, after `sync_d1` in the category run, same `D1_SYNC_LIVE` gate, else a plan): two
-  tables in the category's existing D1 DB (`export_d1.REF_SCHEMA`; `opportunities` is untouched).
+- Sync (`pipeline/sync_ref_d1`, after `sync_d1` in the category run, same `D1_SYNC_LIVE` gate, else a plan; the
+  workflow runs it, and restores the slug registry, when `sync_ref_d1 --list-categories` names the category): two
+  tables in the category's `CATEGORY_DB` DB (`export_d1.REF_SCHEMA`; `opportunities` and `write_ledger` are untouched).
   `programme_ref(slug PK, id UNIQUE, category, state, indexable, doc JSON, doc_hash, updated_at)`: only docs whose
   hash changed are written; nothing is deleted. A slug whose id no longer gets a doc is set `withdrawn` in place
   (doc state `withdrawn`, noindex), so the URL still resolves; a sharp rise (over the `sync_d1` guard ratio) is a bad

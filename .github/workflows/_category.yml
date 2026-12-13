@@ -112,6 +112,17 @@ jobs:
         continue-on-error: true
         run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
 
+      # Reference-site categories (programme pages) are listed in one place, the engine's
+      # reference_doc.CATEGORY_DB; every step below that is only for them reads this output.
+      - name: Reference category?
+        id: ref
+        run: |
+          if python3 -m pipeline.sync_ref_d1 --list-categories | grep -qx "$CAT"; then
+            echo "is_ref=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_ref=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Restore shard from S3
         run: |
           mkdir -p data/lake/shards
@@ -129,18 +140,17 @@ jobs:
           # Reference-site categories: the slug registry (programme page URLs) beside the shard.
           # Missing (404) means none yet; any other read error marks it, and the reference
           # sync then stays a plan so a registry it could not read is never overwritten.
-          case "$CAT" in
-            scholarships|fellowships|research|grants)
-              mkdir -p data/lake/slugs
-              if aws s3api head-object --bucket "$AWS_S3_BUCKET" --key "lake/slugs/$CAT.json" >/dev/null 2>slugs.err; then
-                aws s3 cp "s3://$AWS_S3_BUCKET/lake/slugs/$CAT.json" "data/lake/slugs/$CAT.json" || touch data/lake/slugs/.restore_failed
-              elif grep -qE "404|Not Found" slugs.err; then
-                echo "no slug registry for $CAT yet"
-              else
-                cat slugs.err; echo "::warning::slug registry for $CAT not restored: reference sync will plan only"
-                touch data/lake/slugs/.restore_failed
-              fi ;;
-          esac
+          if [ "${{ steps.ref.outputs.is_ref }}" = "true" ]; then
+            mkdir -p data/lake/slugs
+            if aws s3api head-object --bucket "$AWS_S3_BUCKET" --key "lake/slugs/$CAT.json" >/dev/null 2>slugs.err; then
+              aws s3 cp "s3://$AWS_S3_BUCKET/lake/slugs/$CAT.json" "data/lake/slugs/$CAT.json" || touch data/lake/slugs/.restore_failed
+            elif grep -qE "404|Not Found" slugs.err; then
+              echo "no slug registry for $CAT yet"
+            else
+              cat slugs.err; echo "::warning::slug registry for $CAT not restored: reference sync will plan only"
+              touch data/lake/slugs/.restore_failed
+            fi
+          fi
 
       - name: Generate hub seeds
         if: ${{ inputs.generate_seeds }}
@@ -248,11 +258,12 @@ jobs:
             python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --dry-run $FORCE
           fi
 
-      # Reference-site programme docs (programme_ref + ref_index in the category's D1 DB),
+      # Reference-site programme docs (programme_ref + ref_index in the category's D1 DB:
+      # reference_doc.CATEGORY_DB, e.g. internship_programmes in xlake-internships),
       # after the opportunities sync and under the same D1_SYNC_LIVE gate. A live run saves
       # the slug registry before writing D1, then uploads it beside the shard.
       - name: Sync reference docs to Cloudflare D1
-        if: ${{ !cancelled() && !inputs.dry_run && steps.s3.outcome == 'success' && contains(fromJSON('["scholarships","fellowships","research","grants"]'), inputs.category) }}
+        if: ${{ !cancelled() && !inputs.dry_run && steps.s3.outcome == 'success' && steps.ref.outputs.is_ref == 'true' }}
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -286,7 +297,7 @@ jobs:
           python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --dry-run $FORCE
 
       - name: Sync reference docs to Cloudflare D1
-        if: ${{ !cancelled() && inputs.dry_run && steps.finalize.outcome == 'success' && contains(fromJSON('["scholarships","fellowships","research","grants"]'), inputs.category) }}
+        if: ${{ !cancelled() && inputs.dry_run && steps.finalize.outcome == 'success' && steps.ref.outputs.is_ref == 'true' }}
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
