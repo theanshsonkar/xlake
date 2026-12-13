@@ -33,6 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core import aggregators, backends, d1_write_cost, fts_rowids, lifecycle, removal_guard, roles, shards, write_budget, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
+from core.store_errors import D1Error  # noqa: E402,F401  (re-exported: sync_d1.D1Error)
 
 API = "https://api.cloudflare.com/client/v4"
 MULTI_SOURCE = ("jobs", "internships")
@@ -77,10 +78,6 @@ DEFAULT_MAX_INTERNSHIP_WRITES = 2000
 
 
 PRINT_CAP = 300
-
-
-class D1Error(Exception):
-    pass
 
 
 def db_title(name: str) -> str:

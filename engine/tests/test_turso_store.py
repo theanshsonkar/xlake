@@ -430,3 +430,23 @@ class FirstLoadIntoTursoTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StoreErrorIdentityTest(unittest.TestCase):
+    """The workflows run sync_d1 as a script, so a second copy of the module exists. The
+    error class must be the same object in both copies, or a Turso "duplicate column"
+    error escapes ``except D1Error`` and aborts the sync (seen live 2026-12-13)."""
+
+    def test_script_copy_shares_the_error_class(self):
+        import importlib.util
+        from core import store_errors
+        from pipeline import sync_d1, turso
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline", "sync_d1.py")
+        spec = importlib.util.spec_from_file_location("sync_d1_as_main", path)
+        copy = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(copy)
+        self.assertIs(copy.D1Error, store_errors.D1Error)
+        self.assertIs(sync_d1.D1Error, store_errors.D1Error)
+        self.assertTrue(issubclass(turso.TursoError, copy.D1Error))
+        with self.assertRaises(copy.D1Error):
+            raise turso.TursoError("SQLite error: duplicate column name: family")

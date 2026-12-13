@@ -10,7 +10,7 @@ statements joined by newlines (sync writes, schema). A chunk is split into state
 chunk is all-or-nothing as it is on D1. ``rows_written`` is what Turso reports per
 statement, summed; Turso counts rows written like D1 (core.d1_write_cost).
 
-Errors raise ``TursoError`` (a ``sync_d1.D1Error``, so every existing handler applies and
+Errors raise ``TursoError`` (a ``core.store_errors.D1Error``, as ``sync_d1.D1Error`` is, so every existing handler applies and
 SQLite messages such as "no such table" / "duplicate column" match the same way).
 Retries match D1: up to 3 attempts on HTTP 5xx and network errors (2s, 4s), none on 4xx
 or SQL errors. Standard library only; ``urlopen`` and ``sleep`` are injectable for tests.
@@ -29,7 +29,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from pipeline.sync_d1 import D1Error  # noqa: E402
+from core.store_errors import D1Error  # noqa: E402
 
 URL_ENV = "TURSO_URL_TEMPLATE"
 # Org theanshsonkar, group xlake, region aws-ap-south-1; databases keep their D1 names.
