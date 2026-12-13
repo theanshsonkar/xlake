@@ -257,5 +257,96 @@
   "company": "charliehealth",
   "count": 288,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "morganstanley|morganstanley.com",
+  "company": "morganstanley|morganstanley.com",
+  "count": 1059,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "arcadis|arcadis.com",
+  "company": "arcadis|arcadis.com",
+  "count": 1230,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "eliotcommunityhumanservices",
+  "company": "eliotcommunityhumanservices",
+  "count": 209,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "encora10",
+  "company": "encora10",
+  "count": 252,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "equipmentsharecom",
+  "company": "equipmentsharecom",
+  "count": 1021,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "feverup",
+  "company": "feverup",
+  "count": 585,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "flexport",
+  "company": "flexport",
+  "count": 227,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "flyzipline",
+  "company": "flyzipline",
+  "count": 286,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "formlabs",
+  "company": "formlabs",
+  "count": 280,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workable",
+  "token": "weekday-1",
+  "company": "weekday-1",
+  "count": 1425,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workday",
+  "token": "capitalone.wd12.myworkdayjobs.com|capitalone|Capital_One",
+  "company": "capitalone.wd12.myworkdayjobs.com|capitalone|Capital_One",
+  "count": 2077,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workday",
+  "token": "nc.wd108.myworkdayjobs.com|nc|NC_Careers",
+  "company": "nc.wd108.myworkdayjobs.com|nc|NC_Careers",
+  "count": 970,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workday",
+  "token": "son.wd108.myworkdayjobs.com|son|NebraskaStateCareers",
+  "company": "son.wd108.myworkdayjobs.com|son|NebraskaStateCareers",
+  "count": 335,
+  "reason": "outlier_count>=200"
  }
 ]
