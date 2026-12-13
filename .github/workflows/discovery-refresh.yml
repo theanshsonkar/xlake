@@ -30,7 +30,7 @@ on:
         required: false
         default: ""
       check_offset:
-        description: "Start of the verification window in the candidate list (blank = week number x max_checks)"
+        description: "Start of the verification window in the candidate list (blank = day of year x max_checks)"
         required: false
         default: ""
 
@@ -154,11 +154,11 @@ jobs:
           FLAG=""
           if [ "$MODE" = "write" ]; then FLAG="--write"; fi
           # A tech early-career posting is always required (admit_boards). Candidates are verified in a
-          # rotating window (week number) so every run checks different boards; a manual
+          # rotating window (day of year) so every run checks different boards; a manual
           # dispatch can set the window to drain the backlog faster. Each platform gets
           # 270 s (about 10 platforms, so the step stays inside its 60-minute limit and
           # always ends with its results written); boards not reached are deferred.
-          OFFSET="${CHECK_OFFSET:-$(( 10#$(date -u +%V) * MAX_CHECKS ))}"
+          OFFSET="${CHECK_OFFSET:-$(( 10#$(date -u +%j) * MAX_CHECKS ))}"
           for R in yc india large_employers; do
             [ -f "out/company-boards-$R.jsonl" ] || : > "out/company-boards-$R.jsonl"
           done
