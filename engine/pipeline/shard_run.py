@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 
 from core import cycles, date_rejudge, linkcheck, lifecycle, shards
 from core.paths import HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH
-from pipeline import archive_cycles, official_links
+from pipeline import archive_cycles, official_facts, official_links
 
 PREV_COUNT = os.path.join(LAKE_DIR, "shards", ".prev_count")
 
@@ -125,6 +125,9 @@ def main(argv=None) -> int:
     # Official links for aggregator-listed rows (find, confirm, record; capped and polite). The
     # restored shard (still on disk until save_shard) carries earlier outcomes forward.
     ol = official_links.recover(mine, cat, now=now, previous=shards.load_shard(cat) or [])
+    # Official quotes for the facts hackathon rows state (dates, prize, place, eligibility), read
+    # from the official page just set (capped and polite; applied every run without a fetch).
+    of = official_facts.run(mine, cat, now=now)
     # Stored dates judged with the current date rules (no fetch), before reconcile closes passed ones.
     rj = date_rejudge.rejudge_dates(mine, now.date(), now.isoformat(timespec="seconds"))
     rl = date_rejudge.rejudge_last_deadlines(mine, now.date(), now.isoformat(timespec="seconds"))
@@ -144,7 +147,7 @@ def main(argv=None) -> int:
         "predicted=%(predicted)d overdue=%(overdue)d" % cy) + (
         "\nnext_cycle: predicted=%(predicted)d served_upcoming=%(served_upcoming)d "
         "expired=%(expired)d withdrawn=%(withdrawn)d (predicted_upcoming=%(upcoming)d)" % nc
-        + "\nnext_cycle why_not: " + cycles.why_not_text(nc["why_not"])) + "\n" + official_links.summary_line(cat, ol) + "\n" + archive_cycles.summary_line(cat, ar)
+        + "\nnext_cycle why_not: " + cycles.why_not_text(nc["why_not"])) + "\n" + official_links.summary_line(cat, ol) + "\n" + official_facts.summary_line(cat, of) + "\n" + archive_cycles.summary_line(cat, ar)
     for _l in cy.get("overdue_lines", []):
         text += "\n" + _l
     if lq["checked"]:

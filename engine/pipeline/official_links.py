@@ -257,7 +257,7 @@ def _fetch_kind(result: Any) -> Tuple[str, str, str]:
     return "ok", html, ""
 
 
-class _Fetcher:
+class Fetcher:
     """One run's fetches: the cap, polite delay, and per-domain refusals (a refusing domain is
     blocked for the rest of the run and never fetched again in it)."""
 
@@ -362,7 +362,7 @@ def recover(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str]
             else:
                 counts["skipped_until"] += 1
     todo.sort(key=_priority)
-    fetcher = _Fetcher(fetch, cap, delay, sleep, resolve)
+    fetcher = Fetcher(fetch, cap, delay, sleep, resolve)
     for row in todo:
         if not fetcher.budget():
             counts["deferred"] += 1
@@ -376,7 +376,7 @@ def recover(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str]
     return counts
 
 
-def _check_row(row: Dict, fetcher: "_Fetcher", today: date, checked_at: str,
+def _check_row(row: Dict, fetcher: "Fetcher", today: date, checked_at: str,
                counts: Dict[str, Any]) -> Optional[str]:
     """Check one row; returns its outcome, ``host_blocked`` when every page it needs sits on a
     domain blocked this run (record kept, nothing fetched), or None when the cap ran out first.
@@ -459,7 +459,7 @@ def _check_row(row: Dict, fetcher: "_Fetcher", today: date, checked_at: str,
     return outcome
 
 
-def _check_guesses(row: Dict, title: Any, org: Any, org_domain: Any, fetcher: "_Fetcher", today: date,
+def _check_guesses(row: Dict, title: Any, org: Any, org_domain: Any, fetcher: "Fetcher", today: date,
                    counts: Dict[str, Any], tried: List[str]) -> Optional[Tuple[str, Optional[Dict]]]:
     """Fallback candidates: the event's own domain guessed from its name (``core/event_domains``).
 

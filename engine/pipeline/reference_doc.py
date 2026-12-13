@@ -50,7 +50,8 @@ for the levels the eligibility quote names. Hackathons: event_dates only when an
 official dates quote (``EVENT_DATE_KEYS``, else the confirmed official page's quote)
 writes the start date out (end only when it writes that out too); prizes only when
 an official prize quote (``PRIZE_KEYS``) states every amount in the prize text;
-location also from the dates quote when it writes the place out (the place alone).
+location also from the dates quote when it writes the place out (the place alone). Location
+(every record type) only from a quote that writes the place out.
 
 Indexable gate (first failing reason is ``noindex_reason``):
   job_posting      the official page is one job posting (``serving_quality``)
@@ -70,8 +71,7 @@ import unicodedata
 from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional
 
-from core import aggregators, cycles, lifecycle, serving_quality, shards
-from core.opportunity_text import date_roles
+from core import aggregators, cycles, lifecycle, page_facts, serving_quality, shards
 from pipeline import deadline_audit, rowshape
 from pipeline import publish_supabase as ps
 
@@ -285,15 +285,8 @@ def _fact(value: Any, ev: Optional[Dict[str, str]]) -> Optional[Dict[str, Any]]:
 
 
 def _states_date(quote: Any, iso: Any) -> bool:
-    """The quote writes out this date (``date_roles``, the parser's date reader)."""
-    d = rowshape.to_date(iso)
-    if not quote or not d:
-        return False
-    want = date.fromisoformat(d)
-    try:
-        return any(want in (x["start"], x["end"]) for x in date_roles(str(quote), want.year))
-    except (ValueError, KeyError, TypeError):
-        return False
+    """The quote writes out this date (``core.page_facts.states_date``)."""
+    return page_facts.states_date(quote, rowshape.to_date(iso))
 
 
 def _deadline_fact(row: dict, std: dict, today: date) -> Optional[dict]:
@@ -353,20 +346,16 @@ def _event_dates_fact(row: dict) -> Optional[dict]:
     return None
 
 
-def _numbers(text: Any) -> List[str]:
-    return re.findall(r"\d+(?:\.\d+)?", str(text or "").replace(",", ""))
-
-
 def _prizes_fact(row: dict) -> Optional[dict]:
     """The hackathon's prize text, quoted only by an official prize quote that states every
     amount in it (a prize with no amount is not quoted)."""
     value = rowshape.scrub(row.get("prize") or row.get("top_prize"), PRIZE_MAX)
-    amounts = _numbers(value)
+    amounts = page_facts.amounts(value)
     if not value or not amounts:
         return None
     for key in PRIZE_KEYS:
         ev = _quoted(_evidence(row).get(key), row.get("official_url"))
-        if ev and set(amounts) <= set(_numbers(ev["quote"])):
+        if ev and set(amounts) <= set(page_facts.amounts(ev["quote"])):
             return _fact(value, ev)
     return None
 
@@ -389,8 +378,10 @@ def _facts(row: dict, std: dict, today: date, predicted: bool) -> Dict[str, dict
         "eligibility": _fact(rowshape.scrub(row.get("eligibility")), _quoted(ev.get("eligibility"), home)),
         "funding": None if hackathon else _fact(std.get("funding"), _quoted(ev.get("funding"), home)),
     }
+    # A place is quoted only by a quote that writes it out (a remote programme: "remote").
     place = ", ".join(v for v in (std.get("location"), std.get("workplace")) if v)
-    facts["location"] = _fact(place, _quoted(ev.get("location"), home) or _quoted(ev.get("remote"), home))
+    facts["location"] = _fact(place, _naming(std.get("location"), _quoted(ev.get("location"), home),
+                                             _quoted(ev.get("remote"), home)))
     if hackathon:
         facts["event_dates"] = _event_dates_fact(row)
         facts["prizes"] = _prizes_fact(row)

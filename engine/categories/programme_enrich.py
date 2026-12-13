@@ -16,7 +16,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
-from core import aggregators, fact_quotes, logos, page_sections
+from core import aggregators, fact_quotes, logos, page_facts, page_sections
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
 
@@ -1304,16 +1304,25 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         out["intl_eligible"] = intl
     if levels:
         out["levels"] = levels
-    remote = bool(re.search(r"\b(?:fully remote|remote program|virtual program|online program|100% (?:remote|online))", text, re.I))
+    remote_match = re.search(r"\b(?:fully remote|remote program|virtual program|online program|100% (?:remote|online))", text, re.I)
+    remote = bool(remote_match)
     region = infer_region(base, " ".join(cues) or text[:4000], structured, intl, remote)
     if region:
         out["region"] = region
     location = clean_location(structured.get("location_text"))
+    page = [fact_quotes.normalise(text)]
     if location:
         out["location"] = location
+        location_quote = page_facts.place_quote(page, location)
     elif remote:
         out["location"] = "Remote"
         out["remote"] = True
+        location_quote = page_facts.place_quote(page, remote_match.group(0))
+    else:
+        location_quote = None
+    if location_quote:
+        # The page writes the place out: the quote for the location fact.
+        out["_location_quote"] = location_quote
     logo = pick_logo(structured, base)
     if logo:
         out["logo_url"] = logo

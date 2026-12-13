@@ -199,6 +199,10 @@ jobs:
         env:
           # Official-link finder (pipeline/official_links): page fetches per run for this shard.
           XLAKE_OFFICIAL_LINK_FETCHES: ${{ inputs.official_link_fetches }}
+          # Official fact quotes for hackathon rows (pipeline/official_facts): page reads per run and
+          # the wall-clock budget (seconds) for starting them.
+          XLAKE_OFFICIAL_FACTS_FETCHES: "40"
+          XLAKE_OFFICIAL_FACTS_SECONDS: "240"
           # Archived official pages for past cycles (pipeline/archive_cycles): pages looked up per
           # run, and the wall-clock budget (seconds) for starting lookups, so finalize stays bounded.
           XLAKE_ARCHIVE_LOOKUPS: "40"
