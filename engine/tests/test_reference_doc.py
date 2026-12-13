@@ -266,15 +266,15 @@ class IndexEntryTest(unittest.TestCase):
     def test_logo_on_aggregator_host_is_dropped(self):
         row = prog(logo_url="https://d8it4huxumps7.unstop.com/logo.png")
         doc = rd.reference_doc(row, TODAY, "s")
-        self.assertIsNone(doc["logo"])
-        self.assertIsNone(rd.index_entry(doc, row, None)["logo"])
+        icon = "https://www.google.com/s2/favicons?domain=example.org&sz=128"
+        self.assertEqual(doc["logo"], icon)
+        self.assertEqual(rd.index_entry(doc, row, None)["logo"], icon)
 
-    def test_no_logo_is_none(self):
+    def test_no_logo_falls_back_to_site_icon(self):
         row = prog()
         doc = rd.reference_doc(row, TODAY, "s")
         self.assertIn("logo", doc)
-        self.assertIsNone(doc["logo"])
-        self.assertIsNone(rd.index_entry(doc, row, None)["logo"])
+        self.assertEqual(doc["logo"], "https://www.google.com/s2/favicons?domain=example.org&sz=128")
 
     def test_predicted_uses_expected_dates(self):
         row = predicted_row()
