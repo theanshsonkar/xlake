@@ -87,12 +87,31 @@ jobs:
             python3 -u -m pipeline.enumerate_boards "$P" || echo "::warning::common crawl enumeration failed for $P"
           done
 
+      # Company-list caches, restored after the Common Crawl cache so they win. The lists
+      # are re-read monthly (immutable monthly key). Resolutions roll: every run saves
+      # a new entry and the next run restores the newest, so --resolve-limit carries on
+      # where the last run stopped instead of re-reading the same companies.
+      - name: Restore company lists (monthly)
+        if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
+        uses: actions/cache@v4
+        with:
+          path: engine/data/raw/discovery-cache/companies_*.json
+          key: company-lists-v1-${{ steps.month.outputs.m }}
+
+      - name: Restore careers-page resolutions (rolling)
+        if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
+        uses: actions/cache@v4
+        with:
+          path: engine/data/raw/discovery-cache/resolved_*.json
+          key: company-resolutions-v1-${{ github.run_id }}
+          restore-keys: company-resolutions-v1-
+
       - name: Company lists -> official careers boards (India, large employers)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
         timeout-minutes: 60
         # YC directory + Wikipedia lists (data/operations/company_sources.json) -> each
         # company's own careers page (pipeline.resolve) -> candidate boards. Lists and
-        # resolutions sit in the monthly discovery cache, so only new companies are read.
+        # resolutions are cached (above), so only new companies are read.
         # Two regions: india (YC, unicorns, categories) and large_employers (the
         # largest companies' Wikipedia tables: multinationals' India hiring boards).
         env:
