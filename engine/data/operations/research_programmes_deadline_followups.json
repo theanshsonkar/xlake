@@ -209,10 +209,10 @@
  },
  "research-hub-admissions-kaust-edu-sa-study-internships-70c7bd": {
   "outcome": "blocked",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-13",
+  "retry_after": "2026-12-17",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-hub-ai-google-research-800bdd": {
   "outcome": "not_found",
@@ -457,6 +457,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
+  "outcome": "found",
+  "checked_on": "2026-12-13",
+  "retry_after": "2026-12-14",
+  "method": 2,
+  "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
+ },
  "research-hub-www-ugc-ac-in-ef-434256": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -508,6 +515,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-jncasr-srfp-node": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-13",
+  "retry_after": "2026-12-27",
   "method": 2
  },
  "research-jsps-summer": {
@@ -564,6 +577,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-12",
   "retry_after": "2026-12-26",
+  "method": 2
+ },
+ "research-ncra-vsrp-site": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-13",
+  "retry_after": "2026-12-27",
   "method": 2
  },
  "research-nih-cc-sip": {
@@ -849,6 +868,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "research-srfp-indian-academies": {
+  "outcome": "found",
+  "checked_on": "2026-12-13",
+  "retry_after": "2026-12-14",
+  "method": 2,
+  "url": "https://www.ias.ac.in/public/Resources/News/SRFP2027_Announcement.pdf"
  },
  "research-stanford-ssrp": {
   "outcome": "found",
