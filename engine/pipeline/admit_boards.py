@@ -174,6 +174,32 @@ def is_early_career_posting(p):
         return True
     return roles.level_of(title, employment_type=meta.get("employment_type")) in ("intern", "entry")
 
+# Jobs and internships are tech-only (owner decision 2026-12-13): a board is admitted
+# only with a posting that is early-career AND in one of these role families.
+# TODO: unify with core.roles.TECH_FAMILIES (being added in parallel); the local
+# tuple is only the fallback until it exists.
+_LOCAL_TECH_FAMILIES = (
+    "sde_backend", "sde_frontend", "sde_fullstack", "sde_general", "mobile",
+    "ml_ai", "data_science", "data_engineering", "data_analytics",
+    "devops_sre_cloud", "security", "qa_testing", "embedded_hardware", "it_support",
+    "product_management", "design", "research_science", "core_engineering",
+)
+
+
+def tech_families():
+    return frozenset(getattr(roles, "TECH_FAMILIES", _LOCAL_TECH_FAMILIES))
+
+
+def is_tech_early_career_posting(p):
+    """An early-career posting (intern, new grad, entry) in a tech role family."""
+    if not is_early_career_posting(p):
+        return False
+    title = getattr(p, "title", "") or ""
+    meta = getattr(p, "meta", None) or {}
+    dept = meta.get("team") or meta.get("department")
+    return roles.family_of(title, dept) in tech_families()
+
+
 OUTLIER_COUNT = 200
 AGENCY_PATTERNS = (
     "agency", "staffing", "recruit", "manpower",
@@ -286,7 +312,7 @@ def run_admission(caches, registry, list_board_fn=list_board,
             "verified": 0, "empty": 0, "dead": 0,
             "blocked": 0, "failed": 0, "deferred": 0,
             "admit": 0, "flagged": 0, "pending": 0,
-            "no_early_career": 0, "covered": 0,
+            "no_tech_early_career": 0, "covered": 0,
         }
 
         if pol == "page_reader":
@@ -369,8 +395,8 @@ def run_admission(caches, registry, list_board_fn=list_board,
                     r["covered"] += 1
                     continue
                 if require_early_career and not any(
-                        is_early_career_posting(p) for p in postings):
-                    r["no_early_career"] += 1
+                        is_tech_early_career_posting(p) for p in postings):
+                    r["no_tech_early_career"] += 1
                     continue
                 company = getattr(res, "token", None) or t
                 location = getattr(postings[0], "location", "") if postings else ""
@@ -419,23 +445,23 @@ def write_step_summary(result, mode, path=None):
         return
     rep = result["report"]
     lines = ["### Board admission ({})".format(mode), "",
-             "| platform | candidates | new | checked-ok | admitted | dead | blocked | failed | deferred | empty | no early-career | flagged |",
+             "| platform | candidates | new | checked-ok | admitted | dead | blocked | failed | deferred | empty | no tech early-career | flagged |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     tot = collections.Counter()
     for p, r in rep.items():
         new = r["read"] - r["deduped"]
         lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
             p, r["read"], new, r["verified"], r["admit"], r["dead"], r["blocked"],
-            r["failed"], r["deferred"], r["empty"], r["no_early_career"], r["flagged"]))
+            r["failed"], r["deferred"], r["empty"], r["no_tech_early_career"], r["flagged"]))
         for k, v in (("read", r["read"]), ("new", new), ("admit", r["admit"]),
                      ("dead", r["dead"]), ("blocked", r["blocked"]),
                      ("failed", r["failed"]), ("deferred", r["deferred"]),
                      ("empty", r["empty"]),
-                     ("no_early_career", r["no_early_career"]), ("flagged", r["flagged"]),
+                     ("no_tech_early_career", r["no_tech_early_career"]), ("flagged", r["flagged"]),
                      ("covered", r.get("covered", 0))):
             tot[k] += v
     lines += ["", "candidates={read} new={new} admitted={admit}; rejected: dead={dead} "
-              "blocked={blocked} failed={failed} deferred={deferred} empty={empty} no_early_career={no_early_career} flagged_for_review={flagged} "
+              "blocked={blocked} failed={failed} deferred={deferred} empty={empty} no_tech_early_career={no_tech_early_career} flagged_for_review={flagged} "
               "covered_by_registered_board={covered}".format(**tot), ""]
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
@@ -931,13 +957,13 @@ def main(argv=None):
 
     tot = {k: sum(r[k] for r in rep.values())
            for k in ("verified", "empty", "dead", "blocked", "failed", "deferred",
-                     "no_early_career", "flagged", "covered")}
+                     "no_tech_early_career", "flagged", "covered")}
     print("admission: admitted={} verified={} empty={} dead={} blocked={} failed={} "
-          "deferred={} no_early_career={} flagged={} covered_by_registered_board={} "
+          "deferred={} no_tech_early_career={} flagged={} covered_by_registered_board={} "
           "per_platform={}".format(
               len(result["admit_entries"]), tot["verified"], tot["empty"],
               tot["dead"], tot["blocked"], tot["failed"], tot["deferred"],
-              tot["no_early_career"], tot["flagged"], tot["covered"],
+              tot["no_tech_early_career"], tot["flagged"], tot["covered"],
               {p: r["admit"] for p, r in rep.items()}))
     print()
 

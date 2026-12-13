@@ -56,12 +56,23 @@ class AdmitCapAndFilterTest(unittest.TestCase):
         mapping = {("lever", "x"): {"count": 1, "postings": _posts("Senior Associate, Tax")}}
         res, _ = self._run({"lever": ["x"]}, mapping, require_early_career=True)
         self.assertEqual(res["admit_entries"], [])
-        self.assertEqual(res["report"]["lever"]["no_early_career"], 1)
+        self.assertEqual(res["report"]["lever"]["no_tech_early_career"], 1)
         self.assertEqual(res["review_rows"], [])
+
+    def test_non_tech_early_career_not_admitted(self):
+        mapping = {("lever", "x"): {"count": 2, "postings": _posts("Sales Intern", "Marketing Intern")}}
+        res, _ = self._run({"lever": ["x"]}, mapping, require_early_career=True)
+        self.assertEqual(res["admit_entries"], [])
+        self.assertEqual(res["report"]["lever"]["no_tech_early_career"], 1)
+
+    def test_one_tech_early_career_posting_is_enough(self):
+        mapping = {("lever", "x"): {"count": 2, "postings": _posts("Sales Intern", "Software Engineer Intern")}}
+        res, _ = self._run({"lever": ["x"]}, mapping, require_early_career=True)
+        self.assertEqual(len(res["admit_entries"]), 1)
 
     def test_early_career_admitted(self):
         mapping = {("lever", "y"): {"count": 2,
-                                    "postings": _posts("Staff Engineer", "Graduate Analyst")}}
+                                    "postings": _posts("Staff Engineer", "Graduate Software Engineer")}}
         res, _ = self._run({"lever": ["y"]}, mapping, require_early_career=True)
         self.assertEqual(len(res["admit_entries"]), 1)
 
@@ -97,7 +108,7 @@ class AdmitCapAndFilterTest(unittest.TestCase):
         path = os.path.join(tempfile.mkdtemp(), "summary.md")
         admit_boards.write_step_summary(res, "WRITE", path)
         text = open(path).read()
-        self.assertIn("no_early_career=1", text)
+        self.assertIn("no_tech_early_career=1", text)
         self.assertIn("dead=1", text)
 
 

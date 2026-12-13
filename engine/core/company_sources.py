@@ -6,11 +6,19 @@ company's own careers page then decides its board (pipeline.resolve), and the
 board is admitted only through pipeline.admit_boards. No company names are typed.
 
 Sources (all HTML pages that robots.txt allows):
-  - YC directory location pages (/companies/location/<slug>): an Inertia
-    `data-page` JSON blob holding the page's companies, `totalPages`, and the
-    resolved `locationName`. An unknown slug silently falls back to ALL YC
-    companies with `locationName` null, so a page without a locationName is a
-    failed read, not a list.
+  - YC directory pages: an Inertia `data-page` JSON blob holding the page's
+    companies, `totalPages`, `currentPage` and the resolved `locationName` /
+    `industryName`.
+      /companies/location/<slug>  a location list; an unknown slug silently falls
+                                  back to ALL YC companies with `locationName`
+                                  null, so for a location a null name is a failed
+                                  read, not a list.
+      /companies/industry/<slug>  an industry or tag list (`industryName`).
+      /companies/location/all     the whole directory, deliberately through that
+                                  fallback (active companies first; YC serves at
+                                  most 100 pages, `currentPage` shows the clamp).
+    The `/companies?...` search (filters such as isHiring) is disallowed by
+    robots.txt and is never used. The data carries no per-company hiring flag.
   - Wikipedia category pages (articles + subcategories + "next page" link).
   - Wikipedia tables with a country column (e.g. the unicorn list): rows whose
     text names the country.
@@ -33,6 +41,7 @@ NOT_COMPANY_HOSTS = (
     "youtube.com", "crunchbase.com", "wikipedia.org", "wikidata.org",
     "play.google.com", "apps.apple.com", "medium.com", "github.com",
     "angel.co", "wellfound.com", "ycombinator.com", "bit.ly", "linktr.ee",
+    "workatastartup.com",  # YC's own job aggregator: discovery only
     "archive.org", "web.archive.org", "naukri.com",
 )
 
@@ -50,17 +59,27 @@ def _data_page(page_html: str) -> Optional[dict]:
         return None
 
 
-def yc_location_page(page_html: str) -> Tuple[Optional[str], List[Dict[str, str]], int]:
-    """(error, companies, total_pages) for one YC /companies/location/<slug> page.
+YC_KINDS = ("location", "industry", "all")
 
-    error is set when the page is not a location listing (no data-page blob, or
-    no locationName: YC answers an unknown slug with every company it has)."""
+
+def yc_listing_page(page_html: str, kind: str = "location"
+                    ) -> Tuple[Optional[str], List[Dict[str, str]], int, int]:
+    """(error, companies, total_pages, current_page) for one YC listing page.
+
+    kind "location" needs a resolved locationName (else "unknown_location"),
+    "industry" needs industryName (else "unknown_industry"), "all" is the whole
+    directory and needs neither. Another error is "no_listing" (no data-page
+    blob). current_page is what YC actually served: it clamps a page past its
+    last page to the last page, so a caller stops when it differs from the one
+    asked for."""
     data = _data_page(page_html)
     props = (data or {}).get("props") or {}
     if not props or "companies" not in props:
-        return "no_listing", [], 0
-    if not props.get("locationName"):
-        return "unknown_location", [], 0
+        return "no_listing", [], 0, 0
+    if kind == "location" and not props.get("locationName"):
+        return "unknown_location", [], 0, 0
+    if kind == "industry" and not props.get("industryName"):
+        return "unknown_industry", [], 0, 0
     out = []
     for c in props.get("companies") or []:
         if not isinstance(c, dict):
@@ -80,7 +99,17 @@ def yc_location_page(page_html: str) -> Tuple[Optional[str], List[Dict[str, str]
         total = int(props.get("totalPages") or 1)
     except (TypeError, ValueError):
         total = 1
-    return None, out, total
+    try:
+        current = int(props.get("currentPage") or 1)
+    except (TypeError, ValueError):
+        current = 1
+    return None, out, total, current
+
+
+def yc_location_page(page_html: str) -> Tuple[Optional[str], List[Dict[str, str]], int]:
+    """(error, companies, total_pages) for one YC /companies/location/<slug> page."""
+    err, companies, total, _current = yc_listing_page(page_html, "location")
+    return err, companies, total
 
 
 # --------------------------------------------------------------------------- #

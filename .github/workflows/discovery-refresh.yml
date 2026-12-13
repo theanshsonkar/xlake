@@ -5,7 +5,7 @@ name: discovery-refresh
 #   2. refresh Common Crawl leads (cached per month, polite delays in core.discovery);
 #   3. admit crawler-found boards (s3://$BUCKET/lake/crawler/runs/*/boards.jsonl.gz, last 14 days)
 #      plus Common Crawl candidates through the SAME pipeline.admit_boards checks:
-#      verified live, early-career role required, agency/outlier review, capped per run.
+#      verified live, tech early-career role required (an intern/entry posting in a tech role family), agency/outlier review, capped per run.
 # Scheduled runs admit in write mode. Manual dispatch picks off | dry | write (default dry).
 # Boards are never deleted here; boards that never yield are swept rarely by core/tiering.
 on:
@@ -26,7 +26,7 @@ on:
         required: false
         default: "400"
       company_limit:
-        description: "Company-list discovery: newly resolve at most N companies per region (blank = 120)"
+        description: "Company-list discovery: newly resolve at most N companies per region (blank = 120 for yc, 80 for the others)"
         required: false
         default: ""
       check_offset:
@@ -96,7 +96,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: engine/data/raw/discovery-cache/companies_*.json
-          key: company-lists-v1-${{ steps.month.outputs.m }}
+          key: company-lists-v2-${{ steps.month.outputs.m }}  # v2: yc region (every YC company)
 
       - name: Restore careers-page resolutions (rolling)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
@@ -106,22 +106,27 @@ jobs:
           key: company-resolutions-v1-${{ github.run_id }}
           restore-keys: company-resolutions-v1-
 
-      - name: Company lists -> official careers boards (India, large employers)
+      - name: Company lists -> official careers boards (YC worldwide, India, large employers)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
         timeout-minutes: 60
         # YC directory + Wikipedia lists (data/operations/company_sources.json) -> each
         # company's own careers page (pipeline.resolve) -> candidate boards. Lists and
         # resolutions are cached (above), so only new companies are read.
-        # Two regions: india (YC, unicorns, categories) and large_employers (the
-        # largest companies' Wikipedia tables: multinationals' India hiring boards).
+        # Three regions, tech first: yc (every YC company worldwide), india (YC India,
+        # unicorns, categories) and large_employers (the largest companies' Wikipedia
+        # tables: multinationals' India hiring boards).
         env:
           COMPANY_LIMIT: ${{ github.event.inputs.company_limit }}
         run: |
           mkdir -p out
-          # At most N careers pages newly read per region per run (default 120, about 2 x
-          # 15 min inside the 60-minute step); resolutions are cached, so later runs go on.
-          LIMIT="--resolve-limit ${COMPANY_LIMIT:-120}"
-          for R in india large_employers; do
+          # At most N careers pages newly read per region per run (about 15 min per 120),
+          # inside the 60-minute step: yc 120 (default; the first run of a month also
+          # reads the YC lists, about 10 min), india and large_employers 80 each. A
+          # manual company_limit applies to every region. Resolutions are cached, so
+          # later runs go on where this one stopped.
+          for R in yc india large_employers; do
+            case "$R" in yc) DEFAULT=120 ;; *) DEFAULT=80 ;; esac
+            LIMIT="--resolve-limit ${COMPANY_LIMIT:-$DEFAULT}"
             python3 -u -m pipeline.discover_companies --region "$R" $LIMIT --out "out/company-boards-$R.jsonl" \
               || { echo "::warning::company-list discovery failed for $R"; : > "out/company-boards-$R.jsonl"; }
           done
@@ -148,16 +153,17 @@ jobs:
           wc -l out/crawler-boards/all.jsonl
           FLAG=""
           if [ "$MODE" = "write" ]; then FLAG="--write"; fi
-          # Early-career is always required (admit_boards). Candidates are verified in a
+          # A tech early-career posting is always required (admit_boards). Candidates are verified in a
           # rotating window (week number) so every run checks different boards; a manual
           # dispatch can set the window to drain the backlog faster. Each platform gets
           # 270 s (about 10 platforms, so the step stays inside its 60-minute limit and
           # always ends with its results written); boards not reached are deferred.
           OFFSET="${CHECK_OFFSET:-$(( 10#$(date -u +%V) * MAX_CHECKS ))}"
-          for R in india large_employers; do
+          for R in yc india large_employers; do
             [ -f "out/company-boards-$R.jsonl" ] || : > "out/company-boards-$R.jsonl"
           done
           python3 -u -m pipeline.admit_boards --extra-candidates out/crawler-boards/all.jsonl \
+            --extra-candidates out/company-boards-yc.jsonl \
             --extra-candidates out/company-boards-india.jsonl \
             --extra-candidates out/company-boards-large_employers.jsonl \
             --max-admit "$MAX_ADMIT" --max-checks "$MAX_CHECKS" --check-offset "$OFFSET" \
@@ -173,6 +179,6 @@ jobs:
             echo "No registry changes to commit."
             exit 0
           fi
-          git commit -m "Board discovery: refresh names, admit verified early-career boards"
+          git commit -m "Board discovery: refresh names, admit verified tech early-career boards"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

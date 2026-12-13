@@ -18,6 +18,12 @@
   "category_depth": 1,
   "max_category_pages": 60
  },
+ "yc": {
+  "_note": "Every YC company worldwide, from the YC directory's own robots-allowed list pages (not the /companies?... search, which robots.txt disallows). Tech industry/tag lists first, then the whole directory (active companies first; YC serves at most 100 pages). Only Active and Public companies are kept. Each company's own site then decides its board (pipeline.resolve); a listed website that is itself a board on a platform we read is used as is. Work at a Startup is YC's aggregator: never a source of apply links.",
+  "yc_industries": ["ai", "developer-tools", "infrastructure", "engineering-product-and-design", "security", "analytics", "saas", "b2b", "fintech", "hardware", "robotics", "e-commerce", "gaming", "consumer"],
+  "yc_all": true,
+  "yc_statuses": ["Active", "Public"]
+ },
  "large_employers": {
   "_note": "Largest companies, for the India centres of multinationals (Workday, Phenom, SuccessFactors, Eightfold boards). Wikipedia list tables only. An empty country keeps every row; name_header (regex) picks the name column and skips other tables on the page.",
   "wikipedia_tables": [

@@ -3,6 +3,7 @@
     python3 -m pipeline.discover_companies --region india --out out/company-boards.jsonl
     python3 -m pipeline.discover_companies --region india --limit 30   # small live sample
     python3 -m pipeline.discover_companies --region large_employers --out out/employer-boards.jsonl
+    python3 -m pipeline.discover_companies --region yc --resolve-limit 120   # every YC company worldwide
 
 Steps (no company names typed; sources are data in data/operations/company_sources.json):
   1. Enumerate companies from public, robots-allowed lists (YC directory location
@@ -35,9 +36,15 @@ from core import company_sources as cs
 from core.paths import DISCOVERY_CACHE_DIR, OPERATIONS_DIR, REGISTRY_PATH
 
 CONFIG_PATH = os.path.join(OPERATIONS_DIR, "company_sources.json")
-YC_LOCATION_URL = "https://www.ycombinator.com/companies/location/{slug}"
+YC_URLS = {
+    "location": "https://www.ycombinator.com/companies/location/{slug}",
+    "industry": "https://www.ycombinator.com/companies/industry/{slug}",
+    # The whole directory, through YC's own fallback for an unknown location slug.
+    "all": "https://www.ycombinator.com/companies/location/all",
+}
+YC_LOCATION_URL = YC_URLS["location"]
 WIKI_URL = cs.WIKI_BASE + "/wiki/{title}"
-MAX_YC_PAGES = 40
+MAX_YC_PAGES = 100  # YC serves at most 100 pages of a listing
 
 Fetch = Callable[[str], Tuple[Optional[str], Optional[str]]]
 
@@ -54,26 +61,56 @@ def fetch_html(url: str) -> Tuple[Optional[str], Optional[str]]:
 # --------------------------------------------------------------------------- #
 # 1. Companies
 # --------------------------------------------------------------------------- #
-def collect_yc(slugs: List[str], fetch: Fetch) -> Tuple[List[dict], List[str]]:
+def collect_yc(slugs: List[str], fetch: Fetch, kind: str = "location",
+               statuses: Optional[List[str]] = None) -> Tuple[List[dict], List[str]]:
+    """Companies of YC listings. kind "all" ignores slugs and reads the whole directory.
+    `statuses` (e.g. Active, Public) keeps only companies with that YC status."""
     out: List[dict] = []
     errors: List[str] = []
-    for slug in slugs:
+    keep = {x.lower() for x in statuses or ()}
+    for slug in (["all"] if kind == "all" else slugs):
+        base = YC_URLS[kind].format(slug=slug)
         page, total = 1, 1
         while page <= min(total, MAX_YC_PAGES):
-            url = YC_LOCATION_URL.format(slug=slug) + ("?page={}".format(page) if page > 1 else "")
+            url = base + ("?page={}".format(page) if page > 1 else "")
             body, err = fetch(url)
             if err:
                 errors.append("{}: {}".format(url, err))
                 break
-            perr, companies, total = cs.yc_location_page(body)
+            perr, companies, total, current = cs.yc_listing_page(body, kind)
             if perr:
                 errors.append("{}: {}".format(url, perr))
                 break
+            if current != page:  # YC clamped a page past its last one: stop, no repeats
+                break
             for c in companies:
-                out.append({"name": c["name"], "website": c["website"], "source": "yc",
-                            "ref": c["ref"], "evidence": url})
+                if keep and c["status"].lower() not in keep:
+                    continue
+                row = {"name": c["name"], "website": c["website"], "source": "yc",
+                       "ref": c["ref"], "evidence": url}
+                board = direct_board(c["website"])
+                if board:
+                    row["direct_board"] = board
+                out.append(row)
             page += 1
     return out, errors
+
+
+# Platforms whose board URL alone names the board (no tenant/domain to guess).
+DIRECT_BOARD_PLATFORMS = ("greenhouse", "lever", "ashby", "workable", "recruitee", "workday")
+
+
+def direct_board(website: str) -> Optional[dict]:
+    """{platform, token} when a listed website is itself a board URL on a platform we
+    read (the company's own page on Ashby, Greenhouse, Lever, Workable...). The company
+    gave it as its website, so no careers page needs reading."""
+    from pipeline import resolve
+    if not website or resolve.normalize_company_domain(website) is not None:
+        return None  # the company's own domain: the resolver reads its careers page
+    platform, token, _ev = resolve._scan(website, website)
+    if platform in DIRECT_BOARD_PLATFORMS and token:
+        return {"platform": platform, "token": token}
+    return None
 
 
 def _category_articles(roots: List[str], depth: int, max_pages: int,
@@ -137,23 +174,51 @@ def collect_wikipedia(cfg: dict, fetch: Fetch, limit: Optional[int] = None
 
 
 def dedupe_companies(rows: List[dict]) -> List[dict]:
-    """One row per company host; the first source wins (YC before Wikipedia)."""
+    """One row per company host; the first source wins (YC before Wikipedia).
+    A listed website that is itself a board is keyed by that board instead."""
+    from pipeline import resolve
     by_host: Dict[str, dict] = {}
     for r in rows:
-        host = cs.company_host(r.get("website", ""))
+        board = r.get("direct_board")
+        if board:
+            host = "board:{platform}:{token}".format(**board).lower()
+        else:
+            host = cs.company_host(r.get("website", ""))
+            if host and resolve.normalize_company_domain(host) is None:
+                host = None  # a board host that is not a board we read: not a company site
         if not host or host in by_host:
             continue
         by_host[host] = dict(r, domain=host)
     return list(by_host.values())
 
 
+def collect_yc_region(cfg: dict, fetch: Fetch) -> Tuple[List[dict], List[str]]:
+    """Every YC list the region names: industries first (tech lists), then locations,
+    then the whole directory (`yc_all`), so the first-wins dedupe keeps tech-first order."""
+    statuses = cfg.get("yc_statuses")
+    out: List[dict] = []
+    errors: List[str] = []
+    for kind, slugs in (("industry", cfg.get("yc_industries") or []),
+                        ("location", cfg.get("yc_locations") or []),
+                        ("all", ["all"] if cfg.get("yc_all") else [])):
+        if slugs:
+            rows, errs = collect_yc(slugs, fetch, kind, statuses)
+            out += rows
+            errors += errs
+    return out, errors
+
+
+def _wants_yc(cfg: dict) -> bool:
+    return bool(cfg.get("yc_locations") or cfg.get("yc_industries") or cfg.get("yc_all"))
+
+
 def collect(cfg: dict, fetch: Fetch = fetch_html, wiki_limit: Optional[int] = None
             ) -> Dict[str, object]:
-    yc, yc_err = collect_yc(cfg.get("yc_locations") or [], fetch)
+    yc, yc_err = collect_yc_region(cfg, fetch)
     wiki, wiki_err = collect_wikipedia(cfg, fetch, wiki_limit)
     counts = {"yc": len(yc), "wikipedia": len(wiki)}
     failed = [s for s, n in counts.items()
-              if n == 0 and (s != "yc" or cfg.get("yc_locations"))
+              if n == 0 and (s != "yc" or _wants_yc(cfg))
               and (s != "wikipedia" or cfg.get("wikipedia_tables") or cfg.get("wikipedia_categories"))]
     return {"companies": dedupe_companies(yc + wiki), "counts": counts,
             "failed_sources": failed, "errors": yc_err + wiki_err}
@@ -168,11 +233,22 @@ def resolution_record(res) -> dict:
             "at": time.strftime("%Y-%m-%d", time.gmtime())}
 
 
+def direct_resolution(c: dict) -> dict:
+    b = c["direct_board"]
+    return {"platform": b["platform"], "token": b["token"], "readable": True,
+            "careers_url": c["website"],
+            "evidence": "listed website is the company's own board: " + c["website"][:140],
+            "error": None, "at": time.strftime("%Y-%m-%d", time.gmtime())}
+
+
 def resolve_all(companies: List[dict], cached: Dict[str, dict], resolve_fn: Callable,
                 workers: int = 8) -> Dict[str, dict]:
     """domain -> resolution record; cached domains are not fetched again."""
-    todo = [c for c in companies if c["domain"] not in cached]
     out = dict(cached)
+    for c in companies:  # the listed website is itself a board: nothing to fetch
+        if c.get("direct_board") and c["domain"] not in out:
+            out[c["domain"]] = direct_resolution(c)
+    todo = [c for c in companies if c["domain"] not in out]
     if not todo:
         return out
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
@@ -197,7 +273,9 @@ def candidate_rows(companies: List[dict], resolved: Dict[str, dict],
         # The listed name and domain describe the board only when the board was
         # found on that company's own site. A careers path that redirected
         # elsewhere (an acquirer, a parent group) keeps the board, not the name.
-        if _on_site(row["careers_url"], c["domain"]):
+        if c.get("direct_board"):
+            row.update(company=c["name"])  # the listed website is the board itself
+        elif _on_site(row["careers_url"], c["domain"]):
             row.update(company=c["name"], company_domain=c["domain"])
         rows.append(row)
     return rows
@@ -273,8 +351,10 @@ def main(argv=None) -> int:
     from pipeline import resolve
     cached = {} if args.re_resolve else _load(resolved_path, {})
     if args.resolve_limit is not None:
-        fresh = [c for c in sample if c["domain"] not in cached][:max(0, args.resolve_limit)]
-        sample = [c for c in sample if c["domain"] in cached] + fresh
+        # Direct boards need no fetch, so they never use the budget.
+        fresh = [c for c in sample if c["domain"] not in cached and not c.get("direct_board")
+                 ][:max(0, args.resolve_limit)]
+        sample = [c for c in sample if c["domain"] in cached or c.get("direct_board")] + fresh
     resolved = resolve_all(sample, cached, resolve.resolve, args.workers)
     _dump(resolved_path, resolved)
 

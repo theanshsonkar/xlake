@@ -354,7 +354,7 @@ class AdmissionTest(unittest.TestCase):
             list_board_fn=lambda p, t: _phenom_result(t, [], ["Senior Director, Finance"]),
             require_early_career=True)
         self.assertEqual(res["admit_entries"], [])
-        self.assertEqual(res["report"]["phenom"]["no_early_career"], 1)
+        self.assertEqual(res["report"]["phenom"]["no_tech_early_career"], 1)
 
     def test_board_already_read_through_a_registered_front_is_not_checked(self):
         registry = [{"platform": "phenom", "token": TOKEN,

@@ -19,9 +19,9 @@ from core import discovery  # noqa: E402
 from pipeline import admit_boards, discover_companies as dc, enumerate_boards, resolve  # noqa: E402
 
 
-def yc_page(companies, location="India", total=1, page=1):
+def yc_page(companies, location="India", total=1, page=1, industry=None):
     props = {"companies": companies, "totalPages": total, "currentPage": page,
-             "locationName": location}
+             "locationName": location, "industryName": industry}
     blob = html.escape(json.dumps({"component": "x", "props": props}), quote=True)
     return '<div id="app" data-page="{}"></div>'.format(blob)
 
@@ -161,6 +161,76 @@ class TestCollect(unittest.TestCase):
         rows, errors = dc.collect_yc(["india"], FakeFetch({}))
         self.assertEqual(rows, [])
         self.assertEqual(len(errors), 1)
+
+    def test_yc_industry_list_needs_industry_name(self):
+        base = "https://www.ycombinator.com/companies/industry/ai"
+        rows, errors = dc.collect_yc(["ai"], FakeFetch({base: yc_page([ZEPTO], location=None, industry="AI")}),
+                                     kind="industry")
+        self.assertEqual([r["name"] for r in rows], ["Zepto"])
+        rows, errors = dc.collect_yc(["nope"], FakeFetch({
+            "https://www.ycombinator.com/companies/industry/nope": yc_page([ZEPTO], location=None)}),
+            kind="industry")
+        self.assertEqual((rows, len(errors)), ([], 1))
+
+    def test_yc_all_directory_needs_no_name_and_stops_at_clamped_page(self):
+        base = "https://www.ycombinator.com/companies/location/all"
+        # YC clamps page 3 to its last page (2): the repeat is not read as new companies
+        f = FakeFetch({base: yc_page([ZEPTO], location=None, total=3),
+                       base + "?page=2": yc_page([dict(ZEPTO, slug="b", name="B", website="https://b.io")],
+                                                 location=None, total=3, page=2),
+                       base + "?page=3": yc_page([ZEPTO], location=None, total=3, page=2)})
+        rows, errors = dc.collect_yc([], f, kind="all")
+        self.assertEqual([r["name"] for r in rows], ["Zepto", "B"])
+        self.assertEqual(errors, [])
+
+    def test_yc_status_filter(self):
+        base = "https://www.ycombinator.com/companies/location/all"
+        f = FakeFetch({base: yc_page([ZEPTO, dict(ZEPTO, name="Gone", website="https://gone.io",
+                                                  ycdc_status="Inactive"),
+                                      dict(ZEPTO, name="Pub", website="https://pub.io",
+                                           ycdc_status="Public")], location=None)})
+        rows, _ = dc.collect_yc([], f, kind="all", statuses=["Active", "Public"])
+        self.assertEqual([r["name"] for r in rows], ["Zepto", "Pub"])
+
+    def test_yc_region_order_is_industries_locations_all(self):
+        u = "https://www.ycombinator.com/companies/"
+        f = FakeFetch({
+            u + "industry/ai": yc_page([dict(ZEPTO, name="AiCo", website="https://ai.co")],
+                                       location=None, industry="AI"),
+            u + "location/india": yc_page([dict(ZEPTO, name="InCo", website="https://in.co")]),
+            u + "location/all": yc_page([dict(ZEPTO, name="AllCo", website="https://all.co")], location=None)})
+        rows, errors = dc.collect_yc_region(
+            {"yc_industries": ["ai"], "yc_locations": ["india"], "yc_all": True}, f)
+        self.assertEqual([r["name"] for r in rows], ["AiCo", "InCo", "AllCo"])
+        self.assertEqual(errors, [])
+
+    def test_yc_site_that_is_a_board_is_a_direct_board(self):
+        self.assertEqual(dc.direct_board("https://jobs.ashbyhq.com/acme"),
+                         {"platform": "ashby", "token": "acme"})
+        self.assertEqual(dc.direct_board("https://job-boards.greenhouse.io/acme/jobs/1"),
+                         {"platform": "greenhouse", "token": "acme"})
+        self.assertIsNone(dc.direct_board("https://acme.com/careers"))  # resolver reads that
+        self.assertIsNone(dc.direct_board("https://jobs.smartrecruiters.com/acme"))  # not a platform we read
+        self.assertIsNone(dc.direct_board("https://www.workatastartup.com/companies/acme"))
+
+    def test_direct_boards_are_resolved_without_fetch_and_keyed_by_board(self):
+        rows = dc.dedupe_companies([
+            {"name": "Acme", "website": "https://jobs.ashbyhq.com/acme", "source": "yc",
+             "direct_board": {"platform": "ashby", "token": "acme"}},
+            {"name": "Beta", "website": "https://jobs.ashbyhq.com/beta", "source": "yc",
+             "direct_board": {"platform": "ashby", "token": "beta"}},
+            {"name": "Odd", "website": "https://jobs.smartrecruiters.com/odd", "source": "yc"},
+            {"name": "Work", "website": "https://www.workatastartup.com/companies/w", "source": "yc"}])
+        self.assertEqual([r["name"] for r in rows], ["Acme", "Beta"])  # distinct, aggregator/vendor hosts dropped
+
+        def boom(name, domain):
+            raise AssertionError("a direct board must not be fetched")
+
+        resolved = dc.resolve_all(rows, {}, boom)
+        cands = dc.candidate_rows(rows, resolved, [])
+        self.assertEqual([(c["platform"], c["token"], c["company"]) for c in cands],
+                         [("ashby", "acme", "Acme"), ("ashby", "beta", "Beta")])
+        self.assertNotIn("company_domain", cands[0])
 
     def test_wikipedia_tables_categories_articles(self):
         w = "https://en.wikipedia.org/wiki/"
@@ -389,7 +459,7 @@ class TestAdmissionRateLimits(unittest.TestCase):
         def verify(p, t):
             calls.append(t)
             status, error = answers.get(t, (200, None))
-            posts = [] if error else [SimpleNamespace(title="Graduate Engineer", location="Pune", meta={})]
+            posts = [] if error else [SimpleNamespace(title="Graduate Software Engineer", location="Pune", meta={})]
             return SimpleNamespace(platform=p, token=t, count=len(posts), error=error,
                                    status=status, postings=posts)
 
@@ -473,7 +543,7 @@ class TestAdmitHints(unittest.TestCase):
                                          require_early_career=True, refused_fn=lambda p: None,
                                          hints=hints)
         self.assertEqual(out["admit_entries"], [])
-        self.assertEqual(out["report"]["lever"]["no_early_career"], 1)
+        self.assertEqual(out["report"]["lever"]["no_tech_early_career"], 1)
 
 
 if __name__ == "__main__":
