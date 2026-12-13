@@ -79,6 +79,9 @@ HOST_DELAY_OVERRIDES = {
     "apply.workable.com": 2.5,
     "accenture.wd103.myworkdayjobs.com": 1.5,
     "micron.eightfold.ai": 2.0,
+    # Company-list discovery (pipeline.discover_companies) reads category and
+    # article pages; Wikipedia asks bots to go slowly and answers 429 otherwise.
+    "en.wikipedia.org": 2.0,
 }
 
 # Hosts that are tenants of one shared service share one politeness budget: one

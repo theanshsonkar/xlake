@@ -2024,11 +2024,19 @@ def _zoho_truthy(value) -> bool:
     return bool(value)
 
 
+def zoho_host(token: str) -> str:
+    """Board host for a Zoho Recruit token. A bare token is a zohorecruit.com
+    board; a full host (acme.zohorecruit.in, Zoho's India data centre) is kept."""
+    t = (token or "").strip().lower()
+    if re.fullmatch(r"[a-z0-9_-]+\.zohorecruit\.(?:com|in)", t):
+        return t
+    return "{}.zohorecruit.com".format(urllib.parse.quote(token, safe=""))
+
+
 def _zoho(token: str) -> BoardResult:
     r = BoardResult("zohorecruit", token)
-    url = "https://{}.zohorecruit.com/jobs/Careers".format(
-        urllib.parse.quote(token, safe="")
-    )
+    host = zoho_host(token)
+    url = "https://{}/jobs/Careers".format(host)
     r.status, page, r.error = _request(
         url, want_json=False, user_agent=ZOHO_BROWSER_UA
     )
@@ -2111,8 +2119,8 @@ def _zoho(token: str) -> BoardResult:
                 job_id,
                 title,
                 location,
-                "https://{}.zohorecruit.com/jobs/Careers/{}".format(
-                    urllib.parse.quote(token, safe=""),
+                "https://{}/jobs/Careers/{}".format(
+                    host,
                     urllib.parse.quote(job_id, safe=""),
                 ),
                 str(opening.get("Date_Opened") or ""),

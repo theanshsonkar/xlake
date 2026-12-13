@@ -77,6 +77,26 @@ def latest_crawl(cache_dir: str, get: Optional[Callable] = None) -> str:
     return cid
 
 
+def recent_crawls(cache_dir: str, n: int, get: Optional[Callable] = None) -> List[str]:
+    """The n most recent crawl ids (newest first), cached next to crawl_id.txt.
+    CC_CRAWL_IDS (comma-separated) pins them, like CC_CRAWL_ID pins one."""
+    pinned = os.environ.get("CC_CRAWL_IDS")
+    if pinned:
+        return [c.strip() for c in pinned.split(",") if c.strip()][:n]
+    cache = os.path.join(cache_dir, "crawl_ids.json")
+    if os.path.exists(cache):
+        with open(cache) as fh:
+            ids = json.load(fh)
+        if len(ids) >= n:
+            return ids[:n]
+    get = get or cc_get
+    ids = [c["id"] for c in json.loads(get(CC_INDEX + "/collinfo.json", 60)) if c.get("id")][:n]
+    os.makedirs(cache_dir, exist_ok=True)
+    with open(cache, "w") as fh:
+        json.dump(ids, fh)
+    return ids
+
+
 def cc_host_urls(host: str, crawl: str, get: Callable[[str], str], limit: int = 5000,
                  url_filter: Optional[str] = None) -> List[str]:
     """One CDX page of status-200 URLs under host/*. Raises on network error."""

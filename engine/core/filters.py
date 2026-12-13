@@ -385,6 +385,7 @@ US_STRONG_RE = re.compile(
 # an Indian code, so it is excluded and only counts with a comma).
 US_CODE_NOCOMMA_RE = re.compile(
     r"(?<!,)\s(?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TX|UT|VT|VA|WA|WV|WI|WY|DC)(?=\s|$)")
+INDIA_WORD_RE = re.compile(r"\bindia\b", re.I)
 INDIA_ATS_HOSTS = ("keka.com", "darwinbox.in", "darwinbox.com", "zohorecruit.in")
 
 
@@ -418,6 +419,11 @@ def location_bucket(location: str, india_source: bool = False) -> str:
         return EXCLUDED
     us_hit = US_RE.search(loc) and (not india_source or US_STRONG_RE.search(loc) or (
         US_CODE_NOCOMMA_RE.search(loc) and not INDIA_STATE_CODE_RE.search(loc)))
+    # A location that names India outright is in India unless it also carries
+    # strong US evidence: a US city word inside an Indian address (an office
+    # park called "Phoenix Aquila" in Hyderabad) is not a US location.
+    if us_hit and INDIA_WORD_RE.search(loc) and not US_STRONG_RE.search(loc):
+        us_hit = False
     if PRIMARY_REGION == "US" and us_hit:
         if REMOTE_ANY.search(loc):
             return US_REMOTE

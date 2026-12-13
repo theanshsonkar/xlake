@@ -32,6 +32,11 @@ extraction the other three domain-mode platforms use; it needs the full URL,
 which is why _index_page's raw url list is walked directly by
 _workday_token_from_url() below instead of the generic path/domain switch.
 
+Update 2026-12-13: subdomain-per-company platforms (Keka, Zoho Recruit,
+Darwinbox, Recruitee) are crawled thinly, so domain-mode queries take the union
+over the most recent CC_DOMAIN_CRAWLS crawls (default 4), and zohorecruit.in
+(Zoho's India data centre) is queried as well as zohorecruit.com.
+
 Results are cached to disk. Re-enumerating on every run would be rude and slow.
 """
 
@@ -60,13 +65,29 @@ SOURCES: Dict[str, List[tuple]] = {
     "ashby": [("jobs.ashbyhq.com/*", "path", "jobs.ashbyhq.com")],
     "recruitee": [("recruitee.com", "domain", "recruitee.com")],
     "keka": [("keka.com", "domain", "keka.com")],
-    "zohorecruit": [("zohorecruit.com", "domain", "zohorecruit.com")],
+    # zohorecruit.in is Zoho's India data centre; its token keeps the full host
+    # (see adapters.boards.zoho_host), so it is listed in KEEP_HOST below.
+    "zohorecruit": [("zohorecruit.com", "domain", "zohorecruit.com"),
+                    ("zohorecruit.in", "domain", "zohorecruit.in")],
     "darwinbox": [("darwinbox.in", "domain", "darwinbox.in")],
     # Workday is subdomain-per-tenant (matchType=domain) but the token also
     # needs a path segment (the "site"), so it is handled by its own code path
     # in enumerate_platform() rather than the generic path/domain extractor.
     "workday": [("myworkdayjobs.com", "domain", "myworkdayjobs.com")],
+    # Eightfold (large employers, many India centres): the board token is
+    # "tenant|domain" and the domain is only in the career site's ?domain=
+    # parameter, so only URLs carrying it yield a token (never a guessed domain).
+    "eightfold": [("eightfold.ai", "domain", "eightfold.ai")],
 }
+
+# Domain-mode hosts whose token is the full board host, not the subdomain.
+KEEP_HOST = {"zohorecruit.in"}
+
+# Subdomain-per-company platforms are crawled thinly (one link to a careers
+# subdomain is enough to know the board exists), so one crawl misses most of
+# them. Domain-mode queries take the union over the most recent N crawls.
+# Path-mode platforms already yield thousands from one crawl and stay at one.
+DOMAIN_MODE_CRAWLS = int(os.environ.get("CC_DOMAIN_CRAWLS", "4"))
 
 # https://{tenant}.{wdN}.myworkdayjobs.com/{locale?}/{site}
 WORKDAY_URL_RE = re.compile(
@@ -90,6 +111,22 @@ def _cc_get(url: str, timeout: int = 120, attempts: int = 6) -> str:
 def _latest_crawl() -> str:
     # Allow pinning so a long run is reproducible and needs no extra request.
     return discovery.latest_crawl(CACHE_DIR, get=lambda u, t=120: _cc_get(u, t))
+
+
+def _recent_crawls(n: int) -> List[str]:
+    return discovery.recent_crawls(CACHE_DIR, n, get=lambda u, t=120: _cc_get(u, t))
+
+
+def domain_token(url: str, host: str) -> str:
+    """Board token of a domain-mode URL: the subdomain, or the full board host
+    for KEEP_HOST hosts. '' when the URL is not on that host."""
+    m = re.match(r"https?://([a-z0-9][a-z0-9-]*)\." + re.escape(host) + r"(?:[:/?#]|$)", url, re.I)
+    if not m:
+        return ""
+    sub = m.group(1).lower()
+    if sub in NOT_TOKENS:
+        return ""
+    return "{}.{}".format(sub, host) if host in KEEP_HOST else sub
 
 
 def _index_pages(crawl: str, query: str, mode: str) -> int:
@@ -140,6 +177,52 @@ def _workday_token_from_url(u: str) -> str:
     return "{}|{}|{}".format(host, tenant, site)
 
 
+def _eightfold_token_from_url(u: str) -> str:
+    """'tenant|domain' from https://{tenant}.eightfold.ai/...?domain={domain}, else ''."""
+    parts = urllib.parse.urlsplit(u)
+    host = (parts.hostname or "").lower()
+    if not host.endswith(".eightfold.ai"):
+        return ""
+    tenant = host[: -len(".eightfold.ai")]
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", tenant) or tenant in NOT_TOKENS:
+        return ""
+    domain = (urllib.parse.parse_qs(parts.query).get("domain") or [""])[0].strip().lower()
+    if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", domain):
+        return ""
+    return "{}|{}".format(tenant, domain)
+
+
+def _collect(crawl: str, query: str, mode: str, host: str, platform: str,
+             max_pages: int, tokens: Set[str]) -> None:
+    """Add the board tokens of one query in one crawl to `tokens`."""
+    pages = _index_pages(crawl, query, mode) or 1
+    for p in range(min(pages, max_pages)):
+        for u in _index_page(crawl, query, mode, p):
+            if u.endswith("robots.txt"):
+                continue
+            if platform in ("workday", "eightfold"):
+                tok = (_workday_token_from_url(u) if platform == "workday"
+                       else _eightfold_token_from_url(u))
+                if tok:
+                    tokens.add(tok)
+                continue
+            tok = ""
+            if mode == "path":
+                if host in u:
+                    tok = u.split(host, 1)[1].lstrip("/").split("/")[0].split("?")[0]
+            else:
+                tok = domain_token(u, host)
+            tok = tok.strip().lower()
+            if not tok or tok in NOT_TOKENS:
+                continue
+            if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{1,60}", tok):
+                continue
+            # Pure numbers are almost always ids, not company slugs.
+            if tok.isdigit() and len(tok) > 4:
+                continue
+            tokens.add(tok)
+
+
 def enumerate_platform(platform: str, max_pages: int = 12,
                        refresh: bool = False) -> List[str]:
     """Return distinct board tokens for one platform, cached to disk."""
@@ -148,37 +231,14 @@ def enumerate_platform(platform: str, max_pages: int = 12,
     if os.path.exists(cache) and not refresh:
         return json.load(open(cache))
 
-    crawl = _latest_crawl()
     tokens: Set[str] = set()
+    latest = _latest_crawl()
     for query, mode, host in SOURCES.get(platform, []):
-        pages = _index_pages(crawl, query, mode) or 1
-        for p in range(min(pages, max_pages)):
-            for u in _index_page(crawl, query, mode, p):
-                if u.endswith("robots.txt"):
-                    continue
-                if platform == "workday":
-                    tok = _workday_token_from_url(u)
-                    if tok:
-                        tokens.add(tok)
-                    continue
-                tok = ""
-                if mode == "path":
-                    if host in u:
-                        tok = u.split(host, 1)[1].lstrip("/").split("/")[0].split("?")[0]
-                else:
-                    m = re.match(
-                        r"https?://([a-z0-9][a-z0-9-]*)\." + re.escape(host), u, re.I
-                    )
-                    tok = m.group(1) if m else ""
-                tok = tok.strip().lower()
-                if not tok or tok in NOT_TOKENS:
-                    continue
-                if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{1,60}", tok):
-                    continue
-                # Pure numbers are almost always ids, not company slugs.
-                if tok.isdigit() and len(tok) > 4:
-                    continue
-                tokens.add(tok)
+        crawls = [latest]
+        if mode == "domain" and DOMAIN_MODE_CRAWLS > 1:
+            crawls = _recent_crawls(DOMAIN_MODE_CRAWLS) or [latest]
+        for crawl in crawls:
+            _collect(crawl, query, mode, host, platform, max_pages, tokens)
 
     result = sorted(tokens)
     # Never cache an empty result. Common Crawl throttles aggressive querying and
@@ -186,7 +246,8 @@ def enumerate_platform(platform: str, max_pages: int = 12,
     # "this platform has no boards", which is the silent-failure mode this whole
     # project is built to avoid.
     if result:
-        json.dump(result, open(cache, "w"), indent=0)
+        with open(cache, "w") as fh:
+            json.dump(result, fh, indent=0)
     else:
         raise RuntimeError(
             "enumeration returned 0 boards for {} — refusing to cache. "

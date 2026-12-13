@@ -41,13 +41,17 @@ PLATFORM_POLICY = {
     "lever": "admit",
     "smartrecruiters": "admit",
     "recruitee": "admit",
+    # Found on company careers pages by the resolver (company-list discovery);
+    # common for large employers' India centres. Read by the sweep "other" leg.
+    "successfactors": "admit",
+    "eightfold": "admit",
 }
 
 EVIDENCE_URL = {
     "greenhouse": "job-boards.greenhouse.io/{token}",
     "keka": "{token}.keka.com",
     "workable": "apply.workable.com/{token}",
-    "zohorecruit": "https://{token}.zohorecruit.com/jobs/Careers",
+    "zohorecruit": "https://{zoho_host}/jobs/Careers",
     "darwinbox": "https://{token}.darwinbox.in",
     "lever": "jobs.lever.co/{token}",
     "ashby": "jobs.ashbyhq.com/{token}",
@@ -58,7 +62,7 @@ EVIDENCE_URL = {
 DEFAULT_MAX_ADMIT = 300
 # Stop checking a platform after this many consecutive blocked/read_failed
 # results in one run (it is likely throttled or broken); the rest are deferred.
-MAX_CONSECUTIVE_FAILURES = 5
+MAX_CONSECUTIVE_FAILURES = 5  # per service (see service_key)
 
 # Outcome classes of one board check.
 ADMITTED, VERIFIED, EMPTY, DEAD = "admitted", "verified", "empty", "dead"
@@ -87,6 +91,36 @@ def classify_check(res):
             or str(error).startswith("robots_")):
         return BLOCKED
     return READ_FAILED
+
+
+# Platforms with one host per company: a 429 from one board's host is about
+# that host only.
+_HOST_PER_BOARD = frozenset({"keka", "zohorecruit", "darwinbox", "recruitee",
+                             "personio", "successfactors", "eightfold"})
+
+
+def service_key(platform, token):
+    """The service a board check talks to, for failure streaks: the Workday
+    cluster (wd3.myworkdayjobs.com) for Workday, else the platform."""
+    if platform == "workday" and "|" in (token or ""):
+        host = token.split("|", 1)[0].lower()
+        parts = host.split(".")
+        if len(parts) >= 4:
+            return "workday:" + ".".join(parts[-3:])
+    return platform
+
+
+def rate_limit_key(platform, token):
+    """What a 429 covers: the board's own host on host-per-board platforms,
+    else the service (one API host, or one Workday cluster)."""
+    if platform in _HOST_PER_BOARD:
+        return "{}:{}".format(platform, token)
+    return service_key(platform, token)
+
+
+def is_rate_limited(res):
+    return (getattr(res, "status", None) == 429
+            or "rate_limited" in str(getattr(res, "error", "") or ""))
 
 
 def platform_refusal(platform):
@@ -148,30 +182,41 @@ def is_agency(token, company):
     return any(p in hay for p in AGENCY_PATTERNS)
 
 
-def build_entry(platform, token, company, count, note=None):
+def build_entry(platform, token, company, count, note=None, hint=None):
+    """Registry entry for an admitted board. `hint` comes from a company-list
+    candidate (pipeline.discover_companies): the company's listed name, its own
+    domain and the careers page the board was found on."""
     tmpl = EVIDENCE_URL.get(platform)
-    url = tmpl.format(token=token) if tmpl else ""
+    url = tmpl.format(token=token, zoho_host=_boards.zoho_host(token)) if tmpl else ""
     prefix = (url + " ") if url else ""
-    evidence = "{}(discovery-cache boards_{}.json, verified {} live jobs)".format(
-        prefix, platform, count
-    )
+    hint = hint or {}
+    origin = ("{} via {}".format(hint["source"], hint.get("careers_url") or "careers page")
+              if hint.get("source") else "discovery-cache boards_{}.json".format(platform))
+    evidence = "{}({}, verified {} live jobs)".format(prefix, origin, count)
     if note:
         evidence += " ({})".format(note)
-    return {
+    entry = {
         "platform": platform,
         "token": token,
-        "company": company,
+        "company": hint.get("company") or company,
         "segment": DISCOVERY_SEGMENT,
         "source": DISCOVERY_SOURCE,
         "evidence": evidence,
     }
+    if hint.get("company_domain"):
+        entry["company_domain"] = hint["company_domain"]
+    return entry
 
 
 def run_admission(caches, registry, list_board_fn=list_board,
                   policy=PLATFORM_POLICY, outlier=OUTLIER_COUNT,
                   rejected=None, max_admit=None, require_early_career=False,
                   max_checks=None, check_offset=0, refused_fn=platform_refusal,
-                  max_consecutive_failures=MAX_CONSECUTIVE_FAILURES):
+                  max_consecutive_failures=MAX_CONSECUTIVE_FAILURES, hints=None):
+    """`hints` maps (platform, token) to company-list facts. Hinted candidates
+    were found on the company's own careers page, so they are checked first,
+    before the rotating window over the bulk Common Crawl leads."""
+    hints = hints or {}
     rejected = set(rejected or ())
     existing = {_key(e) for e in registry}
     report = {}
@@ -198,6 +243,9 @@ def run_admission(caches, registry, list_board_fn=list_board,
             # each time (boards that fail a check are retried, not rejected).
             k = check_offset % len(new_tokens)
             new_tokens = new_tokens[k:] + new_tokens[:k]
+        if hints:
+            new_tokens = ([t for t in new_tokens if (platform, t) in hints]
+                          + [t for t in new_tokens if (platform, t) not in hints])
         checked = 0
         r = {
             "policy": pol,
@@ -235,23 +283,35 @@ def run_admission(caches, registry, list_board_fn=list_board,
             continue
 
         if pol == "admit":
-            streak = 0
+            # Failure streaks and rate limits are tracked per service, not per
+            # platform: a 429 from one Workday cluster (wd3) says nothing about
+            # wd1 or wd5, and must not stop the run from checking them.
+            streaks = collections.Counter()
+            limited = set()
             for i, t in enumerate(new_tokens):
                 if max_admit is not None and len(admit_entries) >= max_admit:
                     break
                 if max_checks is not None and checked >= max_checks:
                     break
-                if streak >= max_consecutive_failures:
-                    r["deferred"] = len(new_tokens) - i
-                    break
+                svc = service_key(platform, t)
+                if (rate_limit_key(platform, t) in limited
+                        or streaks[svc] >= max_consecutive_failures):
+                    r["deferred"] += 1
+                    continue
                 checked += 1
                 res = list_board_fn(platform, t)
                 outcome = classify_check(res)
+                if is_rate_limited(res):
+                    # Consent withdrawn for this service: leave it alone for the
+                    # rest of the run. Deferred (retried next run), not a failure.
+                    limited.add(rate_limit_key(platform, t))
+                    r["deferred"] += 1
+                    continue
                 if outcome in (BLOCKED, READ_FAILED):
-                    streak += 1
+                    streaks[svc] += 1
                     r["blocked" if outcome == BLOCKED else "failed"] += 1
                     continue
-                streak = 0
+                streaks[svc] = 0
                 if outcome == DEAD:
                     r["dead"] += 1
                     continue
@@ -283,9 +343,11 @@ def run_admission(caches, registry, list_board_fn=list_board,
                     })
                     continue
                 r["admit"] += 1
-                admit_entries.append(build_entry(platform, t, company, count))
+                entry = build_entry(platform, t, company, count,
+                                    hint=hints.get((platform, t)))
+                admit_entries.append(entry)
                 admit_rows.append({
-                    "platform": platform, "token": t, "company": company,
+                    "platform": platform, "token": t, "company": entry["company"],
                     "count": count, "location": location,
                 })
             report[platform] = r
@@ -367,9 +429,11 @@ def _load_caches():
     return caches
 
 
-def load_extra_candidates(path, caches):
+def load_extra_candidates(path, caches, hints=None):
     """Merge {platform, token} rows from a jsonl file (e.g. crawler boards) into the
-    cache token lists. They then pass through run_admission's normal checks."""
+    cache token lists. They then pass through run_admission's normal checks.
+    Rows from company lists (a `source` plus `company`/`company_domain`) also fill
+    `hints`, keyed by (platform, token)."""
     n = 0
     with open(path, encoding="utf-8") as fh:
         for line in fh:
@@ -381,6 +445,9 @@ def load_extra_candidates(path, caches):
             if plat and tok and plat in PLATFORM_POLICY:
                 caches.setdefault(plat, []).append(tok)
                 n += 1
+                if hints is not None and row.get("source"):
+                    hints[(plat, tok)] = {k: row[k] for k in (
+                        "company", "company_domain", "source", "careers_url") if row.get(k)}
     return n
 
 
@@ -730,15 +797,18 @@ def main(argv=None):
         return 0
 
     caches = _load_caches()
+    hints = {}
     for extra in args.extra_candidates:
-        print("extra candidates from {}: {}".format(extra, load_extra_candidates(extra, caches)))
+        print("extra candidates from {}: {}".format(
+            extra, load_extra_candidates(extra, caches, hints)))
     registry = _load_json(REGISTRY_PATH, [])
     rejected_rows = _load_json(REJECTED_PATH, [])
     rejected_keys = {(r["platform"], r["token"]) for r in rejected_rows}
     result = run_admission(caches, registry, list_board_fn=list_board,
                            rejected=rejected_keys, max_admit=args.max_admit,
                            require_early_career=True,
-                           max_checks=args.max_checks, check_offset=args.check_offset)
+                           max_checks=args.max_checks, check_offset=args.check_offset,
+                           hints=hints)
 
     rep = result["report"]
     write_step_summary(result, "DRY-RUN" if args.dry_run else "WRITE")

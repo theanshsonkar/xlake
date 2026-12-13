@@ -1,0 +1,21 @@
+{
+ "_note": "Enumerable public company lists per region, read by pipeline.discover_companies. Sources only (directory pages and Wikipedia categories/tables), never company names. Each company's board is found on its own careers page (pipeline.resolve) and admitted only by pipeline.admit_boards.",
+ "india": {
+  "yc_locations": ["india"],
+  "wikipedia_tables": [
+   {"page": "List_of_unicorn_startup_companies", "country": "India"}
+  ],
+  "wikipedia_categories": [
+   "Category:Technology_companies_of_India",
+   "Category:Information_technology_companies_of_India",
+   "Category:Software_companies_of_India",
+   "Category:Online_companies_of_India",
+   "Category:Online_retailers_of_India",
+   "Category:Educational_technology_companies_of_India",
+   "Category:Companies_based_in_Bengaluru",
+   "Category:Companies_based_in_Gurgaon"
+  ],
+  "category_depth": 1,
+  "max_category_pages": 60
+ }
+}

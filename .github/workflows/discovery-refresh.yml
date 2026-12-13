@@ -25,6 +25,10 @@ on:
         description: "Boards verified per run (each is one read of the board's public API)"
         required: false
         default: "400"
+      company_limit:
+        description: "Company-list discovery: resolve at most N companies (blank = all)"
+        required: false
+        default: ""
       check_offset:
         description: "Start of the verification window in the candidate list (blank = week number x max_checks)"
         required: false
@@ -66,16 +70,31 @@ jobs:
         uses: actions/cache@v4
         with:
           path: engine/data/raw/discovery-cache
-          key: cc-boards-${{ steps.month.outputs.m }}
+          key: cc-boards-v2-${{ steps.month.outputs.m }}  # v2: multi-crawl, zohorecruit.in, eightfold, company lists
 
       - name: Refresh Common Crawl leads
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' && steps.cc-cache.outputs.cache-hit != 'true' }}
         timeout-minutes: 45
         run: |
           # One platform at a time; a throttled platform is skipped, never cached empty.
-          for P in greenhouse workable smartrecruiters ashby recruitee keka zohorecruit darwinbox workday; do
+          for P in greenhouse workable smartrecruiters ashby recruitee keka zohorecruit darwinbox workday eightfold; do
             python3 -u -m pipeline.enumerate_boards "$P" || echo "::warning::common crawl enumeration failed for $P"
           done
+
+      - name: Company lists -> official careers boards (India)
+        if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
+        timeout-minutes: 60
+        # YC directory + Wikipedia lists (data/operations/company_sources.json) -> each
+        # company's own careers page (pipeline.resolve) -> candidate boards. Lists and
+        # resolutions sit in the monthly discovery cache, so only new companies are read.
+        env:
+          COMPANY_LIMIT: ${{ github.event.inputs.company_limit }}
+        run: |
+          mkdir -p out
+          LIMIT=""
+          if [ -n "$COMPANY_LIMIT" ]; then LIMIT="--limit $COMPANY_LIMIT"; fi
+          python3 -u -m pipeline.discover_companies --region india $LIMIT --out out/company-boards.jsonl \
+            || { echo "::warning::company-list discovery failed"; : > out/company-boards.jsonl; }
 
       - name: Admit crawler + Common Crawl boards (same admission checks)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
@@ -103,7 +122,9 @@ jobs:
           # rotating window (week number) so every run checks different boards; a manual
           # dispatch can set the window to drain the backlog faster.
           OFFSET="${CHECK_OFFSET:-$(( 10#$(date -u +%V) * MAX_CHECKS ))}"
+          [ -f out/company-boards.jsonl ] || : > out/company-boards.jsonl
           python3 -u -m pipeline.admit_boards --extra-candidates out/crawler-boards/all.jsonl \
+            --extra-candidates out/company-boards.jsonl \
             --max-admit "$MAX_ADMIT" --max-checks "$MAX_CHECKS" --check-offset "$OFFSET" $FLAG
 
       - name: Commit and push registry changes

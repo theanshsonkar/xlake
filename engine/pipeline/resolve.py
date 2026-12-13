@@ -33,6 +33,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
 from adapters.boards import UA, _request, _throttle, _release  # reuse politeness + UA
+from core import robots
 
 import urllib.error
 import urllib.request
@@ -66,7 +67,9 @@ LINK_HINTS = re.compile(
     r"(open[\s-]?(?:role|position|job)|current[\s-]?(?:opening|vacanc)|"
     r"view[\s-]?(?:all[\s-]?)?(?:job|role|opening)|search[\s-]?job|"
     r"job[\s-]?(?:board|search|opening|listing)|all[\s-]?(?:job|role)|"
-    r"apply|vacanc|opening|students|university|campus|graduate|intern)",
+    r"apply|vacanc|opening|students|university|campus|graduate|intern|"
+    # From a homepage (fallback when no careers path loads): the careers link.
+    r"careers?|we'?re[\s-]?hiring|join[\s-]?(?:us|our[\s-]?team)|work[\s-]?with[\s-]?us)",
     re.I,
 )
 
@@ -140,7 +143,10 @@ PATTERNS: Tuple[Tuple[str, str], ...] = (
     # Unreadable-but-worth-knowing
     ("keka", r"([a-zA-Z0-9_-]+)\.keka(?:hire)?\.com"),
     ("darwinbox", r"([a-zA-Z0-9_-]+)\.darwinbox\.(?:in|com)"),
-    ("zohorecruit", r"([a-zA-Z0-9_-]+)\.zohorecruit\.(?:com|in)"),
+    # zohorecruit.in boards live in Zoho's India data centre: the token keeps the
+    # full host so the adapter reads the right one ("acme" means acme.zohorecruit.com).
+    ("zohorecruit", r"([a-zA-Z0-9_-]+\.zohorecruit\.in)\b"),
+    ("zohorecruit", r"([a-zA-Z0-9_-]+)\.zohorecruit\.com"),
     ("freshteam", r"([a-zA-Z0-9_-]+)\.freshteam\.com"),
 )
 
@@ -271,7 +277,16 @@ class Resolution:
 
 
 def _fetch_page(url: str, user_agent: str = UA) -> Tuple[Optional[int], str, str, Optional[str]]:
-    """GET with redirects, returning (status, final_url, html, error)."""
+    """GET with redirects, returning (status, final_url, html, error).
+
+    robots.txt is checked first, and a host that answered 429 is left alone:
+    the resolver reads thousands of company sites when fed company lists, so it
+    keeps the same consent rules as the board adapters."""
+    may, why = robots.allowed(url)
+    if not may:
+        return None, url, "", why
+    if robots.is_rate_limited(url):
+        return None, url, "", "rate_limited_backoff"
     lock = _throttle(url)
     try:
         req = urllib.request.Request(
@@ -295,6 +310,8 @@ def _fetch_page(url: str, user_agent: str = UA) -> Tuple[Optional[int], str, str
                     None,
                 )
         except urllib.error.HTTPError as e:
+            if e.code == 429:
+                robots.note_rate_limited(url, e.headers.get("Retry-After") if e.headers else None)
             body = ""
             try:
                 body = e.read(4_000_000).decode("utf-8", errors="replace")
@@ -354,6 +371,18 @@ def _scan(text: str, final_url: str,
     return None, None, ""
 
 
+def _bare_host(netloc: str) -> str:
+    host = netloc.lower().split("@")[-1].split(":")[0].rstrip(".")
+    return host[4:] if host.startswith("www.") else host
+
+
+def _same_site(netloc: str, base_netloc: str) -> bool:
+    """Same host, or a subdomain of the base host (never the reverse: a link
+    from careers.acme.com up to acme.com is not followed, nor a sibling site)."""
+    host, base = _bare_host(netloc), _bare_host(base_netloc)
+    return bool(host) and (host == base or host.endswith("." + base))
+
+
 def _candidate_links(html: str, base_url: str) -> List[str]:
     """Same-site links that look like they lead to the real job listing.
 
@@ -372,9 +401,10 @@ def _candidate_links(html: str, base_url: str) -> List[str]:
         parts = urllib.parse.urlsplit(full)
         if parts.scheme not in ("http", "https"):
             continue
-        # Same registrable-ish host only. An off-site link here is either an ATS
-        # (already caught by _scan) or an aggregator, which the rules forbid.
-        if parts.netloc.lower().lstrip("www.") != base.netloc.lower().lstrip("www."):
+        # The company's own site only: the same host or one of its subdomains
+        # (careers.acme.com from acme.com). An off-site link here is either an
+        # ATS (already caught by _scan) or an aggregator, which the rules forbid.
+        if not _same_site(parts.netloc, base.netloc):
             continue
         norm = full.split("#")[0].rstrip("/")
         if norm in seen or norm.rstrip("/") == base_url.split("#")[0].rstrip("/"):
@@ -444,6 +474,21 @@ def resolve(company: str, domain: str) -> Resolution:
             elif len(landed) < 4:
                 # A homepage bounce is a poor careers page but a fine place to
                 # look for a link to the real one.
+                landed.append((final_url, html))
+
+    # No careers path loaded at all: the homepage is where a person would look
+    # next (many startups link "Careers" to a subdomain or straight to an ATS).
+    if not landed:
+        status, final_url, html, err = _fetch_page("https://{}/".format(domain))
+        res.tried.append("/ -> {}".format(status or err))
+        if html:
+            platform, token, evidence = _scan(html, final_url, domain)
+            if platform:
+                res.platform, res.token, res.evidence = platform, token, evidence
+                res.readable = platform in READABLE
+                res.careers_url = final_url
+                return res
+            if status and 200 <= status < 300:
                 landed.append((final_url, html))
 
     # Second hop: follow the most promising in-site links from the pages that did
