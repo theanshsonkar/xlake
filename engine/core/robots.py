@@ -119,7 +119,8 @@ TTL_SECONDS = 6 * 3600
 class Rules:
     """Parsed robots.txt for one origin."""
 
-    __slots__ = ("allow", "disallow", "delay", "fetched_at", "status", "blanket_deny")
+    __slots__ = ("allow", "disallow", "delay", "fetched_at", "status", "blanket_deny",
+                 "sitemaps")
 
     def __init__(self) -> None:
         self.allow: List[str] = []
@@ -130,6 +131,8 @@ class Rules:
         # Set when robots.txt could not be read in a way that means "stay out"
         # (401/403/5xx). Distinct from an empty ruleset, which means "no rules".
         self.blanket_deny: bool = False
+        # `Sitemap:` lines (RFC 9309 §2.4): not tied to any user-agent group.
+        self.sitemaps: List[str] = []
 
     # -- RFC 9309 path matching ------------------------------------------- #
     @staticmethod
@@ -179,6 +182,7 @@ def _parse(text: str) -> Rules:
     """
     groups: Dict[str, Rules] = {}
     current: List[str] = []
+    sitemaps: List[str] = []
     # A blank line ends a group's user-agent list, so consecutive User-agent
     # lines share one rule block but `UA: a / Disallow / UA: b` do not.
     expect_new_group = True
@@ -193,6 +197,12 @@ def _parse(text: str) -> Rules:
             continue
         field = field.strip().lower()
         value = value.strip()
+
+        if field == "sitemap":
+            # Group-independent; never ends or starts a group.
+            if value and value not in sitemaps:
+                sitemaps.append(value)
+            continue
 
         if field == "user-agent":
             if expect_new_group:
@@ -229,11 +239,14 @@ def _parse(text: str) -> Rules:
     # the product token — the RFC's rule is that the robots.txt token is a
     # substring of our User-Agent *header*, not that our name is a substring of
     # theirs, so a group for "notxlakebot" must not capture us.
+    chosen = Rules()
     for key in (UA_TOKEN, "*"):
         r = groups.get(key)
         if r is not None:
-            return r
-    return Rules()
+            chosen = r
+            break
+    chosen.sitemaps = sitemaps
+    return chosen
 
 
 # --------------------------------------------------------------------------- #
@@ -312,6 +325,12 @@ def allowed(url: str) -> Tuple[bool, str]:
     if not r.allows(path):
         return False, "robots_disallow"
     return True, "ok"
+
+
+def sitemaps(url: str) -> List[str]:
+    """The `Sitemap:` URLs the site's robots.txt lists (empty when it lists none
+    or could not be read). Uses the same cached robots.txt as `allowed`."""
+    return list(rules_for(url).sitemaps)
 
 
 def crawl_delay(url: str) -> float:

@@ -323,7 +323,7 @@ _ATS_HOST_SUFFIXES = (
     "myworkdaysite.com", "smartrecruiters.com", "eightfold.ai", "keka.com",
     "zohorecruit.com", "zoho.com", "darwinbox.in", "darwinbox.com", "personio.de",
     "personio.com", "recruitee.com", "successfactors.com", "successfactors.eu",
-    "icims.com", "jobvite.com", "taleo.net", "unstop.com", "github.com",
+    "icims.com", "jobvite.com", "taleo.net", "phenompeople.com", "unstop.com", "github.com",
     "github.io", "linkedin.com", "facebook.com", "twitter.com", "x.com",
     "instagram.com", "youtube.com", "google.com", "workday.com", "oraclecloud.com",
     "bamboohr.com", "breezy.hr", "applytojob.com", "teamtailor.com", "jobs.lever.co",
@@ -439,18 +439,29 @@ def _walk_ld(node, out: List[dict]) -> None:
                 _walk_ld(v, out)
 
 
-def parse_jsonld_job(page_html: Optional[str]) -> Dict:
-    """Extract salary, validThrough, posted date, employment type, workplace and
-    hiring-organization identity from a page's JSON-LD ``JobPosting``."""
+def jsonld_jobs(page_html: Optional[str]) -> List[dict]:
+    """Every schema.org ``JobPosting`` object in a page's JSON-LD blocks
+    (top level, lists and ``@graph``), in page order. Unparseable blocks are skipped."""
     postings: List[dict] = []
     for m in _LD_RE.finditer(page_html or ""):
         try:
             _walk_ld(json.loads(_html.unescape(m.group(1).strip())), postings)
         except (ValueError, TypeError):
             continue
-    if not postings:
+    return postings
+
+
+def parse_jsonld_job(page_html: Optional[str]) -> Dict:
+    """Extract salary, validThrough, posted date, employment type, workplace and
+    hiring-organization identity from a page's JSON-LD ``JobPosting``."""
+    postings = jsonld_jobs(page_html)
+    return jsonld_meta(postings[0]) if postings else {}
+
+
+def jsonld_meta(j: dict) -> Dict:
+    """Structured fields of one JSON-LD ``JobPosting`` object (see parse_jsonld_job)."""
+    if not isinstance(j, dict):
         return {}
-    j = postings[0]
     out: Dict = {}
     if j.get("datePosted"):
         out["posted_at"] = to_iso(str(j["datePosted"])) or str(j["datePosted"])[:25]
@@ -458,7 +469,8 @@ def parse_jsonld_job(page_html: Optional[str]) -> Dict:
         out["deadline"] = str(j["validThrough"])[:10]
     et = j.get("employmentType")
     if isinstance(et, list):
-        et = et[0] if et else None
+        # The first value we can name: ["OTHER", "INTERN", "FULL_TIME"] is an internship.
+        et = next((x for x in et if norm_employment_type(x)), None)
     if norm_employment_type(et):
         out["employment_type"] = norm_employment_type(et)
     if str(j.get("jobLocationType", "")).upper() == "TELECOMMUTE":

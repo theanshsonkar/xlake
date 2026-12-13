@@ -93,6 +93,9 @@ PAGE_TIMEOUT = 8
 #   + successfactors   sitemap.xml, one request for the whole board
 #   - smartrecruiters  MOVED OUT. Its API is robots-disallowed to everyone except
 #                      LinkedInBot, so it is not something we may read.
+# Added 2026-12-13:
+#   + phenom           the employer's own Phenom careers site, read through its
+#                      server-rendered search page (country-filtered)
 READABLE = {
     "greenhouse",
     "lever",
@@ -106,6 +109,7 @@ READABLE = {
     "successfactors",
     "zohorecruit",
     "darwinbox",
+    "phenom",
 }
 
 # Detected, but we may not or cannot read the listing. Worth recording either
@@ -170,6 +174,29 @@ SUCCESSFACTORS_HINT = re.compile(
     re.I,
 )
 
+# Phenom career sites also sit on the employer's own host (careers.statestreet.com,
+# jobs.thermofisher.com). A Phenom site page carries BOTH its runtime config
+# (`phApp.ddo` / `phApp.` globals) and assets from Phenom's CareerConnect CDN; a
+# page that merely embeds a Phenom widget has the CDN but not the runtime. The
+# token is "host|locale" from the final URL (see adapters.boards.phenom_parts).
+PHENOM_RUNTIME = re.compile(r"\bphApp\.(?:ddo|sessionParams|pageName)\b|\bphApp\s*=\s*phApp\b")
+PHENOM_CDN = re.compile(r"(?:cdn|assets)\.phenompeople\.com/CareerConnectResources", re.I)
+
+
+def phenom_token(text: str, final_url: str) -> Tuple[Optional[str], str]:
+    """(token, evidence) when the page is a Phenom career site, else (None, "")."""
+    if not (PHENOM_RUNTIME.search(text or "") and PHENOM_CDN.search(text or "")):
+        return None, ""
+    parts = urllib.parse.urlsplit(final_url or "")
+    host = (parts.hostname or "").lower()
+    if not host or host.endswith(".phenompeople.com"):
+        return None, ""
+    from adapters.boards import phenom_locale_of
+    locale = phenom_locale_of(final_url)
+    m = PHENOM_CDN.search(text)
+    return ("{}|{}".format(host, locale) if locale else host), m.group(0)[:160]
+
+
 # Tokens that are really URL path words, not company slugs.
 NOT_TOKENS = {
     # "j" is here because apply.workable.com/j/<shortcode> is a JOB url, not a
@@ -204,6 +231,7 @@ _ATS_VENDOR_BASES = (
     "personio.com",
     "eightfold.ai",
     "freshteam.com",
+    "phenompeople.com",
 )
 
 
@@ -333,6 +361,14 @@ def _scan(text: str, final_url: str,
     board token is "tenant|domain" and only the tenant is in the URL.
     """
     haystack = final_url + "\n" + text
+
+    # Phenom first: a Phenom site that fronts a Workday board can carry the
+    # board's apply links, and the site's own country-filtered search is the
+    # cheaper read. Admission still refuses a Phenom site whose fronted board is
+    # already registered (pipeline.admit_boards.fronted_keys).
+    token, evidence = phenom_token(text, final_url)
+    if token:
+        return "phenom", token, evidence
 
     m = WORKDAY_RE.search(haystack)
     if m:

@@ -46,6 +46,10 @@ PLATFORM_POLICY = {
     # common for large employers' India centres. Read by the sweep "other" leg.
     "successfactors": "admit",
     "eightfold": "admit",
+    # Employer-run Phenom careers sites (careers.statestreet.com), found by the
+    # resolver; read country-filtered by the sweep "other" leg. A site that fronts
+    # an already-registered board is not admitted (see fronted_boards).
+    "phenom": "admit",
 }
 
 EVIDENCE_URL = {
@@ -58,6 +62,7 @@ EVIDENCE_URL = {
     "ashby": "jobs.ashbyhq.com/{token}",
     "smartrecruiters": "jobs.smartrecruiters.com/{token}",
     "recruitee": "{token}.recruitee.com",
+    "phenom": "{phenom_site}",
 }
 
 DEFAULT_MAX_ADMIT = 300
@@ -97,7 +102,7 @@ def classify_check(res):
 # Platforms with one host per company: a 429 from one board's host is about
 # that host only.
 _HOST_PER_BOARD = frozenset({"keka", "zohorecruit", "darwinbox", "recruitee",
-                             "personio", "successfactors", "eightfold"})
+                             "personio", "successfactors", "eightfold", "phenom"})
 
 
 def service_key(platform, token):
@@ -132,6 +137,30 @@ def platform_refusal(platform):
             and os.environ.get("LAKE_IGNORE_ROBOTS") != "1"):
         return "platform_robots_disallowed"
     return None
+def fronted_boards(res):
+    """Readable boards a career-site front links its apply buttons to, as
+    "platform:token" strings (a Phenom site fronting Workday names the Workday
+    board). Read from the apply-URL sample the adapter keeps."""
+    from pipeline.resolve import READABLE, _scan
+    out = []
+    for u in (getattr(res, "extra", None) or {}).get("apply_url_sample") or []:
+        platform, token, _ev = _scan("", str(u))
+        if platform in READABLE and token and platform != "phenom":
+            key = "{}:{}".format(platform, token)
+            if key not in out:
+                out.append(key)
+    return out
+
+
+def _ci_key(platform, token):
+    return "{}:{}".format(platform, (token or "").lower())
+
+
+def fronted_keys(registry):
+    """Case-folded "platform:token" of every board a registered front covers."""
+    return {f.lower() for e in registry for f in (e.get("fronts") or [])}
+
+
 _EARLY_EXTRA = re.compile(
     r"\b(graduates?|freshers?|apprentice(ship)?s?|campus|working student)\b", re.I)
 _ASSOCIATE = re.compile(r"\bassociate\b", re.I)
@@ -183,12 +212,13 @@ def is_agency(token, company):
     return any(p in hay for p in AGENCY_PATTERNS)
 
 
-def build_entry(platform, token, company, count, note=None, hint=None):
+def build_entry(platform, token, company, count, note=None, hint=None, fronts=None):
     """Registry entry for an admitted board. `hint` comes from a company-list
     candidate (pipeline.discover_companies): the company's listed name, its own
     domain and the careers page the board was found on."""
     tmpl = EVIDENCE_URL.get(platform)
-    url = tmpl.format(token=token, zoho_host=_boards.zoho_host(token)) if tmpl else ""
+    url = tmpl.format(token=token, zoho_host=_boards.zoho_host(token),
+                      phenom_site=_boards.phenom_site_url(token)) if tmpl else ""
     prefix = (url + " ") if url else ""
     hint = hint or {}
     origin = ("{} via {}".format(hint["source"], hint.get("careers_url") or "careers page")
@@ -206,6 +236,8 @@ def build_entry(platform, token, company, count, note=None, hint=None):
     }
     if hint.get("company_domain"):
         entry["company_domain"] = hint["company_domain"]
+    if fronts:
+        entry["fronts"] = list(fronts)
     return entry
 
 
@@ -221,6 +253,10 @@ def run_admission(caches, registry, list_board_fn=list_board,
     hints = hints or {}
     rejected = set(rejected or ())
     existing = {_key(e) for e in registry}
+    # Boards already read, case-folded, plus boards a registered front covers:
+    # the same jobs must never be admitted twice under two platforms.
+    existing_ci = {_ci_key(p, t) for p, t in existing}
+    covered_ci = fronted_keys(registry)
     report = {}
     admit_entries = []
     admit_rows = []
@@ -256,7 +292,7 @@ def run_admission(caches, registry, list_board_fn=list_board,
             "verified": 0, "empty": 0, "dead": 0,
             "blocked": 0, "failed": 0, "deferred": 0,
             "admit": 0, "flagged": 0, "pending": 0,
-            "no_early_career": 0,
+            "no_early_career": 0, "covered": 0,
         }
 
         if pol == "page_reader":
@@ -303,6 +339,9 @@ def run_admission(caches, registry, list_board_fn=list_board,
                     # Out of time: the rest are deferred to the next run, not failed.
                     r["deferred"] += len(new_tokens) - i
                     break
+                if _ci_key(platform, t) in covered_ci:
+                    r["covered"] += 1
+                    continue
                 svc = service_key(platform, t)
                 if (rate_limit_key(platform, t) in limited
                         or streaks[svc] >= max_consecutive_failures):
@@ -331,6 +370,10 @@ def run_admission(caches, registry, list_board_fn=list_board,
                 count = getattr(res, "count", 0)
                 r["verified"] += 1
                 postings = getattr(res, "postings", None) or []
+                fronts = fronted_boards(res)
+                if any(f.lower() in existing_ci for f in fronts):
+                    r["covered"] += 1
+                    continue
                 if require_early_career and not any(
                         is_early_career_posting(p) for p in postings):
                     r["no_early_career"] += 1
@@ -354,7 +397,7 @@ def run_admission(caches, registry, list_board_fn=list_board,
                     continue
                 r["admit"] += 1
                 entry = build_entry(platform, t, company, count,
-                                    hint=hints.get((platform, t)))
+                                    hint=hints.get((platform, t)), fronts=fronts)
                 admit_entries.append(entry)
                 admit_rows.append({
                     "platform": platform, "token": t, "company": entry["company"],
@@ -394,10 +437,12 @@ def write_step_summary(result, mode, path=None):
                      ("dead", r["dead"]), ("blocked", r["blocked"]),
                      ("failed", r["failed"]), ("deferred", r["deferred"]),
                      ("empty", r["empty"]),
-                     ("no_early_career", r["no_early_career"]), ("flagged", r["flagged"])):
+                     ("no_early_career", r["no_early_career"]), ("flagged", r["flagged"]),
+                     ("covered", r.get("covered", 0))):
             tot[k] += v
     lines += ["", "candidates={read} new={new} admitted={admit}; rejected: dead={dead} "
-              "blocked={blocked} failed={failed} deferred={deferred} empty={empty} no_early_career={no_early_career} flagged_for_review={flagged}".format(**tot), ""]
+              "blocked={blocked} failed={failed} deferred={deferred} empty={empty} no_early_career={no_early_career} flagged_for_review={flagged} "
+              "covered_by_registered_board={covered}".format(**tot), ""]
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
@@ -841,12 +886,13 @@ def main(argv=None):
 
     tot = {k: sum(r[k] for r in rep.values())
            for k in ("verified", "empty", "dead", "blocked", "failed", "deferred",
-                     "no_early_career", "flagged")}
+                     "no_early_career", "flagged", "covered")}
     print("admission: admitted={} verified={} empty={} dead={} blocked={} failed={} "
-          "deferred={} no_early_career={} flagged={} per_platform={}".format(
+          "deferred={} no_early_career={} flagged={} covered_by_registered_board={} "
+          "per_platform={}".format(
               len(result["admit_entries"]), tot["verified"], tot["empty"],
               tot["dead"], tot["blocked"], tot["failed"], tot["deferred"],
-              tot["no_early_career"], tot["flagged"],
+              tot["no_early_career"], tot["flagged"], tot["covered"],
               {p: r["admit"] for p, r in rep.items()}))
     print()
 

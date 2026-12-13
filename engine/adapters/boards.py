@@ -35,7 +35,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
-from core import unstop_facts, cache, jobmeta, robots
+from core import bot_challenge, unstop_facts, cache, jobmeta, robots
 
 # One identity for the whole engine, defined in robots.py so that the name we
 # match robots.txt groups against and the name we send in the header cannot
@@ -59,6 +59,7 @@ PLATFORMS = (
     "zohorecruit",
     "darwinbox",
     "amazon",
+    "phenom",
 )
 
 # Platforms whose public API robots.txt forbids. Measured live 2026-07-31 —
@@ -1977,6 +1978,471 @@ def _successfactors(token: str) -> BoardResult:
 
 
 # --------------------------------------------------------------------------- #
+# Phenom (Phenom People) career sites: large employers' own careers hosts.
+# --------------------------------------------------------------------------- #
+# Token: "host|locale", e.g. "careers.statestreet.com|global/en". The locale is
+# the site's path prefix ({country}/{lang}). A bare host reads the default site.
+#
+# Measured live 2026-12-13 on State Street, HPE, GE HealthCare, Thermo Fisher,
+# Siemens Healthineers, Cisco, Lowe's, Danaher, Mastercard and GE Aerospace:
+#
+#   robots.txt   One Phenom template everywhere. It disallows */apply, */jobcart,
+#                */px-widgets, */chatbot ... but not search-results or /job/, and
+#                lists one `Sitemap:` per locale site (talent.lowes.com/in/en/...).
+#   search page  GET /{locale}/search-results?qcountry=India is the site's own
+#                search page. It is server-rendered with the first 10 results in
+#                `phApp.ddo.eagerLoadRefineSearch` (totalHits; per job title,
+#                location, country, postedDate, jobSeqNo, applyUrl). The country
+#                filter runs on the server, so India costs ceil(india/10) reads,
+#                not one read per job worldwide.
+#   ordering     Without a fixed sort the result order changes between requests
+#                and paging skips and repeats jobs. sortBy=Most recent fixes most
+#                of it; jobs posted at the same moment can still swap places
+#                across page boundaries (10-job pages: 125-126 of 127 per pass).
+#                The page takes size=N: 100-job pages mean few boundaries and few
+#                requests (State Street India 179 -> 2 reads). A site that ignores
+#                size still pages correctly, by 10. Anything still short of
+#                totalHits after a second pass is reported as truncated.
+#   locale       Some employers run India as its own locale site: Lowe's us/en
+#                has 0 India jobs, in/en has 40. An in/* site listed in robots.txt
+#                is preferred.
+#   sitemaps     Job URLs carry only a title slug (no location), so India cannot
+#                be told from a sitemap URL. Job pages carry a JobPosting JSON-LD.
+#                The sitemap is the fallback for a site whose search page is not
+#                server-rendered or is robots-disallowed: a capped number of job
+#                pages per run, rotating, the rest recorded as deferred.
+#   fronts       9 of the 10 sites front a Workday board (applyUrl is a
+#                myworkdayjobs.com link). A sample of apply URLs is kept in
+#                extra["apply_url_sample"] so admission can tell which board a
+#                site fronts and never admit the same jobs twice.
+#
+# The posting URL is the job page on the employer's own careers host.
+PHENOM_COUNTRY = os.environ.get("LAKE_PHENOM_COUNTRY", "India").strip() or "India"
+# ISO codes a JSON-LD addressCountry may use, and the locale prefix of a
+# country site, per supported country name (lowercase).
+PHENOM_COUNTRY_CODES = {"india": ("in", "ind")}
+PHENOM_SORT = "Most recent"
+# Jobs asked for per search page (about 1 MB of HTML at 100), and search pages
+# per board per run.
+PHENOM_PAGE_SIZE = 100
+PHENOM_MAX_PAGES = int(os.environ.get("LAKE_PHENOM_MAX_PAGES", "30"))
+# Passes over the search pages when the first returns fewer jobs than totalHits.
+PHENOM_PASSES = 2
+# Sitemap fallback: job pages read per board per run, and child sitemaps followed.
+PHENOM_MAX_JOB_PAGES = int(os.environ.get("LAKE_PHENOM_MAX_JOB_PAGES", "30"))
+PHENOM_MAX_SITEMAPS = 6
+PHENOM_APPLY_SAMPLE = 5
+
+_PHENOM_LOCALE_RE = re.compile(r"^/([a-z]{2,8})/([a-z]{2,3})(?:/|$)", re.I)
+_PHENOM_DDO_RE = re.compile(r"phApp\.ddo\s*=\s*")
+_PHENOM_LOC_RE = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
+
+
+def phenom_parts(token: str) -> Tuple[str, str]:
+    """(host, locale) of a Phenom token; locale "" when the token has none."""
+    host, _, locale = (token or "").strip().partition("|")
+    host = host.strip().lower()
+    if "://" in host:
+        host = urllib.parse.urlsplit(host).netloc
+    locale = locale.strip().strip("/").lower()
+    if locale and not _PHENOM_LOCALE_RE.match("/" + locale):
+        locale = ""
+    return host.rstrip("/"), locale
+
+
+def phenom_locale_of(url: str) -> str:
+    """The {country}/{lang} locale prefix of a Phenom URL path, else ""."""
+    m = _PHENOM_LOCALE_RE.match(urllib.parse.urlsplit(url or "").path or "")
+    return "{}/{}".format(m.group(1).lower(), m.group(2).lower()) if m else ""
+
+
+def phenom_site_url(token: str) -> str:
+    host, locale = phenom_parts(token)
+    return "https://{}/{}".format(host, locale) if locale else "https://{}/".format(host)
+
+
+def _phenom_sitemaps(host: str) -> List[str]:
+    """`Sitemap:` URLs in the host's robots.txt (the cached copy robots uses)."""
+    return robots.sitemaps("https://{}/".format(host))
+
+
+def _country_codes() -> Tuple[str, ...]:
+    return PHENOM_COUNTRY_CODES.get(PHENOM_COUNTRY.lower(), ())
+
+
+def phenom_choose_locale(token_locale: str, sitemap_urls: List[str]) -> str:
+    """Which locale site to read. A country site of PHENOM_COUNTRY listed in
+    robots.txt (in/en) first, then the token's own locale, then global/en, then
+    the first English site robots lists. "" when nothing is known."""
+    listed = []
+    for u in sitemap_urls or []:
+        loc = phenom_locale_of(u)
+        if loc and loc not in listed:
+            listed.append(loc)
+    codes = _country_codes()
+    own_country = [l for l in listed if l.split("/")[0] in codes]
+    own_country.sort(key=lambda l: l.split("/")[1] != "en")
+    for loc in own_country + [token_locale] + (["global/en"] if "global/en" in listed else []):
+        if loc:
+            return loc
+    english = [l for l in listed if l.endswith("/en")]
+    return (english or listed or [""])[0]
+
+
+def phenom_ddo(page: Optional[str]) -> Optional[dict]:
+    """The `phApp.ddo = {...}` object a Phenom page renders, else None."""
+    m = _PHENOM_DDO_RE.search(page or "")
+    if not m:
+        return None
+    try:
+        obj, _end = json.JSONDecoder().raw_decode(page, m.end())
+    except ValueError:
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
+def _in_country(value) -> bool:
+    if isinstance(value, dict):
+        value = value.get("name") or value.get("@id") or ""
+    v = str(value or "").strip().lower()
+    return bool(v) and (v == PHENOM_COUNTRY.lower() or v in _country_codes())
+
+
+def _phenom_location(j: dict) -> str:
+    """Display location of a search result, the PHENOM_COUNTRY one first when a
+    multi-location job's primary location is elsewhere."""
+    country = str(j.get("country") or "").strip()
+    primary = str(j.get("location") or j.get("cityStateCountry") or "").strip()
+    if not _in_country(country):
+        here = [str(x) for x in (j.get("multi_location") or [])
+                if PHENOM_COUNTRY.lower() in str(x).lower()]
+        if here:
+            return here[0]
+    if country and primary and country.lower() not in primary.lower():
+        primary = "{}, {}".format(primary, country)
+    return primary or country
+
+
+def _phenom_search_posting(token: str, origin: str, locale: str, j: dict) -> Optional[Posting]:
+    seq = str(j.get("jobSeqNo") or "").strip()
+    title = strip_html(j.get("title"))
+    if not (seq and title):
+        return None
+    jid = str(j.get("jobId") or j.get("reqId") or seq)
+    location = _phenom_location(j)
+    posted = jobmeta.to_iso(j.get("postedDate")) or ""
+    md = _meta(
+        posted_at=posted or None,
+        employment_type=jobmeta.norm_employment_type(j.get("type")),
+        team=strip_html(j.get("category")) or None,
+        company_domain=jobmeta.registrable_domain(urllib.parse.urlsplit(origin).netloc),
+    )
+    return Posting(
+        "phenom", token, jid, title, location,
+        "{}/{}/job/{}".format(origin, locale, urllib.parse.quote(seq)),
+        posted,
+        meta=_finish_meta(md, title, None, location),
+    )
+
+
+def _phenom_note_apply(r: BoardResult, apply_url) -> None:
+    """Keep one apply URL per apply host (a few hosts at most)."""
+    u = str(apply_url or "").strip()
+    host = urllib.parse.urlsplit(u).netloc.lower()
+    if not host:
+        return
+    sample = r.extra.setdefault("apply_url_sample", [])
+    if len(sample) < PHENOM_APPLY_SAMPLE and not any(
+            urllib.parse.urlsplit(s).netloc.lower() == host for s in sample):
+        sample.append(u)
+
+
+def _phenom_search(r: BoardResult, origin: str, locale: str) -> bool:
+    """Read the site's search pages for PHENOM_COUNTRY into `r`.
+
+    Returns False only when the first page shows no server-rendered results (or
+    robots.txt disallows it), so the caller may use the sitemap instead. Every
+    other outcome, including a refusal, is final and recorded in `r`.
+    """
+    base = "{}/{}/search-results".format(origin, locale) if locale else "{}/search-results".format(origin)
+    seen = set()
+    offset = pages = 0
+    passes = 1
+    while True:
+        if (r.reported_total is not None and offset >= r.reported_total
+                and r.count < r.reported_total and passes < PHENOM_PASSES):
+            # Jobs posted at the same moment come back in a different order on
+            # each request, so one pass can miss a few. One more pass over the
+            # pages (same budget) usually collects them.
+            passes += 1
+            offset = 0
+        if pages >= PHENOM_MAX_PAGES:
+            r.truncated = True
+            r.extra["deferred"] = max(0, (r.reported_total or 0) - r.count)
+            r.extra["deferred_reason"] = "page_cap"
+            break
+        params = [("qcountry", PHENOM_COUNTRY)]
+        if offset:
+            params.append(("from", str(offset)))
+        params += [("sortBy", PHENOM_SORT), ("size", str(PHENOM_PAGE_SIZE))]
+        url = "{}?{}".format(base, urllib.parse.urlencode(params, quote_via=urllib.parse.quote))
+        status, page, err = _request(url, want_json=False)
+        pages += 1
+        r.status = status
+        if err == "robots_disallow" and not r.postings:
+            r.extra["search_robots_disallowed"] = True
+            return False
+        if not err and isinstance(page, str):
+            vendor = bot_challenge.detect(page)
+            if vendor:
+                err = "{}_{}".format(bot_challenge.REASON, vendor)
+        if err:
+            # A refusal is final: the site said no, so no other route is tried.
+            r.error = "phenom_search_{}{}".format(
+                err, "_partial_at_{}".format(r.count) if r.postings else "")
+            return True
+        ers = (phenom_ddo(page) or {}).get("eagerLoadRefineSearch")
+        data = ers.get("data") if isinstance(ers, dict) else None
+        jobs = data.get("jobs") if isinstance(data, dict) else None
+        if not isinstance(jobs, list):
+            if pages == 1:
+                r.extra["search_not_server_rendered"] = True
+                return False
+            r.error = "phenom_unexpected_shape_partial_at_{}".format(r.count)
+            return True
+        if r.reported_total is None and isinstance(ers.get("totalHits"), int):
+            r.reported_total = ers["totalHits"]
+        for j in jobs:
+            if not isinstance(j, dict):
+                continue
+            p = _phenom_search_posting(r.token, origin, locale, j)
+            if p is None or p.job_id in seen:
+                continue
+            seen.add(p.job_id)
+            r.postings.append(p)
+            _phenom_note_apply(r, j.get("applyUrl"))
+        offset += len(jobs)
+        if not jobs:
+            break
+        if r.reported_total is not None and r.count >= r.reported_total:
+            break
+        if (r.reported_total is not None and offset >= r.reported_total
+                and passes >= PHENOM_PASSES):
+            break
+    r.extra["search_pages_read"] = pages
+    r.extra["search_passes"] = passes
+    if r.reported_total is not None and r.count < r.reported_total and "deferred" not in r.extra:
+        # Paging returned fewer distinct jobs than the site counts: partial, so
+        # the sweep never treats an unseen job as closed.
+        r.extra["deferred"] = r.reported_total - r.count
+        r.extra["deferred_reason"] = "paging_short"
+    return True
+
+
+def _phenom_jsonld_posting(token: str, page_url: str, jp: dict) -> Optional[Posting]:
+    """A Posting from one JSON-LD JobPosting on a job page."""
+    title = strip_html(jp.get("title"))
+    if not title:
+        return None
+    places = jp.get("jobLocation")
+    places = places if isinstance(places, list) else [places]
+    locs = []
+    for pl in places:
+        addr = pl.get("address") if isinstance(pl, dict) else None
+        if not isinstance(addr, dict):
+            continue
+        country = addr.get("addressCountry")
+        if isinstance(country, dict):
+            country = country.get("name")
+        parts = [str(x).strip() for x in (addr.get("addressLocality"),
+                                          addr.get("addressRegion"), country) if x]
+        if parts:
+            locs.append((not _in_country(country), ", ".join(parts)))
+    # PHENOM_COUNTRY places first (stable sort), at most three.
+    location = "; ".join(text for _later, text in sorted(locs, key=lambda x: x[0])[:3])
+    ident = jp.get("identifier")
+    jid = str((ident.get("value") if isinstance(ident, dict) else ident) or "").strip()
+    head, _, tail = page_url.partition("/job/")
+    seq = tail.split("/", 1)[0]
+    md = jobmeta.jsonld_meta(jp)
+    desc = jobmeta.clean_text(jp.get("description"), DESC_LAKE_MAX) or None
+    return Posting(
+        # The same URL form as the search listing (/job/{jobSeqNo}, no title
+        # slug), so a board reads under one identity whichever route ran.
+        "phenom", token, jid or seq, title, location, "{}/job/{}".format(head, seq),
+        md.get("posted_at") or "", description=desc,
+        meta=_finish_meta(_meta(**{k: v for k, v in md.items()
+                                   if k != "company_display_name"}), title, desc, location),
+    )
+
+
+def _jsonld_in_country(jp: dict) -> bool:
+    places = jp.get("jobLocation")
+    for pl in places if isinstance(places, list) else [places]:
+        addr = pl.get("address") if isinstance(pl, dict) else None
+        if isinstance(addr, dict) and _in_country(addr.get("addressCountry")):
+            return True
+    return False
+
+
+def _phenom_day() -> int:
+    return int(time.time() // 86400)
+
+
+def _phenom_job_urls(r: BoardResult, origin: str, locale: str) -> Optional[List[str]]:
+    """Job page URLs from the locale's sitemap (index followed, capped). None
+    after recording an error in `r`."""
+    prefix = "{}/{}/".format(origin, locale) if locale else origin + "/"
+    listed = [u for u in _phenom_sitemaps(urllib.parse.urlsplit(origin).netloc)
+              if u.startswith(prefix)]
+    candidates = listed or [prefix + "sitemap_index.xml", prefix + "sitemap.xml"]
+    xml, last_err = None, None
+    for u in candidates:
+        status, body, err = _request(u, want_json=False)
+        r.status = status
+        if not err and isinstance(body, str) and "<loc" in body.lower():
+            xml = body
+            break
+        last_err = err or "sitemap_not_xml"
+        if status in (401, 403, 429) or (err or "").startswith(("robots_", "rate_limited")):
+            break  # refused: no other route
+    if xml is None:
+        r.error = "phenom_sitemap_{}".format(last_err)
+        return None
+    if "<sitemapindex" in xml.lower():
+        children = _PHENOM_LOC_RE.findall(xml)
+        r.extra["sitemap_index_children"] = len(children)
+        parts = []
+        for child in children[:PHENOM_MAX_SITEMAPS]:
+            _s, cxml, cerr = _request(child, want_json=False)
+            if cerr or not isinstance(cxml, str):
+                r.error = "phenom_sitemap_child_{}".format(cerr or "unreadable")
+                return None
+            parts.append(cxml)
+        if len(children) > PHENOM_MAX_SITEMAPS:
+            r.truncated = True
+        xml = "\n".join(parts)
+    out, seen = [], set()
+    for u in _PHENOM_LOC_RE.findall(xml):
+        if "/job/" not in u:
+            continue
+        seq = u.split("/job/", 1)[1].split("/", 1)[0]
+        if seq and seq not in seen:
+            seen.add(seq)
+            out.append(u)
+    return out
+
+
+def _phenom_sitemap(r: BoardResult, origin: str, locale: str) -> None:
+    """Fallback listing: sitemap job URLs, then at most PHENOM_MAX_JOB_PAGES job
+    pages per run (window rotating by day), kept when the JSON-LD places the job
+    in PHENOM_COUNTRY. Unread URLs are deferred: the read is marked truncated, so
+    the sweep never retires a job it did not reach."""
+    r.extra["listing"] = "sitemap"
+    urls = _phenom_job_urls(r, origin, locale)
+    if urls is None:
+        return
+    n = len(urls)
+    r.extra["sitemap_job_urls"] = n
+    if not n:
+        r.extra["sitemap_had_no_job_urls"] = True
+        return
+    cap = min(PHENOM_MAX_JOB_PAGES, n)
+    start = (_phenom_day() * cap) % n if n > cap else 0
+    window = (urls + urls)[start:start + cap]
+    read = off_country = no_ld = skipped = 0
+    for u in window:
+        status, page, err = _request(u, want_json=False)
+        if err == "robots_disallow":
+            skipped += 1
+            continue
+        vendor = bot_challenge.detect(page) if not err and isinstance(page, str) else None
+        if vendor:
+            err = "{}_{}".format(bot_challenge.REASON, vendor)
+        if err:
+            r.status = status
+            r.error = "phenom_job_page_{}{}".format(
+                err, "_partial_at_{}".format(r.count) if r.postings else "")
+            break
+        read += 1
+        jobs = jobmeta.jsonld_jobs(page)
+        if not jobs:
+            no_ld += 1
+            continue
+        if not _jsonld_in_country(jobs[0]):
+            off_country += 1
+            continue
+        p = _phenom_jsonld_posting(r.token, u, jobs[0])
+        if p is not None:
+            r.postings.append(p)
+    r.extra.update(job_pages_read=read, off_country=off_country,
+                   no_jsonld=no_ld, robots_skipped=skipped,
+                   deferred=n - read - skipped, deferred_reason="page_cap")
+    if n - read - skipped > 0:
+        r.truncated = True
+
+
+def _phenom(token: str) -> BoardResult:
+    r = BoardResult("phenom", token)
+    host, token_locale = phenom_parts(token)
+    if not host or "." not in host:
+        r.error = "invalid_token"
+        return r
+    origin = "https://" + host
+    locale = phenom_choose_locale(token_locale, _phenom_sitemaps(host))
+    r.extra.update(locale=locale, country_filter=PHENOM_COUNTRY)
+    if _phenom_search(r, origin, locale):
+        r.extra.setdefault("listing", "search")
+        return r
+    _phenom_sitemap(r, origin, locale)
+    return r
+
+
+def phenom_detail(url: str) -> Dict:
+    """One Phenom job page -> {'description', ...meta} from its JSON-LD. {} on any
+    failure (refused, challenged, no JobPosting)."""
+    status, page, err = _request(url, want_json=False)
+    if err or not isinstance(page, str) or bot_challenge.detect(page):
+        return {}
+    jobs = jobmeta.jsonld_jobs(page)
+    if not jobs:
+        return {}
+    out = {k: v for k, v in jobmeta.jsonld_meta(jobs[0]).items()
+           if k not in ("company_display_name", "company_domain")}
+    desc = jobmeta.clean_text(jobs[0].get("description"), DESC_LAKE_MAX)
+    if desc:
+        out["description"] = desc
+        for k, v in jobmeta.parse_salary_text(desc).items():
+            out.setdefault(k, v)
+    return out
+
+
+# Per-posting detail reads the sweep may spend a budget on (title-filter
+# survivors only): one platform -> one reader.
+DETAIL_PLATFORMS = frozenset({"workday", "phenom"})
+
+
+def wants_detail(p: "Posting") -> bool:
+    """True when a detail read could add this posting's description."""
+    if p.description:
+        return False
+    if p.platform == "workday":
+        return bool(p.meta.get("_path"))
+    if p.platform == "phenom":
+        return bool(p.url)
+    return False
+
+
+def posting_detail(p: "Posting") -> Dict:
+    """{'description', ...meta} for one posting from its platform's detail read."""
+    if p.platform == "workday":
+        return workday_detail(p.token, p.meta.get("_path") or "")
+    if p.platform == "phenom":
+        return phenom_detail(p.url)
+    return {}
+
+
+# --------------------------------------------------------------------------- #
 # Zoho Recruit: public Careers HTML with an embedded jobs JSON input.
 # --------------------------------------------------------------------------- #
 ZOHO_BROWSER_UA = (
@@ -2265,6 +2731,7 @@ _ADAPTERS = {
     "zohorecruit": _zoho,
     "darwinbox": _darwinbox,
     "amazon": _amazon,
+    "phenom": _phenom,
 }
 
 

@@ -35,7 +35,8 @@ from core import dedupe, filters, jobmeta, lifecycle, quality, retire, shards, t
 from core.paths import (
     DATA_ROOT, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH,
 )
-from adapters.boards import list_board, refinish_meta, workday_detail
+from adapters.boards import (DETAIL_PLATFORMS, list_board, posting_detail,
+                             refinish_meta, wants_detail)
 
 DATA = DATA_ROOT
 REGISTRY = os.environ.get("LAKE_REGISTRY", REGISTRY_PATH)
@@ -69,7 +70,12 @@ META_KEYS = (
 # content to be admitted. Thin postings go to the hidden store, not the feed.
 THIN_POSTING_MIN_DESC = int(os.environ.get("LAKE_THIN_DESC_MIN", "80"))
 THIN_POSTING_PLATFORMS = {"workable"}
+# Detail reads (Workday CXS detail, Phenom job page) per board per run, spent only
+# on postings that survived the title filter. Postings past the budget keep their
+# listing fields and are counted as detail_deferred; they get a detail next run.
 WD_DETAIL_PER_BOARD = int(os.environ.get("LAKE_WD_DETAIL_PER_BOARD", "40"))
+DETAIL_PER_BOARD = {"workday": WD_DETAIL_PER_BOARD,
+                    "phenom": int(os.environ.get("LAKE_PHENOM_DETAIL_PER_BOARD", "40"))}
 
 
 def rotate_boards(entries: List[Dict], cap: int, day: int) -> List[Dict]:
@@ -377,7 +383,7 @@ def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
 
     stats: Dict[str, Dict] = {"_total": {
         "boards": 0, "ok": 0, "empty": 0, "failed": 0, "truncated": 0,
-        "postings": 0, "kept": 0,
+        "postings": 0, "kept": 0, "detail_deferred": 0,
     }}
     fails: collections.Counter = collections.Counter()
     filtered_out: collections.Counter = collections.Counter()
@@ -388,9 +394,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
     registry_boards = {(e.get("platform"), e.get("token"))
                        for e in load_registry()} or None
     described = _described_keys() if any(
-        e["platform"] == "workday" for e in entries) else set()
-    wd_budget: Dict[Tuple[str, str], int] = collections.defaultdict(
-        lambda: WD_DETAIL_PER_BOARD)
+        e["platform"] in DETAIL_PLATFORMS for e in entries) else set()
+    detail_spent: Dict[Tuple[str, str], int] = collections.defaultdict(int)
 
     def _fetch(entry: Dict):
         return entry, list_board(entry["platform"], entry["token"])
@@ -444,14 +449,16 @@ def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
                     p.title, p.location,
                     india_source=india_source or filters.india_hint(
                         p.platform, p.url, p.meta.get("company_domain")))
-                if (p.platform == "workday" and v.keep and not p.description
-                        and p.meta.get("_path") and wd_budget[board] > 0
+                if (v.keep and wants_detail(p)
                         and _key({"url": p.url}) not in described):
-                    wd_budget[board] -= 1
-                    det = workday_detail(entry["token"], p.meta["_path"])
-                    p.description = det.pop("description", None) or p.description
-                    p.meta.update({k: x for k, x in det.items() if k in META_KEYS})
-                    refinish_meta(p)
+                    if detail_spent[board] < DETAIL_PER_BOARD.get(p.platform, 0):
+                        detail_spent[board] += 1
+                        det = posting_detail(p)
+                        p.description = det.pop("description", None) or p.description
+                        p.meta.update({k: x for k, x in det.items() if k in META_KEYS})
+                        refinish_meta(p)
+                    else:
+                        s["detail_deferred"] += 1
                 resolution = filters.resolve_stage(v.stage, p.description, p.title)
                 gates_found, gates_missing = filters.gates_of(
                     resolution, v.stage, p.title)
