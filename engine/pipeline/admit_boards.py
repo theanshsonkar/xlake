@@ -13,6 +13,7 @@ Add a platform in ONE line: add it to PLATFORM_POLICY (and optionally EVIDENCE_U
 """
 import argparse
 import collections
+import datetime
 import json
 import os
 import re
@@ -612,26 +613,74 @@ def resolve_display_name(platform, token, request_fn=None):
     return None, "unresolved"
 
 
-def refresh_display_names(registry, resolve_fn=resolve_display_name):
+NAME_PLATFORMS = ("greenhouse", "keka", "workable")
+AUTHORITATIVE_NAME_KINDS = frozenset({"greenhouse-api", "keka-title", "keka-og-title",
+                                      "workable-widget", "workable-accounts"})
+# A confirmed name is re-read monthly; a token-derived fallback weekly.
+NAME_RECHECK_DAYS = 30
+FALLBACK_RECHECK_DAYS = 7
+
+
+def _name_due(entry, today, recheck_days, fallback_days):
+    """Days since the name was last read when it is due again, else None.
+    Never-read names are the most overdue."""
+    checked = entry.get("name_checked")
+    if not checked:
+        return 10 ** 6
+    try:
+        age = (today - datetime.date.fromisoformat(str(checked)[:10])).days
+    except ValueError:
+        return 10 ** 6
+    limit = (recheck_days if entry.get("name_source") in AUTHORITATIVE_NAME_KINDS
+             else fallback_days)
+    return age if age >= limit else None
+
+
+def refresh_display_names(registry, resolve_fn=resolve_display_name, today=None,
+                          recheck_days=NAME_RECHECK_DAYS,
+                          fallback_days=FALLBACK_RECHECK_DAYS,
+                          max_seconds=None, clock=time.monotonic):
+    """Re-read display names of discovery boards whose name is due: never read,
+    confirmed more than `recheck_days` ago, or token-derived more than
+    `fallback_days` ago. Most overdue first; past `max_seconds` the rest are
+    reported as "deferred" and wait for the next run. Each read records
+    name_source and name_checked on the entry; an unresolved read records
+    nothing, so it is tried again next run."""
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
     rows = []
+    due = []
     for entry in registry:
         if entry.get("source") != "discovery":
             continue
         platform = entry.get("platform")
-        token = entry.get("token")
-        old_company = entry.get("company")
-        if platform not in ("greenhouse", "keka", "workable"):
+        if platform not in NAME_PLATFORMS:
             rows.append({
                 "platform": platform,
-                "token": token,
-                "old_company": old_company,
-                "new_company": old_company,
+                "token": entry.get("token"),
+                "old_company": entry.get("company"),
+                "new_company": entry.get("company"),
                 "kind": "unresolved-unsupported",
             })
+            continue
+        age = _name_due(entry, today, recheck_days, fallback_days)
+        if age is not None:
+            due.append((age, entry))
+    due.sort(key=lambda x: -x[0])
+    started = clock()
+    for _age, entry in due:
+        platform = entry.get("platform")
+        token = entry.get("token")
+        old_company = entry.get("company")
+        if max_seconds is not None and clock() - started >= max_seconds:
+            rows.append({"platform": platform, "token": token,
+                         "old_company": old_company, "new_company": old_company,
+                         "kind": "deferred"})
             continue
         name, kind = resolve_fn(platform, token)
         if name and kind != "unresolved":
             entry["company"] = name
+            entry["name_source"] = kind
+            entry["name_checked"] = today.isoformat()
             new_company = name
         else:
             kind = "unresolved"
@@ -757,6 +806,8 @@ def main(argv=None):
                     help="stop after admitting N boards this run (default 300)")
     ap.add_argument("--max-seconds-per-platform", type=float, default=None,
                     help="wall-clock budget for checking each platform; the rest are deferred")
+    ap.add_argument("--max-seconds", type=float, default=None,
+                    help="--refresh-names: wall-clock budget; names not reached wait for the next run")
     ap.add_argument("--max-checks", type=int, default=None,
                     help="verify at most N candidates per platform this run (polite cap)")
     ap.add_argument("--check-offset", type=int, default=0,
@@ -770,9 +821,8 @@ def main(argv=None):
 
     if args.refresh_names:
         registry = _load_json(REGISTRY_PATH, [])
-        rows = refresh_display_names(registry)
-        authoritative = sum(row["kind"] in ("greenhouse-api", "keka-title", "keka-og-title", "workable-widget", "workable-accounts")
-                            for row in rows)
+        rows = refresh_display_names(registry, max_seconds=args.max_seconds)
+        authoritative = sum(row["kind"] in AUTHORITATIVE_NAME_KINDS for row in rows)
         fallback = sum(row["kind"] == "fallback-token" for row in rows)
         unresolved = sum(row["kind"] in ("unresolved", "unresolved-unsupported")
                          for row in rows)
@@ -781,6 +831,8 @@ def main(argv=None):
         print("authoritative: {}".format(authoritative))
         print("fallback-cleaned: {}".format(fallback))
         print("unresolved: {}".format(unresolved))
+        print("deferred (out of time, next run): {}".format(
+            sum(row["kind"] == "deferred" for row in rows)))
         from collections import Counter
         by_platform = {}
         for row in rows:

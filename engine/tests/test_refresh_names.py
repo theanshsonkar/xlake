@@ -83,6 +83,59 @@ class RefreshNamesTest(unittest.TestCase):
         self.assertEqual(rows[0]["kind"], "unresolved")
         self.assertEqual(rows[0]["new_company"], "Unknown")
 
+    # --- due-only refresh (name_checked / name_source) ---
+    def _entry(self, token, **kw):
+        e = {"platform": "greenhouse", "token": token, "company": token,
+             "segment": "unclassified", "source": "discovery", "evidence": "e"}
+        e.update(kw)
+        return e
+
+    def test_records_source_and_date(self):
+        import datetime
+        reg = [self._entry("a")]
+        admit.refresh_display_names(reg, resolve_fn=lambda p, t: ("A Co", "greenhouse-api"),
+                                    today=datetime.date(2026, 12, 13))
+        self.assertEqual(reg[0]["name_source"], "greenhouse-api")
+        self.assertEqual(reg[0]["name_checked"], "2026-12-13")
+
+    def test_confirmed_recent_name_not_reread(self):
+        import datetime
+        reg = [self._entry("a", name_source="greenhouse-api", name_checked="2026-12-01")]
+
+        def fake(_p, _t):
+            raise AssertionError("a name confirmed 12 days ago is not due")
+        admit.refresh_display_names(reg, resolve_fn=fake, today=datetime.date(2026, 12, 13))
+
+    def test_confirmed_old_name_reread_and_fallback_sooner(self):
+        import datetime
+        seen = []
+        reg = [self._entry("old", name_source="greenhouse-api", name_checked="2026-11-01"),
+               self._entry("fb", name_source="fallback-token", name_checked="2026-12-01")]
+        admit.refresh_display_names(
+            reg, resolve_fn=lambda p, t: (seen.append(t) or (t.upper(), "greenhouse-api")),
+            today=datetime.date(2026, 12, 13))
+        self.assertEqual(seen, ["old", "fb"])  # most overdue first
+
+    def test_unresolved_stays_due(self):
+        import datetime
+        reg = [self._entry("x")]
+        admit.refresh_display_names(reg, resolve_fn=lambda p, t: (None, "unresolved"),
+                                    today=datetime.date(2026, 12, 13))
+        self.assertNotIn("name_checked", reg[0])
+
+    def test_time_budget_defers_rest(self):
+        import datetime
+        ticks = iter(range(100))
+        reg = [self._entry(t) for t in ("a", "b", "c", "d")]
+        rows = admit.refresh_display_names(
+            reg, resolve_fn=lambda p, t: (t.upper(), "greenhouse-api"),
+            today=datetime.date(2026, 12, 13), max_seconds=3, clock=lambda: next(ticks))
+        kinds = [r["kind"] for r in rows]
+        self.assertEqual(kinds.count("deferred"), 2)
+        self.assertEqual([e["company"] for e in reg], ["A", "B", "c", "d"])
+        self.assertNotIn("name_checked", reg[2])
+
+
     def test_parse_keka_title(self):
         self.assertEqual(
             admit.parse_keka_title("<title>Careers at Bright Future</title>"),

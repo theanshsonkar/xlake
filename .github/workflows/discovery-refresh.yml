@@ -44,7 +44,10 @@ permissions:
 jobs:
   refresh-names:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Steps have their own limits (names 15 + leads 45 + company lists 60 + admit 60
+    # minutes in the worst case), so the job limit sits above their sum: a cancelled
+    # job loses every result, a step that ends on its budget keeps them.
+    timeout-minutes: 190
     defaults:
       run:
         working-directory: engine
@@ -62,7 +65,10 @@ jobs:
         run: echo "m=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
 
       - name: Refresh discovery board names
-        run: python3 -u -m pipeline.admit_boards --refresh-names --write
+        # Only names that are due (never read, confirmed >30 days ago, token-derived
+        # >7 days ago), most overdue first, for at most 15 minutes; the rest wait.
+        timeout-minutes: 20
+        run: python3 -u -m pipeline.admit_boards --refresh-names --max-seconds 900 --write
 
       - name: Restore Common Crawl lead cache (monthly key)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
