@@ -20,6 +20,11 @@ on:
         required: false
         type: string
         default: ''
+      d1_max_writes:
+        description: "One-off write budget per run (real rows written; blank = 12000). On Turso it is x TURSO_BUDGET_MULTIPLIER, and the ledger's daily cap for this category is this x runs per day, so a higher value lets a same-day run continue a first load"
+        required: false
+        type: string
+        default: ''
       generate_seeds:
         description: "Regenerate hub seeds first"
         required: false
@@ -39,5 +44,5 @@ jobs:
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
       generate_seeds: ${{ inputs.generate_seeds || false }}
-      d1_max_writes: 12000  # real D1 rows written per run (daily: 12,000)
+      d1_max_writes: ${{ fromJSON(inputs.d1_max_writes || '12000') }}  # real rows written per run (daily: 12,000 unless a dispatch raises it)
     secrets: inherit
