@@ -475,6 +475,13 @@ def _checked_on(value: Any) -> Optional[date]:
         return None
 
 
+def _checked_day(value: Any) -> Optional[str]:
+    """The day of the last official read (YYYY-MM-DD). Pages show the day only, and a doc that
+    differs only by the time of a re-read must not be rewritten (collectors re-stamp every run)."""
+    day = _checked_on(value)
+    return day.isoformat() if day else None
+
+
 def noindex_reason(row: dict, doc: dict, today: date) -> Optional[str]:
     """Why a doc must not be indexed (see the module docstring), else None."""
     if serving_quality.job_posting_gate(row):
@@ -539,7 +546,7 @@ def reference_doc(row: dict, today: date, slug: Optional[str] = None) -> Optiona
         "facts": _facts(row, std, today, predicted),
         "cycles": _cycles(row, today),
         "prediction": prediction,
-        "last_checked": std["last_checked"],
+        "last_checked": _checked_day(std["last_checked"]),
         "summary": rowshape.scrub(row.get("summary")),
     }
     why = noindex_reason(row, doc, today)
