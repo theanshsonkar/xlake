@@ -28,7 +28,7 @@ if _ENGINE_ROOT not in sys.path:
 
 from adapters import boards as _boards  # noqa: E402
 from adapters.boards import list_board  # noqa: E402
-from core import jobmeta  # noqa: E402
+from core import jobmeta, roles  # noqa: E402
 
 PLATFORM_POLICY = {
     "keka": "admit",
@@ -162,24 +162,17 @@ def fronted_keys(registry):
     return {f.lower() for e in registry for f in (e.get("fronts") or [])}
 
 
-_EARLY_EXTRA = re.compile(
-    r"\b(graduates?|freshers?|apprentice(ship)?s?|campus|working student)\b", re.I)
-_ASSOCIATE = re.compile(r"\bassociate\b", re.I)
-_SENIOR_ASSOCIATE = re.compile(r"\bsenior\s+associate\b", re.I)
-
-
 def is_early_career_posting(p):
-    """Reuses jobmeta.detect_level (intern/new_grad/entry/junior) plus a few
-    extra early-career terms it lacks (graduate, fresher, apprentice, associate)."""
+    """An intern or entry-level posting: the board's own level, jobmeta.detect_level,
+    or core.roles.level_of on the title (graduate, fresher, trainee, apprentice,
+    a plain "Associate"...; never "Associate Director" or "Principal ... Associate")."""
     title = getattr(p, "title", "") or ""
     meta = getattr(p, "meta", None) or {}
     if meta.get("level") in ("intern", "new_grad", "entry", "junior"):
         return True
     if jobmeta.detect_level(title, meta.get("employment_type")):
         return True
-    if _EARLY_EXTRA.search(title):
-        return True
-    return bool(_ASSOCIATE.search(title) and not _SENIOR_ASSOCIATE.search(title))
+    return roles.level_of(title, employment_type=meta.get("employment_type")) in ("intern", "entry")
 
 OUTLIER_COUNT = 200
 AGENCY_PATTERNS = (
