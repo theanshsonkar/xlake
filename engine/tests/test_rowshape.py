@@ -116,7 +116,8 @@ class RowShapeTest(unittest.TestCase):
         self.assertIsNone(s["org"])
         s = to_standard(prog(organizer="Devpost", logo_url="https://devpost.com/logo.png"))
         self.assertIsNone(s["org"])
-        self.assertIsNone(s["logo"])
+        # the aggregator's logo is dropped; the organiser's own site icon stands in
+        self.assertEqual(s["logo"], "https://www.google.com/s2/favicons?domain=test.org&sz=128")
         self.assertIsNone(to_standard(job(company_name="LinkedIn", company_display_name="LinkedIn"))["org"])
         self.assertEqual(to_standard(prog(logo_url="https://test.org/logo.png"))["logo"], "https://test.org/logo.png")
 

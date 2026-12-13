@@ -238,17 +238,29 @@ def _with_applicants(elig: Dict) -> Dict:
     return out
 
 
+# Programme logos (2026-12-13): a programme with no usable logo (none stored, a share banner or an
+# aggregator's) shows its organiser site's icon; jobs and internships keep their own rule.
+JOB_TYPES = ("job", "internship")
+
+
+def _with_site_icon(rec: Dict) -> None:
+    if rec.get("type") not in JOB_TYPES and not rec.get("logo"):
+        rec["logo"] = rowshape.programme_logo({}, rec.get("url"))
+
+
 def upgrade_golden(golden: Dict) -> Dict:
-    """The stored golden with the additive eligibility keys of row shape v2."""
+    """The stored golden with the additive eligibility keys of row shape v2 and site-icon logos."""
     g = copy.deepcopy(golden)
     for out in g["rows"].values():
         std = json.loads(out["to_standard"])
         std["eligibility"] = _with_applicants(std["eligibility"])
+        _with_site_icon(std)
         out["to_standard"] = json.dumps(std, sort_keys=False, default=str)
     routed = json.loads(g["d1_route"])
     for records in routed.values():
         for rec in records:
             rec["eligibility"] = export_d1._json(_with_applicants(json.loads(rec["eligibility"])))
+            _with_site_icon(rec)
     g["d1_route"] = json.dumps(routed, sort_keys=True, default=str)
     return g
 

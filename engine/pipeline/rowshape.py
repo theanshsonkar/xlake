@@ -17,9 +17,10 @@ from __future__ import annotations
 import re
 from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 
 from categories.programme_enrich import clean_location, is_placeholder
-from core import aggregators, applicant_countries, cycles, jobmeta, lifecycle, serving_quality
+from core import aggregators, applicant_countries, cycles, jobmeta, lifecycle, logos, serving_quality
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -183,12 +184,17 @@ def programme_apply_url(application_url: Any, url: Optional[str]) -> Optional[st
 
 
 def clean_logo(url: Any) -> Optional[str]:
-    """Logo URL unless it is hosted by a job board / aggregator."""
+    """Logo URL unless it is hosted by a job board / aggregator or is a page share banner."""
     if not isinstance(url, str) or not url.startswith(("http://", "https://")):
         return None
-    if aggregators.is_aggregator_url(url):
+    if aggregators.is_aggregator_url(url) or logos.is_share_banner(url):
         return None
     return url
+
+
+def programme_logo(row: dict, url: Optional[str]) -> Optional[str]:
+    """A programme's logo: its stored one, else the organiser's site icon (never a job board's)."""
+    return clean_logo(row.get("logo_url")) or jobmeta.favicon_logo(urlparse(url or "").hostname)
 
 
 def _country(*texts: Any) -> Optional[str]:
@@ -374,7 +380,7 @@ def map_programme(row: dict) -> Dict[str, Any]:
     return {
         "org": real_org_name(ps._display_company(row), row.get("organiser"), row.get("site_name"),
                              row.get("og_site_name")),
-        "logo": clean_logo(row.get("logo_url")),
+        "logo": programme_logo(row, url),
         "url": url, "apply_url": programme_apply_url(row.get("application_url"), url),
         "opens": None if predicted else _dated_opens(row),  # last cycle's opening is history
         "last_deadline": own_last,
@@ -402,7 +408,7 @@ def map_hackathon(row: dict) -> Dict[str, Any]:
     pool = _number(row.get("prize_pool_usd"))
     return {
         "org": real_org(row.get("organizer")),
-        "logo": clean_logo(row.get("logo_url")),
+        "logo": programme_logo(row, url),
         "url": url, "apply_url": _first(row.get("application_url"), url),
         "opens": _hackathon_opens(row),
         "skills": _list(row.get("skills")),
@@ -426,7 +432,7 @@ def map_contribution(row: dict) -> Dict[str, Any]:
     url = _first(row.get("official_url"), row.get("application_url"))
     return {
         "org": real_org(row.get("organizer")),
-        "logo": clean_logo(row.get("logo_url")),
+        "logo": programme_logo(row, url),
         "url": url, "apply_url": _first(row.get("application_url"), url),
         "posted_at": to_date(_first(row.get("created_at"), row.get("posted_on"))),
         "skills": _list([row.get("language")] if row.get("language") else []),
