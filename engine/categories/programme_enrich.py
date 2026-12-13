@@ -16,7 +16,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
-from core import aggregators, fact_quotes, page_sections
+from core import aggregators, fact_quotes, logos, page_sections
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
 
@@ -873,7 +873,8 @@ def _icon_size(sizes: str, href: str) -> int:
 
 
 def pick_logo(structured: Dict, base_url: str) -> Optional[str]:
-    """Prefer square logos/icons over banners; absolute https only."""
+    """Prefer square logos/icons; absolute https only; never a share banner (og/twitter/JSON-LD
+    images are not last-resort logos: the host favicon is the fallback downstream)."""
     base = base_url or structured.get("base_url", "")
     meta = structured.get("meta", {})
     icons = structured.get("icons", [])
@@ -884,13 +885,12 @@ def pick_logo(structured: Dict, base_url: str) -> Optional[str]:
     candidates = [structured.get("logo"), structured.get("logo_nested")]
     candidates += [href for _, href in apple[:1]]
     candidates += [href for size, href in regular if size >= 64][:1]
-    if og and re.search(r"logo|icon|mark|square", og, re.I):
+    if og and re.search(r"logo|icon|mark", og, re.I):
         candidates.append(og)
     candidates += [href for size, href in regular[:1]]
-    candidates += [og, structured.get("image"), structured.get("thumbnailUrl")]
     for candidate in candidates:
         resolved = _abs_https(candidate, base)
-        if resolved:
+        if resolved and not logos.is_share_banner(resolved):
             return resolved
     return None
 

@@ -208,7 +208,13 @@ class TestRegionLocationLogo(unittest.TestCase):
                  '<link rel="icon" href="/f.ico"><link rel="apple-touch-icon" sizes="152x152" href="/a.png"></head>')
         self.assertEqual(enrich.pick_logo(enrich.parse_structured(plain), "http://x.org/p"), "https://x.org/a.png")
         og_only = '<meta property="og:image" content="http://x.org/banner.jpg">'
-        self.assertEqual(enrich.pick_logo(enrich.parse_structured(og_only), "https://x.org"), "https://x.org/banner.jpg")
+        self.assertIsNone(enrich.pick_logo(enrich.parse_structured(og_only), "https://x.org"))
+        og_logo = '<meta property="og:image" content="https://x.org/img/site-logo.png">'
+        self.assertEqual(enrich.pick_logo(enrich.parse_structured(og_logo), "https://x.org"), "https://x.org/img/site-logo.png")
+        og_social_logo = '<meta property="og:image" content="https://x.org/Social-logo.jpg">'
+        self.assertIsNone(enrich.pick_logo(enrich.parse_structured(og_social_logo), "https://x.org"))
+        banner_icon = '<link rel="icon" sizes="256x256" href="/og-image.png">'
+        self.assertIsNone(enrich.pick_logo(enrich.parse_structured(banner_icon), "https://x.org"))
         self.assertIsNone(enrich.pick_logo(enrich.parse_structured('<link rel="icon" href="data:image/png;base64,xx">'), "https://x.org"))
 
     def test_registrable_domain(self):
