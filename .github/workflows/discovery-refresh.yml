@@ -1,6 +1,6 @@
 name: discovery-refresh
 
-# Board discovery. Weekly (Saturday 03:43 UTC) and on demand.
+# Board discovery. Daily (03:43 UTC) and on demand.
 #   1. refresh board names;
 #   2. refresh Common Crawl leads (cached per month, polite delays in core.discovery);
 #   3. admit crawler-found boards (s3://$BUCKET/lake/crawler/runs/*/boards.jsonl.gz, last 14 days)
@@ -10,7 +10,7 @@ name: discovery-refresh
 # Boards are never deleted here; boards that never yield are swept rarely by core/tiering.
 on:
   schedule:
-    - cron: "43 3 * * 6"
+    - cron: "43 3 * * *"   # daily: company-list resolution and the admission backlog advance every day
   workflow_dispatch:
     inputs:
       admit_crawler_boards:
