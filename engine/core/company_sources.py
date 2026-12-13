@@ -122,25 +122,77 @@ def wiki_category(page_html: str) -> Dict[str, object]:
     return {"articles": articles, "subcategories": subcats, "next": nxt}
 
 
-def wiki_table_articles(page_html: str, country: str) -> List[str]:
-    """First-column article of every wikitable row whose text names `country`."""
+def _cell_link(cell: str) -> Tuple[bool, Optional[str]]:
+    """(has a wiki link, its article). Files and flags (titles with ':') are not
+    links; a red link (an article that does not exist) is a link without an article."""
+    for m in re.finditer(r"<a\b([^>]*)>", cell):
+        attrs = m.group(1)
+        href = re.search(r'href="([^"]+)"', attrs)
+        if not href:
+            continue
+        if re.search(r'class="[^"]*\bnew\b', attrs) or "redlink=1" in href.group(1):
+            return True, None
+        title = _wiki_title(_html.unescape(href.group(1)))
+        if not title or ":" in title:
+            continue
+        return True, title
+    return False, None
+
+
+def _cell_article(cell: str) -> Optional[str]:
+    return _cell_link(cell)[1]
+
+
+def _plain(cell: str) -> str:
+    return re.sub(r"<[^>]+>", " ", cell)
+
+
+def wiki_table_articles(page_html: str, country: str = "", name_header: str = "") -> List[str]:
+    """The company article of every wikitable row.
+
+    country: a non-empty value keeps only rows whose other cells name it as a word;
+      an empty value is explicit: every row is kept (the list is not country-bound).
+    name_header: a regex for the header of the name column (e.g. "^(Company|Name)$").
+      Only tables with such a header are read, and the article comes from that
+      column. Empty: the first cell that links to an article that is not a flag
+      or file (so a rank column, or a name that is not in the first cell, works)."""
+    country = (country or "").strip()
+    any_row = not country
+    header_re = re.compile(name_header, re.I) if name_header else None
     out: List[str] = []
     for table in re.findall(r'<table class="[^"]*wikitable.*?</table>', page_html or "", re.S):
-        for row in re.findall(r"<tr\b.*?</tr>", table, re.S):
-            cells = re.findall(r"<td\b.*?</td>", row, re.S)
-            if not cells:
+        rows = re.findall(r"<tr\b.*?</tr>", table, re.S)
+        name_col: Optional[int] = None
+        if header_re:
+            for row in rows:
+                heads = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>|\[[^\]]*\]", "", h)).strip()
+                         for h in re.findall(r"<th\b.*?</th>", row, re.S)]
+                hit = [i for i, h in enumerate(heads) if header_re.search(h)]
+                if hit:
+                    name_col = hit[0]
+                    break
+            if name_col is None:
                 continue
-            plain = re.sub(r"<[^>]+>", " ", " ".join(cells[1:]))
-            if not re.search(r"\b{}\b".format(re.escape(country)), plain):
+        for row in rows:
+            cells = re.findall(r"<t[dh]\b.*?</t[dh]>", row, re.S)
+            if not cells or not re.search(r"<td\b", row):
                 continue
-            m = re.search(r'<a\b([^>]*)>', cells[0])
-            attrs = m.group(1) if m else ""
-            href = re.search(r'href="([^"]+)"', attrs)
-            # A red link (class="new", redlink=1) has no article to read.
-            if not href or re.search(r'class="[^"]*\bnew\b', attrs) or "redlink=1" in href.group(1):
+            if name_col is not None:
+                if name_col >= len(cells):
+                    continue
+                idx = name_col
+                t = _cell_article(cells[idx])
+            else:
+                # the first linked cell is the name; a red link there drops the row
+                idx, t = next(((i, _cell_article(c)) for i, c in enumerate(cells)
+                               if _cell_link(c)[0]), (0, None))
+            if not t:
                 continue
-            t = _wiki_title(_html.unescape(href.group(1)))
-            if t and ":" not in t and t not in out:
+            if not any_row:
+                others = " ".join(_plain(c) for i, c in enumerate(cells) if i != idx)
+                if not re.search(r"\b{}\b".format(re.escape(country)), others):
+                    continue
+            if t not in out:
                 out.append(t)
     return out
 

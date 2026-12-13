@@ -26,7 +26,7 @@ on:
         required: false
         default: "400"
       company_limit:
-        description: "Company-list discovery: resolve at most N companies (blank = all)"
+        description: "Company-list discovery: newly resolve at most N companies per region (blank = 120)"
         required: false
         default: ""
       check_offset:
@@ -87,20 +87,25 @@ jobs:
             python3 -u -m pipeline.enumerate_boards "$P" || echo "::warning::common crawl enumeration failed for $P"
           done
 
-      - name: Company lists -> official careers boards (India)
+      - name: Company lists -> official careers boards (India, large employers)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
         timeout-minutes: 60
         # YC directory + Wikipedia lists (data/operations/company_sources.json) -> each
         # company's own careers page (pipeline.resolve) -> candidate boards. Lists and
         # resolutions sit in the monthly discovery cache, so only new companies are read.
+        # Two regions: india (YC, unicorns, categories) and large_employers (the
+        # largest companies' Wikipedia tables: multinationals' India hiring boards).
         env:
           COMPANY_LIMIT: ${{ github.event.inputs.company_limit }}
         run: |
           mkdir -p out
-          LIMIT=""
-          if [ -n "$COMPANY_LIMIT" ]; then LIMIT="--limit $COMPANY_LIMIT"; fi
-          python3 -u -m pipeline.discover_companies --region india $LIMIT --out out/company-boards.jsonl \
-            || { echo "::warning::company-list discovery failed"; : > out/company-boards.jsonl; }
+          # At most N careers pages newly read per region per run (default 120, about 2 x
+          # 15 min inside the 60-minute step); resolutions are cached, so later runs go on.
+          LIMIT="--resolve-limit ${COMPANY_LIMIT:-120}"
+          for R in india large_employers; do
+            python3 -u -m pipeline.discover_companies --region "$R" $LIMIT --out "out/company-boards-$R.jsonl" \
+              || { echo "::warning::company-list discovery failed for $R"; : > "out/company-boards-$R.jsonl"; }
+          done
 
       - name: Admit crawler + Common Crawl boards (same admission checks)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
@@ -130,9 +135,12 @@ jobs:
           # 270 s (about 10 platforms, so the step stays inside its 60-minute limit and
           # always ends with its results written); boards not reached are deferred.
           OFFSET="${CHECK_OFFSET:-$(( 10#$(date -u +%V) * MAX_CHECKS ))}"
-          [ -f out/company-boards.jsonl ] || : > out/company-boards.jsonl
+          for R in india large_employers; do
+            [ -f "out/company-boards-$R.jsonl" ] || : > "out/company-boards-$R.jsonl"
+          done
           python3 -u -m pipeline.admit_boards --extra-candidates out/crawler-boards/all.jsonl \
-            --extra-candidates out/company-boards.jsonl \
+            --extra-candidates out/company-boards-india.jsonl \
+            --extra-candidates out/company-boards-large_employers.jsonl \
             --max-admit "$MAX_ADMIT" --max-checks "$MAX_CHECKS" --check-offset "$OFFSET" \
             --max-seconds-per-platform 270 $FLAG
 

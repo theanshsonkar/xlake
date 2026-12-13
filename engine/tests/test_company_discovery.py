@@ -49,6 +49,16 @@ TABLE = """
 </table>
 """
 
+RANKED = """
+<table class="wikitable"><tr><th>Country</th><th>Companies</th></tr>
+<tr><td>1</td><td><a href="/wiki/Germany">Germany</a></td><td>28</td></tr></table>
+<table class="wikitable"><tr><th>Rank</th><th>Company</th><th>Country</th></tr>
+<tr><td>1</td><td><a href="https://en.wikipedia.org/wiki/Apple_Inc.">Apple</a></td>
+<td><span class="flagicon"><a href="/wiki/File:Flag_of_the_United_States.svg"><img src="x"></a></span> US</td></tr>
+<tr><td>2</td><td><a href="/wiki/Samsung">Samsung</a></td>
+<td><span class="flagicon"><a href="/wiki/File:Flag_of_South_Korea.svg"></a></span> South Korea</td></tr></table>
+"""
+
 ARTICLE = """<h1 id="firstHeading"><span>Zerodha</span></h1>
 <table class="infobox vcard"><tr><th scope="row" class="infobox-label">Website</th>
 <td class="infobox-data"><span class="url"><a rel="nofollow" class="external text"
@@ -82,6 +92,29 @@ class TestWikipediaParsers(unittest.TestCase):
 
     def test_table_rows_by_country_word(self):
         self.assertEqual(cs.wiki_table_articles(TABLE, "India"), ["Razorpay"])
+
+    def test_empty_country_keeps_every_row_explicitly(self):
+        every = ["Razorpay", "Stripe,_Inc.", "Indiana_Co"]  # red link has no article
+        self.assertEqual(cs.wiki_table_articles(TABLE, ""), every)
+        self.assertEqual(cs.wiki_table_articles(TABLE), every)
+        self.assertEqual(cs.wiki_table_articles(TABLE, "  "), every)
+        self.assertEqual(cs.wiki_table_articles(TABLE, "Nowhere"), [])
+
+    def test_name_not_in_first_cell_skips_rank_and_flags(self):
+        # without name_header every table is read (a country table adds "Germany")
+        self.assertEqual(cs.wiki_table_articles(RANKED, ""), ["Germany", "Apple_Inc.", "Samsung"])
+
+    def test_name_header_picks_column_and_table(self):
+        self.assertEqual(cs.wiki_table_articles(RANKED, "", "^Company$"), ["Apple_Inc.", "Samsung"])
+        self.assertEqual(cs.wiki_table_articles(RANKED, "", "^Name$"), [])
+        self.assertEqual(cs.wiki_table_articles(RANKED, "Korea", "^Company$"), ["Samsung"])
+
+    def test_red_link_name_is_not_replaced_by_a_later_link(self):
+        page = ('<table class="wikitable"><tr><th>Company</th><th>Industry</th></tr><tr><td>'
+                '<a href="/w/index.php?title=Redco&amp;redlink=1" class="new">Redco</a></td>'
+                '<td><a href="/wiki/Retail">Retail</a></td></tr></table>')
+        self.assertEqual(cs.wiki_table_articles(page, ""), [])
+        self.assertEqual(cs.wiki_table_articles(page, "", "^Company$"), [])
 
     def test_infobox_website_and_name(self):
         self.assertEqual(cs.wiki_infobox_website(ARTICLE), "https://zerodha.com/")
@@ -194,6 +227,27 @@ class TestResolveAndCandidates(unittest.TestCase):
         t = dc.tally(self.COMPANIES, resolved)
         self.assertEqual(t["bot_blocked"], 1)
         self.assertEqual(t["freshteam"], 1)
+
+
+class TestResolveLimit(unittest.TestCase):
+    def test_resolves_only_n_new_companies_and_continues_next_run(self):
+        comps = [{"name": n, "domain": n + ".com", "website": "https://" + n + ".com",
+                  "source": "wikipedia", "ref": "w:" + n, "evidence": "e"} for n in "abcd"]
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(dc, "DISCOVERY_CACHE_DIR", tmp), \
+                mock.patch.object(dc, "REGISTRY_PATH", os.path.join(tmp, "none.json")), \
+                mock.patch.object(dc, "CONFIG_PATH", os.path.join(tmp, "cfg.json")), \
+                mock.patch.object(resolve, "resolve") as res:
+            res.side_effect = lambda name, dom: SimpleNamespace(
+                platform="workday", token=name, readable=True, careers_url="https://" + dom,
+                evidence="", error=None)
+            dc._dump(dc.CONFIG_PATH, {"r": {"wikipedia_tables": [{"page": "P"}]}})
+            dc._dump(os.path.join(tmp, "companies_r.json"), comps)
+            for expect_calls in (2, 4):
+                self.assertEqual(dc.main(["--region", "r", "--resolve-limit", "2"]), 0)
+                self.assertEqual(res.call_count, expect_calls)
+            cached = dc._load(os.path.join(tmp, "resolved_r.json"), {})
+            self.assertEqual(sorted(cached), ["a.com", "b.com", "c.com", "d.com"])
 
 
 class TestResolverRobots(unittest.TestCase):

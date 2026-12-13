@@ -2,6 +2,7 @@
 
     python3 -m pipeline.discover_companies --region india --out out/company-boards.jsonl
     python3 -m pipeline.discover_companies --region india --limit 30   # small live sample
+    python3 -m pipeline.discover_companies --region large_employers --out out/employer-boards.jsonl
 
 Steps (no company names typed; sources are data in data/operations/company_sources.json):
   1. Enumerate companies from public, robots-allowed lists (YC directory location
@@ -112,7 +113,8 @@ def collect_wikipedia(cfg: dict, fetch: Fetch, limit: Optional[int] = None
         if err:
             errors.append("{}: {}".format(url, err))
             continue
-        titles += [x for x in cs.wiki_table_articles(body, t["country"]) if x not in titles]
+        titles += [x for x in cs.wiki_table_articles(
+            body, t.get("country", ""), t.get("name_header", "")) if x not in titles]
     for a in _category_articles(cfg.get("wikipedia_categories") or [],
                                 int(cfg.get("category_depth", 1)),
                                 int(cfg.get("max_category_pages", 60)), fetch, errors):
@@ -236,6 +238,9 @@ def main(argv=None) -> int:
     ap.add_argument("--re-resolve", action="store_true", help="re-read every careers page")
     ap.add_argument("--limit", type=int, default=None,
                     help="sample: at most N companies resolved (and N Wikipedia articles read)")
+    ap.add_argument("--resolve-limit", type=int, default=None,
+                    help="resolve at most N companies not yet in the resolution cache (the lists are "
+                         "still read and cached in full; later runs continue where this one stopped)")
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args(argv)
 
@@ -267,6 +272,9 @@ def main(argv=None) -> int:
     sample = companies[:args.limit] if args.limit else companies
     from pipeline import resolve
     cached = {} if args.re_resolve else _load(resolved_path, {})
+    if args.resolve_limit is not None:
+        fresh = [c for c in sample if c["domain"] not in cached][:max(0, args.resolve_limit)]
+        sample = [c for c in sample if c["domain"] in cached] + fresh
     resolved = resolve_all(sample, cached, resolve.resolve, args.workers)
     _dump(resolved_path, resolved)
 

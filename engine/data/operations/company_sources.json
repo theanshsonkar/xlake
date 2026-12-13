@@ -17,5 +17,17 @@
   ],
   "category_depth": 1,
   "max_category_pages": 60
+ },
+ "large_employers": {
+  "_note": "Largest companies, for the India centres of multinationals (Workday, Phenom, SuccessFactors, Eightfold boards). Wikipedia list tables only. An empty country keeps every row; name_header (regex) picks the name column and skips other tables on the page.",
+  "wikipedia_tables": [
+   {"page": "List_of_largest_companies_by_revenue", "country": "", "name_header": "^Name$"},
+   {"page": "List_of_largest_technology_companies_by_revenue", "country": "", "name_header": "^Company$"},
+   {"page": "List_of_largest_companies_in_the_United_States_by_revenue", "country": "", "name_header": "^Name$"},
+   {"page": "List_of_largest_private_non-governmental_companies_by_revenue", "country": "", "name_header": "^Company$"},
+   {"page": "List_of_largest_European_companies_by_revenue", "country": "", "name_header": "^Company$"},
+   {"page": "List_of_largest_Japanese_companies", "country": "", "name_header": "^Name$"},
+   {"page": "List_of_largest_companies_in_India", "country": "", "name_header": "^Name$"}
+  ]
  }
 }
