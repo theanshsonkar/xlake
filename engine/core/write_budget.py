@@ -11,7 +11,9 @@ not sent and the pool stops: every op after it is skipped (a later run writes it
 Overshoot: a sent chunk can write more than projected when the ratio moves. Chunks are
 kept to at most half the budget left (never less than ``CHUNK_FLOOR`` of the budget, and
 always one op), so near the limit chunks are small and the overshoot stays around 1% of
-the budget.
+the budget. A pool with a ``probe`` share (one whose prior carries no margin) sends its
+first live chunk at most that share of the budget, so a ratio far above the prior is
+learned before much is sent.
 
 A dry run sends nothing: each chunk is charged its projection at the prior, so the plan
 predicts what a live run would write under the same budget.
@@ -36,6 +38,7 @@ PRIOR_RATIO = 2.5
 MIN_RATIO = 1.0
 CHUNK_SHARE = 0.5   # a chunk projects at most this share of the budget left...
 CHUNK_FLOOR = 0.01  # ...or this share of the whole budget, whichever is larger
+PROBE_SHARE = 0.01  # a probing pool's first live chunk projects at most this share of the budget
 
 Op = Tuple[int, List[str]]  # (static estimated writes, the op's SQL statements)
 
@@ -43,8 +46,10 @@ Op = Tuple[int, List[str]]  # (static estimated writes, the op's SQL statements)
 class Pool:
     """One write budget, in real (reported) rows written, and what this run spent of it."""
 
-    def __init__(self, budget: int, prior: float = PRIOR_RATIO, dry: bool = False, meter=None):
+    def __init__(self, budget: int, prior: float = PRIOR_RATIO, dry: bool = False, meter=None,
+                 probe: Optional[float] = None):
         self.budget = budget
+        self.probe = probe  # first live chunk at most this share of the budget (None: no probe)
         self.meter = meter  # optional core.write_ledger.Meter: written(n) -> rows left today or None
         self.prior = prior
         self.dry = dry
@@ -83,6 +88,8 @@ def run(ops: Sequence[Op], pool: Pool, send: Optional[Callable[[str], int]], max
     i = 0
     while i < len(ops) and not pool.stopped:
         cap = max(pool.left() * CHUNK_SHARE, pool.budget * CHUNK_FLOOR)
+        if pool.probe is not None and not pool.dry and pool.observed() is None:
+            cap = min(cap, pool.budget * pool.probe)
         stmts: List[str] = []
         est = size = 0
         j = i

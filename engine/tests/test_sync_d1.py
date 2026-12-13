@@ -1,6 +1,7 @@
 import io
 import math
 import os
+import re
 import sqlite3
 import sys
 import unittest
@@ -16,30 +17,47 @@ from core import jobmeta, write_budget  # noqa: E402
 
 JSHARD = "jobs-greenhouse"
 T0 = datetime(2026, 11, 12, 8, 0, tzinfo=timezone.utc)
-# Real writes of one insert at the prior ratio: the smallest budget that admits it.
-ONE_INSERT = math.ceil(sync_d1.COST["insert"] * sync_d1.write_budget.PRIOR_RATIO)
+# What D1 reports: the cost model matches it (ratio 1, the sync's prior).
+D1 = sync_d1.MODEL_PRIOR
+# The test DB's opportunities indexes after a live sync: primary key, ix_deadline_checked,
+# ix_opens_coalesce, ix_src_id. One insert writes the row, 4 index entries and 1 FTS row.
+INSERT_W = 6
+ONE_INSERT = INSERT_W  # the smallest budget that admits one insert
 
 
-def est_of(sql):
-    """About the static estimate (sync_d1.COST) of one chunk's statements as _sql_for writes
-    them: insert/delete 9, touch 1, update 3 (+1 with FTS); a claim counts 3, not 4."""
-    n, prev = 0, ""
+def _indexes(con):
+    """{index name: columns it names} of the opportunities table (expression indexes by name match)."""
+    cols = [r[1] for r in con.execute("PRAGMA table_info(opportunities)")]
+    out = {}
+    for name, sql in con.execute("SELECT name, sql FROM sqlite_master WHERE type='index' AND tbl_name='opportunities'"):
+        named = {r[2] for r in con.execute("PRAGMA index_info('%s')" % name) if r[2]}
+        if sql:
+            named |= {c for c in cols if re.search(r"\b%s\b" % c, sql.split(" ON ", 1)[1])}
+        out[name] = named
+    return out
+
+
+def d1_written(con, sql):
+    """Rows written as D1 counts them (workerd row-count patch), written out independently of
+    core.d1_write_cost: an insert counts the row and one entry per index; an update the row
+    and one per index holding a SET column; a delete only the row; any FTS statement 1."""
+    ix = _indexes(con).values()
+    n = 0
     for s in sql.split("\n"):
-        if s.startswith("INSERT INTO opportunities (") or s.startswith("DELETE FROM opportunities WHERE"):
-            n += 9
-        elif s.startswith("UPDATE opportunities SET last_checked"):
+        if s.startswith("INSERT INTO opportunities ("):
+            n += 1 + len(ix)
+        elif s.startswith("UPDATE opportunities SET "):
+            set_cols = set(re.findall(r"(?:SET |, )(\w+) = ", s.split(" WHERE id = ")[0]))
+            n += 1 + sum(1 for c in ix if c & set_cols)
+        elif s.startswith(("DELETE FROM opportunities WHERE", "INSERT INTO opportunities_fts",
+                           "DELETE FROM opportunities_fts")):
             n += 1
-        elif s.startswith("UPDATE opportunities SET"):
-            n += 3
-        elif s.startswith("DELETE FROM opportunities_fts") and not prev.startswith("DELETE FROM opportunities "):
-            n += 1  # an update's FTS refresh; a removal's FTS delete is inside its 9
-        prev = s
     return n
 
 
 class FakeClient:
     """In-memory D1. rows_written is SQLite's change count, or with ``ratio`` set,
-    ceil(ratio x the chunk's static estimate), like D1 counting index rows the estimate misses."""
+    ceil(ratio x what D1 counts for the chunk) (``d1_written``)."""
 
     def __init__(self, ratio=None):
         self.dbs = {}
@@ -71,11 +89,11 @@ class FakeClient:
         except sqlite3.OperationalError as e:
             raise sync_d1.D1Error(str(e))
         c.commit()
-        if sql.startswith(("CREATE", "ALTER")):
+        if sql.startswith(("CREATE", "ALTER", "DROP")):
             return [], 0
         self.chunks.append((title, sql))
         if self.ratio is not None:
-            return [], math.ceil(self.ratio * est_of(sql))
+            return [], math.ceil(self.ratio * d1_written(c, sql))
         return [], c.total_changes - before
 
     def q(self, title, sql, args=()):
@@ -118,7 +136,7 @@ class WorkdayRereadTest(unittest.TestCase):
     """An unchanged Workday posting re-read days later is a cheap touch; a real change is an update."""
 
     def setUp(self):
-        self.c = FakeClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
+        self.c = FakeClient(ratio=D1)
 
     def sync(self, row, now):
         return sync_d1.sync("jobs-workday", self.c, rows=[row], now=now, log=lambda *_: None)
@@ -136,7 +154,7 @@ class WorkdayRereadTest(unittest.TestCase):
         for change in ({"title": "Software Engineering Intern"}, {"deadline": "2026-12-31"},
                        {"location": "Bengaluru"}):
             with self.subTest(change=change):
-                self.c = FakeClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
+                self.c = FakeClient(ratio=D1)
                 self.sync(workday_read(T0), T0)
                 s = self.sync(workday_read(later, **change), later)
                 self.assertEqual((s.c["updated"], s.c["touched"]), (1, 0))
@@ -144,11 +162,12 @@ class WorkdayRereadTest(unittest.TestCase):
 
 class UnconfirmedPostingTest(unittest.TestCase):
     """A posting turned unverified by core.retire (not confirmed for 14+ days) is a status-only
-    D1 update: the row stays served, its FTS rows are not rewritten (3 rows written, not 4)."""
+    D1 update: the row stays served, its FTS rows are not rewritten, and the update SETs no
+    indexed column (status is not indexed; last_checked has not moved): 1 row written."""
 
     def test_status_only_update_without_fts(self):
         from core import lifecycle, retire
-        c = FakeClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
+        c = FakeClient(ratio=D1)
         row = lifecycle.migrate(workday_read(T0))
         sync_d1.sync("jobs-workday", c, rows=[row], now=T0, log=lambda *_: None)
         later = T0 + timedelta(days=15)
@@ -162,7 +181,8 @@ class UnconfirmedPostingTest(unittest.TestCase):
                          [("unverified", T0.isoformat())])
         sql = "\n".join(q for _, q in c.chunks)
         self.assertNotIn("opportunities_fts", sql)
-        self.assertEqual(est_of(sql), 3)
+        self.assertEqual(d1_written(c.con("xlake-internships"), sql), 1)
+        self.assertEqual(s.est, 1)
 
 
 class RowHashTest(unittest.TestCase):
@@ -186,7 +206,7 @@ class RowHashTest(unittest.TestCase):
 
 class SyncD1Test(unittest.TestCase):
     def setUp(self):
-        self.c = FakeClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
+        self.c = FakeClient(ratio=D1)
 
     def run_sync(self, rows, shard=JSHARD, now=T0, **kw):
         return sync_d1.sync(shard, self.c, rows=rows, now=now, log=lambda *_: None, **kw)
@@ -206,7 +226,7 @@ class SyncD1Test(unittest.TestCase):
         self.assertEqual(self.intern_count(), [(2,)])
         self.assertEqual(self.jobs(), [(0,)])
         self.assertEqual((s.c["skipped_budget"], s.c["skipped_budget_internships"]), (2, 0))
-        self.assertEqual(s.spent, {"main": 0, "internships": 2 * sync_d1.COST["insert"]})
+        self.assertEqual(s.spent, {"main": 0, "internships": 2 * INSERT_W})
 
     def test_exhausted_internship_budget_does_not_block_jobs(self):
         rows = [job(1), job(2, is_internship=True), job(3), job(4, is_internship=True)]
@@ -214,16 +234,16 @@ class SyncD1Test(unittest.TestCase):
         self.assertEqual(self.intern_count(), [(1,)])
         self.assertEqual(self.jobs(), [(2,)])
         self.assertEqual((s.c["skipped_budget"], s.c["skipped_budget_internships"]), (0, 1))
-        self.assertEqual(s.est, 3 * sync_d1.COST["insert"])
+        self.assertEqual(s.est, 3 * INSERT_W)
 
     def test_sync_line_shows_both_budgets_and_skips(self):
         rows = [job(1, is_internship=True), job(2, is_internship=True), job(3)]
         s = self.run_sync(rows, max_writes=50, max_internship_writes=ONE_INSERT)
         line = s.line(JSHARD)
         for part in ("skipped_budget=0", "skipped_budget_internships=1", "budget=50",
-                     "budget_internships=23", "est_writes=18", "est_writes_internships=9",
-                     "reported_writes=46", "reported_writes_internships=23", "write_ratio=2.56",
-                     "write_ratio_internships=2.56"):
+                     "budget_internships=6", "est_writes=12", "est_writes_internships=6",
+                     "reported_writes=12", "reported_writes_internships=6", "write_ratio=1.00",
+                     "write_ratio_internships=1.00"):
             self.assertIn(part, line.split())
 
     def test_default_internship_budget_is_conservative(self):
@@ -363,7 +383,7 @@ class SyncD1Test(unittest.TestCase):
         s = self.run_sync([job(1, workplace="remote")])
         self.assertEqual(s.c["updated"], 1)
         self.assertEqual(self.jobs("SELECT workplace FROM opportunities"), [("remote",)])
-        self.assertEqual(s.est, 3)
+        self.assertEqual(s.est, 1)  # workplace is not indexed: the row only
 
     def test_last_checked_touch_threshold(self):
         self.run_sync([job(1)])
@@ -465,10 +485,10 @@ class SyncD1Test(unittest.TestCase):
 
     def test_budget_stops_and_resumes(self):
         rows = [job(i) for i in range(5)]
-        s = self.run_sync(rows, max_writes=50)  # real writes: 2 inserts x 23 = 46
+        s = self.run_sync(rows, max_writes=2 * INSERT_W + 1)  # real writes: 2 inserts x 6 = 12
         self.assertEqual(s.c["inserted"], 2)
         self.assertEqual(s.c["skipped_budget"], 3)
-        s = self.run_sync(rows, max_writes=50)
+        s = self.run_sync(rows, max_writes=2 * INSERT_W + 1)
         self.assertEqual(s.c["inserted"], 2)
         s = self.run_sync(rows, max_writes=100)
         self.assertEqual(self.jobs(), [(5,)])
@@ -511,7 +531,7 @@ class ReadCountingClient(FakeClient):
         if params is not None:
             self.selects.append(sql)
             self.rows_read += len(rows)
-        elif not sql.startswith(("CREATE", "ALTER")):
+        elif not sql.startswith(("CREATE", "ALTER", "DROP")):
             self.rows_read += 1
         return rows, w
 
@@ -579,9 +599,10 @@ class FtsDeleteByRowidTest(unittest.TestCase):
         self.run_sync([job(1), job(2)])
         self.c.rows_read = 0
         s = self.run_sync([job(1, title="Platform Engineer")])
-        # read phase: 2 owned rows; map: 2 FTS rows; writes: the one chunk sent
-        self.assertEqual((s.rows_read, s.rows_read_fts_map, s.rows_read_writes), (2, 2, 1))
-        self.assertIn("rows_read=2 rows_read_fts_map=2 rows_read_writes=1", s.line(JSHARD))
+        # read phase: 2 owned rows + the index list (4 rows) of both DBs; map: 2 FTS rows;
+        # writes: the one chunk sent
+        self.assertEqual((s.rows_read, s.rows_read_fts_map, s.rows_read_writes), (10, 2, 1))
+        self.assertIn("rows_read=10 rows_read_fts_map=2 rows_read_writes=1", s.line(JSHARD))
 
 
 class RealWriteBudgetTest(unittest.TestCase):
@@ -594,16 +615,16 @@ class RealWriteBudgetTest(unittest.TestCase):
     def test_stops_at_the_real_budget_when_d1_reports_more_than_the_estimate(self):
         s = self.sync([job(i) for i in range(200)], 3.0, max_writes=1000)
         self.assertLessEqual(s.reported, 1000)
-        self.assertGreater(s.reported, 1000 - 3 * sync_d1.COST["insert"])  # stops within one op
+        self.assertGreater(s.reported, 1000 - 3 * INSERT_W)  # stops within one op
         self.assertEqual(s.c["inserted"], self.c.q("xlake-jobs", "SELECT COUNT(*) FROM opportunities")[0][0])
-        self.assertLess(s.c["inserted"], 1000 // sync_d1.COST["insert"])  # the old estimate would allow 111
+        self.assertLess(s.c["inserted"], 1000 // INSERT_W)  # the model alone would allow 166
         self.assertEqual(s.c["inserted"] + s.c["skipped_budget"], 200)
         self.assertIn("write_ratio=3.00", s.line(JSHARD).split())
 
     def test_pools_are_independent(self):
         rows = [job(i, is_internship=True) for i in range(50)] + [job(100 + i) for i in range(20)]
-        s = self.sync(rows, 3.0, max_writes=10000, max_internship_writes=200)
-        self.assertLessEqual(s.written("internships"), 200)
+        s = self.sync(rows, 3.0, max_writes=10000, max_internship_writes=100)
+        self.assertLessEqual(s.written("internships"), 100)
         self.assertEqual((s.c["skipped_budget"], s.c["inserted"] - (50 - s.c["skipped_budget_internships"])),
                          (0, 20))
         self.assertGreater(s.c["skipped_budget_internships"], 40)
@@ -611,8 +632,8 @@ class RealWriteBudgetTest(unittest.TestCase):
         self.assertIn("reported_writes_internships=%d" % s.written("internships"), s.line(JSHARD).split())
 
     def test_overshoot_stays_under_two_percent(self):
-        for ratio in (1.2, 3.0, 4.5):  # prior 2.5: D1 far below and far above it
-            s = self.sync([job(i) for i in range(2500)], ratio, max_writes=20000)
+        for ratio in (1.2, 3.0, 4.5):  # prior 1: D1 above it, a little and far
+            s = self.sync([job(i) for i in range(3000)], ratio, max_writes=20000)
             self.assertGreater(s.c["skipped_budget"], 0, ratio)
             self.assertLessEqual(s.reported, 20000 * 1.02, ratio)
             self.assertGreater(s.reported, 20000 * 0.97, ratio)
@@ -636,8 +657,8 @@ class RealWriteBudgetTest(unittest.TestCase):
         self.assertLessEqual(dry.written("main"), 800)
         line = dry.line(JSHARD).split()
         self.assertIn("projected_writes=%d" % dry.written("main"), line)
-        self.assertIn("write_ratio=%.2f" % write_budget.PRIOR_RATIO, line)
-        live = self.sync(rows, write_budget.PRIOR_RATIO, max_writes=800)
+        self.assertIn("write_ratio=%.2f" % sync_d1.MODEL_PRIOR, line)
+        live = self.sync(rows, D1, max_writes=800)
         self.assertEqual(live.c["inserted"], dry.c["inserted"])
         self.assertEqual(live.c["skipped_budget"], dry.c["skipped_budget"])
         self.assertNotIn("projected_writes=0", live.line(JSHARD))
@@ -673,10 +694,20 @@ class RealWriteBudgetTest(unittest.TestCase):
         c.ratio = 2.0
         st = sync_d1.Stats()
         s = sync_d1.sync(JSHARD, c, rows=rows, now=T0, log=lambda *_: None, max_writes=150, stats=st)
-        self.assertEqual((s.c["deleted"], s.c["touched"]), (4, 6))  # 4 x 18 + 6 x 2 = 84 real
-        self.assertEqual(s.c["inserted"], 3)  # 84 + 3 x 18 = 138; a 4th would cross 150
-        self.assertEqual(s.c["skipped_budget"], 27)
+        # D1 at twice the model: a delete 2 x 2 (row + FTS row), a touch 2 x 2 (row + ix_deadline_checked)
+        self.assertEqual((s.c["deleted"], s.c["touched"]), (4, 6))  # 4 x 4 + 6 x 4 = 40 real
+        self.assertEqual(s.c["inserted"], 9)  # 40 + 9 x 12 = 148; a 10th would cross 150
+        self.assertEqual(s.c["skipped_budget"], 21)
         self.assertLessEqual(s.reported, 150)
+
+    def test_a_probing_pool_sends_a_small_first_chunk(self):
+        for probe, first in ((None, 5000), (write_budget.PROBE_SHARE, 100)):
+            sent = []
+            pool = write_budget.Pool(10000, prior=1.0, probe=probe)
+            write_budget.run([(1, ["s%d;" % i]) for i in range(20000)], pool,
+                             lambda sql: sent.append(sql.count("\n") + 1) or 3 * (sql.count("\n") + 1), 10 ** 9)
+            self.assertEqual(sent[0], first)  # D1 at 3x the prior: the probe learns it on 100 ops
+            self.assertLessEqual(pool.written, 10000 * (1.02 if probe else 1.6))
 
     def test_ops_after_a_stop_are_skipped_even_if_cheaper(self):
         ops = [(9, ["d;"]), (9, ["d;"]), (1, ["t;"])]
@@ -696,6 +727,81 @@ class RealWriteBudgetTest(unittest.TestCase):
         self.assertAlmostEqual(pool.observed(), 0.3)
         self.assertEqual(pool.ratio(), write_budget.MIN_RATIO)
         self.assertEqual(pool.project(10), 10)
+
+
+class MinimalUpdateTest(unittest.TestCase):
+    """An update SETs an indexed column only when it changed (D1 charges every index holding a
+    SET column, changed or not); unindexed columns are always SET (they cost nothing extra)."""
+
+    def setUp(self):
+        self.c = SpyClient(ratio=D1)
+
+    def run_sync(self, rows, now=T0, **kw):
+        return sync_d1.sync(JSHARD, self.c, rows=rows, now=now, log=lambda *_: None, **kw)
+
+    def updates(self):
+        return [line for _, sql in self.c.chunks for line in sql.split("\n")
+                if line.startswith("UPDATE opportunities SET")]
+
+    def set_cols(self, line):
+        return re.findall(r"(?:SET |, )(\w+) = ", line.split(" WHERE id = ")[0])
+
+    def test_unchanged_indexed_columns_and_fresh_last_checked_are_left_out(self):
+        self.run_sync([job(1)])
+        self.c.chunks = []
+        s = self.run_sync([job(1, title="Platform Engineer", last_seen=T0 + timedelta(hours=5))],
+                          now=T0 + timedelta(hours=5))
+        (line,) = self.updates()
+        cols = self.set_cols(line)
+        for c in ("deadline", "expected_opens", "opens", "last_checked", "src"):
+            self.assertNotIn(c, cols)  # unchanged, or (last_checked) moved < 72h
+        for c in ("title", "org", "proof_quote", "h"):
+            self.assertIn(c, cols)
+        self.assertEqual(s.est, 3)  # row + FTS delete + FTS insert
+        self.assertEqual(self.c.q("xlake-jobs", "SELECT title, last_checked FROM opportunities"),
+                         [("Platform Engineer", T0.isoformat())])
+
+    def test_changed_indexed_column_and_due_last_checked_are_set(self):
+        self.run_sync([job(1)])
+        self.c.chunks = []
+        later = T0 + timedelta(days=4)
+        s = self.run_sync([job(1, deadline="2026-12-31", last_seen=later)], now=later)
+        (line,) = self.updates()
+        self.assertIn("deadline", self.set_cols(line))
+        self.assertIn("last_checked", self.set_cols(line))
+        self.assertEqual(s.est, 2)  # row + ix_deadline_checked (deadline and last_checked)
+        self.assertEqual(self.c.q("xlake-jobs", "SELECT deadline, last_checked FROM opportunities"),
+                         [("2026-12-31", later.isoformat())])
+
+    def test_set_columns(self):
+        cost = sync_d1.table_cost(None, "xlake-jobs")
+        rec = dict({c: None for c in ex.COLUMNS}, id="x", title="T", deadline="2026-12-31",
+                   last_checked="2026-12-10T00:00:00+00:00")
+        old = {"id": "x", "src": JSHARD, "deadline": "2026-12-31", "last_checked": "2026-12-09T00:00:00+00:00",
+               "expected_opens": None, "opens": None}
+        cols = sync_d1.set_columns("jobs", JSHARD, rec, old, cost)
+        self.assertNotIn("deadline", cols)
+        self.assertNotIn("last_checked", cols)  # 24h < 72h for the jobs DBs
+        self.assertNotIn("src", cols)
+        self.assertEqual(cols[-1], "h")
+        self.assertIn("last_checked", sync_d1.set_columns("fellowships", JSHARD, rec, old, cost))  # 12h there
+        claim = sync_d1.set_columns("jobs", JSHARD, rec, dict(old, src=None), cost)
+        self.assertIn("src", claim)
+        unknown = sync_d1.set_columns("jobs", JSHARD, rec, {}, cost)  # nothing read: every column
+        self.assertEqual(unknown, [c for c in ex.COLUMNS if c != "id"] + ["src", "h"])
+
+    def test_live_sync_drops_unused_indexes_dry_run_does_not(self):
+        legacy = "\n".join("CREATE INDEX %s ON opportunities(country);" % n for n in ex.UNUSED_INDEXES)
+        for dry in (True, False):
+            with self.subTest(dry=dry):
+                self.c = SpyClient(ratio=D1)
+                self.c.con("xlake-jobs").executescript(legacy)
+                s = self.run_sync([job(1)], dry_run=dry)
+                left = {n for (n,) in self.c.q("xlake-jobs", "SELECT name FROM sqlite_master WHERE type='index'")}
+                self.assertEqual(bool(left & set(ex.UNUSED_INDEXES)), dry)
+                self.assertEqual(s.est, INSERT_W)  # both project the cost after the drop
+                if not dry:
+                    self.assertEqual(s.reported, INSERT_W)
 
 
 class CleanTokenTest(unittest.TestCase):
@@ -852,7 +958,7 @@ class FairOrderTest(SyncD1Test):
         self.run_sync([job(i) for i in range(4)], max_writes=10000)
         changed = [job(i, title="Senior Software Engineer %d" % i) for i in range(4)]  # 4 updates
         fresh = [job(i, company_name="Newco") for i in range(10, 14)]  # 4 inserts
-        upd = math.ceil(4 * write_budget.PRIOR_RATIO)  # an update with an FTS refresh, est 4
+        upd = 3  # an update of an unindexed column with an FTS refresh: row + FTS delete + FTS insert
         s = self.run_sync(changed + fresh, max_writes=2 * (upd + ONE_INSERT))
         # inserts lead the round robin (insert, update, insert, ...): both make progress
         self.assertGreaterEqual(s.c["updated"], 1)
@@ -915,7 +1021,7 @@ class HomeDbTest(SyncD1Test):
     """A shard writing a DB that is not its home touches only rows with src = shard."""
 
     def setUp(self):
-        self.c = SpyClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
+        self.c = SpyClient(ratio=D1)
 
     def intern(self, i, **kw):
         return job(i, is_internship=True, **kw)
@@ -986,7 +1092,7 @@ class HomeDbTest(SyncD1Test):
     def test_guest_ledger_key_and_internships_pool(self):
         s = self.run_sync([self.intern(1)], shard=GUEST, max_writes=0, max_internship_writes=1000)
         self.assertEqual(s.meters["internships"].key, "d1:%s:internships" % GUEST)
-        self.assertEqual(s.spent, {"main": 0, "internships": sync_d1.COST["insert"]})
+        self.assertEqual(s.spent, {"main": 0, "internships": INSERT_W})
         self.assertEqual(self.intern_count(), [(1,)])
 
     def test_job_shard_still_owns_null_src_rows(self):

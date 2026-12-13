@@ -32,15 +32,17 @@ SCHEMA = """CREATE TABLE IF NOT EXISTS opportunities (
   first_seen TEXT, last_checked TEXT,
   family TEXT, city TEXT
 );
-CREATE INDEX IF NOT EXISTS ix_status_deadline ON opportunities(status, deadline);
-CREATE INDEX IF NOT EXISTS ix_type_status ON opportunities(type, status);
-CREATE INDEX IF NOT EXISTS ix_country ON opportunities(country);
-CREATE INDEX IF NOT EXISTS ix_expected_opens ON opportunities(expected_opens);
-CREATE INDEX IF NOT EXISTS ix_first_seen ON opportunities(first_seen);
 CREATE INDEX IF NOT EXISTS ix_deadline_checked ON opportunities(deadline, last_checked DESC);
 CREATE INDEX IF NOT EXISTS ix_opens_coalesce ON opportunities(COALESCE(expected_opens, opens));
 CREATE VIRTUAL TABLE IF NOT EXISTS opportunities_fts USING fts5(id UNINDEXED, title, org, location, skills, tokenize='unicode61 remove_diacritics 2');
 """
+
+# Indexes no reader uses (the API walks ix_deadline_checked, ix_opens_coalesce and its own
+# ix_country_deadline; the sync reads by ix_src_id). Every index costs one D1 row written per
+# insert, and one per update that SETs one of its columns (core.d1_write_cost), so the sync
+# drops these from older DBs (DROP INDEX writes 0 rows). Never re-create them.
+UNUSED_INDEXES = ("ix_status_deadline", "ix_type_status", "ix_country", "ix_expected_opens", "ix_first_seen")
+DROP_UNUSED_INDEXES = "\n".join("DROP INDEX IF EXISTS %s;" % n for n in UNUSED_INDEXES)
 
 # Reference-site programme documents (pipeline.sync_ref_d1), in the scholarships,
 # fellowships, research and grants DBs only. A separate projection: the

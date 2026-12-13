@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, fts_rowids, lifecycle, removal_guard, roles, shards, write_budget, write_ledger  # noqa: E402
+from core import aggregators, d1_write_cost, fts_rowids, lifecycle, removal_guard, roles, shards, write_budget, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
@@ -37,10 +37,19 @@ TOUCH_AFTER = timedelta(hours=12)  # owner: freshness reaches D1 when last_check
 # the owner approved 72h for the jobs/internships DBs to stay inside 100k writes/day.
 TOUCH_AFTER_JOBS = timedelta(hours=72)
 NULL_SRC_MAX_AGE = timedelta(days=7)
+# Static per-op estimate, kept for syncs without a cost model (sync_pages_d1). This sync
+# costs every op from the target table's real indexes instead (core.d1_write_cost).
 COST = {"insert": 9, "update": 4, "touch": 1, "delete": 9, "claim": 4}
+# Projected real writes per modeled write before a run has observed any: the model matched
+# what D1 reported exactly in the 2026-12-13 measurements, so no margin (the pool still
+# adapts to what D1 reports, see core.write_budget).
+MODEL_PRIOR = 1.0
 FTS_SRC = ("title", "org", "location", "skills")
 FTS_TABLE = "opportunities_fts"  # id is UNINDEXED: delete its rows by rowid (core.fts_rowids)
-READ_COLS = ("id", "h", "src", "last_checked", "status", "deadline") + FTS_SRC  # status/deadline: removal guard
+# Columns an index may hold (API, sync and the old export indexes): read so an update can
+# leave an unchanged indexed column out of its SET list (each one SET costs a write per index).
+INDEXED_COLS = ("last_checked", "status", "deadline", "country", "expected_opens", "opens", "type", "first_seen")
+READ_COLS = ("id", "h", "src") + INDEXED_COLS + FTS_SRC  # status/deadline: also the removal guard
 PAGE = 2000
 # Never trust a sharp drop in what is served: if one run would remove more than this share
 # of the owned rows D1 serves now (and more than DELETE_GUARD_MIN rows), skip the guarded
@@ -323,9 +332,62 @@ def order_inserts(recs: List[dict], served_pairs: set) -> List[dict]:
     return out
 
 
-def op_cost(kind: str, ctx: dict) -> int:
-    """Static estimated rows written for one planned op (an update without FTS: 3)."""
-    return 3 if (kind == "update" and not ctx.get("fts")) else COST[kind]
+def touch_due(db: str, new_checked: Optional[str], old_checked: Optional[str]) -> bool:
+    """Has last_checked moved enough to be written to D1 (TOUCH_AFTER, jobs DBs TOUCH_AFTER_JOBS)?"""
+    new, old = _parse(new_checked), _parse(old_checked)
+    return bool(new) and (not old or new - old >= (TOUCH_AFTER_JOBS if db in MULTI_SOURCE else TOUCH_AFTER))
+
+
+def set_columns(db: str, shard: str, item: dict, old: Optional[dict],
+                cost: d1_write_cost.TableCost) -> List[str]:
+    """The columns an update or claim writes. D1 charges a write per index holding a SET
+    column, changed or not, so an indexed column is SET only when its value changed (or its
+    old value was not read), and last_checked only when touch_due; unindexed columns cost
+    nothing extra and are always SET. ``src`` only when the owner changes; ``h`` always."""
+    old = old or {}
+    indexed = cost.indexed_columns
+    out = []
+    for c in ex.COLUMNS:
+        if c == "id":
+            continue
+        if c == "last_checked":
+            if "last_checked" not in old or touch_due(db, item.get(c), old.get(c)):
+                out.append(c)
+        elif c not in indexed or c not in old or old[c] != item.get(c):
+            out.append(c)
+    if "src" not in old or old.get("src") != shard:
+        out.append("src")
+    return out + ["h"]
+
+
+def op_cost(kind: str, ctx: dict, cost: d1_write_cost.TableCost, fts_rows: int = 0) -> int:
+    """Modeled real rows written for one planned op (core.d1_write_cost). ``fts_rows``: the
+    FTS rowids its id holds (deleted one statement each by a removal or an FTS refresh)."""
+    fts = d1_write_cost.FTS_STATEMENT
+    if kind == "insert":
+        return cost.insert() + fts
+    if kind == "delete":
+        return cost.delete() + fts * fts_rows
+    if kind == "touch":
+        return cost.update(["last_checked"])
+    n = cost.update(ctx["cols"]) if "cols" in ctx else cost.insert() - 1
+    return n + (fts * (fts_rows + 1) if needs_fts_delete(kind, ctx) else 0)
+
+
+def table_cost(client, title: str) -> d1_write_cost.TableCost:
+    """The opportunities table's cost model as this sync leaves it: its indexes in D1 (one
+    small sqlite_master read), without UNUSED_INDEXES (dropped by a live run) and with
+    ix_src_id (created by one); the export schema when there is no client."""
+    if client is not None:
+        rows = client.query(title, d1_write_cost.MASTER_SQL, ["opportunities"])[0]
+    else:
+        import sqlite3
+        con = sqlite3.connect(":memory:")
+        con.executescript(ex.SCHEMA)
+        rows = [{"name": n, "sql": q} for n, q in con.execute(d1_write_cost.MASTER_SQL, ["opportunities"])]
+        con.close()
+    return d1_write_cost.from_master(rows, ex.COLUMNS + SYNC_COLUMNS, skip=ex.UNUSED_INDEXES,
+                                     extra=[SRC_INDEX])
 
 
 def _pack(stmts: List[str]) -> List[str]:
@@ -485,8 +547,7 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
             fts = any(rec.get(c) != row.get(c) for c in FTS_SRC)
             upds.append(("update", rec, {"h": h, "fts": fts}))
         else:
-            new, old = _parse(rec.get("last_checked")), _parse(row.get("last_checked"))
-            if (new and old and new - old >= (TOUCH_AFTER_JOBS if db in MULTI_SOURCE else TOUCH_AFTER)) or (new and not old):
+            if touch_due(db, rec.get("last_checked"), row.get("last_checked")):
                 touches.append(("touch", rec, {}))
     served_pairs = {pair_key(row) for id_, row in existing.items() if id_ in cur}
     ctx_of = {rec["id"]: ctx for rec, ctx in ins}
@@ -572,8 +633,10 @@ def _sql_for(kind: str, shard: str, item: dict, ctx: dict,
     if kind == "touch":
         return ["UPDATE opportunities SET last_checked = %s WHERE id = %s%s;" % (lit(item["last_checked"]), i, guest)]
     if kind in ("update", "claim"):
-        sets = ", ".join("%s = %s" % (c, lit(item[c])) for c in ex.COLUMNS if c != "id")
-        sets += ", src = %s, h = %s" % (lit(shard), lit(ctx["h"]))
+        # ctx["cols"] (set_columns): only what costs nothing or changed; default every column.
+        cols = ctx.get("cols") or [c for c in ex.COLUMNS if c != "id"] + ["src", "h"]
+        vals = dict(item, src=shard, h=ctx["h"])
+        sets = ", ".join("%s = %s" % (c, lit(vals.get(c))) for c in cols)
         out = ["UPDATE opportunities SET %s WHERE id = %s%s;" % (sets, i, guest)]
         if needs_fts_delete(kind, ctx):
             out += fts_rowids.delete_sql(FTS_TABLE, i, fts_map.get(item["id"], []))
@@ -620,12 +683,14 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     st.meters = {name: (ledger.meter(ledger_key(shard, name), b, runs_per_day) if ledger
                         else write_ledger.unmetered(ledger_key(shard, name), b))
                  for name, b in st.budget.items()}
-    st.pools = {name: write_budget.Pool(m.budget, dry=dry_run, meter=m) for name, m in st.meters.items()}
+    st.pools = {name: write_budget.Pool(m.budget, prior=MODEL_PRIOR, dry=dry_run, meter=m,
+                                        probe=write_budget.PROBE_SHARE)
+                for name, m in st.meters.items()}
     if ledger is not None:
         st.ledger = ledger.state
     if dry_run:
-        log("d1 sync %s: dry run, real writes projected as est x %.1f (nothing sent)"
-            % (shard, write_budget.PRIOR_RATIO))
+        log("d1 sync %s: dry run, real writes projected as modeled x %.1f (nothing sent)"
+            % (shard, MODEL_PRIOR))
     now = now or datetime.now(timezone.utc)
     if rows is None:
         rows = shards.load_shard(shard)
@@ -660,16 +725,19 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
                 add_columns(client, title)
             if not dry_run:
                 client.query(title, SRC_INDEX)  # idempotent; a dry run (read-only) never writes
+                client.query(title, ex.DROP_UNUSED_INDEXES)  # idempotent, 0 rows written
             existing = _read_existing(client, title, shard, dry_run, is_home(db, shard))
             foreign = _read_foreign(client, title, sorted(set(r["id"] for r in routed[db]) - set(existing)),
                                     existing)
         else:
             existing, foreign = {}, set()
-        plans.append((db, title, _plan(db, shard, routed[db], existing, now, foreign, st, explained, force)))
+        cost = table_cost(client, title)  # after the index changes above
+        plans.append((db, title, existing, cost,
+                      _plan(db, shard, routed[db], existing, now, foreign, st, explained, force)))
     st.rows_read += getattr(client, "rows_read", 0) - read_before
     names = {"delete": "deleted", "update": "updated", "touch": "touched",
              "insert": "inserted", "claim": "claimed"}
-    for db, title, plan in plans:
+    for db, title, existing, cost, plan in plans:
         pool = budget_pool(db)
         skip_key = "skipped_budget_internships" if pool == INTERNSHIP_DB else "skipped_budget"
         if dry_run:
@@ -684,7 +752,12 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
                                           FTS_TABLE)  # a bounded read: in dry runs too, to report the real cost
             st.rows_read_fts_map += getattr(client, "rows_read", 0) - before
         home = is_home(db, shard)
-        ops = [(op_cost(kind, ctx), _sql_for(kind, shard, item, ctx, fts_map, home)) for kind, item, ctx in plan]
+        ops = []
+        for kind, item, ctx in plan:
+            if kind in ("update", "claim"):
+                ctx = dict(ctx, cols=set_columns(db, shard, item, existing.get(item["id"]), cost))
+            ops.append((op_cost(kind, ctx, cost, len(set(fts_map.get(item["id"], [])))),
+                        _sql_for(kind, shard, item, ctx, fts_map, home)))
 
         def sent(i: int, j: int, plan=plan, ops=ops, pool=pool) -> None:
             for k in range(i, j):
