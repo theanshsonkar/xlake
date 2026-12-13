@@ -21,6 +21,14 @@ on:
         description: "Admission cap per run"
         required: false
         default: "150"
+      max_checks:
+        description: "Boards verified per run (each is one read of the board's public API)"
+        required: false
+        default: "400"
+      check_offset:
+        description: "Start of the verification window in the candidate list (blank = week number x max_checks)"
+        required: false
+        default: ""
 
 concurrency:
   group: discovery-refresh-${{ github.ref }}
@@ -78,6 +86,8 @@ jobs:
           AWS_DEFAULT_REGION: ap-south-1
           MODE: ${{ github.event.inputs.admit_crawler_boards || 'write' }}
           MAX_ADMIT: ${{ github.event.inputs.max_admit || '150' }}
+          MAX_CHECKS: ${{ github.event.inputs.max_checks || '400' }}
+          CHECK_OFFSET: ${{ github.event.inputs.check_offset }}
         run: |
           mkdir -p out/crawler-boards
           CUTOFF=$(date -u -d '14 days ago' +%Y-%m-%d)
@@ -90,9 +100,11 @@ jobs:
           FLAG=""
           if [ "$MODE" = "write" ]; then FLAG="--write"; fi
           # Early-career is always required (admit_boards). Candidates are verified in a
-          # rotating window (week number) so every run checks different boards.
+          # rotating window (week number) so every run checks different boards; a manual
+          # dispatch can set the window to drain the backlog faster.
+          OFFSET="${CHECK_OFFSET:-$(( 10#$(date -u +%V) * MAX_CHECKS ))}"
           python3 -u -m pipeline.admit_boards --extra-candidates out/crawler-boards/all.jsonl \
-            --max-admit "$MAX_ADMIT" --max-checks 400 --check-offset "$(( 10#$(date -u +%V) * 400 ))" $FLAG
+            --max-admit "$MAX_ADMIT" --max-checks "$MAX_CHECKS" --check-offset "$OFFSET" $FLAG
 
       - name: Commit and push registry changes
         working-directory: ${{ github.workspace }}
