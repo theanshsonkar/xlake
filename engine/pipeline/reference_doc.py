@@ -15,7 +15,9 @@ may index it is ``indexable``.
 
 Document shape::
 
-  slug, id, category (shard name), title, organizer, official_url, apply_url,
+  slug, id, category (shard name), title, organizer, logo, official_url, apply_url,
+  logo         the organiser's http(s) logo (``rowshape.clean_logo``: never an
+               aggregator or job-board host), else None
   state        open | upcoming | closed | unverified (see ``doc_state``)
   predicted    True when the page is upcoming from a predicted next cycle
   facts        {name: {value, quote, url}} for deadline, opens, eligibility,
@@ -427,6 +429,7 @@ def reference_doc(row: dict, today: date, slug: Optional[str] = None) -> Optiona
         "category": shards.shard_of(row),
         "title": std["title"],
         "organizer": std["org"],
+        "logo": std["logo"],
         "official_url": std["url"],
         "apply_url": std["apply_url"],
         "state": state,
@@ -474,6 +477,7 @@ def index_entry(doc: dict, row: dict, lastmod: Optional[str]) -> dict:
         opens = (facts.get("opens") or {}).get("value")
     return {
         "slug": doc["slug"], "id": doc["id"], "title": doc.get("title"), "org": doc.get("organizer"),
+        "logo": doc.get("logo"),
         "state": doc["state"], "predicted": bool(doc.get("predicted")),
         "deadline": deadline, "opens": opens,
         "country": rowshape.to_standard(row).get("country"),
