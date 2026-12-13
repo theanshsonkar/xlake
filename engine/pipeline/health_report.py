@@ -55,13 +55,13 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
-from core import aggregators
+from core import aggregators, backends
 from core.aggregators import AGGREGATOR_HOSTS
 from core.paths import OPERATIONS_DIR
 from pipeline import benchmark_seeds, coverage
 from pipeline import deadline_audit
 from pipeline import export_d1
-from pipeline import sync_d1
+from pipeline import store, sync_d1
 
 HISTORY_PATH = os.path.join(OPERATIONS_DIR, "health_history.json")
 HISTORY_KEEP = 60
@@ -478,12 +478,16 @@ def main(argv=None, client=None):
     args = ap.parse_args(argv)
 
     if client is None:
-        token = sync_d1.clean_token(os.environ.get("CLOUDFLARE_API_TOKEN", ""))
-        account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
-        if not (token and account):
-            print("ERROR: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are required", file=sys.stderr)
+        # The serving store per DB (pipeline.store): D1, or Turso for XLAKE_TURSO_DBS.
+        try:
+            client = store.client_from_env()
+        except backends.ConfigError as error:
+            print("ERROR: {}".format(error), file=sys.stderr)
             return 2
-        client = sync_d1.Client(token, account)
+        if client is None:
+            print("ERROR: CLOUDFLARE_API_TOKEN (and CLOUDFLARE_ACCOUNT_ID) or TURSO_TOKEN are required",
+                  file=sys.stderr)
+            return 2
     now = datetime.now(timezone.utc)
     metrics, failures = collect(client, now.date(), now)
 

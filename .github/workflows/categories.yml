@@ -32,6 +32,11 @@ on:
         required: false
         type: boolean
         default: false
+      turso_dbs:
+        description: "Serving DBs on Turso for this run only (e.g. xlake-scholarships,xlake-jobs, all, or none). Blank = the repo variable XLAKE_TURSO_DBS"
+        required: false
+        type: string
+        default: ''
       generate_seeds:
         description: "Regenerate hub seeds first"
         required: false
@@ -78,6 +83,7 @@ jobs:
       timeout: ${{ matrix.timeout }}
       retire_force: ${{ inputs.retire_force }}
       dry_run: ${{ inputs.dry_run }}
+      turso_dbs: ${{ inputs.turso_dbs }}
       generate_seeds: ${{ inputs.generate_seeds }}
       d1_max_writes: ${{ matrix.d1_max_writes }}
       d1_max_internship_writes: ${{ matrix.d1_max_internship_writes }}

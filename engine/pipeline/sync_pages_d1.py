@@ -22,11 +22,12 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import fts_rowids, write_budget, write_ledger  # noqa: E402
+from core import backends, fts_rowids, write_budget, write_ledger  # noqa: E402
 from crawler import pagerow  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
-from pipeline.sync_d1 import (API, COST, TOUCH_AFTER, Client, D1Error, _parse, add_ledger_args,  # noqa: E402
-                              clean_token, ledger_from_args)
+from pipeline import store  # noqa: E402
+from pipeline.sync_d1 import (API, COST, TOUCH_AFTER, D1Error, _parse, add_ledger_args,  # noqa: E402
+                              ledger_from_args)
 
 COLUMNS = ("id", "url", "site", "title", "org", "kind", "tags", "status", "status_quote", "deadline",
            "summary", "language", "funding_date", "funding_quote", "funding_proof",
@@ -261,7 +262,8 @@ def sync(rows: List[dict], dead_ids: List[str], client, db: str = "xlake-communi
     ids = [r["id"] for r in rows] + list(dead_ids)
     read_before = getattr(client, "rows_read", 0)
     if not dry_run:
-        ensure_db(client, db)
+        if backends.of(client, db) == backends.D1:  # a Turso database is made outside the engine
+            ensure_db(getattr(client, "d1", client), db)
         for stmt in SCHEMA:
             client.query(db, stmt)
         existing = _read_existing(client, db, ids)
@@ -278,7 +280,9 @@ def sync(rows: List[dict], dead_ids: List[str], client, db: str = "xlake-communi
         # A bounded read (one pass of pages_fts), in dry runs too so they report the real cost.
         fts_map = fts_rowids.read_map(lambda sql, params: client.query(db, sql, params)[0], FTS_TABLE)
         st.rows_read_fts_map = getattr(client, "rows_read", 0) - before
-    key = "pages:%s" % db
+    backend = backends.of(client, db)
+    key = write_ledger.key_for("pages:%s" % db, backend)
+    max_writes = backends.scale_budget(max_writes, backend)
     meter = ledger.meter(key, max_writes, runs_per_day) if ledger else write_ledger.unmetered(key, max_writes)
     st.meter, st.budget = meter, meter.budget
     pool = write_budget.Pool(meter.budget, dry=dry_run, meter=meter)
@@ -319,13 +323,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     st = Stats()
     try:
         rows, dead = pagerow.rows_from_merged(Path(a.inp) / "pages-merged.jsonl")
-        token = clean_token(os.environ.get("CLOUDFLARE_API_TOKEN", ""))
-        client = Client(token, os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")) if token else None
+        client = store.client_from_env()
         pend = load_pending(a.pending)
         st = sync(rows, dead, client, a.db, a.dry_run, a.max_writes, pending_rows=pend,
                   ledger=ledger_from_args(a, client), runs_per_day=a.runs_per_day)
         if a.pending and client is not None and rows and (not a.dry_run or a.write_pending):
             write_pending(a.pending, st.pending)
+    except backends.ConfigError as e:  # never fall back to D1 for a DB meant for Turso
+        print("::error::pages sync: %s" % e)
+        return 1
     except Exception as e:  # never fail the workflow
         print("::warning::pages sync aborted: %s" % e)
     print(st.line(a.dry_run))

@@ -599,10 +599,10 @@ class FtsDeleteByRowidTest(unittest.TestCase):
         self.run_sync([job(1), job(2)])
         self.c.rows_read = 0
         s = self.run_sync([job(1, title="Platform Engineer")])
-        # read phase: 2 owned rows + the index list (4 rows) of both DBs; map: 2 FTS rows;
-        # writes: the one chunk sent
-        self.assertEqual((s.rows_read, s.rows_read_fts_map, s.rows_read_writes), (10, 2, 1))
-        self.assertIn("rows_read=10 rows_read_fts_map=2 rows_read_writes=1", s.line(JSHARD))
+        # read phase: 2 owned rows + the table check (1 row) and index list (4 rows) of both
+        # DBs; map: 2 FTS rows; writes: the one chunk sent
+        self.assertEqual((s.rows_read, s.rows_read_fts_map, s.rows_read_writes), (12, 2, 1))
+        self.assertIn("rows_read=12 rows_read_fts_map=2 rows_read_writes=1", s.line(JSHARD))
 
 
 class RealWriteBudgetTest(unittest.TestCase):

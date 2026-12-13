@@ -56,6 +56,11 @@ on:
         required: false
         type: number
         default: 2000
+      turso_dbs:
+        description: "Serving DBs on Turso for this run only (e.g. xlake-scholarships,xlake-jobs, all, or none). Blank = the repo variable XLAKE_TURSO_DBS (core/backends.py)"
+        required: false
+        type: string
+        default: ''
       d1_runs_per_day:
         description: "Scheduled runs per UTC day. The D1 write ledger caps this category's writes per day at d1_max_writes x this, so a late or hand-dispatched run the same day gets only the remainder (core/write_ledger)."
         required: false
@@ -244,6 +249,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+          XLAKE_TURSO_DBS: ${{ inputs.turso_dbs || vars.XLAKE_TURSO_DBS }}
+          TURSO_BUDGET_MULTIPLIER: ${{ vars.TURSO_BUDGET_MULTIPLIER }}
         run: |
           FORCE=""
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
@@ -267,6 +275,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+          XLAKE_TURSO_DBS: ${{ inputs.turso_dbs || vars.XLAKE_TURSO_DBS }}
+          TURSO_BUDGET_MULTIPLIER: ${{ vars.TURSO_BUDGET_MULTIPLIER }}
         run: |
           FORCE=""
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
@@ -288,6 +299,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+          XLAKE_TURSO_DBS: ${{ inputs.turso_dbs || vars.XLAKE_TURSO_DBS }}
+          TURSO_BUDGET_MULTIPLIER: ${{ vars.TURSO_BUDGET_MULTIPLIER }}
         run: |
           FORCE=""
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
@@ -301,6 +315,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+          XLAKE_TURSO_DBS: ${{ inputs.turso_dbs || vars.XLAKE_TURSO_DBS }}
+          TURSO_BUDGET_MULTIPLIER: ${{ vars.TURSO_BUDGET_MULTIPLIER }}
         run: python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" --dry-run
 
       - name: Commit operational files

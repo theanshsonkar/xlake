@@ -28,13 +28,26 @@ creates it first).
 Its own writes: one UPSERT per sent chunk on a WITHOUT ROWID table writes 1 row; each is
 recorded with its chunk (``SELF_COST``), so the account cap counts them.
 
+Backends (core.backends): a key that starts with ``turso:`` (``key_for``) is a pool on
+Turso. The account cap is per backend: D1 keys share ``ACCOUNT_DAILY_CAP`` (95k), Turso
+keys share ``TURSO_DAILY_CAP`` (300k of its ~330k/day free share; env
+``TURSO_ACCOUNT_DAILY_CAP``), and each backend's total sums only its own keys. The ledger
+itself stays on D1, so a Turso chunk's ledger UPSERT is a D1 write: it is recorded in the
+same statement under the D1 key ``SELF_KEY_TURSO`` (2 rows: ``SELF_COST_TURSO``), and D1's
+cap counts it.
+
 Pure: the caller passes ``query(sql, params) -> rows`` bound to ``DB`` (as core.fts_rowids).
 """
 from __future__ import annotations
 
 import os
+import sys
 from datetime import datetime, timezone
 from typing import Callable, Dict, List, NamedTuple, Optional
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from core import backends  # noqa: E402
 
 DB = "xlake-community"
 TABLE = "write_ledger"
@@ -45,6 +58,11 @@ SCHEMA = ("CREATE TABLE IF NOT EXISTS write_ledger (day TEXT NOT NULL, key TEXT 
 ACCOUNT_DAILY_CAP = 95_000
 ACCOUNT_CAP_ENV = "D1_ACCOUNT_DAILY_CAP"
 SELF_COST = 1  # rows one ledger UPSERT writes; recorded with the chunk it follows
+TURSO_PREFIX = backends.TURSO + ":"
+TURSO_DAILY_CAP = 300_000
+TURSO_CAP_ENV = "TURSO_ACCOUNT_DAILY_CAP"
+SELF_KEY_TURSO = "ledger:turso"  # D1 key: the ledger writes made for Turso keys
+SELF_COST_TURSO = 2  # rows the two-row UPSERT of a Turso chunk writes (on D1)
 
 OFF, OK, UNAVAILABLE = "off", "ok", "unavailable"
 
@@ -53,11 +71,25 @@ Query = Callable[[str, list], List[dict]]
 READ_SQL = "SELECT key, written FROM write_ledger WHERE day = ?"
 ADD_SQL = ("INSERT INTO write_ledger (day, key, written) VALUES (?, ?, ?) "
            "ON CONFLICT(day, key) DO UPDATE SET written = written + excluded.written")
+ADD2_SQL = ("INSERT INTO write_ledger (day, key, written) VALUES (?, ?, ?), (?, ?, ?) "
+            "ON CONFLICT(day, key) DO UPDATE SET written = written + excluded.written")
 
 
 class Spent(NamedTuple):
     key: int    # real rows written today under this key
-    total: int  # real rows written today under every key
+    total: int  # real rows written today under every key of the same backend
+
+
+def backend_of(key: str) -> str:
+    return backends.TURSO if key.startswith(TURSO_PREFIX) else backends.D1
+
+
+def key_for(key: str, backend: str) -> str:
+    """A D1 ledger key as the key of the same pool on ``backend``: unchanged on D1;
+    on Turso ``d1:<shard>:<pool>`` -> ``turso:<shard>:<pool>``, ``ref:x`` -> ``turso:ref:x``."""
+    if backend != backends.TURSO or key.startswith(TURSO_PREFIX):
+        return key
+    return TURSO_PREFIX + (key[3:] if key.startswith("d1:") else key)
 
 
 def utc_day(now: Optional[datetime] = None) -> str:
@@ -67,10 +99,10 @@ def utc_day(now: Optional[datetime] = None) -> str:
     return now.strftime("%Y-%m-%d")
 
 
-def account_cap_from_env(default: int = ACCOUNT_DAILY_CAP) -> int:
-    """D1_ACCOUNT_DAILY_CAP when it is a non-negative integer, else ``default``."""
+def account_cap_from_env(default: int = ACCOUNT_DAILY_CAP, env: str = ACCOUNT_CAP_ENV) -> int:
+    """D1_ACCOUNT_DAILY_CAP (or ``env``) when it is a non-negative integer, else ``default``."""
     try:
-        v = int((os.environ.get(ACCOUNT_CAP_ENV) or "").strip())
+        v = int((os.environ.get(env) or "").strip())
     except ValueError:
         return default
     return v if v >= 0 else default
@@ -81,12 +113,28 @@ def read_day(query: Query, day: str) -> Dict[str, int]:
     return {str(r["key"]): int(r["written"] or 0) for r in query(READ_SQL, [day])}
 
 
+def turso_cap_from_env() -> int:
+    return account_cap_from_env(TURSO_DAILY_CAP, TURSO_CAP_ENV)
+
+
 def spent(day_rows: Dict[str, int], key: str) -> Spent:
-    return Spent(day_rows.get(key, 0), sum(day_rows.values()))
+    b = backend_of(key)
+    return Spent(day_rows.get(key, 0), sum(v for k, v in day_rows.items() if backend_of(k) == b))
 
 
 def add(query: Query, day: str, key: str, n: int) -> None:
     query(ADD_SQL, [day, key, int(n)])
+
+
+def record(query: Query, day: str, key: str, n: int) -> int:
+    """Record a chunk's ``n`` rows and the ledger's own write; -> rows added under ``key``.
+    A D1 key carries its own UPSERT (``SELF_COST``); a Turso key's UPSERT is a D1 write, so
+    it goes to the D1 key ``SELF_KEY_TURSO`` in the same statement."""
+    if backend_of(key) == backends.TURSO:
+        query(ADD2_SQL, [day, key, int(n), day, SELF_KEY_TURSO, SELF_COST_TURSO])
+        return int(n)
+    add(query, day, key, int(n) + SELF_COST)
+    return int(n) + SELF_COST
 
 
 def room(s: Spent, daily_cap: int, account_cap: int) -> int:
@@ -106,14 +154,19 @@ class Ledger:
     """One run's view of the ledger. Reads happen when a meter is made; nothing at init."""
 
     def __init__(self, query: Query, dry: bool = False, account_cap: int = ACCOUNT_DAILY_CAP,
-                 now: Optional[datetime] = None, log=print):
+                 now: Optional[datetime] = None, log=print, turso_cap: int = TURSO_DAILY_CAP):
         self.query = query
         self.dry = dry
-        self.account_cap = account_cap
+        self.account_cap = account_cap  # D1
+        self.turso_cap = turso_cap
         self.day = utc_day(now)
         self.log = log
         self.state = OK  # OK -> UNAVAILABLE on the first failure; never back
         self._table = False  # created (or seen) in this run
+
+    def cap(self, key: str) -> int:
+        """The account cap of the backend ``key`` is on."""
+        return self.turso_cap if backend_of(key) == backends.TURSO else self.account_cap
 
     def _fail(self, what: str, e: Exception) -> None:
         if self.state == OK:
@@ -143,15 +196,15 @@ class Ledger:
             self._fail("create", e)
             return None
 
-    def add(self, key: str, n: int) -> bool:
+    def add(self, key: str, n: int) -> Optional[int]:
+        """Record ``n`` rows under ``key``; -> rows added under it, None when not recorded."""
         if self.dry or self.state != OK:
-            return False
+            return None
         try:
-            add(self.query, self.day, key, n + SELF_COST)
-            return True
+            return record(self.query, self.day, key, n)
         except Exception as e:
             self._fail("record", e)
-            return False
+            return None
 
     def meter(self, key: str, per_run: int, runs_per_day: int = 1) -> "Meter":
         return Meter(key, per_run, per_run * max(1, runs_per_day), self)
@@ -177,23 +230,24 @@ class Meter:
             return
         self.state = OK
         self.spent = self.latest = spent(rows, key)
-        self.budget = effective(per_run, daily_cap, ledger.account_cap, self.spent)
+        self.budget = effective(per_run, daily_cap, ledger.cap(key), self.spent)
 
     def written(self, n: int) -> Optional[int]:
         """Record ``n`` real rows just written; -> rows this key may still write today
         (re-read, so other legs count), or None when unknown (off, dry, unavailable)."""
         if self.state != OK or self.ledger is None or self.ledger.dry:
             return None
-        if not self.ledger.add(self.key, n):
+        added = self.ledger.add(self.key, n)
+        if added is None:
             self.state = UNAVAILABLE
             return None
-        self.recorded += n + SELF_COST
+        self.recorded += added
         rows = self.ledger.read()
         if rows is None:
             self.state = UNAVAILABLE
             return None
         self.latest = spent(rows, self.key)
-        return room(self.latest, self.daily_cap, self.ledger.account_cap)
+        return room(self.latest, self.daily_cap, self.ledger.cap(self.key))
 
     def fields(self, suffix: str = "") -> str:
         """Summary-line fields (spent as read at the start); ``suffix`` tells two pools apart."""

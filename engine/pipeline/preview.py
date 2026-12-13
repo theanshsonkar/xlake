@@ -33,11 +33,11 @@ from typing import Any, Dict, List, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import lifecycle, shards  # noqa: E402
+from core import backends, lifecycle, shards  # noqa: E402
 from core.paths import DATA_ROOT  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
-from pipeline import sync_d1  # noqa: E402
+from pipeline import store, sync_d1  # noqa: E402
 
 DEFAULT_OUT_DIR = os.path.join(DATA_ROOT, "preview")
 _GATE_META = ("served", "served_official_over_aggregator")
@@ -48,6 +48,10 @@ class ReadOnlyD1:
 
     def __init__(self, client):
         self._c = client
+
+    def backend(self, db: str) -> str:
+        """The wrapped client's store for ``db`` (budgets and ledger keys follow it)."""
+        return backends.of(self._c, db)
 
     def query(self, db: str, sql: str, params: Optional[list] = None):
         if not sql.lstrip().upper().startswith("SELECT"):
@@ -72,12 +76,13 @@ class ReadOnlySupabase:
 
 
 def d1_client_from_env():
-    """-> (client|None, note). Same token cleaning as pipeline.sync_d1."""
-    raw = os.environ.get("CLOUDFLARE_API_TOKEN", "")
-    token = sync_d1.clean_token(raw)
-    if not token:
-        return None, "no usable CLOUDFLARE_API_TOKEN: D1 plan skipped (gate counts still shown)"
-    return ReadOnlyD1(sync_d1.Client(token, os.environ.get("CLOUDFLARE_ACCOUNT_ID", ""))), ""
+    """-> (client|None, note). The serving store as the syncs see it (pipeline.store: D1,
+    or Turso for the DBs in XLAKE_TURSO_DBS), read-only. A Turso DB without its token is
+    an error, never a silent D1 read (pipeline.store)."""
+    client = store.client_from_env()
+    if client is None:
+        return None, "no usable CLOUDFLARE_API_TOKEN or TURSO_TOKEN: store plan skipped (gate counts still shown)"
+    return ReadOnlyD1(client), ""
 
 
 def supabase_client_from_env():
@@ -261,7 +266,11 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     names = [a.shard] if a.shard else [n for n in shards.ALL_SHARDS
                                        if os.path.exists(shards.shard_path(n, a.shards_dir))]
-    d1, d1_note = (None, "skipped (--no-d1)") if a.no_d1 else d1_client_from_env()
+    try:
+        d1, d1_note = (None, "skipped (--no-d1)") if a.no_d1 else d1_client_from_env()
+    except backends.ConfigError as e:
+        print("::error::preview: %s" % e)
+        return 1
     sb, sb_note = (None, "skipped (--no-supabase)") if a.no_supabase else supabase_client_from_env()
     results = run(names, a.shards_dir, d1, d1_note, sb, sb_note, a.sample)
 

@@ -47,6 +47,10 @@ on:
         description: "One-off D1 internships-DB write budget (real rows written) for this run's leg (blank = the leg's daily default)"
         required: false
         default: ""
+      turso_dbs:
+        description: "Serving DBs on Turso for this run only (e.g. xlake-scholarships,xlake-jobs, all, or none). Blank = the repo variable XLAKE_TURSO_DBS. Turso budgets are the D1 ones x TURSO_BUDGET_MULTIPLIER"
+        required: false
+        default: ""
 
 concurrency:
   group: xlake-lake-writer
@@ -194,7 +198,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+          XLAKE_TURSO_DBS: ${{ inputs.turso_dbs || vars.XLAKE_TURSO_DBS }}
+          TURSO_BUDGET_MULTIPLIER: ${{ vars.TURSO_BUDGET_MULTIPLIER }}
         run: |
+          # A DB on Turso (XLAKE_TURSO_DBS) gets these x TURSO_BUDGET_MULTIPLIER (default 3) under its
+          # own 300k/day cap (core/backends, core/write_ledger); the numbers below are the D1 ones.
           # Daily D1 write budgets per leg, in REAL rows written (as D1 reports them, indexes and
           # FTS included; sync_d1 stops a pool before a chunk would cross it).
           # B = jobs DB, BI = internships DB (separate, so internships never wait on jobs).
@@ -233,6 +242,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+          XLAKE_TURSO_DBS: ${{ inputs.turso_dbs || vars.XLAKE_TURSO_DBS }}
+          TURSO_BUDGET_MULTIPLIER: ${{ vars.TURSO_BUDGET_MULTIPLIER }}
         run: |
           # Same budgets as the live step above.
           case "$P" in

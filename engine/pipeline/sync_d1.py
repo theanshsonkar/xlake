@@ -9,6 +9,10 @@ home DBs, see ``home_dbs``), and never fails the leg. Budgets are
 in rows written as D1 reports them, enforced while sending (core.write_budget), and are
 daily caps per pool held in the D1 write ledger (core.write_ledger; ``--runs-per-day``,
 ``--account-daily-cap``).
+
+The store is D1 or Turso per database (pipeline.store, core.backends: ``XLAKE_TURSO_DBS``);
+the names "D1" and "d1" below stand for whichever store a DB is on, and a DB on Turso has
+its own budget pools (``budget_pool``), ledger keys and account cap.
 """
 from __future__ import annotations
 
@@ -27,7 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, d1_write_cost, fts_rowids, lifecycle, removal_guard, roles, shards, write_budget, write_ledger  # noqa: E402
+from core import aggregators, backends, d1_write_cost, fts_rowids, lifecycle, removal_guard, roles, shards, write_budget, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
@@ -195,7 +199,7 @@ class Stats:
 
     @property
     def reported(self) -> int:
-        return 0 if self.dry else self.written("main") + self.written(INTERNSHIP_DB)
+        return 0 if self.dry else sum(p.written for p in self.pools.values())
 
     def ratio(self, pool: str) -> str:
         """Reported / estimated writes seen this run (live), else the prior the plan used."""
@@ -214,16 +218,22 @@ class Stats:
         if self.dry:
             out += " projected_writes=%d projected_writes_internships=%d" % (
                 self.written("main"), self.written(INTERNSHIP_DB))
+        for pool in sorted(p for p in self.pools if p not in ("main", INTERNSHIP_DB)):
+            sfx = pool_suffix(pool)
+            out += " budget%s=%d %s%s=%d write_ratio%s=%s" % (
+                sfx, self.budget.get(pool, 0), "projected_writes" if self.dry else "reported_writes", sfx,
+                self.written(pool), sfx, self.ratio(pool))
         out += " ledger=%s" % self.ledger
-        for pool, suffix in (("main", ""), (INTERNSHIP_DB, "_internships")):
-            if pool in self.meters:
-                out += " " + self.meters[pool].fields(suffix)
+        for pool in sorted(self.meters, key=lambda p: (p not in ("main", INTERNSHIP_DB), p)):
+            out += " " + self.meters[pool].fields(pool_suffix(pool))
         return out
 
 
 def ledger_key(shard: str, pool: str) -> str:
-    """The write-ledger key of one budget pool of one shard's sync."""
-    return "d1:%s:%s" % (shard, pool)
+    """The write-ledger key of one budget pool of one shard's sync: ``d1:<shard>:main``;
+    a pool on Turso (``main@turso``) is ``turso:<shard>:main`` (core.write_ledger.key_for)."""
+    base, _, backend = pool.partition("@")
+    return write_ledger.key_for("d1:%s:%s" % (shard, base), backend or backends.D1)
 
 
 def open_ledger(client, dry_run: bool, account_cap: int = write_ledger.ACCOUNT_DAILY_CAP,
@@ -232,7 +242,8 @@ def open_ledger(client, dry_run: bool, account_cap: int = write_ledger.ACCOUNT_D
     if client is None:
         return None
     return write_ledger.Ledger(lambda sql, params: client.query(write_ledger.DB, sql, params)[0],
-                               dry=dry_run, account_cap=account_cap, log=log)
+                               dry=dry_run, account_cap=account_cap, log=log,
+                               turso_cap=write_ledger.turso_cap_from_env())
 
 
 def add_ledger_args(ap: argparse.ArgumentParser) -> None:
@@ -249,10 +260,23 @@ def ledger_from_args(a: argparse.Namespace, client, log=print) -> Optional[write
     return open_ledger(client, a.dry_run, cap, log)
 
 
-def budget_pool(db: str) -> str:
+def budget_pool(db: str, backend: str = backends.D1) -> str:
     """The write budget a DB's ops are charged to: the internships DB has its own;
-    every other DB (jobs, categories) shares the main one."""
-    return INTERNSHIP_DB if db == INTERNSHIP_DB else "main"
+    every other DB (jobs, categories) shares the main one. Pools are per backend: a DB on
+    Turso spends ``<pool>@turso`` (its own budget, ledger key and account cap)."""
+    base = INTERNSHIP_DB if db == INTERNSHIP_DB else "main"
+    return base if backend == backends.D1 else "%s@%s" % (base, backend)
+
+
+def pool_base(pool: str) -> str:
+    return pool.partition("@")[0]
+
+
+def pool_suffix(pool: str) -> str:
+    """Summary-line suffix of a pool: main '', internships '_internships', main@turso
+    '_turso', internships@turso '_internships_turso'."""
+    base, _, backend = pool.partition("@")
+    return ("" if base == "main" else "_" + base) + ("_" + backend if backend else "")
 
 
 def _norm(v: Any) -> str:
@@ -658,6 +682,24 @@ JOB_SHARD_WRITE_ORDER = ("internships", "jobs")
 SYNC_COLUMNS = ("src", "h")  # sync bookkeeping (owner, row hash)
 
 
+TABLE_SQL = "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?"
+
+
+def ensure_table(client, title: str, dry_run: bool, log=print) -> bool:
+    """Does ``opportunities`` exist in ``title`` (after this call)? A new, empty database
+    (a first sync into Turso) has no table: a live run creates it from the export schema
+    (export_d1.SCHEMA; add_columns and SRC_INDEX follow), a dry run creates nothing and
+    plans every shard row as an insert. One small read either way."""
+    if client.query(title, TABLE_SQL, ["opportunities"])[0]:
+        return True
+    if dry_run:
+        log("d1 sync: %s has no opportunities table yet: every row is planned as an insert" % title)
+        return False
+    client.query(title, ex.SCHEMA)
+    log("d1 sync: created the opportunities schema in %s (empty database)" % title)
+    return True
+
+
 def add_columns(client, title: str) -> None:
     """Add the columns an older table lacks (sync bookkeeping, then export_d1.ADDED_COLUMNS),
     one ALTER each; a column that is already there is fine. Live runs only: a dry run never writes."""
@@ -667,6 +709,26 @@ def add_columns(client, title: str) -> None:
         except D1Error as e:
             if "duplicate column" not in str(e).lower():
                 raise
+
+
+def open_pools(st: Stats, shard: str, needed: List[str], max_writes: int, max_internship_writes: int,
+               dry_run: bool, ledger: Optional[write_ledger.Ledger], runs_per_day: int) -> None:
+    """One budget pool (and ledger meter) per pool this run may spend: the two D1 pools
+    always (the summary line reports them), plus each Turso pool a target DB needs, with
+    its per-run budget scaled (core.backends.scale_budget)."""
+    names = ["main", INTERNSHIP_DB] + sorted(set(needed) - {"main", INTERNSHIP_DB})
+    for name in names:
+        base, _, backend = name.partition("@")
+        per_run = max_writes if base == "main" else max_internship_writes
+        st.budget[name] = backends.scale_budget(per_run, backend or backends.D1)
+        key = ledger_key(shard, name)
+        m = (ledger.meter(key, st.budget[name], runs_per_day) if ledger
+             else write_ledger.unmetered(key, st.budget[name]))
+        st.meters[name] = m
+        st.pools[name] = write_budget.Pool(m.budget, prior=MODEL_PRIOR, dry=dry_run, meter=m,
+                                           probe=write_budget.PROBE_SHARE)
+    if ledger is not None:
+        st.ledger = ledger.state
 
 
 def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MAX_WRITES,
@@ -680,14 +742,6 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     st = stats or Stats()
     st.budget = {"main": max_writes, INTERNSHIP_DB: max_internship_writes}
     st.dry = dry_run
-    st.meters = {name: (ledger.meter(ledger_key(shard, name), b, runs_per_day) if ledger
-                        else write_ledger.unmetered(ledger_key(shard, name), b))
-                 for name, b in st.budget.items()}
-    st.pools = {name: write_budget.Pool(m.budget, prior=MODEL_PRIOR, dry=dry_run, meter=m,
-                                        probe=write_budget.PROBE_SHARE)
-                for name, m in st.meters.items()}
-    if ledger is not None:
-        st.ledger = ledger.state
     if dry_run:
         log("d1 sync %s: dry run, real writes projected as modeled x %.1f (nothing sent)"
             % (shard, MODEL_PRIOR))
@@ -713,6 +767,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
         targets = list(home_dbs(shard))
     else:
         targets += [db for db in home_dbs(shard) if db not in targets]
+    open_pools(st, shard, [budget_pool(db, backends.of(client, db_title(db))) for db in targets],
+               max_writes, max_internship_writes, dry_run, ledger, runs_per_day)
     if not any(routed[n] for n in targets):
         log("d1 sync %s: shard serves 0 rows, treating as failed read; nothing synced" % shard)
         return st
@@ -720,26 +776,26 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     read_before = getattr(client, "rows_read", 0)
     for db in targets:
         title = db_title(db)
-        if client is not None:
+        exists = client is not None and ensure_table(client, title, dry_run, log)
+        if exists:
             if not dry_run:
                 add_columns(client, title)
-            if not dry_run:
                 client.query(title, SRC_INDEX)  # idempotent; a dry run (read-only) never writes
                 client.query(title, ex.DROP_UNUSED_INDEXES)  # idempotent, 0 rows written
             existing = _read_existing(client, title, shard, dry_run, is_home(db, shard))
             foreign = _read_foreign(client, title, sorted(set(r["id"] for r in routed[db]) - set(existing)),
                                     existing)
         else:
-            existing, foreign = {}, set()
-        cost = table_cost(client, title)  # after the index changes above
+            existing, foreign = {}, set()  # no client, or a dry run on an empty DB: all new
+        cost = table_cost(client if exists else None, title)  # after the index changes above
         plans.append((db, title, existing, cost,
                       _plan(db, shard, routed[db], existing, now, foreign, st, explained, force)))
     st.rows_read += getattr(client, "rows_read", 0) - read_before
     names = {"delete": "deleted", "update": "updated", "touch": "touched",
              "insert": "inserted", "claim": "claimed"}
     for db, title, existing, cost, plan in plans:
-        pool = budget_pool(db)
-        skip_key = "skipped_budget_internships" if pool == INTERNSHIP_DB else "skipped_budget"
+        pool = budget_pool(db, backends.of(client, title))
+        skip_key = "skipped_budget_internships" if pool_base(pool) == INTERNSHIP_DB else "skipped_budget"
         if dry_run:
             dels = [item for kind, item, _ in plan if kind == "delete"][:PRINT_CAP]
             for item in dels:
@@ -761,7 +817,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
 
         def sent(i: int, j: int, plan=plan, ops=ops, pool=pool) -> None:
             for k in range(i, j):
-                st.spent[pool] += ops[k][0]
+                st.spent[pool_base(pool)] += ops[k][0]
                 st.est += ops[k][0]
                 st.c[names[plan[k][0]]] += 1
 
@@ -829,13 +885,19 @@ def main(argv: Optional[List[str]] = None) -> int:
         # Shape only, never the value: helps fix a badly pasted secret.
         print("::warning::CLOUDFLARE_API_TOKEN is set but not usable (lines=%d, line lengths=%s; "
               "expected one line of ~40 letters/digits)" % (len(raw.splitlines()), [len(x) for x in raw.splitlines()]))
-    if not token and a.dry_run:
-        print("d1 sync %s: no usable token - cannot read D1, so no plan (nothing written)" % a.shard)
+    from pipeline import store  # store imports this module
+    try:
+        client = store.client_from_env()
+    except backends.ConfigError as e:  # never fall back to D1 for a DB meant for Turso
+        print("::error::d1 sync %s: %s" % (a.shard, e))
+        return 1
+    if client is None and a.dry_run:
+        print("d1 sync %s: no usable token - cannot read the store, so no plan (nothing written)" % a.shard)
         return 0
-    if not token and not a.dry_run:
-        print("d1 sync skipped: no CLOUDFLARE_API_TOKEN")
+    if client is None:
+        print("d1 sync skipped: no CLOUDFLARE_API_TOKEN or TURSO_TOKEN")
         return 0
-    client = Client(token, os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")) if token else None
+    print(client.describe())
     st = Stats()
     try:
         sync(a.shard, client, a.dry_run, a.max_writes, stats=st, force=a.force,

@@ -40,11 +40,11 @@ from typing import Any, Callable, Dict, List, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import lifecycle, shards, write_ledger  # noqa: E402
+from core import backends, lifecycle, shards, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from pipeline import reference_doc as rd  # noqa: E402
-from pipeline import sync_d1  # noqa: E402
+from pipeline import store, sync_d1  # noqa: E402
 
 WITHDRAWN = "withdrawn"
 # Estimated D1 rows written per operation: the row plus its index entries
@@ -304,7 +304,9 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
                 raise
             st.d1 = "no_table"
     st.rows_read += getattr(client, "rows_read", 0) - read_before
-    key = "ref:%s" % shard
+    backend = backends.of(client, title)
+    key = write_ledger.key_for("ref:%s" % shard, backend)
+    max_writes = backends.scale_budget(max_writes, backend)
     meter = ledger.meter(key, max_writes, runs_per_day) if ledger else write_ledger.unmetered(key, max_writes)
     st.meter = meter
     if ledger is not None:
@@ -347,11 +349,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
     if not a.shard:
         ap.error("--shard is required")
-    token = sync_d1.clean_token(os.environ.get("CLOUDFLARE_API_TOKEN", ""))
-    if not token and not a.dry_run:
-        print("ref sync skipped: no CLOUDFLARE_API_TOKEN")
+    try:
+        client = store.client_from_env()
+    except backends.ConfigError as e:  # never fall back to D1 for a DB meant for Turso
+        print("::error::ref sync %s: %s" % (a.shard, e))
+        return 1
+    if client is None and not a.dry_run:
+        print("ref sync skipped: no CLOUDFLARE_API_TOKEN or TURSO_TOKEN")
         return 0
-    client = sync_d1.Client(token, os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")) if token else None
+    if client is not None:
+        print(client.describe())
     st = Stats()
     try:
         sync(a.shard, client, a.dry_run, a.max_writes, stats=st, force=a.force,

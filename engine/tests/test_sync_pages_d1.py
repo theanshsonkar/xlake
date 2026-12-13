@@ -129,7 +129,7 @@ class T(unittest.TestCase):
                 {"final_url": "https://a.org/%d" % i, "outcome": "ok", "title": "T%d" % i, "type_guess": "grant",
                  "fetched_at": "2026-11-15T00:00:00+00:00"}) + "\n" for i in range(6)))
             env = {"CLOUDFLARE_API_TOKEN": "t" * 40, "CLOUDFLARE_ACCOUNT_ID": "a"}
-            with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sp, "Client", lambda *a: fake), \
+            with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sp.store.sync_d1, "Client", lambda *a: fake), \
                     redirect_stdout(io.StringIO()):
                 # a dry run projects each insert at 9 x PRIOR_RATIO (2.5) -> 23 real: 69 admits 3 of 6
                 sp.main(["--in", d, "--pending", pd, "--dry-run", "--max-writes", "69"])
