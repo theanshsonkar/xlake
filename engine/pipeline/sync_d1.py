@@ -256,15 +256,23 @@ def pair_key(rec: dict) -> Tuple[str, str]:
     return _norm(rec.get("org")), _norm(rec.get("title"))
 
 
-def interleave(a: List, b: List) -> List:
-    """a[0], b[0], a[1], b[1], ... then the rest of the longer list. Budgets send a prefix
-    of the plan, so updates (fresher facts on served rows) and inserts (new rows) share
-    every day's budget instead of inserts waiting until the update backlog is gone."""
+def interleave(*lists: List) -> List:
+    """Round robin: a[0], b[0], c[0], a[1], ... skipping a list once it runs out. Budgets
+    send a prefix of the plan, so inserts (new rows), scope removals and updates (fresher
+    facts on served rows) share every day's budget instead of one waiting on another's
+    backlog."""
     out: List = []
-    for x, y in zip(a, b):
-        out += [x, y]
-    n = min(len(a), len(b))
-    return out + a[n:] + b[n:]
+    for i in range(max((len(x) for x in lists), default=0)):
+        out += [x[i] for x in lists if i < len(x)]
+    return out
+
+
+# Product-scope serving rules (publish_supabase: senior jobs, non-tech jobs and
+# internships). Removing a row they withhold is not urgent for correctness (the row is
+# still a real, live posting), so these deletes share the budget with inserts and updates
+# instead of going first: a large rule change drains a little every run and never starves
+# new rows. Every other delete (missing, closed, other rules) still goes first.
+SCOPE_REASONS = ("non_tech", "senior_job")
 
 
 EARLY_LEVELS = ("intern", "entry", "early_career")
@@ -437,9 +445,10 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
           now: datetime, foreign: Optional[set] = None, st: Optional["Stats"] = None,
           explained: Optional[Dict[str, Tuple[str, str]]] = None,
           force: bool = False, home: Optional[bool] = None) -> List[Tuple[str, dict, dict]]:
-    """-> ordered [(kind, rec_or_row, ctx)] : deletes, claims, touches, then updates and
-    inserts alternating (``interleave``), so a budget stop never starves new rows behind
-    an update backlog. ``home`` (default: ``is_home(db, shard)``): only a home writer
+    """-> ordered [(kind, rec_or_row, ctx)] : deletes (except scope removals), claims,
+    touches, then inserts, scope removals (``SCOPE_REASONS``) and updates in round robin
+    (``interleave``), so a budget stop never starves new rows behind an update or removal
+    backlog. ``home`` (default: ``is_home(db, shard)``): only a home writer
     deletes or claims unowned (src IS NULL) rows or counts them as owned."""
     if home is None:
         home = is_home(db, shard)
@@ -512,12 +521,16 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
                 st.c["guarded_deletes"] = st.c.get("guarded_deletes", 0) + guarded
             guarded_dels = []
     dels = applied + guarded_dels
+    in_scope = {d[1]["id"] for d in dels
+                if removal_guard.reason_key(explained.get(d[1]["id"], ("", ""))[1]) in SCOPE_REASONS}
+    scope = [d for d in dels if d[1]["id"] in in_scope]
+    first = [d for d in dels if d[1]["id"] not in in_scope]
     if st is not None:
         st.plan.append(dict(db=db, existing=len(existing), current=len(cur), owned=owned,
                             insert=len(ins), update=len(upds), claim=len(claims),
                             touch=len(touches), delete=len(dels), guarded=guarded,
                             delete_split=sp.format(guarded), guarded_sample=sample))
-    return dels + claims + touches + interleave(upds, ins)
+    return first + claims + touches + interleave(ins, scope, upds)
 
 
 GUARDED_SAMPLE = 8

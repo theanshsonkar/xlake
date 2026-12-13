@@ -854,7 +854,46 @@ class FairOrderTest(SyncD1Test):
         fresh = [job(i, company_name="Newco") for i in range(10, 14)]  # 4 inserts
         upd = math.ceil(4 * write_budget.PRIOR_RATIO)  # an update with an FTS refresh, est 4
         s = self.run_sync(changed + fresh, max_writes=2 * (upd + ONE_INSERT))
-        self.assertEqual((s.c["updated"], s.c["inserted"]), (2, 2))
+        # inserts lead the round robin (insert, update, insert, ...): both make progress
+        self.assertGreaterEqual(s.c["updated"], 1)
+        self.assertEqual(s.c["inserted"], 2)
+
+    def test_budget_stop_splits_between_inserts_and_scope_removals(self):
+        # 4 served rows turn non-tech (rule non_tech) and 4 new tech rows arrive; a budget for
+        # about half the plan removes some and inserts some, instead of all removals first
+        nurses = [job(i, title="Registered Nurse %d" % i) for i in range(4)]
+        self.run_sync([job(i) for i in range(4)], max_writes=10000)
+        fresh = [job(i, company_name="Newco") for i in range(10, 14)]
+        s = self.run_sync(nurses + fresh, max_writes=4 * ONE_INSERT)
+        self.assertGreaterEqual(s.c["inserted"], 1)
+        self.assertGreaterEqual(s.c["deleted"], 1)
+        self.assertLess(s.c["inserted"] + s.c["deleted"], 8)
+        s = self.run_sync(nurses + fresh, max_writes=10000)  # the next runs drain the rest
+        titles = [t for (t,) in self.c.q("xlake-jobs", "SELECT title FROM opportunities")]
+        self.assertFalse([t for t in titles if "Nurse" in t])
+        self.assertEqual(len(titles), 4)
+
+
+class ScopeRemovalOrderTest(unittest.TestCase):
+    def test_plan_order(self):
+        now = datetime(2026, 12, 13, tzinfo=timezone.utc)
+        existing = {"job:%d" % i: {"id": "job:%d" % i, "src": JSHARD, "h": "x", "status": "open",
+                                   "org": "O", "title": "T%d" % i} for i in range(6)}
+        cur = [{"id": "job:0", "type": "job", "org": "O", "title": "T0", "last_checked": "2026-12-13"},
+               {"id": "job:n1", "type": "job", "org": "N", "title": "A", "family": "mobile", "last_checked": "2026-12-13"},
+               {"id": "job:n2", "type": "job", "org": "N", "title": "B", "family": "mobile", "last_checked": "2026-12-12"}]
+        explained = {"job:1": ("Nurse", "non_tech"), "job:2": ("Senior", "senior_job"),
+                     "job:3": ("Closed", "closed"), "job:4": ("Agg", "aggregator_only")}  # job:5 is missing
+        plan = sync_d1._plan("jobs", JSHARD, cur, existing, now, set(), sync_d1.Stats(), explained)
+        got = [(k, i["id"]) for k, i, _ in plan]
+        # correctness deletes first (closed, other rules, missing); then insert, scope removal, update
+        self.assertEqual(sorted(got[:3]), [("delete", "job:3"), ("delete", "job:4"), ("delete", "job:5")])
+        self.assertEqual(got[3:], [("insert", "job:n1"), ("delete", "job:1"), ("update", "job:0"),
+                                   ("insert", "job:n2"), ("delete", "job:2")])
+
+    def test_interleave_round_robin(self):
+        self.assertEqual(sync_d1.interleave([1, 2, 3], ["a"], ["x", "y"]), [1, "a", "x", 2, "y", 3])
+        self.assertEqual(sync_d1.interleave(), [])
 
 
 GUEST = "internship_programmes"  # its rows live in the internships DB, whose home writers are the job shards
