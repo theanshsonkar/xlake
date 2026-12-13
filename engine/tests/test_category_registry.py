@@ -62,6 +62,19 @@ class WorkflowRegistryTest(unittest.TestCase):
             self.assertIn('"%s":' % shard, dispatcher, shard)  # timeout
             self.assertIn(shard, loop, shard)  # coverage download
 
+    def test_reference_sync_runs_for_every_reference_category(self):
+        # _category.yml asks the engine (reference_doc.CATEGORY_DB) instead of listing categories.
+        from pipeline import reference_doc
+        category = workflow("_category.yml")
+        self.assertIn('python3 -m pipeline.sync_ref_d1 --list-categories | grep -qx "$CAT"', category)
+        self.assertEqual(category.count("steps.ref.outputs.is_ref == 'true'"), 2)  # live + dry-run sync
+        self.assertIn('if [ "${{ steps.ref.outputs.is_ref }}" = "true" ]; then', category)  # slug restore
+        self.assertNotIn('"scholarships","fellowships"', category)
+        self.assertEqual(category.count('pipeline.sync_ref_d1 --shard "$CAT"'), 3)
+        for shard in reference_doc.CATEGORIES:
+            self.assertIn("uses: ./.github/workflows/_category.yml", workflow(
+                {"internship_programmes": "internships-programmes.yml"}.get(shard, shard.replace("_", "-") + ".yml")))
+
     def test_internship_programmes_workflow(self):
         from pipeline import run_checks
         self.assertIn("internships-programmes", run_checks.WORKFLOW_FILES)

@@ -1,10 +1,12 @@
 """Diff-based sync of reference-site programme docs into the category's D1 database.
 
-    python3 -m pipeline.sync_ref_d1 --shard <scholarships|fellowships|research|grants> [--dry-run]
+    python3 -m pipeline.sync_ref_d1 --shard <reference category> [--dry-run]
                                     [--max-writes 5000] [--force] [--today YYYY-MM-DD]
+    python3 -m pipeline.sync_ref_d1 --list-categories   (one per line; the workflow's gate)
 
 Projects the finalized shard through ``reference_doc.docs_for`` into two tables of
-the category's existing D1 database (``export_d1.REF_SCHEMA``):
+the category's existing D1 database (``ref_db``: ``reference_doc.CATEGORY_DB``, e.g.
+``internship_programmes`` -> ``xlake-internships``) (``export_d1.REF_SCHEMA``):
 
 - ``programme_ref``: one row per slug, the doc as JSON. Only docs whose ``doc_hash``
   changed are written. Nothing is deleted: closed programmes keep their page, and a
@@ -51,6 +53,11 @@ COST = {"insert": 3, "update": 2, "withdraw": 2, "index": 2}
 DEFAULT_MAX_WRITES = 5000
 PAGE = sync_d1.PAGE
 READ_COLS = "slug, id, state, doc_hash, updated_at"
+
+
+def ref_db(shard: str) -> str:
+    """The D1 DB title a reference category's pages live in (``reference_doc.CATEGORY_DB``)."""
+    return sync_d1.db_title(rd.CATEGORY_DB[shard])
 
 
 def doc_hash(doc: Any) -> str:
@@ -282,7 +289,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
         registry = shards.load_slugs(shard)
     if save_registry is None:
         save_registry = lambda reg: shards.save_slugs(shard, reg)  # noqa: E731
-    title = sync_d1.db_title(shard)
+    title = ref_db(shard)
     read_before = getattr(client, "rows_read", 0)
     existing: Dict[str, dict] = {}
     index_hash = None
@@ -326,7 +333,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--shard", required=True)
+    ap.add_argument("--shard")
+    ap.add_argument("--list-categories", action="store_true", help="print the reference categories and exit")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max-writes", type=int, default=DEFAULT_MAX_WRITES)
     ap.add_argument("--force", action="store_true",
@@ -334,6 +342,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     sync_d1.add_ledger_args(ap)
     ap.add_argument("--today", default=None, help="YYYY-MM-DD (default: today, UTC)")
     a = ap.parse_args(argv)
+    if a.list_categories:
+        print("\n".join(rd.CATEGORIES))
+        return 0
+    if not a.shard:
+        ap.error("--shard is required")
     token = sync_d1.clean_token(os.environ.get("CLOUDFLARE_API_TOKEN", ""))
     if not token and not a.dry_run:
         print("ref sync skipped: no CLOUDFLARE_API_TOKEN")

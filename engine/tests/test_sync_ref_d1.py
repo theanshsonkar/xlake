@@ -12,7 +12,7 @@ from core import shards  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import sync_d1  # noqa: E402
 from pipeline import sync_ref_d1 as sr  # noqa: E402
-from tests.test_reference_doc import prog  # noqa: E402
+from tests.test_reference_doc import hack, prog  # noqa: E402
 
 CAT = "fellowships"
 DB = "xlake-fellowships"
@@ -186,7 +186,7 @@ class SyncRefTest(unittest.TestCase):
         self.assertEqual(st.changed, 0)
 
     def test_not_a_reference_category(self):
-        st = sr.sync("hackathons", self.d1, rows=rows(), log=lambda *_: None)
+        st = sr.sync("open_source", self.d1, rows=rows(), log=lambda *_: None)
         self.assertEqual((st.c["docs"], self.d1.log), (0, []))
 
     def test_schema_is_idempotent_and_leaves_opportunities_alone(self):
@@ -208,6 +208,68 @@ class SyncRefTest(unittest.TestCase):
             self.assertTrue(shards.slugs_path(CAT, d).endswith("fellowships.json"))
         with self.assertRaises(ValueError):
             shards.slugs_path("jobs-greenhouse")
+
+
+
+class MoreCategoriesSyncTest(unittest.TestCase):
+    def setUp(self):
+        self.d1 = FakeD1()
+
+    def tearDown(self):
+        for c in self.d1.dbs.values():
+            c.close()
+
+    def sync(self, shard, rs):
+        return sr.sync(shard, self.d1, now=T0, rows=rs, registry={}, save_registry=lambda reg: None,
+                       log=lambda *_: None)
+
+    def test_ref_db_per_category(self):
+        self.assertEqual(sr.ref_db("internship_programmes"), "xlake-internships")
+        self.assertEqual(sr.ref_db("hackathons"), "xlake-hackathons")
+        self.assertEqual(sr.ref_db("startup"), "xlake-startup")
+        self.assertEqual(sr.ref_db("community"), "xlake-community")
+
+    def test_internship_programmes_live_in_the_internships_db_beside_postings(self):
+        db = "xlake-internships"
+        self.d1.con(db).executescript(ex.SCHEMA)
+        self.d1.con(db).execute("INSERT INTO opportunities (id, type, title, url, status) "
+                                "VALUES ('job:1', 'internship', 'Intern', 'https://x.org/1', 'open')")
+        rs = [prog(category="internship", opportunity_type="internship", programme_id="i%d" % i,
+                   programme_name="Summer Internship Scheme %s" % "ABC"[i]) for i in range(3)]
+        st = self.sync("internship_programmes", rs)
+        self.assertEqual((st.c["docs"], st.written), (3, 3))
+        self.assertEqual(set(self.d1.dbs), {db})  # no xlake-internship-programmes
+        c = self.d1.con(db)
+        self.assertEqual({r[0] for r in c.execute("SELECT category FROM programme_ref")}, {"internship_programmes"})
+        self.assertEqual([r[0] for r in c.execute("SELECT category FROM ref_index")], ["internship_programmes"])
+        self.assertEqual(c.execute("SELECT id, title FROM opportunities").fetchall(), [("job:1", "Intern")])
+        self.assertFalse([sql for sql in self.d1.log if "opportunities" in sql])
+
+    def test_startup_and_community_sync_into_their_dbs(self):
+        for shard, category in (("startup", "startup-founder"), ("community", "community")):
+            st = self.sync(shard, [prog(category=category, opportunity_type=category)])
+            self.assertEqual((st.c["docs"], st.written), (1, 1), shard)
+            got = self.d1.con("xlake-" + shard).execute("SELECT category FROM programme_ref").fetchall()
+            self.assertEqual(got, [(shard,)])
+
+    def test_community_db_keeps_its_write_ledger(self):
+        c = self.d1.con("xlake-community")
+        c.execute("CREATE TABLE write_ledger (day TEXT, key TEXT, written INTEGER, PRIMARY KEY (day, key))")
+        c.execute("INSERT INTO write_ledger VALUES ('2026-12-08', 'd1:community:main', 7)")
+        self.sync("community", [prog(category="community", opportunity_type="community")])
+        self.assertEqual(c.execute("SELECT * FROM write_ledger").fetchall(), [("2026-12-08", "d1:community:main", 7)])
+
+    def test_first_hackathon_sync_plan_fits_the_budget(self):
+        rs = [hack(hackathon_id="https://h%d.example.org/" % i, official_url="https://h%d.example.org/" % i,
+                   application_url="https://h%d.example.org/" % i, title="Hack Event %d" % i,
+                   official_evidence={}) for i in range(400)]
+        st = sr.Stats()
+        p = sr.plan("hackathons", rs, None, {}, T0.date(), "2026-12-08T06:00:00Z", st=st, log=lambda *_: None)
+        self.assertEqual((len(p["writes"]), p["withdraws"], st.c["skipped_budget"]), (400, [], 0))
+        self.assertTrue(all(kind == "insert" for kind, _, _ in p["writes"]))
+        self.assertLessEqual(st.est, sr.DEFAULT_MAX_WRITES)
+        self.assertEqual(len(json.loads(p["index"][0])), 400)
+        self.assertEqual(len(set(p["registry"]["ids"].values())), 400)
 
 
 if __name__ == "__main__":

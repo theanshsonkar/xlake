@@ -355,5 +355,145 @@ class NoDocTest(unittest.TestCase):
         self.assertIsNone(rd.reference_doc(job, TODAY))
 
 
+
+HACK = "https://hackharvard.io/"
+DEVPOST = "https://hackharvard-2027.devpost.com/"
+
+
+def hack(**kw):
+    """A hackathon row as a hand verification leaves it: official page quotes per fact."""
+    r = {
+        "record_type": "hackathon", "category": "hackathons", "opportunity_type": "hackathon",
+        "hackathon_id": HACK, "title": "HackHarvard 2027", "organizer": "HackHarvard",
+        "official_url": HACK, "application_url": HACK, "source": "official", "source_kind": "official",
+        "start_date": "2027-02-12", "end_date": "2027-02-14", "registration_deadline": "2027-01-10",
+        "deadline": "2027-01-10", "location": "Cambridge, MA", "prize": "$10,000 in prizes",
+        "eligibility": "Open to undergraduate students.", "summary": "A student hackathon.",
+        "official_evidence": {
+            "deadline": {"quote": "Applications close January 10, 2027.", "url": HACK},
+            "program_dates": {"quote": "February 12-14, 2027 \u00b7 Cambridge, MA", "url": HACK},
+            "eligibility": {"quote": "HackHarvard is open to undergraduate students.", "url": HACK},
+            "prizes": {"quote": "Over $10,000 in prizes.", "url": HACK},
+        },
+        "last_checked_at": "2026-12-01T10:00:00+00:00", "first_seen": "2026-01-01T00:00:00+00:00",
+        "lifecycle": "open", "lifecycle_at": "2026-01-01T00:00:00+00:00", "link_quality": "ok",
+    }
+    r.update(kw)
+    return lake(r)
+
+
+def devpost_hack(**kw):
+    """A hackathon found on Devpost: dates are the platform's source fields, not quotes."""
+    fields = dict(source="devpost", source_kind="aggregator", official_url=DEVPOST, application_url=DEVPOST,
+                  hackathon_id=DEVPOST, listed_on=[{"name": "devpost", "url": DEVPOST}],
+                  official_evidence={"source": "devpost", "source_url": "https://devpost.com/api/hackathons",
+                                     "submission_period_dates": "Jan 10, 2027"})
+    fields.update(kw)
+    return hack(**fields)
+
+
+class CategoryDbTest(unittest.TestCase):
+    def test_reference_categories_and_their_dbs(self):
+        from core import shards
+        from pipeline import export_d1, rowshape
+        self.assertEqual(rd.CATEGORIES, ("scholarships", "fellowships", "research", "grants", "startup",
+                                         "community", "internship_programmes", "hackathons"))
+        self.assertEqual(rd.CATEGORY_DB["internship_programmes"], "internships")
+        # One reference category per DB: slugs never collide in a DB's programme_ref.
+        self.assertEqual(len(set(rd.CATEGORY_DB.values())), len(rd.CATEGORY_DB))
+        for shard, db in rd.CATEGORY_DB.items():
+            self.assertIn(shard, shards.CATEGORY_SHARDS, shard)  # has a slug registry
+            # The DB the shard's rows are served from (export_d1.route by type).
+            ((rtype, cat),) = shards.SHARD_SCOPES[shard]
+            typ = rowshape._PROGRAMME_TYPES[cat] if rtype == "programme" else rtype
+            self.assertEqual(export_d1._TYPE_DB[typ], db, shard)
+            self.assertIn(db, export_d1.DB_NAMES, shard)
+
+
+class HackathonDocTest(unittest.TestCase):
+    def test_quoted_hackathon_facts(self):
+        d = rd.reference_doc(hack(), TODAY)
+        self.assertEqual((d["category"], d["id"], d["slug"]), ("hackathons", "hackathon:" + HACK, "hackharvard"))
+        f = d["facts"]
+        self.assertEqual(f["event_dates"], {"value": {"start": "2027-02-12", "end": "2027-02-14"},
+                                            "quote": "February 12-14, 2027 \u00b7 Cambridge, MA", "url": HACK})
+        self.assertEqual(f["prizes"], {"value": "$10,000 in prizes", "quote": "Over $10,000 in prizes.", "url": HACK})
+        self.assertEqual(f["deadline"]["value"], "2027-01-10")
+        self.assertEqual(f["location"]["value"], "Cambridge, MA")  # the dates line names the place
+        self.assertEqual(f["eligibility"]["quote"], "HackHarvard is open to undergraduate students.")
+        self.assertNotIn("funding", f)
+        self.assertTrue(set(f) <= set(rd.HACKATHON_FACT_NAMES))
+        self.assertTrue(d["indexable"])
+
+    def test_no_quote_no_event_dates_or_prizes(self):
+        r = hack()
+        del r["official_evidence"]["program_dates"], r["official_evidence"]["prizes"]
+        f = rd.reference_doc(r, TODAY)["facts"]
+        self.assertNotIn("event_dates", f)
+        self.assertNotIn("prizes", f)
+        self.assertNotIn("location", f)
+
+    def test_event_end_only_when_the_quote_states_it(self):
+        r = hack()
+        r["official_evidence"]["program_dates"]["quote"] = "Hacking starts February 12, 2027."
+        self.assertEqual(rd.reference_doc(r, TODAY)["facts"]["event_dates"]["value"],
+                         {"start": "2027-02-12", "end": None})
+        r["official_evidence"]["program_dates"]["quote"] = "See you in Cambridge, MA soon."
+        self.assertNotIn("event_dates", rd.reference_doc(r, TODAY)["facts"])
+
+    def test_prize_quote_must_state_the_amount(self):
+        r = hack()
+        r["official_evidence"]["prizes"]["quote"] = "Win amazing prizes!"
+        self.assertNotIn("prizes", rd.reference_doc(r, TODAY)["facts"])
+        r = hack(prize=None)
+        r["official_evidence"]["funding"] = {"quote": "HackHarvard is free to attend.", "url": HACK}
+        self.assertNotIn("prizes", rd.reference_doc(r, TODAY)["facts"])
+
+    def test_aggregator_evidence_is_not_a_quote(self):
+        r = hack()
+        for item in r["official_evidence"].values():
+            item["url"] = DEVPOST
+        self.assertEqual(rd.reference_doc(r, TODAY)["facts"], {})
+
+    def test_aggregator_only_hackathon_gets_no_doc(self):
+        r = devpost_hack()
+        self.assertIsNone(rd.reference_doc(r, TODAY))
+        self.assertEqual(rd.slugs_for([r]), {})
+
+    def test_platform_date_fields_are_never_quoted(self):
+        link = {"outcome": "confirmed", "url": HACK, "listing": DEVPOST, "checked_at": "2026-12-01T00:00:00Z",
+                "quote": "HackHarvard 2027: February 12-14, 2027"}
+        r = devpost_hack(official_url=HACK, source_kind="official", official_link=dict(link))
+        d = rd.reference_doc(r, TODAY)
+        self.assertEqual(d["official_url"], HACK)
+        self.assertNotIn("deadline", d["facts"])  # Devpost's date field, not an official quote
+        # The confirmed official page's own quotes are official evidence.
+        self.assertEqual(d["facts"]["event_dates"]["url"], HACK)
+        r["official_link"]["deadline"] = {"date": "2027-01-10", "quote": "Registration closes January 10, 2027"}
+        self.assertEqual(rd.reference_doc(r, TODAY)["facts"]["deadline"],
+                         {"value": "2027-01-10", "quote": "Registration closes January 10, 2027", "url": HACK})
+        r["official_link"]["deadline"]["date"] = "2027-01-12"  # the page states another date
+        self.assertNotIn("deadline", rd.reference_doc(r, TODAY)["facts"])
+
+    def test_index_entry_keeps_no_deadline_without_a_registration_deadline(self):
+        r = hack(deadline=None, registration_deadline=None)
+        del r["official_evidence"]["deadline"]
+        d = rd.reference_doc(r, TODAY)
+        self.assertIn("event_dates", d["facts"])
+        e = rd.index_entry(d, r, None)
+        self.assertIsNone(e["deadline"])
+        self.assertEqual(set(e), set(rd.index_entry(rd.reference_doc(prog(), TODAY), prog(), None)))
+
+
+class MoreCategoriesTest(unittest.TestCase):
+    def test_startup_community_and_internship_programmes_get_docs(self):
+        for category, shard in (("startup-founder", "startup"), ("community", "community"),
+                                ("internship", "internship_programmes")):
+            d = rd.reference_doc(prog(category=category, opportunity_type=category), TODAY)
+            self.assertEqual(d["category"], shard, category)
+            self.assertIn("funding", d["facts"], category)
+            self.assertTrue(d["indexable"], category)
+
+
 if __name__ == "__main__":
     unittest.main()

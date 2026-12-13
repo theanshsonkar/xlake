@@ -1,6 +1,6 @@
-"""Reference document for one programme page (pure, no I/O).
+"""Reference document for one programme (or hackathon) page (pure, no I/O).
 
-``reference_doc(row, today, slug=None)`` turns one lake programme row into the
+``reference_doc(row, today, slug=None)`` turns one lake programme or hackathon row into the
 document a reference-site programme page is rendered from; ``slugs_for(rows,
 assigned)`` gives every row of a category a stable, unique slug, honouring the
 category's slug registry (``update_registry``); ``docs_for(rows, today, assigned)``
@@ -8,7 +8,9 @@ does both; ``index_entry`` is a doc's line in the category index. Nothing is
 fetched and nothing is written: this is a projection like ``pipeline/rowshape``
 (whose mapping it reuses), not an inference step. No new prose is generated; ``summary`` is the row's stored summary.
 
-Who gets a doc: a programme row (``record_type`` programme) with at least one
+Which shards get pages, and the D1 DB each lives in: ``CATEGORY_DB``.
+
+Who gets a doc: a programme or hackathon row (``DOC_FACTS``) with at least one
 official link (``aggregators.official_first``). An aggregator-only or
 platform-only row (``aggregators.withheld_reason``) gets no doc (None). Closed and unverified programmes get a doc; whether search engines
 may index it is ``indexable``.
@@ -21,9 +23,13 @@ Document shape::
   state        open | upcoming | closed | unverified (see ``doc_state``)
   predicted    True when the page is upcoming from a predicted next cycle
   facts        {name: {value, quote, url}} for deadline, opens, eligibility,
-               funding, location, level. A fact is present ONLY when the row has
-               an official quote for it (an http(s), non-aggregator evidence URL);
-               a value with no quote is omitted, never shown unquoted.
+               funding, location, level (a hackathon: deadline = registration or
+               submission deadline, opens, event_dates {start, end|null}, eligibility,
+               prizes, location, level; no funding). A fact is present ONLY when the
+               row has an official quote for it (an http(s), non-aggregator evidence
+               URL); a value with no quote is omitted, never shown unquoted. A
+               platform's source date fields (Devpost, Unstop, Devfolio APIs) are
+               never a quote.
   cycles       past cycles, oldest first: {deadline, opens, recorded_on, evidence}.
                ``evidence`` is {quote, url[, archived, captured_at, original_url]}
                only when a stored quote states that cycle's date, else None
@@ -35,10 +41,16 @@ Document shape::
   summary      the row's stored summary, at most 300 characters
   indexable, noindex_reason
 
-Fact rules: the deadline is quoted only when ``deadline_audit.classify`` judges
-its quote ``ok`` (the quote writes the date out under a deadline label); opens
-only when ``rowshape`` serves the opening date (a quote writes it out) and the
-row is not predicted; level only for the levels the eligibility quote names.
+Fact rules: the deadline is quoted only when ``deadline_audit`` judges its quote
+``ok`` (the quote writes the date out under a deadline label): the row's own
+evidence quote, else the deadline the confirmed official page states
+(``official_link``) when it is the served date; opens only when ``rowshape`` serves
+the opening date (a quote writes it out) and the row is not predicted; level only
+for the levels the eligibility quote names. Hackathons: event_dates only when an
+official dates quote (``EVENT_DATE_KEYS``, else the confirmed official page's quote)
+writes the start date out (end only when it writes that out too); prizes only when
+an official prize quote (``PRIZE_KEYS``) states every amount in the prize text;
+location also from the dates quote when it writes the place out (the place alone).
 
 Indexable gate (first failing reason is ``noindex_reason``):
   job_posting      the official page is one job posting (``serving_quality``)
@@ -63,14 +75,32 @@ from core.opportunity_text import date_roles
 from pipeline import deadline_audit, rowshape
 from pipeline import publish_supabase as ps
 
-# Shards that get reference pages.
-CATEGORIES = ("scholarships", "fellowships", "research", "grants")
+# Reference categories: shard -> the D1 DB (``export_d1.DB_NAMES``) its pages live in, the one
+# place that names them. The DB is the one the shard's rows are served from
+# (``export_d1.route`` by type): ``internship_programmes`` rows are type internship, so its
+# pages sit in the internships DB beside the board sweep's postings (which never get pages).
+# Each DB holds one reference category, so a slug is unique in its DB's ``programme_ref``.
+CATEGORY_DB = {
+    "scholarships": "scholarships", "fellowships": "fellowships", "research": "research",
+    "grants": "grants", "startup": "startup", "community": "community",
+    "internship_programmes": "internships", "hackathons": "hackathons",
+}
+CATEGORIES = tuple(CATEGORY_DB)
 MIN_QUOTED_FACTS = 2
 # A closed programme is re-read every 30 days (core.recheck.INTERVAL_CLOSED); 15
 # more days cover missed runs before a page counts as stale.
 FRESH_DAYS = 45
 SLUG_MAX = 80
 FACT_NAMES = ("deadline", "opens", "eligibility", "funding", "location", "level")
+# A hackathon's prize is its ``prizes`` fact (not funding), and it has event dates.
+HACKATHON_FACT_NAMES = ("deadline", "opens", "event_dates", "eligibility", "prizes", "location", "level")
+# Record types that get a doc, and their fact names (in doc order).
+DOC_FACTS = {"programme": FACT_NAMES, "hackathon": HACKATHON_FACT_NAMES}
+# Official evidence keys that quote a hackathon's event dates / prizes (hand verifications
+# write ``program_dates`` and ``funding``).
+EVENT_DATE_KEYS = ("event_dates", "program_dates", "dates")
+PRIZE_KEYS = ("prizes", "prize", "funding")
+PRIZE_MAX = 120
 
 # Hub paths under /<category>/ that a programme slug must not take.
 _RESERVED = re.compile(r"^(?:open|opening-soon|closing-[a-z]+-\d{4}|in-[a-z]+(?:-[a-z]+)?)$")
@@ -149,7 +179,7 @@ def _org_slug(row: dict, base: str) -> str:
 
 
 def _name(row: dict) -> str:
-    return ps._display_title(row, "programme") or ""
+    return ps._display_title(row, ps.record_type(row)) or ""
 
 
 def _id_hash(row_id: str) -> str:
@@ -267,16 +297,35 @@ def _states_date(quote: Any, iso: Any) -> bool:
 
 
 def _deadline_fact(row: dict, std: dict, today: date) -> Optional[dict]:
+    """The deadline with the quote the deadline audit judges ``ok``: the row's own evidence
+    item, else the deadline the confirmed official page states (``official_link``) when it
+    is the same date. Source date fields (a platform's API) are never a quote."""
     if not std.get("deadline"):
         return None
     judged = deadline_audit.classify(row, today)
-    if judged.get("cls") != "ok":
+    if judged.get("cls") == "ok":
+        quote = judged.get("quote")
+        for item in _evidence(row).values():  # the evidence item the audit read
+            if isinstance(item, dict) and str(item.get("quote") or "").strip()[:300] == quote:
+                return _fact(std["deadline"], _quoted(item, row.get("official_url")))
+    link = _confirmed_link(row)
+    stated = link.get("deadline") if isinstance(link.get("deadline"), dict) else {}
+    if rowshape.to_date(stated.get("date")) != std["deadline"]:
         return None
-    quote = judged.get("quote")
-    for item in _evidence(row).values():  # the evidence item the audit read
-        if isinstance(item, dict) and str(item.get("quote") or "").strip()[:300] == quote:
-            return _fact(std["deadline"], _quoted(item, row.get("official_url")))
+    ev = _quoted({"quote": stated.get("quote"), "url": link.get("url")}, None)
+    checked = _checked_on(link.get("checked_at")) or today
+    if ev and deadline_audit.judge_quote(ev["quote"], std["deadline"], checked)[0] == "ok":
+        return _fact(std["deadline"], ev)
     return None
+
+
+def _confirmed_link(row: dict) -> dict:
+    """The row's confirmed official-link record (``pipeline/official_links``) when it is the
+    page the row serves, else {}."""
+    link = row.get("official_link")
+    if isinstance(link, dict) and link.get("outcome") == "confirmed" and link.get("url") == row.get("official_url"):
+        return link
+    return {}
 
 
 def _named_levels(quote: str) -> List[str]:
@@ -287,21 +336,74 @@ def _named_levels(quote: str) -> List[str]:
     return [lv for lv in rowshape._LEVEL_ORDER if lv in found]
 
 
+def _event_dates_fact(row: dict) -> Optional[dict]:
+    """{start, end} of a hackathon, quoted only by an official quote that writes the start
+    date out; the end is kept only when the same quote states it too."""
+    start, end = rowshape.to_date(row.get("start_date")), rowshape.to_date(row.get("end_date"))
+    if not start:
+        return None
+    home = row.get("official_url")
+    link = _confirmed_link(row)
+    candidates = [_quoted(_evidence(row).get(k), home) for k in EVENT_DATE_KEYS]
+    candidates.append(_quoted({"quote": link.get("quote"), "url": link.get("url")}, None) if link else None)
+    for ev in candidates:
+        if ev and _states_date(ev["quote"], start):
+            stated_end = end if end and end != start and _states_date(ev["quote"], end) else None
+            return _fact({"start": start, "end": stated_end}, ev)
+    return None
+
+
+def _numbers(text: Any) -> List[str]:
+    return re.findall(r"\d+(?:\.\d+)?", str(text or "").replace(",", ""))
+
+
+def _prizes_fact(row: dict) -> Optional[dict]:
+    """The hackathon's prize text, quoted only by an official prize quote that states every
+    amount in it (a prize with no amount is not quoted)."""
+    value = rowshape.scrub(row.get("prize") or row.get("top_prize"), PRIZE_MAX)
+    amounts = _numbers(value)
+    if not value or not amounts:
+        return None
+    for key in PRIZE_KEYS:
+        ev = _quoted(_evidence(row).get(key), row.get("official_url"))
+        if ev and set(amounts) <= set(_numbers(ev["quote"])):
+            return _fact(value, ev)
+    return None
+
+
+def _naming(text: Optional[str], *items: Optional[Dict[str, str]]) -> Optional[Dict[str, str]]:
+    """The first quoted item whose quote writes ``text`` out (case-insensitive)."""
+    want = " ".join(str(text or "").casefold().split())
+    for ev in items:
+        if want and ev and want in " ".join(ev["quote"].casefold().split()):
+            return ev
+    return None
+
+
 def _facts(row: dict, std: dict, today: date, predicted: bool) -> Dict[str, dict]:
     ev, home = _evidence(row), row.get("official_url")
+    hackathon = ps.record_type(row) == "hackathon"
     facts = {
         "deadline": None if predicted else _deadline_fact(row, std, today),
         "opens": _fact(std.get("opens"), _quoted(ev.get("opening_date"), home)),
         "eligibility": _fact(rowshape.scrub(row.get("eligibility")), _quoted(ev.get("eligibility"), home)),
-        "funding": _fact(std.get("funding"), _quoted(ev.get("funding"), home)),
+        "funding": None if hackathon else _fact(std.get("funding"), _quoted(ev.get("funding"), home)),
     }
     place = ", ".join(v for v in (std.get("location"), std.get("workplace")) if v)
     facts["location"] = _fact(place, _quoted(ev.get("location"), home) or _quoted(ev.get("remote"), home))
+    if hackathon:
+        facts["event_dates"] = _event_dates_fact(row)
+        facts["prizes"] = _prizes_fact(row)
+        if not facts["location"]:
+            # A hackathon's dates line often names its place ("October 16-18, 2026 · Cambridge, MA"):
+            # then the place alone is the fact, as that quote states it.
+            facts["location"] = _fact(std.get("location"), _naming(
+                std.get("location"), *(_quoted(ev.get(k), home) for k in EVENT_DATE_KEYS)))
     elig = _quoted(ev.get("eligibility"), home)
     if elig:
         named = [lv for lv in std.get("level") or [] if lv in _named_levels(elig["quote"])]
         facts["level"] = _fact(named, elig)
-    return {k: facts[k] for k in FACT_NAMES if facts.get(k)}
+    return {k: facts[k] for k in DOC_FACTS[ps.record_type(row)] if facts.get(k)}
 
 
 def _cycles(row: dict, today: date) -> List[dict]:
@@ -404,7 +506,7 @@ def noindex_reason(row: dict, doc: dict, today: date) -> Optional[str]:
 # Entry points
 # --------------------------------------------------------------------------- #
 def _gets_doc(row: Any) -> bool:
-    if not isinstance(row, dict) or ps.record_type(row) != "programme" or aggregators.withheld_reason(row):
+    if not isinstance(row, dict) or ps.record_type(row) not in DOC_FACTS or aggregators.withheld_reason(row):
         return False
     url, _ = aggregators.official_first(row.get("official_url"), row.get("application_url"),
                                         aggregators.row_links(row))
@@ -413,7 +515,7 @@ def _gets_doc(row: Any) -> bool:
 
 def reference_doc(row: dict, today: date, slug: Optional[str] = None) -> Optional[dict]:
     """The reference document for one lake row, or None when the row gets no page
-    (not a programme, or no official link). ``slug``: from ``slugs_for`` (default:
+    (not a programme or hackathon, or no official link). ``slug``: from ``slugs_for`` (default:
     the row's own name slug, not checked for collisions)."""
     if not _gets_doc(row):
         return None
