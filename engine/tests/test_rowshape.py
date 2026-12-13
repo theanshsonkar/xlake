@@ -39,7 +39,7 @@ class RowShapeTest(unittest.TestCase):
                 {"record_type": "contribution", "contribution_id": "c"}, {}]
         for r in rows:
             self.assertEqual(tuple(to_standard(r)), FIELDS)
-        self.assertEqual(len(FIELDS), 26)
+        self.assertEqual(len(FIELDS), 28)
 
     def test_job(self):
         s = to_standard(job())
@@ -57,7 +57,30 @@ class RowShapeTest(unittest.TestCase):
 
     def test_internship(self):
         s = to_standard(job(is_internship=True, enrolled_required=True, level="intern"))
-        self.assertEqual((s["type"], s["level"]), ("internship", ["undergrad"]))
+        self.assertEqual((s["type"], s["level"]), ("internship", ["intern", "undergrad"]))
+
+    def test_job_role_facts(self):
+        s = to_standard(job(title="Backend Engineer (SDE-1)", location="Bangalore, Karnataka", workplace=None,
+                            level="entry"))
+        self.assertEqual((s["family"], s["city"], s["workplace"]), ("sde_backend", "Bengaluru", None))
+        self.assertEqual(s["level"], ["entry", "early_career"])
+        self.assertEqual(s["eligibility"]["level"], ["entry", "early_career"])
+        s = to_standard(job(title="Data Analyst", location="Gurgaon, Haryana (Hybrid)", workplace=None))
+        self.assertEqual((s["family"], s["city"], s["workplace"]), ("data_analytics", "Gurugram", "hybrid"))
+        self.assertEqual(s["level"], [])  # no level word, no board level: unknown
+
+    def test_early_career_never_looser(self):
+        # entry from the title alone ("Associate") is a level, not the old early_career tag
+        s = to_standard(job(title="Associate Analyst"))
+        self.assertEqual(s["level"], ["entry"])
+        # the old tag holds only when the seniority agrees: a grade II title is mid
+        s = to_standard(job(title="Field Service Technician II", level="entry"))
+        self.assertEqual(s["level"], ["mid"])
+
+    def test_programme_has_no_role_facts(self):
+        s = to_standard(prog())
+        self.assertEqual((s["family"], s["city"]), (None, None))
+        self.assertEqual(s["level"], ["undergrad"])
 
     def test_programme_statuses(self):
         self.assertEqual(to_standard(prog())["status"], "open")

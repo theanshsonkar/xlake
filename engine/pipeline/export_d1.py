@@ -29,7 +29,8 @@ SCHEMA = """CREATE TABLE IF NOT EXISTS opportunities (
   location TEXT, country TEXT, workplace TEXT,
   funding TEXT, funding_amount REAL, currency TEXT, duration TEXT, cost_to_apply TEXT,
   proof_quote TEXT, proof_url TEXT, proof_kind TEXT,
-  first_seen TEXT, last_checked TEXT
+  first_seen TEXT, last_checked TEXT,
+  family TEXT, city TEXT
 );
 CREATE INDEX IF NOT EXISTS ix_status_deadline ON opportunities(status, deadline);
 CREATE INDEX IF NOT EXISTS ix_type_status ON opportunities(type, status);
@@ -61,8 +62,12 @@ COLUMNS = (
     "expected_opens", "expected_deadline", "eligibility", "level", "skills",
     "location", "country", "workplace", "funding", "funding_amount", "currency",
     "duration", "cost_to_apply", "proof_quote", "proof_url", "proof_kind",
-    "first_seen", "last_checked",
+    "first_seen", "last_checked", "family", "city",
 )
+# Columns added after the first D1 schema (role facts of jobs and internships,
+# core.roles): sync_d1 adds them to an existing table, and its row hash counts them
+# only when set, so adding them rewrote no row that has none (programme rows).
+ADDED_COLUMNS = ("family", "city")
 FTS_COLUMNS = ("id", "title", "org", "location", "skills")
 BATCH = 100
 MAX_STMT_BYTES = 90_000

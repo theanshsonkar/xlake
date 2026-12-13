@@ -6,7 +6,7 @@ Run everything from `engine/`: `python3 -m pipeline.<name>`.
 ## Packages
 | Package | What it does |
 |---|---|
-| `core/` | Shared, mostly pure logic. Source read state (`read_state`). Listing row date owner (`date_source`). Fetching and politeness (`webfetch`, `robots`, `tls`, `cache`, `rendered`); text and dates (`pagetext`, `pdftext`, `opportunity_text`, `jobmeta`, `filters`); quality and trust (`quality`, `serving_quality`, `aggregators`, `official_link`, `page_facts`, `event_domains`, `deadline_followup`, `linkcheck`, `retire`, `lifecycle`, `recheck`, `cycles`, `applicant_countries`, `archive_cycles`, `tiering`, `dedupe`); storage helpers (`shards`, `paths`); discovery helpers (`discovery`, `company_sources` (YC directory and Wikipedia list parsers), `seed_filters`, `unstop_facts`). |
+| `core/` | Shared, mostly pure logic. Source read state (`read_state`). Listing row date owner (`date_source`). Fetching and politeness (`webfetch`, `robots`, `tls`, `cache`, `rendered`); text and dates (`pagetext`, `pdftext`, `opportunity_text`, `jobmeta`, `roles` (job family, level, workplace, city), `filters`); quality and trust (`quality`, `serving_quality`, `aggregators`, `official_link`, `page_facts`, `event_domains`, `deadline_followup`, `linkcheck`, `retire`, `lifecycle`, `recheck`, `cycles`, `applicant_countries`, `archive_cycles`, `tiering`, `dedupe`); storage helpers (`shards`, `paths`); discovery helpers (`discovery`, `company_sources` (YC directory and Wikipedia list parsers), `seed_filters`, `unstop_facts`). |
 | `adapters/` | `boards.py`: one reader per job-board platform (Greenhouse, Lever, Ashby, Workable, Workday, SmartRecruiters, Personio, Recruitee, Keka, Amazon, Eightfold, SuccessFactors, Zoho, Darwinbox, Phenom, Unstop as discovery). Full enumeration; errors are returned, never raised. Phenom (employer-run careers sites, token `host|locale`) is read country-filtered: the site's own server-rendered search page (`search-results?qcountry=India`, `phApp.ddo`), an `in/*` locale site from robots.txt `Sitemap:` lines preferred; when that page is not server-rendered or is robots-disallowed, the locale sitemap plus job-page JSON-LD, capped per run (unread pages deferred, read marked truncated). Sweep detail reads (Workday CXS, Phenom JSON-LD) go through `posting_detail` with a per-board budget; past it, `detail_deferred`. Admission does not admit a site that fronts an already-registered board (`fronts`, from its apply links), nor a board a registered front already covers. `extractors.py`: role extraction from careers pages (fixture extractor offline). |
 | `pipeline/` | Run scripts: `sweep` (job boards), `read_pages`, `read_url` (inspect one URL), `publish_supabase`, `sync_d1`, `sync_pages_d1`, `export_d1`, `rowshape` (standard row), registry tools (`resolve`, `resolve_companies`, `discover_companies` (public company lists -> each company's own careers page -> board candidates), `enumerate_boards`, `admit_boards`), crawl tools (`crawl`, `crawl_merge`, `crawl_review`), reports and checks (`run_checks`, `health_report`, `scorecard`, `coverage`, `deadline_audit`, `shape_report`), shard tools (`shard_run`, `split_lake`, `official_links`, `official_facts` (official quotes for hackathon facts), `archive_cycles`), programme tools (`find_programmes`, `reu_leads`, `programme_owners`, `backfill_cycles`, `opening_dryrun`), reference-site docs (`reference_doc`, `reference_preview`, `sync_ref_d1`), `build_fixtures`. |
 | `crawler/` | General crawler with memory between runs: `frontier` → `fetch` → `extract` → `score` → `store`, with `doors` (sitemaps, Common Crawl), `boards` (job boards it finds), `funding` (dated funding events), `pagerow`, `urls`. Driven by `run.py`. |
@@ -24,9 +24,9 @@ Run everything from `engine/`: `python3 -m pipeline.<name>`.
 6. **Commit:** the bot commits operational files (`engine/data/operations/…`) back to git. Lake files are never committed.
 
 ## Row shape
-`pipeline/rowshape.py` maps any raw row to one fixed 26-field view:
+`pipeline/rowshape.py` maps any raw row to one fixed 28-field view:
 `id, type, title, org, logo, url, apply_url, status, deadline, opens, posted_at, last_deadline, next_cycle,
-eligibility, level, skills, location, country, workplace, funding, funding_amount, currency, duration,
+eligibility, level, skills, location, country, workplace, family, city, funding, funding_amount, currency, duration,
 cost_to_apply, proof, last_checked`.
 Required: `id, type, title, org, url, proof, last_checked`. Text values are capped at 300 characters, emails and
 phones are scrubbed, `org`/`logo` are never a job board, descriptions are never emitted, dates are `YYYY-MM-DD`.
@@ -37,6 +37,16 @@ aggregator link is replaced by the row's official link, and a row with only aggr
 `url`, `org` or logo host; a row whose links are only platform (or platform + aggregator) links is `platform_only` and
 not served, gets no reference doc, and hub seeds on a platform or login URL are dropped. A site found on an aggregator listing
 (`official_site`) is a candidate, not a link, until `core/official_link.confirm` passes on its page.
+
+Jobs and internships carry role facts from `core/roles.py` (pure, deterministic, multilingual titles): `family`
+(one of `roles.FAMILIES`, `other` when the title is unclear; the board's team is only a fallback), `level`
+(`[seniority]` from `roles.LEVELS`: intern, entry, mid, senior, lead_staff, manager, director_plus; empty when unknown;
+plus the audience tags `early_career` (only when the seniority is entry and the board said junior/entry/new grad) and
+`undergrad`), `workplace` (onsite/hybrid/remote: a structured board value first, then the location and title text; a
+plain city is not onsite) and `city` (one canonical name: Bengaluru, Gurugram, Mumbai, Delhi-NCR only when nothing
+more specific is named; a city whose country disagrees with the row's country is dropped). Other types leave
+`family`/`city` empty. Columns added to D1 later (`export_d1.ADDED_COLUMNS`) are added by `sync_d1.add_columns`
+on a live run and count in the row hash `h` only when set, so rows without them are not rewritten.
 
 `eligibility` (a JSON object; the D1 `eligibility` TEXT column) says who may apply by citizenship or residence
 (`core/applicant_countries.py`, programmes only): `countries_mode` is `only` (an official quote restricts applicants

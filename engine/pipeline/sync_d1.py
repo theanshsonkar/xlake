@@ -75,7 +75,10 @@ def db_title(name: str) -> str:
 
 
 def rec_hash(rec: Dict[str, Any]) -> str:
-    vals = [rec.get(c) for c in ex.COLUMNS if c != "last_checked"]
+    """Hash of the served values (not last_checked). An added column (export_d1.ADDED_COLUMNS)
+    counts only when set, so a row without it keeps its old hash and is not rewritten."""
+    vals = [rec.get(c) for c in ex.COLUMNS if c != "last_checked" and c not in ex.ADDED_COLUMNS]
+    vals += [[c, rec[c]] for c in ex.ADDED_COLUMNS if rec.get(c) is not None]
     return hashlib.sha1(json.dumps(vals, ensure_ascii=False, separators=(",", ":"),
                                    default=str).encode("utf-8")).hexdigest()
 
@@ -545,6 +548,18 @@ def _fts_insert(rec: dict) -> str:
 
 
 JOB_SHARD_WRITE_ORDER = ("internships", "jobs")
+SYNC_COLUMNS = ("src", "h")  # sync bookkeeping (owner, row hash)
+
+
+def add_columns(client, title: str) -> None:
+    """Add the columns an older table lacks (sync bookkeeping, then export_d1.ADDED_COLUMNS),
+    one ALTER each; a column that is already there is fine. Live runs only: a dry run never writes."""
+    for col in SYNC_COLUMNS + ex.ADDED_COLUMNS:
+        try:
+            client.query(title, "ALTER TABLE opportunities ADD COLUMN %s TEXT;" % col)
+        except D1Error as e:
+            if "duplicate column" not in str(e).lower():
+                raise
 
 
 def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MAX_WRITES,
@@ -598,16 +613,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
         title = db_title(db)
         if client is not None:
             if not dry_run:
-                try:
-                    client.query(title, "ALTER TABLE opportunities ADD COLUMN src TEXT;")
-                except D1Error as e:
-                    if "duplicate column" not in str(e).lower():
-                        raise
-                try:
-                    client.query(title, "ALTER TABLE opportunities ADD COLUMN h TEXT;")
-                except D1Error as e:
-                    if "duplicate column" not in str(e).lower():
-                        raise
+                add_columns(client, title)
             if not dry_run:
                 client.query(title, SRC_INDEX)  # idempotent; a dry run (read-only) never writes
             existing = _read_existing(client, title, shard, dry_run, is_home(db, shard))

@@ -1,4 +1,4 @@
-"""Standard row shape: one fixed 26-field view of any lake row (pure, no I/O).
+"""Standard row shape: one fixed 28-field view of any lake row (pure, no I/O).
 
 ``to_standard(row)`` maps a raw per-category row (job, internship, programme,
 hackathon, open-source contribution) onto ``FIELDS``. Every key is always
@@ -21,14 +21,14 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from categories.programme_enrich import clean_location, is_placeholder
-from core import aggregators, applicant_countries, cycles, jobmeta, lifecycle, logos, serving_quality
+from core import aggregators, applicant_countries, cycles, jobmeta, lifecycle, logos, roles, serving_quality
 from pipeline import publish_supabase as ps
 
 FIELDS = (
     "id", "type", "title", "org", "logo", "url", "apply_url",
     "status", "deadline", "opens", "posted_at", "last_deadline", "next_cycle",
     "eligibility", "level", "skills",
-    "location", "country", "workplace",
+    "location", "country", "workplace", "family", "city",
     "funding", "funding_amount", "currency", "duration", "cost_to_apply",
     "proof", "last_checked",
 )
@@ -329,13 +329,18 @@ def _type_of(row: dict) -> Optional[str]:
     return t if t in ("job", "internship", "hackathon") else None
 
 
-def _job_level(row: dict) -> List[str]:
-    lvl = row.get("level")
-    if lvl in ("junior", "entry", "new_grad"):
-        return ["early_career"]
-    if lvl == "intern" and row.get("enrolled_required") is True:
-        return ["undergrad"]
-    return []
+def _job_level(row: dict, seniority: Optional[str]) -> List[str]:
+    """A job's level list: its one seniority (``core.roles.LEVELS``), plus the audience
+    tags programmes use. ``early_career`` keeps its old, narrower rule (the adapter's
+    ``jobmeta.detect_level`` said junior/entry/new_grad) and now also needs the seniority
+    ``entry``, so it is never looser than before and always agrees with ``entry``.
+    ``undergrad``: an internship that needs current enrolment."""
+    out = [seniority] if seniority else []
+    if seniority == "entry" and row.get("level") in ("junior", "entry", "new_grad"):
+        out.append("early_career")
+    if seniority == "intern" and row.get("enrolled_required") is True:
+        out.append("undergrad")
+    return out
 
 
 def map_job(row: dict) -> Dict[str, Any]:
@@ -345,15 +350,18 @@ def map_job(row: dict) -> Dict[str, Any]:
     org = real_org(_first(row.get("company_display_name"), row.get("company_name")))
     logo = clean_logo(_first(row.get("logo_url"), jobmeta.favicon_logo(row.get("company_domain"))))
     amount = _number(_first(row.get("salary_min"), row.get("salary_max")))
+    country = _BUCKET_COUNTRY.get(row.get("location_bucket")) or _country(row.get("location"))
+    role = roles.facts(row, country, ps.record_type(row))
     return {
         "org": org, "logo": logo, "url": url, "apply_url": url,
         "opens": to_date(row.get("registration_start")),
         "posted_at": to_date(_first(row.get("posted_at"), jobmeta.to_iso(row.get("posted_on")))),
-        "level": _job_level(row),
+        "level": _job_level(row, role["level"]),
         "skills": _list(row.get("skills")),
         "location": scrub(row.get("location"), 120),
-        "country": _BUCKET_COUNTRY.get(row.get("location_bucket")) or _country(row.get("location")),
-        "workplace": _workplace(row.get("workplace")),
+        "country": country,
+        "workplace": role["workplace"],
+        "family": role["family"], "city": role["city"],
         "funding": scrub(_first(row.get("salary_text"), row.get("funding")), 120),
         "funding_amount": amount, "currency": _currency(row.get("salary_currency")) if amount is not None else None,
         "proof": {"quote": title, "url": url},

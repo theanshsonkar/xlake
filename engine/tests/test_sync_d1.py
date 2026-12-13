@@ -165,6 +165,25 @@ class UnconfirmedPostingTest(unittest.TestCase):
         self.assertEqual(est_of(sql), 3)
 
 
+class RowHashTest(unittest.TestCase):
+    def test_unset_added_columns_keep_the_old_hash(self):
+        rec = {c: None for c in ex.COLUMNS}
+        rec.update(id="x", title="Fellowship", type="fellowship")
+        import hashlib, json
+        old_cols = [c for c in ex.COLUMNS if c not in ex.ADDED_COLUMNS]
+        old = hashlib.sha1(json.dumps([rec.get(c) for c in old_cols if c != "last_checked"],
+                                      ensure_ascii=False, separators=(",", ":"), default=str).encode()).hexdigest()
+        self.assertEqual(sync_d1.rec_hash(rec), old)
+
+    def test_set_added_column_changes_the_hash(self):
+        rec = {c: None for c in ex.COLUMNS}
+        a = sync_d1.rec_hash(rec)
+        rec["city"] = "Pune"
+        self.assertNotEqual(sync_d1.rec_hash(rec), a)
+        rec["city"], rec["family"] = None, "Pune"
+        self.assertNotEqual(sync_d1.rec_hash(rec), sync_d1.rec_hash(dict(rec, family=None, city="Pune")))
+
+
 class SyncD1Test(unittest.TestCase):
     def setUp(self):
         self.c = FakeClient(ratio=sync_d1.write_budget.PRIOR_RATIO)
@@ -281,6 +300,22 @@ class SyncD1Test(unittest.TestCase):
         self.assertGreater(s.reported, 0)
         s2 = self.run_sync(rows)
         self.assertEqual((s2.est, s2.reported), (0, 0))
+
+    def test_role_facts_are_written(self):
+        self.run_sync([job(1, title="Backend Engineer (SDE-1)", location="Bangalore, Karnataka")])
+        self.assertEqual(self.jobs("SELECT family, city, workplace FROM opportunities"),
+                         [("sde_backend", "Bengaluru", "hybrid")])
+        self.assertEqual(self.jobs("SELECT level FROM opportunities"), [('["entry","early_career"]',)])
+
+    def test_add_columns_on_an_older_table(self):
+        old = ex.SCHEMA.replace("last_checked TEXT,\n  family TEXT, city TEXT", "last_checked TEXT")
+        self.assertNotIn("family", old)
+        c = self.c.dbs["xlake-jobs"] = sqlite3.connect(":memory:")
+        c.executescript(old)
+        sync_d1.add_columns(self.c, "xlake-jobs")
+        sync_d1.add_columns(self.c, "xlake-jobs")  # again: already there is fine
+        cols = [r[1] for r in c.execute("PRAGMA table_info(opportunities)")]
+        self.assertEqual(cols[-2:], ["family", "city"])
 
     def test_changed_title_updates_fts(self):
         self.run_sync([job(1)])

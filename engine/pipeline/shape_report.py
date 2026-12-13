@@ -5,7 +5,7 @@ Usage (from engine/)::
     python3 -m pipeline.shape_report <dir-or-file...> [--serving-only]
 
 Converts every row with ``core.rowshape.to_standard`` and prints one markdown
-table per shard: row count, % non-empty for each of the 26 fields, the share of
+table per shard: row count, % non-empty for each of the 28 fields, the share of
 rows with every REQUIRED field, and how many rows fail each required field.
 """
 from __future__ import annotations

@@ -248,19 +248,43 @@ def _with_site_icon(rec: Dict) -> None:
         rec["logo"] = rowshape.programme_logo({}, rec.get("url"))
 
 
+# Role facts (core.roles) of the fixture posting: "Software Engineer" in Bengaluru, an
+# internship's level is its seniority "intern" (the eligibility level mirrors it).
+FIXTURE_ROLE = {"family": "sde_general", "city": "Bengaluru"}
+
+
+def _with_role_facts(rec: Dict, as_json: bool = False) -> Dict:
+    """Insert family/city after workplace (None outside jobs); an internship gains level ["intern"]."""
+    job = rec.get("type") in JOB_TYPES
+    out: Dict = {}
+    for k, v in rec.items():
+        out[k] = v
+        if k == "workplace":
+            out.update({c: (FIXTURE_ROLE[c] if job else None) for c in FIXTURE_ROLE})
+    if rec.get("type") == "internship":
+        out["level"] = export_d1._json(["intern"]) if as_json else ["intern"]
+        el = json.loads(out["eligibility"]) if as_json else out["eligibility"]
+        el["level"] = ["intern"]
+        out["eligibility"] = export_d1._json(el) if as_json else el
+    return out
+
+
 def upgrade_golden(golden: Dict) -> Dict:
-    """The stored golden with the additive eligibility keys of row shape v2 and site-icon logos."""
+    """The stored golden with the additive eligibility keys of row shape v2, site-icon logos
+    and the role facts of jobs and internships."""
     g = copy.deepcopy(golden)
     for out in g["rows"].values():
         std = json.loads(out["to_standard"])
         std["eligibility"] = _with_applicants(std["eligibility"])
         _with_site_icon(std)
+        std = _with_role_facts(std)
         out["to_standard"] = json.dumps(std, sort_keys=False, default=str)
     routed = json.loads(g["d1_route"])
-    for records in routed.values():
-        for rec in records:
+    for name, records in routed.items():
+        for i, rec in enumerate(records):
             rec["eligibility"] = export_d1._json(_with_applicants(json.loads(rec["eligibility"])))
             _with_site_icon(rec)
+            records[i] = _with_role_facts(rec, as_json=True)
     g["d1_route"] = json.dumps(routed, sort_keys=True, default=str)
     return g
 
