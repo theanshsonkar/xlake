@@ -96,6 +96,13 @@
   "retry_after": "2026-12-26",
   "method": 2
  },
+ "research-bu-urop": {
+  "outcome": "found",
+  "checked_on": "2026-12-13",
+  "retry_after": "2026-12-14",
+  "method": 2,
+  "url": "https://www.bu.edu/urop/get-involved/deadlines/"
+ },
  "research-caltech-surf-sfp": {
   "outcome": "found",
   "checked_on": "2026-12-12",
@@ -235,6 +242,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-hub-dssg-uchicago-edu-b0d723": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-13",
+  "retry_after": "2026-12-27",
   "method": 2
  },
  "research-hub-eng-en-site-nthu-edu-tw-p-412-1060-3215-php-d15ff3": {
@@ -419,6 +432,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-hub-www-jpl-nasa-gov-edu-intern-af57b7": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-13",
+  "retry_after": "2026-12-27",
   "method": 2
  },
  "research-hub-www-oist-jp-admissions-research-internship-132f2c": {
