@@ -320,6 +320,18 @@ class LoaderTests(unittest.TestCase):
                 loaded = core.load_generated_seeds("scholarships")
         self.assertEqual([s["source_id"] for s in loaded], ["hub-x"])
 
+    def test_loader_applies_durable_negatives_to_stored_hub_seeds(self):
+        def hub(sid, name, url):
+            return {"source_id": sid, "programme_id": "scholarships-" + sid, "programme_name": name,
+                    "organizer": "Org", "official_url": url, "allowed_path_hints": [""], "check_cadence": "monthly"}
+        with tempfile.TemporaryDirectory() as td:
+            json.dump([hub("hub-a", "Campus Ambassador Program", "https://a.org/campus-ambassador-program"),
+                       hub("hub-b", "Beta Scholarship", "https://b.org/scholarship")],
+                      open(os.path.join(td, "scholarships.json"), "w"))
+            with patch.dict(os.environ, {core.GENERATED_SEEDS_ENV: td}):
+                loaded = core.load_generated_seeds("scholarships")
+        self.assertEqual([s["source_id"] for s in loaded], ["hub-b"])
+
     def test_committed_benchmark_seed_files_are_valid(self):
         for cat, path in bs.seed_files().items():
             if not os.path.isfile(path):

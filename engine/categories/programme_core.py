@@ -135,7 +135,12 @@ def load_generated_seeds(stem: str) -> tuple:
             loaded = json.load(handle)
         if not isinstance(loaded, list):
             raise ValueError("generated {} seed registry must be a JSON array".format(name))
-        if name == "finder_" + stem:
+        if name == stem:
+            # Hub seeds: the durable name/URL negatives apply on load too, so a rule added after a seed was
+            # admitted takes effect at once instead of waiting for the next hub regeneration (merge).
+            loaded = [seed for seed in loaded if isinstance(seed, dict) and not _merge_seed_filter_reason(
+                stem, seed.get("programme_name"), seed.get("official_url"))]
+        elif name == "finder_" + stem:
             loaded = _finder_seeds_kept(stem, loaded, {s.get("official_url") for s in seeds})
         elif name in ("benchmark_" + stem, "reu_" + stem):
             # benchmark: curated from the coverage benchmark; reu_: NSF REU leads confirmed on the site's own page
