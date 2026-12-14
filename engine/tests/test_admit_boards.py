@@ -490,6 +490,24 @@ class BlockedAndStreakTest(unittest.TestCase):
         self.assertEqual(len(v.calls), 5)
         self.assertEqual((r["failed"], r["deferred"], r["empty"]), (4, 0, 1))
 
+    def test_private_careers_page_does_not_stop_the_platform(self):
+        # A Keka board whose company made its careers page private is blocked,
+        # but says nothing about the next board: no streak, no deferral.
+        toks = ["p%d" % i for i in range(6)] + ["ok"]
+        mapping = {("keka", t): {"error": "careers_private"} for t in toks[:-1]}
+        mapping[("keka", "ok")] = {"count": 0}
+        res, v = self._run({"keka": toks}, mapping, refused_fn=lambda p: None,
+                           max_consecutive_failures=3)
+        r = res["report"]["keka"]
+        self.assertEqual(len(v.calls), 7)
+        self.assertEqual(r["deferred"], 0)
+        self.assertEqual(r["empty"], 1)
+        self.assertEqual(r["blocked"] + r["failed"], 6)
+
+    def test_private_careers_page_is_blocked(self):
+        self.assertEqual(admit_boards.classify_check(_res("careers_private", 403)),
+                         "blocked")
+
 
 if __name__ == "__main__":
     unittest.main()

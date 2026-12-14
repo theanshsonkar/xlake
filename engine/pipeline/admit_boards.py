@@ -81,6 +81,11 @@ BLOCKED, READ_FAILED = "blocked", "read_failed"
 _DEAD_STATUSES = (404, 410)
 _DEAD_ERRORS = frozenset({"http_404", "http_410", "invalid_token"})
 _BLOCKED_STATUSES = (401, 403, 429)
+# A refusal that is about one board only (the company made its careers page
+# private), not about the service: blocked, but it does not count toward the
+# failure streak that stops a platform, so one private Keka page does not
+# defer the healthy boards behind it.
+BOARD_ONLY_REFUSALS = frozenset({"careers_private"})
 _BLOCKED_ERRORS = frozenset({
     "platform_robots_disallowed", "unsupported_platform", "rate_limited_429",
     "rate_limited_backoff", "http_401", "http_403", "http_429",
@@ -384,7 +389,8 @@ def run_admission(caches, registry, list_board_fn=list_board,
                     r["deferred"] += 1
                     continue
                 if outcome in (BLOCKED, READ_FAILED):
-                    streaks[svc] += 1
+                    if getattr(res, "error", None) not in BOARD_ONLY_REFUSALS:
+                        streaks[svc] += 1
                     r["blocked" if outcome == BLOCKED else "failed"] += 1
                     continue
                 streaks[svc] = 0
