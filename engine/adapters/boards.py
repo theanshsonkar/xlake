@@ -2674,9 +2674,10 @@ def _zoho(token: str) -> BoardResult:
     for opening in openings:
         if not isinstance(opening, dict):
             continue
+        # Keep_on_Career_Site is NOT a visibility flag: it is Zoho's "retain
+        # closed jobs on the career site" toggle, false on ordinary open
+        # openings (94% of published openings on the leads, 2026-12-14).
         if _zoho_explicit_false(opening.get("Publish")):
-            continue
-        if _zoho_explicit_false(opening.get("Keep_on_Career_Site")):
             continue
         if _zoho_truthy(opening.get("Is_Locked")):
             continue

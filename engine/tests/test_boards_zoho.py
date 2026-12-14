@@ -30,8 +30,12 @@ class ZohoRecruitAdapterTest(unittest.TestCase):
             {"id": "103", "Posting_Title": "Locked", "Is_Locked": True},
             {"id": "104", "Posting_Title": "Unpublished", "Publish": False},
             {
+                # Keep_on_Career_Site is "retain after closing", false on
+                # ordinary open openings: still a listed job.
                 "id": "105",
-                "Posting_Title": "Not on site",
+                "Posting_Title": "Data Analyst",
+                "Country": "India",
+                "Publish": True,
                 "Keep_on_Career_Site": False,
             },
         ]
@@ -46,7 +50,7 @@ class ZohoRecruitAdapterTest(unittest.TestCase):
 
         self.assertEqual(result.status, 200)
         self.assertIsNone(result.error)
-        self.assertEqual(result.count, 2)
+        self.assertEqual(result.count, 3)
         self.assertEqual(
             [
                 (posting.job_id, posting.title, posting.url, posting.location)
@@ -64,6 +68,12 @@ class ZohoRecruitAdapterTest(unittest.TestCase):
                     "Remote Analyst",
                     "https://example.zohorecruit.com/jobs/Careers/102",
                     "Remote",
+                ),
+                (
+                    "105",
+                    "Data Analyst",
+                    "https://example.zohorecruit.com/jobs/Careers/105",
+                    "India",
                 ),
             ],
         )
