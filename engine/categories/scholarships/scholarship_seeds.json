@@ -640,9 +640,9 @@
  {
   "source_id": "scholarship-daad-epos",
   "programme_id": "scholarship-daad-epos",
-  "programme_name": "DAAD EPOS Scholarships",
+  "programme_name": "DAAD EPOS Scholarships (Development-Related Postgraduate Courses)",
   "organizer": "DAAD",
-  "official_url": "https://www.daad.de/en/the-daad/what-we-do/",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
   "allowed_path_hints": [
    ""
   ],
@@ -1923,5 +1923,4425 @@
   "render": true,
   "source_kind": "official",
   "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-emjm-emsex",
+  "programme_id": "scholarship-emjm-emsex",
+  "programme_name": "Erasmus Mundus scholarships: European Master's in Sexology (EMSEX)",
+  "organizer": "EMSEX consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emsex.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-dcmaps",
+  "programme_id": "scholarship-emjm-dcmaps",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Master of Science in HVDC and Converter-based Power Systems Engineering (DCMAPS)",
+  "organizer": "DCMAPS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.dcmaps.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-global-coop",
+  "programme_id": "scholarship-emjm-global-coop",
+  "programme_name": "Erasmus Mundus scholarships: Economic policies for new global cooperation and alliances (GLOBAL COOP)",
+  "organizer": "GLOBAL COOP consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.global-coop.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-reanima",
+  "programme_id": "scholarship-emjm-reanima",
+  "programme_name": "Erasmus Mundus scholarships: RE:ANIMA - European Master in Animation (ReAnima)",
+  "organizer": "ReAnima consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.reanima.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-tpti",
+  "programme_id": "scholarship-emjm-tpti",
+  "programme_name": "Erasmus Mundus scholarships: Techniques, Patrimoine, Territoires de l'Industrie : Histoire, Valorisation, Didactique (TPTI)",
+  "organizer": "TPTI consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.tpti.eu/en/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-euroculture",
+  "programme_id": "scholarship-emjm-euroculture",
+  "programme_name": "Erasmus Mundus scholarships: Euroculture: European Politics, Culture and Society in a Global Context (Euroculture)",
+  "organizer": "Euroculture consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.euroculturemaster.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-maia",
+  "programme_id": "scholarship-emjm-maia",
+  "programme_name": "Erasmus Mundus scholarships: EMJMD in Medical Image Analysis (MAIA)",
+  "organizer": "MAIA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://maiamaster.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-waves-plus",
+  "programme_id": "scholarship-emjm-waves-plus",
+  "programme_name": "Erasmus Mundus scholarships: Waves, Acoustics, Vibrations, Engineering and Sound+ (WAVES_Plus)",
+  "organizer": "WAVES_Plus consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-waves.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-cyber",
+  "programme_id": "scholarship-emjm-cyber",
+  "programme_name": "Erasmus Mundus scholarships: Cyberspace, Behaviour, and e-Therapy (CYBER)",
+  "organizer": "CYBER consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.cyber-t.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-amase",
+  "programme_id": "scholarship-emjm-amase",
+  "programme_name": "Erasmus Mundus scholarships: Joint European Master Programme in Advanced Materials Science and Engineering (AMASE)",
+  "organizer": "AMASE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.eusmat.net/international-studies/master/amase/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-murcs-plus",
+  "programme_id": "scholarship-emjm-murcs-plus",
+  "programme_name": "Erasmus Mundus scholarships: Master of Urban Climate and Sustainability Plus (MUrCS_Plus)",
+  "organizer": "MUrCS_Plus consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.murcs.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-me3-4s",
+  "programme_id": "scholarship-emjm-me3-4s",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Management and Engineering of Environment and Energy for a Sustainable Future (ME3-4S)",
+  "organizer": "ME3-4S consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.imt-atlantique.fr/en/study/masters/emjmd/me3-4s",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-quanteem-plus",
+  "programme_id": "scholarship-emjm-quanteem-plus",
+  "programme_name": "Erasmus Mundus scholarships: Quantum Technologies and Engineering Erasmus Mundus Master Plus (QuanTEEM plus)",
+  "organizer": "QuanTEEM plus consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.quanteem.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-jmpmb-community",
+  "programme_id": "scholarship-emjm-jmpmb-community",
+  "programme_name": "Erasmus Mundus scholarships: EU-CONEXUS Joint Master Programme in Marine Biotechnology: Learning Community (JMPMB Community)",
+  "organizer": "JMPMB Community consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.eu-conexus.eu/en/marine-biotechnology/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-microscom",
+  "programme_id": "scholarship-emjm-microscom",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master Degree in Advanced Microscopy with Artificial Intelligence (MICROSCOM)",
+  "organizer": "MICROSCOM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://microscom.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-ibisa",
+  "programme_id": "scholarship-emjm-ibisa",
+  "programme_name": "Erasmus Mundus scholarships: Innovative Bioinspired Materials for Sustainable Applications (IBISA)",
+  "organizer": "IBISA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://put.poznan.pl/en",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-waves",
+  "programme_id": "scholarship-emjm-waves",
+  "programme_name": "Erasmus Mundus scholarships: Joint MSc Water Vulnerability Engineering in Spatial Sciences (WAVES)",
+  "organizer": "WAVES consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.msc-waves.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emildai",
+  "programme_id": "scholarship-emjm-emildai",
+  "programme_name": "Erasmus Mundus scholarships: European Master in Law, Data and Artificial Intelligence (EMILDAI)",
+  "organizer": "EMILDAI consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://emildai.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-ssi2",
+  "programme_id": "scholarship-emjm-ssi2",
+  "programme_name": "Erasmus Mundus scholarships: Joint International Master in Semiconductor ChipS Integration and Innovation (SSI2)",
+  "organizer": "SSI2 consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://ssi-master.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-minder",
+  "programme_id": "scholarship-emjm-minder",
+  "programme_name": "Erasmus Mundus scholarships: Master in Nuclear Decommissioning and Environmental Remediation (MINDER)",
+  "organizer": "MINDER consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.up.pt/minder/web/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emmir",
+  "programme_id": "scholarship-emjm-emmir",
+  "programme_name": "Erasmus Mundus scholarships: European Master in Migration and Intercultural Relations (EMMIR)",
+  "organizer": "EMMIR consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emmir.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-relic",
+  "programme_id": "scholarship-emjm-relic",
+  "programme_name": "Erasmus Mundus scholarships: Responsible Leadership in Cultural and Religious Heritage (RELIC)",
+  "organizer": "RELIC consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.relic-ma.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-geotech",
+  "programme_id": "scholarship-emjm-geotech",
+  "programme_name": "Erasmus Mundus scholarships: Master of Science in Geospatial Technologies (GeoTech)",
+  "organizer": "GeoTech consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://mastergeotech.info/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-bioverte",
+  "programme_id": "scholarship-emjm-bioverte",
+  "programme_name": "Erasmus Mundus scholarships: Applied Biodiversity Management and Resilient Ecosystem Transitions (BIOVERTE)",
+  "organizer": "BIOVERTE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.bioverte.us.edu.pl",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-egei",
+  "programme_id": "scholarship-emjm-egei",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Economics of Globalisation and European Integration (EGEI)",
+  "organizer": "EGEI consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-egei.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-idoh-next",
+  "programme_id": "scholarship-emjm-idoh-next",
+  "programme_name": "Erasmus Mundus scholarships: Master in Infectious Diseases and One Health-IDOHNext (IDOH Next)",
+  "organizer": "IDOH Next consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.infectious-diseases-one-health.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-fipdes",
+  "programme_id": "scholarship-emjm-fipdes",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Food Innovation and Product Design (FIPDes)",
+  "organizer": "FIPDes consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.fipdes.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-strains",
+  "programme_id": "scholarship-emjm-strains",
+  "programme_name": "Erasmus Mundus scholarships: European master in Advanced Solid Mechanics (STRAINS)",
+  "organizer": "STRAINS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-strains.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-cne",
+  "programme_id": "scholarship-emjm-cne",
+  "programme_name": "Erasmus Mundus scholarships: Chemical Nano-Engineering (CNE)",
+  "organizer": "CNE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-cne.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-navigaite-eu",
+  "programme_id": "scholarship-emjm-navigaite-eu",
+  "programme_name": "Erasmus Mundus scholarships: Navigating AI Business Transformation in the EU (NavigAIte EU)",
+  "organizer": "NavigAIte EU consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.haaga-helia.fi/en/master-k/joint-degree-programme-ai-business-transformation-master-business-administration",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-sosmer",
+  "programme_id": "scholarship-emjm-sosmer",
+  "programme_name": "Erasmus Mundus scholarships: sustainable ocean services and Marine EnviRonment (sosMER)",
+  "organizer": "sosMER consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://merconsortium.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-multidiverse",
+  "programme_id": "scholarship-emjm-multidiverse",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Multilingualism and Cultural Diversity (MultiDiverse)",
+  "organizer": "MultiDiverse consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.multidiverse.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-lawgid",
+  "programme_id": "scholarship-emjm-lawgid",
+  "programme_name": "Erasmus Mundus scholarships: Law and Gender, Intersectionality and Diversity (LAWGID)",
+  "organizer": "LAWGID consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://lawgid.ius.bg.ac.rs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-wocc",
+  "programme_id": "scholarship-emjm-wocc",
+  "programme_name": "Erasmus Mundus scholarships: International Master in Contemporary Challenges in the World of Work (WOCC)",
+  "organizer": "WOCC consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-wocc.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-clide",
+  "programme_id": "scholarship-emjm-clide",
+  "programme_name": "Erasmus Mundus scholarships: InterCultural Leadership in Digital Era International Master (CLIDE)",
+  "organizer": "CLIDE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://clide.umk.pl/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emjm-steps",
+  "programme_id": "scholarship-emjm-emjm-steps",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Sustainable Transportation and Electric Power Systems (EMJM STEPS)",
+  "organizer": "EMJM STEPS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emjmdstepsrock.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-eps",
+  "programme_id": "scholarship-emjm-eps",
+  "programme_name": "Erasmus Mundus scholarships: European Politics and Society: Václav Havel Joint Master Degree (EPS)",
+  "organizer": "EPS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://epsmaster.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-issf",
+  "programme_id": "scholarship-emjm-issf",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Insects as Solutions for a Sustainable Future (ISSF)",
+  "organizer": "ISSF consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://issf-master.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-resco",
+  "programme_id": "scholarship-emjm-resco",
+  "programme_name": "Erasmus Mundus scholarships: Renewable Energy and Sustainable COnstruction, RESCO (RESCO)",
+  "organizer": "RESCO consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://resco-master.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-maisi",
+  "programme_id": "scholarship-emjm-maisi",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master Degree in Sports Ethics and Integrity (MAiSI)",
+  "organizer": "MAiSI consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.maisi-project.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emma",
+  "programme_id": "scholarship-emjm-emma",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Masters in Journalism, Media and Globalisation (Mundus Journalism) (EMMA)",
+  "organizer": "EMMA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://mundusjournalism.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-terra",
+  "programme_id": "scholarship-emjm-terra",
+  "programme_name": "Erasmus Mundus scholarships: European Masters in Earthen Architecture and Construction (TERRA)",
+  "organizer": "TERRA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://msc-terra.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-tfmasa",
+  "programme_id": "scholarship-emjm-tfmasa",
+  "programme_name": "Erasmus Mundus scholarships: Transfers-Fluids-Materials Aeronautical Sustainable Applications (TFMASA)",
+  "organizer": "TFMASA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://tfmasa.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-ediss",
+  "programme_id": "scholarship-emjm-ediss",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master Programme on the Engineering of Data-intensive Intelligent Software Systems (EDISS)",
+  "organizer": "EDISS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-ediss.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-biopham",
+  "programme_id": "scholarship-emjm-biopham",
+  "programme_name": "Erasmus Mundus scholarships: Bio and Pharmaceutical Materials Science (BIOPHAM)",
+  "organizer": "BIOPHAM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-biopham.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-cybersure",
+  "programme_id": "scholarship-emjm-cybersure",
+  "programme_name": "Erasmus Mundus scholarships: Master's Programme in Cybersecurity and Assurance (CYBERSURE)",
+  "organizer": "CYBERSURE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.cybersure-master.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-deai",
+  "programme_id": "scholarship-emjm-deai",
+  "programme_name": "Erasmus Mundus scholarships: Data Engineering and Artificial Intelligence (DEAI)",
+  "organizer": "DEAI consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://deai.ulb.be/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-rem-plus-plus",
+  "programme_id": "scholarship-emjm-rem-plus-plus",
+  "programme_name": "Erasmus Mundus scholarships: Renewable Energy in the Marine environment (REM Plus Plus)",
+  "organizer": "REM Plus Plus consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-remplus2.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-sucat",
+  "programme_id": "scholarship-emjm-sucat",
+  "programme_name": "Erasmus Mundus scholarships: Sustainable Catalysis (SuCat)",
+  "organizer": "SuCat consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-sucat.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-ilspsd",
+  "programme_id": "scholarship-emjm-ilspsd",
+  "programme_name": "Erasmus Mundus scholarships: International Law of Security, Peace and Sustainable Development (ILSPSD)",
+  "organizer": "ILSPSD consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-international-law-erasmusmundus.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-mitra",
+  "programme_id": "scholarship-emjm-mitra",
+  "programme_name": "Erasmus Mundus scholarships: International Master in Transnational Migrations (MITRA)",
+  "organizer": "MITRA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-mitra.eu/en/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-eesic",
+  "programme_id": "scholarship-emjm-eesic",
+  "programme_name": "Erasmus Mundus scholarships: Engineering for Environmental Sustainability and International Cooperation (EESIC)",
+  "organizer": "EESIC consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://eesic.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-janus",
+  "programme_id": "scholarship-emjm-janus",
+  "programme_name": "Erasmus Mundus scholarships: Joint master in Applied security and defense - Networks for Unified Strategies (JANUS)",
+  "organizer": "JANUS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-janus-security-defense.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-lascala",
+  "programme_id": "scholarship-emjm-lascala",
+  "programme_name": "Erasmus Mundus scholarships: Large Scale Accelerators and Lasers (LASCALA)",
+  "organizer": "LASCALA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-lascala.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-noha",
+  "programme_id": "scholarship-emjm-noha",
+  "programme_name": "Erasmus Mundus scholarships: NOHA Erasmus Mundus Joint Master in International Humanitarian Action (NOHA) (NOHA)",
+  "organizer": "NOHA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.nohanet.org/masters",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-multicom",
+  "programme_id": "scholarship-emjm-multicom",
+  "programme_name": "Erasmus Mundus scholarships: Data Science of Human Multimodal Communication: European and International Joint Masters Degree (MULTICOM)",
+  "organizer": "MULTICOM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://multicom-em.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-theatre-spaces",
+  "programme_id": "scholarship-emjm-theatre-spaces",
+  "programme_name": "Erasmus Mundus scholarships: Theatre in Social, Participatory Art, Community and Educational contexts (Theatre SPACEs)",
+  "organizer": "Theatre SPACEs consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.theatre-spaces.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-nucphys",
+  "programme_id": "scholarship-emjm-nucphys",
+  "programme_name": "Erasmus Mundus scholarships: Joint European Master Degree in Nuclear Physics (NucPhys)",
+  "organizer": "NucPhys consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emm-nucphys.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-bioceb",
+  "programme_id": "scholarship-emjm-bioceb",
+  "programme_name": "Erasmus Mundus scholarships: European Master in Biological and Chemical Engineering for a Sustainable Bioeconomy (Bioceb)",
+  "organizer": "Bioceb consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.bioceb.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-neurasmus",
+  "programme_id": "scholarship-emjm-neurasmus",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master Programme in Neuroscience (Neurasmus)",
+  "organizer": "Neurasmus consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.neurasmus.u-bordeaux.fr/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-gem",
+  "programme_id": "scholarship-emjm-gem",
+  "programme_name": "Erasmus Mundus scholarships: Geo-Information Science and Earth Observation for Environmental Modelling and Management (GEM)",
+  "organizer": "GEM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.gem-msc.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-intermaths",
+  "programme_id": "scholarship-emjm-intermaths",
+  "programme_name": "Erasmus Mundus scholarships: Interdisciplinary Mathematics (InterMaths)",
+  "organizer": "InterMaths consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.intermaths.eu/erasmus-mundus",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imsiss",
+  "programme_id": "scholarship-emjm-imsiss",
+  "programme_name": "Erasmus Mundus scholarships: International Master in Security, Intelligence and Strategic Studies (IMSISS)",
+  "organizer": "IMSISS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.securityintelligence-erasmusmundus.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-choreomundus",
+  "programme_id": "scholarship-emjm-choreomundus",
+  "programme_name": "Erasmus Mundus scholarships: Choreomundus – Erasmus Mundus Master in Dance and Movement as Practical Knowledge and Heritage (CHOREOMUNDUS)",
+  "organizer": "CHOREOMUNDUS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://choreomundus.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emcl-25",
+  "programme_id": "scholarship-emjm-emcl-25",
+  "programme_name": "Erasmus Mundus scholarships: European Master's in Clinical Linguistics 25 (EMCL-25)",
+  "organizer": "EMCL-25 consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emcl.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-msc-ef",
+  "programme_id": "scholarship-emjm-msc-ef",
+  "programme_name": "Erasmus Mundus scholarships: Master of Science in European Forestry (MSc EF)",
+  "organizer": "MSc EF consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.europeanforestry.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-each",
+  "programme_id": "scholarship-emjm-each",
+  "programme_name": "Erasmus Mundus scholarships: Excellence in Analytical Chemistry (EACH)",
+  "organizer": "EACH consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.analyticalchemistry.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emabg",
+  "programme_id": "scholarship-emjm-emabg",
+  "programme_name": "Erasmus Mundus scholarships: European Master in Animal Biodiversity and Genomics (EMABG)",
+  "organizer": "EMABG consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emabg.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-resound",
+  "programme_id": "scholarship-emjm-resound",
+  "programme_name": "Erasmus Mundus scholarships: RESOUND - Joint Master of Arts in Sound Design for Media Arts (RESOUND)",
+  "organizer": "RESOUND consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://resound-ma.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-ectplus-one-health",
+  "programme_id": "scholarship-emjm-ectplus-one-health",
+  "programme_name": "Erasmus Mundus scholarships: EMJM ENVIRONMENTAL CONTAMINATION AND TOXICOLOGY + ONE HEALTH (ECTPLUS ONE HEALTH)",
+  "organizer": "ECTPLUS ONE HEALTH consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.ectplus.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imqp",
+  "programme_id": "scholarship-emjm-imqp",
+  "programme_name": "Erasmus Mundus scholarships: International Master in Quaternary and Prehistory (IMQP)",
+  "organizer": "IMQP consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://quaternaryprehistory.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-eph-plus",
+  "programme_id": "scholarship-emjm-eph-plus",
+  "programme_name": "Erasmus Mundus scholarships: Europubhealth+│European Master in Public Health (EPH Plus)",
+  "organizer": "EPH Plus consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.europubhealth.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emlds",
+  "programme_id": "scholarship-emjm-emlds",
+  "programme_name": "Erasmus Mundus scholarships: European Master in Linguistic Data Science (EMLDS)",
+  "organizer": "EMLDS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://emlds.fcsh.unl.pt/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-edu-mig",
+  "programme_id": "scholarship-emjm-edu-mig",
+  "programme_name": "Erasmus Mundus scholarships: Education, Migration, and Diversity (EDU_MIG)",
+  "organizer": "EDU_MIG consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.edumig.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-misei",
+  "programme_id": "scholarship-emjm-misei",
+  "programme_name": "Erasmus Mundus scholarships: Master International en Sciences de l'Education Inclusive (MISEI)",
+  "organizer": "MISEI consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-misei.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-digicrea",
+  "programme_id": "scholarship-emjm-digicrea",
+  "programme_name": "Erasmus Mundus scholarships: Digital Creativity Art&Science European Master (DIGICREA)",
+  "organizer": "DIGICREA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-digicrea.univ-st-etienne.fr/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-maths-disc",
+  "programme_id": "scholarship-emjm-maths-disc",
+  "programme_name": "Erasmus Mundus scholarships: Mathematical Modelling, Simulation and Data Science for Industrial and Societal Challenges (MATHS-DISC)",
+  "organizer": "MATHS-DISC consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://mathsdisc.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imagein",
+  "programme_id": "scholarship-emjm-imagein",
+  "programme_name": "Erasmus Mundus scholarships: International Master degree on the biology of Ageing (IMAgein)",
+  "organizer": "IMAgein consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://life.univ-cotedazur.fr/international/imagein",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-live-innov",
+  "programme_id": "scholarship-emjm-live-innov",
+  "programme_name": "Erasmus Mundus scholarships: Leading International Vaccinology Education for Innovation (LIVE_Innov)",
+  "organizer": "LIVE_Innov consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://masterlive-vaccinology.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-grenfin",
+  "programme_id": "scholarship-emjm-grenfin",
+  "programme_name": "Erasmus Mundus scholarships: Greening Energy Market and Finance (GrEnFIn)",
+  "organizer": "GrEnFIn consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://site.unibo.it/grenfin-emjm",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-glocal",
+  "programme_id": "scholarship-emjm-glocal",
+  "programme_name": "Erasmus Mundus scholarships: Global Markets, Local Creativities (GLOCAL)",
+  "organizer": "GLOCAL consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://globallocal-erasmusmundus.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-m3ep",
+  "programme_id": "scholarship-emjm-m3ep",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Master in European Environmental Economics and Policy (M3EP)",
+  "organizer": "M3EP consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://4euplus.eu/4EU-981.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-hygieia",
+  "programme_id": "scholarship-emjm-hygieia",
+  "programme_name": "Erasmus Mundus scholarships: Health and Wellbeing across the Lifespan (HYGIEIA)",
+  "organizer": "HYGIEIA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.hygieiamaster.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imlex",
+  "programme_id": "scholarship-emjm-imlex",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus - Master of Science in Imaging and Light in Extended Reality (IMLEX)",
+  "organizer": "IMLEX consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://imlex.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-epog-jm",
+  "programme_id": "scholarship-emjm-epog-jm",
+  "programme_name": "Erasmus Mundus scholarships: Economic POlicies for the Global bifurcation - Joint Master (EPOG-JM)",
+  "organizer": "EPOG-JM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.epog.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-ipsrs",
+  "programme_id": "scholarship-emjm-ipsrs",
+  "programme_name": "Erasmus Mundus scholarships: Intelligent Photonics for Security Reliability Sustainability and Safety (iPSRS)",
+  "organizer": "iPSRS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-photonics4security.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-humanresponse",
+  "programme_id": "scholarship-emjm-humanresponse",
+  "programme_name": "Erasmus Mundus scholarships: Coordinated Humanitarian Response, Health and Displacement (HumanResponse)",
+  "organizer": "HumanResponse consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://humanresponse.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-mipdal",
+  "programme_id": "scholarship-emjm-mipdal",
+  "programme_name": "Erasmus Mundus scholarships: MASTER IN INTELLECTUAL PROPERTY AND DATA LAW (MIPDaL)",
+  "organizer": "MIPDaL consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://mipdal.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-responseablefutures",
+  "programme_id": "scholarship-emjm-responseablefutures",
+  "programme_name": "Erasmus Mundus scholarships: Response_Able Futures; A European Joint Masters in Design and Care (ResponseAbleFutures)",
+  "organizer": "ResponseAbleFutures consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.response-able-futures.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-eu-core",
+  "programme_id": "scholarship-emjm-eu-core",
+  "programme_name": "Erasmus Mundus scholarships: EUropean master on COntrol of Renewable Energy systems (EU-CORE)",
+  "organizer": "EU-CORE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-eu-core.ec-nantes.fr",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-serp",
+  "programme_id": "scholarship-emjm-serp",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master's programme in Surface, Electro, Radiation, and Photo-chemistry (SERP)",
+  "organizer": "SERP consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-serp.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-tccm",
+  "programme_id": "scholarship-emjm-tccm",
+  "programme_name": "Erasmus Mundus scholarships: Theoretical Chemistry and Computational Modeling (TCCM)",
+  "organizer": "TCCM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emtccm.org",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-spot",
+  "programme_id": "scholarship-emjm-spot",
+  "programme_name": "Erasmus Mundus scholarships: Social Psychology of Transformation: Understanding and Mastering Social Change (SPOT)",
+  "organizer": "SPOT consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://spot-psychology.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-marihe",
+  "programme_id": "scholarship-emjm-marihe",
+  "programme_name": "Erasmus Mundus scholarships: Research and Innovation in Higher Education (MARIHE)",
+  "organizer": "MARIHE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.marihe.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-membiomed",
+  "programme_id": "scholarship-emjm-membiomed",
+  "programme_name": "Erasmus Mundus scholarships: From Membrane Biology to Neuroscience and Experimental Medicine (MemBioMed)",
+  "organizer": "MemBioMed consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://life.univ-cotedazur.fr/international/erasmus-mundus-joint-master-membiomed",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-e-pico-plus",
+  "programme_id": "scholarship-emjm-e-pico-plus",
+  "programme_name": "Erasmus Mundus scholarships: Electric vehicle PropulsIon & COntrol Plus (E-PiCo Plus)",
+  "organizer": "E-PiCo Plus consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-epico.ec-nantes.fr/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imarc",
+  "programme_id": "scholarship-emjm-imarc",
+  "programme_name": "Erasmus Mundus scholarships: International Master's in Advanced Research in Criminology (IMARC)",
+  "organizer": "IMARC consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.internationalmastercriminology.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-densys-2-0",
+  "programme_id": "scholarship-emjm-densys-2-0",
+  "programme_name": "Erasmus Mundus scholarships: Decentralised Smart Energy Systems 2.0 (DENSYS 2.0)",
+  "organizer": "DENSYS 2.0 consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://densys.univ-lorraine.fr/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imim",
+  "programme_id": "scholarship-emjm-imim",
+  "programme_name": "Erasmus Mundus scholarships: International Master in Innovative Medicine (IMIM)",
+  "organizer": "IMIM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.innovativemedicine.eu/home",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-ms2",
+  "programme_id": "scholarship-emjm-ms2",
+  "programme_name": "Erasmus Mundus scholarships: Mechanics of Sustainable Materials and Structures (MS2)",
+  "organizer": "MS2 consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.ms2master.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-globe",
+  "programme_id": "scholarship-emjm-globe",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Global Change Ecology and Biodiversity Management (GLOBE)",
+  "organizer": "GLOBE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://globe-master.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emerald",
+  "programme_id": "scholarship-emjm-emerald",
+  "programme_name": "Erasmus Mundus scholarships: EMerald Master in Georesources Engineering (EMerald)",
+  "organizer": "EMerald consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.em-georesources.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-filmmemory",
+  "programme_id": "scholarship-emjm-filmmemory",
+  "programme_name": "Erasmus Mundus scholarships: FilmMemory - Joint Master of Arts in European Film Heritage, History and Cultures (FilmMemory)",
+  "organizer": "FilmMemory consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.filmmemory.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-smaccs",
+  "programme_id": "scholarship-emjm-smaccs",
+  "programme_name": "Erasmus Mundus scholarships: MSc in Smart Cities and Communities (SMACCs)",
+  "organizer": "SMACCs consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.smaccs.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emimep",
+  "programme_id": "scholarship-emjm-emimep",
+  "programme_name": "Erasmus Mundus scholarships: European Master For Industry in Microwave Electronics and Photonics (EMIMEP)",
+  "organizer": "EMIMEP consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.erasmus-mundus.emimep.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-multiphase",
+  "programme_id": "scholarship-emjm-multiphase",
+  "programme_name": "Erasmus Mundus scholarships: Multiphase Systems for Sustainable Engineering (MULTIPHASE)",
+  "organizer": "MULTIPHASE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.multiphase-master.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-sarena",
+  "programme_id": "scholarship-emjm-sarena",
+  "programme_name": "Erasmus Mundus scholarships: Safe and Reliable Nuclear Applications (SARENA)",
+  "organizer": "SARENA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.imt-atlantique.fr/en/study/masters/emjmd/sarena",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-globed",
+  "programme_id": "scholarship-emjm-globed",
+  "programme_name": "Erasmus Mundus scholarships: Education Policies for Global Development (GLOBED)",
+  "organizer": "GLOBED consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.globed.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-codas",
+  "programme_id": "scholarship-emjm-codas",
+  "programme_name": "Erasmus Mundus scholarships: Communications Engineering and Data Science (CoDaS)",
+  "organizer": "CoDaS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.unite-codas-master.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-mundus-mapp",
+  "programme_id": "scholarship-emjm-mundus-mapp",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Masters Program in Public Policy (MUNDUS MAPP)",
+  "organizer": "MUNDUS MAPP consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.mundusmapp.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-planthealth3",
+  "programme_id": "scholarship-emjm-planthealth3",
+  "programme_name": "Erasmus Mundus scholarships: PlantHealth - European Master Degree in PLANT HEALTH IN SUSTAINABLE CROPPING SYSTEMS (PLANTHEALTH3)",
+  "organizer": "PLANTHEALTH3 consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.planthealth.upv.es/web/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-spacemed",
+  "programme_id": "scholarship-emjm-spacemed",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Physiology and Medicine of Humans in Space and Extreme Environment (SpaceMed)",
+  "organizer": "SpaceMed consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://space-med.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-norisk",
+  "programme_id": "scholarship-emjm-norisk",
+  "programme_name": "Erasmus Mundus scholarships: International Masters in Risk Assessment and Management of Civil Infrastructures (NORISK)",
+  "organizer": "NORISK consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://msc-norisk.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-i-mesc",
+  "programme_id": "scholarship-emjm-i-mesc",
+  "programme_name": "Erasmus Mundus scholarships: Interdisciplinarity in Materials for Energy Storage and Conversion (i-MESC)",
+  "organizer": "i-MESC consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://i-mesc.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emgs",
+  "programme_id": "scholarship-emjm-emgs",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Master in 'Global Studies' (EMGS)",
+  "organizer": "EMGS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://globalstudies-masters.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emotion",
+  "programme_id": "scholarship-emjm-emotion",
+  "programme_name": "Erasmus Mundus scholarships: European Master of Science in Skin Health and Care (EMOTION)",
+  "organizer": "EMOTION consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.emotion-master.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-ipcvai",
+  "programme_id": "scholarship-emjm-ipcvai",
+  "programme_name": "Erasmus Mundus scholarships: Image Processing and Computer Vision ai (IPCVai)",
+  "organizer": "IPCVai consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://ipcv.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emjm-emlex",
+  "programme_id": "scholarship-emjm-emjm-emlex",
+  "programme_name": "Erasmus Mundus scholarships: Master Erasmus Mundus in Lexicography (EMJM-EMLex)",
+  "organizer": "EMJM-EMLex consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emlex.eu.usc.gal/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-groundwatch",
+  "programme_id": "scholarship-emjm-groundwatch",
+  "programme_name": "Erasmus Mundus scholarships: Groundwater and Global Change - Impacts and Adaptation (GroundwatCh)",
+  "organizer": "GroundwatCh consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.groundwatermaster.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-repic",
+  "programme_id": "scholarship-emjm-repic",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master Redesigning the Post-Industrial City (RePIC)",
+  "organizer": "RePIC consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.unic.eu/en/repic#all",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-re-play",
+  "programme_id": "scholarship-emjm-re-play",
+  "programme_name": "Erasmus Mundus scholarships: RE_PLAY: EUROPEAN JOINT MASTERS IN GAMES (RE_PLAY)",
+  "organizer": "RE_PLAY consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.replaymasters.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-greenano",
+  "programme_id": "scholarship-emjm-greenano",
+  "programme_name": "Erasmus Mundus scholarships: Joint Master's in Nanomaterials for Green and Digital Transitions (GREENANO)",
+  "organizer": "GREENANO consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.greenanomaster.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emphid",
+  "programme_id": "scholarship-emjm-emphid",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master Degree on Public Health in Disaster (EMPHID)",
+  "organizer": "EMPHID consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://masterpublichealthdisasters.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emship",
+  "programme_id": "scholarship-emjm-emship",
+  "programme_name": "Erasmus Mundus scholarships: International Master in Advanced Design of Sustainable Ships and Offshore Structures (EMSHIP)",
+  "organizer": "EMSHIP consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.EMship.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-europhotonics",
+  "programme_id": "scholarship-emjm-europhotonics",
+  "programme_name": "Erasmus Mundus scholarships: EUROPHOTONICS (EUROPHOTONICS)",
+  "organizer": "EUROPHOTONICS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.europhotonics.org/wordpress/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-sites-jm",
+  "programme_id": "scholarship-emjm-sites-jm",
+  "programme_name": "Erasmus Mundus scholarships: Sustainable Information Technologies for Societies Joint Masters (SITeS-JM)",
+  "organizer": "SITeS-JM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://aissprogram.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-sufonama",
+  "programme_id": "scholarship-emjm-sufonama",
+  "programme_name": "Erasmus Mundus scholarships: Sustainable Forest and Nature Management (SUFONAMA)",
+  "organizer": "SUFONAMA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://em-sufonama.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imsoglo",
+  "programme_id": "scholarship-emjm-imsoglo",
+  "programme_name": "Erasmus Mundus scholarships: International Master in Soils and Global Change (IMSOGLO)",
+  "organizer": "IMSOGLO consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://imsoglo.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-floodrisk",
+  "programme_id": "scholarship-emjm-floodrisk",
+  "programme_name": "Erasmus Mundus scholarships: Flood Risk Management (FLOODRisk)",
+  "organizer": "FLOODRisk consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.floodriskmaster.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emsse",
+  "programme_id": "scholarship-emjm-emsse",
+  "programme_name": "Erasmus Mundus scholarships: European Master in Sustainable Systems Engineering (EMSSE)",
+  "organizer": "EMSSE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emsse.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-eminent",
+  "programme_id": "scholarship-emjm-eminent",
+  "programme_name": "Erasmus Mundus scholarships: European Master on Embedded Intelligence Nanosystems Engineering (EMINENT)",
+  "organizer": "EMINENT consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://eminent-master.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-cde",
+  "programme_id": "scholarship-emjm-cde",
+  "programme_name": "Erasmus Mundus scholarships: Copernicus Master in Digital Earth (CDE)",
+  "organizer": "CDE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-cde.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-wintour",
+  "programme_id": "scholarship-emjm-wintour",
+  "programme_name": "Erasmus Mundus scholarships: International Master on Wine Tourism Transitions and Innovations (WINTOUR)",
+  "organizer": "WINTOUR consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.wintour-master.eu/en/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-meta-4-0",
+  "programme_id": "scholarship-emjm-meta-4-0",
+  "programme_name": "Erasmus Mundus scholarships: Manufacturing 4.0 by intElligent and susTAinable technologies - META 4.0 (META 4.0)",
+  "organizer": "META 4.0 consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-meta4-0.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-morphophen",
+  "programme_id": "scholarship-emjm-morphophen",
+  "programme_name": "Erasmus Mundus scholarships: Human Diseases Models Morphological Phenotyping (MorphoPHEN)",
+  "organizer": "MorphoPHEN consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://morphophen.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emmbiome",
+  "programme_id": "scholarship-emjm-emmbiome",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Master in Biomedical Engineering (EMMBIOME)",
+  "organizer": "EMMBIOME consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.emmbiome.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emmah",
+  "programme_id": "scholarship-emjm-emmah",
+  "programme_name": "Erasmus Mundus scholarships: Euro-Asian Joint Master Programme in Medical Technology and Healthcare Business (EMMaH)",
+  "organizer": "EMMaH consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-emmah.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-hyset",
+  "programme_id": "scholarship-emjm-hyset",
+  "programme_name": "Erasmus Mundus scholarships: Hydrogen Systems and Enabling Technologies (HySET)",
+  "organizer": "HySET consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.hysetmaster.polito.it/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-merged",
+  "programme_id": "scholarship-emjm-merged",
+  "programme_name": "Erasmus Mundus scholarships: Master of Science (MSc) in Global Environment and Development (MERGED)",
+  "organizer": "MERGED consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://merged.info/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emai",
+  "programme_id": "scholarship-emjm-emai",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master In Artificial Intelligence (EMAI)",
+  "organizer": "EMAI consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://emai-master.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emjm-aces-star",
+  "programme_id": "scholarship-emjm-emjm-aces-star",
+  "programme_name": "Erasmus Mundus scholarships: EMJM AQUACULTURE, ENVIRONMENT AND SOCIETY – STAR (EMJM ACES-STAR)",
+  "organizer": "EMJM ACES-STAR consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emm-aces.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imapp",
+  "programme_id": "scholarship-emjm-imapp",
+  "programme_name": "Erasmus Mundus scholarships: International Master of Advanced Methods in Particle Physics (IMAPP)",
+  "organizer": "IMAPP consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://imapp.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-mamaself",
+  "programme_id": "scholarship-emjm-mamaself",
+  "programme_name": "Erasmus Mundus scholarships: Master in Materials Science powEred by Large-Scale Facilities (MaMaSELF)",
+  "organizer": "MaMaSELF consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.mamaself.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-arurcohe",
+  "programme_id": "scholarship-emjm-arurcohe",
+  "programme_name": "Erasmus Mundus scholarships: Architectural and Urban Contemporary Heritage (ARURCOHE)",
+  "organizer": "ARURCOHE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.arurcohe.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-mespom",
+  "programme_id": "scholarship-emjm-mespom",
+  "programme_name": "Erasmus Mundus scholarships: Masters degree in Environmental Sciences, Policy and Management (MESPOM)",
+  "organizer": "MESPOM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://mespom.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-mesd",
+  "programme_id": "scholarship-emjm-mesd",
+  "programme_name": "Erasmus Mundus scholarships: Master in Membrane Engineering for Sustainable Development (MESD)",
+  "organizer": "MESD consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://mesd.edu.umontpellier.fr/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-glofor",
+  "programme_id": "scholarship-emjm-glofor",
+  "programme_name": "Erasmus Mundus scholarships: EMJM in Global Forestry (GLOFOR)",
+  "organizer": "GLOFOR consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://globalforestry.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-ccd-stede",
+  "programme_id": "scholarship-emjm-ccd-stede",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master on “Climate Change and Diversity: Sustainable Territorial Development” (CCD-STeDe)",
+  "organizer": "CCD-STeDe consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://ccd-stede.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-archmat",
+  "programme_id": "scholarship-emjm-archmat",
+  "programme_name": "Erasmus Mundus scholarships: ERASMUS MUNDUS JOINT MASTER in ARCHAEOLOGICAl MATERIALS SCIENCE (ARCHMAT)",
+  "organizer": "ARCHMAT consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.erasmusmundus-archmat.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emle",
+  "programme_id": "scholarship-emjm-emle",
+  "programme_name": "Erasmus Mundus scholarships: European Master in Law and Economics (EMLE)",
+  "organizer": "EMLE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.emle.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-fameais",
+  "programme_id": "scholarship-emjm-fameais",
+  "programme_name": "Erasmus Mundus scholarships: Functional Advanced Materials Engineering with Artificial Intelligence for Sustainability (FAMEAIS)",
+  "organizer": "FAMEAIS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.fame-master.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-global-minds",
+  "programme_id": "scholarship-emjm-global-minds",
+  "programme_name": "Erasmus Mundus scholarships: Global MINDS European Master in the Psychology of Global Mobility, Inclusion and Diversity in Society (Global-MINDS)",
+  "organizer": "Global-MINDS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://global-minds.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-pioneer",
+  "programme_id": "scholarship-emjm-pioneer",
+  "programme_name": "Erasmus Mundus scholarships: Public Sector Innovation and eGovernance (PIONEER)",
+  "organizer": "PIONEER consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://pioneer-master.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imatec",
+  "programme_id": "scholarship-emjm-imatec",
+  "programme_name": "Erasmus Mundus scholarships: International Master in Technology and Management for Circular Economy (IMATEC)",
+  "organizer": "IMATEC consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://imatec-mundus.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-sdsi",
+  "programme_id": "scholarship-emjm-sdsi",
+  "programme_name": "Erasmus Mundus scholarships: Joint Master's Degree Programme in Service Design Strategies and Innovations (SDSI)",
+  "organizer": "SDSI consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.sdsi.ma/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-neurodata",
+  "programme_id": "scholarship-emjm-neurodata",
+  "programme_name": "Erasmus Mundus scholarships: International Master in Brain and Data Science (NeuroData)",
+  "organizer": "NeuroData consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.neurodata-master.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-red-global",
+  "programme_id": "scholarship-emjm-red-global",
+  "programme_name": "Erasmus Mundus scholarships: Religious Diversity in a Globalised World (ReD Global)",
+  "organizer": "ReD Global consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.red-global.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imfse",
+  "programme_id": "scholarship-emjm-imfse",
+  "programme_name": "Erasmus Mundus scholarships: International Master of Science in Fire Safety Engineering (IMFSE)",
+  "organizer": "IMFSE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://imfse.be/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-geoplanet",
+  "programme_id": "scholarship-emjm-geoplanet",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Planetary Geosciences (GeoPlaNet)",
+  "organizer": "GeoPlaNet consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://geoplanet-impg.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-goals",
+  "programme_id": "scholarship-emjm-goals",
+  "programme_name": "Erasmus Mundus scholarships: Governance & Administration of Leisure and Sports International Master (GOALS)",
+  "organizer": "GOALS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.master-goals.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-coasthazar",
+  "programme_id": "scholarship-emjm-coasthazar",
+  "programme_name": "Erasmus Mundus scholarships: Coastal Hazards – Risks, Climate Change Impacts and Adaptation (COASTHazar)",
+  "organizer": "COASTHazar consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.coasthazar.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-comem",
+  "programme_id": "scholarship-emjm-comem",
+  "programme_name": "Erasmus Mundus scholarships: Master of Science in Coastal and Marine Engineering and Management (CoMEM+)",
+  "organizer": "CoMEM+ consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.ntnu.edu/studies/mscomem",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-promise",
+  "programme_id": "scholarship-emjm-promise",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Sustainable Mineral and Metal Processing Engineering (PROMISE)",
+  "organizer": "PROMISE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-promise.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-islands",
+  "programme_id": "scholarship-emjm-islands",
+  "programme_name": "Erasmus Mundus scholarships: Islands and Sustainability (ISLANDS)",
+  "organizer": "ISLANDS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://islandsmaster.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-sus2bioeng",
+  "programme_id": "scholarship-emjm-sus2bioeng",
+  "programme_name": "Erasmus Mundus scholarships: Sustainable Biomass and Bioproducts Engineering (Sus2BioEng)",
+  "organizer": "Sus2BioEng consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://emjm-sbbe.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-chemoinformaticsplus",
+  "programme_id": "scholarship-emjm-chemoinformaticsplus",
+  "programme_name": "Erasmus Mundus scholarships: ChEMoinformaticsplus - Artificial Intelligence in Chemistry (ChEMoinformaticsplus)",
+  "organizer": "ChEMoinformaticsplus consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://masterchemoinfo.u-strasbg.fr/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-tngs-emjm",
+  "programme_id": "scholarship-emjm-tngs-emjm",
+  "programme_name": "Erasmus Mundus scholarships: Transnational German Studies Erasmus Mundus Joint Master (TNGS EMJM)",
+  "organizer": "TNGS EMJM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://transnationalgermanstudies.eu/en/programme/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-quarmen",
+  "programme_id": "scholarship-emjm-quarmen",
+  "programme_name": "Erasmus Mundus scholarships: QUAntum Research Master-level Education Network (QUARMEN)",
+  "organizer": "QUARMEN consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.master-quarmen.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-mass",
+  "programme_id": "scholarship-emjm-mass",
+  "programme_name": "Erasmus Mundus scholarships: Master in Astrophysics and Space Science (MASS)",
+  "organizer": "MASS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.master-mass.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-amir-em",
+  "programme_id": "scholarship-emjm-amir-em",
+  "programme_name": "Erasmus Mundus scholarships: Master Program in Advanced Materials Innovative Recycling AMIR EM (AMIR-EM)",
+  "organizer": "AMIR-EM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.amir-em-master.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-s-disco",
+  "programme_id": "scholarship-emjm-s-disco",
+  "programme_name": "Erasmus Mundus scholarships: International Master in Sustainable Drug Discovery (S-DISCO)",
+  "organizer": "S-DISCO consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://sustainabledrugdiscovery.eu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-cyberus",
+  "programme_id": "scholarship-emjm-cyberus",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master in Cybersecurity (CYBERUS)",
+  "organizer": "CYBERUS consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://cyberus.univ-ubs.fr/en/index.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-dream",
+  "programme_id": "scholarship-emjm-dream",
+  "programme_name": "Erasmus Mundus scholarships: European Master in Dynamics of Renewables-based Power Systems (DREAM)",
+  "organizer": "DREAM consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://master-dream.ec-nantes.fr/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emmie",
+  "programme_id": "scholarship-emjm-emmie",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Master Impact Entrepreneurship (EMMIE)",
+  "organizer": "EMMIE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.emmie.uliege.be/cms/c_7950389/en/emmie",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-imete-c",
+  "programme_id": "scholarship-emjm-imete-c",
+  "programme_name": "Erasmus Mundus scholarships: International Masters in Environmental Technology and Engineering – Consolidation phase (IMETE-C)",
+  "organizer": "IMETE-C consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.imete.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-frp",
+  "programme_id": "scholarship-emjm-frp",
+  "programme_name": "Erasmus Mundus scholarships: European Master in Advanced Structural Analysis and Design using Composite Materials (FRP++)",
+  "organizer": "FRP++ consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://msc-frp.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-jemaro",
+  "programme_id": "scholarship-emjm-jemaro",
+  "programme_name": "Erasmus Mundus scholarships: JAPAN-EUROPE MASTER ON ADVANCED ROBOTICS (JEMARO)",
+  "organizer": "JEMARO consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://jemaro.ec-nantes.fr/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-medfor",
+  "programme_id": "scholarship-emjm-medfor",
+  "programme_name": "Erasmus Mundus scholarships: Mediterranean Forestry and Natural Resources Management (MEDfOR)",
+  "organizer": "MEDfOR consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.medfor.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-gemma",
+  "programme_id": "scholarship-emjm-gemma",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Master’s Degree in Women’s and Gender Studies (GEMMA)",
+  "organizer": "GEMMA consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://gemmaerasmusmundus.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-qem2018",
+  "programme_id": "scholarship-emjm-qem2018",
+  "programme_name": "Erasmus Mundus scholarships: Models and Methods of Quantitative Economics (QEM2018)",
+  "organizer": "QEM2018 consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://master-economics-qem.univ-paris1.fr/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-emmnano",
+  "programme_id": "scholarship-emjm-emmnano",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Master Nanoscience and Nanotechnology (EMMNano)",
+  "organizer": "EMMNano consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "http://www.emm-nano.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-tropimundo",
+  "programme_id": "scholarship-emjm-tropimundo",
+  "programme_name": "Erasmus Mundus scholarships: Erasmus Mundus Joint Master Degree in Tropical Biodiversity and Ecosystems (TROPIMUNDO)",
+  "organizer": "TROPIMUNDO consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.tropimundo.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-cle",
+  "programme_id": "scholarship-emjm-cle",
+  "programme_name": "Erasmus Mundus scholarships: Cultures Littéraires Européennes - CLE (CLE)",
+  "organizer": "CLE consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://www.cle.unibo.it/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-emjm-bim-a",
+  "programme_id": "scholarship-emjm-bim-a",
+  "programme_name": "Erasmus Mundus scholarships: European Master in Building Information Modelling (BIM A+)",
+  "organizer": "BIM A+ consortium (Erasmus Mundus Joint Master, European Commission)",
+  "official_url": "https://bimaplus.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-us-fl-bright-futures",
+  "programme_id": "scholarship-us-fl-bright-futures",
+  "programme_name": "Florida Bright Futures Scholarship Program",
+  "organizer": "Florida Department of Education, Office of Student Financial Assistance",
+  "official_url": "https://www.floridastudentfinancialaidsg.org/SAPBFMAIN/SAPBFMAIN",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-ga-hope",
+  "programme_id": "scholarship-us-ga-hope",
+  "programme_name": "HOPE Scholarship (Georgia)",
+  "organizer": "Georgia Student Finance Commission",
+  "official_url": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-scholarships/hope-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-ga-zell-miller",
+  "programme_id": "scholarship-us-ga-zell-miller",
+  "programme_name": "Zell Miller Scholarship",
+  "organizer": "Georgia Student Finance Commission",
+  "official_url": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-scholarships/zell-miller-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-tn-promise",
+  "programme_id": "scholarship-us-tn-promise",
+  "programme_name": "Tennessee Promise Scholarship",
+  "organizer": "Tennessee Higher Education Commission",
+  "official_url": "https://www.tn.gov/tnpromise.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-la-tops",
+  "programme_id": "scholarship-us-la-tops",
+  "programme_name": "Louisiana TOPS Scholarship",
+  "organizer": "Louisiana Office of Student Financial Assistance",
+  "official_url": "https://mylosfa.la.gov/students-parents/scholarships-grants/tops/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-ok-promise",
+  "programme_id": "scholarship-us-ok-promise",
+  "programme_name": "Oklahoma's Promise",
+  "organizer": "Oklahoma State Regents for Higher Education",
+  "official_url": "https://okpromise.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-or-opportunity",
+  "programme_id": "scholarship-us-or-opportunity",
+  "programme_name": "Oregon Opportunity Grant",
+  "organizer": "Oregon Higher Education Coordinating Commission (Office of Student Access and Completion)",
+  "official_url": "https://oregonstudentaid.gov/grants/oregon-opportunity-grant/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-wa-college-grant",
+  "programme_id": "scholarship-us-wa-college-grant",
+  "programme_name": "Washington College Grant",
+  "organizer": "Washington Student Achievement Council",
+  "official_url": "https://wsac.wa.gov/wcg",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-wa-college-bound",
+  "programme_id": "scholarship-us-wa-college-bound",
+  "programme_name": "College Bound Scholarship (Washington)",
+  "organizer": "Washington Student Achievement Council",
+  "official_url": "https://wsac.wa.gov/college-bound",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-in-21st-century",
+  "programme_id": "scholarship-us-in-21st-century",
+  "programme_name": "21st Century Scholars (Indiana)",
+  "organizer": "Indiana Commission for Higher Education",
+  "official_url": "https://scholars.in.gov/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-mi-achievement",
+  "programme_id": "scholarship-us-mi-achievement",
+  "programme_name": "Michigan Achievement Scholarship",
+  "organizer": "Michigan Department of Treasury, MI Student Aid",
+  "official_url": "https://www.michigan.gov/mistudentaid/programs/michigan-achievement-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-nv-millennium",
+  "programme_id": "scholarship-us-nv-millennium",
+  "programme_name": "Governor Guinn Millennium Scholarship",
+  "organizer": "Nevada State Treasurer",
+  "official_url": "https://www.nevadatreasurer.gov/GGMS/GGMS_Home/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-mo-bright-flight",
+  "programme_id": "scholarship-us-mo-bright-flight",
+  "programme_name": "Bright Flight Scholarship (Missouri)",
+  "organizer": "Missouri Department of Higher Education and Workforce Development",
+  "official_url": "https://dhewd.mo.gov/ppc/grants/brightflight.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-mo-a-plus",
+  "programme_id": "scholarship-us-mo-a-plus",
+  "programme_name": "A+ Scholarship Program (Missouri)",
+  "organizer": "Missouri Department of Higher Education and Workforce Development",
+  "official_url": "https://dhewd.mo.gov/ppc/grants/aplusscholarship.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-ma-massgrant-plus",
+  "programme_id": "scholarship-us-ma-massgrant-plus",
+  "programme_name": "MASSGrant Plus",
+  "organizer": "Massachusetts Department of Higher Education, Office of Student Financial Assistance",
+  "official_url": "https://www.mass.edu/osfa/programs/massgrantplus.asp",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-md-guaranteed-access",
+  "programme_id": "scholarship-us-md-guaranteed-access",
+  "programme_name": "Maryland Guaranteed Access Grant",
+  "organizer": "Maryland Higher Education Commission",
+  "official_url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_GAgrant.aspx",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-wv-promise",
+  "programme_id": "scholarship-us-wv-promise",
+  "programme_name": "West Virginia PROMISE Scholarship",
+  "organizer": "West Virginia Higher Education Policy Commission",
+  "official_url": "https://www.wvhepc.edu/resources/promise-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-noaa-epp-msi",
+  "programme_id": "scholarship-us-noaa-epp-msi",
+  "programme_name": "NOAA EPP/MSI Undergraduate Scholarship",
+  "organizer": "National Oceanic and Atmospheric Administration",
+  "official_url": "https://www.noaa.gov/office-education/epp-msi/undergraduate-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-elks-legacy",
+  "programme_id": "scholarship-us-elks-legacy",
+  "programme_name": "Elks Legacy Awards",
+  "organizer": "Elks National Foundation",
+  "official_url": "https://www.elks.org/scholars/scholarships/Legacy.cfm",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-cameron-impact",
+  "programme_id": "scholarship-us-cameron-impact",
+  "programme_name": "Cameron Impact Scholarship",
+  "organizer": "Bryan Cameron Education Foundation",
+  "official_url": "https://www.bryancameroneducationfoundation.org/scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-hagan",
+  "programme_id": "scholarship-us-hagan",
+  "programme_name": "Hagan Scholarship",
+  "organizer": "Hagan Scholarship Foundation",
+  "official_url": "https://haganscholarships.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-ge-reagan",
+  "programme_id": "scholarship-us-ge-reagan",
+  "programme_name": "GE-Reagan Foundation Scholarship Program",
+  "organizer": "Ronald Reagan Presidential Foundation & Institute",
+  "official_url": "https://www.reaganfoundation.org/education/scholarship-programs/ge-reagan-foundation-scholarship-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-nhs-scholarship",
+  "programme_id": "scholarship-us-nhs-scholarship",
+  "programme_name": "National Honor Society Scholarship",
+  "organizer": "National Association of Secondary School Principals",
+  "official_url": "https://www.nhs.us/students/the-nhs-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-freeman-asia",
+  "programme_id": "scholarship-us-freeman-asia",
+  "programme_name": "Freeman-ASIA Award",
+  "organizer": "Institute of International Education",
+  "official_url": "https://www.iie.org/programs/freeman-asia/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-ans",
+  "programme_id": "scholarship-us-ans",
+  "programme_name": "ANS Scholarships",
+  "organizer": "American Nuclear Society",
+  "official_url": "https://www.ans.org/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-aci",
+  "programme_id": "scholarship-us-aci",
+  "programme_name": "ACI Foundation Scholarships",
+  "organizer": "ACI Foundation",
+  "official_url": "https://www.acifoundation.org/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-peo-ips",
+  "programme_id": "scholarship-us-peo-ips",
+  "programme_name": "P.E.O. International Peace Scholarship",
+  "organizer": "P.E.O. International",
+  "official_url": "https://www.peointernational.org/about-peo-international-peace-scholarship-ips",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-us-hsf-scholar",
+  "programme_id": "scholarship-us-hsf-scholar",
+  "programme_name": "Generation Hope Scholarship",
+  "organizer": "Hispanic Heritage Foundation",
+  "official_url": "https://hispanicheritage.org/programs/youth-awards/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-uk-saltire",
+  "programme_id": "scholarship-uk-saltire",
+  "programme_name": "Scotland's Saltire Scholarships",
+  "organizer": "Scottish Government",
+  "official_url": "https://www.scotland.org/study/saltire-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-eu-utrecht-excellence",
+  "programme_id": "scholarship-eu-utrecht-excellence",
+  "programme_name": "Utrecht Excellence Scholarships",
+  "organizer": "Utrecht University",
+  "official_url": "https://www.uu.nl/en/masters/general-information/international-students/financial-matters/grants-and-scholarships/utrecht-excellence-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-twente",
+  "programme_id": "scholarship-eu-twente",
+  "programme_name": "University of Twente Scholarship",
+  "organizer": "University of Twente",
+  "official_url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-groningen-bleumink",
+  "programme_id": "scholarship-eu-groningen-bleumink",
+  "programme_name": "Eric Bleumink Fund",
+  "organizer": "University of Groningen",
+  "official_url": "https://www.rug.nl/education/scholarships/eric-bleumink-fund",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-radboud",
+  "programme_id": "scholarship-eu-radboud",
+  "programme_name": "Radboud Scholarship Programme",
+  "organizer": "Radboud University",
+  "official_url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-sciencespo-boutmy",
+  "programme_id": "scholarship-eu-sciencespo-boutmy",
+  "programme_name": "Émile Boutmy Scholarship",
+  "organizer": "Sciences Po",
+  "official_url": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-flanders-master-mind",
+  "programme_id": "scholarship-eu-flanders-master-mind",
+  "programme_name": "Master Mind Scholarships",
+  "organizer": "Flemish Government (Study in Flanders)",
+  "official_url": "https://www.studyinflanders.be/scholarships/master-mind-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-deutschlandstipendium",
+  "programme_id": "scholarship-eu-deutschlandstipendium",
+  "programme_name": "Deutschlandstipendium",
+  "organizer": "Federal Ministry of Education and Research (Germany)",
+  "official_url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-studienstiftung",
+  "programme_id": "scholarship-eu-studienstiftung",
+  "programme_name": "German Academic Scholarship Foundation",
+  "organizer": "Studienstiftung des deutschen Volkes",
+  "official_url": "https://www.studienstiftung.de/en/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-naumann",
+  "programme_id": "scholarship-eu-naumann",
+  "programme_name": "Friedrich Naumann Foundation Scholarships",
+  "organizer": "Friedrich Naumann Foundation for Freedom",
+  "official_url": "https://www.freiheit.org/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-rosalux",
+  "programme_id": "scholarship-eu-rosalux",
+  "programme_name": "Rosa Luxemburg Foundation Scholarships",
+  "organizer": "Rosa Luxemburg Stiftung",
+  "official_url": "https://www.rosalux.de/en/foundation/studienwerk",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-nawa-banach",
+  "programme_id": "scholarship-eu-nawa-banach",
+  "programme_name": "Banach Scholarship Programme",
+  "organizer": "Polish National Agency for Academic Exchange (NAWA)",
+  "official_url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-nawa-lukasiewicz",
+  "programme_id": "scholarship-eu-nawa-lukasiewicz",
+  "programme_name": "Ignacy Łukasiewicz Scholarship Programme",
+  "organizer": "Polish National Agency for Academic Exchange (NAWA)",
+  "official_url": "https://nawa.gov.pl/en/students/foreign-students/the-ignacy-lukasiewicz-scholarship-programme",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-asia-taiwan-moe",
+  "programme_id": "scholarship-asia-taiwan-moe",
+  "programme_name": "Taiwan Scholarship",
+  "organizer": "Ministry of Education (Taiwan)",
+  "official_url": "https://www.studyintaiwan.org/scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-asia-isdb",
+  "programme_id": "scholarship-asia-isdb",
+  "programme_name": "IsDB Scholarship Programme",
+  "organizer": "Islamic Development Bank",
+  "official_url": "https://www.isdb.org/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-aus-unsw-scientia",
+  "programme_id": "scholarship-aus-unsw-scientia",
+  "programme_name": "UNSW Scholarships",
+  "organizer": "UNSW Sydney",
+  "official_url": "https://www.scholarships.unsw.edu.au/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-aus-uq",
+  "programme_id": "scholarship-aus-uq",
+  "programme_name": "UQ Scholarships",
+  "organizer": "The University of Queensland",
+  "official_url": "https://scholarships.uq.edu.au/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-ca-loran",
+  "programme_id": "scholarship-ca-loran",
+  "programme_name": "Loran Award",
+  "organizer": "Loran Scholars Foundation",
+  "official_url": "https://loranscholar.ca/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-ca-schulich",
+  "programme_id": "scholarship-ca-schulich",
+  "programme_name": "Schulich Leader Scholarships",
+  "organizer": "Schulich Foundation",
+  "official_url": "https://www.schulichleaders.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-ca-cgsm",
+  "programme_id": "scholarship-ca-cgsm",
+  "programme_name": "Canada Graduate Scholarships – Master's",
+  "organizer": "Natural Sciences and Engineering Research Council of Canada",
+  "official_url": "https://www.nserc-crsng.gc.ca/students-etudiants/pg-cs/cgsm-bescm_eng.asp",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-in-aditya-birla",
+  "programme_id": "scholarship-in-aditya-birla",
+  "programme_name": "Aditya Birla Scholarship",
+  "organizer": "Aditya Birla Group",
+  "official_url": "https://www.adityabirlascholars.net/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-in-santoor",
+  "programme_id": "scholarship-in-santoor",
+  "programme_name": "Santoor Women's Scholarship",
+  "organizer": "Wipro Consumer Care and Wipro Cares",
+  "official_url": "https://www.santoorscholarships.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-in-ffe",
+  "programme_id": "scholarship-in-ffe",
+  "programme_name": "Foundation for Excellence Scholarship",
+  "organizer": "Foundation for Excellence",
+  "official_url": "https://www.ffe.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-in-iccr",
+  "programme_id": "scholarship-in-iccr",
+  "programme_name": "ICCR Scholarships for Foreign Students",
+  "organizer": "Indian Council for Cultural Relations",
+  "official_url": "https://a2ascholarships.iccr.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-in-kotak-kanya",
+  "programme_id": "scholarship-in-kotak-kanya",
+  "programme_name": "Kotak Kanya Scholarship",
+  "organizer": "Kotak Education Foundation",
+  "official_url": "https://www.kotakeducationfoundation.org/kotak-kanya-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-uk-birmingham-global-masters",
+  "programme_id": "scholarship-uk-birmingham-global-masters",
+  "programme_name": "Birmingham Global Masters Scholarship",
+  "organizer": "University of Birmingham",
+  "official_url": "https://www.birmingham.ac.uk/postgraduate/funding/global-masters-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-uk-exeter-global-excellence",
+  "programme_id": "scholarship-uk-exeter-global-excellence",
+  "programme_name": "University of Exeter Global Excellence Scholarships",
+  "organizer": "University of Exeter",
+  "official_url": "https://www.exeter.ac.uk/study/funding/award/?id=4413",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-uk-leeds-intl-excellence",
+  "programme_id": "scholarship-uk-leeds-intl-excellence",
+  "programme_name": "Leeds International Masters Excellence Scholarship",
+  "organizer": "University of Leeds",
+  "official_url": "https://www.leeds.ac.uk/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-uk-strathclyde-intl",
+  "programme_id": "scholarship-uk-strathclyde-intl",
+  "programme_name": "Strathclyde International Scholarships",
+  "organizer": "University of Strathclyde",
+  "official_url": "https://www.strath.ac.uk/studywithus/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-uk-qub-intl",
+  "programme_id": "scholarship-uk-qub-intl",
+  "programme_name": "Queen's University Belfast International Scholarships",
+  "organizer": "Queen's University Belfast",
+  "official_url": "https://www.qub.ac.uk/International/International-students/Scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-uk-lancaster-global",
+  "programme_id": "scholarship-uk-lancaster-global",
+  "programme_name": "Lancaster Global Scholarships",
+  "organizer": "Lancaster University",
+  "official_url": "https://www.lancaster.ac.uk/study/fees-and-funding/scholarships-and-bursaries/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-uk-york-intl",
+  "programme_id": "scholarship-uk-york-intl",
+  "programme_name": "University of York International Scholarships",
+  "organizer": "University of York",
+  "official_url": "https://www.york.ac.uk/study/international/fees-funding/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-aus-sydney-intl",
+  "programme_id": "scholarship-aus-sydney-intl",
+  "programme_name": "Sydney Scholars Awards",
+  "organizer": "The University of Sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-aus-adelaide",
+  "programme_id": "scholarship-aus-adelaide",
+  "programme_name": "University of Adelaide Scholarships",
+  "organizer": "The University of Adelaide",
+  "official_url": "https://scholarships.adelaide.edu.au/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-nz-canterbury-intl",
+  "programme_id": "scholarship-nz-canterbury-intl",
+  "programme_name": "UC International First Year Scholarship",
+  "organizer": "University of Canterbury",
+  "official_url": "https://www.canterbury.ac.nz/study/getting-started/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "New Zealand"
+ },
+ {
+  "source_id": "scholarship-ca-york-intl",
+  "programme_id": "scholarship-ca-york-intl",
+  "programme_name": "York University International Student Scholarship",
+  "organizer": "York University",
+  "official_url": "https://futurestudents.yorku.ca/funding",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-ca-alberta-intl",
+  "programme_id": "scholarship-ca-alberta-intl",
+  "programme_name": "University of Alberta International Admission Scholarships",
+  "organizer": "University of Alberta",
+  "official_url": "https://www.ualberta.ca/en/admissions/international/tuition-and-scholarships/index.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-asia-hkust",
+  "programme_id": "scholarship-asia-hkust",
+  "programme_name": "HKUST Scholarships",
+  "organizer": "The Hong Kong University of Science and Technology",
+  "official_url": "https://join.hkust.edu.hk/admissions/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-asia-jds",
+  "programme_id": "scholarship-asia-jds",
+  "programme_name": "JDS Project for Human Resource Development Scholarship",
+  "organizer": "Japan International Cooperation Center (JICE)",
+  "official_url": "https://www.jds-scholarship.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-asia-thailand-tica",
+  "programme_id": "scholarship-asia-thailand-tica",
+  "programme_name": "Thai International Postgraduate Programme (TIPP)",
+  "organizer": "Thailand International Cooperation Agency",
+  "official_url": "https://tica-thaigov.mfa.go.th/en/index",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-eu-norway-quota",
+  "programme_id": "scholarship-eu-norway-quota",
+  "programme_name": "Norwegian scholarships for international students",
+  "organizer": "Norwegian Directorate for Higher Education and Skills",
+  "official_url": "https://hkdir.no/en",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-eu-slovakia-nsp",
+  "programme_id": "scholarship-eu-slovakia-nsp",
+  "programme_name": "National Scholarship Programme of the Slovak Republic",
+  "organizer": "SAIA",
+  "official_url": "https://www.scholarships.sk/en/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-us-gilman-stem",
+  "programme_id": "scholarship-us-gilman-stem",
+  "programme_name": "Gilman-McCain Scholarship",
+  "organizer": "U.S. Department of State, Bureau of Educational and Cultural Affairs",
+  "official_url": "https://www.gilmanscholarship.org/program/gilman-mccain-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-davis-utc",
+  "programme_id": "scholarship-us-davis-utc",
+  "programme_name": "Davis-Putter Scholarship Fund",
+  "organizer": "Davis-Putter Scholarship Fund",
+  "official_url": "https://www.davisputter.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-imagine-america",
+  "programme_id": "scholarship-us-imagine-america",
+  "programme_name": "Imagine America Scholarships",
+  "organizer": "Imagine America Foundation",
+  "official_url": "https://www.imagine-america.org/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-hispanic-hacu",
+  "programme_id": "scholarship-us-hispanic-hacu",
+  "programme_name": "HACU Scholarship Program",
+  "organizer": "Hispanic Association of Colleges and Universities",
+  "official_url": "https://www.hacu.net/hacu/Scholarships.asp",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-act-six",
+  "programme_id": "scholarship-us-act-six",
+  "programme_name": "Act Six Scholarship",
+  "organizer": "Act Six",
+  "official_url": "https://www.actsix.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-us-coca-cola-ptk",
+  "programme_id": "scholarship-us-coca-cola-ptk",
+  "programme_name": "Coca-Cola Leaders of Promise Scholarship",
+  "organizer": "Phi Theta Kappa",
+  "official_url": "https://www.ptk.org/scholarships/coca-cola-leaders-of-promise-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-in-ugc-ishan-uday",
+  "programme_id": "scholarship-in-ugc-ishan-uday",
+  "programme_name": "Ishan Uday Special Scholarship Scheme for North Eastern Region",
+  "organizer": "University Grants Commission",
+  "official_url": "https://www.ugc.gov.in/page/Ishan-Uday-Special-Scholarship-Scheme-for-North-Eastern-Region.aspx",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-in-jindal-ip",
+  "programme_id": "scholarship-in-jindal-ip",
+  "programme_name": "OP Jindal Engineering & Management Scholarship",
+  "organizer": "OP Jindal Group",
+  "official_url": "https://www.opjems.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-daad-country-related-cooperation-programme-with-argentina-alearg",
+  "programme_id": "scholarship-daad-country-related-cooperation-programme-with-argentina-alearg",
+  "programme_name": "DAAD Country-related cooperation programme with Argentina (ALEARG)",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000300",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-daad-nstc-sandwich-scholarship-programme",
+  "programme_id": "scholarship-daad-daad-nstc-sandwich-scholarship-programme",
+  "programme_name": "DAAD/NSTC Sandwich Scholarship Programme",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000312",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-german-studies-research-grant",
+  "programme_id": "scholarship-daad-german-studies-research-grant",
+  "programme_name": "DAAD German Studies Research Grant",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000321",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-government-scholarships-programme-oman",
+  "programme_id": "scholarship-daad-government-scholarships-programme-oman",
+  "programme_name": "DAAD Government Scholarships Programme Oman",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000335",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-government-scholarships-programme-tunisia",
+  "programme_id": "scholarship-daad-government-scholarships-programme-tunisia",
+  "programme_name": "DAAD Government Scholarships Programme Tunisia",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000344",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-alecosta-alemania-costa-rica",
+  "programme_id": "scholarship-daad-alecosta-alemania-costa-rica",
+  "programme_name": "DAAD ALECOSTA: Alemania-Costa Rica - Master Scholarship",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50015276",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-kospie-mexico",
+  "programme_id": "scholarship-daad-kospie-mexico",
+  "programme_name": "DAAD KOSPIE Combined study and practice stays for engineers from developing countries (Mexico)",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57471581",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-iaeste-incoming",
+  "programme_id": "scholarship-daad-iaeste-incoming",
+  "programme_name": "DAAD IAESTE Incoming Scholarship",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57352834",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-in-country-in-region-programme-sub-saharan-africa",
+  "programme_id": "scholarship-daad-in-country-in-region-programme-sub-saharan-africa",
+  "programme_name": "DAAD In-Country/In-Region Programme Sub-Saharan Africa",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000486",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-becal",
+  "programme_id": "scholarship-daad-becal",
+  "programme_name": "Government Scholarships Programme Paraguay BECAL-DAAD Promotion",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57549329",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-regierungsstip-pakistan-daad-hec-overseas",
+  "programme_id": "scholarship-daad-regierungsstip-pakistan-daad-hec-overseas",
+  "programme_name": "DAAD Overseas Scholarship Scheme for MSc leading to PhD",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50015450",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-becal-master",
+  "programme_id": "scholarship-daad-becal-master",
+  "programme_name": "Government Scholarships Programme Paraguay BECAL-DAAD Master",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57593463",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-taiwan-summer-institute-programme",
+  "programme_id": "scholarship-daad-taiwan-summer-institute-programme",
+  "programme_name": "DAAD Taiwan Summer Institute Programme",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50015361",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-helmut-schmidt-programme",
+  "programme_id": "scholarship-daad-helmut-schmidt-programme",
+  "programme_name": "DAAD Helmut-Schmidt-Programme (Master's Scholarships for Public Policy and Good Governance)",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026397",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-daad-tev-master-scholarships",
+  "programme_id": "scholarship-daad-daad-tev-master-scholarships",
+  "programme_name": "DAAD/TEV Master Scholarships",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50016578",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-rise-professional",
+  "programme_id": "scholarship-daad-rise-professional",
+  "programme_name": "DAAD RISE professional Scholarship",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50015638",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-government-scholarships-programme-mexico-comecyt-daad-master",
+  "programme_id": "scholarship-daad-government-scholarships-programme-mexico-comecyt-daad-master",
+  "programme_name": "Government Scholarships Programme Mexico COMECYT-DAAD Master",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57808993",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-government-scholarships-programme-mexico-comecyt-daad-promot",
+  "programme_id": "scholarship-daad-government-scholarships-programme-mexico-comecyt-daad-promot",
+  "programme_name": "Government Scholarships Programme Mexico COMECYT-DAAD Promotion",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57809001",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-colfuturo-ma",
+  "programme_id": "scholarship-daad-colfuturo-ma",
+  "programme_name": "DAAD Country-related cooperation programme with Colombia (COLFUTURO - Fundación para el Futuro de Colombia) (Master)",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57814471",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-colfuturo-phd",
+  "programme_id": "scholarship-daad-colfuturo-phd",
+  "programme_name": "DAAD Country-related cooperation programme with Colombia (COLFUTURO - Fundación para el Futuro de Colombia) (PhD)",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57814472",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-kospie-icetex",
+  "programme_id": "scholarship-daad-kospie-icetex",
+  "programme_name": "DAAD KOSPIE Combined study and practice stays for engineers from developing countries (ICETEX Colombia)",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57471580",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-pea",
+  "programme_id": "scholarship-daad-pea",
+  "programme_name": "DAAD Programme d'Etudes en Allemagne (PEA)",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50015217",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-study-scholarships-master-studies-for-all-academic-disciplin",
+  "programme_id": "scholarship-daad-study-scholarships-master-studies-for-all-academic-disciplin",
+  "programme_name": "DAAD Study Scholarships - Master Studies for All Academic Disciplines",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-study-scholarships-postgraduate-studies-in-the-field-of-the",
+  "programme_id": "scholarship-daad-study-scholarships-postgraduate-studies-in-the-field-of-the",
+  "programme_name": "DAAD Study Scholarships - Postgraduate Studies in the Field of the Performing Arts",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50109971",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-research-grants-doctoral-programmes-in-germany",
+  "programme_id": "scholarship-daad-research-grants-doctoral-programmes-in-germany",
+  "programme_name": "DAAD Research Grants – Doctoral Programmes in Germany",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-study-scholarships-postgraduate-studies-in-the-fields-of-fin",
+  "programme_id": "scholarship-daad-study-scholarships-postgraduate-studies-in-the-fields-of-fin",
+  "programme_name": "DAAD Study Scholarships - Postgraduate Studies in the Fields of Fine Art, Film, Design/Visual Communication and Film",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135742",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-study-scholarships-postgraduate-studies-in-the-field-of-musi",
+  "programme_id": "scholarship-daad-study-scholarships-postgraduate-studies-in-the-field-of-musi",
+  "programme_name": "DAAD Study Scholarships - Postgraduate Studies in the Field of Music",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135743",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-study-scholarships-postgraduate-studies-in-the-field-of-arch",
+  "programme_id": "scholarship-daad-study-scholarships-postgraduate-studies-in-the-field-of-arch",
+  "programme_name": "DAAD Study Scholarships - Postgraduate Studies in the Field of Architecture",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135744",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-research-grants-bi-nationally-supervised-doctoral-degrees-co",
+  "programme_id": "scholarship-daad-research-grants-bi-nationally-supervised-doctoral-degrees-co",
+  "programme_name": "DAAD Bi-nationally Supervised Doctoral Degrees/Cotutelle",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57507783",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-study-scholarships-for-stem-disciplines",
+  "programme_id": "scholarship-daad-study-scholarships-for-stem-disciplines",
+  "programme_name": "DAAD Study scholarships for STEM disciplines",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57742130",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-erp-study-scholarships-for-graduates-of-economics-and-busine",
+  "programme_id": "scholarship-daad-erp-study-scholarships-for-graduates-of-economics-and-busine",
+  "programme_name": "DAAD ERP Study Scholarships for Graduates of Economics and Business Administration",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50015171",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-university-winter-courses",
+  "programme_id": "scholarship-daad-university-winter-courses",
+  "programme_name": "DAAD University Winter Courses offered in Germany for Foreign Students and Graduates",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50046485",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-secihti",
+  "programme_id": "scholarship-daad-secihti",
+  "programme_name": "DAAD Country-related cooperation programme with Mexico (SECIHTI - Secretaría de Ciencia, Humanidades, Tecnología e Innovación) Master",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57862424",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-grow-programm-line-1",
+  "programme_id": "scholarship-daad-grow-programm-line-1",
+  "programme_name": "DAAD GROW – Global Research Opportunities for the South (Programme Line 1)",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57862427",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-combined-study-and-practice-stays-for-engineers-from-develop",
+  "programme_id": "scholarship-daad-combined-study-and-practice-stays-for-engineers-from-develop",
+  "programme_name": "DAAD Combined Study and Practice Stays for Engineers from Developing Countries (KOSPIE) with Indian IITs",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57504697",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-kospie-tunisia",
+  "programme_id": "scholarship-daad-kospie-tunisia",
+  "programme_name": "DAAD KOSPIE Combined study and practice stays for engineers from developing countries Tunisia",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57593632",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-third-country-scholarships-for-postgraduate-studies-for-stud",
+  "programme_id": "scholarship-daad-third-country-scholarships-for-postgraduate-studies-for-stud",
+  "programme_name": "DAAD In-Region Scholarships for Postgraduate Studies for Students from Yemen in Jordan",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50015282",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-zukunftsnetzwerk-weimarer-dreieck",
+  "programme_id": "scholarship-daad-zukunftsnetzwerk-weimarer-dreieck",
+  "programme_name": "DAAD Zukunftsnetzwerk Weimarer Dreieck Scholarship",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57871506",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-co-financed-short-term-research-grant-brazil",
+  "programme_id": "scholarship-daad-co-financed-short-term-research-grant-brazil",
+  "programme_name": "DAAD Co-financed Short-Term Research Grant Brazil",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57378178",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-eu-projekt-scholarships-for-technical-and-post-secondary-edu",
+  "programme_id": "scholarship-daad-eu-projekt-scholarships-for-technical-and-post-secondary-edu",
+  "programme_name": "DAAD EU-Projekt Scholarships for Technical and post-Secondary Education Pathways (STEP)",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57874180",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-in-country-palestinian-territories",
+  "programme_id": "scholarship-daad-in-country-palestinian-territories",
+  "programme_name": "DAAD In-Country Scholarship Programme in the Palestinian Territories",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57652675",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-daad-becas-chile",
+  "programme_id": "scholarship-daad-daad-becas-chile",
+  "programme_name": "DAAD/BECAS Chile Scholarship",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50078419",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-university-summer-courses",
+  "programme_id": "scholarship-daad-university-summer-courses",
+  "programme_name": "DAAD University Summer Courses offered in Germany for Foreign Students and Graduates",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50035295",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-future-ukraine-research-grants",
+  "programme_id": "scholarship-daad-future-ukraine-research-grants",
+  "programme_name": "DAAD Future Ukraine: Research Grants for Ukrainian Master´s students and researchers",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57650857",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-daad-cas-daad-regierungsstipendien-programme-for-the-promotion-of",
+  "programme_id": "scholarship-daad-cas-daad-regierungsstipendien-programme-for-the-promotion-of",
+  "programme_name": "CAS-DAAD Government Scholarships - Programme for the Promotion of",
+  "organizer": "DAAD (German Academic Exchange Service)",
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50094047",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-state-of-bavaria-max-weber-programme",
+  "programme_id": "scholarship-de-state-of-bavaria-max-weber-programme",
+  "programme_name": "State of Bavaria: Max Weber Programme",
+  "organizer": "State of Bavaria",
+  "official_url": "https://www.elitenetzwerk.bayern.de/start/foerderangebote/max-weber-programm/aus-dem-studium-zum-stipendium",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-european-union-erasmus-mobility-programme-for-higher-educati",
+  "programme_id": "scholarship-de-european-union-erasmus-mobility-programme-for-higher-educati",
+  "programme_name": "European Union: Erasmus+ Mobility Programme for Higher Education Students",
+  "organizer": "European Union",
+  "official_url": "https://eu.daad.de/infos-fuer-einzelpersonen/foerderung-fuer-studierende-und-graduierte/de/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-institutions-of-higher-education-in-hesse-doctoral-scholarsh",
+  "programme_id": "scholarship-de-institutions-of-higher-education-in-hesse-doctoral-scholarsh",
+  "programme_name": "Institutions of Higher Education in Hesse: Doctoral Scholarships",
+  "organizer": "Institutions of Higher Education in Hesse",
+  "official_url": "https://wissenschaft.hessen.de/Forschen/Wissenschaftlicher-Nachwuchs",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-evangelisches-studienwerk-scholarship-for-students",
+  "programme_id": "scholarship-de-evangelisches-studienwerk-scholarship-for-students",
+  "programme_name": "Evangelisches Studienwerk: Scholarship for Students",
+  "organizer": "Evangelisches Studienwerk",
+  "official_url": "https://www.evstudienwerk.de/bewerbung/studium/unser-stipendium.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-foundation-of-german-business-sdw-academic-study-sponsorship",
+  "programme_id": "scholarship-de-foundation-of-german-business-sdw-academic-study-sponsorship",
+  "programme_name": "Foundation of German Business (sdw): Academic study sponsorship",
+  "organizer": "Foundation of German Business (sdw)",
+  "official_url": "https://www.sdw.org/studienfoerderwerk",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-german-federal-environmental-foundation-dbu-phd-scholarship",
+  "programme_id": "scholarship-de-german-federal-environmental-foundation-dbu-phd-scholarship",
+  "programme_name": "German Federal Environmental Foundation (DBU): PhD Scholarship Programme",
+  "organizer": "German Federal Environmental Foundation (DBU)",
+  "official_url": "https://www.dbu.de/foerderung/promotionsstipendien/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-foundation-of-the-berlin-house-of-representatives-grant-prog",
+  "programme_id": "scholarship-de-foundation-of-the-berlin-house-of-representatives-grant-prog",
+  "programme_name": "Foundation of the Berlin House of Representatives: Grant Programme",
+  "organizer": "Foundation of the Berlin House of Representatives",
+  "official_url": "http://www.parlament-berlin.de/de/Das-Parlament/Studienstiftung",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-hanns-seidel-foundation-phd-scholarships",
+  "programme_id": "scholarship-de-hanns-seidel-foundation-phd-scholarships",
+  "programme_name": "Hanns Seidel Foundation: PhD scholarships",
+  "organizer": "Hanns Seidel Foundation",
+  "official_url": "http://www.hss.de/stipendium.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-copernicus-hamburg-copernicus-fellowship-programme",
+  "programme_id": "scholarship-de-copernicus-hamburg-copernicus-fellowship-programme",
+  "programme_name": "Copernicus Hamburg: Copernicus Fellowship Programme",
+  "organizer": "Copernicus Hamburg",
+  "official_url": "https://www.copernicus-stipendium.de/de/stipendium/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-cusanuswerk-undergraduate-and-postgraduate-fellowships",
+  "programme_id": "scholarship-de-cusanuswerk-undergraduate-and-postgraduate-fellowships",
+  "programme_name": "Cusanuswerk: Undergraduate and Postgraduate Fellowships",
+  "organizer": "Cusanuswerk",
+  "official_url": "https://www.cusanuswerk.de/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-gerda-henkel-foundation-phd-scholarships",
+  "programme_id": "scholarship-de-gerda-henkel-foundation-phd-scholarships",
+  "programme_name": "Gerda Henkel Foundation: PhD Scholarships",
+  "organizer": "Gerda Henkel Foundation",
+  "official_url": "https://www.gerda-henkel-stiftung.de/promotionsfoerderung",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-catholic-academic-exchange-service-kaad-scholarship-programm",
+  "programme_id": "scholarship-de-catholic-academic-exchange-service-kaad-scholarship-programm",
+  "programme_name": "Catholic Academic Exchange Service (KAAD): Scholarship Programme 1",
+  "organizer": "Catholic Academic Exchange Service (KAAD)",
+  "official_url": "https://www.kaad.de/stipendien/stipendienprogramm-1",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-baden-w-rttemberg-stiftung-the-baden-w-rttemberg-stipendium",
+  "programme_id": "scholarship-de-baden-w-rttemberg-stiftung-the-baden-w-rttemberg-stipendium",
+  "programme_name": "Baden-Württemberg Stiftung: The Baden-Württemberg-STIPENDIUM for Students",
+  "organizer": "Baden-Württemberg Stiftung",
+  "official_url": "https://www.bw-stipendium.de/de/stipendien/bws-fuer-studierende",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-universit-t-hamburg-merit-scholarships-for-international-stu",
+  "programme_id": "scholarship-de-universit-t-hamburg-merit-scholarships-for-international-stu",
+  "programme_name": "Universität Hamburg: Merit Scholarships for International Students",
+  "organizer": "Universität Hamburg",
+  "official_url": "http://www.uni-hamburg.de/internationales/studieren-an-der-uhh/finanzierung-des-studiums/leistungsstipendien.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-evangelisches-studienwerk-scholarship-for-doctoral-students",
+  "programme_id": "scholarship-de-evangelisches-studienwerk-scholarship-for-doctoral-students",
+  "programme_name": "Evangelisches Studienwerk: Scholarship for Doctoral Students",
+  "organizer": "Evangelisches Studienwerk",
+  "official_url": "https://www.evstudienwerk.de/bewerbung/promotion/unser-stipendium.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-german-bundestag-international-parliamentary-scholarships",
+  "programme_id": "scholarship-de-german-bundestag-international-parliamentary-scholarships",
+  "programme_name": "German Bundestag: International Parliamentary Scholarships",
+  "organizer": "German Bundestag",
+  "official_url": "http://www.bundestag.de/ips",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-rosa-luxemburg-foundation-scholarship-programme-for-internat",
+  "programme_id": "scholarship-de-rosa-luxemburg-foundation-scholarship-programme-for-internat",
+  "programme_name": "Rosa Luxemburg Foundation: Scholarship Programme for International Doctoral Students",
+  "organizer": "Rosa Luxemburg Foundation",
+  "official_url": "https://www.rosalux.de/stiftung/studienwerk/stipendien/promotionsstipendium",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-munich-aerospace-phd-scholarships",
+  "programme_id": "scholarship-de-munich-aerospace-phd-scholarships",
+  "programme_name": "Munich Aerospace: PhD Scholarships",
+  "organizer": "Munich Aerospace",
+  "official_url": "https://www.munich-aerospace.de/en/scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-bayhost-scholarships-for-students-and-young-academics-from-c",
+  "programme_id": "scholarship-de-bayhost-scholarships-for-students-and-young-academics-from-c",
+  "programme_name": "BAYHOST Scholarships for Summer Language Courses (Central, Eastern and Southeastern Europe)",
+  "organizer": "BAYHOST",
+  "official_url": "https://bayhost.de",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-german-czech-fund-for-the-future-grants-for-study-stays-of-g",
+  "programme_id": "scholarship-de-german-czech-fund-for-the-future-grants-for-study-stays-of-g",
+  "programme_name": "German-Czech Fund for the Future: Study Stay Grants for German and Czech Students",
+  "organizer": "German-Czech Fund for the Future",
+  "official_url": "https://www.zukunftsfonds.cz/projektforderung/stipendien/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-evangelisches-studienwerk-scholarship-for-students-with-refu",
+  "programme_id": "scholarship-de-evangelisches-studienwerk-scholarship-for-students-with-refu",
+  "programme_name": "Evangelisches Studienwerk: Scholarship for Students With Refugee Status",
+  "organizer": "Evangelisches Studienwerk",
+  "official_url": "https://www.evstudienwerk.de/bewerbung/gefluechtete/unser-stipendium.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-german-bundestag-international-parliamentary-scholarships-pr",
+  "programme_id": "scholarship-de-german-bundestag-international-parliamentary-scholarships-pr",
+  "programme_name": "German Bundestag: International Parliamentary Scholarships: Programme Arab Countries",
+  "organizer": "German Bundestag",
+  "official_url": "http://www.bundestag.de/ips_arabisch",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-german-academic-scholarship-foundation-doctoral-scholarships",
+  "programme_id": "scholarship-de-german-academic-scholarship-foundation-doctoral-scholarships",
+  "programme_name": "German Academic Scholarship Foundation: Doctoral Scholarships",
+  "organizer": "German Academic Scholarship Foundation",
+  "official_url": "https://www.studienstiftung.de/promotion/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-ernst-ludwig-ehrlich-studienwerk-doctoral-scholarship",
+  "programme_id": "scholarship-de-ernst-ludwig-ehrlich-studienwerk-doctoral-scholarship",
+  "programme_name": "Ernst Ludwig Ehrlich Studienwerk: Doctoral Scholarship",
+  "organizer": "Ernst Ludwig Ehrlich Studienwerk",
+  "official_url": "https://eles-studienwerk.de/bewerbung/promovierendenfoerderung/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-rwth-international-academy-women-in-engineering-scholarship",
+  "programme_id": "scholarship-de-rwth-international-academy-women-in-engineering-scholarship",
+  "programme_name": "RWTH International Academy: Women in Engineering Scholarship",
+  "organizer": "RWTH International Academy",
+  "official_url": "https://www.academy.rwth-aachen.de/en/education-formats/msc-degree-programmes/general-information/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-sbw-berlin-scholarship",
+  "programme_id": "scholarship-de-sbw-berlin-scholarship",
+  "programme_name": "SBW Berlin Scholarship",
+  "organizer": "SBW Berlin Scholarship",
+  "official_url": "https://sbw.berlin/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-hessenfonds-for-refugees-and-researchers-at-risk",
+  "programme_id": "scholarship-de-hessenfonds-for-refugees-and-researchers-at-risk",
+  "programme_name": "HessenFonds for Refugees and Researchers at Risk Scholarship",
+  "organizer": "HessenFonds for Refugees and Researchers at Risk",
+  "official_url": "https://wissenschaft.hessen.de/Studieren/Internationales/Studium-Incoming/HessenFonds-fuer-Fluechtlinge",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-daad-zuse-school-of-embedded-composite-artificial-intelligen",
+  "programme_id": "scholarship-de-daad-zuse-school-of-embedded-composite-artificial-intelligen",
+  "programme_name": "Zuse School SECAI Scholarships for Master's Students in AI",
+  "organizer": "DAAD Zuse School of Embedded Composite Artificial Intelligence (SECAI)",
+  "official_url": "https://secai.org/students/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-daad-konrad-zuse-school-of-excellence-in-reliable-artificial",
+  "programme_id": "scholarship-de-daad-konrad-zuse-school-of-excellence-in-reliable-artificial",
+  "programme_name": "Konrad Zuse School relAI Scholarships for Master's and PhD Students",
+  "organizer": "DAAD Konrad Zuse School of Excellence in Reliable Artificial Intelligence (relAI)",
+  "official_url": "https://zuseschoolrelai.de/application/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-international-scholarship-programme-of-the-avicenna-studienw",
+  "programme_id": "scholarship-de-international-scholarship-programme-of-the-avicenna-studienw",
+  "programme_name": "International Scholarship Programme of the Avicenna Studienwerk",
+  "organizer": "International Scholarship Programme of the Avicenna Studienwerk",
+  "official_url": "https://www.avicenna-studienwerk.de/internationales-stipendienprogramm/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-alfred-toepfer-stiftung-studienstiftung-des-deutschen-volkes",
+  "programme_id": "scholarship-de-alfred-toepfer-stiftung-studienstiftung-des-deutschen-volkes",
+  "programme_name": "You and Europe Scholarship Programme (Alfred Toepfer Stiftung and Studienstiftung)",
+  "organizer": "Alfred Toepfer Stiftung & Studienstiftung des deutschen Volkes",
+  "official_url": "http://www.you-and-europe.de",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-bayhost-btha-bavaria-s-annual-scholarship-programme",
+  "programme_id": "scholarship-de-bayhost-btha-bavaria-s-annual-scholarship-programme",
+  "programme_name": "BAYHOST/BTHA: Bavaria’s Annual Scholarship Programme",
+  "organizer": "BAYHOST/BTHA",
+  "official_url": "https://www.btha.cz/de/stipendien/studium-in-bayern",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-de-bayhost-btha-scholarships-for-language-and-short-courses-for",
+  "programme_id": "scholarship-de-bayhost-btha-scholarships-for-language-and-short-courses-for",
+  "programme_name": "BAYHOST/BTHA Scholarships for Language and Short Courses (Czech Republic)",
+  "organizer": "BAYHOST/BTHA",
+  "official_url": "https://www.btha.cz/de/stipendien/sprachkurse-und-sommerschulen-in-bayern",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
  }
 ]
