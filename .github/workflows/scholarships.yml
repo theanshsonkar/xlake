@@ -39,7 +39,7 @@ jobs:
     uses: ./.github/workflows/_category.yml
     with:
       category: scholarships
-      timeout: 40
+      timeout: 60
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
