@@ -3053,5 +3053,77 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nih-f31-predoctoral-nrsa",
+    "programme_id": "fellowship-nih-f31-predoctoral-nrsa",
+    "programme_name": "NIH Ruth L. Kirschstein NRSA Predoctoral Fellowship (F31)",
+    "organizer": "National Institutes of Health",
+    "official_url": "https://grants.nih.gov/funding/activity-codes/F31",
+    "allowed_path_hints": [
+      "funding/activity-codes/F31"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nih-f32-postdoctoral-nrsa",
+    "programme_id": "fellowship-nih-f32-postdoctoral-nrsa",
+    "programme_name": "NIH Ruth L. Kirschstein NRSA Postdoctoral Fellowship (F32)",
+    "organizer": "National Institutes of Health",
+    "official_url": "https://grants.nih.gov/funding/activity-codes/F32",
+    "allowed_path_hints": [
+      "funding/activity-codes/F32"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-mitacs-globalink-graduate-fellowship",
+    "programme_id": "fellowship-mitacs-globalink-graduate-fellowship",
+    "programme_name": "Mitacs Globalink Graduate Fellowship",
+    "organizer": "Mitacs",
+    "official_url": "https://www.mitacs.ca/our-programs/globalink-graduate-fellowship/",
+    "allowed_path_hints": [
+      "our-programs/globalink-graduate-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Canada"
+  },
+  {
+    "source_id": "fellowship-mitacs-accelerate-fellowship",
+    "programme_id": "fellowship-mitacs-accelerate-fellowship",
+    "programme_name": "Mitacs Accelerate Fellowship",
+    "organizer": "Mitacs",
+    "official_url": "https://www.mitacs.ca/our-programs/accelerate-fellowship/",
+    "allowed_path_hints": [
+      "our-programs/accelerate-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Canada"
+  },
+  {
+    "source_id": "fellowship-mitacs-canadian-science-policy-fellowship",
+    "programme_id": "fellowship-mitacs-canadian-science-policy-fellowship",
+    "programme_name": "Mitacs Canadian Science Policy Fellowship",
+    "organizer": "Mitacs",
+    "official_url": "https://www.mitacs.ca/our-programs/canadian-science-policy-fellowship/",
+    "allowed_path_hints": [
+      "our-programs/canadian-science-policy-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Canada"
+  },
+  {
+    "source_id": "fellowship-processing-foundation-fellowships",
+    "programme_id": "fellowship-processing-foundation-fellowships",
+    "programme_name": "Processing Foundation Fellowships",
+    "organizer": "Processing Foundation",
+    "official_url": "https://processingfoundation.org/programs/fellowships/",
+    "allowed_path_hints": [
+      "programs/fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
   }
 ]
