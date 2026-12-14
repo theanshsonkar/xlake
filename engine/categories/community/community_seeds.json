@@ -151,5 +151,32 @@
     "official_url": "https://www.jetbrains.com/academy/student-pack/",
     "allowed_path_hints": ["academy/student-pack"],
     "check_cadence": "monthly"
+  },
+  {
+    "source_id": "community-vmware-vexpert",
+    "programme_id": "community-vmware-vexpert",
+    "programme_name": "VMware vExpert",
+    "organizer": "Broadcom (VMware)",
+    "official_url": "https://vexpert.vmware.com/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "community-cypress-ambassadors",
+    "programme_id": "community-cypress-ambassadors",
+    "programme_name": "Cypress Ambassador Program",
+    "organizer": "Cypress",
+    "official_url": "https://www.cypress.io/ambassadors",
+    "allowed_path_hints": ["ambassadors"],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "community-elastic-contributor-program",
+    "programme_id": "community-elastic-contributor-program",
+    "programme_name": "Elastic Contributor Program",
+    "organizer": "Elastic",
+    "official_url": "https://www.elastic.co/community/contributor",
+    "allowed_path_hints": ["community/contributor"],
+    "check_cadence": "monthly"
   }
 ]
