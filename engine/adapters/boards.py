@@ -65,6 +65,7 @@ PLATFORMS = (
     "amazon",
     "phenom",
     "kula",
+    "oracle",
 )
 
 # Platforms whose public API robots.txt forbids. Measured live 2026-07-31 —
@@ -3026,6 +3027,171 @@ def _kula(token: str) -> BoardResult:
     return r
 
 
+# --------------------------------------------------------------------------- #
+# Oracle Recruiting Cloud (Oracle Fusion HCM "Candidate Experience" sites).
+# --------------------------------------------------------------------------- #
+# Each employer has its own pod host (jpmc.fa.oraclecloud.com,
+# xxxx.fa.us2.oraclecloud.com) and one or more candidate sites named by a site
+# number (CX_1, CX_1001). Token: "host|siteNumber". The public site
+# (/hcmUI/CandidateExperience/en/sites/<site>/) is a JavaScript app that reads
+# the anonymous REST finder below; the same finder is read here, paged with
+# limit/offset until the site's own TotalJobsCount is reached.
+ORACLE_PAGE_SIZE = 200  # the finder accepts 200 per page (measured 2026-12-14)
+ORACLE_MAX_PAGES = int(os.environ.get("LAKE_ORACLE_MAX_PAGES", "100"))
+ORACLE_HOST_RE = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.oraclecloud\.com$")
+ORACLE_SITE_RE = re.compile(r"^[A-Za-z0-9_]+$")
+
+
+def oracle_parts(token: str) -> Tuple[str, str]:
+    """(host, siteNumber) of an Oracle token "host|siteNumber"; ("", "") if malformed."""
+    host, _, site = (token or "").partition("|")
+    host, site = host.strip().lower(), site.strip()
+    if not ORACLE_HOST_RE.match(host) or not ORACLE_SITE_RE.match(site):
+        return "", ""
+    return host, site
+
+
+def oracle_site_url(token: str) -> str:
+    """The board's public candidate site (the official page people browse)."""
+    host, site = oracle_parts(token)
+    if not host:
+        return ""
+    return "https://{}/hcmUI/CandidateExperience/en/sites/{}/".format(host, site)
+
+
+def oracle_listing_url(host: str, site: str, offset: int) -> str:
+    finder = "findReqs;siteNumber={},limit={},offset={},sortBy=POSTING_DATES_DESC".format(
+        site, ORACLE_PAGE_SIZE, offset)
+    return ("https://{}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
+            "?onlyData=true&expand=requisitionList.secondaryLocations&finder={}"
+            .format(host, finder))
+
+
+def _oracle_place(name, country_code) -> str:
+    """One location name; an India location the site names without its country
+    gets ", India" from its own country code, so the India filter sees it."""
+    text = " ".join(str(name or "").split())
+    if text and str(country_code or "").upper() == "IN" and "india" not in text.lower():
+        text += ", India"
+    return text
+
+
+def _oracle_locations(req: dict) -> List[str]:
+    locs: List[str] = []
+    first = _oracle_place(req.get("PrimaryLocation"), req.get("PrimaryLocationCountry"))
+    if first:
+        locs.append(first)
+    for sec in req.get("secondaryLocations") or []:
+        if not isinstance(sec, dict):
+            continue
+        text = _oracle_place(sec.get("Name"), sec.get("CountryCode"))
+        if text and text not in locs:
+            locs.append(text)
+    return locs
+
+
+def _oracle_posting(token: str, host: str, site: str, req: dict) -> Optional[Posting]:
+    job_id = str(req.get("Id") or "").strip()
+    title = " ".join(str(req.get("Title") or "").split())
+    if not job_id or not title:
+        return None
+    locations = _oracle_locations(req)
+    location = "; ".join(locations)
+    desc = jobmeta.clean_text(req.get("ShortDescriptionStr"), DESC_LAKE_MAX) or None
+    posted = str(req.get("PostedDate") or "")
+    md = _meta(
+        employment_type=jobmeta.norm_employment_type(
+            req.get("JobType") or req.get("ContractType") or req.get("WorkerType")),
+        workplace=jobmeta.norm_workplace(req.get("WorkplaceTypeCode") or req.get("WorkplaceType")),
+        posted_at=jobmeta.to_iso(posted),
+        deadline=jobmeta.to_iso(req.get("PostingEndDate")),
+        team=str(req.get("JobFamily") or req.get("JobFunction") or "").strip(),
+    )
+    return Posting(
+        "oracle",
+        token,
+        job_id,
+        title,
+        location,
+        "https://{}/hcmUI/CandidateExperience/en/sites/{}/job/{}".format(
+            host, site, urllib.parse.quote(job_id, safe="")),
+        posted,
+        description=desc,
+        locations=locations or None,
+        meta=_finish_meta(md, title, desc, location),
+    )
+
+
+def _oracle(token: str) -> BoardResult:
+    """Every posting the candidate site's finder serves, page by page.
+
+    The site's TotalJobsCount can exceed the rows its finder serves (measured
+    2026-12-14: DTCC 410 vs 409, Honeywell 1261 vs 1260, stable across reads):
+    a requisition counted but not listed. So a read is complete when the list
+    ends on its own (a short page) with the count unchanged from first page to
+    last and no posting seen twice; the site's count is kept in
+    extra["site_total"]. A count that moved, or a repeated posting, means the
+    list shifted under the read: the site's count is then reported_total, so a
+    shortfall marks the read truncated and nothing is retired from it."""
+    r = BoardResult("oracle", token)
+    host, site = oracle_parts(token)
+    if not host:
+        r.error = "invalid_token"
+        return r
+    seen = set()
+    totals = set()
+    shifted = False
+    ended = False
+    offset = 0
+    for _page in range(ORACLE_MAX_PAGES):
+        status, data, err = _request(oracle_listing_url(host, site, offset))
+        r.status = status
+        if err:
+            # A failure partway through is never a smaller complete board.
+            r.error = "{}{}".format(err, "_partial_at_{}".format(r.count) if r.postings else "")
+            return r
+        items = data.get("items") if isinstance(data, dict) else None
+        search = items[0] if isinstance(items, list) and items and isinstance(items[0], dict) else None
+        reqs = search.get("requisitionList") if search else None
+        if not isinstance(reqs, list):
+            r.error = "unexpected_shape{}".format(
+                "_partial_at_{}".format(r.count) if r.postings else "")
+            return r
+        total = search.get("TotalJobsCount")
+        if isinstance(total, int) and total >= 0:
+            totals.add(total)
+            r.extra["site_total"] = total
+        for req in reqs:
+            if not isinstance(req, dict):
+                continue
+            p = _oracle_posting(token, host, site, req)
+            if p is None:
+                continue
+            if p.job_id in seen:
+                shifted = True  # postings moved between pages while we read
+                continue
+            seen.add(p.job_id)
+            r.postings.append(p)
+        offset += len(reqs)
+        if not reqs or len(reqs) < ORACLE_PAGE_SIZE:
+            ended = True
+            break
+        if totals and offset >= max(totals):
+            ended = True
+            break
+    if not ended:
+        # Page cap reached with more pages to go: what was read is kept, and
+        # the board is marked truncated so nothing is retired from it.
+        r.truncated = True
+    if shifted or len(totals) > 1:
+        r.reported_total = max(totals) if totals else None
+    site_total = r.extra.get("site_total")
+    if not r.postings and site_total:
+        # The site says it has jobs and gave none: a broken read, not an empty board.
+        r.error = "zero_of_reported_{}".format(site_total)
+    return r
+
+
 _ADAPTERS = {
     "greenhouse": _greenhouse,
     "lever": _lever,
@@ -3043,6 +3209,7 @@ _ADAPTERS = {
     "amazon": _amazon,
     "phenom": _phenom,
     "kula": _kula,
+    "oracle": _oracle,
 }
 
 

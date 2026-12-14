@@ -54,6 +54,9 @@ PLATFORM_POLICY = {
     # Kula boards on careers.kula.ai (many India tech employers), read from the
     # server-rendered board page by the sweep "other" leg.
     "kula": "admit",
+    # Oracle Recruiting Cloud candidate sites (one pod host per employer), found by
+    # the resolver on company careers pages; read by the sweep "other" leg.
+    "oracle": "admit",
 }
 
 EVIDENCE_URL = {
@@ -68,6 +71,7 @@ EVIDENCE_URL = {
     "recruitee": "{token}.recruitee.com",
     "phenom": "{phenom_site}",
     "kula": "careers.kula.ai/{token}",
+    "oracle": "{oracle_site}",
 }
 
 DEFAULT_MAX_ADMIT = 300
@@ -112,7 +116,8 @@ def classify_check(res):
 # Platforms with one host per company: a 429 from one board's host is about
 # that host only.
 _HOST_PER_BOARD = frozenset({"keka", "zohorecruit", "darwinbox", "recruitee",
-                             "personio", "successfactors", "eightfold", "phenom"})
+                             "personio", "successfactors", "eightfold", "phenom",
+                             "oracle"})
 
 
 def service_key(platform, token):
@@ -250,7 +255,8 @@ def build_entry(platform, token, company, count, note=None, hint=None, fronts=No
     domain and the careers page the board was found on."""
     tmpl = EVIDENCE_URL.get(platform)
     url = tmpl.format(token=token, zoho_host=_boards.zoho_host(token),
-                      phenom_site=_boards.phenom_site_url(token)) if tmpl else ""
+                      phenom_site=_boards.phenom_site_url(token),
+                      oracle_site=_boards.oracle_site_url(token)) if tmpl else ""
     prefix = (url + " ") if url else ""
     hint = hint or {}
     origin = ("{} via {}".format(hint["source"], hint.get("careers_url") or "careers page")

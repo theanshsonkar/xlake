@@ -1,0 +1,88 @@
+{
+ "items": [
+  {
+   "SearchId": 1,
+   "Offset": 0,
+   "Limit": 200,
+   "SortBy": "POSTING_DATES_DESC",
+   "TotalJobsCount": 6107,
+   "SiteNumber": "CX_1001",
+   "requisitionList": [
+    {
+     "Id": "210803535",
+     "Title": "Sr Lead Software Engineering - Java, AWS, React",
+     "PostedDate": "2026-12-14",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "IN",
+     "GeographyId": 300000081145775,
+     "WorkplaceTypeCode": null,
+     "JobFamily": "Software Engineering",
+     "JobFunction": "Technology",
+     "BusinessUnitId": 300000086610244,
+     "LegalEmployerId": 300000087164225,
+     "OrganizationId": 300000164794776,
+     "ShortDescriptionStr": "Drive impactful technology solutions as a Senior Lead Software Engineer, enhancing secure, scalable products for Finance Technology.",
+     "PrimaryLocation": "Bengaluru, Karnataka, India",
+     "Distance": 1797206400000.0,
+     "Relevancy": 9,
+     "secondaryLocations": [
+      {
+       "RequisitionLocationId": 300097952386211,
+       "GeographyNodeId": 100302248438091,
+       "GeographyId": 300000081151360,
+       "Name": "Mumbai, Maharashtra, India",
+       "CountryCode": "IN",
+       "Latitude": 18.94017,
+       "Longitude": 72.83483
+      }
+     ]
+    },
+    {
+     "Id": "210813166",
+     "Title": "Security Operations Vice President- Regional Lead",
+     "PostedDate": "2026-12-14",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "US",
+     "GeographyId": 300000020691811,
+     "WorkplaceTypeCode": null,
+     "JobFamily": "Cybersecurity Operations",
+     "JobFunction": "Technology",
+     "BusinessUnitId": 300000086610244,
+     "LegalEmployerId": 300000087185180,
+     "OrganizationId": 300000522874506,
+     "ShortDescriptionStr": "Seize the opportunity to enhance cybersecurity, utilizing your expertise in threat analysis and incident response to protect vital data and systems.\n",
+     "PrimaryLocation": "Seattle, WA, United States",
+     "Distance": 1797206400000.0,
+     "Relevancy": 9,
+     "secondaryLocations": []
+    },
+    {
+     "Id": "210736532",
+     "Title": "Lead Infrastructure Engineer, Electronic Trading Services",
+     "PostedDate": "2026-12-14",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "SG",
+     "GeographyId": 300000000289639,
+     "WorkplaceTypeCode": null,
+     "JobFamily": "Software Engineering",
+     "JobFunction": "Technology",
+     "BusinessUnitId": 300000086610244,
+     "LegalEmployerId": 300000086599541,
+     "OrganizationId": 300000165026994,
+     "ShortDescriptionStr": "Lead and conduct resiliency design reviews, break up complex problems, and act as a technical lead for medium to large sized products",
+     "PrimaryLocation": "Singapore",
+     "Distance": 1797206400000.0,
+     "Relevancy": 9,
+     "secondaryLocations": []
+    }
+   ]
+  }
+ ],
+ "count": 1,
+ "hasMore": false,
+ "limit": 200,
+ "offset": 0
+}

@@ -84,6 +84,13 @@ HOST_DELAY_OVERRIDES = {
     "en.wikipedia.org": 2.0,
 }
 
+# Minimum delays for every tenant host under a service domain (suffix match).
+# Oracle Recruiting Cloud pods (xxxx.fa.us2.oraclecloud.com) serve the employer's
+# whole HCM suite behind a WAF; its job finder is read at most one page per 2 s.
+HOST_SUFFIX_DELAY_FLOORS = {
+    "oraclecloud.com": 2.0,
+}
+
 # Hosts that are tenants of one shared service share one politeness budget: one
 # request at a time and one 429 back-off for the whole service cluster, not per
 # tenant. Value = how many trailing DNS labels name the cluster. Workday serves
@@ -343,7 +350,10 @@ def crawl_delay(url: str) -> float:
     else:
         computed = max(DEFAULT_DELAY, min(r.delay, MAX_HONOURED_DELAY))
     host = urllib.parse.urlsplit(url).netloc.lower()
-    return max(computed, HOST_DELAY_OVERRIDES.get(host, 0.0))
+    name = (urllib.parse.urlsplit(url).hostname or "").lower()
+    floor = max([d for suffix, d in HOST_SUFFIX_DELAY_FLOORS.items()
+                 if name == suffix or name.endswith("." + suffix)] or [0.0])
+    return max(computed, HOST_DELAY_OVERRIDES.get(host, 0.0), floor)
 
 
 # --------------------------------------------------------------------------- #

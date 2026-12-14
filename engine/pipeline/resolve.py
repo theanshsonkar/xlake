@@ -144,6 +144,8 @@ PAGE_TIMEOUT = 8
 # Added 2026-12-14:
 #   + kula             careers.kula.ai/{company}, the employer's server-rendered
 #                      board page (robots.txt disallows only /api/)
+#   + oracle           Oracle Recruiting Cloud candidate sites
+#                      (<pod>.oraclecloud.com/hcmUI/CandidateExperience/.../sites/CX_n)
 READABLE = {
     "greenhouse",
     "lever",
@@ -159,6 +161,7 @@ READABLE = {
     "darwinbox",
     "phenom",
     "kula",
+    "oracle",
 }
 
 # Detected, but we may not or cannot read the listing. Worth recording either
@@ -287,6 +290,7 @@ _ATS_VENDOR_BASES = (
     "freshteam.com",
     "phenompeople.com",
     "kula.ai",
+    "oraclecloud.com",
 )
 
 
@@ -321,6 +325,14 @@ def normalize_company_domain(url_or_host: object) -> Optional[str]:
 # the segment after it, never the locale itself.
 WORKDAY_RE = re.compile(
     r"https?://([a-zA-Z0-9_.-]*\.myworkday(?:jobs|site)\.com)/(?:([a-zA-Z]{2}-[a-zA-Z]{2})/)?([a-zA-Z0-9_-]+)"
+)
+
+# Oracle Recruiting Cloud: the token is "host|siteNumber" from a candidate-site
+# link (https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/...).
+# The language segment is optional and may carry a region (en, en-GB).
+ORACLE_RE = re.compile(
+    r"https?://([a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.oraclecloud\.com)"
+    r"/hcmUI/CandidateExperience/(?:[a-zA-Z]{2}(?:[-_][a-zA-Z]{2})?/)?sites/([A-Za-z0-9_]+)"
 )
 
 
@@ -441,6 +453,10 @@ def _scan(text: str, final_url: str, eightfold_domain: str = "",
             if len(parts) >= 2:
                 tenant, site = parts[0], parts[1]
         return "workday", "{}|{}|{}".format(host, tenant, site), m.group(0)[:160]
+
+    m = ORACLE_RE.search(haystack)
+    if m:
+        return "oracle", "{}|{}".format(m.group(1).lower(), m.group(2)), m.group(0)[:160]
 
     for platform, pat in PATTERNS:
         for m in re.finditer(pat, haystack):
