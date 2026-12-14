@@ -348,5 +348,26 @@
   "company": "son.wd108.myworkdayjobs.com|son|NebraskaStateCareers",
   "count": 335,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "netapp|netapp.com",
+  "company": "netapp|netapp.com",
+  "count": 271,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "successfactors",
+  "token": "jobs.birlasoft.com",
+  "company": "jobs.birlasoft.com",
+  "count": 602,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "successfactors",
+  "token": "careers.hcltech.com",
+  "company": "careers.hcltech.com",
+  "count": 13772,
+  "reason": "outlier_count>=200"
  }
 ]
