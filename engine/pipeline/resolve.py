@@ -316,9 +316,11 @@ def normalize_company_domain(url_or_host: object) -> Optional[str]:
         return None
     return host
 
-# Workday needs host|tenant|site, so it gets its own extractor.
+# Workday needs host|tenant|site, so it gets its own extractor. The locale
+# segment is matched in any case: links often carry "/en-us/" and the site is
+# the segment after it, never the locale itself.
 WORKDAY_RE = re.compile(
-    r"https?://([a-zA-Z0-9_.-]*\.myworkday(?:jobs|site)\.com)/(?:([a-z]{2}-[A-Z]{2})/)?([a-zA-Z0-9_-]+)"
+    r"https?://([a-zA-Z0-9_.-]*\.myworkday(?:jobs|site)\.com)/(?:([a-zA-Z]{2}-[a-zA-Z]{2})/)?([a-zA-Z0-9_-]+)"
 )
 
 

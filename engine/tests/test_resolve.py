@@ -113,6 +113,12 @@ class TestScanPatterns(ResolverFixtureCase):
         p, t, _ = resolve._scan('<a href="https://job-boards.eu.greenhouse.io/groww">View openings</a>', "")
         self.assertEqual((p, t), ("greenhouse", "groww"))
 
+    def test_workday_lowercase_locale_is_not_the_site(self):
+        for url in ("https://intel.wd1.myworkdayjobs.com/en-us/External/job/x",
+                    "https://intel.wd1.myworkdayjobs.com/en-US/External"):
+            p, t, _ = resolve._scan("", url)
+            self.assertEqual((p, t), ("workday", "intel.wd1.myworkdayjobs.com|intel|External"))
+
     def test_vendor_urls_only_ignores_page_signals(self):
         js = 'load("/platform/js/search/search.js");'
         self.assertEqual(resolve._scan(js, "https://acme.in/x.js")[0], "successfactors")
