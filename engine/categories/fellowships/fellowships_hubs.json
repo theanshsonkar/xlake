@@ -352,17 +352,6 @@
     "check_cadence": "monthly"
   },
   {
-    "source_id": "fellowship-dalai-lama",
-    "programme_id": "fellowship-dalai-lama",
-    "programme_name": "Dalai Lama Fellows",
-    "organizer": "Dalai Lama Fellows",
-    "official_url": "https://www.dalailamafellows.org/",
-    "allowed_path_hints": [
-      ""
-    ],
-    "check_cadence": "monthly"
-  },
-  {
     "source_id": "fellowship-yseali",
     "programme_id": "fellowship-yseali",
     "programme_name": "YSEALI Professional Fellows Program",
@@ -1780,5 +1769,1289 @@
       ""
     ],
     "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-capes-humboldt-research-fellowship",
+    "programme_id": "fellowship-capes-humboldt-research-fellowship",
+    "programme_name": "CAPES-Humboldt Research Fellowship",
+    "organizer": "Alexander von Humboldt Foundation",
+    "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/capes-humboldt-research-fellowship",
+    "allowed_path_hints": [
+      "en/apply/sponsorship-programmes/capes-humboldt-research-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-feodor-lynen-research-fellowship",
+    "programme_id": "fellowship-feodor-lynen-research-fellowship",
+    "programme_name": "Feodor Lynen Research Fellowship",
+    "organizer": "Alexander von Humboldt Foundation",
+    "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/feodor-lynen-research-fellowship",
+    "allowed_path_hints": [
+      "en/apply/sponsorship-programmes/feodor-lynen-research-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-georg-forster-research-fellowship",
+    "programme_id": "fellowship-georg-forster-research-fellowship",
+    "programme_name": "Georg Forster Research Fellowship",
+    "organizer": "Alexander von Humboldt Foundation",
+    "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/georg-forster-research-fellowship",
+    "allowed_path_hints": [
+      "en/apply/sponsorship-programmes/georg-forster-research-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-hezekiah-wardwell-fellowship",
+    "programme_id": "fellowship-hezekiah-wardwell-fellowship",
+    "programme_name": "Hezekiah Wardwell Fellowship",
+    "organizer": "Alexander von Humboldt Foundation",
+    "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/hezekiah-wardwell-fellowship",
+    "allowed_path_hints": [
+      "en/apply/sponsorship-programmes/hezekiah-wardwell-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-international-climate-protection-fellowship",
+    "programme_id": "fellowship-international-climate-protection-fellowship",
+    "programme_name": "International Climate Protection Fellowship",
+    "organizer": "Alexander von Humboldt Foundation",
+    "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/international-climate-protection-fellowship",
+    "allowed_path_hints": [
+      "en/apply/sponsorship-programmes/international-climate-protection-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-jsps-research-fellowship",
+    "programme_id": "fellowship-jsps-research-fellowship",
+    "programme_name": "JSPS Research Fellowship (Humboldt)",
+    "organizer": "Alexander von Humboldt Foundation",
+    "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/japan-society-for-the-promotion-of-science-jsps-research-fellowship",
+    "allowed_path_hints": [
+      "en/apply/sponsorship-programmes/japan-society-for-the-promotion-of-science-jsps-research-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-royal-society-career-development-fellowship",
+    "programme_id": "fellowship-royal-society-career-development-fellowship",
+    "programme_name": "Royal Society Career Development Fellowship",
+    "organizer": "The Royal Society",
+    "official_url": "https://royalsociety.org/grants/career-development-fellowship/",
+    "allowed_path_hints": [
+      "grants/career-development-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-royal-society-faraday-discovery-fellowships",
+    "programme_id": "fellowship-royal-society-faraday-discovery-fellowships",
+    "programme_name": "Royal Society Faraday Discovery Fellowships",
+    "organizer": "The Royal Society",
+    "official_url": "https://royalsociety.org/grants/faraday-discovery-fellowships/",
+    "allowed_path_hints": [
+      "grants/faraday-discovery-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-royal-society-industry-fellowships",
+    "programme_id": "fellowship-royal-society-industry-fellowships",
+    "programme_name": "Royal Society Industry Fellowships",
+    "organizer": "The Royal Society",
+    "official_url": "https://royalsociety.org/grants/industry-fellowships/",
+    "allowed_path_hints": [
+      "grants/industry-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-royal-society-jsps-postdoctoral-fellowship",
+    "programme_id": "fellowship-royal-society-jsps-postdoctoral-fellowship",
+    "programme_name": "Royal Society JSPS Postdoctoral Fellowship",
+    "organizer": "The Royal Society",
+    "official_url": "https://royalsociety.org/grants/jsps-postdoctoral/",
+    "allowed_path_hints": [
+      "grants/jsps-postdoctoral"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-royal-society-kan-tong-po-fellowship",
+    "programme_id": "fellowship-royal-society-kan-tong-po-fellowship",
+    "programme_name": "Royal Society Kan Tong Po Fellowship",
+    "organizer": "The Royal Society",
+    "official_url": "https://royalsociety.org/grants/kan-tong-po-fellowship/",
+    "allowed_path_hints": [
+      "grants/kan-tong-po-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-royal-society-leverhulme-trust-senior-research-fellowsh",
+    "programme_id": "fellowship-royal-society-leverhulme-trust-senior-research-fellowsh",
+    "programme_name": "Royal Society Leverhulme Trust Senior Research Fellowship",
+    "organizer": "The Royal Society",
+    "official_url": "https://royalsociety.org/grants/leverhulme-trust-senior-research/",
+    "allowed_path_hints": [
+      "grants/leverhulme-trust-senior-research"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-royal-society-wolfson-fellowship",
+    "programme_id": "fellowship-royal-society-wolfson-fellowship",
+    "programme_name": "Royal Society Wolfson Fellowship",
+    "organizer": "The Royal Society",
+    "official_url": "https://royalsociety.org/grants/royal-society-wolfson-fellowship/",
+    "allowed_path_hints": [
+      "grants/royal-society-wolfson-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-wellcome-career-development-awards",
+    "programme_id": "fellowship-wellcome-career-development-awards",
+    "programme_name": "Wellcome Career Development Awards",
+    "organizer": "Wellcome",
+    "official_url": "https://wellcome.org/research-funding/schemes/wellcome-career-development-awards",
+    "allowed_path_hints": [
+      "research-funding/schemes/wellcome-career-development-awards"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-wellcome-phd-fellowships-for-health-professionals",
+    "programme_id": "fellowship-wellcome-phd-fellowships-for-health-professionals",
+    "programme_name": "Wellcome PhD Fellowships for Health Professionals",
+    "organizer": "Wellcome",
+    "official_url": "https://wellcome.org/research-funding/schemes/phd-fellowships-health-professionals",
+    "allowed_path_hints": [
+      "research-funding/schemes/phd-fellowships-health-professionals"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-maria-leptin-embo-science-journalism-fellowships",
+    "programme_id": "fellowship-maria-leptin-embo-science-journalism-fellowships",
+    "programme_name": "Maria Leptin EMBO Science Journalism Fellowships",
+    "organizer": "EMBO",
+    "official_url": "https://www.embo.org/funding/fellowships-grants-and-career-support/maria-leptin-embo-science-journalism-fellowships/",
+    "allowed_path_hints": [
+      "funding/fellowships-grants-and-career-support/maria-leptin-embo-science-journalism-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-twas-fapesp-postdoctoral-fellowship-programme",
+    "programme_id": "fellowship-twas-fapesp-postdoctoral-fellowship-programme",
+    "programme_name": "TWAS-FAPESP Postdoctoral Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-fapesp-postdoctoral-fellowship-programme-developing-countries",
+    "allowed_path_hints": [
+      "opportunity/twas-fapesp-postdoctoral-fellowship-programme-developing-countries"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-csir-postgraduate-fellowship-programme",
+    "programme_id": "fellowship-twas-csir-postgraduate-fellowship-programme",
+    "programme_name": "TWAS-CSIR Postgraduate Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-csir-postgraduate-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-csir-postgraduate-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-cui-postgraduate-fellowship-programme",
+    "programme_id": "fellowship-twas-cui-postgraduate-fellowship-programme",
+    "programme_name": "TWAS-CUI Postgraduate Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-cui-postgraduate-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-cui-postgraduate-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-t-bi-tak-postgraduate-fellowship-programme",
+    "programme_id": "fellowship-twas-t-bi-tak-postgraduate-fellowship-programme",
+    "programme_name": "TWAS-TÜBİTAK Postgraduate Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-tubitak-postgraduate-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-tubitak-postgraduate-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-sn-bose-postgraduate-fellowship-programme",
+    "programme_id": "fellowship-twas-sn-bose-postgraduate-fellowship-programme",
+    "programme_name": "TWAS-SN Bose Postgraduate Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-sn-bose-postgraduate-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-sn-bose-postgraduate-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-iccbs-postgraduate-fellowship-programme",
+    "programme_id": "fellowship-twas-iccbs-postgraduate-fellowship-programme",
+    "programme_name": "TWAS-ICCBS Postgraduate Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-iccbs-postgraduate-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-iccbs-postgraduate-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-dbt-postgraduate-fellowship-programme",
+    "programme_id": "fellowship-twas-dbt-postgraduate-fellowship-programme",
+    "programme_name": "TWAS-DBT Postgraduate Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-dbt-postgraduate-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-dbt-postgraduate-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-cnpq-postgraduate-fellowship-programme",
+    "programme_id": "fellowship-twas-cnpq-postgraduate-fellowship-programme",
+    "programme_name": "TWAS-CNPq Postgraduate Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-cnpq-postgraduate-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-cnpq-postgraduate-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-comstech-science-in-exile-phd-fellowship",
+    "programme_id": "fellowship-twas-comstech-science-in-exile-phd-fellowship",
+    "programme_name": "TWAS-COMSTECH Science in Exile PhD Fellowship",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-comstech-science-exile-phd-fellowship-programme-displaced-and-refugee-scientists",
+    "allowed_path_hints": [
+      "opportunity/twas-comstech-science-exile-phd-fellowship-programme-displaced-and-refugee-scientists"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-cui-postdoctoral-fellowship-programme",
+    "programme_id": "fellowship-twas-cui-postdoctoral-fellowship-programme",
+    "programme_name": "TWAS-CUI Postdoctoral Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-cui-postdoctoral-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-cui-postdoctoral-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-t-bi-tak-postdoctoral-fellowship-programme",
+    "programme_id": "fellowship-twas-t-bi-tak-postdoctoral-fellowship-programme",
+    "programme_name": "TWAS-TÜBİTAK Postdoctoral Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-tubitak-postdoctoral-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-tubitak-postdoctoral-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-sn-bose-postdoctoral-fellowship-programme",
+    "programme_id": "fellowship-twas-sn-bose-postdoctoral-fellowship-programme",
+    "programme_name": "TWAS-SN Bose Postdoctoral Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-sn-bose-postdoctoral-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-sn-bose-postdoctoral-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-ncp-postdoctoral-fellowship-programme",
+    "programme_id": "fellowship-twas-ncp-postdoctoral-fellowship-programme",
+    "programme_name": "TWAS-NCP Postdoctoral Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-ncp-postdoctoral-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-ncp-postdoctoral-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-iccbs-postdoctoral-fellowship-programme",
+    "programme_id": "fellowship-twas-iccbs-postdoctoral-fellowship-programme",
+    "programme_name": "TWAS-ICCBS Postdoctoral Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-iccbs-postdoctoral-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-iccbs-postdoctoral-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-dbt-postdoctoral-fellowship-programme",
+    "programme_id": "fellowship-twas-dbt-postdoctoral-fellowship-programme",
+    "programme_name": "TWAS-DBT Postdoctoral Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-dbt-postdoctoral-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-dbt-postdoctoral-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-csir-postdoctoral-fellowship-programme",
+    "programme_id": "fellowship-twas-csir-postdoctoral-fellowship-programme",
+    "programme_name": "TWAS-CSIR Postdoctoral Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-csir-postdoctoral-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-csir-postdoctoral-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-comstech-science-in-exile-postdoctoral-fellowship",
+    "programme_id": "fellowship-twas-comstech-science-in-exile-postdoctoral-fellowship",
+    "programme_name": "TWAS-COMSTECH Science in Exile Postdoctoral Fellowship",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-comstech-science-exile-postdoctoral-fellowship-programme-displaced-and-refugee",
+    "allowed_path_hints": [
+      "opportunity/twas-comstech-science-exile-postdoctoral-fellowship-programme-displaced-and-refugee"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-isdb-postdoctoral-fellowship-programme",
+    "programme_id": "fellowship-twas-isdb-postdoctoral-fellowship-programme",
+    "programme_name": "TWAS-IsDB Postdoctoral Fellowship Programme",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunity/twas-isdb-postdoctoral-fellowship-programme",
+    "allowed_path_hints": [
+      "opportunity/twas-isdb-postdoctoral-fellowship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-nsf-mps-ascend-postdoctoral-research-fellowships",
+    "programme_id": "fellowship-nsf-mps-ascend-postdoctoral-research-fellowships",
+    "programme_name": "NSF MPS-Ascend Postdoctoral Research Fellowships",
+    "organizer": "U.S. National Science Foundation",
+    "official_url": "https://new.nsf.gov/funding/opportunities/mps-ascend-mathematical-physical-sciences-ascending-postdoctoral",
+    "allowed_path_hints": [
+      "funding/opportunities/mps-ascend-mathematical-physical-sciences-ascending-postdoctoral"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nsf-astronomy-and-astrophysics-postdoctoral-fellowships",
+    "programme_id": "fellowship-nsf-astronomy-and-astrophysics-postdoctoral-fellowships",
+    "programme_name": "NSF Astronomy and Astrophysics Postdoctoral Fellowships",
+    "organizer": "U.S. National Science Foundation",
+    "official_url": "https://new.nsf.gov/funding/opportunities/aapf-nsf-astronomy-astrophysics-postdoctoral-fellowships",
+    "allowed_path_hints": [
+      "funding/opportunities/aapf-nsf-astronomy-astrophysics-postdoctoral-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-mickey-leland-energy-fellowship",
+    "programme_id": "fellowship-mickey-leland-energy-fellowship",
+    "programme_name": "Mickey Leland Energy Fellowship",
+    "organizer": "U.S. Department of Energy",
+    "official_url": "https://www.energy.gov/fecm/mickey-leland-energy-fellowship",
+    "allowed_path_hints": [
+      "fecm/mickey-leland-energy-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-royal-academy-of-engineering-research-fellowships",
+    "programme_id": "fellowship-royal-academy-of-engineering-research-fellowships",
+    "programme_name": "Royal Academy of Engineering Research Fellowships",
+    "organizer": "Royal Academy of Engineering",
+    "official_url": "https://raeng.org.uk/programmes-and-prizes/programmes/uk-grants-and-prizes/support-for-research/research-fellowships",
+    "allowed_path_hints": [
+      "programmes-and-prizes/programmes/uk-grants-and-prizes/support-for-research/research-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-eso-fellowship",
+    "programme_id": "fellowship-eso-fellowship",
+    "programme_name": "ESO Fellowship",
+    "organizer": "European Southern Observatory",
+    "official_url": "https://www.eso.org/sci/activities/FeSt-overview/ESOfellowship.html",
+    "allowed_path_hints": [
+      "sci/activities/FeSt-overview/ESOfellowship.html"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-marshall-memorial-fellowship",
+    "programme_id": "fellowship-marshall-memorial-fellowship",
+    "programme_name": "Marshall Memorial Fellowship",
+    "organizer": "German Marshall Fund of the United States",
+    "official_url": "https://www.gmfus.org/marshall-memorial-fellowship",
+    "allowed_path_hints": [
+      "marshall-memorial-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-mercator-fellowship-on-international-affairs",
+    "programme_id": "fellowship-mercator-fellowship-on-international-affairs",
+    "programme_name": "Mercator Fellowship on International Affairs",
+    "organizer": "Stiftung Mercator",
+    "official_url": "https://mercator-kolleg.de/en/",
+    "allowed_path_hints": [
+      "en"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-global-health-corps-fellowship",
+    "programme_id": "fellowship-global-health-corps-fellowship",
+    "programme_name": "Global Health Corps Fellowship",
+    "organizer": "Global Health Corps",
+    "official_url": "https://ghcorps.org/fellowship/",
+    "allowed_path_hints": [
+      "fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-banting-postdoctoral-fellowships",
+    "programme_id": "fellowship-banting-postdoctoral-fellowships",
+    "programme_name": "Banting Postdoctoral Fellowships",
+    "organizer": "Government of Canada",
+    "official_url": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
+    "allowed_path_hints": [
+      "en/home-accueil.html"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Canada"
+  },
+  {
+    "source_id": "fellowship-world-bank-young-professionals-program",
+    "programme_id": "fellowship-world-bank-young-professionals-program",
+    "programme_name": "World Bank Young Professionals Program",
+    "organizer": "World Bank Group",
+    "official_url": "https://www.worldbank.org/en/about/careers/programs-and-internships/young-professionals-program",
+    "allowed_path_hints": [
+      "en/about/careers/programs-and-internships/young-professionals-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-fulbright-nehru-student-research-fellowships",
+    "programme_id": "fellowship-fulbright-nehru-student-research-fellowships",
+    "programme_name": "Fulbright-Nehru Student Research Fellowships (U.S. citizens)",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-u-s-citizen/fulbright-nehru-student-research/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-u-s-citizen/fulbright-nehru-student-research"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-fulbright-nehru-academic-and-professional-excellence-fe",
+    "programme_id": "fellowship-fulbright-nehru-academic-and-professional-excellence-fe",
+    "programme_name": "Fulbright-Nehru Academic and Professional Excellence Fellowships (U.S. citizens)",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-u-s-citizen/fulbright-nehru-academic-and-professional-excellence-fellowships/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-u-s-citizen/fulbright-nehru-academic-and-professional-excellence-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-fulbright-nehru-distinguished-scholar-fellowships",
+    "programme_id": "fellowship-fulbright-nehru-distinguished-scholar-fellowships",
+    "programme_name": "Fulbright-Nehru Distinguished Scholar Fellowships",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-u-s-citizen/fulbright-nehru-distinguished-scholar-fellowships/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-u-s-citizen/fulbright-nehru-distinguished-scholar-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-fulbright-global-scholar-award",
+    "programme_id": "fellowship-fulbright-global-scholar-award",
+    "programme_name": "Fulbright Global Scholar Award (India)",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-u-s-citizen/fulbright-global-scholar-award/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-u-s-citizen/fulbright-global-scholar-award"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-indiaai-fellowship",
+    "programme_id": "fellowship-indiaai-fellowship",
+    "programme_name": "IndiaAI Fellowship",
+    "organizer": "IndiaAI Mission, Government of India",
+    "official_url": "https://fellowship.indiaai.gov.in/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-owsd-phd-fellowships",
+    "programme_id": "fellowship-owsd-phd-fellowships",
+    "programme_name": "OWSD PhD Fellowships",
+    "organizer": "Organization for Women in Science for the Developing World",
+    "official_url": "https://owsd.net/phd-fellowships",
+    "allowed_path_hints": [
+      "phd-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-owsd-early-career-fellowship",
+    "programme_id": "fellowship-owsd-early-career-fellowship",
+    "programme_name": "OWSD Early Career Fellowship",
+    "organizer": "Organization for Women in Science for the Developing World",
+    "official_url": "https://owsd.net/early-career-fellowship",
+    "allowed_path_hints": [
+      "early-career-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-ictp-associates-programme",
+    "programme_id": "fellowship-ictp-associates-programme",
+    "programme_name": "ICTP Associates Programme",
+    "organizer": "Abdus Salam International Centre for Theoretical Physics (ICTP)",
+    "official_url": "https://www.ictp.it/home/associates-programme",
+    "allowed_path_hints": [
+      "home/associates-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-ictp-postdoctoral-opportunities",
+    "programme_id": "fellowship-ictp-postdoctoral-opportunities",
+    "programme_name": "ICTP Postdoctoral Opportunities",
+    "organizer": "Abdus Salam International Centre for Theoretical Physics (ICTP)",
+    "official_url": "https://www.ictp.it/home/postdoctoral-opportunities",
+    "allowed_path_hints": [
+      "home/postdoctoral-opportunities"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-adb-young-professionals-program",
+    "programme_id": "fellowship-adb-young-professionals-program",
+    "programme_name": "ADB Young Professionals Program",
+    "organizer": "Asian Development Bank",
+    "official_url": "https://www.adb.org/work-with-us/careers/adb-young-professionals-program",
+    "allowed_path_hints": [
+      "work-with-us/careers/adb-young-professionals-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-rc1851-research-fellowships",
+    "programme_id": "fellowship-rc1851-research-fellowships",
+    "programme_name": "Royal Commission for the Exhibition of 1851 Research Fellowships",
+    "organizer": "Royal Commission for the Exhibition of 1851",
+    "official_url": "https://royalcommission1851.org/fellowships/research-fellowships",
+    "allowed_path_hints": [
+      "fellowships/research-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-rc1851-brunel-fellowship",
+    "programme_id": "fellowship-rc1851-brunel-fellowship",
+    "programme_name": "Royal Commission for the Exhibition of 1851 Brunel Fellowship",
+    "organizer": "Royal Commission for the Exhibition of 1851",
+    "official_url": "https://royalcommission1851.org/fellowships/brunel-fellowship",
+    "allowed_path_hints": [
+      "fellowships/brunel-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-rc1851-industrial-fellowships",
+    "programme_id": "fellowship-rc1851-industrial-fellowships",
+    "programme_name": "Royal Commission for the Exhibition of 1851 Industrial Fellowships",
+    "organizer": "Royal Commission for the Exhibition of 1851",
+    "official_url": "https://royalcommission1851.org/fellowships/industrial-fellowships",
+    "allowed_path_hints": [
+      "fellowships/industrial-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-rc1851-fellowship-in-design",
+    "programme_id": "fellowship-rc1851-fellowship-in-design",
+    "programme_name": "Royal Commission for the Exhibition of 1851 Fellowship in Design",
+    "organizer": "Royal Commission for the Exhibition of 1851",
+    "official_url": "https://royalcommission1851.org/fellowships/design-fellowships",
+    "allowed_path_hints": [
+      "fellowships/design-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-rc1851-fellowship-in-the-built-environment",
+    "programme_id": "fellowship-rc1851-fellowship-in-the-built-environment",
+    "programme_name": "Royal Commission for the Exhibition of 1851 Fellowship in the Built Environment",
+    "organizer": "Royal Commission for the Exhibition of 1851",
+    "official_url": "https://royalcommission1851.org/fellowships/built-environment-fellowships",
+    "allowed_path_hints": [
+      "fellowships/built-environment-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-raeng-1851-enterprise-fellowship",
+    "programme_id": "fellowship-raeng-1851-enterprise-fellowship",
+    "programme_name": "RAEng 1851 Enterprise Fellowship",
+    "organizer": "Royal Commission for the Exhibition of 1851",
+    "official_url": "https://royalcommission1851.org/fellowships/raeng-1851-enterprise-fellowship",
+    "allowed_path_hints": [
+      "fellowships/raeng-1851-enterprise-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-rc1851-technical-teaching-fellowships",
+    "programme_id": "fellowship-rc1851-technical-teaching-fellowships",
+    "programme_name": "Royal Commission for the Exhibition of 1851 Technical Teaching Fellowships",
+    "organizer": "Royal Commission for the Exhibition of 1851",
+    "official_url": "https://royalcommission1851.org/fellowships/technical-teaching-fellowships",
+    "allowed_path_hints": [
+      "fellowships/technical-teaching-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-wilson-center-fellowships",
+    "programme_id": "fellowship-wilson-center-fellowships",
+    "programme_name": "Wilson Center Fellowships",
+    "organizer": "Wilson Center",
+    "official_url": "https://www.wilsoncenter.org/fellowship-application",
+    "allowed_path_hints": [
+      "fellowship-application"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-harvard-society-of-fellows",
+    "programme_id": "fellowship-harvard-society-of-fellows",
+    "programme_name": "Harvard Society of Fellows",
+    "organizer": "Harvard University",
+    "official_url": "https://socfell.fas.harvard.edu/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-harvard-data-science-initiative-postdoctoral-fellowship",
+    "programme_id": "fellowship-harvard-data-science-initiative-postdoctoral-fellowship",
+    "programme_name": "Harvard Data Science Initiative Postdoctoral Fellowship",
+    "organizer": "Harvard Data Science Initiative",
+    "official_url": "https://datascience.harvard.edu/programs/postdoctoral-fellowship/",
+    "allowed_path_hints": [
+      "programs/postdoctoral-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-schmidt-ai-in-science-postdoctoral-fellowship",
+    "programme_id": "fellowship-schmidt-ai-in-science-postdoctoral-fellowship",
+    "programme_name": "Schmidt AI in Science Postdoctoral Fellowship",
+    "organizer": "Schmidt Sciences",
+    "official_url": "https://www.schmidtsciences.org/schmidt-ai-in-science-postdocs/",
+    "allowed_path_hints": [
+      "schmidt-ai-in-science-postdocs"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-vitalik-buterin-phd-fellowship-in-ai-existential-safety",
+    "programme_id": "fellowship-vitalik-buterin-phd-fellowship-in-ai-existential-safety",
+    "programme_name": "Vitalik Buterin PhD Fellowship in AI Existential Safety",
+    "organizer": "Future of Life Institute",
+    "official_url": "https://futureoflife.org/grant-program/phd-fellowships/",
+    "allowed_path_hints": [
+      "grant-program/phd-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-fli-postdoctoral-fellowships",
+    "programme_id": "fellowship-fli-postdoctoral-fellowships",
+    "programme_name": "FLI Postdoctoral Fellowships",
+    "organizer": "Future of Life Institute",
+    "official_url": "https://futureoflife.org/grant-program/postdoctoral-fellowships/",
+    "allowed_path_hints": [
+      "grant-program/postdoctoral-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-govai-summer-and-winter-fellowship",
+    "programme_id": "fellowship-govai-summer-and-winter-fellowship",
+    "programme_name": "GovAI Summer and Winter Fellowship",
+    "organizer": "Centre for the Governance of AI",
+    "official_url": "https://www.governance.ai/opportunities",
+    "allowed_path_hints": [
+      "opportunities"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-iaps-ai-policy-fellowship",
+    "programme_id": "fellowship-iaps-ai-policy-fellowship",
+    "programme_name": "IAPS AI Policy Fellowship",
+    "organizer": "Institute for AI Policy and Strategy",
+    "official_url": "https://www.iaps.ai/fellowship",
+    "allowed_path_hints": [
+      "fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-tarbell-fellowship",
+    "programme_id": "fellowship-tarbell-fellowship",
+    "programme_name": "Tarbell Fellowship",
+    "organizer": "Tarbell Center for AI Journalism",
+    "official_url": "https://www.tarbellfellowship.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-robert-bosch-academy-fellowship",
+    "programme_id": "fellowship-robert-bosch-academy-fellowship",
+    "programme_name": "Robert Bosch Academy Fellowship",
+    "organizer": "Robert Bosch Academy",
+    "official_url": "https://www.robertboschacademy.de/en/fellowship",
+    "allowed_path_hints": [
+      "en/fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-global-good-fund-fellowship",
+    "programme_id": "fellowship-global-good-fund-fellowship",
+    "programme_name": "Global Good Fund Fellowship",
+    "organizer": "Global Good Fund",
+    "official_url": "https://globalgoodfund.org/fellowship/",
+    "allowed_path_hints": [
+      "fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-fulbright-commission-uk-us-scholar-awards",
+    "programme_id": "fellowship-fulbright-commission-uk-us-scholar-awards",
+    "programme_name": "Fulbright Commission UK US Scholar Awards",
+    "organizer": "US-UK Fulbright Commission",
+    "official_url": "https://fulbright.org.uk/going-to-the-usa/postgraduate/",
+    "allowed_path_hints": [
+      "going-to-the-usa/postgraduate"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-netherlands-institute-for-advanced-study-fellowships",
+    "programme_id": "fellowship-netherlands-institute-for-advanced-study-fellowships",
+    "programme_name": "Netherlands Institute for Advanced Study Fellowships",
+    "organizer": "NIAS-KNAW",
+    "official_url": "https://nias.knaw.nl/fellowships/",
+    "allowed_path_hints": [
+      "fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-fulbright-nehru-doctoral-research-fellowships",
+    "programme_id": "fellowship-fulbright-nehru-doctoral-research-fellowships",
+    "programme_name": "Fulbright-Nehru Doctoral Research Fellowships",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-doctoral-research-fellowships/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-doctoral-research-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-fulbright-nehru-postdoctoral-research-fellowships",
+    "programme_id": "fellowship-fulbright-nehru-postdoctoral-research-fellowships",
+    "programme_name": "Fulbright-Nehru Postdoctoral Research Fellowships",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-postdoctoral-research-fellowships/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-postdoctoral-research-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-fulbright-nehru-academic-and-professional-excellence-fe-2",
+    "programme_id": "fellowship-fulbright-nehru-academic-and-professional-excellence-fe-2",
+    "programme_name": "Fulbright-Nehru Academic and Professional Excellence Fellowships",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-academic-and-professional-excellence-fellowships/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-academic-and-professional-excellence-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-fulbright-nehru-international-education-administrators",
+    "programme_id": "fellowship-fulbright-nehru-international-education-administrators",
+    "programme_name": "Fulbright-Nehru International Education Administrators Award",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-international-education-administrators-award/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-indian-citizen/fulbright-nehru-international-education-administrators-award"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-fulbright-foreign-language-teaching-assistant-program",
+    "programme_id": "fellowship-fulbright-foreign-language-teaching-assistant-program",
+    "programme_name": "Fulbright Foreign Language Teaching Assistant Program (India)",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-foreign-language-teaching-assistant-flta-program/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-indian-citizen/fulbright-foreign-language-teaching-assistant-flta-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-fulbright-teaching-excellence-and-achievement-program",
+    "programme_id": "fellowship-fulbright-teaching-excellence-and-achievement-program",
+    "programme_name": "Fulbright Teaching Excellence and Achievement Program (India)",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-teaching-excellence-and-achievement-program/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-indian-citizen/fulbright-teaching-excellence-and-achievement-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-fulbright-distinguished-awards-in-teaching-program",
+    "programme_id": "fellowship-fulbright-distinguished-awards-in-teaching-program",
+    "programme_name": "Fulbright Distinguished Awards in Teaching Program (India)",
+    "organizer": "United States-India Educational Foundation (USIEF)",
+    "official_url": "https://usief.org.in/fulbright-fellowships/fellowships-for-indian-citizen/fulbright-distinguished-awards-in-teaching-program-for-international-teachers/",
+    "allowed_path_hints": [
+      "fulbright-fellowships/fellowships-for-indian-citizen/fulbright-distinguished-awards-in-teaching-program-for-international-teachers"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-serb-indo-u-s-postdoctoral-fellowship",
+    "programme_id": "fellowship-serb-indo-u-s-postdoctoral-fellowship",
+    "programme_name": "SERB Indo-U.S. Postdoctoral Fellowship",
+    "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+    "official_url": "https://iusstf.org/serb-indo-u-s-postdoctoral-fellowship-for-india-researchers",
+    "allowed_path_hints": [
+      "serb-indo-u-s-postdoctoral-fellowship-for-india-researchers"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-indo-u-s-fellowship-for-women-in-stemm",
+    "programme_id": "fellowship-indo-u-s-fellowship-for-women-in-stemm",
+    "programme_name": "Indo-U.S. Fellowship for Women in STEMM (WISTEMM)",
+    "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+    "official_url": "https://iusstf.org/indo-u-s-fellowship-for-women-in-stemm-wistemm-",
+    "allowed_path_hints": [
+      "indo-u-s-fellowship-for-women-in-stemm-wistemm-"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-bhaskara-advanced-solar-energy-fellowship",
+    "programme_id": "fellowship-bhaskara-advanced-solar-energy-fellowship",
+    "programme_name": "Bhaskara Advanced Solar Energy Fellowship",
+    "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+    "official_url": "https://iusstf.org/bhaskara-advanced-solar-energy-fellowship",
+    "allowed_path_hints": [
+      "bhaskara-advanced-solar-energy-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-bhavan-fellowship",
+    "programme_id": "fellowship-bhavan-fellowship",
+    "programme_name": "BHAVAN Fellowship (Building Energy Efficiency Higher and Advanced Network)",
+    "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+    "official_url": "https://iusstf.org/building-energy-efficiency-higher-advanced-network-fellowship",
+    "allowed_path_hints": [
+      "building-energy-efficiency-higher-advanced-network-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-water-advanced-research-and-innovation-fellowship",
+    "programme_id": "fellowship-water-advanced-research-and-innovation-fellowship",
+    "programme_name": "Water Advanced Research and Innovation (WARI) Fellowship",
+    "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+    "official_url": "https://iusstf.org/water-advanced-research-and-innovation-wari-fellowship",
+    "allowed_path_hints": [
+      "water-advanced-research-and-innovation-wari-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-iusstf-american-physical-society-fellowship",
+    "programme_id": "fellowship-iusstf-american-physical-society-fellowship",
+    "programme_name": "IUSSTF-American Physical Society Fellowship",
+    "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+    "official_url": "https://iusstf.org/iusstf-american-physical-society-fellowship",
+    "allowed_path_hints": [
+      "iusstf-american-physical-society-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-asm-iusstf-indo-u-s-professorship-in-microbiology",
+    "programme_id": "fellowship-asm-iusstf-indo-u-s-professorship-in-microbiology",
+    "programme_name": "ASM-IUSSTF Indo-U.S. Professorship in Microbiology",
+    "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+    "official_url": "https://iusstf.org/asm-iusstf-indo-us-professorship-in-microbiology",
+    "allowed_path_hints": [
+      "asm-iusstf-indo-us-professorship-in-microbiology"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-anrf-national-post-doctoral-fellowship",
+    "programme_id": "fellowship-anrf-national-post-doctoral-fellowship",
+    "programme_name": "ANRF National Post-Doctoral Fellowship (N-PDF)",
+    "organizer": "Anusandhan National Research Foundation (ANRF)",
+    "official_url": "https://www.anrfonline.in/ANRF/npdf",
+    "allowed_path_hints": [
+      "ANRF/npdf"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-ramanujan-fellowship",
+    "programme_id": "fellowship-ramanujan-fellowship",
+    "programme_name": "Ramanujan Fellowship",
+    "organizer": "Anusandhan National Research Foundation (ANRF)",
+    "official_url": "https://www.anrfonline.in/ANRF/Ramanujan_fellowship",
+    "allowed_path_hints": [
+      "ANRF/Ramanujan_fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-anrf-overseas-visiting-doctoral-fellowship",
+    "programme_id": "fellowship-anrf-overseas-visiting-doctoral-fellowship",
+    "programme_name": "ANRF Overseas Visiting Doctoral Fellowship (OVDF)",
+    "organizer": "Anusandhan National Research Foundation (ANRF)",
+    "official_url": "https://www.anrfonline.in/ANRF/ovdf",
+    "allowed_path_hints": [
+      "ANRF/ovdf"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-serb-power-fellowship",
+    "programme_id": "fellowship-serb-power-fellowship",
+    "programme_name": "SERB-POWER Fellowship",
+    "organizer": "Anusandhan National Research Foundation (ANRF)",
+    "official_url": "https://www.anrfonline.in/ANRF/serbPowerInstructions",
+    "allowed_path_hints": [
+      "ANRF/serbPowerInstructions"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-anrf-teachers-associateship-for-research-excellence",
+    "programme_id": "fellowship-anrf-teachers-associateship-for-research-excellence",
+    "programme_name": "ANRF Teachers Associateship for Research Excellence (TARE)",
+    "organizer": "Anusandhan National Research Foundation (ANRF)",
+    "official_url": "https://www.anrfonline.in/ANRF/Tare",
+    "allowed_path_hints": [
+      "ANRF/Tare"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-vajra-visiting-advanced-joint-research-faculty",
+    "programme_id": "fellowship-vajra-visiting-advanced-joint-research-faculty",
+    "programme_name": "VAJRA Visiting Advanced Joint Research Faculty",
+    "organizer": "Anusandhan National Research Foundation (ANRF)",
+    "official_url": "https://www.anrfonline.in/ANRF/vajra",
+    "allowed_path_hints": [
+      "ANRF/vajra"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-serb-power-mobility",
+    "programme_id": "fellowship-serb-power-mobility",
+    "programme_name": "SERB-POWER Mobility",
+    "organizer": "Anusandhan National Research Foundation (ANRF)",
+    "official_url": "https://www.anrfonline.in/ANRF/Spm",
+    "allowed_path_hints": [
+      "ANRF/Spm"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-nsf-postdoctoral-research-fellowships-in-biology",
+    "programme_id": "fellowship-nsf-postdoctoral-research-fellowships-in-biology",
+    "programme_name": "NSF Postdoctoral Research Fellowships in Biology (PRFB)",
+    "organizer": "U.S. National Science Foundation",
+    "official_url": "https://www.nsf.gov/funding/opportunities/prfb-postdoctoral-research-fellowships-biology",
+    "allowed_path_hints": [
+      "funding/opportunities/prfb-postdoctoral-research-fellowships-biology"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nsf-mathematical-sciences-postdoctoral-research-fellows",
+    "programme_id": "fellowship-nsf-mathematical-sciences-postdoctoral-research-fellows",
+    "programme_name": "NSF Mathematical Sciences Postdoctoral Research Fellowships (MSPRF)",
+    "organizer": "U.S. National Science Foundation",
+    "official_url": "https://www.nsf.gov/funding/opportunities/msprf-mathematical-sciences-postdoctoral-research-fellowships",
+    "allowed_path_hints": [
+      "funding/opportunities/msprf-mathematical-sciences-postdoctoral-research-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nsf-ocean-sciences-postdoctoral-research-fellowships",
+    "programme_id": "fellowship-nsf-ocean-sciences-postdoctoral-research-fellowships",
+    "programme_name": "NSF Ocean Sciences Postdoctoral Research Fellowships",
+    "organizer": "U.S. National Science Foundation",
+    "official_url": "https://www.nsf.gov/funding/opportunities/oce-prf-ocean-sciences-postdoctoral-research-fellowships",
+    "allowed_path_hints": [
+      "funding/opportunities/oce-prf-ocean-sciences-postdoctoral-research-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nsf-earth-sciences-postdoctoral-fellowships",
+    "programme_id": "fellowship-nsf-earth-sciences-postdoctoral-fellowships",
+    "programme_name": "NSF Earth Sciences Postdoctoral Fellowships (EAR-PF)",
+    "organizer": "U.S. National Science Foundation",
+    "official_url": "https://www.nsf.gov/funding/opportunities/ear-pf-earth-sciences-postdoctoral-fellowships",
+    "allowed_path_hints": [
+      "funding/opportunities/ear-pf-earth-sciences-postdoctoral-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nasa-postdoctoral-program",
+    "programme_id": "fellowship-nasa-postdoctoral-program",
+    "programme_name": "NASA Postdoctoral Program",
+    "organizer": "NASA / ORAU",
+    "official_url": "https://npp.orau.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-apsa-congressional-fellowship-program",
+    "programme_id": "fellowship-apsa-congressional-fellowship-program",
+    "programme_name": "APSA Congressional Fellowship Program",
+    "organizer": "American Political Science Association",
+    "official_url": "https://apsanet.org/programs/congressional-fellowship-program/",
+    "allowed_path_hints": [
+      "programs/congressional-fellowship-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-john-s-knight-journalism-fellowships",
+    "programme_id": "fellowship-john-s-knight-journalism-fellowships",
+    "programme_name": "John S. Knight Journalism Fellowships",
+    "organizer": "Stanford University",
+    "official_url": "https://jsk.stanford.edu/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-cfr-international-affairs-fellowship",
+    "programme_id": "fellowship-cfr-international-affairs-fellowship",
+    "programme_name": "CFR International Affairs Fellowship",
+    "organizer": "Council on Foreign Relations",
+    "official_url": "https://www.cfr.org/fellowships/international-affairs-fellowship",
+    "allowed_path_hints": [
+      "fellowships/international-affairs-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-belfer-center-fellowships",
+    "programme_id": "fellowship-belfer-center-fellowships",
+    "programme_name": "Belfer Center Fellowships",
+    "organizer": "Harvard Kennedy School Belfer Center",
+    "official_url": "https://www.belfercenter.org/fellowships",
+    "allowed_path_hints": [
+      "fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-smith-fellows",
+    "programme_id": "fellowship-smith-fellows",
+    "programme_name": "Smith Fellows",
+    "organizer": "Society for Conservation Biology",
+    "official_url": "https://www.smithfellows.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-arnold-o-beckman-postdoctoral-fellowship",
+    "programme_id": "fellowship-arnold-o-beckman-postdoctoral-fellowship",
+    "programme_name": "Arnold O. Beckman Postdoctoral Fellowship",
+    "organizer": "Arnold and Mabel Beckman Foundation",
+    "official_url": "https://www.beckman-foundation.org/programs/beckman-postdoctoral-fellows/",
+    "allowed_path_hints": [
+      "programs/beckman-postdoctoral-fellows"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-doe-nnsa-laboratory-residency-graduate-fellowship",
+    "programme_id": "fellowship-doe-nnsa-laboratory-residency-graduate-fellowship",
+    "programme_name": "DOE NNSA Laboratory Residency Graduate Fellowship (LRGF)",
+    "organizer": "Krell Institute",
+    "official_url": "https://www.krellinst.org/lrgf/",
+    "allowed_path_hints": [
+      "lrgf"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
   }
 ]
