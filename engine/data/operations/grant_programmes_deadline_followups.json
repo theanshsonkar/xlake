@@ -41,6 +41,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-awesome-foundation-boston-chapter": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "grant-awesome-foundation-grant-application": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -77,10 +83,29 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-birac-bio-incubators": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-birac-sbiri": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "fail_count": 1
+ },
  "grant-cardano-catalyst": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-catapult-film-fund": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "grant-csiro-kick": {
@@ -94,16 +119,40 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-dfg-emmy-noether-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "grant-doe-sbir": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "grant-dst-nidhi-accelerator": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-dst-nidhi-entrepreneur-in-residence": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "grant-dst-nidhi-prayas": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "grant-dst-nidhi-seed-support-system": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "grant-ea-funds": {
@@ -131,6 +180,24 @@
   "method": 2,
   "url": "https://www.eit.europa.eu/our-activities/call-for-eit-communities/2021/faq"
  },
+ "grant-eit-food-risingfoodstars": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-erc-plus-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-erc-science-journalism-initiative": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "grant-ethereum-ecosystem-support-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -141,6 +208,25 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-ford-foundation-justfilms": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-foresight-institute-grants": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://foresight.org/grants/ai-science-safety-nodes-rfp/"
+ },
+ "grant-foundation-for-contemporary-arts-grants-to-artists": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "grant-future-life": {
@@ -191,10 +277,34 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "grant-idfa-bertha-fund": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-jsps-grants-in-aid-for-scientific-research-kakenhi": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "grant-kauffman": {
   "outcome": "not_found",
   "checked_on": "2026-12-12",
   "retry_after": "2026-12-26",
+  "method": 2
+ },
+ "grant-kerala-startup-mission-idea-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-kerala-startup-mission-scale-up-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "grant-macarthur": {
@@ -208,6 +318,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-mitacs-accelerate-entrepreneur": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-mitacs-elevate": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "grant-mozilla-builders": {
@@ -240,10 +362,28 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-nih-loan-repayment-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "grant-nrf-singapore": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-nserc-alliance-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-nsf-doctoral-dissertation-research-improvement": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "grant-nsf-icorps": {
@@ -261,6 +401,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-open-technology-fund-rapid-response-fund": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "grant-openssf": {
@@ -311,6 +457,18 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-skoll-awards": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-sloan-foundation-technology-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "grant-solana-foundation": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -330,10 +488,22 @@
   "method": 2,
   "fail_count": 3
  },
+ "grant-sovereign-tech-resilience": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "grant-stellar-community": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-sui-foundation-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "grant-tef": {
@@ -372,11 +542,36 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-wellcome-springboard-awards": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-wellcome-starter-grants-for-clinical-lecturers": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "grant-wikimedia-grants": {
   "outcome": "found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-09",
   "url": "https://meta.wikimedia.org/wiki/Talk:Updating_the_ecosystem_of_Wikimedia_organizations/Recognition_and_Funding_for_Movement_Organizations"
+ },
+ "grant-wikimedia-research-fund": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "fail_count": 1
+ },
+ "grant-world-cinema-fund": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
  },
  "grant-z-fellows": {
   "outcome": "not_found",

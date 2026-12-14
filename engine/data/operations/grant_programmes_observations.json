@@ -243362,5 +243362,1540 @@
     "url": "https://mercatus.tfaforms.net/5099527"
    }
   }
+ },
+ {
+  "source_id": "hub-grants-bssw-io-pages-bssw-fellowship-program-037614",
+  "programme_id": "grants-hub-bssw-io-pages-bssw-fellowship-program-037614",
+  "official_url": "https://bssw.io/pages/bssw-fellowship-program",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Funding Sources and Programs.",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "programme_name": {
+    "quote": "BBSw Fellowship Program",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "organizer": {
+    "quote": "bssw.io",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "official_url": {
+    "quote": "https://bssw.io/pages/bssw-fellowship-program",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "eligibility": {
+    "quote": "Applicants must be affiliated with a U.S.-based institution that is able to receive Federal funding.",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   }
+  }
+ },
+ {
+  "source_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "programme_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "official_url": "https://funding.nationalgeographic.org/s/fundingopportunity/119Hr000000byRrIAI/understanding-ecosystem-dynamics-ecology-of-the-okavango-river-basin",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-moore-foundation",
+  "programme_id": "grant-moore-foundation",
+  "official_url": "https://www.moore.org/grants/grant-opportunities",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-usaid-dev",
+  "programme_id": "grant-usaid-dev",
+  "official_url": "https://www.usaid.gov/div",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-prototype-fund",
+  "programme_id": "grant-prototype-fund",
+  "official_url": "https://prototypefund.de/en/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-csiro-kick",
+  "programme_id": "grant-csiro-kick",
+  "official_url": "https://www.csiro.au/en/work-with-us/funding-programs",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-serb-grants",
+  "programme_id": "grant-serb-grants",
+  "official_url": "https://serb.gov.in/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "grant-nih-loan-repayment-programs",
+  "programme_id": "grant-nih-loan-repayment-programs",
+  "official_url": "https://grants.nih.gov/funding/funding-categories/lrp",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "As the largest public funder of biomedical research in the world, NIH supports a variety of programs from grants and contracts to loan repayment.",
+    "url": "https://grants.nih.gov/funding/funding-categories/lrp"
+   },
+   "programme_name": {
+    "quote": "NIH Loan Repayment Programs",
+    "url": "https://grants.nih.gov/funding/funding-categories/lrp"
+   },
+   "organizer": {
+    "quote": "National Institutes of Health",
+    "url": "https://grants.nih.gov/funding/funding-categories/lrp"
+   },
+   "official_url": {
+    "quote": "https://grants.nih.gov/funding/funding-categories/lrp",
+    "url": "https://grants.nih.gov/funding/funding-categories/lrp"
+   },
+   "eligibility": {
+    "quote": "By accepting a grant award, recipients agree to comply with the requirements in the NIH Grants Policy Statement unless the notice of award states otherwise.",
+    "url": "https://grants.nih.gov/funding/funding-categories/lrp"
+   },
+   "application_url": {
+    "quote": "Apply for Extramural LRP",
+    "url": "https://grants.nih.gov/funding/funding-categories/lrp/extramural-lrp/apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-erc-proof-of-concept-grant",
+  "programme_id": "grant-erc-proof-of-concept-grant",
+  "official_url": "https://erc.europa.eu/apply-grant/proof-concept",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadlines: 10 March 2027 and 16 September 2027 (17:00:00 Brussels time).",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "application": {
+    "quote": "Apply for a grant",
+    "url": "https://erc.europa.eu/apply-grant"
+   },
+   "application_url": {
+    "quote": "Apply for a grant",
+    "url": "https://erc.europa.eu/apply-grant"
+   },
+   "opening_date": {
+    "quote": "Deadlines: 10 March 2027 and 16 September 2027 (17:00:00 Brussels time).",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "deadline": {
+    "quote": "Deadlines: 10 March 2027 and 16 September 2027 (17:00:00 Brussels time).",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "funding": {
+    "quote": "Work Programme 2027 will continue to award Proof of Concept Grants on the basis of a lump sum of EUR 150,000 for a period of 18 months.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "The Host Institution must either be established in an EU Member State or associated country (AC) as a legal entity created under national law, or it may be an International European Interest Organisation (such as CERN, EMBL, etc.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "eligibility": {
+    "quote": "All Principal Investigators in one of the ERC frontier research main grants (Starting, Consolidator, Advanced or Synergy) are eligible to participate and apply for an ERC Proof of Concept Grant.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   }
+  }
+ },
+ {
+  "source_id": "grant-human-frontier-science-program-research-grants",
+  "programme_id": "grant-human-frontier-science-program-research-grants",
+  "official_url": "https://www.hfsp.org/funding/hfsp-funding/research-grants",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The application site will open mid-January 2027, with the following deadlines to:.",
+    "url": "https://www.hfsp.org/funding/hfsp-funding/research-grants"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "It is implemented by the International Human Frontier Science Program Organization (HFSPO) with its office in Strasbourg.",
+    "url": "https://www.hfsp.org/funding/hfsp-funding/research-grants"
+   },
+   "eligibility": {
+    "quote": "Therefore applications from individual scientists or early career researchers carrying out their postdoctoral or PhD level projects are not eligible.",
+    "url": "https://www.hfsp.org/funding/hfsp-funding/research-grants"
+   }
+  }
+ },
+ {
+  "source_id": "grant-dfg-emmy-noether-programme",
+  "programme_id": "grant-dfg-emmy-noether-programme",
+  "official_url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/emmy-noether",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "All Funding Programmes.",
+    "url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/emmy-noether"
+   },
+   "programme_name": {
+    "quote": "DFG Emmy Noether Programme",
+    "url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/emmy-noether"
+   },
+   "organizer": {
+    "quote": "Deutsche Forschungsgemeinschaft",
+    "url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/emmy-noether"
+   },
+   "official_url": {
+    "quote": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/emmy-noether",
+    "url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/emmy-noether"
+   },
+   "eligibility": {
+    "quote": "The programme is open to postdocs and junior professors with temporary contracts who are at an early stage in their research careers.",
+    "url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/emmy-noether"
+   }
+  }
+ },
+ {
+  "source_id": "grant-nserc-alliance-grants",
+  "programme_id": "grant-nserc-alliance-grants",
+  "official_url": "https://nserc-crsng.canada.ca/en/funding-opportunity/alliance-advantage",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "These grants support research projects led by strong, complementary, collaborative teams that will generate new knowledge and accelerate the application of research results to create benefits for Canada.",
+    "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/alliance-advantage"
+   },
+   "programme_name": {
+    "quote": "NSERC Alliance Grants",
+    "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/alliance-advantage"
+   },
+   "organizer": {
+    "quote": "NSERC",
+    "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/alliance-advantage"
+   },
+   "official_url": {
+    "quote": "https://nserc-crsng.canada.ca/en/funding-opportunity/alliance-advantage",
+    "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/alliance-advantage"
+   },
+   "eligibility": {
+    "quote": "College-based applicants can continue to apply to the existing suite of college grants under the College and Community Innovation program.",
+    "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/alliance-advantage"
+   }
+  }
+ },
+ {
+  "source_id": "grant-jsps-grants-in-aid-for-scientific-research-kakenhi",
+  "programme_id": "grant-jsps-grants-in-aid-for-scientific-research-kakenhi",
+  "official_url": "https://www.jsps.go.jp/english/e-grants/index.html",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Promoting Gender Equality in JSPS Programs.",
+    "url": "https://www.jsps.go.jp/english/e-grants/index.html"
+   },
+   "programme_name": {
+    "quote": "JSPS Grants-in-Aid for Scientific Research KAKENHI",
+    "url": "https://www.jsps.go.jp/english/e-grants/index.html"
+   },
+   "organizer": {
+    "quote": "Japan Society for the Promotion of Science",
+    "url": "https://www.jsps.go.jp/english/e-grants/index.html"
+   },
+   "official_url": {
+    "quote": "https://www.jsps.go.jp/english/e-grants/index.html",
+    "url": "https://www.jsps.go.jp/english/e-grants/index.html"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://www.jsps.go.jp/english/e-grants/howtoapply.html"
+   }
+  }
+ },
+ {
+  "source_id": "grant-awesome-foundation-boston-chapter",
+  "programme_id": "grant-awesome-foundation-boston-chapter",
+  "official_url": "https://www.awesomefoundation.org/en/chapters/boston",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply For a Grant.",
+    "url": "https://www.awesomefoundation.org/en/chapters/boston"
+   },
+   "programme_name": {
+    "quote": "Awesome Foundation Boston Chapter",
+    "url": "https://www.awesomefoundation.org/en/chapters/boston"
+   },
+   "organizer": {
+    "quote": "Awesome Foundation",
+    "url": "https://www.awesomefoundation.org/en/chapters/boston"
+   },
+   "official_url": {
+    "quote": "https://www.awesomefoundation.org/en/chapters/boston",
+    "url": "https://www.awesomefoundation.org/en/chapters/boston"
+   },
+   "funding": {
+    "quote": "We\u2019re gearing up for an awesomely active 2026, rebooting our all-volunteer micro-philanthropy crew to award monthly $1,000 microgrants \u2014 no strings, no fine print, just pure community magic.",
+    "url": "https://www.awesomefoundation.org/en/chapters/boston"
+   }
+  }
+ },
+ {
+  "source_id": "grant-sui-foundation-grants",
+  "programme_id": "grant-sui-foundation-grants",
+  "official_url": "https://www.sui.io/programs-funding",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Get started with Move, the most powerful smart contract programming language.",
+    "url": "https://www.sui.io/programs-funding"
+   },
+   "programme_name": {
+    "quote": "Sui Foundation Grants",
+    "url": "https://www.sui.io/programs-funding"
+   },
+   "organizer": {
+    "quote": "Sui Foundation",
+    "url": "https://www.sui.io/programs-funding"
+   },
+   "official_url": {
+    "quote": "https://www.sui.io/programs-funding",
+    "url": "https://www.sui.io/programs-funding"
+   },
+   "funding": {
+    "quote": "If you're doing research that pushes forward the science or security of blockchain tech, you can apply for the $25k research award through this program.",
+    "url": "https://www.sui.io/programs-funding"
+   }
+  }
+ },
+ {
+  "source_id": "grant-sloan-foundation-technology-grants",
+  "programme_id": "grant-sloan-foundation-technology-grants",
+  "official_url": "https://sloan.org/programs/digital-technology",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The program includes exploratory grantmaking designed to quickly surface, develop, and evaluate emerging technologies, as well as subprograms that are structured to develop specific opportunities through sustained grantmaking that engages technical, community, and institutional practices.",
+    "url": "https://sloan.org/programs/digital-technology"
+   },
+   "programme_name": {
+    "quote": "Sloan Foundation Technology Grants",
+    "url": "https://sloan.org/programs/digital-technology"
+   },
+   "organizer": {
+    "quote": "Alfred P. Sloan Foundation",
+    "url": "https://sloan.org/programs/digital-technology"
+   },
+   "official_url": {
+    "quote": "https://sloan.org/programs/digital-technology",
+    "url": "https://sloan.org/programs/digital-technology"
+   },
+   "eligibility": {
+    "quote": "Interested applicants should read carefully through the Foundation's program descriptions in the Programs section of the website.",
+    "url": "https://sloan.org/grants/apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-skoll-awards",
+  "programme_id": "grant-skoll-awards",
+  "official_url": "https://skoll.org/about/skoll-awards/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Not all organizations that meet the eligibility requirements and align with our criteria will receive the Award.",
+    "url": "https://skoll.org/about/skoll-awards/"
+   },
+   "programme_name": {
+    "quote": "Skoll Awards",
+    "url": "https://skoll.org/about/skoll-awards/"
+   },
+   "organizer": {
+    "quote": "Skoll Foundation",
+    "url": "https://skoll.org/about/skoll-awards/"
+   },
+   "official_url": {
+    "quote": "https://skoll.org/about/skoll-awards/",
+    "url": "https://skoll.org/about/skoll-awards/"
+   },
+   "funding": {
+    "quote": "Each Awardee organization receives $2 million in unrestricted funding to scale their work and increase their impact.",
+    "url": "https://skoll.org/about/skoll-awards/"
+   },
+   "eligibility": {
+    "quote": "To receive a Skoll Award, an organization must be a legally incorporated entity.",
+    "url": "https://skoll.org/about/skoll-awards/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-sigma-xi-grants-in-aid-of-research",
+  "programme_id": "grant-sigma-xi-grants-in-aid-of-research",
+  "official_url": "https://www.sigmaxi.org/programs/grants-in-aid-of-research",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Deadlines: Spring cycle: March 15.",
+    "url": "https://www.sigmaxi.org/programs/grants-in-aid-of-research"
+   },
+   "last_deadline": {
+    "quote": "Application Deadlines: Spring cycle: March 15.",
+    "url": "https://www.sigmaxi.org/programs/grants-in-aid-of-research"
+   },
+   "programme_name": {
+    "quote": "Sigma Xi Grants in Aid of Research",
+    "url": "https://www.sigmaxi.org/programs/grants-in-aid-of-research"
+   },
+   "organizer": {
+    "quote": "Sigma Xi",
+    "url": "https://www.sigmaxi.org/programs/grants-in-aid-of-research"
+   },
+   "official_url": {
+    "quote": "https://www.sigmaxi.org/programs/grants-in-aid-of-research",
+    "url": "https://www.sigmaxi.org/programs/grants-in-aid-of-research"
+   },
+   "funding": {
+    "quote": "Both members and non-members are eligible for designated funds from the National Academy of Sciences that allow for grants of up to $5,000 for astronomy research and $2,500 for vision related research.",
+    "url": "https://www.sigmaxi.org/programs/grants-in-aid-of-research"
+   },
+   "eligibility": {
+    "quote": "Both members and non-members are eligible for designated funds from the National Academy of Sciences that allow for grants of up to $5,000 for astronomy research and $2,500 for vision related research.",
+    "url": "https://www.sigmaxi.org/programs/grants-in-aid-of-research"
+   },
+   "application_url": {
+    "quote": "Apply for a Grant",
+    "url": "https://www.sigmaxi.org/programs/grants-in-aid-of-research/left-nav-links/apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-foresight-institute-grants",
+  "programme_id": "grant-foresight-institute-grants",
+  "official_url": "https://foresight.org/engage/grants/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://foresight.org/grants/ai-science-safety-nodes-rfp/",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "What are the application deadlines?: The application deadline for this RFP is 31st October 2026 23:59 PDT.",
+    "url": "https://foresight.org/grants/ai-science-safety-nodes-rfp/"
+   },
+   "last_deadline": {
+    "quote": "What are the application deadlines?: The application deadline for this RFP is 31st October 2026 23:59 PDT.",
+    "url": "https://foresight.org/grants/ai-science-safety-nodes-rfp/"
+   },
+   "programme_name": {
+    "quote": "Foresight Institute Grants",
+    "url": "https://foresight.org/grants/ai-science-safety-nodes-rfp/"
+   },
+   "organizer": {
+    "quote": "Foresight Institute",
+    "url": "https://foresight.org/grants/ai-science-safety-nodes-rfp/"
+   },
+   "official_url": {
+    "quote": "https://foresight.org/grants/ai-science-safety-nodes-rfp/",
+    "url": "https://foresight.org/grants/ai-science-safety-nodes-rfp/"
+   },
+   "funding": {
+    "quote": "Typical grants range between $30,000 \u2013 $100,000 for this RFP but larger amounts are possible for the right project.",
+    "url": "https://foresight.org/grants/ai-science-safety-nodes-rfp/"
+   },
+   "eligibility": {
+    "quote": "Both non-profit and for-profit organizations are welcome to apply, but for-profits should be prepared to motivate why they need grant funding.",
+    "url": "https://foresight.org/grants/ai-science-safety-nodes-rfp/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-sovereign-tech-resilience",
+  "programme_id": "grant-sovereign-tech-resilience",
+  "official_url": "https://www.sovereign.tech/programs/resilience",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Sovereign Tech Resilience program protects critical digital infrastructure at multiple layers.",
+    "url": "https://www.sovereign.tech/programs/resilience"
+   },
+   "programme_name": {
+    "quote": "Sovereign Tech Resilience",
+    "url": "https://www.sovereign.tech/programs/resilience"
+   },
+   "organizer": {
+    "quote": "Sovereign Tech Agency",
+    "url": "https://www.sovereign.tech/programs/resilience"
+   },
+   "official_url": {
+    "quote": "https://www.sovereign.tech/programs/resilience",
+    "url": "https://www.sovereign.tech/programs/resilience"
+   },
+   "eligibility": {
+    "quote": "If we determine that a project is not eligible for the Sovereign Tech Resilience program, you will receive a response notifying you that your application has been declined.",
+    "url": "https://www.sovereign.tech/programs/resilience"
+   },
+   "application_url": {
+    "quote": "Download a preview of the application form (PDF)",
+    "url": "https://www.sovereign.tech/public/files/Sovereign-Tech-Resilience-Sample-Application-EN.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "grant-open-technology-fund-rapid-response-fund",
+  "programme_id": "grant-open-technology-fund-rapid-response-fund",
+  "official_url": "https://www.opentech.fund/funds/rapid-response-fund/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Direct financial support awards are typically anywhere from $1 and $50,000 for a period of six months or less, although we can consider applications greater than this amount.",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "programme_name": {
+    "quote": "Open Technology Fund Rapid Response Fund",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "organizer": {
+    "quote": "Open Technology Fund",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "official_url": {
+    "quote": "https://www.opentech.fund/funds/rapid-response-fund/",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "funding": {
+    "quote": "Direct financial support awards are typically anywhere from $1 and $50,000 for a period of six months or less, although we can consider applications greater than this amount.",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "eligibility": {
+    "quote": "Individuals must be age 18 or older to be eligible to receive funding.",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "application_url": {
+    "quote": "Apply for ICRP",
+    "url": "https://www.opentech.fund/research-2/icrp/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wikimedia-community-fund",
+  "programme_id": "grant-wikimedia-community-fund",
+  "official_url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "August 18, 2026: The process deadline extended for the Affiliate Recognition and Funding Eligibility proposal.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund"
+   },
+   "last_deadline": {
+    "quote": "August 18, 2026: The process deadline extended for the Affiliate Recognition and Funding Eligibility proposal.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund"
+   },
+   "programme_name": {
+    "quote": "Wikimedia Community Fund",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund"
+   },
+   "organizer": {
+    "quote": "Wikimedia Foundation",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund"
+   },
+   "official_url": {
+    "quote": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund"
+   },
+   "eligibility": {
+    "quote": "August 18, 2026: The process deadline extended for the Affiliate Recognition and Funding Eligibility proposal.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wikimedia-research-fund",
+  "programme_id": "grant-wikimedia-research-fund",
+  "official_url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Grants: Programs/Wikimedia Research & Technology Fund/Wikimedia Research Fund.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "programme_name": {
+    "quote": "Wikimedia Research Fund",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "organizer": {
+    "quote": "Wikimedia Foundation",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "official_url": {
+    "quote": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "funding": {
+    "quote": "Funding Amount: Funding of between 2,000-50,000 USD per proposal.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "eligibility": {
+    "quote": "Individuals, groups, and organizations may apply.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "application_url": {
+    "quote": "4 Application forms and guides",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund#Application_forms_and_guides"
+   }
+  }
+ },
+ {
+  "source_id": "grant-foundation-for-contemporary-arts-grants-to-artists",
+  "programme_id": "grant-foundation-for-contemporary-arts-grants-to-artists",
+  "official_url": "https://www.foundationforcontemporaryarts.org/grants/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.foundationforcontemporaryarts.org/grants/faq/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are accepted on a rolling basis and are considered monthly by a multidisciplinary panel of artists.",
+    "url": "https://www.foundationforcontemporaryarts.org/grants/faq/"
+   },
+   "application": {
+    "quote": "Grants by Application",
+    "url": "https://www.foundationforcontemporaryarts.org/grants/faq/"
+   },
+   "application_url": {
+    "quote": "Grants by Application",
+    "url": "https://www.foundationforcontemporaryarts.org/grants/faq/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "While the Emergency Grants are open-call and provide up to $3,000 to address urgent needs, the Creative Research Grant offers $10,000 to support longer-term creative exploration for selected artists.",
+    "url": "https://www.foundationforcontemporaryarts.org/grants/faq/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grant-pollock-krasner-foundation-grants",
+  "programme_id": "grant-pollock-krasner-foundation-grants",
+  "official_url": "https://www.pkf.org/how-to-apply/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are accepted year-round on a rolling basis.",
+    "url": "https://www.pkf.org/how-to-apply/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Grant amount: Up to $50,000, based on the individual circumstances of the artist, with most grants in the range of $35,000.",
+    "url": "https://www.pkf.org/how-to-apply/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "The Foundation is proud to provide grants to individual artists and organizations internationally, with PKF grantees in more than 80 countries to date.",
+    "url": "https://www.pkf.org/how-to-apply/"
+   },
+   "eligibility": {
+    "quote": "Applicants must have a minimum of 10 exhibitions within the past 10 years at professional galleries, museums, or recognized exhibition spaces.",
+    "url": "https://www.pkf.org/how-to-apply/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-catapult-film-fund",
+  "programme_id": "grant-catapult-film-fund",
+  "official_url": "https://www.catapultfilmfund.org/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "grant-ford-foundation-justfilms",
+  "programme_id": "grant-ford-foundation-justfilms",
+  "official_url": "https://www.fordfoundation.org/work/our-grants/justfilms/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "As part of the Creativity and Free Expression program, JustFilms funds social justice storytelling and the 21st-century arts infrastructure that supports it.",
+    "url": "https://www.fordfoundation.org/work/our-grants/justfilms/"
+   },
+   "programme_name": {
+    "quote": "Ford Foundation JustFilms",
+    "url": "https://www.fordfoundation.org/work/our-grants/justfilms/"
+   },
+   "organizer": {
+    "quote": "Ford Foundation",
+    "url": "https://www.fordfoundation.org/work/our-grants/justfilms/"
+   },
+   "official_url": {
+    "quote": "https://www.fordfoundation.org/work/our-grants/justfilms/",
+    "url": "https://www.fordfoundation.org/work/our-grants/justfilms/"
+   },
+   "application_url": {
+    "quote": "Apply for a grant",
+    "url": "https://www.fordfoundation.org/work/our-grants/justfilms/justfilms-application/"
+   },
+   "eligibility": {
+    "quote": "To be considered for funding, your project must be a documentary feature film (running time of at least 50 minutes) in which the filmmaker/s have creative control.",
+    "url": "https://www.fordfoundation.org/work/our-grants/justfilms/justfilms-application/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-idfa-bertha-fund",
+  "programme_id": "grant-idfa-bertha-fund",
+  "official_url": "https://professionals.idfa.nl/training-funding/funding/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadlines: The following entry deadline is January 15, 2027.",
+    "url": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Deadlines: The following entry deadline is January 15, 2027.",
+    "url": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/"
+   },
+   "deadline": {
+    "quote": "Deadlines: The following entry deadline is January 15, 2027.",
+    "url": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "The IBF Europe \u2013 Minority Co-production funding scheme caters to documentary projects in all stages that have a director from a country on the IBF Europe list of Eligible Countries (page 2) and that are realized through international co-productions between at least one European producer and one non-European producer.",
+    "url": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grant-world-cinema-fund",
+  "programme_id": "grant-world-cinema-fund",
+  "official_url": "https://www.berlinale.de/en/wcf/home/welcome.html",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "All WCF films completed to date have screened at cinemas and/or in the programmes of renowned festivals.",
+    "url": "https://www.berlinale.de/en/wcf/home/welcome.html"
+   },
+   "programme_name": {
+    "quote": "World Cinema Fund",
+    "url": "https://www.berlinale.de/en/wcf/home/welcome.html"
+   },
+   "organizer": {
+    "quote": "Berlinale",
+    "url": "https://www.berlinale.de/en/wcf/home/welcome.html"
+   },
+   "official_url": {
+    "quote": "https://www.berlinale.de/en/wcf/home/welcome.html",
+    "url": "https://www.berlinale.de/en/wcf/home/welcome.html"
+   },
+   "eligibility": {
+    "quote": "All films from WCF regions/countries are eligible.",
+    "url": "https://www.berlinale.de/en/wcf/funding-programmes/wcf-classic-distribution.html"
+   },
+   "funding": {
+    "quote": "German distributors can apply for distribution funding not exceeding 10,000 Euros for the distribution of films from the WCF regions/countries in Germany.",
+    "url": "https://www.berlinale.de/en/wcf/funding-programmes/wcf-classic-distribution.html"
+   },
+   "application_url": {
+    "quote": "Who can apply?",
+    "url": "https://www.berlinale.de/en/wcf/funding-programmes/wcf-classic-distribution.html#who-apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-dst-nidhi-entrepreneur-in-residence",
+  "programme_id": "grant-dst-nidhi-entrepreneur-in-residence",
+  "official_url": "https://nidhi.dst.gov.in/document/nidhi-eir-guidelines/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "DST NIDHI Entrepreneur in Residence",
+    "url": "https://nidhi.dst.gov.in/document/nidhi-eir-guidelines/"
+   },
+   "organizer": {
+    "quote": "Department of Science and Technology",
+    "url": "https://nidhi.dst.gov.in/document/nidhi-eir-guidelines/"
+   },
+   "official_url": {
+    "quote": "https://nidhi.dst.gov.in/document/nidhi-eir-guidelines/",
+    "url": "https://nidhi.dst.gov.in/document/nidhi-eir-guidelines/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-dst-nidhi-seed-support-system",
+  "programme_id": "grant-dst-nidhi-seed-support-system",
+  "official_url": "https://nidhi.dst.gov.in/nidhi-sss",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "DST NIDHI Seed Support System",
+    "url": "https://nidhi.dst.gov.in/nidhi-sss"
+   },
+   "organizer": {
+    "quote": "Department of Science and Technology",
+    "url": "https://nidhi.dst.gov.in/nidhi-sss"
+   },
+   "official_url": {
+    "quote": "https://nidhi.dst.gov.in/nidhi-sss",
+    "url": "https://nidhi.dst.gov.in/nidhi-sss"
+   }
+  }
+ },
+ {
+  "source_id": "grant-dst-nidhi-accelerator",
+  "programme_id": "grant-dst-nidhi-accelerator",
+  "official_url": "https://nidhi.dst.gov.in/document/nidhi-accelerator-guidelines/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "DST NIDHI Accelerator",
+    "url": "https://nidhi.dst.gov.in/document/nidhi-accelerator-guidelines/"
+   },
+   "organizer": {
+    "quote": "Department of Science and Technology",
+    "url": "https://nidhi.dst.gov.in/document/nidhi-accelerator-guidelines/"
+   },
+   "official_url": {
+    "quote": "https://nidhi.dst.gov.in/document/nidhi-accelerator-guidelines/",
+    "url": "https://nidhi.dst.gov.in/document/nidhi-accelerator-guidelines/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-birac-sbiri",
+  "programme_id": "grant-birac-sbiri",
+  "official_url": "https://birac.nic.in/sbiri.php",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Industry Innovation Programme on Medical Electronics (IIPME).",
+    "url": "https://birac.nic.in/sbiri.php"
+   },
+   "programme_name": {
+    "quote": "BIRAC SBIRI",
+    "url": "https://birac.nic.in/sbiri.php"
+   },
+   "organizer": {
+    "quote": "BIRAC",
+    "url": "https://birac.nic.in/sbiri.php"
+   },
+   "official_url": {
+    "quote": "https://birac.nic.in/sbiri.php",
+    "url": "https://birac.nic.in/sbiri.php"
+   }
+  }
+ },
+ {
+  "source_id": "grant-birac-bio-incubators",
+  "programme_id": "grant-birac-bio-incubators",
+  "official_url": "https://birac.nic.in/bionest.php",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Industry Innovation Programme on Medical Electronics (IIPME).",
+    "url": "https://birac.nic.in/bionest.php"
+   },
+   "programme_name": {
+    "quote": "BIRAC Bio-incubators",
+    "url": "https://birac.nic.in/bionest.php"
+   },
+   "organizer": {
+    "quote": "BIRAC",
+    "url": "https://birac.nic.in/bionest.php"
+   },
+   "official_url": {
+    "quote": "https://birac.nic.in/bionest.php",
+    "url": "https://birac.nic.in/bionest.php"
+   },
+   "application_url": {
+    "quote": "Click here to view step wise guide to submit BioNEST application",
+    "url": "https://birac.nic.in/webcontent/1708075346_bionest_prop_submission_stepwise_guide.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "grant-isro-respond-programme",
+  "programme_id": "grant-isro-respond-programme",
+  "official_url": "https://www.isro.gov.in/RESPOND.html",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-kerala-startup-mission-idea-grant",
+  "programme_id": "grant-kerala-startup-mission-idea-grant",
+  "official_url": "https://startupmission.kerala.gov.in/schemes/idea-grant",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Home Startups Programs Ecosystem Notifications.",
+    "url": "https://startupmission.kerala.gov.in/schemes/idea-grant"
+   },
+   "programme_name": {
+    "quote": "Kerala Startup Mission Idea Grant",
+    "url": "https://startupmission.kerala.gov.in/schemes/idea-grant"
+   },
+   "organizer": {
+    "quote": "Kerala Startup Mission",
+    "url": "https://startupmission.kerala.gov.in/schemes/idea-grant"
+   },
+   "official_url": {
+    "quote": "https://startupmission.kerala.gov.in/schemes/idea-grant",
+    "url": "https://startupmission.kerala.gov.in/schemes/idea-grant"
+   },
+   "funding": {
+    "quote": "The maximum grant amount is up to \u20b93 lakhs.",
+    "url": "https://startupmission.kerala.gov.in/schemes/idea-grant"
+   },
+   "eligibility": {
+    "quote": "Startups at Ideation, Designing, or Proof of Concept (PoC) stage are eligible to apply.",
+    "url": "https://startupmission.kerala.gov.in/schemes/idea-grant"
+   }
+  }
+ },
+ {
+  "source_id": "grant-kerala-startup-mission-scale-up-grant",
+  "programme_id": "grant-kerala-startup-mission-scale-up-grant",
+  "official_url": "https://startupmission.kerala.gov.in/schemes/scaleup-grant",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Home Startups Programs Ecosystem Notifications.",
+    "url": "https://startupmission.kerala.gov.in/schemes/scaleup-grant"
+   },
+   "programme_name": {
+    "quote": "Kerala Startup Mission Scale-up Grant",
+    "url": "https://startupmission.kerala.gov.in/schemes/scaleup-grant"
+   },
+   "organizer": {
+    "quote": "Kerala Startup Mission",
+    "url": "https://startupmission.kerala.gov.in/schemes/scaleup-grant"
+   },
+   "official_url": {
+    "quote": "https://startupmission.kerala.gov.in/schemes/scaleup-grant",
+    "url": "https://startupmission.kerala.gov.in/schemes/scaleup-grant"
+   },
+   "funding": {
+    "quote": "Startups that availed old Scale-up Grant (\u20b912 lakhs) are eligible only for \u20b93 lakhs top-up.",
+    "url": "https://startupmission.kerala.gov.in/schemes/scaleup-grant"
+   },
+   "eligibility": {
+    "quote": "Startups that have previously availed Idea, Productization, or Market Acceleration Grants are eligible only for the remaining admissible amount under the scheme.",
+    "url": "https://startupmission.kerala.gov.in/schemes/scaleup-grant"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wellcome-early-career-awards",
+  "programme_id": "grant-wellcome-early-career-awards",
+  "official_url": "https://wellcome.org/research-funding/schemes/wellcome-early-career-awards",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply anytime - Applications are accepted year-round.",
+    "url": "https://wellcome.org/research-funding/schemes/wellcome-early-career-awards"
+   },
+   "application": {
+    "quote": "Start your application",
+    "url": "https://funding.wellcome.org/"
+   },
+   "application_url": {
+    "quote": "Start your application",
+    "url": "https://funding.wellcome.org/"
+   },
+   "opening_date": {
+    "quote": "Applications open: 25 August 2026.",
+    "url": "https://wellcome.org/research-funding/schemes/wellcome-early-career-awards"
+   },
+   "deadline": {
+    "quote": "Applications open: 25 August 2026.",
+    "url": "https://wellcome.org/research-funding/schemes/wellcome-early-career-awards"
+   },
+   "funding": {
+    "quote": "Your salary and up to \u00a3400,000 for research expenses.",
+    "url": "https://wellcome.org/research-funding/schemes/wellcome-early-career-awards"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "If the pay award is not yet known, applicants should use the International Monetary Fund inflation rate, selecting the \u2018inflation, average consumer price\u2019 option as indicator.",
+    "url": "https://wellcome.org/research-funding/schemes/wellcome-early-career-awards"
+   },
+   "eligibility": {
+    "quote": "Wellcome Early-Career Awards Check you and your organisation are eligible.",
+    "url": "https://wellcome.org/research-funding/schemes/wellcome-early-career-awards"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wellcome-accelerator-awards",
+  "programme_id": "grant-wellcome-accelerator-awards",
+  "official_url": "https://wellcome.org/research-funding/schemes/wellcome-accelerator-awards",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Full application deadline: 25 August 2026.",
+    "url": "https://wellcome.org/research-funding/schemes/wellcome-accelerator-awards"
+   },
+   "deadline": {
+    "quote": "Full application deadline: 25 August 2026.",
+    "url": "https://wellcome.org/research-funding/schemes/wellcome-accelerator-awards"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wellcome-springboard-awards",
+  "programme_id": "grant-wellcome-springboard-awards",
+  "official_url": "https://wellcome.org/research-funding/schemes/springboard-awards",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "You can apply for a Springboard Award if:.",
+    "url": "https://wellcome.org/research-funding/schemes/springboard-awards"
+   },
+   "programme_name": {
+    "quote": "Wellcome Springboard Awards",
+    "url": "https://wellcome.org/research-funding/schemes/springboard-awards"
+   },
+   "organizer": {
+    "quote": "Wellcome",
+    "url": "https://wellcome.org/research-funding/schemes/springboard-awards"
+   },
+   "official_url": {
+    "quote": "https://wellcome.org/research-funding/schemes/springboard-awards",
+    "url": "https://wellcome.org/research-funding/schemes/springboard-awards"
+   },
+   "application_url": {
+    "quote": "Prepare to apply",
+    "url": "https://wellcome.org/research-funding/guidance/prepare-to-apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wellcome-starter-grants-for-clinical-lecturers",
+  "programme_id": "grant-wellcome-starter-grants-for-clinical-lecturers",
+  "official_url": "https://wellcome.org/research-funding/schemes/starter-grants-clinical-lecturers",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This scheme provides small grants to enable clinical lecturers to pursue their research work, gather preliminary data and strengthen their applications for longer-term fellowships and funding.",
+    "url": "https://wellcome.org/research-funding/schemes/starter-grants-clinical-lecturers"
+   },
+   "programme_name": {
+    "quote": "Wellcome Starter Grants for Clinical Lecturers",
+    "url": "https://wellcome.org/research-funding/schemes/starter-grants-clinical-lecturers"
+   },
+   "organizer": {
+    "quote": "Wellcome",
+    "url": "https://wellcome.org/research-funding/schemes/starter-grants-clinical-lecturers"
+   },
+   "official_url": {
+    "quote": "https://wellcome.org/research-funding/schemes/starter-grants-clinical-lecturers",
+    "url": "https://wellcome.org/research-funding/schemes/starter-grants-clinical-lecturers"
+   },
+   "funding": {
+    "quote": "A Starter Grant offers up to \u00a330,000, spread over one to two years.",
+    "url": "https://wellcome.org/research-funding/schemes/starter-grants-clinical-lecturers"
+   },
+   "eligibility": {
+    "quote": "You can find out more about eligibility for the scheme on the Academy of Medical Sciences website.",
+    "url": "https://wellcome.org/research-funding/schemes/starter-grants-clinical-lecturers"
+   },
+   "application_url": {
+    "quote": "Prepare to apply",
+    "url": "https://wellcome.org/research-funding/guidance/prepare-to-apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-erc-plus-grant",
+  "programme_id": "grant-erc-plus-grant",
+  "official_url": "https://erc.europa.eu/apply-grant/erc-plus-grant",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://erc.europa.eu/apply-grant/proof-concept",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadlines: 10 March 2027 and 16 September 2027 (17:00:00 Brussels time).",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "application": {
+    "quote": "Apply for a grant",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "application_url": {
+    "quote": "Apply for a grant",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "opening_date": {
+    "quote": "Deadlines: 10 March 2027 and 16 September 2027 (17:00:00 Brussels time).",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "deadline": {
+    "quote": "Deadlines: 10 March 2027 and 16 September 2027 (17:00:00 Brussels time).",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "funding": {
+    "quote": "Work Programme 2027 will continue to award Proof of Concept Grants on the basis of a lump sum of EUR 150,000 for a period of 18 months.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "The Host Institution must either be established in an EU Member State or associated country (AC) as a legal entity created under national law, or it may be an International European Interest Organisation (such as CERN, EMBL, etc.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "eligibility": {
+    "quote": "All Principal Investigators in one of the ERC frontier research main grants (Starting, Consolidator, Advanced or Synergy) are eligible to participate and apply for an ERC Proof of Concept Grant.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   }
+  }
+ },
+ {
+  "source_id": "grant-erc-science-journalism-initiative",
+  "programme_id": "grant-erc-science-journalism-initiative",
+  "official_url": "https://erc.europa.eu/apply-grant/science-journalism-initiative",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://erc.europa.eu/apply-grant/proof-concept",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadlines: 10 March 2027 and 16 September 2027 (17:00:00 Brussels time).",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "application": {
+    "quote": "Apply for a grant",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "application_url": {
+    "quote": "Apply for a grant",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "opening_date": {
+    "quote": "Deadlines: 10 March 2027 and 16 September 2027 (17:00:00 Brussels time).",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "deadline": {
+    "quote": "Deadlines: 10 March 2027 and 16 September 2027 (17:00:00 Brussels time).",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "funding": {
+    "quote": "Work Programme 2027 will continue to award Proof of Concept Grants on the basis of a lump sum of EUR 150,000 for a period of 18 months.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "The Host Institution must either be established in an EU Member State or associated country (AC) as a legal entity created under national law, or it may be an International European Interest Organisation (such as CERN, EMBL, etc.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "eligibility": {
+    "quote": "All Principal Investigators in one of the ERC frontier research main grants (Starting, Consolidator, Advanced or Synergy) are eligible to participate and apply for an ERC Proof of Concept Grant.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   }
+  }
+ },
+ {
+  "source_id": "grant-mitacs-accelerate-entrepreneur",
+  "programme_id": "grant-mitacs-accelerate-entrepreneur",
+  "official_url": "https://www.mitacs.ca/our-programs/accelerate-entrepreneur/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This program targets the stages in a start-up\u2019s journey where big impacts can be made:.",
+    "url": "https://www.mitacs.ca/our-programs/accelerate-entrepreneur/"
+   },
+   "programme_name": {
+    "quote": "Mitacs Accelerate Entrepreneur",
+    "url": "https://www.mitacs.ca/our-programs/accelerate-entrepreneur/"
+   },
+   "organizer": {
+    "quote": "Mitacs",
+    "url": "https://www.mitacs.ca/our-programs/accelerate-entrepreneur/"
+   },
+   "official_url": {
+    "quote": "https://www.mitacs.ca/our-programs/accelerate-entrepreneur/",
+    "url": "https://www.mitacs.ca/our-programs/accelerate-entrepreneur/"
+   },
+   "eligibility": {
+    "quote": "Interns must be enrolled as a student at an eligible institution throughout the course of the internship and have time in their schedule to commit to the project.",
+    "url": "https://www.mitacs.ca/our-programs/accelerate-entrepreneur/"
+   },
+   "application_url": {
+    "quote": "How To Apply",
+    "url": "https://www.mitacs.ca/our-programs/accelerate-entrepreneur/#how_to_apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-mitacs-entrepreneurship-international",
+  "programme_id": "grant-mitacs-entrepreneurship-international",
+  "official_url": "https://www.mitacs.ca/our-programs/mitacs-entrepreneur-international/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for MEI are now closed.",
+    "url": "https://www.mitacs.ca/our-programs/mitacs-entrepreneur-international/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-mitacs-elevate",
+  "programme_id": "grant-mitacs-elevate",
+  "official_url": "https://www.mitacs.ca/our-programs/elevate/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Maximize your research potential, grow your business, and strengthen your innovation capacity through the Mitacs Elevate program.",
+    "url": "https://www.mitacs.ca/our-programs/elevate/"
+   },
+   "programme_name": {
+    "quote": "Mitacs Elevate",
+    "url": "https://www.mitacs.ca/our-programs/elevate/"
+   },
+   "organizer": {
+    "quote": "Mitacs",
+    "url": "https://www.mitacs.ca/our-programs/elevate/"
+   },
+   "official_url": {
+    "quote": "https://www.mitacs.ca/our-programs/elevate/",
+    "url": "https://www.mitacs.ca/our-programs/elevate/"
+   },
+   "funding": {
+    "quote": "An award valued at $60,000 per year with a minimum stipend of $55,000.",
+    "url": "https://www.mitacs.ca/our-programs/elevate/"
+   },
+   "eligibility": {
+    "quote": "Open to post-secondary students, postdoctoral fellows, academic researchers, and businesses, this one- to two-year program connects top-tier research talent with organizations to solve pressing R&D challenges.",
+    "url": "https://www.mitacs.ca/our-programs/elevate/"
+   },
+   "application_url": {
+    "quote": "How To Apply",
+    "url": "https://www.mitacs.ca/our-programs/elevate/#how_to_apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-nsf-doctoral-dissertation-research-improvement",
+  "programme_id": "grant-nsf-doctoral-dissertation-research-improvement",
+  "official_url": "https://www.nsf.gov/funding/opportunities/doctoral-dissertation-research-improvement-grants/5330/5544",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Awards made through this program.",
+    "url": "https://www.nsf.gov/funding/opportunities/doctoral-dissertation-research-improvement-grants/5330/5544"
+   },
+   "programme_name": {
+    "quote": "NSF Doctoral Dissertation Research Improvement",
+    "url": "https://www.nsf.gov/funding/opportunities/doctoral-dissertation-research-improvement-grants/5330/5544"
+   },
+   "organizer": {
+    "quote": "National Science Foundation",
+    "url": "https://www.nsf.gov/funding/opportunities/doctoral-dissertation-research-improvement-grants/5330/5544"
+   },
+   "official_url": {
+    "quote": "https://www.nsf.gov/funding/opportunities/doctoral-dissertation-research-improvement-grants/5330/5544",
+    "url": "https://www.nsf.gov/funding/opportunities/doctoral-dissertation-research-improvement-grants/5330/5544"
+   },
+   "eligibility": {
+    "quote": "All proposals must be submitted in accordance with the requirements specified in the funding opportunity and in the Proposal & Award Policies & Procedures Guide (PAPPG) and its supplements.",
+    "url": "https://www.nsf.gov/funding/opportunities/doctoral-dissertation-research-improvement-grants/5330/5544"
+   }
+  }
+ },
+ {
+  "source_id": "grant-eic-transition",
+  "programme_id": "grant-eic-transition",
+  "official_url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The deadline for submitting your proposal is 14 September 2027 at 17h00 Brussels local time.",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en"
+   },
+   "application": {
+    "quote": "Apply for the EIC Transition",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2026-TRANSITIONOPEN"
+   },
+   "application_url": {
+    "quote": "Apply for the EIC Transition",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2026-TRANSITIONOPEN"
+   },
+   "opening_date": {
+    "quote": "The deadline for submitting your proposal is 14 September 2027 at 17h00 Brussels local time.",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en"
+   },
+   "deadline": {
+    "quote": "The deadline for submitting your proposal is 14 September 2027 at 17h00 Brussels local time.",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en"
+   },
+   "funding": {
+    "quote": "Each of these successful proposals, selected among 611 submissions, will receive a grant of up to \u20ac2.5 million upon signing a grant agreement.",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Who can apply SMEs and organisations.",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en"
+   }
+  }
+ },
+ {
+  "source_id": "grant-eit-food-risingfoodstars",
+  "programme_id": "grant-eit-food-risingfoodstars",
+  "official_url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The program has exceeded our expectation because of the high quality of the sessions and speakers.",
+    "url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars"
+   },
+   "programme_name": {
+    "quote": "EIT Food RisingFoodStars",
+    "url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars"
+   },
+   "organizer": {
+    "quote": "EIT Food",
+    "url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars"
+   },
+   "official_url": {
+    "quote": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars",
+    "url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars"
+   },
+   "eligibility": {
+    "quote": "Starting from 2026, the RFS scaleup verification badge will only be open to EIT Food Accelerator Network alumni, RisingFoodStars alumni and referred companies.",
+    "url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+  "official_url": "https://gradient.ai/research-grant",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-grants-handshake-org-9006fd",
+  "programme_id": "grants-hub-handshake-org-9006fd",
+  "official_url": "https://handshake.org/",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+  "official_url": "https://research.cisco.com/open-rfps",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+  "official_url": "https://www.top10vpn.com/research-grant",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-grants-fil-org-06e011",
+  "programme_id": "grants-bench-fil-org-06e011",
+  "official_url": "https://fil.org/grants",
+  "checked_at": "2026-12-14T17:34:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
  }
 ]
