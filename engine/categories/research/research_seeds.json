@@ -1763,5 +1763,569 @@
   ],
   "check_cadence": "weekly",
   "render": true
+ },
+ {
+  "source_id": "research-embo-scientific-exchange-grants",
+  "programme_id": "research-embo-scientific-exchange-grants",
+  "programme_name": "EMBO Scientific Exchange Grants",
+  "organizer": "EMBO",
+  "official_url": "https://www.embo.org/funding/fellowships-grants-and-career-support/scientific-exchange-grants/",
+  "allowed_path_hints": [
+   "funding/fellowships-grants-and-career-support/scientific-exchange-grants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-mpiib-international-summer-internship",
+  "programme_id": "research-mpiib-international-summer-internship",
+  "programme_name": "MPIIB International Summer Internship",
+  "organizer": "Max Planck Institute for Infection Biology",
+  "official_url": "https://www.mpiib-berlin.mpg.de/2158071/mpiib-isi1",
+  "allowed_path_hints": [
+   "2158071/mpiib-isi1"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-riken-center-for-brain-science-summer-program",
+  "programme_id": "research-riken-center-for-brain-science-summer-program",
+  "programme_name": "RIKEN Center for Brain Science Summer Program",
+  "organizer": "RIKEN Center for Brain Science",
+  "official_url": "https://cbs.riken.jp/en/summer/",
+  "allowed_path_hints": [
+   "en/summer"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-psi-summer-student-programme",
+  "programme_id": "research-psi-summer-student-programme",
+  "programme_name": "PSI Summer Student Programme",
+  "organizer": "Paul Scherrer Institute",
+  "official_url": "https://www.psi.ch/en/summerstudents",
+  "allowed_path_hints": [
+   "en/summerstudents"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-nih-academic-internship-program",
+  "programme_id": "research-nih-academic-internship-program",
+  "programme_name": "NIH Academic Internship Program",
+  "organizer": "National Institutes of Health (NIH)",
+  "official_url": "https://www.training.nih.gov/research-training/pb/aip_pb/",
+  "allowed_path_hints": [
+   "research-training/pb/aip_pb"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-nih-graduate-partnerships-program",
+  "programme_id": "research-nih-graduate-partnerships-program",
+  "programme_name": "NIH Graduate Partnerships Program",
+  "organizer": "National Institutes of Health (NIH)",
+  "official_url": "https://www.training.nih.gov/research-training/grads/gpp/",
+  "allowed_path_hints": [
+   "research-training/grads/gpp"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-nih-postbaccalaureate-research-programs",
+  "programme_id": "research-nih-postbaccalaureate-research-programs",
+  "programme_name": "NIH Postbaccalaureate Research Programs",
+  "organizer": "National Institutes of Health (NIH)",
+  "official_url": "https://www.training.nih.gov/research-training/pb/pb/",
+  "allowed_path_hints": [
+   "research-training/pb/pb"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-eso-studentship-programme",
+  "programme_id": "research-eso-studentship-programme",
+  "programme_name": "ESO Studentship Programme",
+  "organizer": "European Southern Observatory",
+  "official_url": "https://www.eso.org/sci/activities/FeSt-overview/ESOstudentship.html",
+  "allowed_path_hints": [
+   "sci/activities/FeSt-overview/ESOstudentship.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-vienna-biocenter-summer-school",
+  "programme_id": "research-vienna-biocenter-summer-school",
+  "programme_name": "Vienna BioCenter Summer School",
+  "organizer": "Vienna BioCenter",
+  "official_url": "https://training.vbc.ac.at/summer-school/",
+  "allowed_path_hints": [
+   "summer-school"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-ista-internships",
+  "programme_id": "research-ista-internships",
+  "programme_name": "ISTA Internships",
+  "organizer": "Institute of Science and Technology Austria",
+  "official_url": "https://phd.pages.ista.ac.at/internships/",
+  "allowed_path_hints": [
+   "internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-khorana-program-for-scholars",
+  "programme_id": "research-khorana-program-for-scholars",
+  "programme_name": "Khorana Program for Scholars",
+  "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+  "official_url": "https://iusstf.org/khorana-program-for-scholars",
+  "allowed_path_hints": [
+   "khorana-program-for-scholars"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-s-n-bose-scholars-program",
+  "programme_id": "research-s-n-bose-scholars-program",
+  "programme_name": "S.N. Bose Scholars Program",
+  "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+  "official_url": "https://iusstf.org/s-n-bose-scholars-program",
+  "allowed_path_hints": [
+   "s-n-bose-scholars-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-iusstf-research-internships-in-science-and-engineering",
+  "programme_id": "research-iusstf-research-internships-in-science-and-engineering",
+  "programme_name": "IUSSTF Research Internships in Science and Engineering (RISE)",
+  "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+  "official_url": "https://iusstf.org/research-internships-in-science-engineering",
+  "allowed_path_hints": [
+   "research-internships-in-science-engineering"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-graduate-research-opportunities-worldwide-india",
+  "programme_id": "research-graduate-research-opportunities-worldwide-india",
+  "programme_name": "Graduate Research Opportunities Worldwide (GROW) India",
+  "organizer": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+  "official_url": "https://iusstf.org/graduate-research-opportunities-worldwide",
+  "allowed_path_hints": [
+   "graduate-research-opportunities-worldwide"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-iia-summer-internship-programme",
+  "programme_id": "research-iia-summer-internship-programme",
+  "programme_name": "IIA Summer Internship Programme",
+  "organizer": "Indian Institute of Astrophysics",
+  "official_url": "https://www.iiap.res.in/?q=students/summer.htm",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-iit-kharagpur-grishma-ug-research-internship",
+  "programme_id": "research-iit-kharagpur-grishma-ug-research-internship",
+  "programme_name": "IIT Kharagpur GRISHMA UG Research Internship",
+  "organizer": "IIT Kharagpur",
+  "official_url": "https://kriti.iitkgp.ac.in/programs/grishma",
+  "allowed_path_hints": [
+   "programs/grishma"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-iit-jodhpur-suraj-summer-research-internship",
+  "programme_id": "research-iit-jodhpur-suraj-summer-research-internship",
+  "programme_name": "IIT Jodhpur SURAJ Summer Research Internship",
+  "organizer": "IIT Jodhpur",
+  "official_url": "https://iitj.ac.in/suraj/en/about",
+  "allowed_path_hints": [
+   "suraj/en/about"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-iit-palakkad-summer-internship-programme",
+  "programme_id": "research-iit-palakkad-summer-internship-programme",
+  "programme_name": "IIT Palakkad Summer Internship Programme",
+  "organizer": "IIT Palakkad",
+  "official_url": "https://sun.iitpkd.ac.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-iit-madras-wadhwani-school-of-data-science-and-ai-inter",
+  "programme_id": "research-iit-madras-wadhwani-school-of-data-science-and-ai-inter",
+  "programme_name": "IIT Madras Wadhwani School of Data Science and AI Internships",
+  "organizer": "IIT Madras",
+  "official_url": "https://wsai.iitm.ac.in/internships/",
+  "allowed_path_hints": [
+   "internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-iisc-chemical-engineering-internship-programme",
+  "programme_id": "research-iisc-chemical-engineering-internship-programme",
+  "programme_name": "IISc Chemical Engineering Internship Programme",
+  "organizer": "Indian Institute of Science",
+  "official_url": "https://chemeng.iisc.ac.in/opportunities/internships",
+  "allowed_path_hints": [
+   "opportunities/internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-tifr-mathematics-visiting-students-research-programme",
+  "programme_id": "research-tifr-mathematics-visiting-students-research-programme",
+  "programme_name": "TIFR Mathematics Visiting Students Research Programme",
+  "organizer": "Tata Institute of Fundamental Research",
+  "official_url": "https://mathweb.tifr.res.in/vsrp.html",
+  "allowed_path_hints": [
+   "vsrp.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-icts-long-term-visiting-students-program",
+  "programme_id": "research-icts-long-term-visiting-students-program",
+  "programme_name": "ICTS Long Term Visiting Students Program",
+  "organizer": "International Centre for Theoretical Sciences (ICTS-TIFR)",
+  "official_url": "https://www.icts.res.in/academic/long-term-visiting-student-program",
+  "allowed_path_hints": [
+   "academic/long-term-visiting-student-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-raman-research-institute-visiting-students-programme",
+  "programme_id": "research-raman-research-institute-visiting-students-programme",
+  "programme_name": "Raman Research Institute Visiting Students Programme",
+  "organizer": "Raman Research Institute",
+  "official_url": "https://www.rri.res.in/careers/visiting-students",
+  "allowed_path_hints": [
+   "careers/visiting-students"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-imsc-summer-research-programme",
+  "programme_id": "research-imsc-summer-research-programme",
+  "programme_name": "IMSc Summer Research Programme",
+  "organizer": "The Institute of Mathematical Sciences",
+  "official_url": "https://www.imsc.res.in/summer_research_programme",
+  "allowed_path_hints": [
+   "summer_research_programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-imsc-visiting-student-programme",
+  "programme_id": "research-imsc-visiting-student-programme",
+  "programme_name": "IMSc Visiting Student Programme",
+  "organizer": "The Institute of Mathematical Sciences",
+  "official_url": "https://www.imsc.res.in/visiting_student_programme",
+  "allowed_path_hints": [
+   "visiting_student_programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-prl-summer-internship-programme",
+  "programme_id": "research-prl-summer-internship-programme",
+  "programme_name": "PRL Summer Internship Programme",
+  "organizer": "Physical Research Laboratory",
+  "official_url": "https://www.prl.res.in/prl-eng/opportunities/summer_internship_program",
+  "allowed_path_hints": [
+   "prl-eng/opportunities/summer_internship_program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-iiser-bhopal-internship-programme",
+  "programme_id": "research-iiser-bhopal-internship-programme",
+  "programme_name": "IISER Bhopal Internship Programme",
+  "organizer": "IISER Bhopal",
+  "official_url": "https://www.iiserb.ac.in/doaa/internship",
+  "allowed_path_hints": [
+   "doaa/internship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-ahmedabad-university-summer-internship-programme",
+  "programme_id": "research-ahmedabad-university-summer-internship-programme",
+  "programme_name": "Ahmedabad University Summer Internship Programme",
+  "organizer": "Ahmedabad University",
+  "official_url": "https://ahduni.edu.in/summer-internship-programme/",
+  "allowed_path_hints": [
+   "summer-internship-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-serb-international-research-experience",
+  "programme_id": "research-serb-international-research-experience",
+  "programme_name": "SERB International Research Experience (SIRE)",
+  "organizer": "Anusandhan National Research Foundation (ANRF)",
+  "official_url": "https://www.anrfonline.in/ANRF/Sire",
+  "allowed_path_hints": [
+   "ANRF/Sire"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-jncasr-graduate-research-internship-programme",
+  "programme_id": "research-jncasr-graduate-research-internship-programme",
+  "programme_name": "JNCASR Graduate Research Internship Programme (GRIP)",
+  "organizer": "Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR)",
+  "official_url": "https://www.jncasr.ac.in/academics/fandeprogrammes/programme/grip",
+  "allowed_path_hints": [
+   "academics/fandeprogrammes/programme/grip"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-jncasr-project-oriented-chemical-education",
+  "programme_id": "research-jncasr-project-oriented-chemical-education",
+  "programme_name": "JNCASR Project Oriented Chemical Education (POCE)",
+  "organizer": "Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR)",
+  "official_url": "https://www.jncasr.ac.in/academic/fandeprogrammes/poce",
+  "allowed_path_hints": [
+   "academic/fandeprogrammes/poce"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-jncasr-project-oriented-biological-education",
+  "programme_id": "research-jncasr-project-oriented-biological-education",
+  "programme_name": "JNCASR Project Oriented Biological Education (POBE)",
+  "organizer": "Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR)",
+  "official_url": "https://www.jncasr.ac.in/academic/fandeprogrammes/pobe",
+  "allowed_path_hints": [
+   "academic/fandeprogrammes/pobe"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-jncasr-short-term-visiting-students-programme",
+  "programme_id": "research-jncasr-short-term-visiting-students-programme",
+  "programme_name": "JNCASR Short Term Visiting Students Programme (SVSP)",
+  "organizer": "Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR)",
+  "official_url": "https://www.jncasr.ac.in/vsp",
+  "allowed_path_hints": [
+   "vsp"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-jncasr-north-east-summer-research-fellowship",
+  "programme_id": "research-jncasr-north-east-summer-research-fellowship",
+  "programme_name": "JNCASR North-East Summer Research Fellowship (NE-SRF)",
+  "organizer": "Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR)",
+  "official_url": "https://www.jncasr.ac.in/academics/fandeprogrammes/programme/nesrf",
+  "allowed_path_hints": [
+   "academics/fandeprogrammes/programme/nesrf"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-iisc-fellowship-for-summer-research",
+  "programme_id": "research-iisc-fellowship-for-summer-research",
+  "programme_name": "IISc Fellowship for Summer Research",
+  "organizer": "Indian Institute of Science",
+  "official_url": "https://ipc.iisc.ac.in/summer_fellowships.php",
+  "allowed_path_hints": [
+   "summer_fellowships.php"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-whoi-summer-student-fellowship",
+  "programme_id": "research-whoi-summer-student-fellowship",
+  "programme_name": "WHOI Summer Student Fellowship",
+  "organizer": "Woods Hole Oceanographic Institution",
+  "official_url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
+  "allowed_path_hints": [
+   "what-we-do/educate/undergraduate-programs/summer-student-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-fred-hutch-summer-undergraduate-research-program",
+  "programme_id": "research-fred-hutch-summer-undergraduate-research-program",
+  "programme_name": "Fred Hutch Summer Undergraduate Research Program",
+  "organizer": "Fred Hutchinson Cancer Center",
+  "official_url": "https://www.fredhutch.org/en/education-training/undergraduate-students/summer-undergraduate-research-program.html",
+  "allowed_path_hints": [
+   "en/education-training/undergraduate-students/summer-undergraduate-research-program.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-simons-summer-research-program",
+  "programme_id": "research-simons-summer-research-program",
+  "programme_name": "Simons Summer Research Program",
+  "organizer": "Stony Brook University",
+  "official_url": "https://www.stonybrook.edu/simons/",
+  "allowed_path_hints": [
+   "simons"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-research-science-institute",
+  "programme_id": "research-research-science-institute",
+  "programme_name": "Research Science Institute (RSI)",
+  "organizer": "Center for Excellence in Education",
+  "official_url": "https://www.cee.org/programs/research-science-institute",
+  "allowed_path_hints": [
+   "programs/research-science-institute"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-purdue-summer-undergraduate-research-fellowships",
+  "programme_id": "research-purdue-summer-undergraduate-research-fellowships",
+  "programme_name": "Purdue Summer Undergraduate Research Fellowships (SURF)",
+  "organizer": "Purdue University College of Engineering",
+  "official_url": "https://engineering.purdue.edu/Engr/Research/EURO/programs/students/about-SURF",
+  "allowed_path_hints": [
+   "Engr/Research/EURO/programs/students/about-SURF"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-penn-state-summer-undergraduate-research-experience",
+  "programme_id": "research-penn-state-summer-undergraduate-research-experience",
+  "programme_name": "Penn State Summer Undergraduate Research Experience (SURE)",
+  "organizer": "Penn State Eberly College of Science",
+  "official_url": "https://science.psu.edu/current-students/undergraduate-research/summer-undergraduate-research-program",
+  "allowed_path_hints": [
+   "current-students/undergraduate-research/summer-undergraduate-research-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-harvard-seas-summer-research-programs-for-undergraduate",
+  "programme_id": "research-harvard-seas-summer-research-programs-for-undergraduate",
+  "programme_name": "Harvard SEAS Summer Research Programs for Undergraduates",
+  "organizer": "Harvard John A. Paulson School of Engineering and Applied Sciences",
+  "official_url": "https://seas.harvard.edu/office-education-outreach-community-programs/summer-research-undergraduates",
+  "allowed_path_hints": [
+   "office-education-outreach-community-programs/summer-research-undergraduates"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-vanderbilt-undergraduate-summer-research-program",
+  "programme_id": "research-vanderbilt-undergraduate-summer-research-program",
+  "programme_name": "Vanderbilt Undergraduate Summer Research Program (VUSRP)",
+  "organizer": "Vanderbilt University",
+  "official_url": "https://www.vanderbilt.edu/undergraduate-research/vusrp/",
+  "allowed_path_hints": [
+   "undergraduate-research/vusrp"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-johns-hopkins-apl-internships",
+  "programme_id": "research-johns-hopkins-apl-internships",
+  "programme_name": "Johns Hopkins APL Internships",
+  "organizer": "Johns Hopkins Applied Physics Laboratory",
+  "official_url": "https://www.jhuapl.edu/careers/internships",
+  "allowed_path_hints": [
+   "careers/internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-stony-brook-physics-reu",
+  "programme_id": "research-stony-brook-physics-reu",
+  "programme_name": "Stony Brook Physics REU",
+  "organizer": "Stony Brook University",
+  "official_url": "https://www.stonybrook.edu/commcms/physics-reu/",
+  "allowed_path_hints": [
+   "commcms/physics-reu"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-mount-sinai-summer-undergraduate-research-program",
+  "programme_id": "research-mount-sinai-summer-undergraduate-research-program",
+  "programme_name": "Mount Sinai Summer Undergraduate Research Program",
+  "organizer": "Icahn School of Medicine at Mount Sinai",
+  "official_url": "https://icahn.mssm.edu/education/non-degree/surp",
+  "allowed_path_hints": [
+   "education/non-degree/surp"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-nih-summer-internship-program-in-biomedical-research",
+  "programme_id": "research-nih-summer-internship-program-in-biomedical-research",
+  "programme_name": "NIH Summer Internship Program in Biomedical Research (SIP)",
+  "organizer": "National Institutes of Health (NIH)",
+  "official_url": "https://www.training.nih.gov/research-training/pb/sip/",
+  "allowed_path_hints": [
+   "research-training/pb/sip"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
  }
 ]

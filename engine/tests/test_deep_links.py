@@ -347,11 +347,12 @@ class StateTests(unittest.TestCase):
 
 class SeedOverrideTests(unittest.TestCase):
     def test_override_replaces_front_page_in_the_seed(self):
-        item = dict(ITEM, name="Aarohan Quantum Studentship", aliases=[], organiser="Ministry of Examples", domain="iisc.ac.in",
-                    official_url="https://iisc.ac.in/")
+        # A fictional institute: a real domain could be covered by a hand seed (benchmark_seeds.covered_by).
+        item = dict(ITEM, name="Aarohan Quantum Studentship", aliases=[], organiser="Ministry of Examples",
+                    domain="example-institute.ac.in", official_url="https://example-institute.ac.in/")
         _s, _r, waiting = bs.generate([item])
         self.assertEqual(len(waiting), 1)
-        url = "https://iisc.ac.in/studentships/aarohan-quantum"
+        url = "https://example-institute.ac.in/studentships/aarohan-quantum"
         seeds, _r, waiting = bs.generate([item], {dl.item_key(item): url})
         self.assertEqual(waiting, [])
         self.assertEqual([s["official_url"] for s in seeds["research"]], [url])
