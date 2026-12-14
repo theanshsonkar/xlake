@@ -1402,8 +1402,64 @@ def _recruitee(token: str) -> BoardResult:
     return r
 
 
+KEKA_GUID_RE = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+                          r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
+# Keka's page for a careers site the company made private (Content/403.html).
+KEKA_PRIVATE_RE = re.compile(r"<title>\s*Forbidden Access\s*</title>", re.I)
+_KEKA_PORTAL_RE = re.compile(
+    r"<meta\s+name=[\"']portalName[\"']\s+content=[\"']([A-Za-z0-9_-]+)[\"']", re.I)
+
+
+def keka_job_urls(host: str, token: str, shell: str) -> List[str]:
+    """Jobs-JSON URLs to try, in order, for one Keka careers shell ([] if none).
+
+    Keka serves two careers templates on the same /careers/ URL:
+      - the older Angular shell carries the board GUID; its jobs are at
+        /careers/api/embedjobs/{portal}/active/{guid} (portal "default" or the token)
+      - the 2026 template (cdn.keka.com/careers/v/2026) has no GUID; its script
+        reads /careers/api/jobs/{portal}/active, the portal being the page's
+        portalName meta ("" means "default")
+    A shell with both signs gets both, GUID first (the long-proven endpoint).
+    """
+    urls: List[str] = []
+    m = re.search(r"/ats/documents/([0-9a-fA-F-]{36})/", shell)
+    if not m:
+        m = re.search(r"embedjobs/js/([0-9a-fA-F-]{36})", shell)
+    guid = m.group(1) if m else None
+    if not guid:
+        g = KEKA_GUID_RE.search(shell)
+        guid = g.group(0) if g else None
+    if guid:
+        urls += ["{}/careers/api/embedjobs/{}/active/{}".format(host, portal, guid)
+                 for portal in ("default", token)]
+    if re.search(r"""name=["']portalName["']""", shell, re.I):
+        pm = _KEKA_PORTAL_RE.search(shell)
+        urls.append("{}/careers/api/jobs/{}/active".format(
+            host, urllib.parse.quote(pm.group(1) if pm else "default")))
+    return urls
+
+
+def _keka_location(loc) -> str:
+    """Flatten Keka's jobLocations (list of dicts, dict or text) for display."""
+    if isinstance(loc, dict):
+        loc = [loc]
+    if not isinstance(loc, list):
+        return str(loc or "").strip()
+    bits: List[str] = []
+    for x in loc:
+        if isinstance(x, dict):
+            vals = [str(x.get(k) or "").strip()
+                    for k in ("name", "city", "state", "country", "countryName")]
+        else:
+            vals = [str(x or "").strip()]
+        for v in vals:
+            if v and v not in bits:
+                bits.append(v)
+    return " ".join(bits)
+
+
 def _keka(token: str) -> BoardResult:
-    """Keka (India). Two requests: careers shell -> board GUID -> jobs JSON.
+    """Keka (India). Two requests: careers shell -> jobs JSON.
 
     Keka was recorded in the old docs as "no public JSON". That was wrong. The
     old adapter guessed /careers/api/embedjobs and /api/careers/jobs and got the
@@ -1415,6 +1471,14 @@ def _keka(token: str) -> BoardResult:
     portalName is "default" unless the company configured one. The response
     includes the FULL job description inline, so unlike Greenhouse this is one
     request for both the listing and the text.
+
+    Boards moved to Keka's 2026 careers template carry no GUID (they were read as
+    "no_board_guid"); that template's own script reads
+
+        /careers/api/jobs/{portalName}/active
+
+    (robots.txt on every Keka host allows /careers and disallows the rest), with
+    the same job fields. keka_job_urls tells the two apart.
 
     This is the single best source of India early-career roles found so far.
     """
@@ -1430,23 +1494,21 @@ def _keka(token: str) -> BoardResult:
         r.error = "shell_not_text"
         return r
 
-    # The shell fetches its own content fragment; the GUID is the board id.
-    m = re.search(r"/ats/documents/([0-9a-fA-F-]{36})/", shell)
-    if not m:
-        m = re.search(r"embedjobs/js/([0-9a-fA-F-]{36})", shell)
-    if not m:
-        m = re.search(r"([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
-                      r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12})", shell)
-    if not m:
+    if KEKA_PRIVATE_RE.search(shell):
+        # The company switched its careers page off or made it private: Keka
+        # redirects /careers/ to /careers/Content/403.html (served 200). That is
+        # a refusal, so it is reported as one (blocked, 403), never read around.
+        r.status = 403
+        r.error = "careers_private"
+        return r
+    urls = keka_job_urls(host, token, shell)
+    if not urls:
         r.error = "no_board_guid"
         return r
-    guid = m.group(1)
 
     data = None
-    for portal in ("default", token):
-        status, body, err = _request(
-            "{}/careers/api/embedjobs/{}/active/{}".format(host, portal, guid)
-        )
+    for url in urls:
+        status, body, err = _request(url)
         r.status = status
         if not err and isinstance(body, list) and body:
             data = body
@@ -1458,38 +1520,26 @@ def _keka(token: str) -> BoardResult:
         return r
 
     for j in data:
-        loc = j.get("jobLocations") or j.get("location") or ""
-        if isinstance(loc, list):
-            bits = []
-            for x in loc:
-                if isinstance(x, dict):
-                    bits += [
-                        str(x.get(k) or "")
-                        for k in ("name", "city", "state", "country")
-                    ]
-                else:
-                    bits.append(str(x))
-            loc = " ".join(b for b in bits if b)
-        elif isinstance(loc, dict):
-            loc = " ".join(
-                str(loc.get(k) or "") for k in ("name", "city", "state", "country")
-            )
+        if not isinstance(j, dict):
+            continue
+        loc = _keka_location(j.get("jobLocations") or j.get("location") or "")
         jid = str(j.get("id") or "")
+        posted = j.get("createdOn") or j.get("postedOn") or j.get("publishedOn")
         r.postings.append(
             Posting(
                 "keka",
                 token,
                 jid,
                 j.get("title") or "",
-                str(loc).strip(),
+                loc,
                 "{}/careers/jobdetails/{}".format(host, jid),
-                str(j.get("createdOn") or j.get("postedOn") or ""),
+                str(posted or ""),
                 description=(
                     strip_html(j.get("description") or j.get("jobDescription")) or None
                 ),
                 meta=_finish_meta(
-                    _meta(posted_at=jobmeta.to_iso(j.get("createdOn") or j.get("postedOn"))),
-                    j.get("title") or "", None, str(loc).strip()),
+                    _meta(posted_at=jobmeta.to_iso(posted)),
+                    j.get("title") or "", None, loc),
             )
         )
     return r
