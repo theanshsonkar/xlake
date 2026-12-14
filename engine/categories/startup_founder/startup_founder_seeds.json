@@ -237,29 +237,11 @@
   "check_cadence": "daily"
  },
  {
-  "source_id": "startup-thiel-fellowship",
-  "programme_id": "startup-thiel-fellowship",
-  "programme_name": "Thiel Fellowship",
-  "organizer": "Thiel Foundation",
-  "official_url": "https://thielfellowship.org/",
-  "allowed_path_hints": [],
-  "check_cadence": "daily"
- },
- {
   "source_id": "startup-odf-founder-fellowship",
   "programme_id": "startup-odf-founder-fellowship",
   "programme_name": "ODF Founder Fellowship",
   "organizer": "On Deck Founders (ODF)",
   "official_url": "https://joinodf.com/",
-  "allowed_path_hints": [],
-  "check_cadence": "daily"
- },
- {
-  "source_id": "startup-z-fellows",
-  "programme_id": "startup-z-fellows",
-  "programme_name": "Z Fellows",
-  "organizer": "Z Fellows",
-  "official_url": "https://www.zfellows.com/",
   "allowed_path_hints": [],
   "check_cadence": "daily"
  },
@@ -323,15 +305,6 @@
   "programme_name": "gener8tor Accelerators",
   "organizer": "gener8tor",
   "official_url": "https://www.gener8tor.com/",
-  "allowed_path_hints": [],
-  "check_cadence": "daily"
- },
- {
-  "source_id": "startup-south-park-commons",
-  "programme_id": "startup-south-park-commons",
-  "programme_name": "South Park Commons",
-  "organizer": "South Park Commons",
-  "official_url": "https://www.southparkcommons.com/",
   "allowed_path_hints": [],
   "check_cadence": "daily"
  },

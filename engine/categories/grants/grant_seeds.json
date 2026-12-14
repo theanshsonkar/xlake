@@ -1193,84 +1193,6 @@
   "region_hint": "US"
  },
  {
-  "source_id": "grant-emergent-ventures",
-  "programme_id": "grant-emergent-ventures",
-  "programme_name": "Emergent Ventures",
-  "organizer": "Mercatus Center at George Mason University",
-  "official_url": "https://www.mercatus.org/emergent-ventures",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-nsf-graduate-research-fellowship-program",
-  "programme_id": "grant-nsf-graduate-research-fellowship-program",
-  "programme_name": "NSF Graduate Research Fellowship Program",
-  "organizer": "National Science Foundation",
-  "official_url": "https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-nsf-research-experiences-for-undergraduates",
-  "programme_id": "grant-nsf-research-experiences-for-undergraduates",
-  "programme_name": "NSF Research Experiences for Undergraduates",
-  "organizer": "National Science Foundation",
-  "official_url": "https://www.nsf.gov/funding/opportunities/reu-research-experiences-undergraduates",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-nsf-postdoctoral-research-fellowships-in-biology",
-  "programme_id": "grant-nsf-postdoctoral-research-fellowships-in-biology",
-  "programme_name": "NSF Postdoctoral Research Fellowships in Biology",
-  "organizer": "National Science Foundation",
-  "official_url": "https://www.nsf.gov/funding/opportunities/prfb-postdoctoral-research-fellowships-biology",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-nih-ruth-l-kirschstein-nrsa-individual-predoctoral-fellowship-f31",
-  "programme_id": "grant-nih-ruth-l-kirschstein-nrsa-individual-predoctoral-fellowship-f31",
-  "programme_name": "NIH Ruth L. Kirschstein NRSA Individual Predoctoral Fellowship F31",
-  "organizer": "National Institutes of Health",
-  "official_url": "https://grants.nih.gov/funding/activity-codes/F31",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-nih-ruth-l-kirschstein-nrsa-postdoctoral-fellowship-f32",
-  "programme_id": "grant-nih-ruth-l-kirschstein-nrsa-postdoctoral-fellowship-f32",
-  "programme_name": "NIH Ruth L. Kirschstein NRSA Postdoctoral Fellowship F32",
-  "organizer": "National Institutes of Health",
-  "official_url": "https://grants.nih.gov/funding/activity-codes/F32",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
   "source_id": "grant-nih-loan-repayment-programs",
   "programme_id": "grant-nih-loan-repayment-programs",
   "programme_name": "NIH Loan Repayment Programs",
@@ -1284,63 +1206,11 @@
   "region_hint": "US"
  },
  {
-  "source_id": "grant-erc-consolidator-grant",
-  "programme_id": "grant-erc-consolidator-grant",
-  "programme_name": "ERC Consolidator Grant",
-  "organizer": "European Research Council",
-  "official_url": "https://erc.europa.eu/apply-grant/consolidator-grant",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
   "source_id": "grant-erc-proof-of-concept-grant",
   "programme_id": "grant-erc-proof-of-concept-grant",
   "programme_name": "ERC Proof of Concept Grant",
   "organizer": "European Research Council",
   "official_url": "https://erc.europa.eu/apply-grant/proof-concept",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "grant-erc-synergy-grant",
-  "programme_id": "grant-erc-synergy-grant",
-  "programme_name": "ERC Synergy Grant",
-  "organizer": "European Research Council",
-  "official_url": "https://erc.europa.eu/apply-grant/synergy-grant",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "grant-marie-sklodowska-curie-postdoctoral-fellowships",
-  "programme_id": "grant-marie-sklodowska-curie-postdoctoral-fellowships",
-  "programme_name": "Marie Sklodowska-Curie Postdoctoral Fellowships",
-  "organizer": "European Commission",
-  "official_url": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "grant-marie-sklodowska-curie-doctoral-networks",
-  "programme_id": "grant-marie-sklodowska-curie-doctoral-networks",
-  "programme_name": "Marie Sklodowska-Curie Doctoral Networks",
-  "organizer": "European Commission",
-  "official_url": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks",
   "allowed_path_hints": [
    ""
   ],
@@ -1360,45 +1230,6 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "Global"
- },
- {
-  "source_id": "grant-human-frontier-science-program-postdoctoral-fellowships",
-  "programme_id": "grant-human-frontier-science-program-postdoctoral-fellowships",
-  "programme_name": "Human Frontier Science Program Postdoctoral Fellowships",
-  "organizer": "Human Frontier Science Program",
-  "official_url": "https://www.hfsp.org/funding/hfsp-funding/postdoctoral-fellowships",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Global"
- },
- {
-  "source_id": "grant-wellcome-career-development-awards",
-  "programme_id": "grant-wellcome-career-development-awards",
-  "programme_name": "Wellcome Career Development Awards",
-  "organizer": "Wellcome",
-  "official_url": "https://wellcome.org/research-funding/schemes/wellcome-career-development-awards",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Global"
- },
- {
-  "source_id": "grant-alexander-von-humboldt-research-fellowship-for-postdoctoral-researchers",
-  "programme_id": "grant-alexander-von-humboldt-research-fellowship-for-postdoctoral-researchers",
-  "programme_name": "Alexander von Humboldt Research Fellowship for Postdoctoral Researchers",
-  "organizer": "Alexander von Humboldt Foundation",
-  "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/humboldt-research-fellowship",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
  },
  {
   "source_id": "grant-dfg-emmy-noether-programme",
@@ -1427,45 +1258,6 @@
   "region_hint": "Canada"
  },
  {
-  "source_id": "grant-nserc-postgraduate-scholarships-doctoral",
-  "programme_id": "grant-nserc-postgraduate-scholarships-doctoral",
-  "programme_name": "NSERC Postgraduate Scholarships Doctoral",
-  "organizer": "NSERC",
-  "official_url": "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-graduate-research-scholarship-doctoral-program",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "grant-jsps-postdoctoral-fellowships-for-research-in-japan",
-  "programme_id": "grant-jsps-postdoctoral-fellowships-for-research-in-japan",
-  "programme_name": "JSPS Postdoctoral Fellowships for Research in Japan",
-  "organizer": "Japan Society for the Promotion of Science",
-  "official_url": "https://www.jsps.go.jp/english/e-fellow/index.html",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Asia"
- },
- {
-  "source_id": "grant-jsps-summer-program",
-  "programme_id": "grant-jsps-summer-program",
-  "programme_name": "JSPS Summer Program",
-  "organizer": "Japan Society for the Promotion of Science",
-  "official_url": "https://www.jsps.go.jp/english/e-fellow/e-summer/index.html",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Asia"
- },
- {
   "source_id": "grant-jsps-grants-in-aid-for-scientific-research-kakenhi",
   "programme_id": "grant-jsps-grants-in-aid-for-scientific-research-kakenhi",
   "programme_name": "JSPS Grants-in-Aid for Scientific Research KAKENHI",
@@ -1477,19 +1269,6 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "Asia"
- },
- {
-  "source_id": "grant-shuttleworth-foundation-fellowship",
-  "programme_id": "grant-shuttleworth-foundation-fellowship",
-  "programme_name": "Shuttleworth Foundation Fellowship",
-  "organizer": "Shuttleworth Foundation",
-  "official_url": "https://www.shuttleworthfoundation.org/fellows/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Global"
  },
  {
   "source_id": "grant-awesome-foundation-boston-chapter",
@@ -1531,45 +1310,6 @@
   "region_hint": "US"
  },
  {
-  "source_id": "grant-sloan-research-fellowships",
-  "programme_id": "grant-sloan-research-fellowships",
-  "programme_name": "Sloan Research Fellowships",
-  "organizer": "Alfred P. Sloan Foundation",
-  "official_url": "https://sloan.org/fellowships",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-packard-fellowships-for-science-and-engineering",
-  "programme_id": "grant-packard-fellowships-for-science-and-engineering",
-  "programme_name": "Packard Fellowships for Science and Engineering",
-  "organizer": "David and Lucile Packard Foundation",
-  "official_url": "https://www.packard.org/approach/fellowships-for-science-engineering/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-echoing-green-fellowship",
-  "programme_id": "grant-echoing-green-fellowship",
-  "programme_name": "Echoing Green Fellowship",
-  "organizer": "Echoing Green",
-  "official_url": "https://echoinggreen.org/fellowship/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Global"
- },
- {
   "source_id": "grant-skoll-awards",
   "programme_id": "grant-skoll-awards",
   "programme_name": "Skoll Awards",
@@ -1583,76 +1323,11 @@
   "region_hint": "Global"
  },
  {
-  "source_id": "grant-ashoka-fellowship",
-  "programme_id": "grant-ashoka-fellowship",
-  "programme_name": "Ashoka Fellowship",
-  "organizer": "Ashoka",
-  "official_url": "https://www.ashoka.org/en-us/program/ashoka-fellowship",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Global"
- },
- {
   "source_id": "grant-sigma-xi-grants-in-aid-of-research",
   "programme_id": "grant-sigma-xi-grants-in-aid-of-research",
   "programme_name": "Sigma Xi Grants in Aid of Research",
   "organizer": "Sigma Xi",
   "official_url": "https://www.sigmaxi.org/programs/grants-in-aid-of-research",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-microsoft-research-phd-fellowship",
-  "programme_id": "grant-microsoft-research-phd-fellowship",
-  "programme_name": "Microsoft Research PhD Fellowship",
-  "organizer": "Microsoft Research",
-  "official_url": "https://www.microsoft.com/en-us/research/academic-program/phd-fellowship/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-google-phd-fellowship",
-  "programme_id": "grant-google-phd-fellowship",
-  "programme_name": "Google PhD Fellowship",
-  "organizer": "Google Research",
-  "official_url": "https://research.google/programs-and-events/phd-fellowship/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-nvidia-graduate-fellowship-program",
-  "programme_id": "grant-nvidia-graduate-fellowship-program",
-  "programme_name": "Nvidia Graduate Fellowship Program",
-  "organizer": "NVIDIA",
-  "official_url": "https://research.nvidia.com/graduate-fellowships",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-qualcomm-innovation-fellowship",
-  "programme_id": "grant-qualcomm-innovation-fellowship",
-  "programme_name": "Qualcomm Innovation Fellowship",
-  "organizer": "Qualcomm",
-  "official_url": "https://www.qualcomm.com/research/university-relations/innovation-fellowship",
   "allowed_path_hints": [
    ""
   ],
@@ -1685,45 +1360,6 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "US"
- },
- {
-  "source_id": "grant-neo-scholars",
-  "programme_id": "grant-neo-scholars",
-  "programme_name": "Neo Scholars",
-  "organizer": "Neo",
-  "official_url": "https://neo.com/scholars",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-dorm-room-fund",
-  "programme_id": "grant-dorm-room-fund",
-  "programme_name": "Dorm Room Fund",
-  "organizer": "Dorm Room Fund",
-  "official_url": "https://www.dormroomfund.com/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-sovereign-tech-fellowship",
-  "programme_id": "grant-sovereign-tech-fellowship",
-  "programme_name": "Sovereign Tech Fellowship",
-  "organizer": "Sovereign Tech Agency",
-  "official_url": "https://www.sovereign.tech/programs/fellowship",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
  },
  {
   "source_id": "grant-sovereign-tech-resilience",
@@ -1770,19 +1406,6 @@
   "programme_name": "Wikimedia Research Fund",
   "organizer": "Wikimedia Foundation",
   "official_url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Global"
- },
- {
-  "source_id": "grant-processing-foundation-fellowships",
-  "programme_id": "grant-processing-foundation-fellowships",
-  "programme_name": "Processing Foundation Fellowships",
-  "organizer": "Processing Foundation",
-  "official_url": "https://processingfoundation.org/programs/fellowships/",
   "allowed_path_hints": [
    ""
   ],
@@ -2012,19 +1635,6 @@
   "region_hint": "Global"
  },
  {
-  "source_id": "grant-wellcome-phd-fellowships-for-health-professionals",
-  "programme_id": "grant-wellcome-phd-fellowships-for-health-professionals",
-  "programme_name": "Wellcome PhD Fellowships for Health Professionals",
-  "organizer": "Wellcome",
-  "official_url": "https://wellcome.org/research-funding/schemes/phd-fellowships-health-professionals",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Global"
- },
- {
   "source_id": "grant-wellcome-springboard-awards",
   "programme_id": "grant-wellcome-springboard-awards",
   "programme_name": "Wellcome Springboard Awards",
@@ -2077,76 +1687,11 @@
   "region_hint": "Europe"
  },
  {
-  "source_id": "grant-msca-staff-exchanges",
-  "programme_id": "grant-msca-staff-exchanges",
-  "programme_name": "MSCA Staff Exchanges",
-  "organizer": "European Commission",
-  "official_url": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/staff-exchanges",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "grant-msca-cofund",
-  "programme_id": "grant-msca-cofund",
-  "programme_name": "MSCA COFUND",
-  "organizer": "European Commission",
-  "official_url": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/cofund",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
   "source_id": "grant-mitacs-accelerate-entrepreneur",
   "programme_id": "grant-mitacs-accelerate-entrepreneur",
   "programme_name": "Mitacs Accelerate Entrepreneur",
   "organizer": "Mitacs",
   "official_url": "https://www.mitacs.ca/our-programs/accelerate-entrepreneur/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "grant-mitacs-globalink-graduate-fellowship",
-  "programme_id": "grant-mitacs-globalink-graduate-fellowship",
-  "programme_name": "Mitacs Globalink Graduate Fellowship",
-  "organizer": "Mitacs",
-  "official_url": "https://www.mitacs.ca/our-programs/globalink-graduate-fellowship/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "grant-mitacs-accelerate-fellowship",
-  "programme_id": "grant-mitacs-accelerate-fellowship",
-  "programme_name": "Mitacs Accelerate Fellowship",
-  "organizer": "Mitacs",
-  "official_url": "https://www.mitacs.ca/our-programs/accelerate-fellowship/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "grant-mitacs-canadian-science-policy-fellowship",
-  "programme_id": "grant-mitacs-canadian-science-policy-fellowship",
-  "programme_name": "Mitacs Canadian Science Policy Fellowship",
-  "organizer": "Mitacs",
-  "official_url": "https://www.mitacs.ca/our-programs/canadian-science-policy-fellowship/",
   "allowed_path_hints": [
    ""
   ],
@@ -2181,115 +1726,11 @@
   "region_hint": "Canada"
  },
  {
-  "source_id": "grant-banting-postdoctoral-fellowships",
-  "programme_id": "grant-banting-postdoctoral-fellowships",
-  "programme_name": "Banting Postdoctoral Fellowships",
-  "organizer": "Government of Canada",
-  "official_url": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
   "source_id": "grant-nsf-doctoral-dissertation-research-improvement",
   "programme_id": "grant-nsf-doctoral-dissertation-research-improvement",
   "programme_name": "NSF Doctoral Dissertation Research Improvement",
   "organizer": "National Science Foundation",
   "official_url": "https://www.nsf.gov/funding/opportunities/doctoral-dissertation-research-improvement-grants/5330/5544",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-nsf-convergence-accelerator",
-  "programme_id": "grant-nsf-convergence-accelerator",
-  "programme_name": "NSF Convergence Accelerator",
-  "organizer": "National Science Foundation",
-  "official_url": "https://www.nsf.gov/funding/initiatives/convergence-accelerator",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-nih-exploratory-developmental-research-grant-r21",
-  "programme_id": "grant-nih-exploratory-developmental-research-grant-r21",
-  "programme_name": "NIH Exploratory Developmental Research Grant R21",
-  "organizer": "National Institutes of Health",
-  "official_url": "https://grants.nih.gov/funding/activity-codes/R21",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-nih-small-research-grant-r03",
-  "programme_id": "grant-nih-small-research-grant-r03",
-  "programme_name": "NIH Small Research Grant R03",
-  "organizer": "National Institutes of Health",
-  "official_url": "https://grants.nih.gov/funding/activity-codes/R03",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-nih-academic-research-enhancement-award",
-  "programme_id": "grant-nih-academic-research-enhancement-award",
-  "programme_name": "NIH Academic Research Enhancement Award",
-  "organizer": "National Institutes of Health",
-  "official_url": "https://grants.nih.gov/funding/activity-codes/R15",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-ndseg-fellowship",
-  "programme_id": "grant-ndseg-fellowship",
-  "programme_name": "NDSEG Fellowship",
-  "organizer": "U.S. Department of Defense",
-  "official_url": "https://ndseg.sysplus.com/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-hertz-fellowship",
-  "programme_id": "grant-hertz-fellowship",
-  "programme_name": "Hertz Fellowship",
-  "organizer": "Fannie and John Hertz Foundation",
-  "official_url": "https://www.hertzfoundation.org/hertz-fellowship/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "grant-paul-and-daisy-soros-fellowships-for-new-americans",
-  "programme_id": "grant-paul-and-daisy-soros-fellowships-for-new-americans",
-  "programme_name": "Paul and Daisy Soros Fellowships for New Americans",
-  "organizer": "Paul and Daisy Soros Fellowships",
-  "official_url": "https://pdsoros.org/",
   "allowed_path_hints": [
    ""
   ],
