@@ -445,6 +445,21 @@ class CountryTest(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+class ListedLocationTest(unittest.TestCase):
+    def test_workday_primary_location_from_url(self):
+        u = "https://intel.wd1.myworkdayjobs.com/External/job/India-Bengaluru/Engineer_JR1"
+        self.assertEqual(roles.listed_location("2 Locations", u), "India Bengaluru")
+        self.assertEqual(roles.listed_location("Bengaluru", u), "Bengaluru")  # a stated location is kept
+        self.assertEqual(roles.listed_location("2 Locations", "https://example.com/job/India/1"), "2 Locations")
+        self.assertEqual(roles.listed_location(None, None), "")
+
+    def test_job_country(self):
+        self.assertEqual(roles.job_country({"location": "Chennai, IN", "location_bucket": "us_located"}), "IN")
+        self.assertEqual(roles.job_country({"location": "", "location_bucket": "india_remote"}), "IN")
+        self.assertEqual(roles.job_country({"location": "", "platform": "keka"}), "IN")
+        self.assertIsNone(roles.job_country({"location": "2 Locations"}))
+
+
 class FactsTest(unittest.TestCase):
     def test_facts(self):
         row = {"title": "Backend Developer - Freshers", "location": "Bangalore (Hybrid)", "level": None}

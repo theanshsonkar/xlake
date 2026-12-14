@@ -46,8 +46,10 @@ words such as AI, IT, data, network, a bare "Engineer"), `level`
 plus the audience tags `early_career` (only when the seniority is entry and the board said junior/entry/new grad) and
 `undergrad`), `workplace` (onsite/hybrid/remote: a structured board value first, then the location and title text; a
 plain city is not onsite) and `city` (one canonical name: Bengaluru, Gurugram, Mumbai, Delhi-NCR only when nothing
-more specific is named; a city whose country disagrees with the row's country is dropped). A job's `country` is the
-sweep's US/India bucket, else `roles.country_of(location)` (India words first, then country names and ISO codes, US
+more specific is named; a city whose country disagrees with the row's country is dropped). A job's `country` (`roles.job_country`) is the
+sweep's US/India bucket rule (`filters.location_bucket`) as it reads the location now, else the bucket stored at sweep time
+(a stored bucket goes stale when the rule is fixed and the board is not re-read), else `roles.country_of(location)`;
+a Workday "N Locations" posting reads its primary location from its own posting URL (`.../job/Bangalore-India/...`) (India words first, then country names and ISO codes, US
 board shapes such as "Plano, TX", "KS - Topeka", a ZIP, then regions and known cities; parts naming different
 countries give none). Other types leave `family`/`city` empty.
 Tech-first serving (owner decision 2026-12-13): a job or internship whose family is not in `roles.TECH_FAMILIES` is

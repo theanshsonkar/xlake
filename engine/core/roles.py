@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+import urllib.parse
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from core import filters, jobmeta, quality
@@ -884,6 +885,37 @@ def country_of(location: Optional[str]) -> Optional[str]:
 # --------------------------------------------------------------------------- #
 # One row
 # --------------------------------------------------------------------------- #
+_BUCKET_COUNTRY = {filters.US_LOCATED: "US", filters.US_REMOTE: "US",
+                   filters.INDIA_LOCATED: "IN", filters.INDIA_REMOTE: "IN"}
+# Workday lists a posting with several locations as "N Locations"; its own posting
+# URL still names the primary one (".../job/Bangalore-India/Title_R123").
+_MULTI_LOCATIONS = re.compile(r"^\s*\d+\s+locations?\s*$", re.I)
+_WORKDAY_JOB_SLUG = re.compile(r"^https?://[^/]*\.myworkdayjobs\.com/(?:[^/]+/)*job/([^/?#]+)/[^/?#]+")
+
+
+def listed_location(location: Optional[str], url: Optional[str]) -> str:
+    """The location text a posting states: its location, or, for a Workday "N Locations"
+    posting, the primary location its own posting URL names ("Bangalore India")."""
+    loc = str(location or "")
+    if _MULTI_LOCATIONS.match(loc):
+        m = _WORKDAY_JOB_SLUG.match(str(url or ""))
+        if m:
+            return " ".join(urllib.parse.unquote(m.group(1)).replace("-", " ").split())
+    return loc
+
+
+def job_country(row: dict) -> Optional[str]:
+    """ISO-2 country of a job or internship lake row: the sweep's US/India bucket
+    (filters.location_bucket) as the rule reads the row's location now, else the bucket
+    stored when it was swept (it also carries the sweep's India-source hint), else
+    ``country_of``. A stored bucket goes stale when the rule is fixed ("Hyderabad -
+    Phoenix Aquila, India" was once bucketed US) and the board is not re-read."""
+    loc = listed_location(row.get("location"), row.get("url"))
+    hint = filters.india_hint(row.get("platform") or "", row.get("url") or "", row.get("company_domain") or "")
+    return (_BUCKET_COUNTRY.get(filters.location_bucket(loc, hint))
+            or _BUCKET_COUNTRY.get(row.get("location_bucket")) or country_of(loc))
+
+
 def facts(row: dict, country: Optional[str] = None, record_type: Optional[str] = None) -> Dict[str, Optional[str]]:
     """{family, level, workplace, city} for one job or internship lake row.
     ``country``: the row's served ISO-2 country (guards the city).

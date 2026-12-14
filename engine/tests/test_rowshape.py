@@ -78,6 +78,24 @@ class RowShapeTest(unittest.TestCase):
         # the bucket still wins when it names a country
         self.assertEqual(to_standard(job(location="Remote", location_bucket="india_remote"))["country"], "IN")
 
+    def test_job_country_reads_the_location_rule_now_not_a_stale_bucket(self):
+        # bucketed US before the Phoenix Aquila fix; the board was not re-read since
+        s = to_standard(job(location="Hyderabad - Phoenix Aquila, India", location_bucket="us_located"))
+        self.assertEqual((s["country"], s["city"]), ("IN", "Hyderabad"))
+        self.assertEqual(to_standard(job(location="Austin, TX", location_bucket="us_located"))["country"], "US")
+
+    def test_workday_multi_location_country_from_its_posting_url(self):
+        wd = "https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/Bangalore-India/Software-Engineer_R123"
+        s = to_standard(job(location="2 Locations", location_bucket="global_hiring", url=wd, platform="workday"))
+        self.assertEqual(s["country"], "IN")
+        self.assertEqual(s["location"], "2 Locations")  # the stated location is kept as the board wrote it
+        us = "https://x.wd1.myworkdayjobs.com/Ext/job/Indiana---Indianapolis/Engineer_R1"
+        self.assertNotEqual(to_standard(job(location="3 Locations", location_bucket="global_hiring",
+                                            url=us, platform="workday"))["country"], "IN")
+        # only a Workday posting URL is read, and only for an "N Locations" location
+        gh = "https://boards.greenhouse.io/acme/jobs/Bangalore-India/1"
+        self.assertIsNone(to_standard(job(location="2 Locations", location_bucket="global_hiring", url=gh))["country"])
+
     def test_early_career_never_looser(self):
         # entry from the title alone ("Associate") is a level, not the old early_career tag
         s = to_standard(job(title="Associate Analyst"))

@@ -61,7 +61,6 @@ _COUNTRIES = {
     "portugal": "PT", "belgium": "BE", "austria": "AT", "indonesia": "ID", "philippines": "PH",
     "pakistan": "PK", "bangladesh": "BD", "sri lanka": "LK", "nepal": "NP", "egypt": "EG",
 }
-_BUCKET_COUNTRY = {"us_located": "US", "us_remote": "US", "india_located": "IN", "india_remote": "IN"}
 
 _EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 _PHONE_RE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
@@ -350,7 +349,7 @@ def map_job(row: dict) -> Dict[str, Any]:
     org = real_org(_first(row.get("company_display_name"), row.get("company_name")))
     logo = clean_logo(_first(row.get("logo_url"), jobmeta.favicon_logo(row.get("company_domain"))))
     amount = _number(_first(row.get("salary_min"), row.get("salary_max")))
-    country = _BUCKET_COUNTRY.get(row.get("location_bucket")) or roles.country_of(row.get("location"))
+    country = roles.job_country(row)
     role = roles.facts(row, country, ps.record_type(row))
     return {
         "org": org, "logo": logo, "url": url, "apply_url": url,
