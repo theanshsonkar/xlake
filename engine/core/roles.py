@@ -177,7 +177,7 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"atencion\s+al\s+cliente|servicio\s+al\s+cliente|service\s+client\w*|kundenservice|kundenbetreuer\w*",
         r"カスタマーサクセス|カスタマーサポート|客服|客户成功")),
     ("sales", _rx(
-        r"sales\w*|telesales|wholesaler\w*|kam|promotor\w*|promoter|account\s+(?:representative|specialist|manger)|venta|vendita|venditor\w*|"
+        r"sales(?!force)\w*|telesales|wholesaler\w*|kam|promotor\w*|promoter|account\s+(?:representative|specialist|manger)|venta|vendita|venditor\w*|"
         r"\w*pharmaceutical\s+rep\w*|medical\s+rep(?:resentative)?|on\s+premise\s+representative|πωλησ\w*|vendas|handelsvertreter\w*|project\s+developer|business\s+developer|account\s+executive|ae|sdr|bdr|business\s+development|biz\s*dev|bd\s+(?:executive|manager|associate)|"
         r"presales|pre-?sales|solutions?\s+(?:engineer|consultant|architect|specialist)|sales\s+engineer|"
         r"inside\s+sales|lead\s+generation|key\s+account\w*|territory\s+manager|channel\s+partner\w*|"
@@ -238,7 +238,7 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"waiter|waitress|waiter\s*/\s*tress|(?:food|banquet|restaurant|cocktail)\s+server|^server$|bartender|barista|chef(?!\s+de\s+(?:departement|projet|produit|service|equipe|mission))|cook|sous\s+chef|kitchen|culinary|"
         r"housekeep\w*|room\s+attendant|front\s+desk|receptionist|concierge|guest\s+(?:relations|services|experience)|"
         r"host(?:ess)?|hotel|restaurant|retail|store\s+(?:associate|manager|assistant)|shop\s+assistant|cashier|"
-        r"beauty\s+(?:consultant|advisor)|merchandis\w*|magasin|outfitter|apparel|stock\s*room|shopper|clothing|porter|attendant|rezeption\w*|(?:bakery|sushi|produce|deli|grocery|meat|seafood|floral|dairy|frozen)\s+(?:foods?\s+)?(?:clerk|associate|manager|team\s+member)|cake\s+decorator|stocker|stocking|store\s+supervisor|shift\s+supervisor|restaurant\s+team\s+member|team\s+member|crew\s+member|sales\s+assistant|stylist|cabin\s+crew|flight\s+attendant|"
+        r"beauty\s+(?:consultant|advisor)|merchandis\w*|magasin|outfitter|apparel|stock\s*room|shopper|clothing|porter|attendant|rezeption\w*|(?:bakery|sushi|produce|deli|grocery|meat|seafood|floral|dairy|frozen)\s+(?:foods?\s+)?(?:clerk|associate|manager|team\s+member)|cake\s+decorator|stocker|stocking|store\s+supervisor|shift\s+supervisor|restaurant\s+team\s+member|(?<!dev\s)(?<!agile\s)(?<!project\s)(?<!scrum\s)team\s+member|crew\s+member|sales\s+assistant|stylist|cabin\s+crew|flight\s+attendant|"
         r"camarer[oa]|cocinero|kellner\w*|koch|serveur\w*|cuisinier\w*",
         r"接客|店員|服务员|販売")),
     ("research_science", _rx(
@@ -371,6 +371,26 @@ _DEPT_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = tuple(
 _DEPT_GENERIC = re.compile(r"\b(?:engineering|r&d|technology|tech|product\s+development)\b")
 
 
+# The title's head: the part before the first separator that starts a qualifier
+# (" - ", " – ", ",", "(", "|", ":", " / ").
+_HEAD_SPLIT = re.compile(r"\s+[-–—|/]\s*|\s*[,(|:\[]\s*|[-–—]\s+")
+
+
+# A head decides only when it names a role noun itself: a company or product prefix
+# ("Tencent Cloud - Sales Representative") or a bare word ("Coder - Outpatient") does not.
+_HEAD_ROLE = re.compile(
+    r"\b(?:\w*engineer\w*|developer|programmer|scientist|designer|architect|analyst|administrator|tester|"
+    r"owner|researcher|physicist|technologist|sde|swe|sdet|devops|sre|mts|member\s+of\s+(?:the\s+)?technical\s+staff)\b")
+
+
+def _rule_family(t: str) -> Optional[str]:
+    """The first strong title rule matching the folded text, or None."""
+    for fam, rx in _FAMILY_RULES:
+        if rx.search(t):
+            return fam
+    return None
+
+
 def row_family(row: dict) -> str:
     """The family of one job or internship lake row (its title, then its board department)."""
     return family_of(row.get("title") or "", row.get("team") or row.get("department"))
@@ -385,9 +405,17 @@ def family_of(title: Optional[str], department: Optional[str] = None) -> str:
     """The role family named by the title; else by the department; else by a weak
     technical word in the title (``_WEAK_RULES``); else ``other``."""
     t = fold(title)
-    for fam, rx in _FAMILY_RULES:
-        if rx.search(t):
-            return fam
+    fam = _rule_family(t)
+    if fam is not None:
+        if fam not in TECH_FAMILIES:
+            # A qualifier after the role ("Software Engineer - DTI Marketing", "Platform
+            # Engineer, Finance Systems") names the team, not the job: when the title's
+            # head names a tech role outright, the head decides.
+            head = _HEAD_SPLIT.split(t, 1)[0]
+            head_fam = _rule_family(head) if head != t and _HEAD_ROLE.search(head) else None
+            if head_fam in TECH_FAMILIES:
+                return head_fam
+        return fam
     d = fold(department)
     if d:
         for fam, rx in _DEPT_RULES:

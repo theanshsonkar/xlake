@@ -267,6 +267,20 @@ TITLES = [
     ("Helfer in der Paketzustellung (m/w/d)", "skilled_trades", None),
     ("Trust & Safety Specialist", "operations", None),
     ("Agent logistique (réception/expédition) H/F", "operations", None),
+    # a qualifier after a tech role names the team, not the job; "Salesforce" is a product
+    ("Associate Software Engineer - DTI Marketing", "sde_general", "entry"),
+    ("Software Engineer – Operations Software Automation", "sde_general", None),
+    ("Platform Engineer, Finance Systems", "devops_sre_cloud", None),
+    ("Backend Engineer, Banking", "sde_backend", None),
+    ("Salesforce Developer", "sde_general", None),
+    ("Software Engineer I - Salesforce Developer", "sde_general", "entry"),
+    ("FBS Agile Dev Team Member II- Java Full Stack Developer", "sde_fullstack", "mid"),
+    ("Technical Recruiter - Software Engineers", "hr_people", None),
+    ("Sales Engineer - Software", "sales", None),
+    ("Tencent Cloud - Associate Sales Representative", "sales", "entry"),
+    ("Coder - Outpatient Surgical", "healthcare", None),
+    ("Restaurant Team Member", "hospitality_retail", None),
+    ("Salesforce Account Executive", "sales", None),
 ]
 
 
