@@ -36,6 +36,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-asia-thailand-tica": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "scholarship-asu": {
   "outcome": "found",
   "checked_on": "2026-12-12",
@@ -47,6 +53,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-aus-sydney-intl": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-aus-uq": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "scholarship-australia-awards": {
@@ -69,8 +87,8 @@
  },
  "scholarship-cfl-scholarship": {
   "outcome": "found",
-  "checked_on": "2026-12-13",
-  "retry_after": "2026-12-14",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
   "method": 2,
   "url": "https://www.jkcf.org/our-scholarships/young-scholars-program/how-to-apply/"
  },
@@ -110,10 +128,22 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "scholarship-daad-country-related-cooperation-programme-with-argentina-alearg": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "scholarship-daad-epos": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "scholarship-daad-government-scholarships-programme-oman": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "scholarship-davidson": {
@@ -122,6 +152,102 @@
   "retry_after": "2026-12-13",
   "method": 2,
   "url": "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/eligibility/how-to-apply/"
+ },
+ "scholarship-de-baden-w-rttemberg-stiftung-the-baden-w-rttemberg-stipendium": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-bayhost-btha-bavaria-s-annual-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-bayhost-btha-scholarships-for-language-and-short-courses-for": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-bayhost-scholarships-for-students-and-young-academics-from-c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-catholic-academic-exchange-service-kaad-scholarship-programm": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-cusanuswerk-undergraduate-and-postgraduate-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-foundation-of-german-business-sdw-academic-study-sponsorship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-gerda-henkel-foundation-phd-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-german-bundestag-international-parliamentary-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-german-bundestag-international-parliamentary-scholarships-pr": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-german-czech-fund-for-the-future-grants-for-study-stays-of-g": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-hanns-seidel-foundation-phd-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-international-scholarship-programme-of-the-avicenna-studienw": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-munich-aerospace-phd-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-state-of-bavaria-max-weber-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-universit-t-hamburg-merit-scholarships-for-international-stu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
  },
  "scholarship-dod-cyber": {
   "outcome": "not_found",
@@ -141,6 +267,95 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-emjm-amase": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-cyber": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-emsex": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://www.emsex.eu/admissions-applications"
+ },
+ "scholarship-emjm-euroculture": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-jmpmb-community": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-maia": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-me3-4s": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://www.imt-atlantique.fr/en/study/masters/emjmd/me3-4s/apply-me3-4s"
+ },
+ "scholarship-emjm-murcs-plus": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://murcs.eu/how-to-apply/application/"
+ },
+ "scholarship-emjm-quanteem-plus": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-repic": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-sdsi": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-tpti": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://www.tpti.eu/en/apply/apply"
+ },
+ "scholarship-emjm-waves-plus": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarship-emjm-wocc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "scholarship-erasmus-catalogue": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -151,6 +366,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-10",
   "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "scholarship-eu-deutschlandstipendium": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-eu-studienstiftung": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "scholarship-finland-fgs": {
@@ -229,6 +456,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-in-iccr": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-in-ugc-ishan-uday": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "scholarship-jasso": {
@@ -484,6 +723,24 @@
   "method": 2,
   "url": "https://www.osfa.illinois.edu/veteran-education-benefits/important-information/"
  },
+ "scholarship-uk-birmingham-global-masters": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-uk-exeter-global-excellence": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-uk-strathclyde-intl": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "scholarship-unc-schol": {
   "outcome": "blocked",
   "checked_on": "2026-12-14",
@@ -495,6 +752,30 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-us-hsf-scholar": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-us-imagine-america": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-us-mo-a-plus": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-us-mo-bright-flight": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "scholarship-utaustin": {
