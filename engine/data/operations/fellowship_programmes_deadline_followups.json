@@ -24,6 +24,24 @@
   "method": 2,
   "url": "https://aif.org/fellowship/apply-for-service-in-us/"
  },
+ "fellowship-anrf-national-post-doctoral-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-anrf-overseas-visiting-doctoral-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-anrf-teachers-associateship-for-research-excellence": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "fellowship-apple-scholars": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -36,11 +54,30 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-asm-iusstf-indo-u-s-professorship-in-microbiology": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "fellowship-atlantic": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "fellowship-bhaskara-advanced-solar-energy-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-bhavan-fellowship": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "fail_count": 1
  },
  "fellowship-boren-awards": {
   "outcome": "found",
@@ -62,6 +99,12 @@
   "retry_after": "2026-12-10",
   "method": 2,
   "url": "https://www.gatescambridge.org/apply/timeline/"
+ },
+ "fellowship-capes-humboldt-research-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
  },
  "fellowship-carnegie-corporation-fellows": {
   "outcome": "not_found",
@@ -118,6 +161,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-doe-nnsa-laboratory-residency-graduate-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "fellowship-drk": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -160,10 +209,23 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "fellowship-eso-fellowship": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "fail_count": 1
+ },
  "fellowship-eth-ai-doctoral": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-feodor-lynen-research-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "fellowship-foresight-fellowship": {
@@ -178,6 +240,18 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-fulbright-commission-uk-us-scholar-awards": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-fulbright-global-scholar-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "fellowship-fulbright-us-student": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -190,6 +264,25 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-georg-forster-research-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-global-good-fund-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-global-health-corps-fellowship": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "fail_count": 1
+ },
  "fellowship-google-deepmind": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -200,6 +293,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-harvard-data-science-initiative-postdoctoral-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "fellowship-helen-hay-whitney": {
@@ -237,6 +336,19 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-indo-u-s-fellowship-for-women-in-stemm": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "fail_count": 1
+ },
+ "fellowship-iusstf-american-physical-society-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "fellowship-jn-tata": {
@@ -297,6 +409,12 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "fellowship-mercator-fellowship-on-international-affairs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "fellowship-microsoft-india": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -340,6 +458,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-netherlands-institute-for-advanced-study-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "fellowship-nieman-fellowship": {
   "outcome": "found",
   "checked_on": "2026-12-08",
@@ -350,6 +474,32 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-nsf-astronomy-and-astrophysics-postdoctoral-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-nsf-earth-sciences-postdoctoral-fellowships": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "fail_count": 1
+ },
+ "fellowship-nsf-mps-ascend-postdoctoral-research-fellowships": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "fail_count": 1
+ },
+ "fellowship-nsf-ocean-sciences-postdoctoral-research-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "fellowship-obama-leaders": {
@@ -380,6 +530,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
+ },
+ "fellowship-owsd-early-career-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-owsd-phd-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
  },
  "fellowship-packard": {
   "outcome": "found",
@@ -437,6 +599,31 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-raeng-1851-enterprise-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-ramanujan-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-rc1851-brunel-fellowship": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://royalcommission1851.org/brunel-fellowship-frequently-asked-questions"
+ },
+ "fellowship-rc1851-research-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "fellowship-recurse": {
   "outcome": "found",
   "checked_on": "2026-12-13",
@@ -450,10 +637,58 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-robert-bosch-academy-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-royal-society-career-development-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-royal-society-faraday-discovery-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-royal-society-industry-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-royal-society-jsps-postdoctoral-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-royal-society-kan-tong-po-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-royal-society-leverhulme-trust-senior-research-fellowsh": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "fellowship-royal-society-newton": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
   "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "fellowship-schmidt-ai-in-science-postdoctoral-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "fellowship-schmidt-ai2050": {
@@ -475,11 +710,30 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-serb-power-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-serb-power-mobility": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "fellowship-simons-society-fellows": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "fellowship-smith-fellows": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://www.smithfellows.org/join-us"
  },
  "fellowship-soros": {
   "outcome": "found",
@@ -499,6 +753,13 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-09",
   "url": "https://vpge.stanford.edu/fellowships-funding/RAISE/application"
+ },
+ "fellowship-tarbell-fellowship": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://www.tarbellcenter.org/careers"
  },
  "fellowship-teach-for-all": {
   "outcome": "not_found",
@@ -536,6 +797,12 @@
   "retry_after": "2026-12-10",
   "method": 2,
   "url": "https://www.truman.gov/apply/applying/important-dates"
+ },
+ "fellowship-water-advanced-research-and-innovation-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
  },
  "fellowship-yseali": {
   "outcome": "not_found",
