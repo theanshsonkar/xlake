@@ -183,6 +183,12 @@
   "retry_after": "2026-12-09",
   "url": "https://www.embl.org/about/info/embl-international-phd-programme/application/"
  },
+ "research-embo-scientific-exchange-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "research-epa-orise": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -205,6 +211,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-graduate-research-opportunities-worldwide-india": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-harvard-seas-summer-research-programs-for-undergraduate": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "research-hbcse-nius": {
@@ -505,6 +523,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-iia-summer-internship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "research-iitk-surge": {
   "outcome": "found",
   "checked_on": "2026-12-08",
@@ -523,10 +547,65 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-imsc-summer-research-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-imsc-visiting-student-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-ista-internships": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://phd.pages.ista.ac.at/apply/"
+ },
+ "research-iusstf-research-internships-in-science-and-engineering": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-jncasr-graduate-research-internship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-jncasr-north-east-summer-research-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-jncasr-project-oriented-biological-education": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-jncasr-short-term-visiting-students-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "research-jncasr-srfp-node": {
   "outcome": "not_found",
   "checked_on": "2026-12-13",
   "retry_after": "2026-12-27",
+  "method": 2
+ },
+ "research-johns-hopkins-apl-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "research-jsps-summer": {
@@ -591,10 +670,28 @@
   "retry_after": "2026-12-27",
   "method": 2
  },
+ "research-nih-academic-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "research-nih-cc-sip": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-nih-graduate-partnerships-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-nih-postbaccalaureate-research-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "research-nist-surf": {
@@ -648,6 +745,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-research-science-institute": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "research-reu-2050828-buee-blog-brooklyn-edu": {
@@ -863,6 +966,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-riken-center-for-brain-science-summer-program": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://cbs.riken.jp/en/summer/apply.html"
+ },
  "research-riken-ipa": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -874,6 +984,25 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "research-s-n-bose-scholars-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-serb-international-research-experience": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-simons-summer-research-program": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://www.stonybrook.edu/simons/apply/index.html"
  },
  "research-spar-research": {
   "outcome": "not_found",
@@ -900,6 +1029,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "research-stony-brook-physics-reu": {
+  "outcome": "found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-15",
+  "method": 2,
+  "url": "https://www.stonybrook.edu/commcms/physics-reu/_includes/apply.php"
  },
  "research-surf-rochester-scholars": {
   "outcome": "found",
