@@ -473,7 +473,18 @@ def build_serving(lake: list, category: str = None, foreign=(), report=None) -> 
     losers = serving_quality.dedupe(cands, foreign)
     for lid, wid in losers.items():
         report[lid] = "duplicate_of:" + wid
-    return [map_row(r) for r in kept if stable_id(r) not in losers]
+    return _one_per_id([map_row(r) for r in kept if stable_id(r) not in losers], report)
+
+
+def _one_per_id(rows: list, report: dict) -> list:
+    """One row per id, the last one winning, as the D1 sync keys them (sync_d1 plan: {id: rec}).
+    Postgres rejects an upsert batch that names an id twice (ON CONFLICT ... a second time)."""
+    out = {}
+    for m in rows:
+        if m["id"] in out:
+            report[m["id"]] = "same_id_rows"
+        out[m["id"]] = m
+    return list(out.values())
 
 
 RETIRE_GUARD_RATIO = 0.5

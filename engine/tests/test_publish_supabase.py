@@ -79,3 +79,19 @@ class QuotingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OnePerIdTests(unittest.TestCase):
+    def test_duplicate_ids_collapse_to_the_last_row(self):
+        from pipeline.publish_supabase import _one_per_id
+        report = {}
+        rows = [{"id": "a", "v": 1}, {"id": "b", "v": 2}, {"id": "a", "v": 3}]
+        self.assertEqual(_one_per_id(rows, report), [{"id": "a", "v": 3}, {"id": "b", "v": 2}])
+        self.assertEqual(report, {"a": "same_id_rows"})
+
+    def test_unique_ids_pass_through(self):
+        from pipeline.publish_supabase import _one_per_id
+        report = {}
+        rows = [{"id": "a"}, {"id": "b"}]
+        self.assertEqual(_one_per_id(rows, report), rows)
+        self.assertEqual(report, {})
