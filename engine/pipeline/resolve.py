@@ -141,6 +141,9 @@ PAGE_TIMEOUT = 8
 # Added 2026-12-13:
 #   + phenom           the employer's own Phenom careers site, read through its
 #                      server-rendered search page (country-filtered)
+# Added 2026-12-14:
+#   + kula             careers.kula.ai/{company}, the employer's server-rendered
+#                      board page (robots.txt disallows only /api/)
 READABLE = {
     "greenhouse",
     "lever",
@@ -155,6 +158,7 @@ READABLE = {
     "zohorecruit",
     "darwinbox",
     "phenom",
+    "kula",
 }
 
 # Detected, but we may not or cannot read the listing. Worth recording either
@@ -199,6 +203,9 @@ PATTERNS: Tuple[Tuple[str, str], ...] = (
     ("zohorecruit", r"([a-zA-Z0-9_-]+\.zohorecruit\.in)\b"),
     ("zohorecruit", r"([a-zA-Z0-9_-]+)\.zohorecruit\.com"),
     ("freshteam", r"([a-zA-Z0-9_-]+)\.freshteam\.com"),
+    # Kula boards are a path on one shared host (careers.kula.ai/plumhq);
+    # "_next/..." asset paths never start with a letter or digit.
+    ("kula", r"careers\.kula\.ai/([a-zA-Z0-9][a-zA-Z0-9_-]*)"),
 )
 
 # Eightfold's board token is "tenant|domain"; the tenant is in the hostname but
@@ -279,6 +286,7 @@ _ATS_VENDOR_BASES = (
     "eightfold.ai",
     "freshteam.com",
     "phenompeople.com",
+    "kula.ai",
 )
 
 

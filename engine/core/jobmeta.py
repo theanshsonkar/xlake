@@ -327,6 +327,7 @@ _ATS_HOST_SUFFIXES = (
     "github.io", "linkedin.com", "facebook.com", "twitter.com", "x.com",
     "instagram.com", "youtube.com", "google.com", "workday.com", "oraclecloud.com",
     "bamboohr.com", "breezy.hr", "applytojob.com", "teamtailor.com", "jobs.lever.co",
+    "kula.ai",
 )
 _STRIP_PREFIXES = {"www", "careers", "career", "jobs", "job", "apply", "work", "join",
                    "talent", "hiring", "boards", "recruiting", "en", "us"}

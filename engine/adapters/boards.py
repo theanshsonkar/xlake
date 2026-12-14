@@ -64,6 +64,7 @@ PLATFORMS = (
     "darwinbox",
     "amazon",
     "phenom",
+    "kula",
 )
 
 # Platforms whose public API robots.txt forbids. Measured live 2026-07-31 —
@@ -2839,6 +2840,192 @@ def _darwinbox(token: str) -> BoardResult:
         page += 1
 
 
+# --------------------------------------------------------------------------- #
+# Kula: the employer's server-rendered careers page on careers.kula.ai.
+# --------------------------------------------------------------------------- #
+# careers.kula.ai/robots.txt allows the careers pages and disallows /api/, so the
+# board is read from the page itself, never from the API. The page is a Next.js
+# app router page: its server payload (self.__next_f.push chunks, the React
+# Server Components "flight" stream) carries the job list as JSON ("jobs":[...])
+# and each job description as a separate text row the job points to ("$1e").
+KULA_HOST = "careers.kula.ai"
+_KULA_PUSH_RE = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', re.S)
+_KULA_ROW_RE = re.compile(rb"([0-9a-f]+):")
+_KULA_PUBLIC_KINDS = frozenset({"external", "internal_and_external"})
+
+
+def kula_flight(page: str) -> str:
+    """The page's RSC flight stream: every pushed string chunk, decoded, in order."""
+    out = []
+    for chunk in _KULA_PUSH_RE.findall(page or ""):
+        try:
+            out.append(json.loads('"{}"'.format(chunk)))
+        except ValueError:
+            continue
+    return "".join(out)
+
+
+def kula_text_rows(flight: str) -> Dict[str, str]:
+    """Text rows of a flight stream: id -> text, from rows written "id:T<hexlen>,<text>".
+
+    A text row is length-prefixed in UTF-8 bytes and is NOT newline-terminated
+    (the next row starts right after it), so the stream is walked row by row;
+    every other row runs to the end of its line."""
+    b = (flight or "").encode("utf-8")
+    rows: Dict[str, str] = {}
+    pos, n = 0, len(b)
+    while pos < n:
+        m = _KULA_ROW_RE.match(b, pos)
+        if not m:
+            nl = b.find(b"\n", pos)
+            if nl < 0:
+                break
+            pos = nl + 1
+            continue
+        pos = m.end()
+        if b[pos:pos + 1] == b"T":
+            comma = b.find(b",", pos)
+            try:
+                size = int(b[pos + 1:comma], 16)
+            except ValueError:
+                break
+            rows[m.group(1).decode()] = b[comma + 1:comma + 1 + size].decode(
+                "utf-8", errors="replace")
+            pos = comma + 1 + size
+        else:
+            nl = b.find(b"\n", pos)
+            pos = n if nl < 0 else nl + 1
+    return rows
+
+
+def kula_jobs(flight: str) -> Optional[list]:
+    """The job list of a flight stream (the first "jobs" array of job objects),
+    [] for a board page with an empty list, None when there is no job list."""
+    decoder = json.JSONDecoder()
+    found = None
+    for m in re.finditer(r'"jobs":\[', flight or ""):
+        try:
+            jobs, _end = decoder.raw_decode(flight, m.end() - 1)
+        except ValueError:
+            continue
+        if not isinstance(jobs, list):
+            continue
+        if any(isinstance(j, dict) and "ats_job" in j for j in jobs):
+            return jobs
+        if not jobs and found is None:
+            found = jobs
+    return found
+
+
+_KULA_JSONLD_RE = re.compile(
+    r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.S | re.I)
+
+
+def kula_employer(page: str) -> Dict:
+    """The board's employer from the page's schema.org Organization: display
+    name, own domain (never an ATS host) and the logo the employer uploaded."""
+    for block in _KULA_JSONLD_RE.findall(page or ""):
+        try:
+            data = json.loads(block)
+        except ValueError:
+            continue
+        if not isinstance(data, dict) or data.get("@type") != "Organization":
+            continue
+        return _meta(
+            company_display_name=str(data.get("name") or "").strip(),
+            company_domain=jobmeta.domain_from_url(data.get("url")),
+            logo_url=str(data.get("logo") or "").strip(),
+        )
+    return {}
+
+
+def _kula_location(offices) -> Tuple[str, List[str]]:
+    locs: List[str] = []
+    for o in offices if isinstance(offices, list) else []:
+        if not isinstance(o, dict):
+            continue
+        text = str(o.get("location") or "").strip() or ", ".join(
+            str(o.get(k)).strip() for k in ("city", "state", "country")
+            if str(o.get(k) or "").strip())
+        if text and text not in locs:
+            locs.append(text)
+    return "; ".join(locs), locs
+
+
+def _kula_amount(value) -> Optional[float]:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _kula(token: str) -> BoardResult:
+    r = BoardResult("kula", token)
+    board = "https://{}/{}".format(KULA_HOST, urllib.parse.quote(token, safe=""))
+    r.status, page, r.error = _request(board, want_json=False)
+    if r.error:
+        return r
+    if not isinstance(page, str):
+        r.error = "unexpected_shape"
+        return r
+    flight = kula_flight(page)
+    jobs = kula_jobs(flight)
+    if jobs is None:
+        r.error = "no_job_list"
+        return r
+    r.extra.update(kula_employer(page))
+    texts = kula_text_rows(flight)
+    for j in jobs:
+        if not isinstance(j, dict):
+            continue
+        if j.get("listed") is False or j.get("on_career_page") is False:
+            continue
+        if j.get("is_confidential") is True:
+            continue
+        if j.get("kind") and j.get("kind") not in _KULA_PUBLIC_KINDS:
+            continue  # internal-only openings are not on the public board
+        job_id = str(j.get("id") or "").strip()
+        title = str(j.get("title") or "").strip()
+        if not job_id or not title:
+            continue
+        ats = j.get("ats_job") if isinstance(j.get("ats_job"), dict) else {}
+        location, locations = _kula_location(ats.get("offices"))
+        desc = ats.get("job_description")
+        if isinstance(desc, str) and desc.startswith("$"):
+            desc = texts.get(desc[1:])
+        desc = jobmeta.clean_text(desc, DESC_LAKE_MAX) or None
+        dept = ats.get("ats_department")
+        md = _meta(
+            employment_type=jobmeta.norm_employment_type(
+                ats.get("employment_type") or ats.get("work_type_name")),
+            workplace=jobmeta.norm_workplace(ats.get("workplace")),
+            posted_at=jobmeta.to_iso(j.get("launch_at")),
+            deadline=jobmeta.to_iso(j.get("end_at")),
+            team=dept.get("name") if isinstance(dept, dict) else None,
+        )
+        comp = ats.get("compensation")
+        base = comp.get("base_salary") if isinstance(comp, dict) else None
+        if isinstance(base, dict):
+            md.update(jobmeta.salary_fields(
+                _kula_amount(base.get("min_amount")), _kula_amount(base.get("max_amount")),
+                base.get("currency"), jobmeta.norm_interval(base.get("interval"))))
+        r.postings.append(
+            Posting(
+                "kula",
+                token,
+                job_id,
+                title,
+                location,
+                "{}/{}".format(board, urllib.parse.quote(job_id, safe="")),
+                str(j.get("launch_at") or ""),
+                description=desc,
+                locations=locations or None,
+                meta=_finish_meta(md, title, desc, location),
+            )
+        )
+    return r
+
+
 _ADAPTERS = {
     "greenhouse": _greenhouse,
     "lever": _lever,
@@ -2855,6 +3042,7 @@ _ADAPTERS = {
     "darwinbox": _darwinbox,
     "amazon": _amazon,
     "phenom": _phenom,
+    "kula": _kula,
 }
 
 

@@ -78,6 +78,9 @@ SOURCES: Dict[str, List[tuple]] = {
     # "tenant|domain" and the domain is only in the career site's ?domain=
     # parameter, so only URLs carrying it yield a token (never a guessed domain).
     "eightfold": [("eightfold.ai", "domain", "eightfold.ai")],
+    # Kula (Indian ATS, many India tech employers): one shared host, the board is
+    # the first path segment (careers.kula.ai/cashfree).
+    "kula": [("careers.kula.ai/*", "path", "careers.kula.ai")],
 }
 
 # Domain-mode hosts whose token is the full board host, not the subdomain.

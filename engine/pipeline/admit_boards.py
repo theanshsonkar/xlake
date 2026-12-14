@@ -51,6 +51,9 @@ PLATFORM_POLICY = {
     # resolver; read country-filtered by the sweep "other" leg. A site that fronts
     # an already-registered board is not admitted (see fronted_boards).
     "phenom": "admit",
+    # Kula boards on careers.kula.ai (many India tech employers), read from the
+    # server-rendered board page by the sweep "other" leg.
+    "kula": "admit",
 }
 
 EVIDENCE_URL = {
@@ -64,6 +67,7 @@ EVIDENCE_URL = {
     "smartrecruiters": "jobs.smartrecruiters.com/{token}",
     "recruitee": "{token}.recruitee.com",
     "phenom": "{phenom_site}",
+    "kula": "careers.kula.ai/{token}",
 }
 
 DEFAULT_MAX_ADMIT = 300
