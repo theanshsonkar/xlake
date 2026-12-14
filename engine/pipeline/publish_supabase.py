@@ -249,13 +249,34 @@ def _truncate(v, n=200):
     return s[:n]
 
 
+# Programme kinds whose title must name the programme, not only its organisation
+# (startup, community and open-source programmes are often named after their organiser:
+# "Techstars", "Outreachy").
+ORG_TITLE_KINDS = frozenset(("fellowship", "scholarship", "grant", "research", "research_programme",
+                             "internship", "internship_programme"))
+
+
+def _org_title_kind(r: dict) -> bool:
+    return r.get("category") in ORG_TITLE_KINDS or r.get("opportunity_type") in ORG_TITLE_KINDS
+
+
+def _org_url(r: dict):
+    return _first(r.get("official_url"), r.get("url"), r.get("application_url"))
+
+
 def recovered_title(r: dict):
-    """Programme name recovered from a scraped table-row title, else None."""
+    """Programme name recovered from a scraped table-row title, or, for a title that names no
+    programme (generic link text, or only the organisation's name: "Cornell"), from the
+    headings of the official page the row's last good read stored (core.page_subject);
+    else None (the serving gate then withholds the row)."""
     if record_type(r) != "programme":
         return None
     title = _first(r.get("title"), r.get("programme_name"), r.get("organizer"))
     if title and serving_quality.title_gate(title) == "scrape_junk_title":
         return serving_quality.recover_table_title(title)
+    if title and (serving_quality.title_gate(title) == "generic_title"
+                  or (_org_title_kind(r) and serving_quality.org_name_title(title, r.get("organizer"), _org_url(r)))):
+        return page_subject.stored_name(r)
     return None
 
 
@@ -414,6 +435,8 @@ def quality_reason(r: dict):
     if t == "programme":
         why = (serving_quality.job_posting_gate(r)
                or serving_quality.title_gate(title, url)
+               or (serving_quality.ORG_NAME_TITLE if _org_title_kind(r) and serving_quality.org_name_title(
+                   title, r.get("organizer"), _org_url(r)) else None)
                or page_subject.mismatch(r)
                or serving_quality.senior_gate(r, serving_quality.clean_title(title), eligibility, r.get("description")))
         if not why and r.get("category") == "grant":

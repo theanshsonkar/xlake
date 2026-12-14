@@ -8,6 +8,9 @@ Rules (each returns a short reason string, or None to keep the row):
   * ``title_gate``      bare URL/domain/path titles, generic/index/overview/list
                         page titles, scrape junk, malformed URLs, GitHub-Pages /
                         README list aggregations.
+  * ``org_name_title``  a programme title that is only its organisation's name
+                        ("Cornell" for a cs.cornell.edu hub link); callers first try
+                        the page's own headings (core.page_subject).
   * ``senior_gate``     postdoc / faculty / early-career-with-PhD-only programmes
                         and ones demanding >=3 years of experience.
   * ``job_posting_gate`` a single job posting (ATS/careers posting URL) typed as a programme.
@@ -42,7 +45,22 @@ _GENERIC_TITLES = frozenset({
     "read more", "more", "click here", "here", "link", "website", "about", "about us",
     "contact", "contact us", "resources", "directory", "welcome", "index", "login",
     "log in", "sign up", "register", "info", "information", "untitled", "n/a",
+    # Site navigation and error pages, never a programme's name.
+    "careers", "career", "jobs", "news", "events", "get involved", "how to apply",
+    "eligibility", "admissions", "menu", "search", "page not found", "not found", "404",
+    "access denied", "error", "just a moment...", "just a moment", "attention required",
 })
+# A title made only of generic words that names a kind of page, not one programme:
+# "Fellowship Opportunities", "Fellowships & Funding", "Scholarships", "Graduate Fellowships".
+_GENERIC_WORDS = frozenset(
+    "student students graduate graduates undergraduate undergraduates phd doctoral postdoctoral "
+    "research summer external internal current prospective international domestic other our "
+    "fellowship scholarship grant award internship funding financial aid support career job "
+    "training study abroad and the for of".split())
+_INDEX_WORDS = frozenset(
+    "opportunities options resources information programs programmes fellowships scholarships "
+    "grants awards internships funding".split())
+_WORD = re.compile(r"[^\W_]+", re.UNICODE)
 _INDEX_TITLE = re.compile(
     r"^(?:(?:the\s+)?(?:complete\s+|ultimate\s+|curated\s+)?list\s+of\b"
     r"|awesome[\s-](?!foundation)"
@@ -116,6 +134,9 @@ def title_gate(title: object, url: object = None) -> Optional[str]:
         return "title_is_url"
     if low in _GENERIC_TITLES:
         return "generic_title"
+    words = _WORD.findall(low)
+    if words and len(words) <= 5 and set(words) <= _GENERIC_WORDS | _INDEX_WORDS and set(words) & _INDEX_WORDS:
+        return "generic_title"
     if _INDEX_TITLE.match(t) or _INDEX_SUFFIX.search(t):
         return "index_title"
     if _OPPORTUNITIES_SUFFIX.search(t) and not _SCHEME_WORDS.search(t):
@@ -134,6 +155,72 @@ def title_gate(title: object, url: object = None) -> Optional[str]:
     if is_github_list_url(u):
         return "github_list_url"
     return None
+
+
+# --------------------------------------------------------------------------- #
+# A programme title that is only its organisation's name ("Cornell")
+# --------------------------------------------------------------------------- #
+ORG_NAME_TITLE = "org_name_title"
+# A word that makes a title name a programme, not an institution.
+_PROGRAMME_WORDS = frozenset(
+    "fellowship fellowships fellows fellow scholarship scholarships scholars program programs programme "
+    "programmes award awards grant grants internship internships intern interns research prize prizes "
+    "studentship bursary residency camp academy olympiad challenge competition initiative exchange reu "
+    "surf lab laboratory project course school workshop institute fund".split())
+# Words of an institution's name (a title that is an institution, not a programme).
+_INSTITUTION_WORDS = frozenset(
+    "university universidad universite universität college school institute institution department "
+    "faculty centre center office polytechnic".split())
+_NAME_GLUE = frozenset("of the and at in for".split())
+
+
+def _brand_labels(host: object) -> List[str]:
+    """The name-bearing labels of a host: without "www", the top-level domain and a leading
+    subdomain ("cs.cornell.edu" -> cornell; "season.kde.org" -> kde; "admissions.kaust.edu.sa"
+    -> kaust, edu), each also split at hyphens."""
+    h = str(host or "").casefold().strip().rstrip(".")
+    if "://" in h:
+        try:
+            h = (urlsplit(h).hostname or "").rstrip(".")
+        except ValueError:
+            return []
+    labels = [x for x in h.split(".") if x and x != "www"][:-1]
+    if len(labels) >= 2:
+        labels = labels[1:]
+    return labels + [w for x in labels if "-" in x for w in x.split("-")]
+
+
+def _is_host(v: str) -> bool:
+    return bool(v) and " " not in v and "." in v
+
+
+def org_name_title(title: object, org: object = None, url: object = None) -> bool:
+    """Is a programme title only its organisation's name ("Cornell" for cs.cornell.edu,
+    "Cornell University")? It names no programme (no programme word), every word belongs to
+    the organiser's name or the official host's name, and either
+      * the organiser is itself only a host name (a hub link's text taken as the name, as
+        "Cornell" for cs.cornell.edu), or
+      * the title is (part of) an institution's name: it, or the organiser, has an
+        institution word (university, college ...) and the organiser does not merely gain one
+        ("Meta University" by Meta is a programme's name).
+    Precision first: a programme named after its organiser ("Echoing Green", "Chevening")
+    is kept."""
+    words = set(_WORD.findall(clean_title(title).casefold()))
+    if not words or words & _PROGRAMME_WORDS:
+        return False
+    org_s = _norm_ws(org).casefold()
+    org_is_host = _is_host(org_s)
+    org_words = set(_brand_labels("https://" + org_s)) if org_is_host else set(_WORD.findall(org_s))
+    known = org_words | set(_brand_labels(url)) | _INSTITUTION_WORDS | _NAME_GLUE
+    if not words <= known:
+        return False
+    if org_is_host:
+        return True
+    institution = words & _INSTITUTION_WORDS
+    org_institution = org_words & _INSTITUTION_WORDS
+    part_of_institution = bool(org_institution) and words <= org_words | _NAME_GLUE  # "Stanford" by Stanford University
+    names_institution = bool(institution) and (not org_s or bool(org_institution))  # "Cornell University"
+    return part_of_institution or names_institution
 
 
 # --------------------------------------------------------------------------- #

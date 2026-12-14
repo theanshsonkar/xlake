@@ -2864,8 +2864,10 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                 if seed.get("needs_page_noun"):
                     delta["page_noun_accepted"] += 1
                 if html:
-                    # A generic link-text name ("Apply / details") is replaced by the page's own programme name.
-                    named = page_subject.name_for_generic_seed(seed.get("programme_name"), html)
+                    # A generic link-text name ("Apply / details") or a bare organisation name ("Cornell")
+                    # is replaced by the page's own programme name.
+                    named = page_subject.name_for_generic_seed(seed.get("programme_name"), html,
+                                                               seed.get("organizer"), seed.get("official_url"))
                     if named != seed.get("programme_name"):
                         seed = dict(seed, programme_name=named)
                 record, observation = parse_programme(seed, html, checked_at, final_url, config=config)

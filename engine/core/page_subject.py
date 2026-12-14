@@ -44,7 +44,7 @@ from urllib.parse import urlsplit
 
 from core import name_match
 from core.opportunity_text import _clean_quote
-from core.serving_quality import title_gate
+from core.serving_quality import org_name_title, title_gate
 
 REASON = "page_about_other_programme"
 FIELD = "page_subject"
@@ -139,12 +139,29 @@ def name_from_headings(title: str, h1: str) -> Optional[str]:
     return None
 
 
-def name_for_generic_seed(name: object, html: str) -> str:
-    """``name`` unchanged unless the serving gate calls it generic and the page's headings name the programme."""
+def needs_name(name: object, org: object = None, url: object = None) -> bool:
+    """Is ``name`` no programme name at all: generic link text ("Apply / details") or only the
+    organisation's name ("Cornell", a hub's link text for cs.cornell.edu)?"""
+    return title_gate(name) == "generic_title" or org_name_title(name, org, url)
+
+
+def name_for_generic_seed(name: object, html: str, org: object = None, url: object = None) -> str:
+    """``name`` unchanged unless it names no programme (``needs_name``) and the page's
+    headings name the programme; never an invented name."""
     current = str(name or "")
-    if title_gate(current) != "generic_title":
+    if not needs_name(current, org, url):
         return current
     return name_from_headings(*headings(html)) or current
+
+
+def stored_name(row: Dict) -> Optional[str]:
+    """The programme's name from the headings a good read of its official page stored
+    (``page_subject``), or None. Not from a page reached by a redirect (``final_url``): that
+    page may be another programme's."""
+    ps = row.get(FIELD)
+    if not isinstance(ps, dict) or ps.get("final_url"):
+        return None
+    return name_from_headings(str(ps.get("title") or ""), str(ps.get("h1") or ""))
 
 
 def _url_key(url: object) -> str:
