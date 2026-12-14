@@ -67,3 +67,23 @@ class TestAggregatorSeeds(unittest.TestCase):
                             "aggregator")
         self.assertNotEqual(hub_seeds._seed_filter_reason("scholarships", "Gates Cambridge Scholarship", official),
                             "aggregator")
+
+
+class MergeAmbassadorTests(unittest.TestCase):
+    def test_ambassador_seed_dropped_outside_community(self):
+        from core.seed_filters import _merge_seed_filter_reason
+        url = "https://www.geeksforgeeks.org/campus-ambassador-program-by-geeksforgeeks"
+        self.assertEqual(_merge_seed_filter_reason("scholarships", "GeeksforGeeks Campus Ambassador Program", url),
+                         "ambassador")
+        self.assertEqual(_merge_seed_filter_reason("fellowships", "Dell Campus Ambassador",
+                                                   "https://example.org/campassadors"), "ambassador")
+
+    def test_ambassador_seed_kept_in_community(self):
+        from core.seed_filters import _merge_seed_filter_reason
+        self.assertIsNone(_merge_seed_filter_reason("community", "Women Techmakers Ambassadors",
+                                                    "https://www.womentechmakers.com/"))
+
+    def test_ordinary_scholarship_kept(self):
+        from core.seed_filters import _merge_seed_filter_reason
+        self.assertIsNone(_merge_seed_filter_reason("scholarships", "Beinecke Scholarship",
+                                                    "https://beineckescholarship.org/beinecke-scholarship/"))

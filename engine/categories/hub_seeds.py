@@ -86,6 +86,7 @@ from core.seed_filters import (  # noqa: F401 - re-exported for existing callers
     _collapsed,
     _is_github_list_url,
     _is_news_style_name,
+    _ADMISSION_AMBASSADOR,
     _merge_seed_filter_reason,
     link_trust_reason,
     non_page_host_reason,
@@ -164,10 +165,6 @@ _ADMISSION_DIRECTORY_TERMS = re.compile(
 # identifies it as a programme. Keep this exception tied to both the exact
 # brand and page-text evidence instead of broadening the title vocabulary.
 _ADMISSION_PAGE_EVIDENCE_NAMES = frozenset({"worldquant brain"})
-_ADMISSION_AMBASSADOR = re.compile(
-    r"\b(?:ambassadors?|representatives?|campus[\s_-]*(?:reps?|representatives?|leaders?))\b",
-    re.IGNORECASE,
-)
 _ADMISSION_US_STATES = frozenset({
     "alabama", "alaska", "arizona", "arkansas", "california", "colorado",
     "connecticut", "delaware", "florida", "georgia", "hawaii", "idaho",

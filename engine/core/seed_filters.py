@@ -124,6 +124,13 @@ def non_page_host_reason(url: object) -> Optional[str]:
     return None
 
 
+# Ambassador / campus-rep programmes belong to the community category only (hub admission and merge).
+_ADMISSION_AMBASSADOR = re.compile(
+    r"\b(?:ambassadors?|representatives?|campus[\s_-]*(?:reps?|representatives?|leaders?))\b",
+    re.IGNORECASE,
+)
+
+
 def _merge_seed_filter_reason(category: str, name: object, url: object) -> Optional[str]:
     """Apply only durable name/URL negatives when re-filtering stored seeds.
 
@@ -145,6 +152,8 @@ def _merge_seed_filter_reason(category: str, name: object, url: object) -> Optio
         return "list_page"
     if _is_news_style_name(cleaned):
         return "news_page"
+    if category != "community" and _ADMISSION_AMBASSADOR.search(" ".join((cleaned, str(url or "")))):
+        return "ambassador"  # admitted before the admission rule existed; community only
     if category == "grants":
         if (_GRANT_GENERIC_NAME_PREFIXES.match(cleaned)
                 or _GRANT_LIST_NAME_TERMS.search(cleaned)):
