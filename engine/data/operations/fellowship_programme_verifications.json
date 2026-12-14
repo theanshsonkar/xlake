@@ -84,16 +84,37 @@
   },
   {
     "programme_id": "fellowship-kleiner-perkins-fellows",
-    "verified_at": "2026-08-28T00:00:00Z",
-    "verified_by": "manual-ai",
-    "programme_status": "closed",
+    "verified_at": "2026-12-14T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-28",
     "official_url": "https://www.kleinerperkins.com/fellows/",
     "official_evidence": {
       "status": {
-        "quote": "Applications are now closed. Stay tuned for more information about applying next year.",
+        "quote": "Applications are now open until 11:59pm PST on January 31.",
+        "url": "https://jobs.ashbyhq.com/kleinerperkinsfellows/ae095fcc-c38e-4c41-814d-b562f05fa776"
+      },
+      "deadline": {
+        "quote": "Applications are now open until 11:59pm PST on January 31.",
+        "url": "https://jobs.ashbyhq.com/kleinerperkinsfellows/ae095fcc-c38e-4c41-814d-b562f05fa776"
+      },
+      "cycle_year": {
+        "quote": "2027 Kleiner Perkins Engineering Fellow (SWE)",
+        "url": "https://jobs.ashbyhq.com/kleinerperkinsfellows/ae095fcc-c38e-4c41-814d-b562f05fa776"
+      },
+      "existence": {
+        "quote": "The Kleiner Perkins Fellows Program connects students with opportunities to work with the most innovative companies.",
         "url": "https://www.kleinerperkins.com/fellows/"
       }
-    }
+    },
+    "title": "Kleiner Perkins Fellows 2027",
+    "organizer": "Kleiner Perkins",
+    "programme_status": "open",
+    "deadline": "2027-01-31",
+    "summary": "Summer fellowship placing students in engineering, design and other roles at Kleiner Perkins portfolio startups in the Bay Area, with founder talks and workshops. 2027 applications are open until 31 January; reviewed on a rolling basis.",
+    "region": "US",
+    "mode": "in-person",
+    "application_url": "https://jobs.ashbyhq.com/kleinerperkinsfellows",
+    "verification_note": "The 2027 postings (Engineering SWE, Physical AI, Design) on KP's own Ashby board say applications are open until 31 January; the year comes from the posting titles (2027 KP Fellows) and the board's application deadline field (2027-02-01 07:59 UTC = 31 Jan 11:59pm PST)."
   },
   {
     "programme_id": "fellowship-acumen",
@@ -1208,5 +1229,142 @@
     "intl_eligible": false,
     "mode": "online",
     "verification_note": "BET 2026 is over (results June 2026) and no next call is posted on rcb.res.in/BET. dbtindia.gov.in could not be read from the runner, so a change in how DBT-JRF is selected after 2026 is not confirmed here."
+  },
+  {
+    "programme_id": "fellowships-hub-ndseg-sysplus-com-ndseg-about-bf091d",
+    "verified_at": "2026-12-14T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-28",
+    "official_url": "https://ndseg.sysplus.com/",
+    "official_evidence": {
+      "status": {
+        "quote": "The NDSEG FY2027 Fellowship Program Application Period begins August 3 through October 30, 2026 (5 PM Eastern).",
+        "url": "https://ndseg.sysplus.com/"
+      },
+      "last_deadline": {
+        "quote": "The NDSEG FY2027 Fellowship Program Application Period begins August 3 through October 30, 2026 (5 PM Eastern).",
+        "url": "https://ndseg.sysplus.com/"
+      },
+      "existence": {
+        "quote": "DoD plans to award new three-year graduate fellowships each fiscal year (subject to the availability of funds)",
+        "url": "https://ndseg.sysplus.com/"
+      },
+      "eligibility": {
+        "quote": "is a competitive fellowship that is awarded to U.S. citizens, U.S. nationals, and U.S. dual citizens who intend to pursue a Doctoral degree",
+        "url": "https://ndseg.sysplus.com/NDSEG/About"
+      },
+      "funding": {
+        "quote": "The monthly stipend is $3,600 ($43,200 annually) for fellowship tenure.",
+        "url": "https://ndseg.sysplus.com/NDSEG/About"
+      }
+    },
+    "title": "DoD National Defense Science and Engineering Graduate (NDSEG) Fellowship",
+    "organizer": "US Department of Defense",
+    "programme_status": "upcoming",
+    "summary": "Three-year DoD fellowship for US citizens pursuing a doctorate in defence-related science and engineering: full tuition and fees plus a $3,600 monthly stipend. The FY2027 application ran 3 August to 30 October 2026; the next call is not posted yet.",
+    "region": "US",
+    "eligibility": "U.S. citizens, U.S. nationals and dual U.S. citizens pursuing a doctoral degree at a U.S. institution in DoD-aligned research areas.",
+    "citizenship": "U.S. citizens",
+    "funding": "Full tuition and required fees, a $3,600 monthly stipend ($43,200 a year) and health insurance up to $1,600",
+    "funding_amount": 3600,
+    "funding_currency": "USD",
+    "funding_period": "monthly",
+    "levels": [
+      "phd"
+    ],
+    "intl_eligible": false,
+    "mode": "online",
+    "application_url": "https://ndseg.sysplus.com/NDSEG/Applicants/How-to-Apply.aspx",
+    "verification_note": "The FY2027 application period (3 Aug - 30 Oct 2026) is over; DoD awards new fellowships each fiscal year, so the FY2028 call is expected but has no posted dates."
+  },
+  {
+    "programme_id": "fellowship-aaas-st-policy",
+    "verified_at": "2026-12-14T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-28",
+    "official_url": "https://fellowshipapp.aaas.org/app/main",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications for the 2027-2028 fellowship class are closed.",
+        "url": "https://fellowshipapp.aaas.org/app/main"
+      },
+      "last_deadline": {
+        "quote": "Application Opens: for the 2027-2028 fellowship class, the application will open August 1, 2026. Applications Deadline: November 1, 11:59 p.m. ET",
+        "url": "https://fellowshipapp.aaas.org/app/main/page/process-timeline"
+      },
+      "existence": {
+        "quote": "AAAS places fellows each year across all branches of federal government and in nonfederal organizations",
+        "url": "https://fellowshipapp.aaas.org/app/main"
+      },
+      "eligibility_citizenship": {
+        "quote": "U.S. citizenship is required to apply for a fellowship via AAAS Policy Fellowships.",
+        "url": "https://fellowshipapp.aaas.org/app/main/page/eligibility"
+      },
+      "eligibility": {
+        "quote": "Hold a doctoral level degree (Ph.D., Sc.D., M.D., DVM, EdD, PharmD, etc.), in a qualified field or a MS in engineering plus three years of professional engineering experience.",
+        "url": "https://fellowshipapp.aaas.org/app/main/page/eligibility"
+      }
+    },
+    "title": "AAAS Science & Technology Policy Fellowships (STPF)",
+    "organizer": "American Association for the Advancement of Science (AAAS)",
+    "programme_status": "upcoming",
+    "summary": "Year-long AAAS fellowships placing PhD-level scientists and engineers in US federal policy offices, starting each September. Applications for the 2027-2028 class (opened 1 August 2026, due 1 November) are closed; the next class opens next year.",
+    "region": "US",
+    "eligibility": "U.S. citizens with a doctoral degree (PhD, ScD, MD, DVM, EdD, PharmD etc.) in a qualifying field, or an MS in engineering plus three years of engineering experience.",
+    "citizenship": "U.S. citizens",
+    "levels": [
+      "postdoc"
+    ],
+    "intl_eligible": false,
+    "mode": "in-person",
+    "application_url": "https://fellowshipapp.aaas.org/app/main",
+    "verification_note": "Official URL is the AAAS application portal because www.aaas.org answers our runner with HTTP 403; the stipend ($101,401-$131,826 a year on www.aaas.org) is left out for that reason. The 2027-2028 call closed on 1 November 2026 (application portal says closed); AAAS selects a class every year, but the 2028-2029 dates are not posted yet."
+  },
+  {
+    "programme_id": "fellowship-americorps-vista",
+    "verified_at": "2026-12-14T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-28",
+    "official_url": "https://americorps.gov/serve/americorps/americorps-vista",
+    "official_evidence": {
+      "status": {
+        "quote": "1. Search Visit the MyAmeriCorps portal to find the State and National opportunity that fits you.",
+        "url": "https://americorps.gov/serve/americorps/americorps-vista"
+      },
+      "existence": {
+        "quote": "As an AmeriCorps VISTA Volunteer, you’ll serve full-time for one year, working alongside nonprofit organizations and public agencies to strengthen their capacity for lasting impact.",
+        "url": "https://americorps.gov/serve/americorps/americorps-vista"
+      },
+      "eligibility": {
+        "quote": "Be 18 years or older (no upper age limit) Hold one of the following citizenship or legal residency statuses: US citizen, US National Lawful Permanent Resident",
+        "url": "https://americorps.gov/serve/americorps/americorps-vista"
+      },
+      "funding": {
+        "quote": "For Volunteers starting service on or after October 1, 2023, the value of the education award is $7,395.00 for full year Volunteers.",
+        "url": "https://americorps.gov/members-volunteers/vista/benefits"
+      },
+      "living_allowance": {
+        "quote": "AmeriCorps provides a modest living allowance while you are serving in the VISTA program.",
+        "url": "https://americorps.gov/members-volunteers/vista/benefits"
+      }
+    },
+    "title": "AmeriCorps VISTA",
+    "organizer": "AmeriCorps",
+    "programme_status": "rolling",
+    "summary": "One year of full-time national service with nonprofits and public agencies fighting poverty, with a living allowance and a $7,395 education award or end-of-service stipend. Positions are listed on the MyAmeriCorps portal; apply to individual openings.",
+    "region": "US",
+    "eligibility": "Age 18 or older; U.S. citizens, U.S. nationals, lawful permanent residents or others legally residing in a state (e.g. refugees, asylees, DACA).",
+    "funding": "Living allowance, healthcare benefits and a $7,395 Segal education award (or an end-of-service cash stipend) for a full year",
+    "funding_amount": 7395,
+    "funding_currency": "USD",
+    "funding_period": "one-time",
+    "levels": [
+      "bachelors",
+      "postgraduate"
+    ],
+    "intl_eligible": false,
+    "mode": "in-person",
+    "application_url": "https://my.americorps.gov/",
+    "verification_note": "No national deadline: host organisations post VISTA positions on MyAmeriCorps and applicants apply to individual openings (webinars listed for Nov-Dec 2026). Rolling is our reading of that process; the page does not use the word."
   }
 ]

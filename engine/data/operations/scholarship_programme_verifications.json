@@ -283,26 +283,35 @@
  },
  {
   "programme_id": "scholarship-questbridge",
-  "verified_at": "2026-12-08T00:00:00Z",
+  "verified_at": "2026-12-14T00:00:00Z",
   "verified_by": "manual",
-  "recheck_after": "2027-01-22",
+  "recheck_after": "2027-01-28",
   "official_url": "https://www.questbridge.org/high-school-students/national-college-match",
   "official_evidence": {
    "status": {
+    "quote": "Late summer National College Match application opens.",
+    "url": "https://www.questbridge.org/apply-to-college/programs/national-college-match/apply/dates-and-deadlines"
+   },
+   "last_deadline": {
     "quote": "The deadline for the 2026 QuestBridge National College Match was Thursday, October 1, at 11:59 p.m. Pacific Time .",
     "url": "https://www.questbridge.org/high-school-students/national-college-match"
    },
-   "deadline": {
-    "quote": "The deadline for the 2026 QuestBridge National College Match was Thursday, October 1, at 11:59 p.m. Pacific Time .",
+   "eligibility": {
+    "quote": "Come from a household earning less than $65,000 annually (for a household of four) with minimal assets.",
     "url": "https://www.questbridge.org/high-school-students/national-college-match"
    }
   },
   "title": "QuestBridge National College Match",
   "organizer": "QuestBridge",
-  "programme_status": "closed",
-  "deadline": "2026-10-01",
+  "programme_status": "upcoming",
+  "summary": "Free application for high-achieving high school seniors from low-income households to be matched with full four-year scholarships at 55 partner colleges. The 2026 deadline was 1 October; the application opens again in late summer.",
   "region": "US",
-  "summary": "Full four-year scholarships to 55 partner colleges for high-achieving low-income students. The 2026 Match deadline was 1 October."
+  "eligibility": "High school seniors with strong grades from households earning under about $65,000 a year (household of four) with minimal assets.",
+  "levels": [
+   "high_school"
+  ],
+  "mode": "online",
+  "verification_note": "The 2026 Match closed on 1 October 2026. The official timeline says the application opens each late summer with an 1 October deadline; no 2027 dates are posted yet."
  },
  {
   "programme_id": "scholarship-gates-scholarship",
@@ -3210,5 +3219,49 @@
   "intl_eligible": false,
   "mode": "online",
   "application_url": "https://online-inspire.gov.in/"
+ },
+ {
+  "programme_id": "scholarship-marshall",
+  "verified_at": "2026-12-14T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-28",
+  "official_url": "https://www.marshallscholarship.org/apply",
+  "official_evidence": {
+   "status": {
+    "quote": "Applications for the 2027 Marshall Scholarship are now closed.",
+    "url": "https://www.marshallscholarship.org/apply"
+   },
+   "last_deadline": {
+    "quote": "All applicants must complete and submit their applications via the online system no later than 5:00pm in the time zone where their endorsing institution is located on 29 September 2026.",
+    "url": "https://www.marshallscholarship.org/wp-content/uploads/2026/05/2027-Rules-for-Marshall-Scholarship-Candidates_final.pdf"
+   },
+   "existence": {
+    "quote": "Up to fifty Scholars are selected each year to study at graduate level at an UK institution in any field of study.",
+    "url": "https://www.marshallscholarship.org/about/"
+   },
+   "eligibility": {
+    "quote": "be citizens of the United States of America (at the time they apply for a scholarship)",
+    "url": "https://www.marshallscholarship.org/wp-content/uploads/2026/05/2027-Rules-for-Marshall-Scholarship-Candidates_final.pdf"
+   },
+   "funding": {
+    "quote": "Payment of tuition fees; A personal allowance (“stipend”) to cover accommodation and basic living expenses.",
+    "url": "https://www.marshallscholarship.org/wp-content/uploads/2026/05/2027-Rules-for-Marshall-Scholarship-Candidates_final.pdf"
+   }
+  },
+  "title": "Marshall Scholarship",
+  "organizer": "Marshall Aid Commemoration Commission",
+  "programme_status": "upcoming",
+  "summary": "UK government scholarships for up to fifty young Americans a year to take a graduate degree at a UK university, covering tuition, a living stipend and flights. The 2027 competition closed on 29 September 2026; the next call is not posted yet.",
+  "region": "US",
+  "eligibility": "U.S. citizens with a first undergraduate degree from an accredited four-year U.S. college and a GPA of at least 3.7.",
+  "citizenship": "U.S. citizens",
+  "funding": "Tuition fees, a living stipend, economy flights to and from the UK, and visa and NHS fees",
+  "levels": [
+   "masters",
+   "phd"
+  ],
+  "intl_eligible": false,
+  "mode": "in-person",
+  "verification_note": "The 2027 competition closed (applicant deadline 29 September 2026, institutions 1 October 2026; interviews November 2026). Marshall selects scholars every year; the 2028 dates are not posted yet."
  }
 ]

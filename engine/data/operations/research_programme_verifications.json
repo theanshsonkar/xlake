@@ -1927,5 +1927,38 @@
     ],
     "mode": "in-person",
     "verification_note": "The page says SSVP runs every summer; SSVP-2026 closed on 15 March 2026 and no 2027 dates are posted. www.iopb.res.in/ssvp2026 returns 404; the call is on old.iopb.res.in."
+  },
+  {
+    "programme_id": "research-lanl-undergraduate-student-internship",
+    "verified_at": "2026-12-14T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-28",
+    "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad",
+    "official_evidence": {
+      "status": {
+        "quote": "The Undergraduate Student Internship Program (UGS) is a year-round internship program providing domestic and international students with research experience.",
+        "url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad"
+      },
+      "openings": {
+        "quote": "Current Opportunities View all currently available undergraduate internships",
+        "url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad"
+      },
+      "eligibility": {
+        "quote": "Full-time student status in an accredited degree-granting program (associate’s or bachelor’s) Minimum cumulative GPA of 2.75/4.00",
+        "url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad"
+      }
+    },
+    "title": "Los Alamos National Laboratory Undergraduate Student Internship Program (UGS)",
+    "organizer": "Los Alamos National Laboratory",
+    "programme_status": "rolling",
+    "summary": "Paid year-round and summer research and work internships at Los Alamos National Laboratory for associate's and bachelor's students and recent graduates (GPA 2.75+). Openings are posted on the LANL jobs site and filled through the year.",
+    "region": "US",
+    "eligibility": "Full-time associate's or bachelor's students, or graduates within 3 years of an associate's or bachelor's degree, with a cumulative GPA of at least 2.75.",
+    "levels": [
+      "bachelors"
+    ],
+    "mode": "in-person",
+    "application_url": "https://lanl.jobs/",
+    "verification_note": "Year-round programme with individual openings on lanl.jobs; there is no single deadline. Summer terms run 10 weeks."
   }
 ]
