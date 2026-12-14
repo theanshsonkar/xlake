@@ -146,10 +146,17 @@ class TestClassifyForeignKept(unittest.TestCase):
         self.assertIsNone(filters.hidden_reason("unknown", verdict.bucket, verdict.technical))
 
     def test_region_excluded_routed_out(self):
-        verdict = filters.classify("Software Engineer", "Remote - India only")
+        verdict = filters.classify("Software Engineer", "Remote - EMEA only")
         self.assertFalse(verdict.keep)
         self.assertEqual(verdict.bucket, filters.EXCLUDED)
         self.assertEqual(filters.canonical_reason(verdict.reason), filters.HIDDEN_REGION_EXCLUDED)
+
+    def test_remote_india_is_served_as_india_remote(self):
+        for loc in ("Remote - India only", "Remote – India", "Remote, India"):
+            verdict = filters.classify("Software Engineer", loc)
+            self.assertTrue(verdict.keep, loc)
+            self.assertEqual(verdict.bucket, filters.INDIA_REMOTE, loc)
+            self.assertEqual(filters.accessibility(verdict.bucket), filters.ACCESS_INDIA_REMOTE)
 
     def test_india_compatibility(self):
         old = filters.PRIMARY_REGION

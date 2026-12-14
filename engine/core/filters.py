@@ -416,6 +416,10 @@ def location_bucket(location: str, india_source: bool = False) -> str:
     remote_bucket = INDIA_REMOTE if india_source else REMOTE_GLOBAL
     if PRIMARY_REGION == "US" and REMOTE_EXCLUDES_US.search(loc) and not (
             india_source and INDIA_RE.search(loc)):
+        # Remote work limited to India is open to students in India (owner,
+        # 2026-12-14): served as India remote, not hidden as region-excluded.
+        if INDIA_WORD_RE.search(loc) or INDIA_RE.search(loc):
+            return INDIA_REMOTE
         return EXCLUDED
     us_hit = US_RE.search(loc) and (not india_source or US_STRONG_RE.search(loc) or (
         US_CODE_NOCOMMA_RE.search(loc) and not INDIA_STATE_CODE_RE.search(loc)))
