@@ -6343,5 +6343,18 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-epfl-master-excellence",
+  "programme_id": "scholarship-epfl-master-excellence",
+  "programme_name": "EPFL Master Excellence Fellowships",
+  "organizer": "EPFL",
+  "official_url": "https://www.epfl.ch/education/master/master-excellence-fellowships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
  }
 ]
