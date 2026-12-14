@@ -30197,5 +30197,605 @@
   "evidence": "https://edsv.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (official careers board linked from the company's own careers page https://www.mcdermott.com/careers/search-apply; India company discovery; verified 2026-12-14 via admit_boards: 471 live jobs, 32 tech early-career) (outlier screen reviewed: the company's own candidate site, not an aggregator)",
   "added_at": "2026-12-14",
   "company_domain": "mcdermott.com"
+ },
+ {
+  "platform": "ashby",
+  "token": "arrive",
+  "company": "Arrive",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "jobs.ashbyhq.com/arrive (official careers board linked from the company's own careers page https://careers.arrive.com/; India company discovery; verified 2026-12-14 via admit_boards: 68 live jobs, 7 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "arrive.com"
+ },
+ {
+  "platform": "eightfold",
+  "token": "nab|nab.com.au",
+  "company": "NAB (National Australia Bank)",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "nab.eightfold.ai (official careers board linked from the company's own careers page https://www.nab.com.au/about-us/careers?own_cid=shortURL:careers; India company discovery; verified 2026-12-14 via admit_boards: 92 live jobs, 8 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "nab.com.au"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "capco",
+  "company": "Capco",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/capco (official careers board linked from the company's own careers page https://www.capco.com/Careers/meet-our-people/Marina; India company discovery; verified 2026-12-14 via admit_boards: 698 live jobs, 51 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "capco.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "okta",
+  "company": "Okta",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "greenhouse.io/embed/job_board/js?for=okta (official careers board linked from the company's own careers page https://www.okta.com/company/careers/job-listing/; India company discovery; verified 2026-12-14 via admit_boards: 336 live jobs, 77 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "okta.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "tide",
+  "company": "Tide",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/tide (official careers board linked from the company's own careers page https://www.tide.co/careers/; India company discovery; verified 2026-12-14 via admit_boards: 87 live jobs, 10 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "tide.co"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "coherehealth",
+  "company": "Cohere Health",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "greenhouse.io/embed/job_board/js?for=coherehealth (official careers board linked from the company's own careers page https://www.coherehealth.com/careers; India company discovery; verified 2026-12-14 via admit_boards: 58 live jobs, 20 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "coherehealth.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "highradius",
+  "company": "HighRadius",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "greenhouse.io/embed/job_board/js?for=highradius (official careers board linked from the company's own careers page https://www.highradius.com/about-old/careers/; India company discovery; verified 2026-12-14 via admit_boards: 61 live jobs, 9 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "highradius.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "netradyne",
+  "company": "Netradyne",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "greenhouse.io/embed/job_board/js?for=netradyne (official careers board linked from the company's own careers page https://www.netradyne.com/company/careers; India company discovery; verified 2026-12-14 via admit_boards: 26 live jobs, 14 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "netradyne.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "xometry",
+  "company": "Xometry",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/xometry (official careers board linked from the company's own careers page https://www.xometry.com/careers/; India company discovery; verified 2026-12-14 via admit_boards: 265 live jobs, 8 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "xometry.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "zenoti",
+  "company": "Zenoti",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/zenoti (official careers board linked from the company's own careers page https://www.zenoti.com/company/careers; India company discovery; verified 2026-12-14 via admit_boards: 51 live jobs, 19 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "zenoti.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "redwoodsoftware",
+  "company": "Redwood Software",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/redwoodsoftware (official careers board linked from the company's own careers page https://www.redwood.com/careers/; India company discovery; verified 2026-12-14 via admit_boards: 46 live jobs, 8 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "redwood.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "five9",
+  "company": "Five9",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "greenhouse.io/embed/job_board/js?for=five9 (official careers board linked from the company's own careers page https://www.five9.com/about/careers/jobs; India company discovery; verified 2026-12-14 via admit_boards: 94 live jobs, 17 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "five9.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "workatbackbase",
+  "company": "Backbase",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "boards.greenhouse.io/workatbackbase (official careers board linked from the company's own careers page https://www.backbase.com/careers/jobs/7846056-field-cto-financial-services; India company discovery; verified 2026-12-14 via admit_boards: 46 live jobs, 3 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "backbase.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "konovo",
+  "company": "Konovo",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "greenhouse.io/embed/job_board/js?for=konovo (official careers board linked from the company's own careers page https://konovo.com/careers/; India company discovery; verified 2026-12-14 via admit_boards: 26 live jobs, 7 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "konovo.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "quince",
+  "company": "Quince",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/quince (official careers board linked from the company's own careers page https://www.quince.com/careers; India company discovery; verified 2026-12-14 via admit_boards: 143 live jobs, 7 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "quince.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "razorpaysoftwareprivatelimited",
+  "company": "Razorpay",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/razorpaysoftwareprivatelimited (official careers board linked from the company's own careers page https://razorpay.com/careers/; India company discovery; verified 2026-12-14 via admit_boards: 22 live jobs, 10 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "razorpay.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "spauldingridge",
+  "company": "Spaulding Ridge",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "greenhouse.io/embed/job_board?for=spauldingridge (official careers board linked from the company's own careers page https://spauldingridge.com/about-us/open-positions; India company discovery; verified 2026-12-14 via admit_boards: 36 live jobs, 6 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "spauldingridge.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "dunnhumby",
+  "company": "dunnhumby",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/dunnhumby (official careers board linked from the company's own careers page https://www.dunnhumby.com/careers/; India company discovery; verified 2026-12-14 via admit_boards: 49 live jobs, 5 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "dunnhumby.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "commvault",
+  "company": "Commvault",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/commvault (official careers board linked from the company's own careers page https://www.commvault.com/careers/jobs/5376612008; India company discovery; verified 2026-12-14 via admit_boards: 63 live jobs, 7 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "commvault.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "landor",
+  "company": "Landor",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/landor (official careers board linked from the company's own careers page https://landor.com/join-us/; India company discovery; verified 2026-12-14 via admit_boards: 69 live jobs, 9 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "landor.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "cognite",
+  "company": "Cognite",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.eu.greenhouse.io/cognite (official careers board linked from the company's own careers page https://www.cognite.com/en/company/careers; India company discovery; verified 2026-12-14 via admit_boards: 55 live jobs, 7 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "cognite.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "firy",
+  "company": "FIRY",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "boards.greenhouse.io/firy (official careers board linked from the company's own careers page https://firy.com/careers/; India company discovery; verified 2026-12-14 via admit_boards: 24 live jobs, 6 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "firy.com"
+ },
+ {
+  "platform": "keka",
+  "token": "inc42",
+  "company": "Inc42",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "inc42.keka.com (official careers board linked from the company's own careers page https://inc42.com/careers; India company discovery; verified 2026-12-14 via admit_boards: 28 live jobs, 2 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "inc42.com"
+ },
+ {
+  "platform": "keka",
+  "token": "techdome",
+  "company": "Techdome",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "techdome.keka.com (official careers board linked from the company's own careers page https://techdome.io/careers; India company discovery; verified 2026-12-14 via admit_boards: 39 live jobs, 25 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "techdome.io"
+ },
+ {
+  "platform": "keka",
+  "token": "materialdepot",
+  "company": "Material Depot",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "materialdepot.keka.com (official careers board linked from the company's own careers page https://materialdepot.com/careers; India company discovery; verified 2026-12-14 via admit_boards: 23 live jobs, 2 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "materialdepot.in"
+ },
+ {
+  "platform": "keka",
+  "token": "algoshack",
+  "company": "Algoshack",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "algoshack.keka.com (official careers board linked from the company's own careers page https://algoshack.com/careers; India company discovery; verified 2026-12-14 via admit_boards: 50 live jobs, 27 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "algoshack.com"
+ },
+ {
+  "platform": "keka",
+  "token": "solarsquare",
+  "company": "SolarSquare",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "solarsquare.keka.com (official careers board linked from the company's own careers page https://solarsquare.in/careers; India company discovery; verified 2026-12-14 via admit_boards: 181 live jobs, 15 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "solarsquare.in"
+ },
+ {
+  "platform": "keka",
+  "token": "athenainfonomics",
+  "company": "Athena Infonomics",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "athenainfonomics.keka.com (official careers board linked from the company's own careers page https://athenainfonomics.com/our-people/; India company discovery; verified 2026-12-14 via admit_boards: 26 live jobs, 7 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "athenainfonomics.com"
+ },
+ {
+  "platform": "keka",
+  "token": "impactanalytics",
+  "company": "Impact Analytics",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "impactanalytics.keka.com (official careers board linked from the company's own careers page https://www.impactanalytics.ai/careers; India company discovery; verified 2026-12-14 via admit_boards: 17 live jobs, 14 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "impactanalytics.co"
+ },
+ {
+  "platform": "keka",
+  "token": "wingify",
+  "company": "Wingify",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "wingify.keka.com (official careers board linked from the company's own careers page https://wingify.com/company/careers/; India company discovery; verified 2026-12-14 via admit_boards: 24 live jobs, 4 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "wingify.com"
+ },
+ {
+  "platform": "lever",
+  "token": "paytm",
+  "company": "Paytm",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "jobs.lever.co/paytm (official careers board linked from the company's own careers page https://paytm.com/careers; India company discovery; verified 2026-12-14 via admit_boards: 191 live jobs, 37 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "paytm.com"
+ },
+ {
+  "platform": "lever",
+  "token": "ttecdigital",
+  "company": "TTEC Digital",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "jobs.lever.co/ttecdigital (official careers board linked from the company's own careers page https://www.ttecdigital.com/careers; India company discovery; verified 2026-12-14 via admit_boards: 54 live jobs, 12 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "ttecdigital.com"
+ },
+ {
+  "platform": "lever",
+  "token": "nium",
+  "company": "Nium",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "jobs.lever.co/nium (official careers board linked from the company's own careers page https://www.nium.com/careers; India company discovery; verified 2026-12-14 via admit_boards: 37 live jobs, 5 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "nium.com"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.statestreet.com|global/en",
+  "company": "State Street",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "(official careers board linked from the company's own careers page https://careers.statestreet.com/global/en; India company discovery; verified 2026-12-14 via admit_boards: 176 live jobs, 45 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "statestreet.com"
+ },
+ {
+  "platform": "phenom",
+  "token": "jobs.gsk.com|gb/en",
+  "company": "GSK",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "(official careers board linked from the company's own careers page https://jobs.gsk.com/gb/en; India company discovery; verified 2026-12-14 via admit_boards: 65 live jobs, 42 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "gsk.com"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.tranetechnologies.com|global/en",
+  "company": "Trane Technologies",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "(official careers board linked from the company's own careers page https://careers.tranetechnologies.com/global/en/home; India company discovery; verified 2026-12-14 via admit_boards: 95 live jobs, 36 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "tranetechnologies.com"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.blackbaud.com|us/en",
+  "company": "Blackbaud",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "(official careers board linked from the company's own careers page https://careers.blackbaud.com/us/en; India company discovery; verified 2026-12-14 via admit_boards: 47 live jobs, 17 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "blackbaud.com"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.roche.com|global/en",
+  "company": "Roche",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "(official careers board linked from the company's own careers page https://careers.roche.com/global/en; India company discovery; verified 2026-12-14 via admit_boards: 61 live jobs, 25 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "roche.com"
+ },
+ {
+  "platform": "phenom",
+  "token": "www.careers.signify.com|global/en",
+  "company": "Signify",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "(official careers board linked from the company's own careers page https://www.careers.signify.com/global/en; India company discovery; verified 2026-12-14 via admit_boards: 50 live jobs, 26 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "signify.com"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.athenahealth.com|us/en",
+  "company": "athenahealth",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "(official careers board linked from the company's own careers page https://careers.athenahealth.com/us/en/; India company discovery; verified 2026-12-14 via admit_boards: 27 live jobs, 17 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "athenahealth.com"
+ },
+ {
+  "platform": "workday",
+  "token": "jiostar.wd102.myworkdayjobs.com|jiostar|JioStar",
+  "company": "JioStar",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "https://jiostar.wd102.myworkdayjobs.com/JioStar (official careers board linked from the company's own careers page https://jiostar.com/careers; India company discovery; verified 2026-12-14 via admit_boards: 214 live jobs, 122 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "jiostar.com"
+ },
+ {
+  "platform": "workday",
+  "token": "omnissa.wd501.myworkdayjobs.com|omnissa|Omnissa_External_Career_Site",
+  "company": "Omnissa",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "https://omnissa.wd501.myworkdayjobs.com/Omnissa_External_Career_Site (official careers board linked from the company's own careers page https://www.omnissa.com/careers/jobs/; India company discovery; verified 2026-12-14 via admit_boards: 116 live jobs, 18 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "omnissa.com"
+ },
+ {
+  "platform": "workday",
+  "token": "mrisoftware.wd501.myworkdayjobs.com|mrisoftware|External_CareerSite",
+  "company": "MRI Software",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "https://mrisoftware.wd501.myworkdayjobs.com/External_CareerSite (official careers board linked from the company's own careers page https://www.mrisoftware.com/about/careers/; India company discovery; verified 2026-12-14 via admit_boards: 86 live jobs, 11 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "mrisoftware.com"
+ },
+ {
+  "platform": "workday",
+  "token": "uniphore.wd503.myworkdayjobs.com|uniphore|Uniphore",
+  "company": "Uniphore",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "https://uniphore.wd503.myworkdayjobs.com/Uniphore (official careers board linked from the company's own careers page https://www.uniphore.com/careers/; India company discovery; verified 2026-12-14 via admit_boards: 39 live jobs, 3 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "uniphore.com"
+ },
+ {
+  "platform": "zohorecruit",
+  "token": "wissen.zohorecruit.in",
+  "company": "Wissen Technology",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "wissen.zohorecruit.in (official careers board linked from the company's own careers page https://www.wissen.com/career/opportunities-wissen-technology; India company discovery; verified 2026-12-14 via admit_boards: 55 live jobs, 45 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "wissen.com"
+ },
+ {
+  "platform": "zohorecruit",
+  "token": "dentalkart.zohorecruit.in",
+  "company": "Dentalkart",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "dentalkart.zohorecruit.in (official careers board linked from the company's own careers page https://www.dentalkart.com:443/careers; India company discovery; verified 2026-12-14 via admit_boards: 7 live jobs, 1 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "dentalkart.com"
+ },
+ {
+  "platform": "zohorecruit",
+  "token": "skyroot.zohorecruit.in",
+  "company": "Skyroot Aerospace",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "skyroot.zohorecruit.in (official careers board linked from the company's own careers page https://www.skyroot.in/careers; India company discovery; verified 2026-12-14 via admit_boards: 49 live jobs, 28 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "skyroot.in"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "netskope",
+  "company": "Netskope",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "greenhouse.io/embed/job_board/js?for=netskope (official careers board linked from the company's own careers page https://www.netskope.com/company/careers/open-positions; India company discovery; verified 2026-12-14 via admit_boards: 137 live jobs, 14 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "netskope.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "rzr",
+  "company": "RZR Global",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/rzr (official careers board linked from the company's own careers page https://job-boards.greenhouse.io/rzr; India company discovery; verified 2026-12-14 via admit_boards: 42 live jobs, 2 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "rzr.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "skillzinc",
+  "company": "Skillz",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/skillzinc (official careers board linked from the company's own careers page https://job-boards.greenhouse.io/skillzinc; India company discovery; verified 2026-12-14 via admit_boards: 17 live jobs, 8 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "skillz.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "zinnov",
+  "company": "Zinnov",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/zinnov (official careers board linked from the company's own careers page https://zinnov.com/careers/explore-opportunities/; India company discovery; verified 2026-12-14 via admit_boards: 15 live jobs, 1 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "zinnov.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "inizio",
+  "company": "Inizio Ignite",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/inizio (official careers board linked from the company's own careers page https://inizio.com/our-businesses/medical/careers/; India company discovery; verified 2026-12-14 via admit_boards: 8 live jobs, 1 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "inizio.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "glance",
+  "company": "Glance",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/glance (official careers board linked from the company's own careers page https://glance.com/us/careers; India company discovery; verified 2026-12-14 via admit_boards: 25 live jobs, 7 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "glance.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "harnessinc",
+  "company": "Harness",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "boards-api.greenhouse.io/v1/boards/harnessinc (official careers board linked from the company's own careers page https://www.harness.io/company/jobs; India company discovery; verified 2026-12-14 via admit_boards: 58 live jobs, 6 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "harness.io"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "legion",
+  "company": "Legion",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "job-boards.greenhouse.io/legion (official careers board linked from the company's own careers page https://job-boards.greenhouse.io/legion; India company discovery; verified 2026-12-14 via admit_boards: 23 live jobs, 6 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "legion.co"
+ },
+ {
+  "platform": "keka",
+  "token": "moschip",
+  "company": "MosChip Technologies",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "moschip.keka.com (official careers board linked from the company's own careers page https://moschip.com/careers/current-openings/; India company discovery; verified 2026-12-14 via admit_boards: 30 live jobs, 24 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "moschip.com"
+ },
+ {
+  "platform": "keka",
+  "token": "platinumrx",
+  "company": "PlatinumRx",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "platinumrx.keka.com (official careers board linked from the company's own careers page https://platinumrx.in/careers; India company discovery; verified 2026-12-14 via admit_boards: 8 live jobs, 1 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "platinumrx.in"
+ },
+ {
+  "platform": "keka",
+  "token": "skit",
+  "company": "Skit.ai",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "skit.keka.com (official careers board linked from the company's own careers page https://skit.ai/careers; India company discovery; verified 2026-12-14 via admit_boards: 10 live jobs, 3 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "skit.ai"
+ },
+ {
+  "platform": "lever",
+  "token": "neuron7",
+  "company": "Neuron7",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "jobs.lever.co/neuron7 (official careers board linked from the company's own careers page https://www.neuron7.ai/; India company discovery; verified 2026-12-14 via admit_boards: 20 live jobs, 11 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "neuron7.ai"
+ },
+ {
+  "platform": "zohorecruit",
+  "token": "novabenefits.zohorecruit.in",
+  "company": "Nova Benefits",
+  "segment": "unclassified",
+  "source": "india-company-discovery",
+  "evidence": "novabenefits.zohorecruit.in (official careers board linked from the company's own careers page https://www.novabenefits.com/careers; India company discovery; verified 2026-12-14 via admit_boards: 14 live jobs, 1 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
+  "added_at": "2026-12-14",
+  "company_domain": "novabenefits.com"
  }
 ]
