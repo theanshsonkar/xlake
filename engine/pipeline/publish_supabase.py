@@ -866,7 +866,13 @@ def main():
         print("ERROR: " + guard_err, file=sys.stderr)
         return 3
     for i in range(0, len(mapped), UPSERT_BATCH):
-        client.upsert(mapped[i:i + UPSERT_BATCH])
+        try:
+            client.upsert(mapped[i:i + UPSERT_BATCH])
+        except urllib.error.HTTPError as e:
+            ids = [m["id"] for m in mapped[i:i + UPSERT_BATCH]]
+            print("ERROR: upsert batch %d failed: HTTP %s %s (first ids: %s)" % (
+                i // UPSERT_BATCH, e.code, getattr(e, "body_text", ""), ids[:3]), file=sys.stderr)
+            raise
         print("upserted %d/%d" % (min(i + UPSERT_BATCH, len(mapped)), len(mapped)))
     skipped = client.retire(to_retire) if to_retire else 0
     print("retire skipped: %d" % skipped)
