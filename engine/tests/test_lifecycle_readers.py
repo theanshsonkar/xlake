@@ -270,8 +270,9 @@ def _with_role_facts(rec: Dict, as_json: bool = False) -> Dict:
 
 
 def upgrade_golden(golden: Dict) -> Dict:
-    """The stored golden with the additive eligibility keys of row shape v2, site-icon logos
-    and the role facts of jobs and internships."""
+    """The stored golden with the additive eligibility keys of row shape v2, site-icon logos,
+    the role facts of jobs and internships and the D1 ``topics`` column (none of these
+    fixture rows holds eligibility text, a description or themes, so it is null)."""
     g = copy.deepcopy(golden)
     for out in g["rows"].values():
         std = json.loads(out["to_standard"])
@@ -284,7 +285,7 @@ def upgrade_golden(golden: Dict) -> Dict:
         for i, rec in enumerate(records):
             rec["eligibility"] = export_d1._json(_with_applicants(json.loads(rec["eligibility"])))
             _with_site_icon(rec)
-            records[i] = _with_role_facts(rec, as_json=True)
+            records[i] = dict(_with_role_facts(rec, as_json=True), topics=None)
     g["d1_route"] = json.dumps(routed, sort_keys=True, default=str)
     return g
 

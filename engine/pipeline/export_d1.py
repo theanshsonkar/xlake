@@ -10,15 +10,16 @@ import os
 import sqlite3
 import sys
 from collections import Counter
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core import aggregators, lifecycle  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
-from pipeline.rowshape import to_standard  # noqa: E402
+from categories.programme_enrich import is_placeholder  # noqa: E402
+from pipeline.rowshape import scrub, to_standard  # noqa: E402
 
-SCHEMA = """CREATE TABLE IF NOT EXISTS opportunities (
+TABLE_SCHEMA = """CREATE TABLE IF NOT EXISTS opportunities (
   id TEXT PRIMARY KEY, type TEXT NOT NULL, title TEXT NOT NULL, org TEXT, logo TEXT,
   url TEXT NOT NULL, apply_url TEXT, status TEXT NOT NULL,
   deadline TEXT, opens TEXT, posted_at TEXT, last_deadline TEXT, next_cycle TEXT,
@@ -30,12 +31,46 @@ SCHEMA = """CREATE TABLE IF NOT EXISTS opportunities (
   funding TEXT, funding_amount REAL, currency TEXT, duration TEXT, cost_to_apply TEXT,
   proof_quote TEXT, proof_url TEXT, proof_kind TEXT,
   first_seen TEXT, last_checked TEXT,
-  family TEXT, city TEXT
+  family TEXT, city TEXT,
+  topics TEXT
 );
 CREATE INDEX IF NOT EXISTS ix_deadline_checked ON opportunities(deadline, last_checked DESC);
 CREATE INDEX IF NOT EXISTS ix_opens_coalesce ON opportunities(COALESCE(expected_opens, opens));
-CREATE VIRTUAL TABLE IF NOT EXISTS opportunities_fts USING fts5(id UNINDEXED, title, org, location, skills, tokenize='unicode61 remove_diacritics 2');
 """
+
+# Full-text index, one row per opportunities row. Its columns are per DB: the programme DBs
+# (TOPIC_DBS) also index ``topics`` (subject / field-of-study words, see ``topics_text``) so
+# "computer science" finds a scholarship whose title does not say it. Jobs, internships and
+# open source keep the five base columns (their rows have no topic text; a rebuild of their
+# large indexes would cost tens of thousands of writes for nothing). FTS5 cannot add a column
+# in place: a DB whose live index lacks a column is rebuilt once from its own rows
+# (core.fts_migrate, sync_d1.migrate_fts); the declared columns are the schema marker.
+FTS_TABLE = "opportunities_fts"
+FTS_TOKENIZE = "tokenize='unicode61 remove_diacritics 2'"
+FTS_BASE_COLUMNS = ("id", "title", "org", "location", "skills")
+FTS_TOPIC_COLUMNS = FTS_BASE_COLUMNS + ("topics",)
+TOPIC_DBS = ("fellowships", "scholarships", "grants", "research", "hackathons", "startup", "community")
+TOPICS_MAX = 600  # indexed only, never served as text
+
+
+def fts_columns(db: Optional[str]) -> tuple:
+    """The FTS columns the DB ``db`` should have (``id`` first: core.fts_rowids reads it as c0)."""
+    return FTS_TOPIC_COLUMNS if db in TOPIC_DBS else FTS_BASE_COLUMNS
+
+
+def fts_create_sql(columns: Sequence[str], if_not_exists: bool = True) -> str:
+    cols = ", ".join(c + " UNINDEXED" if c == "id" else c for c in columns)
+    return "CREATE VIRTUAL TABLE %s%s USING fts5(%s, %s);" % (
+        "IF NOT EXISTS " if if_not_exists else "", FTS_TABLE, cols, FTS_TOKENIZE)
+
+
+def schema_for(db: Optional[str]) -> str:
+    """The full serving schema of one DB (table, read indexes, its FTS columns)."""
+    return TABLE_SCHEMA + fts_create_sql(fts_columns(db)) + "\n"
+
+
+# The schema of a DB without topic search (jobs, internships, open source).
+SCHEMA = schema_for(None)
 
 # Indexes no reader uses (the API walks ix_deadline_checked, ix_opens_coalesce and its own
 # ix_country_deadline; the sync reads by ix_src_id). Every index costs one D1 row written per
@@ -64,13 +99,13 @@ COLUMNS = (
     "expected_opens", "expected_deadline", "eligibility", "level", "skills",
     "location", "country", "workplace", "funding", "funding_amount", "currency",
     "duration", "cost_to_apply", "proof_quote", "proof_url", "proof_kind",
-    "first_seen", "last_checked", "family", "city",
+    "first_seen", "last_checked", "family", "city", "topics",
 )
 # Columns added after the first D1 schema (role facts of jobs and internships,
-# core.roles): sync_d1 adds them to an existing table, and its row hash counts them
-# only when set, so adding them rewrote no row that has none (programme rows).
-ADDED_COLUMNS = ("family", "city")
-FTS_COLUMNS = ("id", "title", "org", "location", "skills")
+# core.roles; ``topics`` of programme rows): sync_d1 adds them to an existing table, and
+# its row hash counts them only when set, so adding them rewrote no row that has none
+# (programme rows have no role facts; jobs and internships have no topics).
+ADDED_COLUMNS = ("family", "city", "topics")
 BATCH = 100
 MAX_STMT_BYTES = 90_000
 
@@ -101,8 +136,32 @@ def to_record(row: dict) -> Optional[Dict[str, Any]]:
         "expected_opens": row.get("expected_opens"),
         "expected_deadline": row.get("expected_deadline"),
         "first_seen": row.get("first_seen"),
+        "topics": topics_text(row, s) if _TYPE_DB.get(s.get("type") or "") in TOPIC_DBS else None,
     })
     return {k: rec.get(k) for k in COLUMNS}
+
+
+def topics_text(row: dict, std: Dict[str, Any]) -> Optional[str]:
+    """Words a search for a subject should find a programme by: its eligibility text (already
+    served as ``eligibility.other``), the official page's short description and any stated
+    themes or tracks (hackathons). Only text the row already holds, scrubbed (no emails or
+    phones), parts deduplicated, at most TOPICS_MAX characters. Indexed in the FTS table,
+    never shown, so it carries no long copy. None when the row has none."""
+    elig = (std.get("eligibility") or {}).get("other")
+    parts = [elig, scrub(row.get("description"))]
+    for key in ("themes", "tracks"):
+        vals = row.get(key)
+        if isinstance(vals, list):
+            parts.append(scrub(", ".join(str(v) for v in vals if isinstance(v, str) and v.strip())))
+    out: List[str] = []
+    seen: set = set()
+    for p in parts:
+        if not p or is_placeholder(p) or p.casefold() in seen:
+            continue
+        seen.add(p.casefold())
+        out.append(p)
+    text = " | ".join(out)[:TOPICS_MAX].rstrip()
+    return text or None
 
 
 def route(rows: Iterable[dict],
@@ -199,13 +258,14 @@ def _chunks(values: List[str], head: str) -> List[str]:
     return out
 
 
-def build_sql(recs: List[Dict[str, Any]]) -> str:
-    parts = [SCHEMA, "DELETE FROM opportunities;", "DELETE FROM opportunities_fts;"]
+def build_sql(recs: List[Dict[str, Any]], db: Optional[str] = None) -> str:
+    fts = fts_columns(db)
+    parts = [schema_for(db), "DELETE FROM opportunities;", "DELETE FROM opportunities_fts;"]
     parts += _chunks(["(%s)" % ", ".join(lit(r[c]) for c in COLUMNS) for r in recs],
                      "INSERT INTO opportunities (%s) VALUES\n" % ", ".join(COLUMNS))
     parts += _chunks(["(%s)" % ", ".join(lit(r["id"] if c == "id" else _fts_text(r, c))
-                                         for c in FTS_COLUMNS) for r in recs],
-                     "INSERT INTO opportunities_fts (%s) VALUES\n" % ", ".join(FTS_COLUMNS))
+                                         for c in fts) for r in recs],
+                     "INSERT INTO opportunities_fts (%s) VALUES\n" % ", ".join(fts))
     return "\n".join(parts) + "\n"
 
 
@@ -228,7 +288,7 @@ def export(shards_dir: str, out_dir: str, sqlite: bool = False) -> Dict[str, Dic
     routed = route(load_rows(shards_dir), report=gate)
     report: Dict[str, Dict[str, Any]] = {}
     for name, recs in routed.items():
-        sql = build_sql(recs)
+        sql = build_sql(recs, name)
         path = os.path.join(out_dir, name + ".sql")
         with open(path, "w", encoding="utf-8") as f:
             f.write(sql)

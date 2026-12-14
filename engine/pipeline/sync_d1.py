@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, backends, d1_write_cost, fts_rowids, lifecycle, removal_guard, roles, serving_stats, shards, write_budget, write_ledger  # noqa: E402
+from core import aggregators, backends, d1_write_cost, fts_migrate, fts_rowids, lifecycle, removal_guard, roles, serving_stats, shards, write_budget, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from core.store_errors import D1Error  # noqa: E402,F401  (re-exported: sync_d1.D1Error)
 
@@ -49,12 +49,15 @@ COST = {"insert": 9, "update": 4, "touch": 1, "delete": 9, "claim": 4}
 # what D1 reported exactly in the 2026-12-13 measurements, so no margin (the pool still
 # adapts to what D1 reports, see core.write_budget).
 MODEL_PRIOR = 1.0
-FTS_SRC = ("title", "org", "location", "skills")
-FTS_TABLE = "opportunities_fts"  # id is UNINDEXED: delete its rows by rowid (core.fts_rowids)
+FTS_SRC = tuple(c for c in ex.FTS_BASE_COLUMNS if c != "id")  # opportunities columns the base FTS indexes
+FTS_TABLE = ex.FTS_TABLE  # id is UNINDEXED: delete its rows by rowid (core.fts_rowids)
 # Columns an index may hold (API, sync and the old export indexes): read so an update can
 # leave an unchanged indexed column out of its SET list (each one SET costs a write per index).
 INDEXED_COLS = ("last_checked", "status", "deadline", "country", "expected_opens", "opens", "type", "first_seen")
 READ_COLS = ("id", "h", "src") + INDEXED_COLS + FTS_SRC  # status/deadline: also the removal guard
+# FTS source columns read only where the table has them (a dry run before the first live
+# run that adds ``topics`` reads without it).
+OPTIONAL_READ_COLS = ("topics",)
 PAGE = 2000
 # Never trust a sharp drop in what is served: if one run would remove more than this share
 # of the owned rows D1 serves now (and more than DELETE_GUARD_MIN rows), skip the guarded
@@ -190,6 +193,7 @@ class Stats:
         self.rows_read_writes = 0  # rows D1 charged as read while running the write statements
         self.serving_stats: List[str] = []  # per DB: "<db>:<state>[/<total>]" (refresh_stats)
         self.rows_read_stats = 0  # rows scanned counting the served totals (core.serving_stats)
+        self.fts_rebuild: List[str] = []  # per DB not current: "<db>:<state>[/<rows>]" (migrate_fts)
 
     def written(self, pool: str) -> int:
         """Real writes charged to a pool: reported by D1, or projected in a dry run."""
@@ -224,6 +228,7 @@ class Stats:
                 self.written(pool), sfx, self.ratio(pool))
         out += " serving_stats=%s rows_read_stats=%d" % (serving_stats.describe(self.serving_stats),
                                                          self.rows_read_stats)
+        out += " fts_rebuild=%s" % (",".join(self.fts_rebuild) or "none")
         out += " ledger=%s" % self.ledger
         for pool in sorted(self.meters, key=lambda p: (p not in ("main", INTERNSHIP_DB), p)):
             out += " " + self.meters[pool].fields(pool_suffix(pool))
@@ -462,10 +467,11 @@ def is_home(db: str, shard: str) -> bool:
     return db in home_dbs(shard)
 
 
-def _read_existing(client, db: str, shard: str, dry: bool, home: bool = True) -> Dict[str, dict]:
+def _read_existing(client, db: str, shard: str, dry: bool, home: bool = True,
+                   read_cols: Tuple[str, ...] = READ_COLS) -> Dict[str, dict]:
     """Rows this shard owns: src = shard, plus (in a home DB only) unowned rows (src IS NULL)."""
     out: Dict[str, dict] = {}
-    cols = ", ".join(READ_COLS)
+    cols = ", ".join(read_cols)
     wheres = [("src = ?", [shard])] + ([("src IS NULL", [])] if home else [])
     for where, fixed in wheres:
         last = ""
@@ -531,12 +537,14 @@ def explain_excluded(rows: List[dict], routed_ids: set) -> Dict[str, Tuple[str, 
 def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
           now: datetime, foreign: Optional[set] = None, st: Optional["Stats"] = None,
           explained: Optional[Dict[str, Tuple[str, str]]] = None,
-          force: bool = False, home: Optional[bool] = None) -> List[Tuple[str, dict, dict]]:
+          force: bool = False, home: Optional[bool] = None,
+          fts_src: Tuple[str, ...] = FTS_SRC) -> List[Tuple[str, dict, dict]]:
     """-> ordered [(kind, rec_or_row, ctx)] : deletes (except scope removals), claims,
     touches, then inserts, scope removals (``SCOPE_REASONS``) and updates in round robin
     (``interleave``), so a budget stop never starves new rows behind an update or removal
     backlog. ``home`` (default: ``is_home(db, shard)``): only a home writer
-    deletes or claims unowned (src IS NULL) rows or counts them as owned."""
+    deletes or claims unowned (src IS NULL) rows or counts them as owned. ``fts_src``: the
+    opportunities columns the DB's live FTS index holds (a change to one refreshes the FTS row)."""
     if home is None:
         home = is_home(db, shard)
     cur = {r["id"]: r for r in recs}
@@ -569,7 +577,7 @@ def _plan(db: str, shard: str, recs: List[dict], existing: Dict[str, dict],
         if row.get("src") is None and row.get("h") is None:
             claims.append(("claim", rec, {"h": h}))
         elif row.get("h") != h:
-            fts = any(rec.get(c) != row.get(c) for c in FTS_SRC)
+            fts = any(rec.get(c) != row.get(c) for c in fts_src)
             upds.append(("update", rec, {"h": h, "fts": fts}))
         else:
             if touch_due(db, rec.get("last_checked"), row.get("last_checked")):
@@ -644,10 +652,12 @@ def needs_fts_delete(kind: str, ctx: dict) -> bool:
 
 
 def _sql_for(kind: str, shard: str, item: dict, ctx: dict,
-             fts_map: Dict[str, List[int]], home: bool = True) -> List[str]:
+             fts_map: Dict[str, List[int]], home: bool = True,
+             fts_cols: Tuple[str, ...] = ex.FTS_BASE_COLUMNS) -> List[str]:
     """``fts_map`` is the DB's FTS id -> rowids (core.fts_rowids.read_map); FTS rows are
     deleted by rowid only, never filtered by the UNINDEXED id (a full scan). A guest
-    (``home`` False) changes only rows with src = shard."""
+    (``home`` False) changes only rows with src = shard. ``fts_cols``: the live FTS
+    table's columns (export_d1.fts_columns once migrated)."""
     lit = ex.lit
     i = lit(item["id"])
     guest = "" if home else " AND src = %s" % lit(shard)
@@ -665,18 +675,18 @@ def _sql_for(kind: str, shard: str, item: dict, ctx: dict,
         out = ["UPDATE opportunities SET %s WHERE id = %s%s;" % (sets, i, guest)]
         if needs_fts_delete(kind, ctx):
             out += fts_rowids.delete_sql(FTS_TABLE, i, fts_map.get(item["id"], []))
-            out.append(_fts_insert(item))
+            out.append(_fts_insert(item, fts_cols))
         return out
     cols = ", ".join(ex.COLUMNS) + ", src, h"
     vals = ", ".join(lit(item[c]) for c in ex.COLUMNS) + ", %s, %s" % (lit(shard), lit(ctx["h"]))
-    return ["INSERT INTO opportunities (%s) VALUES (%s);" % (cols, vals), _fts_insert(item)]
+    return ["INSERT INTO opportunities (%s) VALUES (%s);" % (cols, vals), _fts_insert(item, fts_cols)]
 
 
-def _fts_insert(rec: dict) -> str:
+def _fts_insert(rec: dict, fts_cols: Tuple[str, ...] = ex.FTS_BASE_COLUMNS) -> str:
     return "INSERT INTO %s (%s) VALUES (%s);" % (
         FTS_TABLE,
-        ", ".join(ex.FTS_COLUMNS),
-        ", ".join(ex.lit(rec["id"] if c == "id" else ex._fts_text(rec, c)) for c in ex.FTS_COLUMNS))
+        ", ".join(fts_cols),
+        ", ".join(ex.lit(rec["id"] if c == "id" else ex._fts_text(rec, c)) for c in fts_cols))
 
 
 JOB_SHARD_WRITE_ORDER = ("internships", "jobs")
@@ -686,17 +696,17 @@ SYNC_COLUMNS = ("src", "h")  # sync bookkeeping (owner, row hash)
 TABLE_SQL = "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?"
 
 
-def ensure_table(client, title: str, dry_run: bool, log=print) -> bool:
+def ensure_table(client, title: str, dry_run: bool, log=print, schema: str = ex.SCHEMA) -> bool:
     """Does ``opportunities`` exist in ``title`` (after this call)? A new, empty database
     (a first sync into Turso) has no table: a live run creates it from the export schema
-    (export_d1.SCHEMA; add_columns and SRC_INDEX follow), a dry run creates nothing and
+    (``schema``: export_d1.schema_for the DB; add_columns and SRC_INDEX follow), a dry run creates nothing and
     plans every shard row as an insert. One small read either way."""
     if client.query(title, TABLE_SQL, ["opportunities"])[0]:
         return True
     if dry_run:
         log("d1 sync: %s has no opportunities table yet: every row is planned as an insert" % title)
         return False
-    client.query(title, ex.SCHEMA)
+    client.query(title, schema)
     log("d1 sync: created the opportunities schema in %s (empty database)" % title)
     return True
 
@@ -710,6 +720,80 @@ def add_columns(client, title: str) -> None:
         except D1Error as e:
             if "duplicate column" not in str(e).lower():
                 raise
+
+
+LIVE_SCHEMA_SQL = "SELECT name, sql FROM sqlite_master WHERE name IN (?, ?)"
+
+
+def live_schema(client, title: str) -> Dict[str, str]:
+    """{name: CREATE sql} of ``opportunities`` and its FTS table as the DB has them now
+    (one small read). The FTS table's declared columns are its schema marker (core.fts_migrate)."""
+    rows = client.query(title, LIVE_SCHEMA_SQL, ["opportunities", FTS_TABLE])[0]
+    return {r["name"]: r.get("sql") or "" for r in rows}
+
+
+def has_column(table_sql: str, col: str) -> bool:
+    """Does a CREATE TABLE statement (as sqlite_master keeps it, ALTER-added columns
+    included) declare ``col``?"""
+    return bool(re.search(r"[(,]\s*[\"`\[]?%s[\"`\]]?\s" % re.escape(col), table_sql or ""))
+
+
+# Per-run budget of the one-time FTS rebuild of one DB, in rows written (scaled for Turso
+# like every budget). Programme DBs hold a few hundred rows; a DB above this is reported
+# skipped_budget every run instead of half-rebuilt.
+FTS_REBUILD_MAX = 5000
+# FTS source column -> SQL expression over the opportunities row, giving the same text as
+# export_d1._fts_text (skills are stored as a JSON list and indexed as space-joined words).
+FTS_REBUILD_EXPRS = {
+    "skills": "CASE WHEN json_valid(skills) THEN (SELECT group_concat(value, ' ') "
+              "FROM json_each(opportunities.skills)) ELSE skills END",
+}
+
+
+def fts_rebuild_key(db: str) -> str:
+    return "fts:" + db
+
+
+def migrate_fts(client, st: Stats, db: str, title: str, live_cols: Tuple[str, ...], *, home: bool,
+                frozen: bool, backlog: int, dry_run: bool, ledger: Optional[write_ledger.Ledger],
+                runs_per_day: int = 1, log=print) -> str:
+    """Rebuild ``db``'s FTS index once when its live columns (``live_cols``, the schema
+    marker) differ from ``export_d1.fts_columns(db)``: drop, create and fill it from the
+    DB's own opportunities rows in ONE chunk (core.fts_migrate), so a failure rolls back and
+    the old index keeps serving. Runs after this run's row ops (rows then already carry
+    their new text), only from the DB's home shard, and only when the whole rebuild fits its
+    own budget: ledger key ``fts:<db>`` (``turso:fts:<db>``) under the account cap. Never
+    fails the leg. -> the state (core.fts_migrate); a non-current one goes on the sync line."""
+    want = ex.fts_columns(db)
+    state = fts_migrate.decide(live_cols, want, home=home, frozen=frozen, backlog=backlog, dry=dry_run)
+    if state in (fts_migrate.CURRENT, fts_migrate.NO_INDEX):
+        return state
+    rows = None
+    try:
+        if state in (fts_migrate.PLANNED, fts_migrate.REBUILD):
+            before = getattr(client, "rows_read", 0)
+            rows = int(client.query(title, "SELECT count(*) AS n FROM opportunities", [])[0][0]["n"])
+            st.rows_read += getattr(client, "rows_read", 0) - before
+        if state == fts_migrate.REBUILD:
+            backend = backends.of(client, title)
+            per_run = backends.scale_budget(FTS_REBUILD_MAX, backend)
+            key = write_ledger.key_for(fts_rebuild_key(db), backend)
+            m = (ledger.meter(key, per_run, runs_per_day) if ledger else write_ledger.unmetered(key, per_run))
+            pool = write_budget.Pool(m.budget, prior=MODEL_PRIOR, meter=m)
+            stmts = fts_migrate.rebuild_statements(FTS_TABLE, "opportunities",
+                                                   ex.fts_create_sql(want, if_not_exists=False), want,
+                                                   FTS_REBUILD_EXPRS)
+            done = write_budget.run([(fts_migrate.rebuild_cost(rows), list(stmts))], pool,
+                                    lambda chunk: client.query(title, chunk)[1], ex.MAX_STMT_BYTES)
+            state = fts_migrate.REBUILT if done else fts_migrate.SKIPPED_BUDGET
+            if done:
+                log("d1 sync: rebuilt %s in %s with columns %s from %d rows (%d rows written)"
+                    % (FTS_TABLE, title, ",".join(want), rows, pool.written))
+    except Exception as e:  # one atomic chunk: the old index still serves; retried next run
+        log("::warning::fts rebuild %s failed (old index kept): %s" % (db, str(e)[:160]))
+        state = fts_migrate.FAILED
+    st.fts_rebuild.append("%s:%s%s" % (db, state, "" if rows is None else "/%d" % rows))
+    return state
 
 
 def refresh_stats(client, st: Stats, db: str, title: str, now: datetime, dry_run: bool,
@@ -810,24 +894,33 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     read_before = getattr(client, "rows_read", 0)
     for db in targets:
         title = db_title(db)
-        exists = client is not None and ensure_table(client, title, dry_run, log)
+        exists = client is not None and ensure_table(client, title, dry_run, log, ex.schema_for(db))
+        fts_cols: Tuple[str, ...] = ex.fts_columns(db)  # a new table is created with them
+        live_fts: Tuple[str, ...] = ()
         if exists:
             if not dry_run:
                 add_columns(client, title)
                 client.query(title, SRC_INDEX)  # idempotent; a dry run (read-only) never writes
                 client.query(title, ex.DROP_UNUSED_INDEXES)  # idempotent, 0 rows written
-            existing = _read_existing(client, title, shard, dry_run, is_home(db, shard))
+            live = live_schema(client, title)
+            live_fts = fts_migrate.declared_columns(live.get(FTS_TABLE))
+            fts_cols = live_fts or ex.FTS_BASE_COLUMNS
+            read_cols = READ_COLS + tuple(c for c in OPTIONAL_READ_COLS
+                                          if has_column(live.get("opportunities", ""), c))
+            existing = _read_existing(client, title, shard, dry_run, is_home(db, shard), read_cols)
             foreign = _read_foreign(client, title, sorted(set(r["id"] for r in routed[db]) - set(existing)),
                                     existing)
         else:
             existing, foreign = {}, set()  # no client, or a dry run on an empty DB: all new
         cost = table_cost(client if exists else None, title)  # after the index changes above
-        plans.append((db, title, existing, cost,
-                      _plan(db, shard, routed[db], existing, now, foreign, st, explained, force)))
+        fts_src = tuple(c for c in fts_cols if c != "id")
+        plans.append((db, title, existing, cost, fts_cols, live_fts,
+                      _plan(db, shard, routed[db], existing, now, foreign, st, explained, force,
+                            fts_src=fts_src)))
     st.rows_read += getattr(client, "rows_read", 0) - read_before
     names = {"delete": "deleted", "update": "updated", "touch": "touched",
              "insert": "inserted", "claim": "claimed"}
-    for db, title, existing, cost, plan in plans:
+    for db, title, existing, cost, fts_cols, live_fts, plan in plans:
         pool = budget_pool(db, backends.of(client, title))
         skip_key = "skipped_budget_internships" if pool_base(pool) == INTERNSHIP_DB else "skipped_budget"
         if dry_run:
@@ -847,7 +940,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
             if kind in ("update", "claim"):
                 ctx = dict(ctx, cols=set_columns(db, shard, item, existing.get(item["id"]), cost))
             ops.append((op_cost(kind, ctx, cost, len(set(fts_map.get(item["id"], [])))),
-                        _sql_for(kind, shard, item, ctx, fts_map, home)))
+                        _sql_for(kind, shard, item, ctx, fts_map, home, fts_cols)))
 
         def sent(i: int, j: int, plan=plan, ops=ops, pool=pool) -> None:
             for k in range(i, j):
@@ -861,6 +954,9 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
         done = write_budget.run(ops, st.pools[pool], None if dry_run else send, ex.MAX_STMT_BYTES, sent)
         st.rows_read_writes += getattr(client, "rows_read", 0) - before  # ledger reads included
         st.c[skip_key] += len(plan) - done
+        if client is not None:
+            migrate_fts(client, st, db, title, live_fts, home=home, frozen=st.budget.get(pool, 0) <= 0,
+                        backlog=len(plan) - done, dry_run=dry_run, ledger=ledger, log=log)
         if st.budget.get(pool, 0) > 0:  # a per-run budget of 0 freezes the DB: no stats write either
             refresh_stats(client, st, db, title, now, dry_run, ledger, log)
         else:

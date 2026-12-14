@@ -55,9 +55,16 @@ def d1_written(con, sql):
     return n
 
 
+def db_of(title):
+    """xlake-open-source -> open_source"""
+    return title[len("xlake-"):].replace("-", "_")
+
+
 class FakeClient:
     """In-memory D1. rows_written is SQLite's change count, or with ``ratio`` set,
-    ceil(ratio x what D1 counts for the chunk) (``d1_written``)."""
+    ceil(ratio x what D1 counts for the chunk) (``d1_written``). A chunk of statements is
+    all-or-nothing, as one D1 query is. A new DB gets its export schema
+    (``export_d1.schema_for``)."""
 
     def __init__(self, ratio=None):
         self.dbs = {}
@@ -68,7 +75,7 @@ class FakeClient:
     def con(self, title):
         if title not in self.dbs:
             c = sqlite3.connect(":memory:")
-            c.executescript(ex.SCHEMA)
+            c.executescript(ex.schema_for(db_of(title)))
             self.dbs[title] = c
         return self.dbs[title]
 
@@ -82,11 +89,14 @@ class FakeClient:
                 cur = c.execute(sql, params)
                 cols = [d[0] for d in cur.description or []]
                 return [dict(zip(cols, r)) for r in cur.fetchall()], 0
+            c.commit()  # what a test wrote directly is already in the DB
             if sql.startswith("ALTER"):
                 c.execute(sql)
             else:
-                c.executescript(sql)
+                c.executescript("BEGIN;\n" + sql + "\nCOMMIT;")
         except sqlite3.OperationalError as e:
+            if c.in_transaction:
+                c.execute("ROLLBACK")
             raise sync_d1.D1Error(str(e))
         c.commit()
         if sql.startswith(("CREATE", "ALTER", "DROP")):
@@ -599,10 +609,10 @@ class FtsDeleteByRowidTest(unittest.TestCase):
         self.run_sync([job(1), job(2)])
         self.c.rows_read = 0
         s = self.run_sync([job(1, title="Platform Engineer")])
-        # read phase: 2 owned rows + the table check (1 row) and index list (4 rows) of both
-        # DBs; map: 2 FTS rows; writes: the one chunk sent
-        self.assertEqual((s.rows_read, s.rows_read_fts_map, s.rows_read_writes), (12, 2, 1))
-        self.assertIn("rows_read=12 rows_read_fts_map=2 rows_read_writes=1", s.line(JSHARD))
+        # read phase: 2 owned rows + the table check (1 row), the live schema (2 rows) and
+        # index list (4 rows) of both DBs; map: 2 FTS rows; writes: the one chunk sent
+        self.assertEqual((s.rows_read, s.rows_read_fts_map, s.rows_read_writes), (16, 2, 1))
+        self.assertIn("rows_read=16 rows_read_fts_map=2 rows_read_writes=1", s.line(JSHARD))
 
 
 class RealWriteBudgetTest(unittest.TestCase):
