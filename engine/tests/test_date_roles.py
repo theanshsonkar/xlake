@@ -55,6 +55,18 @@ class DateRoleTests(unittest.TestCase):
         self.assertEqual(roles("Apply by December 4, 2027. Apply Now (Opens in a new tab)."),
                          [("2027-12-04", "2027-12-04", "deadline")])
 
+    def test_between_date_and_words_is_an_opening(self):
+        # DAAD: "possible between 1 June and the stated application deadline" -> 1 June opens.
+        text = "Applications for this scholarship programme are possible between 1 June and the stated application deadline."
+        self.assertEqual(roles(text), [("2027-06-01", "2027-06-01", "opening")])
+        self.assertEqual(windows(text), [])
+        self.assertEqual(roles("Apply between 1 June and the end of the month; the application deadline is 30 June 2027."),
+                         [("2027-06-01", "2027-06-01", "opening"), ("2027-06-30", "2027-06-30", "deadline")])
+
+    def test_between_two_dates_is_unchanged(self):
+        got = roles("Applications are accepted between 1 June 2027 and 30 September 2027.")
+        self.assertNotIn("opening", [role for _, _, role in got[1:]])
+
     def test_no_cue(self):
         self.assertEqual(roles("Boren Fellowships: January 20, 2027"), [("2027-01-20", "2027-01-20", None)])
 

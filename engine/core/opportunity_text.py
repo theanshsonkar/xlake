@@ -1263,6 +1263,9 @@ DATE_ROLE_CUES = {
 }
 # Two dates joined by one of these are a range ("from" date, "until" date).
 _ROLE_RANGE_JOIN = re.compile(r"\s*(?:[-\u2013\u2014]|to|through|until|till)\s*", re.I)
+# "between <date> and <words>" (not "and <date>"): the date is a window's opening.
+_OPEN_BETWEEN_BEFORE = re.compile(r"\bbetween\s*$", re.I)
+_OPEN_BETWEEN_AFTER = re.compile(r"\s*and\s+(?:the|a|an|your|their|its)\b", re.I)
 # A label is read from at most this many characters next to its date.
 _ROLE_REACH = 80
 
@@ -1354,6 +1357,12 @@ def date_roles(text: str, nearby_year: NearbyYear = None, today: Optional[date] 
             # date shares the start date's label.
             out[-1]["range"] = "start"
             entry.update(range="end", role=out[-1]["role"], cue=out[-1]["cue"])
+        elif (entry["range"] is None and _OPEN_BETWEEN_BEFORE.search(gaps[i])
+              and _OPEN_BETWEEN_AFTER.match(gaps[i + 1])):
+            # "possible between 1 June and the stated application deadline": the date opens
+            # a window whose close is not this date, whatever cue follows the "and".
+            m = _OPEN_BETWEEN_BEFORE.search(gaps[i])
+            entry.update(role="opening", cue=m.group(0).strip(), label_after=False)
         out.append(entry)
     return out
 
