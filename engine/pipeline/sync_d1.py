@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, backends, d1_write_cost, fts_rowids, lifecycle, removal_guard, roles, shards, write_budget, write_ledger  # noqa: E402
+from core import aggregators, backends, d1_write_cost, fts_rowids, lifecycle, removal_guard, roles, serving_stats, shards, write_budget, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from core.store_errors import D1Error  # noqa: E402,F401  (re-exported: sync_d1.D1Error)
 
@@ -188,6 +188,8 @@ class Stats:
         self.rows_read = 0  # D1 rows scanned by this sync's reads (billed; see Client.rows_read)
         self.rows_read_fts_map = 0  # rows scanned reading the FTS id -> rowid map (core.fts_rowids)
         self.rows_read_writes = 0  # rows D1 charged as read while running the write statements
+        self.serving_stats: List[str] = []  # per DB: "<db>:<state>[/<total>]" (refresh_stats)
+        self.rows_read_stats = 0  # rows scanned counting the served totals (core.serving_stats)
 
     def written(self, pool: str) -> int:
         """Real writes charged to a pool: reported by D1, or projected in a dry run."""
@@ -220,6 +222,8 @@ class Stats:
             out += " budget%s=%d %s%s=%d write_ratio%s=%s" % (
                 sfx, self.budget.get(pool, 0), "projected_writes" if self.dry else "reported_writes", sfx,
                 self.written(pool), sfx, self.ratio(pool))
+        out += " serving_stats=%s rows_read_stats=%d" % (serving_stats.describe(self.serving_stats),
+                                                         self.rows_read_stats)
         out += " ledger=%s" % self.ledger
         for pool in sorted(self.meters, key=lambda p: (p not in ("main", INTERNSHIP_DB), p)):
             out += " " + self.meters[pool].fields(pool_suffix(pool))
@@ -708,6 +712,39 @@ def add_columns(client, title: str) -> None:
                 raise
 
 
+def refresh_stats(client, st: Stats, db: str, title: str, now: datetime, dry_run: bool,
+                  ledger: Optional[write_ledger.Ledger], log=print) -> str:
+    """Count what ``db`` serves now and UPSERT its one ``serving_stats`` row
+    (core.serving_stats), after this run's writes to it went out without error. A dry run
+    reads and writes nothing. The write has its own small ledger key per DB
+    (``stats:<db>``), so a run whose main pool is spent still refreshes the totals; a
+    failure only logs (the leg never fails, the old row stays). -> the state for the line:
+    ``ok``, ``dry``, ``skipped_budget`` or ``failed``."""
+    if dry_run or client is None:
+        st.serving_stats.append(serving_stats.summary(db, None, "dry"))
+        return "dry"
+    q = lambda sql, params, title=title: client.query(title, sql, params)[0]  # noqa: E731
+    before = getattr(client, "rows_read", 0)
+    counts = None
+    try:
+        client.query(title, serving_stats.SCHEMA)  # idempotent
+        counts = serving_stats.count(q, db, now)
+        st.rows_read_stats += getattr(client, "rows_read", 0) - before
+        key = write_ledger.key_for(serving_stats.ledger_key(db), backends.of(client, title))
+        m = (ledger.meter(key, serving_stats.WRITES_PER_RUN, serving_stats.RUNS_PER_DAY) if ledger
+             else write_ledger.unmetered(key, serving_stats.WRITES_PER_RUN))
+        pool = write_budget.Pool(m.budget, prior=MODEL_PRIOR, meter=m)
+        sql = serving_stats.upsert_sql(db, counts, serving_stats.as_of(now))
+        done = write_budget.run([(serving_stats.WRITE_COST, [sql])], pool,
+                                lambda chunk: client.query(title, chunk)[1], ex.MAX_STMT_BYTES)
+        state = "ok" if done else "skipped_budget"
+    except Exception as e:  # never fail the leg: the previous row stays served
+        log("::warning::serving stats %s failed: %s" % (db, str(e)[:160]))
+        state = "failed"
+    st.serving_stats.append(serving_stats.summary(db, counts if state == "ok" else None, state))
+    return state
+
+
 def open_pools(st: Stats, shard: str, needed: List[str], max_writes: int, max_internship_writes: int,
                dry_run: bool, ledger: Optional[write_ledger.Ledger], runs_per_day: int) -> None:
     """One budget pool (and ledger meter) per pool this run may spend: the two D1 pools
@@ -824,6 +861,10 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
         done = write_budget.run(ops, st.pools[pool], None if dry_run else send, ex.MAX_STMT_BYTES, sent)
         st.rows_read_writes += getattr(client, "rows_read", 0) - before  # ledger reads included
         st.c[skip_key] += len(plan) - done
+        if st.budget.get(pool, 0) > 0:  # a per-run budget of 0 freezes the DB: no stats write either
+            refresh_stats(client, st, db, title, now, dry_run, ledger, log)
+        else:
+            st.serving_stats.append(serving_stats.summary(db, None, "skipped_budget"))
         for pl in st.plan:
             if pl["db"] == db:
                 log("d1 plan %s/%s: existing=%d current=%d owned=%d -> insert=%d update=%d claim=%d touch=%d "

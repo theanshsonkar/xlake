@@ -185,12 +185,17 @@ class SyncD1LedgerTest(unittest.TestCase):
     def day(self, c, day=DAY):
         return dict(c.q(wl.DB, "SELECT key, written FROM write_ledger WHERE day = ?", [day]))
 
+    @staticmethod
+    def opp_chunks(c):
+        """Write chunks of the opportunity pools (the serving_stats UPSERT has its own key)."""
+        return [ch for ch in c.chunks if "serving_stats" not in ch[1]]
+
     def test_a_second_run_the_same_day_gets_only_the_remainder(self):
         c = t1.FakeClient(ratio=2.5)
         s1 = self.sync(c, [t1.job(i) for i in range(5)], max_writes=200, max_internship_writes=100)
         key = sync_d1.ledger_key(t1.JSHARD, "main")
         spent = self.day(c)[key]
-        self.assertEqual(spent, s1.written("main") + wl.SELF_COST * len(c.chunks))
+        self.assertEqual(spent, s1.written("main") + wl.SELF_COST * len(self.opp_chunks(c)))
         later = T0 + timedelta(hours=10)
         s2 = self.sync(c, [t1.job(i) for i in list(range(5)) + list(range(100, 140))], now=later, max_writes=200,
                        max_internship_writes=100)
@@ -208,13 +213,13 @@ class SyncD1LedgerTest(unittest.TestCase):
     def test_a_new_utc_day_resets(self):
         c = t1.FakeClient(ratio=2.5)
         self.sync(c, [t1.job(i) for i in range(10)], max_writes=200)
-        n1 = len(c.chunks)
+        n1 = len(self.opp_chunks(c))
         day1 = self.day(c)
         s2 = self.sync(c, [t1.job(i) for i in range(100, 110)], now=T0 + timedelta(days=1), max_writes=200)
         self.assertEqual(s2.meters["main"].budget, 200)
         self.assertEqual(self.day(c), day1)  # yesterday untouched
         key = sync_d1.ledger_key(t1.JSHARD, "main")
-        self.assertEqual(self.day(c, "2026-11-13")[key], s2.written("main") + wl.SELF_COST * (len(c.chunks) - n1))
+        self.assertEqual(self.day(c, "2026-11-13")[key], s2.written("main") + wl.SELF_COST * (len(self.opp_chunks(c)) - n1))
 
     def test_account_cap_limits_every_key(self):
         c = t1.FakeClient(ratio=2.5)
