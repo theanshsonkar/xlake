@@ -427,6 +427,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-mitacs-accelerate-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
  "fellowship-mlh": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -469,6 +475,18 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-09",
   "url": "https://nieman.harvard.edu/fellowships/faq/"
+ },
+ "fellowship-nih-f31-predoctoral-nrsa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-nih-f32-postdoctoral-nrsa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
  },
  "fellowship-nih-oxcam": {
   "outcome": "not_found",
@@ -579,6 +597,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-processing-foundation-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
   "method": 2
  },
  "fellowship-prs-lamp": {
@@ -799,6 +823,12 @@
   "url": "https://www.truman.gov/apply/applying/important-dates"
  },
  "fellowship-water-advanced-research-and-innovation-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-14",
+  "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "fellowship-wellcome-phd-fellowships-for-health-professionals": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
