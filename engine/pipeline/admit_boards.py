@@ -126,8 +126,11 @@ def rate_limit_key(platform, token):
 
 
 def is_rate_limited(res):
+    """429, a host back-off, or a request the cluster pacer refused (core.pacing):
+    the service withdrew consent for now, so the check is deferred."""
+    error = str(getattr(res, "error", "") or "")
     return (getattr(res, "status", None) == 429
-            or "rate_limited" in str(getattr(res, "error", "") or ""))
+            or "rate_limited" in error or "paced_deferred" in error)
 
 
 def platform_refusal(platform):

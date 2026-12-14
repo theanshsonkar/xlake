@@ -27,16 +27,16 @@ import json
 import os
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from typing import Dict, List, Set, Tuple
 
-from core import dedupe, filters, jobmeta, lifecycle, quality, retire, shards, tiering
+from core import (dedupe, filters, jobmeta, lifecycle, pacing, quality, retire, shards,
+                  tiering)
 from core.paths import (
     DATA_ROOT, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH,
 )
-from adapters.boards import (DETAIL_PLATFORMS, list_board, posting_detail,
-                             refinish_meta, wants_detail)
+from adapters.boards import (DETAIL_PLATFORMS, board_lane, is_deferred, list_board,
+                             posting_detail, refinish_meta, wants_detail)
 
 DATA = DATA_ROOT
 REGISTRY = os.environ.get("LAKE_REGISTRY", REGISTRY_PATH)
@@ -48,6 +48,10 @@ WORKERS = int(os.environ.get("LAKE_WORKERS", "4"))
 # Sweep only the first N registry entries. Local testing should never need the
 # whole registry — verify the logic on a handful, run the real thing on CI.
 LIMIT = int(os.environ.get("LAKE_LIMIT", "0"))  # 0 = no limit
+# Wall-clock minutes in which new boards may start and paced clusters may be
+# waited out (core.pacing). Boards not started by then are DEFERRED: not read,
+# not failed, first in line next run. 0 = no budget.
+SWEEP_BUDGET_MIN = float(os.environ.get("LAKE_SWEEP_BUDGET_MIN", "0"))
 
 # Maximum rows one company may surface. Same measured reason as the old
 # engine: a single high-volume poster can dominate the lake. Kept even though
@@ -87,6 +91,31 @@ def rotate_boards(entries: List[Dict], cap: int, day: int) -> List[Dict]:
     ordered = sorted(entries, key=lambda e: (e.get("platform") or "", e.get("token") or ""))
     start = (day * cap) % len(ordered)
     return (ordered + ordered)[start:start + cap]
+
+
+def _last_read(entry: Dict, state: Dict) -> str:
+    h = state.get("{}|{}".format(entry.get("platform"), entry.get("token")))
+    return (getattr(h, "last_swept_at", None) if h is not None else None) or ""
+
+
+def plan_lanes(entries: List[Dict], state: Dict) -> List[pacing.Lane]:
+    """Group boards into lanes (core.pacing.run_lanes): one lane per paced cluster
+    (adapters.boards.board_lane), whose boards are read one after another, and one
+    lane per other board. Inside a lane the board read longest ago goes first
+    (never read first), so a board deferred by the budget leads its lane next run.
+    Longer lanes start first: they decide how much of the budget gets used."""
+    lanes: Dict[str, List[Dict]] = collections.OrderedDict()
+    for e in entries:
+        key = board_lane(e.get("platform"), e.get("token"))
+        lanes.setdefault(key or "board:{}|{}".format(e.get("platform"), e.get("token")),
+                         []).append(e)
+    out = []
+    for key, items in lanes.items():
+        items.sort(key=lambda e: (_last_read(e, state), e.get("platform") or "",
+                                  e.get("token") or ""))
+        out.append((None if key.startswith("board:") else key, items))
+    out.sort(key=lambda lane: (-len(lane[1]), _last_read(lane[1][0], state)))
+    return out
 
 
 def tier_filter(entries: List[Dict], state: Dict, now: datetime = None):
@@ -366,8 +395,12 @@ def coverage(rows: List[Dict]) -> Dict:
             "duplicates": sum(1 for r in live if r.get("is_duplicate"))}
 
 
-def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
+def sweep(entries: List[Dict], workers: int = WORKERS,
+          budget_seconds: float = None) -> Dict:
     started = time.time()
+    if budget_seconds is None:
+        budget_seconds = SWEEP_BUDGET_MIN * 60
+    pacer = pacing.configure(budget_seconds, wait_enabled=True)
     rows: List[Dict] = []
     hidden_rows: List[Dict] = []
     boards_read: Set[Tuple[str, str]] = set()
@@ -383,9 +416,10 @@ def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
 
     stats: Dict[str, Dict] = {"_total": {
         "boards": 0, "ok": 0, "empty": 0, "failed": 0, "truncated": 0,
-        "postings": 0, "kept": 0, "detail_deferred": 0,
+        "postings": 0, "kept": 0, "detail_deferred": 0, "deferred": 0,
     }}
     fails: collections.Counter = collections.Counter()
+    deferred: collections.Counter = collections.Counter()
     filtered_out: collections.Counter = collections.Counter()
     board_qualifying: Dict[Tuple[str, str], int] = collections.defaultdict(int)
 
@@ -398,152 +432,99 @@ def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
     detail_spent: Dict[Tuple[str, str], int] = collections.defaultdict(int)
 
     def _fetch(entry: Dict):
-        return entry, list_board(entry["platform"], entry["token"])
+        return list_board(entry["platform"], entry["token"])
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futs = [pool.submit(_fetch, e) for e in entries]
-        done = 0
-        for fut in as_completed(futs):
-            done += 1
-            entry, r = fut.result()
-            board = (entry["platform"], entry["token"])
-            s = stats["_total"]
-            s["boards"] += 1
+    lanes = plan_lanes(entries, tier_state)
+    print("lanes: {} ({} paced cluster(s)); budget: {}".format(
+        len(lanes), sum(1 for k, _ in lanes if k),
+        "{:.0f} min".format(budget_seconds / 60) if budget_seconds else "none"))
+    done = 0
+    for entry, r, why in pacing.run_lanes(
+            lanes, _fetch, workers, pacer.may_start):
+        done += 1
+        s = stats["_total"]
+        if why is None and is_deferred(r):
+            why = r.error  # first request refused by the pacer: never read
+        if why is not None:
+            # Deferred: not read and not failed. Never enters boards_read,
+            # never touches tier history; read on a later run.
+            s["deferred"] += 1
+            deferred[str(why)[:48]] += 1
+            continue
+        board = (entry["platform"], entry["token"])
+        s["boards"] += 1
 
-            if r.error:
-                s["failed"] += 1
-                fails[r.error[:40]] += 1
-                # A failed or partial read does NOT enter boards_read — this is
-                # the whole point of board-scoped liveness. Observed postings
-                # can still be retained and classified; only absence/closure
-                # requires a complete successful read.
-                if not r.postings:
-                    continue
-
-            if r.truncated:
-                s["truncated"] += 1
-            elif not r.error and not (r.count == 0 and r.extra.get("no_jobs_input")):
-                # The trust contract excludes truncated and failed reads from
-                # liveness.
-                boards_read.add(board)
-            if r.count == 0:
-                s["empty"] += 1
-                tiering.record_sweep(tier_state, entry["platform"], entry["token"],
-                                      qualifying_count=0,
-                                      clean=not (r.error or r.truncated))
+        if r.error:
+            s["failed"] += 1
+            fails[r.error[:40]] += 1
+            # A failed or partial read does NOT enter boards_read — this is
+            # the whole point of board-scoped liveness. Observed postings
+            # can still be retained and classified; only absence/closure
+            # requires a complete successful read.
+            if not r.postings:
                 continue
-            if not r.error:
-                s["ok"] += 1
-            s["postings"] += r.count
 
-            kept_this_board = 0
-            doms = collections.Counter(
-                p.meta.get("company_domain") for p in r.postings
-                if p.meta.get("company_domain"))
-            board_extra = dict(r.extra)
-            if doms and not board_extra.get("company_domain"):
-                board_extra["company_domain"] = doms.most_common(1)[0][0]
-            india_source = entry["platform"] in INDIA_SOURCE_PLATFORMS
-            for p in r.postings:
-                v = filters.classify(
-                    p.title, p.location,
-                    india_source=india_source or filters.india_hint(
-                        p.platform, p.url, p.meta.get("company_domain")))
-                if (v.keep and wants_detail(p)
-                        and _key({"url": p.url}) not in described):
-                    if detail_spent[board] < DETAIL_PER_BOARD.get(p.platform, 0):
-                        detail_spent[board] += 1
-                        det = posting_detail(p)
-                        p.description = det.pop("description", None) or p.description
-                        p.meta.update({k: x for k, x in det.items() if k in META_KEYS})
-                        refinish_meta(p)
-                    else:
-                        s["detail_deferred"] += 1
-                resolution = filters.resolve_stage(v.stage, p.description, p.title)
-                gates_found, gates_missing = filters.gates_of(
-                    resolution, v.stage, p.title)
-                if not v.keep:
-                    reason = filters.canonical_reason(v.reason)
-                    filtered_out[reason] += 1
-                    hidden_rows.append({
-                        "platform": p.platform,
-                        "token": p.token,
-                        "job_id": p.job_id,
-                        "title": p.title,
-                        "url": p.url,
-                        "location": p.location,
-                        "company_name": (jobmeta.real_company(p.company) or jobmeta.real_company(entry.get("company")) or None),
-                        "segment": entry.get("segment"),
-                        "stage": v.stage,
-                        "stage_title": v.stage,
-                        "stage_resolved": resolution.stage_resolved,
-                        "technical": v.technical,
-                        "discipline": v.discipline,
-                        "is_internship": v.is_internship,
-                        "location_bucket": v.bucket,
-                        "experience_min": resolution.experience_min,
-                        "experience_max": resolution.experience_max,
-                        "experience_conflict": resolution.experience_conflict,
-                        "batch_years": resolution.batch_years,
-                        "degree_required": resolution.degree_required,
-                        "enrolled_required": resolution.enrolled_required,
-                        "eligibility_evidence": resolution.evidence,
-                        "gates_found": gates_found,
-                        "gates_missing": gates_missing,
-                        "eligibility_status": filters.ELIG_HIDDEN,
-                        "hidden_reason": reason,
-                        "source_mechanism": "board",
-                        **({"company_domain": entry.get("company_domain")}
-                           if entry.get("company_domain") else {}),
-                    })
-                    continue
-                rm = _row_meta(p, entry, board_extra, v.bucket, v.is_internship)
-                gate = _gate_reason(p, entry, rm)
-                if gate:
-                    filtered_out[gate] += 1
-                    hidden_rows.append({
-                        "platform": p.platform, "token": p.token,
-                        "job_id": p.job_id, "title": p.title, "url": p.url,
-                        "location": p.location,
-                        "company_name": (jobmeta.real_company(p.company) or jobmeta.real_company(entry.get("company")) or None),
-                        "segment": entry.get("segment"), "stage": v.stage,
-                        "stage_title": v.stage, "technical": v.technical,
-                        "discipline": v.discipline,
-                        "is_internship": v.is_internship,
-                        "location_bucket": v.bucket,
-                        "eligibility_status": filters.ELIG_HIDDEN,
-                        "hidden_reason": gate, "source_mechanism": "board",
-                    })
-                    continue
-                row_hidden_reason = filters.hidden_reason(
-                    resolution.stage_resolved, v.bucket, v.technical,
-                    resolution.experience_min, v.discipline, v.is_internship)
-                row_eligibility_status = filters.eligibility_status(
-                    row_hidden_reason, gates_found)
-                s["kept"] += 1
-                kept_this_board += 1
-                if not rm.get("level"):
-                    _lv = filters.infer_level(
-                        p.title, p.description, resolution.experience_min,
-                        resolution.experience_max, resolution.experience_conflict,
-                        rm.get("employment_type") or ("internship" if v.is_internship else None))
-                    if _lv:
-                        rm["level"] = _lv
-                rows.append({
+        if r.truncated:
+            s["truncated"] += 1
+        elif not r.error and not (r.count == 0 and r.extra.get("no_jobs_input")):
+            # The trust contract excludes truncated and failed reads from
+            # liveness.
+            boards_read.add(board)
+        if r.count == 0:
+            s["empty"] += 1
+            tiering.record_sweep(tier_state, entry["platform"], entry["token"],
+                                  qualifying_count=0,
+                                  clean=not (r.error or r.truncated))
+            continue
+        if not r.error:
+            s["ok"] += 1
+        s["postings"] += r.count
+
+        kept_this_board = 0
+        doms = collections.Counter(
+            p.meta.get("company_domain") for p in r.postings
+            if p.meta.get("company_domain"))
+        board_extra = dict(r.extra)
+        if doms and not board_extra.get("company_domain"):
+            board_extra["company_domain"] = doms.most_common(1)[0][0]
+        india_source = entry["platform"] in INDIA_SOURCE_PLATFORMS
+        for p in r.postings:
+            v = filters.classify(
+                p.title, p.location,
+                india_source=india_source or filters.india_hint(
+                    p.platform, p.url, p.meta.get("company_domain")))
+            if (v.keep and wants_detail(p)
+                    and _key({"url": p.url}) not in described):
+                if detail_spent[board] < DETAIL_PER_BOARD.get(p.platform, 0):
+                    detail_spent[board] += 1
+                    det = posting_detail(p)
+                    p.description = det.pop("description", None) or p.description
+                    p.meta.update({k: x for k, x in det.items() if k in META_KEYS})
+                    refinish_meta(p)
+                else:
+                    s["detail_deferred"] += 1
+            resolution = filters.resolve_stage(v.stage, p.description, p.title)
+            gates_found, gates_missing = filters.gates_of(
+                resolution, v.stage, p.title)
+            if not v.keep:
+                reason = filters.canonical_reason(v.reason)
+                filtered_out[reason] += 1
+                hidden_rows.append({
                     "platform": p.platform,
                     "token": p.token,
                     "job_id": p.job_id,
                     "title": p.title,
-                    "location": p.location,
                     "url": p.url,
-                    "posted_on": p.posted_on,
-                    "description": p.description,
-                    "company_name": (jobmeta.real_company(p.company)
-                                     or jobmeta.real_company(entry.get("company")) or None),
+                    "location": p.location,
+                    "company_name": (jobmeta.real_company(p.company) or jobmeta.real_company(entry.get("company")) or None),
                     "segment": entry.get("segment"),
                     "stage": v.stage,
                     "stage_title": v.stage,
                     "stage_resolved": resolution.stage_resolved,
+                    "technical": v.technical,
+                    "discipline": v.discipline,
+                    "is_internship": v.is_internship,
+                    "location_bucket": v.bucket,
                     "experience_min": resolution.experience_min,
                     "experience_max": resolution.experience_max,
                     "experience_conflict": resolution.experience_conflict,
@@ -553,24 +534,87 @@ def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
                     "eligibility_evidence": resolution.evidence,
                     "gates_found": gates_found,
                     "gates_missing": gates_missing,
-                    "eligibility_status": row_eligibility_status,
-                    "hidden_reason": row_hidden_reason,
-                    "technical": v.technical,
-                    "discipline": v.discipline,
-                    "needs_description": v.needs_description,
-                    "is_internship": bool(v.is_internship
-                                          or rm.get("employment_type") == "internship"),
-                    "location_bucket": v.bucket,
+                    "eligibility_status": filters.ELIG_HIDDEN,
+                    "hidden_reason": reason,
                     "source_mechanism": "board",
-                    **rm,
+                    **({"company_domain": entry.get("company_domain")}
+                       if entry.get("company_domain") else {}),
                 })
-            board_qualifying[board] += kept_this_board
-            tiering.record_sweep(tier_state, entry["platform"], entry["token"],
-                                  qualifying_count=kept_this_board,
-                                  clean=not (r.error or r.truncated))
-            if done % 5 == 0 or done == len(entries):
-                print("   {}/{}  postings={}  kept={}".format(
-                    done, len(entries), s["postings"], s["kept"]))
+                continue
+            rm = _row_meta(p, entry, board_extra, v.bucket, v.is_internship)
+            gate = _gate_reason(p, entry, rm)
+            if gate:
+                filtered_out[gate] += 1
+                hidden_rows.append({
+                    "platform": p.platform, "token": p.token,
+                    "job_id": p.job_id, "title": p.title, "url": p.url,
+                    "location": p.location,
+                    "company_name": (jobmeta.real_company(p.company) or jobmeta.real_company(entry.get("company")) or None),
+                    "segment": entry.get("segment"), "stage": v.stage,
+                    "stage_title": v.stage, "technical": v.technical,
+                    "discipline": v.discipline,
+                    "is_internship": v.is_internship,
+                    "location_bucket": v.bucket,
+                    "eligibility_status": filters.ELIG_HIDDEN,
+                    "hidden_reason": gate, "source_mechanism": "board",
+                })
+                continue
+            row_hidden_reason = filters.hidden_reason(
+                resolution.stage_resolved, v.bucket, v.technical,
+                resolution.experience_min, v.discipline, v.is_internship)
+            row_eligibility_status = filters.eligibility_status(
+                row_hidden_reason, gates_found)
+            s["kept"] += 1
+            kept_this_board += 1
+            if not rm.get("level"):
+                _lv = filters.infer_level(
+                    p.title, p.description, resolution.experience_min,
+                    resolution.experience_max, resolution.experience_conflict,
+                    rm.get("employment_type") or ("internship" if v.is_internship else None))
+                if _lv:
+                    rm["level"] = _lv
+            rows.append({
+                "platform": p.platform,
+                "token": p.token,
+                "job_id": p.job_id,
+                "title": p.title,
+                "location": p.location,
+                "url": p.url,
+                "posted_on": p.posted_on,
+                "description": p.description,
+                "company_name": (jobmeta.real_company(p.company)
+                                 or jobmeta.real_company(entry.get("company")) or None),
+                "segment": entry.get("segment"),
+                "stage": v.stage,
+                "stage_title": v.stage,
+                "stage_resolved": resolution.stage_resolved,
+                "experience_min": resolution.experience_min,
+                "experience_max": resolution.experience_max,
+                "experience_conflict": resolution.experience_conflict,
+                "batch_years": resolution.batch_years,
+                "degree_required": resolution.degree_required,
+                "enrolled_required": resolution.enrolled_required,
+                "eligibility_evidence": resolution.evidence,
+                "gates_found": gates_found,
+                "gates_missing": gates_missing,
+                "eligibility_status": row_eligibility_status,
+                "hidden_reason": row_hidden_reason,
+                "technical": v.technical,
+                "discipline": v.discipline,
+                "needs_description": v.needs_description,
+                "is_internship": bool(v.is_internship
+                                      or rm.get("employment_type") == "internship"),
+                "location_bucket": v.bucket,
+                "source_mechanism": "board",
+                **rm,
+            })
+        board_qualifying[board] += kept_this_board
+        tiering.record_sweep(tier_state, entry["platform"], entry["token"],
+                              qualifying_count=kept_this_board,
+                              clean=not (r.error or r.truncated))
+        if done % 5 == 0 or done == len(entries):
+            print("   {}/{}  postings={}  kept={}".format(
+                done, len(entries), s["postings"], s["kept"]))
 
     unique = _write_jobs(rows, boards_read, attempted, registry_boards)
     unique_hidden = _merge_store(OUT_HIDDEN, hidden_rows, boards_read,
@@ -588,6 +632,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS) -> Dict:
         "boards_read_ok": len(boards_read),
         "totals": stats["_total"],
         "failure_modes": dict(fails.most_common(10)),
+        "deferred": dict(deferred.most_common(10)),
+        "pacing": pacer.report(),
         "kept_total": len(job_rows),
         "store_reconciled": store_reconciled,
         "by_stage": dict(collections.Counter(r.get("stage", "unknown") for r in job_rows)),
@@ -719,6 +765,17 @@ def main() -> None:
         print("\nfailure modes:")
         for k, n in rep["failure_modes"].items():
             print("  {:<40} {}".format(k, n))
+    if rep.get("deferred"):
+        print("\ndeferred (not read this run, not failed; first in line next run): {}".format(
+            t.get("deferred", 0)))
+        for k, n in rep["deferred"].items():
+            print("  {:<48} {}".format(k, n))
+    if rep.get("pacing"):
+        print("\npaced clusters:")
+        for k, c in rep["pacing"].items():
+            print("  {:<26} {:<9} {:<20} req={} 429={} challenge={} waited={}s retry_after={}".format(
+                k, c["state"], c["reason"] or "-", c["requests"], c["rate_limited"],
+                c["challenged"], c["waited_s"], c["retry_after_s"] or "-"))
 
     q = rep["quality"]
     print("\nhygiene (flagged, never deleted)")

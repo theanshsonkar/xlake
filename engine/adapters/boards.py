@@ -16,7 +16,11 @@ Design rules:
     instead of being overridden by our own 0.3.
   - robots.txt is checked before every request, by `robots.py`. The previous
     version of this file claimed compliance and never fetched a robots.txt.
-  - 429 is a hard stop for that host, never something to retry through.
+  - 429 is a hard stop for that host, never something to retry through —
+    except on a paced shared service (Workday clusters, `core/pacing.py`), where
+    a plain 429 is waited out (Retry-After, else exponential) within the run's
+    budget and the cluster is then read more slowly. A bot challenge is never
+    waited out on any host.
   - Every response is recorded to `raw/` by `cache.py` on first fetch.
 
 No AI anywhere in this file.
@@ -35,7 +39,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
-from core import bot_challenge, unstop_facts, cache, jobmeta, robots
+from core import bot_challenge, unstop_facts, cache, jobmeta, pacing, robots
 
 # One identity for the whole engine, defined in robots.py so that the name we
 # match robots.txt groups against and the name we send in the header cannot
@@ -104,9 +108,10 @@ def _throttle(url: str) -> threading.Lock:
     with _locks_guard:
         lock = _host_locks.setdefault(host, threading.Lock())
     lock.acquire()
-    # The delay is whatever robots.txt asks for, falling back to our own default.
+    # The delay is whatever robots.txt asks for, falling back to our own default,
+    # raised to a paced service's own interval (core.pacing; slower after a 429).
     # This is the line that makes the politeness claim true.
-    delay = robots.crawl_delay(url)
+    delay = max(robots.crawl_delay(url), pacing.PACER.interval(host))
     gap = time.monotonic() - _host_last.get(host, 0.0)
     if gap < delay:
         time.sleep(delay - gap)
@@ -133,6 +138,7 @@ def _request(
     want_json: bool = True,
     retries: int = 3,
     user_agent: Optional[str] = None,
+    wait_for_cooldown: bool = False,
 ) -> Tuple[Optional[int], object, Optional[str]]:
     """Return (http_status, parsed_body_or_text, error_string).
 
@@ -144,12 +150,18 @@ def _request(
 
       1. cache      — a fresh recording is used if reading is enabled
       2. robots     — disallowed paths are not fetched at all
-      3. rate limit — a host that answered 429 is left alone until its clock runs
+      3. rate limit — a host that answered 429 is left alone until its clock runs;
+                      a paced service asks its cluster state (core.pacing) instead,
+                      re-checked after waiting for the host lock
       4. offline    — LAKE_OFFLINE=1 forbids the network entirely
 
     Retries cover genuinely transient failures (timeouts, resets, 502/503/504).
     429 is NOT among them: it is consent being withdrawn, so the host goes into
-    back-off and the call returns immediately.
+    back-off and the call returns immediately. On a paced service with
+    ``wait_for_cooldown`` (a board's listing pages) a plain 429 instead cools the
+    cluster down and the same request is asked again after the cooldown, if the
+    run's pacer allows waiting (only the sweep enables it). A bot challenge
+    (Cloudflare ``cf-mitigated: challenge`` or a challenge page) is never retried.
     """
     # 1. Cache. Reading is opt-in (LAKE_MAX_AGE / LAKE_OFFLINE); a normal sweep
     #    skips this and fetches live so the liveness diff means something.
@@ -170,8 +182,11 @@ def _request(
     if not may:
         return None, None, why
 
-    # 3. A host that has already said 429 is not asked again this run.
-    if robots.is_rate_limited(url):
+    # 3. A host that has already said 429 is not asked again this run. A paced
+    #    service is gated per request below (core.pacing owns its 429 state).
+    key = _host_of(url)
+    paced = pacing.is_paced(key)
+    if not paced and robots.is_rate_limited(url):
         return None, None, "rate_limited_backoff"
 
     # 4. Offline mode: cache or nothing.
@@ -187,12 +202,27 @@ def _request(
         headers["Content-Type"] = "application/json"
 
     last: Tuple[Optional[int], object, Optional[str]] = (None, None, "no_attempt")
-    for attempt in range(retries):
-        if attempt:
-            time.sleep(2.0 * attempt)
+    attempt, pause = 0, 0.0
+    while attempt < retries:
+        if pause:
+            time.sleep(pause)  # before a transient retry, outside the host lock
+            pause = 0.0
+        if paced:
+            verdict, arg = pacing.PACER.gate(key, wait=wait_for_cooldown)
+            if verdict == pacing.REFUSE:
+                return None, None, arg
+            if verdict == pacing.WAIT:
+                # Waiting out a cooldown the site asked for, outside the host
+                # lock, so optional reads of the cluster are refused meanwhile
+                # instead of queueing behind us.
+                time.sleep(arg)
+                pacing.PACER.note_waited(key, arg)
+                continue
 
         lock = _throttle(url)
         try:
+            if paced and pacing.PACER.state(key) != pacing.OK:
+                continue  # it turned while we waited for the lock: decide again
             req = urllib.request.Request(url, data=body, headers=headers)
             try:
                 with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
@@ -200,24 +230,37 @@ def _request(
                     raw = resp.read().decode("utf-8", errors="replace")
             except urllib.error.HTTPError as e:
                 if e.code == 429:
+                    retry_after = e.headers.get("Retry-After") if e.headers else None
+                    if paced:
+                        challenge = _is_challenge(e)
+                        state = pacing.PACER.on_429(key, retry_after, challenge=challenge)
+                        if challenge:
+                            return e.code, None, "bot_challenge_429"
+                        if state == pacing.COOLING and wait_for_cooldown:
+                            continue  # the gate waits out the cooldown, then asks again
+                        return e.code, None, "rate_limited_429"
                     # Hard back-off. No retry, no exponential creep back in.
                     # 522 of 1,755 Workable boards returned 429 on one sweep;
                     # retrying through that is hammering a service that has
                     # explicitly asked us to stop.
-                    robots.note_rate_limited(
-                        url, e.headers.get("Retry-After") if e.headers else None
-                    )
+                    robots.note_rate_limited(url, retry_after)
                     return e.code, None, "rate_limited_429"
+                attempt += 1
                 last = (e.code, None, "http_{}".format(e.code))
                 if e.code in (502, 503, 504):
+                    pause = 2.0 * attempt
                     continue  # transient, retry
                 return last  # 404/422 etc: a real answer, do not retry
             except Exception as e:  # noqa: BLE001
+                attempt += 1
                 last = (None, None, "{}: {}".format(type(e).__name__, str(e)[:160]))
+                pause = 2.0 * attempt
                 continue  # timeout / reset, retry
         finally:
             _release(url, lock)
 
+        if paced:
+            pacing.PACER.on_success(key)
         # Record before parsing. A response that fails to parse is exactly the
         # one worth having on disk — the Keka Angular shell that got mistaken for
         # "no public JSON" would have been one file away from being read.
@@ -231,6 +274,34 @@ def _request(
             return status, None, "non_json_response"
 
     return last
+
+
+def _is_challenge(e: urllib.error.HTTPError) -> bool:
+    """A 429 that is a bot challenge, not a rate limit: Cloudflare marks it with
+    ``cf-mitigated: challenge``; other vendors are recognised from the page."""
+    mitigated = (e.headers.get("cf-mitigated") if e.headers else None) or ""
+    if mitigated.strip().lower() == "challenge":
+        return True
+    try:
+        page = e.read(200_000).decode("utf-8", errors="replace")
+    except Exception:  # noqa: BLE001
+        return False
+    return bot_challenge.detect(page) is not None
+
+
+def board_lane(platform: str, token: str) -> Optional[str]:
+    """The paced cluster a board's requests go to (its sweep lane), or None when
+    the board is paced on its own. Workday: the cluster of the token's host."""
+    if platform == "workday" and token:
+        key = robots.politeness_key("https://{}/".format(token.split("|", 1)[0]))
+        if pacing.is_paced(key):
+            return key
+    return None
+
+
+def is_deferred(r: "BoardResult") -> bool:
+    """True when the pacer refused the board's first request: never read, not failed."""
+    return not r.postings and pacing.is_deferred_error(r.error)
 
 
 def strip_html(s: Optional[str], limit: Optional[int] = None) -> str:
@@ -1195,7 +1266,8 @@ def _workday(token: str) -> BoardResult:
         body = json.dumps(
             {"appliedFacets": {}, "limit": page_size, "offset": offset, "searchText": ""}
         ).encode()
-        status, data, err = _request(url, body=body)
+        # Listing pages wait out a cluster cooldown (core.pacing); detail reads do not.
+        status, data, err = _request(url, body=body, wait_for_cooldown=True)
         r.status = status
         if err:
             # A failure partway through pagination is NOT a success with fewer

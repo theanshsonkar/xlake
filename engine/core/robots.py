@@ -90,7 +90,9 @@ HOST_DELAY_OVERRIDES = {
 # every tenant from wdN.myworkdayjobs.com (e.g. nvidia.wd5.myworkdayjobs.com is
 # cluster wd5.myworkdayjobs.com) and rate-limits the cluster: on 2026-12-11, with
 # eight workers on eight tenants at once, 49 of 60 Workday boards answered 429,
-# most on their very first request.
+# most on their very first request. Board reads (adapters/boards.py) on such a
+# cluster are paced and their 429s handled by core/pacing.py; this module's
+# back-off still covers every other caller and host.
 SHARED_SERVICE_LABELS = {
     "myworkdayjobs.com": 3,
 }

@@ -146,10 +146,21 @@ jobs:
           LAKE_WORKERS: "8"
           LAKE_HOST_DELAY: "0.3"
           LAKE_LIMIT: ${{ github.event.inputs.limit || '0' }}
-          # workable has ~1000 boards (~12 boards/min): sweep a rotating slice per run;
-          # workday boards are big (~1 board/min, ~290 boards since 2026-11-13): 60 per run.
-          # Unswept boards are never retired.
-          LAKE_MAX_BOARDS: ${{ matrix.platform == 'workable' && '400' || matrix.platform == 'workday' && '60' || '0' }}
+          # workable has ~1000 boards (~12 boards/min): sweep a rotating slice per run.
+          # workday: no board cap; a wall-clock budget instead (core/pacing.py). Each
+          # Workday cluster (wd1, wd5, ...) is one lane: one request every 2 s, one board
+          # after another, oldest-read board first; a plain 429 is waited out (Retry-After,
+          # else 60 s doubling; slower afterwards), a bot challenge ends that cluster for
+          # the run. Boards not started within the budget are DEFERRED (not read, not
+          # failed, first in their lane next run); unread boards are never retired.
+          # Arithmetic: ~20 requests per board (pages of 20 + detail reads) x 2 s = ~40 s
+          # per board per lane. The longest lane, wd1 (121 of 295 boards), reads ~45 boards
+          # in 30 min, so every wd1 board within 3 days; lanes run in parallel, ~100-150
+          # boards a run in all when no cluster pushes back. 7 days needs ~42 a run.
+          # Job: ~1 min setup + 30 budget + <=5 grace (a board in flight) + finalize/S3
+          # ~1 min + D1/Turso sync (usually 2-3 min, 21 min seen on a first load) < 60.
+          LAKE_MAX_BOARDS: ${{ matrix.platform == 'workable' && '400' || '0' }}
+          LAKE_SWEEP_BUDGET_MIN: ${{ matrix.platform == 'workday' && '30' || '0' }}
         run: python3 -u -m pipeline.sweep --shard "$SHARD"
 
       - name: Show report
