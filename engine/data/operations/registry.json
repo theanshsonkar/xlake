@@ -25588,5 +25588,85 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "(discovery-cache boards_workday.json, verified 99 live jobs)"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "towerresearchcapital",
+  "company": "Tower Research Capital",
+  "segment": "quant",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/towerresearchcapital (re-admitted: in the registry until 2026-09-05 (USA-first change), verified 90 live jobs)"
+ },
+ {
+  "platform": "keka",
+  "token": "peoplebox",
+  "company": "Peoplebox.ai",
+  "segment": "unsorted",
+  "source": "discovery",
+  "evidence": "peoplebox.keka.com (re-admitted: in the registry until 2026-09-05 (USA-first change), verified 6 live jobs)"
+ },
+ {
+  "platform": "keka",
+  "token": "asteria",
+  "company": "Asteria Aerospace",
+  "segment": "unsorted",
+  "source": "discovery",
+  "evidence": "asteria.keka.com (re-admitted: in the registry until 2026-09-05 (USA-first change), verified 3 live jobs)"
+ },
+ {
+  "platform": "keka",
+  "token": "eyerov",
+  "company": "EyeROV",
+  "segment": "unsorted",
+  "source": "discovery",
+  "evidence": "eyerov.keka.com (re-admitted: in the registry until 2026-09-05 (USA-first change), verified 19 live jobs)"
+ },
+ {
+  "platform": "keka",
+  "token": "teachmint",
+  "company": "Teachmint",
+  "segment": "unsorted",
+  "source": "discovery",
+  "evidence": "teachmint.keka.com (re-admitted: in the registry until 2026-09-05 (USA-first change), verified 41 live jobs)"
+ },
+ {
+  "platform": "workable",
+  "token": "apna",
+  "company": "Apna",
+  "segment": "india_product",
+  "source": "discovery",
+  "evidence": "apply.workable.com/apna (re-admitted: in the registry until 2026-09-05 (USA-first change), verified 161 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "expedia.wd108.myworkdayjobs.com|expedia|search",
+  "company": "Expedia",
+  "segment": "big_tech",
+  "source": "discovery",
+  "evidence": "(re-admitted: in the registry until 2026-09-05 (USA-first change), verified 125 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "cadence.wd1.myworkdayjobs.com|cadence|Univ_Careers",
+  "company": "Cadence",
+  "segment": "big_tech",
+  "source": "discovery",
+  "evidence": "(re-admitted: in the registry until 2026-09-05 (USA-first change), verified 20 live jobs)"
+ },
+ {
+  "platform": "successfactors",
+  "token": "careers.wipro.com",
+  "company": "Wipro",
+  "segment": "it_services",
+  "source": "discovery",
+  "evidence": "(re-admitted: in the registry until 2026-09-05 (USA-first change), verified 6077 live jobs) (outlier count reviewed: the company's own careers site)"
+ },
+ {
+  "platform": "eightfold",
+  "token": "paypal|paypal.com",
+  "company": "PayPal",
+  "segment": "big_tech",
+  "source": "discovery",
+  "evidence": "(re-admitted: in the registry until 2026-09-05 (USA-first change), verified 439 live jobs) (outlier count reviewed: the company's own careers site)"
  }
 ]
