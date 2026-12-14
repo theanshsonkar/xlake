@@ -1890,5 +1890,42 @@
       "Consent letter from an ARIES scientist or engineer",
       "Online application on the VSPA portal"
     ]
+  },
+  {
+    "programme_id": "research-iopb-ssvp",
+    "verified_at": "2026-12-14T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-28",
+    "official_url": "https://old.iopb.res.in/ssvp2026",
+    "official_evidence": {
+      "status": {
+        "quote": "offers an opportunity to bright students to work in exciting research areas in Theoretical and Experimental Physics during summer every year under the Summer Students' Visiting Programme (SSVP).",
+        "url": "https://old.iopb.res.in/ssvp2026"
+      },
+      "last_deadline": {
+        "quote": "Deadline for online application: March 15, 2026",
+        "url": "https://old.iopb.res.in/ssvp2026"
+      },
+      "eligibility": {
+        "quote": "Strictly those applcations will be entertained who will complete their 2-yr. M. Sc. / Integrated M. Sc. in 2027",
+        "url": "https://old.iopb.res.in/ssvp2026"
+      },
+      "funding": {
+        "quote": "Selected candidates will be paid an honorarium @Rs. 6500/- per month and free on-campus accommodation along with sleeper class train / bus fare (to and fro) and local conveyance from the present university/institution.",
+        "url": "https://old.iopb.res.in/ssvp2026"
+      }
+    },
+    "title": "Summer Students' Visiting Programme (SSVP), Institute of Physics Bhubaneswar",
+    "organizer": "Institute of Physics, Bhubaneswar",
+    "programme_status": "upcoming",
+    "summary": "Summer physics research projects with IoP Bhubaneswar faculty for M.Sc. students a year from finishing, with Rs 6,500 a month, campus housing and train or bus fare. Held every summer; the 2026 deadline was 15 March 2026 and the 2027 call is not posted yet.",
+    "region": "India",
+    "eligibility": "Students completing a 2-year M.Sc. or integrated M.Sc. the year after the programme (for 2026: finishing in 2027).",
+    "funding": "Honorarium of Rs 6,500 a month, free campus accommodation, sleeper-class train or bus fare and local conveyance",
+    "levels": [
+      "masters"
+    ],
+    "mode": "in-person",
+    "verification_note": "The page says SSVP runs every summer; SSVP-2026 closed on 15 March 2026 and no 2027 dates are posted. www.iopb.res.in/ssvp2026 returns 404; the call is on old.iopb.res.in."
   }
 ]

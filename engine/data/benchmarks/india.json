@@ -1785,7 +1785,9 @@
    "category": "fellowships",
    "official_url": "https://dbtindia.gov.in/",
    "domain": "dbtindia.gov.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "rcb.res.in"
+   ],
    "aliases": [
     "DBT JRF",
     "DBT BET"
@@ -1795,7 +1797,7 @@
    "cycle_basis": "unknown",
    "checked": "2026-12-06",
    "http_status": null,
-   "note": "biotech fellowship; unreachable from bot"
+   "note": "biotech fellowship; unreachable from bot; BET is run by DBT's nodal agency RCB (rcb.res.in/BET)"
   },
   {
    "name": "ICMR JRF",

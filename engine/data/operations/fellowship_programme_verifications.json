@@ -1158,5 +1158,55 @@
     "mode": "online",
     "application_url": "https://online-inspire.gov.in/",
     "verification_note": "No open call or dates on the portal; the latest notices are results of the 2025 call."
+  },
+  {
+    "programme_id": "fellowship-dbt-jrf-bet",
+    "verified_at": "2026-12-14T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-28",
+    "official_url": "https://rcb.res.in/BET/",
+    "official_evidence": {
+      "status": {
+        "quote": "Biotechnology Eligibility Test (BET) 2026 was conducted on 17th May, 2026 for the award of fellowships under DBT- Junior Research Fellowship (DBT-JRF) Programme of Department of Biotechnology, Government of India.",
+        "url": "https://rcb.res.in/files/2026-06/bet_2026_results_website_notice_and_list_of_shortlisted_candidates.pdf"
+      },
+      "last_deadline": {
+        "quote": "Closing Date of submission of online application 9th April 2026 (up to 5.00 PM)",
+        "url": "https://rcb.res.in/files/2026-03/detailed_advertisement_bet_2026.pdf"
+      },
+      "existence": {
+        "quote": "Applications are invited from bonafide Indian citizens, residing in India for the award of ‘DBT-Junior Research Fellowship’ (DBT-JRF) to pursue research in frontier areas of Biotechnology across the country.",
+        "url": "https://rcb.res.in/files/2026-03/detailed_advertisement_bet_2026.pdf"
+      },
+      "eligibility": {
+        "quote": "Age Limit: Upto 28 years of age as on the last date of application for General & EWS category.",
+        "url": "https://rcb.res.in/files/2026-03/detailed_advertisement_bet_2026.pdf"
+      },
+      "funding": {
+        "quote": "with fellowship of Rs. 37,000/-",
+        "url": "https://rcb.res.in/files/2026-03/detailed_advertisement_bet_2026.pdf"
+      },
+      "funding_srf": {
+        "quote": "entitled for enhanced fellowship of Rs. 42,000/- per month for remaining duration of three (03) years.",
+        "url": "https://rcb.res.in/files/2026-03/detailed_advertisement_bet_2026.pdf"
+      },
+      "eligibility_degree": {
+        "quote": "Candidates holding a 4-year/8 semester UG degree in Biotechnology/Life Sciences or allied disciplines",
+        "url": "https://rcb.res.in/files/2026-03/detailed_advertisement_bet_2026.pdf"
+      }
+    },
+    "title": "DBT Junior Research Fellowship (DBT-JRF) via Biotechnology Eligibility Test (BET)",
+    "organizer": "Department of Biotechnology, Government of India (nodal agency: Regional Centre for Biotechnology)",
+    "programme_status": "needs_confirmation",
+    "summary": "DBT fellowship for PhD research in biotechnology and life sciences, awarded through the Biotechnology Eligibility Test: Rs 37,000 a month as JRF, then Rs 42,000 as SRF. The 2026 call closed on 9 April 2026 and the test was held on 17 May 2026; check RCB for the next call.",
+    "region": "India",
+    "eligibility": "Indian citizens residing in India with a qualifying degree in biotechnology, life sciences or allied fields; up to 28 years for General/EWS, with relaxation for other categories.",
+    "funding": "Rs 37,000 a month as JRF for two years, then Rs 42,000 a month as SRF for three years",
+    "levels": [
+      "phd"
+    ],
+    "intl_eligible": false,
+    "mode": "online",
+    "verification_note": "BET 2026 is over (results June 2026) and no next call is posted on rcb.res.in/BET. dbtindia.gov.in could not be read from the runner, so a change in how DBT-JRF is selected after 2026 is not confirmed here."
   }
 ]
