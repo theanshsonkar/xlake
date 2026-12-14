@@ -3167,5 +3167,48 @@
   "deadline": "2027-05-17",
   "mode": "online",
   "verification_note": "Applications are open year-round; deadline is the next review date (page also lists Dec 1, 2027 for the following review)."
+ },
+ {
+  "programme_id": "scholarship-dst-inspire-she",
+  "verified_at": "2026-12-14T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-28",
+  "official_url": "https://online-inspire.gov.in/",
+  "official_evidence": {
+   "status": {
+    "quote": "Call for Applications under INSPIRE-SHE (2025) has been extended till 14th December 2026 (23:59 hrs. IST). No further extension will be provided.",
+    "url": "https://online-inspire.gov.in/"
+   },
+   "deadline": {
+    "quote": "Call for Applications under INSPIRE-SHE (2025) has been extended till 14th December 2026 (23:59 hrs. IST). No further extension will be provided.",
+    "url": "https://online-inspire.gov.in/"
+   },
+   "funding": {
+    "quote": "The scheme offers 10,000 Scholarship every year at Rs 0.80 lakh per year for the talented youth in the age group 17-22 years, for undertaking Bachelor and Masters level education in natural sciences.",
+    "url": "https://online-inspire.gov.in/Account/INSPIREProgramme"
+   },
+   "eligibility": {
+    "quote": "The scheme offers 10,000 Scholarship every year at Rs 0.80 lakh per year for the talented youth in the age group 17-22 years, for undertaking Bachelor and Masters level education in natural sciences.",
+    "url": "https://online-inspire.gov.in/Account/INSPIREProgramme"
+   }
+  },
+  "title": "DST INSPIRE Scholarship for Higher Education (SHE)",
+  "organizer": "Department of Science and Technology, Government of India",
+  "programme_status": "open",
+  "deadline": "2026-12-14",
+  "summary": "DST scholarship of Rs 80,000 a year for students aged 17-22 studying natural sciences at bachelor's and master's level, with mentorship; about 10,000 awards a year. The 2025 call is extended to 14 December 2026, with no further extension.",
+  "region": "India",
+  "funding": "Rs 0.80 lakh per year; 10,000 scholarships a year",
+  "funding_amount": 80000,
+  "funding_currency": "INR",
+  "funding_period": "yearly",
+  "eligibility": "Students aged 17-22 taking bachelor's or master's level courses in natural sciences.",
+  "levels": [
+   "bachelors",
+   "masters"
+  ],
+  "intl_eligible": false,
+  "mode": "online",
+  "application_url": "https://online-inspire.gov.in/"
  }
 ]

@@ -293,18 +293,21 @@
    "official_url": "https://ksb.gov.in/",
    "domain": "ksb.gov.in",
    "extra_domains": [
-    "desw.gov.in"
+    "desw.gov.in",
+    "scholarships.gov.in"
    ],
    "aliases": [
     "PMSS",
-    "KSB PM Scholarship"
+    "KSB PM Scholarship",
+    "Prime Minister's Scholarship Scheme for Central Armed Police Forces and Assam Rifles",
+    "Prime Minister's Scholarship Scheme for Ministry of Railways"
    ],
    "opens_month": 7,
    "closes_month": 11,
    "cycle_basis": "approx",
    "checked": "2026-12-06",
    "http_status": null,
-   "note": "wards of ex-servicemen; unreachable from bot"
+   "note": "wards of ex-servicemen; unreachable from bot; CAPF/Assam Rifles (MHA) and Railways versions are applied via NSP"
   },
   {
    "name": "Pragati Scholarship for Girls (Technical Education)",
@@ -1817,17 +1820,20 @@
    "category": "fellowships",
    "official_url": "https://icar.org.in/",
    "domain": "icar.org.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "scholarships.gov.in"
+   ],
    "aliases": [
     "ICAR JRF",
-    "ICAR PG Scholarship"
+    "ICAR PG Scholarship",
+    "ICAR Junior Research Fellowships and Senior Research Fellowships"
    ],
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
    "checked": "2026-12-06",
    "http_status": 200,
-   "note": "agri"
+   "note": "agri; fellowship applied for via NSP"
   },
   {
    "name": "NBHM Scholarship",

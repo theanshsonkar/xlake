@@ -1124,5 +1124,39 @@
     "region": "Europe",
     "opening_date": "2027-05-01",
     "deadline": "2027-06-10"
+  },
+  {
+    "programme_id": "fellowship-dst-inspire-fellowship",
+    "verified_at": "2026-12-14T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-28",
+    "official_url": "https://online-inspire.gov.in/",
+    "official_evidence": {
+      "status": {
+        "quote": "Results of Level-1 Screening of INSPIRE Fellowship-2025 applications",
+        "url": "https://online-inspire.gov.in/"
+      },
+      "existence": {
+        "quote": "In the first component i.e. INSPIRE Fellowship (age group of 22-27 years), it offers 1000 fellowships every year, for carrying out doctoral degree in both basic and applied sciences including engineering and medicine.",
+        "url": "https://online-inspire.gov.in/Account/INSPIREProgramme"
+      },
+      "eligibility": {
+        "quote": "In the first component i.e. INSPIRE Fellowship (age group of 22-27 years), it offers 1000 fellowships every year, for carrying out doctoral degree in both basic and applied sciences including engineering and medicine.",
+        "url": "https://online-inspire.gov.in/Account/INSPIREProgramme"
+      }
+    },
+    "title": "DST INSPIRE Fellowship (PhD)",
+    "organizer": "Department of Science and Technology, Government of India",
+    "programme_status": "needs_confirmation",
+    "summary": "DST fellowship for doctoral research in basic and applied sciences, including engineering and medicine, for people aged 22-27; about 1,000 fellowships a year. The portal shows results of the 2025 call and no open call; check it for the next one.",
+    "region": "India",
+    "eligibility": "Age 22-27, for a PhD in basic or applied sciences, including engineering and medicine.",
+    "levels": [
+      "phd"
+    ],
+    "intl_eligible": false,
+    "mode": "online",
+    "application_url": "https://online-inspire.gov.in/",
+    "verification_note": "No open call or dates on the portal; the latest notices are results of the 2025 call."
   }
 ]

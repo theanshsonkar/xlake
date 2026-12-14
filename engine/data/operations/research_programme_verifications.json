@@ -1852,5 +1852,43 @@
     "region": "Austria",
     "opening_date": "2027-05-03",
     "deadline": "2027-07-04"
+  },
+  {
+    "programme_id": "research-aries-vspa",
+    "verified_at": "2026-12-14T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-28",
+    "official_url": "https://www.aries.res.in/node/841",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications are examined by the ARIES academic committee once a month.",
+        "url": "https://www.aries.res.in/node/841"
+      },
+      "eligibility": {
+        "quote": "Only bachelor, master, or engineering students should apply for this program.",
+        "url": "https://www.aries.res.in/node/841"
+      },
+      "requirements": {
+        "quote": "Applicants need to contact ARIES Scientists or Engineers in their field of interest(s) before filling out the application and get consent before filling out the application form at the portal.",
+        "url": "https://www.aries.res.in/node/841"
+      }
+    },
+    "title": "ARIES Visiting Student Programme (VSPA)",
+    "organizer": "Aryabhatta Research Institute of Observational Sciences (ARIES), Nainital",
+    "programme_status": "rolling",
+    "summary": "Short research or engineering projects and master's thesis projects with ARIES Nainital scientists. Get a scientist's consent first; applications are reviewed monthly. In May-July only students selected by the Indian Academy of Sciences or NIUS are taken.",
+    "region": "India",
+    "eligibility": "Bachelor's, master's and engineering students; a consent letter from an ARIES scientist or engineer is required.",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "intl_eligible": false,
+    "mode": "in-person",
+    "application_url": "https://www.aries.res.in/form/vspa2027",
+    "requirements": [
+      "Consent letter from an ARIES scientist or engineer",
+      "Online application on the VSPA portal"
+    ]
   }
 ]
