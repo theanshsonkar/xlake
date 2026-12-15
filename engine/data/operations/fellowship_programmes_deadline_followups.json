@@ -74,10 +74,10 @@
  },
  "fellowship-bhavan-fellowship": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-17",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowship-boren-awards": {
   "outcome": "found",
@@ -210,11 +210,10 @@
   "method": 2
  },
  "fellowship-eso-fellowship": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
-  "method": 2,
-  "fail_count": 1
+  "outcome": "not_found",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-29",
+  "method": 2
  },
  "fellowship-eth-ai-doctoral": {
   "outcome": "not_found",
@@ -278,10 +277,10 @@
  },
  "fellowship-global-health-corps-fellowship": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-17",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowship-google-deepmind": {
   "outcome": "not_found",
@@ -340,10 +339,10 @@
  },
  "fellowship-indo-u-s-fellowship-for-women-in-stemm": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-17",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowship-iusstf-american-physical-society-fellowship": {
   "outcome": "not_found",
@@ -392,10 +391,10 @@
  },
  "fellowship-macarthur": {
   "outcome": "blocked",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowship-mandela-washington": {
   "outcome": "not_found",
@@ -441,8 +440,8 @@
  },
  "fellowship-mozilla": {
   "outcome": "found",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-13",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
   "method": 2,
   "url": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/"
  },
@@ -607,8 +606,8 @@
  },
  "fellowship-prs-lamp": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
   "method": 2,
   "url": "https://prsindia.org/lamp/how-to-apply"
  },
@@ -723,8 +722,8 @@
  },
  "fellowship-schmidt-science": {
   "outcome": "found",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-13",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
   "method": 2,
   "url": "https://schmidtsciencefellows.org/selection/how-to-apply/"
  },
@@ -780,8 +779,8 @@
  },
  "fellowship-tarbell-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
   "method": 2,
   "url": "https://www.tarbellcenter.org/careers"
  },
