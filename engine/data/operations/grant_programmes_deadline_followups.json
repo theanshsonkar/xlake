@@ -91,10 +91,10 @@
  },
  "grant-birac-sbiri": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-17",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "grant-cardano-catalyst": {
   "outcome": "not_found",
@@ -309,10 +309,10 @@
  },
  "grant-macarthur": {
   "outcome": "blocked",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "grant-mellon": {
   "outcome": "not_found",
@@ -394,8 +394,9 @@
  },
  "grant-nsf-seed": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-29",
+  "method": 2
  },
  "grant-nvidia-academic": {
   "outcome": "not_found",
@@ -483,10 +484,10 @@
  },
  "grant-sovereign-tech": {
   "outcome": "blocked",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "grant-sovereign-tech-resilience": {
   "outcome": "not_found",
@@ -562,10 +563,10 @@
  },
  "grant-wikimedia-research-fund": {
   "outcome": "blocked",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-17",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "grant-world-cinema-fund": {
   "outcome": "not_found",
