@@ -1,8 +1,26 @@
 {
+ "research-ai2-predoctoral-young-investigators-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-ai4all-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-allen-institute-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-allen-school-undergraduate-research-opportunities": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-amgen-scholars-at-duke": {
@@ -103,6 +121,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-berkeley-eecs-undergraduate-summer-research": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-berkeley-lab-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -161,6 +185,12 @@
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
  },
+ "research-canada-usa-mathcamp": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-cdc-fellowships-training": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -213,6 +243,18 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-cohere-labs-catalyst-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-computer-and-cognition-tubingen-summer-internship-cactus": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-cornell-ai-mi-surp": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -220,6 +262,18 @@
   "method": 2
  },
  "research-cornell-classe-reu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-cornell-cropps-research-experience-for-undergraduates": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-cqiqc-undergraduate-summer-research-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -282,6 +336,18 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-eastern-european-machine-learning-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-ellis-machine-learning-summer-school-on-reliability-and-safety": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-embl-ebi-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -311,6 +377,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-epcc-hpc-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-epfl-summer-in-the-lab": {
@@ -344,6 +416,18 @@
   "method": 2
  },
  "research-florida-space-grant-esmd-summer-research": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-girls-who-code-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-google-student-engagement-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -735,6 +819,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-iit-kharagpur-cse-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-iitk-surge": {
   "outcome": "found",
   "checked_on": "2026-12-08",
@@ -748,6 +838,12 @@
   "method": 2
  },
  "research-illinois-space-grant-undergraduate-research-opportunity-program-uiuc-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-illinois-tech-sure": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -845,7 +941,31 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-inria-chile-summer-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-insait-summer-undergraduate-research-fellowship-surf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-institute-of-science-and-technology-austria-internships-at-ista": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-international-hpc-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-iqc-undergraduate-research-award": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -937,6 +1057,18 @@
   "method": 2,
   "fail_count": 3
  },
+ "research-kode-with-klossy": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-kth-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-leeds-summer-research-programme": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -979,11 +1111,43 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-michigan-robotics-sure": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "research-microsoft-research-academic-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-microsoft-research-india-internship": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "research-missouri-quantum-innovation-center-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-mit-beaver-works-summer-institute": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-mit-primes": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://math.mit.edu/research/highschool/primes/program/apply.html"
  },
  "research-mitacs-accelerate": {
   "outcome": "not_found",
@@ -1038,6 +1202,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-nc-state-aeris-lab-reu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-ncar-siparcs": {
@@ -1118,6 +1288,24 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-nsf-astronomy-reu-sites": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-nsf-chemistry-reu-sites": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-nsf-cise-reu-sites": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-nsf-ire": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1134,6 +1322,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-ohio-supercomputer-center-ai-research-experience-for-undergraduates": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-okinawa-institute-of-science-and-technology-oist-s-visiting-program": {
@@ -1154,10 +1348,22 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-oxford-machine-learning-school-oxml": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-pnnl-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-prace-summer-of-hpc-at-juelich": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-purdue-summer-research-opportunity-program": {
@@ -1466,6 +1672,18 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-rochester-reu-computational-methods-for-understanding-music-media-and-minds": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-ross-mathematics-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-s-n-bose-scholars-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -1484,6 +1702,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "fail_count": 1
+ },
+ "research-simons-machine-learning-for-beginners-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "research-simons-summer-research-program": {
   "outcome": "found",
@@ -1530,12 +1754,26 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-stevens-ai-research-summer-fellowship": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.stevens.edu/admissions/application-deadlines"
+ },
  "research-stony-brook-physics-reu": {
   "outcome": "found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-15",
   "method": 2,
   "url": "https://www.stonybrook.edu/commcms/physics-reu/_includes/apply.php"
+ },
+ "research-suny-buffalo-reu-frontier-technologies-in-biometrics-and-authentication": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
  },
  "research-surf-rochester-scholars": {
   "outcome": "found",
@@ -1548,6 +1786,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-technovation-girls": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-ucar-soars-program": {
@@ -1594,6 +1838,18 @@
   "method": 2,
   "fail_count": 1
  },
+ "research-university-of-southern-mississippi-mathematics-reu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-usf-sees-reu-site-on-hardware-security": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-utaustin-fri": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1625,6 +1881,12 @@
   "method": 2
  },
  "research-west-virginia-space-grant-ai-summer-research": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-wids-worldwide-datathon": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
