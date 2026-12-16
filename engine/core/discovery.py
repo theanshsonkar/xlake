@@ -12,7 +12,9 @@ import urllib.parse
 import urllib.request
 from typing import Callable, List, Optional, Tuple
 
-UA = "OpportunityLake/0.1 (+contact: anshsonkar@users.noreply.github.com)"
+from core import robots
+
+UA = robots.UA
 CC_INDEX = "https://index.commoncrawl.org"
 
 

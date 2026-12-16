@@ -8,8 +8,7 @@ from copy import deepcopy
 from datetime import date, datetime, timezone
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
-from core import robots
-from pipeline.resolve import _fetch_page
+from core import robots, webfetch
 
 from core import lifecycle, shards
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -88,11 +87,6 @@ FELLOWSHIP_CONFIG = ProgrammeConfig(
 
 
 _RETRYABLE_HTTP = frozenset((403, 429))
-FELLOWSHIP_BROWSER_UA = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/605.1.15 (KHTML, like Gecko) "
-    "Version/18.6 Safari/605.1.15"
-)
 
 
 def _fellowship_fetch(url: str) -> Tuple[str, str]:
@@ -106,7 +100,7 @@ def _fellowship_fetch(url: str) -> Tuple[str, str]:
     if not allowed:
         raise RuntimeError("robots_disallowed:{}".format(why))
     for attempt in range(2):
-        status, final_url, html, error = _fetch_page(url, user_agent=FELLOWSHIP_BROWSER_UA)
+        status, final_url, html, error = webfetch.fetch_page(url)
         transient = status is None or status in _RETRYABLE_HTTP or (status is not None and status >= 500)
         if not error and status is not None and status < 400:
             return html, final_url

@@ -49,11 +49,11 @@ import urllib.parse
 import urllib.request
 from typing import Dict, List, Set
 
-from core import discovery
+from core import discovery, robots
 from core.paths import DISCOVERY_CACHE_DIR
 
 CACHE_DIR = DISCOVERY_CACHE_DIR
-UA = "OpportunityLake/0.1 (+contact: anshsonkar@users.noreply.github.com)"
+UA = robots.UA
 
 # platform -> (query, mode). mode 'path' takes the first path segment as token,
 # mode 'domain' takes the subdomain as token.
