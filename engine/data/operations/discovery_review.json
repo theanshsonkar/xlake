@@ -369,5 +369,47 @@
   "company": "careers.hcltech.com",
   "count": 13772,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "hsbc|hsbc.com",
+  "company": "hsbc|hsbc.com",
+  "count": 1377,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.dhl.com|global/en",
+  "company": "careers.dhl.com|global/en",
+  "count": 376,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "successfactors",
+  "token": "jobs.zf.com",
+  "company": "jobs.zf.com",
+  "count": 812,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "successfactors",
+  "token": "kiewitcareers.kiewit.com",
+  "company": "kiewitcareers.kiewit.com",
+  "count": 894,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "successfactors",
+  "token": "careers.quiktrip.com",
+  "company": "careers.quiktrip.com",
+  "count": 680,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workday",
+  "token": "exos.wd501.myworkdayjobs.com|exos|EXOSCAREERS",
+  "company": "exos.wd501.myworkdayjobs.com|exos|EXOSCAREERS",
+  "count": 241,
+  "reason": "outlier_count>=200"
  }
 ]
