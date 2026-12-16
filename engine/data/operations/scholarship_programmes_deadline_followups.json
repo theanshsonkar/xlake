@@ -1,4 +1,11 @@
 {
+ "scholarship-academia-partnerships-africa-france-programme": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarship-afrotc": {
   "outcome": "found",
   "checked_on": "2026-12-15",
@@ -49,6 +56,12 @@
   "method": 2,
   "url": "https://tuition.asu.edu/billing-finances/deadlines"
  },
+ "scholarship-aub-awards-and-scholarships-international": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-auckland": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -85,12 +98,43 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "scholarship-campus-france-pre-doctorate-programmes": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarship-canadian-international-development-scholarships-2030": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-ceu-student-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-cfl-scholarship": {
   "outcome": "found",
   "checked_on": "2026-12-15",
   "retry_after": "2026-12-16",
   "method": 2,
   "url": "https://www.jkcf.org/our-scholarships/young-scholars-program/how-to-apply/"
+ },
+ "scholarship-chevening-asean-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-chevening-sids-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "scholarship-cls": {
   "outcome": "not_found",
@@ -108,6 +152,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "scholarship-cultural-heritage-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-cyber-corps": {
@@ -259,6 +309,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-desmond-fortes-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-dod-cyber": {
@@ -417,6 +473,25 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-flame-university-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-french-summer-research-schools": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarship-fulbright-australia-scholarships-to-australia": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-fulbright-foreign-student-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -427,6 +502,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
+ },
+ "scholarship-fulbright-scholarships-to-the-usa-from-the-uk": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "scholarship-gates-cambridge": {
   "outcome": "found",
@@ -477,6 +558,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-ibs-unist-neuroscience-scholarship": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.ibs.re.kr/eng/sub04_10.do"
+ },
  "scholarship-ieee-pes": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -499,6 +587,37 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-intra-africa-academic-mobility-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-isb-pgp-fees-and-scholarships": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.isb.edu/programmes/isb-application-portal"
+ },
+ "scholarship-isdb-merit-scholarship-program-for-high-technology": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-isdb-msc-scholarship-for-least-developed-member-countries": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-isdb-scholarship-program-for-muslim-communities-in-non-membe": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-jasso": {
@@ -524,6 +643,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-jst-scholarships-abroad-japan-science": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-kc-mahindra": {
@@ -559,6 +684,36 @@
   "method": 2,
   "url": "https://licindia.in/documents/d/guest/golden-jubilee-scholarship-scheme-2026"
  },
+ "scholarship-lpdp-netherlands-joint-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-manaaki-english-language-training-for-officials-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-manaaki-new-zealand-scholarships-types": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-manaaki-thematic-short-term-training-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-manaaki-vocational-short-term-training-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-manchester-equity": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -582,6 +737,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-mena-scholarship-programme-msp-netherlands": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-mext": {
@@ -614,6 +775,18 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-nl-scholarship-netherlands": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-nn-future-matters-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-nsbe": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -643,6 +816,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-organization-of-american-states-academic-scholarships-progra": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-poland-nawa": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -662,10 +841,48 @@
   "method": 2,
   "fail_count": 4
  },
+ "scholarship-scholarships-and-funding-for-non-eu-students-netherlands": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-sciences-po-scholarships-and-financial-aid": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-shastri-pradeep-khare-memorial-scholarship": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarship-shiv-nadar": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-si-leadership-programmes": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-si-pioneering-women-in-stem-scholarship": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarship-sino-dutch-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-sitaram-jindal": {
@@ -684,6 +901,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-10",
   "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "scholarship-sutd-graduate-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-sutd-undergraduate-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-sweden-sisgp": {
@@ -781,6 +1010,12 @@
   "method": 2,
   "fail_count": 3
  },
+ "scholarship-unesco-keizo": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-unu-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -821,6 +1056,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-van-gogh-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-vfw-patriots": {
@@ -1222,6 +1463,13 @@
   "checked_on": "2026-12-11",
   "retry_after": "2026-12-25",
   "method": 2
+ },
+ "scholarships-hub-www-cmu-edu-ini-admissions-bd3d47": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.cmu.edu/ini/admissions/howtoapply.html"
  },
  "scholarships-hub-www-computer-org-volunteering-awards-aee6f7": {
   "outcome": "not_found",
