@@ -1337,5 +1337,77 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "US"
+  },
+  {
+    "source_id": "internship-in-nicsi-internship-scheme",
+    "programme_id": "internship-in-nicsi-internship-scheme",
+    "programme_name": "NICSI Internship Scheme",
+    "organizer": "NICSI (MeitY)",
+    "official_url": "https://nicsi.nic.in/nicsi/internship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-ursc-students-endeavour",
+    "programme_id": "internship-in-ursc-students-endeavour",
+    "programme_name": "URSC Student Internship Programme (Students Endeavour)",
+    "organizer": "U R Rao Satellite Centre (ISRO)",
+    "official_url": "https://www.ursc.gov.in/hrd/students.jsp",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-delhi-forest-and-wildlife-department-internship",
+    "programme_id": "internship-in-delhi-forest-and-wildlife-department-internship",
+    "programme_name": "Delhi Forest and Wildlife Department Internship",
+    "organizer": "Government of NCT of Delhi",
+    "official_url": "https://internship.eforest.delhi.gov.in/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-lpsc-internship",
+    "programme_id": "internship-in-lpsc-internship",
+    "programme_name": "LPSC Internship",
+    "organizer": "Liquid Propulsion Systems Centre (ISRO)",
+    "official_url": "https://www.lpsc.gov.in/Internship.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+    "programme_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+    "programme_name": "DoS/ISRO Internship and Student Project Trainee Schemes",
+    "organizer": "ISRO",
+    "official_url": "https://new1.isro.gov.in/ISRO_EN/InternshipAndProjects.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-sac-scientific-research-and-training",
+    "programme_id": "internship-in-sac-scientific-research-and-training",
+    "programme_name": "SAC Scientific Research and Training Internship Programme",
+    "organizer": "Space Applications Centre (ISRO)",
+    "official_url": "https://www.sac.gov.in/srtd",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
   }
 ]
