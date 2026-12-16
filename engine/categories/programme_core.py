@@ -48,6 +48,7 @@ from core.opportunity_text import (  # noqa: F401 - re-exported for existing cal
     parse_date,
     parse_dates,
     quote_has_date,
+    rolling_quote,
     _ABBREV_DOT,
     _APPLY_WORD,
     _CLOSED_CONTEXT_PATTERN,
@@ -997,7 +998,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         return None, _observation(seed, checked, "non_actionable", "formal programme or resolvable application evidence is absent")
 
     window = windows[0] if windows else None
-    status_quote = (_quote_with(text, ROLLING_TOKENS) if status == "rolling" else (window["quote"] if window else lexical_quote))
+    status_quote = (rolling_quote(text) if status == "rolling" else (window["quote"] if window else lexical_quote))
     evidence = {"programme_name": {}, "organizer": {}, "official_url": {}, "programme_status": _evidence(status_quote, seed["official_url"]), "application": _evidence(apply_link[0] if apply_link else None, resolved_apply or seed["official_url"]), "application_url": _evidence(apply_link[0] if apply_link else None, resolved_apply or seed["official_url"]), "opening_date": {}, "deadline": {}, "funding": {}, "location": {}, "remote": {}, "international_eligibility": {}, "eligibility": {}}
     record = _base(seed, checked, evidence, config)
     record["application_url"] = resolved_apply

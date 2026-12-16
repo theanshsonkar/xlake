@@ -48,6 +48,10 @@ APPLICANT_DEADLINE_TOKENS = (
     "registration ends", "registrations end", "registration close", "last date to register",
     "register by", "registrations until", "registration until", "apply before", "applications end",
     "applications will close", "applications will be accepted until",
+    # "Applications: Due February 3." (a label, then the due date)
+    "applications: due", "application: due",
+    # "Submit before 13:00 CET on 8 January 2027"
+    "submit before", "submitted before",
 )
 
 _DEADLINE_EXCLUSION_TOKENS = (
@@ -58,6 +62,8 @@ _DEADLINE_EXCLUSION_TOKENS = (
     # Third parties and current holders, not applicants: a supervisor's confirmation, a
     # scholarship holder's change / extension request.
     "supervisor", "the requests", "change request", "extension request",
+    # After a decision, not an application: "All appeals must be submitted before April 9".
+    "appeal", "objection", "complaint", "grievance",
 )
 
 ORGANIZER_WINDOW_TOKENS = (
@@ -87,17 +93,63 @@ def _institution_dates(sentence: str, previous: str) -> bool:
                 and not _INDIVIDUAL_APPLICANT.search(sentence))
 
 
+# "Applications are open from October 21st to February 7th", "The applications for next
+# academic year are open from November 1st to February 15th 2027": an applicant window
+# stated as the period applications are open. The application must be the subject (at most
+# 60 characters before "open", no clause break), and "open" must be followed by
+# from/between, so the dates that follow are the window's own.
+_OPEN_FROM = re.compile(
+    r"\bapplic\w*\b[^.;:]{0,60}?\b(?:are|is|will\s+be|remain)\s+(?:now\s+)?open\s+(?:from|between)\b", re.I)
+
 ROLLING_TOKENS = (
     "rolling basis", "applications are rolling", "rolling application", "processed on a rolling basis",
     "rolling admission", "accepted year-round", "accepted year round", "apply year-round",
     "accepting applications year", "applications year-round", "no deadline", "apply anytime", "apply any time",
 )
 
+# Always-open wording a token list cannot hold safely: the applications (proposals,
+# nominations) themselves are accepted all year, or fall due on a day of every month
+# ("Elevate proposals are now accepted all year round", "The nominations for the SERB Power
+# Fellowship are accepted throughout the year", "Applications are due on the 1st of each
+# month"). Present tense only, the verb right after the subject: "were accepted", "are no
+# longer accepted" and "donations are accepted all year" never match.
+_ROLLING_STATEMENT = re.compile(
+    r"\b(?:applications?|proposals?|nominations?)\s+(?:[\w\-]+\s+){0,6}?(?:are|is|will\s+be)\s+(?:now\s+)?"
+    r"(?:accepted|received|considered|reviewed\s+and\s+accepted)\s+(?:all\s+year(?:\s+round)?|year[- ]round|throughout\s+the\s+year)\b"
+    r"|\bapply\s+(?:now\s+)?(?:all\s+year(?:\s+round)?|year[- ]round|throughout\s+the\s+year)\b"
+    r"|\b(?:applications?|proposals?)\s+(?:are|is)\s+due\s+(?:on\s+)?the\s+\d{1,2}(?:st|nd|rd|th)\s+(?:day\s+)?of\s+(?:each|every)\s+month\b",
+    re.I)
+
+
+def states_rolling(text: str) -> bool:
+    """The page states applications are always open (``ROLLING_TOKENS`` or ``_ROLLING_STATEMENT``)."""
+    lowered = (text or "").lower()
+    return any(token in lowered for token in ROLLING_TOKENS) or bool(_ROLLING_STATEMENT.search(text or ""))
+
+
+def rolling_quote(text: str) -> Optional[str]:
+    """The sentence that states applications are always open, else None."""
+    quote = _quote_with(text, ROLLING_TOKENS)
+    if quote:
+        return quote
+    for _, _, sentence in _sentences(text or ""):
+        if _ROLLING_STATEMENT.search(sentence):
+            cleaned = _clean_quote(sentence)
+            if is_quality_evidence(cleaned) and len(cleaned) <= 300:
+                return cleaned
+    return None
+
+
 _LEXICAL_RELEVANCE_TOKENS = ("application", "apply", "admission", "enrollment", "enrolment", "registration", "deadline", "eligibility", "cohort", "fellowship", "fellows", "programme", "program")
 
 _CLOSED_PATTERNS = (
     re.compile(r"\bapplications?\s+(?:are\s+)?now\s+closed\b", re.I),
     re.compile(r"\bapplications?\s+(?:are\s+)?closed\b", re.I),
+    # "Applications are currently closed", "Applications for the 2027 Loran Award are
+    # closed": the subject is the
+    # applications (or nominations), at most a short "for ..." phrase between.
+    re.compile(r"\b(?:applications?|nominations)\s+(?:for\s+[^.;:,]{1,60}?\s+)?(?:are|is)\s+"
+               r"(?:now\s+|currently\s+)?closed\b", re.I),
     re.compile(r"\bno\s+longer\s+accepting\s+applications?\b", re.I),
     re.compile(r"\bclosed\s+for\s+(?:20\d{2}(?:\s*/\s*20\d{2})?|the\s+20\d{2}\s+(?:cohort|cycle))\b", re.I),
 )
@@ -278,9 +330,11 @@ def parse_dates(text: str, nearby_year: NearbyYear = None, today: Optional[date]
         start, inf1 = _infer_date(match.group("sm"), match.group("sd"), match.group("year"), nearby_year, today, past_hint)
         end, inf2 = _infer_date(match.group("em") or match.group("sm"), match.group("ed"), match.group("year"), nearby_year, today, past_hint)
         if start and end:
-            if inf1 and inf2:
+            if (inf1 and inf2) or (match.group("year") and start > end):
                 # A yearless range is placed by its end ("November 1 - February 10":
-                # the end is the inferred occurrence, the range began before it).
+                # the end is the inferred occurrence, the range began before it). A
+                # year stated only after the end ("November 1st to February 15th 2027")
+                # is the end's year: a start after the end began the year before.
                 start = _range_start(start, end)
             add(match, (start, end), True, inf1 or inf2)
     iso_re = re.compile(r"\b(?P<year>20\d{2})-(?P<month>\d{2})-(?P<day>\d{2})\b")
@@ -584,6 +638,7 @@ def _sentences_quote(text: str, first: str, last: str, cut_left: bool, limit: in
 
 
 WHOLE_YEAR_DAYS = 330
+_YEAR_FOR = re.compile(r"\bapplic\w*\s+for\s+(?:the\s+)?(?:next|upcoming|coming|\d{4}(?:\s*[-\u2013/]\s*\d{2,4})?)\s*$", re.I)
 _YEAR_PERIOD_LABEL = re.compile(r"\b(?:fiscal|financial|academic|school|budget)\s+years?\b|\bFY\b", re.I)
 
 
@@ -599,10 +654,15 @@ def _year_period(window: Dict) -> bool:
     at = quote.find(date_quote) if date_quote else -1
     if at < 0:
         return False
-    label = list(_YEAR_PERIOD_LABEL.finditer(quote[max(0, at - _ROLE_REACH):at]))
+    before = quote[max(0, at - _ROLE_REACH):at]
+    label = list(_YEAR_PERIOD_LABEL.finditer(before))
     # The year label is the date's own ("Fiscal year: April 1 - March 31"), not the
-    # subject of an applicant label nearer the date ("Academic year applications: ...").
-    return bool(label) and not _OPENING_SUBJECT.search(quote[max(0, at - _ROLE_REACH):at][label[-1].end():])
+    # subject of an applicant label nearer the date ("Academic year applications: ..."),
+    # nor the year an applicant window is for ("applications for next academic year are
+    # open from November 1st to February 15th 2027").
+    if label and _YEAR_FOR.search(before[:label[-1].start()]) and _OPEN_FROM.search(before + date_quote):
+        return False
+    return bool(label) and not _OPENING_SUBJECT.search(before[label[-1].end():])
 
 
 def detect_applicant_windows(text: str, today: Optional[date] = None,
@@ -712,6 +772,8 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
             candidates.append(window)
             continue
         positive = [token for token in APPLICANT_ACTION_TOKENS if token in lowered]
+        if not positive and _OPEN_FROM.search(candidate_sentence):
+            positive = ["applications are open from"]
         if not positive:
             continue
         # A page may put an applicant event and an organizer event in one
@@ -830,8 +892,7 @@ def _open_now(text: str) -> bool:
 
 def classify_status(text: str, windows: List[Dict], today: date, formal_programme: bool, application_url: Optional[str]) -> str:
     """Classify a page without making vague dates actionable."""
-    lowered = text.lower()
-    if formal_programme and application_url and any(token in lowered for token in ROLLING_TOKENS):
+    if formal_programme and application_url and states_rolling(text):
         return "rolling"
     for window in windows:
         opening, closing = window["start"], window["end"]
