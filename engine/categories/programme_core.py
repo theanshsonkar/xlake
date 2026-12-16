@@ -797,6 +797,8 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
         quote = enriched.get("_funding_quote")
         if quote and _evidence(quote, url):
             evidence["funding"] = _evidence(quote, url)
+    if enriched.get("levels") and enriched.get("_level_quote") and _evidence(enriched["_level_quote"], url):
+        evidence["level"] = _evidence(enriched["_level_quote"], url)
     if enriched.get("application_cost"):
         record["application_cost"] = enriched["application_cost"]
         quote = enriched.get("_application_cost_quote")
@@ -921,7 +923,8 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     if status == "closed":
         # A past deadline closes a row; an opening date never stands in for it.
         windows = [w for w in windows if not w.get("opening_only")]
-    enriched = enrich.enrich_fields(html, text, seed["official_url"], final_url, links, structured)
+    enriched = enrich.enrich_fields(html, text, seed["official_url"], final_url, links, structured,
+                                    name=seed.get("programme_name"))
     if status not in ("open", "rolling", "opening_soon"):
         evidence = {}
         if windows and status == "closed":
@@ -3254,7 +3257,7 @@ def _record_needs_facts(record: Optional[Dict]) -> bool:
 
 
 def _merge_hop_facts(record: Dict, facts: Dict, hop_url: str) -> Dict:
-    """Fill still-missing eligibility/funding/application_url from a sub-page."""
+    """Fill still-missing eligibility/funding/levels/application_url from a sub-page."""
     evidence = record.setdefault("official_evidence", {})
     if record.get("eligibility") in _MISSING_FACT and facts.get("eligibility"):
         record["eligibility"] = facts["eligibility"]
@@ -3268,6 +3271,11 @@ def _merge_hop_facts(record: Dict, facts: Dict, hop_url: str) -> Dict:
         quote = _evidence(facts.get("_funding_quote"), hop_url) if facts.get("_funding_quote") else {}
         if quote:
             evidence["funding"] = quote
+    if not record.get("levels") and facts.get("levels") and facts.get("_level_quote"):
+        quote = _evidence(facts["_level_quote"], hop_url)
+        if quote:
+            record["levels"] = facts["levels"]
+            evidence["level"] = quote
     if not record.get("application_url") and facts.get("application_url"):
         record["application_url"] = facts["application_url"]
         label = _evidence(facts.get("_application_label"), facts["application_url"]) if facts.get("_application_label") else {}
@@ -3524,7 +3532,8 @@ def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Option
             if not hop_html or not _hop_page_matches_seed(seed, hop_url, hop_html, config.category):
                 continue
             hop_text, hop_links = _text(hop_html)
-            pending_facts.append((hop_url, enrich.enrich_fields(hop_html, hop_text, hop_url, hop_final_url, hop_links)))
+            pending_facts.append((hop_url, enrich.enrich_fields(hop_html, hop_text, hop_url, hop_final_url, hop_links,
+                                                                       name=seed.get("programme_name"))))
         except Exception:
             continue
         if not dated and followup.names_programme(hop_html, hop_url, seed.get("programme_name", ""),

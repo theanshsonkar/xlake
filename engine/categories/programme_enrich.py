@@ -17,6 +17,7 @@ from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
 from core import aggregators, fact_quotes, logos, page_facts, page_sections
+from core import levels as levels_rule
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
 
@@ -635,16 +636,6 @@ _INTL_TRUE = re.compile(
     r"regardless\s+of\s+(?:nationality|citizenship)|open\s+worldwide|"
     r"(?:applicants?|students?|candidates?)\s+(?:from\s+)?worldwide|available\s+worldwide|"
     r"(?:students?|applicants?)\s+(?:of\s+)?any\s+nationality|all\s+nationalities)\b", re.I)
-_LEVELS = (
-    ("high school", re.compile(r"\bhigh[- ]school\b|\bsecondary[- ]school\b|\bpre-?college\b", re.I)),
-    ("undergraduate", re.compile(r"\bundergraduates?\b|\bbachelor'?s?\b|\bB\.?(?:Sc|Tech|E)\b", re.I)),
-    ("graduate", re.compile(r"(?<!under)\bgraduate\b|\bpostgraduate\b|\bmaster'?s\b|\bM\.?(?:Sc|Tech|S)\b", re.I)),
-    ("phd", re.compile(r"\bph\.?d\.?s?\b|\bdoctoral\b|\bdoctorate\b|\bdoctoral candidates?\b", re.I)),
-    ("postdoc", re.compile(r"\bpost-?docs?\b|\bpostdoctoral\b", re.I)),
-    ("early-career", re.compile(r"\bearly[- ]career\b|\brecent graduates?\b|\bjunior (?:researchers?|scientists?)\b|\bnew graduates?\b", re.I)),
-)
-
-
 def eligibility_flags(text: str) -> Tuple[Optional[bool], List[str]]:
     text = text or ""
     # An explicit citizens / permanent-residents-only statement wins; a bare
@@ -658,8 +649,9 @@ def eligibility_flags(text: str) -> Tuple[Optional[bool], List[str]]:
         intl = True
     else:
         intl = None
-    levels = [name for name, pattern in _LEVELS if pattern.search(text)]
-    return intl, levels
+    # Levels: one rule for every reader (core.levels), named about the applicant per sentence.
+    found = {lv for sentence in fact_quotes.sentences(fact_quotes.normalise(text)) for lv in levels_rule.named(sentence)}
+    return intl, [lv for lv in levels_rule.ORDER if lv in found]
 
 
 # --------------------------------------------------------------------------- #
@@ -1278,8 +1270,9 @@ ENRICH_KEYS = ("description", "funding", "eligibility", "location", "region", "l
 
 def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = None,
                   links: Optional[List[Tuple[str, str]]] = None,
-                  structured: Optional[Dict] = None) -> Dict:
-    """Return only the fields we could extract (never placeholders)."""
+                  structured: Optional[Dict] = None, name: Optional[str] = None) -> Dict:
+    """Return only the fields we could extract (never placeholders). ``name``: the programme's
+    name, a level source only where the page writes it out (``core.levels.page_levels``)."""
     base = final_url or url
     structured = structured or parse_structured(html, base)
     out: Dict = {}
@@ -1309,14 +1302,17 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         out.pop("eligibility", None)
         out.pop("_eligibility_quote", None)
     flag_text = " ".join(cues + [structured.get("audience", ""), out.get("description", "")])
-    intl, levels = eligibility_flags(flag_text if flag_text.strip() else "")
+    intl, _ = eligibility_flags(flag_text if flag_text.strip() else "")
     if intl is None:
         # Whole-page fallback for explicit statements only.
         intl, _ = eligibility_flags(text)
     if intl is not None:
         out["intl_eligible"] = intl
+    # Levels only from a page sentence about the applicants (or the name as the page writes it),
+    # kept with that sentence as the level's quote.
+    levels, level_quote = levels_rule.page_levels(text, name)
     if levels:
-        out["levels"] = levels
+        out["levels"], out["_level_quote"] = levels, level_quote
     remote_match = re.search(r"\b(?:fully remote|remote program|virtual program|online program|100% (?:remote|online))", text, re.I)
     remote = bool(remote_match)
     region, basis = infer_region_basis(base, " ".join(cues) or text[:4000], structured, intl, remote)

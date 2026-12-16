@@ -72,6 +72,7 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional
 
 from core import aggregators, cycles, lifecycle, page_facts, serving_quality, shards, tech_field
+from core import levels as levels_rule
 from pipeline import deadline_audit, rowshape
 from pipeline import publish_supabase as ps
 
@@ -321,12 +322,14 @@ def _confirmed_link(row: dict) -> dict:
     return {}
 
 
-def _named_levels(quote: str) -> List[str]:
-    """Standard levels a quote names (rowshape's level words, per word and word pair)."""
-    words = _tokens(str(quote or "").replace(".", ""))
-    grams = words + [a + " " + b for a, b in zip(words, words[1:])]
-    found = {rowshape._one_level(g) for g in grams}
-    return [lv for lv in rowshape._LEVEL_ORDER if lv in found]
+def _named_levels(quote: str, level_quote: bool = False) -> List[str]:
+    """Standard levels a quote names about its applicants (``core.levels.named``, served values):
+    "a high school senior or graduate" names high school only, "mentored by PhD researchers" none.
+    A level quote may be the programme's name as the page writes it (``core.levels.of_name``)."""
+    named = levels_rule.named(quote)
+    if not named and level_quote and not levels_rule.is_sentence(quote):
+        named = levels_rule.of_name(quote)
+    return rowshape._level_of(named)
 
 
 def _event_dates_fact(row: dict) -> Optional[dict]:
@@ -390,10 +393,14 @@ def _facts(row: dict, std: dict, today: date, predicted: bool) -> Dict[str, dict
             # then the place alone is the fact, as that quote states it.
             facts["location"] = _fact(std.get("location"), _naming(
                 std.get("location"), *(_quoted(ev.get(k), home) for k in EVENT_DATE_KEYS)))
-    elig = _quoted(ev.get("eligibility"), home)
-    if elig:
-        named = [lv for lv in std.get("level") or [] if lv in _named_levels(elig["quote"])]
-        facts["level"] = _fact(named, elig)
+    # Level: the row's levels its level quote names (the sentence the level was read from), else
+    # those the eligibility quote names (hand verifications quote levels there).
+    for key in ("level", "eligibility"):
+        item = _quoted(ev.get(key), home)
+        named = [lv for lv in std.get("level") or [] if item and lv in _named_levels(item["quote"], key == "level")]
+        if named:
+            facts["level"] = _fact(named, item)
+            break
     return {k: facts[k] for k in DOC_FACTS[ps.record_type(row)] if facts.get(k)}
 
 

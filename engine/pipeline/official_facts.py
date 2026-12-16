@@ -23,7 +23,9 @@ touches lifecycle fields.
 
 ``apply`` (every run, no fetch) copies the facts into ``official_evidence`` (collectors rebuild it
 from the listing every run), and the official eligibility statement becomes the row's
-``eligibility`` (official first: it replaces a listing's text).
+``eligibility`` (official first: it replaces a listing's text). The row's ``levels`` are the
+levels the ``level`` quote names (else the eligibility quote; ``core.levels.named``), kept as
+``official_evidence.level``; none when no official quote names one.
 
 Env: ``XLAKE_OFFICIAL_FACTS_FETCHES`` (page reads per run per shard, default 40),
 ``XLAKE_OFFICIAL_FACTS_SECONDS`` (wall-clock budget for starting reads, default 240); the delay is
@@ -37,7 +39,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable, Dict, List, Optional
 
-from core import aggregators, lifecycle, page_facts
+from core import aggregators, levels, lifecycle, page_facts
 from core import official_link as ol
 from pipeline import official_links
 
@@ -141,6 +143,16 @@ def apply(row: Dict) -> bool:
     elig = facts.get("eligibility")
     if isinstance(elig, dict) and elig.get("quote"):
         row["eligibility"] = elig["quote"]
+    # Participants' levels only as an official quote names them: the level sentence, else the
+    # eligibility statement (records read before the level quote existed).
+    row.pop("levels", None)
+    for key in ("level", "eligibility"):
+        item = facts.get(key)
+        named = levels.named(item.get("quote")) if isinstance(item, dict) else []
+        if named:
+            row["levels"] = named
+            evidence["level"] = dict(item)
+            break
     return True
 
 
