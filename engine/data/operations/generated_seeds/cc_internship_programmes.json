@@ -1,23 +1,6 @@
 [
  {
   "allowed_path_hints": [
-   "getinvolved/summer-2026-internship-program"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "common_crawl:CC-MAIN-2026-47",
-  "first_seen": "2026-12-16",
-  "official_url": "https://cyber.harvard.edu/getinvolved/summer-2026-internship-program",
-  "organizer": "Berkman Klein Center",
-  "programme_id": "internship_programmes-cc-cyber-harvard-edu-ce69638f",
-  "programme_name": "Summer 2026 Internship Program",
-  "region_hint": "US",
-  "seed_origin": "common_crawl",
-  "source_id": "cc-internship_programmes-cyber-harvard-edu-ce69638f",
-  "source_kind": "official",
-  "tech_ok": true
- },
- {
-  "allowed_path_hints": [
    "study/cyber-security-internship-program"
   ],
   "check_cadence": "monthly",

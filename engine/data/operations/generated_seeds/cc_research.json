@@ -86,23 +86,6 @@
  },
  {
   "allowed_path_hints": [
-   "opportunities/undergraduate-engineering-rising-research-program"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "common_crawl:CC-MAIN-2026-47",
-  "first_seen": "2026-12-16",
-  "official_url": "https://experience.cornell.edu/opportunities/undergraduate-engineering-rising-research-program",
-  "organizer": "cornell.edu",
-  "programme_id": "research-cc-experience-cornell-edu-958c80d6",
-  "programme_name": "Undergraduate Engineering Rising Research Program",
-  "region_hint": "US",
-  "seed_origin": "common_crawl",
-  "source_id": "cc-research-experience-cornell-edu-958c80d6",
-  "source_kind": "official",
-  "tech_ok": true
- },
- {
-  "allowed_path_hints": [
    "study-with-us/our-degrees/postgraduate-research-and-cdts/undergraduate-research-experience-scheme"
   ],
   "check_cadence": "monthly",
@@ -115,23 +98,6 @@
   "region_hint": "UK",
   "seed_origin": "common_crawl",
   "source_id": "cc-research-informatics-ed-ac-uk-8aa976ac",
-  "source_kind": "official",
-  "tech_ok": true
- },
- {
-  "allowed_path_hints": [
-   "opportunities/careers-for-mathematicians/summer-research-mathematics/project-funding"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "common_crawl:CC-MAIN-2026-47",
-  "first_seen": "2026-12-16",
-  "official_url": "https://www.maths.cam.ac.uk/opportunities/careers-for-mathematicians/summer-research-mathematics/project-funding",
-  "organizer": "cam.ac.uk",
-  "programme_id": "research-cc-maths-cam-ac-uk-b9727286",
-  "programme_name": "Summer Research Programmes",
-  "region_hint": "UK",
-  "seed_origin": "common_crawl",
-  "source_id": "cc-research-maths-cam-ac-uk-b9727286",
   "source_kind": "official",
   "tech_ok": true
  },

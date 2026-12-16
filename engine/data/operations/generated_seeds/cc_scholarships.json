@@ -1,40 +1,6 @@
 [
  {
   "allowed_path_hints": [
-   "academics/graduate/masters-programs/ms-financial-engineering/scholarships-financial-aid"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "common_crawl:CC-MAIN-2026-47",
-  "first_seen": "2026-12-16",
-  "official_url": "https://business.lehigh.edu/academics/graduate/masters-programs/ms-financial-engineering/scholarships-financial-aid",
-  "organizer": "lehigh.edu",
-  "programme_id": "scholarships-cc-business-lehigh-edu-494add2d",
-  "programme_name": "MS in Financial Engineering Scholarships and Financial Aid",
-  "region_hint": "US",
-  "seed_origin": "common_crawl",
-  "source_id": "cc-scholarships-business-lehigh-edu-494add2d",
-  "source_kind": "official",
-  "tech_ok": true
- },
- {
-  "allowed_path_hints": [
-   "cost-and-aid/scholarships/stem-scholarship.php"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "common_crawl:CC-MAIN-2026-47",
-  "first_seen": "2026-12-16",
-  "official_url": "https://www.coastline.edu/cost-and-aid/scholarships/stem-scholarship.php",
-  "organizer": "Coastline College",
-  "programme_id": "scholarships-cc-coastline-edu-86eb7eb1",
-  "programme_name": "STEM Scholarship",
-  "region_hint": "US",
-  "seed_origin": "common_crawl",
-  "source_id": "cc-scholarships-coastline-edu-86eb7eb1",
-  "source_kind": "official",
-  "tech_ok": true
- },
- {
-  "allowed_path_hints": [
    "funding/funding-opportunities/british-council-scholarships-for-women-in-stem"
   ],
   "check_cadence": "monthly",
@@ -47,23 +13,6 @@
   "region_hint": "UK",
   "seed_origin": "common_crawl",
   "source_id": "cc-scholarships-cranfield-ac-uk-2189cd5b",
-  "source_kind": "official",
-  "tech_ok": true
- },
- {
-  "allowed_path_hints": [
-   "study/fees-and-funding-international/commonwealth-scholarship-commission-csc-uk"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "common_crawl:CC-MAIN-2026-47",
-  "first_seen": "2026-12-16",
-  "official_url": "https://lstmed.ac.uk/study/fees-and-funding-international/commonwealth-scholarship-commission-csc-uk/",
-  "organizer": "Liverpool School of Tropical Medicine",
-  "programme_id": "scholarships-cc-lstmed-ac-uk-5e99a8ce",
-  "programme_name": "Commonwealth Shared Scholarships",
-  "region_hint": "UK",
-  "seed_origin": "common_crawl",
-  "source_id": "cc-scholarships-lstmed-ac-uk-5e99a8ce",
   "source_kind": "official",
   "tech_ok": true
  },
