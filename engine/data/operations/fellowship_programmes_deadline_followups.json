@@ -108,6 +108,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-berkeley-lab-alvarez-fellowship-in-computing-sciences": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-bhaskara-advanced-solar-energy-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -1317,10 +1323,23 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-simons-pivot-fellowship": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.simonsfoundation.org/funding/pivot-fellowship-2026/"
+ },
  "fellowship-simons-society-fellows": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-simons-society-of-fellows": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "fellowship-smith-fellows": {
@@ -1576,6 +1595,12 @@
   "method": 2
  },
  "fellowship-west-virginia-space-grant-graduate-research-fellowship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-workday-ai-research-phd-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
