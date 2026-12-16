@@ -799,19 +799,6 @@
   "region_hint": "UK"
  },
  {
-  "source_id": "scholarship-manchester-equity",
-  "programme_id": "scholarship-manchester-equity",
-  "programme_name": "Manchester Equity and Merit Scholarship",
-  "organizer": "University of Manchester",
-  "official_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "UK"
- },
- {
   "source_id": "scholarship-kcl-intl",
   "programme_id": "scholarship-kcl-intl",
   "programme_name": "King's College London International Scholarships",
@@ -11757,45 +11744,6 @@
   "region_hint": "Australia"
  },
  {
-  "source_id": "scholarship-archimedes-foundation-study-in-estonia-scholarships-for-degree-studies",
-  "programme_id": "scholarship-archimedes-foundation-study-in-estonia-scholarships-for-degree-studies",
-  "programme_name": "Study in Estonia: Scholarships for degree studies",
-  "organizer": "Archimedes Foundation (Study in Estonia)",
-  "official_url": "https://studyinestonia.ee/study/scholarships/scholarships-degree-studies",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "scholarship-archimedes-foundation-study-in-estonia-scholarships-for-short-courses",
-  "programme_id": "scholarship-archimedes-foundation-study-in-estonia-scholarships-for-short-courses",
-  "programme_name": "Study in Estonia: Scholarships for short courses",
-  "organizer": "Archimedes Foundation (Study in Estonia)",
-  "official_url": "https://studyinestonia.ee/study/scholarships/scholarships-short-courses",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "scholarship-diku-study-in-norway-scholarships-for-degree-students",
-  "programme_id": "scholarship-diku-study-in-norway-scholarships-for-degree-students",
-  "programme_name": "Study in Norway: Scholarships for degree students",
-  "organizer": "DIKU (Study in Norway)",
-  "official_url": "https://studyinnorway.no/scholarships-degree-students",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
   "source_id": "scholarship-university-of-manchester-great-scholarships-2027",
   "programme_id": "scholarship-university-of-manchester-great-scholarships-2027",
   "programme_name": "University of Manchester: GREAT scholarships 2027",
@@ -11835,97 +11783,6 @@
   "region_hint": "UK"
  },
  {
-  "source_id": "scholarship-university-of-waterloo-scholarships-for-international-students",
-  "programme_id": "scholarship-university-of-waterloo-scholarships-for-international-students",
-  "programme_name": "University of Waterloo: Scholarships for international students",
-  "organizer": "University of Waterloo",
-  "official_url": "https://uwaterloo.ca/future-students/financing/international-scholarships",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "scholarship-university-of-waterloo-entrance-scholarships",
-  "programme_id": "scholarship-university-of-waterloo-entrance-scholarships",
-  "programme_name": "University of Waterloo: Entrance scholarships",
-  "organizer": "University of Waterloo",
-  "official_url": "https://uwaterloo.ca/future-students/financing/scholarships",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "scholarship-university-of-sydney-general-undergraduate-international-scholarships",
-  "programme_id": "scholarship-university-of-sydney-general-undergraduate-international-scholarships",
-  "programme_name": "University of Sydney: General undergraduate international scholarships",
-  "organizer": "University of Sydney",
-  "official_url": "https://www.sydney.edu.au/scholarships/international/bachelors-honours/general.html",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Australia"
- },
- {
-  "source_id": "scholarship-university-of-sydney-faculty-scholarships",
-  "programme_id": "scholarship-university-of-sydney-faculty-scholarships",
-  "programme_name": "University of Sydney: Faculty scholarships",
-  "organizer": "University of Sydney",
-  "official_url": "https://www.sydney.edu.au/scholarships/international/bachelors-honours/faculty.html",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Australia"
- },
- {
-  "source_id": "scholarship-university-of-sydney-general-international-postgraduate-scholarships",
-  "programme_id": "scholarship-university-of-sydney-general-international-postgraduate-scholarships",
-  "programme_name": "University of Sydney: General international postgraduate scholarships",
-  "organizer": "University of Sydney",
-  "official_url": "https://www.sydney.edu.au/scholarships/international/postgraduate-coursework/general.html",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Australia"
- },
- {
-  "source_id": "scholarship-university-of-sydney-international-student-scholarships",
-  "programme_id": "scholarship-university-of-sydney-international-student-scholarships",
-  "programme_name": "University of Sydney: International student scholarships",
-  "organizer": "University of Sydney",
-  "official_url": "https://www.sydney.edu.au/scholarships/international.html",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Australia"
- },
- {
-  "source_id": "scholarship-university-of-adelaide-research-scholarships",
-  "programme_id": "scholarship-university-of-adelaide-research-scholarships",
-  "programme_name": "University of Adelaide: Research scholarships",
-  "organizer": "University of Adelaide",
-  "official_url": "https://adelaide.edu.au/research/research-degrees/research-scholarships/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Australia"
- },
- {
   "source_id": "scholarship-commonwealth-scholarship-commission-in-the-uk-commonwealth-shared-scholarships",
   "programme_id": "scholarship-commonwealth-scholarship-commission-in-the-uk-commonwealth-shared-scholarships",
   "programme_name": "Commonwealth Scholarship Commission in the UK: Commonwealth Shared Scholarships",
@@ -11944,19 +11801,6 @@
   "programme_name": "Fonds de recherche du Quebec: Merit scholarship program for foreign students (PBEEE)",
   "organizer": "Fonds de recherche du Quebec",
   "official_url": "https://frq.gouv.qc.ca/en/program/merit-scholarship-program-for-foreign-students-pbeee/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "scholarship-university-of-toronto-scholarships-for-international-students",
-  "programme_id": "scholarship-university-of-toronto-scholarships-for-international-students",
-  "programme_name": "University of Toronto: Scholarships For International Students",
-  "organizer": "University of Toronto",
-  "official_url": "https://future.utoronto.ca/scholarships-international-students",
   "allowed_path_hints": [
    ""
   ],
@@ -12121,97 +11965,6 @@
   "region_hint": "UK"
  },
  {
-  "source_id": "scholarship-study-in-finland-bachelor-s-and-master-s-scholarships",
-  "programme_id": "scholarship-study-in-finland-bachelor-s-and-master-s-scholarships",
-  "programme_name": "Study in Finland: Bachelor's and Master's Scholarships",
-  "organizer": "Study in Finland",
-  "official_url": "https://www.studyinfinland.fi/funding-your-studies/bachelors-and-masters-scholarships",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "scholarship-study-in-finland-doctoral-funding",
-  "programme_id": "scholarship-study-in-finland-doctoral-funding",
-  "programme_name": "Study in Finland: Doctoral Funding",
-  "organizer": "Study in Finland",
-  "official_url": "https://www.studyinfinland.fi/funding-your-studies/doctoral-funding",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "scholarship-mcgill-university-international-student-funding",
-  "programme_id": "scholarship-mcgill-university-international-student-funding",
-  "programme_name": "McGill University: International student funding",
-  "organizer": "McGill University",
-  "official_url": "https://www.mcgill.ca/studentaid/scholarships-aid/international-students",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "scholarship-mcgill-university-core-funding-for-graduate-students",
-  "programme_id": "scholarship-mcgill-university-core-funding-for-graduate-students",
-  "programme_name": "McGill University: Core funding for graduate students",
-  "organizer": "McGill University",
-  "official_url": "https://www.mcgill.ca/studentaid/scholarships-aid/graduate",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "scholarship-university-of-british-columbia-awards-scholarships-and-bursaries",
-  "programme_id": "scholarship-university-of-british-columbia-awards-scholarships-and-bursaries",
-  "programme_name": "University of British Columbia: Awards, scholarships and bursaries",
-  "organizer": "University of British Columbia",
-  "official_url": "https://students.ubc.ca/finances/awards-scholarships-bursaries/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "scholarship-university-of-british-columbia-faculty-recommended-awards",
-  "programme_id": "scholarship-university-of-british-columbia-faculty-recommended-awards",
-  "programme_name": "University of British Columbia: Faculty-recommended awards",
-  "organizer": "University of British Columbia",
-  "official_url": "https://students.ubc.ca/finances/awards-scholarships-bursaries/faculty-recommended-awards/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
-  "source_id": "scholarship-university-of-british-columbia-awards-for-international-students",
-  "programme_id": "scholarship-university-of-british-columbia-awards-for-international-students",
-  "programme_name": "University of British Columbia: Awards for international students",
-  "organizer": "University of British Columbia",
-  "official_url": "https://students.ubc.ca/finances/awards-scholarships-bursaries/awards-international/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
- },
- {
   "source_id": "scholarship-university-of-british-columbia-mccall-macbain-scholarship",
   "programme_id": "scholarship-university-of-british-columbia-mccall-macbain-scholarship",
   "programme_name": "University of British Columbia: McCall MacBain Scholarship",
@@ -12277,37 +12030,11 @@
   "region_hint": "Canada"
  },
  {
-  "source_id": "scholarship-university-of-auckland-undergraduate-scholarships",
-  "programme_id": "scholarship-university-of-auckland-undergraduate-scholarships",
-  "programme_name": "University of Auckland: Undergraduate scholarships",
-  "organizer": "University of Auckland",
-  "official_url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/undergraduate-scholarships.html",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "New Zealand"
- },
- {
   "source_id": "scholarship-university-of-auckland-postgraduate-scholarships",
   "programme_id": "scholarship-university-of-auckland-postgraduate-scholarships",
   "programme_name": "University of Auckland: Postgraduate scholarships",
   "organizer": "University of Auckland",
   "official_url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/postgraduate-scholarships.html",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "New Zealand"
- },
- {
-  "source_id": "scholarship-university-of-auckland-doctoral-scholarships",
-  "programme_id": "scholarship-university-of-auckland-doctoral-scholarships",
-  "programme_name": "University of Auckland Doctoral Scholarships",
-  "organizer": "University of Auckland",
-  "official_url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/postgraduate-scholarships/doctoral-scholarships.html",
   "allowed_path_hints": [
    ""
   ],
@@ -12327,45 +12054,6 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "New Zealand"
- },
- {
-  "source_id": "scholarship-waseda-university-scholarships-and-financial-assistance",
-  "programme_id": "scholarship-waseda-university-scholarships-and-financial-assistance",
-  "programme_name": "Waseda University Scholarships and Financial Assistance",
-  "organizer": "Waseda University",
-  "official_url": "https://www.waseda.jp/inst/scholarship/en/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Asia"
- },
- {
-  "source_id": "scholarship-commonwealth-scholarship-commission-scholarships-and-fellowships",
-  "programme_id": "scholarship-commonwealth-scholarship-commission-scholarships-and-fellowships",
-  "programme_name": "Commonwealth Scholarship Commission: Scholarships and Fellowships",
-  "organizer": "Commonwealth Scholarship Commission in the UK",
-  "official_url": "https://cscuk.fcdo.gov.uk/about-us/scholarships-and-fellowships/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "UK"
- },
- {
-  "source_id": "scholarship-university-of-british-columbia-ubc-bursary-program",
-  "programme_id": "scholarship-university-of-british-columbia-ubc-bursary-program",
-  "programme_name": "University of British Columbia: UBC Bursary Program",
-  "organizer": "University of British Columbia",
-  "official_url": "https://students.ubc.ca/finances/awards-scholarships-bursaries/ubc-bursary-program/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Canada"
  },
  {
   "source_id": "scholarship-university-of-auckland-vice-chancellor-s-scholarship",
@@ -12719,37 +12407,11 @@
   "region_hint": "Europe"
  },
  {
-  "source_id": "scholarship-bocconi-university-excellence-awards",
-  "programme_id": "scholarship-bocconi-university-excellence-awards",
-  "programme_name": "Bocconi University: Excellence Awards",
-  "organizer": "Bocconi University",
-  "official_url": "https://www.unibocconi.it/en/programs/current-studentsold/excellence-awards",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
   "source_id": "scholarship-bocconi-graduate-merit-awards",
   "programme_id": "scholarship-bocconi-graduate-merit-awards",
   "programme_name": "Bocconi Graduate Merit Awards",
   "organizer": "Bocconi University",
   "official_url": "https://www.unibocconi.it/en/current-students/funding/bocconi-graduate-merit-awards",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "scholarship-bocconi-university-international-mobility-grant",
-  "programme_id": "scholarship-bocconi-university-international-mobility-grant",
-  "programme_name": "Bocconi University: International Mobility Grant",
-  "organizer": "Bocconi University",
-  "official_url": "https://www.unibocconi.it/en/current-students/funding/international-mobility-grant",
   "allowed_path_hints": [
    ""
   ],
@@ -13083,71 +12745,6 @@
   "region_hint": "Canada"
  },
  {
-  "source_id": "scholarship-university-of-western-australia-scholarships",
-  "programme_id": "scholarship-university-of-western-australia-scholarships",
-  "programme_name": "University of Western Australia Scholarships",
-  "organizer": "University of Western Australia",
-  "official_url": "https://www.uwa.edu.au/study/scholarships/explore",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Australia"
- },
- {
-  "source_id": "scholarship-nuffic-study-in-the-netherlands-scholarships-database",
-  "programme_id": "scholarship-nuffic-study-in-the-netherlands-scholarships-database",
-  "programme_name": "Nuffic: Study in the Netherlands Scholarships Database",
-  "organizer": "Nuffic",
-  "official_url": "https://www.studyinnl.org/finances/scholarships",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "scholarship-aecid-scholarships-and-lectureships",
-  "programme_id": "scholarship-aecid-scholarships-and-lectureships",
-  "programme_name": "AECID Scholarships and Lectureships",
-  "organizer": "AECID",
-  "official_url": "https://www.aecid.es/en/becas-y-lectorados",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "scholarship-university-of-manchester-funding-for-international-students",
-  "programme_id": "scholarship-university-of-manchester-funding-for-international-students",
-  "programme_name": "University of Manchester Funding for International Students",
-  "organizer": "University of Manchester",
-  "official_url": "https://www.manchester.ac.uk/study/international/finance-and-scholarships/funding/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "UK"
- },
- {
-  "source_id": "scholarship-university-of-glasgow-scholarships-and-funding",
-  "programme_id": "scholarship-university-of-glasgow-scholarships-and-funding",
-  "programme_name": "University of Glasgow Scholarships and Funding",
-  "organizer": "University of Glasgow",
-  "official_url": "https://www.gla.ac.uk/scholarships/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "UK"
- },
- {
   "source_id": "scholarship-anu-chancellor-s-international-scholarship",
   "programme_id": "scholarship-anu-chancellor-s-international-scholarship",
   "programme_name": "ANU Chancellor's International Scholarship",
@@ -13159,44 +12756,5 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "Australia"
- },
- {
-  "source_id": "scholarship-chinese-university-of-hong-kong-cuhk-undergraduate-admissions-scholarships",
-  "programme_id": "scholarship-chinese-university-of-hong-kong-cuhk-undergraduate-admissions-scholarships",
-  "programme_name": "Chinese University of Hong Kong: CUHK Undergraduate Admissions Scholarships",
-  "organizer": "Chinese University of Hong Kong",
-  "official_url": "https://www.admission.cuhk.edu.hk/scholarships",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Asia"
- },
- {
-  "source_id": "scholarship-eth-zurich-scholarships",
-  "programme_id": "scholarship-eth-zurich-scholarships",
-  "programme_name": "ETH Zurich Scholarships",
-  "organizer": "ETH Zurich",
-  "official_url": "https://ethz.ch/students/en/studies/financial/scholarships.html",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
- },
- {
-  "source_id": "scholarship-university-of-oslo-scholarships",
-  "programme_id": "scholarship-university-of-oslo-scholarships",
-  "programme_name": "University of Oslo Scholarships",
-  "organizer": "University of Oslo",
-  "official_url": "https://www.uio.no/english/studies/admission/scholarships/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Europe"
  }
 ]
