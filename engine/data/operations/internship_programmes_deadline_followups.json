@@ -23,6 +23,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-ames-student-opportunities": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-anitab-org-apprenticeship-pathway-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -53,6 +59,36 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-barclays-summer-analyst": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-blackrock-summer-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-bnl-college-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-citi-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-citi-pre-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-connecticut-space-grant-student-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -65,7 +101,25 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-databricks-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-dc-space-grant-nasa-pathways-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-deloitte-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-deutsche-bank-summer-internship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -89,6 +143,19 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-epa-student-opportunities": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "internship-evercore-summer-analyst": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-fda-research-participation-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -96,6 +163,24 @@
   "method": 2
  },
  "internship-florida-space-grant-esmd-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-general-motors-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-goldman-sachs-americas-summer-analyst-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-google-business-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -127,6 +212,12 @@
   "method": 2
  },
  "internship-in-lpsc-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-in-sac-scientific-research-and-training": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -165,6 +256,66 @@
   "method": 2
  },
  "internship-jpl-year-round-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpmorgan-asset-management-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpmorgan-chase-leadership-development-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpmorgan-commercial-and-specialized-industries-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpmorgan-commercial-real-estate-summer-analyst": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpmorgan-global-private-bank-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpmorgan-investment-banking-analyst-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpmorgan-markets-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpmorgan-operations-analyst-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpmorgan-payments-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpmorgan-securities-services-leadership-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -225,7 +376,26 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-nasa-gsfc-etd-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-nasa-international-internship-opportunities-for-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-nasa-jpl-internships": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program"
+ },
+ "internship-nasa-pathways-careers": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -315,6 +485,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-oracle-university-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-oregon-sea-grant-oregon-applied-sustainability-internships-oasis": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -363,6 +539,18 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "internship-slac-suli": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-slac-summer-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-space-force-intelligence-student-programs-and-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -376,7 +564,25 @@
   "method": 2,
   "fail_count": 1
  },
+ "internship-ubs-tomorrows-talent-spring-insight": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-vermont-space-grant-nasa-internships-and-other-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-wells-fargo-early-careers-consumer-banking-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-wells-fargo-early-careers-finance-internship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
