@@ -249590,5 +249590,1066 @@
     "url": "https://www.surgeahead.com/"
    }
   }
+ },
+ {
+  "source_id": "hub-grants-bssw-io-pages-bssw-fellowship-program-037614",
+  "programme_id": "grants-hub-bssw-io-pages-bssw-fellowship-program-037614",
+  "official_url": "https://bssw.io/pages/bssw-fellowship-program",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Funding Sources and Programs.",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "programme_name": {
+    "quote": "BBSw Fellowship Program",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "organizer": {
+    "quote": "bssw.io",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "official_url": {
+    "quote": "https://bssw.io/pages/bssw-fellowship-program",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "eligibility": {
+    "quote": "Applicants must be affiliated with a U.S.-based institution that is able to receive Federal funding.",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   }
+  }
+ },
+ {
+  "source_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "programme_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "official_url": "https://funding.nationalgeographic.org/s/fundingopportunity/119Hr000000byRrIAI/understanding-ecosystem-dynamics-ecology-of-the-okavango-river-basin",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-moore-foundation",
+  "programme_id": "grant-moore-foundation",
+  "official_url": "https://www.moore.org/grants/grant-opportunities",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-usaid-dev",
+  "programme_id": "grant-usaid-dev",
+  "official_url": "https://www.usaid.gov/div",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-algorand-foundation",
+  "programme_id": "grant-algorand-foundation",
+  "official_url": "https://algorand.foundation/grants-program",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Founded by a Turing Award winner and built on decades of cryptographic research.",
+    "url": "https://algorand.foundation/grants-program"
+   },
+   "programme_name": {
+    "quote": "Algorand Foundation Grants",
+    "url": "https://algorand.foundation/grants-program"
+   },
+   "organizer": {
+    "quote": "Algorand Foundation",
+    "url": "https://algorand.foundation/grants-program"
+   },
+   "official_url": {
+    "quote": "https://algorand.foundation/grants-program",
+    "url": "https://algorand.foundation/grants-program"
+   },
+   "eligibility": {
+    "quote": "Standards, requirements, and threats will continue to evolve.",
+    "url": "https://algorand.foundation/grants-program"
+   }
+  }
+ },
+ {
+  "source_id": "grant-prototype-fund",
+  "programme_id": "grant-prototype-fund",
+  "official_url": "https://prototypefund.de/en/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-csiro-kick",
+  "programme_id": "grant-csiro-kick",
+  "official_url": "https://www.csiro.au/en/work-with-us/funding-programs",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-serb-grants",
+  "programme_id": "grant-serb-grants",
+  "official_url": "https://serb.gov.in/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "grant-isro-respond-programme",
+  "programme_id": "grant-isro-respond-programme",
+  "official_url": "https://www.isro.gov.in/RESPOND.html",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-mitacs-entrepreneurship-international",
+  "programme_id": "grant-mitacs-entrepreneurship-international",
+  "official_url": "https://www.mitacs.ca/our-programs/mitacs-entrepreneur-international/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for MEI are now closed.",
+    "url": "https://www.mitacs.ca/our-programs/mitacs-entrepreneur-international/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-floss-fund",
+  "programme_id": "grant-floss-fund",
+  "official_url": "https://floss.fund/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   },
+   "deadline": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-hrf-bitcoin-dev",
+  "programme_id": "grant-hrf-bitcoin-dev",
+  "official_url": "https://hrf.org/program/financial-freedom/bitcoin-development-fund/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are accepted year-round.",
+    "url": "https://hrf.org/program/financial-freedom/bitcoin-development-fund/"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://hrf.org/program/financial-freedom/bitcoin-development-fund/bitcoin-development-fund-grant-application-form/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://hrf.org/program/financial-freedom/bitcoin-development-fund/bitcoin-development-fund-grant-application-form/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "We provide grants and invest in projects that empower human rights defenders \u2014 and everyday citizens \u2014 to continue their struggle for democracy with uncensorable money.",
+    "url": "https://hrf.org/program/financial-freedom/bitcoin-development-fund/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wenner-gren-dissertation",
+  "programme_id": "grant-wenner-gren-dissertation",
+  "official_url": "https://wennergren.org/program/dissertation-fieldwork-grant/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-mbz-species",
+  "programme_id": "grant-mbz-species",
+  "official_url": "https://www.speciesconservation.org/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications submitted by 31st January 2027 will receive a response in late April 2027.",
+    "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications submitted by 31st January 2027 will receive a response in late April 2027.",
+    "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/"
+   },
+   "deadline": {
+    "quote": "Applications submitted by 31st January 2027 will receive a response in late April 2027.",
+    "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/"
+   },
+   "funding": {
+    "quote": "The Fund maximum grant size is $25,000, and any application asking for more than this from the Fund will be rejected.",
+    "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/application-criteria/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Its focus is global, and eligibility for grants extends to all plant, animal, and fungi conservation efforts, without discrimination based on region or species.",
+    "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-bes-grants",
+  "programme_id": "grant-bes-grants",
+  "official_url": "https://www.britishecologicalsociety.org/section-type/funding/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.britishecologicalsociety.org/content/what-grants-can-i-apply-for/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications open on 12 January and close on 18 March.",
+    "url": "https://www.britishecologicalsociety.org/content/what-grants-can-i-apply-for/"
+   },
+   "application": {},
+   "application_url": {
+    "quote": "what funding can I apply for\u2019 page.",
+    "url": "https://www.britishecologicalsociety.org/content/what-grants-can-i-apply-for/"
+   },
+   "opening_date": {
+    "quote": "Applications open on 12 January and close on 18 March.",
+    "url": "https://www.britishecologicalsociety.org/content/what-grants-can-i-apply-for/"
+   },
+   "deadline": {
+    "quote": "Applications open on 12 January and close on 18 March.",
+    "url": "https://www.britishecologicalsociety.org/content/what-grants-can-i-apply-for/"
+   },
+   "funding": {
+    "quote": "Supporting the launch of new long-term studies by funding up to \u00a3500 per year for a decade of data collection.",
+    "url": "https://www.britishecologicalsociety.org/content/what-grants-can-i-apply-for/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "These travel grants are open to PhD candidates, lab managers, and post-docs from academic research institutions in the US or Europe.",
+    "url": "https://www.britishecologicalsociety.org/content/grant-faqs/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-kscst-spp",
+  "programme_id": "grant-kscst-spp",
+  "official_url": "https://kscst.org.in/spp.html",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed; second-hop evidence from https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "21st September 2026. Last date for Submission of Proposals via Google Form: 30th November 2026, 5.00 PM. Announcement of Selected Proposals for Sponsorship.",
+    "url": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf"
+   },
+   "deadline": {
+    "quote": "21st September 2026. Last date for Submission of Proposals via Google Form: 30th November 2026, 5.00 PM. Announcement of Selected Proposals for Sponsorship.",
+    "url": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "grant-ieee-epics",
+  "programme_id": "grant-ieee-epics",
+  "official_url": "https://epics.ieee.org/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://epics.ieee.org/frequently-asked-questions",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "What are the submission due dates?: There are two deadlines in 2025 for proposal submissions: May 1st and October 1st.",
+    "url": "https://epics.ieee.org/frequently-asked-questions"
+   },
+   "last_deadline": {
+    "quote": "What are the submission due dates?: There are two deadlines in 2025 for proposal submissions: May 1st and October 1st.",
+    "url": "https://epics.ieee.org/frequently-asked-questions"
+   },
+   "programme_name": {
+    "quote": "IEEE EPICS in IEEE",
+    "url": "https://epics.ieee.org/frequently-asked-questions"
+   },
+   "organizer": {
+    "quote": "IEEE",
+    "url": "https://epics.ieee.org/frequently-asked-questions"
+   },
+   "official_url": {
+    "quote": "https://epics.ieee.org/frequently-asked-questions",
+    "url": "https://epics.ieee.org/frequently-asked-questions"
+   },
+   "eligibility": {
+    "quote": "While we do ask about geographic location in the matching survey, this is not a requirement for mentoring.",
+    "url": "https://epics.ieee.org/frequently-asked-questions/faq-mentoring/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-youngarts",
+  "programme_id": "grant-youngarts",
+  "official_url": "https://youngarts.org/apply",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "application": {
+    "quote": "How to Apply",
+    "url": "https://youngarts.org/apply/"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://youngarts.org/apply/"
+   },
+   "opening_date": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "deadline": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "funding": {
+    "quote": "All YoungArts award winners receive cash prizes between $250 and $10,000.",
+    "url": "https://youngarts.org/apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Artists ages 15\u201318, or grades 10\u201312, are encouraged to apply to our national competition in the discipline of their choice.",
+    "url": "https://youngarts.org/competition/email-signup/?wpf3748_11=website_menu"
+   }
+  }
+ },
+ {
+  "source_id": "grant-eth-esp-small",
+  "programme_id": "grant-eth-esp-small",
+  "official_url": "https://esp.ethereum.foundation/applicants",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Grant Management (GM) team reviews applications in collaboration with the EF team responsible for the corresponding Wishlist or RFP item.",
+    "url": "https://esp.ethereum.foundation/applicants"
+   },
+   "programme_name": {
+    "quote": "Ethereum Foundation Small Grants",
+    "url": "https://esp.ethereum.foundation/applicants"
+   },
+   "organizer": {
+    "quote": "Ethereum Foundation",
+    "url": "https://esp.ethereum.foundation/applicants"
+   },
+   "official_url": {
+    "quote": "https://esp.ethereum.foundation/applicants",
+    "url": "https://esp.ethereum.foundation/applicants"
+   },
+   "eligibility": {
+    "quote": "ESP provides financial and non-financial support to eligible projects working to improve Ethereum.",
+    "url": "https://esp.ethereum.foundation/applicants"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://esp.ethereum.foundation/applicants"
+   }
+  }
+ },
+ {
+  "source_id": "grant-natgeo-grants",
+  "programme_id": "grant-natgeo-grants",
+  "official_url": "https://www.nationalgeographic.org/explore/grants-investments/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Historically, our grants program was structured around an \"open call\" application model to support general exploration, research, conservation, storytelling and technology initiatives.",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   },
+   "programme_name": {
+    "quote": "National Geographic Society Grants",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   },
+   "organizer": {
+    "quote": "National Geographic Society",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   },
+   "official_url": {
+    "quote": "https://www.nationalgeographic.org/explore/grants-investments/",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   },
+   "eligibility": {
+    "quote": "You must be 18 or older to apply for a National Geographic Society grant.",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   },
+   "application_url": {
+    "quote": "Apply for a Grant",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-ensgrants",
+  "programme_id": "grant-ensgrants",
+  "official_url": "https://ensgrants.xyz/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Download the JSON backup Rounds, proposals, and Snapshot vote results (ens-small-grants.",
+    "url": "https://ensgrants.xyz/"
+   },
+   "programme_name": {
+    "quote": "ENS Small Grants",
+    "url": "https://ensgrants.xyz/"
+   },
+   "organizer": {
+    "quote": "ENS DAO",
+    "url": "https://ensgrants.xyz/"
+   },
+   "official_url": {
+    "quote": "https://ensgrants.xyz/",
+    "url": "https://ensgrants.xyz/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-manifund",
+  "programme_id": "grant-manifund",
+  "official_url": "https://manifund.org/about",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "grant-anthropic-researcher-access",
+  "programme_id": "grant-anthropic-researcher-access",
+  "official_url": "https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "What is the External Researcher Access Program?",
+    "url": "https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program"
+   },
+   "programme_name": {
+    "quote": "Anthropic External Researcher Access Program",
+    "url": "https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program"
+   },
+   "organizer": {
+    "quote": "Anthropic",
+    "url": "https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program"
+   },
+   "official_url": {
+    "quote": "https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program",
+    "url": "https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program"
+   },
+   "application_url": {
+    "quote": "Application Form - Anthropic's External Researcher Access Program",
+    "url": "https://forms.gle/pZYC8f6qYqSKvRWn9"
+   }
+  }
+ },
+ {
+  "source_id": "grant-arts-council-ireland-bursary",
+  "programme_id": "grant-arts-council-ireland-bursary",
+  "official_url": "https://artscouncil.ie/funding-opportunities/bursary-award-round-1/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Closing date: Thursday 17 December 2026 17/12/26.",
+    "url": "https://artscouncil.ie/funding-opportunities/bursary-award-round-1/"
+   },
+   "application": {
+    "quote": "Apply for funding",
+    "url": "https://artscouncil.ie/funding/"
+   },
+   "application_url": {
+    "quote": "Apply for funding",
+    "url": "https://artscouncil.ie/funding/"
+   },
+   "opening_date": {
+    "quote": "Closing date: Thursday 17 December 2026 17/12/26.",
+    "url": "https://artscouncil.ie/funding-opportunities/bursary-award-round-1/"
+   },
+   "deadline": {
+    "quote": "Closing date: Thursday 17 December 2026 17/12/26.",
+    "url": "https://artscouncil.ie/funding-opportunities/bursary-award-round-1/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "We assess all eligible applications that we receive.",
+    "url": "https://artscouncil.ie/funding-opportunities/bursary-award-round-1/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-usenix-student-grants",
+  "programme_id": "grant-usenix-student-grants",
+  "official_url": "https://www.usenix.org/conferences/grants",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "SREcon27 Americas: (Submission deadline: Tuesday, February 16).",
+    "url": "https://www.usenix.org/conferences/grants"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "SREcon27 Americas: (Submission deadline: Tuesday, February 16).",
+    "url": "https://www.usenix.org/conferences/grants"
+   },
+   "deadline": {
+    "quote": "SREcon27 Americas: (Submission deadline: Tuesday, February 16).",
+    "url": "https://www.usenix.org/conferences/grants"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grant-europython-finaid",
+  "programme_id": "grant-europython-finaid",
+  "official_url": "https://ep2026.europython.eu/finaid/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications open for in-person grants: 19 March 2026. Deadline for submitting first-round applications: 9 April 2026.",
+    "url": "https://ep2026.europython.eu/finaid/"
+   },
+   "last_deadline": {
+    "quote": "Applications open for in-person grants: 19 March 2026. Deadline for submitting first-round applications: 9 April 2026.",
+    "url": "https://ep2026.europython.eu/finaid/"
+   },
+   "programme_name": {
+    "quote": "EuroPython Financial Aid",
+    "url": "https://ep2026.europython.eu/finaid/"
+   },
+   "organizer": {
+    "quote": "EuroPython Society",
+    "url": "https://ep2026.europython.eu/finaid/"
+   },
+   "official_url": {
+    "quote": "https://ep2026.europython.eu/finaid/",
+    "url": "https://ep2026.europython.eu/finaid/"
+   },
+   "last_opening_date": {
+    "quote": "Applications open for in-person grants: 19 March 2026. Deadline for submitting first-round applications: 9 April 2026.",
+    "url": "https://ep2026.europython.eu/finaid/"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://ep2026.europython.eu/finaid/#how-to-apply"
+   },
+   "eligibility": {
+    "quote": "Attendees with an eligible ticket to attend tutorials can choose which session to attend on a first-come, first-served basis, with no specific signup required.",
+    "url": "https://ep2026.europython.eu/faq"
+   }
+  }
+ },
+ {
+  "source_id": "grant-debconf-bursaries",
+  "programme_id": "grant-debconf-bursaries",
+  "official_url": "https://debconf26.debconf.org/about/bursaries/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "grant-american-alpine-club-grants",
+  "programme_id": "grant-american-alpine-club-grants",
+  "official_url": "https://americanalpineclub.org/grants",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The following grants are accepting applications through January 31, 2027:.",
+    "url": "https://americanalpineclub.org/grants"
+   },
+   "application": {
+    "quote": "Apply for Open Grants",
+    "url": "https://theamericanalpineclub.submittable.com/submit"
+   },
+   "application_url": {
+    "quote": "Apply for Open Grants",
+    "url": "https://theamericanalpineclub.submittable.com/submit"
+   },
+   "opening_date": {
+    "quote": "The following grants are accepting applications through January 31, 2027:.",
+    "url": "https://americanalpineclub.org/grants"
+   },
+   "deadline": {
+    "quote": "The following grants are accepting applications through January 31, 2027:.",
+    "url": "https://americanalpineclub.org/grants"
+   },
+   "funding": {
+    "quote": "The AAC is making more than $200,000 available to support climbers, researchers, and projects that contribute to the future of climbing.",
+    "url": "https://americanalpineclub.org/grants"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grant-ieee-student-grants",
+  "programme_id": "grant-ieee-student-grants",
+  "official_url": "https://sight.ieee.org/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The IEEE SIGHT Committee is excited to announce that applications for the 2026 SIGHT Group Activity Initiative are now open through 31 August!",
+    "url": "https://sight.ieee.org/"
+   },
+   "last_deadline": {
+    "quote": "The IEEE SIGHT Committee is excited to announce that applications for the 2026 SIGHT Group Activity Initiative are now open through 31 August!",
+    "url": "https://sight.ieee.org/"
+   },
+   "programme_name": {
+    "quote": "IEEE Humanitarian Technology Grants",
+    "url": "https://sight.ieee.org/"
+   },
+   "organizer": {
+    "quote": "IEEE",
+    "url": "https://sight.ieee.org/"
+   },
+   "official_url": {
+    "quote": "https://sight.ieee.org/",
+    "url": "https://sight.ieee.org/"
+   },
+   "funding": {
+    "quote": "For the first time, established and active SIGHT Groups can receive up to US$300 in funding to support their 2026 humanitarian technology activities.",
+    "url": "https://sight.ieee.org/"
+   },
+   "eligibility": {
+    "quote": "SIGHT Membership is free and open to everyone interested in the application of technology to local challenges to achieve socio-economic, environmental, and humanitarian impact.",
+    "url": "https://sight.ieee.org/about/ieee-sight-faqs/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-biologists-travel",
+  "programme_id": "grant-biologists-travel",
+  "official_url": "https://www.biologists.com/grants/travelling-fellowships/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We support the biological community by funding various grants and Travelling Fellowships.",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   },
+   "programme_name": {
+    "quote": "Company of Biologists Travelling Fellowships",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   },
+   "organizer": {
+    "quote": "The Company of Biologists",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   },
+   "official_url": {
+    "quote": "https://www.biologists.com/grants/travelling-fellowships/",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   },
+   "funding": {
+    "quote": "Three of The Company of Biologists\u2019 journals \u2013 Development, Journal of Cell Science and Journal of Experimental Biology \u2013 offer Travelling Fellowships of up to \u00a33,000 to graduate students and post-doctoral researchers wishing to make collaborative visits to other laboratories.",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   },
+   "eligibility": {
+    "quote": "Applicants should be working in the field of the journal to which they apply and plan to visit another laboratory.",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-lms-grants",
+  "programme_id": "grant-lms-grants",
+  "official_url": "https://www.lms.ac.uk/grants",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application deadline: 1 February 2027.",
+    "url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications"
+   },
+   "application": {
+    "quote": "Membership Application Form",
+    "url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications"
+   },
+   "application_url": {
+    "quote": "Membership Application Form",
+    "url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications"
+   },
+   "opening_date": {
+    "quote": "Application deadline: 1 February 2027.",
+    "url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications"
+   },
+   "deadline": {
+    "quote": "Application deadline: 1 February 2027.",
+    "url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications"
+   },
+   "funding": {
+    "quote": "Institutions are asked to provide match-funding for at least half of the grant awarded (for example, for a 6 week grant at \u00a3335 per week at a university outside London, institutions will be asked to contribute a minimum of \u00a31,005 and the Society will contribute \u00a31,005).",
+    "url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Students must be based at a UK institution for the majority of their undergraduate degree.",
+    "url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications"
+   }
+  }
+ },
+ {
+  "source_id": "grant-osm-microgrants",
+  "programme_id": "grant-osm-microgrants",
+  "official_url": "https://wiki.openstreetmap.org/wiki/Microgrants",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Approval body: The OSMF board vetoed one of the applications short-listed by the microgrants committee and accepted the rest (12).",
+    "url": "https://wiki.openstreetmap.org/wiki/Microgrants"
+   },
+   "programme_name": {
+    "quote": "OpenStreetMap Foundation Microgrants",
+    "url": "https://wiki.openstreetmap.org/wiki/Microgrants"
+   },
+   "organizer": {
+    "quote": "OpenStreetMap Foundation",
+    "url": "https://wiki.openstreetmap.org/wiki/Microgrants"
+   },
+   "official_url": {
+    "quote": "https://wiki.openstreetmap.org/wiki/Microgrants",
+    "url": "https://wiki.openstreetmap.org/wiki/Microgrants"
+   }
+  }
+ },
+ {
+  "source_id": "grant-genetics-society-grants",
+  "programme_id": "grant-genetics-society-grants",
+  "official_url": "https://genetics.org.uk/grants/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application deadline for the workshop is the 15th of February 2026.",
+    "url": "https://genetics.org.uk/grants/"
+   },
+   "last_deadline": {
+    "quote": "The application deadline for the workshop is the 15th of February 2026.",
+    "url": "https://genetics.org.uk/grants/"
+   },
+   "programme_name": {
+    "quote": "Genetics Society Grants",
+    "url": "https://genetics.org.uk/grants/"
+   },
+   "organizer": {
+    "quote": "Genetics Society",
+    "url": "https://genetics.org.uk/grants/"
+   },
+   "official_url": {
+    "quote": "https://genetics.org.uk/grants/",
+    "url": "https://genetics.org.uk/grants/"
+   },
+   "funding": {
+    "quote": "Funding up to \u00a32,000 per year is available.",
+    "url": "https://genetics.org.uk/grants/"
+   },
+   "eligibility": {
+    "quote": "Find out if you are eligible for support from a particular grant.",
+    "url": "https://genetics.org.uk/grants/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-gandhian-yti",
+  "programme_id": "grant-gandhian-yti",
+  "official_url": "https://gyti.techpedia.in/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Last date for submission of entries is November 30th, 2017.",
+    "url": "https://gyti.techpedia.in/"
+   },
+   "last_deadline": {
+    "quote": "Last date for submission of entries is November 30th, 2017.",
+    "url": "https://gyti.techpedia.in/"
+   },
+   "programme_name": {
+    "quote": "Gandhian Young Technological Innovation Awards",
+    "url": "https://gyti.techpedia.in/"
+   },
+   "organizer": {
+    "quote": "SRISTI",
+    "url": "https://gyti.techpedia.in/"
+   },
+   "official_url": {
+    "quote": "https://gyti.techpedia.in/",
+    "url": "https://gyti.techpedia.in/"
+   },
+   "application_url": {
+    "quote": "Apply for GYTI Awards",
+    "url": "https://gyti.techpedia.in/registration.php"
+   }
+  }
+ },
+ {
+  "source_id": "grant-starknet-grants",
+  "programme_id": "grant-starknet-grants",
+  "official_url": "https://www.starknet.io/grants/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://www.starknet.io/faqs/",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The cut-off date for StarkEx users was June 1st, 2022, as stated in the Starknet Decentralization series ( Part 1, Part 2, and Part 3).",
+    "url": "https://www.starknet.io/faqs/"
+   },
+   "last_deadline": {
+    "quote": "The cut-off date for StarkEx users was June 1st, 2022, as stated in the Starknet Decentralization series ( Part 1, Part 2, and Part 3).",
+    "url": "https://www.starknet.io/faqs/"
+   },
+   "programme_name": {
+    "quote": "Starknet Foundation Grants",
+    "url": "https://www.starknet.io/faqs/"
+   },
+   "organizer": {
+    "quote": "Starknet Foundation",
+    "url": "https://www.starknet.io/faqs/"
+   },
+   "official_url": {
+    "quote": "https://www.starknet.io/faqs/",
+    "url": "https://www.starknet.io/faqs/"
+   },
+   "eligibility": {
+    "quote": "Provisions allocations are available to groups and individuals who have made genuine contributions to Starknet, by enhancing the quality and features of the Starknet stack and ecosystem, of Ethereum, and of select open-source software projects.",
+    "url": "https://www.starknet.io/faqs/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-base-grants",
+  "programme_id": "grant-base-grants",
+  "official_url": "https://paragraph.com/@grants.base.eth/calling-based-builders",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Like our other grants programs, this will be another experiment and we\u2019re excited to continue to iterate.",
+    "url": "https://paragraph.com/@grants.base.eth/calling-based-builders"
+   },
+   "programme_name": {
+    "quote": "Base Builder Grants",
+    "url": "https://paragraph.com/@grants.base.eth/calling-based-builders"
+   },
+   "organizer": {
+    "quote": "Base",
+    "url": "https://paragraph.com/@grants.base.eth/calling-based-builders"
+   },
+   "official_url": {
+    "quote": "https://paragraph.com/@grants.base.eth/calling-based-builders",
+    "url": "https://paragraph.com/@grants.base.eth/calling-based-builders"
+   },
+   "eligibility": {
+    "quote": "Base builders are also eligible for grants through Optimism's RetroPGF and investments through the Base Ecosystem Fund led by Coinbase Ventures.",
+    "url": "https://paragraph.com/@grants.base.eth/calling-based-builders"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+  "official_url": "https://gradient.ai/research-grant",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "source_id": "hub-grants-handshake-org-9006fd",
+  "programme_id": "grants-hub-handshake-org-9006fd",
+  "official_url": "https://handshake.org/",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-lambda-ai-research-666b3c",
+  "programme_id": "grants-hub-lambda-ai-research-666b3c",
+  "official_url": "https://lambda.ai/research",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply for a grant.",
+    "url": "https://lambda.ai/research"
+   },
+   "programme_name": {
+    "quote": "Lambda Research Grants",
+    "url": "https://lambda.ai/research"
+   },
+   "organizer": {
+    "quote": "lambda.ai",
+    "url": "https://lambda.ai/research"
+   },
+   "official_url": {
+    "quote": "https://lambda.ai/research",
+    "url": "https://lambda.ai/research"
+   },
+   "application_url": {
+    "quote": "Apply for a grant",
+    "url": "https://form.typeform.com/to/Wn8YWMIj"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+  "official_url": "https://research.cisco.com/open-rfps",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+  "official_url": "https://www.top10vpn.com/research-grant",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-grants-fil-org-06e011",
+  "programme_id": "grants-bench-fil-org-06e011",
+  "official_url": "https://fil.org/grants",
+  "checked_at": "2026-12-16T07:18:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
  }
 ]

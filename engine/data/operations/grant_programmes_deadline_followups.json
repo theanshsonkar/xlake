@@ -41,6 +41,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-anthropic-researcher-access": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "grant-awesome-foundation-boston-chapter": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -83,6 +89,24 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-base-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "grant-bes-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "grant-biologists-travel": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "grant-birac-bio-incubators": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -117,6 +141,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-debconf-bursaries": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "grant-dfg-emmy-noether-programme": {
@@ -186,6 +216,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "grant-ensgrants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "grant-erc-plus-grant": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -196,6 +232,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-eth-esp-small": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "grant-ethereum-ecosystem-support-program": {
@@ -283,6 +325,13 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "grant-ieee-epics": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://epics.ieee.org/frequently-asked-questions"
+ },
  "grant-jsps-grants-in-aid-for-scientific-research-kakenhi": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -307,12 +356,39 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "grant-kscst-spp": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf"
+ },
+ "grant-lms-grants": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications"
+ },
  "grant-macarthur": {
   "outcome": "blocked",
   "checked_on": "2026-12-15",
   "retry_after": "2026-12-23",
   "method": 2,
   "fail_count": 4
+ },
+ "grant-manifund": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "grant-mbz-species": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/"
  },
  "grant-mellon": {
   "outcome": "not_found",
@@ -348,6 +424,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-natgeo-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "grant-neh-grants": {
@@ -414,6 +496,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-osm-microgrants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "grant-pioneer": {
@@ -494,6 +582,13 @@
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
   "method": 2
+ },
+ "grant-starknet-grants": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.starknet.io/faqs/"
  },
  "grant-stellar-community": {
   "outcome": "not_found",
