@@ -203,6 +203,24 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-cc-albany-edu-b6d5b29f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-cc-csd-cmu-edu-39c7d581": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-cc-ntu-edu-sg-b680fd9e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-cdc-fellowships-training": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1451,8 +1469,8 @@
  },
  "research-nasa-jpl-internships": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program"
  },
