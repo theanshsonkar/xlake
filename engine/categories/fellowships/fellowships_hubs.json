@@ -5105,5 +5105,101 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-chips-to-startup-c2s-programme",
+    "programme_id": "fellowship-chips-to-startup-c2s-programme",
+    "programme_name": "Chips to Startup (C2S) Programme",
+    "organizer": "MeitY",
+    "official_url": "https://c2s.gov.in/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-brooke-owens-fellowship",
+    "programme_id": "fellowship-brooke-owens-fellowship",
+    "programme_name": "Brooke Owens Fellowship",
+    "organizer": "Brooke Owens",
+    "official_url": "https://www.brookeowensfellowship.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-ieee-sscs-predoctoral-achievement-award",
+    "programme_id": "fellowship-ieee-sscs-predoctoral-achievement-award",
+    "programme_name": "IEEE SSCS Predoctoral Achievement Award",
+    "organizer": "IEEE SSCS",
+    "official_url": "https://sscs.ieee.org/membership/awards/predoctoral-achievement-award/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-esa-national-graduate-trainee-programmes",
+    "programme_id": "fellowship-esa-national-graduate-trainee-programmes",
+    "programme_name": "ESA National Graduate Trainee Programmes",
+    "organizer": "ESA",
+    "official_url": "https://www.esa.int/careers/careers/launch-your-career/entry-level-programmes/national-graduate-trainee-programmes",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-illinois-semiconductor-workforce-network-undergraduate-fellowship-program",
+    "programme_id": "fellowship-illinois-semiconductor-workforce-network-undergraduate-fellowship-program",
+    "programme_name": "Illinois Semiconductor Workforce Network Undergraduate Fellowship Program",
+    "organizer": "University of Illinois",
+    "official_url": "https://iswn.grainger.illinois.edu/initiatives/undergraduate",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-ubc-data-science-for-social-good-fellowship-program",
+    "programme_id": "fellowship-ubc-data-science-for-social-good-fellowship-program",
+    "programme_name": "UBC Data Science for Social Good Fellowship Program",
+    "organizer": "UBC Data Science Institute",
+    "official_url": "https://dsi.ubc.ca/data-science-social-good/apply",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Canada"
+  },
+  {
+    "source_id": "fellowship-vanderbilt-data-science-for-social-good",
+    "programme_id": "fellowship-vanderbilt-data-science-for-social-good",
+    "programme_name": "Vanderbilt Data Science for Social Good",
+    "organizer": "Vanderbilt University",
+    "official_url": "https://www.vanderbilt.edu/datascience/data-science-for-social-good/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-open-quantum-initiative-oqi-undergraduate-fellowship",
+    "programme_id": "fellowship-open-quantum-initiative-oqi-undergraduate-fellowship",
+    "programme_name": "Open Quantum Initiative (OQI) Undergraduate Fellowship",
+    "organizer": "Chicago Quantum Exchange",
+    "official_url": "https://chicagoquantum.org/oqi-undergraduate-fellowship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
   }
 ]
