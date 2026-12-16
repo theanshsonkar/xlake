@@ -354,5 +354,93 @@
     "check_cadence": "monthly",
     "source_kind": "official",
     "region_hint": "US"
+  },
+  {
+    "source_id": "community-pyladies",
+    "programme_id": "community-pyladies",
+    "programme_name": "PyLadies",
+    "organizer": "PyLadies",
+    "official_url": "https://pyladies.com/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-django-girls",
+    "programme_id": "community-django-girls",
+    "programme_name": "Django Girls",
+    "organizer": "Django Girls",
+    "official_url": "https://djangogirls.org/en/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-gdg-community",
+    "programme_id": "community-gdg-community",
+    "programme_name": "Google Developer Groups",
+    "organizer": "Google",
+    "official_url": "https://gdg.community.dev/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-black-in-ai",
+    "programme_id": "community-black-in-ai",
+    "programme_name": "Black in AI",
+    "organizer": "Black in AI",
+    "official_url": "https://www.blackinai.org/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-ieee-students",
+    "programme_id": "community-ieee-students",
+    "programme_name": "IEEE Students",
+    "organizer": "IEEE",
+    "official_url": "https://students.ieee.org/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-foss-united",
+    "programme_id": "community-foss-united",
+    "programme_name": "FOSS United",
+    "organizer": "FOSS United Foundation",
+    "official_url": "https://fossunited.org/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "community-owasp-chapters",
+    "programme_id": "community-owasp-chapters",
+    "programme_name": "OWASP Chapters",
+    "organizer": "OWASP Foundation",
+    "official_url": "https://owasp.org/chapters",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-queer-in-ai",
+    "programme_id": "community-queer-in-ai",
+    "programme_name": "Queer in AI",
+    "organizer": "Queer in AI",
+    "official_url": "https://www.queerinai.com/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
   }
 ]
