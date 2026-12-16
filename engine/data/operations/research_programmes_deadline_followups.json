@@ -499,11 +499,30 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-esa-space-science-faculty-traineeships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-esa-spin-your-thesis": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
   "method": 2
+ },
+ "research-esa-student-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-eso-summer-research-programme": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027/eligibilitydates.html"
  },
  "research-esrf-summer-student-programme": {
   "outcome": "not_found",
@@ -570,6 +589,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "research-hcii-summer-undergraduate-research-program": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://hcii.cmu.edu/summer-research-program/application"
  },
  "research-hebrew-university-applied-physics-institute-reu": {
   "outcome": "not_found",
@@ -1013,6 +1039,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-imperial-personal-robotics-lab-undergraduate-research": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-imperial-urop": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1344,6 +1376,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-microsoft-research-india-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-missouri-quantum-innovation-center-internship-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1362,6 +1400,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://math.mit.edu/research/highschool/primes/program/apply.html"
+ },
+ "research-mit-superurop": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "research-mitacs-accelerate": {
   "outcome": "not_found",
@@ -1629,6 +1673,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-postech-summer-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-prace-summer-of-hpc-at-juelich": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1636,6 +1686,12 @@
   "method": 2
  },
  "research-purdue-summer-research-opportunity-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-quantumsurf": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -2028,6 +2084,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-spuds-harvard-data-science-initiative": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-srfp-indian-academies": {
   "outcome": "found",
   "checked_on": "2026-12-13",
@@ -2067,6 +2129,12 @@
   "retry_after": "2026-12-15",
   "method": 2,
   "url": "https://www.stonybrook.edu/commcms/physics-reu/_includes/apply.php"
+ },
+ "research-summer-research-internships-warwick-statistics": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "research-suny-buffalo-reu-frontier-technologies-in-biometrics-and-authentication": {
   "outcome": "blocked",
