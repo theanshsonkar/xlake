@@ -1,7 +1,7 @@
 """Official structured lists -> official-page seeds for the programme collectors.
 
 Usage (from ``engine/``):
-  python3 -m pipeline.list_leads [--source daad|emjm|campusbourses|all] [--max-requests 220] [--dry-run]
+  python3 -m pipeline.list_leads [--source daad|emjm|campusbourses|award_db|all] [--max-requests 220] [--dry-run]
       [--state PATH] [--seeds-dir DIR]
 
 Sources (rules in ``core/list_leads``, no per-site code in the collectors):
@@ -9,6 +9,9 @@ Sources (rules in ``core/list_leads``, no per-site code in the collectors):
   emjm  Erasmus Mundus Joint Master catalogue (EACEA; one page per 20 programmes, each linking its own site)
   campusbourses  Campus France's scholarship directory (its public JSON API: one list + one record per programme
         for the organisers' web links)
+  award_db  university award databases listed in ``data/operations/award_databases.json`` (``core/award_db``):
+        each listing, then each award's own page (tech/STEM awards open to incoming students only; verdicts
+        cached per page, pages read round-robin across databases within the request budget)
 
 A list entry is a lead, never a fact: each becomes a seed whose link is the organiser's own page, and the category
 collector reads that page and decides open / closed / unverified from its own words. Seeds another seed already
@@ -17,7 +20,8 @@ good read changes nothing for that source: its seeds stay as they are. Robots an
 kept by ``core.webfetch``; at most ``--max-requests`` requests per run.
 
 Writes ``data/operations/list_leads.json`` (per-source counts and the per-entry caches: DAAD weblink and organiser
-name, CampusBourses link labels and links; never contact data) and ``generated_seeds/list_<category>.json``
+name, CampusBourses link labels and links, award-page verdicts with one short official sentence; never contact
+data) and ``generated_seeds/list_<category>.json``
 (read by ``programme_core.load_generated_seeds``).
 """
 
@@ -36,16 +40,20 @@ ENGINE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ENGINE_ROOT not in sys.path:
     sys.path.insert(0, ENGINE_ROOT)
 
+from core import award_db as ad  # noqa: E402
 from core import list_leads as ll  # noqa: E402
 
 STATE_PATH = os.path.join(ENGINE_ROOT, "data", "operations", "list_leads.json")
+AWARD_REGISTRY_PATH = os.path.join(ENGINE_ROOT, "data", "operations", "award_databases.json")
 SEEDS_DIR = os.path.join(ENGINE_ROOT, "data", "operations", "generated_seeds")
 STEMS = ("scholarships", "fellowships")  # categories this pipeline writes seeds for
-ORIGINS = {"daad": ll.SEED_ORIGIN_DAAD, "emjm": ll.SEED_ORIGIN_EMJM, "campusbourses": ll.SEED_ORIGIN_CAMPUSBOURSES}
-PAGE_CACHES = ("daad_pages", "campusbourses_pages")  # per-entry detail caches in the state
+ORIGINS = {"daad": ll.SEED_ORIGIN_DAAD, "emjm": ll.SEED_ORIGIN_EMJM, "campusbourses": ll.SEED_ORIGIN_CAMPUSBOURSES,
+           "award_db": ad.SEED_ORIGIN}
+PAGE_CACHES = ("daad_pages", "campusbourses_pages", "award_pages")  # per-entry detail caches in the state
 DELAY = 2.0
 DETAIL_MAX_AGE_DAYS = 90
 EMJM_MAX_PAGES = 30
+LISTING_MAX_BYTES = 3_990_000  # just under core.webfetch.MAX_BYTES: a listing this large may have been cut short
 Fetch = Callable[[str], Tuple[Optional[int], str, str, Optional[str]]]
 
 
@@ -165,26 +173,107 @@ def read_campusbourses(req: Requests, state: Dict[str, Any], today: date) -> Rea
     return len(entries), seeds, skipped
 
 
+def load_award_registry(path: str = AWARD_REGISTRY_PATH) -> List[Dict[str, Any]]:
+    with open(path, encoding="utf-8") as handle:
+        return [e for e in ad.validate_registry(json.load(handle)) if e.get("enabled", True)]
+
+
+def read_award_listing(req: Requests, entry: Dict[str, Any]) -> Optional[List[Dict[str, str]]]:
+    """Every award link of one database's listing, or None for a failed read. Paged listings stop at the first page
+    that adds no new link; a page that cannot be read after the first is a partial read (None), never a short list."""
+    leads: List[Dict[str, str]] = []
+    seen = set()
+    for pages in ad.listing_pages(entry):
+        for url in pages:
+            html = req.get(url)
+            if html is None or len(html.encode("utf-8", "ignore")) >= LISTING_MAX_BYTES:
+                return None  # unread, or cut at the fetch size cap: a partial listing never retires an award
+            fresh = [lead for lead in ad.parse_listing(html, entry, url) if ll.url_key(lead["url"]) not in seen]
+            if not fresh:
+                break
+            seen.update(ll.url_key(lead["url"]) for lead in fresh)
+            leads += fresh
+    return leads
+
+
+def _verdict_fresh(record: Optional[Dict[str, Any]], today: date) -> bool:
+    return bool(record and record.get("rules") == ad.RULES_VERSION and record.get("read_at")
+                and (today - date.fromisoformat(record["read_at"])).days < DETAIL_MAX_AGE_DAYS)
+
+
+def read_award_db(req: Requests, state: Dict[str, Any], today: date,
+                  registry: Optional[List[Dict[str, Any]]] = None) -> Read:
+    """University award databases (``core/award_db``, configured by ``award_databases.json``). Per database the
+    listing is read first; a database whose listing fails, returns 0 links or loses more than half of its last good
+    read keeps its cached awards. Award pages are then read round-robin across databases within the request budget
+    (cached verdicts are re-read after ``DETAIL_MAX_AGE_DAYS`` or when the rules change; a failed page read keeps
+    the cached verdict; an award never read yet is ``page_unread`` and waits for a later run)."""
+    registry = load_award_registry() if registry is None else registry
+    cache = state["award_pages"]
+    counts = state["sources"].setdefault("award_db", {}).setdefault("dbs", {})
+    entries = {e["id"]: e for e in registry}
+    per_db: Dict[str, List[Dict[str, Any]]] = {}
+    for entry in registry:
+        listing = read_award_listing(req, entry)
+        before = counts.get(entry["id"], 0)
+        if listing is None or ll.drop_is_sharp(before, len(listing)):
+            print("list_leads award_db db={} listing=failed leads={} last_good={}".format(
+                entry["id"], len(listing or []), before))
+            per_db[entry["id"]] = [dict(r, key=k, url=r.get("url") or "https://" + k)
+                                   for k, r in sorted(cache.items()) if r.get("db") == entry["id"]]
+            continue
+        counts[entry["id"]] = len(listing)
+        live = {ll.url_key(lead["url"]) for lead in listing}
+        for gone in [k for k, r in cache.items() if r.get("db") == entry["id"] and k not in live]:
+            del cache[gone]
+        per_db[entry["id"]] = [{"key": ll.url_key(lead["url"]), "url": lead["url"], "listing_name": lead["name"]}
+                               for lead in listing]
+    # Round robin: one unread page per database in turn, so no database waits behind another's backlog.
+    queues = {db: [lead for lead in leads if not _verdict_fresh(cache.get(lead["key"]), today)]
+              for db, leads in per_db.items()}
+    while req.left > 0 and any(queues.values()):
+        for db, queue in queues.items():
+            if not queue or req.left <= 0:
+                continue
+            lead = queue.pop(0)
+            html = req.get(lead["url"])
+            if html is None:
+                continue
+            verdict = ad.judge(html, entries[db], lead.get("listing_name", ""))
+            record = dict(ad.stored_verdict(verdict), db=db, read_at=today.isoformat())
+            if record.get("name"):  # a kept award keeps its link, so a failed listing still yields its seed
+                record["url"] = lead["url"]
+            cache[lead["key"]] = record
+    leads = []
+    for db, items in per_db.items():
+        for lead in items:
+            record = cache.get(lead["key"])
+            leads.append({"id": str(len(leads)), "db": db, "url": lead["url"],
+                          "verdict": record if record and record.get("db") == db else None})
+    seeds, skipped = ad.seeds_for(leads, entries)
+    return len(leads), seeds, skipped
+
+
 READERS: Dict[str, Callable[[Requests, Dict[str, Any], date], Read]] = {
-    "daad": read_daad, "emjm": read_emjm, "campusbourses": read_campusbourses}
+    "daad": read_daad, "emjm": read_emjm, "campusbourses": read_campusbourses, "award_db": read_award_db}
 
 
 # --------------------------------------------------------------------------- coverage and writing
-def known_urls(seeds_dir: str) -> List[str]:
-    """Pages another seed already reads: the hand seeds of every programme category and the other generated files."""
+def known_seeds(seeds_dir: str) -> List[Dict[str, Any]]:
+    """Seeds that already read a page: the hand seeds of every programme category and the other generated files."""
     from pipeline import benchmark_seeds
-    urls = []
+    seeds: List[Dict[str, Any]] = []
     for category in ("scholarships", "fellowships", "research", "grants"):
-        urls += [s.get("official_url") for s in benchmark_seeds.existing_seeds(category)]
+        seeds += list(benchmark_seeds.existing_seeds(category))
     for path in glob.glob(os.path.join(seeds_dir, "*.json")):
         if os.path.basename(path).startswith("list_"):
             continue
         try:
             with open(path, encoding="utf-8") as handle:
-                urls += [s.get("official_url") for s in json.load(handle) if isinstance(s, dict)]
+                seeds += [s for s in json.load(handle) if isinstance(s, dict)]
         except (OSError, ValueError):
             continue
-    return [u for u in urls if u]
+    return seeds
 
 
 def previous_seeds(seeds_dir: str, stem: str) -> List[Dict[str, Any]]:
@@ -197,8 +286,14 @@ def previous_seeds(seeds_dir: str, stem: str) -> List[Dict[str, Any]]:
 
 def run(source: str = "all", state_path: str = STATE_PATH, seeds_dir: str = SEEDS_DIR, today: Optional[date] = None,
         fetch: Optional[Fetch] = None, max_requests: int = 220, dry_run: bool = False,
-        sleep: Callable[[float], None] = time.sleep, known: Optional[List[str]] = None) -> Dict[str, Any]:
+        sleep: Callable[[float], None] = time.sleep, known: Optional[List[str]] = None,
+        known_names: Optional[List[str]] = None,
+        readers: Optional[Dict[str, Callable[[Requests, Dict[str, Any], date], Read]]] = None) -> Dict[str, Any]:
+    """Read the asked sources (``readers`` overrides ``READERS``, e.g. an award registry in tests), keep every
+    failed source's stored seeds, leave out seeds another seed already covers (same page; for award-database seeds
+    also the same programme name, since a hand seed may name the award on another page) and write the seed files."""
     today = today or date.today()
+    readers = dict(READERS, **(readers or {}))
     if fetch is None:
         from core import webfetch
         fetch = webfetch.fetch_page
@@ -208,16 +303,20 @@ def run(source: str = "all", state_path: str = STATE_PATH, seeds_dir: str = SEED
     fresh: Dict[str, Dict[str, List[Dict]]] = {}
     report: Dict[str, Any] = {}
     for name in names:
-        read = READERS[name](req, state, today)
+        read = readers[name](req, state, today)
         before = state["sources"].get(name, {}).get("leads", 0)
         if read is None or ll.drop_is_sharp(before, read[0]):
             report[name] = {"outcome": "failed", "leads": read[0] if read else 0, "last_good": before}
             continue
         leads, seeds, skipped = read
         fresh[name] = seeds
-        state["sources"][name] = {"leads": leads, "read_at": today.isoformat()}
+        state["sources"].setdefault(name, {}).update(leads=leads, read_at=today.isoformat())
         report[name] = {"outcome": "ok", "leads": leads, "skipped": skipped}
-    known = known_urls(seeds_dir) if known is None else known
+    if known is None or known_names is None:
+        existing = known_seeds(seeds_dir)
+        known = [s.get("official_url") for s in existing if s.get("official_url")] if known is None else known
+        known_names = [s.get("programme_name") for s in existing] if known_names is None else known_names
+    taken_names = {ad.name_key(n) for n in known_names if n}
     out: Dict[str, List[Dict]] = {}
     for stem in STEMS:
         seeds = []
@@ -227,6 +326,10 @@ def run(source: str = "all", state_path: str = STATE_PATH, seeds_dir: str = SEED
             else:  # not read now (failed or not asked for): its seeds stay as they are
                 seeds += [s for s in previous_seeds(seeds_dir, stem) if s.get("seed_origin") == origin]
         fresh_seeds, covered = ll.uncovered(seeds, known)
+        named = [s for s in fresh_seeds if s.get("seed_origin") == ad.SEED_ORIGIN
+                 and ad.name_key(s["programme_name"]) in taken_names]
+        fresh_seeds = [s for s in fresh_seeds if s not in named]
+        covered += len(named)
         out[stem] = sorted(fresh_seeds, key=lambda s: s["programme_id"])
         report["covered_" + stem] = covered
     if not dry_run:

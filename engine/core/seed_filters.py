@@ -42,6 +42,20 @@ _ADMISSION_YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 
 _ADMISSION_STALE_MARKER = re.compile(r"\b(?:previous|outdated|archived|archive)\b", re.IGNORECASE)
 
+# Keep this list in one place: it is the allow signal for the page-level
+# relevance gate (categories.hub_seeds) and the base of the award-database tech
+# rule (core.award_db), rather than a category-specific collection policy.
+TECH_RELEVANCE_KEYWORDS = (
+    "computer science", "software", "engineering", "engineer", "artificial intelligence",
+    "ai", "machine learning", "deep learning", "data", "research", "stem",
+    "cybersecurity", "cyber security", "open source", "developer", "development",
+    "coding", "programming", "technology", "tech", "computing", "robotics",
+    "cloud", "compute", "gpu", "web3", "security", "data science", "quantum",
+    "mathematics", "statistics", "informatics", "digital", "algorithm", "blockchain",
+    "bioinformatics", "techmakers",
+)
+
+
 def _admission_contains_keywords(value: str, keywords: Sequence[str]) -> bool:
     lowered = (value or "").casefold()
     for keyword in keywords:
