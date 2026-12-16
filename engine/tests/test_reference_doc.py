@@ -254,7 +254,7 @@ class IndexEntryTest(unittest.TestCase):
         self.assertEqual(e["level"], doc["facts"]["level"]["value"])
         self.assertTrue(e["level"])
         self.assertEqual(sorted(e), sorted(["slug", "id", "title", "org", "state", "predicted", "deadline",
-                                            "opens", "country", "level", "indexable", "lastmod", "logo"]))
+                                            "opens", "country", "level", "indexable", "lastmod", "logo", "tech"]))
 
     def test_logo_official_carried_to_doc_and_index(self):
         logo = "https://example.org/static/logo.png"
