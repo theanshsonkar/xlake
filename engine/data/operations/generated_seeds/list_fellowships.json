@@ -1,21 +1,6 @@
 [
  {
   "allowed_path_hints": [
-   "psaclay/ptCotutelles"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1149",
-  "official_url": "https://www.adum.fr/psaclay/ptCotutelles",
-  "organizer": "adum.fr",
-  "programme_id": "fellowships-list-cb-1149",
-  "programme_name": "ADI 2023 Actions Doctorales Internationales-Cotutelle-",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-1149",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "fr/bgf"
   ],
   "check_cadence": "monthly",
@@ -132,21 +117,6 @@
   "region_hint": "Global",
   "seed_origin": "campusbourses",
   "source_id": "fellowships-list-cb-1529",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "bolsa-guata-2024-inscricoes-abertas"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1545",
-  "official_url": "https://www.bresil.campusfrance.org/bolsa-guata-2024-inscricoes-abertas",
-  "organizer": "Campus France Brasil",
-  "programme_id": "fellowships-list-cb-1545",
-  "programme_name": "Guatá Scholarship",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-1545",
   "source_kind": "official"
  },
  {
@@ -297,21 +267,6 @@
   "region_hint": "Global",
   "seed_origin": "campusbourses",
   "source_id": "fellowships-list-cb-511",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "sitio/destacados/amsud-convocatoria-2023"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:512",
-  "official_url": "https://www.sticmathamsud.org/sitio/destacados/amsud-convocatoria-2023/",
-  "organizer": "STIC-MATH AmSud",
-  "programme_id": "fellowships-list-cb-512",
-  "programme_name": "Programmes régionaux CLIMAT-AmSud, STIC-AmSud et MATH-AmSud",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-512",
   "source_kind": "official"
  },
  {

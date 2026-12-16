@@ -350,3 +350,15 @@ class RunTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BuildSeedsGateTest(unittest.TestCase):
+    def test_a_past_cycle_name_never_becomes_a_seed(self):
+        from core import list_leads as ll
+        entries = [{"id": "1", "name": "Bourse France Excellence 2023-2024"}, {"id": "2", "name": "Example Scholarship"}]
+
+        def resolve(entry, category):
+            return {"programme_name": entry["name"], "official_url": "https://uni.example.org/s{}".format(entry["id"])}, ""
+        seeds, skipped = ll.build_seeds(entries, lambda e: ("scholarships", ""), resolve)
+        self.assertEqual([s["programme_name"] for s in seeds["scholarships"]], ["Example Scholarship"])
+        self.assertEqual(skipped, {"stale_year": 1})

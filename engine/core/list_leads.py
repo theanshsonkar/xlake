@@ -26,7 +26,7 @@ import re
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urlsplit
 
-from core import aggregators
+from core import aggregators, seed_filters
 from core.url_clean import clean_url as strip_trailing_junk
 
 SEED_ORIGIN_DAAD = "daad_database"
@@ -141,6 +141,12 @@ def build_seeds(entries: Iterable[Dict[str, Any]], route: Callable[[Dict[str, An
         seed = None
         if category:
             seed, why = resolve(entry, category)
+        if seed is not None:
+            # The shared seed gate: a name or link that names only a past cycle (stale_year), a news or list
+            # page, never becomes a seed, whichever list it came from.
+            rejected = seed_filters._merge_seed_filter_reason(category, seed.get("programme_name"), seed["official_url"])
+            if rejected:
+                seed, why = None, rejected
         if seed is not None:
             key = page_identity(seed["official_url"])
             if key in taken:
