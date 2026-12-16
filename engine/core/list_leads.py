@@ -59,7 +59,7 @@ LIST_HOSTS = ("daad.de", "ec.europa.eu")
 # www.campusfrance.org stays allowed: Campus France runs some programmes itself (Eiffel, PROCOPE).
 CAMPUSBOURSES_LIST_HOSTS = LIST_HOSTS + ("campusbourses.campusfrance.org", "bourses-api.campusfrance.org")
 # A sign-in, an application portal or a survey form is where one applies, not the page that describes the programme.
-_NOT_A_PROGRAMME_PAGE = re.compile(
+NOT_A_PROGRAMME_PAGE = re.compile(
     r"log-?in|sign-?in|/candidature|/apply/?$|sondage|enquete|survey|/forms?/|\bforms?\.", re.I)
 
 
@@ -399,7 +399,7 @@ def campusbourses_link(detail: Optional[Dict[str, Any]]) -> Tuple[Optional[str],
         problem = link_problem(url)
         if not problem and on_hosts(url, CAMPUSBOURSES_LIST_HOSTS):
             problem = "list_host"
-        if not problem and _NOT_A_PROGRAMME_PAGE.search(urlsplit(url).netloc + urlsplit(url).path):
+        if not problem and NOT_A_PROGRAMME_PAGE.search(urlsplit(url).netloc + urlsplit(url).path):
             problem = "form_or_login"
         if not problem:
             return url, label, "ok"

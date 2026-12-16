@@ -1,6 +1,36 @@
 [
  {
   "allowed_path_hints": [
+   "open-call-2"
+  ],
+  "check_cadence": "weekly",
+  "discovered_from": "eu_cascade:funding-tenders-portal",
+  "official_url": "https://amaltea-project.eu/open-call-2/",
+  "organizer": "Advancing Green Deal Principles in sMart FacAde TechnoLogies for the construcTion sEctor based on AI, Data & Robotics",
+  "programme_id": "startup_founder-list-eu-cascade-amaltea-2nd-open-call-call-for-smes-star-2d52bad3",
+  "programme_name": "AMALTEA 2nd Open Call - Call for SMEs & Start-ups: Innovative Solutions for Sustainable Construction",
+  "region_hint": "Europe",
+  "seed_origin": "eu_cascade",
+  "source_id": "startup_founder-list-eu-cascade-amaltea-2nd-open-call-call-for-smes-star-2d52bad3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/cyberaccelerator"
+  ],
+  "check_cadence": "weekly",
+  "discovered_from": "eu_cascade:funding-tenders-portal",
+  "official_url": "https://www.startupincubator.ee/en/cyberaccelerator/",
+  "organizer": "Cybersecurity Community Building and Continuation of the Estonian Coordination Centre Activities",
+  "programme_id": "startup_founder-list-eu-cascade-financial-support-for-start-ups-register-c7c50702",
+  "programme_name": "Financial support for start-ups registered in Estonia for developing new cybersecurity tools or services (Cyber Accelerator)",
+  "region_hint": "Estonia",
+  "seed_origin": "eu_cascade",
+  "source_id": "startup_founder-list-eu-cascade-financial-support-for-start-ups-register-c7c50702",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "programs/accelerator/australia-new-zealand"
   ],
   "check_cadence": "monthly",
