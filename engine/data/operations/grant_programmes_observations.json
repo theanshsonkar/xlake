@@ -252017,5 +252017,453 @@
   "result": "failed",
   "state": "failed",
   "reason": "http_429"
+ },
+ {
+  "source_id": "grant-youngarts",
+  "programme_id": "grant-youngarts",
+  "official_url": "https://youngarts.org/apply",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "application": {
+    "quote": "How to Apply",
+    "url": "https://youngarts.org/apply/"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://youngarts.org/apply/"
+   },
+   "opening_date": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "deadline": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "funding": {
+    "quote": "All YoungArts award winners receive cash prizes between $250 and $10,000.",
+    "url": "https://youngarts.org/apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Artists ages 15\u201318, or grades 10\u201312, are encouraged to apply to our national competition in the discipline of their choice.",
+    "url": "https://youngarts.org/competition/email-signup/?wpf3748_11=website_menu"
+   },
+   "level": {
+    "quote": "Artists ages 15\u201318, or grades 10\u201312, are encouraged to apply to our national competition in the discipline of their choice.",
+    "url": "https://youngarts.org/apply"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-bssw-io-pages-bssw-fellowship-program-037614",
+  "programme_id": "grants-hub-bssw-io-pages-bssw-fellowship-program-037614",
+  "official_url": "https://bssw.io/pages/bssw-fellowship-program",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Funding Sources and Programs.",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "programme_name": {
+    "quote": "BBSw Fellowship Program",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "organizer": {
+    "quote": "bssw.io",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "official_url": {
+    "quote": "https://bssw.io/pages/bssw-fellowship-program",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "eligibility": {
+    "quote": "Applicants must be affiliated with a U.S.-based institution that is able to receive Federal funding.",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   }
+  }
+ },
+ {
+  "source_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "programme_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "official_url": "https://funding.nationalgeographic.org/s/fundingopportunity/119Hr000000byRrIAI/understanding-ecosystem-dynamics-ecology-of-the-okavango-river-basin",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-moore-foundation",
+  "programme_id": "grant-moore-foundation",
+  "official_url": "https://www.moore.org/grants/grant-opportunities",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-usaid-dev",
+  "programme_id": "grant-usaid-dev",
+  "official_url": "https://www.usaid.gov/div",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "grant-prototype-fund",
+  "programme_id": "grant-prototype-fund",
+  "official_url": "https://prototypefund.de/en/",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-csiro-kick",
+  "programme_id": "grant-csiro-kick",
+  "official_url": "https://www.csiro.au/en/work-with-us/funding-programs",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-serb-grants",
+  "programme_id": "grant-serb-grants",
+  "official_url": "https://serb.gov.in/",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "grant-isro-respond-programme",
+  "programme_id": "grant-isro-respond-programme",
+  "official_url": "https://www.isro.gov.in/RESPOND.html",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-floss-fund",
+  "programme_id": "grant-floss-fund",
+  "official_url": "https://floss.fund/",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   },
+   "deadline": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wenner-gren-dissertation",
+  "programme_id": "grant-wenner-gren-dissertation",
+  "official_url": "https://wennergren.org/program/dissertation-fieldwork-grant/",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-manifund",
+  "programme_id": "grant-manifund",
+  "official_url": "https://manifund.org/about",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "grant-debconf-bursaries",
+  "programme_id": "grant-debconf-bursaries",
+  "official_url": "https://debconf26.debconf.org/about/bursaries/",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+  "official_url": "https://gradient.ai/research-grant",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-grants-handshake-org-9006fd",
+  "programme_id": "grants-hub-handshake-org-9006fd",
+  "official_url": "https://handshake.org/",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+  "official_url": "https://research.cisco.com/open-rfps",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+  "official_url": "https://www.top10vpn.com/research-grant",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-grants-fil-org-06e011",
+  "programme_id": "grants-bench-fil-org-06e011",
+  "official_url": "https://fil.org/grants",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
+ },
+ {
+  "source_id": "grants-list-hub-google-research-faculty-google-academic-research-awards-73dd436c",
+  "programme_id": "grants-list-hub-google-research-faculty-google-academic-research-awards-73dd436c",
+  "official_url": "https://research.google/programs-and-events/google-academic-research-awards/",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "August 7: Applications close: October 30: Notification of proposal decisions.",
+    "url": "https://research.google/programs-and-events/google-academic-research-awards/"
+   },
+   "application": {
+    "quote": "Early Fault-Tolerant Quantum Algorithms & Applications Quantum computing promises to solve computational problems that are beyond the reach of classical systems. This call for proposals focuses on the immediate frontier of quantum computing: the early fault-tolerant era. This call for proposals seeks to identify algorithms and applications that can run on early fault-tolerant devices - specifically targeting research that utilizes a relatively small number of logical qubits to solve classically intractable problems. Learn more",
+    "url": "https://research.google/programs-and-events/early-fault-tolerant-quantum-algorithms-applications/"
+   },
+   "application_url": {
+    "quote": "Early Fault-Tolerant Quantum Algorithms & Applications Quantum computing promises to solve computational problems that are beyond the reach of classical systems. This call for proposals focuses on the immediate frontier of quantum computing: the early fault-tolerant era. This call for proposals seeks to identify algorithms and applications that can run on early fault-tolerant devices - specifically targeting research that utilizes a relatively small number of logical qubits to solve classically intractable problems. Learn more",
+    "url": "https://research.google/programs-and-events/early-fault-tolerant-quantum-algorithms-applications/"
+   },
+   "opening_date": {
+    "quote": "August 7: Applications close: October 30: Notification of proposal decisions.",
+    "url": "https://research.google/programs-and-events/google-academic-research-awards/"
+   },
+   "deadline": {
+    "quote": "August 7: Applications close: October 30: Notification of proposal decisions.",
+    "url": "https://research.google/programs-and-events/google-academic-research-awards/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Applications are open to academic researchers who are currently advising students and conducting research in technology and computing at academic institutions.",
+    "url": "https://research.google/programs-and-events/google-academic-research-awards/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-hub-microsoft-research-academic-accelerating-foundation-models-research-6c00c8b4",
+  "programme_id": "grants-list-hub-microsoft-research-academic-accelerating-foundation-models-research-6c00c8b4",
+  "official_url": "https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Data platforms and analytics Hardware & devices Programming languages & software engineering Quantum computing Security, privacy & cryptography Systems & networking.",
+    "url": "https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/"
+   },
+   "programme_name": {
+    "quote": "Accelerating Foundation Models Research",
+    "url": "https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/"
+   },
+   "organizer": {
+    "quote": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/",
+    "url": "https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-hub-nlnet-nlnet-codesupply-e2727b26",
+  "programme_id": "grants-list-hub-nlnet-nlnet-codesupply-e2727b26",
+  "official_url": "https://nlnet.nl/codesupply/",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Next deadline January 3, 2027.",
+    "url": "https://nlnet.nl/codesupply/"
+   },
+   "application": {
+    "quote": "Apply for funding",
+    "url": "https://nlnet.nl/funding/"
+   },
+   "application_url": {
+    "quote": "Apply for funding",
+    "url": "https://nlnet.nl/funding/"
+   },
+   "opening_date": {
+    "quote": "Next deadline January 3, 2027.",
+    "url": "https://nlnet.nl/codesupply/"
+   },
+   "deadline": {
+    "quote": "Next deadline January 3, 2027.",
+    "url": "https://nlnet.nl/codesupply/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grants-list-hub-nlnet-nlnet-restack-013da460",
+  "programme_id": "grants-list-hub-nlnet-nlnet-restack-013da460",
+  "official_url": "https://nlnet.nl/restack/",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Next deadline January 3, 2027.",
+    "url": "https://nlnet.nl/restack/"
+   },
+   "application": {
+    "quote": "Apply for funding",
+    "url": "https://nlnet.nl/funding/"
+   },
+   "application_url": {
+    "quote": "Apply for funding",
+    "url": "https://nlnet.nl/funding/"
+   },
+   "opening_date": {
+    "quote": "Next deadline January 3, 2027.",
+    "url": "https://nlnet.nl/restack/"
+   },
+   "deadline": {
+    "quote": "Next deadline January 3, 2027.",
+    "url": "https://nlnet.nl/restack/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grants-list-hub-sovereign-tech-agency-sovereign-tech-challenge-0f4351c8",
+  "programme_id": "grants-list-hub-sovereign-tech-agency-sovereign-tech-challenge-0f4351c8",
+  "official_url": "https://www.sovereign.tech/programs/challenges",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The deadline to apply for the Contribute Back Challenges was July 6, 2023.",
+    "url": "https://www.sovereign.tech/programs/challenges"
+   },
+   "deadline": {
+    "quote": "The deadline to apply for the Contribute Back Challenges was July 6, 2023.",
+    "url": "https://www.sovereign.tech/programs/challenges"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-hub-sovereign-tech-agency-sovereign-tech-standards-6b93a71c",
+  "programme_id": "grants-list-hub-sovereign-tech-agency-sovereign-tech-standards-6b93a71c",
+  "official_url": "https://www.sovereign.tech/programs/standards",
+  "checked_at": "2026-12-16T18:56:01+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The call for applications for the Sovereign Tech Standards network were open through 19 May 2026 at 11:59 PM CEST.",
+    "url": "https://www.sovereign.tech/programs/standards"
+   },
+   "last_deadline": {
+    "quote": "The call for applications for the Sovereign Tech Standards network were open through 19 May 2026 at 11:59 PM CEST.",
+    "url": "https://www.sovereign.tech/programs/standards"
+   },
+   "programme_name": {
+    "quote": "Sovereign Tech Standards",
+    "url": "https://www.sovereign.tech/programs/standards"
+   },
+   "organizer": {
+    "quote": "Sovereign Tech Agency",
+    "url": "https://www.sovereign.tech/programs/standards"
+   },
+   "official_url": {
+    "quote": "https://www.sovereign.tech/programs/standards",
+    "url": "https://www.sovereign.tech/programs/standards"
+   },
+   "application_url": {
+    "quote": "Application process and timeline",
+    "url": "https://www.sovereign.tech/programs/standards#module-application-process-and-timeline"
+   },
+   "eligibility": {
+    "quote": "Requirements for applications are listed on the application page.",
+    "url": "https://www.sovereign.tech/faq"
+   }
+  }
  }
 ]
