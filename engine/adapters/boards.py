@@ -39,7 +39,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
-from core import bot_challenge, unstop_facts, cache, jobmeta, pacing, robots
+from core import bot_challenge, unstop_facts, cache, jobmeta, pacing, robots, webfetch
 
 # One identity for the whole engine, defined in robots.py so that the name we
 # match robots.txt groups against and the name we send in the header cannot
@@ -2569,10 +2569,7 @@ def posting_detail(p: "Posting") -> Dict:
 # --------------------------------------------------------------------------- #
 # Zoho Recruit: public Careers HTML with an embedded jobs JSON input.
 # --------------------------------------------------------------------------- #
-ZOHO_BROWSER_UA = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-)
+ZOHO_UA = webfetch.BOT_UA  # Chrome-compatible, still names XlakeBot
 
 
 def _zoho_openings(data):
@@ -2628,7 +2625,7 @@ def _zoho(token: str) -> BoardResult:
     host = zoho_host(token)
     url = "https://{}/jobs/Careers".format(host)
     r.status, page, r.error = _request(
-        url, want_json=False, user_agent=ZOHO_BROWSER_UA
+        url, want_json=False, user_agent=ZOHO_UA
     )
     if r.error:
         return r

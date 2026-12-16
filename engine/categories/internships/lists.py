@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from urllib import request
 from urllib.parse import urlsplit
 
-from core import filters, jobmeta, lifecycle, shards
+from core import filters, jobmeta, lifecycle, robots, shards
 from core.paths import OPPORTUNITIES_PATH
 
 
@@ -25,7 +25,7 @@ PLATFORM = "zshah101-list"
 SOURCE_LIST = "zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships"
 SOURCE_ATTRIBUTION = "MIT © Shah Zain"
 RECONFIRM_WINDOW_DAYS = 7
-USER_AGENT = "Mozilla/5.0 (compatible; OpportunityRadarBot/1.0)"
+USER_AGENT = robots.UA
 BLOCKED_URL_HOSTS = ("github.com", "github.io", "dreamworkhq.com")
 
 

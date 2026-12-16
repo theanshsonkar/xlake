@@ -54,7 +54,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from core import aggregators, cycles, jobmeta, lifecycle, linkcheck, page_subject, removal_guard, roles, serving_quality, shards
+from core import aggregators, cycles, jobmeta, lifecycle, linkcheck, page_subject, removal_guard, roles, serving_quality, shards, webfetch
 from categories.programme_enrich import clean_location
 
 LAKE_PATH = Path("data/lake/opportunities.json")
@@ -65,9 +65,8 @@ UPSERT_BATCH = 500
 UPSERT_MIN_BATCH = 50
 RETIRE_BATCH = 200
 # Some Supabase edges sit behind Cloudflare which rejects the default urllib
-# UA with HTTP 403 code 1010; send a browser-ish UA to be safe.
-UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-      "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+# UA with HTTP 403 code 1010; send the Chrome-compatible UA that still names XlakeBot.
+UA = webfetch.BOT_UA
 
 # Hackathon-only extra keys: never published for jobs/internships/other types.
 HACKATHON_ONLY_KEYS = {

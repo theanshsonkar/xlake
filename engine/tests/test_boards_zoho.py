@@ -80,7 +80,7 @@ class ZohoRecruitAdapterTest(unittest.TestCase):
         request.assert_called_once_with(
             "https://example.zohorecruit.com/jobs/Careers",
             want_json=False,
-            user_agent=boards.ZOHO_BROWSER_UA,
+            user_agent=boards.ZOHO_UA,
         )
 
     def test_page_without_jobs_input_is_empty_not_error(self):

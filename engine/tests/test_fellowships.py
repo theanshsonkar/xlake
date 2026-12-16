@@ -106,21 +106,20 @@ class TestFellowshipRegistry(unittest.TestCase):
 
     def test_fellowship_fetch_checks_robots_and_retries_once(self):
         responses = [(503, "https://example.test", "", "http_503"), (200, "https://example.test", "<html>ok</html>", None)]
-        with mock.patch.object(fellowships.robots, "allowed", side_effect=[(True, "ok"), (True, "ok")]) as allowed, mock.patch.object(fellowships, "_fetch_page", side_effect=responses) as fetch, mock.patch.object(fellowships.time, "sleep") as sleep:
+        with mock.patch.object(fellowships.robots, "allowed", side_effect=[(True, "ok"), (True, "ok")]) as allowed, mock.patch.object(fellowships.webfetch, "fetch_page", side_effect=responses) as fetch, mock.patch.object(fellowships.time, "sleep") as sleep:
             self.assertEqual(fellowships._fellowship_fetch("https://example.test"), ("<html>ok</html>", "https://example.test"))
         self.assertEqual(fetch.call_count, 2)
-        self.assertEqual(fetch.call_args_list[0].kwargs["user_agent"], fellowships.FELLOWSHIP_BROWSER_UA)
         self.assertEqual(allowed.call_count, 2)
         sleep.assert_called_once_with(1.0)
 
     def test_fellowship_fetch_checks_initial_url_only_on_cross_host_redirect(self):
-        with mock.patch.object(fellowships.robots, "allowed", return_value=(True, "ok")) as allowed, mock.patch.object(fellowships, "_fetch_page", return_value=(200, "https://other.example/page", "<html>ok</html>", None)) as fetch:
+        with mock.patch.object(fellowships.robots, "allowed", return_value=(True, "ok")) as allowed, mock.patch.object(fellowships.webfetch, "fetch_page", return_value=(200, "https://other.example/page", "<html>ok</html>", None)) as fetch:
             self.assertEqual(fellowships._fellowship_fetch("https://example.test/start"), ("<html>ok</html>", "https://other.example/page"))
         allowed.assert_called_once_with("https://example.test/start")
-        fetch.assert_called_once_with("https://example.test/start", user_agent=fellowships.FELLOWSHIP_BROWSER_UA)
+        fetch.assert_called_once_with("https://example.test/start")
 
     def test_fellowship_fetch_fails_closed_before_http(self):
-        with mock.patch.object(fellowships.robots, "allowed", return_value=(False, "robots_disallow")), mock.patch.object(fellowships, "_fetch_page") as fetch:
+        with mock.patch.object(fellowships.robots, "allowed", return_value=(False, "robots_disallow")), mock.patch.object(fellowships.webfetch, "fetch_page") as fetch:
             with self.assertRaisesRegex(RuntimeError, "robots_disallowed:robots_disallow"):
                 fellowships._fellowship_fetch("https://example.test")
         fetch.assert_not_called()

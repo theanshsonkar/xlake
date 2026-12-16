@@ -21,7 +21,7 @@ from core.official_link import find_official_site
 from core.paths import OPERATIONS_DIR, OPPORTUNITIES_PATH
 
 
-USER_AGENT = "Mozilla/5.0 (compatible; OpportunityRadarBot/1.0; +https://opportunity-radar.example)"
+USER_AGENT = robots.UA
 RECONFIRM_WINDOW_DAYS = 7
 
 

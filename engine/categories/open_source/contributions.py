@@ -19,7 +19,7 @@ from urllib import request
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 
-from core import lifecycle, shards
+from core import lifecycle, robots, shards
 from core.paths import OPPORTUNITIES_PATH
 
 
@@ -255,7 +255,7 @@ def _describe_search_error(error):
 def _github_headers(token=None):
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "opportunity-radar",
+        "User-Agent": robots.UA,
         "X-GitHub-Api-Version": "2022-11-28",
     }
     token = _github_token() if token is None else token
@@ -475,7 +475,7 @@ def _default_search_fetch(query, token):
     url = "https://api.github.com/search/repositories?{}".format(params)
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "opportunity-radar",
+        "User-Agent": robots.UA,
         "X-GitHub-Api-Version": "2022-11-28",
         "Authorization": "Bearer " + token,
     }

@@ -44,11 +44,7 @@ from core.url_clean import clean_url
 REPO_ROOT = Path(__file__).resolve().parents[3]
 HUBS_PATH = Path(__file__).with_name("research_hubs.json")
 DEFAULT_OUTPUT = Path("/tmp/research_dryrun.json")
-USER_AGENT = (
-    "OpportunityRadarResearchHarvester/1.0 "
-    "(+https://github.com/theanshsonkar/xlake; "
-    "contact: anshsonkar@users.noreply.github.com)"
-)
+USER_AGENT = robots.UA
 REQUEST_CAP = int(os.environ.get("XLAKE_HUB_MAX_PAGES", "150"))
 REQUEST_HOST_CAP = int(os.environ.get("XLAKE_HUB_MAX_PAGES_PER_HOST", "0"))
 REQUEST_TIMEOUT_SECONDS = 20
