@@ -8798,5 +8798,474 @@
   "result": "failed",
   "state": "failed",
   "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-arizona-space-grant-statewide-space-industry-internship",
+  "programme_id": "internship-arizona-space-grant-statewide-space-industry-internship",
+  "official_url": "https://spacegrant.arizona.edu/industry-internships",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "*Applications for the 2026-27 academic year are now closed.",
+    "url": "https://spacegrant.arizona.edu/industry-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-maryland-sea-grant-science-management-and-policy-internship",
+  "programme_id": "internship-maryland-sea-grant-science-management-and-policy-internship",
+  "official_url": "https://www.mdsg.umd.edu/topics/science-management-and-policy-internship",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are closed for this position.",
+    "url": "https://www.mdsg.umd.edu/topics/science-management-and-policy-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-google-software-engineering-internship",
+  "programme_id": "internship-google-software-engineering-internship",
+  "official_url": "https://www.google.com/about/careers/applications/students/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "programme_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "programme_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-machinist-apprentice-program",
+  "programme_id": "internship-lanl-machinist-apprentice-program",
+  "official_url": "https://www.lanl.gov/engage/organizations/weapons-engineering/machinist-apprentice-program",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-jpl-visiting-student-research-program",
+  "programme_id": "internship-jpl-visiting-student-research-program",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-visiting-student-research-program/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "All qualified applicants, including invited candidates, may apply throughout the year by sending an email to jvsrp@jpl.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-visiting-student-research-program/"
+   },
+   "application": {
+    "quote": "Explore Programs & Apply",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/"
+   },
+   "application_url": {
+    "quote": "Explore Programs & Apply",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Must provide proof of financial support in the amount of at least $2,400 per month during the JPL visit.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-visiting-student-research-program/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Must be covered by an international health insurance plan and accident coverage.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-visiting-student-research-program/"
+   },
+   "eligibility": {
+    "quote": "Open to U.S. citizens, lawful permanent residents (LPRs) and foreign nationals.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-visiting-student-research-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-jpl-student-independent-research-internship",
+  "programme_id": "internship-jpl-student-independent-research-internship",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Explore Programs & Apply.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "programme_name": {
+    "quote": "JPL: Student Independent Research Internship",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "organizer": {
+    "quote": "NASA Jet Propulsion Laboratory",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "official_url": {
+    "quote": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "eligibility": {
+    "quote": "Open to U.S. citizens and lawful permanent residents (LPRs).",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "application_url": {
+    "quote": "Explore Programs & Apply",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-jpl-nasa-community-college-aerospace-scholars",
+  "programme_id": "internship-jpl-nasa-community-college-aerospace-scholars",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Explore Programs & Apply.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/"
+   },
+   "programme_name": {
+    "quote": "JPL: NASA Community College Aerospace Scholars",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/"
+   },
+   "organizer": {
+    "quote": "NASA Jet Propulsion Laboratory",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/"
+   },
+   "official_url": {
+    "quote": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/"
+   },
+   "application_url": {
+    "quote": "Explore Programs & Apply",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-nicsi-internship-scheme",
+  "programme_id": "internship-in-nicsi-internship-scheme",
+  "official_url": "https://nicsi.nic.in/nicsi/internship/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for this batch are closed.",
+    "url": "https://nicsi.nic.in/nicsi/internship/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-ursc-students-endeavour",
+  "programme_id": "internship-in-ursc-students-endeavour",
+  "official_url": "https://www.ursc.gov.in/hrd/students.jsp",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The portal is now closed as we have exceeded the number of applications that",
+    "url": "https://www.ursc.gov.in/hrd/students.jsp"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-delhi-forest-and-wildlife-department-internship",
+  "programme_id": "internship-in-delhi-forest-and-wildlife-department-internship",
+  "official_url": "https://internship.eforest.delhi.gov.in/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Students of 5 years integrated degree programme in Economics.",
+    "url": "https://internship.eforest.delhi.gov.in/"
+   },
+   "programme_name": {
+    "quote": "Delhi Forest and Wildlife Department Internship",
+    "url": "https://internship.eforest.delhi.gov.in/"
+   },
+   "organizer": {
+    "quote": "Government of NCT of Delhi",
+    "url": "https://internship.eforest.delhi.gov.in/"
+   },
+   "official_url": {
+    "quote": "https://internship.eforest.delhi.gov.in/",
+    "url": "https://internship.eforest.delhi.gov.in/"
+   },
+   "eligibility": {
+    "quote": "The internship training is open only to students who are studying from recognized schools, institutions and universities.",
+    "url": "https://internship.eforest.delhi.gov.in/"
+   },
+   "application_url": {
+    "quote": "Apply for Internship",
+    "url": "https://internship.eforest.delhi.gov.in/login.aspx"
+   },
+   "funding": {
+    "quote": "Will Department provide stipend during Internship?.",
+    "url": "https://internship.eforest.delhi.gov.in/faqs.aspx"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-lpsc-internship",
+  "programme_id": "internship-in-lpsc-internship",
+  "official_url": "https://www.lpsc.gov.in/Internship.html",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Students pursuing Science/Technology which are relevant to DOS/ISRO programmes only will be considered.",
+    "url": "https://www.lpsc.gov.in/Internship.html"
+   },
+   "programme_name": {
+    "quote": "LPSC Internship",
+    "url": "https://www.lpsc.gov.in/Internship.html"
+   },
+   "organizer": {
+    "quote": "Liquid Propulsion Systems Centre (ISRO)",
+    "url": "https://www.lpsc.gov.in/Internship.html"
+   },
+   "official_url": {
+    "quote": "https://www.lpsc.gov.in/Internship.html",
+    "url": "https://www.lpsc.gov.in/Internship.html"
+   },
+   "eligibility": {
+    "quote": "The candidate should be a citizen of India.",
+    "url": "https://www.lpsc.gov.in/Internship.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "programme_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "official_url": "https://new1.isro.gov.in/ISRO_EN/InternshipAndProjects.html",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-sac-scientific-research-and-training",
+  "programme_id": "internship-in-sac-scientific-research-and-training",
+  "official_url": "https://www.sac.gov.in/srtd",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adobe-com-d063cf",
+  "programme_id": "internship_programmes-bench-www-adobe-com-d063cf",
+  "official_url": "https://www.adobe.com/careers/university.html",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-fbijobs-gov-d295b1",
+  "programme_id": "internship_programmes-bench-www-fbijobs-gov-d295b1",
+  "official_url": "https://www.fbijobs.gov/students-and-graduates",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications Are Closed.",
+    "url": "https://www.fbijobs.gov/students-and-graduates"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-si-edu-d84b4a",
+  "programme_id": "internship_programmes-bench-www-si-edu-d84b4a",
+  "official_url": "https://www.si.edu/ofi/intern",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unesco-org-f46be9",
+  "programme_id": "internship_programmes-bench-www-unesco-org-f46be9",
+  "official_url": "https://www.unesco.org/en/careers",
+  "checked_at": "2026-12-16T09:51:55+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
  }
 ]
