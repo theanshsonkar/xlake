@@ -12273,5 +12273,1047 @@
   "result": "failed",
   "state": "failed",
   "reason": "http_403"
+ },
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-software-engineering-internship",
+  "programme_id": "internship-google-software-engineering-internship",
+  "official_url": "https://www.google.com/about/careers/applications/students/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "programme_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "programme_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-machinist-apprentice-program",
+  "programme_id": "internship-lanl-machinist-apprentice-program",
+  "official_url": "https://www.lanl.gov/engage/organizations/weapons-engineering/machinist-apprentice-program",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "programme_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "official_url": "https://new1.isro.gov.in/ISRO_EN/InternshipAndProjects.html",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-business-internships",
+  "programme_id": "internship-google-business-internships",
+  "official_url": "https://careers.google.com/students/business-internships",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-lanl-undergraduate-student-programs",
+  "programme_id": "internship-lanl-undergraduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-graduate-student-programs",
+  "programme_id": "internship-lanl-graduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/graduate",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-internships",
+  "programme_id": "internship-lanl-internships",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-summer-schools",
+  "programme_id": "internship-lanl-summer-schools",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-mastercard-internships",
+  "programme_id": "internship-mastercard-internships",
+  "official_url": "https://careers.mastercard.com/us/en/students",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-europol-internships",
+  "programme_id": "internship-europol-internships",
+  "official_url": "https://www.europol.europa.eu/work-with-us/careers/internships",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-isro-internship",
+  "programme_id": "internship-isro-internship",
+  "official_url": "https://www.isro.gov.in/Internship.html",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-adobe-university-programs",
+  "programme_id": "internship-adobe-university-programs",
+  "official_url": "https://careers.adobe.com/us/en/university",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-student-programs-india",
+  "programme_id": "internship-google-student-programs-india",
+  "official_url": "https://www.google.com/about/careers/applications/students/in/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-bytedance-early-careers-program",
+  "programme_id": "internship-bytedance-early-careers-program",
+  "official_url": "https://joinbytedance.com/earlycareers",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-cisa-volunteer-student-internship",
+  "programme_id": "internship-cisa-volunteer-student-internship",
+  "official_url": "https://www.cisa.gov/careers/volunteer-student-interns",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our Volunteer Student Internship (VSI) Program allows current high school, undergraduate, and graduate students enrolled in a wide variety of educational institutions to intern for the federal government while completing their education.",
+    "url": "https://www.cisa.gov/careers/volunteer-student-interns"
+   },
+   "programme_name": {
+    "quote": "CISA Volunteer Student Internship",
+    "url": "https://www.cisa.gov/careers/volunteer-student-interns"
+   },
+   "organizer": {
+    "quote": "CISA",
+    "url": "https://www.cisa.gov/careers/volunteer-student-interns"
+   },
+   "official_url": {
+    "quote": "https://www.cisa.gov/careers/volunteer-student-interns",
+    "url": "https://www.cisa.gov/careers/volunteer-student-interns"
+   }
+  }
+ },
+ {
+  "source_id": "internship-cisa-cyber-and-it-internships",
+  "programme_id": "internship-cisa-cyber-and-it-internships",
+  "official_url": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "You will have a variety of robust and rich experiences, such as exposure to cybersecurity activities outside your immediate assignments, hearing program officials discuss major CISA and DHS initiatives to keep our nation's systems secure and meeting former CISA interns who are now CISA employees.",
+    "url": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns"
+   },
+   "programme_name": {
+    "quote": "CISA Cyber and IT Internships",
+    "url": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns"
+   },
+   "organizer": {
+    "quote": "CISA",
+    "url": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns"
+   },
+   "official_url": {
+    "quote": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns",
+    "url": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns"
+   }
+  }
+ },
+ {
+  "source_id": "internship-berkeley-lab-computing-sciences-summer-student-program",
+  "programme_id": "internship-berkeley-lab-computing-sciences-summer-student-program",
+  "official_url": "https://cs.lbl.gov/news-and-events/summer-program/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "2026 Applications Open.",
+    "url": "https://cs.lbl.gov/news-and-events/summer-program/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-iquist-internship-opportunities-illinois-quantum",
+  "programme_id": "internship-iquist-internship-opportunities-illinois-quantum",
+  "official_url": "https://iquist.illinois.edu/education/internships",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are due on March 31, 2026, and require a 250-word statement to apply.",
+    "url": "https://iquist.illinois.edu/education/internships"
+   },
+   "last_deadline": {
+    "quote": "Applications are due on March 31, 2026, and require a 250-word statement to apply.",
+    "url": "https://iquist.illinois.edu/education/internships"
+   },
+   "programme_name": {
+    "quote": "IQUIST Internship Opportunities (Illinois Quantum)",
+    "url": "https://iquist.illinois.edu/education/internships"
+   },
+   "organizer": {
+    "quote": "University of Illinois",
+    "url": "https://iquist.illinois.edu/education/internships"
+   },
+   "official_url": {
+    "quote": "https://iquist.illinois.edu/education/internships",
+    "url": "https://iquist.illinois.edu/education/internships"
+   },
+   "funding": {
+    "quote": "This $5,000 award will defray the costs associated with the summer internship.",
+    "url": "https://iquist.illinois.edu/education/internships"
+   },
+   "eligibility": {
+    "quote": "Recipients must be a US citizen, US national, or permanent resident and a current UIUC graduate student at the time of application.",
+    "url": "https://iquist.illinois.edu/education/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-canadian-space-agency-internships-and-student-jobs",
+  "programme_id": "internship-canadian-space-agency-internships-and-student-jobs",
+  "official_url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "How do I apply for an internship or a student job at the CSA?",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp"
+   },
+   "programme_name": {
+    "quote": "Canadian Space Agency Internships and Student Jobs",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp"
+   },
+   "organizer": {
+    "quote": "Canadian Space Agency",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp"
+   },
+   "official_url": {
+    "quote": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp"
+   },
+   "eligibility": {
+    "quote": "This means that to be eligible for an internship or a student job at the CSA, students must be enrolled in one of the following approved programs.",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp"
+   },
+   "application_url": {
+    "quote": "How do I apply for an internship or a student job at the CSA ?",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp#apply"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-cisco-apprenticeship-programme",
+  "programme_id": "internship-in-cisco-apprenticeship-programme",
+  "official_url": "https://careers.cisco.com/global/en/india/etr/apprenticeships",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-cisco-women-internship-programme",
+  "programme_id": "internship-in-cisco-women-internship-programme",
+  "official_url": "https://careers.cisco.com/global/en/india/cwip",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-intuit-internship-and-co-op-bangalore",
+  "programme_id": "internship-in-intuit-internship-and-co-op-bangalore",
+  "official_url": "https://www.intuit.com/in/careers/internships/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Launch your career at Intuit with our award-winning Internship program for software engineering, product management, data science, product design and more!",
+    "url": "https://www.intuit.com/in/careers/internships/"
+   },
+   "programme_name": {
+    "quote": "Intuit Internship and Co-op Program Bangalore",
+    "url": "https://www.intuit.com/in/careers/internships/"
+   },
+   "organizer": {
+    "quote": "Intuit",
+    "url": "https://www.intuit.com/in/careers/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.intuit.com/in/careers/internships/",
+    "url": "https://www.intuit.com/in/careers/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-zoho-schools-of-learning",
+  "programme_id": "internship-in-zoho-schools-of-learning",
+  "official_url": "https://www.zohoschools.com/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The School for Advanced study serves as an Honours Program, allowing students who have the hunger and passion to develop breadth of knowledge in two fields, not just depth in one.",
+    "url": "https://www.zohoschools.com/"
+   },
+   "programme_name": {
+    "quote": "Zoho Schools of Learning Programme",
+    "url": "https://www.zohoschools.com/"
+   },
+   "organizer": {
+    "quote": "Zoho",
+    "url": "https://www.zohoschools.com/"
+   },
+   "official_url": {
+    "quote": "https://www.zohoschools.com/",
+    "url": "https://www.zohoschools.com/"
+   },
+   "funding": {
+    "quote": "Instead, we pay a stipend - starting at Rs 10,000 /month - with a periodic performance-based increase throughout the course.",
+    "url": "https://www.zohoschools.com/faqs"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-fossee-semester-long-internship-2026",
+  "programme_id": "internship-in-fossee-semester-long-internship-2026",
+  "official_url": "https://fossee.in/semester-internship/2026",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Click the below button to see Semester Internship 2026 Results.",
+    "url": "https://fossee.in/semester-internship/2026"
+   },
+   "programme_name": {
+    "quote": "FOSSEE Semester Long Internship 2026",
+    "url": "https://fossee.in/semester-internship/2026"
+   },
+   "organizer": {
+    "quote": "FOSSEE, IIT Bombay",
+    "url": "https://fossee.in/semester-internship/2026"
+   },
+   "official_url": {
+    "quote": "https://fossee.in/semester-internship/2026",
+    "url": "https://fossee.in/semester-internship/2026"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-qualcomm-india-internships",
+  "programme_id": "internship-in-qualcomm-india-internships",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/india",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-goldman-sachs-india-summer-analyst-program",
+  "programme_id": "internship-in-goldman-sachs-india-summer-analyst-program",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs-and-internships/india/summer-analyst-program",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "INTERNSHIP | INDIA This program is designed to fully immerse you in our day-to-day activities.",
+    "url": "https://www.goldmansachs.com/careers/students/programs-and-internships/india/summer-analyst-program"
+   },
+   "programme_name": {
+    "quote": "Goldman Sachs India Summer Analyst Program",
+    "url": "https://www.goldmansachs.com/careers/students/programs-and-internships/india/summer-analyst-program"
+   },
+   "organizer": {
+    "quote": "Goldman Sachs",
+    "url": "https://www.goldmansachs.com/careers/students/programs-and-internships/india/summer-analyst-program"
+   },
+   "official_url": {
+    "quote": "https://www.goldmansachs.com/careers/students/programs-and-internships/india/summer-analyst-program",
+    "url": "https://www.goldmansachs.com/careers/students/programs-and-internships/india/summer-analyst-program"
+   },
+   "eligibility": {
+    "quote": "ELIGIBILITY Students graduating from a Bachelors or Masters degree program in the year 2028.",
+    "url": "https://www.goldmansachs.com/careers/students/programs-and-internships/india/summer-analyst-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ill-internships-and-work-placements",
+  "programme_id": "internship-ill-internships-and-work-placements",
+  "official_url": "https://www.ill.eu/en/careers/internships-work-placements/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Next standard proposals submission deadline: 15 Feb 2027 Click here for further info on important dates.",
+    "url": "https://www.ill.eu/en/careers/internships-work-placements/"
+   },
+   "application": {
+    "quote": "Follow your application",
+    "url": "https://www.ill.eu/en/careers/how-to-apply-to-the-ill/follow-your-application/"
+   },
+   "application_url": {
+    "quote": "Follow your application",
+    "url": "https://www.ill.eu/en/careers/how-to-apply-to-the-ill/follow-your-application/"
+   },
+   "opening_date": {
+    "quote": "Next standard proposals submission deadline: 15 Feb 2027 Click here for further info on important dates.",
+    "url": "https://www.ill.eu/en/careers/internships-work-placements/"
+   },
+   "deadline": {
+    "quote": "Next standard proposals submission deadline: 15 Feb 2027 Click here for further info on important dates.",
+    "url": "https://www.ill.eu/en/careers/internships-work-placements/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Language skill: As an international research centre, we are particularly keen to ensure that we also attract applicants from outside France.",
+    "url": "https://www.ill.eu/en/careers/internships-work-placements/"
+   },
+   "eligibility": {
+    "quote": "You must be able to communicate in English or in French.",
+    "url": "https://www.ill.eu/en/careers/internships-work-placements/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-simula-internships",
+  "programme_id": "internship-simula-internships",
+  "official_url": "https://www.simula.no/careers/internships",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Note: We are not currently open for applications for internships at Simula.",
+    "url": "https://www.simula.no/careers/internships"
+   },
+   "programme_name": {
+    "quote": "Simula Internships",
+    "url": "https://www.simula.no/careers/internships"
+   },
+   "organizer": {
+    "quote": "Simula Research Laboratory",
+    "url": "https://www.simula.no/careers/internships"
+   },
+   "official_url": {
+    "quote": "https://www.simula.no/careers/internships",
+    "url": "https://www.simula.no/careers/internships"
+   },
+   "eligibility": {
+    "quote": "Due to short-term employment, applicants must already be permitted to work in Norway, i.e. not requiring new visa processing.",
+    "url": "https://www.simula.no/careers/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-dlr-internships-and-student-research-projects",
+  "programme_id": "internship-dlr-internships-and-student-research-projects",
+  "official_url": "https://www.dlr.de/en/images/education-internships",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "\u25be Programme Management Agency for Aviation Research.",
+    "url": "https://www.dlr.de/en/images/education-internships"
+   },
+   "programme_name": {
+    "quote": "DLR Internships and Student Research Projects",
+    "url": "https://www.dlr.de/en/images/education-internships"
+   },
+   "organizer": {
+    "quote": "German Aerospace Center DLR",
+    "url": "https://www.dlr.de/en/images/education-internships"
+   },
+   "official_url": {
+    "quote": "https://www.dlr.de/en/images/education-internships",
+    "url": "https://www.dlr.de/en/images/education-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-cwi-internships-for-phd-students",
+  "programme_id": "internship-cwi-internships-for-phd-students",
+  "official_url": "https://www.cwi.nl/en/jobs/internships-for-phd-students-mfx/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Find out everything you need to know about CWI\u2019s internship programme.",
+    "url": "https://www.cwi.nl/en/jobs/internships-for-phd-students-mfx/"
+   },
+   "programme_name": {
+    "quote": "CWI Internships for PhD Students",
+    "url": "https://www.cwi.nl/en/jobs/internships-for-phd-students-mfx/"
+   },
+   "organizer": {
+    "quote": "CWI",
+    "url": "https://www.cwi.nl/en/jobs/internships-for-phd-students-mfx/"
+   },
+   "official_url": {
+    "quote": "https://www.cwi.nl/en/jobs/internships-for-phd-students-mfx/",
+    "url": "https://www.cwi.nl/en/jobs/internships-for-phd-students-mfx/"
+   },
+   "funding": {
+    "quote": "You will also receive a monthly stipend of 1200 euros to help cover your daily expenses.",
+    "url": "https://www.cwi.nl/en/jobs/internships-for-phd-students-mfx/"
+   },
+   "eligibility": {
+    "quote": "To qualify for the CWI internship, you must be enrolled in a PhD program outside of the Netherlands.",
+    "url": "https://www.cwi.nl/en/jobs/internships-for-phd-students-mfx/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-fraunhofer-internships",
+  "programme_id": "internship-fraunhofer-internships",
+  "official_url": "https://www.fraunhofer.de/en/jobs-and-career/students_trainees/internships.html",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "If so, an internship with us is the perfect way to jump-start your professional career.",
+    "url": "https://www.fraunhofer.de/en/jobs-and-career/students_trainees/internships.html"
+   },
+   "programme_name": {
+    "quote": "Fraunhofer Internships",
+    "url": "https://www.fraunhofer.de/en/jobs-and-career/students_trainees/internships.html"
+   },
+   "organizer": {
+    "quote": "Fraunhofer-Gesellschaft",
+    "url": "https://www.fraunhofer.de/en/jobs-and-career/students_trainees/internships.html"
+   },
+   "official_url": {
+    "quote": "https://www.fraunhofer.de/en/jobs-and-career/students_trainees/internships.html",
+    "url": "https://www.fraunhofer.de/en/jobs-and-career/students_trainees/internships.html"
+   },
+   "application_url": {
+    "quote": "Info & Tips for Applying",
+    "url": "https://www.fraunhofer.de/en/jobs-and-career/info_tips-for-applying.html"
+   },
+   "eligibility": {
+    "quote": "From health and security to mobility, energy and the environment, our research is always applied, which means it is geared toward people\u2019s real-life needs and requirements.",
+    "url": "https://www.fraunhofer.de/en/jobs-and-career/entry-level-candidates.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-wii-internships-and-dissertations",
+  "programme_id": "internship-in-wii-internships-and-dissertations",
+  "official_url": "https://www.wii.gov.in/internships-and-dissertations",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": ") under the WII Internship Program.",
+    "url": "https://www.wii.gov.in/internships-and-dissertations"
+   },
+   "programme_name": {
+    "quote": "WII Internships and Dissertations",
+    "url": "https://www.wii.gov.in/internships-and-dissertations"
+   },
+   "organizer": {
+    "quote": "Wildlife Institute of India",
+    "url": "https://www.wii.gov.in/internships-and-dissertations"
+   },
+   "official_url": {
+    "quote": "https://www.wii.gov.in/internships-and-dissertations",
+    "url": "https://www.wii.gov.in/internships-and-dissertations"
+   },
+   "eligibility": {
+    "quote": "Any student who is undergoing their regular courses will not be eligible for paid internship.",
+    "url": "https://www.wii.gov.in/internships-and-dissertations"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-barc-training-programme",
+  "programme_id": "internship-in-barc-training-programme",
+  "official_url": "https://www.barc.gov.in/careers/training.html",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "BARC, DAE conducts various training programmes for DAE Employees as well as for students/ researchers.",
+    "url": "https://www.barc.gov.in/careers/training.html"
+   },
+   "programme_name": {
+    "quote": "BARC Training Programme",
+    "url": "https://www.barc.gov.in/careers/training.html"
+   },
+   "organizer": {
+    "quote": "Bhabha Atomic Research Centre",
+    "url": "https://www.barc.gov.in/careers/training.html"
+   },
+   "official_url": {
+    "quote": "https://www.barc.gov.in/careers/training.html",
+    "url": "https://www.barc.gov.in/careers/training.html"
+   },
+   "application_url": {
+    "quote": "Applications of Radiation in Health Care",
+    "url": "https://www.barc.gov.in/pubaware/hc.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-vssc-apprenticeship-training",
+  "programme_id": "internship-in-vssc-apprenticeship-training",
+  "official_url": "https://www.vssc.gov.in/apprenticeshipTraining.html",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-in-bosch-india-internships",
+  "programme_id": "internship-in-bosch-india-internships",
+  "official_url": "https://www.bosch.in/careers/students-and-graduates/internships/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "There are many benefits to an internship with us \u2013 above all, for you.",
+    "url": "https://www.bosch.in/careers/students-and-graduates/internships/"
+   },
+   "programme_name": {
+    "quote": "Bosch India Internships",
+    "url": "https://www.bosch.in/careers/students-and-graduates/internships/"
+   },
+   "organizer": {
+    "quote": "Bosch India",
+    "url": "https://www.bosch.in/careers/students-and-graduates/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.bosch.in/careers/students-and-graduates/internships/",
+    "url": "https://www.bosch.in/careers/students-and-graduates/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-bosch-india-graduate-apprentice-programme",
+  "programme_id": "internship-in-bosch-india-graduate-apprentice-programme",
+  "official_url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our Graduate Apprentice Program will help you \u2018learn by doing\u2019 at Bosch.",
+    "url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/"
+   },
+   "programme_name": {
+    "quote": "Bosch India Graduate Apprentice Programme",
+    "url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/"
+   },
+   "organizer": {
+    "quote": "Bosch India",
+    "url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/"
+   },
+   "official_url": {
+    "quote": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/",
+    "url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/"
+   },
+   "eligibility": {
+    "quote": "Candidates who have appeared for the final engineering examinations in the year of selection only, are eligible for selection as GA.",
+    "url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-bosch-india-technical-management-trainee-program",
+  "programme_id": "internship-in-bosch-india-technical-management-trainee-program",
+  "official_url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our Technical Management Trainee Program will help you \u2018learn by doing\u2019 at Bosch.",
+    "url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/"
+   },
+   "programme_name": {
+    "quote": "Bosch India Technical Management Trainee Program",
+    "url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/"
+   },
+   "organizer": {
+    "quote": "Bosch India",
+    "url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/"
+   },
+   "official_url": {
+    "quote": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/",
+    "url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/"
+   },
+   "eligibility": {
+    "quote": "Full time Engineering graduates from institutes identified by Bosch, with a record of 65% and above through out their academics will be eligible to apply.",
+    "url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-icrier-internship-opportunities",
+  "programme_id": "internship-in-icrier-internship-opportunities",
+  "official_url": "https://icrier.org/career/internship-opportunities/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are reviewed on a rolling basis.",
+    "url": "https://icrier.org/career/internship-opportunities/"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://forms.gle/1Nxkd9wmfpTkyPNy6"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://forms.gle/1Nxkd9wmfpTkyPNy6"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Interns may support ongoing projects through research assistance, data analysis, and preparation of reports or presentations, depending on the requirements of different teams.",
+    "url": "https://icrier.org/career/internship-opportunities/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-orf-internships",
+  "programme_id": "internship-in-orf-internships",
+  "official_url": "https://www.orfonline.org/intern-with-us",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "In an effort to diversify the policy space, provide on-the-job experience, and promote thought leadership, ORF offers internships to young scholars and students from diverse backgrounds, to work with various ORF centres, programmes and initiatives.",
+    "url": "https://www.orfonline.org/intern-with-us"
+   },
+   "programme_name": {
+    "quote": "ORF Internships",
+    "url": "https://www.orfonline.org/intern-with-us"
+   },
+   "organizer": {
+    "quote": "Observer Research Foundation",
+    "url": "https://www.orfonline.org/intern-with-us"
+   },
+   "official_url": {
+    "quote": "https://www.orfonline.org/intern-with-us",
+    "url": "https://www.orfonline.org/intern-with-us"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-cpr-internships",
+  "programme_id": "internship-in-cpr-internships",
+  "official_url": "https://cprindia.org/intern-with-us/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "\u25cf Applicants should apply only if they are able to commit to a physical, in-person internship for the full duration.",
+    "url": "https://cprindia.org/intern-with-us/"
+   },
+   "programme_name": {
+    "quote": "CPR Internships",
+    "url": "https://cprindia.org/intern-with-us/"
+   },
+   "organizer": {
+    "quote": "Centre for Policy Research",
+    "url": "https://cprindia.org/intern-with-us/"
+   },
+   "official_url": {
+    "quote": "https://cprindia.org/intern-with-us/",
+    "url": "https://cprindia.org/intern-with-us/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-vidhi-centre-for-legal-policy-internships",
+  "programme_id": "internship-in-vidhi-centre-for-legal-policy-internships",
+  "official_url": "https://vidhilegalpolicy.in/internships/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Vidhi Centre for Legal Policy Internships",
+    "url": "https://vidhilegalpolicy.in/internships/"
+   },
+   "organizer": {
+    "quote": "Vidhi Centre for Legal Policy",
+    "url": "https://vidhilegalpolicy.in/internships/"
+   },
+   "official_url": {
+    "quote": "https://vidhilegalpolicy.in/internships/",
+    "url": "https://vidhilegalpolicy.in/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adobe-com-d063cf",
+  "programme_id": "internship_programmes-bench-www-adobe-com-d063cf",
+  "official_url": "https://www.adobe.com/careers/university.html",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-si-edu-d84b4a",
+  "programme_id": "internship_programmes-bench-www-si-edu-d84b4a",
+  "official_url": "https://www.si.edu/ofi/intern",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-16T13:02:00+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
  }
 ]
