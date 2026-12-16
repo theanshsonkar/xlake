@@ -3683,5 +3683,89 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US"
+ },
+ {
+  "source_id": "research-stor-i-summer-research-projects",
+  "programme_id": "research-stor-i-summer-research-projects",
+  "programme_name": "STOR-i Summer Research Projects",
+  "organizer": "Lancaster University",
+  "official_url": "https://www.lancaster.ac.uk/stor-i/summer-research-projects/index.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-leeds-summer-research-programme",
+  "programme_id": "research-leeds-summer-research-programme",
+  "programme_name": "Leeds Summer Research Programme",
+  "organizer": "University of Leeds",
+  "official_url": "https://www.leeds.ac.uk/summerresearch",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-summer-research-scholarships",
+  "programme_id": "research-summer-research-scholarships",
+  "programme_name": "Summer Research Scholarships",
+  "organizer": "University of Auckland",
+  "official_url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/undergraduate-scholarships/summer-research-scholarships.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "New Zealand"
+ },
+ {
+  "source_id": "research-excellence-research-internship-program",
+  "programme_id": "research-excellence-research-internship-program",
+  "programme_name": "Excellence Research Internship Program",
+  "organizer": "EPFL",
+  "official_url": "https://www.epfl.ch/education/international/en/coming-to-epfl/research-internships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-ictp-postgraduate-diploma-programme",
+  "programme_id": "research-ictp-postgraduate-diploma-programme",
+  "programme_name": "ICTP Postgraduate Diploma Programme",
+  "organizer": "ICTP",
+  "official_url": "https://diploma.ictp.it/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-lms-undergraduate-research-bursaries",
+  "programme_id": "research-lms-undergraduate-research-bursaries",
+  "programme_name": "LMS Undergraduate Research Bursaries",
+  "organizer": "London Mathematical Society",
+  "official_url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-heidelberg-laureate-forum-young-researchers",
+  "programme_id": "research-heidelberg-laureate-forum-young-researchers",
+  "programme_name": "Heidelberg Laureate Forum: Young Researchers",
+  "organizer": "Heidelberg Laureate Forum Foundation",
+  "official_url": "https://www.heidelberg-laureate-forum.org/young-researchers/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
  }
 ]
