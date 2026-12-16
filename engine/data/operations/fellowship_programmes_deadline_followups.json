@@ -508,6 +508,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "fellowship-james-madison-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-jn-tata": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -634,6 +640,18 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "fellowship-naed-spencer-dissertation-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-nasa-finesst-roses-graduate-student-research": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-nasa-hubble": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -678,6 +696,12 @@
   "method": 2,
   "url": "https://nieman.harvard.edu/fellowships/faq/"
  },
+ "fellowship-nih-f30-md-phd-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-nih-f31-predoctoral-nrsa": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -690,10 +714,22 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "fellowship-nih-k99-pathway-to-independence": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-nih-oxcam": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-noaa-educational-partnership-program-msi": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "fellowship-north-carolina-sea-grant-fellowships-and-student-opportunities": {
@@ -824,6 +860,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-presidential-innovation-fellows": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "fellowship-processing-foundation-fellowships": {
@@ -1018,6 +1060,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "fellowship-ssrc-dissertation-fellowships": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
  },
  "fellowship-stanford-graduate-fellowship": {
   "outcome": "found",
