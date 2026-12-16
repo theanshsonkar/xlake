@@ -764,6 +764,16 @@ class HubSeedsTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(reason, "stale_year")
 
+    def test_founding_year_is_not_a_cycle_year(self):
+        from core import seed_filters as sf
+        self.assertIsNone(sf._merge_seed_filter_reason(
+            "scholarships", "SWE Example Memorial Scholarship (Est. 2008)",
+            "https://swe.org/scholarships/example-memorial-scholarship-est-2008/"))
+        self.assertIsNone(sf._merge_seed_filter_reason(
+            "scholarships", "Example Foundation Scholarship, established in 1995", "https://x.example/s"))
+        self.assertEqual(sf._merge_seed_filter_reason(
+            "scholarships", "Example Scholarship 2023 (Est. 2008)", "https://x.example/s"), "stale_year")
+
     def test_admission_stale_year_uses_title_and_heading_not_body(self):
         ok, reason, _ = admit_candidate(
             "<title>Summer Research Fellowship Programme 2021</title>"

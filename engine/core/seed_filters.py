@@ -50,18 +50,26 @@ def _admission_contains_keywords(value: str, keywords: Sequence[str]) -> bool:
             return True
     return False
 
+# "Est. 2008", "established in 1995", "est-2008", "since 1990", "founded 1975": a founding year is not a cycle year.
+_FOUNDING_YEAR = re.compile(r"\b(?:est(?:ablished)?|since|founded)(?:\s+in)?[\s.\-]*(?:19|20)\d{2}\b", re.IGNORECASE)
+
+
+def _without_founding_years(text: str) -> str:
+    return _FOUNDING_YEAR.sub(" ", text or "")
+
+
 def _admission_is_stale_year(title: str, h1: str, *urls: str) -> bool:
     # H1 years are source evidence too; only a current/future title year can
     # establish that an otherwise stale page is the current cycle.
-    title_text = title or ""
+    title_text = _without_founding_years(title)
     title_years = [int(item) for item in _ADMISSION_YEAR.findall(title_text)]
     source_years = title_years + [
-        int(item) for item in _ADMISSION_YEAR.findall(h1 or "")
+        int(item) for item in _ADMISSION_YEAR.findall(_without_founding_years(h1))
     ]
     for url in urls:
         try:
             source_years.extend(
-                int(item) for item in _ADMISSION_YEAR.findall(urlparse.urlsplit(url).path or "")
+                int(item) for item in _ADMISSION_YEAR.findall(_without_founding_years(urlparse.urlsplit(url).path or ""))
             )
         except (TypeError, ValueError):
             continue
