@@ -1,0 +1,108 @@
+name: university-programmes
+
+# Manual for now (a schedule is added after the first reviewed dry run): universities and research institutes (ROR, CC0) -> programme pages open to external applicants
+# (scholarships, fellowships, summer research) -> generated seeds. Commits data/operations/university_scan.json and
+# generated_seeds/uni_<category>.json (append-only); the category workflows read the seeds and decide status
+# and deadlines from each page. The ROR institution list is a cache (actions/cache), never committed.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read and report only: write and commit nothing"
+        required: false
+        type: boolean
+        default: true
+      countries:
+        description: "ROR country codes, scanned round-robin"
+        required: false
+        default: "US,IN,GB,CA,AU,DE,NL,SG,JP,KR,FR,CH,IE,NZ,HK"
+      max_hosts:
+        description: "Institutions scanned this run"
+        required: false
+        default: "40"
+      max_requests:
+        description: "Page and sitemap requests this run"
+        required: false
+        default: "1200"
+      refresh_pages:
+        description: "ROR API pages read this run (0 = use the cached list)"
+        required: false
+        default: "150"
+
+concurrency:
+  group: xlake-university-programmes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Month key
+        id: month
+        run: echo "key=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - name: ROR institution cache
+        uses: actions/cache@v4
+        with:
+          path: engine/data/raw/ror_institutions.json
+          key: ror-institutions-${{ steps.month.outputs.key }}-${{ github.run_id }}
+          restore-keys: |
+            ror-institutions-
+      - name: Scan institutions
+        env:
+          COUNTRIES: ${{ inputs.countries || 'US,IN,GB,CA,AU,DE,NL,SG,JP,KR,FR,CH,IE,NZ,HK' }}
+          MAX_HOSTS: ${{ inputs.max_hosts || '40' }}
+          MAX_REQUESTS: ${{ inputs.max_requests || '1200' }}
+          REFRESH_PAGES: ${{ inputs.refresh_pages || '150' }}
+        run: |
+          set -euo pipefail
+          ARGS="--countries $COUNTRIES --max-hosts $MAX_HOSTS --max-requests $MAX_REQUESTS --refresh-pages $REFRESH_PAGES --samples 60"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 -u -m pipeline.university_programmes $ARGS --audit "$RUNNER_TEMP/audit.json" | tee "$RUNNER_TEMP/uni.log"
+          { echo '```'; cat "$RUNNER_TEMP/uni.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload page audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: university-audit
+          path: ${{ runner.temp }}/audit.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Commit state and seeds
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          git config user.name  "opportunity-lake-bot"
+          git config user.email "bot@users.noreply.github.com"
+          TMP=$(mktemp -d)
+          cp data/operations/university_scan.json "$TMP/"
+          for c in scholarships fellowships research; do
+            f=data/operations/generated_seeds/uni_$c.json
+            if [ -f "$f" ]; then cp "$f" "$TMP/"; fi
+          done
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard HEAD
+            git checkout -B ci-save origin/main
+            mkdir -p data/operations/generated_seeds
+            cp "$TMP/university_scan.json" data/operations/university_scan.json
+            for f in "$TMP"/uni_*.json; do
+              if [ -f "$f" ]; then cp "$f" data/operations/generated_seeds/; fi
+            done
+            git add -- data/operations/university_scan.json data/operations/generated_seeds/uni_*.json
+            if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
+            git commit -m "university-programmes: $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*5 + RANDOM % 10))
+          done
+          exit 1
