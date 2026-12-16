@@ -16,7 +16,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
-from core import aggregators, fact_quotes, logos, page_facts, page_sections
+from core import aggregators, fact_quotes, logos, org_names, page_facts, page_sections
 from core import levels as levels_rule
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
@@ -1172,6 +1172,9 @@ def is_recurring_programme(text: str, last_deadline: Optional[date], today: date
 def build_summary(record: Dict) -> Optional[str]:
     """Neutral 1-2 sentence summary composed only from extracted facts."""
     name, org = record.get("programme_name"), record.get("organizer")
+    stated = record.get("organizer_name")
+    if org_names.is_hostname(org) and isinstance(stated, dict) and stated.get("name"):
+        org = stated["name"]  # the name the organiser's site states, not its host
     if not name:
         return None
     levels = [l for l in (record.get("levels") or []) if l]
@@ -1339,6 +1342,10 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     domain = registrable_domain(base) or registrable_domain(url)
     if domain:
         out["organizer_domain"] = domain
+    named = org_names.page_name(html, base)
+    if named:
+        # The organiser's name as the page states it about its own site (og:site_name / JSON-LD).
+        out["_organizer_name"] = {"name": named[0], "source": "page_" + named[1], "url": base}
     for key in ("start_date", "end_date"):
         if structured.get(key):
             out[key] = structured[key]

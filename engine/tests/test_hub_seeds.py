@@ -235,6 +235,17 @@ class HubSeedsTests(unittest.TestCase):
         self.assertEqual(stats["merge_dropped"], 1)
         self.assertEqual(stats["merge_drop_reasons"], {"non_tech_signal": 1})
 
+    def test_admitted_seed_takes_the_page_stated_organiser_over_its_host(self):
+        url = "https://futo.org/grants"
+        named = ('<title>FUTO Grants</title><meta property="og:site_name" content="FUTO">'
+                 "<p>Applications are open for software development and computing projects.</p>")
+        plain = named.replace('<meta property="og:site_name" content="FUTO">', "")
+        for html, organiser in ((named, "FUTO"), (plain, "futo.org")):
+            with self.subTest(organiser=organiser):
+                admitted, _ = admit_seeds("grants", [self._seed(url, organizer="futo.org")],
+                                          lambda _url, h=html: (200, url, h, ""), lambda _url: True)
+                self.assertEqual(admitted[0]["organizer"], organiser)
+
     def test_grants_require_tech_named_programmes_and_reject_generic_lists(self):
         cases = (
             ("The Hope Funds for Cancer Research postdoctoral fellowship", False),

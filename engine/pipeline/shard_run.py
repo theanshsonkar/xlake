@@ -13,7 +13,8 @@ finalize: keeps only this shard's rows from opportunities.json, applies the
 the current date rules (core/date_rejudge, no fetch), recovers official links for
 aggregator-listed rows (pipeline/official_links, capped by
 XLAKE_OFFICIAL_LINK_FETCHES), adds past cycles from archived official pages
-(pipeline/archive_cycles, capped by XLAKE_ARCHIVE_LOOKUPS), writes data/lake/shards/<cat>.json
+(pipeline/archive_cycles, capped by XLAKE_ARCHIVE_LOOKUPS), names organisers known only by a host
+(pipeline/org_names, capped by XLAKE_ORG_NAME_READS), writes data/lake/shards/<cat>.json
 and a markdown quality summary to stdout (and $GITHUB_STEP_SUMMARY).
 """
 from __future__ import annotations
@@ -26,7 +27,7 @@ from datetime import datetime, timezone
 
 from core import cycles, date_rejudge, linkcheck, lifecycle, shards
 from core.paths import HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH
-from pipeline import archive_cycles, official_facts, official_links
+from pipeline import archive_cycles, official_facts, official_links, org_names
 
 PREV_COUNT = os.path.join(LAKE_DIR, "shards", ".prev_count")
 
@@ -136,6 +137,9 @@ def main(argv=None) -> int:
     # Past cycles from archived copies of official pages (history only; capped and polite),
     # so the next-cycle prediction below can see a second cycle.
     ar = archive_cycles.run(mine, cat, now=now)
+    # Organiser names for rows known only by a host, from the organiser's own homepage (capped, polite,
+    # one read per host across categories; applied every run without a fetch).
+    on = org_names.run(mine, cat, now=now)
     cy = cycles.finalize(mine, now.date(), now.isoformat(timespec="seconds"))
     lq = linkcheck.annotate(mine, now.isoformat(timespec="seconds"))
     nc = dict(cy["next_cycle"], served_upcoming=_served_predicted(mine))
@@ -147,7 +151,7 @@ def main(argv=None) -> int:
         "predicted=%(predicted)d overdue=%(overdue)d" % cy) + (
         "\nnext_cycle: predicted=%(predicted)d served_upcoming=%(served_upcoming)d "
         "expired=%(expired)d withdrawn=%(withdrawn)d (predicted_upcoming=%(upcoming)d)" % nc
-        + "\nnext_cycle why_not: " + cycles.why_not_text(nc["why_not"])) + "\n" + official_links.summary_line(cat, ol) + "\n" + official_facts.summary_line(cat, of) + "\n" + archive_cycles.summary_line(cat, ar)
+        + "\nnext_cycle why_not: " + cycles.why_not_text(nc["why_not"])) + "\n" + official_links.summary_line(cat, ol) + "\n" + official_facts.summary_line(cat, of) + "\n" + archive_cycles.summary_line(cat, ar) + "\n" + org_names.summary_line(cat, on)
     for _l in cy.get("overdue_lines", []):
         text += "\n" + _l
     if lq["checked"]:

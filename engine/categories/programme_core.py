@@ -21,7 +21,7 @@ from urllib.parse import urljoin, urlparse
 
 from core import bot_challenge
 from core import deadline_followup as followup
-from core import cycles, date_source, fact_quotes, lifecycle, name_match, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
+from core import cycles, date_source, fact_quotes, lifecycle, name_match, org_names, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -822,6 +822,8 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
         label = apply_link[0] if apply_link else enriched.get("_application_label")
         if label and _evidence(label, record["application_url"]):
             evidence["application_url"] = _evidence(label, record["application_url"])
+    if enriched.get("_organizer_name") and org_names.is_hostname(seed.get("organizer")):
+        record["organizer_name"] = enriched["_organizer_name"]  # served instead of the seed's bare host
     hint = seed.get("region_hint")
     # A seed's own region (set by a person or by its generator from the organiser's country) beats a region guessed
     # only from the site's domain; "Global" is no country, so it never replaces one.

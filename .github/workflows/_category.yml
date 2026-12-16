@@ -212,6 +212,10 @@ jobs:
           # run, and the wall-clock budget (seconds) for starting lookups, so finalize stays bounded.
           XLAKE_ARCHIVE_LOOKUPS: "40"
           XLAKE_ARCHIVE_SECONDS: "600"
+          # Organiser names from homepages for rows known only by a host (pipeline/org_names): homepage
+          # reads per run and the wall-clock budget (seconds) for starting them.
+          XLAKE_ORG_NAME_READS: "40"
+          XLAKE_ORG_NAME_SECONDS: "240"
         run: |
           FORCE=""
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
@@ -338,14 +342,14 @@ jobs:
           shopt -s nullglob
           case "$CAT" in
             hackathons)  FILES=() ;;
-            open_source) FILES=(data/operations/programmes_observations.json data/operations/programmes_deadline_followups.json data/operations/programme_verifications.json data/operations/generated_seeds/open_source.json) ;;
-            fellowships) FILES=(data/operations/fellowship_programmes_observations.json data/operations/fellowship_programmes_deadline_followups.json data/operations/fellowship_programme_verifications.json data/operations/generated_seeds/fellowships.json) ;;
-            scholarships) FILES=(data/operations/scholarship_programmes_observations.json data/operations/scholarship_programmes_deadline_followups.json data/operations/scholarship_programme_verifications.json data/operations/nsp_schemes.json data/operations/generated_seeds/scholarships.json) ;;
-            grants)      FILES=(data/operations/grant_programmes_observations.json data/operations/grant_programmes_deadline_followups.json data/operations/grant_programme_verifications.json data/operations/generated_seeds/grants.json) ;;
-            research)    FILES=(data/operations/research_programmes_observations.json data/operations/research_programmes_deadline_followups.json data/operations/research_programme_verifications.json data/operations/generated_seeds/research.json) ;;
-            startup)     FILES=(data/operations/startup_founder_programmes_observations.json data/operations/startup_founder_programmes_deadline_followups.json data/operations/startup_founder_programme_verifications.json data/operations/generated_seeds/startup_founder.json) ;;
-            community)   FILES=(data/operations/community_programmes_observations.json data/operations/community_programmes_deadline_followups.json data/operations/community_programme_verifications.json data/operations/generated_seeds/community.json) ;;
-            internship_programmes) FILES=(data/operations/internship_programmes_observations.json data/operations/internship_programmes_deadline_followups.json data/operations/internship_programme_verifications.json) ;;
+            open_source) FILES=(data/operations/programmes_observations.json data/operations/programmes_deadline_followups.json data/operations/programme_verifications.json data/operations/generated_seeds/open_source.json data/operations/org_names/open_source.json) ;;
+            fellowships) FILES=(data/operations/fellowship_programmes_observations.json data/operations/fellowship_programmes_deadline_followups.json data/operations/fellowship_programme_verifications.json data/operations/generated_seeds/fellowships.json data/operations/org_names/fellowships.json) ;;
+            scholarships) FILES=(data/operations/scholarship_programmes_observations.json data/operations/scholarship_programmes_deadline_followups.json data/operations/scholarship_programme_verifications.json data/operations/nsp_schemes.json data/operations/generated_seeds/scholarships.json data/operations/org_names/scholarships.json) ;;
+            grants)      FILES=(data/operations/grant_programmes_observations.json data/operations/grant_programmes_deadline_followups.json data/operations/grant_programme_verifications.json data/operations/generated_seeds/grants.json data/operations/org_names/grants.json) ;;
+            research)    FILES=(data/operations/research_programmes_observations.json data/operations/research_programmes_deadline_followups.json data/operations/research_programme_verifications.json data/operations/generated_seeds/research.json data/operations/org_names/research.json) ;;
+            startup)     FILES=(data/operations/startup_founder_programmes_observations.json data/operations/startup_founder_programmes_deadline_followups.json data/operations/startup_founder_programme_verifications.json data/operations/generated_seeds/startup_founder.json data/operations/org_names/startup.json) ;;
+            community)   FILES=(data/operations/community_programmes_observations.json data/operations/community_programmes_deadline_followups.json data/operations/community_programme_verifications.json data/operations/generated_seeds/community.json data/operations/org_names/community.json) ;;
+            internship_programmes) FILES=(data/operations/internship_programmes_observations.json data/operations/internship_programmes_deadline_followups.json data/operations/internship_programme_verifications.json data/operations/org_names/internship_programmes.json) ;;
           esac
           TMP=$(mktemp -d)
           paths=()
