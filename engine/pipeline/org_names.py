@@ -10,7 +10,8 @@ bare host ("krellinst.org") and whose own page stated no name at read time (``or
   2. ``run``: hosts whose record is ``due`` (``core.org_names.due``) are read, most rows first, at most
      ``XLAKE_ORG_NAME_READS`` homepages per run (default 40) and within ``XLAKE_ORG_NAME_SECONDS`` (default 240).
      One read per host: ``PoliteReader.homepage`` (the reader ``pipeline/deep_links`` uses: robots through
-     ``core.webfetch``, global and per-host delay, a host refusing twice is skipped). Aggregator, platform and
+     ``core.webfetch``, global and per-host delay, a host refusing twice is skipped; a bot-challenge page is a failed
+     read). Aggregator, platform and
      shared-hosting hosts (``official_link.is_excluded_host``) are never read: their homepage names someone else.
 
 Records live in ``data/operations/org_names/<shard>.json`` ({"version": 1, "hosts": {host: record}}), one file
@@ -27,7 +28,7 @@ from collections import Counter
 from datetime import date, datetime, timezone
 from typing import Any, Callable, Dict, List, Optional
 
-from core import aggregators, org_names
+from core import aggregators, bot_challenge, org_names
 from core import official_link as ol
 from core.paths import OPERATIONS_DIR
 from pipeline import rowshape
@@ -146,7 +147,8 @@ def run(rows: List[Dict], category: str, now: Optional[datetime] = None, fetch: 
         if fetch is None:
             from core import webfetch
             fetch = webfetch.fetch_page
-        reader = PoliteReader(fetch, fp.Budget(cap, sleep=sleep, clock=clock), allowed=allowed)
+        # A bot-challenge page is a failed read, never a homepage without a name (core.bot_challenge).
+        reader = PoliteReader(bot_challenge.guard_status(fetch), fp.Budget(cap, sleep=sleep, clock=clock), allowed=allowed)
         start = clock()
         for host in due:
             if reader.budget.left <= 0 or clock() - start > seconds:

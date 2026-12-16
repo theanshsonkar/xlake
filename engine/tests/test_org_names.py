@@ -80,6 +80,29 @@ class AcceptTest(unittest.TestCase):
         self.assertEqual(on.accept("Google", "buildyourfuture.withgoogle.com"), "Google")
         self.assertIsNone(on.accept("Department of Energy", "krellinst.org"))
 
+    def test_measured_false_names_rejected(self):
+        # names a first homepage trial accepted wrongly (2026-12-16)
+        cases = [("Offre de formation de l'École polytechnique", "programmes.polytechnique.edu"),
+                 ("HSBC Candidate Portal", "apply.careers.hsbc.com"),
+                 ("Select an NFMC Form To Submit", "forms.nfmc-music.org"),
+                 ("We're Bethnal Green Ventures", "bethnalgreenventures.com"),
+                 ("Life Science Incubator", "creagenincubator.com"),
+                 ("Buyers Agent Accelerator", "elmspringaccelerator.com"),
+                 ("pickeringfellowship", "pickeringfellowship.org"),
+                 ("Chateaubriand Fellowship", "chateaubriand-fellowship.org"),
+                 ("Amgen Scholars", "amgenscholars.com")]
+        for raw, host in cases:
+            self.assertIsNone(on.accept(raw, host), raw)
+
+    def test_colon_segment(self):
+        self.assertEqual(on.accept("College Preparation: College for North Carolina (CFNC)", "cfnc.org"),
+                         "College for North Carolina (CFNC)")
+
+    def test_shared_word_needs_exact_label(self):
+        self.assertEqual(on.accept("Google Research", "research.google"), "Google Research")
+        self.assertEqual(on.accept("Digital Health Accelerator", "digitalhealthaccelerator.com"),
+                         "Digital Health Accelerator")
+
     def test_need_host_off_keeps_other_rules(self):
         self.assertEqual(on.accept("Graduate School", "mit.edu", need_host=False), "Graduate School")
         self.assertIsNone(on.accept("Home", "mit.edu", need_host=False))
@@ -252,6 +275,11 @@ class RunnerTest(unittest.TestCase):
     def test_robots(self):
         out, _ = self.run_([row()], {"https://krellinst.org/": "robots"})
         self.assertEqual(out["blocked"], 1)
+
+    def test_bot_challenge_is_failed_read(self):
+        challenge = "<html><script>window._cf_chl_opt={}</script><title>Krell Institute</title></html>"
+        out, _ = self.run_([row()], {"https://krellinst.org/": challenge})
+        self.assertEqual((out["failed"], out["named"]), (1, 0))
 
     def test_page_name_untouched_and_not_read(self):
         r = row(organizer_name={"name": "Krell Institute", "source": "page_og_site_name", "url": "u"})
