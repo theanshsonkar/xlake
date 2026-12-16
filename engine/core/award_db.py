@@ -351,9 +351,10 @@ def _first(rules: Iterable[Tuple[str, "re.Pattern[str]"]], text: str) -> Optiona
 
 
 def snippet(text: str, needle: str) -> str:
-    """The sentence of ``text`` holding ``needle``, at most ``SNIPPET_MAX`` characters, emails and phones removed."""
+    """The first sentence of ``text`` that holds ``needle`` outside a neutralised phrase ("recipients commencing"),
+    at most ``SNIPPET_MAX`` characters, emails and phones removed."""
     for sentence in _SENTENCE.split(text or ""):
-        if needle and needle.casefold() in sentence.casefold():
+        if needle and needle.casefold() in _NEUTRAL.sub(" ", sentence).casefold():
             short = _PHONE.sub("", _EMAIL.sub("", sentence)).strip()
             if len(short) > SNIPPET_MAX:
                 at = max(0, short.casefold().find(needle.casefold()) - 60)

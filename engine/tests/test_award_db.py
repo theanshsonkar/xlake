@@ -328,6 +328,10 @@ class IncomingTests(unittest.TestCase):
     def test_no_signal(self):
         self.assertEqual(verdict("Awarded on academic merit.")[:2], (False, "no_incoming_signal"))
 
+    def test_the_snippet_skips_a_neutralised_sentence(self):
+        quote = verdict("Recipients commencing overseas need approval. Commencing PhD in Engineering.")[2]
+        self.assertEqual(quote, "Commencing PhD in Engineering.")
+
     def test_the_snippet_is_the_official_sentence_without_contacts(self):
         ok, _rule, quote = verdict("Intro. Awarded to an entering student; contact awards@example.edu or "
                                    "+1 506 555 0100. Donor: X.")
