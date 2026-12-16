@@ -4926,5 +4926,2407 @@
     "url": "https://www.wto.org/english/thewto_e/vacan_e/application_e.htm"
    }
   }
+ },
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-alaska-space-grant-apprenticeships",
+  "programme_id": "internship-alaska-space-grant-apprenticeships",
+  "official_url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/research-apprenticeships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Alaska Space Grant Program (ASGP), a participant in the National Space Grant College and Fellowship Program, invites applications from U.",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/research-apprenticeships"
+   },
+   "programme_name": {
+    "quote": "Alaska Space Grant: Apprenticeships",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/research-apprenticeships"
+   },
+   "organizer": {
+    "quote": "Alaska Space Grant Consortium",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/research-apprenticeships"
+   },
+   "official_url": {
+    "quote": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/research-apprenticeships",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/research-apprenticeships"
+   },
+   "eligibility": {
+    "quote": "Stipends available under this announcement are limited to students attending Alaska institutions of higher education.",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/research-apprenticeships"
+   },
+   "funding": {
+    "quote": "Undergraduate Research Apprenticeships of up to $7,300 will be awarded through a competitive process.",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/research-apprenticeships/application"
+   }
+  }
+ },
+ {
+  "source_id": "internship-alaska-space-grant-nasa-internships",
+  "programme_id": "internship-alaska-space-grant-nasa-internships",
+  "official_url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "January 15 - Recommended Deadline to Request ASGP Sponsorship.",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "last_deadline": {
+    "quote": "January 15 - Recommended Deadline to Request ASGP Sponsorship.",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "programme_name": {
+    "quote": "Alaska Space Grant: NASA Internships",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "organizer": {
+    "quote": "Alaska Space Grant Consortium",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "official_url": {
+    "quote": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "funding": {
+    "quote": "NASA Summer Internships of up to $8,200 (+$1,000 travel stipend) will be awarded through a competitive process.",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "eligibility": {
+    "quote": "Must be enrolled in an ASGP-affiliated University (for ASGP Sponsorship).",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-arizona-space-grant-statewide-space-industry-internship",
+  "programme_id": "internship-arizona-space-grant-statewide-space-industry-internship",
+  "official_url": "https://spacegrant.arizona.edu/industry-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "*Applications for the 2026-27 academic year are now closed.",
+    "url": "https://spacegrant.arizona.edu/industry-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-arizona-space-grant-u-of-a-internships",
+  "programme_id": "internship-arizona-space-grant-u-of-a-internships",
+  "official_url": "https://spacegrant.arizona.edu/students/u-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Submenu for U of A Fellowships.",
+    "url": "https://spacegrant.arizona.edu/students/u-internships"
+   },
+   "programme_name": {
+    "quote": "Arizona Space Grant: U of A Internships",
+    "url": "https://spacegrant.arizona.edu/students/u-internships"
+   },
+   "organizer": {
+    "quote": "Arizona Space Grant Consortium",
+    "url": "https://spacegrant.arizona.edu/students/u-internships"
+   },
+   "official_url": {
+    "quote": "https://spacegrant.arizona.edu/students/u-internships",
+    "url": "https://spacegrant.arizona.edu/students/u-internships"
+   },
+   "eligibility": {
+    "quote": "Review internship eligibility, award amounts, program timelines, expectations, and more.",
+    "url": "https://spacegrant.arizona.edu/students/u-internships"
+   },
+   "funding": {
+    "quote": "Receives support/commitment from their department and/or primary advisor to meet the cost-share requirements for this award, including at least $5,000 as a stipend or TA/RA/GA wages, and in-state tuition coverage.",
+    "url": "https://spacegrant.arizona.edu/students/u-fellowships/fellowship-eligibility"
+   }
+  }
+ },
+ {
+  "source_id": "internship-connecticut-space-grant-student-internships",
+  "programme_id": "internship-connecticut-space-grant-student-internships",
+  "official_url": "https://ctspacegrant.org/student-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Students may apply for internships that align with their academic interests, career goals, and experience.",
+    "url": "https://ctspacegrant.org/student-internships"
+   },
+   "programme_name": {
+    "quote": "Connecticut Space Grant: Student Internships",
+    "url": "https://ctspacegrant.org/student-internships"
+   },
+   "organizer": {
+    "quote": "Connecticut Space Grant Consortium",
+    "url": "https://ctspacegrant.org/student-internships"
+   },
+   "official_url": {
+    "quote": "https://ctspacegrant.org/student-internships",
+    "url": "https://ctspacegrant.org/student-internships"
+   },
+   "funding": {
+    "quote": "Interns receive a minimum award of $7,000.",
+    "url": "https://ctspacegrant.org/student-internships"
+   },
+   "eligibility": {
+    "quote": "Priority is given to community college students enrolled in associate degree or certificate programs at CTSGC-affiliated institutions.",
+    "url": "https://ctspacegrant.org/student-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-florida-space-grant-esmd-internships",
+  "programme_id": "internship-florida-space-grant-esmd-internships",
+  "official_url": "https://floridaspacegrant.org/program/esmd-internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "A Summer internship program, in which undergraduates from all over the state attend a 10-week summer internship to experience real world research, on the job training.",
+    "url": "https://floridaspacegrant.org/program/esmd-internships/"
+   },
+   "programme_name": {
+    "quote": "Florida Space Grant: ESMD Internships",
+    "url": "https://floridaspacegrant.org/program/esmd-internships/"
+   },
+   "organizer": {
+    "quote": "Florida Space Grant Consortium",
+    "url": "https://floridaspacegrant.org/program/esmd-internships/"
+   },
+   "official_url": {
+    "quote": "https://floridaspacegrant.org/program/esmd-internships/",
+    "url": "https://floridaspacegrant.org/program/esmd-internships/"
+   },
+   "funding": {
+    "quote": "Florida Space Grant will pay a stipend of $6000 directly to the student.",
+    "url": "https://floridaspacegrant.org/program/esmd-internships/"
+   },
+   "eligibility": {
+    "quote": "All undergraduate and graduate students enrolled in a Florida university are eligible for the internships.",
+    "url": "https://floridaspacegrant.org/program/esmd-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-florida-space-grant-jpl-internships",
+  "programme_id": "internship-florida-space-grant-jpl-internships",
+  "official_url": "https://floridaspacegrant.org/program/jpl-internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application deadline for summer program: February 1, 2009, but deadline inflexible.",
+    "url": "https://floridaspacegrant.org/program/jpl-internships/"
+   },
+   "deadline": {
+    "quote": "Application deadline for summer program: February 1, 2009, but deadline inflexible.",
+    "url": "https://floridaspacegrant.org/program/jpl-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-idaho-space-grant-nasa-internships",
+  "programme_id": "internship-idaho-space-grant-nasa-internships",
+  "official_url": "https://www.idahospacegrant.org/nasa-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "2026 Internship Application Deadlines:: Summer 2026: February 27, 2026, 11:59 p.",
+    "url": "https://www.idahospacegrant.org/nasa-internships"
+   },
+   "last_deadline": {
+    "quote": "2026 Internship Application Deadlines:: Summer 2026: February 27, 2026, 11:59 p.",
+    "url": "https://www.idahospacegrant.org/nasa-internships"
+   },
+   "programme_name": {
+    "quote": "Idaho Space Grant: NASA Internships",
+    "url": "https://www.idahospacegrant.org/nasa-internships"
+   },
+   "organizer": {
+    "quote": "Idaho Space Grant Consortium",
+    "url": "https://www.idahospacegrant.org/nasa-internships"
+   },
+   "official_url": {
+    "quote": "https://www.idahospacegrant.org/nasa-internships",
+    "url": "https://www.idahospacegrant.org/nasa-internships"
+   },
+   "eligibility": {
+    "quote": "However, in order to receive ISGC funding for your internship, you must be a full-time student at an Idaho university or college.",
+    "url": "https://www.idahospacegrant.org/nasa-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-illinois-space-grant-nasa-internships",
+  "programme_id": "internship-illinois-space-grant-nasa-internships",
+  "official_url": "https://isgc.aerospace.illinois.edu/nasa-internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Undergraduate Research Opportunity Program \u2013 UIUC Students.",
+    "url": "https://isgc.aerospace.illinois.edu/nasa-internships/"
+   },
+   "programme_name": {
+    "quote": "Illinois Space Grant: NASA Internships",
+    "url": "https://isgc.aerospace.illinois.edu/nasa-internships/"
+   },
+   "organizer": {
+    "quote": "Illinois Space Grant Consortium",
+    "url": "https://isgc.aerospace.illinois.edu/nasa-internships/"
+   },
+   "official_url": {
+    "quote": "https://isgc.aerospace.illinois.edu/nasa-internships/",
+    "url": "https://isgc.aerospace.illinois.edu/nasa-internships/"
+   },
+   "eligibility": {
+    "quote": "Proposed programs should be open to undergraduate and/or graduate students, with particular encouragement given to activities that engage students early in their academic careers and strengthen pathways into STEM degree programs and careers.",
+    "url": "https://isgc.aerospace.illinois.edu/faculty-staff-funding-opportunities/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-iowa-space-grant-internships",
+  "programme_id": "internship-iowa-space-grant-internships",
+  "official_url": "https://www.iaspacegrant.org/internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Explore opportunities with NASA and other pioneering aerospace industries through our exclusive internship programs.",
+    "url": "https://www.iaspacegrant.org/internships/"
+   },
+   "programme_name": {
+    "quote": "Iowa Space Grant: Internships",
+    "url": "https://www.iaspacegrant.org/internships/"
+   },
+   "organizer": {
+    "quote": "Iowa Space Grant Consortium",
+    "url": "https://www.iaspacegrant.org/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.iaspacegrant.org/internships/",
+    "url": "https://www.iaspacegrant.org/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-iowa-space-grant-nasa-internships",
+  "programme_id": "internship-iowa-space-grant-nasa-internships",
+  "official_url": "https://www.iaspacegrant.org/nasa-internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline: March 1, 2027 10:59 p.",
+    "url": "https://www.iaspacegrant.org/nasa-internships/"
+   },
+   "application": {
+    "quote": "APPLY NOW",
+    "url": "https://www.iaspacegrant.org/nasa-internships/"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://www.iaspacegrant.org/nasa-internships/"
+   },
+   "opening_date": {
+    "quote": "Deadline: March 1, 2027 10:59 p.",
+    "url": "https://www.iaspacegrant.org/nasa-internships/"
+   },
+   "deadline": {
+    "quote": "Deadline: March 1, 2027 10:59 p.",
+    "url": "https://www.iaspacegrant.org/nasa-internships/"
+   },
+   "funding": {
+    "quote": "Stipends for summer: $8,200 for undergraduates and $9,900 for graduate students.",
+    "url": "https://www.iaspacegrant.org/nasa-internships/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-iowa-space-grant-high-altitude-ballooning-internship",
+  "programme_id": "internship-iowa-space-grant-high-altitude-ballooning-internship",
+  "official_url": "https://www.iaspacegrant.org/high-altitude-ballooning-intern/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Deadline: February 20th, 2026 by 4:00 p.",
+    "url": "https://www.iaspacegrant.org/high-altitude-ballooning-intern/"
+   },
+   "last_deadline": {
+    "quote": "Deadline: February 20th, 2026 by 4:00 p.",
+    "url": "https://www.iaspacegrant.org/high-altitude-ballooning-intern/"
+   },
+   "programme_name": {
+    "quote": "Iowa Space Grant: High-Altitude Ballooning Internship",
+    "url": "https://www.iaspacegrant.org/high-altitude-ballooning-intern/"
+   },
+   "organizer": {
+    "quote": "Iowa Space Grant Consortium",
+    "url": "https://www.iaspacegrant.org/high-altitude-ballooning-intern/"
+   },
+   "official_url": {
+    "quote": "https://www.iaspacegrant.org/high-altitude-ballooning-intern/",
+    "url": "https://www.iaspacegrant.org/high-altitude-ballooning-intern/"
+   },
+   "funding": {
+    "quote": "A stipend of $8,200 will be awarded for the 10-week internship with proof of enrollment at an ISGC affiliate* and a minimum 3.0 GPA met with transcript verification from Fall 2025.",
+    "url": "https://www.iaspacegrant.org/high-altitude-ballooning-intern/"
+   },
+   "eligibility": {
+    "quote": "Full-time undergraduate enrollment at DMACC, Drake, ISU, Loras, Morningside, UI, UNI or Simpson at the time of application*.",
+    "url": "https://www.iaspacegrant.org/high-altitude-ballooning-intern/"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://app.smartsheet.com/b/form/019bb3f895e5791e80d80e0db9862b7d"
+   }
+  }
+ },
+ {
+  "source_id": "internship-iowa-space-grant-industry-internships",
+  "programme_id": "internship-iowa-space-grant-industry-internships",
+  "official_url": "https://www.iaspacegrant.org/industry-internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Deadline December 17th, 2025.",
+    "url": "https://www.iaspacegrant.org/industry-internships/"
+   },
+   "last_deadline": {
+    "quote": "Application Deadline December 17th, 2025.",
+    "url": "https://www.iaspacegrant.org/industry-internships/"
+   },
+   "programme_name": {
+    "quote": "Iowa Space Grant: Industry Internships",
+    "url": "https://www.iaspacegrant.org/industry-internships/"
+   },
+   "organizer": {
+    "quote": "Iowa Space Grant Consortium",
+    "url": "https://www.iaspacegrant.org/industry-internships/"
+   },
+   "official_url": {
+    "quote": "https://www.iaspacegrant.org/industry-internships/",
+    "url": "https://www.iaspacegrant.org/industry-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-iowa-space-grant-informal-stem-education-internship",
+  "programme_id": "internship-iowa-space-grant-informal-stem-education-internship",
+  "official_url": "https://www.iaspacegrant.org/informal-stem-education-internship/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline: January 15th, 2027 by 4:00 p.",
+    "url": "https://www.iaspacegrant.org/informal-stem-education-internship/"
+   },
+   "application": {
+    "quote": "APPLY NOW",
+    "url": "https://app.smartsheet.com/b/form/9d473a57fe6643d6a255c985a16796e3"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://app.smartsheet.com/b/form/9d473a57fe6643d6a255c985a16796e3"
+   },
+   "opening_date": {
+    "quote": "Deadline: January 15th, 2027 by 4:00 p.",
+    "url": "https://www.iaspacegrant.org/informal-stem-education-internship/"
+   },
+   "deadline": {
+    "quote": "Deadline: January 15th, 2027 by 4:00 p.",
+    "url": "https://www.iaspacegrant.org/informal-stem-education-internship/"
+   },
+   "funding": {
+    "quote": "A stipend of $6,560 will be awarded to selected interns for the 8-week internship.",
+    "url": "https://www.iaspacegrant.org/informal-stem-education-internship/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-iowa-space-grant-mission-moon-internship",
+  "programme_id": "internship-iowa-space-grant-mission-moon-internship",
+  "official_url": "https://www.iaspacegrant.org/mission-moon-internship/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline: January 15th, 2027 by 4:00 p.",
+    "url": "https://www.iaspacegrant.org/mission-moon-internship/"
+   },
+   "application": {
+    "quote": "APPLY NOW",
+    "url": "https://app.smartsheet.com/b/form/244653cb7c124db78e062ccb282206b9"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://app.smartsheet.com/b/form/244653cb7c124db78e062ccb282206b9"
+   },
+   "opening_date": {
+    "quote": "Deadline: January 15th, 2027 by 4:00 p.",
+    "url": "https://www.iaspacegrant.org/mission-moon-internship/"
+   },
+   "deadline": {
+    "quote": "Deadline: January 15th, 2027 by 4:00 p.",
+    "url": "https://www.iaspacegrant.org/mission-moon-internship/"
+   },
+   "funding": {
+    "quote": "A living allowance of $4,725 will be provided along with an education award of $1,956.35.",
+    "url": "https://www.iaspacegrant.org/mission-moon-internship/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Full-time undergraduate enrollment at DMACC, Drake, ISU, Loras, Morningside, UI, UNI, Coe College or Simpson at the time of application.",
+    "url": "https://www.iaspacegrant.org/mission-moon-internship/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-louisiana-space-grant-laspace-industry-internship-program",
+  "programme_id": "internship-louisiana-space-grant-laspace-industry-internship-program",
+  "official_url": "https://laspace.lsu.edu/laspace-industry-internship-program/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Period: Tuesday, March 31, 2026 \u2013 Friday, April 17, 2026.",
+    "url": "https://laspace.lsu.edu/laspace-industry-internship-program/"
+   },
+   "last_deadline": {
+    "quote": "Application Period: Tuesday, March 31, 2026 \u2013 Friday, April 17, 2026.",
+    "url": "https://laspace.lsu.edu/laspace-industry-internship-program/"
+   },
+   "programme_name": {
+    "quote": "Louisiana Space Grant: LaSPACE Industry Internship Program",
+    "url": "https://laspace.lsu.edu/laspace-industry-internship-program/"
+   },
+   "organizer": {
+    "quote": "Louisiana Space Grant Consortium",
+    "url": "https://laspace.lsu.edu/laspace-industry-internship-program/"
+   },
+   "official_url": {
+    "quote": "https://laspace.lsu.edu/laspace-industry-internship-program/",
+    "url": "https://laspace.lsu.edu/laspace-industry-internship-program/"
+   },
+   "eligibility": {
+    "quote": "Students enrolled in any institution of higher education in Louisiana, including community and technical colleges, will be eligible to apply for these internship opportunities.",
+    "url": "https://laspace.lsu.edu/laspace-industry-internship-program/"
+   },
+   "application_url": {
+    "quote": "LaSPACE Industry Internship Application Form Part 1",
+    "url": "https://lsu.formstack.com/forms/laspace_industryinternship_application_part1"
+   },
+   "funding": {
+    "quote": "These internships are not for course credit, do not cover tuition or tax expenses, and DO require you to perform a service (maintain the internship) in order to be paid your stipends.",
+    "url": "https://laspace.lsu.edu/laspace-faqs/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-maine-space-grant-nasa-center-internships",
+  "programme_id": "internship-maine-space-grant-nasa-center-internships",
+  "official_url": "https://msgc.org/students/internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We encourage students to apply early as internship positions decisions are made by NASA mentors on a rolling basis.",
+    "url": "https://msgc.org/students/internships/"
+   },
+   "application": {
+    "quote": "Internship Application Form 2027",
+    "url": "https://msgc.org/wp-content/uploads/2026/10/MSGC-WD-application-form-2027.pdf"
+   },
+   "application_url": {
+    "quote": "Internship Application Form 2027",
+    "url": "https://msgc.org/wp-content/uploads/2026/10/MSGC-WD-application-form-2027.pdf"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Our MERITS interns are paid a stipend for their six-week summer research experience.",
+    "url": "https://msgc.org/students/internships/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Students must be U.S citizens, residents of Maine and must be enrolled as a Junior at a Maine school to apply to this program.",
+    "url": "https://msgc.org/students/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-maryland-space-grant-internships",
+  "programme_id": "internship-maryland-space-grant-internships",
+  "official_url": "https://md.spacegrant.org/mdsgc-programs/internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://md.spacegrant.org/document-center/scholarship-application/",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The regular application period for 2026-2027 scholarships closed May 13.",
+    "url": "https://md.spacegrant.org/document-center/scholarship-application/"
+   },
+   "last_deadline": {
+    "quote": "The regular application period for 2026-2027 scholarships closed May 13.",
+    "url": "https://md.spacegrant.org/document-center/scholarship-application/"
+   },
+   "programme_name": {
+    "quote": "Maryland Space Grant: Internships",
+    "url": "https://md.spacegrant.org/document-center/scholarship-application/"
+   },
+   "organizer": {
+    "quote": "Maryland Space Grant Consortium",
+    "url": "https://md.spacegrant.org/document-center/scholarship-application/"
+   },
+   "official_url": {
+    "quote": "https://md.spacegrant.org/document-center/scholarship-application/",
+    "url": "https://md.spacegrant.org/document-center/scholarship-application/"
+   },
+   "eligibility": {
+    "quote": "For eligibility and awardee requirements, please see our Scholarship Information page.",
+    "url": "https://md.spacegrant.org/document-center/scholarship-application/"
+   },
+   "application_url": {
+    "quote": "Scholarship Application",
+    "url": "https://md.spacegrant.org/document-center/scholarship-application/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-maryland-space-grant-summer-exchange-internship-program",
+  "programme_id": "internship-maryland-space-grant-summer-exchange-internship-program",
+  "official_url": "https://md.spacegrant.org/maryland-space-grant-summer-exchange-internship-program/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "2026 Summer Exchange Internship Application.",
+    "url": "https://md.spacegrant.org/maryland-space-grant-summer-exchange-internship-program/"
+   },
+   "programme_name": {
+    "quote": "Maryland Space Grant: Summer Exchange Internship Program",
+    "url": "https://md.spacegrant.org/maryland-space-grant-summer-exchange-internship-program/"
+   },
+   "organizer": {
+    "quote": "Maryland Space Grant Consortium",
+    "url": "https://md.spacegrant.org/maryland-space-grant-summer-exchange-internship-program/"
+   },
+   "official_url": {
+    "quote": "https://md.spacegrant.org/maryland-space-grant-summer-exchange-internship-program/",
+    "url": "https://md.spacegrant.org/maryland-space-grant-summer-exchange-internship-program/"
+   },
+   "funding": {
+    "quote": "Interns work full time for 10 weeks and receive a stipend.",
+    "url": "https://md.spacegrant.org/maryland-space-grant-summer-exchange-internship-program/"
+   },
+   "eligibility": {
+    "quote": "A: Applicants must be U.S. citizens who are enrolled as full-time undergraduate students at MDSGC-affiliated institutions and will not graduate before the end of summer 2027.",
+    "url": "https://md.spacegrant.org/maryland-space-grant-summer-exchange-internship-program/"
+   },
+   "application_url": {
+    "quote": "Scholarship Application",
+    "url": "https://md.spacegrant.org/document-center/scholarship-application/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-montana-space-grant-internships",
+  "programme_id": "internship-montana-space-grant-internships",
+  "official_url": "https://spacegrant.montana.edu/student_research/internships.html",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are due February 28, 2027.",
+    "url": "https://spacegrant.montana.edu/student_research/internships.html"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://spacegrantmontana.submittable.com/submit/128187/internship"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://spacegrantmontana.submittable.com/submit/128187/internship"
+   },
+   "opening_date": {
+    "quote": "Applications are due February 28, 2027.",
+    "url": "https://spacegrant.montana.edu/student_research/internships.html"
+   },
+   "deadline": {
+    "quote": "Applications are due February 28, 2027.",
+    "url": "https://spacegrant.montana.edu/student_research/internships.html"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Must be an undergraduate student enrolled at one of the Montana Space Grant Consortium affiliated campuses at least a part-time (6 credits or more).",
+    "url": "https://spacegrant.montana.edu/student_research/internships.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-montana-space-grant-apprenticeships",
+  "programme_id": "internship-montana-space-grant-apprenticeships",
+  "official_url": "https://spacegrant.montana.edu/student_research/apprenticeships.html",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The MSGC Apprenticeship Program is an opportunity for Montana students working in",
+    "url": "https://spacegrant.montana.edu/student_research/apprenticeships.html"
+   },
+   "programme_name": {
+    "quote": "Montana Space Grant: Apprenticeships",
+    "url": "https://spacegrant.montana.edu/student_research/apprenticeships.html"
+   },
+   "organizer": {
+    "quote": "Montana Space Grant Consortium",
+    "url": "https://spacegrant.montana.edu/student_research/apprenticeships.html"
+   },
+   "official_url": {
+    "quote": "https://spacegrant.montana.edu/student_research/apprenticeships.html",
+    "url": "https://spacegrant.montana.edu/student_research/apprenticeships.html"
+   },
+   "eligibility": {
+    "quote": "Must be a student who is enrolled full-time.",
+    "url": "https://spacegrant.montana.edu/student_research/apprenticeships.html"
+   },
+   "application_url": {
+    "quote": "Apply for an Apprenticeship!",
+    "url": "https://spacegrantmontana.submittable.com/submit/129319/apprenticeship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-new-mexico-space-grant-nasa-internships",
+  "programme_id": "internship-new-mexico-space-grant-nasa-internships",
+  "official_url": "https://nmspacegrant.nmsu.edu/student-support/internships.html",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Research Initiation Grant (RIG) Postdoctoral Fellowship Opportunity Education Enhancement Grant Supported Research NASA Space Technology Graduate Research Opportunities.",
+    "url": "https://nmspacegrant.nmsu.edu/student-support/internships.html"
+   },
+   "programme_name": {
+    "quote": "New Mexico Space Grant: NASA Internships",
+    "url": "https://nmspacegrant.nmsu.edu/student-support/internships.html"
+   },
+   "organizer": {
+    "quote": "New Mexico Space Grant Consortium",
+    "url": "https://nmspacegrant.nmsu.edu/student-support/internships.html"
+   },
+   "official_url": {
+    "quote": "https://nmspacegrant.nmsu.edu/student-support/internships.html",
+    "url": "https://nmspacegrant.nmsu.edu/student-support/internships.html"
+   },
+   "eligibility": {
+    "quote": "The student must be a full-time graduate student and will be required to have a research topic and a faculty mentor to apply for the Graduate Research Scholarship.",
+    "url": "https://nmspacegrant.nmsu.edu/faq.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-north-dakota-space-grant-nasa-internships",
+  "programme_id": "internship-north-dakota-space-grant-nasa-internships",
+  "official_url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "How do I apply for NASA Internship funding through the NDSGC?",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html"
+   },
+   "programme_name": {
+    "quote": "North Dakota Space Grant: NASA Internships",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html"
+   },
+   "organizer": {
+    "quote": "North Dakota Space Grant Consortium",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html"
+   },
+   "official_url": {
+    "quote": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html"
+   },
+   "application_url": {
+    "quote": "Step 2: Apply with NDSGC",
+    "url": "https://ndspacegrant.submittable.com/submit/157714/ndsgc-nasa-internship-form"
+   }
+  }
+ },
+ {
+  "source_id": "internship-north-dakota-space-grant-industry-internships",
+  "programme_id": "internship-north-dakota-space-grant-industry-internships",
+  "official_url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "is limited to one NDSGC Industry Internship per degree program.",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html"
+   },
+   "programme_name": {
+    "quote": "North Dakota Space Grant: Industry Internships",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html"
+   },
+   "organizer": {
+    "quote": "North Dakota Space Grant Consortium",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html"
+   },
+   "official_url": {
+    "quote": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html"
+   },
+   "funding": {
+    "quote": "If you are employed at a STEM-relevant company and would like to work with a qualified and fully-funded North Dakota student intern, please reach out to the NDSGC team.",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-pennsylvania-space-grant-nasa-center-internship-program",
+  "programme_id": "internship-pennsylvania-space-grant-nasa-center-internship-program",
+  "official_url": "https://sites.psu.edu/paspacegrant/support/statewide-support/nasa-center-internship-program/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Current deadlines are:: Spring 2025: Aug 23, 2024.",
+    "url": "https://sites.psu.edu/paspacegrant/support/statewide-support/nasa-center-internship-program/"
+   },
+   "last_deadline": {
+    "quote": "Current deadlines are:: Spring 2025: Aug 23, 2024.",
+    "url": "https://sites.psu.edu/paspacegrant/support/statewide-support/nasa-center-internship-program/"
+   },
+   "programme_name": {
+    "quote": "Pennsylvania Space Grant: NASA Center Internship Program",
+    "url": "https://sites.psu.edu/paspacegrant/support/statewide-support/nasa-center-internship-program/"
+   },
+   "organizer": {
+    "quote": "Pennsylvania Space Grant Consortium",
+    "url": "https://sites.psu.edu/paspacegrant/support/statewide-support/nasa-center-internship-program/"
+   },
+   "official_url": {
+    "quote": "https://sites.psu.edu/paspacegrant/support/statewide-support/nasa-center-internship-program/",
+    "url": "https://sites.psu.edu/paspacegrant/support/statewide-support/nasa-center-internship-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-pennsylvania-space-grant-pa-space-grant-undergraduate-research-internship-program",
+  "programme_id": "internship-pennsylvania-space-grant-pa-space-grant-undergraduate-research-internship-program",
+  "official_url": "https://sites.psu.edu/paspacegrant/support/penn-state-university-park-support/pa-space-grant-undergraduate-research-internship-program/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "National NASA Space Grant Program.",
+    "url": "https://sites.psu.edu/paspacegrant/support/penn-state-university-park-support/pa-space-grant-undergraduate-research-internship-program/"
+   },
+   "programme_name": {
+    "quote": "Pennsylvania Space Grant: PA Space Grant Undergraduate Research Internship Program",
+    "url": "https://sites.psu.edu/paspacegrant/support/penn-state-university-park-support/pa-space-grant-undergraduate-research-internship-program/"
+   },
+   "organizer": {
+    "quote": "Pennsylvania Space Grant Consortium",
+    "url": "https://sites.psu.edu/paspacegrant/support/penn-state-university-park-support/pa-space-grant-undergraduate-research-internship-program/"
+   },
+   "official_url": {
+    "quote": "https://sites.psu.edu/paspacegrant/support/penn-state-university-park-support/pa-space-grant-undergraduate-research-internship-program/",
+    "url": "https://sites.psu.edu/paspacegrant/support/penn-state-university-park-support/pa-space-grant-undergraduate-research-internship-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-south-carolina-space-grant-the-ray-energy-resilience-project-internship-formerly-the-ray-green",
+  "programme_id": "internship-south-carolina-space-grant-the-ray-energy-resilience-project-internship-formerly-the-ray-green",
+  "official_url": "https://scspacegrant.charleston.edu/the-ray-green-technology-internship/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "All applications will be due by midnight on Monday, January 25, 2027.",
+    "url": "https://scspacegrant.charleston.edu/the-ray-green-technology-internship/"
+   },
+   "application": {
+    "quote": "The Ray Energy Resilience Internship application",
+    "url": "https://scspacegrant.charleston.edu/the-ray-green-technology-internship/"
+   },
+   "application_url": {
+    "quote": "The Ray Energy Resilience Internship application",
+    "url": "https://scspacegrant.charleston.edu/the-ray-green-technology-internship/"
+   },
+   "opening_date": {
+    "quote": "All applications will be due by midnight on Monday, January 25, 2027.",
+    "url": "https://scspacegrant.charleston.edu/the-ray-green-technology-internship/"
+   },
+   "deadline": {
+    "quote": "All applications will be due by midnight on Monday, January 25, 2027.",
+    "url": "https://scspacegrant.charleston.edu/the-ray-green-technology-internship/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Eligibility: Undergraduate or graduate student affiliated with a SC Space Grant Consortium School.",
+    "url": "https://scspacegrant.charleston.edu/the-ray-green-technology-internship/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-south-carolina-space-grant-nasa-student-internships",
+  "programme_id": "internship-south-carolina-space-grant-nasa-student-internships",
+  "official_url": "https://scspacegrant.charleston.edu/nasainternships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Summer, OSTEM Internships applications deadline: Friday, February 27, 2026, 11:59 p.",
+    "url": "https://scspacegrant.charleston.edu/nasainternships/"
+   },
+   "deadline": {
+    "quote": "Summer, OSTEM Internships applications deadline: Friday, February 27, 2026, 11:59 p.",
+    "url": "https://scspacegrant.charleston.edu/nasainternships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-vermont-space-grant-nasa-internships-and-other-programs",
+  "programme_id": "internship-vermont-space-grant-nasa-internships-and-other-programs",
+  "official_url": "https://www.uvm.edu/spacegrant/nasa-internships-and-other-programs",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "RockOn Workshop (applications open now).",
+    "url": "https://www.uvm.edu/spacegrant/nasa-internships-and-other-programs"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-wisconsin-space-grant-wisconsin-internships",
+  "programme_id": "internship-wisconsin-space-grant-wisconsin-internships",
+  "official_url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Claire is the recipient of a WSGC Graduate and Professional Research Fellowship and is currently a Ph.",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/"
+   },
+   "programme_name": {
+    "quote": "Wisconsin Space Grant: Wisconsin Internships",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/"
+   },
+   "organizer": {
+    "quote": "Wisconsin Space Grant Consortium",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/"
+   },
+   "official_url": {
+    "quote": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/"
+   },
+   "funding": {
+    "quote": "Each year, WSGC awards $25,000 to Wisconsin companies providing a 1:1 Industry Internship Award.",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://wsgc.carthage.edu/apps/account/signup/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-wisconsin-space-grant-nasa-academy-center-internships",
+  "programme_id": "internship-wisconsin-space-grant-nasa-academy-center-internships",
+  "official_url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {},
+   "last_deadline": {},
+   "programme_name": {
+    "quote": "Wisconsin Space Grant: NASA Academy/Center Internships",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/"
+   },
+   "organizer": {
+    "quote": "Wisconsin Space Grant Consortium",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/"
+   },
+   "official_url": {
+    "quote": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/"
+   },
+   "eligibility": {
+    "quote": "Be a U.S. citizen or U.S. national.",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://wsgc.carthage.edu/apps/account/signup/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-wyoming-space-grant-nasa-center-summer-internships",
+  "programme_id": "internship-wyoming-space-grant-nasa-center-summer-internships",
+  "official_url": "https://wyomingspacegrant.org/collegeprograms/nasa-student-internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Summer 2026 Deadline: FEBRUARY 27, 2026 (CLOSED).",
+    "url": "https://wyomingspacegrant.org/collegeprograms/nasa-student-internships/"
+   },
+   "last_deadline": {
+    "quote": "Summer 2026 Deadline: FEBRUARY 27, 2026 (CLOSED).",
+    "url": "https://wyomingspacegrant.org/collegeprograms/nasa-student-internships/"
+   },
+   "programme_name": {
+    "quote": "Wyoming Space Grant: NASA Center Summer Internships",
+    "url": "https://wyomingspacegrant.org/collegeprograms/nasa-student-internships/"
+   },
+   "organizer": {
+    "quote": "Wyoming Space Grant Consortium",
+    "url": "https://wyomingspacegrant.org/collegeprograms/nasa-student-internships/"
+   },
+   "official_url": {
+    "quote": "https://wyomingspacegrant.org/collegeprograms/nasa-student-internships/",
+    "url": "https://wyomingspacegrant.org/collegeprograms/nasa-student-internships/"
+   },
+   "funding": {
+    "quote": "Funding for summer internships is $8,200 for undergraduates and $9,900 for graduate students.",
+    "url": "https://wyomingspacegrant.org/collegeprograms/nasa-student-internships/"
+   },
+   "eligibility": {
+    "quote": "Students must be U.S. citizens, unless otherwise noted.",
+    "url": "https://wyomingspacegrant.org/collegeprograms/nasa-student-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-illinois-indiana-sea-grant-great-lakes-undergraduate-internship",
+  "programme_id": "internship-illinois-indiana-sea-grant-great-lakes-undergraduate-internship",
+  "official_url": "https://iiseagrant.org/careers/summer-internship-program/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application materials are due by January 11, 2027.",
+    "url": "https://iiseagrant.org/careers/summer-internship-program/"
+   },
+   "application": {
+    "quote": "Apply now for the 2027 Sea Grant Knauss Fellowship",
+    "url": "https://iiseagrant.org/apply-now-for-the-2027-sea-grant-knauss-fellowship/"
+   },
+   "application_url": {
+    "quote": "Apply now for the 2027 Sea Grant Knauss Fellowship",
+    "url": "https://iiseagrant.org/apply-now-for-the-2027-sea-grant-knauss-fellowship/"
+   },
+   "opening_date": {
+    "quote": "Application materials are due by January 11, 2027.",
+    "url": "https://iiseagrant.org/careers/summer-internship-program/"
+   },
+   "deadline": {
+    "quote": "Application materials are due by January 11, 2027.",
+    "url": "https://iiseagrant.org/careers/summer-internship-program/"
+   },
+   "funding": {
+    "quote": "IISG plans to award successful projects up to $200,000 per project ($100,000 per year) with a 50% non-federal match requirement.",
+    "url": "https://iiseagrant.org/research/funding-opportunities/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Undergraduates currently enrolled in any 2- or 4-year accredited U.S. community college, college, or university are eligible.",
+    "url": "https://iiseagrant.org/careers/summer-internship-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-maryland-sea-grant-community-college-research-internship",
+  "programme_id": "internship-maryland-sea-grant-community-college-research-internship",
+  "official_url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/community-college-research-internship",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The deadline for best consideration is March 20.",
+    "url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/community-college-research-internship"
+   },
+   "application": {
+    "quote": "Apply here",
+    "url": "https://www.mdsg.umd.edu/start-funds-program-development"
+   },
+   "application_url": {
+    "quote": "Apply here",
+    "url": "https://www.mdsg.umd.edu/start-funds-program-development"
+   },
+   "opening_date": {
+    "quote": "The deadline for best consideration is March 20.",
+    "url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/community-college-research-internship"
+   },
+   "deadline": {
+    "quote": "The deadline for best consideration is March 20.",
+    "url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/community-college-research-internship"
+   },
+   "funding": {
+    "quote": "Each research intern will receive a $700/week stipend.",
+    "url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/community-college-research-internship"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Students that have completed their associate\u2019s degree and are transitioning to a bachelor\u2019s program are eligible.",
+    "url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/community-college-research-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-maryland-sea-grant-undergraduate-multimedia-internship",
+  "programme_id": "internship-maryland-sea-grant-undergraduate-multimedia-internship",
+  "official_url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/multimedia-internship",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Fellowship Experiences: A Students' Blog.",
+    "url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/multimedia-internship"
+   },
+   "programme_name": {
+    "quote": "Maryland Sea Grant Undergraduate Multimedia Internship",
+    "url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/multimedia-internship"
+   },
+   "organizer": {
+    "quote": "Maryland Sea Grant",
+    "url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/multimedia-internship"
+   },
+   "official_url": {
+    "quote": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/multimedia-internship",
+    "url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/multimedia-internship"
+   },
+   "eligibility": {
+    "quote": "A century ago, Smithville had more than 100 residents.",
+    "url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/multimedia-internship"
+   },
+   "application_url": {
+    "quote": "Apply here",
+    "url": "https://www.mdsg.umd.edu/start-funds-program-development"
+   }
+  }
+ },
+ {
+  "source_id": "internship-maryland-sea-grant-science-illustration-internship",
+  "programme_id": "internship-maryland-sea-grant-science-illustration-internship",
+  "official_url": "https://www.mdsg.umd.edu/education/science-illustration-internship",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are due Monday, March 30, 2026.",
+    "url": "https://www.mdsg.umd.edu/education/science-illustration-internship"
+   },
+   "last_deadline": {
+    "quote": "Applications are due Monday, March 30, 2026.",
+    "url": "https://www.mdsg.umd.edu/education/science-illustration-internship"
+   },
+   "programme_name": {
+    "quote": "Maryland Sea Grant Science Illustration Internship",
+    "url": "https://www.mdsg.umd.edu/education/science-illustration-internship"
+   },
+   "organizer": {
+    "quote": "Maryland Sea Grant",
+    "url": "https://www.mdsg.umd.edu/education/science-illustration-internship"
+   },
+   "official_url": {
+    "quote": "https://www.mdsg.umd.edu/education/science-illustration-internship",
+    "url": "https://www.mdsg.umd.edu/education/science-illustration-internship"
+   },
+   "funding": {
+    "quote": "This internship will support an intern for up to three months and includes a $4,000 stipend per month.",
+    "url": "https://www.mdsg.umd.edu/education/science-illustration-internship"
+   },
+   "eligibility": {
+    "quote": "We are looking for a student or recent graduate of a graduate- or undergraduate-level scientific illustration, design, and fine arts program.",
+    "url": "https://www.mdsg.umd.edu/education/science-illustration-internship"
+   },
+   "application_url": {
+    "quote": "Apply here",
+    "url": "https://www.mdsg.umd.edu/start-funds-program-development"
+   }
+  }
+ },
+ {
+  "source_id": "internship-maryland-sea-grant-community-engaged-internship",
+  "programme_id": "internship-maryland-sea-grant-community-engaged-internship",
+  "official_url": "https://www.mdsg.umd.edu/cei-program",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are due Monday, March 30, 2026.",
+    "url": "https://www.mdsg.umd.edu/cei-program"
+   },
+   "last_deadline": {
+    "quote": "Applications are due Monday, March 30, 2026.",
+    "url": "https://www.mdsg.umd.edu/cei-program"
+   },
+   "programme_name": {
+    "quote": "Maryland Sea Grant Community Engaged Internship",
+    "url": "https://www.mdsg.umd.edu/cei-program"
+   },
+   "organizer": {
+    "quote": "Maryland Sea Grant",
+    "url": "https://www.mdsg.umd.edu/cei-program"
+   },
+   "official_url": {
+    "quote": "https://www.mdsg.umd.edu/cei-program",
+    "url": "https://www.mdsg.umd.edu/cei-program"
+   },
+   "funding": {
+    "quote": "The 10-week internship includes a stipend of $700 per week.",
+    "url": "https://www.mdsg.umd.edu/cei-program"
+   },
+   "eligibility": {
+    "quote": "You must be a current undergraduate from a Maryland or District of Columbia college or university seeking a degree in natural, social, or environmental sciences, environmental policy, or communications/writing fields.",
+    "url": "https://www.mdsg.umd.edu/cei-program"
+   },
+   "application_url": {
+    "quote": "Apply here",
+    "url": "https://www.mdsg.umd.edu/start-funds-program-development"
+   }
+  }
+ },
+ {
+  "source_id": "internship-maryland-sea-grant-science-management-and-policy-internship",
+  "programme_id": "internship-maryland-sea-grant-science-management-and-policy-internship",
+  "official_url": "https://www.mdsg.umd.edu/topics/science-management-and-policy-internship",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are closed for this position.",
+    "url": "https://www.mdsg.umd.edu/topics/science-management-and-policy-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-minnesota-sea-grant-undergraduate-internships",
+  "programme_id": "internship-minnesota-sea-grant-undergraduate-internships",
+  "official_url": "https://seagrant.umn.edu/student-opportunities/mnsg-undergrad-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application deadline: November 29, 2026.",
+    "url": "https://seagrant.umn.edu/student-opportunities/mnsg-undergrad-internships"
+   },
+   "last_deadline": {
+    "quote": "Application deadline: November 29, 2026.",
+    "url": "https://seagrant.umn.edu/student-opportunities/mnsg-undergrad-internships"
+   },
+   "programme_name": {
+    "quote": "Minnesota Sea Grant Undergraduate Internships",
+    "url": "https://seagrant.umn.edu/student-opportunities/mnsg-undergrad-internships"
+   },
+   "organizer": {
+    "quote": "Minnesota Sea Grant",
+    "url": "https://seagrant.umn.edu/student-opportunities/mnsg-undergrad-internships"
+   },
+   "official_url": {
+    "quote": "https://seagrant.umn.edu/student-opportunities/mnsg-undergrad-internships",
+    "url": "https://seagrant.umn.edu/student-opportunities/mnsg-undergrad-internships"
+   },
+   "application_url": {
+    "quote": "Paid Summer Internship on Lake Superior | Apply by May 1",
+    "url": "https://seagrant.umn.edu/articles/2026-water-safety-intern"
+   },
+   "funding": {
+    "quote": "Minnesota Sea Grant (MNSG) offers fast-track and/or program development grants of up to $10,000 for projects of up to six months in duration (cost-share or match not required).",
+    "url": "https://seagrant.umn.edu/research/research-funding-opportunities"
+   }
+  }
+ },
+ {
+  "source_id": "internship-oregon-sea-grant-oregon-applied-sustainability-internships-oasis",
+  "programme_id": "internship-oregon-sea-grant-oregon-applied-sustainability-internships-oasis",
+  "official_url": "https://seagrant.oregonstate.edu/oasis",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://seagrant.oregonstate.edu/oasis/oasis-students",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Please check back in January for 2027 program information.",
+    "url": "https://seagrant.oregonstate.edu/oasis/oasis-students"
+   },
+   "application": {
+    "quote": "2026 Application form >>",
+    "url": "https://seagrant.oregonstate.edu/oasis/oasis-students"
+   },
+   "application_url": {
+    "quote": "2026 Application form >>",
+    "url": "https://seagrant.oregonstate.edu/oasis/oasis-students"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Internships are open to college students in Oregon who are in their junior or senior year, or those pursuing graduate or advanced undergraduate studies.",
+    "url": "https://seagrant.oregonstate.edu/oasis/oasis-students"
+   }
+  }
+ },
+ {
+  "source_id": "internship-guam-sea-grant-internships",
+  "programme_id": "internship-guam-sea-grant-internships",
+  "official_url": "https://seagrant.uog.edu/internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply via eSeaGrant.",
+    "url": "https://seagrant.uog.edu/internships/"
+   },
+   "programme_name": {
+    "quote": "Guam Sea Grant Internships",
+    "url": "https://seagrant.uog.edu/internships/"
+   },
+   "organizer": {
+    "quote": "University of Guam Sea Grant",
+    "url": "https://seagrant.uog.edu/internships/"
+   },
+   "official_url": {
+    "quote": "https://seagrant.uog.edu/internships/",
+    "url": "https://seagrant.uog.edu/internships/"
+   },
+   "eligibility": {
+    "quote": "Students must be current or former residents of Micronesia (including Guam).",
+    "url": "https://seagrant.uog.edu/internships/"
+   },
+   "application_url": {
+    "quote": "Apply via eSeaGrant",
+    "url": "https://eseagrant.uog.edu/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-fda-research-participation-program",
+  "programme_id": "internship-fda-research-participation-program",
+  "official_url": "https://orise.orau.gov/fda/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Research Participation Program at the U.",
+    "url": "https://orise.orau.gov/fda/"
+   },
+   "programme_name": {
+    "quote": "FDA Research Participation Program",
+    "url": "https://orise.orau.gov/fda/"
+   },
+   "organizer": {
+    "quote": "U.S. Food and Drug Administration via ORISE",
+    "url": "https://orise.orau.gov/fda/"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/fda/",
+    "url": "https://orise.orau.gov/fda/"
+   },
+   "funding": {
+    "quote": "Stipend: Participants receive a monthly stipend to help defray living and other expenses during the appointment.",
+    "url": "https://orise.orau.gov/fda/"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in an accredited U.S. pre-college, college or university pursuing a degree in a science, technology, engineering or math (STEM), and must maintain satisfactory progress in academic coursework.",
+    "url": "https://orise.orau.gov/fda/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nih-research-participation-program",
+  "programme_id": "internship-nih-research-participation-program",
+  "official_url": "https://orise.orau.gov/nih/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The NIH Participation Programs provide opportunities for students, postgraduates, and full-time faculty (from U.",
+    "url": "https://orise.orau.gov/nih/"
+   },
+   "programme_name": {
+    "quote": "NIH Research Participation Program",
+    "url": "https://orise.orau.gov/nih/"
+   },
+   "organizer": {
+    "quote": "National Institutes of Health via ORISE",
+    "url": "https://orise.orau.gov/nih/"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/nih/",
+    "url": "https://orise.orau.gov/nih/"
+   },
+   "funding": {
+    "quote": "You will receive a monthly stipend to help defray living and other expenses during the appointment.",
+    "url": "https://orise.orau.gov/nih/"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in an accredited U.S. pre-college, college or university pursuing a degree in a science, technology, engineering, or mathematics (STEM), or another discipline relevant to the NIH mission.",
+    "url": "https://orise.orau.gov/nih/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-dhs-transportation-security-laboratory-visiting-scientist-program",
+  "programme_id": "internship-dhs-transportation-security-laboratory-visiting-scientist-program",
+  "official_url": "https://orise.orau.gov/tsl/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Transportation Security Laboratory Visiting Scientist Program.",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "programme_name": {
+    "quote": "DHS Transportation Security Laboratory Visiting Scientist Program",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "organizer": {
+    "quote": "Department of Homeland Security via ORISE",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/tsl/",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "funding": {
+    "quote": "Stipend: Participants receive a monthly stipend to help defray living and other expenses during the appointment.",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "eligibility": {
+    "quote": "To be considered for any opportunity with the TSL, you must be a sole U.S. citizen at the time of application.",
+    "url": "https://orise.orau.gov/tsl/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nsf-national-center-for-science-and-engineering-statistics-research-participation",
+  "programme_id": "internship-nsf-national-center-for-science-and-engineering-statistics-research-participation",
+  "official_url": "https://orise.orau.gov/ncses/index.html",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The National Science Foundation National Center for Science and Engineering Statistics Research Ambassadors Program.",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   },
+   "programme_name": {
+    "quote": "NSF National Center for Science and Engineering Statistics Research Participation Program",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   },
+   "organizer": {
+    "quote": "National Science Foundation via ORISE",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/ncses/index.html",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   },
+   "funding": {
+    "quote": "Stipend: Participants receive a monthly stipend to help defray living and other expenses during the appointment.",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in an accredited U.S. pre-college, college or university pursuing a degree in a science, technology, engineering or math (STEM), and must maintain satisfactory progress towards the completion of a degree.",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-dod-research-participation-programs-via-orise",
+  "programme_id": "internship-dod-research-participation-programs-via-orise",
+  "official_url": "https://orise.orau.gov/dodprograms/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "ORISE Research Participation Program at the U.",
+    "url": "https://orise.orau.gov/dodprograms/"
+   },
+   "programme_name": {
+    "quote": "DoD Research Participation Programs via ORISE",
+    "url": "https://orise.orau.gov/dodprograms/"
+   },
+   "organizer": {
+    "quote": "U.S. Department of Defense via ORISE",
+    "url": "https://orise.orau.gov/dodprograms/"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/dodprograms/",
+    "url": "https://orise.orau.gov/dodprograms/"
+   },
+   "funding": {
+    "quote": "Stipend: Participants receive a monthly stipend to help defray living and other expenses during the appointment.",
+    "url": "https://orise.orau.gov/dodprograms/"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in an accredited U.S. college or university pursuing a degree in science, technology, engineering or math (STEM), and must maintain satisfactory progress in academic coursework.",
+    "url": "https://orise.orau.gov/dodprograms/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nasa-fellowships",
+  "programme_id": "internship-nasa-fellowships",
+  "official_url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-fellowships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "NASA MUREP Fellowships, administered through NASA\u2019s Office of STEM Engagement (OSTEM), provides graduate students with opportunities to advance their academic and professional development while contributing to NASA\u2019s missions.",
+    "url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-fellowships/"
+   },
+   "programme_name": {
+    "quote": "NASA Fellowships",
+    "url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-fellowships/"
+   },
+   "organizer": {
+    "quote": "NASA",
+    "url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-fellowships/"
+   },
+   "official_url": {
+    "quote": "https://www.nasa.gov/learning-resources/internship-programs/nasa-fellowships/",
+    "url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-fellowships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nasa-international-internship-opportunities-for-students",
+  "programme_id": "internship-nasa-international-internship-opportunities-for-students",
+  "official_url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-international-intern-opportunities-for-students/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "NOTICE: The International Internship (I2) program is not being offered at this time.",
+    "url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-international-intern-opportunities-for-students/"
+   },
+   "programme_name": {
+    "quote": "NASA International Internship Opportunities for Students",
+    "url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-international-intern-opportunities-for-students/"
+   },
+   "organizer": {
+    "quote": "NASA",
+    "url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-international-intern-opportunities-for-students/"
+   },
+   "official_url": {
+    "quote": "https://www.nasa.gov/learning-resources/internship-programs/nasa-international-intern-opportunities-for-students/",
+    "url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-international-intern-opportunities-for-students/"
+   },
+   "eligibility": {
+    "quote": "International students are encouraged to participate in select NASA student challenges and citizen science projects.",
+    "url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-international-intern-opportunities-for-students/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nist-internship-program",
+  "programme_id": "internship-nist-internship-program",
+  "official_url": "https://www.nist.gov/careers/student-opportunities/internship-program",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Congressionally Identified Project Program (CIPP).",
+    "url": "https://www.nist.gov/careers/student-opportunities/internship-program"
+   },
+   "programme_name": {
+    "quote": "NIST Internship Program",
+    "url": "https://www.nist.gov/careers/student-opportunities/internship-program"
+   },
+   "organizer": {
+    "quote": "NIST",
+    "url": "https://www.nist.gov/careers/student-opportunities/internship-program"
+   },
+   "official_url": {
+    "quote": "https://www.nist.gov/careers/student-opportunities/internship-program",
+    "url": "https://www.nist.gov/careers/student-opportunities/internship-program"
+   },
+   "eligibility": {
+    "quote": "Must be at least 16 years of age.",
+    "url": "https://www.nist.gov/careers/student-opportunities/internship-program"
+   },
+   "application_url": {
+    "quote": "Applying for Jobs \u2013 Required Forms",
+    "url": "https://www.nist.gov/careers/applying-jobs-required-forms"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nist-recent-graduates-program",
+  "programme_id": "internship-nist-recent-graduates-program",
+  "official_url": "https://www.nist.gov/careers/student-opportunities/recent-graduates-program",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Congressionally Identified Project Program (CIPP).",
+    "url": "https://www.nist.gov/careers/student-opportunities/recent-graduates-program"
+   },
+   "programme_name": {
+    "quote": "NIST Recent Graduates Program",
+    "url": "https://www.nist.gov/careers/student-opportunities/recent-graduates-program"
+   },
+   "organizer": {
+    "quote": "NIST",
+    "url": "https://www.nist.gov/careers/student-opportunities/recent-graduates-program"
+   },
+   "official_url": {
+    "quote": "https://www.nist.gov/careers/student-opportunities/recent-graduates-program",
+    "url": "https://www.nist.gov/careers/student-opportunities/recent-graduates-program"
+   },
+   "eligibility": {
+    "quote": "Have completed a qualifying degree or certificate program within the past two years.",
+    "url": "https://www.nist.gov/careers/student-opportunities/recent-graduates-program"
+   },
+   "application_url": {
+    "quote": "Applying for Jobs \u2013 Required Forms",
+    "url": "https://www.nist.gov/careers/applying-jobs-required-forms"
+   }
+  }
+ },
+ {
+  "source_id": "internship-national-park-service-build-up-technical-internship",
+  "programme_id": "internship-national-park-service-build-up-technical-internship",
+  "official_url": "https://www.nps.gov/orgs/1098/build-up-internship.htm",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications Open December-March.",
+    "url": "https://www.nps.gov/orgs/1098/build-up-internship.htm"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://www.nps.gov/orgs/1098/build-up-internship.htm"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://www.nps.gov/orgs/1098/build-up-internship.htm"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Interns will also receive a professional development stipend.",
+    "url": "https://www.nps.gov/orgs/1098/build-up-internship.htm"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Undergraduate students, graduate students, and recent graduates (up to 2 years post-graduation).",
+    "url": "https://www.nps.gov/orgs/1098/build-up-internship.htm"
+   }
+  }
+ },
+ {
+  "source_id": "internship-national-park-service-gis-internship-program",
+  "programme_id": "internship-national-park-service-gis-internship-program",
+  "official_url": "https://www.nps.gov/subjects/gisandmapping/nps-gis-internship-program.htm",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "A photo collage of the interns from the GIS youth intern program.",
+    "url": "https://www.nps.gov/subjects/gisandmapping/nps-gis-internship-program.htm"
+   },
+   "programme_name": {
+    "quote": "National Park Service GIS Internship Program",
+    "url": "https://www.nps.gov/subjects/gisandmapping/nps-gis-internship-program.htm"
+   },
+   "organizer": {
+    "quote": "National Park Service",
+    "url": "https://www.nps.gov/subjects/gisandmapping/nps-gis-internship-program.htm"
+   },
+   "official_url": {
+    "quote": "https://www.nps.gov/subjects/gisandmapping/nps-gis-internship-program.htm",
+    "url": "https://www.nps.gov/subjects/gisandmapping/nps-gis-internship-program.htm"
+   }
+  }
+ },
+ {
+  "source_id": "internship-odni-student-programs-and-internships",
+  "programme_id": "internship-odni-student-programs-and-internships",
+  "official_url": "https://www.intelligencecareers.gov/ODNI/students-and-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The VSFS is the world's longest-running remote internship program run by the U.",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   },
+   "programme_name": {
+    "quote": "ODNI Student Programs and Internships",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   },
+   "organizer": {
+    "quote": "Office of the Director of National Intelligence",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   },
+   "official_url": {
+    "quote": "https://www.intelligencecareers.gov/ODNI/students-and-internships",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   },
+   "eligibility": {
+    "quote": "You must be a U.S. citizen who\u2014at the time of the application\u2014holds a TS/SCI security clearance based on a Single Scope Background Investigation (SSBI) that was completed within the past five years.",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nga-student-programs-and-internships",
+  "programme_id": "internship-nga-student-programs-and-internships",
+  "official_url": "https://www.intelligencecareers.gov/NGA/students-and-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application period: August 1 - December 1 each year.",
+    "url": "https://www.intelligencecareers.gov/NGA/students-and-internships"
+   },
+   "last_deadline": {
+    "quote": "Application period: August 1 - December 1 each year.",
+    "url": "https://www.intelligencecareers.gov/NGA/students-and-internships"
+   },
+   "programme_name": {
+    "quote": "NGA Student Programs and Internships",
+    "url": "https://www.intelligencecareers.gov/NGA/students-and-internships"
+   },
+   "organizer": {
+    "quote": "National Geospatial-Intelligence Agency",
+    "url": "https://www.intelligencecareers.gov/NGA/students-and-internships"
+   },
+   "official_url": {
+    "quote": "https://www.intelligencecareers.gov/NGA/students-and-internships",
+    "url": "https://www.intelligencecareers.gov/NGA/students-and-internships"
+   },
+   "last_opening_date": {
+    "quote": "Application period: August 1 - December 1 each year.",
+    "url": "https://www.intelligencecareers.gov/NGA/students-and-internships"
+   },
+   "funding": {
+    "quote": "Benefits: You can receive a full scholarship, stipend for living expenses and a job in the federal government when you finish your degree.",
+    "url": "https://www.intelligencecareers.gov/NGA/students-and-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nsa-student-programs-and-internships",
+  "programme_id": "internship-nsa-student-programs-and-internships",
+  "official_url": "https://www.intelligencecareers.gov/NSA/students-and-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our student programs allow you to learn more about NSA, deepen your career field knowledge and collect a paycheck or scholarship money.",
+    "url": "https://www.intelligencecareers.gov/NSA/students-and-internships"
+   },
+   "programme_name": {
+    "quote": "NSA Student Programs and Internships",
+    "url": "https://www.intelligencecareers.gov/NSA/students-and-internships"
+   },
+   "organizer": {
+    "quote": "National Security Agency",
+    "url": "https://www.intelligencecareers.gov/NSA/students-and-internships"
+   },
+   "official_url": {
+    "quote": "https://www.intelligencecareers.gov/NSA/students-and-internships",
+    "url": "https://www.intelligencecareers.gov/NSA/students-and-internships"
+   },
+   "eligibility": {
+    "quote": "We may also offer paid time off, holiday and sick leave, subsidized housing assistance (if eligible) and travel reimbursement (if eligible).",
+    "url": "https://www.intelligencecareers.gov/NSA/students-and-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-dhs-office-of-intelligence-and-analysis-student-programs",
+  "programme_id": "internship-dhs-office-of-intelligence-and-analysis-student-programs",
+  "official_url": "https://www.intelligencecareers.gov/DHSIA/students-and-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "When and how do I apply?. The application period for the Internship Program is officially open! You can apply from July 6, 2023 until August 31, 2023..",
+    "url": "https://www.intelligencecareers.gov/DHSIA/students-and-internships"
+   },
+   "last_deadline": {
+    "quote": "When and how do I apply?. The application period for the Internship Program is officially open! You can apply from July 6, 2023 until August 31, 2023..",
+    "url": "https://www.intelligencecareers.gov/DHSIA/students-and-internships"
+   },
+   "programme_name": {
+    "quote": "DHS Office of Intelligence and Analysis Student Programs",
+    "url": "https://www.intelligencecareers.gov/DHSIA/students-and-internships"
+   },
+   "organizer": {
+    "quote": "DHS Office of Intelligence and Analysis",
+    "url": "https://www.intelligencecareers.gov/DHSIA/students-and-internships"
+   },
+   "official_url": {
+    "quote": "https://www.intelligencecareers.gov/DHSIA/students-and-internships",
+    "url": "https://www.intelligencecareers.gov/DHSIA/students-and-internships"
+   },
+   "last_opening_date": {
+    "quote": "When and how do I apply?. The application period for the Internship Program is officially open! You can apply from July 6, 2023 until August 31, 2023..",
+    "url": "https://www.intelligencecareers.gov/DHSIA/students-and-internships"
+   },
+   "eligibility": {
+    "quote": "Rising seniors are eligible to apply if they will be going directly on to graduate school.",
+    "url": "https://www.intelligencecareers.gov/DHSIA/students-and-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nro-student-programs-and-internships",
+  "programme_id": "internship-nro-student-programs-and-internships",
+  "official_url": "https://www.intelligencecareers.gov/NRO/students-and-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We offer students the opportunity to gain real-world experience through our internship programs.",
+    "url": "https://www.intelligencecareers.gov/NRO/students-and-internships"
+   },
+   "programme_name": {
+    "quote": "NRO Student Programs and Internships",
+    "url": "https://www.intelligencecareers.gov/NRO/students-and-internships"
+   },
+   "organizer": {
+    "quote": "National Reconnaissance Office",
+    "url": "https://www.intelligencecareers.gov/NRO/students-and-internships"
+   },
+   "official_url": {
+    "quote": "https://www.intelligencecareers.gov/NRO/students-and-internships",
+    "url": "https://www.intelligencecareers.gov/NRO/students-and-internships"
+   },
+   "eligibility": {
+    "quote": "If your test result is positive or you refuse to get tested, we will use this information to determine if you're eligible and may deny you employment.",
+    "url": "https://www.intelligencecareers.gov/NRO/application-process"
+   }
+  }
+ },
+ {
+  "source_id": "internship-dia-student-programs-and-internships",
+  "programme_id": "internship-dia-student-programs-and-internships",
+  "official_url": "https://www.intelligencecareers.gov/DIA/students-and-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "How to apply to student programs.",
+    "url": "https://www.intelligencecareers.gov/DIA/students-and-internships"
+   },
+   "programme_name": {
+    "quote": "DIA Student Programs and Internships",
+    "url": "https://www.intelligencecareers.gov/DIA/students-and-internships"
+   },
+   "organizer": {
+    "quote": "Defense Intelligence Agency",
+    "url": "https://www.intelligencecareers.gov/DIA/students-and-internships"
+   },
+   "official_url": {
+    "quote": "https://www.intelligencecareers.gov/DIA/students-and-internships",
+    "url": "https://www.intelligencecareers.gov/DIA/students-and-internships"
+   },
+   "application_cost": {
+    "quote": "The Free Application for Federal Student Aid (FAFSA) or a copy of last year's income tax return of your parent(s) or guardians.",
+    "url": "https://www.intelligencecareers.gov/DIA/students-and-internships"
+   },
+   "eligibility": {
+    "quote": "You must pursue a degree in science, technology, engineering, and mathematical (STEM) fields of study.",
+    "url": "https://www.intelligencecareers.gov/DIA/students-and-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-space-force-intelligence-student-programs-and-internships",
+  "programme_id": "internship-space-force-intelligence-student-programs-and-internships",
+  "official_url": "https://www.intelligencecareers.gov/USSF/students-and-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Space Force University Partnership Program.",
+    "url": "https://www.intelligencecareers.gov/USSF/students-and-internships"
+   },
+   "programme_name": {
+    "quote": "Space Force Intelligence Student Programs and Internships",
+    "url": "https://www.intelligencecareers.gov/USSF/students-and-internships"
+   },
+   "organizer": {
+    "quote": "U.S. Space Force",
+    "url": "https://www.intelligencecareers.gov/USSF/students-and-internships"
+   },
+   "official_url": {
+    "quote": "https://www.intelligencecareers.gov/USSF/students-and-internships",
+    "url": "https://www.intelligencecareers.gov/USSF/students-and-internships"
+   },
+   "funding": {
+    "quote": "The program offers the Student Loan Repayment Program, tuition assistance (not to exceed $900 per semester hour or $600 per quarter hour for non-STEM career fields), reimbursement for moving expenses and some locations offer a recruitment incentive.",
+    "url": "https://www.intelligencecareers.gov/USSF/students-and-internships"
+   },
+   "eligibility": {
+    "quote": "Review the job announcement and application requirements before uploading your resume.",
+    "url": "https://www.intelligencecareers.gov/USSF/application-process"
+   }
+  }
+ },
+ {
+  "source_id": "internship-army-intelligence-student-programs-and-internships",
+  "programme_id": "internship-army-intelligence-student-programs-and-internships",
+  "official_url": "https://www.intelligencecareers.gov/USA/students-and-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Student Intern Program is a paid summer internship that enables participants to explore the civilian workforce of the Army.",
+    "url": "https://www.intelligencecareers.gov/USA/students-and-internships"
+   },
+   "programme_name": {
+    "quote": "Army Intelligence Student Programs and Internships",
+    "url": "https://www.intelligencecareers.gov/USA/students-and-internships"
+   },
+   "organizer": {
+    "quote": "U.S. Army",
+    "url": "https://www.intelligencecareers.gov/USA/students-and-internships"
+   },
+   "official_url": {
+    "quote": "https://www.intelligencecareers.gov/USA/students-and-internships",
+    "url": "https://www.intelligencecareers.gov/USA/students-and-internships"
+   },
+   "funding": {
+    "quote": "Up to $10,000 towards tuition per academic year.",
+    "url": "https://www.intelligencecareers.gov/USA/students-and-internships"
+   },
+   "eligibility": {
+    "quote": "You may also be eligible for the SMART program if you're a current DoD employee enrolled in an undergraduate or graduate STEM program.",
+    "url": "https://www.intelligencecareers.gov/USA/students-and-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-netl-internship-and-fellowship-programs",
+  "programme_id": "internship-netl-internship-and-fellowship-programs",
+  "official_url": "https://netl.doe.gov/education/internship",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Internship & Fellowship Programs STEM Education and Outreach.",
+    "url": "https://netl.doe.gov/education/internship"
+   },
+   "programme_name": {
+    "quote": "NETL Internship and Fellowship Programs",
+    "url": "https://netl.doe.gov/education/internship"
+   },
+   "organizer": {
+    "quote": "National Energy Technology Laboratory",
+    "url": "https://netl.doe.gov/education/internship"
+   },
+   "official_url": {
+    "quote": "https://netl.doe.gov/education/internship",
+    "url": "https://netl.doe.gov/education/internship"
+   },
+   "eligibility": {
+    "quote": "Eligibility: Postdoctoral graduates from regionally accredited college/university who received their doctorate within the last five years.",
+    "url": "https://netl.doe.gov/education/internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ames-national-laboratory-metallic-internship-program",
+  "programme_id": "internship-ames-national-laboratory-metallic-internship-program",
+  "official_url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "METALLIC Internship Program at Ames National Laboratory.",
+    "url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory"
+   },
+   "programme_name": {
+    "quote": "Ames National Laboratory METALLIC Internship Program",
+    "url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory"
+   },
+   "organizer": {
+    "quote": "Ames National Laboratory",
+    "url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory"
+   },
+   "official_url": {
+    "quote": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory",
+    "url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory"
+   },
+   "application_url": {
+    "quote": "Apply to the METALLIC Internship Program at Ames National Laboratory!",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLScQV3tUDI2gfz_6CHEJIt5g036YPVmIzFpPDHcQW5sGSSbn4A/viewform?usp=publish-editor"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ames-national-laboratory-suli",
+  "programme_id": "internship-ames-national-laboratory-suli",
+  "official_url": "https://www.ameslab.gov/education-programs/science-undergraduate-laboratory-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are due Jan 6, 2027 at 5 p.",
+    "url": "https://www.ameslab.gov/education-programs/science-undergraduate-laboratory-internships"
+   },
+   "application": {
+    "quote": "Click here to apply",
+    "url": "https://www.ameslab.gov/education-programs/science-undergraduate-laboratory-internships"
+   },
+   "application_url": {
+    "quote": "Click here to apply",
+    "url": "https://www.ameslab.gov/education-programs/science-undergraduate-laboratory-internships"
+   },
+   "opening_date": {
+    "quote": "Applications are due Jan 6, 2027 at 5 p.",
+    "url": "https://www.ameslab.gov/education-programs/science-undergraduate-laboratory-internships"
+   },
+   "deadline": {
+    "quote": "Applications are due Jan 6, 2027 at 5 p.",
+    "url": "https://www.ameslab.gov/education-programs/science-undergraduate-laboratory-internships"
+   },
+   "funding": {
+    "quote": "Participating SULI students receive a stipend of $650 per week.",
+    "url": "https://www.ameslab.gov/education-programs/science-undergraduate-laboratory-internships"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Before the application submission deadline, all faculty applicants must submit a research project proposal that is co-developed with the research staff located at the host DOE laboratory.",
+    "url": "https://www.ameslab.gov/education-programs/faq-interns-and-visiting-faculty"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ames-national-laboratory-community-college-internships",
+  "programme_id": "internship-ames-national-laboratory-community-college-internships",
+  "official_url": "https://www.ameslab.gov/education-programs/community-college-internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are due Jan 6, 2027 at 5 p.",
+    "url": "https://www.ameslab.gov/education-programs/community-college-internships"
+   },
+   "application": {
+    "quote": "Click here to apply",
+    "url": "https://www.ameslab.gov/education-programs/community-college-internships"
+   },
+   "application_url": {
+    "quote": "Click here to apply",
+    "url": "https://www.ameslab.gov/education-programs/community-college-internships"
+   },
+   "opening_date": {
+    "quote": "Applications are due Jan 6, 2027 at 5 p.",
+    "url": "https://www.ameslab.gov/education-programs/community-college-internships"
+   },
+   "deadline": {
+    "quote": "Applications are due Jan 6, 2027 at 5 p.",
+    "url": "https://www.ameslab.gov/education-programs/community-college-internships"
+   },
+   "funding": {
+    "quote": "Participating CCI students receive a stipend of $650 per week.",
+    "url": "https://www.ameslab.gov/education-programs/community-college-internships"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Before the application submission deadline, all faculty applicants must submit a research project proposal that is co-developed with the research staff located at the host DOE laboratory.",
+    "url": "https://www.ameslab.gov/education-programs/faq-interns-and-visiting-faculty"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adobe-com-d063cf",
+  "programme_id": "internship_programmes-bench-www-adobe-com-d063cf",
+  "official_url": "https://www.adobe.com/careers/university.html",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-fbijobs-gov-d295b1",
+  "programme_id": "internship_programmes-bench-www-fbijobs-gov-d295b1",
+  "official_url": "https://www.fbijobs.gov/students-and-graduates",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications Are Closed.",
+    "url": "https://www.fbijobs.gov/students-and-graduates"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-si-edu-d84b4a",
+  "programme_id": "internship_programmes-bench-www-si-edu-d84b4a",
+  "official_url": "https://www.si.edu/ofi/intern",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unesco-org-f46be9",
+  "programme_id": "internship_programmes-bench-www-unesco-org-f46be9",
+  "official_url": "https://www.unesco.org/en/careers",
+  "checked_at": "2026-12-16T07:25:22+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
  }
 ]
