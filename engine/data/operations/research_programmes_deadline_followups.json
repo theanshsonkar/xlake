@@ -148,17 +148,17 @@
  },
  "research-daad-rise-professional": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-18",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-daad-rise-worldwide": {
-  "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
-  "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/application-portal/"
+  "fail_count": 1
  },
  "research-doe-csgf": {
   "outcome": "not_found",
@@ -561,10 +561,23 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "research-iia-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-iiser-bhopal-internship-programme": {
   "outcome": "blocked",
   "checked_on": "2026-12-15",
   "retry_after": "2026-12-16",
+  "method": 2,
+  "fail_count": 1
+ },
+ "research-iiser-thiruvananthapuram-summer-visiting-students-programme": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "fail_count": 1
  },
@@ -574,6 +587,18 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "fail_count": 1
+ },
+ "research-iit-gandhinagar-summer-research-internship-program-srip": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-iit-ism-dhanbad-summer-research-internship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "research-iitk-surge": {
   "outcome": "found",

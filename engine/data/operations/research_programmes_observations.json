@@ -438158,5 +438158,1051 @@
    "international_eligibility": {},
    "eligibility": {}
   }
+ },
+ {
+  "source_id": "hub-research-www-cmi-ac-in-admissions-internships-php-3c84a4",
+  "programme_id": "research-hub-www-cmi-ac-in-admissions-internships-php-3c84a4",
+  "official_url": "https://www.cmi.ac.in/admissions/internships.php",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The deadline to apply for: Mathematics internships for summer 2027 is 30 November,",
+    "url": "https://www.cmi.ac.in/admissions/internships.php"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "The deadline to apply for: Mathematics internships for summer 2027 is 30 November,",
+    "url": "https://www.cmi.ac.in/admissions/internships.php"
+   },
+   "deadline": {
+    "quote": "The deadline to apply for: Mathematics internships for summer 2027 is 30 November,",
+    "url": "https://www.cmi.ac.in/admissions/internships.php"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Students should have a background in programming, and preferrably some exposure to algorithms and/or automata theory.",
+    "url": "https://www.cmi.ac.in/admissions/internships.php"
+   }
+  }
+ },
+ {
+  "source_id": "mbl-reu",
+  "programme_id": "research-mbl-reu",
+  "official_url": "https://www.mbl.edu/education/advanced-research-training-courses/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "daad-rise-worldwide",
+  "programme_id": "research-daad-rise-worldwide",
+  "official_url": "https://www.daad.de/rise/en/rise-worldwide/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "RISE stands for Research Internships in Science and Engineering.",
+    "url": "https://www.daad.de/rise/en/rise-worldwide/"
+   },
+   "programme_name": {
+    "quote": "DAAD RISE Worldwide",
+    "url": "https://www.daad.de/rise/en/rise-worldwide/"
+   },
+   "organizer": {
+    "quote": "DAAD",
+    "url": "https://www.daad.de/rise/en/rise-worldwide/"
+   },
+   "official_url": {
+    "quote": "https://www.daad.de/rise/en/rise-worldwide/",
+    "url": "https://www.daad.de/rise/en/rise-worldwide/"
+   },
+   "application_url": {
+    "quote": "RISE Germany \u2013 Application portal",
+    "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/application-portal/"
+   }
+  }
+ },
+ {
+  "source_id": "daad-rise-professional",
+  "programme_id": "research-daad-rise-professional",
+  "official_url": "https://www.daad.de/rise/en/rise-professional/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The program is open for students in the field of biology, chemistry, computer science, physics, earth science, engineering or a closely related field.",
+    "url": "https://www.daad.de/rise/en/rise-professional/"
+   },
+   "programme_name": {
+    "quote": "DAAD RISE Professional",
+    "url": "https://www.daad.de/rise/en/rise-professional/"
+   },
+   "organizer": {
+    "quote": "DAAD",
+    "url": "https://www.daad.de/rise/en/rise-professional/"
+   },
+   "official_url": {
+    "quote": "https://www.daad.de/rise/en/rise-professional/",
+    "url": "https://www.daad.de/rise/en/rise-professional/"
+   },
+   "eligibility": {
+    "quote": "Undergraduates who are RISE Germany alumni are also eligible.",
+    "url": "https://www.daad.de/rise/en/rise-professional/"
+   },
+   "application_url": {
+    "quote": "RISE Germany \u2013 Application portal",
+    "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/application-portal/"
+   }
+  }
+ },
+ {
+  "source_id": "era-cambridge",
+  "programme_id": "research-era-cambridge",
+  "official_url": "https://erafellowship.org/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications have now closed.",
+    "url": "https://erafellowship.org/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-umn-cs",
+  "programme_id": "research-reu-umn-cs",
+  "official_url": "https://reu.cs.umn.edu/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application for summer 2026 is now closed.",
+    "url": "https://reu.cs.umn.edu/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-columbia-mrsec",
+  "programme_id": "research-reu-columbia-mrsec",
+  "official_url": "https://mrsec.columbia.edu/content/research-experiences-undergraduates-reu",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "reu-stanford-med",
+  "programme_id": "research-reu-stanford-med",
+  "official_url": "https://med.stanford.edu/rsl/education/2025-research-experience-for-undergraduates--reu-1.html",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "reu-umich-math",
+  "programme_id": "research-reu-umich-math",
+  "official_url": "https://lsa.umich.edu/math/undergraduates/research-and-career-opportunities/research/research-experience-for-undergraduates--reu-.html",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "reu-brandeis-mrsec",
+  "programme_id": "research-reu-brandeis-mrsec",
+  "official_url": "https://www.brandeis.edu/mrsec/education/undergraduates/reu.html",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "surf-umich-nuro",
+  "programme_id": "research-surf-umich-nuro",
+  "official_url": "https://medschool.umich.edu/interdisciplinary-programs/neuroscience-graduate-program/summer-research-opportunities/nuro-program",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "research-iitr-spark",
+  "programme_id": "research-iitr-spark",
+  "official_url": "https://spark.iitr.ac.in/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "research-iit-jodhpur-suraj-summer-research-internship",
+  "programme_id": "research-iit-jodhpur-suraj-summer-research-internship",
+  "official_url": "https://iitj.ac.in/suraj/en/about",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "research-iit-palakkad-summer-internship-programme",
+  "programme_id": "research-iit-palakkad-summer-internship-programme",
+  "official_url": "https://sun.iitpkd.ac.in/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "research-a-star-computing-and-information-science-acis-scholarship",
+  "programme_id": "research-a-star-computing-and-information-science-acis-scholarship",
+  "official_url": "https://www.a-star.edu.sg/scholarships/scholarships",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "research-un-women-internship",
+  "programme_id": "research-un-women-internship",
+  "official_url": "https://www.unwomen.org/en/about-us/employment/internship-programme",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "research-mitacs-globalink-graduate-fellowship",
+  "programme_id": "research-mitacs-globalink-graduate-fellowship",
+  "official_url": "https://www.mitacs.ca/our-programs/globalink-graduate-fellowship/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for the Globalink Graduate Fellowship 2024 are now closed.",
+    "url": "https://www.mitacs.ca/our-programs/globalink-graduate-fellowship/"
+   }
+  }
+ },
+ {
+  "source_id": "research-mitacs-canadian-science-policy-fellowship",
+  "programme_id": "research-mitacs-canadian-science-policy-fellowship",
+  "official_url": "https://www.mitacs.ca/our-programs/canadian-science-policy-fellowship/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The call for fellow applications is now closed!",
+    "url": "https://www.mitacs.ca/our-programs/canadian-science-policy-fellowship/"
+   }
+  }
+ },
+ {
+  "source_id": "research-sutd-global-innovation-internships",
+  "programme_id": "research-sutd-global-innovation-internships",
+  "official_url": "https://www.sutd.edu.sg/dive/global-innovation-internships/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "research-daad-internships-and-short-term-programmes-india",
+  "programme_id": "research-daad-internships-and-short-term-programmes-india",
+  "official_url": "https://www.daad.in/en/study-research-in-germany/studying-in-germany/internships-and-short-term-programmes/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Your finance career in Germany starts here \u2013 apply by 31 January.",
+    "url": "https://www.daad.in/en/study-research-in-germany/studying-in-germany/internships-and-short-term-programmes/"
+   },
+   "application": {
+    "quote": "More on Your finance career in Germany starts here \u2013 apply by 31 January",
+    "url": "https://www.daad.in/en/university-ad/coburg-mba-261127/"
+   },
+   "application_url": {
+    "quote": "More on Your finance career in Germany starts here \u2013 apply by 31 January",
+    "url": "https://www.daad.in/en/university-ad/coburg-mba-261127/"
+   },
+   "opening_date": {
+    "quote": "Your finance career in Germany starts here \u2013 apply by 31 January.",
+    "url": "https://www.daad.in/en/study-research-in-germany/studying-in-germany/internships-and-short-term-programmes/"
+   },
+   "deadline": {
+    "quote": "Your finance career in Germany starts here \u2013 apply by 31 January.",
+    "url": "https://www.daad.in/en/study-research-in-germany/studying-in-germany/internships-and-short-term-programmes/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Join the International Master's at HTW Berlin!",
+    "url": "https://www.daad.in/en/study-research-in-germany/studying-in-germany/internships-and-short-term-programmes/"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "research-isi-internships",
+  "programme_id": "research-isi-internships",
+  "official_url": "https://www.isical.ac.in/static/academics/academic_programmes/internships",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "research-isi-research-fellowships",
+  "programme_id": "research-isi-research-fellowships",
+  "official_url": "https://www.isical.ac.in/static/academics/academic_programmes/research-fellowships",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "research-vssc-student-internship-programme",
+  "programme_id": "research-vssc-student-internship-programme",
+  "official_url": "https://www.vssc.gov.in/STUDENTS/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Last date for application submission: March 15, 2024.",
+    "url": "https://www.vssc.gov.in/STUDENTS/"
+   },
+   "deadline": {
+    "quote": "Last date for application submission: March 15, 2024.",
+    "url": "https://www.vssc.gov.in/STUDENTS/"
+   }
+  }
+ },
+ {
+  "source_id": "research-iia-summer-school",
+  "programme_id": "research-iia-summer-school",
+  "official_url": "https://www.iiap.res.in/opportunities/visiting-students/school/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "IIA organises various programmes aimed at motivating students from colleges and universities across the country for research.",
+    "url": "https://www.iiap.res.in/opportunities/visiting-students/school/"
+   },
+   "programme_name": {
+    "quote": "IIA Summer School",
+    "url": "https://www.iiap.res.in/opportunities/visiting-students/school/"
+   },
+   "organizer": {
+    "quote": "Indian Institute of Astrophysics",
+    "url": "https://www.iiap.res.in/opportunities/visiting-students/school/"
+   },
+   "official_url": {
+    "quote": "https://www.iiap.res.in/opportunities/visiting-students/school/",
+    "url": "https://www.iiap.res.in/opportunities/visiting-students/school/"
+   },
+   "application_url": {
+    "quote": "Application Portal",
+    "url": "https://www.iiap.res.in/phd_2026"
+   }
+  }
+ },
+ {
+  "source_id": "research-rri-astronomy-summer-school-rass",
+  "programme_id": "research-rri-astronomy-summer-school-rass",
+  "official_url": "https://www.rri.res.in/meetings/rri-astronomy-summer-school-rass-2025",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Deadline for application: February 15, 2025.",
+    "url": "https://www.rri.res.in/meetings/rri-astronomy-summer-school-rass-2025"
+   },
+   "last_deadline": {
+    "quote": "Deadline for application: February 15, 2025.",
+    "url": "https://www.rri.res.in/meetings/rri-astronomy-summer-school-rass-2025"
+   },
+   "programme_name": {
+    "quote": "RRI Astronomy Summer School (RASS)",
+    "url": "https://www.rri.res.in/meetings/rri-astronomy-summer-school-rass-2025"
+   },
+   "organizer": {
+    "quote": "Raman Research Institute",
+    "url": "https://www.rri.res.in/meetings/rri-astronomy-summer-school-rass-2025"
+   },
+   "official_url": {
+    "quote": "https://www.rri.res.in/meetings/rri-astronomy-summer-school-rass-2025",
+    "url": "https://www.rri.res.in/meetings/rri-astronomy-summer-school-rass-2025"
+   },
+   "funding": {
+    "quote": "RASS is a fully funded 2-week workshop intermingled with a 8-week research internship program.",
+    "url": "https://www.rri.res.in/meetings/rri-astronomy-summer-school-rass-2025"
+   },
+   "eligibility": {
+    "quote": "Eligibility: Students who will have completed at least 2 years (4 semesters) of their bachelors program (B.Tech/BS/ BE/BSc) by May 2025, and have not yet started their MS/MSc/M.Tech thesis work.",
+    "url": "https://www.rri.res.in/meetings/rri-astronomy-summer-school-rass-2025"
+   }
+  }
+ },
+ {
+  "source_id": "research-iit-ism-dhanbad-summer-research-internship-programme",
+  "programme_id": "research-iit-ism-dhanbad-summer-research-internship-programme",
+  "official_url": "https://people.iitism.ac.in/~research/SRIP.php",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "At the end of the program all the SRIP Interns make a poster",
+    "url": "https://people.iitism.ac.in/~research/SRIP.php"
+   },
+   "programme_name": {
+    "quote": "IIT (ISM) Dhanbad Summer Research Internship Programme",
+    "url": "https://people.iitism.ac.in/~research/SRIP.php"
+   },
+   "organizer": {
+    "quote": "IIT (ISM) Dhanbad",
+    "url": "https://people.iitism.ac.in/~research/SRIP.php"
+   },
+   "official_url": {
+    "quote": "https://people.iitism.ac.in/~research/SRIP.php",
+    "url": "https://people.iitism.ac.in/~research/SRIP.php"
+   },
+   "funding": {
+    "quote": "Funding from SRIP (Institute Funded): Students working under \"Funding from SRIP\" only at IIT(ISM) receive a stipend of Rs 10,000/- for 08 weeks duration.",
+    "url": "https://people.iitism.ac.in/~research/SRIP.php"
+   },
+   "application_cost": {
+    "quote": "application fee of Rs. 500/- through Payment Gateway.",
+    "url": "https://people.iitism.ac.in/~research/SRIP.php"
+   },
+   "eligibility": {
+    "quote": "Students with backlog and/or disciplinary action are not eligible.",
+    "url": "https://people.iitism.ac.in/~research/SRIP.php"
+   },
+   "application_url": {
+    "quote": "Summer Research Internship Program (SRIP) Application Form",
+    "url": "https://people.iitism.ac.in/~research/files/SRIP.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "research-bits-pilani-summer-research-internship-portal",
+  "programme_id": "research-bits-pilani-summer-research-internship-portal",
+  "official_url": "https://web.bits-pilani.ac.in/summer-internship-portal/index.aspx",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Last Date for applications: 23rd Feb, 2026.",
+    "url": "https://web.bits-pilani.ac.in/summer-internship-portal/index.aspx"
+   },
+   "last_deadline": {
+    "quote": "Last Date for applications: 23rd Feb, 2026.",
+    "url": "https://web.bits-pilani.ac.in/summer-internship-portal/index.aspx"
+   },
+   "programme_name": {
+    "quote": "BITS Pilani Summer Research Internship Portal",
+    "url": "https://web.bits-pilani.ac.in/summer-internship-portal/index.aspx"
+   },
+   "organizer": {
+    "quote": "BITS Pilani",
+    "url": "https://web.bits-pilani.ac.in/summer-internship-portal/index.aspx"
+   },
+   "official_url": {
+    "quote": "https://web.bits-pilani.ac.in/summer-internship-portal/index.aspx",
+    "url": "https://web.bits-pilani.ac.in/summer-internship-portal/index.aspx"
+   }
+  }
+ },
+ {
+  "source_id": "research-bits-pilani-visiting-summer-research-internship-visri",
+  "programme_id": "research-bits-pilani-visiting-summer-research-internship-visri",
+  "official_url": "https://www.bits-pilani.ac.in/news/visiting-summer-research-internship-visri/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Last Date for applications: 23rd Feb, 2026.",
+    "url": "https://www.bits-pilani.ac.in/news/visiting-summer-research-internship-visri/"
+   },
+   "last_deadline": {
+    "quote": "Last Date for applications: 23rd Feb, 2026.",
+    "url": "https://www.bits-pilani.ac.in/news/visiting-summer-research-internship-visri/"
+   },
+   "programme_name": {
+    "quote": "BITS Pilani Visiting Summer Research Internship (ViSRI)",
+    "url": "https://www.bits-pilani.ac.in/news/visiting-summer-research-internship-visri/"
+   },
+   "organizer": {
+    "quote": "BITS Pilani",
+    "url": "https://www.bits-pilani.ac.in/news/visiting-summer-research-internship-visri/"
+   },
+   "official_url": {
+    "quote": "https://www.bits-pilani.ac.in/news/visiting-summer-research-internship-visri/",
+    "url": "https://www.bits-pilani.ac.in/news/visiting-summer-research-internship-visri/"
+   },
+   "application_url": {
+    "quote": "Click here to Apply",
+    "url": "https://web.bits-pilani.ac.in/summer-internship-portal/index.aspx"
+   }
+  }
+ },
+ {
+  "source_id": "research-iiser-thiruvananthapuram-summer-visiting-students-programme",
+  "programme_id": "research-iiser-thiruvananthapuram-summer-visiting-students-programme",
+  "official_url": "https://www.iisertvm.ac.in/pages/svp",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Summer Visiting Students Programme 2020.",
+    "url": "https://www.iisertvm.ac.in/pages/svp"
+   },
+   "programme_name": {
+    "quote": "IISER Thiruvananthapuram Summer Visiting Students Programme",
+    "url": "https://www.iisertvm.ac.in/pages/svp"
+   },
+   "organizer": {
+    "quote": "IISER Thiruvananthapuram",
+    "url": "https://www.iisertvm.ac.in/pages/svp"
+   },
+   "official_url": {
+    "quote": "https://www.iisertvm.ac.in/pages/svp",
+    "url": "https://www.iisertvm.ac.in/pages/svp"
+   },
+   "eligibility": {
+    "quote": "Students admitted to the MS programme will not be eligible for any fellowship from the institute.",
+    "url": "https://www.iisertvm.ac.in/pages/faqs_phd_admissions"
+   },
+   "funding": {
+    "quote": "The students will be awarded Institute scholarship of Rs. 12,400/- per month until the successful completion of the coursework and comprehensive examination provided the student maintains a minimum AGPA (annual grade point average) of 6.5.",
+    "url": "https://www.iisertvm.ac.in/pages/faqs_phd_admissions"
+   }
+  }
+ },
+ {
+  "source_id": "research-iit-gandhinagar-summer-research-internship-program-srip",
+  "programme_id": "research-iit-gandhinagar-summer-research-internship-program-srip",
+  "official_url": "https://cse.iitgn.ac.in/academics/srip/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "BTech Undergraduate programs in CSE, AI, and ICDT MTech Masters and dual-degree programs in CSE, AI, and ICDT EMasters Executive masters programs in data analytics PhD Graduate programs in CSE and AI SRIP Flagship summer internship program VSRP Visiting students semester program Student Openings Internship, JRF and SRF positions Courses Course catalogue and schedules.",
+    "url": "https://cse.iitgn.ac.in/academics/srip/"
+   },
+   "programme_name": {
+    "quote": "IIT Gandhinagar Summer Research Internship Program (SRIP)",
+    "url": "https://cse.iitgn.ac.in/academics/srip/"
+   },
+   "organizer": {
+    "quote": "IIT Gandhinagar",
+    "url": "https://cse.iitgn.ac.in/academics/srip/"
+   },
+   "official_url": {
+    "quote": "https://cse.iitgn.ac.in/academics/srip/",
+    "url": "https://cse.iitgn.ac.in/academics/srip/"
+   }
+  }
+ },
+ {
+  "source_id": "research-iit-delhi-tropx-summer-research-internship",
+  "programme_id": "research-iit-delhi-tropx-summer-research-internship",
+  "official_url": "https://tropx.iitd.ac.in/openings",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "research-vnit-nagpur-internship-programme",
+  "programme_id": "research-vnit-nagpur-internship-programme",
+  "official_url": "https://vnit.ac.in/ip/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-research-ai-google-research-800bdd",
+  "programme_id": "research-hub-ai-google-research-800bdd",
+  "official_url": "https://ai.google/research",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-apply-mpi-sws-org-register-internship-c0ea39",
+  "programme_id": "research-hub-apply-mpi-sws-org-register-internship-c0ea39",
+  "official_url": "https://apply.mpi-sws.org/register/internship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-asta-allen-ai-e6214b",
+  "programme_id": "research-hub-asta-allen-ai-e6214b",
+  "official_url": "https://asta.allen.ai/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-blog-google-translate-goog-intl-de-de-b11f7e",
+  "programme_id": "research-hub-blog-google-translate-goog-intl-de-de-b11f7e",
+  "official_url": "https://blog-google.translate.goog/intl/de-de/unternehmen/technologie/google-tu-munchen-tum-investition-cybersecurity-forschung?_x_tr_hl=de&_x_tr_pto=wapp&_x_tr_sl=auto&_x_tr_tl=en",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-blog-google-technology-research-3e68c2",
+  "programme_id": "research-hub-blog-google-technology-research-3e68c2",
+  "official_url": "https://blog.google/technology/research/rajavi-mishra-becoming-computer-science-researcher",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: malformed_title"
+ },
+ {
+  "source_id": "hub-research-www-bvp-com-bessemer-fellows-ee2f77",
+  "programme_id": "research-hub-www-bvp-com-bessemer-fellows-ee2f77",
+  "official_url": "https://www.bvp.com/bessemer-fellows",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-careers-pruna-ai-jobs-5116044-working-student-master-thesis-1e15db",
+  "programme_id": "research-hub-careers-pruna-ai-jobs-5116044-working-student-master-thesis-1e15db",
+  "official_url": "https://careers.pruna.ai/jobs/5116044-working-student-master-thesis-internship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-careers-smartrecruiters-com-cern-tech-89e81e",
+  "programme_id": "research-hub-careers-smartrecruiters-com-cern-tech-89e81e",
+  "official_url": "https://careers.smartrecruiters.com/CERN/tech",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-www-cse-gatech-edu-research-cruise-9d9e64",
+  "programme_id": "research-hub-www-cse-gatech-edu-research-cruise-9d9e64",
+  "official_url": "https://www.cse.gatech.edu/research/cruise",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-dssg-uchicago-edu-b0d723",
+  "programme_id": "research-hub-dssg-uchicago-edu-b0d723",
+  "official_url": "https://dssg.uchicago.edu/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-dst-gov-in-scientific-programmes-scientific-engineering-rese-ef3a17",
+  "programme_id": "research-hub-dst-gov-in-scientific-programmes-scientific-engineering-rese-ef3a17",
+  "official_url": "https://dst.gov.in/scientific-programmes/scientific-engineering-research/human-resource-development-and-nurturing-young-talent-swarnajayanti-fellowships-scheme",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-fokos-info-en-home-299a9c",
+  "programme_id": "research-hub-fokos-info-en-home-299a9c",
+  "official_url": "https://fokos.info/en/home/stipendium",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-www-ggvc-com-ggv-nextgen-fellow-fd1f5f",
+  "programme_id": "research-hub-www-ggvc-com-ggv-nextgen-fellow-fd1f5f",
+  "official_url": "https://www.ggvc.com/ggv-nextgen-fellow",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-huggingface-co-coherelabs-65fbae",
+  "programme_id": "research-hub-huggingface-co-coherelabs-65fbae",
+  "official_url": "https://huggingface.co/CohereLabs",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-www-iitb-ac-in-en-education-b84b9d",
+  "programme_id": "research-hub-www-iitb-ac-in-en-education-b84b9d",
+  "official_url": "http://www.iitb.ac.in/en/education/research-internship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-iitb-ac-in-en-education-e63d02",
+  "programme_id": "research-hub-www-iitb-ac-in-en-education-e63d02",
+  "official_url": "http://www.iitb.ac.in/en/education/research-internship)(http://www.iitb.ac.in/newacadhome/toTraining.jsp)(https://www.it.iitb.ac.in/summerinternship2020/selectionlist.html",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-www-iitrpr-ac-in-sites-default-51c0e8",
+  "programme_id": "research-hub-www-iitrpr-ac-in-sites-default-51c0e8",
+  "official_url": "https://www.iitrpr.ac.in/sites/default/files/Advertisement%20for%20Summer%20Internship%202021.pdf",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-www-impactlabs-io-fellowship-7f1e15",
+  "programme_id": "research-hub-www-impactlabs-io-fellowship-7f1e15",
+  "official_url": "https://www.impactlabs.io/fellowship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for The 2025 Impact Fellowship are now closed.",
+    "url": "https://www.impactlabs.io/fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-inde-campusfrance-org-en-page-64e379",
+  "programme_id": "research-hub-www-inde-campusfrance-org-en-page-64e379",
+  "official_url": "http://www.inde.campusfrance.org/en/page/charpak-research-internship-program",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-inde-campusfrance-org-charpak-research-interns-986032",
+  "programme_id": "research-hub-www-inde-campusfrance-org-charpak-research-interns-986032",
+  "official_url": "http://www.inde.campusfrance.org/\u2026/charpak-research-interns\u2026",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-www-inria-fr-en-do-internship-98f222",
+  "programme_id": "research-hub-www-inria-fr-en-do-internship-98f222",
+  "official_url": "https://www.inria.fr/en/do-internship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "hub-research-www-internships-yesatyale-org-students-beccb8",
+  "programme_id": "research-hub-www-internships-yesatyale-org-students-beccb8",
+  "official_url": "https://www.internships.yesatyale.org/students",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-www-isical-ac-in-rcbose-internship-f53b91",
+  "programme_id": "research-hub-www-isical-ac-in-rcbose-internship-f53b91",
+  "official_url": "https://www.isical.ac.in/~rcbose/internship/index.html",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-research-jobs-cisco-com-jobs-projectdetail-49f5c7",
+  "programme_id": "research-hub-jobs-cisco-com-jobs-projectdetail-49f5c7",
+  "official_url": "https://jobs.cisco.com/jobs/ProjectDetail/Software-Engineer-Bachelor-s-Intern-United-States/1295250?source=Pitt+CSC&tags=CDC+SnNG+students-and-new-graduate-programs",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-labs-oracle-com-pls-apex-1ca0e5",
+  "programme_id": "research-hub-labs-oracle-com-pls-apex-1ca0e5",
+  "official_url": "https://labs.oracle.com/pls/apex/r/labs/labs/internships",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-mae-osu-edu-riya-5d4581",
+  "programme_id": "research-hub-mae-osu-edu-riya-5d4581",
+  "official_url": "https://mae.osu.edu/RIYA",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-www-mitacs-ca-globa-e18074",
+  "programme_id": "research-hub-www-mitacs-ca-globa-e18074",
+  "official_url": "https://www.mitacs.ca/\u2026/globa\u2026/globalink-research-internship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-oga-nthu-edu-tw-news-php-7dbca8",
+  "programme_id": "research-hub-oga-nthu-edu-tw-news-php-7dbca8",
+  "official_url": "http://oga.nthu.edu.tw/news.php?id=233&lang=en",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-pg-ust-hk-prospective-students-programs-6fe9bd",
+  "programme_id": "research-hub-pg-ust-hk-prospective-students-programs-6fe9bd",
+  "official_url": "https://pg.ust.hk/prospective-students/programs/short-term-study/international-visiting-internship-student-program",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-research-adobe-com-adobe-india-women-in-technology-scholarsh-e0dd0b",
+  "programme_id": "research-hub-research-adobe-com-adobe-india-women-in-technology-scholarsh-e0dd0b",
+  "official_url": "https://research.adobe.com/adobe-india-women-in-technology-scholarship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-research-fb-com-programs-fellowship-c0478b",
+  "programme_id": "research-hub-research-fb-com-programs-fellowship-c0478b",
+  "official_url": "https://research.fb.com/programs/fellowship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-research-sfp-iitm-ac-in-540af5",
+  "programme_id": "research-hub-sfp-iitm-ac-in-540af5",
+  "official_url": "https://sfp.iitm.ac.in/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-www-shastriinstitute-org-shastri-research-student-fellowship-4e27a9",
+  "programme_id": "research-hub-www-shastriinstitute-org-shastri-research-student-fellowship-4e27a9",
+  "official_url": "https://www.shastriinstitute.org/shastri-research-student-fellowship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-research-www-smithsonianofi-com-fellowship-opportunities-smithsonian-372c41",
+  "programme_id": "research-hub-www-smithsonianofi-com-fellowship-opportunities-smithsonian-372c41",
+  "official_url": "https://www.smithsonianofi.com/fellowship-opportunities/smithsonian-institution-fellowship-program",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 111] Connection refused>"
+ },
+ {
+  "source_id": "hub-research-spike-unist-ac-kr-main-main-php-a42b4d",
+  "programme_id": "research-hub-spike-unist-ac-kr-main-main-php-a42b4d",
+  "official_url": "http://spike.unist.ac.kr/main/main.php",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-www-sserd-org-internship-e05f59",
+  "programme_id": "research-hub-www-sserd-org-internship-e05f59",
+  "official_url": "https://www.sserd.org/internship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-research-susaventures-com-summer-fellows-236d23",
+  "programme_id": "research-hub-susaventures-com-summer-fellows-236d23",
+  "official_url": "https://susaventures.com/summer-fellows",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb",
+  "programme_id": "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb",
+  "official_url": "https://www.ugc.ac.in/oldpdf/xiplanpdf/JRFE-T.pdf",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-undergraduateresearch-princeton-edu-programs-summer-programs-773fd8",
+  "programme_id": "research-hub-undergraduateresearch-princeton-edu-programs-summer-programs-773fd8",
+  "official_url": "https://undergraduateresearch.princeton.edu/programs/summer-programs?field_class_year_eligibility_value=Juniors&field_division_value=Engineering&field_princeton_status_eligibili_value=Non-Princeton+undergrads",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-research-www-weizmann-ac-il-feinberg-admissions-c56b6c",
+  "programme_id": "research-hub-www-weizmann-ac-il-feinberg-admissions-c56b6c",
+  "official_url": "https://www.weizmann.ac.il/feinberg/admissions/kupcinet-getz-international-summer-school/about-program-0",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-www8-gsb-columbia-edu-programs-pre-doctoral-research-18922c",
+  "programme_id": "research-hub-www8-gsb-columbia-edu-programs-pre-doctoral-research-18922c",
+  "official_url": "https://www8.gsb.columbia.edu/programs/pre-doctoral-research/summer-research-internship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-hour-jhu-edu-93f8cb",
+  "programme_id": "research-bench-hour-jhu-edu-93f8cb",
+  "official_url": "https://hour.jhu.edu/opportunities/pura/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-uraf-harvard-edu-938d70",
+  "programme_id": "research-bench-uraf-harvard-edu-938d70",
+  "official_url": "https://uraf.harvard.edu/prise",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-uraf-harvard-edu-a39d16",
+  "programme_id": "research-bench-uraf-harvard-edu-a39d16",
+  "official_url": "https://uraf.harvard.edu/summer-research-programs",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-www-a-star-edu-sg-1c9754",
+  "programme_id": "research-bench-www-a-star-edu-sg-1c9754",
+  "official_url": "https://www.a-star.edu.sg/scholarships",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "bench-research-www-anl-gov-75b1cb",
+  "programme_id": "research-bench-www-anl-gov-75b1cb",
+  "official_url": "https://www.anl.gov/education",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-www-lanl-gov-2c0c72",
+  "programme_id": "research-bench-www-lanl-gov-2c0c72",
+  "official_url": "https://www.lanl.gov/careers/career-options/student-internships/undergraduate/",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-research-www-oist-jp-3ff46e",
+  "programme_id": "research-bench-www-oist-jp-3ff46e",
+  "official_url": "https://www.oist.jp/education/internship",
+  "checked_at": "2026-12-16T06:52:44+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
  }
 ]
