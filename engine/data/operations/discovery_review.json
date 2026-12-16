@@ -411,5 +411,47 @@
   "company": "exos.wd501.myworkdayjobs.com|exos|EXOSCAREERS",
   "count": 241,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "gitlab",
+  "company": "gitlab",
+  "count": 238,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001",
+  "company": "fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001",
+  "count": 758,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "successfactors",
+  "token": "jobs.engie.com",
+  "company": "jobs.engie.com",
+  "count": 1619,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "successfactors",
+  "token": "basf.jobs",
+  "company": "basf.jobs",
+  "count": 777,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "successfactors",
+  "token": "jobs.bunge.com",
+  "company": "jobs.bunge.com",
+  "count": 785,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "successfactors",
+  "token": "www.careers.zurich.com",
+  "company": "www.careers.zurich.com",
+  "count": 682,
+  "reason": "outlier_count>=200"
  }
 ]

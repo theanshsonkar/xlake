@@ -32589,26 +32589,32 @@
  {
   "platform": "greenhouse",
   "token": "dkbcodefactory",
-  "company": "dkbcodefactory",
+  "company": "DKB Code Factory",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/dkbcodefactory (discovery-cache boards_greenhouse.json, verified 26 live jobs)"
+  "evidence": "job-boards.greenhouse.io/dkbcodefactory (discovery-cache boards_greenhouse.json, verified 26 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-16"
  },
  {
   "platform": "greenhouse",
   "token": "dragos",
-  "company": "dragos",
+  "company": "Dragos",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/dragos (discovery-cache boards_greenhouse.json, verified 66 live jobs)"
+  "evidence": "job-boards.greenhouse.io/dragos (discovery-cache boards_greenhouse.json, verified 66 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-16"
  },
  {
   "platform": "greenhouse",
   "token": "eamesinstitute",
-  "company": "eamesinstitute",
+  "company": "Eames Institute",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/eamesinstitute (discovery-cache boards_greenhouse.json, verified 2 live jobs)"
+  "evidence": "job-boards.greenhouse.io/eamesinstitute (discovery-cache boards_greenhouse.json, verified 2 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-16"
  },
  {
   "platform": "lever",
@@ -32675,5 +32681,101 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "(discovery-cache boards_workday.json, verified 71 live jobs)"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "foxholetechnology",
+  "company": "foxholetechnology",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/foxholetechnology (discovery-cache boards_greenhouse.json, verified 3 live jobs)"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "generalproximity",
+  "company": "generalproximity",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/generalproximity (discovery-cache boards_greenhouse.json, verified 8 live jobs)"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "generatebiomedicines",
+  "company": "generatebiomedicines",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/generatebiomedicines (discovery-cache boards_greenhouse.json, verified 14 live jobs)"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "genezenlabs",
+  "company": "genezenlabs",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/genezenlabs (discovery-cache boards_greenhouse.json, verified 32 live jobs)"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "gensyn",
+  "company": "gensyn",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/gensyn (discovery-cache boards_greenhouse.json, verified 2 live jobs)"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "geotab",
+  "company": "geotab",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/geotab (discovery-cache boards_greenhouse.json, verified 55 live jobs)"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "ginkgobioworks",
+  "company": "ginkgobioworks",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/ginkgobioworks (discovery-cache boards_greenhouse.json, verified 16 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewca-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "fa-ewca-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-ewca-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 143 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "acronis.wd502.myworkdayjobs.com|acronis|acronis_careers",
+  "company": "acronis.wd502.myworkdayjobs.com|acronis|acronis_careers",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 47 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "amadeus.wd502.myworkdayjobs.com|amadeus|jobs",
+  "company": "amadeus.wd502.myworkdayjobs.com|amadeus|jobs",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 113 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "avant.wd503.myworkdayjobs.com|avant|External_Careers",
+  "company": "avant.wd503.myworkdayjobs.com|avant|External_Careers",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 12 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "burkert.wd502.myworkdayjobs.com|burkert|burkert-career",
+  "company": "burkert.wd502.myworkdayjobs.com|burkert|burkert-career",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 78 live jobs)"
  }
 ]
