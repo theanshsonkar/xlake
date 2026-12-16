@@ -753,7 +753,8 @@ class HubSeedsTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(reason, "admitted")
 
-    def test_admission_stale_year_has_past_and_current_or_future_cases(self):
+    @patch("core.seed_filters._admission_today", return_value=datetime(2026, 6, 1).date())
+    def test_admission_stale_year_has_past_and_current_or_future_cases(self, _today):
         fixtures = (
             ("<title>Summer Research Fellowship Program 2022</title><p>Apply now</p>", False),
             ("<title>Summer Research Fellowship Program 2026</title><p>Apply now</p>", True),

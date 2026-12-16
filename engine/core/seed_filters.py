@@ -37,11 +37,8 @@ _GRANT_NON_TECH_NEGATIVE_KEYWORDS = (
 
 _GRANT_NEWS_TITLE_KEYWORDS = ("announces", "recipients")
 
-_ADMISSION_CURRENT_YEAR = 2026
-
-
 def _admission_today() -> date:
-    """The clock for season/month staleness; tests patch this (the year rule above stays a constant)."""
+    """The admission clock (current year, ended seasons and months); tests patch this."""
     return date.today()
 
 
@@ -117,15 +114,15 @@ def _admission_is_stale_year(title: str, h1: str, *urls: str) -> bool:
             continue
         paths.append(path)
         source_years.extend(int(item) for item in _ADMISSION_YEAR.findall(path))
-    has_past_source_year = any(year <= _ADMISSION_CURRENT_YEAR - 1 for year in source_years)
+    today = _admission_today()
+    has_past_source_year = any(year <= today.year - 1 for year in source_years)
     has_current_title_year = any(
-        int(item) >= _ADMISSION_CURRENT_YEAR
+        int(item) >= today.year
         for item in _ADMISSION_YEAR.findall(title_text)
     )
     if (has_past_source_year and not has_current_title_year) or _ADMISSION_STALE_MARKER.search(title_text):
         return True
     # Title, h1, name and URL path only (never body text): a season or month of this year that is over.
-    today = _admission_today()
     texts = [(title_text, False), (_without_founding_years(h1), False)] + [(p, True) for p in paths]
     return any(_has_ended_period(text, is_url, today) for text, is_url in texts if text)
 
