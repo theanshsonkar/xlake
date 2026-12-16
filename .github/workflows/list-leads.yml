@@ -1,0 +1,78 @@
+name: list-leads
+
+# Weekly: official structured lists (DAAD scholarship database, Erasmus Mundus catalogue) -> each programme's own
+# official page -> generated scholarship and fellowship seeds. Commits data/operations/list_leads.json and
+# generated_seeds/list_scholarships.json, list_fellowships.json; the category workflows read the seeds.
+on:
+  schedule:
+    - cron: "17 5 * * 5"     # Friday 10:47 IST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read and report only: write and commit nothing"
+        required: false
+        type: boolean
+        default: false
+      source:
+        description: "all, daad or emjm"
+        required: false
+        type: choice
+        options: [all, daad, emjm]
+        default: all
+      max_requests:
+        description: "Request cap for the run (polite 1.2 s gap: 220 is about 8 minutes)"
+        required: false
+        default: "220"
+
+concurrency:
+  group: xlake-list-leads
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  leads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the lists and write seeds
+        run: |
+          set -euo pipefail
+          ARGS="--source ${{ inputs.source || 'all' }} --max-requests ${{ inputs.max_requests || '220' }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 -u -m pipeline.list_leads $ARGS | tee "$RUNNER_TEMP/list.log"
+          if grep -q "outcome=failed" "$RUNNER_TEMP/list.log"; then
+            echo "::warning::a list read failed; its stored seeds were kept"
+          fi
+      - name: Commit state and seeds
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          git config user.name  "opportunity-lake-bot"
+          git config user.email "bot@users.noreply.github.com"
+          TMP=$(mktemp -d)
+          FILES="list_leads.json generated_seeds/list_scholarships.json generated_seeds/list_fellowships.json"
+          for f in $FILES; do mkdir -p "$TMP/$(dirname $f)"; [ -f "data/operations/$f" ] && cp "data/operations/$f" "$TMP/$f" || true; done
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard HEAD
+            git checkout -B ci-save origin/main
+            for f in $FILES; do
+              mkdir -p "data/operations/$(dirname $f)"
+              if [ -f "$TMP/$f" ]; then cp "$TMP/$f" "data/operations/$f"; else rm -f "data/operations/$f"; fi
+              git add -A -- "data/operations/$f"
+            done
+            if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
+            git commit -m "list-leads: weekly $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*5 + RANDOM % 10))
+          done
+          exit 1
