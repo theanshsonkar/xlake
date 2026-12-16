@@ -70,7 +70,6 @@ from core.url_clean import clean_url
 from core.serving_quality import is_job_posting_url
 from core.seed_filters import (  # noqa: F401 - re-exported for existing callers
     heal_seed_urls,
-    _ADMISSION_CURRENT_YEAR,
     _ADMISSION_STALE_MARKER,
     _ADMISSION_YEAR,
     _GRANT_GENERIC_NAME_PREFIXES,
