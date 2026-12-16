@@ -1,4 +1,10 @@
 {
+ "community-acm-w": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "community-aws-cloud-clubs": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -57,6 +63,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "community-deca-collegiate": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "community-docker-captains": {
@@ -119,6 +131,24 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "community-gwc-clubs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "community-habitat-campus": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "community-hack-club-clubs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "community-hub-github-community-ee8349": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -131,16 +161,58 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "community-mlh-event-membership": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "community-model-un": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "community-mongodb-champions": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "community-nptel-local": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "community-postman-student-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "community-sigma-xi-chapters": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "community-society-physics-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "community-swe-cli": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "community-swe-collegiate-membership": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  }
 }
