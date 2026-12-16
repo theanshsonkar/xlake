@@ -7,8 +7,9 @@
  },
  "research-bench-biosciences-stanford-edu-e63969": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
+  "method": 2,
   "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/"
  },
  "research-bench-cra-org-fc4a57": {
@@ -179,8 +180,9 @@
  },
  "research-embl-epfl-phd": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
+  "method": 2,
   "url": "https://www.embl.org/about/info/embl-international-phd-programme/application/"
  },
  "research-embo-scientific-exchange-grants": {
@@ -529,6 +531,13 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "research-iiser-bhopal-internship-programme": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
+  "method": 2,
+  "fail_count": 1
+ },
  "research-iitk-surge": {
   "outcome": "found",
   "checked_on": "2026-12-08",
@@ -701,8 +710,9 @@
  },
  "research-noaa-epp-msi": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
+  "method": 2,
   "url": "https://www.noaa.gov/office-education/epp-msi/undergraduate-scholarship/prospective/faq"
  },
  "research-nserc-usra": {
@@ -745,6 +755,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-raman-research-institute-visiting-students-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-29",
   "method": 2
  },
  "research-research-science-institute": {
@@ -838,6 +854,12 @@
   "retry_after": "2026-12-10",
   "method": 2,
   "url": "https://sites.uwm.edu/reu/apply/"
+ },
+ "research-reu-2548111-biology-uiowa-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-29",
+  "method": 2
  },
  "research-reu-asu-onsa": {
   "outcome": "not_found",
@@ -1019,8 +1041,8 @@
  },
  "research-stanford-ssrp": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
   "method": 2,
   "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/the-ssrp-amgen-scholars-program-application/"
  },
@@ -1060,6 +1082,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-vienna-biocenter-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-29",
   "method": 2
  },
  "research-wellcome-vacation": {
