@@ -108,6 +108,13 @@ class AcceptTest(unittest.TestCase):
         self.assertIsNone(on.accept("Home", "mit.edu", need_host=False))
 
 
+class SectionLabelTest(unittest.TestCase):
+    def test_section_label_is_not_the_organisation(self):
+        self.assertIsNone(on.accept("Corporate NTU", "ntu.edu.sg"))
+        self.assertEqual(on.accept("Nanyang Technological University", "ntu.edu.sg"),
+                         "Nanyang Technological University")
+
+
 class PageSourcesTest(unittest.TestCase):
     def test_og_site_name_first(self):
         page = html(og("Krell Institute") + ld({"@type": "Organization", "name": "Krell"}))
