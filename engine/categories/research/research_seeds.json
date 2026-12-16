@@ -4523,5 +4523,125 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US"
+ },
+ {
+  "source_id": "research-cern-administrative-studentship",
+  "programme_id": "research-cern-administrative-studentship",
+  "programme_name": "CERN Administrative Studentship",
+  "organizer": "CERN",
+  "official_url": "https://careers.cern/programmes/administrative-studentship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-cern-doctoral-studentship",
+  "programme_id": "research-cern-doctoral-studentship",
+  "programme_name": "CERN Doctoral Studentship",
+  "organizer": "CERN",
+  "official_url": "https://careers.cern/programmes/doctoral-studentship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-cern-short-term-internship",
+  "programme_id": "research-cern-short-term-internship",
+  "programme_name": "CERN Short-Term Internship",
+  "organizer": "CERN",
+  "official_url": "https://careers.cern/programmes/short-term-internship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-cern-summer-studentship",
+  "programme_id": "research-cern-summer-studentship",
+  "programme_name": "CERN Summer Studentship",
+  "organizer": "CERN",
+  "official_url": "https://careers.cern/programmes/summer-studentship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-riken-early-career-leaders-program",
+  "programme_id": "research-riken-early-career-leaders-program",
+  "programme_name": "RIKEN Early Career Leaders Program",
+  "organizer": "RIKEN",
+  "official_url": "https://www.riken.jp/en/careers/programs/riken_ecl/index.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-riken-programs-for-junior-scientists",
+  "programme_id": "research-riken-programs-for-junior-scientists",
+  "programme_name": "RIKEN Programs for Junior Scientists",
+  "organizer": "RIKEN",
+  "official_url": "https://www.riken.jp/en/careers/programs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-institute-of-science-and-technology-austria-internships-at-ista",
+  "programme_id": "research-institute-of-science-and-technology-austria-internships-at-ista",
+  "programme_name": "Institute of Science and Technology Austria: Internships at ISTA",
+  "organizer": "Institute of Science and Technology Austria",
+  "official_url": "https://ista.ac.at/en/education/internship-and-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-okinawa-institute-of-science-and-technology-oist-s-visiting-program",
+  "programme_id": "research-okinawa-institute-of-science-and-technology-oist-s-visiting-program",
+  "programme_name": "Okinawa Institute of Science and Technology: OIST's Visiting Program",
+  "organizer": "Okinawa Institute of Science and Technology",
+  "official_url": "https://www.oist.jp/visiting-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-desy-summer-student-programme",
+  "programme_id": "research-desy-summer-student-programme",
+  "programme_name": "DESY Summer Student Programme",
+  "organizer": "DESY",
+  "official_url": "https://summerstudents.desy.de/about_the_programme/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-amgen-scholars-australia",
+  "programme_id": "research-amgen-scholars-australia",
+  "programme_name": "Amgen Scholars: Australia",
+  "organizer": "Amgen Scholars",
+  "official_url": "https://amgenscholars.com/australia-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
  }
 ]

@@ -2058,5 +2058,77 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ebrd-internships",
+    "programme_id": "internship-ebrd-internships",
+    "programme_name": "EBRD Internships",
+    "organizer": "EBRD",
+    "official_url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-internships.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "internship-ebrd-international-professionals-programme",
+    "programme_id": "internship-ebrd-international-professionals-programme",
+    "programme_name": "EBRD International Professionals Programme",
+    "organizer": "EBRD",
+    "official_url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-international-professionals-programme.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "internship-europol-internships",
+    "programme_id": "internship-europol-internships",
+    "programme_name": "Europol: Internships",
+    "organizer": "Europol",
+    "official_url": "https://www.europol.europa.eu/work-with-us/careers/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "internship-asml-early-career-programs",
+    "programme_id": "internship-asml-early-career-programs",
+    "programme_name": "ASML early career programs",
+    "organizer": "ASML",
+    "official_url": "https://www.asml.com/en/careers/students-new-graduates/early-career-programs",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "internship-asml-internships-in-the-netherlands",
+    "programme_id": "internship-asml-internships-in-the-netherlands",
+    "programme_name": "ASML Internships in the Netherlands",
+    "organizer": "ASML",
+    "official_url": "https://www.asml.com/en/careers/students-new-graduates/netherlands/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "internship-arm-internship-programs",
+    "programme_id": "internship-arm-internship-programs",
+    "programme_name": "Arm: Internship Programs",
+    "organizer": "Arm",
+    "official_url": "https://careers.arm.com/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
   }
 ]

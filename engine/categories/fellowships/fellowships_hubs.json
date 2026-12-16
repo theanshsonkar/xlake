@@ -4673,5 +4673,113 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-cern-post-career-break-fellowship",
+    "programme_id": "fellowship-cern-post-career-break-fellowship",
+    "programme_name": "CERN Post-Career Break Fellowship",
+    "organizer": "CERN",
+    "official_url": "https://careers.cern/programmes/post-career-break-fellowship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-riken-hakubi-fellows-program",
+    "programme_id": "fellowship-riken-hakubi-fellows-program",
+    "programme_name": "RIKEN Hakubi Fellows Program",
+    "organizer": "RIKEN",
+    "official_url": "https://www.riken.jp/en/careers/programs/hakubi/index.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-yenching-scholars-yenching-academy-of-peking-university",
+    "programme_id": "fellowship-yenching-scholars-yenching-academy-of-peking-university",
+    "programme_name": "Yenching Scholars (Yenching Academy of Peking University)",
+    "organizer": "Peking University",
+    "official_url": "https://yenchingacademy.pku.edu.cn/student.jsp?urltype=tree.TreeTempUrl&wbtreeid=1143&year=-2",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-university-of-sydney-lgbtqia-executive-fellowship",
+    "programme_id": "fellowship-university-of-sydney-lgbtqia-executive-fellowship",
+    "programme_name": "University of Sydney: LGBTQIA+ Executive Fellowship",
+    "organizer": "University of Sydney",
+    "official_url": "https://www.sydney.edu.au/business/study/executive-education/lgbtqia-executive-fellowship.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Australia"
+  },
+  {
+    "source_id": "fellowship-university-of-sydney-dr-john-yu-fellowship",
+    "programme_id": "fellowship-university-of-sydney-dr-john-yu-fellowship",
+    "programme_name": "University of Sydney: Dr John Yu Fellowship",
+    "organizer": "University of Sydney",
+    "official_url": "https://www.sydney.edu.au/business/study/executive-education/dr-john-yu-fellowship.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Australia"
+  },
+  {
+    "source_id": "fellowship-technical-university-of-munich-tum-global-postdoc-fellowship",
+    "programme_id": "fellowship-technical-university-of-munich-tum-global-postdoc-fellowship",
+    "programme_name": "Technical University of Munich: TUM Global Postdoc Fellowship",
+    "organizer": "Technical University of Munich",
+    "official_url": "https://www.tum.de/ueber-die-tum/karriere-und-jobs/postdocs/tum-global-postdoc-fellowship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-king-s-college-london-institute-fellowships",
+    "programme_id": "fellowship-king-s-college-london-institute-fellowships",
+    "programme_name": "King's College London: Institute Fellowships",
+    "organizer": "King's College London",
+    "official_url": "https://www.kcl.ac.uk/digital-futures/institute-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-king-s-college-london-cmr-fellowship-programme",
+    "programme_id": "fellowship-king-s-college-london-cmr-fellowship-programme",
+    "programme_name": "King's College London: CMR Fellowship Programme",
+    "organizer": "King's College London",
+    "official_url": "https://www.kcl.ac.uk/bmeis/cmr-fellowship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-massey-university-claude-mccarthy-fellowships-application-round-2",
+    "programme_id": "fellowship-massey-university-claude-mccarthy-fellowships-application-round-2",
+    "programme_name": "Massey University: Claude McCarthy Fellowships - Application Round 2",
+    "organizer": "Massey University",
+    "official_url": "https://www.massey.ac.nz/study/scholarships-and-awards/claude-mccarthy-fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "New Zealand"
   }
 ]
