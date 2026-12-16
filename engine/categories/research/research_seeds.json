@@ -5581,18 +5581,6 @@
   "region_hint": "US"
  },
  {
-  "source_id": "research-eastern-european-machine-learning-summer-school-eeml",
-  "programme_id": "research-eastern-european-machine-learning-summer-school-eeml",
-  "programme_name": "Eastern European Machine Learning Summer School (EEML)",
-  "organizer": "EEML",
-  "official_url": "https://www.eeml.eu/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Europe"
- },
- {
   "source_id": "research-cifar-deep-learning-and-reinforcement-learning-summer-school",
   "programme_id": "research-cifar-deep-learning-and-reinforcement-learning-summer-school",
   "programme_name": "CIFAR Deep Learning and Reinforcement Learning Summer School",
@@ -5603,18 +5591,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Canada"
- },
- {
-  "source_id": "research-oxml-oxford-machine-learning-summer-school",
-  "programme_id": "research-oxml-oxford-machine-learning-summer-school",
-  "programme_name": "OxML Oxford Machine Learning Summer School",
-  "organizer": "OxML",
-  "official_url": "https://www.oxfordml.school/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "UK"
  },
  {
   "source_id": "research-nordic-probabilistic-ai-school-probai",
@@ -5809,54 +5785,6 @@
   "region_hint": "US"
  },
  {
-  "source_id": "research-promys-program-in-mathematics-for-young-scientists",
-  "programme_id": "research-promys-program-in-mathematics-for-young-scientists",
-  "programme_name": "PROMYS Program in Mathematics for Young Scientists",
-  "organizer": "PROMYS",
-  "official_url": "https://promys.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US"
- },
- {
-  "source_id": "research-boulder-school-machine-learning-and-condensed-matter",
-  "programme_id": "research-boulder-school-machine-learning-and-condensed-matter",
-  "programme_name": "Boulder School: Machine Learning and Condensed Matter",
-  "organizer": "University of Colorado Boulder",
-  "official_url": "https://www.colorado.edu/conference/bss/2027/boulder-school-2027",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US"
- },
- {
-  "source_id": "research-machine-learning-for-molecular-simulations-summer-school",
-  "programme_id": "research-machine-learning-for-molecular-simulations-summer-school",
-  "programme_name": "Machine Learning for Molecular Simulations Summer School",
-  "organizer": "Flatiron Institute",
-  "official_url": "https://www.simonsfoundation.org/events/machine-learning-for-molecular-simulations-summer-school/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US"
- },
- {
-  "source_id": "research-machine-learning-summer-school-okinawa-mlss",
-  "programme_id": "research-machine-learning-summer-school-okinawa-mlss",
-  "programme_name": "Machine Learning Summer School Okinawa (MLSS)",
-  "organizer": "OIST",
-  "official_url": "https://oist.github.io/mlss2027okinawa/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Asia"
- },
- {
   "source_id": "research-student-preparation-to-advance-robotics-in-college-sparc",
   "programme_id": "research-student-preparation-to-advance-robotics-in-college-sparc",
   "programme_name": "Student Preparation to Advance Robotics in College (SPARC)",
@@ -5939,18 +5867,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "UK"
- },
- {
-  "source_id": "research-machine-learning-for-beginners-summer-school-simons-foundation",
-  "programme_id": "research-machine-learning-for-beginners-summer-school-simons-foundation",
-  "programme_name": "Machine Learning for Beginners Summer School (Simons Foundation)",
-  "organizer": "Simons Foundation",
-  "official_url": "https://www.simonsfoundation.org/events/machine-learning-for-beginners-summer-school-4/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US"
  },
  {
   "source_id": "research-esa-academy-ladybird-guide-to-spacecraft-communications-training-course",

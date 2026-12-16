@@ -13304,32 +13304,6 @@
   "region_hint": "US"
  },
  {
-  "source_id": "scholarship-umbc-cybercorps-scholarship-for-service",
-  "programme_id": "scholarship-umbc-cybercorps-scholarship-for-service",
-  "programme_name": "UMBC CyberCorps Scholarship for Service",
-  "organizer": "UMBC",
-  "official_url": "https://cybersecurity.umbc.edu/scholarship-for-service-sfs/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "scholarship-university-of-memphis-cybercorps-scholarship-for-service",
-  "programme_id": "scholarship-university-of-memphis-cybercorps-scholarship-for-service",
-  "programme_name": "University of Memphis CyberCorps Scholarship for Service",
-  "organizer": "University of Memphis",
-  "official_url": "https://www.memphis.edu/sfs/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
   "source_id": "scholarship-ieee-sscs-eds-seed-program",
   "programme_id": "scholarship-ieee-sscs-eds-seed-program",
   "programme_name": "IEEE SSCS/EDS SEED Program",
@@ -13569,19 +13543,6 @@
   "programme_name": "CyberCorps Scholarship for Service at University of Massachusetts Dartmouth",
   "organizer": "University of Massachusetts Dartmouth",
   "official_url": "https://www.umassd.edu/cybersecurity-center/cybercorps/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "scholarship-cybercorps-scholarship-for-service-at-worcester-polytechnic-institute",
-  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-worcester-polytechnic-institute",
-  "programme_name": "CyberCorps Scholarship for Service at Worcester Polytechnic Institute",
-  "organizer": "Worcester Polytechnic Institute",
-  "official_url": "https://www.wpi.edu/academics/departments/cybersecurity/cybercorps",
   "allowed_path_hints": [
    ""
   ],
