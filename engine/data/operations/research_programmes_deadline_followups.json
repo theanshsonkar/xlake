@@ -167,10 +167,22 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-cern-administrative-studentship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-cern-doctoral": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-cern-doctoral-studentship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-cern-openlab-prog": {
@@ -178,10 +190,22 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "research-cern-short-term-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-cern-summer-student": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
+ },
+ "research-cern-summer-studentship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "research-cern-technical-student": {
   "outcome": "not_found",
@@ -233,6 +257,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "fail_count": 1
+ },
+ "research-desy-summer-student-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "research-doe-csgf": {
   "outcome": "not_found",
@@ -815,6 +845,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-institute-of-science-and-technology-austria-internships-at-ista": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-isi-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1098,6 +1134,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-okinawa-institute-of-science-and-technology-oist-s-visiting-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-orise-programs": {
@@ -1399,6 +1441,12 @@
   "retry_after": "2026-12-15",
   "method": 2,
   "url": "https://cbs.riken.jp/en/summer/apply.html"
+ },
+ "research-riken-early-career-leaders-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "research-riken-international-program-associate": {
   "outcome": "not_found",
