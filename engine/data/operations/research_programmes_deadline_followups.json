@@ -185,6 +185,12 @@
   "method": 2,
   "url": "https://www.embl.org/about/info/embl-international-phd-programme/application/"
  },
+ "research-embl-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-embo-scientific-exchange-grants": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -195,6 +201,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-epfl-summer-in-the-lab": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-eth-zurich-summer-research-fellowship": {
@@ -231,6 +243,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-hkust-undergraduate-research-opportunities-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-hub-admissions-kaust-edu-sa-study-internships-70c7bd": {
@@ -514,6 +532,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-iacs-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-ias-srfp-main": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -523,6 +547,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-icts-summer-research-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-iia-summer-internship-programme": {
@@ -535,6 +565,13 @@
   "outcome": "blocked",
   "checked_on": "2026-12-15",
   "retry_after": "2026-12-16",
+  "method": 2,
+  "fail_count": 1
+ },
+ "research-iist-internship-and-student-visits": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "fail_count": 1
  },
@@ -566,6 +603,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "research-ista-internship-and-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-ista-internships": {
@@ -623,6 +666,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-jsps-summer-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-kaust-vsrp": {
   "outcome": "blocked",
   "checked_on": "2026-12-12",
@@ -648,6 +697,30 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-mitacs-accelerate-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-mitacs-accelerate-international": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-mitacs-business-strategy-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-mitacs-rise-globalink-research-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-msr-india-academic": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -671,6 +744,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-12",
   "retry_after": "2026-12-26",
+  "method": 2
+ },
+ "research-nccs-project-trainee-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-nccs-summer-training-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-ncra-vsrp-site": {
@@ -714,6 +799,12 @@
   "retry_after": "2026-12-16",
   "method": 2,
   "url": "https://www.noaa.gov/office-education/epp-msi/undergraduate-scholarship/prospective/faq"
+ },
+ "research-nrsc-student-projects-and-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "research-nserc-usra": {
   "outcome": "not_found",
@@ -771,8 +862,8 @@
  },
  "research-reu-2050828-buee-blog-brooklyn-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://buee.blog.brooklyn.edu/apply-here/"
  },
@@ -850,8 +941,8 @@
  },
  "research-reu-2447752-sites-uwm-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://sites.uwm.edu/reu/apply/"
  },
@@ -995,6 +1086,12 @@
   "method": 2,
   "url": "https://cbs.riken.jp/en/summer/apply.html"
  },
+ "research-riken-international-program-associate": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-riken-ipa": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -1019,6 +1116,13 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "research-sicc-asean-internship-programme-sutd": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
  "research-simons-summer-research-program": {
   "outcome": "found",
   "checked_on": "2026-12-14",
@@ -1030,6 +1134,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-sparc-scheme-for-promotion-of-academic-and-research-collabor": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-srfp-indian-academies": {
