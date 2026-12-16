@@ -1,0 +1,119 @@
+{
+ "databases": [
+  {
+   "id": "ucalgary",
+   "institution": "University of Calgary",
+   "country": "CA",
+   "region": "Canada",
+   "listing": {
+    "urls": [
+     "https://www.ucalgary.ca/registrar/finances/awards/search?field_ucws_ug_awards_faculties_value=4&field_ucws_ug_awards_year_value=1&page={page}",
+     "https://www.ucalgary.ca/registrar/finances/awards/search?field_ucws_ug_awards_faculties_value=10&field_ucws_ug_awards_year_value=1&page={page}"
+    ],
+    "first_page": 0,
+    "max_pages": 12
+   },
+   "link": "<a href=\"(?P<url>/registrar/awards/[^\"]+)\">\\s*<span class=\"award-name[^\"]*\">(?P<name>[^<]+)",
+   "name": [
+    "title",
+    "link"
+   ],
+   "content": {
+    "start": "<div class=\"award-value\"",
+    "end": "</main>"
+   }
+  },
+  {
+   "id": "unb",
+   "institution": "University of New Brunswick",
+   "country": "CA",
+   "region": "Canada",
+   "listing": {
+    "urls": [
+     "https://www.unb.ca/academics/calendar/undergraduate/current/awards/search/"
+    ]
+   },
+   "link": "<tr>\\s*<td>\\s*<a href=\"(?P<url>[^\"/]+\\.html)\">(?P<name>.*?)</a>(?P<row>.*?)</tr>",
+   "row_skip": "^\\s*(?:Scholarships for Continuing Students|Prizes|Part-time Awards)\\b",
+   "name": [
+    "h1",
+    "link",
+    "title"
+   ],
+   "content": {
+    "end": "<h2>\\s*Donor|id=\"footer\""
+   }
+  },
+  {
+   "id": "auckland",
+   "institution": "University of Auckland",
+   "country": "NZ",
+   "region": "New Zealand",
+   "listing": {
+    "urls": [
+     "https://www.auckland.ac.nz/en/study/scholarships-and-awards/find-a-scholarship.html"
+    ]
+   },
+   "link": "<a class=\"subnav-overlay__links\" href=\"(?P<url>/en/study/scholarships-and-awards/find-a-scholarship/[^\"]+\\.html)\">(?P<name>.*?)</a>",
+   "name": [
+    "h1",
+    "title",
+    "link"
+   ],
+   "ignore": "Faculty of Engineering and Design|Engineering and Design"
+  },
+  {
+   "id": "unsw",
+   "institution": "UNSW Sydney",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://www.scholarships.unsw.edu.au/scholarships/search"
+    ]
+   },
+   "link": "href=\"(?P<url>/scholarships/id/\\d+(?:/\\d+)?)\"",
+   "name": [
+    "title",
+    "h1"
+   ]
+  },
+  {
+   "id": "sydney",
+   "institution": "The University of Sydney",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://www.sydney.edu.au/corporate/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.sydney\\.edu\\.au/scholarships/[a-f]/[^<\\s]+\\.html)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "content": {
+    "end": "<!--\\s*CALL TO ACTION MODULE|</main>|<footer\\b"
+   }
+  },
+  {
+   "id": "edinburgh",
+   "institution": "The University of Edinburgh",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    ]
+   },
+   "link": "href=\"(?P<url>/(?:student-funding|scholarships-and-student-funding)/[^\"#?]+)\"[^>]*>(?P<name>[^<]+)<",
+   "name": [
+    "h1",
+    "title",
+    "link"
+   ],
+   "url_must": "^(?!.*/(?:scholarships|funding|funding-for-international-students|funding-for-uk-students|international|uk-eu|undergraduate|postgraduate|prospective-postgraduates|prospective-undergraduates|student-funding)/?$)"
+  }
+ ]
+}

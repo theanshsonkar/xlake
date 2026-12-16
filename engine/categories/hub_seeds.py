@@ -69,6 +69,7 @@ from core import pagetext
 from core.url_clean import clean_url
 from core.serving_quality import is_job_posting_url
 from core.seed_filters import (  # noqa: F401 - re-exported for existing callers
+    TECH_RELEVANCE_KEYWORDS,
     heal_seed_urls,
     _ADMISSION_STALE_MARKER,
     _ADMISSION_YEAR,
@@ -110,17 +111,6 @@ _ADMISSION_HOSTS = frozenset({
     "workday.com", "myworkdayjobs.com", "ashbyhq.com", "smartrecruiters.com",
     "bamboohr.com",
 })
-# Keep this list in one place: it is the allow signal for the page-level
-# relevance gate, rather than a category-specific collection policy.
-TECH_RELEVANCE_KEYWORDS = (
-    "computer science", "software", "engineering", "engineer", "artificial intelligence",
-    "ai", "machine learning", "deep learning", "data", "research", "stem",
-    "cybersecurity", "cyber security", "open source", "developer", "development",
-    "coding", "programming", "technology", "tech", "computing", "robotics",
-    "cloud", "compute", "gpu", "web3", "security", "data science", "quantum",
-    "mathematics", "statistics", "informatics", "digital", "algorithm", "blockchain",
-    "bioinformatics", "techmakers",
-)
 _GRANT_NAME_TECH_KEYWORDS = tuple(dict.fromkeys(
     tuple(
         keyword for keyword in TECH_RELEVANCE_KEYWORDS

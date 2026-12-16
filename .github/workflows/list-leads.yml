@@ -1,7 +1,7 @@
 name: list-leads
 
 # Weekly: official structured lists (DAAD scholarship database, Erasmus Mundus catalogue, Campus France
-# CampusBourses directory) -> each programme's own
+# CampusBourses directory, university award databases in data/operations/award_databases.json) -> each programme's own
 # official page -> generated scholarship and fellowship seeds. Commits data/operations/list_leads.json and
 # generated_seeds/list_scholarships.json, list_fellowships.json; the category workflows read the seeds.
 on:
@@ -15,15 +15,15 @@ on:
         type: boolean
         default: false
       source:
-        description: "all, daad, emjm or campusbourses"
+        description: "all, daad, emjm, campusbourses or award_db"
         required: false
         type: choice
-        options: [all, daad, emjm, campusbourses]
+        options: [all, daad, emjm, campusbourses, award_db]
         default: all
       max_requests:
-        description: "Request cap for the run (polite 1.2 s gap: 220 is about 8 minutes)"
+        description: "Request cap for the run (polite 2 s gap: 600 is about 25 minutes; award pages use what the lists leave)"
         required: false
-        default: "220"
+        default: "600"
 
 concurrency:
   group: xlake-list-leads
@@ -35,7 +35,7 @@ permissions:
 jobs:
   leads:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     defaults:
       run:
         working-directory: engine
@@ -47,7 +47,7 @@ jobs:
       - name: Read the lists and write seeds
         run: |
           set -euo pipefail
-          ARGS="--source ${{ inputs.source || 'all' }} --max-requests ${{ inputs.max_requests || '220' }}"
+          ARGS="--source ${{ inputs.source || 'all' }} --max-requests ${{ inputs.max_requests || '600' }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python3 -u -m pipeline.list_leads $ARGS | tee "$RUNNER_TEMP/list.log"
           if grep -q "outcome=failed" "$RUNNER_TEMP/list.log"; then
