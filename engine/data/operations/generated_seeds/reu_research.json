@@ -121,6 +121,21 @@
  },
  {
   "allowed_path_hints": [
+   "research/undergraduate-research-opportunities/nanotechnology-biomedicine-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2548093",
+  "official_url": "https://engineering.uga.edu/research/undergraduate-research-opportunities/nanotechnology-biomedicine-reu/",
+  "organizer": "University of Georgia Research Foundation Inc",
+  "programme_id": "research-reu-2548093-engineering-uga-edu",
+  "programme_name": "REU Site: Interdisciplinary Research Experiences in Nanotechnology and Biomedicine",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2548093",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "get-involved/coastal-ecosystems-reu-site"
   ],
   "check_cadence": "monthly",
@@ -181,6 +196,51 @@
  },
  {
   "allowed_path_hints": [
+   "summer-2025-physics-reu-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447734",
+  "official_url": "https://physics.osu.edu/summer-2025-physics-reu-program",
+  "organizer": "The Ohio State University",
+  "programme_id": "research-reu-2447734-physics-osu-edu",
+  "programme_name": "REU Site: Summer Research Experience in Physics at the Ohio State University",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447734",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "undergraduate/reu-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2547774",
+  "official_url": "https://physics.uark.edu/undergraduate/reu-program/",
+  "organizer": "University of Arkansas",
+  "programme_id": "research-reu-2547774-physics-uark-edu",
+  "programme_name": "REU Site: Summer Research in Physics at the University of Arkansas",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2547774",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2547979",
+  "official_url": "https://physics.washu.edu/reu",
+  "organizer": "Washington University",
+  "programme_id": "research-reu-2547979-physics-washu-edu",
+  "programme_name": "REU Site: Artificial Intelligence in Modern Physics Research",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2547979",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "academic-programs/undergraduates/spur"
   ],
   "check_cadence": "monthly",
@@ -192,6 +252,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2243400",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2548274",
+  "official_url": "https://rlead.rice.edu/",
+  "organizer": "William Marsh Rice University",
+  "programme_id": "research-reu-2548274-rlead-rice-edu",
+  "programme_name": "REU Site: Research and Leadership Enabling Advanced Discoveries (RLEAD) in Chemical Nanoscience for Undergraduate Students",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2548274",
   "source_kind": "official"
  },
  {
@@ -256,6 +331,51 @@
  },
  {
   "allowed_path_hints": [
+   "education/undergraduates-graduates/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447887",
+  "official_url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
+  "organizer": "University of Texas at Austin",
+  "programme_id": "research-reu-2447887-tacc-utexas-edu",
+  "programme_name": "REU Site: Cyberinfrastructure (CI) Research for Societal Advancement REU",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447887",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2547627",
+  "official_url": "https://tunl.duke.edu/education/reu",
+  "organizer": "Duke University",
+  "programme_id": "research-reu-2547627-tunl-duke-edu",
+  "programme_name": "REU Site: Undergraduate Research in Nuclear and Particle Physics at TUNL and Duke University",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2547627",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university-resources/research/reu.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447788",
+  "official_url": "https://www.bhsu.edu/university-resources/research/reu.html",
+  "organizer": "Black Hills State University",
+  "programme_id": "research-reu-2447788-www-bhsu-edu",
+  "programme_name": "REU Site: Multidisciplinary Underground Science at the Sanford Underground Research Facility",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447788",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "summer-systematics-institute"
   ],
   "check_cadence": "monthly",
@@ -267,6 +387,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2243994",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447859",
+  "official_url": "https://www.chemistry.utah.edu/research/reu/",
+  "organizer": "University of Utah",
+  "programme_id": "research-reu-2447859-www-chemistry-utah-edu",
+  "programme_name": "REU Site: Experimental and Computational Chemistry of Materials and Bio-Molecular Systems",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447859",
   "source_kind": "official"
  },
  {
@@ -376,6 +511,21 @@
  },
  {
   "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447660",
+  "official_url": "https://www.marshall.edu/reu/",
+  "organizer": "Marshall University Research Corporation",
+  "programme_id": "research-reu-2447660-www-marshall-edu",
+  "programme_name": "REU Site: Undergraduate Research in Data Analytics (REU:URDA)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447660",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "dber/reu-program"
   ],
   "check_cadence": "monthly",
@@ -417,6 +567,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2447041",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447895",
+  "official_url": "https://www.seti.org/education/reu/",
+  "organizer": "SETI Institute",
+  "programme_id": "research-reu-2447895-www-seti-org",
+  "programme_name": "REU Site: Life in the Universe - Astronomy, Astrobiology, and Planetary Science at the SETI Institute",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447895",
   "source_kind": "official"
  },
  {
@@ -507,6 +672,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2149956",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2548244",
+  "official_url": "https://www.xula.edu/reu/",
+  "organizer": "Xavier University of Louisiana",
+  "programme_id": "research-reu-2548244-www-xula-edu",
+  "programme_name": "REU Site: Natural and Synthetic Mechanisms that Alter Biological Processes",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2548244",
   "source_kind": "official"
  }
 ]
