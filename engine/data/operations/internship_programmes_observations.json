@@ -10926,5 +10926,661 @@
   "result": "failed",
   "state": "failed",
   "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-software-engineering-internship",
+  "programme_id": "internship-google-software-engineering-internship",
+  "official_url": "https://www.google.com/about/careers/applications/students/",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "programme_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "programme_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-machinist-apprentice-program",
+  "programme_id": "internship-lanl-machinist-apprentice-program",
+  "official_url": "https://www.lanl.gov/engage/organizations/weapons-engineering/machinist-apprentice-program",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "programme_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "official_url": "https://new1.isro.gov.in/ISRO_EN/InternshipAndProjects.html",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-business-internships",
+  "programme_id": "internship-google-business-internships",
+  "official_url": "https://careers.google.com/students/business-internships",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-microsoft-university-internships",
+  "programme_id": "internship-microsoft-university-internships",
+  "official_url": "https://careers.microsoft.com/v2/global/en/universityinternship",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Discovery Program is a unique opportunity for students who are passionate about technology and want to make a positive impact on the world and society.",
+    "url": "https://careers.microsoft.com/v2/global/en/universityinternship"
+   },
+   "programme_name": {
+    "quote": "Microsoft University Internships",
+    "url": "https://careers.microsoft.com/v2/global/en/universityinternship"
+   },
+   "organizer": {
+    "quote": "Microsoft",
+    "url": "https://careers.microsoft.com/v2/global/en/universityinternship"
+   },
+   "official_url": {
+    "quote": "https://careers.microsoft.com/v2/global/en/universityinternship",
+    "url": "https://careers.microsoft.com/v2/global/en/universityinternship"
+   },
+   "eligibility": {
+    "quote": "This four-week internship is open to rising first-year college students, based in Redmond, Washington or Atlanta, Georgia.",
+    "url": "https://careers.microsoft.com/v2/global/en/universityinternship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-microsoft-discovery-program",
+  "programme_id": "internship-microsoft-discovery-program",
+  "official_url": "https://careers.microsoft.com/v2/global/en/discoveryprogram",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Find inspiration and empower your future with Microsoft\u2019s High School Discovery Program.",
+    "url": "https://careers.microsoft.com/v2/global/en/discoveryprogram"
+   },
+   "programme_name": {
+    "quote": "Microsoft Discovery Program",
+    "url": "https://careers.microsoft.com/v2/global/en/discoveryprogram"
+   },
+   "organizer": {
+    "quote": "Microsoft",
+    "url": "https://careers.microsoft.com/v2/global/en/discoveryprogram"
+   },
+   "official_url": {
+    "quote": "https://careers.microsoft.com/v2/global/en/discoveryprogram",
+    "url": "https://careers.microsoft.com/v2/global/en/discoveryprogram"
+   },
+   "eligibility": {
+    "quote": "Microsoft\u2019s High School Discovery Program is open to rising first-year students of a bachelor\u2019s degree program (graduating high school seniors) that live around Redmond, Washington OR Atlanta, Georgia who have an interest in technology.",
+    "url": "https://careers.microsoft.com/v2/global/en/discoveryprogram"
+   }
+  }
+ },
+ {
+  "source_id": "internship-pnnl-wdts-internships",
+  "programme_id": "internship-pnnl-wdts-internships",
+  "official_url": "https://www.pnnl.gov/wdts-internships",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Programmable Resilient Materials for Coupled Extremes.",
+    "url": "https://www.pnnl.gov/wdts-internships"
+   },
+   "programme_name": {
+    "quote": "PNNL WDTS Internships",
+    "url": "https://www.pnnl.gov/wdts-internships"
+   },
+   "organizer": {
+    "quote": "Pacific Northwest National Laboratory",
+    "url": "https://www.pnnl.gov/wdts-internships"
+   },
+   "official_url": {
+    "quote": "https://www.pnnl.gov/wdts-internships",
+    "url": "https://www.pnnl.gov/wdts-internships"
+   },
+   "eligibility": {
+    "quote": "Applicants must be currently enrolled as a full-time undergraduate student at an accredited institution (including accredited community colleges).",
+    "url": "https://www.pnnl.gov/wdts-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-pnnl-project-interns",
+  "programme_id": "internship-pnnl-project-interns",
+  "official_url": "https://www.pnnl.gov/project-interns",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Programmable Resilient Materials for Coupled Extremes.",
+    "url": "https://www.pnnl.gov/project-interns"
+   },
+   "programme_name": {
+    "quote": "PNNL Project Intern Program",
+    "url": "https://www.pnnl.gov/project-interns"
+   },
+   "organizer": {
+    "quote": "Pacific Northwest National Laboratory",
+    "url": "https://www.pnnl.gov/project-interns"
+   },
+   "official_url": {
+    "quote": "https://www.pnnl.gov/project-interns",
+    "url": "https://www.pnnl.gov/project-interns"
+   },
+   "eligibility": {
+    "quote": "This internship is open to college and graduate students pursuing a variety of STEM degrees.",
+    "url": "https://www.pnnl.gov/project-interns"
+   }
+  }
+ },
+ {
+  "source_id": "internship-pnnl-energy-and-environment-internship-program",
+  "programme_id": "internship-pnnl-energy-and-environment-internship-program",
+  "official_url": "https://www.pnnl.gov/energy-and-environment-internship-program",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Programmable Resilient Materials for Coupled Extremes.",
+    "url": "https://www.pnnl.gov/energy-and-environment-internship-program"
+   },
+   "programme_name": {
+    "quote": "PNNL Energy and Environment Internship Program",
+    "url": "https://www.pnnl.gov/energy-and-environment-internship-program"
+   },
+   "organizer": {
+    "quote": "Pacific Northwest National Laboratory",
+    "url": "https://www.pnnl.gov/energy-and-environment-internship-program"
+   },
+   "official_url": {
+    "quote": "https://www.pnnl.gov/energy-and-environment-internship-program",
+    "url": "https://www.pnnl.gov/energy-and-environment-internship-program"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://careers.pnnl.gov/jobs?keywords=EEDIP%20intern%20for%20summer%202024&sortBy=relevance&page=1"
+   }
+  }
+ },
+ {
+  "source_id": "internship-pnnl-business-intern",
+  "programme_id": "internship-pnnl-business-intern",
+  "official_url": "https://www.pnnl.gov/business-intern",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Programmable Resilient Materials for Coupled Extremes.",
+    "url": "https://www.pnnl.gov/business-intern"
+   },
+   "programme_name": {
+    "quote": "PNNL Business Internship Program",
+    "url": "https://www.pnnl.gov/business-intern"
+   },
+   "organizer": {
+    "quote": "Pacific Northwest National Laboratory",
+    "url": "https://www.pnnl.gov/business-intern"
+   },
+   "official_url": {
+    "quote": "https://www.pnnl.gov/business-intern",
+    "url": "https://www.pnnl.gov/business-intern"
+   },
+   "eligibility": {
+    "quote": "Depending on the length of your internship and the requirements of your college or university, a PNNL business internship may allow you to earn credits valid toward graduation.",
+    "url": "https://www.pnnl.gov/business-intern"
+   }
+  }
+ },
+ {
+  "source_id": "internship-lanl-undergraduate-student-programs",
+  "programme_id": "internship-lanl-undergraduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-graduate-student-programs",
+  "programme_id": "internship-lanl-graduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/graduate",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-internships",
+  "programme_id": "internship-lanl-internships",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-summer-schools",
+  "programme_id": "internship-lanl-summer-schools",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-mastercard-internships",
+  "programme_id": "internship-mastercard-internships",
+  "official_url": "https://careers.mastercard.com/us/en/students",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-pnnl-utep-students",
+  "programme_id": "internship-pnnl-utep-students",
+  "official_url": "https://www.pnnl.gov/projects/utep/students",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Programmable Resilient Materials for Coupled Extremes.",
+    "url": "https://www.pnnl.gov/projects/utep/students"
+   },
+   "programme_name": {
+    "quote": "PNNL University Teaming for Energy Programs (UTEP) Students",
+    "url": "https://www.pnnl.gov/projects/utep/students"
+   },
+   "organizer": {
+    "quote": "Pacific Northwest National Laboratory",
+    "url": "https://www.pnnl.gov/projects/utep/students"
+   },
+   "official_url": {
+    "quote": "https://www.pnnl.gov/projects/utep/students",
+    "url": "https://www.pnnl.gov/projects/utep/students"
+   },
+   "eligibility": {
+    "quote": "Applicants must be currently enrolled as a full-time undergraduate student at an accredited institution (including accredited community colleges).",
+    "url": "https://www.pnnl.gov/projects/utep/students"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://careers.pnnl.gov/jobs?keywords=intern&sortBy=relevance&page=1"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ebrd-internships",
+  "programme_id": "internship-ebrd-internships",
+  "official_url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-internships.html",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The EBRD does not have a formal internship programme, but we do employ interns on a fully-paid basis for positions that arise on an adhoc basis.",
+    "url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-internships.html"
+   },
+   "programme_name": {
+    "quote": "EBRD Internships",
+    "url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-internships.html"
+   },
+   "organizer": {
+    "quote": "EBRD",
+    "url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-internships.html"
+   },
+   "official_url": {
+    "quote": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-internships.html",
+    "url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-internships.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ebrd-international-professionals-programme",
+  "programme_id": "internship-ebrd-international-professionals-programme",
+  "official_url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-international-professionals-programme.html",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We recruit high-calibre graduates for our 24-month International Professionals Programme (IPP), an immersive, focused and supportive programme for early-career candidates to unleash their potential and kick-start a career at the EBRD.",
+    "url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-international-professionals-programme.html"
+   },
+   "programme_name": {
+    "quote": "EBRD International Professionals Programme",
+    "url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-international-professionals-programme.html"
+   },
+   "organizer": {
+    "quote": "EBRD",
+    "url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-international-professionals-programme.html"
+   },
+   "official_url": {
+    "quote": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-international-professionals-programme.html",
+    "url": "https://www.ebrd.com/home/work-with-us/ebrd-careers/ebrd-international-professionals-programme.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-europol-internships",
+  "programme_id": "internship-europol-internships",
+  "official_url": "https://www.europol.europa.eu/work-with-us/careers/internships",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-asml-early-career-programs",
+  "programme_id": "internship-asml-early-career-programs",
+  "official_url": "https://www.asml.com/en/careers/students-new-graduates/early-career-programs",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Jumpstart your professional life with our early career programs and make your mark in the semiconductor industry.",
+    "url": "https://www.asml.com/en/careers/students-new-graduates/early-career-programs"
+   },
+   "programme_name": {
+    "quote": "ASML early career programs",
+    "url": "https://www.asml.com/en/careers/students-new-graduates/early-career-programs"
+   },
+   "organizer": {
+    "quote": "ASML",
+    "url": "https://www.asml.com/en/careers/students-new-graduates/early-career-programs"
+   },
+   "official_url": {
+    "quote": "https://www.asml.com/en/careers/students-new-graduates/early-career-programs",
+    "url": "https://www.asml.com/en/careers/students-new-graduates/early-career-programs"
+   }
+  }
+ },
+ {
+  "source_id": "internship-asml-internships-in-the-netherlands",
+  "programme_id": "internship-asml-internships-in-the-netherlands",
+  "official_url": "https://www.asml.com/en/careers/students-new-graduates/netherlands/internships",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We have various tools in place to support you in driving your own development, from classroom training to personal coaching, potential acceleration programs and more.",
+    "url": "https://www.asml.com/en/careers/students-new-graduates/netherlands/internships"
+   },
+   "programme_name": {
+    "quote": "ASML Internships in the Netherlands",
+    "url": "https://www.asml.com/en/careers/students-new-graduates/netherlands/internships"
+   },
+   "organizer": {
+    "quote": "ASML",
+    "url": "https://www.asml.com/en/careers/students-new-graduates/netherlands/internships"
+   },
+   "official_url": {
+    "quote": "https://www.asml.com/en/careers/students-new-graduates/netherlands/internships",
+    "url": "https://www.asml.com/en/careers/students-new-graduates/netherlands/internships"
+   },
+   "eligibility": {
+    "quote": "For ASML employees in eligible countries, we match their donations to nonprofit organizations euro-to-euro up to a cumulative amount of \u20ac10,000 per employee, per calendar year.",
+    "url": "https://www.asml.com/en/careers/working-at-asml/life-at-asml"
+   }
+  }
+ },
+ {
+  "source_id": "internship-arm-internship-programs",
+  "programme_id": "internship-arm-internship-programs",
+  "official_url": "https://careers.arm.com/internships",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "FAQ: Your Questions Answered Want to know more about our programs, process or",
+    "url": "https://careers.arm.com/internships"
+   },
+   "programme_name": {
+    "quote": "Arm: Internship Programs",
+    "url": "https://careers.arm.com/internships"
+   },
+   "organizer": {
+    "quote": "Arm",
+    "url": "https://careers.arm.com/internships"
+   },
+   "official_url": {
+    "quote": "https://careers.arm.com/internships",
+    "url": "https://careers.arm.com/internships"
+   },
+   "application_url": {
+    "quote": "Software Applications Intern",
+    "url": "https://careers.arm.com/job/taipei/software-applications-intern/33099/102027382976"
+   },
+   "eligibility": {
+    "quote": "Applicants must have the right to work in the country where the internship is based, without relying on sponsorship by Arm, for the full duration of the internship.",
+    "url": "https://careers.arm.com/job/taipei/software-applications-intern/33099/102027382976"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adobe-com-d063cf",
+  "programme_id": "internship_programmes-bench-www-adobe-com-d063cf",
+  "official_url": "https://www.adobe.com/careers/university.html",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-si-edu-d84b4a",
+  "programme_id": "internship_programmes-bench-www-si-edu-d84b4a",
+  "official_url": "https://www.si.edu/ofi/intern",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unesco-org-f46be9",
+  "programme_id": "internship_programmes-bench-www-unesco-org-f46be9",
+  "official_url": "https://www.unesco.org/en/careers",
+  "checked_at": "2026-12-16T10:48:12+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "43 C/5 - UNESCO's Draft Programme and Budget for 2026-2029.",
+    "url": "https://www.unesco.org/en/careers"
+   },
+   "programme_name": {
+    "quote": "UNESCO Internships",
+    "url": "https://www.unesco.org/en/careers"
+   },
+   "organizer": {
+    "quote": "UNESCO",
+    "url": "https://www.unesco.org/en/careers"
+   },
+   "official_url": {
+    "quote": "https://www.unesco.org/en/careers",
+    "url": "https://www.unesco.org/en/careers"
+   }
+  }
  }
 ]
