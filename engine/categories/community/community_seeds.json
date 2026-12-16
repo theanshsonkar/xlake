@@ -178,5 +178,181 @@
     "official_url": "https://www.elastic.co/community/contributor",
     "allowed_path_hints": ["community/contributor"],
     "check_cadence": "monthly"
+  },
+  {
+    "source_id": "community-gwc-clubs",
+    "programme_id": "community-gwc-clubs",
+    "programme_name": "Girls Who Code Clubs Program",
+    "organizer": "Girls Who Code",
+    "official_url": "https://girlswhocode.com/programs/clubs-program",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-swe-cli",
+    "programme_id": "community-swe-cli",
+    "programme_name": "SWE Collegiate Leadership Institute",
+    "organizer": "Society of Women Engineers",
+    "official_url": "https://swe.org/learning/collegiate-leadership-institute-cli/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-swe-collegiate-membership",
+    "programme_id": "community-swe-collegiate-membership",
+    "programme_name": "SWE Collegiate Membership",
+    "organizer": "Society of Women Engineers",
+    "official_url": "https://swe.org/membership/collegiate-membership/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-acm-w",
+    "programme_id": "community-acm-w",
+    "programme_name": "ACM-W Chapters",
+    "organizer": "ACM-W",
+    "official_url": "https://women.acm.org/chapters/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-deca-collegiate",
+    "programme_id": "community-deca-collegiate",
+    "programme_name": "Collegiate DECA",
+    "organizer": "DECA",
+    "official_url": "https://www.deca.org/collegiate",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-fbla-pbl",
+    "programme_id": "community-fbla-pbl",
+    "programme_name": "Phi Beta Lambda Collegiate",
+    "organizer": "FBLA",
+    "official_url": "https://www.fbla.org/collegiate/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-mlh-fellowship-swe",
+    "programme_id": "community-mlh-fellowship-swe",
+    "programme_name": "MLH Fellowship Software Engineering",
+    "organizer": "Major League Hacking",
+    "official_url": "https://fellowship.mlh.com/programs/software-engineering",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-mlh-fellowship-pe",
+    "programme_id": "community-mlh-fellowship-pe",
+    "programme_name": "MLH Fellowship Production Engineering",
+    "organizer": "Major League Hacking",
+    "official_url": "https://fellowship.mlh.com/programs/production-engineering-sre",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-mlh-fellowship-web3",
+    "programme_id": "community-mlh-fellowship-web3",
+    "programme_name": "MLH Fellowship Web3 Engineering",
+    "organizer": "Major League Hacking",
+    "official_url": "https://fellowship.mlh.com/programs/web3-engineering",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-mlh-event-membership",
+    "programme_id": "community-mlh-event-membership",
+    "programme_name": "MLH Hackathon Membership",
+    "organizer": "Major League Hacking",
+    "official_url": "https://www.mlh.com/event-membership",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-nptel-local",
+    "programme_id": "community-nptel-local",
+    "programme_name": "NPTEL Local Chapters",
+    "organizer": "NPTEL",
+    "official_url": "https://nptel.ac.in/localchapter",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "community-habitat-campus",
+    "programme_id": "community-habitat-campus",
+    "programme_name": "Habitat for Humanity Campus Chapters",
+    "organizer": "Habitat for Humanity",
+    "official_url": "https://www.habitat.org/volunteer/near-you/youth-programs/campus-chapters",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-hack-club-clubs",
+    "programme_id": "community-hack-club-clubs",
+    "programme_name": "Hack Club Clubs",
+    "organizer": "Hack Club",
+    "official_url": "https://hackclub.com/clubs/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-society-physics-students",
+    "programme_id": "community-society-physics-students",
+    "programme_name": "Society of Physics Students Chapters",
+    "organizer": "American Institute of Physics",
+    "official_url": "https://students.aip.org/sps",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-sigma-xi-chapters",
+    "programme_id": "community-sigma-xi-chapters",
+    "programme_name": "Sigma Xi Student Chapters",
+    "organizer": "Sigma Xi",
+    "official_url": "https://www.sigmaxi.org/chapters",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-model-un",
+    "programme_id": "community-model-un",
+    "programme_name": "Model UN",
+    "organizer": "UNA-USA",
+    "official_url": "https://unausa.org/programs/students/model-un/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
   }
 ]
