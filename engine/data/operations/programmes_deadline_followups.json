@@ -126,10 +126,10 @@
  },
  "open_source-bench-www-mediawiki-org-29a734": {
   "outcome": "blocked",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-24",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "open_source-hub-app-codeforgovtech-in-46f8bd": {
   "outcome": "not_found",
@@ -175,8 +175,8 @@
  },
  "open_source-hub-www-millenniumfellows-org-702885": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://www.millenniumfellows.org/apply"
  },
