@@ -68,6 +68,8 @@ _SHARED_WORDS = frozenset({
 })
 _SLOGAN = re.compile(r"^(?:we|we're|we are|our|your|you|join|discover|learn|get|become|why|how|what|select|"
                      r"choose|find|explore|meet|make|build|empowering|welcome)\b", re.I)
+# A site-section label in front of the name ("Corporate NTU" on ntu.edu.sg): the section, not the organisation.
+_SECTION_PREFIX = re.compile(r"^(?:corporate|main|official|central|global)\s", re.I)
 _GENERIC = frozenset({
     "home", "homepage", "home page", "welcome", "index", "main", "main page", "start", "start page", "default",
     "official website", "official site", "website", "web site", "site", "portal", "page", "untitled",
@@ -180,7 +182,7 @@ def _one_ok(name: str, host: Any, label: str, programme: str, need_host: bool = 
         return False
     if programme and key == _norm(programme):
         return False
-    if _SLOGAN.search(name):
+    if _SLOGAN.search(name) or _SECTION_PREFIX.search(name):
         return False
     if len(words) == 1 and name.islower() and words[0] == label:
         return False  # the host restated ("pickeringfellowship")
