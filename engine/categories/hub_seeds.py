@@ -204,6 +204,7 @@ class _AdmissionHTMLParser(HTMLParser):
         self.title = ""
         self.meta_description = ""
         self.og_type = ""
+        self.published = False  # article:published_time: a dated post, not a standing page
         self.og_site_name = ""
         self.og_title = ""
         self.json_ld: List[str] = []
@@ -220,6 +221,8 @@ class _AdmissionHTMLParser(HTMLParser):
                 self.meta_description = values.get("content", "")
             elif prop == "og:type" and not self.og_type:
                 self.og_type = values.get("content", "")
+            elif prop in ("article:published_time", "og:article:published_time"):
+                self.published = True
             elif prop == "og:site_name" and not self.og_site_name:
                 self.og_site_name = values.get("content", "")
             elif prop == "og:title" and not self.og_title:
@@ -515,7 +518,9 @@ def admit_candidate(
         if any(item.casefold() in {"article", "newsarticle", "blogposting", "jobposting"}
                for item in _admission_types(payload)):
             return False, "article_or_job", ""
-    if page.og_type.strip().casefold() == "article":
+    # og:type "article" is many CMSs' default for every page (Drupal, WordPress pages): it marks a news or blog
+    # post only with a publication time (2026-12-16, measured on Common Crawl university pages).
+    if page.og_type.strip().casefold() == "article" and page.published:
         return False, "article_or_job", ""
     if _admission_is_directory_page(
         page.title, page.h1, page.og_title, page.og_site_name, anchor, url,

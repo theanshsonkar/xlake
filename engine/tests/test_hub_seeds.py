@@ -560,11 +560,22 @@ class HubSeedsTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(reason, "article_or_job")
         ok, reason, _ = admit_candidate(
-            '<meta property="og:type" content="article"><h1>Summer Fellowship</h1><p>Apply</p>',
+            '<meta property="og:type" content="article">'
+            '<meta property="article:published_time" content="2026-03-01T10:00:00Z">'
+            '<h1>Summer Fellowship</h1><p>Apply</p>',
             "https://example.org/fellowship", "research",
         )
         self.assertFalse(ok)
         self.assertEqual(reason, "article_or_job")
+
+    def test_admission_og_article_without_publication_time_is_a_page(self):
+        # A CMS default og:type on a standing programme page is not a news post.
+        _ok, reason, _ = admit_candidate(
+            '<meta property="og:type" content="article"><title>Summer Research Fellowship</title>'
+            "<h1>Summer Research Fellowship</h1><p>Apply by March 1. Open to computer science students.</p>",
+            "https://example.org/fellowship", "research",
+        )
+        self.assertNotEqual(reason, "article_or_job")
 
     def test_admission_rejects_generic_name(self):
         ok, reason, _ = admit_candidate(

@@ -129,7 +129,8 @@ def load_generated_seeds(stem: str) -> tuple:
     if not generated_dir:
         return ()
     seeds = []
-    for name in (stem, "finder_" + stem, "benchmark_" + stem, "reu_" + stem, "list_" + stem, "uni_" + stem):
+    for name in (stem, "finder_" + stem, "benchmark_" + stem, "reu_" + stem, "list_" + stem, "uni_" + stem,
+                 "cc_" + stem):
         path = os.path.join(generated_dir, "{}.json".format(name))
         if not os.path.isfile(path):
             continue
@@ -142,9 +143,10 @@ def load_generated_seeds(stem: str) -> tuple:
             # admitted takes effect at once instead of waiting for the next hub regeneration (merge).
             loaded = [seed for seed in loaded if isinstance(seed, dict) and not _merge_seed_filter_reason(
                 stem, seed.get("programme_name"), seed.get("official_url"))]
-        elif name in ("finder_" + stem, "uni_" + stem):
+        elif name in ("finder_" + stem, "uni_" + stem, "cc_" + stem):
             # uni_: university/institute pages open to external applicants (pipeline.university_programmes);
-            # the finder's durable name/URL filters apply to both on load.
+            # cc_: pages found in the Common Crawl URL index and admitted by the shared gate (pipeline.cc_discovery);
+            # the finder's durable name/URL filters apply to all of them on load.
             loaded = _finder_seeds_kept(stem, loaded, {s.get("official_url") for s in seeds})
         elif name in ("benchmark_" + stem, "reu_" + stem, "list_" + stem):
             # benchmark: curated from the coverage benchmark; reu_: NSF REU leads confirmed on the site's own page

@@ -1,0 +1,91 @@
+name: cc-discovery
+
+# Manual for now (a schedule is added after the first review). Common Crawl's URL index (byte-range reads of the
+# latest crawl's index files on data.commoncrawl.org) -> URL pre-filter -> each page read politely and judged by
+# the shared admission gate -> generated_seeds/cc_<category>.json. Commits the seeds and
+# data/operations/cc_discovery_cache.json (scan progress, queue and every verdict, so later runs judge only new URLs).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read and report only: write and commit nothing"
+        required: false
+        type: boolean
+        default: false
+      category:
+        description: "Category whose queued pages are judged (the index scan always queues every category)"
+        required: false
+        type: choice
+        options: [all, research, internship_programmes, community, fellowships, scholarships]
+        default: all
+      max_fetches:
+        description: "Page reads this run (robots, >= 2 s per host)"
+        required: false
+        default: "600"
+      max_index_requests:
+        description: "Index byte-range reads this run (<= ~7 MB each, 1.5 s apart)"
+        required: false
+        default: "160"
+
+concurrency:
+  group: xlake-cc-discovery
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache the crawl's cluster.idx
+        uses: actions/cache@v4
+        with:
+          path: engine/data/raw/cc_cluster
+          key: cc-cluster-${{ github.run_id }}
+          restore-keys: cc-cluster-
+      - name: Scan the index, judge pages, write seeds
+        run: |
+          set -euo pipefail
+          ARGS="--category ${{ inputs.category || 'all' }} --max-fetches ${{ inputs.max_fetches || '600' }}"
+          ARGS="$ARGS --max-index-requests ${{ inputs.max_index_requests || '160' }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 -u -m pipeline.cc_discovery $ARGS | tee "$RUNNER_TEMP/cc.log"
+          if grep -q "index_read_failed\|index_unreadable" "$RUNNER_TEMP/cc.log"; then
+            echo "::warning::an index read failed; the scan resumes there next run"
+          fi
+      - name: Commit seeds and cache
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          git config user.name  "opportunity-lake-bot"
+          git config user.email "bot@users.noreply.github.com"
+          TMP=$(mktemp -d)
+          FILES="cc_discovery_cache.json"
+          for c in research internship_programmes community fellowships scholarships; do
+            FILES="$FILES generated_seeds/cc_$c.json"
+          done
+          for f in $FILES; do mkdir -p "$TMP/$(dirname $f)"; [ -f "data/operations/$f" ] && cp "data/operations/$f" "$TMP/$f" || true; done
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard HEAD
+            git checkout -B ci-save origin/main
+            for f in $FILES; do
+              mkdir -p "data/operations/$(dirname $f)"
+              if [ -f "$TMP/$f" ]; then cp "$TMP/$f" "data/operations/$f"; else rm -f "data/operations/$f"; fi
+              git add -A -- "data/operations/$f"
+            done
+            if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
+            git commit -m "cc-discovery: $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*5 + RANDOM % 10))
+          done
+          exit 1
