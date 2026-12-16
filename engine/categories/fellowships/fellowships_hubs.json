@@ -5969,5 +5969,89 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "India"
+  },
+  {
+    "source_id": "berkeley-lab-alvarez-fellowship-in-computing-sciences",
+    "programme_id": "fellowship-berkeley-lab-alvarez-fellowship-in-computing-sciences",
+    "programme_name": "Berkeley Lab Alvarez Fellowship in Computing Sciences",
+    "organizer": "Lawrence Berkeley National Laboratory",
+    "official_url": "https://cs.lbl.gov/work/fellowships/alvarez-fellowship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "microsoft-research-dissertation-grant",
+    "programme_id": "fellowship-microsoft-research-dissertation-grant",
+    "programme_name": "Microsoft Research Dissertation Grant",
+    "organizer": "Microsoft Research",
+    "official_url": "https://www.microsoft.com/en-us/research/academic-program/dissertation-grant/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "microsoft-research-ai-society-fellows",
+    "programme_id": "fellowship-microsoft-research-ai-society-fellows",
+    "programme_name": "Microsoft Research AI & Society Fellows",
+    "organizer": "Microsoft Research",
+    "official_url": "https://www.microsoft.com/en-us/research/academic-program/ai-society-fellows/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "workday-ai-research-phd-fellowship",
+    "programme_id": "fellowship-workday-ai-research-phd-fellowship",
+    "programme_name": "Workday AI Research PhD Fellowship",
+    "organizer": "Workday",
+    "official_url": "https://www.workday.com/en-us/artificial-intelligence/ai-research/phd-fellowship.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "simons-pivot-fellowship",
+    "programme_id": "fellowship-simons-pivot-fellowship",
+    "programme_name": "Simons Pivot Fellowship",
+    "organizer": "Simons Foundation",
+    "official_url": "https://www.simonsfoundation.org/pivot-fellowship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "simons-dissertation-fellowship-in-mathematics",
+    "programme_id": "fellowship-simons-dissertation-fellowship-in-mathematics",
+    "programme_name": "Simons Dissertation Fellowship in Mathematics",
+    "organizer": "Simons Foundation",
+    "official_url": "https://www.simonsfoundation.org/mathematics-physical-sciences/simons-dissertation-fellowship-in-mathematics/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "simons-society-of-fellows",
+    "programme_id": "fellowship-simons-society-of-fellows",
+    "programme_name": "Simons Society of Fellows",
+    "organizer": "Simons Foundation",
+    "official_url": "https://www.simonsfoundation.org/simons-society-of-fellows/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
   }
 ]
