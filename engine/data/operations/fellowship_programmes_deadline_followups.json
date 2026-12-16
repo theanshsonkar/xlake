@@ -154,6 +154,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-cern-post-career-break-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-cern-summer": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -524,6 +530,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-king-s-college-london-cmr-fellowship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-king-s-college-london-institute-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "fellowship-kleiner-perkins-fellows": {
@@ -925,6 +943,12 @@
   "method": 2,
   "url": "https://www.recurse.com/apply"
  },
+ "fellowship-riken-hakubi-fellows-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-riken-ipa": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1094,6 +1118,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-technical-university-of-munich-tum-global-postdoc-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-ted": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1127,6 +1157,12 @@
   "method": 2
  },
  "fellowship-ugc-fellowship-and-research-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-university-of-sydney-dr-john-yu-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -1179,6 +1215,13 @@
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
   "method": 2
+ },
+ "fellowship-yenching-scholars-yenching-academy-of-peking-university": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm"
  },
  "fellowship-yseali": {
   "outcome": "not_found",
