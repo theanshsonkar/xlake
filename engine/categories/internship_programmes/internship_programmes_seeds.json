@@ -2478,5 +2478,65 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "India"
+  },
+  {
+    "source_id": "internship-ill-internships-and-work-placements",
+    "programme_id": "internship-ill-internships-and-work-placements",
+    "programme_name": "ILL Internships and Work Placements",
+    "organizer": "Institut Laue-Langevin",
+    "official_url": "https://www.ill.eu/en/careers/internships-work-placements/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "internship-simula-internships",
+    "programme_id": "internship-simula-internships",
+    "programme_name": "Simula Internships",
+    "organizer": "Simula Research Laboratory",
+    "official_url": "https://www.simula.no/careers/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "internship-dlr-internships-and-student-research-projects",
+    "programme_id": "internship-dlr-internships-and-student-research-projects",
+    "programme_name": "DLR Internships and Student Research Projects",
+    "organizer": "German Aerospace Center DLR",
+    "official_url": "https://www.dlr.de/en/images/education-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "internship-cwi-internships-for-phd-students",
+    "programme_id": "internship-cwi-internships-for-phd-students",
+    "programme_name": "CWI Internships for PhD Students",
+    "organizer": "CWI",
+    "official_url": "https://www.cwi.nl/en/jobs/internships-for-phd-students-mfx/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "internship-fraunhofer-internships",
+    "programme_id": "internship-fraunhofer-internships",
+    "programme_name": "Fraunhofer Internships",
+    "organizer": "Fraunhofer-Gesellschaft",
+    "official_url": "https://www.fraunhofer.de/en/jobs-and-career/students_trainees/internships.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
   }
 ]
