@@ -271,6 +271,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-excellence-research-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-find-auth0-com-d4c671": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -306,6 +312,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "research-heidelberg-laureate-forum-young-researchers": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
  },
  "research-hkust-undergraduate-research-opportunities-program": {
   "outcome": "not_found",
@@ -605,6 +618,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "research-ictp-postgraduate-diploma-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-icts-summer-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -784,6 +803,12 @@
   "method": 2,
   "fail_count": 3
  },
+ "research-leeds-summer-research-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-lincoln-lab-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -791,6 +816,12 @@
   "method": 2
  },
  "research-llnl-student-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-lms-undergraduate-research-bursaries": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -1056,6 +1087,12 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "research-reu-2447660-www-marshall-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-reu-2447670-www-smu-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-11",
@@ -1068,6 +1105,12 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "research-reu-2447734-physics-osu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-reu-2447752-sites-uwm-edu": {
   "outcome": "found",
   "checked_on": "2026-12-16",
@@ -1075,11 +1118,37 @@
   "method": 2,
   "url": "https://sites.uwm.edu/reu/apply/"
  },
+ "research-reu-2447895-www-seti-org": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-reu-2547627-tunl-duke-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://tunl.duke.edu/education/reu/apply"
+ },
+ "research-reu-2548093-engineering-uga-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-reu-2548111-biology-uiowa-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-15",
   "retry_after": "2026-12-29",
   "method": 2
+ },
+ "research-reu-2548274-rlead-rice-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://rlead.blogs.rice.edu/how-to-apply/"
  },
  "research-reu-asu-onsa": {
   "outcome": "not_found",
