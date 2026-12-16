@@ -785,6 +785,45 @@ class HubSeedsTests(unittest.TestCase):
         self.assertEqual(sf._merge_seed_filter_reason(
             "scholarships", "Example Scholarship 2023 (Est. 2008)", "https://x.example/s"), "stale_year")
 
+    def _stale_on(self, today, title, url="https://x.example/programme", h1=""):
+        from datetime import date
+        from unittest import mock
+        from core import seed_filters as sf
+        with mock.patch.object(sf, "_admission_today", return_value=date.fromisoformat(today)):
+            return sf._admission_is_stale_year(title, h1, url)
+
+    def test_ended_season_of_current_year_is_stale(self):
+        self.assertTrue(self._stale_on("2026-12-16", "Summer 2026 Internship Program"))
+        self.assertTrue(self._stale_on("2026-12-16", "2026 Summer Internship Program"))
+        self.assertFalse(self._stale_on("2026-05-01", "Summer 2026 Internship Program"))
+        self.assertTrue(self._stale_on("2026-12-16", "Fall 2026 Fellowship"))
+        self.assertTrue(self._stale_on("2026-12-16", "Autumn 2026 Fellowship"))
+        self.assertTrue(self._stale_on("2026-06-01", "Spring 2026 Fellowship"))
+        self.assertFalse(self._stale_on("2026-12-16", "Winter 2026 Fellowship"))
+        self.assertFalse(self._stale_on("2026-12-16", "Summer 2027 Internship Program"))
+
+    def test_ended_season_in_url_slug_and_h1_but_not_body(self):
+        url = "https://x.example/summer-2026-internship-program"
+        self.assertTrue(self._stale_on("2026-12-16", "Internship Program", url))
+        self.assertFalse(self._stale_on("2026-05-01", "Internship Program", url))
+        self.assertTrue(self._stale_on("2026-12-16", "Internship Program", h1="Summer 2026 Internship"))
+        ok, reason, _ = admit_candidate(
+            "<title>Internship Program</title><p>Our summer 2026 cohort has ended</p>",
+            "https://official.example/internship-program", "research",
+        )
+        self.assertNotEqual(reason, "stale_year")
+
+    def test_ended_month_cycle_is_stale_only_in_simple_forms(self):
+        self.assertTrue(self._stale_on("2026-12-16", "March 2026 Intake"))
+        self.assertFalse(self._stale_on("2026-02-01", "March 2026 Intake"))
+        self.assertFalse(self._stale_on("2026-12-16", "March 2026 Programme"))
+        self.assertTrue(self._stale_on("2026-12-16", "Programme", "https://x.example/march-2026"))
+        self.assertFalse(self._stale_on("2026-12-16", "Programme", "https://x.example/december-2026"))
+
+    def test_founding_year_not_read_as_season_year(self):
+        self.assertFalse(self._stale_on("2026-12-16", "Summer Fellowship (Est. 2026)"))
+        self.assertFalse(self._stale_on("2026-12-16", "Summer Fellowship", "https://x.example/summer-est-2026"))
+
     def test_admission_stale_year_uses_title_and_heading_not_body(self):
         ok, reason, _ = admit_candidate(
             "<title>Summer Research Fellowship Programme 2021</title>"
