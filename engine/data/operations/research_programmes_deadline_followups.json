@@ -161,6 +161,12 @@
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
  },
+ "research-cdc-fellowships-training": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-cern-doctoral": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -181,6 +187,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-cornell-ai-mi-surp": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-cornell-classe-reu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-cra-outstanding-undergraduate-researcher-award": {
@@ -226,6 +244,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-12",
   "retry_after": "2026-12-26",
+  "method": 2
+ },
+ "research-duke-medical-school-summer-undergraduate-research": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-embl-ebi-internships": {
@@ -717,6 +741,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "research-in-aries-visiting-student-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-in-csir-serc-professor-g-s-ramaswamy-internship-for-undergraduate-dual-degree-stude": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -907,6 +937,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-md-anderson-catalyst-summer-research-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-microsoft-research-india-internship": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -998,6 +1034,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "research-nih-additional-summer-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-nih-cc-sip": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1074,6 +1116,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-purdue-summer-research-opportunity-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-raman-research-institute-visiting-students-programme": {
@@ -1466,6 +1514,25 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-uiowa-medicine-summer-undergraduate-research-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-uiowa-summer-research-opportunities-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-umd-summer-research-opportunities-programs": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
  "research-un-women-internship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1489,6 +1556,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-15",
   "retry_after": "2026-12-29",
+  "method": 2
+ },
+ "research-weill-cornell-access-summer-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-weill-cornell-undergraduate-summer-research-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-wellcome-vacation": {
