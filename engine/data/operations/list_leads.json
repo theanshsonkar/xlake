@@ -32121,6 +32121,727 @@
    "weblink": "https://www.btha.cz/de/stipendien/studium-in-bayern"
   }
  },
+ "hub_pages": {
+  "microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research": {
+   "db": "microsoft-research-academic",
+   "name": "Accelerating Foundation Models Research",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "org:microsoft",
+   "url": "https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/"
+  },
+  "microsoft.com/en-us/research/collaboration/microsoft-climate-research-initiative": {
+   "db": "microsoft-research-academic",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:microsoft"
+  },
+  "microsoft.com/en-us/research/collaboration/scai": {
+   "db": "microsoft-research-academic",
+   "name": "Center for Societal impact through Cloud and Artificial Intelligence (SCAI)",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:artificial intelligence",
+   "url": "https://www.microsoft.com/en-us/research/collaboration/scai/"
+  },
+  "microsoft.com/en-us/research/collaboration/studies-in-pandemic-preparedness": {
+   "db": "microsoft-research-academic",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "org:microsoft"
+  },
+  "nlnet.nl/NGI0": {
+   "db": "nlnet",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": false,
+   "tech_why": "text_any_field"
+  },
+  "nlnet.nl/bluehatsprize": {
+   "db": "nlnet",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "nlnet.nl/codesupply": {
+   "db": "nlnet",
+   "name": "NLnet: CodeSupply",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "text:software",
+   "url": "https://nlnet.nl/codesupply/"
+  },
+  "nlnet.nl/restack": {
+   "db": "nlnet",
+   "name": "NLnet: Restack",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "text:software",
+   "url": "https://nlnet.nl/restack/"
+  },
+  "research.google/programs-and-events/2026-google-carbon-removal-and-superpollutant-elimination-rd-awards": {
+   "db": "google-research-faculty",
+   "name": "2026 Google Carbon Removal and Superpollutant Elimination R&D Awards",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://research.google/programs-and-events/2026-google-carbon-removal-and-superpollutant-elimination-rd-awards/"
+  },
+  "research.google/programs-and-events/google-academic-research-awards": {
+   "db": "google-research-faculty",
+   "name": "Google academic research awards",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://research.google/programs-and-events/google-academic-research-awards/"
+  },
+  "research.google/programs-and-events/visiting-researcher-program": {
+   "db": "google-research-faculty",
+   "name": "Visiting researcher program",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "org:google",
+   "url": "https://research.google/programs-and-events/visiting-researcher-program/"
+  },
+  "sovereign.tech/programs/challenges": {
+   "db": "sovereign-tech-agency",
+   "name": "Sovereign Tech Challenge",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:tech",
+   "url": "https://www.sovereign.tech/programs/challenges"
+  },
+  "sovereign.tech/programs/eu-sovereign-tech-fund": {
+   "db": "sovereign-tech-agency",
+   "name": "EU Sovereign Tech Fund Pilot",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:tech",
+   "url": "https://www.sovereign.tech/programs/eu-sovereign-tech-fund"
+  },
+  "sovereign.tech/programs/fellowship": {
+   "db": "sovereign-tech-agency",
+   "name": "Sovereign Tech Fellowship",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:tech",
+   "url": "https://www.sovereign.tech/programs/fellowship"
+  },
+  "sovereign.tech/programs/fund": {
+   "db": "sovereign-tech-agency",
+   "name": "Sovereign Tech Fund",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:tech",
+   "url": "https://www.sovereign.tech/programs/fund"
+  },
+  "sovereign.tech/programs/resilience": {
+   "db": "sovereign-tech-agency",
+   "name": "Sovereign Tech Resilience",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:tech",
+   "url": "https://www.sovereign.tech/programs/resilience"
+  },
+  "sovereign.tech/programs/standards": {
+   "db": "sovereign-tech-agency",
+   "name": "Sovereign Tech Standards",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:tech",
+   "url": "https://www.sovereign.tech/programs/standards"
+  },
+  "startup.google.com/programs/accelerator": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/"
+  },
+  "startup.google.com/programs/accelerator/africa": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Africa",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/africa/"
+  },
+  "startup.google.com/programs/accelerator/americas": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/accelerator/asia-pacific": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/accelerator/australia-new-zealand": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Australia and New Zealand",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/australia-new-zealand/"
+  },
+  "startup.google.com/programs/accelerator/brazil": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Brazil",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/brazil/"
+  },
+  "startup.google.com/programs/accelerator/canada": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Canada",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/canada/"
+  },
+  "startup.google.com/programs/accelerator/europe-israel": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Europe and Israel",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/europe-israel/"
+  },
+  "startup.google.com/programs/accelerator/europe-middle-east-africa": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "org:google"
+  },
+  "startup.google.com/programs/accelerator/india": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: India",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/india/"
+  },
+  "startup.google.com/programs/accelerator/japan": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Japan",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/japan/"
+  },
+  "startup.google.com/programs/accelerator/korea": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Korea",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/korea/"
+  },
+  "startup.google.com/programs/accelerator/middle-east-north-africa-turkey": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Middle East, North Africa and Turkey",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/middle-east-north-africa-turkey/"
+  },
+  "startup.google.com/programs/accelerator/north-america": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: North America",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/north-america/"
+  },
+  "startup.google.com/programs/accelerator/singapore": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Singapore",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/singapore/"
+  },
+  "startup.google.com/programs/accelerator/south-africa": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: South Africa",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/south-africa/"
+  },
+  "startup.google.com/programs/accelerator/southeast-asia": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Southeast Asia",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/southeast-asia/"
+  },
+  "startup.google.com/programs/accelerator/sovereign-ai/europe-israel": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Sovereign AI",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://startup.google.com/programs/accelerator/sovereign-ai/europe-israel/"
+  },
+  "startup.google.com/programs/accelerator/spanish-speaking-latin-america": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: Spanish-speaking Latin America",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/spanish-speaking-latin-america/"
+  },
+  "startup.google.com/programs/accelerator/united-states": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Accelerator: United States",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/accelerator/united-states/"
+  },
+  "startup.google.com/programs/ai-academy": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:ai"
+  },
+  "startup.google.com/programs/ai-academy/american-infrastructure/united-states": {
+   "db": "google-for-startups",
+   "name": "Google for Startups AI Academy: American Infrastructure",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://startup.google.com/programs/ai-academy/american-infrastructure/united-states/"
+  },
+  "startup.google.com/programs/ai-academy/apac": {
+   "db": "google-for-startups",
+   "name": "Google for Startups AI Academy APAC",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://startup.google.com/programs/ai-academy/apac/"
+  },
+  "startup.google.com/programs/black-founders-fund": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/black-founders-fund/africa": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/black-founders-fund/brazil": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/black-founders-fund/europe": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/black-founders-fund/united-states": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Black Founders Fund: U.S.",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/black-founders-fund/united-states/"
+  },
+  "startup.google.com/programs/cloud-academy/apac": {
+   "db": "google-for-startups",
+   "name": "Google for Startups: Cloud Academy APAC",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/cloud-academy/apac/"
+  },
+  "startup.google.com/programs/forum": {
+   "db": "google-for-startups",
+   "name": "Google for Startups: Gemini Startup Forum",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/forum/"
+  },
+  "startup.google.com/programs/forum/global": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Gemini Startup Forum",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/forum/global/"
+  },
+  "startup.google.com/programs/founders-academy": {
+   "db": "google-for-startups",
+   "name": "Google for Startups: Founders Academy",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/founders-academy/"
+  },
+  "startup.google.com/programs/founders-academy/domestic-violence/israel": {
+   "db": "google-for-startups",
+   "name": "Google for Startups: Domestic Violence Israel",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/founders-academy/domestic-violence/israel/"
+  },
+  "startup.google.com/programs/founders-academy/united-states": {
+   "db": "google-for-startups",
+   "name": "Google for Startups: Founders Academy",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/founders-academy/united-states/"
+  },
+  "startup.google.com/programs/founders-funds": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/gemini-api-sprints": {
+   "db": "google-for-startups",
+   "name": "Google for Startups: Gemini API Sprints: Build with AI hand in hand with experts from Google.",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://startup.google.com/programs/gemini-api-sprints/"
+  },
+  "startup.google.com/programs/growth-academy": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/growth-academy/UK/Europe": {
+   "db": "google-for-startups",
+   "name": "Google for Startups: Growth Academy UK",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/growth-academy/UK/Europe/"
+  },
+  "startup.google.com/programs/growth-academy/ai-for-education/emea": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Growth Academy: AI for Education",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://startup.google.com/programs/growth-academy/ai-for-education/emea/"
+  },
+  "startup.google.com/programs/growth-academy/ai-for-govtech/emea": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Growth Academy: AI for GovTech",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://startup.google.com/programs/growth-academy/ai-for-govtech/emea/"
+  },
+  "startup.google.com/programs/growth-academy/ai-for-health/emea": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Growth Academy: AI for Health",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://startup.google.com/programs/growth-academy/ai-for-health/emea/"
+  },
+  "startup.google.com/programs/growth-academy/cyber-security": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Growth Academy: AI for Cybersecurity",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:cybersecurity",
+   "url": "https://startup.google.com/programs/growth-academy/cyber-security/"
+  },
+  "startup.google.com/programs/growth-academy/health/israel": {
+   "db": "google-for-startups",
+   "name": "Google for Startups: Growth Academy: Health Israel",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/growth-academy/health/israel/"
+  },
+  "startup.google.com/programs/growth-academy/women-in-ai/mena": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Growth Academy: Women in AI",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://startup.google.com/programs/growth-academy/women-in-ai/mena/"
+  },
+  "startup.google.com/programs/immersion": {
+   "db": "google-for-startups",
+   "name": "Google for Startups Immersion",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/immersion/"
+  },
+  "startup.google.com/programs/latino-founders-fund": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/sales-academy": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/startup-school": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/startup-school/prompt-to-prototype/india": {
+   "db": "google-for-startups",
+   "name": "Google for Startups: Startup School: Prompt to Prototype",
+   "programme": true,
+   "read_at": "2026-12-16",
+   "rule": "apply",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google",
+   "url": "https://startup.google.com/programs/startup-school/prompt-to-prototype/india/"
+  },
+  "startup.google.com/programs/ukraine-support-fund": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/women-founders-fund": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  },
+  "startup.google.com/programs/women-founders-fund/APAC": {
+   "db": "google-for-startups",
+   "programme": false,
+   "read_at": "2026-12-16",
+   "rule": "no_apply_signal",
+   "rules": 1,
+   "tech": true,
+   "tech_why": "name:google"
+  }
+ },
  "sources": {
   "award_db": {
    "dbs": {
@@ -32144,6 +32865,17 @@
   },
   "emjm": {
    "leads": 200,
+   "read_at": "2026-12-16"
+  },
+  "hubs": {
+   "dbs": {
+    "google-for-startups": 53,
+    "google-research-faculty": 3,
+    "microsoft-research-academic": 4,
+    "nlnet": 4,
+    "sovereign-tech-agency": 6
+   },
+   "leads": 70,
    "read_at": "2026-12-16"
   }
  }

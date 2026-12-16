@@ -15,10 +15,10 @@ on:
         type: boolean
         default: false
       source:
-        description: "all, daad, emjm, campusbourses or award_db"
+        description: "all, daad, emjm, campusbourses, award_db or hubs"
         required: false
         type: choice
-        options: [all, daad, emjm, campusbourses, award_db]
+        options: [all, daad, emjm, campusbourses, award_db, hubs]
         default: all
       max_requests:
         description: "Request cap for the run (polite 2 s gap: 600 is about 25 minutes; award pages use what the lists leave)"
@@ -60,7 +60,7 @@ jobs:
           git config user.name  "opportunity-lake-bot"
           git config user.email "bot@users.noreply.github.com"
           TMP=$(mktemp -d)
-          FILES="list_leads.json generated_seeds/list_scholarships.json generated_seeds/list_fellowships.json"
+          FILES="list_leads.json generated_seeds/list_scholarships.json generated_seeds/list_fellowships.json generated_seeds/list_startup_founder.json generated_seeds/list_grants.json"
           for f in $FILES; do mkdir -p "$TMP/$(dirname $f)"; [ -f "data/operations/$f" ] && cp "data/operations/$f" "$TMP/$f" || true; done
           for attempt in 1 2 3 4 5; do
             git fetch origin main

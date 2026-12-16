@@ -1,0 +1,88 @@
+{
+ "hubs": [
+  {
+   "id": "google-for-startups",
+   "organiser": "Google for Startups",
+   "category": "startup_founder",
+   "region": "Global",
+   "listing": {
+    "urls": [
+     "https://startup.google.com/sitemap.xml"
+    ]
+   },
+   "link": "<loc>(?P<url>https://startup\\.google\\.com/programs/[^<]+)</loc>",
+   "url_skip": "/reports/|/directory/|/programs/$|/past-|/demo-day",
+   "name": [
+    "title",
+    "h1"
+   ],
+   "brand": "Google for Startups"
+  },
+  {
+   "id": "microsoft-research-academic",
+   "organiser": "Microsoft Research",
+   "category": "grants",
+   "region": "Global",
+   "listing": {
+    "urls": [
+     "https://www.microsoft.com/en-us/research/academic-programs/"
+    ]
+   },
+   "link": "href=\"(?P<url>https://www\\.microsoft\\.com/en-us/research/collaboration/[a-z0-9-]+/)\"",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "google-research-faculty",
+   "organiser": "Google Research",
+   "category": "grants",
+   "region": "Global",
+   "listing": {
+    "urls": [
+     "https://research.google/programs-and-events/faculty-engagement/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://research\\.google)?/programs-and-events/[a-z0-9-]+/)\"",
+   "url_skip": "/(?:faculty-engagement|student-engagement|past-programs)/$",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "nlnet",
+   "organiser": "NLnet Foundation",
+   "category": "grants",
+   "region": "Europe",
+   "brand": "NLnet",
+   "listing": {
+    "urls": [
+     "https://nlnet.nl/propose/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://nlnet\\.nl)?/(?:codesupply|restack|commonsfund|core|entrust|mobifree|taler|bluehatsprize|ELFA|NGI0)/)\"",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "sovereign-tech-agency",
+   "organiser": "Sovereign Tech Agency",
+   "category": "grants",
+   "region": "Europe",
+   "listing": {
+    "urls": [
+     "https://www.sovereign.tech/programs"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.sovereign\\.tech)?/programs/[a-z0-9-]+)\"",
+   "name": [
+    "h1",
+    "title"
+   ]
+  }
+ ]
+}
