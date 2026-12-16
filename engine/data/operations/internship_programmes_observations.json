@@ -13315,5 +13315,1837 @@
   "result": "failed",
   "state": "failed",
   "reason": "http_403"
+ },
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-software-engineering-internship",
+  "programme_id": "internship-google-software-engineering-internship",
+  "official_url": "https://www.google.com/about/careers/applications/students/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "programme_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "programme_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-machinist-apprentice-program",
+  "programme_id": "internship-lanl-machinist-apprentice-program",
+  "official_url": "https://www.lanl.gov/engage/organizations/weapons-engineering/machinist-apprentice-program",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "programme_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "official_url": "https://new1.isro.gov.in/ISRO_EN/InternshipAndProjects.html",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-business-internships",
+  "programme_id": "internship-google-business-internships",
+  "official_url": "https://careers.google.com/students/business-internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-lanl-undergraduate-student-programs",
+  "programme_id": "internship-lanl-undergraduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-graduate-student-programs",
+  "programme_id": "internship-lanl-graduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/graduate",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-internships",
+  "programme_id": "internship-lanl-internships",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-summer-schools",
+  "programme_id": "internship-lanl-summer-schools",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-mastercard-internships",
+  "programme_id": "internship-mastercard-internships",
+  "official_url": "https://careers.mastercard.com/us/en/students",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-europol-internships",
+  "programme_id": "internship-europol-internships",
+  "official_url": "https://www.europol.europa.eu/work-with-us/careers/internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-isro-internship",
+  "programme_id": "internship-isro-internship",
+  "official_url": "https://www.isro.gov.in/Internship.html",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-adobe-university-programs",
+  "programme_id": "internship-adobe-university-programs",
+  "official_url": "https://careers.adobe.com/us/en/university",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-student-programs-india",
+  "programme_id": "internship-google-student-programs-india",
+  "official_url": "https://www.google.com/about/careers/applications/students/in/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-bytedance-early-careers-program",
+  "programme_id": "internship-bytedance-early-careers-program",
+  "official_url": "https://joinbytedance.com/earlycareers",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-in-cisco-apprenticeship-programme",
+  "programme_id": "internship-in-cisco-apprenticeship-programme",
+  "official_url": "https://careers.cisco.com/global/en/india/etr/apprenticeships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-cisco-women-internship-programme",
+  "programme_id": "internship-in-cisco-women-internship-programme",
+  "official_url": "https://careers.cisco.com/global/en/india/cwip",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-qualcomm-india-internships",
+  "programme_id": "internship-in-qualcomm-india-internships",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/india",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-vssc-apprenticeship-training",
+  "programme_id": "internship-in-vssc-apprenticeship-training",
+  "official_url": "https://www.vssc.gov.in/apprenticeshipTraining.html",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-imc-trading-internship-program",
+  "programme_id": "internship-imc-trading-internship-program",
+  "official_url": "https://www.imc.com/us/careers/students-graduates/internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "IMC\u2019s hands-on internship program is built for driven high achievers who are eager to make an impact and explore a career at a leading trading firm.",
+    "url": "https://www.imc.com/us/careers/students-graduates/internships"
+   },
+   "programme_name": {
+    "quote": "IMC Trading Internship Program",
+    "url": "https://www.imc.com/us/careers/students-graduates/internships"
+   },
+   "organizer": {
+    "quote": "IMC Trading",
+    "url": "https://www.imc.com/us/careers/students-graduates/internships"
+   },
+   "official_url": {
+    "quote": "https://www.imc.com/us/careers/students-graduates/internships",
+    "url": "https://www.imc.com/us/careers/students-graduates/internships"
+   },
+   "eligibility": {
+    "quote": "Our internship is open to ambitious, high-performing undergraduates in their penultimate year studying an analytical or technical subject like computer science, math, statistics, physics, or a related field of study.",
+    "url": "https://www.imc.com/us/careers/students-graduates/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-imc-trading-internship-programme-europe",
+  "programme_id": "internship-imc-trading-internship-programme-europe",
+  "official_url": "https://www.imc.com/eu/careers/students-graduates",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Check out IMC's diverse range of in-house programmes designed to give university students exclusive insight into what it's like to work at the cutting edge of financial markets.",
+    "url": "https://www.imc.com/eu/careers/students-graduates"
+   },
+   "programme_name": {
+    "quote": "IMC Trading Internship Programme Europe",
+    "url": "https://www.imc.com/eu/careers/students-graduates"
+   },
+   "organizer": {
+    "quote": "IMC Trading",
+    "url": "https://www.imc.com/eu/careers/students-graduates"
+   },
+   "official_url": {
+    "quote": "https://www.imc.com/eu/careers/students-graduates",
+    "url": "https://www.imc.com/eu/careers/students-graduates"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.imc.com/eu/careers/jobs/4907430101"
+   }
+  }
+ },
+ {
+  "source_id": "internship-susquehanna-interns-and-co-ops-program",
+  "programme_id": "internship-susquehanna-interns-and-co-ops-program",
+  "official_url": "https://sig.com/careers/interns-co-ops/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Fellowships Trading Technology Quantitative Research + Machine Learning Apply Now.",
+    "url": "https://sig.com/careers/interns-co-ops/"
+   },
+   "programme_name": {
+    "quote": "Susquehanna Interns and Co-ops Program",
+    "url": "https://sig.com/careers/interns-co-ops/"
+   },
+   "organizer": {
+    "quote": "Susquehanna International Group",
+    "url": "https://sig.com/careers/interns-co-ops/"
+   },
+   "official_url": {
+    "quote": "https://sig.com/careers/interns-co-ops/",
+    "url": "https://sig.com/careers/interns-co-ops/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://careers.sig.com/jobs"
+   }
+  }
+ },
+ {
+  "source_id": "internship-drw-internship-program",
+  "programme_id": "internship-drw-internship-program",
+  "official_url": "https://www.drw.com/work-at-drw/interns",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We review applications on a rolling basis so we encourage you to apply early when our roles are posted.",
+    "url": "https://www.drw.com/work-at-drw/interns"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://drw.com/work-at-drw/listings"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://drw.com/work-at-drw/listings"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Our application process is straightforward and only requires you to submit your most recent resume to be considered.",
+    "url": "https://www.drw.com/work-at-drw/interns"
+   }
+  }
+ },
+ {
+  "source_id": "internship-akuna-capital-internship-program",
+  "programme_id": "internship-akuna-capital-internship-program",
+  "official_url": "https://akunacapital.com/work-with-us/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "With these programs, we're providing participants a unique opportunity to explore the exciting world of financial markets through the lens of a global liquidity provider.",
+    "url": "https://akunacapital.com/work-with-us/internships/"
+   },
+   "programme_name": {
+    "quote": "Akuna Capital Internship Program",
+    "url": "https://akunacapital.com/work-with-us/internships/"
+   },
+   "organizer": {
+    "quote": "Akuna Capital",
+    "url": "https://akunacapital.com/work-with-us/internships/"
+   },
+   "official_url": {
+    "quote": "https://akunacapital.com/work-with-us/internships/",
+    "url": "https://akunacapital.com/work-with-us/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-g-research-summer-research-programme",
+  "programme_id": "internship-g-research-summer-research-programme",
+  "official_url": "https://www.gresearch.com/students-graduates/summer-research-programme/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply now for 2027.",
+    "url": "https://www.gresearch.com/students-graduates/summer-research-programme/"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://www.gresearch.com/?s=internship"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://www.gresearch.com/?s=internship"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Our quantitative researcher internship is designed for students who find difficult, mathematically demanding problems genuinely compelling.",
+    "url": "https://www.gresearch.com/students-graduates/summer-research-programme/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-g-research-engineering-internships-programme",
+  "programme_id": "internship-g-research-engineering-internships-programme",
+  "official_url": "https://www.gresearch.com/students-graduates/engineering-internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Applications for our software engineering and machine learning engineering internships are now open.",
+    "url": "https://www.gresearch.com/students-graduates/engineering-internships/"
+   },
+   "programme_name": {
+    "quote": "G-Research Engineering Internships Programme",
+    "url": "https://www.gresearch.com/students-graduates/engineering-internships/"
+   },
+   "organizer": {
+    "quote": "G-Research",
+    "url": "https://www.gresearch.com/students-graduates/engineering-internships/"
+   },
+   "official_url": {
+    "quote": "https://www.gresearch.com/students-graduates/engineering-internships/",
+    "url": "https://www.gresearch.com/students-graduates/engineering-internships/"
+   },
+   "eligibility": {
+    "quote": "You should be graduating in 2028, studying Computer Science or a related discipline with a 2:1 or above, and have experience in an object-oriented programming language such as C#, Java or C++.",
+    "url": "https://www.gresearch.com/students-graduates/engineering-internships/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://www.gresearch.com/?s=Internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-g-research-machine-learning-college-programme",
+  "programme_id": "internship-g-research-machine-learning-college-programme",
+  "official_url": "https://www.gresearch.com/students-graduates/machine-learning-college/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "ML College is G-Research\u2019s in-house machine learning programme.",
+    "url": "https://www.gresearch.com/students-graduates/machine-learning-college/"
+   },
+   "programme_name": {
+    "quote": "G-Research Machine Learning College Programme",
+    "url": "https://www.gresearch.com/students-graduates/machine-learning-college/"
+   },
+   "organizer": {
+    "quote": "G-Research",
+    "url": "https://www.gresearch.com/students-graduates/machine-learning-college/"
+   },
+   "official_url": {
+    "quote": "https://www.gresearch.com/students-graduates/machine-learning-college/",
+    "url": "https://www.gresearch.com/students-graduates/machine-learning-college/"
+   },
+   "eligibility": {
+    "quote": "Is ML College open to external students or graduates?.",
+    "url": "https://www.gresearch.com/students-graduates/machine-learning-college/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-g-research-students-and-graduates-programmes",
+  "programme_id": "internship-g-research-students-and-graduates-programmes",
+  "official_url": "https://www.gresearch.com/students-graduates/graduates/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our summer internships and year-long placement opportunities challenge curious minds through hands-on experience with real projects, access to leading training programmes and world-class mentor support.",
+    "url": "https://www.gresearch.com/students-graduates/graduates/"
+   },
+   "programme_name": {
+    "quote": "G-Research Students and Graduates Programmes",
+    "url": "https://www.gresearch.com/students-graduates/graduates/"
+   },
+   "organizer": {
+    "quote": "G-Research",
+    "url": "https://www.gresearch.com/students-graduates/graduates/"
+   },
+   "official_url": {
+    "quote": "https://www.gresearch.com/students-graduates/graduates/",
+    "url": "https://www.gresearch.com/students-graduates/graduates/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-balyasny-asset-management-internship-program",
+  "programme_id": "internship-balyasny-asset-management-internship-program",
+  "official_url": "https://www.bamfunds.com/careers/internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Successful interns returning to full-time positions in Macro, Commodities, and Technology participate in our rotational programs, which integrate them into top-performing teams across our business.",
+    "url": "https://www.bamfunds.com/careers/internships"
+   },
+   "programme_name": {
+    "quote": "Balyasny Asset Management Internship Program",
+    "url": "https://www.bamfunds.com/careers/internships"
+   },
+   "organizer": {
+    "quote": "Balyasny Asset Management",
+    "url": "https://www.bamfunds.com/careers/internships"
+   },
+   "official_url": {
+    "quote": "https://www.bamfunds.com/careers/internships",
+    "url": "https://www.bamfunds.com/careers/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-point72-academy-program",
+  "programme_id": "internship-point72-academy-program",
+  "official_url": "https://point72.com/point72-academy/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are reviewed on a rolling basis and close when the class is filled.",
+    "url": "https://point72.com/point72-academy/"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://careers.point72.com/?area=investing&focus=point72%20academy&experience=internships"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://careers.point72.com/?area=investing&focus=point72%20academy&experience=internships"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-tower-research-capital-internship-program",
+  "programme_id": "internship-tower-research-capital-internship-program",
+  "official_url": "https://tower-research.com/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Tower\u2019s internship program helps aspiring traders, engineers, and other quantitative thinkers build the skills, relationships, and confidence they need to launch their careers.",
+    "url": "https://tower-research.com/internships/"
+   },
+   "programme_name": {
+    "quote": "Tower Research Capital Internship Program",
+    "url": "https://tower-research.com/internships/"
+   },
+   "organizer": {
+    "quote": "Tower Research Capital",
+    "url": "https://tower-research.com/internships/"
+   },
+   "official_url": {
+    "quote": "https://tower-research.com/internships/",
+    "url": "https://tower-research.com/internships/"
+   },
+   "eligibility": {
+    "quote": "Between my PM, my team members, and the core engineering team, everyone was very open to having a chat and helping me learn.",
+    "url": "https://tower-research.com/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-optiver-internships-in-trading-research-and-tech",
+  "programme_id": "internship-optiver-internships-in-trading-research-and-tech",
+  "official_url": "https://www.optiver.com/join-us/students/internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our educational programs let you meet our teams and get a feel for the work before you apply.",
+    "url": "https://www.optiver.com/join-us/students/internships"
+   },
+   "programme_name": {
+    "quote": "Optiver Internships in Trading, Research and Tech",
+    "url": "https://www.optiver.com/join-us/students/internships"
+   },
+   "organizer": {
+    "quote": "Optiver",
+    "url": "https://www.optiver.com/join-us/students/internships"
+   },
+   "official_url": {
+    "quote": "https://www.optiver.com/join-us/students/internships",
+    "url": "https://www.optiver.com/join-us/students/internships"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://www.optiver.com/join-us/jobs/?level=internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-sap-internships-program",
+  "programme_id": "internship-sap-internships-program",
+  "official_url": "https://jobs.sap.com/en/students-and-graduates/students/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "SAP Internships",
+    "url": "https://jobs.sap.com/en/students-and-graduates/students/internships/"
+   },
+   "organizer": {
+    "quote": "SAP",
+    "url": "https://jobs.sap.com/en/students-and-graduates/students/internships/"
+   },
+   "official_url": {
+    "quote": "https://jobs.sap.com/en/students-and-graduates/students/internships/",
+    "url": "https://jobs.sap.com/en/students-and-graduates/students/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-grab-internship-programme",
+  "programme_id": "internship-grab-internship-programme",
+  "official_url": "https://www.grab.careers/en/teams/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our internship programme offers the opportunity to immerse yourself in innovative projects, explore potential career paths, and gain real-world experience in your field of interest.",
+    "url": "https://www.grab.careers/en/teams/internships/"
+   },
+   "programme_name": {
+    "quote": "Grab Internship Programme",
+    "url": "https://www.grab.careers/en/teams/internships/"
+   },
+   "organizer": {
+    "quote": "Grab",
+    "url": "https://www.grab.careers/en/teams/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.grab.careers/en/teams/internships/",
+    "url": "https://www.grab.careers/en/teams/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-samsung-internships-program",
+  "programme_id": "internship-samsung-internships-program",
+  "official_url": "https://www.samsung.com/us/careers/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Buy Direct Get More Holiday Holiday Gift Guide AI Living SmartThings Samsung Rewards Samsung Offer Programs Samsung Experience Stores Samsung Galaxy Card Carrier Deals on Samsung.",
+    "url": "https://www.samsung.com/us/careers/internships/"
+   },
+   "programme_name": {
+    "quote": "Samsung Internships",
+    "url": "https://www.samsung.com/us/careers/internships/"
+   },
+   "organizer": {
+    "quote": "Samsung",
+    "url": "https://www.samsung.com/us/careers/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.samsung.com/us/careers/internships/",
+    "url": "https://www.samsung.com/us/careers/internships/"
+   },
+   "eligibility": {
+    "quote": "A: To be eligible for Samsung\u2019s Internship program you must be currently enrolled in a qualifying degree or certificate program.",
+    "url": "https://www.samsung.com/us/careers/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-okta-intern-program",
+  "programme_id": "internship-okta-intern-program",
+  "official_url": "https://www.okta.com/company/careers/intern-program/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Okta\u2019s Early Careers program helps students, recent graduates, and early professionals launch meaningful careers.",
+    "url": "https://www.okta.com/company/careers/intern-program/"
+   },
+   "programme_name": {
+    "quote": "Okta Intern Program",
+    "url": "https://www.okta.com/company/careers/intern-program/"
+   },
+   "organizer": {
+    "quote": "Okta",
+    "url": "https://www.okta.com/company/careers/intern-program/"
+   },
+   "official_url": {
+    "quote": "https://www.okta.com/company/careers/intern-program/",
+    "url": "https://www.okta.com/company/careers/intern-program/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://www.okta.com/company/careers/job-listing/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-intuit-internships-and-co-ops-programs",
+  "programme_id": "internship-intuit-internships-and-co-ops-programs",
+  "official_url": "https://www.intuit.com/careers/programs/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our Emerging Talent programs, starting with our award-winning Internship & Co-op Program, connect students with real projects across software engineering, data, design, marketing, sales, and more.",
+    "url": "https://www.intuit.com/careers/programs/internships/"
+   },
+   "programme_name": {
+    "quote": "Intuit Internships and Co-Ops Programs",
+    "url": "https://www.intuit.com/careers/programs/internships/"
+   },
+   "organizer": {
+    "quote": "Intuit",
+    "url": "https://www.intuit.com/careers/programs/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.intuit.com/careers/programs/internships/",
+    "url": "https://www.intuit.com/careers/programs/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-intuit-career-pathways-and-apprenticeship-programs",
+  "programme_id": "internship-intuit-career-pathways-and-apprenticeship-programs",
+  "official_url": "https://www.intuit.com/careers/programs/career-pathways/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Upon successful completion of the program, apprentices will receive an offer for a full-time role at Intuit.",
+    "url": "https://www.intuit.com/careers/programs/career-pathways/"
+   },
+   "programme_name": {
+    "quote": "Intuit Career Pathways and Apprenticeship Programs",
+    "url": "https://www.intuit.com/careers/programs/career-pathways/"
+   },
+   "organizer": {
+    "quote": "Intuit",
+    "url": "https://www.intuit.com/careers/programs/career-pathways/"
+   },
+   "official_url": {
+    "quote": "https://www.intuit.com/careers/programs/career-pathways/",
+    "url": "https://www.intuit.com/careers/programs/career-pathways/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-paypal-intern-hub-program",
+  "programme_id": "internship-paypal-intern-hub-program",
+  "official_url": "https://careers.pypl.com/university-hiring/intern-hub/default.aspx",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "PayPal\u2019s Global Internship Program integrates interns into PayPal\u2019s culture by",
+    "url": "https://careers.pypl.com/university-hiring/intern-hub/default.aspx"
+   },
+   "programme_name": {
+    "quote": "PayPal Intern Hub Program",
+    "url": "https://careers.pypl.com/university-hiring/intern-hub/default.aspx"
+   },
+   "organizer": {
+    "quote": "PayPal",
+    "url": "https://careers.pypl.com/university-hiring/intern-hub/default.aspx"
+   },
+   "official_url": {
+    "quote": "https://careers.pypl.com/university-hiring/intern-hub/default.aspx",
+    "url": "https://careers.pypl.com/university-hiring/intern-hub/default.aspx"
+   },
+   "eligibility": {
+    "quote": "Working hours requirements in Europe vary by country.",
+    "url": "https://careers.pypl.com/university-hiring/intern-hub/default.aspx"
+   }
+  }
+ },
+ {
+  "source_id": "internship-micron-registered-apprenticeship-program",
+  "programme_id": "internship-micron-registered-apprenticeship-program",
+  "official_url": "https://www.micron.com/about/careers/apprenticeship",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Micron's registered apprenticeship program.",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   },
+   "programme_name": {
+    "quote": "Micron Registered Apprenticeship Program",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   },
+   "organizer": {
+    "quote": "Micron",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   },
+   "official_url": {
+    "quote": "https://www.micron.com/about/careers/apprenticeship",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   },
+   "eligibility": {
+    "quote": "No, you must be a high school graduate or have earned your GED in order to qualify for our apprenticeship program.",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-capital-one-early-internship-program",
+  "programme_id": "internship-capital-one-early-internship-program",
+  "official_url": "https://www.capitalonecareers.com/early-internships-program",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Kickstart your career with the Early Internship Program.",
+    "url": "https://www.capitalonecareers.com/early-internships-program"
+   },
+   "programme_name": {
+    "quote": "Capital One Early Internship Program",
+    "url": "https://www.capitalonecareers.com/early-internships-program"
+   },
+   "organizer": {
+    "quote": "Capital One",
+    "url": "https://www.capitalonecareers.com/early-internships-program"
+   },
+   "official_url": {
+    "quote": "https://www.capitalonecareers.com/early-internships-program",
+    "url": "https://www.capitalonecareers.com/early-internships-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-capital-one-internship-programs",
+  "programme_id": "internship-capital-one-internship-programs",
+  "official_url": "https://www.capitalonecareers.com/internship-programs",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "In our 10-week internship programs, you\u2019re paid to dig into challenging projects with real business impact.",
+    "url": "https://www.capitalonecareers.com/internship-programs"
+   },
+   "programme_name": {
+    "quote": "Capital One Internship Programs",
+    "url": "https://www.capitalonecareers.com/internship-programs"
+   },
+   "organizer": {
+    "quote": "Capital One",
+    "url": "https://www.capitalonecareers.com/internship-programs"
+   },
+   "official_url": {
+    "quote": "https://www.capitalonecareers.com/internship-programs",
+    "url": "https://www.capitalonecareers.com/internship-programs"
+   },
+   "eligibility": {
+    "quote": "Keep in mind\u2014there may be different requirements based on the program.",
+    "url": "https://www.capitalonecareers.com/internship-programs"
+   }
+  }
+ },
+ {
+  "source_id": "internship-google-research-student-programs",
+  "programme_id": "internship-google-research-student-programs",
+  "official_url": "https://research.google/programs-and-events/student-engagement/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Supporting the next generation of researchers through a wide range of programming.",
+    "url": "https://research.google/programs-and-events/student-engagement/"
+   },
+   "programme_name": {
+    "quote": "Google Research Student Programs",
+    "url": "https://research.google/programs-and-events/student-engagement/"
+   },
+   "organizer": {
+    "quote": "Google Research",
+    "url": "https://research.google/programs-and-events/student-engagement/"
+   },
+   "official_url": {
+    "quote": "https://research.google/programs-and-events/student-engagement/",
+    "url": "https://research.google/programs-and-events/student-engagement/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-toyota-research-institute-internship-program",
+  "programme_id": "internship-toyota-research-institute-internship-program",
+  "official_url": "https://www.tri.global/tri-internship-program",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-oracle-internships-program",
+  "programme_id": "internship-oracle-internships-program",
+  "official_url": "https://www.oracle.com/careers/students-grads/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Join an Oracle Internship Program.",
+    "url": "https://www.oracle.com/careers/students-grads/internships/"
+   },
+   "programme_name": {
+    "quote": "Oracle Internships",
+    "url": "https://www.oracle.com/careers/students-grads/internships/"
+   },
+   "organizer": {
+    "quote": "Oracle",
+    "url": "https://www.oracle.com/careers/students-grads/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.oracle.com/careers/students-grads/internships/",
+    "url": "https://www.oracle.com/careers/students-grads/internships/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://careers.oracle.com/en/sites/jobsearch/jobs?keyword=Internship&lastSelectedFacet=locations&selectedLocationsFacet=300000000106749%3B300000000149325&selectedFlexFieldsFacets=%22AttributeChar13%7CCampus%22"
+   }
+  }
+ },
+ {
+  "source_id": "internship-oracle-product-development-internships-program",
+  "programme_id": "internship-oracle-product-development-internships-program",
+  "official_url": "https://www.oracle.com/careers/students-grads/development-engineering/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply for your preferred internship.",
+    "url": "https://www.oracle.com/careers/students-grads/development-engineering/internships/"
+   },
+   "programme_name": {
+    "quote": "Oracle Product Development Internships",
+    "url": "https://www.oracle.com/careers/students-grads/development-engineering/internships/"
+   },
+   "organizer": {
+    "quote": "Oracle",
+    "url": "https://www.oracle.com/careers/students-grads/development-engineering/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.oracle.com/careers/students-grads/development-engineering/internships/",
+    "url": "https://www.oracle.com/careers/students-grads/development-engineering/internships/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://careers.oracle.com/en/sites/jobsearch/jobs?lastSelectedFacet=locations&selectedLocationsFacet=300000000106749%3B300000000149325&selectedFlexFieldsFacets=%22AttributeChar13%7CCampus%7C%7CAttributeChar16%7CInternSoftware%22"
+   }
+  }
+ },
+ {
+  "source_id": "internship-airbnb-internship-programs",
+  "programme_id": "internship-airbnb-internship-programs",
+  "official_url": "https://careers.airbnb.com/internship-programs/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "*Where possible, our goal is to see interns join our Airbnb team full-time following their internship program.",
+    "url": "https://careers.airbnb.com/internship-programs/"
+   },
+   "programme_name": {
+    "quote": "Airbnb Internship Programs",
+    "url": "https://careers.airbnb.com/internship-programs/"
+   },
+   "organizer": {
+    "quote": "Airbnb",
+    "url": "https://careers.airbnb.com/internship-programs/"
+   },
+   "official_url": {
+    "quote": "https://careers.airbnb.com/internship-programs/",
+    "url": "https://careers.airbnb.com/internship-programs/"
+   },
+   "eligibility": {
+    "quote": "Eligibility: Full-time students enrolled at a nationally accredited university or college with at least one semester of school remaining - exact graduation year varies by role.",
+    "url": "https://careers.airbnb.com/internship-programs/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-airbnb-connect-engineering-apprenticeship-program",
+  "programme_id": "internship-airbnb-connect-engineering-apprenticeship-program",
+  "official_url": "https://careers.airbnb.com/connect-engineering-apprenticeship/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Connect Engineering Apprenticeship Program bridges the opportunity gap for entry-level engineering candidates.",
+    "url": "https://careers.airbnb.com/connect-engineering-apprenticeship/"
+   },
+   "programme_name": {
+    "quote": "Airbnb Connect Engineering Apprenticeship Program",
+    "url": "https://careers.airbnb.com/connect-engineering-apprenticeship/"
+   },
+   "organizer": {
+    "quote": "Airbnb",
+    "url": "https://careers.airbnb.com/connect-engineering-apprenticeship/"
+   },
+   "official_url": {
+    "quote": "https://careers.airbnb.com/connect-engineering-apprenticeship/",
+    "url": "https://careers.airbnb.com/connect-engineering-apprenticeship/"
+   },
+   "eligibility": {
+    "quote": "Eligibility: Bootcampers, self-taught coders, and associate degree holders.",
+    "url": "https://careers.airbnb.com/connect-engineering-apprenticeship/"
+   },
+   "application_url": {
+    "quote": "Applications currently closed",
+    "url": "https://careers.airbnb.com/connect-engineering-apprenticeship/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-coinbase-internships-program",
+  "programme_id": "internship-coinbase-internships-program",
+  "official_url": "https://www.coinbase.com/careers/internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Additionally, Coinbase participates in the E-Verify program in certain locations, as required by law.",
+    "url": "https://www.coinbase.com/careers/internships"
+   },
+   "programme_name": {
+    "quote": "Coinbase Internships",
+    "url": "https://www.coinbase.com/careers/internships"
+   },
+   "organizer": {
+    "quote": "Coinbase",
+    "url": "https://www.coinbase.com/careers/internships"
+   },
+   "official_url": {
+    "quote": "https://www.coinbase.com/careers/internships",
+    "url": "https://www.coinbase.com/careers/internships"
+   },
+   "eligibility": {
+    "quote": "Interns are eligible for phone/internet and wellness stipends.",
+    "url": "https://www.coinbase.com/careers/internships"
+   },
+   "application_url": {
+    "quote": "Credit Card Earn up to 4% Bitcoin back on every purchase. Terms apply.",
+    "url": "https://www.coinbase.com/creditcard"
+   }
+  }
+ },
+ {
+  "source_id": "internship-snap-internships-program",
+  "programme_id": "internship-snap-internships-program",
+  "official_url": "https://careers.snap.com/internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "From community moments to program experiences, Summer @ Snap includes opportunities for interns to build connections, experience our culture, and create lasting memories with the Snap community.",
+    "url": "https://careers.snap.com/internships"
+   },
+   "programme_name": {
+    "quote": "Snap Internships",
+    "url": "https://careers.snap.com/internships"
+   },
+   "organizer": {
+    "quote": "Snap",
+    "url": "https://careers.snap.com/internships"
+   },
+   "official_url": {
+    "quote": "https://careers.snap.com/internships",
+    "url": "https://careers.snap.com/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-pinterest-apprenticeship-program",
+  "programme_id": "internship-pinterest-apprenticeship-program",
+  "official_url": "https://www.pinterestcareers.com/early-career/apprenticeships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Pinterest Apprenticeship Program is an opportunity for professionals from non-tech backgrounds and those who may face barriers of entry into the industry to experience engineering, product management, design and research at Pinterest.",
+    "url": "https://www.pinterestcareers.com/early-career/apprenticeships/"
+   },
+   "programme_name": {
+    "quote": "Pinterest Apprenticeship Program",
+    "url": "https://www.pinterestcareers.com/early-career/apprenticeships/"
+   },
+   "organizer": {
+    "quote": "Pinterest",
+    "url": "https://www.pinterestcareers.com/early-career/apprenticeships/"
+   },
+   "official_url": {
+    "quote": "https://www.pinterestcareers.com/early-career/apprenticeships/",
+    "url": "https://www.pinterestcareers.com/early-career/apprenticeships/"
+   },
+   "eligibility": {
+    "quote": "For this role, applicants must be currently legally authorized to work in the United States on a full-time basis.",
+    "url": "https://www.pinterestcareers.com/early-career/apprenticeships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-rolls-royce-india-student-and-graduate-programmes",
+  "programme_id": "internship-rolls-royce-india-student-and-graduate-programmes",
+  "official_url": "https://careers.rolls-royce.com/en/students-and-graduates/india",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Unleash your passion with our Emerging Talent programme and truly challenge the limits of your potential.",
+    "url": "https://careers.rolls-royce.com/en/students-and-graduates/india"
+   },
+   "programme_name": {
+    "quote": "Rolls-Royce India Student and Graduate Programmes",
+    "url": "https://careers.rolls-royce.com/en/students-and-graduates/india"
+   },
+   "organizer": {
+    "quote": "Rolls-Royce",
+    "url": "https://careers.rolls-royce.com/en/students-and-graduates/india"
+   },
+   "official_url": {
+    "quote": "https://careers.rolls-royce.com/en/students-and-graduates/india",
+    "url": "https://careers.rolls-royce.com/en/students-and-graduates/india"
+   },
+   "eligibility": {
+    "quote": "This includes, students, graduates or post-graduates with certifications from specific institutions and in relevant fields.",
+    "url": "https://careers.rolls-royce.com/en/students-and-graduates/india"
+   },
+   "application_url": {
+    "quote": "Search & Apply",
+    "url": "https://careers.rolls-royce.com/en/jobs"
+   }
+  }
+ },
+ {
+  "source_id": "internship-cyberagent-internship-programs",
+  "programme_id": "internship-cyberagent-internship-programs",
+  "official_url": "https://www.cyberagent.co.jp/careers/students/event/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-general-motors-early-careers-internship-program",
+  "programme_id": "internship-general-motors-early-careers-internship-program",
+  "official_url": "https://search-careers.gm.com/en/early-careers/internship-program/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Early Careers Internship Program TRACK Program.",
+    "url": "https://search-careers.gm.com/en/early-careers/internship-program/"
+   },
+   "programme_name": {
+    "quote": "General Motors Early Careers Internship Program",
+    "url": "https://search-careers.gm.com/en/early-careers/internship-program/"
+   },
+   "organizer": {
+    "quote": "General Motors",
+    "url": "https://search-careers.gm.com/en/early-careers/internship-program/"
+   },
+   "official_url": {
+    "quote": "https://search-careers.gm.com/en/early-careers/internship-program/",
+    "url": "https://search-careers.gm.com/en/early-careers/internship-program/"
+   },
+   "eligibility": {
+    "quote": "Open to all interns, the series is designed to inspire curiosity, learning, and meaningful connection.",
+    "url": "https://search-careers.gm.com/en/early-careers/internship-program/"
+   },
+   "application_url": {
+    "quote": "What is the application process like?",
+    "url": "https://search-careers.gm.com/en/early-careers/internship-program/#collapse-669ad208-cabe-4154-ab7a-ad25b5d6a0ea"
+   }
+  }
+ },
+ {
+  "source_id": "internship-crowdstrike-internship-and-university-programs",
+  "programme_id": "internship-crowdstrike-internship-and-university-programs",
+  "official_url": "https://www.crowdstrike.com/en-us/careers/university-interns/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Cybersecurity Consulting Mature your cybersecurity program and mitigate technical risk.",
+    "url": "https://www.crowdstrike.com/en-us/careers/university-interns/"
+   },
+   "programme_name": {
+    "quote": "CrowdStrike Internship and University Programs",
+    "url": "https://www.crowdstrike.com/en-us/careers/university-interns/"
+   },
+   "organizer": {
+    "quote": "CrowdStrike",
+    "url": "https://www.crowdstrike.com/en-us/careers/university-interns/"
+   },
+   "official_url": {
+    "quote": "https://www.crowdstrike.com/en-us/careers/university-interns/",
+    "url": "https://www.crowdstrike.com/en-us/careers/university-interns/"
+   },
+   "funding": {
+    "quote": "However, we offer a housing stipend or Work From Home stipend to eligible participants.",
+    "url": "https://www.crowdstrike.com/en-us/careers/university-interns/"
+   },
+   "eligibility": {
+    "quote": "To apply for our Emerging Talent Program, applicants must be currently enrolled at an accredited university and pursuing a bachelor\u2019s, master\u2019s or Ph.D. degree.",
+    "url": "https://www.crowdstrike.com/en-us/careers/university-interns/"
+   },
+   "application_url": {
+    "quote": "Automated AI Security Testing Test every AI model, application, and agent for security weaknesses before deployment.",
+    "url": "https://www.crowdstrike.com/en-us/solutions/automated-ai-security-testing/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-salesforce-internships-program",
+  "programme_id": "internship-salesforce-internships-program",
+  "official_url": "https://www.salesforce.com/company/careers/university/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "During this paid, 10-week program at the iconic Salesforce Tower in San Francisco, you\u2019ll partake in full-stack web development and an AI curriculum to make you intern-ready.",
+    "url": "https://www.salesforce.com/company/careers/university/internships/"
+   },
+   "programme_name": {
+    "quote": "Salesforce Internships",
+    "url": "https://www.salesforce.com/company/careers/university/internships/"
+   },
+   "organizer": {
+    "quote": "Salesforce",
+    "url": "https://www.salesforce.com/company/careers/university/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.salesforce.com/company/careers/university/internships/",
+    "url": "https://www.salesforce.com/company/careers/university/internships/"
+   },
+   "eligibility": {
+    "quote": "Our internship program is open to university students around the world!",
+    "url": "https://www.salesforce.com/company/careers/university/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-mastercard-internship-program",
+  "programme_id": "internship-mastercard-internship-program",
+  "official_url": "https://careers.mastercard.com/us/en/early-careers/internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-rocket-lab-internship-program",
+  "programme_id": "internship-rocket-lab-internship-program",
+  "official_url": "https://rocketlabcorp.com/careers/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "As a global company, each Rocket Lab site has its own unique internship offerings, but each position is designed to provide students with real-world experience and an opportunity to impact real programs within the space industry.",
+    "url": "https://rocketlabcorp.com/careers/internships/"
+   },
+   "programme_name": {
+    "quote": "Rocket Lab Internship Program",
+    "url": "https://rocketlabcorp.com/careers/internships/"
+   },
+   "organizer": {
+    "quote": "Rocket Lab",
+    "url": "https://rocketlabcorp.com/careers/internships/"
+   },
+   "official_url": {
+    "quote": "https://rocketlabcorp.com/careers/internships/",
+    "url": "https://rocketlabcorp.com/careers/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-google-deepmind-student-researcher-programme",
+  "programme_id": "internship-google-deepmind-student-researcher-programme",
+  "official_url": "https://deepmind.google/student-researcher-program/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply for paid internships in our research, science, and engineering teams.",
+    "url": "https://deepmind.google/student-researcher-program/"
+   },
+   "programme_name": {
+    "quote": "Google DeepMind Student Researcher Programme",
+    "url": "https://deepmind.google/student-researcher-program/"
+   },
+   "organizer": {
+    "quote": "Google DeepMind",
+    "url": "https://deepmind.google/student-researcher-program/"
+   },
+   "official_url": {
+    "quote": "https://deepmind.google/student-researcher-program/",
+    "url": "https://deepmind.google/student-researcher-program/"
+   },
+   "eligibility": {
+    "quote": "Eligibility: You must be enrolled in a Bachelor's, Master's, or PhD program.",
+    "url": "https://deepmind.google/student-researcher-program/"
+   },
+   "application_url": {
+    "quote": "Gemma Build responsible AI applications at scale",
+    "url": "https://deepmind.google/models/gemma/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-preferred-networks-internship-program",
+  "programme_id": "internship-preferred-networks-internship-program",
+  "official_url": "https://www.preferred.jp/en/careers/internship",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Deadline: At 23:59 on Sunday, April 19, 2026 (JST)",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "last_deadline": {
+    "quote": "Application Deadline: At 23:59 on Sunday, April 19, 2026 (JST)",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "programme_name": {
+    "quote": "Preferred Networks Internship Program",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "organizer": {
+    "quote": "Preferred Networks",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "official_url": {
+    "quote": "https://www.preferred.jp/en/careers/internship",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "eligibility": {
+    "quote": "However, those who have already participated in a PFN internship program or have prior part-time work experience with PFN are not eligible to apply.",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "application_url": {
+    "quote": "Apply for Internship",
+    "url": "https://forms.gle/itjgoK1SXdXdXZfv8"
+   }
+  }
+ },
+ {
+  "source_id": "internship-rbc-borealis-ml-research-internships-program",
+  "programme_id": "internship-rbc-borealis-ml-research-internships-program",
+  "official_url": "https://rbcborealis.com/internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Summer 2027 ML Researcher Internship applications are open Dec 1, 2026 \u2013 Jan 11, 2027.",
+    "url": "https://rbcborealis.com/internships/"
+   },
+   "application": {
+    "quote": "Submit your application",
+    "url": "https://rbcborealis.com/program-applications/summer-2027-ml-researcher-internship/"
+   },
+   "application_url": {
+    "quote": "Submit your application",
+    "url": "https://rbcborealis.com/program-applications/summer-2027-ml-researcher-internship/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Workshop at International Conference on Representation Learning (ICLR), 2024.",
+    "url": "https://rbcborealis.com/internships/"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in a university co-op program to participate in the engineering co-op program.",
+    "url": "https://rbcborealis.com/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-rbc-borealis-technical-co-op-program",
+  "programme_id": "internship-rbc-borealis-technical-co-op-program",
+  "official_url": "https://rbcborealis.com/technical-co-ops/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications close September 21, 2026.",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   },
+   "last_deadline": {
+    "quote": "Applications close September 21, 2026.",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   },
+   "programme_name": {
+    "quote": "RBC Borealis Technical Co-op Program",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   },
+   "organizer": {
+    "quote": "RBC Borealis",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   },
+   "official_url": {
+    "quote": "https://rbcborealis.com/technical-co-ops/",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in a university co-op program to participate in the engineering co-op program.",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ubisoft-interns-and-graduates-programs",
+  "programme_id": "internship-ubisoft-interns-and-graduates-programs",
+  "official_url": "https://www.ubisoft.com/en-us/company/careers/interns-graduates",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "About our Internships & Graduate Programs.",
+    "url": "https://www.ubisoft.com/en-us/company/careers/interns-graduates"
+   },
+   "programme_name": {
+    "quote": "Ubisoft Interns and Graduates Programs",
+    "url": "https://www.ubisoft.com/en-us/company/careers/interns-graduates"
+   },
+   "organizer": {
+    "quote": "Ubisoft",
+    "url": "https://www.ubisoft.com/en-us/company/careers/interns-graduates"
+   },
+   "official_url": {
+    "quote": "https://www.ubisoft.com/en-us/company/careers/interns-graduates",
+    "url": "https://www.ubisoft.com/en-us/company/careers/interns-graduates"
+   }
+  }
+ },
+ {
+  "source_id": "internship-l3harris-new-grads-and-interns-programs",
+  "programme_id": "internship-l3harris-new-grads-and-interns-programs",
+  "official_url": "https://careers.l3harris.com/en/new-grads-and-interns",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "For the third consecutive year, our internship program was named a Top 100 Internship Program by Yello and WayUp!",
+    "url": "https://careers.l3harris.com/en/new-grads-and-interns"
+   },
+   "programme_name": {
+    "quote": "L3Harris New Grads and Interns Programs",
+    "url": "https://careers.l3harris.com/en/new-grads-and-interns"
+   },
+   "organizer": {
+    "quote": "L3Harris",
+    "url": "https://careers.l3harris.com/en/new-grads-and-interns"
+   },
+   "official_url": {
+    "quote": "https://careers.l3harris.com/en/new-grads-and-interns",
+    "url": "https://careers.l3harris.com/en/new-grads-and-interns"
+   }
+  }
+ },
+ {
+  "source_id": "internship-boeing-internships-program",
+  "programme_id": "internship-boeing-internships-program",
+  "official_url": "https://jobs.boeing.com/internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-shopify-engineering-and-data-internship-program",
+  "programme_id": "internship-shopify-engineering-and-data-internship-program",
+  "official_url": "https://internships.shopify.com/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "One week, you might be pairing with your mentor in-person in our pair programming booths, and the next, attend a professional development session on how to give better feedback.",
+    "url": "https://internships.shopify.com/"
+   },
+   "programme_name": {
+    "quote": "Shopify Engineering and Data Internship Program",
+    "url": "https://internships.shopify.com/"
+   },
+   "organizer": {
+    "quote": "Shopify",
+    "url": "https://internships.shopify.com/"
+   },
+   "official_url": {
+    "quote": "https://internships.shopify.com/",
+    "url": "https://internships.shopify.com/"
+   },
+   "eligibility": {
+    "quote": "No, our Engineering Internships are open to current students, recent graduates, career switchers, and bootcamp graduates - basically anyone with less than 2 years of work experience in the craft!",
+    "url": "https://internships.shopify.com/a/faq/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-shopify-apprentice-product-manager-program",
+  "programme_id": "internship-shopify-apprentice-product-manager-program",
+  "official_url": "https://apm.shopify.com/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Cohort 10 starts March 2027 \u00b7 Applications are now closed.",
+    "url": "https://apm.shopify.com/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-uber-university-internship-program",
+  "programme_id": "internship-uber-university-internship-program",
+  "official_url": "https://www.uber.com/us/en/careers/teams/university/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-uber-she-program",
+  "programme_id": "internship-uber-she-program",
+  "official_url": "https://www.uber.com/us/en/careers/sheplusplus/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-uber-finance-development-and-internship-program",
+  "programme_id": "internship-uber-finance-development-and-internship-program",
+  "official_url": "https://jobs.uber.com/en/teams/emerging-talent/fdp/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Uber Finance Development and Internship Program",
+    "url": "https://jobs.uber.com/en/teams/emerging-talent/fdp/"
+   },
+   "organizer": {
+    "quote": "Uber",
+    "url": "https://jobs.uber.com/en/teams/emerging-talent/fdp/"
+   },
+   "official_url": {
+    "quote": "https://jobs.uber.com/en/teams/emerging-talent/fdp/",
+    "url": "https://jobs.uber.com/en/teams/emerging-talent/fdp/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-microsoft-datacenter-academy-program",
+  "programme_id": "internship-microsoft-datacenter-academy-program",
+  "official_url": "https://careers.microsoft.com/v2/global/en/datacenteracademy.html",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Datacenter Academy is a community skilling program that collaborates with local education partners to create pathways into the datacenter industry.",
+    "url": "https://careers.microsoft.com/v2/global/en/datacenteracademy.html"
+   },
+   "programme_name": {
+    "quote": "Microsoft Datacenter Academy Program",
+    "url": "https://careers.microsoft.com/v2/global/en/datacenteracademy.html"
+   },
+   "organizer": {
+    "quote": "Microsoft",
+    "url": "https://careers.microsoft.com/v2/global/en/datacenteracademy.html"
+   },
+   "official_url": {
+    "quote": "https://careers.microsoft.com/v2/global/en/datacenteracademy.html",
+    "url": "https://careers.microsoft.com/v2/global/en/datacenteracademy.html"
+   },
+   "funding": {
+    "quote": "In partnership with local educational institutions, Microsoft offers scholarships and funding support that may cover tuition, fees, certification costs, or essential learning resources\u2014depending on the needs of each community.",
+    "url": "https://careers.microsoft.com/v2/global/en/datacenteracademy.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-arm-apprenticeships-programme",
+  "programme_id": "internship-arm-apprenticeships-programme",
+  "official_url": "https://careers.arm.com/apprenticeships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications open February 2027.",
+    "url": "https://careers.arm.com/apprenticeships"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Join Arm on a permanent contract, earning a starting salary of \u00a328,350 and benefits.",
+    "url": "https://careers.arm.com/apprenticeships"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Generally, we require three A-levels (or equivalent), but each program has specific requirements.",
+    "url": "https://careers.arm.com/apprenticeships"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adobe-com-d063cf",
+  "programme_id": "internship_programmes-bench-www-adobe-com-d063cf",
+  "official_url": "https://www.adobe.com/careers/university.html",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-si-edu-d84b4a",
+  "programme_id": "internship_programmes-bench-www-si-edu-d84b4a",
+  "official_url": "https://www.si.edu/ofi/intern",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-16T13:36:48+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
  }
 ]

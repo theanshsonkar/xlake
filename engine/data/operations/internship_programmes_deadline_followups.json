@@ -11,6 +11,24 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-airbnb-connect-engineering-apprenticeship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-airbnb-internship-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-akuna-capital-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-alaska-space-grant-apprenticeships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -42,6 +60,12 @@
   "method": 2
  },
  "internship-arizona-space-grant-u-of-a-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-arm-apprenticeships-programme": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -83,6 +107,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-balyasny-asset-management-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-barclays-summer-analyst": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -107,6 +137,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-boeing-internships-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-break-through-tech-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -120,6 +156,18 @@
   "method": 2
  },
  "internship-canadian-space-agency-internships-and-student-jobs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-capital-one-early-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-capital-one-internship-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -161,7 +209,19 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-coinbase-internships-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-connecticut-space-grant-student-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-crowdstrike-internship-and-university-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -174,6 +234,12 @@
   "method": 2
  },
  "internship-cwi-internships-for-phd-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-cyberagent-internship-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -276,6 +342,38 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-g-research-engineering-internships-programme": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "internship-g-research-machine-learning-college-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-g-research-students-and-graduates-programmes": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-g-research-summer-research-programme": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "internship-general-motors-early-careers-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-general-motors-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -300,6 +398,18 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-google-deepmind-student-researcher-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-google-research-student-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-google-software-engineering-internship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -307,6 +417,12 @@
   "method": 2
  },
  "internship-google-student-programs-india": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-grab-internship-programme": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -320,6 +436,18 @@
   "fail_count": 1
  },
  "internship-illinois-space-grant-nasa-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-imc-trading-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-imc-trading-internship-programme-europe": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -416,6 +544,18 @@
   "method": 2
  },
  "internship-in-zoho-schools-of-learning": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-intuit-career-pathways-and-apprenticeship-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-intuit-internships-and-co-ops-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -525,6 +665,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-l3harris-new-grads-and-interns-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-lyft-early-talent-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -554,6 +700,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-11",
   "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "internship-micron-registered-apprenticeship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-microsoft-datacenter-academy-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "internship-microsoft-discovery-program": {
@@ -707,6 +865,30 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-okta-intern-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-optiver-internships-in-trading-research-and-tech": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-oracle-internships-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-oracle-product-development-internships-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-oracle-university-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -737,7 +919,19 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-paypal-intern-hub-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-pennsylvania-space-grant-pa-space-grant-undergraduate-research-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-pinterest-apprenticeship-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -773,7 +967,43 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-rbc-borealis-ml-research-internships-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-rbi-summer-placement": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-rocket-lab-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-rolls-royce-india-student-and-graduate-programmes": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-salesforce-internships-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-samsung-internships-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-sap-internships-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -791,6 +1021,12 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "internship-shopify-engineering-and-data-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-simula-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -804,6 +1040,12 @@
   "method": 2
  },
  "internship-slac-summer-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-snap-internships-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -834,7 +1076,43 @@
   "method": 2,
   "fail_count": 1
  },
+ "internship-susquehanna-interns-and-co-ops-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-tower-research-capital-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-two-sigma-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-uber-finance-development-and-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-uber-she-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-uber-university-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-ubisoft-interns-and-graduates-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
