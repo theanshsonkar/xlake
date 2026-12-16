@@ -89,5 +89,773 @@
       "programs/step"
     ],
     "check_cadence": "monthly"
+  },
+  {
+    "source_id": "internship-alaska-space-grant-apprenticeships",
+    "programme_id": "internship-alaska-space-grant-apprenticeships",
+    "programme_name": "Alaska Space Grant: Apprenticeships",
+    "organizer": "Alaska Space Grant Consortium",
+    "official_url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/research-apprenticeships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-alaska-space-grant-nasa-internships",
+    "programme_id": "internship-alaska-space-grant-nasa-internships",
+    "programme_name": "Alaska Space Grant: NASA Internships",
+    "organizer": "Alaska Space Grant Consortium",
+    "official_url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-arizona-space-grant-statewide-space-industry-internship",
+    "programme_id": "internship-arizona-space-grant-statewide-space-industry-internship",
+    "programme_name": "Arizona Space Grant: Statewide Space Industry Internship",
+    "organizer": "Arizona Space Grant Consortium",
+    "official_url": "https://spacegrant.arizona.edu/industry-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-arizona-space-grant-u-of-a-internships",
+    "programme_id": "internship-arizona-space-grant-u-of-a-internships",
+    "programme_name": "Arizona Space Grant: U of A Internships",
+    "organizer": "Arizona Space Grant Consortium",
+    "official_url": "https://spacegrant.arizona.edu/students/u-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-connecticut-space-grant-student-internships",
+    "programme_id": "internship-connecticut-space-grant-student-internships",
+    "programme_name": "Connecticut Space Grant: Student Internships",
+    "organizer": "Connecticut Space Grant Consortium",
+    "official_url": "https://ctspacegrant.org/student-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-florida-space-grant-esmd-internships",
+    "programme_id": "internship-florida-space-grant-esmd-internships",
+    "programme_name": "Florida Space Grant: ESMD Internships",
+    "organizer": "Florida Space Grant Consortium",
+    "official_url": "https://floridaspacegrant.org/program/esmd-internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-florida-space-grant-jpl-internships",
+    "programme_id": "internship-florida-space-grant-jpl-internships",
+    "programme_name": "Florida Space Grant: JPL Internships",
+    "organizer": "Florida Space Grant Consortium",
+    "official_url": "https://floridaspacegrant.org/program/jpl-internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-idaho-space-grant-nasa-internships",
+    "programme_id": "internship-idaho-space-grant-nasa-internships",
+    "programme_name": "Idaho Space Grant: NASA Internships",
+    "organizer": "Idaho Space Grant Consortium",
+    "official_url": "https://www.idahospacegrant.org/nasa-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-illinois-space-grant-nasa-internships",
+    "programme_id": "internship-illinois-space-grant-nasa-internships",
+    "programme_name": "Illinois Space Grant: NASA Internships",
+    "organizer": "Illinois Space Grant Consortium",
+    "official_url": "https://isgc.aerospace.illinois.edu/nasa-internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-iowa-space-grant-internships",
+    "programme_id": "internship-iowa-space-grant-internships",
+    "programme_name": "Iowa Space Grant: Internships",
+    "organizer": "Iowa Space Grant Consortium",
+    "official_url": "https://www.iaspacegrant.org/internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-iowa-space-grant-nasa-internships",
+    "programme_id": "internship-iowa-space-grant-nasa-internships",
+    "programme_name": "Iowa Space Grant: NASA Internships",
+    "organizer": "Iowa Space Grant Consortium",
+    "official_url": "https://www.iaspacegrant.org/nasa-internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-iowa-space-grant-high-altitude-ballooning-internship",
+    "programme_id": "internship-iowa-space-grant-high-altitude-ballooning-internship",
+    "programme_name": "Iowa Space Grant: High-Altitude Ballooning Internship",
+    "organizer": "Iowa Space Grant Consortium",
+    "official_url": "https://www.iaspacegrant.org/high-altitude-ballooning-intern/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-iowa-space-grant-industry-internships",
+    "programme_id": "internship-iowa-space-grant-industry-internships",
+    "programme_name": "Iowa Space Grant: Industry Internships",
+    "organizer": "Iowa Space Grant Consortium",
+    "official_url": "https://www.iaspacegrant.org/industry-internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-iowa-space-grant-informal-stem-education-internship",
+    "programme_id": "internship-iowa-space-grant-informal-stem-education-internship",
+    "programme_name": "Iowa Space Grant: Informal STEM Education Internship",
+    "organizer": "Iowa Space Grant Consortium",
+    "official_url": "https://www.iaspacegrant.org/informal-stem-education-internship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-iowa-space-grant-mission-moon-internship",
+    "programme_id": "internship-iowa-space-grant-mission-moon-internship",
+    "programme_name": "Iowa Space Grant: Mission Moon Internship",
+    "organizer": "Iowa Space Grant Consortium",
+    "official_url": "https://www.iaspacegrant.org/mission-moon-internship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-louisiana-space-grant-laspace-industry-internship-program",
+    "programme_id": "internship-louisiana-space-grant-laspace-industry-internship-program",
+    "programme_name": "Louisiana Space Grant: LaSPACE Industry Internship Program",
+    "organizer": "Louisiana Space Grant Consortium",
+    "official_url": "https://laspace.lsu.edu/laspace-industry-internship-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-maine-space-grant-nasa-center-internships",
+    "programme_id": "internship-maine-space-grant-nasa-center-internships",
+    "programme_name": "Maine Space Grant: NASA Center Internships",
+    "organizer": "Maine Space Grant Consortium",
+    "official_url": "https://msgc.org/students/internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-maryland-space-grant-internships",
+    "programme_id": "internship-maryland-space-grant-internships",
+    "programme_name": "Maryland Space Grant: Internships",
+    "organizer": "Maryland Space Grant Consortium",
+    "official_url": "https://md.spacegrant.org/mdsgc-programs/internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-maryland-space-grant-summer-exchange-internship-program",
+    "programme_id": "internship-maryland-space-grant-summer-exchange-internship-program",
+    "programme_name": "Maryland Space Grant: Summer Exchange Internship Program",
+    "organizer": "Maryland Space Grant Consortium",
+    "official_url": "https://md.spacegrant.org/maryland-space-grant-summer-exchange-internship-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-montana-space-grant-internships",
+    "programme_id": "internship-montana-space-grant-internships",
+    "programme_name": "Montana Space Grant: Internships",
+    "organizer": "Montana Space Grant Consortium",
+    "official_url": "https://spacegrant.montana.edu/student_research/internships.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-montana-space-grant-apprenticeships",
+    "programme_id": "internship-montana-space-grant-apprenticeships",
+    "programme_name": "Montana Space Grant: Apprenticeships",
+    "organizer": "Montana Space Grant Consortium",
+    "official_url": "https://spacegrant.montana.edu/student_research/apprenticeships.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-new-mexico-space-grant-nasa-internships",
+    "programme_id": "internship-new-mexico-space-grant-nasa-internships",
+    "programme_name": "New Mexico Space Grant: NASA Internships",
+    "organizer": "New Mexico Space Grant Consortium",
+    "official_url": "https://nmspacegrant.nmsu.edu/student-support/internships.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-north-dakota-space-grant-nasa-internships",
+    "programme_id": "internship-north-dakota-space-grant-nasa-internships",
+    "programme_name": "North Dakota Space Grant: NASA Internships",
+    "organizer": "North Dakota Space Grant Consortium",
+    "official_url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-north-dakota-space-grant-industry-internships",
+    "programme_id": "internship-north-dakota-space-grant-industry-internships",
+    "programme_name": "North Dakota Space Grant: Industry Internships",
+    "organizer": "North Dakota Space Grant Consortium",
+    "official_url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-pennsylvania-space-grant-nasa-center-internship-program",
+    "programme_id": "internship-pennsylvania-space-grant-nasa-center-internship-program",
+    "programme_name": "Pennsylvania Space Grant: NASA Center Internship Program",
+    "organizer": "Pennsylvania Space Grant Consortium",
+    "official_url": "https://sites.psu.edu/paspacegrant/support/statewide-support/nasa-center-internship-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-pennsylvania-space-grant-pa-space-grant-undergraduate-research-internship-program",
+    "programme_id": "internship-pennsylvania-space-grant-pa-space-grant-undergraduate-research-internship-program",
+    "programme_name": "Pennsylvania Space Grant: PA Space Grant Undergraduate Research Internship Program",
+    "organizer": "Pennsylvania Space Grant Consortium",
+    "official_url": "https://sites.psu.edu/paspacegrant/support/penn-state-university-park-support/pa-space-grant-undergraduate-research-internship-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-south-carolina-space-grant-the-ray-energy-resilience-project-internship-formerly-the-ray-green",
+    "programme_id": "internship-south-carolina-space-grant-the-ray-energy-resilience-project-internship-formerly-the-ray-green",
+    "programme_name": "South Carolina Space Grant: The Ray: Energy Resilience Project Internship (Formerly The Ray Green",
+    "organizer": "South Carolina Space Grant Consortium",
+    "official_url": "https://scspacegrant.charleston.edu/the-ray-green-technology-internship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-south-carolina-space-grant-nasa-student-internships",
+    "programme_id": "internship-south-carolina-space-grant-nasa-student-internships",
+    "programme_name": "South Carolina Space Grant: NASA Student Internships",
+    "organizer": "South Carolina Space Grant Consortium",
+    "official_url": "https://scspacegrant.charleston.edu/nasainternships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-vermont-space-grant-nasa-internships-and-other-programs",
+    "programme_id": "internship-vermont-space-grant-nasa-internships-and-other-programs",
+    "programme_name": "Vermont Space Grant: NASA Internships and Other Programs",
+    "organizer": "Vermont Space Grant Consortium",
+    "official_url": "https://www.uvm.edu/spacegrant/nasa-internships-and-other-programs",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-wisconsin-space-grant-wisconsin-internships",
+    "programme_id": "internship-wisconsin-space-grant-wisconsin-internships",
+    "programme_name": "Wisconsin Space Grant: Wisconsin Internships",
+    "organizer": "Wisconsin Space Grant Consortium",
+    "official_url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-wisconsin-space-grant-nasa-academy-center-internships",
+    "programme_id": "internship-wisconsin-space-grant-nasa-academy-center-internships",
+    "programme_name": "Wisconsin Space Grant: NASA Academy/Center Internships",
+    "organizer": "Wisconsin Space Grant Consortium",
+    "official_url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-wyoming-space-grant-nasa-center-summer-internships",
+    "programme_id": "internship-wyoming-space-grant-nasa-center-summer-internships",
+    "programme_name": "Wyoming Space Grant: NASA Center Summer Internships",
+    "organizer": "Wyoming Space Grant Consortium",
+    "official_url": "https://wyomingspacegrant.org/collegeprograms/nasa-student-internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-illinois-indiana-sea-grant-great-lakes-undergraduate-internship",
+    "programme_id": "internship-illinois-indiana-sea-grant-great-lakes-undergraduate-internship",
+    "programme_name": "Illinois-Indiana Sea Grant Great Lakes Undergraduate Internship",
+    "organizer": "Illinois-Indiana Sea Grant",
+    "official_url": "https://iiseagrant.org/careers/summer-internship-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-maryland-sea-grant-community-college-research-internship",
+    "programme_id": "internship-maryland-sea-grant-community-college-research-internship",
+    "programme_name": "Maryland Sea Grant Community College Research Internship",
+    "organizer": "Maryland Sea Grant",
+    "official_url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/community-college-research-internship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-maryland-sea-grant-undergraduate-multimedia-internship",
+    "programme_id": "internship-maryland-sea-grant-undergraduate-multimedia-internship",
+    "programme_name": "Maryland Sea Grant Undergraduate Multimedia Internship",
+    "organizer": "Maryland Sea Grant",
+    "official_url": "https://www.mdsg.umd.edu/education/undergraduate-opportunities/multimedia-internship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-maryland-sea-grant-science-illustration-internship",
+    "programme_id": "internship-maryland-sea-grant-science-illustration-internship",
+    "programme_name": "Maryland Sea Grant Science Illustration Internship",
+    "organizer": "Maryland Sea Grant",
+    "official_url": "https://www.mdsg.umd.edu/education/science-illustration-internship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-maryland-sea-grant-community-engaged-internship",
+    "programme_id": "internship-maryland-sea-grant-community-engaged-internship",
+    "programme_name": "Maryland Sea Grant Community Engaged Internship",
+    "organizer": "Maryland Sea Grant",
+    "official_url": "https://www.mdsg.umd.edu/cei-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-maryland-sea-grant-science-management-and-policy-internship",
+    "programme_id": "internship-maryland-sea-grant-science-management-and-policy-internship",
+    "programme_name": "Maryland Sea Grant Science Management and Policy Internship",
+    "organizer": "Maryland Sea Grant",
+    "official_url": "https://www.mdsg.umd.edu/topics/science-management-and-policy-internship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-minnesota-sea-grant-undergraduate-internships",
+    "programme_id": "internship-minnesota-sea-grant-undergraduate-internships",
+    "programme_name": "Minnesota Sea Grant Undergraduate Internships",
+    "organizer": "Minnesota Sea Grant",
+    "official_url": "https://seagrant.umn.edu/student-opportunities/mnsg-undergrad-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-oregon-sea-grant-oregon-applied-sustainability-internships-oasis",
+    "programme_id": "internship-oregon-sea-grant-oregon-applied-sustainability-internships-oasis",
+    "programme_name": "Oregon Sea Grant Oregon Applied Sustainability Internships (OASIS)",
+    "organizer": "Oregon Sea Grant",
+    "official_url": "https://seagrant.oregonstate.edu/oasis",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-guam-sea-grant-internships",
+    "programme_id": "internship-guam-sea-grant-internships",
+    "programme_name": "Guam Sea Grant Internships",
+    "organizer": "University of Guam Sea Grant",
+    "official_url": "https://seagrant.uog.edu/internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-fda-research-participation-program",
+    "programme_id": "internship-fda-research-participation-program",
+    "programme_name": "FDA Research Participation Program",
+    "organizer": "U.S. Food and Drug Administration via ORISE",
+    "official_url": "https://orise.orau.gov/fda/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nih-research-participation-program",
+    "programme_id": "internship-nih-research-participation-program",
+    "programme_name": "NIH Research Participation Program",
+    "organizer": "National Institutes of Health via ORISE",
+    "official_url": "https://orise.orau.gov/nih/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-dhs-transportation-security-laboratory-visiting-scientist-program",
+    "programme_id": "internship-dhs-transportation-security-laboratory-visiting-scientist-program",
+    "programme_name": "DHS Transportation Security Laboratory Visiting Scientist Program",
+    "organizer": "Department of Homeland Security via ORISE",
+    "official_url": "https://orise.orau.gov/tsl/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nsf-national-center-for-science-and-engineering-statistics-research-participation",
+    "programme_id": "internship-nsf-national-center-for-science-and-engineering-statistics-research-participation",
+    "programme_name": "NSF National Center for Science and Engineering Statistics Research Participation Program",
+    "organizer": "National Science Foundation via ORISE",
+    "official_url": "https://orise.orau.gov/ncses/index.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-dod-research-participation-programs-via-orise",
+    "programme_id": "internship-dod-research-participation-programs-via-orise",
+    "programme_name": "DoD Research Participation Programs via ORISE",
+    "organizer": "U.S. Department of Defense via ORISE",
+    "official_url": "https://orise.orau.gov/dodprograms/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nasa-fellowships",
+    "programme_id": "internship-nasa-fellowships",
+    "programme_name": "NASA Fellowships",
+    "organizer": "NASA",
+    "official_url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nasa-international-internship-opportunities-for-students",
+    "programme_id": "internship-nasa-international-internship-opportunities-for-students",
+    "programme_name": "NASA International Internship Opportunities for Students",
+    "organizer": "NASA",
+    "official_url": "https://www.nasa.gov/learning-resources/internship-programs/nasa-international-intern-opportunities-for-students/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nist-internship-program",
+    "programme_id": "internship-nist-internship-program",
+    "programme_name": "NIST Internship Program",
+    "organizer": "NIST",
+    "official_url": "https://www.nist.gov/careers/student-opportunities/internship-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nist-recent-graduates-program",
+    "programme_id": "internship-nist-recent-graduates-program",
+    "programme_name": "NIST Recent Graduates Program",
+    "organizer": "NIST",
+    "official_url": "https://www.nist.gov/careers/student-opportunities/recent-graduates-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-national-park-service-build-up-technical-internship",
+    "programme_id": "internship-national-park-service-build-up-technical-internship",
+    "programme_name": "National Park Service Build Up Technical Internship",
+    "organizer": "National Park Service",
+    "official_url": "https://www.nps.gov/orgs/1098/build-up-internship.htm",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-national-park-service-gis-internship-program",
+    "programme_id": "internship-national-park-service-gis-internship-program",
+    "programme_name": "National Park Service GIS Internship Program",
+    "organizer": "National Park Service",
+    "official_url": "https://www.nps.gov/subjects/gisandmapping/nps-gis-internship-program.htm",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-odni-student-programs-and-internships",
+    "programme_id": "internship-odni-student-programs-and-internships",
+    "programme_name": "ODNI Student Programs and Internships",
+    "organizer": "Office of the Director of National Intelligence",
+    "official_url": "https://www.intelligencecareers.gov/ODNI/students-and-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nga-student-programs-and-internships",
+    "programme_id": "internship-nga-student-programs-and-internships",
+    "programme_name": "NGA Student Programs and Internships",
+    "organizer": "National Geospatial-Intelligence Agency",
+    "official_url": "https://www.intelligencecareers.gov/NGA/students-and-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nsa-student-programs-and-internships",
+    "programme_id": "internship-nsa-student-programs-and-internships",
+    "programme_name": "NSA Student Programs and Internships",
+    "organizer": "National Security Agency",
+    "official_url": "https://www.intelligencecareers.gov/NSA/students-and-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-dhs-office-of-intelligence-and-analysis-student-programs",
+    "programme_id": "internship-dhs-office-of-intelligence-and-analysis-student-programs",
+    "programme_name": "DHS Office of Intelligence and Analysis Student Programs",
+    "organizer": "DHS Office of Intelligence and Analysis",
+    "official_url": "https://www.intelligencecareers.gov/DHSIA/students-and-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nro-student-programs-and-internships",
+    "programme_id": "internship-nro-student-programs-and-internships",
+    "programme_name": "NRO Student Programs and Internships",
+    "organizer": "National Reconnaissance Office",
+    "official_url": "https://www.intelligencecareers.gov/NRO/students-and-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-dia-student-programs-and-internships",
+    "programme_id": "internship-dia-student-programs-and-internships",
+    "programme_name": "DIA Student Programs and Internships",
+    "organizer": "Defense Intelligence Agency",
+    "official_url": "https://www.intelligencecareers.gov/DIA/students-and-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-space-force-intelligence-student-programs-and-internships",
+    "programme_id": "internship-space-force-intelligence-student-programs-and-internships",
+    "programme_name": "Space Force Intelligence Student Programs and Internships",
+    "organizer": "U.S. Space Force",
+    "official_url": "https://www.intelligencecareers.gov/USSF/students-and-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-army-intelligence-student-programs-and-internships",
+    "programme_id": "internship-army-intelligence-student-programs-and-internships",
+    "programme_name": "Army Intelligence Student Programs and Internships",
+    "organizer": "U.S. Army",
+    "official_url": "https://www.intelligencecareers.gov/USA/students-and-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-netl-internship-and-fellowship-programs",
+    "programme_id": "internship-netl-internship-and-fellowship-programs",
+    "programme_name": "NETL Internship and Fellowship Programs",
+    "organizer": "National Energy Technology Laboratory",
+    "official_url": "https://netl.doe.gov/education/internship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ames-national-laboratory-metallic-internship-program",
+    "programme_id": "internship-ames-national-laboratory-metallic-internship-program",
+    "programme_name": "Ames National Laboratory METALLIC Internship Program",
+    "organizer": "Ames National Laboratory",
+    "official_url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ames-national-laboratory-suli",
+    "programme_id": "internship-ames-national-laboratory-suli",
+    "programme_name": "Ames National Laboratory Science Undergraduate Laboratory Internships (SULI)",
+    "organizer": "Ames National Laboratory",
+    "official_url": "https://www.ameslab.gov/education-programs/science-undergraduate-laboratory-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ames-national-laboratory-community-college-internships",
+    "programme_id": "internship-ames-national-laboratory-community-college-internships",
+    "programme_name": "Ames National Laboratory Community College Internships",
+    "organizer": "Ames National Laboratory",
+    "official_url": "https://www.ameslab.gov/education-programs/community-college-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
   }
 ]
