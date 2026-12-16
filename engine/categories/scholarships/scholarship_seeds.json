@@ -13120,5 +13120,720 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-isc2-one-million-certified-in-cybersecurity",
+  "programme_id": "scholarship-isc2-one-million-certified-in-cybersecurity",
+  "programme_name": "ISC2 One Million Certified in Cybersecurity",
+  "organizer": "ISC2",
+  "official_url": "https://www.isc2.org/Certifications/CC",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-wicys-student-chapters",
+  "programme_id": "scholarship-wicys-student-chapters",
+  "programme_name": "WiCyS Student Chapters",
+  "organizer": "WiCyS",
+  "official_url": "https://www.wicys.org/initiatives/student-chapters/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ncae-c-community-of-practice-cae-in-cybersecurity",
+  "programme_id": "scholarship-ncae-c-community-of-practice-cae-in-cybersecurity",
+  "programme_name": "NCAE-C Community of Practice (CAE in Cybersecurity)",
+  "organizer": "NCAE-C",
+  "official_url": "https://www.caecommunity.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-european-cyber-security-challenge-ecsc-team-selection",
+  "programme_id": "scholarship-european-cyber-security-challenge-ecsc-team-selection",
+  "programme_name": "European Cyber Security Challenge (ECSC) Team Selection",
+  "organizer": "ENISA",
+  "official_url": "https://ecsc.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-c-dac-cyber-security-and-cyber-forensics-courses",
+  "programme_id": "scholarship-c-dac-cyber-security-and-cyber-forensics-courses",
+  "programme_name": "C-DAC Cyber Security and Cyber Forensics Courses",
+  "organizer": "C-DAC",
+  "official_url": "https://www.cdac.in/index.aspx?id=cyber_security",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-src-semiconductor-scholarships-and-fellowships",
+  "programme_id": "scholarship-src-semiconductor-scholarships-and-fellowships",
+  "programme_name": "SRC Semiconductor Scholarships and Fellowships",
+  "organizer": "SRC",
+  "official_url": "https://www.src.org/scholars/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-semi-foundation-programs",
+  "programme_id": "scholarship-semi-foundation-programs",
+  "programme_name": "SEMI Foundation Programs",
+  "organizer": "SEMI Foundation",
+  "official_url": "https://semifoundation.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ieee-ras-student-programs",
+  "programme_id": "scholarship-ieee-ras-student-programs",
+  "programme_name": "IEEE RAS Student Programs",
+  "organizer": "IEEE RAS",
+  "official_url": "https://www.ieee-ras.org/students/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-ieee-ras-education-outreach-and-career",
+  "programme_id": "scholarship-ieee-ras-education-outreach-and-career",
+  "programme_name": "IEEE RAS Education, Outreach and Career",
+  "organizer": "IEEE RAS",
+  "official_url": "https://www.ieee-ras.org/education-outreach-and-career/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-first-scholarship-program",
+  "programme_id": "scholarship-first-scholarship-program",
+  "programme_name": "FIRST Scholarship Program",
+  "organizer": "FIRST",
+  "official_url": "https://www.firstinspires.org/resources/library/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-robocupjunior",
+  "programme_id": "scholarship-robocupjunior",
+  "programme_name": "RoboCupJunior",
+  "organizer": "RoboCup",
+  "official_url": "https://junior.robocup.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-robocup-federation",
+  "programme_id": "scholarship-robocup-federation",
+  "programme_name": "RoboCup Federation",
+  "organizer": "RoboCup",
+  "official_url": "https://www.robocup.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-ieee-sscs-student-travel-grants-and-women-in-circuits-travel-grants",
+  "programme_id": "scholarship-ieee-sscs-student-travel-grants-and-women-in-circuits-travel-grants",
+  "programme_name": "IEEE SSCS Student Travel Grants and Women in Circuits Travel Grants",
+  "organizer": "IEEE SSCS",
+  "official_url": "https://sscs.ieee.org/membership/awards/student-travel-grants/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-umgc-cyber-service-academy-scholarship-program",
+  "programme_id": "scholarship-umgc-cyber-service-academy-scholarship-program",
+  "programme_name": "UMGC Cyber Service Academy Scholarship Program",
+  "organizer": "UMGC",
+  "official_url": "https://www.umgc.edu/tuition-financial-assistance/scholarships/cybersecurity",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-umbc-cybercorps-scholarship-for-service",
+  "programme_id": "scholarship-umbc-cybercorps-scholarship-for-service",
+  "programme_name": "UMBC CyberCorps Scholarship for Service",
+  "organizer": "UMBC",
+  "official_url": "https://cybersecurity.umbc.edu/scholarship-for-service-sfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-university-of-memphis-cybercorps-scholarship-for-service",
+  "programme_id": "scholarship-university-of-memphis-cybercorps-scholarship-for-service",
+  "programme_name": "University of Memphis CyberCorps Scholarship for Service",
+  "organizer": "University of Memphis",
+  "official_url": "https://www.memphis.edu/sfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ieee-sscs-eds-seed-program",
+  "programme_id": "scholarship-ieee-sscs-eds-seed-program",
+  "programme_name": "IEEE SSCS/EDS SEED Program",
+  "organizer": "IEEE SSCS",
+  "official_url": "https://sscs.ieee.org/membership/women-in-circuits/ieee-sscs-eds-seed-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-opm-student-overview",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-opm-student-overview",
+  "programme_name": "CyberCorps Scholarship for Service (OPM Student Overview)",
+  "organizer": "OPM",
+  "official_url": "https://sfs.opm.gov/Student/Overview",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-nsf-cyberaicorps-scholarship-for-service-cyberai-sfs",
+  "programme_id": "scholarship-nsf-cyberaicorps-scholarship-for-service-cyberai-sfs",
+  "programme_name": "NSF CyberAICorps Scholarship for Service (CyberAI SFS)",
+  "organizer": "NSF",
+  "official_url": "https://www.nsf.gov/funding/opportunities/cyberai-sfs-cyberaicorps-scholarship-service",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-arkansas",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-arkansas",
+  "programme_name": "CyberCorps Scholarship for Service at University of Arkansas",
+  "organizer": "University of Arkansas",
+  "official_url": "https://ascent.uark.edu/sfs-2/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-new-haven",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-new-haven",
+  "programme_name": "CyberCorps Scholarship for Service at University of New Haven",
+  "organizer": "University of New Haven",
+  "official_url": "https://www.newhaven.edu/engineering/cybercorps.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-george-washington-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-george-washington-university",
+  "programme_name": "CyberCorps Scholarship for Service at George Washington University",
+  "organizer": "George Washington University",
+  "official_url": "https://cspri.engineering.gwu.edu/gw-cybercorps-scholarships-service-and-cyber-security-academy-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-georgetown-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-georgetown-university",
+  "programme_name": "CyberCorps Scholarship for Service at Georgetown University",
+  "organizer": "Georgetown University",
+  "official_url": "https://cyberfellows.georgetown.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-florida",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-florida",
+  "programme_name": "CyberCorps Scholarship for Service at University of Florida",
+  "organizer": "University of Florida",
+  "official_url": "https://iot.institute.ufl.edu/national-science-foundations-scholarship-for-service-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-south-florida",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-south-florida",
+  "programme_name": "CyberCorps Scholarship for Service at University of South Florida",
+  "organizer": "University of South Florida",
+  "official_url": "http://cybercorps.usf.edu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-west-florida",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-west-florida",
+  "programme_name": "CyberCorps Scholarship for Service at University of West Florida",
+  "organizer": "University of West Florida",
+  "official_url": "https://uwf.edu/centers/cybersecurity-and-ai/education/aces-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-augusta-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-augusta-university",
+  "programme_name": "CyberCorps Scholarship for Service at Augusta University",
+  "organizer": "Augusta University",
+  "official_url": "https://www.augusta.edu/ccs/cyber-ai-corps-scholarship-for-service.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-georgia-state-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-georgia-state-university",
+  "programme_name": "CyberCorps Scholarship for Service at Georgia State University",
+  "organizer": "Georgia State University",
+  "official_url": "https://robinson.gsu.edu/research-centers/crisp/nsf-sfs-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-hawaii-at-manoa",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-hawaii-at-manoa",
+  "programme_name": "CyberCorps Scholarship for Service at University of Hawaii at Manoa",
+  "organizer": "University of Hawaii at Manoa",
+  "official_url": "https://sites.google.com/a/hawaii.edu/uhm-sfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-loyola-university-of-chicago",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-loyola-university-of-chicago",
+  "programme_name": "CyberCorps Scholarship for Service at Loyola University of Chicago",
+  "organizer": "Loyola University of Chicago",
+  "official_url": "https://cyberramblers.cs.luc.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-louisiana-state-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-louisiana-state-university",
+  "programme_name": "CyberCorps Scholarship for Service at Louisiana State University",
+  "organizer": "Louisiana State University",
+  "official_url": "https://lsu.edu/cybersecurity/scholarships-for-service/index.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-towson-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-towson-university",
+  "programme_name": "CyberCorps Scholarship for Service at Towson University",
+  "organizer": "Towson University",
+  "official_url": "https://www.towson.edu/fcsm/departments/computerinfosci/resources/scholarships/cybercorps/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-maryland-college-park",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-maryland-college-park",
+  "programme_name": "CyberCorps Scholarship for Service at University of Maryland, College Park",
+  "organizer": "University of Maryland, College Park",
+  "official_url": "https://aces.umd.edu/scholarship-service",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-massachusetts-amherst",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-massachusetts-amherst",
+  "programme_name": "CyberCorps Scholarship for Service at University of Massachusetts Amherst",
+  "organizer": "University of Massachusetts Amherst",
+  "official_url": "https://cyber.cs.umass.edu/sfs",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-massachusetts-dartmouth",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-massachusetts-dartmouth",
+  "programme_name": "CyberCorps Scholarship for Service at University of Massachusetts Dartmouth",
+  "organizer": "University of Massachusetts Dartmouth",
+  "official_url": "https://www.umassd.edu/cybersecurity-center/cybercorps/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-worcester-polytechnic-institute",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-worcester-polytechnic-institute",
+  "programme_name": "CyberCorps Scholarship for Service at Worcester Polytechnic Institute",
+  "organizer": "Worcester Polytechnic Institute",
+  "official_url": "https://www.wpi.edu/academics/departments/cybersecurity/cybercorps",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-michigan-technological-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-michigan-technological-university",
+  "programme_name": "CyberCorps Scholarship for Service at Michigan Technological University",
+  "organizer": "Michigan Technological University",
+  "official_url": "https://www.mtu.edu/sfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-mississippi-state-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-mississippi-state-university",
+  "programme_name": "CyberCorps Scholarship for Service at Mississippi State University",
+  "organizer": "Mississippi State University",
+  "official_url": "https://www.cse.msstate.edu/scholarships/sfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-binghamton-university-suny",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-binghamton-university-suny",
+  "programme_name": "CyberCorps Scholarship for Service at Binghamton University (SUNY)",
+  "organizer": "Binghamton University (SUNY)",
+  "official_url": "https://sites.google.com/binghamton.edu/ciac/scholarship-for-service",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-rochester-institute-of-technology",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-rochester-institute-of-technology",
+  "programme_name": "CyberCorps Scholarship for Service at Rochester Institute of Technology",
+  "organizer": "Rochester Institute of Technology",
+  "official_url": "https://www.rit.edu/cybersecurity/nsf-cybercorps-scholarship-service-sfs",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-north-carolina-state-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-north-carolina-state-university",
+  "programme_name": "CyberCorps Scholarship for Service at North Carolina State University",
+  "organizer": "North Carolina State University",
+  "official_url": "https://sci.ncsu.edu/sfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-cincinnati",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-cincinnati",
+  "programme_name": "CyberCorps Scholarship for Service at University of Cincinnati",
+  "organizer": "University of Cincinnati",
+  "official_url": "https://www.cech.uc.edu/Academics/school-of-information-technology/centers/center-for-academic-excellence-in-cyber-defense-education/cybercorps-scholarship-for-service.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-carnegie-mellon",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-carnegie-mellon",
+  "programme_name": "CyberCorps Scholarship for Service at Carnegie Mellon",
+  "organizer": "Carnegie Mellon",
+  "official_url": "https://www.cmu.edu/ini/about/sfs.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-pennsylvania-state-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-pennsylvania-state-university",
+  "programme_name": "CyberCorps Scholarship for Service at Pennsylvania State University",
+  "organizer": "Pennsylvania State University",
+  "official_url": "https://sites.google.com/view/psu-sfs",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-robert-morris-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-robert-morris-university",
+  "programme_name": "CyberCorps Scholarship for Service at Robert Morris University",
+  "organizer": "Robert Morris University",
+  "official_url": "https://www.rmu.edu/academics/sihss/nsf-cybercorps-sfs-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-rhode-island",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-rhode-island",
+  "programme_name": "CyberCorps Scholarship for Service at University of Rhode Island",
+  "organizer": "University of Rhode Island",
+  "official_url": "https://web.uri.edu/cs/academics/cybercorps-scholarship-for-service/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-citadel",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-citadel",
+  "programme_name": "CyberCorps Scholarship for Service at Citadel",
+  "organizer": "Citadel",
+  "official_url": "https://www.citadel.edu/ccs/scholarships/cybercorps-scholarship-for-service/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-dakota-state-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-dakota-state-university",
+  "programme_name": "CyberCorps Scholarship for Service at Dakota State University",
+  "organizer": "Dakota State University",
+  "official_url": "https://dsu.edu/admissions/cyber-corps-scholarship.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-tennessee-tech-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-tennessee-tech-university",
+  "programme_name": "CyberCorps Scholarship for Service at Tennessee Tech University",
+  "organizer": "Tennessee Tech University",
+  "official_url": "https://www.tntech.edu/ceroc/education/sfs.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-tennessee-at-chattanooga",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-tennessee-at-chattanooga",
+  "programme_name": "CyberCorps Scholarship for Service at University of Tennessee at Chattanooga",
+  "organizer": "University of Tennessee at Chattanooga",
+  "official_url": "https://www.utc.edu/engineering-and-computer-science/cae-cd/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-george-mason-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-george-mason-university",
+  "programme_name": "CyberCorps Scholarship for Service at George Mason University",
+  "organizer": "George Mason University",
+  "official_url": "https://sfs.cec.gmu.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-marymount-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-marymount-university",
+  "programme_name": "CyberCorps Scholarship for Service at Marymount University",
+  "organizer": "Marymount University",
+  "official_url": "https://marymount.edu/academics/college-of-business-innovation-leadership-and-technology/school-of-technology-and-innovation/empowering-future-tech-careers/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-old-dominion-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-old-dominion-university",
+  "programme_name": "CyberCorps Scholarship for Service at Old Dominion University",
+  "organizer": "Old Dominion University",
+  "official_url": "https://www.odu.edu/cyber/cyberaisfs",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-virginia-polytechnic-institute-and-state-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-virginia-polytechnic-institute-and-state-university",
+  "programme_name": "CyberCorps Scholarship for Service at Virginia Polytechnic Institute and State University",
+  "organizer": "Virginia Polytechnic Institute and State University",
+  "official_url": "https://ece.vt.edu/undergrad/sfs.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-washington-state-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-washington-state-university",
+  "programme_name": "CyberCorps Scholarship for Service at Washington State University",
+  "organizer": "Washington State University",
+  "official_url": "https://cyser.wsu.edu/sfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
  }
 ]

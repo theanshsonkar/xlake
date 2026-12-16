@@ -2140,5 +2140,18 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "US"
+ },
+ {
+  "source_id": "grant-unitary-foundation-grants",
+  "programme_id": "grant-unitary-foundation-grants",
+  "programme_name": "Unitary Foundation Grants",
+  "organizer": "Unitary Fund",
+  "official_url": "https://unitary.foundation/grants/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
  }
 ]

@@ -5579,5 +5579,569 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US"
+ },
+ {
+  "source_id": "research-eastern-european-machine-learning-summer-school-eeml",
+  "programme_id": "research-eastern-european-machine-learning-summer-school-eeml",
+  "programme_name": "Eastern European Machine Learning Summer School (EEML)",
+  "organizer": "EEML",
+  "official_url": "https://www.eeml.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-cifar-deep-learning-and-reinforcement-learning-summer-school",
+  "programme_id": "research-cifar-deep-learning-and-reinforcement-learning-summer-school",
+  "programme_name": "CIFAR Deep Learning and Reinforcement Learning Summer School",
+  "organizer": "CIFAR",
+  "official_url": "https://dlrl.ca/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "research-oxml-oxford-machine-learning-summer-school",
+  "programme_id": "research-oxml-oxford-machine-learning-summer-school",
+  "programme_name": "OxML Oxford Machine Learning Summer School",
+  "organizer": "OxML",
+  "official_url": "https://www.oxfordml.school/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-nordic-probabilistic-ai-school-probai",
+  "programme_id": "research-nordic-probabilistic-ai-school-probai",
+  "programme_name": "Nordic Probabilistic AI School (ProbAI)",
+  "organizer": "ProbAI",
+  "official_url": "https://probabilistic.ai/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-acdl-advanced-course-on-data-science-and-machine-learning",
+  "programme_id": "research-acdl-advanced-course-on-data-science-and-machine-learning",
+  "programme_name": "ACDL Advanced Course on Data Science and Machine Learning",
+  "organizer": "ICAS",
+  "official_url": "https://acdl2026.icas.events/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-international-computer-vision-summer-school-icvss",
+  "programme_id": "research-international-computer-vision-summer-school-icvss",
+  "programme_name": "International Computer Vision Summer School (ICVSS)",
+  "organizer": "ICVSS",
+  "official_url": "https://icvss.dmi.unict.it/icvss2027/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-khipu-latin-american-meeting-in-artificial-intelligence",
+  "programme_id": "research-khipu-latin-american-meeting-in-artificial-intelligence",
+  "programme_name": "Khipu Latin American Meeting in Artificial Intelligence",
+  "organizer": "Khipu",
+  "official_url": "https://khipu.ai/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Latin America"
+ },
+ {
+  "source_id": "research-deep-learning-indaba",
+  "programme_id": "research-deep-learning-indaba",
+  "programme_name": "Deep Learning Indaba",
+  "organizer": "Deep Learning Indaba",
+  "official_url": "https://deeplearningindaba.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Africa"
+ },
+ {
+  "source_id": "research-data-science-africa-dsa",
+  "programme_id": "research-data-science-africa-dsa",
+  "programme_name": "Data Science Africa (DSA)",
+  "organizer": "DSA",
+  "official_url": "https://www.datascienceafrica.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Africa"
+ },
+ {
+  "source_id": "research-esa-academy",
+  "programme_id": "research-esa-academy",
+  "programme_name": "ESA Academy",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/category/esa_academy/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-nasa-l-space-academy",
+  "programme_id": "research-nasa-l-space-academy",
+  "programme_name": "NASA L'SPACE Academy",
+  "organizer": "NASA",
+  "official_url": "https://www.lspace.asu.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-useqip-undergraduate-school-on-experimental-quantum-information-processing",
+  "programme_id": "research-useqip-undergraduate-school-on-experimental-quantum-information-processing",
+  "programme_name": "USEQIP Undergraduate School on Experimental Quantum Information Processing",
+  "organizer": "IQC Waterloo",
+  "official_url": "https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "research-data-science-for-social-good-university-of-washington-escience",
+  "programme_id": "research-data-science-for-social-good-university-of-washington-escience",
+  "programme_name": "Data Science for Social Good (University of Washington eScience)",
+  "organizer": "University of Washington",
+  "official_url": "https://escience.washington.edu/using-data-science/data-science-for-social-good/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-the-erdos-institute-boot-camps",
+  "programme_id": "research-the-erdos-institute-boot-camps",
+  "programme_name": "The Erdos Institute Boot Camps",
+  "organizer": "Erdos Institute",
+  "official_url": "https://www.erdosinstitute.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-slmath-summer-graduate-schools",
+  "programme_id": "research-slmath-summer-graduate-schools",
+  "programme_name": "SLMath Summer Graduate Schools",
+  "organizer": "SLMath",
+  "official_url": "https://www.slmath.org/summer-schools",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-ipam-summer-schools",
+  "programme_id": "research-ipam-summer-schools",
+  "programme_name": "IPAM Summer Schools",
+  "organizer": "IPAM",
+  "official_url": "https://www.ipam.ucla.edu/programs/summer-schools/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-neuromatch-academy-computational-neuroscience",
+  "programme_id": "research-neuromatch-academy-computational-neuroscience",
+  "programme_name": "Neuromatch Academy: Computational Neuroscience",
+  "organizer": "Neuromatch",
+  "official_url": "https://neuromatch.io/computational-neuroscience/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "research-neuromatch-academy-deep-learning",
+  "programme_id": "research-neuromatch-academy-deep-learning",
+  "programme_name": "Neuromatch Academy: Deep Learning",
+  "organizer": "Neuromatch",
+  "official_url": "https://neuromatch.io/deep-learning/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "research-llnl-data-science-summer-institute-dssi",
+  "programme_id": "research-llnl-data-science-summer-institute-dssi",
+  "programme_name": "LLNL Data Science Summer Institute (DSSI)",
+  "organizer": "LLNL",
+  "official_url": "https://data-science.llnl.gov/dssi",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-promys-program-in-mathematics-for-young-scientists",
+  "programme_id": "research-promys-program-in-mathematics-for-young-scientists",
+  "programme_name": "PROMYS Program in Mathematics for Young Scientists",
+  "organizer": "PROMYS",
+  "official_url": "https://promys.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-boulder-school-machine-learning-and-condensed-matter",
+  "programme_id": "research-boulder-school-machine-learning-and-condensed-matter",
+  "programme_name": "Boulder School: Machine Learning and Condensed Matter",
+  "organizer": "University of Colorado Boulder",
+  "official_url": "https://www.colorado.edu/conference/bss/2027/boulder-school-2027",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-machine-learning-for-molecular-simulations-summer-school",
+  "programme_id": "research-machine-learning-for-molecular-simulations-summer-school",
+  "programme_name": "Machine Learning for Molecular Simulations Summer School",
+  "organizer": "Flatiron Institute",
+  "official_url": "https://www.simonsfoundation.org/events/machine-learning-for-molecular-simulations-summer-school/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-machine-learning-summer-school-okinawa-mlss",
+  "programme_id": "research-machine-learning-summer-school-okinawa-mlss",
+  "programme_name": "Machine Learning Summer School Okinawa (MLSS)",
+  "organizer": "OIST",
+  "official_url": "https://oist.github.io/mlss2027okinawa/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-student-preparation-to-advance-robotics-in-college-sparc",
+  "programme_id": "research-student-preparation-to-advance-robotics-in-college-sparc",
+  "programme_name": "Student Preparation to Advance Robotics in College (SPARC)",
+  "organizer": "University of Maryland",
+  "official_url": "https://robotics.umd.edu/education/sparc",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-imperial-robotics-summer-school",
+  "programme_id": "research-imperial-robotics-summer-school",
+  "programme_name": "Imperial Robotics Summer School",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/robotics/imperial-robotics-summer-school/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-prob-ai-hub-winter-school",
+  "programme_id": "research-prob-ai-hub-winter-school",
+  "programme_name": "Prob_AI Hub Winter School",
+  "organizer": "Lancaster University",
+  "official_url": "https://www.lancaster.ac.uk/data-science-and-artificial-intelligence/about-us/events/probai-hub-winter-school-2027/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-goemmi-winter-school",
+  "programme_id": "research-goemmi-winter-school",
+  "programme_name": "GoEMMI Winter School",
+  "organizer": "University of Gottingen",
+  "official_url": "http://goemmi-goettingen.de/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-saarland-summer-school-on-quantum-information-theory",
+  "programme_id": "research-saarland-summer-school-on-quantum-information-theory",
+  "programme_name": "Saarland Summer School on Quantum Information Theory",
+  "organizer": "Saarland University",
+  "official_url": "https://www.uni-saarland.de/en/summer-school-qit.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-field-robotics-summer-school-university-of-pisa",
+  "programme_id": "research-field-robotics-summer-school-university-of-pisa",
+  "programme_name": "Field Robotics Summer School (University of Pisa)",
+  "organizer": "University of Pisa",
+  "official_url": "https://www.unipi.it/en/education/courses/summer-schools/field-robotics/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-brunel-robotics-and-engineering-international-summer-school",
+  "programme_id": "research-brunel-robotics-and-engineering-international-summer-school",
+  "programme_name": "Brunel Robotics and Engineering International Summer School",
+  "organizer": "Brunel University",
+  "official_url": "https://www.brunel.ac.uk/international/exchanges-and-study-abroad-programmes/international-summer-schools/engineering-and-robotics-international-summer-school",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-machine-learning-for-beginners-summer-school-simons-foundation",
+  "programme_id": "research-machine-learning-for-beginners-summer-school-simons-foundation",
+  "programme_name": "Machine Learning for Beginners Summer School (Simons Foundation)",
+  "organizer": "Simons Foundation",
+  "official_url": "https://www.simonsfoundation.org/events/machine-learning-for-beginners-summer-school-4/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-esa-academy-ladybird-guide-to-spacecraft-communications-training-course",
+  "programme_id": "research-esa-academy-ladybird-guide-to-spacecraft-communications-training-course",
+  "programme_name": "ESA Academy: Ladybird Guide to Spacecraft Communications Training Course",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/apply_for_the_ladybird_guide_to_spacecraft_communications_2027/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-esa-academy-access-to-space-training-course",
+  "programme_id": "research-esa-academy-access-to-space-training-course",
+  "programme_name": "ESA Academy: Access to Space Training Course",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/apply_for_the_access_to_space_training_course/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-esa-academy-space-policy-in-action-training-course",
+  "programme_id": "research-esa-academy-space-policy-in-action-training-course",
+  "programme_name": "ESA Academy: Space Policy in Action Training Course",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/apply_for_the_first_space_policy_in_action_training_course/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-esa-academy-ladybird-guide-to-spacecraft-operations-training-course",
+  "programme_id": "research-esa-academy-ladybird-guide-to-spacecraft-operations-training-course",
+  "programme_name": "ESA Academy: Ladybird Guide to Spacecraft Operations Training Course",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/apply_for_the_ladybird_guide_to_spacecraft_operations_training_course/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-esa-academy-earth-observation-satellite-systems-design-training",
+  "programme_id": "research-esa-academy-earth-observation-satellite-systems-design-training",
+  "programme_name": "ESA Academy: Earth Observation Satellite Systems Design Training",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/apply_for_earth_observation_satellite_systems_design_training/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-esa-academy-spacecraft-testing-workshop",
+  "programme_id": "research-esa-academy-spacecraft-testing-workshop",
+  "programme_name": "ESA Academy: Spacecraft Testing Workshop",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/spacecraft_testing_workshop_open_for_applications3/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-esa-fly-your-thesis",
+  "programme_id": "research-esa-fly-your-thesis",
+  "programme_name": "ESA Fly Your Thesis!",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/category/esa_academy/projects/student-experiments/fys/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-esa-drop-your-thesis",
+  "programme_id": "research-esa-drop-your-thesis",
+  "programme_name": "ESA Drop Your Thesis!",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/category/esa_academy/projects/student-experiments/drop-your-thesis/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-esa-spin-your-thesis",
+  "programme_id": "research-esa-spin-your-thesis",
+  "programme_name": "ESA Spin Your Thesis!",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/category/esa_academy/projects/student-experiments/spin-your-thesis/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-esa-orbit-your-thesis",
+  "programme_id": "research-esa-orbit-your-thesis",
+  "programme_name": "ESA Orbit Your Thesis!",
+  "organizer": "ESA",
+  "official_url": "https://education.esa.int/category/esa_academy/projects/student-experiments/orbit-your-thesis/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-mit-lincoln-laboratory-llcipher",
+  "programme_id": "research-mit-lincoln-laboratory-llcipher",
+  "programme_name": "MIT Lincoln Laboratory LLCipher",
+  "organizer": "MIT Lincoln Laboratory",
+  "official_url": "https://www.ll.mit.edu/outreach/llcipher",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-york-centre-for-vision-research-vision-science-summer-school",
+  "programme_id": "research-york-centre-for-vision-research-vision-science-summer-school",
+  "programme_name": "York Centre for Vision Research Vision Science Summer School",
+  "organizer": "York University",
+  "official_url": "https://www.yorku.ca/cvr/summer-school/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "research-imperial-ai-and-autonomous-industrial-systems-summer-school",
+  "programme_id": "research-imperial-ai-and-autonomous-industrial-systems-summer-school",
+  "programme_name": "Imperial AI and Autonomous Industrial Systems Summer School",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/lifelong-learning/courses/ai-autonomous-industrial-systems-summer-school/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-deployai-winter-school-iit-ropar",
+  "programme_id": "research-deployai-winter-school-iit-ropar",
+  "programme_name": "DeployAI Winter School (IIT Ropar)",
+  "organizer": "IIT Ropar",
+  "official_url": "https://saide.iitrpr.ac.in/deployai",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-wids-datathon",
+  "programme_id": "research-wids-datathon",
+  "programme_name": "WiDS Datathon",
+  "organizer": "Stanford WiDS",
+  "official_url": "https://www.widsworldwide.org/learn/datathon/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "research-iisc-centre-for-networked-intelligence-summer-schools",
+  "programme_id": "research-iisc-centre-for-networked-intelligence-summer-schools",
+  "programme_name": "IISc Centre for Networked Intelligence Summer Schools",
+  "organizer": "IISc",
+  "official_url": "https://cni.iisc.ac.in/schools/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
  }
 ]

@@ -2334,5 +2334,65 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "US"
+  },
+  {
+    "source_id": "internship-cisa-volunteer-student-internship",
+    "programme_id": "internship-cisa-volunteer-student-internship",
+    "programme_name": "CISA Volunteer Student Internship",
+    "organizer": "CISA",
+    "official_url": "https://www.cisa.gov/careers/volunteer-student-interns",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-cisa-cyber-and-it-internships",
+    "programme_id": "internship-cisa-cyber-and-it-internships",
+    "programme_name": "CISA Cyber and IT Internships",
+    "organizer": "CISA",
+    "official_url": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-berkeley-lab-computing-sciences-summer-student-program",
+    "programme_id": "internship-berkeley-lab-computing-sciences-summer-student-program",
+    "programme_name": "Berkeley Lab Computing Sciences Summer Student Program",
+    "organizer": "Berkeley Lab",
+    "official_url": "https://cs.lbl.gov/news-and-events/summer-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-iquist-internship-opportunities-illinois-quantum",
+    "programme_id": "internship-iquist-internship-opportunities-illinois-quantum",
+    "programme_name": "IQUIST Internship Opportunities (Illinois Quantum)",
+    "organizer": "University of Illinois",
+    "official_url": "https://iquist.illinois.edu/education/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-canadian-space-agency-internships-and-student-jobs",
+    "programme_id": "internship-canadian-space-agency-internships-and-student-jobs",
+    "programme_name": "Canadian Space Agency Internships and Student Jobs",
+    "organizer": "Canadian Space Agency",
+    "official_url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Canada"
   }
 ]
