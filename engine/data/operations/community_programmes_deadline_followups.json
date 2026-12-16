@@ -53,6 +53,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "community-black-in-ai": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "community-cncf-ambassadors": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -66,6 +72,12 @@
   "method": 2
  },
  "community-deca-collegiate": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "community-django-girls": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -105,6 +117,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "community-foss-united": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "community-gdg-community": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "community-github-campus-experts": {
@@ -190,6 +214,19 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "community-pyladies": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "community-queer-in-ai": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.queerinai.com/grad-app-aid"
  },
  "community-sigma-xi-chapters": {
   "outcome": "not_found",
