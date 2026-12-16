@@ -42,6 +42,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-amazon-robotics-graduate-fellowship-at-wpi": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-anrf-national-post-doctoral-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -108,6 +114,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "fail_count": 2
+ },
+ "fellowship-black-in-robotics-3m-master-student-tuition-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "fellowship-boren-awards": {
   "outcome": "found",
@@ -209,6 +221,18 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-constellation-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-csgrad4us-fellowship-and-mentoring-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-cybercorps": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -233,6 +257,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "fellowship-draper-quantum-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-drk": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -243,6 +273,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-10",
   "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "fellowship-ellis-phd-and-postdoc-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "fellowship-embl-boulin-fellowships": {
@@ -390,6 +426,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "fellowship-hawaii-fellowships-in-computational-and-data-science": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-helen-hay-whitney": {
   "outcome": "found",
   "checked_on": "2026-12-16",
@@ -447,6 +489,13 @@
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
   "method": 2
+ },
+ "fellowship-imprs-is-international-max-planck-research-school-for-intelligent-systems": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://imprs.is.mpg.de/application"
  },
  "fellowship-in-dae-doctoral-fellowship-scheme": {
   "outcome": "not_found",
@@ -615,6 +664,12 @@
   "method": 2,
   "url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/how-to-apply/"
  },
+ "fellowship-microsoft-research-india-phd-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-mit-fellowships": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -757,6 +812,12 @@
   "method": 2
  },
  "fellowship-north-dakota-space-grant-bridge-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-nqcc-doctoral-studentship-scheme": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -1003,6 +1064,18 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "fellowship-santa-fe-institute-miller-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-santa-fe-institute-postdoctoral-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-schmidt-ai-in-science-postdoctoral-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -1046,6 +1119,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://shastriinstitute.org/maple-bridge-research-fellowship-2026-27"
+ },
+ "fellowship-simons-ciqc-postdoctoral-fellowships-in-quantum-computation": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "fellowship-simons-society-fellows": {
   "outcome": "not_found",
@@ -1118,6 +1197,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-techcongress-congressional-innovation-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-technical-university-of-munich-tum-global-postdoc-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1162,7 +1247,26 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-university-of-michigan-robotics-graduate-fellowships": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
  "fellowship-university-of-sydney-dr-john-yu-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ut-austin-bioml-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ut-austin-ic2-graduate-research-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -1199,6 +1303,12 @@
   "method": 2
  },
  "fellowship-world-bank-group-fellowship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-wsai-post-baccalaureate-fellowship-for-women": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
