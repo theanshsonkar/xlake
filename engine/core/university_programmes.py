@@ -453,19 +453,9 @@ def category_for(name: str) -> str:
     return "scholarships"
 
 
-def page_verdict(html: str, url: str, final_url: str, host: str, org: str,
-                 today: Optional[date] = None) -> Dict[str, str]:
-    """{reason} on rejection, else {name, category, audience_quote}."""
-    if final_url and final_url != url:
-        why = url_reason(final_url, host, "x scholarship")  # the redirect target must pass the path negatives too
-        if why and why != "no_programme_word":
-            return {"reason": "redirect_" + why}
-    page = parse_page(html)
-    name = programme_name(page["title"], page["h1"], org)
-    why = name_reason(name, org)
-    if why:
-        return {"reason": why}
-    main = page["main"]
+def content_verdict(main: str, today: Optional[date] = None) -> Dict[str, str]:
+    """{reason[, quote]} of a programme page's main text: an applicant cue and a student cue, and not a discontinued
+    programme, a news story or a dated story. reason '' when the text passes. Shared with ``core.cc_discovery``."""
     if not APPLICANT_CUE.search(main):
         return {"reason": "no_applicant_cue"}
     if not STUDENT_CUE.search(main):
@@ -479,6 +469,25 @@ def page_verdict(html: str, url: str, final_url: str, host: str, org: str,
     m = DATED.search(main[:400])
     if m and int(m.group(1) or m.group(2)) < (today or date.today()).year - 1:
         return {"reason": "dated_story", "quote": m.group(0)}
+    return {"reason": ""}
+
+
+def page_verdict(html: str, url: str, final_url: str, host: str, org: str,
+                 today: Optional[date] = None) -> Dict[str, str]:
+    """{reason} on rejection, else {name, category, audience_quote}."""
+    if final_url and final_url != url:
+        why = url_reason(final_url, host, "x scholarship")  # the redirect target must pass the path negatives too
+        if why and why != "no_programme_word":
+            return {"reason": "redirect_" + why}
+    page = parse_page(html)
+    name = programme_name(page["title"], page["h1"], org)
+    why = name_reason(name, org)
+    if why:
+        return {"reason": why}
+    main = page["main"]
+    content = content_verdict(main, today)
+    if content["reason"]:
+        return content
     kind, quote = audience(main, org)
     if kind != "external":
         return {"reason": "audience_" + kind, "quote": quote}

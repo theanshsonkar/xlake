@@ -1,0 +1,155 @@
+[
+ {
+  "allowed_path_hints": [
+   "rna/bioinformatics-research-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://www.albany.edu/rna/bioinformatics-research-program",
+  "organizer": "University at Albany",
+  "programme_id": "research-cc-albany-edu-b6d5b29f",
+  "programme_name": "Bioinformatics Research Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-albany-edu-b6d5b29f",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "academics/undergraduate-research-opportunities/stem-scholars-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://www.bucknell.edu/academics/undergraduate-research-opportunities/stem-scholars-program",
+  "organizer": "Bucknell University",
+  "programme_id": "research-cc-bucknell-edu-fd0e7632",
+  "programme_name": "STEM Scholars Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-bucknell-edu-fd0e7632",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "ni/academics/undergrad/summer-research-program-neural-computation"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://www.cmu.edu/ni/academics/undergrad/summer-research-program-neural-computation",
+  "organizer": "Neuroscience Institute",
+  "programme_id": "research-cc-cmu-edu-a19de346",
+  "programme_name": "Summer Undergraduate Research Program in Neural Computation",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-cmu-edu-a19de346",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "engineering/students/research-opportunities/summer-program-undergraduate-research-cu-spur"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://www.colorado.edu/engineering/students/research-opportunities/summer-program-undergraduate-research-cu-spur",
+  "organizer": "College of Engineering & Applied Science",
+  "programme_id": "research-cc-colorado-edu-a1971e89",
+  "programme_name": "Summer Program for Undergraduate Research",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-colorado-edu-a1971e89",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "academics/bachelors/summer-research-internship-in-computer-science"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://csd.cmu.edu/academics/bachelors/summer-research-internship-in-computer-science",
+  "organizer": "Carnegie Mellon University Computer Science Department",
+  "programme_id": "research-cc-csd-cmu-edu-39c7d581",
+  "programme_name": "Summer Research Internship in Computer Science",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-csd-cmu-edu-39c7d581",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "opportunities/undergraduate-engineering-rising-research-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://experience.cornell.edu/opportunities/undergraduate-engineering-rising-research-program",
+  "organizer": "cornell.edu",
+  "programme_id": "research-cc-experience-cornell-edu-958c80d6",
+  "programme_name": "Undergraduate Engineering Rising Research Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-experience-cornell-edu-958c80d6",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "study-with-us/our-degrees/postgraduate-research-and-cdts/undergraduate-research-experience-scheme"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://informatics.ed.ac.uk/study-with-us/our-degrees/postgraduate-research-and-cdts/undergraduate-research-experience-scheme",
+  "organizer": "School of Informatics",
+  "programme_id": "research-cc-informatics-ed-ac-uk-8aa976ac",
+  "programme_name": "Undergraduate Research Experience Scheme",
+  "region_hint": "UK",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-informatics-ed-ac-uk-8aa976ac",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "opportunities/careers-for-mathematicians/summer-research-mathematics/project-funding"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://www.maths.cam.ac.uk/opportunities/careers-for-mathematicians/summer-research-mathematics/project-funding",
+  "organizer": "cam.ac.uk",
+  "programme_id": "research-cc-maths-cam-ac-uk-b9727286",
+  "programme_name": "Summer Research Programmes",
+  "region_hint": "UK",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-maths-cam-ac-uk-b9727286",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "eee/admissions/programmes/graduate-programmes/non-graduating-research-programme"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://www.ntu.edu.sg/eee/admissions/programmes/graduate-programmes/non-graduating-research-programme",
+  "organizer": "School of Electrical and Electronic Engineering",
+  "programme_id": "research-cc-ntu-edu-sg-b680fd9e",
+  "programme_name": "Non-Graduating Research Programme",
+  "region_hint": "Asia",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-ntu-edu-sg-b680fd9e",
+  "source_kind": "official",
+  "tech_ok": true
+ }
+]

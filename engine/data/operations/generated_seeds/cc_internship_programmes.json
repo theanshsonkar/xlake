@@ -1,0 +1,53 @@
+[
+ {
+  "allowed_path_hints": [
+   "getinvolved/summer-2026-internship-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://cyber.harvard.edu/getinvolved/summer-2026-internship-program",
+  "organizer": "Berkman Klein Center",
+  "programme_id": "internship_programmes-cc-cyber-harvard-edu-ce69638f",
+  "programme_name": "Summer 2026 Internship Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-cyber-harvard-edu-ce69638f",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "study/cyber-security-internship-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://www.cyber.uq.edu.au/study/cyber-security-internship-program",
+  "organizer": "University of Queensland",
+  "programme_id": "internship_programmes-cc-cyber-uq-edu-au-d89815d4",
+  "programme_name": "Cyber Security Internship Program",
+  "region_hint": "Australia",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-cyber-uq-edu-au-d89815d4",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "stem/high-school-summer-internship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://gtri.gatech.edu/stem/high-school-summer-internship",
+  "organizer": "GTRI",
+  "programme_id": "internship_programmes-cc-gtri-gatech-edu-dee096be",
+  "programme_name": "High School Summer Internship",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-gtri-gatech-edu-dee096be",
+  "source_kind": "official",
+  "tech_ok": true
+ }
+]
