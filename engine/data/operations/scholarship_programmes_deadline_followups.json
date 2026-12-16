@@ -36,6 +36,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-adelaide-university-vice-chancellor-s-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-afrotc": {
   "outcome": "found",
   "checked_on": "2026-12-15",
@@ -102,6 +108,24 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-anu-chancellor-s-international-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-anu-international-achievement-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-anu-vice-chancellors-international-achievement-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-army-rotc": {
@@ -196,6 +220,24 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-australian-national-university-a-l-hales-honours-year-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-australian-national-university-alan-and-julia-beck-supplementary-phd-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-australian-national-university-alex-rodgers-travel-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-azim-premji-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -212,6 +254,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-bocconi-graduate-merit-awards": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-bocconi-university-women-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-brazil-capes": {
@@ -277,6 +331,12 @@
   "method": 2
  },
  "scholarship-cobl-academic-merit-scholarships-for-vietnam": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-colfuturo-imperial-college-london-joint-graduate-loan-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -355,6 +415,12 @@
   "method": 2
  },
  "scholarship-daad-scholarships-for-master-s-and-phd-india": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-dalhousie-university-queen-elizabeth-ii-diamond-jubilee-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -625,12 +691,24 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-epfl-bachelor-excellence-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-epfl-master-excellence": {
   "outcome": "found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-15",
   "method": 2,
   "url": "https://www.epfl.ch/education/master/master-excellence-fellowships/how-to-apply/"
+ },
+ "scholarship-epfl-phd-scholarship-programme-with-the-ministry-of-education-taiwan": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "scholarship-erasmus-catalogue": {
   "outcome": "not_found",
@@ -849,6 +927,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-great-imperial-college-london-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-gt-schol": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -957,6 +1041,32 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "scholarship-imperial-bursary": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-imperial-college-london-grants-and-scholarships": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.imperial.ac.uk/study/apply/undergraduate/process/deadlines/"
+ },
+ "scholarship-imperial-college-london-international-scholarship-collaborations": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-imperial-inspires-scholarships": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.imperial.ac.uk/study/fees-and-funding/imperial-inspires-scholarships/apply/"
  },
  "scholarship-in-alliance-university-merit-scholarships": {
   "outcome": "not_found",
@@ -1204,6 +1314,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-isu-bocconi-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-jacl-national-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1266,12 +1382,42 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-king-s-college-london-alexandros-petersen-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-king-s-college-london-ma-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-king-s-college-london-presidents-global-leadership-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-king-s-college-london-the-matt-wilson-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-legion": {
   "outcome": "found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-10",
   "method": 2,
   "url": "https://www.legion.org/get-involved/youth-programs/scholarships/the-american-legion-legacy-scholarship"
+ },
+ "scholarship-leiden-university-holland-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "scholarship-lemelson": {
   "outcome": "not_found",
@@ -1618,6 +1764,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-oead-funding-for-study-places-at-the-college-of-europe": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-optica-amplify-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1672,6 +1824,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-politecnico-di-milano-china-scholarship-council": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-politecnico-di-milano-idea-league-students-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-posse": {
@@ -1876,6 +2040,12 @@
   "method": 2,
   "url": "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
  },
+ "scholarship-sydney-international-student-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-taiwan-university-of-sydney-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -2000,7 +2170,139 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-university-of-auckland-academic-potential-scholarship-school-leavers": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-auckland-maori-academic-excellence-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-auckland-pacific-academic-excellence-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-auckland-postgraduate-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-auckland-scholarships-for-international-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-auckland-top-achiever-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-auckland-vice-chancellor-s-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-auckland-waka-moana-and-vaka-moana-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-bristol-futures-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-bristol-sanctuary-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-bristol-us-study-abroad-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-british-columbia-3m-national-student-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-british-columbia-trek-excellence-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-manchester-global-futures-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-ottawa-international-doctoral-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-ottawa-rhodes-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-ottawa-special-merit-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-university-of-southampton-business-school-studentships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-sydney-dalyell-scholars": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-sydney-khuda-scholars-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-sydney-the-fauvette-loureiro-memorial-scholarship-exhibition": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-toronto-president-s-scholars-of-excellence-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-toronto-university-of-toronto-scholars-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
