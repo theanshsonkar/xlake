@@ -3125,5 +3125,329 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-commonwealth-fellowships",
+    "programme_id": "fellowship-commonwealth-fellowships",
+    "programme_name": "Commonwealth Fellowships",
+    "organizer": "Commonwealth Scholarship Commission UK",
+    "official_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-fellowships-information-for-candidates/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-commonwealth-startup-fellowship",
+    "programme_id": "fellowship-commonwealth-startup-fellowship",
+    "programme_name": "Commonwealth Startup Fellowship",
+    "organizer": "Commonwealth Scholarship Commission UK",
+    "official_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-startup-fellowship-information-for-candidates/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-newton-international-fellowships",
+    "programme_id": "fellowship-newton-international-fellowships",
+    "programme_name": "Newton International Fellowships",
+    "organizer": "Royal Society / British Academy",
+    "official_url": "https://royalsociety.org/grants/newton-international/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-icssr-doctoral-fellowship",
+    "programme_id": "fellowship-icssr-doctoral-fellowship",
+    "programme_name": "ICSSR Doctoral Fellowship",
+    "organizer": "ICSSR",
+    "official_url": "https://icssr.org/doctoral-fellowship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-icssr-post-doctoral-fellowship",
+    "programme_id": "fellowship-icssr-post-doctoral-fellowship",
+    "programme_name": "ICSSR Post Doctoral Fellowship",
+    "organizer": "ICSSR",
+    "official_url": "https://icssr.org/post-doctoral-fellowship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-humboldt-research-fellowship-alexander-vo",
+    "programme_id": "fellowship-humboldt-research-fellowship-alexander-vo",
+    "programme_name": "Humboldt Research Fellowship",
+    "organizer": "Alexander von Humboldt Foundation",
+    "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/humboldt-research-fellowship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-chevening-fellowships",
+    "programme_id": "fellowship-chevening-fellowships",
+    "programme_name": "Chevening Fellowships",
+    "organizer": "FCDO",
+    "official_url": "https://www.chevening.org/fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-royal-commission-1851-brunel-fellowship",
+    "programme_id": "fellowship-royal-commission-1851-brunel-fellowship",
+    "programme_name": "Royal Commission 1851 Brunel Fellowship",
+    "organizer": "Royal Commission for the Exhibition of 1851",
+    "official_url": "https://royalcommission1851.org/fellowships/brunel-fellowship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-royal-commission-1851-industrial-fellowships",
+    "programme_id": "fellowship-royal-commission-1851-industrial-fellowships",
+    "programme_name": "Royal Commission 1851 Industrial Fellowships",
+    "organizer": "Royal Commission for the Exhibition of 1851",
+    "official_url": "https://royalcommission1851.org/fellowships/industrial-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-royal-commission-1851-research-fellowships",
+    "programme_id": "fellowship-royal-commission-1851-research-fellowships",
+    "programme_name": "Royal Commission 1851 Research Fellowships",
+    "organizer": "Royal Commission for the Exhibition of 1851",
+    "official_url": "https://royalcommission1851.org/fellowships/research-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-new-zealand-harkness-fellowships",
+    "programme_id": "fellowship-new-zealand-harkness-fellowships",
+    "programme_name": "New Zealand Harkness Fellowships",
+    "organizer": "Fulbright New Zealand",
+    "official_url": "https://fulbright.org.nz/study-in-the-united-states/awards-for-nz-academics-artists-and-professionals/new-zealand-harkness-fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "New Zealand"
+  },
+  {
+    "source_id": "fellowship-world-bank-group-fellowship-program",
+    "programme_id": "fellowship-world-bank-group-fellowship-program",
+    "programme_name": "World Bank Group Fellowship Program",
+    "organizer": "World Bank Group",
+    "official_url": "https://www.worldbank.org/ext/en/careers/talent-programs/wbg-fellowship-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-phd-fellowships",
+    "programme_id": "fellowship-twas-phd-fellowships",
+    "programme_name": "TWAS PhD Fellowships",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunities/fellowships/phd",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-twas-postdoctoral-fellowships",
+    "programme_id": "fellowship-twas-postdoctoral-fellowships",
+    "programme_name": "TWAS Postdoctoral Fellowships",
+    "organizer": "TWAS",
+    "official_url": "https://twas.org/opportunities/fellowships/postdoctoral",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-fulbright-fellowships-for-indian-citizens",
+    "programme_id": "fellowship-fulbright-fellowships-for-indian-citizens",
+    "programme_name": "Fulbright Fellowships for Indian Citizens",
+    "organizer": "USIEF",
+    "official_url": "https://usief.org.in/fulbright-fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-inlaks-max-medical-fellowship",
+    "programme_id": "fellowship-inlaks-max-medical-fellowship",
+    "programme_name": "Inlaks Max Medical Fellowship",
+    "organizer": "Inlaks Foundation",
+    "official_url": "https://inlaksfoundation.org/opportunities/fellowships/inlaks-max-medical-fellowship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-shastri-maple-bridge-research-fellowship",
+    "programme_id": "fellowship-shastri-maple-bridge-research-fellowship",
+    "programme_name": "Shastri Maple Bridge Research Fellowship",
+    "organizer": "Shastri Indo-Canadian Institute",
+    "official_url": "https://www.shastriinstitute.org/node/13627",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-cefipra-mobility-fellowship",
+    "programme_id": "fellowship-cefipra-mobility-fellowship",
+    "programme_name": "CEFIPRA Mobility Fellowship",
+    "organizer": "Indo-French Centre for the Promotion of Advanced Research",
+    "official_url": "https://www.cefipra.org/PgmMF.aspx?p=RC",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-ugc-fellowship-and-research-grants",
+    "programme_id": "fellowship-ugc-fellowship-and-research-grants",
+    "programme_name": "UGC Fellowship and Research Grants",
+    "organizer": "University Grants Commission",
+    "official_url": "https://www.ugc.gov.in/frg",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-bihar-chief-minister-fellowship-programme",
+    "programme_id": "fellowship-bihar-chief-minister-fellowship-programme",
+    "programme_name": "Bihar Chief Minister Fellowship Programme",
+    "organizer": "IIM Bodh Gaya",
+    "official_url": "https://iimbg.ac.in/programs/cmfs/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-hubert-h-humphrey-fellowship-program",
+    "programme_id": "fellowship-hubert-h-humphrey-fellowship-program",
+    "programme_name": "Hubert H. Humphrey Fellowship Program",
+    "organizer": "US Department of State",
+    "official_url": "https://www.humphreyfellowship.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-atlantic-fellows",
+    "programme_id": "fellowship-atlantic-fellows",
+    "programme_name": "Atlantic Fellows",
+    "organizer": "Atlantic Institute",
+    "official_url": "https://atlanticfellows.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-embl-boulin-fellowships",
+    "programme_id": "fellowship-embl-boulin-fellowships",
+    "programme_name": "EMBL Boulin Fellowships",
+    "organizer": "EMBL",
+    "official_url": "https://www.embl.org/services-facilities/boulin-fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-asean-fellowship-at-iit-bhubaneswar",
+    "programme_id": "fellowship-asean-fellowship-at-iit-bhubaneswar",
+    "programme_name": "ASEAN Fellowship at IIT Bhubaneswar",
+    "organizer": "IIT Bhubaneswar",
+    "official_url": "https://www.iitbbs.ac.in/index.php/home/academics/asean-fellowship-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-asean-fellowship-at-iit-bhu",
+    "programme_id": "fellowship-asean-fellowship-at-iit-bhu",
+    "programme_name": "ASEAN Fellowship at IIT BHU",
+    "organizer": "IIT BHU",
+    "official_url": "https://www.iitbhu.ac.in/asean",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-n-s-ramaswamy-pre-doctoral-fellowship-nsr-pre-doc",
+    "programme_id": "fellowship-n-s-ramaswamy-pre-doctoral-fellowship-nsr-pre-doc",
+    "programme_name": "N. S. Ramaswamy Pre-doctoral Fellowship (NSR Pre-doc)",
+    "organizer": "IIM Bangalore",
+    "official_url": "https://www.iimb.ac.in/programmes/nsrpredoc",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-naveen-jindal-young-global-research-fellowship",
+    "programme_id": "fellowship-naveen-jindal-young-global-research-fellowship",
+    "programme_name": "Naveen Jindal Young Global Research Fellowship",
+    "organizer": "O.P. Jindal Global University",
+    "official_url": "https://jgu.edu.in/naveenjindalyoungglobalresearchfellowship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
   }
 ]
