@@ -1,6 +1,7 @@
 name: list-leads
 
-# Weekly: official structured lists (DAAD scholarship database, Erasmus Mundus catalogue) -> each programme's own
+# Weekly: official structured lists (DAAD scholarship database, Erasmus Mundus catalogue, Campus France
+# CampusBourses directory) -> each programme's own
 # official page -> generated scholarship and fellowship seeds. Commits data/operations/list_leads.json and
 # generated_seeds/list_scholarships.json, list_fellowships.json; the category workflows read the seeds.
 on:
@@ -14,10 +15,10 @@ on:
         type: boolean
         default: false
       source:
-        description: "all, daad or emjm"
+        description: "all, daad, emjm or campusbourses"
         required: false
         type: choice
-        options: [all, daad, emjm]
+        options: [all, daad, emjm, campusbourses]
         default: all
       max_requests:
         description: "Request cap for the run (polite 1.2 s gap: 220 is about 8 minutes)"

@@ -1,6 +1,336 @@
 [
  {
   "allowed_path_hints": [
+   "psaclay/ptCotutelles"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1149",
+  "official_url": "https://www.adum.fr/psaclay/ptCotutelles",
+  "organizer": "adum.fr",
+  "programme_id": "fellowships-list-cb-1149",
+  "programme_name": "ADI 2023 Actions Doctorales Internationales-Cotutelle-",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1149",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fr/bgf"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1254",
+  "official_url": "https://www.institutfrancais.at/fr/bgf",
+  "organizer": "Institut Francais d'Autriche",
+  "programme_id": "fellowships-list-cb-1254",
+  "programme_name": "French Government Scholarship",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1254",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/programs/globalink/globalink-research-award"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1373",
+  "official_url": "https://www.mitacs.ca/en/programs/globalink/globalink-research-award",
+  "organizer": "Mitacs Globalink",
+  "programme_id": "fellowships-list-cb-1373",
+  "programme_name": "Mitacs Globalink Research Award (GRA)",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1373",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "veda-a-univerzity/stipendia/pre-doktorandov-a-na-post-doc"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:139",
+  "official_url": "https://institutfrancais.sk/veda-a-univerzity/stipendia/pre-doktorandov-a-na-post-doc/",
+  "organizer": "The French Embassy in Slovakia",
+  "programme_id": "fellowships-list-cb-139",
+  "programme_name": "Joint supervision thesis scholarships - The French Embassy in Slovakia",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-139",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "admission"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1393",
+  "official_url": "https://imcbio.unistra.fr/admission/",
+  "organizer": "EUR IMCBio",
+  "programme_id": "fellowships-list-cb-1393",
+  "programme_name": "IBioS master scholarship - EUR IMCBio",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1393",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "lamop/bourse-robert-sorbon"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1443",
+  "official_url": "https://lamop.pantheonsorbonne.fr/lamop/bourse-robert-sorbon",
+  "organizer": "Lamop - Université Paris 1 Panthéon-Sorbonne",
+  "programme_id": "fellowships-list-cb-1443",
+  "programme_name": "Robert de Sorbon Grant",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1443",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "recherche/doctorat-et-habilitation-diriger-des-recherches-hdr"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1506",
+  "official_url": "https://www.universite-paris-saclay.fr/recherche/doctorat-et-habilitation-diriger-des-recherches-hdr",
+  "organizer": "Université Paris-Saclay",
+  "programme_id": "fellowships-list-cb-1506",
+  "programme_name": "Doctoral contracts from the Ministry of Higher Education, Research and Innovation: BIOSPHERA White Programme",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1506",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "stipendije-za-raziskovalno-bivanje-na-visoki-ravni.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1526",
+  "official_url": "https://www.institutfrance.si/stipendije-za-raziskovalno-bivanje-na-visoki-ravni.html",
+  "organizer": "French Institute of Slovenia - High Level Scientific Stay Scholarships",
+  "programme_id": "fellowships-list-cb-1526",
+  "programme_name": "France Excellence Slovénie - High level scientific stay scholarship",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1526",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/scholarship-doctoral"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1529",
+  "official_url": "https://eurlive.u-pec.fr/en/scholarship-doctoral",
+  "organizer": "EUR LIVE - Graduate School of Research",
+  "programme_id": "fellowships-list-cb-1529",
+  "programme_name": "EUR LIVE : DOCTORAL SCHOLARSHIPS 2025-2028",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1529",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "bolsa-guata-2024-inscricoes-abertas"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1545",
+  "official_url": "https://www.bresil.campusfrance.org/bolsa-guata-2024-inscricoes-abertas",
+  "organizer": "Campus France Brasil",
+  "programme_id": "fellowships-list-cb-1545",
+  "programme_name": "Guatá Scholarship",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1545",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "high-level-scientific-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1571",
+  "official_url": "https://francecanadaculture.org/high-level-scientific-fellowship/",
+  "organizer": "France Canada Culture",
+  "programme_id": "fellowships-list-cb-1571",
+  "programme_name": "High Level Scientific Fellowship",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1571",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fr/stael"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1579",
+  "official_url": "https://www.campusfrance.org/fr/stael",
+  "organizer": "Campus France",
+  "programme_id": "fellowships-list-cb-1579",
+  "programme_name": "Research award - PHC Germaine de Staël",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1579",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fr/procope"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1643",
+  "official_url": "https://www.campusfrance.org/fr/procope",
+  "organizer": "MEAE,MESR / DAAD",
+  "programme_id": "fellowships-list-cb-1643",
+  "programme_name": "PROCOPE - MEAE,MESR / DAAD",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1643",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "de/ins-ausland/hochschulen/auslandsstipendien/marietta-blau-stipendium"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1651",
+  "official_url": "https://oead.at/de/ins-ausland/hochschulen/auslandsstipendien/marietta-blau-stipendium",
+  "organizer": "OeAD",
+  "programme_id": "fellowships-list-cb-1651",
+  "programme_name": "Marietta Blau Scholarship",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1651",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "saafe"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1686",
+  "official_url": "https://www.ainse.edu.au/saafe/",
+  "organizer": "Embassy of France in Australia",
+  "programme_id": "fellowships-list-cb-1686",
+  "programme_name": "Grant Program SAAFE - AINSE",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1686",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "ciencias-y-universidades/investigadores/convocatorias-cientificas"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1742",
+  "official_url": "https://www.institutfrancais.es/ciencias-y-universidades/investigadores/convocatorias-cientificas/",
+  "organizer": "Ambassade de France en Espagne",
+  "programme_id": "fellowships-list-cb-1742",
+  "programme_name": "Appel à projets scientifiques - Bourses doctorales et post-doctorales",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1742",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fr/boursespourlesartistes"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:1746",
+  "official_url": "https://www.institutfrancais.at/fr/boursespourlesartistes",
+  "organizer": "Institut français d'Autriche",
+  "programme_id": "fellowships-list-cb-1746",
+  "programme_name": "Rohan grant",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-1746",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/merlion"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:355",
+  "official_url": "https://www.campusfrance.org/en/merlion",
+  "organizer": "French Embassy in Singapore",
+  "programme_id": "fellowships-list-cb-355",
+  "programme_name": "Merlion Scholarships - French Embassy in Singapore",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-355",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/scholarships-for-foreign-students-in-france"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:367",
+  "official_url": "https://www.thailande.campusfrance.org/en/scholarships-for-foreign-students-in-france",
+  "organizer": "Campus France Thailand",
+  "programme_id": "fellowships-list-cb-367",
+  "programme_name": "The Royal Golden Jubilee (RGJ) PhD Programme",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-367",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "educacion/campusglobal/becas-extranjero/saint-ex-investigacion-doctoral-francia"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:511",
+  "official_url": "https://www.argentina.gob.ar/educacion/campusglobal/becas-extranjero/saint-ex-investigacion-doctoral-francia",
+  "organizer": "Institut Français d'Argentine",
+  "programme_id": "fellowships-list-cb-511",
+  "programme_name": "Programme de bourses SAINT EXUPERY - Cotutelle ou codirection de thèse",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-511",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "sitio/destacados/amsud-convocatoria-2023"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:512",
+  "official_url": "https://www.sticmathamsud.org/sitio/destacados/amsud-convocatoria-2023/",
+  "organizer": "STIC-MATH AmSud",
+  "programme_id": "fellowships-list-cb-512",
+  "programme_name": "Programmes régionaux CLIMAT-AmSud, STIC-AmSud et MATH-AmSud",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-512",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fr/bourses-et-etudes"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "campusbourses:867",
+  "official_url": "https://institutfrancais-israel.com/fr/bourses-et-etudes/",
+  "organizer": "Institut français d'Israël",
+  "programme_id": "fellowships-list-cb-867",
+  "programme_name": "CHATEAUBRIAND FELLOWSHIPS",
+  "region_hint": "Global",
+  "seed_origin": "campusbourses",
+  "source_id": "fellowships-list-cb-867",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "schwerpunkte/wissenschaft-und-forschung/forschungsunterstuetzung/stipendienprogramm.html"
   ],
   "check_cadence": "monthly",

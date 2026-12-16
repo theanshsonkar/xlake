@@ -44,6 +44,36 @@ def _detail(link, org="Gerda Henkel Foundation"):
             '<a href="mailto:a@b.de">a@b.de</a><br><a href="%s" target="_blank">Weblink</a></p></div>' % (org, link))
 
 
+CB_LIST = json.dumps({"count": 6, "op": 1, "errmsg": "", "programs": [
+    {"bourseId": 321, "title": "French Government grants - French Embassy in Gabon", "typeListId": "1",
+     "levelListId": "2,3", "updatedAt": "2026-05-12", "synthese": "long text", "endAt": "2026-12-31"},
+    {"bourseId": 400, "title": "Doctoral mobility grant", "typeListId": "2", "levelListId": "3", "updatedAt": "2026-01-02"},
+    {"bourseId": 401, "title": "Postdoc fellowship", "typeListId": "2", "levelListId": "4", "updatedAt": "2026-01-02"},
+    {"bourseId": 402, "title": "Fee waiver", "typeListId": "5", "levelListId": "2", "updatedAt": "2026-01-02"},
+    {"bourseId": 403, "title": "Listed only in the DAAD database", "typeListId": "1", "levelListId": "2",
+     "updatedAt": "2026-01-02"},
+    {"bourseId": 404, "title": "Same page twice", "typeListId": "1", "levelListId": "1", "updatedAt": "2026-01-02"},
+    {"title": "no id"}]})
+
+
+def _cb_detail(*links, apply=""):
+    record = {"op": 1, "errmsg": "", "contact": "Jane Doe, jane@x.org, +33 1 23 45 67 89",
+              "contactHasEmail": "1", "inscriptionUrl": apply}
+    for i, (label, url) in enumerate(links, 1):
+        record["web%d" % i], record["url%d" % i] = label, url
+    return json.dumps(record)
+
+
+CB_DETAILS = {
+    "321": _cb_detail(("French Embassy in Gabon", "https://www.ambafrance-ga.org"),
+                      ("ANBG", "https://www.anbg-ga.com/bourses/concorde?utm_source=x")),
+    "400": _cb_detail(("Portal", "https://apply.uni.fr/login"), apply="https://www.uni.fr/research/doctoral-mobility"),
+    "403": _cb_detail(("DAAD", "https://www2.daad.de/ausland/stipendium/?detail=1"),
+                      ("Directory", "https://campusbourses.campusfrance.org/fria/bourse/#/program/403")),
+    "404": _cb_detail(("Ecole X", "https://www.ecolex.fr/bourses/")),
+}
+
+
 class EmjmTests(unittest.TestCase):
     def test_parse_cards_cleans_links_and_names(self):
         leads = ll.parse_emjm_catalogue(EMJM_PAGE0)
@@ -130,6 +160,108 @@ class DaadTests(unittest.TestCase):
         seeds, skipped = ll.daad_seeds(entries[:1], details)
         self.assertEqual(seeds, {})
         self.assertEqual(skipped, {"no_link": 1})
+
+
+class CampusBoursesTests(unittest.TestCase):
+    def _details(self, ids=None):
+        return {k: ll.parse_campusbourses_detail(v) for k, v in CB_DETAILS.items() if ids is None or k in ids}
+
+    def test_entries_keep_only_the_short_fields(self):
+        entries = ll.campusbourses_entries(CB_LIST)
+        self.assertEqual([e["id"] for e in entries], ["321", "400", "401", "402", "403", "404"])
+        self.assertEqual(entries[0], {"id": "321", "name": "French Government grants - French Embassy in Gabon",
+                                      "types": [1], "levels": [2, 3], "updated": "2026-05-12"})
+        self.assertEqual(ll.campusbourses_entries("<html>"), [])
+        self.assertEqual(ll.campusbourses_entries('{"programs": "x"}'), [])
+
+    def test_detail_reads_links_but_never_the_contact_block(self):
+        detail = ll.parse_campusbourses_detail(CB_DETAILS["321"])
+        self.assertEqual(detail, {"links": [["French Embassy in Gabon", "https://www.ambafrance-ga.org"],
+                                            ["ANBG", "https://www.anbg-ga.com/bourses/concorde"]]})
+        self.assertNotIn("@", json.dumps(detail))
+        self.assertNotIn("Jane", json.dumps(detail))
+        mailed = ll.parse_campusbourses_detail(_cb_detail(("write to info@uni.fr", "https://uni.fr/grant")))
+        self.assertEqual(mailed, {"links": [["", "https://uni.fr/grant"]]})
+        self.assertIsNone(ll.parse_campusbourses_detail('{"op": 0, "errmsg": "Not a program reference"}'))
+        self.assertIsNone(ll.parse_campusbourses_detail("not json"))
+
+    def test_links_lose_tracking_and_trailing_punctuation(self):
+        self.assertEqual(ll.clean_link("https://x.org/call.pdf?_gl=1*abc*_ga*MTA..&id=2"), "https://x.org/call.pdf?id=2")
+        self.assertEqual(ll.clean_link("https://x.org/grant."), "https://x.org/grant")
+        self.assertIsNone(ll.clean_link("mailto:a@x.org"))
+
+    def test_route(self):
+        by_id = {e["id"]: e for e in ll.campusbourses_entries(CB_LIST)}
+        self.assertEqual(ll.campusbourses_route(by_id["321"]), ("scholarships", "ok"))
+        self.assertEqual(ll.campusbourses_route(by_id["400"]), ("fellowships", "ok"))
+        self.assertEqual(ll.campusbourses_route(by_id["401"]), (None, "not_for_students"))
+        self.assertEqual(ll.campusbourses_route(by_id["402"]), (None, "other_purpose"))
+
+    def test_link_is_the_organisers_programme_page(self):
+        details = self._details()
+        # a bare embassy homepage is passed over for the agency's programme page
+        self.assertEqual(ll.campusbourses_link(details["321"])[:2], ("https://www.anbg-ga.com/bourses/concorde", "ANBG"))
+        # a login portal is passed over for the application link that is a page
+        self.assertEqual(ll.campusbourses_link(details["400"])[0], "https://www.uni.fr/research/doctoral-mobility")
+        # links to other lists (the DAAD database, the directory itself) are never a programme page
+        self.assertEqual(ll.campusbourses_link(details["403"]), (None, "", "list_host"))
+        self.assertEqual(ll.campusbourses_link({"links": []}), (None, "", "no_link"))
+        self.assertEqual(ll.campusbourses_link({"links": [["", "https://forms.office.com/r/abc"]]})[2], "form_or_login")
+
+    def test_organiser(self):
+        entries = {e["id"]: e for e in ll.campusbourses_entries(CB_LIST)}
+        details = self._details()
+        self.assertEqual(ll.campusbourses_organiser(entries["321"], "ANBG", details["321"]), "French Embassy in Gabon")
+        self.assertEqual(ll.campusbourses_organiser(entries["404"], "Ecole X", details["404"]), "Ecole X")
+        self.assertEqual(ll.campusbourses_organiser(entries["400"], "", {"links": []}), "")
+
+    def test_seeds(self):
+        entries = ll.campusbourses_entries(CB_LIST)
+        details = self._details()
+        details["999"] = details["404"]
+        entries.append({"id": "999", "name": "Same page twice (copy)", "types": [1], "levels": [2], "updated": ""})
+        seeds, skipped = ll.campusbourses_seeds(entries, details)
+        self.assertEqual([s["programme_id"] for s in seeds["scholarships"]],
+                         ["scholarships-list-cb-321", "scholarships-list-cb-404"])
+        fellow = seeds["fellowships"][0]
+        self.assertEqual(fellow["official_url"], "https://www.uni.fr/research/doctoral-mobility")
+        self.assertEqual(fellow["organizer"], "uni.fr")  # no name on the record: the page's host, never the directory
+        self.assertEqual(fellow["seed_origin"], ll.SEED_ORIGIN_CAMPUSBOURSES)
+        self.assertEqual(fellow["discovered_from"], "campusbourses:400")
+        self.assertEqual(skipped, {"not_for_students": 1, "other_purpose": 1, "list_host": 1, "same_page": 1})
+        seeds, skipped = ll.campusbourses_seeds(entries[:1], {})
+        self.assertEqual((seeds, skipped), ({}, {"detail_unread": 1}))
+        for seed in [s for v in seeds.values() for s in v]:
+            self.assertNotIn("campusfrance", seed["official_url"])
+
+    def test_read_caches_records_and_rereads_only_changed_entries(self):
+        pages = {ll.CAMPUSBOURSES_LIST_URL: CB_LIST}
+        pages.update({ll.CAMPUSBOURSES_DETAIL_URL.format(k): v for k, v in CB_DETAILS.items()})
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            return (200, url, pages[url], None) if url in pages else (404, url, "", "http 404")
+        state = run_mod.load_state("/nonexistent/state.json")
+        req = run_mod.Requests(fetch, 50, lambda s: None)
+        leads, seeds, skipped = run_mod.read_campusbourses(req, state, TODAY)
+        self.assertEqual(leads, 6)
+        self.assertEqual(len(calls), 1 + 4)  # the list and the four student study/research entries
+        self.assertEqual(state["campusbourses_pages"]["321"]["updated"], "2026-05-12")
+        self.assertNotIn("@", json.dumps(state))
+        calls.clear()
+        changed = json.loads(CB_LIST)
+        changed["programs"][0]["updatedAt"] = "2026-12-01"
+        pages[ll.CAMPUSBOURSES_LIST_URL] = json.dumps(changed)
+        run_mod.read_campusbourses(run_mod.Requests(fetch, 50, lambda s: None), state, TODAY)
+        self.assertEqual(calls, [ll.CAMPUSBOURSES_LIST_URL, ll.CAMPUSBOURSES_DETAIL_URL.format("321")])
+
+    def test_an_empty_list_is_a_failed_read(self):
+        req = run_mod.Requests(lambda u: (200, u, '{"programs": []}', None), 5, lambda s: None)
+        self.assertIsNone(run_mod.read_campusbourses(req, run_mod.load_state("/nonexistent"), TODAY))
+
+    def test_every_source_has_a_reader(self):
+        self.assertEqual(set(run_mod.READERS), set(run_mod.ORIGINS))
 
 
 class CoverageTests(unittest.TestCase):
