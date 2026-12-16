@@ -1921,19 +1921,6 @@
   "region_hint": "Global"
  },
  {
-  "source_id": "grant-openai-researcher-access",
-  "programme_id": "grant-openai-researcher-access",
-  "programme_name": "OpenAI Researcher Access Program",
-  "organizer": "OpenAI",
-  "official_url": "https://openai.com/form/researcher-access-program/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
   "source_id": "grant-anthropic-researcher-access",
   "programme_id": "grant-anthropic-researcher-access",
   "programme_name": "Anthropic External Researcher Access Program",
