@@ -7,8 +7,9 @@ programme_core.collect expects).
 
 Behaviour:
   - honest-but-compatible UA (Chrome-like, with an XlakeBot contact token);
-  - on 403 with that UA, one retry with a plain browser UA, only if robots.txt
-    allows the path for `*`;
+  - on 403 with that UA, one retry with the plain, honest bot UA (robots.UA), only if
+    robots.txt allows the path. Never a disguised browser UA: a 403 to an identified bot
+    is bot protection, and the rules say respect it (2026-12-16);
   - redirects 301/302/303/307/308 followed manually (max 5), final URL kept;
   - 429/503: honour Retry-After (capped at 20s), up to 2 retries with backoff;
   - non-ASCII URL parts percent-encoded; seeds containing "…" or ")(" rejected;
@@ -36,7 +37,6 @@ from core import pdftext, robots, tls
 CHROME = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 BOT_UA = CHROME + " (compatible; XlakeBot/1.0; +https://xlake.site/about)"
-BROWSER_UA = CHROME
 
 MAX_REDIRECTS = 5
 MAX_RETRIES = 2
@@ -260,15 +260,11 @@ def fetch_page(url: str, opener: Optional[Callable] = None,
         if alt:
             status, final, html, err, _ = _one(alt, BOT_UA, opener, sleep, polite, None, pdf_max)
     if status == 403 and not exact and (not polite or _robots_ok(final)):
-        s2, f2, h2, e2, _ = _one(final, BROWSER_UA, opener, sleep, polite, None, pdf_max)
+        # Some WAFs flag a Chrome-like UA without a Chrome TLS fingerprint but accept the plain,
+        # honest bot UA. One retry with it; never a disguised browser UA (that would evade a block).
+        s2, f2, h2, e2, _ = _one(final, robots.UA, opener, sleep, polite, None, pdf_max)
         if s2 is not None and s2 < 400:
             return s2, f2, h2, e2
-        if s2 == 403:
-            # Some WAFs flag a Chrome UA without a Chrome TLS fingerprint but
-            # accept the plain, honest bot UA. Last try, same robots gate.
-            s3, f3, h3, e3, _ = _one(final, robots.UA, opener, sleep, polite, None, pdf_max)
-            if s3 is not None and s3 < 400:
-                return s3, f3, h3, e3
     return status, final, html, err
 
 

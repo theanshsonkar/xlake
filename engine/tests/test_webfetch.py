@@ -87,11 +87,16 @@ class T(unittest.TestCase):
         (st, _, _, e), f, _ = run([err(429)] * 3)
         self.assertEqual((st, e, len(f.calls)), (429, "http_429", 3))
 
-    def test_403_retries_with_browser_ua(self):
+    def test_403_retries_only_with_the_honest_bot_ua(self):
         (st, *_), f, _ = run([err(403), Resp()])
         self.assertEqual(st, 200)
         self.assertIn("XlakeBot", f.calls[0][1])
-        self.assertNotIn("XlakeBot", f.calls[1][1])
+        self.assertTrue(f.calls[1][1].startswith("xlake/"))
+
+    def test_403_never_retries_with_a_disguised_browser_ua(self):
+        (st, _, _, e), f, _ = run([err(403), err(403), Resp()])
+        self.assertEqual((st, e, len(f.calls)), (403, "http_403", 2))
+        self.assertTrue(all("xlake" in ua.lower() for _, ua in [(c[0], c[1]) for c in f.calls]))
 
     def test_exact_never_retries_403_with_other_agents(self):
         (st, _, _, e), f, _ = run([err(403)], exact=True)
@@ -112,11 +117,6 @@ class T(unittest.TestCase):
         webfetch.fetch_page("https://a.org/p", opener=opener, polite=False, timeout=45)
         webfetch.fetch_page("https://a.org/p", opener=opener, polite=False)
         self.assertEqual(seen, [45, webfetch.TIMEOUT])
-
-    def test_403_falls_back_to_plain_ua(self):
-        (st, *_), f, _ = run([err(403), err(403), Resp()])
-        self.assertEqual((st, len(f.calls)), (200, 3))
-        self.assertTrue(f.calls[2][1].startswith("xlake/"))
 
     def test_403_no_retry_when_robots_disallows(self):
         f = Fake([err(403)])
