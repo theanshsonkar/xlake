@@ -133,6 +133,34 @@ class SameCategoryAndCrossHostTests(unittest.TestCase):
         a["application_url"] = b["application_url"] = "https://z.org/apply"
         self.assertEqual(core.dedupe_within_category([a, b], NOW), 0)
 
+    def test_same_apply_url_distinct_programmes_on_one_site_not_merged(self):
+        # An organiser's site sends every programme to one apply page: its own distinct
+        # programme pages stay separate (Maryland / New Hampshire Sea Grant, 2026-12-16).
+        a = row("fellowship", "fellowship-maryland-sea-grant-state-science-policy-fellowship",
+                "https://www.mdsg.umd.edu/topics/graduate-fellowships/state-science-policy-fellowship",
+                "Maryland Sea Grant State Science Policy Fellowship")
+        b = row("fellowship", "fellowship-maryland-sea-grant-law-and-policy-fellowship",
+                "https://www.mdsg.umd.edu/topics/maryland-law-and-policy-fellowship",
+                "Maryland Sea Grant Law and Policy Fellowship")
+        a["application_url"] = b["application_url"] = "https://www.mdsg.umd.edu/start-funds-program-development"
+        c = row("fellowship", "fellowship-new-hampshire-sea-grant-graduate-research-fellowship",
+                "https://seagrant.unh.edu/fellowships/graduate-student-fellowships/nhsg-graduate-research-fellowship",
+                "New Hampshire Sea Grant Graduate Research Fellowship")
+        d = row("fellowship", "fellowship-new-hampshire-sea-grant-community-engaged-graduate-research-fellowship",
+                "https://seagrant.unh.edu/fellowships/graduate-student-fellowships/nhsg-community-engaged-graduate-research-fellowship",
+                "New Hampshire Sea Grant Community Engaged Graduate Research Fellowship")
+        c["application_url"] = d["application_url"] = "https://www.unh.edu/admissions-aid/apply"
+        b["programme_status"] = d["programme_status"] = "closed"
+        self.assertEqual(core.dedupe_within_category([a, b, c, d], NOW), 0)
+        self.assertTrue(all(not r.get("hidden_reason") for r in (a, b, c, d)))
+
+    def test_same_apply_url_same_programme_two_pages_on_one_site_merged(self):
+        # The same programme on two pages of one site (only a plural apart) still merges.
+        a = row("scholarship", "s-1", "https://x.org/early-career-scholarship", "X Early Career Scholarship")
+        b = row("scholarship", "s-2", "https://x.org/funding/early-career", "X Early Career Scholarships")
+        a["application_url"] = b["application_url"] = "https://x.org/apply"
+        self.assertEqual(core.dedupe_within_category([a, b], NOW), 1)
+
     def test_sibling_hosts_group_across_categories(self):
         a = row("fellowship", "f-mlh", "https://fellowship.mlh.io/", "MLH Fellowship")
         b = row("grant", "g-mlh", "https://fellowship.mlh.com/", "MLH Fellowship")
