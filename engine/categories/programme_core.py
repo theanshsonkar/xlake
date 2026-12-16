@@ -123,12 +123,30 @@ def generated_seeds_dir() -> Optional[str]:
     return os.environ.get(GENERATED_SEEDS_ENV, "").strip() or None
 
 
+REVIEW_REJECTED_FILE = "review_rejected.json"
+
+
+def review_rejected_urls(generated_dir: str) -> set:
+    """Official URLs a human review rejected (``generated_seeds/review_rejected.json``: [{official_url, reason,
+    reviewed_at}]). Generators (Common Crawl, award databases, finders) re-judge pages on their own schedule and
+    could re-admit one; loading drops them here, the one place every generated seed passes."""
+    path = os.path.join(generated_dir, REVIEW_REJECTED_FILE)
+    if not os.path.isfile(path):
+        return set()
+    with open(path, encoding="utf-8") as handle:
+        entries = json.load(handle)
+    if not isinstance(entries, list):
+        raise ValueError("{} must be a JSON array".format(REVIEW_REJECTED_FILE))
+    return {entry["official_url"] for entry in entries if isinstance(entry, dict) and entry.get("official_url")}
+
+
 def load_generated_seeds(stem: str) -> tuple:
     """Load an optional canonical generated-seed registry for a category."""
     generated_dir = generated_seeds_dir()
     if not generated_dir:
         return ()
     seeds = []
+    rejected = review_rejected_urls(generated_dir)
     for name in (stem, "finder_" + stem, "benchmark_" + stem, "reu_" + stem, "list_" + stem, "uni_" + stem):
         path = os.path.join(generated_dir, "{}.json".format(name))
         if not os.path.isfile(path):
@@ -155,6 +173,8 @@ def load_generated_seeds(stem: str) -> tuple:
         # Every generator's seeds: a placeholder-image/CDN/asset URL is never a programme page.
         loaded = [seed for seed in loaded
                   if not (isinstance(seed, dict) and non_page_host_reason(seed.get("official_url")))]
+        # Every generator's seeds: a page a human review rejected stays out even if its generator re-admits it.
+        loaded = [seed for seed in loaded if not (isinstance(seed, dict) and seed.get("official_url") in rejected)]
         seeds.extend(loaded)
     if not seeds:
         return ()

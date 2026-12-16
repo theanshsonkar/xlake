@@ -269,6 +269,22 @@ class InternshipItemTests(unittest.TestCase):
             with patch.dict(os.environ, {core.GENERATED_SEEDS_ENV: td}):
                 self.assertEqual(len(core.load_generated_seeds("internship_programmes")), 1)
 
+    def test_review_rejected_url_is_not_loaded_even_when_a_generator_admits_it(self):
+        items = [item("UN Internship Programme", "https://careers.un.org/internships", cat="internships",
+                      region="international"),
+                 item("WHO Internship Programme", "https://www.who.int/careers/internship-programme", cat="internships",
+                      region="international")]
+        seeds, _, _ = run(items)
+        with tempfile.TemporaryDirectory() as td:
+            bs.write(seeds, td)
+            with patch.dict(os.environ, {core.GENERATED_SEEDS_ENV: td}):
+                self.assertEqual(len(core.load_generated_seeds("internship_programmes")), 2)
+                with open(os.path.join(td, core.REVIEW_REJECTED_FILE), "w") as handle:
+                    json.dump([{"official_url": "https://careers.un.org/internships", "reason": "test",
+                                "reviewed_at": "2026-12-16"}], handle)
+                loaded = core.load_generated_seeds("internship_programmes")
+                self.assertEqual([s["official_url"] for s in loaded], ["https://www.who.int/careers/internship-programme"])
+
     def test_hand_seed_covers_its_item(self):
         it = item("X Internship Scheme", "https://x.gov.in/internship", cat="internships", region="india")
         seeds, report, _ = run([it], existing=self.HAND)
