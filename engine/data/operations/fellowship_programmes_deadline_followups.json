@@ -48,6 +48,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-amii-research-fellows": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-anrf-national-post-doctoral-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -128,6 +134,12 @@
   "method": 2,
   "url": "https://www.borenawards.org/apply-now"
  },
+ "fellowship-brooke-owens-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-burroughs-wellcome": {
   "outcome": "found",
   "checked_on": "2026-12-16",
@@ -190,6 +202,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-chips-to-startup-c2s-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-clscholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -233,6 +251,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-cwi-constance-van-eeden-phd-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-cybercorps": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -249,6 +273,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-dlr-daad-research-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "fellowship-doe-nnsa-laboratory-residency-graduate-fellowship": {
@@ -276,6 +306,12 @@
   "method": 2
  },
  "fellowship-ellis-phd-and-postdoc-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ellis-phd-postdoc-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -323,6 +359,13 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-esa-national-graduate-trainee-programmes": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://jobs.esa.int/search/?createNewAlert=false&q=Czech+national+graduate+trainee&locationsearch=&optionsFacetsDD_dept=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield4=&optionsFacetsDD_customfield3="
+ },
  "fellowship-eso-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-15",
@@ -333,6 +376,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-eth-zurich-doctoral-programme-computer-science": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "fellowship-feodor-lynen-research-fellowship": {
@@ -453,6 +502,18 @@
   "method": 2,
   "url": "https://www.hertzfoundation.org/hertz-fellowship/apply/"
  },
+ "fellowship-hiit-postdoctoral-fellowship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-hong-kong-phd-fellowship-scheme-polyu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-humphrey-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -463,6 +524,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-icar-scholarships-and-national-and-international-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "fellowship-icssr-doctoral-fellowship": {
@@ -490,6 +557,86 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-impa-summer-postdoctoral-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-advanced-photon-science": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-biology-and-computation": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-biology-maths-ai-and-physics": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-chemistry-and-physics-of-quantum-materials": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-gravity-at-the-extreme-from-theory-to-observation": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-population-health-and-data-science": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-precision-tests-of-fundamental-symmetries": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.mpi-hd.mpg.de/imprs-ptfs/application.html"
+ },
+ "fellowship-imprs-for-quantum-dynamics-and-control": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-quantum-science-and-technology": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-science-and-technology-of-nano-systems": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-systems-and-process-engineering-for-a-sustainable-chemical-production": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-imprs-for-ultrafast-imaging-and-structural-dynamics": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.mpsd.mpg.de/imprs-ufast/apply"
+ },
  "fellowship-imprs-is-international-max-planck-research-school-for-intelligent-systems": {
   "outcome": "found",
   "checked_on": "2026-12-16",
@@ -497,11 +644,24 @@
   "method": 2,
   "url": "https://imprs.is.mpg.de/application"
  },
+ "fellowship-imprs-on-elementary-particle-physics": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-in-dae-doctoral-fellowship-scheme": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
   "method": 2
+ },
+ "fellowship-in-google-women-engineers-programme": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
  },
  "fellowship-in-nlsiu-research-fellowships": {
   "outcome": "not_found",
@@ -575,10 +735,22 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "fellowship-jsps-bridge-fellowship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-jsps-international": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowship-jsps-invitational-fellowships-for-research-in-japan": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "fellowship-king-s-college-london-cmr-fellowship-programme": {
@@ -612,6 +784,13 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://ksj.mit.edu/fellowship/applying/"
+ },
+ "fellowship-lise-meitner-excellence-program": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.mpg.de/11963177/faqs-to-lise-meitner-excellence-program"
  },
  "fellowship-lsrf": {
   "outcome": "found",
@@ -862,6 +1041,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-open-quantum-initiative-oqi-undergraduate-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-open-society": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -886,6 +1071,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://spacegrant.oregonstate.edu/sites/spacegrant.oregonstate.edu/files/2026-03/2026-27_graduate-fellowship-call.pdf"
+ },
+ "fellowship-orf-raisina-fellowship-programmes": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "fellowship-outreachy": {
   "outcome": "not_found",
@@ -1247,6 +1438,88 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-accountable-responsible-and-transparent-ai": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-sustainability": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.sustai.info/how-to-apply/"
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-environment-intelligent-earth": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://intelligent-earth.ox.ac.uk/how-apply"
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-study-of-environmental-risks": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-artificial-intelligence-for-medical-diagnosis-and-care": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-citizen-centred-artificial-intelligence": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-decision-making-for-complex-systems": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.ai-decisions-cdt.ac.uk/apply/"
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-dependable-and-deployable-artificial-intelligence-for-robotics-d2air": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-machine-intelligence-for-nano-electronic-devices-and-systems": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-natural-language-processing": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-responsible-and-trustworthy-in-the-world-natural-language-processing": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-ukri-ai-centre-for-doctoral-training-in-safe-and-trusted-artificial-intelligence": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-university-of-michigan-robotics-graduate-fellowships": {
   "outcome": "blocked",
   "checked_on": "2026-12-16",
@@ -1267,6 +1540,12 @@
   "method": 2
  },
  "fellowship-ut-austin-ic2-graduate-research-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-vanderbilt-data-science-for-social-good": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",

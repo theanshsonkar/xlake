@@ -771051,5 +771051,3796 @@
   "result": "failed",
   "state": "failed",
   "reason": "robots_blocked"
+ },
+ {
+  "source_id": "fellowship-john-s-knight-journalism-fellowships",
+  "programme_id": "fellowship-john-s-knight-journalism-fellowships",
+  "official_url": "https://jsk.stanford.edu/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Stanford University. Application period for the 2027-28 fellowships is closed. The deadline was Dec 2 at 1:00 p.m.",
+    "url": "https://jsk.stanford.edu/"
+   },
+   "application": {
+    "quote": "Application FAQ",
+    "url": "https://jsk.stanford.edu/become-a-fellow/faq"
+   },
+   "application_url": {
+    "quote": "Application FAQ",
+    "url": "https://jsk.stanford.edu/become-a-fellow/faq"
+   },
+   "opening_date": {
+    "quote": "Stanford University. Application period for the 2027-28 fellowships is closed. The deadline was Dec 2 at 1:00 p.m.",
+    "url": "https://jsk.stanford.edu/"
+   },
+   "deadline": {
+    "quote": "Stanford University. Application period for the 2027-28 fellowships is closed. The deadline was Dec 2 at 1:00 p.m.",
+    "url": "https://jsk.stanford.edu/"
+   },
+   "funding": {
+    "quote": "We provide a stipend of $135,000.",
+    "url": "https://jsk.stanford.edu/become-a-fellow/faq"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "You need to have at least five years of professional experience.",
+    "url": "https://jsk.stanford.edu/become-a-fellow/faq"
+   }
+  }
+ },
+ {
+  "source_id": "hub-fellowships-www-cmu-edu-graduate-rales-fellows-711f41",
+  "programme_id": "fellowships-hub-www-cmu-edu-graduate-rales-fellows-711f41",
+  "official_url": "https://www.cmu.edu/graduate/rales-fellows",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The priority review deadline is on December 15.",
+    "url": "https://www.cmu.edu/graduate/rales-fellows"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://apply-dc-mcs.mcs.cmu.edu/portal/rales-apply"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://apply-dc-mcs.mcs.cmu.edu/portal/rales-apply"
+   },
+   "opening_date": {
+    "quote": "The priority review deadline is on December 15.",
+    "url": "https://www.cmu.edu/graduate/rales-fellows"
+   },
+   "deadline": {
+    "quote": "The priority review deadline is on December 15.",
+    "url": "https://www.cmu.edu/graduate/rales-fellows"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "* Reported first-destination outcomes of Rales-eligible master\u2019s programs.",
+    "url": "https://www.cmu.edu/graduate/rales-fellows"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-roddenberry",
+  "programme_id": "fellowship-roddenberry",
+  "official_url": "https://roddenberryfoundation.org/our-work/roddenberry-fellowship/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "fellowship-youth-for-india",
+  "programme_id": "fellowship-youth-for-india",
+  "official_url": "https://www.youthforindia.org/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "fellowship-ford",
+  "programme_id": "fellowship-ford",
+  "official_url": "https://www.nationalacademies.org/our-work/ford-foundation-fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "fellowship-humanity-in-action",
+  "programme_id": "fellowship-humanity-in-action",
+  "official_url": "https://humanityinaction.org/programs/fellowship/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "fellowship-cullman",
+  "programme_id": "fellowship-cullman",
+  "official_url": "https://www.nypl.org/help/about/center-for-scholars-and-writers/fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "fellowship-qualcomm",
+  "programme_id": "fellowship-qualcomm",
+  "official_url": "https://www.qualcomm.com/research/university-relations/innovation-fellowship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "fellowship-rotary-peace",
+  "programme_id": "fellowship-rotary-peace",
+  "official_url": "https://www.rotary.org/en/our-programs/peace-fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
+ },
+ {
+  "source_id": "fellowship-princeton-asia",
+  "programme_id": "fellowship-princeton-asia",
+  "official_url": "https://piaweb.princeton.edu/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "fellowship-payne",
+  "programme_id": "fellowship-payne",
+  "official_url": "https://paynefellows.org/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_5xx"
+ },
+ {
+  "source_id": "fellowship-vector",
+  "programme_id": "fellowship-vector",
+  "official_url": "https://vectorinstitute.ai/programs/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "fellowship-neo-scholars",
+  "programme_id": "fellowship-neo-scholars",
+  "official_url": "https://neo.com/scholars",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "fellowship-citadel-phd",
+  "programme_id": "fellowship-citadel-phd",
+  "official_url": "https://www.citadel.com/careers/students/phd-fellowship/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "fellowship-oxford-dphil",
+  "programme_id": "fellowship-oxford-dphil",
+  "official_url": "https://www.ox.ac.uk/clarendon",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "udall-scholarship",
+  "programme_id": "fellowship-udall-scholarship",
+  "official_url": "https://www.udall.gov/OurPrograms/Scholarship/Scholarship.aspx",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "princeton-fellowships",
+  "programme_id": "fellowship-princeton-fellowships",
+  "official_url": "https://gradschool.princeton.edu/financial-support/fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "india-fellow",
+  "programme_id": "fellowship-india-fellow",
+  "official_url": "https://www.indiafellow.org/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "fellowship-indiaai-fellowship",
+  "programme_id": "fellowship-indiaai-fellowship",
+  "official_url": "https://fellowship.indiaai.gov.in/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "fellowship-adb-young-professionals-program",
+  "programme_id": "fellowship-adb-young-professionals-program",
+  "official_url": "https://www.adb.org/work-with-us/careers/adb-young-professionals-program",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "fellowship-palantir-american-tech-fellowship",
+  "programme_id": "fellowship-palantir-american-tech-fellowship",
+  "official_url": "https://www.palantir.com/american-tech-fellowship/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "fellowship-palantir-meritocracy-fellowship",
+  "programme_id": "fellowship-palantir-meritocracy-fellowship",
+  "official_url": "https://www.palantir.com/careers/meritocracy-fellowship/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "fellowship-palantir-dev-fellowship",
+  "programme_id": "fellowship-palantir-dev-fellowship",
+  "official_url": "https://www.palantir.com/devcon/fellowship/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "fellowship-lanl-graduate-research-fellowships",
+  "programme_id": "fellowship-lanl-graduate-research-fellowships",
+  "official_url": "https://www.lanl.gov/engage/collaboration/nsec/seaborg/graduate-research-fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "fellowship-report-for-america",
+  "programme_id": "fellowship-report-for-america",
+  "official_url": "https://www.reportforamerica.org/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The 2027-2028 Report for America host newsroom application is now closed.",
+    "url": "https://www.reportforamerica.org/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-nasa-finesst-roses-graduate-student-research",
+  "programme_id": "fellowship-nasa-finesst-roses-graduate-student-research",
+  "official_url": "https://science.nasa.gov/researchers/solicitations/roses-2025/amendment-52-nasa-smd-graduate-student-research-solicitation-future-investigators-in-nasa-earth-and-space-science-and-technology/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "fellowship-simons-institute-postdoctoral-research-fellowships",
+  "programme_id": "fellowship-simons-institute-postdoctoral-research-fellowships",
+  "official_url": "https://simons.berkeley.edu/participate/postdoctoral-research-fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for Fall 2027 programs are due by midnight on December 15, 2026.",
+    "url": "https://simons.berkeley.edu/participate/postdoctoral-research-fellowships"
+   },
+   "last_deadline": {
+    "quote": "Applications for Fall 2027 programs are due by midnight on December 15, 2026.",
+    "url": "https://simons.berkeley.edu/participate/postdoctoral-research-fellowships"
+   },
+   "programme_name": {
+    "quote": "Simons Institute Postdoctoral Research Fellowships",
+    "url": "https://simons.berkeley.edu/participate/postdoctoral-research-fellowships"
+   },
+   "organizer": {
+    "quote": "Simons Institute for the Theory of Computing",
+    "url": "https://simons.berkeley.edu/participate/postdoctoral-research-fellowships"
+   },
+   "official_url": {
+    "quote": "https://simons.berkeley.edu/participate/postdoctoral-research-fellowships",
+    "url": "https://simons.berkeley.edu/participate/postdoctoral-research-fellowships"
+   },
+   "application_url": {
+    "quote": "Apply to Participate",
+    "url": "https://simons.berkeley.edu/participate/ways-to-participate"
+   },
+   "eligibility": {
+    "quote": "Interested candidates should follow the instructions for the Quantum Pod's call for applications for postdoctoral researchers or visiting research scientists.",
+    "url": "https://simons.berkeley.edu/participate/ways-to-participate"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-chips-to-startup-c2s-programme",
+  "programme_id": "fellowship-chips-to-startup-c2s-programme",
+  "official_url": "https://c2s.gov.in/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Chips to Startup (C2S) Programme aims to train 85,000 number of Specialized Manpower over a period of 5 years in the area of VLSI and Embedded System Design and leapfrog in ESDM space by way of inculcating the culture of System-on-Chip (SoC)/ System Level Design at Bachelors, Masters and Research level and act as a catalyst for growth of Start-ups involved in fabless design.",
+    "url": "https://c2s.gov.in/"
+   },
+   "programme_name": {
+    "quote": "Chips to Startup (C2S) Programme",
+    "url": "https://c2s.gov.in/"
+   },
+   "organizer": {
+    "quote": "MeitY",
+    "url": "https://c2s.gov.in/"
+   },
+   "official_url": {
+    "quote": "https://c2s.gov.in/",
+    "url": "https://c2s.gov.in/"
+   },
+   "eligibility": {
+    "quote": "** Private Institutions are also proposed to be eligible for participation in the programme subject to meeting the additional eligibility criteria classified as Clause (A) and Clause (B).",
+    "url": "https://c2s.gov.in/eligibility.jsp"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-brooke-owens-fellowship",
+  "programme_id": "fellowship-brooke-owens-fellowship",
+  "official_url": "https://www.brookeowensfellowship.org/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://www.brookeowensfellowship.org/faq",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "This year, applications for the Class of 2027 are due October 4th, 2026.",
+    "url": "https://www.brookeowensfellowship.org/faq"
+   },
+   "last_deadline": {
+    "quote": "This year, applications for the Class of 2027 are due October 4th, 2026.",
+    "url": "https://www.brookeowensfellowship.org/faq"
+   },
+   "programme_name": {
+    "quote": "Brooke Owens Fellowship",
+    "url": "https://www.brookeowensfellowship.org/faq"
+   },
+   "organizer": {
+    "quote": "Brooke Owens",
+    "url": "https://www.brookeowensfellowship.org/faq"
+   },
+   "official_url": {
+    "quote": "https://www.brookeowensfellowship.org/faq",
+    "url": "https://www.brookeowensfellowship.org/faq"
+   },
+   "eligibility": {
+    "quote": "Applicants must be enrolled at a college or university at the time of application and interested in pursuing a career in aerospace.",
+    "url": "https://www.brookeowensfellowship.org/faq"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ieee-sscs-predoctoral-achievement-award",
+  "programme_id": "fellowship-ieee-sscs-predoctoral-achievement-award",
+  "official_url": "https://sscs.ieee.org/membership/awards/predoctoral-achievement-award/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The deadline for submissions is October 15, 11:59 p.",
+    "url": "https://sscs.ieee.org/membership/awards/predoctoral-achievement-award/"
+   },
+   "last_deadline": {
+    "quote": "The deadline for submissions is October 15, 11:59 p.",
+    "url": "https://sscs.ieee.org/membership/awards/predoctoral-achievement-award/"
+   },
+   "programme_name": {
+    "quote": "IEEE SSCS Predoctoral Achievement Award",
+    "url": "https://sscs.ieee.org/membership/awards/predoctoral-achievement-award/"
+   },
+   "organizer": {
+    "quote": "IEEE SSCS",
+    "url": "https://sscs.ieee.org/membership/awards/predoctoral-achievement-award/"
+   },
+   "official_url": {
+    "quote": "https://sscs.ieee.org/membership/awards/predoctoral-achievement-award/",
+    "url": "https://sscs.ieee.org/membership/awards/predoctoral-achievement-award/"
+   },
+   "funding": {
+    "quote": "Recipients of these top prizes will each earn a $3,500 cash award plus reimbursement of up to $2,000 in select travel expenses to attend ISSCC.",
+    "url": "https://sscs.ieee.org/membership/awards/predoctoral-achievement-award/"
+   },
+   "eligibility": {
+    "quote": "Applicants must be members of the IEEE and the Solid-State Circuits Society, have completed at least one year of study in a PhD program in the area of solid state circuits, and not have received a PhD degree in the area of solid state circuits prior to the final application deadline.",
+    "url": "https://sscs.ieee.org/membership/awards/predoctoral-achievement-award/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-esa-national-graduate-trainee-programmes",
+  "programme_id": "fellowship-esa-national-graduate-trainee-programmes",
+  "official_url": "https://www.esa.int/careers/careers/launch-your-career/entry-level-programmes/national-graduate-trainee-programmes",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://jobs.esa.int/search/?createNewAlert=false&q=Czech+national+graduate+trainee&locationsearch=&optionsFacetsDD_dept=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield4=&optionsFacetsDD_customfield3=",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Closing Date: 18 January 2027 23:59 CET/CEST.",
+    "url": "https://jobs.esa.int/search/?createNewAlert=false&q=Czech+national+graduate+trainee&locationsearch=&optionsFacetsDD_dept=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield4=&optionsFacetsDD_customfield3="
+   },
+   "application": {
+    "quote": "Soils and Minerals Applications Scientist",
+    "url": "https://jobs.esa.int/search/?createNewAlert=false&q=Czech+national+graduate+trainee&locationsearch=&optionsFacetsDD_dept=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield4=&optionsFacetsDD_customfield3="
+   },
+   "application_url": {
+    "quote": "Soils and Minerals Applications Scientist",
+    "url": "https://jobs.esa.int/search/?createNewAlert=false&q=Czech+national+graduate+trainee&locationsearch=&optionsFacetsDD_dept=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield4=&optionsFacetsDD_customfield3="
+   },
+   "opening_date": {
+    "quote": "Closing Date: 18 January 2027 23:59 CET/CEST.",
+    "url": "https://jobs.esa.int/search/?createNewAlert=false&q=Czech+national+graduate+trainee&locationsearch=&optionsFacetsDD_dept=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield4=&optionsFacetsDD_customfield3="
+   },
+   "deadline": {
+    "quote": "Closing Date: 18 January 2027 23:59 CET/CEST.",
+    "url": "https://jobs.esa.int/search/?createNewAlert=false&q=Czech+national+graduate+trainee&locationsearch=&optionsFacetsDD_dept=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield4=&optionsFacetsDD_customfield3="
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "fellowship-illinois-semiconductor-workforce-network-undergraduate-fellowship-program",
+  "programme_id": "fellowship-illinois-semiconductor-workforce-network-undergraduate-fellowship-program",
+  "official_url": "https://iswn.grainger.illinois.edu/initiatives/undergraduate",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application deadline: August 7.",
+    "url": "https://iswn.grainger.illinois.edu/initiatives/undergraduate"
+   },
+   "application": {
+    "quote": "Apply for the Fellowship Scholarship Here",
+    "url": "https://iswn.grainger.illinois.edu/initiatives/undergraduate"
+   },
+   "application_url": {
+    "quote": "Apply for the Fellowship Scholarship Here",
+    "url": "https://iswn.grainger.illinois.edu/initiatives/undergraduate"
+   },
+   "opening_date": {
+    "quote": "Application deadline: August 7.",
+    "url": "https://iswn.grainger.illinois.edu/initiatives/undergraduate"
+   },
+   "deadline": {
+    "quote": "Application deadline: August 7.",
+    "url": "https://iswn.grainger.illinois.edu/initiatives/undergraduate"
+   },
+   "funding": {
+    "quote": "$5000 Scholarship: $2.5k Fall 2025 + $2.5k Spring 2026.",
+    "url": "https://iswn.grainger.illinois.edu/initiatives/undergraduate"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Open to GCOE students from ECE, ISE, MatSE, MechSE, NPRE, and Physics.",
+    "url": "https://iswn.grainger.illinois.edu/initiatives/undergraduate"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ubc-data-science-for-social-good-fellowship-program",
+  "programme_id": "fellowship-ubc-data-science-for-social-good-fellowship-program",
+  "official_url": "https://dsi.ubc.ca/data-science-social-good/apply",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The application deadline is Sunday, January 31, 2027 at 11:45pm.",
+    "url": "https://dsi.ubc.ca/data-science-social-good/apply"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://dsi.ubc.ca/data-science-social-good/apply"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://dsi.ubc.ca/data-science-social-good/apply"
+   },
+   "opening_date": {
+    "quote": "The application deadline is Sunday, January 31, 2027 at 11:45pm.",
+    "url": "https://dsi.ubc.ca/data-science-social-good/apply"
+   },
+   "deadline": {
+    "quote": "The application deadline is Sunday, January 31, 2027 at 11:45pm.",
+    "url": "https://dsi.ubc.ca/data-science-social-good/apply"
+   },
+   "funding": {
+    "quote": "The DSSG Fellowship is valued at a rate of $3,200/month for 14 weeks.",
+    "url": "https://dsi.ubc.ca/data-science-social-good/apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "International students are eligible to apply if they will be returning to school full-time in September 2027.",
+    "url": "https://dsi.ubc.ca/data-science-social-good/apply"
+   },
+   "eligibility": {
+    "quote": "This program is open to full-time undergraduate students at the UBC Vancouver campus who have successfully completed 75 undergraduate credits by mid-May 2027, or full-time graduate students at UBC Vancouver campus.",
+    "url": "https://dsi.ubc.ca/data-science-social-good/apply"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-vanderbilt-data-science-for-social-good",
+  "programme_id": "fellowship-vanderbilt-data-science-for-social-good",
+  "official_url": "https://www.vanderbilt.edu/datascience/data-science-for-social-good/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Data Science for Social Good (DSSG) program is a ten-week experience where participants work as part of a data science team on a pre-selected project for a not-for-profit organization, Vanderbilt group, or government organization.",
+    "url": "https://www.vanderbilt.edu/datascience/data-science-for-social-good/"
+   },
+   "programme_name": {
+    "quote": "Vanderbilt Data Science for Social Good",
+    "url": "https://www.vanderbilt.edu/datascience/data-science-for-social-good/"
+   },
+   "organizer": {
+    "quote": "Vanderbilt University",
+    "url": "https://www.vanderbilt.edu/datascience/data-science-for-social-good/"
+   },
+   "official_url": {
+    "quote": "https://www.vanderbilt.edu/datascience/data-science-for-social-good/",
+    "url": "https://www.vanderbilt.edu/datascience/data-science-for-social-good/"
+   },
+   "funding": {
+    "quote": "A $6,000 stipend will be provided for each student.",
+    "url": "https://www.vanderbilt.edu/datascience/data-science-for-social-good/"
+   },
+   "eligibility": {
+    "quote": "The fellowship is open to current undergraduates and graduate students enrolled at Vanderbilt.",
+    "url": "https://www.vanderbilt.edu/datascience/data-science-for-social-good/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-open-quantum-initiative-oqi-undergraduate-fellowship",
+  "programme_id": "fellowship-open-quantum-initiative-oqi-undergraduate-fellowship",
+  "official_url": "https://chicagoquantum.org/oqi-undergraduate-fellowship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Open Quantum Initiative Undergraduate Fellowship.",
+    "url": "https://chicagoquantum.org/oqi-undergraduate-fellowship"
+   },
+   "programme_name": {
+    "quote": "Open Quantum Initiative (OQI) Undergraduate Fellowship",
+    "url": "https://chicagoquantum.org/oqi-undergraduate-fellowship"
+   },
+   "organizer": {
+    "quote": "Chicago Quantum Exchange",
+    "url": "https://chicagoquantum.org/oqi-undergraduate-fellowship"
+   },
+   "official_url": {
+    "quote": "https://chicagoquantum.org/oqi-undergraduate-fellowship",
+    "url": "https://chicagoquantum.org/oqi-undergraduate-fellowship"
+   },
+   "funding": {
+    "quote": "Fellows will be given on-campus housing at their institution, a stipend of $7,000, and travel to/from the program.",
+    "url": "https://chicagoquantum.org/oqi-undergraduate-fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-in-google-women-engineers-programme",
+  "programme_id": "fellowship-in-google-women-engineers-programme",
+  "official_url": "https://we.talentsprint.com/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Looking for Other Programs like WE?",
+    "url": "https://we.talentsprint.com/"
+   },
+   "programme_name": {
+    "quote": "Google Women Engineers (WE) Programme",
+    "url": "https://we.talentsprint.com/"
+   },
+   "organizer": {
+    "quote": "TalentSprint with Google",
+    "url": "https://we.talentsprint.com/"
+   },
+   "official_url": {
+    "quote": "https://we.talentsprint.com/",
+    "url": "https://we.talentsprint.com/"
+   },
+   "funding": {
+    "quote": "You get a cash scholarship too Receive a rewarding cash scholarship of \u20b91,00,000.",
+    "url": "https://we.talentsprint.com/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://we.talentsprint.com/application-otp.html"
+   },
+   "eligibility": {
+    "quote": "All eligible applicants will be invited to participate in the online selection process.",
+    "url": "https://we.talentsprint.com/faqs.html"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-in-de-shaw-ascend-educare",
+  "programme_id": "fellowship-in-de-shaw-ascend-educare",
+  "official_url": "https://www.deshawindia.com/ascend-educare",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for the fourth edition of the Ascend Educare program are closed.",
+    "url": "https://www.deshawindia.com/ascend-educare"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-hiit-postdoctoral-fellowship-programme",
+  "programme_id": "fellowship-hiit-postdoctoral-fellowship-programme",
+  "official_url": "https://www.hiit.fi/hiit-postdoctoral-fellowship-programme",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The aim of HIIT Postdoctoral Fellowship Programme is to support early-career researchers on their road towards being independent researchers, in collaboration with one or more supervisors in HIIT Faculty.",
+    "url": "https://www.hiit.fi/hiit-postdoctoral-fellowship-programme"
+   },
+   "programme_name": {
+    "quote": "HIIT Postdoctoral Fellowship Programme",
+    "url": "https://www.hiit.fi/hiit-postdoctoral-fellowship-programme"
+   },
+   "organizer": {
+    "quote": "Helsinki Institute for Information Technology",
+    "url": "https://www.hiit.fi/hiit-postdoctoral-fellowship-programme"
+   },
+   "official_url": {
+    "quote": "https://www.hiit.fi/hiit-postdoctoral-fellowship-programme",
+    "url": "https://www.hiit.fi/hiit-postdoctoral-fellowship-programme"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-dlr-daad-research-fellowships",
+  "programme_id": "fellowship-dlr-daad-research-fellowships",
+  "official_url": "https://www.dlr.de/en/careers-and-education/research-and-promotion/dlr-daad-fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "\u25be Programme Management Agency for Aviation Research.",
+    "url": "https://www.dlr.de/en/careers-and-education/research-and-promotion/dlr-daad-fellowships"
+   },
+   "programme_name": {
+    "quote": "DLR-DAAD Research Fellowships",
+    "url": "https://www.dlr.de/en/careers-and-education/research-and-promotion/dlr-daad-fellowships"
+   },
+   "organizer": {
+    "quote": "German Aerospace Center DLR",
+    "url": "https://www.dlr.de/en/careers-and-education/research-and-promotion/dlr-daad-fellowships"
+   },
+   "official_url": {
+    "quote": "https://www.dlr.de/en/careers-and-education/research-and-promotion/dlr-daad-fellowships",
+    "url": "https://www.dlr.de/en/careers-and-education/research-and-promotion/dlr-daad-fellowships"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-amii-research-fellows",
+  "programme_id": "fellowship-amii-research-fellows",
+  "official_url": "https://www.amii.ca/research-talent/research-fellows",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Amii Research Fellows",
+    "url": "https://www.amii.ca/research-talent/research-fellows"
+   },
+   "organizer": {
+    "quote": "Amii",
+    "url": "https://www.amii.ca/research-talent/research-fellows"
+   },
+   "official_url": {
+    "quote": "https://www.amii.ca/research-talent/research-fellows",
+    "url": "https://www.amii.ca/research-talent/research-fellows"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-a-star-international-fellowship",
+  "programme_id": "fellowship-a-star-international-fellowship",
+  "official_url": "https://www.a-star.edu.sg/scholarships/scholarships/astar-international-fellowship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Opens on 1 January. Closes on 1 April.",
+    "url": "https://www.a-star.edu.sg/scholarships/scholarships/astar-international-fellowship"
+   },
+   "application": {
+    "quote": "Apply for AIF (Research)",
+    "url": "https://careers.a-star.edu.sg/job/Scholar%2C-ASTAR-International-Fellowship-%28Research%29/2710-en_GB/?st=18742E2C879BCB71869962139EDFE99416EBBEF7"
+   },
+   "application_url": {
+    "quote": "Apply for AIF (Research)",
+    "url": "https://careers.a-star.edu.sg/job/Scholar%2C-ASTAR-International-Fellowship-%28Research%29/2710-en_GB/?st=18742E2C879BCB71869962139EDFE99416EBBEF7"
+   },
+   "opening_date": {
+    "quote": "Opens on 1 January.",
+    "url": "https://www.a-star.edu.sg/scholarships/scholarships/astar-international-fellowship"
+   },
+   "deadline": {
+    "quote": "Opens on 1 January. Closes on 1 April.",
+    "url": "https://www.a-star.edu.sg/scholarships/scholarships/astar-international-fellowship"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "The A*STAR International Fellowship (AIF) is a prestigious scholarship designed to support early-career researchers in advancing their careers in research and innovation.",
+    "url": "https://www.a-star.edu.sg/scholarships/scholarships/astar-international-fellowship"
+   },
+   "eligibility": {
+    "quote": "Students must be either a matriculated or newly enrolled PhD students at the collaborating university.",
+    "url": "https://www.a-star.edu.sg/scholarships/home/faqs"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-hong-kong-phd-fellowship-scheme-hkust",
+  "programme_id": "fellowship-hong-kong-phd-fellowship-scheme-hkust",
+  "official_url": "https://fytgs.hkust.edu.hk/scholarships/hong-kong-phd-fellowship-scheme",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application for 2027/28 Hong Kong PhD Fellowship Scheme is now closed.",
+    "url": "https://fytgs.hkust.edu.hk/scholarships/hong-kong-phd-fellowship-scheme"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-hong-kong-phd-fellowship-scheme-polyu",
+  "programme_id": "fellowship-hong-kong-phd-fellowship-scheme-polyu",
+  "official_url": "https://www.polyu.edu.hk/gs/prospective-students/fellowship-scholarship-schemes/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.polyu.edu.hk/study/pg/research-postgraduate",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Deadline: 30 Apr 2027.",
+    "url": "https://www.polyu.edu.hk/study/pg/research-postgraduate"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://www.polyu.edu.hk/study/pg/research-postgraduate"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.polyu.edu.hk/study/pg/research-postgraduate"
+   },
+   "opening_date": {
+    "quote": "Application Deadline: 30 Apr 2027.",
+    "url": "https://www.polyu.edu.hk/study/pg/research-postgraduate"
+   },
+   "deadline": {
+    "quote": "Application Deadline: 30 Apr 2027.",
+    "url": "https://www.polyu.edu.hk/study/pg/research-postgraduate"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Check the admission requirements and supporting documents needed by the respective Department/ School.",
+    "url": "https://www.polyu.edu.hk/gs/prospective-students/how-to-apply/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-impa-summer-postdoctoral-program",
+  "programme_id": "fellowship-impa-summer-postdoctoral-program",
+  "official_url": "https://impa.br/post-doctorate/?lang=en",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Summer Postdoctoral Program aims to promote scientific exchange between mathematicians from Brazil and other countries.",
+    "url": "https://impa.br/post-doctorate/?lang=en"
+   },
+   "programme_name": {
+    "quote": "IMPA Summer Postdoctoral Program",
+    "url": "https://impa.br/post-doctorate/?lang=en"
+   },
+   "organizer": {
+    "quote": "IMPA",
+    "url": "https://impa.br/post-doctorate/?lang=en"
+   },
+   "official_url": {
+    "quote": "https://impa.br/post-doctorate/?lang=en",
+    "url": "https://impa.br/post-doctorate/?lang=en"
+   },
+   "application_url": {
+    "quote": "Postdoctoral fellow Summer 2027 Postdoctoral Program IMPA is accepting applications for the Summer 2027 Postdoctoral Program through November 3.",
+    "url": "https://impa.br/vaga/postdoctoral-program-summer-2026-2/?lang=en"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ellis-phd-postdoc-program",
+  "programme_id": "fellowship-ellis-phd-postdoc-program",
+  "official_url": "https://ellis.eu/research/phd-postdoc/phd-postdoc-program-details",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://ellis.eu/research/phd-postdoc/phd-postdoc-faq",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "students who started on May 15 or later can apply in the next round with the application deadline).",
+    "url": "https://ellis.eu/research/phd-postdoc/phd-postdoc-faq"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "students who started on May 15 or later can apply in the next round with the application deadline).",
+    "url": "https://ellis.eu/research/phd-postdoc/phd-postdoc-faq"
+   },
+   "deadline": {
+    "quote": "students who started on May 15 or later can apply in the next round with the application deadline).",
+    "url": "https://ellis.eu/research/phd-postdoc/phd-postdoc-faq"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "ELLIS fosters international collaboration across domains, connecting top researchers while investing in the next generation of AI talent.",
+    "url": "https://ellis.eu/research/phd-postdoc/phd-postdoc-faq"
+   },
+   "eligibility": {
+    "quote": "New students must be accepted to the degree granting university in addition to being accepted as an ELLIS student (i.e., the acceptance to the ELLIS PhD program is a conditional accept).",
+    "url": "https://ellis.eu/research/phd-postdoc/phd-postdoc-faq"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-edinburgh-cdt-in-machine-learning-systems",
+  "programme_id": "fellowship-edinburgh-cdt-in-machine-learning-systems",
+  "official_url": "https://informatics.ed.ac.uk/cdt-in-machine-learning-systems",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Round 2 applications (Home students on student-led projects) are open on a rolling basis until 15 March 2027.",
+    "url": "https://informatics.ed.ac.uk/cdt-in-machine-learning-systems"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Round 2 applications (Home students on student-led projects) are open on a rolling basis until 15 March 2027.",
+    "url": "https://informatics.ed.ac.uk/cdt-in-machine-learning-systems"
+   },
+   "deadline": {
+    "quote": "Round 2 applications (Home students on student-led projects) are open on a rolling basis until 15 March 2027.",
+    "url": "https://informatics.ed.ac.uk/cdt-in-machine-learning-systems"
+   },
+   "funding": {
+    "quote": "The TechFirst Doctoral Phase 2 funding provided by the UK Government allows Home students (as defined by UKRI) starting in September 2027, to receive an enhanced doctoral stipend of \u00a330,000 for 2027/28 (to be updated annually by the EPSRC).",
+    "url": "https://informatics.ed.ac.uk/cdt-in-machine-learning-systems/apply/funding-details"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Round 1 applications (International students on student-led projects) are closed.",
+    "url": "https://informatics.ed.ac.uk/cdt-in-machine-learning-systems"
+   },
+   "eligibility": {
+    "quote": "Company-linked projects have various deadlines for application and eligibility criteria (Home and/or International).",
+    "url": "https://informatics.ed.ac.uk/cdt-in-machine-learning-systems"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-lise-meitner-excellence-program",
+  "programme_id": "fellowship-lise-meitner-excellence-program",
+  "official_url": "https://www.mpg.de/lise-meitner-excellence-program",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://www.mpg.de/11963177/faqs-to-lise-meitner-excellence-program",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applicants may upload the host letter to their application within the application deadline, or they can submit it separately at the latest on June 30th 2026 23:59 CET.",
+    "url": "https://www.mpg.de/11963177/faqs-to-lise-meitner-excellence-program"
+   },
+   "last_deadline": {
+    "quote": "Applicants may upload the host letter to their application within the application deadline, or they can submit it separately at the latest on June 30th 2026 23:59 CET.",
+    "url": "https://www.mpg.de/11963177/faqs-to-lise-meitner-excellence-program"
+   },
+   "programme_name": {
+    "quote": "Lise Meitner Excellence Program",
+    "url": "https://www.mpg.de/11963177/faqs-to-lise-meitner-excellence-program"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.mpg.de/11963177/faqs-to-lise-meitner-excellence-program"
+   },
+   "official_url": {
+    "quote": "https://www.mpg.de/11963177/faqs-to-lise-meitner-excellence-program",
+    "url": "https://www.mpg.de/11963177/faqs-to-lise-meitner-excellence-program"
+   },
+   "eligibility": {
+    "quote": "All women scientists with a doctorate/PhD \u2013 regardless of their nationality or current residency \u2013 are eligible to apply.",
+    "url": "https://www.mpg.de/11963177/faqs-to-lise-meitner-excellence-program"
+   },
+   "application_url": {
+    "quote": "B. Application process",
+    "url": "https://www.mpg.de/11963177/faqs-to-lise-meitner-excellence-program"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-cwi-constance-van-eeden-phd-fellowship",
+  "programme_id": "fellowship-cwi-constance-van-eeden-phd-fellowship",
+  "official_url": "https://www.cwi.nl/en/jobs/constance-van-eeden-phd-fellowship/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Constance van Eeden PhD Fellowship.",
+    "url": "https://www.cwi.nl/en/jobs/constance-van-eeden-phd-fellowship/"
+   },
+   "programme_name": {
+    "quote": "CWI Constance van Eeden PhD Fellowship",
+    "url": "https://www.cwi.nl/en/jobs/constance-van-eeden-phd-fellowship/"
+   },
+   "organizer": {
+    "quote": "CWI",
+    "url": "https://www.cwi.nl/en/jobs/constance-van-eeden-phd-fellowship/"
+   },
+   "official_url": {
+    "quote": "https://www.cwi.nl/en/jobs/constance-van-eeden-phd-fellowship/",
+    "url": "https://www.cwi.nl/en/jobs/constance-van-eeden-phd-fellowship/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-jsps-invitational-fellowships-for-research-in-japan",
+  "programme_id": "fellowship-jsps-invitational-fellowships-for-research-in-japan",
+  "official_url": "https://www.jsps.go.jp/english/e-inv/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Promoting Gender Equality in JSPS Programs.",
+    "url": "https://www.jsps.go.jp/english/e-inv/"
+   },
+   "programme_name": {
+    "quote": "JSPS Invitational Fellowships for Research in Japan",
+    "url": "https://www.jsps.go.jp/english/e-inv/"
+   },
+   "organizer": {
+    "quote": "JSPS",
+    "url": "https://www.jsps.go.jp/english/e-inv/"
+   },
+   "official_url": {
+    "quote": "https://www.jsps.go.jp/english/e-inv/",
+    "url": "https://www.jsps.go.jp/english/e-inv/"
+   },
+   "application_url": {
+    "quote": "Application Guidelines",
+    "url": "https://www.jsps.go.jp/english/e-inv/application/guideline.html"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-jsps-bridge-fellowship-program",
+  "programme_id": "fellowship-jsps-bridge-fellowship-program",
+  "official_url": "https://www.jsps.go.jp/english/e-plaza/bridge/index.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Promoting Gender Equality in JSPS Programs.",
+    "url": "https://www.jsps.go.jp/english/e-plaza/bridge/index.html"
+   },
+   "programme_name": {
+    "quote": "JSPS BRIDGE Fellowship Program",
+    "url": "https://www.jsps.go.jp/english/e-plaza/bridge/index.html"
+   },
+   "organizer": {
+    "quote": "JSPS",
+    "url": "https://www.jsps.go.jp/english/e-plaza/bridge/index.html"
+   },
+   "official_url": {
+    "quote": "https://www.jsps.go.jp/english/e-plaza/bridge/index.html",
+    "url": "https://www.jsps.go.jp/english/e-plaza/bridge/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-aisg-phd-fellowship-programme",
+  "programme_id": "fellowship-aisg-phd-fellowship-programme",
+  "official_url": "https://aisingapore.org/research/phd-fellowship-programme/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Closing Date of Nomination: 22 October 2026, 5:00 PM SGT.",
+    "url": "https://aisingapore.org/research/phd-fellowship-programme/"
+   },
+   "last_deadline": {
+    "quote": "Closing Date of Nomination: 22 October 2026, 5:00 PM SGT.",
+    "url": "https://aisingapore.org/research/phd-fellowship-programme/"
+   },
+   "programme_name": {
+    "quote": "AISG PhD Fellowship Programme",
+    "url": "https://aisingapore.org/research/phd-fellowship-programme/"
+   },
+   "organizer": {
+    "quote": "AI Singapore",
+    "url": "https://aisingapore.org/research/phd-fellowship-programme/"
+   },
+   "official_url": {
+    "quote": "https://aisingapore.org/research/phd-fellowship-programme/",
+    "url": "https://aisingapore.org/research/phd-fellowship-programme/"
+   },
+   "funding": {
+    "quote": "A competitive stipend of up to S$6,700 monthly, on top of other allowances and full tuition fees, support up to four years of studies at Singapore-based AUs.",
+    "url": "https://aisingapore.org/research/phd-fellowship-programme/"
+   },
+   "eligibility": {
+    "quote": "Interested applicants intending to pursue a Full-time PhD and existing PhD candidates (must be 2 years or less into PhD) in Singapore-based AUs.",
+    "url": "https://aisingapore.org/research/phd-fellowship-programme/"
+   },
+   "application_url": {
+    "quote": "Application Form (For Reference Only)",
+    "url": "https://aisingapore.org/wp-content/uploads/2026/09/1-AISG-Research-PhD-Application-Form_v2-For-Reference.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-eth-zurich-doctoral-programme-computer-science",
+  "programme_id": "fellowship-eth-zurich-doctoral-programme-computer-science",
+  "official_url": "https://inf.ethz.ch/doctorate.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Located in one of Europe's most attractive cities, ETH offers two doctorate programs geared towards quality education and numerous career opportunities.",
+    "url": "https://inf.ethz.ch/doctorate.html"
+   },
+   "programme_name": {
+    "quote": "ETH Zurich Doctoral Programme Computer Science",
+    "url": "https://inf.ethz.ch/doctorate.html"
+   },
+   "organizer": {
+    "quote": "ETH Zurich",
+    "url": "https://inf.ethz.ch/doctorate.html"
+   },
+   "official_url": {
+    "quote": "https://inf.ethz.ch/doctorate.html",
+    "url": "https://inf.ethz.ch/doctorate.html"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-epfl-doctoral-program-in-computer-science-edic",
+  "programme_id": "fellowship-epfl-doctoral-program-in-computer-science-edic",
+  "official_url": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "A second, smaller round of admission is available mainly for local applicants, with a deadline on April 15.",
+    "url": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/edic-computer-and-communication-sciences/edic-how-to-apply/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/edic-computer-and-communication-sciences/edic-how-to-apply/"
+   },
+   "opening_date": {
+    "quote": "A second, smaller round of admission is available mainly for local applicants, with a deadline on April 15.",
+    "url": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/"
+   },
+   "deadline": {
+    "quote": "A second, smaller round of admission is available mainly for local applicants, with a deadline on April 15.",
+    "url": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Students collaborate with internationally recognized, award-winning faculty and benefit from the vibrant intellectual environment, the generous resources, and the exceptional network of academic and industrial partners.",
+    "url": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/"
+   },
+   "eligibility": {
+    "quote": "Check out the specific requirements and application details on the how to apply webpage.",
+    "url": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints",
+  "official_url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply now. Applications close on Monday 11 January 2027 at 12 noon..",
+    "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
+   },
+   "opening_date": {
+    "quote": "Apply now. Applications close on Monday 11 January 2027 at 12 noon..",
+    "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
+   },
+   "deadline": {
+    "quote": "Apply now. Applications close on Monday 11 January 2027 at 12 noon..",
+    "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
+   },
+   "funding": {
+    "quote": "A tax-free stipend of \u00a321,805 (for 2026/27 entry) per year for your living costs (pro rata for part-time postgraduate researchers), which is paid to you in regular instalments.",
+    "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "We collaborate worldwide and build partnerships that tackle global challenges.",
+    "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-sustainable-understandable-agri-food-systems-transformed-by-artificial-intelligence-sustain",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-sustainable-understandable-agri-food-systems-transformed-by-artificial-intelligence-sustain",
+  "official_url": "https://www.sustain-cdt.ai/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline: 12:00 (midday), Monday, 4th January 2027.",
+    "url": "https://www.sustain-cdt.ai/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Deadline: 12:00 (midday), Monday, 4th January 2027.",
+    "url": "https://www.sustain-cdt.ai/"
+   },
+   "deadline": {
+    "quote": "Deadline: 12:00 (midday), Monday, 4th January 2027.",
+    "url": "https://www.sustain-cdt.ai/"
+   },
+   "funding": {
+    "quote": "NEW: Eligible Home-fee students joining SUSTAIN in 2027 are expected to receive an enhanced tax-free stipend of up to \u00a330,000 per year through the UK Government\u2019s TechFirst programme, subject to final funding confirmation.",
+    "url": "https://www.sustain-cdt.ai/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Both home and international students must be resident in the UK for the majority of their studies and any time spent overseas should be for the purposes of fieldwork/long-term attachment.",
+    "url": "https://www.sustain-cdt.ai/how-to-apply"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-responsible-and-trustworthy-in-the-world-natural-language-processing",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-responsible-and-trustworthy-in-the-world-natural-language-processing",
+  "official_url": "https://responsiblenlp.org/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Partners will offer students project challenges, placements and internships, and will also participate in a new community of practice around responsible NLP.",
+    "url": "https://responsiblenlp.org/"
+   },
+   "programme_name": {
+    "quote": "UKRI AI Centre for Doctoral Training in Responsible and Trustworthy in-the-world Natural Language Processing",
+    "url": "https://responsiblenlp.org/"
+   },
+   "organizer": {
+    "quote": "UKRI",
+    "url": "https://responsiblenlp.org/"
+   },
+   "official_url": {
+    "quote": "https://responsiblenlp.org/",
+    "url": "https://responsiblenlp.org/"
+   },
+   "eligibility": {
+    "quote": "Our CDT has five core skills domains that represent the skills needed to ensure NLP systems are responsibly designed, deployed and overseen, and trusted by citizens and societies.",
+    "url": "https://responsiblenlp.org/"
+   },
+   "application_url": {
+    "quote": "Application timeline",
+    "url": "https://responsiblenlp.org/application-timeline/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-sustainability",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-sustainability",
+  "official_url": "https://www.sustai.info/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.sustai.info/how-to-apply/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application deadline: Tuesday 26 January 2027.",
+    "url": "https://www.sustai.info/how-to-apply/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Application deadline: Tuesday 26 January 2027.",
+    "url": "https://www.sustai.info/how-to-apply/"
+   },
+   "deadline": {
+    "quote": "Application deadline: Tuesday 26 January 2027.",
+    "url": "https://www.sustai.info/how-to-apply/"
+   },
+   "funding": {
+    "quote": "\u00a324,500 per year, which is \u00a33,000 above the standard UKRI doctoral stipend.",
+    "url": "https://www.sustai.info/how-to-apply/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Applicants will normally need at least a UK 2:1 undergraduate or master\u2019s degree, or an equivalent international qualification, in an area relevant to their proposed research.",
+    "url": "https://www.sustai.info/how-to-apply/"
+   },
+   "eligibility": {
+    "quote": "Eligible support may include funding through the UKRI Disabled Students\u2019 Allowances scheme >>.",
+    "url": "https://www.sustai.info/how-to-apply/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-citizen-centred-artificial-intelligence",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-citizen-centred-artificial-intelligence",
+  "official_url": "https://www.northumbria.ac.uk/about-us/our-schools/school-of-computer-science/citizen-centred-artificial-intelligence/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Northumbria University is proud to offer a range of Professional, Statutory and Regulatory Body (PSRB) approved & accredited courses and programmes.",
+    "url": "https://www.northumbria.ac.uk/about-us/our-schools/school-of-computer-science/citizen-centred-artificial-intelligence/"
+   },
+   "programme_name": {
+    "quote": "UKRI AI Centre for Doctoral Training in Citizen-Centred Artificial Intelligence",
+    "url": "https://www.northumbria.ac.uk/about-us/our-schools/school-of-computer-science/citizen-centred-artificial-intelligence/"
+   },
+   "organizer": {
+    "quote": "UKRI",
+    "url": "https://www.northumbria.ac.uk/about-us/our-schools/school-of-computer-science/citizen-centred-artificial-intelligence/"
+   },
+   "official_url": {
+    "quote": "https://www.northumbria.ac.uk/about-us/our-schools/school-of-computer-science/citizen-centred-artificial-intelligence/",
+    "url": "https://www.northumbria.ac.uk/about-us/our-schools/school-of-computer-science/citizen-centred-artificial-intelligence/"
+   },
+   "eligibility": {
+    "quote": "Northumbria University\u2019s UKRI AI Centre for Doctoral Training in Citizen-Centred Artificial Intelligence (CCAI) is funded until 2032 by UKRI grant EP/Y030729/1.",
+    "url": "https://www.northumbria.ac.uk/about-us/our-schools/school-of-computer-science/citizen-centred-artificial-intelligence/"
+   },
+   "application_url": {
+    "quote": "Application Guides",
+    "url": "https://www.northumbria.ac.uk/study-at-northumbria/guides/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-practice-oriented-artificial-intelligence-pro-ai",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-practice-oriented-artificial-intelligence-pro-ai",
+  "official_url": "https://www.bristol.ac.uk/cdt/practice-oriented-ai/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "2nd round deadline: 26 February 2027 (Home fee status applications only).",
+    "url": "https://www.bristol.ac.uk/cdt/practice-oriented-ai/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "2nd round deadline: 26 February 2027 (Home fee status applications only).",
+    "url": "https://www.bristol.ac.uk/cdt/practice-oriented-ai/"
+   },
+   "deadline": {
+    "quote": "2nd round deadline: 26 February 2027 (Home fee status applications only).",
+    "url": "https://www.bristol.ac.uk/cdt/practice-oriented-ai/"
+   },
+   "funding": {
+    "quote": "Applicants who have International fee status are welcome to apply for the small number of international studentships available but will receive the standard UKRI stipend (\u00a321,805 in 2026/27) + \u00a33,385 enhancement, payment of tuition fees and a training allowance to attend research events.",
+    "url": "https://www.bristol.ac.uk/cdt/practice-oriented-ai/funding/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Due to the exceptionally high volume of international fee status applications received in Round 1, we are unable to accept any further applications for international studentships.",
+    "url": "https://www.bristol.ac.uk/cdt/practice-oriented-ai/"
+   },
+   "eligibility": {
+    "quote": "Applicants must hold/achieve a minimum of an upper-second class honours degree (or international equivalent) in a relevant discipline.",
+    "url": "https://www.bristol.ac.uk/cdt/practice-oriented-ai/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-decision-making-for-complex-systems",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-decision-making-for-complex-systems",
+  "official_url": "https://www.ai-decisions-cdt.ac.uk/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://www.ai-decisions-cdt.ac.uk/apply/",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application deadline: December 4, 2026.",
+    "url": "https://www.ai-decisions-cdt.ac.uk/apply/"
+   },
+   "last_deadline": {
+    "quote": "Application deadline: December 4, 2026.",
+    "url": "https://www.ai-decisions-cdt.ac.uk/apply/"
+   },
+   "programme_name": {
+    "quote": "UKRI AI Centre for Doctoral Training in Decision Making for Complex Systems",
+    "url": "https://www.ai-decisions-cdt.ac.uk/apply/"
+   },
+   "organizer": {
+    "quote": "UKRI",
+    "url": "https://www.ai-decisions-cdt.ac.uk/apply/"
+   },
+   "official_url": {
+    "quote": "https://www.ai-decisions-cdt.ac.uk/apply/",
+    "url": "https://www.ai-decisions-cdt.ac.uk/apply/"
+   },
+   "funding": {
+    "quote": "The UKRI AI CDT in Decision Making for Complex Systems is part of the TechExpert pilot, offering stipends of \u00a330,000 for students eligible for home fee status.",
+    "url": "https://www.ai-decisions-cdt.ac.uk/apply/"
+   },
+   "eligibility": {
+    "quote": "The UKRI AI CDT in Decision Making for Complex Systems is part of the TechExpert pilot, offering stipends of \u00a330,000 for students eligible for home fee status.",
+    "url": "https://www.ai-decisions-cdt.ac.uk/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-dependable-and-deployable-artificial-intelligence-for-robotics-d2air",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-dependable-and-deployable-artificial-intelligence-for-robotics-d2air",
+  "official_url": "https://www.cdt-d2air.uk/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The UKRI AI Centre for Doctoral Training in Dependable and Deployable AI for Robotics ( CDT-D2AIR) is a 4-year PhD training programme jointly offered by Heriot-Watt University and the University of Edinburgh.",
+    "url": "https://www.cdt-d2air.uk/"
+   },
+   "programme_name": {
+    "quote": "UKRI AI Centre for Doctoral Training in Dependable and Deployable Artificial Intelligence for Robotics (D2AIR)",
+    "url": "https://www.cdt-d2air.uk/"
+   },
+   "organizer": {
+    "quote": "UKRI",
+    "url": "https://www.cdt-d2air.uk/"
+   },
+   "official_url": {
+    "quote": "https://www.cdt-d2air.uk/",
+    "url": "https://www.cdt-d2air.uk/"
+   },
+   "eligibility": {
+    "quote": "While AI methods are finding increasing adoption within robotics, much of this technology was not originally designed with safety and other important human-centred requirements in mind.",
+    "url": "https://www.cdt-d2air.uk/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-biomedical-innovation",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-biomedical-innovation",
+  "official_url": "https://ai4bi-cdt.ed.ac.uk/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply by 20 January if you'd like to join our CDT in September 2027.",
+    "url": "https://ai4bi-cdt.ed.ac.uk/"
+   },
+   "application": {
+    "quote": "Find out more and apply",
+    "url": "https://ai4bi-cdt.ed.ac.uk/join-our-cdt-0"
+   },
+   "application_url": {
+    "quote": "Find out more and apply",
+    "url": "https://ai4bi-cdt.ed.ac.uk/join-our-cdt-0"
+   },
+   "opening_date": {
+    "quote": "Apply by 20 January if you'd like to join our CDT in September 2027.",
+    "url": "https://ai4bi-cdt.ed.ac.uk/"
+   },
+   "deadline": {
+    "quote": "Apply by 20 January if you'd like to join our CDT in September 2027.",
+    "url": "https://ai4bi-cdt.ed.ac.uk/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Funding has open eligibility regardless of your nationality and domicile.",
+    "url": "https://ai4bi-cdt.ed.ac.uk/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-environment-intelligent-earth",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-environment-intelligent-earth",
+  "official_url": "https://intelligent-earth.ox.ac.uk/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://intelligent-earth.ox.ac.uk/how-apply",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The application deadline for the September 2027 entry is 12:00 midday UK time on Wednesday 6 January 2027.",
+    "url": "https://intelligent-earth.ox.ac.uk/how-apply"
+   },
+   "application": {
+    "quote": "secure online graduate application form",
+    "url": "https://intelligent-earth.ox.ac.uk/how-apply"
+   },
+   "application_url": {
+    "quote": "secure online graduate application form",
+    "url": "https://intelligent-earth.ox.ac.uk/how-apply"
+   },
+   "opening_date": {
+    "quote": "The application deadline for the September 2027 entry is 12:00 midday UK time on Wednesday 6 January 2027.",
+    "url": "https://intelligent-earth.ox.ac.uk/how-apply"
+   },
+   "deadline": {
+    "quote": "The application deadline for the September 2027 entry is 12:00 midday UK time on Wednesday 6 January 2027.",
+    "url": "https://intelligent-earth.ox.ac.uk/how-apply"
+   },
+   "funding": {
+    "quote": "Intelligent Earth is part of the UK TechFirst Programme offering enhanced stipend of \u00a330,000 per year for students eligible for home fee status.",
+    "url": "https://intelligent-earth.ox.ac.uk/how-apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "These include risks to fairness and CDT culture, as restricting the scheme to a single cohort of home-fee eligible students will introduce inequities between cohorts and international students.",
+    "url": "https://intelligent-earth.ox.ac.uk/how-apply"
+   },
+   "eligibility": {
+    "quote": "Intelligent Earth is part of the UK TechFirst Programme offering enhanced stipend of \u00a330,000 per year for students eligible for home fee status.",
+    "url": "https://intelligent-earth.ox.ac.uk/how-apply"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-digital-media-inclusion",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-digital-media-inclusion",
+  "official_url": "https://www.surrey.ac.uk/artificial-intelligence/cdt",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications deadline: 18 December 2026.",
+    "url": "https://www.surrey.ac.uk/artificial-intelligence/cdt"
+   },
+   "application": {
+    "quote": "How to apply",
+    "url": "https://www.surrey.ac.uk/apply/undergraduate"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://www.surrey.ac.uk/apply/undergraduate"
+   },
+   "opening_date": {
+    "quote": "Applications deadline: 18 December 2026.",
+    "url": "https://www.surrey.ac.uk/artificial-intelligence/cdt"
+   },
+   "deadline": {
+    "quote": "Applications deadline: 18 December 2026.",
+    "url": "https://www.surrey.ac.uk/artificial-intelligence/cdt"
+   },
+   "funding": {
+    "quote": "Through fully funded PhD study, supported by UK Research and Innovation (UKRI), our researchers bring together AI, creativity and inclusive design to tackle real-world challenges and work with industry, communities and wider society.",
+    "url": "https://www.surrey.ac.uk/artificial-intelligence/cdt"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "International engagement In the community Equality, diversity and inclusion Sustainability Teaching innovations.",
+    "url": "https://www.surrey.ac.uk/artificial-intelligence/cdt"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-natural-language-processing",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-natural-language-processing",
+  "official_url": "https://informatics.ed.ac.uk/ukri-cdt-in-natural-language-processing",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We aim is to equip students with the fundamental skills for advanced research in NLP and language science, giving them foundations in: linguistics, machine learning, statistics, algorithms, programming, working with other modalities such as vision and design, ethics, and responsible innovation as they apply to NLP systems.",
+    "url": "https://informatics.ed.ac.uk/ukri-cdt-in-natural-language-processing"
+   },
+   "programme_name": {
+    "quote": "UKRI AI Centre for Doctoral Training in Natural Language Processing",
+    "url": "https://informatics.ed.ac.uk/ukri-cdt-in-natural-language-processing"
+   },
+   "organizer": {
+    "quote": "University of Edinburgh",
+    "url": "https://informatics.ed.ac.uk/ukri-cdt-in-natural-language-processing"
+   },
+   "official_url": {
+    "quote": "https://informatics.ed.ac.uk/ukri-cdt-in-natural-language-processing",
+    "url": "https://informatics.ed.ac.uk/ukri-cdt-in-natural-language-processing"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-accountable-responsible-and-transparent-ai",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-accountable-responsible-and-transparent-ai",
+  "official_url": "https://cdt-art-ai.ac.uk/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-machine-intelligence-for-nano-electronic-devices-and-systems",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-machine-intelligence-for-nano-electronic-devices-and-systems",
+  "official_url": "https://www.mindscdt.southampton.ac.uk/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The programme brings together expertise in machine intelligence and nanoelectronic devices and systems, combining AI algorithm development with the materials science, device physics and fabrication engineering needed to make that intelligence work in sensors, semiconductor systems and connected devices.",
+    "url": "https://www.mindscdt.southampton.ac.uk/"
+   },
+   "programme_name": {
+    "quote": "UKRI AI Centre for Doctoral Training in Machine Intelligence for Nano- Electronic Devices and Systems",
+    "url": "https://www.mindscdt.southampton.ac.uk/"
+   },
+   "organizer": {
+    "quote": "UKRI",
+    "url": "https://www.mindscdt.southampton.ac.uk/"
+   },
+   "official_url": {
+    "quote": "https://www.mindscdt.southampton.ac.uk/",
+    "url": "https://www.mindscdt.southampton.ac.uk/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-biomedical-artificial-intelligence",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-biomedical-artificial-intelligence",
+  "official_url": "https://informatics.ed.ac.uk/ukri-cdt-in-biomedical-ai",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply by 13:00 (UK time) on 20 January 2027.",
+    "url": "https://informatics.ed.ac.uk/ukri-cdt-in-biomedical-ai"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Apply by 13:00 (UK time) on 20 January 2027.",
+    "url": "https://informatics.ed.ac.uk/ukri-cdt-in-biomedical-ai"
+   },
+   "deadline": {
+    "quote": "Apply by 13:00 (UK time) on 20 January 2027.",
+    "url": "https://informatics.ed.ac.uk/ukri-cdt-in-biomedical-ai"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-study-of-environmental-risks",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-study-of-environmental-risks",
+  "official_url": "https://ai4er-cdt.esc.cam.ac.uk/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-safe-and-trusted-artificial-intelligence",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-safe-and-trusted-artificial-intelligence",
+  "official_url": "https://www.kcl.ac.uk/informatics/research/safe-trusted-ai",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "UKRI AI Centre for Doctoral Training in Safe and Trusted Artificial Intelligence",
+    "url": "https://www.kcl.ac.uk/informatics/research/safe-trusted-ai"
+   },
+   "organizer": {
+    "quote": "UKRI",
+    "url": "https://www.kcl.ac.uk/informatics/research/safe-trusted-ai"
+   },
+   "official_url": {
+    "quote": "https://www.kcl.ac.uk/informatics/research/safe-trusted-ai",
+    "url": "https://www.kcl.ac.uk/informatics/research/safe-trusted-ai"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-artificial-intelligence-for-medical-diagnosis-and-care",
+  "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-artificial-intelligence-for-medical-diagnosis-and-care",
+  "official_url": "https://ai-medical.leeds.ac.uk/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "UKRI AI Centre for Doctoral Training in Artificial Intelligence for Medical Diagnosis and Care",
+    "url": "https://ai-medical.leeds.ac.uk/"
+   },
+   "organizer": {
+    "quote": "University of Leeds",
+    "url": "https://ai-medical.leeds.ac.uk/"
+   },
+   "official_url": {
+    "quote": "https://ai-medical.leeds.ac.uk/",
+    "url": "https://ai-medical.leeds.ac.uk/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-biology-maths-ai-and-physics",
+  "programme_id": "fellowship-imprs-for-biology-maths-ai-and-physics",
+  "official_url": "https://imprs.mpi-cbg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Ramesh, a PhD student in the group of Alex von Appen, was invited to this prestigous program that program brings together around 70 Nobel Laureates and young scientists across disciplines.",
+    "url": "https://imprs.mpi-cbg.de/"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Biology, Maths, AI, and Physics",
+    "url": "https://imprs.mpi-cbg.de/"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://imprs.mpi-cbg.de/"
+   },
+   "official_url": {
+    "quote": "https://imprs.mpi-cbg.de/",
+    "url": "https://imprs.mpi-cbg.de/"
+   },
+   "application_url": {
+    "quote": "Application & Admissions Info",
+    "url": "https://imprs.mpi-cbg.de/3757/application-admissions"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-quantum-dynamics-and-control",
+  "programme_id": "fellowship-imprs-for-quantum-dynamics-and-control",
+  "official_url": "https://www.imprs-pks.mpg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "On these pages you may find further information about the PhD projects we offer, the investigators affiliated with the school and the varied opportunities made available to our students over the course of the PhD programme.",
+    "url": "https://www.imprs-pks.mpg.de/"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Quantum Dynamics and Control",
+    "url": "https://www.imprs-pks.mpg.de/"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.imprs-pks.mpg.de/"
+   },
+   "official_url": {
+    "quote": "https://www.imprs-pks.mpg.de/",
+    "url": "https://www.imprs-pks.mpg.de/"
+   },
+   "eligibility": {
+    "quote": "Applications, which are received biannually, are open to talented and motivated students regardless of nationality.",
+    "url": "https://www.imprs-pks.mpg.de/"
+   },
+   "application_url": {
+    "quote": "Application procedure",
+    "url": "https://www.imprs-pks.mpg.de/application/application-procedure"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-biology-and-computation",
+  "programme_id": "fellowship-imprs-for-biology-and-computation",
+  "official_url": "https://www.molgen.mpg.de/en/imprs",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications open every autumn.",
+    "url": "https://www.molgen.mpg.de/en/imprs"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "All of our doctoral candidates who join IMPRS-BAC faculty groups receive a contract or stipend providing them with sufficient funds to live on in Berlin.",
+    "url": "https://www.molgen.mpg.de/en/imprs"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "The International Max Planck Research School for Biology and Computation (IMPRS-BAC) is a graduate program offering comprehensive education and hands-on experience in both experimental molecular biology and data analysis.",
+    "url": "https://www.molgen.mpg.de/en/imprs"
+   },
+   "eligibility": {
+    "quote": "As a rule, you must hold or anticipate receiving a university Master\u2019s degree or equivalent in a relevant subject (e.g., molecular biology, bioinformatics, biochemistry, mathematics, physics, biotechnology, medicine).",
+    "url": "https://www.molgen.mpg.de/en/imprs"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-on-elementary-particle-physics",
+  "programme_id": "fellowship-imprs-on-elementary-particle-physics",
+  "official_url": "https://www.mpp.mpg.de/en/studying-and-working/imprs-phd-studies",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The program lasts three years and is open to students of all nationalities.",
+    "url": "https://www.mpp.mpg.de/en/studying-and-working/imprs-phd-studies"
+   },
+   "programme_name": {
+    "quote": "IMPRS on Elementary Particle Physics",
+    "url": "https://www.mpp.mpg.de/en/studying-and-working/imprs-phd-studies"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.mpp.mpg.de/en/studying-and-working/imprs-phd-studies"
+   },
+   "official_url": {
+    "quote": "https://www.mpp.mpg.de/en/studying-and-working/imprs-phd-studies",
+    "url": "https://www.mpp.mpg.de/en/studying-and-working/imprs-phd-studies"
+   },
+   "eligibility": {
+    "quote": "The program lasts three years and is open to students of all nationalities.",
+    "url": "https://www.mpp.mpg.de/en/studying-and-working/imprs-phd-studies"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-systems-and-process-engineering-for-a-sustainable-chemical-production",
+  "programme_id": "fellowship-imprs-for-systems-and-process-engineering-for-a-sustainable-chemical-production",
+  "official_url": "https://www.mpi-magdeburg.mpg.de/imprs",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Ernst Dieter Gilles Postdoctoral Fellowship.",
+    "url": "https://www.mpi-magdeburg.mpg.de/imprs"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Systems and Process Engineering for a Sustainable Chemical Production",
+    "url": "https://www.mpi-magdeburg.mpg.de/imprs"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.mpi-magdeburg.mpg.de/imprs"
+   },
+   "official_url": {
+    "quote": "https://www.mpi-magdeburg.mpg.de/imprs",
+    "url": "https://www.mpi-magdeburg.mpg.de/imprs"
+   },
+   "application_url": {
+    "quote": "Application for PhD studies",
+    "url": "https://www.mpi-magdeburg.mpg.de/1452752/application"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-precision-tests-of-fundamental-symmetries",
+  "programme_id": "fellowship-imprs-for-precision-tests-of-fundamental-symmetries",
+  "official_url": "https://www.mpi-hd.mpg.de/imprs-ptfs/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://www.mpi-hd.mpg.de/imprs-ptfs/application.html",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Deadline is November 1st.",
+    "url": "https://www.mpi-hd.mpg.de/imprs-ptfs/application.html"
+   },
+   "last_deadline": {
+    "quote": "Deadline is November 1st.",
+    "url": "https://www.mpi-hd.mpg.de/imprs-ptfs/application.html"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Precision Tests of Fundamental Symmetries",
+    "url": "https://www.mpi-hd.mpg.de/imprs-ptfs/application.html"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.mpi-hd.mpg.de/imprs-ptfs/application.html"
+   },
+   "official_url": {
+    "quote": "https://www.mpi-hd.mpg.de/imprs-ptfs/application.html",
+    "url": "https://www.mpi-hd.mpg.de/imprs-ptfs/application.html"
+   },
+   "eligibility": {
+    "quote": "Please note the admission requirements for acceptance to the doctoral programme specified here.",
+    "url": "https://www.mpi-hd.mpg.de/imprs-ptfs/application.html"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-gravity-at-the-extreme-from-theory-to-observation",
+  "programme_id": "fellowship-imprs-for-gravity-at-the-extreme-from-theory-to-observation",
+  "official_url": "https://imprs.aei.mpg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "fellowship-imprs-for-ultrafast-imaging-and-structural-dynamics",
+  "programme_id": "fellowship-imprs-for-ultrafast-imaging-and-structural-dynamics",
+  "official_url": "https://www.mpsd.mpg.de/imprs",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://www.mpsd.mpg.de/imprs-ufast/apply",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application deadline: 6th November 2026.",
+    "url": "https://www.mpsd.mpg.de/imprs-ufast/apply"
+   },
+   "last_deadline": {
+    "quote": "Application deadline: 6th November 2026.",
+    "url": "https://www.mpsd.mpg.de/imprs-ufast/apply"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Ultrafast Imaging and Structural Dynamics",
+    "url": "https://www.mpsd.mpg.de/imprs-ufast/apply"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.mpsd.mpg.de/imprs-ufast/apply"
+   },
+   "official_url": {
+    "quote": "https://www.mpsd.mpg.de/imprs-ufast/apply",
+    "url": "https://www.mpsd.mpg.de/imprs-ufast/apply"
+   },
+   "application_url": {
+    "quote": "Guidelines for a successful application to the IMPRS UFAST PhD program",
+    "url": "https://www.mpsd.mpg.de/imprs-ufast/apply"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-condensed-matter-science",
+  "programme_id": "fellowship-imprs-for-condensed-matter-science",
+  "official_url": "https://www.imprs-cms.mpg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The current call for applications is now closed.",
+    "url": "https://www.imprs-cms.mpg.de/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-mathematics-in-the-sciences",
+  "programme_id": "fellowship-imprs-mathematics-in-the-sciences",
+  "official_url": "https://www.mis.mpg.de/career/imprs",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {},
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "International Max Planck Research School \"Mathematics in the Sciences\".",
+    "url": "https://www.mis.mpg.de/career/imprs"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-moduli-spaces",
+  "programme_id": "fellowship-imprs-for-moduli-spaces",
+  "official_url": "https://www.mpim-bonn.mpg.de/node/78/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Deadline: December 6 ( new) for the summer term.",
+    "url": "https://www.mpim-bonn.mpg.de/node/78/"
+   },
+   "last_deadline": {
+    "quote": "Application Deadline: December 6 ( new) for the summer term.",
+    "url": "https://www.mpim-bonn.mpg.de/node/78/"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Moduli Spaces",
+    "url": "https://www.mpim-bonn.mpg.de/node/78/"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.mpim-bonn.mpg.de/node/78/"
+   },
+   "official_url": {
+    "quote": "https://www.mpim-bonn.mpg.de/node/78/",
+    "url": "https://www.mpim-bonn.mpg.de/node/78/"
+   },
+   "eligibility": {
+    "quote": "Requirements: German Diploma, Master of Science or equivalent.",
+    "url": "https://www.mpim-bonn.mpg.de/node/78/"
+   },
+   "application_url": {
+    "quote": "Application Instructions",
+    "url": "https://www.mpim-bonn.mpg.de/node/79/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-science-and-technology-of-nano-systems",
+  "programme_id": "fellowship-imprs-for-science-and-technology-of-nano-systems",
+  "official_url": "https://www.imprs-stns.mpg.de",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "A mentor, not a dictionary: Jiho Yoon on mentoring PhD students in the age of AI.",
+    "url": "https://www.imprs-stns.mpg.de"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Science and Technology of Nano-Systems",
+    "url": "https://www.imprs-stns.mpg.de"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.imprs-stns.mpg.de"
+   },
+   "official_url": {
+    "quote": "https://www.imprs-stns.mpg.de",
+    "url": "https://www.imprs-stns.mpg.de"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-advanced-photon-science",
+  "programme_id": "fellowship-imprs-for-advanced-photon-science",
+  "official_url": "https://imprs-aps.mpg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "IMPRS for Advanced Photon Science",
+    "url": "https://imprs-aps.mpg.de/"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://imprs-aps.mpg.de/"
+   },
+   "official_url": {
+    "quote": "https://imprs-aps.mpg.de/",
+    "url": "https://imprs-aps.mpg.de/"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://imprs-aps.mpg.de/39428/How-To-Apply-2"
+   },
+   "eligibility": {
+    "quote": "TOEFL is not an absolute requirement but it will increase your chance of acceptance.",
+    "url": "https://imprs-aps.mpg.de/6519/FAQ"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-population-health-and-data-science",
+  "programme_id": "fellowship-imprs-for-population-health-and-data-science",
+  "official_url": "https://www.imprs-phds.mpg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The International Max Planck Research School for Population, Health and Data Science (IMPRS-PHDS) is a new and unique three-year doctoral program that merges demography, epidemiology and",
+    "url": "https://www.imprs-phds.mpg.de/"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Population, Health and Data Science",
+    "url": "https://www.imprs-phds.mpg.de/"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.imprs-phds.mpg.de/"
+   },
+   "official_url": {
+    "quote": "https://www.imprs-phds.mpg.de/",
+    "url": "https://www.imprs-phds.mpg.de/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-privacy-enhancing-technologies-for-the-digital-society",
+  "programme_id": "fellowship-imprs-for-privacy-enhancing-technologies-for-the-digital-society",
+  "official_url": "https://www.mpi-sp.org/imprs",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "(Deadline 15 December 2026): https://apply.",
+    "url": "https://www.mpi-sp.org/imprs"
+   },
+   "last_deadline": {
+    "quote": "(Deadline 15 December 2026): https://apply.",
+    "url": "https://www.mpi-sp.org/imprs"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Privacy Enhancing Technologies for the Digital Society",
+    "url": "https://www.mpi-sp.org/imprs"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.mpi-sp.org/imprs"
+   },
+   "official_url": {
+    "quote": "https://www.mpi-sp.org/imprs",
+    "url": "https://www.mpi-sp.org/imprs"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-quantum-science-and-technology",
+  "programme_id": "fellowship-imprs-for-quantum-science-and-technology",
+  "official_url": "https://www.imprs-quantum.mpg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "As a joint initiative between MPQ, LMU, and TUM, our program combines world-class fundamental research and professional growth.",
+    "url": "https://www.imprs-quantum.mpg.de/"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Quantum Science and Technology",
+    "url": "https://www.imprs-quantum.mpg.de/"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.imprs-quantum.mpg.de/"
+   },
+   "official_url": {
+    "quote": "https://www.imprs-quantum.mpg.de/",
+    "url": "https://www.imprs-quantum.mpg.de/"
+   },
+   "application_url": {
+    "quote": "Apply through the online application platform",
+    "url": "https://application.imprs-quantum.mpg.de/public/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-chemistry-and-physics-of-quantum-materials",
+  "programme_id": "fellowship-imprs-for-chemistry-and-physics-of-quantum-materials",
+  "official_url": "https://imprs-cpqm.mpg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We recruit PhD students from all over the world, and offer them an internationally leading PhD programme.",
+    "url": "https://imprs-cpqm.mpg.de/"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Chemistry and Physics of Quantum Materials",
+    "url": "https://imprs-cpqm.mpg.de/"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://imprs-cpqm.mpg.de/"
+   },
+   "official_url": {
+    "quote": "https://imprs-cpqm.mpg.de/",
+    "url": "https://imprs-cpqm.mpg.de/"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://imprs-cpqm.mpg.de/apply-now"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-on-trustworthy-computing",
+  "programme_id": "fellowship-imprs-on-trustworthy-computing",
+  "official_url": "https://www.imprs-trust.mpg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "December 15th. PhD Application Deadline.",
+    "url": "https://www.imprs-trust.mpg.de/"
+   },
+   "last_deadline": {
+    "quote": "December 15th. PhD Application Deadline.",
+    "url": "https://www.imprs-trust.mpg.de/"
+   },
+   "programme_name": {
+    "quote": "IMPRS on Trustworthy Computing",
+    "url": "https://www.imprs-trust.mpg.de/"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.imprs-trust.mpg.de/"
+   },
+   "official_url": {
+    "quote": "https://www.imprs-trust.mpg.de/",
+    "url": "https://www.imprs-trust.mpg.de/"
+   },
+   "funding": {
+    "quote": "The program is fully funded.",
+    "url": "https://www.imprs-trust.mpg.de/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-ntu-graduate-college-fellowships",
+  "programme_id": "fellowship-ntu-graduate-college-fellowships",
+  "official_url": "https://www.ntu.edu.sg/graduate-college/student-life/postgraduate-professional-development/fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Deadline and Procedures: Application Deadline: 20 September 2026.",
+    "url": "https://www.ntu.edu.sg/graduate-college/student-life/postgraduate-professional-development/fellowships"
+   },
+   "last_deadline": {
+    "quote": "Application Deadline and Procedures: Application Deadline: 20 September 2026.",
+    "url": "https://www.ntu.edu.sg/graduate-college/student-life/postgraduate-professional-development/fellowships"
+   },
+   "programme_name": {
+    "quote": "NTU Graduate College Fellowships",
+    "url": "https://www.ntu.edu.sg/graduate-college/student-life/postgraduate-professional-development/fellowships"
+   },
+   "organizer": {
+    "quote": "Nanyang Technological University",
+    "url": "https://www.ntu.edu.sg/graduate-college/student-life/postgraduate-professional-development/fellowships"
+   },
+   "official_url": {
+    "quote": "https://www.ntu.edu.sg/graduate-college/student-life/postgraduate-professional-development/fellowships",
+    "url": "https://www.ntu.edu.sg/graduate-college/student-life/postgraduate-professional-development/fellowships"
+   },
+   "funding": {
+    "quote": "Up to S$8,000 in travel grant support for main/primary author of a paper in top-tier AI main/technical conferences.",
+    "url": "https://www.ntu.edu.sg/graduate-college/student-life/postgraduate-professional-development/fellowships"
+   },
+   "eligibility": {
+    "quote": "The first studentship is open to registered PhD students from UK universities, although not necessarily UK citizens.",
+    "url": "https://www.ntu.edu.sg/graduate-college/student-life/postgraduate-professional-development/fellowships"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-for-astronomy-and-cosmic-physics",
+  "programme_id": "fellowship-imprs-for-astronomy-and-cosmic-physics",
+  "official_url": "https://www.imprs-hd.mpg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The deadline for next term applications (fall 2027) was November 3, 2026, 14:00 CET.",
+    "url": "https://www.imprs-hd.mpg.de/"
+   },
+   "last_deadline": {
+    "quote": "The deadline for next term applications (fall 2027) was November 3, 2026, 14:00 CET.",
+    "url": "https://www.imprs-hd.mpg.de/"
+   },
+   "programme_name": {
+    "quote": "IMPRS for Astronomy and Cosmic Physics",
+    "url": "https://www.imprs-hd.mpg.de/"
+   },
+   "organizer": {
+    "quote": "Max Planck Society",
+    "url": "https://www.imprs-hd.mpg.de/"
+   },
+   "official_url": {
+    "quote": "https://www.imprs-hd.mpg.de/",
+    "url": "https://www.imprs-hd.mpg.de/"
+   },
+   "eligibility": {
+    "quote": "For German citizens, enrollment can be done online via the following website.",
+    "url": "https://www.imprs-hd.mpg.de/3364/Admission"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-imprs-on-astrophysics",
+  "programme_id": "fellowship-imprs-on-astrophysics",
+  "official_url": "https://www.imprs-astro.mpg.de/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The deadline to apply for IMPRS PhD positions is November 1 every year for the program starting in September of the following year.",
+    "url": "https://www.imprs-astro.mpg.de/"
+   },
+   "application": {
+    "quote": "ONLINE APPLICATION",
+    "url": "https://www.imprs-astro.mpg.de/imprs-online-application.html"
+   },
+   "application_url": {
+    "quote": "ONLINE APPLICATION",
+    "url": "https://www.imprs-astro.mpg.de/imprs-online-application.html"
+   },
+   "opening_date": {
+    "quote": "The deadline to apply for IMPRS PhD positions is November 1 every year for the program starting in September of the following year.",
+    "url": "https://www.imprs-astro.mpg.de/"
+   },
+   "deadline": {
+    "quote": "The deadline to apply for IMPRS PhD positions is November 1 every year for the program starting in September of the following year.",
+    "url": "https://www.imprs-astro.mpg.de/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "The International Max Planck Research School on Astrophysics at the Ludwig Maximilians University Munich.",
+    "url": "https://www.imprs-astro.mpg.de/"
+   },
+   "eligibility": {
+    "quote": "Applicants must have a 5-year Master's degree in physics or astrophysics with at least the grade 'good'.",
+    "url": "https://www.imprs-astro.mpg.de/node/17.html"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-orf-raisina-fellowship-programmes",
+  "programme_id": "fellowship-orf-raisina-fellowship-programmes",
+  "official_url": "https://www.orfonline.org/forums/raisina-fellowship-programmes",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Raisina Young Fellows Programme is an annual leadership initiative that brings together accomplished young politicians, diplomats, government practitioners, business leaders, journalists, civil society representatives and scholars from around the world for ten days to engage with contemporary political, economic and social questions.",
+    "url": "https://www.orfonline.org/forums/raisina-fellowship-programmes"
+   },
+   "programme_name": {
+    "quote": "ORF Raisina Fellowship Programmes",
+    "url": "https://www.orfonline.org/forums/raisina-fellowship-programmes"
+   },
+   "organizer": {
+    "quote": "Observer Research Foundation",
+    "url": "https://www.orfonline.org/forums/raisina-fellowship-programmes"
+   },
+   "official_url": {
+    "quote": "https://www.orfonline.org/forums/raisina-fellowship-programmes",
+    "url": "https://www.orfonline.org/forums/raisina-fellowship-programmes"
+   },
+   "eligibility": {
+    "quote": "- Candidates must be between 28 and 35 years of age.",
+    "url": "https://www.orfonline.org/forums/raisina-fellowship-programmes"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-kscste-research-fellowships",
+  "programme_id": "fellowship-kscste-research-fellowships",
+  "official_url": "https://kscste.kerala.gov.in/research-fellowships/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Online applications invited for KSCSTE Research Fellowship Entrance Examination 2026 (Last Date : 20.12.2026).",
+    "url": "https://kscste.kerala.gov.in/research-fellowships/"
+   },
+   "application": {
+    "quote": "\ud83d\udc49 Click Here to Apply Online",
+    "url": "https://rf.kscste.kerala.gov.in/"
+   },
+   "application_url": {
+    "quote": "\ud83d\udc49 Click Here to Apply Online",
+    "url": "https://rf.kscste.kerala.gov.in/"
+   },
+   "opening_date": {
+    "quote": "Online applications invited for KSCSTE Research Fellowship Entrance Examination 2026 (Last Date : 20.12.2026).",
+    "url": "https://kscste.kerala.gov.in/research-fellowships/"
+   },
+   "deadline": {
+    "quote": "Online applications invited for KSCSTE Research Fellowship Entrance Examination 2026 (Last Date : 20.12.2026).",
+    "url": "https://kscste.kerala.gov.in/research-fellowships/"
+   },
+   "funding": {
+    "quote": "Monthly Fellowship: \u20b960,000/\u2013 per month consolidated.",
+    "url": "https://kscste.kerala.gov.in/research-fellowships/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "The fellowship must be availed at a research institution other than the one where the candidate completed their Ph.D., and only institutions within India are eligible.",
+    "url": "https://kscste.kerala.gov.in/research-fellowships/"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-icmr-international-fellowships",
+  "programme_id": "fellowship-icmr-international-fellowships",
+  "official_url": "https://www.icmr.gov.in/international-fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Notification: Shortlisted candidates for PhD Interviews under AcSIR ICMR Faculty of Medical Research January 2027 Session Compendium: Research in Action & Impact in Practice, 25 stories of change Inviting public comments on Indian TPP for Open RT-PCR for Tuberculosis Last Date: December 10, 2026 Public Notice for inviting suggestions on RCT on stem cell therapy for autism spectrum disorders Workshop on Systematic Review and Networking Support in Health- Saransh 2.0.",
+    "url": "https://www.icmr.gov.in/international-fellowships"
+   },
+   "last_deadline": {
+    "quote": "Notification: Shortlisted candidates for PhD Interviews under AcSIR ICMR Faculty of Medical Research January 2027 Session Compendium: Research in Action & Impact in Practice, 25 stories of change Inviting public comments on Indian TPP for Open RT-PCR for Tuberculosis Last Date: December 10, 2026 Public Notice for inviting suggestions on RCT on stem cell therapy for autism spectrum disorders Workshop on Systematic Review and Networking Support in Health- Saransh 2.0.",
+    "url": "https://www.icmr.gov.in/international-fellowships"
+   },
+   "programme_name": {
+    "quote": "ICMR International Fellowships",
+    "url": "https://www.icmr.gov.in/international-fellowships"
+   },
+   "organizer": {
+    "quote": "Indian Council of Medical Research",
+    "url": "https://www.icmr.gov.in/international-fellowships"
+   },
+   "official_url": {
+    "quote": "https://www.icmr.gov.in/international-fellowships",
+    "url": "https://www.icmr.gov.in/international-fellowships"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-icar-scholarships-and-national-and-international-fellowships",
+  "programme_id": "fellowship-icar-scholarships-and-national-and-international-fellowships",
+  "official_url": "https://icar.org.in/student-corner/scholarships-and-fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "ICAR Junior Research Fellowship (JRF)/Senior Research Fellowship (SRF) for Ph.",
+    "url": "https://icar.org.in/student-corner/scholarships-and-fellowships"
+   },
+   "programme_name": {
+    "quote": "ICAR Scholarships and National and International Fellowships",
+    "url": "https://icar.org.in/student-corner/scholarships-and-fellowships"
+   },
+   "organizer": {
+    "quote": "Indian Council of Agricultural Research",
+    "url": "https://icar.org.in/student-corner/scholarships-and-fellowships"
+   },
+   "official_url": {
+    "quote": "https://icar.org.in/student-corner/scholarships-and-fellowships",
+    "url": "https://icar.org.in/student-corner/scholarships-and-fellowships"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-takshashila-network-for-advanced-study-fellowship",
+  "programme_id": "fellowship-takshashila-network-for-advanced-study-fellowship",
+  "official_url": "https://takshashila.org.in/pages/fellowships/nasx/index.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Proposal deadline Last date for submission of proposals \u2014 7 September 2026.",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/index.html"
+   },
+   "last_deadline": {
+    "quote": "Proposal deadline Last date for submission of proposals \u2014 7 September 2026.",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/index.html"
+   },
+   "programme_name": {
+    "quote": "Takshashila Network for Advanced Study Fellowship",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/index.html"
+   },
+   "organizer": {
+    "quote": "Takshashila Institution",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/index.html"
+   },
+   "official_url": {
+    "quote": "https://takshashila.org.in/pages/fellowships/nasx/index.html",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/index.html"
+   },
+   "funding": {
+    "quote": "Cash award \u00b7 top performer per track \u20b91,00,000.",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "fellowship-takshashila-nas-technology-track-nast",
+  "programme_id": "fellowship-takshashila-nas-technology-track-nast",
+  "official_url": "https://takshashila.org.in/pages/fellowships/nasx/nast.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Proposal deadline Last date for submission of proposals \u2014 7 September 2026.",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/nast.html"
+   },
+   "last_deadline": {
+    "quote": "Proposal deadline Last date for submission of proposals \u2014 7 September 2026.",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/nast.html"
+   },
+   "programme_name": {
+    "quote": "Takshashila NAS Technology Track (NAST)",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/nast.html"
+   },
+   "organizer": {
+    "quote": "Takshashila Institution",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/nast.html"
+   },
+   "official_url": {
+    "quote": "https://takshashila.org.in/pages/fellowships/nasx/nast.html",
+    "url": "https://takshashila.org.in/pages/fellowships/nasx/nast.html"
+   },
+   "application_url": {
+    "quote": "Apply now \u2192",
+    "url": "https://forms.gle/oRpU8fGzai8tw2vx7"
+   }
+  }
+ },
+ {
+  "source_id": "hub-fellowships-www-aauw-org-resources-programs-e8b974",
+  "programme_id": "fellowships-hub-www-aauw-org-resources-programs-e8b974",
+  "official_url": "https://www.aauw.org/resources/programs/fellowships-grants",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-aauw-org-what-we-do-educational-funding-and-awards-c11ce1",
+  "programme_id": "fellowships-hub-www-aauw-org-what-we-do-educational-funding-and-awards-c11ce1",
+  "official_url": "https://www.aauw.org/what-we-do/educational-funding-and-awards/american-fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-abidlabs-github-io-fellowship-1c2af9",
+  "programme_id": "fellowships-hub-abidlabs-github-io-fellowship-1c2af9",
+  "official_url": "https://abidlabs.github.io/fellowship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-academy-oracle-com-en-about-scholarships-html-969657",
+  "programme_id": "fellowships-hub-academy-oracle-com-en-about-scholarships-html-969657",
+  "official_url": "https://academy.oracle.com/en/about-scholarships.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-aim-applyists-net-spencer-6be23f",
+  "programme_id": "fellowships-hub-aim-applyists-net-spencer-6be23f",
+  "official_url": "https://aim.applyists.net/spencer",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-amgenscholars-ca-421ae3",
+  "programme_id": "fellowships-hub-amgenscholars-ca-421ae3",
+  "official_url": "https://amgenscholars.ca/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+ },
+ {
+  "source_id": "hub-fellowships-app-ui3-smarterselect-com-programs-111888-aisc-d42ad4",
+  "programme_id": "fellowships-hub-app-ui3-smarterselect-com-programs-111888-aisc-d42ad4",
+  "official_url": "https://app.ui3.smarterselect.com/programs/111888-Aisc?from=v1",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-apply-carrollu-edu-register-fy-music-27-73fa7d",
+  "programme_id": "fellowships-hub-apply-carrollu-edu-register-fy-music-27-73fa7d",
+  "official_url": "https://apply.carrollu.edu/register/fy-music-27",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-fellowships-apply-mpi-sws-org-register-internship-c0ea39",
+  "programme_id": "fellowships-hub-apply-mpi-sws-org-register-internship-c0ea39",
+  "official_url": "https://apply.mpi-sws.org/register/internship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-awards-acm-org-doctoral-dissertation-nominations-2df153",
+  "programme_id": "fellowships-hub-awards-acm-org-doctoral-dissertation-nominations-2df153",
+  "official_url": "https://awards.acm.org/doctoral-dissertation/nominations",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-awards-acm-org-hpc-fellows-0b0cd9",
+  "programme_id": "fellowships-hub-awards-acm-org-hpc-fellows-0b0cd9",
+  "official_url": "https://awards.acm.org/hpc-fellows",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-bdi-ox-ac-uk-study-bdi-summer-studentship-programme-33c8e1",
+  "programme_id": "fellowships-hub-www-bdi-ox-ac-uk-study-bdi-summer-studentship-programme-33c8e1",
+  "official_url": "https://www.bdi.ox.ac.uk/study/bdi-summer-studentship-programme",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "hub-fellowships-buildyourfuture-withgoogle-com-scholarships-generation-googl-7c127a",
+  "programme_id": "fellowships-hub-buildyourfuture-withgoogle-com-scholarships-generation-googl-7c127a",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-buildyourfuture-withgoogle-com-scholarships-google-lime-scho-c81d21",
+  "programme_id": "fellowships-hub-buildyourfuture-withgoogle-com-scholarships-google-lime-scho-c81d21",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/google-lime-scholarship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-fellowships-www-bvp-com-bessemer-fellows-ee2f77",
+  "programme_id": "fellowships-hub-www-bvp-com-bessemer-fellows-ee2f77",
+  "official_url": "https://www.bvp.com/bessemer-fellows",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-www-citadel-com-careers-programs-and-events-d4522f",
+  "programme_id": "fellowships-hub-www-citadel-com-careers-programs-and-events-d4522f",
+  "official_url": "https://www.citadel.com/careers/programs-and-events/discover-citadel/emea-apply",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-citadelsecurities-com-careers-programs-and-events-5b4672",
+  "programme_id": "fellowships-hub-www-citadelsecurities-com-careers-programs-and-events-5b4672",
+  "official_url": "https://www.citadelsecurities.com/careers/programs-and-events/discover-citadel-securities/apply",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-citadelsecurities-com-careers-programs-and-events-ff01d7",
+  "programme_id": "fellowships-hub-www-citadelsecurities-com-careers-programs-and-events-ff01d7",
+  "official_url": "https://www.citadelsecurities.com/careers/programs-and-events/discover-citadel-securities/hong-kong",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-citadelsecurities-com-careers-programs-and-events-d2b556",
+  "programme_id": "fellowships-hub-www-citadelsecurities-com-careers-programs-and-events-d2b556",
+  "official_url": "https://www.citadelsecurities.com/careers/programs-and-events/ignite-womens-trading-program/apply-ignite",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-computer-org-volunteering-awards-aee6f7",
+  "programme_id": "fellowships-hub-www-computer-org-volunteering-awards-aee6f7",
+  "official_url": "https://www.computer.org/volunteering/awards/scholarships/merwin",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-cornell1-my-site-com-stud-createapp-fb1be2",
+  "programme_id": "fellowships-hub-cornell1-my-site-com-stud-createapp-fb1be2",
+  "official_url": "https://cornell1.my.site.com/stud/createApp?id=a0VUS00000AY9OO",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-courseworkscholarshipsoffice-formstack-com-forms-2027-gaf-c570aa",
+  "programme_id": "fellowships-hub-courseworkscholarshipsoffice-formstack-com-forms-2027-gaf-c570aa",
+  "official_url": "https://courseworkscholarshipsoffice.formstack.com/forms/2027_gaf",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-courseworkscholarshipsoffice-formstack-com-forms-2027-idea-e-3b18d1",
+  "programme_id": "fellowships-hub-courseworkscholarshipsoffice-formstack-com-forms-2027-idea-e-3b18d1",
+  "official_url": "https://courseworkscholarshipsoffice.formstack.com/forms/2027_idea_excellence",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-cra-jotform-com-242948236029866-59ca1e",
+  "programme_id": "fellowships-hub-cra-jotform-com-242948236029866-59ca1e",
+  "official_url": "https://cra.jotform.com/242948236029866",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-www-cs-cmu-edu-gradfellowships-7ede77",
+  "programme_id": "fellowships-hub-www-cs-cmu-edu-gradfellowships-7ede77",
+  "official_url": "https://www.cs.cmu.edu/~gradfellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-fellowships-www-csiro-au-en-careers-834bfb",
+  "programme_id": "fellowships-hub-www-csiro-au-en-careers-834bfb",
+  "official_url": "https://www.csiro.au/en/careers/scholarships-student-opportunities/undergraduate-studentships/undergraduate-vacation-studentships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-daad-de-go-en-1f41a3",
+  "programme_id": "fellowships-hub-www-daad-de-go-en-1f41a3",
+  "official_url": "https://www.daad.de/go/en/stipa50015295",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-fellowships-dartmouth-co1-qualtrics-com-jfe-form-ef0484",
+  "programme_id": "fellowships-hub-dartmouth-co1-qualtrics-com-jfe-form-ef0484",
+  "official_url": "https://dartmouth.co1.qualtrics.com/jfe/form/SV_7ady3pMc5zVZk2O",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-dssg-uchicago-edu-b0d723",
+  "programme_id": "fellowships-hub-dssg-uchicago-edu-b0d723",
+  "official_url": "https://dssg.uchicago.edu/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-fellowships-elks-applyists-net-elksmvs-dd024a",
+  "programme_id": "fellowships-hub-elks-applyists-net-elksmvs-dd024a",
+  "official_url": "https://elks.applyists.net/ElksMVS",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-fellowships-si-edu-sors-4edb6d",
+  "programme_id": "fellowships-hub-fellowships-si-edu-sors-4edb6d",
+  "official_url": "https://fellowships.si.edu/sors",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-fmg-co-nz-about-fmg-supporting-rural-nz-21ab0e",
+  "programme_id": "fellowships-hub-www-fmg-co-nz-about-fmg-supporting-rural-nz-21ab0e",
+  "official_url": "https://www.fmg.co.nz/about-fmg/supporting-rural-nz/fmg-agriculture-scholarships/scholarship-form",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-forms-cloud-microsoft-pages-responsepage-aspx-081607",
+  "programme_id": "fellowships-hub-forms-cloud-microsoft-pages-responsepage-aspx-081607",
+  "official_url": "https://forms.cloud.microsoft/pages/responsepage.aspx?id=5a2KjEEc3kGOoxie4rSBs4AXk6c5n19OhIGoCOjEsZ9URTI1QUw2SjNZWElBVEhXUDFBSTUxTUJOWiQlQCN0PWcu&route=shorturl",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-forms-fillout-com-t-xcmk6hchttus-93d3bf",
+  "programme_id": "fellowships-hub-forms-fillout-com-t-xcmk6hchttus-93d3bf",
+  "official_url": "https://forms.fillout.com/t/xcmk6hCHttus",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-forms-gle-uidggkbkf6drd5hu5-d1427e",
+  "programme_id": "fellowships-hub-forms-gle-uidggkbkf6drd5hu5-d1427e",
+  "official_url": "https://forms.gle/uiDgGkbKf6DRD5Hu5",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-fellowships-forms-office-com-pages-responsepage-aspx-44646a",
+  "programme_id": "fellowships-hub-forms-office-com-pages-responsepage-aspx-44646a",
+  "official_url": "https://forms.office.com/Pages/ResponsePage.aspx?id=khnecMYHD0ijGKGvy6A5g2se7V95VZJKhoGnFo2XRApUN0UxVFMwOExENk8zTEkwSEE0QjZUOU0yRyQlQCN0PWcu",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-fs28-formsite-com-danhagan-zamqld4dle-7795f8",
+  "programme_id": "fellowships-hub-fs28-formsite-com-danhagan-zamqld4dle-7795f8",
+  "official_url": "https://fs28.formsite.com/DanHagan/zamqld4dle/signup",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-fsr-cvmailuk-com-rpc-main-cfm-57a980",
+  "programme_id": "fellowships-hub-fsr-cvmailuk-com-rpc-main-cfm-57a980",
+  "official_url": "https://fsr.cvmailuk.com/rpc/main.cfm?jobId=78917&page=jobSpecific",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-www-ggvc-com-ggv-nextgen-fellow-fd1f5f",
+  "programme_id": "fellowships-hub-www-ggvc-com-ggv-nextgen-fellow-fd1f5f",
+  "official_url": "https://www.ggvc.com/ggv-nextgen-fellow",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-www-gracehopper-gitusc-com-772b37",
+  "programme_id": "fellowships-hub-www-gracehopper-gitusc-com-772b37",
+  "official_url": "https://www.gracehopper-gitusc.com/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-gradschool-cornell-edu-fellowships-a5dc92",
+  "programme_id": "fellowships-hub-gradschool-cornell-edu-fellowships-a5dc92",
+  "official_url": "https://gradschool.cornell.edu/fellowships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-great-ucdavis-edu-b11220",
+  "programme_id": "fellowships-hub-great-ucdavis-edu-b11220",
+  "official_url": "https://great.ucdavis.edu/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-helmholtz-hzi-de-en-research-97e81a",
+  "programme_id": "fellowships-hub-www-helmholtz-hzi-de-en-research-97e81a",
+  "official_url": "https://www.helmholtz-hzi.de/en/research/research_schools/school_of_infection_research/internships/summer_student_program",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-hertzfoundation-org-dx-fellowships-e3e4f9",
+  "programme_id": "fellowships-hub-hertzfoundation-org-dx-fellowships-e3e4f9",
+  "official_url": "http://hertzfoundation.org/dx/fellowships/application.aspx",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-hgs-hire-de-summer-program-2-https-84272a",
+  "programme_id": "fellowships-hub-hgs-hire-de-summer-program-2-https-84272a",
+  "official_url": "https://hgs-hire.de/summer-program/)[\\[2\\]](https://theory.gsi.de/stud-pro",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_5xx"
+ },
+ {
+  "source_id": "hub-fellowships-www-hudson-trading-com-fellowship-229bab",
+  "programme_id": "fellowships-hub-www-hudson-trading-com-fellowship-229bab",
+  "official_url": "http://www.hudson-trading.com/fellowship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-ihub-data-iiit-ac-in-programs-events-97ee84",
+  "programme_id": "fellowships-hub-ihub-data-iiit-ac-in-programs-events-97ee84",
+  "official_url": "https://ihub-data.iiit.ac.in/programs/events/shristi-23",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-fellowships-www-iitism-ac-in-deans-research-497b74",
+  "programme_id": "fellowships-hub-www-iitism-ac-in-deans-research-497b74",
+  "official_url": "https://www.iitism.ac.in/deans/research/SRIP.php",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-www-iitr-ac-in-academics-internship-b0b0f6",
+  "programme_id": "fellowships-hub-www-iitr-ac-in-academics-internship-b0b0f6",
+  "official_url": "https://www.iitr.ac.in/academics/internship/pages/index.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-www-iitrpr-ac-in-sites-default-51c0e8",
+  "programme_id": "fellowships-hub-www-iitrpr-ac-in-sites-default-51c0e8",
+  "official_url": "https://www.iitrpr.ac.in/sites/default/files/Advertisement%20for%20Summer%20Internship%202021.pdf",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-fellowships-www-imprs-cs-de-summer-internships-57a9a7",
+  "programme_id": "fellowships-hub-www-imprs-cs-de-summer-internships-57a9a7",
+  "official_url": "https://www.imprs-cs.de/summer-internships",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-www-ircc-iitb-ac-in-ircc-webpage-rnd-f4359e",
+  "programme_id": "fellowships-hub-www-ircc-iitb-ac-in-ircc-webpage-rnd-f4359e",
+  "official_url": "https://www.ircc.iitb.ac.in/IRCC-Webpage/rnd/SummerResearchInternship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-jh-qualtrics-com-jfe-form-a3a087",
+  "programme_id": "fellowships-hub-jh-qualtrics-com-jfe-form-a3a087",
+  "official_url": "https://jh.qualtrics.com/jfe/form/SV_ey6RVne03xbh3Zc",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-fellowships-joinus-slaughterandmay-com-v2-viewvacancy-852ceb",
+  "programme_id": "fellowships-hub-joinus-slaughterandmay-com-v2-viewvacancy-852ceb",
+  "official_url": "https://joinus.slaughterandmay.com/V2/ViewVacancy?enc=mEgrBL4XQK0+ld8aNkwYmJ%2Fb9Dl+yTPR82VSONh9nnPMBOBcTGoApK7ARem%2FPL8yewyOXQ9+WvFl13jtU4QodlLQplejT%2FI00Rzm3kCsVXWrR0vbDtq%2F92dpDuZ8lWOX79YsEPvYqkBLKuNTd+OBsg%3D%3D",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-fellowships-jpmc-recsolu-com-app-collect-258776",
+  "programme_id": "fellowships-hub-jpmc-recsolu-com-app-collect-258776",
+  "official_url": "https://jpmc.recsolu.com/app/collect/event/PmuqzKf0GsBN1KG_vpKrBA",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-fellowships-www-jpmorgan-com-technology-artificial-intelligence-dbdbad",
+  "programme_id": "fellowships-hub-www-jpmorgan-com-technology-artificial-intelligence-dbdbad",
+  "official_url": "https://www.jpmorgan.com/technology/artificial-intelligence/research-awards",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-media-fellowship-hackclub-com-7f9ad0",
+  "programme_id": "fellowships-hub-media-fellowship-hackclub-com-7f9ad0",
+  "official_url": "https://media-fellowship.hackclub.com/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-www-metacareers-com-v2-jobs-17671c",
+  "programme_id": "fellowships-hub-www-metacareers-com-v2-jobs-17671c",
+  "official_url": "https://www.metacareers.com/v2/jobs/304954532512788",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-fellowships-midas-umich-edu-training-postdoctoral-programs-c4f12f",
+  "programme_id": "fellowships-hub-midas-umich-edu-training-postdoctoral-programs-c4f12f",
+  "official_url": "https://midas.umich.edu/training/postdoctoral-programs/schmidt-ai-in-science-postdoctoral-fellowship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-ms-unimelb-edu-au-engage-vacation-scholarships-6064e0",
+  "programme_id": "fellowships-hub-ms-unimelb-edu-au-engage-vacation-scholarships-6064e0",
+  "official_url": "https://ms.unimelb.edu.au/engage/vacation-scholarships/vacation-scholarships-projects",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-msra-cn-zh-cn-connections-72cd3c",
+  "programme_id": "fellowships-hub-www-msra-cn-zh-cn-connections-72cd3c",
+  "official_url": "https://www.msra.cn/zh-cn/connections/academic-programs/fellows",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-fellowships-mynvidia-force-com-hardwaregrant-s-e4a92d",
+  "programme_id": "fellowships-hub-mynvidia-force-com-hardwaregrant-s-e4a92d",
+  "official_url": "https://mynvidia.force.com/HardwareGrant/s/Application",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-www-nanog-org-outreach-scholarship-program-95fb43",
+  "programme_id": "fellowships-hub-www-nanog-org-outreach-scholarship-program-95fb43",
+  "official_url": "https://www.nanog.org/outreach/scholarship-program",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-nature-com-collections-jcpghfmqlz-85cc35",
+  "programme_id": "fellowships-hub-www-nature-com-collections-jcpghfmqlz-85cc35",
+  "official_url": "https://www.nature.com/collections/jcpghfmqlz/applynow",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-www-nature-com-immersive-inspiringwomeninscience-771114",
+  "programme_id": "fellowships-hub-www-nature-com-immersive-inspiringwomeninscience-771114",
+  "official_url": "https://www.nature.com/immersive/inspiringwomeninscience",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-www-ndsegfellowships-org-application-362be4",
+  "programme_id": "fellowships-hub-www-ndsegfellowships-org-application-362be4",
+  "official_url": "https://www.ndsegfellowships.org/application",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-www-npsc-org-index-html-f4dfeb",
+  "programme_id": "fellowships-hub-www-npsc-org-index-html-f4dfeb",
+  "official_url": "http://www.npsc.org/index.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-fellowships-nrl-asee-org-6b37ab",
+  "programme_id": "fellowships-hub-nrl-asee-org-6b37ab",
+  "official_url": "http://nrl.asee.org/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-fellowships-www-nsf-gov-cise-csgrad4us-0dbf82",
+  "programme_id": "fellowships-hub-www-nsf-gov-cise-csgrad4us-0dbf82",
+  "official_url": "https://www.nsf.gov/cise/CSGrad4US",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-www-oecd-org-careers-internship-programme-7b1d78",
+  "programme_id": "fellowships-hub-www-oecd-org-careers-internship-programme-7b1d78",
+  "official_url": "https://www.oecd.org/careers/internship-programme",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-opportunities-uncf-org-s-program-landing-page-64820f",
+  "programme_id": "fellowships-hub-opportunities-uncf-org-s-program-landing-page-64820f",
+  "official_url": "https://opportunities.uncf.org/s/program-landing-page?id=a2iVJ00000j0NCPYA2",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-ourapps-princeton-edu-signup-php-77bdd8",
+  "programme_id": "fellowships-hub-ourapps-princeton-edu-signup-php-77bdd8",
+  "official_url": "https://ourapps.princeton.edu/signup.php",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-www-pasteur-fr-en-education-df5403",
+  "programme_id": "fellowships-hub-www-pasteur-fr-en-education-df5403",
+  "official_url": "https://www.pasteur.fr/en/education/robert-cantarini-internship-program",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-phdfellowship-splashthat-com-5cda95",
+  "programme_id": "fellowships-hub-phdfellowship-splashthat-com-5cda95",
+  "official_url": "https://phdfellowship.splashthat.com/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-qualcomm-com-research-university-relations-3a74de",
+  "programme_id": "fellowships-hub-www-qualcomm-com-research-university-relations-3a74de",
+  "official_url": "https://www.qualcomm.com/research/university-relations",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-recruiting-paylocity-com-recruiting-jobs-8deae4",
+  "programme_id": "fellowships-hub-recruiting-paylocity-com-recruiting-jobs-8deae4",
+  "official_url": "https://recruiting.paylocity.com/recruiting/jobs/Apply/4491829/Delta-Dental-of-Iowa/Data-Analysis-Intern---Summer-2027-Insure-Your-Future",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-redcap-link-happen22-186884",
+  "programme_id": "fellowships-hub-redcap-link-happen22-186884",
+  "official_url": "https://redcap.link/HAPPEN22",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-research-fb-com-fellows-14817a",
+  "programme_id": "fellowships-hub-research-fb-com-fellows-14817a",
+  "official_url": "https://research.fb.com/fellows",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-fellowships-research-fb-com-programs-fellowship-c0478b",
+  "programme_id": "fellowships-hub-research-fb-com-programs-fellowship-c0478b",
+  "official_url": "https://research.fb.com/programs/fellowship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-fellowships-www-research-ibm-com-university-awards-775314",
+  "programme_id": "fellowships-hub-www-research-ibm-com-university-awards-775314",
+  "official_url": "https://www.research.ibm.com/university/awards/masters_fellowship.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-research-snap-com-fellowships-html-dde663",
+  "programme_id": "fellowships-hub-research-snap-com-fellowships-html-dde663",
+  "official_url": "https://research.snap.com/fellowships.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-sfsu-co1-qualtrics-com-jfe-form-301a71",
+  "programme_id": "fellowships-hub-sfsu-co1-qualtrics-com-jfe-form-301a71",
+  "official_url": "https://sfsu.co1.qualtrics.com/jfe/form/SV_bwHK09YqxI1qkOG",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-www-shastriinstitute-org-shastri-research-student-fellowship-4e27a9",
+  "programme_id": "fellowships-hub-www-shastriinstitute-org-shastri-research-student-fellowship-4e27a9",
+  "official_url": "https://www.shastriinstitute.org/shastri-research-student-fellowship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-sigchi-org-awards-dissertation-award-e27a42",
+  "programme_id": "fellowships-hub-sigchi-org-awards-dissertation-award-e27a42",
+  "official_url": "https://sigchi.org/awards/dissertation-award",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-sites-nationalacademies-org-pga-fellowships-83341e",
+  "programme_id": "fellowships-hub-sites-nationalacademies-org-pga-fellowships-83341e",
+  "official_url": "https://sites.nationalacademies.org/PGA/Fellowships/AFRL/index.htm",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "hub-fellowships-www-smartscholarship-org-6fe536",
+  "programme_id": "fellowships-hub-www-smartscholarship-org-6fe536",
+  "official_url": "https://www.smartscholarship.org/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-www-smartscholarship-org-smart-523440",
+  "programme_id": "fellowships-hub-www-smartscholarship-org-smart-523440",
+  "official_url": "https://www.smartscholarship.org/smart",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-www-smithsonianofi-com-fellowship-opportunities-smithsonian-372c41",
+  "programme_id": "fellowships-hub-www-smithsonianofi-com-fellowship-opportunities-smithsonian-372c41",
+  "official_url": "https://www.smithsonianofi.com/fellowship-opportunities/smithsonian-institution-fellowship-program",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 111] Connection refused>"
+ },
+ {
+  "source_id": "hub-fellowships-snapresearchfs-splashthat-com-df0b94",
+  "programme_id": "fellowships-hub-snapresearchfs-splashthat-com-df0b94",
+  "official_url": "https://snapresearchfs.splashthat.com/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-sserd-org-internship-e05f59",
+  "programme_id": "fellowships-hub-www-sserd-org-internship-e05f59",
+  "official_url": "https://www.sserd.org/internship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-www-ssrc-org-programs-data-fluencies-5dba1c",
+  "programme_id": "fellowships-hub-www-ssrc-org-programs-data-fluencies-5dba1c",
+  "official_url": "https://www.ssrc.org/programs/data-fluencies/data-fluencies-dissertation-grants",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-stanforduniversity-qualtrics-com-jfe-form-cc1ac3",
+  "programme_id": "fellowships-hub-stanforduniversity-qualtrics-com-jfe-form-cc1ac3",
+  "official_url": "https://stanforduniversity.qualtrics.com/jfe/form/SV_8dMX0nvf5yBVy8C",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-stifel-zoom-us-webinar-register-297447",
+  "programme_id": "fellowships-hub-stifel-zoom-us-webinar-register-297447",
+  "official_url": "https://stifel.zoom.us/webinar/register/WN_oQfCtXbuRFyk6q6OMmBCEQ",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-stripe-events-fellowship-b58dd2",
+  "programme_id": "fellowships-hub-stripe-events-fellowship-b58dd2",
+  "official_url": "https://stripe.events/fellowship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-studentpartners-microsoft-com-en-us-6e515e",
+  "programme_id": "fellowships-hub-studentpartners-microsoft-com-en-us-6e515e",
+  "official_url": "https://studentpartners.microsoft.com/en-us",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-tech-fb-com-inside-facebook-reality-labs-research-the-future-85afa4",
+  "programme_id": "fellowships-hub-tech-fb-com-inside-facebook-reality-labs-research-the-future-85afa4",
+  "official_url": "https://tech.fb.com/inside-facebook-reality-labs-research-the-future-of-audio",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-fellowships-www-techatbloomberg-com-bloomberg-data-science-ph-d-fellowsh-56f42a",
+  "programme_id": "fellowships-hub-www-techatbloomberg-com-bloomberg-data-science-ph-d-fellowsh-56f42a",
+  "official_url": "https://www.techatbloomberg.com/bloomberg-data-science-ph-d-fellowship",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-tn-gov-thecstudentportal-3f5fd4",
+  "programme_id": "fellowships-hub-www-tn-gov-thecstudentportal-3f5fd4",
+  "official_url": "https://www.tn.gov/thecstudentportal",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-training-curie-fr-article502-html-b74203",
+  "programme_id": "fellowships-hub-training-curie-fr-article502-html-b74203",
+  "official_url": "https://training.curie.fr/article502.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-fellowships-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb",
+  "programme_id": "fellowships-hub-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb",
+  "official_url": "https://www.ugc.ac.in/oldpdf/xiplanpdf/JRFE-T.pdf",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-fellowships-undergraduateresearch-princeton-edu-programs-summer-programs-773fd8",
+  "programme_id": "fellowships-hub-undergraduateresearch-princeton-edu-programs-summer-programs-773fd8",
+  "official_url": "https://undergraduateresearch.princeton.edu/programs/summer-programs?field_class_year_eligibility_value=Juniors&field_division_value=Engineering&field_princeton_status_eligibili_value=Non-Princeton+undergrads",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-www-universite-paris-saclay-fr-en-education-cbf27c",
+  "programme_id": "fellowships-hub-www-universite-paris-saclay-fr-en-education-cbf27c",
+  "official_url": "https://www.universite-paris-saclay.fr/en/education/doctoral-studies/internship-bourses",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-fellowships-unt-jotformgov-com-262565700036857-fbf8e0",
+  "programme_id": "fellowships-hub-unt-jotformgov-com-262565700036857-fbf8e0",
+  "official_url": "https://unt.jotformgov.com/262565700036857",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-wiki-linuxfoundation-org-lkmp-8b5a2f",
+  "programme_id": "fellowships-hub-wiki-linuxfoundation-org-lkmp-8b5a2f",
+  "official_url": "https://wiki.linuxfoundation.org/lkmp",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-fellowships-wku-co1-qualtrics-com-jfe-form-ced6ad",
+  "programme_id": "fellowships-hub-wku-co1-qualtrics-com-jfe-form-ced6ad",
+  "official_url": "https://wku.co1.qualtrics.com/jfe/form/SV_23QxJyYExHzlfZY",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-fellowships-wordoflife-formstack-com-forms-student-ambassador-applicatio-7d9651",
+  "programme_id": "fellowships-hub-wordoflife-formstack-com-forms-student-ambassador-applicatio-7d9651",
+  "official_url": "https://wordoflife.formstack.com/forms/student_ambassador_application",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "bench-fellowships-americorps-gov-ea6dbc",
+  "programme_id": "fellowships-bench-americorps-gov-ea6dbc",
+  "official_url": "https://americorps.gov/serve/americorps-vista",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-fellowships-research-facebook-com-7b1cfe",
+  "programme_id": "fellowships-bench-research-facebook-com-7b1cfe",
+  "official_url": "https://research.facebook.com/fellowship/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "bench-fellowships-seagrant-noaa-gov-5dd90d",
+  "programme_id": "fellowships-bench-seagrant-noaa-gov-5dd90d",
+  "official_url": "https://seagrant.noaa.gov/knauss/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "bench-fellowships-ventureforamerica-org-16d67f",
+  "programme_id": "fellowships-bench-ventureforamerica-org-16d67f",
+  "official_url": "https://ventureforamerica.org/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "bench-fellowships-www-cityyear-org-126d5a",
+  "programme_id": "fellowships-bench-www-cityyear-org-126d5a",
+  "official_url": "https://www.cityyear.org/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_3xx"
+ },
+ {
+  "source_id": "bench-fellowships-www-clintonfoundation-org-49a7e2",
+  "programme_id": "fellowships-bench-www-clintonfoundation-org-49a7e2",
+  "official_url": "https://www.clintonfoundation.org/programs/education-youth-development/clinton-global-initiative-university/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-fellowships-www-jagritiyatra-com-50bd98",
+  "programme_id": "fellowships-bench-www-jagritiyatra-com-50bd98",
+  "official_url": "https://www.jagritiyatra.com/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-fellowships-www-peacecorps-gov-01a4c4",
+  "programme_id": "fellowships-bench-www-peacecorps-gov-01a4c4",
+  "official_url": "https://www.peacecorps.gov/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "fellowships-list-cb-1526",
+  "programme_id": "fellowships-list-cb-1526",
+  "official_url": "https://www.institutfrance.si/stipendije-za-raziskovalno-bivanje-na-visoki-ravni.html",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "fellowships-list-cb-1742",
+  "programme_id": "fellowships-list-cb-1742",
+  "official_url": "https://www.institutfrancais.es/ciencias-y-universidades/investigadores/convocatorias-cientificas/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "fellowships-list-cb-867",
+  "programme_id": "fellowships-list-cb-867",
+  "official_url": "https://institutfrancais-israel.com/fr/bourses-et-etudes/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "fellowships-list-daad-10000141",
+  "programme_id": "fellowships-list-daad-10000141",
+  "official_url": "http://www.dkfz.de/en/career/international-phd-program",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "fellowships-list-daad-10000556",
+  "programme_id": "fellowships-list-daad-10000556",
+  "official_url": "https://www.ieg-mainz.de/foerderung/doktorandenstipendien",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "fellowships-list-daad-10000560",
+  "programme_id": "fellowships-list-daad-10000560",
+  "official_url": "https://www.igstc.org/home/wiser_current_call",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "fellowships-list-daad-10000562",
+  "programme_id": "fellowships-list-daad-10000562",
+  "official_url": "https://www.igstc.org/home/pecfar_current_call",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "fellowships-list-daad-10000681",
+  "programme_id": "fellowships-list-daad-10000681",
+  "official_url": "https://www.uni-konstanz.de/zukunftskolleg/fellowships/zukonnect-fellowship/",
+  "checked_at": "2026-12-16T13:02:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
  }
 ]
