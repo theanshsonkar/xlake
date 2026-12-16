@@ -31,6 +31,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-amazon-future-engineer-scholarship-india": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-anu": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -84,6 +90,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-azim-premji-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-azim-premji-university-postgraduate-financial-aid": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-bigfuture": {
@@ -317,6 +335,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-deutsche-bank-india-engineering-scholarships-for-women": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-dod-cyber": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -467,6 +491,36 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-ffe-awoo-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-ffe-sg-gsc-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-ffe-shraman-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-ffe-sun-mehta-education-foundation-usa-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-ffe-synopsys-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-finland-fgs": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -528,6 +582,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-goldman-sachs-catalyst-program-india": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-gt-schol": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -569,6 +629,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "scholarship-iiit-delhi-b-tech-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-iisc-scholar": {
@@ -811,6 +877,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-nsf-post-graduate-scholarship": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://pg.nsfoundation.co.in/application-process/"
+ },
  "scholarship-nsls": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -858,6 +931,12 @@
   "retry_after": "2026-12-23",
   "method": 2,
   "fail_count": 4
+ },
+ "scholarship-rolls-royce-unnati-scholarship-for-women-engineering-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "scholarship-scholarships-and-funding-for-non-eu-students-netherlands": {
   "outcome": "not_found",
@@ -909,6 +988,12 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "scholarship-sitaram-jindal-foundation-scholarship-for-degree-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-smart": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -945,6 +1030,12 @@
   "retry_after": "2026-12-16",
   "method": 2,
   "url": "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
+ },
+ "scholarship-tata-steel-women-of-mettle-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "scholarship-tata-trusts": {
   "outcome": "not_found",
@@ -1040,6 +1131,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-upes-scholarships": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.upes.ac.in/admissions/important-dates"
+ },
  "scholarship-us-hsf-scholar": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -1110,6 +1208,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-wsp-ffe-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarships-bench-cobellscholar-org-e6df01": {
