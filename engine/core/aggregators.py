@@ -34,7 +34,7 @@ from urllib.parse import urlparse
 
 AGGREGATOR_HOSTS: Tuple[str, ...] = (
     # hackathon and competition platforms
-    "devpost.com", "challengepost.com", "devfolio.co", "mlh.io", "hackerearth.com", "dorahacks.io",
+    "devpost.com", "challengepost.com", "devfolio.co", "mlh.io", "mlh.com", "hackerearth.com", "dorahacks.io",
     "unstop.com", "dare2compete.com",
     # job and internship boards
     "internshala.com", "naukri.com", "indeed.com", "glassdoor.com", "wellfound.com", "angel.co",
@@ -74,7 +74,7 @@ PLATFORM_HOSTS: Tuple[str, ...] = (
 )
 
 # Programmes run by the listing site itself: its own page is the official one.
-ORGANISER_RUN_HOSTS: Tuple[str, ...] = ("fellowship.mlh.io", "ghw.mlh.io")
+ORGANISER_RUN_HOSTS: Tuple[str, ...] = ("fellowship.mlh.io", "ghw.mlh.io", "fellowship.mlh.com", "ghw.mlh.com")
 
 AGGREGATOR_NAMES = frozenset({
     "unstop", "internshala", "devpost", "linkedin", "naukri", "indeed", "glassdoor",
