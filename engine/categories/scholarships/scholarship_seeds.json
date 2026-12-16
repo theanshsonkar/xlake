@@ -13991,5 +13991,44 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "Africa"
+ },
+ {
+  "source_id": "scholarship-inlaks-scholarship",
+  "programme_id": "scholarship-inlaks-scholarship",
+  "programme_name": "Inlaks Scholarship",
+  "organizer": "Inlaks Foundation",
+  "official_url": "https://inlaksfoundation.org/opportunities/scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-kscste-prathibha-scholarship-programme",
+  "programme_id": "scholarship-kscste-prathibha-scholarship-programme",
+  "programme_name": "KSCSTE Prathibha Scholarship Programme",
+  "organizer": "Kerala State Council for Science, Technology and Environment",
+  "official_url": "https://kscste.kerala.gov.in/prathibha-scholarship-programme/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-ns-foundation-scholarships-and-fellowships",
+  "programme_id": "scholarship-ns-foundation-scholarships-and-fellowships",
+  "programme_name": "NS Foundation Scholarships and Fellowships",
+  "organizer": "Narotam Sekhsaria Foundation",
+  "official_url": "https://nsfoundation.co.in/education/scholarships-and-fellowships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
  }
 ]

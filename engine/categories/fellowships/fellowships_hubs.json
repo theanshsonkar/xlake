@@ -5885,5 +5885,89 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-orf-raisina-fellowship-programmes",
+    "programme_id": "fellowship-orf-raisina-fellowship-programmes",
+    "programme_name": "ORF Raisina Fellowship Programmes",
+    "organizer": "Observer Research Foundation",
+    "official_url": "https://www.orfonline.org/forums/raisina-fellowship-programmes",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-kscste-research-fellowships",
+    "programme_id": "fellowship-kscste-research-fellowships",
+    "programme_name": "KSCSTE Research Fellowships",
+    "organizer": "Kerala State Council for Science, Technology and Environment",
+    "official_url": "https://kscste.kerala.gov.in/research-fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-icmr-international-fellowships",
+    "programme_id": "fellowship-icmr-international-fellowships",
+    "programme_name": "ICMR International Fellowships",
+    "organizer": "Indian Council of Medical Research",
+    "official_url": "https://www.icmr.gov.in/international-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-icar-scholarships-and-national-and-international-fellowships",
+    "programme_id": "fellowship-icar-scholarships-and-national-and-international-fellowships",
+    "programme_name": "ICAR Scholarships and National and International Fellowships",
+    "organizer": "Indian Council of Agricultural Research",
+    "official_url": "https://icar.org.in/student-corner/scholarships-and-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-takshashila-network-for-advanced-study-fellowship",
+    "programme_id": "fellowship-takshashila-network-for-advanced-study-fellowship",
+    "programme_name": "Takshashila Network for Advanced Study Fellowship",
+    "organizer": "Takshashila Institution",
+    "official_url": "https://takshashila.org.in/pages/fellowships/nasx/index.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-takshashila-nas-technology-track-nast",
+    "programme_id": "fellowship-takshashila-nas-technology-track-nast",
+    "programme_name": "Takshashila NAS Technology Track (NAST)",
+    "organizer": "Takshashila Institution",
+    "official_url": "https://takshashila.org.in/pages/fellowships/nasx/nast.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-icssr-fellowships",
+    "programme_id": "fellowship-icssr-fellowships",
+    "programme_name": "ICSSR Fellowships",
+    "organizer": "Indian Council of Social Science Research",
+    "official_url": "https://icssr.org/fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
   }
 ]
