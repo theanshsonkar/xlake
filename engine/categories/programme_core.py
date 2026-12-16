@@ -2226,6 +2226,18 @@ def variant_conflict(a: str, b: str) -> bool:
     return bool((words(a) ^ words(b)) & _VARIANT_WORDS)
 
 
+_NAME_JOINERS = frozenset(("and", "of", "for", "in", "on", "at", "to", "a", "an", "&"))
+
+
+def names_differ(a: str, b: str) -> bool:
+    """True when two similarity names (``programme_similarity_name``) each or either carry a
+    word the other lacks, ignoring joiners and plurals: "law and policy" vs "state science
+    policy" differ; "early career scholarship" vs "early career scholarships" do not."""
+    def words(name):
+        return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in name.split()} - _NAME_JOINERS
+    return bool(words(a) ^ words(b))
+
+
 def _evidence_count(row: Dict) -> int:
     evidence = row.get("official_evidence") or {}
     return sum(1 for v in evidence.values() if isinstance(v, dict) and v.get("quote")) if isinstance(evidence, dict) else 0
@@ -2295,16 +2307,21 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
                 ratio = difflib.SequenceMatcher(None, names[i], names[j]).ratio()
                 if ratio < 0.85 or variant_conflict(names[i], names[j]):
                     continue
-                if applies[i] and applies[i] == applies[j]:  # same application page, same name
-                    parent[find(i)] = find(j)
-                    continue
                 # Same site alone is not enough: only the same programme AND the same cycle may
                 # merge. Paths must be equal, or differ only by a generic tail such as /apply or
                 # /about. A distinguishing tail (a city chapter like fi.co/s/seattle, a cohort,
                 # a year) is a separate opportunity and never merges.
                 path_i, path_j = keys[i].split("/", 1)[1].rstrip("/"), keys[j].split("/", 1)[1].rstrip("/")
                 paths_agree = _same_page_family(path_i, path_j)
-                if registrable_host(keys[i]) == registrable_host(keys[j]) and paths_agree:
+                same_site = registrable_host(keys[i]) == registrable_host(keys[j])
+                if applies[i] and applies[i] == applies[j]:  # same application page, same name
+                    # An organiser's site often sends all its programmes to one apply page:
+                    # two pages of their own there whose names differ by a word of their own
+                    # are two programmes ("Law and Policy" vs "State Science Policy").
+                    if not (same_site and not paths_agree and names_differ(names[i], names[j])):
+                        parent[find(i)] = find(j)
+                    continue
+                if same_site and paths_agree:
                     parent[find(i)] = find(j)
         groups: Dict[int, List[Dict]] = {}
         for i, row in enumerate(rows):
