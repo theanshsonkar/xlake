@@ -37,6 +37,9 @@ if ENGINE_ROOT not in sys.path:
 from categories.hub_seeds import _merge_seed_filter_reason, _clean_seed_name  # noqa: E402
 from categories.stem import is_vacancy_text  # noqa: E402
 from core import discovery, robots, shards  # noqa: E402
+from core.seed_filters import (  # noqa: E402  (path rules shared with core.university_programmes)
+    DATE_PATH, EXCLUDED_EXT, EXCLUDED_SEGMENTS, HACKATHON, LAST_SEGMENT_NOISE, NOISE_SUBSTR,
+)
 from core.linkcheck import _is_aggregator, _is_landing  # noqa: E402
 from pipeline import enumerate_boards  # noqa: E402
 from pipeline.publish_supabase import is_serving, quality_reason  # noqa: E402
@@ -64,28 +67,12 @@ KEYWORDS: List[Tuple[str, "re.Pattern"]] = [
     ("grants", re.compile(r"(?:^|[/_-])grants?(?:$|[/_-])|funding|(?:^|[/_-])awards?(?:$|[/_-])")),
     ("community", re.compile(r"ambassador|mentorship|community-program")),
 ]
-HACKATHON = re.compile(r"hackathon")
-EXCLUDED_SEGMENTS = frozenset({
-    "news", "newsroom", "blog", "blogs", "event", "events", "people", "person", "profile", "profiles",
-    "staff", "faculty", "team", "login", "signin", "sign-in", "search", "tag", "tags", "category",
-    "categories", "feed", "rss", "press", "story", "stories", "article", "articles", "archive",
-    "archives", "alumni", "directory", "calendar", "wp-content", "wp-json", "author", "podcast",
-    "videos", "video", "drafts", "draft", "resources", "insights", "updates", "media", "publications",
-    "newsletter", "newsletters", "stories", "testimonials", "jobs", "careers", "past", "winners", "recipients", "announcements",
-    "product-page", "shop", "store", "merch", "post", "posts", "legal", "terms", "privacy", "dashboards", "gala", "venue",
-    "registration", "faculty-awards", "roll-of-honour", "rankings", "leads", "experiences", "admin", "template", "templates",
-    "handbook", "after-your-award", "reviewer", "reviewers", "collection", "collections", "board", "gifted-blog",
-})
-NOISE_SUBSTR = re.compile(r"product-page|faculty-awards|roll-of-honou?r|meet-the|after-your-award|gifted-blog|/fellows/")
 LANGS = frozenset("ar bn cs da de el es fa fi fr he hi hu id it ja ko ms nl no pl pt ro ru sv sw th tr uk vi zh zh-cn zh-tw "
                   "pt-br es-mx fr-ca en-gb en-us de-de fr-fr".split())
 CATEGORY_TITLE = re.compile(r"fellowship|scholarship|bursar|grant|fund|award|prize|research program|summer research|\breu\b|"
                             r"internship|accelerator|incubator|startup program|mentorship|ambassador|gsoc|summer of code", re.I)
 APPLICANT_CUE = re.compile(r"apply|application|eligib|deadline|nominat", re.I)
 PAST_TITLE = re.compile(r"winners|recipients|announced|congratulations|meet our|story", re.I)
-EXCLUDED_EXT = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|svg|webp|zip|mp4|mp3|xml|json|rss|atom|ics)$", re.I)
-DATE_PATH = re.compile(r"/(?:19|20)\d{2}/\d{1,2}(?:/|$)|/(?:19|20)\d{2}-\d{2}-\d{2}")
-LAST_SEGMENT_NOISE = re.compile(r"^(?:faqs?|fellows|alumni|contact|get-in-touch|about|eligibility|overview|apply)$|blog|reflection|focus|-old$|winners?|recipients?|announce|awarded|congratulat|results?|^page-?\d+$|^\d+$", re.I)
 GENERIC_LAST = frozenset({"apply", "overview", "about", "eligibility", "faq", "faqs", "index", "how-to-apply",
                           "application", "applications", "details", "info", "program", "programs"})
 MAX_SITEMAP_FILES, MAX_HOST_URLS = 5, 20000

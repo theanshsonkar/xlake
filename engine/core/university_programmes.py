@@ -28,7 +28,10 @@ from datetime import date
 from html.parser import HTMLParser
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
+from categories.stem import is_vacancy_text
 from core.official_link import registrable
+from core.seed_filters import (DATE_PATH, EXCLUDED_EXT, EXCLUDED_SEGMENTS, HACKATHON, LAST_SEGMENT_NOISE,
+                               NOISE_SUBSTR)
 
 # ----------------------------------------------------------------------------------------------- page parsing
 _VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
@@ -181,11 +184,6 @@ REPO_HOST_LABELS = frozenset({"scholarship", "scholarlycommons", "digitalcommons
                               "clinicaltrials", "gme"})
 
 
-def _fp():
-    from pipeline import find_programmes as fp  # finder's shared path negatives (lazy: pipeline imports core)
-    return fp
-
-
 _SECOND_LEVEL = frozenset({"ac", "edu", "res", "gov", "nic", "ernet", "org", "co", "go", "or", "ne", "net", "sch"})
 
 
@@ -213,7 +211,6 @@ def same_site(url: str, host: str) -> bool:
 
 def url_reason(url: str, host: str, anchor: str = "") -> str:
     """'' when the URL may be an external-applicant programme page on the institution's site, else the reason."""
-    fp = _fp()
     try:
         p = urllib.parse.urlsplit(url)
     except ValueError:
@@ -235,21 +232,20 @@ def url_reason(url: str, host: str, anchor: str = "") -> str:
                                            or PROGRAMME_ANCHOR.search(anchor or "")):
             return "home"
         return ""
-    if fp.EXCLUDED_EXT.search(low) or fp.DATE_PATH.search(low):
+    if EXCLUDED_EXT.search(low) or DATE_PATH.search(low):
         return "file_or_dated"
-    if any(s in fp.EXCLUDED_SEGMENTS or s in CAMPUS_SEGMENTS for s in segs):
+    if any(s in EXCLUDED_SEGMENTS or s in CAMPUS_SEGMENTS for s in segs):
         return "campus_segment"
     if any(CAMPUS_WORDS.search(s) for s in segs):
         return "campus_word"
-    if fp.NOISE_SUBSTR.search(low) or fp.LAST_SEGMENT_NOISE.search(re.sub(r"\.(?:html?|php|aspx?)$", "", segs[-1])):
+    if NOISE_SUBSTR.search(low) or LAST_SEGMENT_NOISE.search(re.sub(r"\.(?:html?|php|aspx?)$", "", segs[-1])):
         return "noise"
     if len(re.split(r"[-_]", segs[-1])) > 7:
         return "long_slug"
     if re.search(r"(?:^|[/_-])(?:19|20)\d{2}(?:$|[/_-])", low) and not re.search(r"20(?:2[6-9]|3\d)", low):
         return "past_year"
-    if fp.HACKATHON.search(low):
+    if HACKATHON.search(low):
         return "hackathon"
-    from categories.stem import is_vacancy_text
     if is_vacancy_text(url):
         return "vacancy"
     if not (PROGRAMME_PATH.search(low) or PROGRAMME_ANCHOR.search(anchor or "")):

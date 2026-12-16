@@ -319,6 +319,28 @@ class AudienceTests(unittest.TestCase):
         self.assertEqual(up.page_verdict(html, "https://x.edu/s", "", "x.edu", "X")["reason"], "no_applicant_cue")
 
 
+class SharedPathRulesTests(unittest.TestCase):
+    """The finder's path rules live in core.seed_filters; find_programmes re-exports the same objects."""
+
+    def test_same_objects(self):
+        from core import seed_filters as sf
+        for name in ("EXCLUDED_SEGMENTS", "EXCLUDED_EXT", "DATE_PATH", "NOISE_SUBSTR", "LAST_SEGMENT_NOISE",
+                     "HACKATHON"):
+            self.assertIs(getattr(fp, name), getattr(sf, name), name)
+            self.assertIs(getattr(up, name), getattr(sf, name), name)
+
+    def test_behaviour(self):
+        from core import seed_filters as sf
+        self.assertIn("newsroom", sf.EXCLUDED_SEGMENTS)
+        self.assertTrue(sf.EXCLUDED_EXT.search("/x/handbook.pdf"))
+        self.assertTrue(sf.DATE_PATH.search("/2024/05/fellowship"))
+        self.assertTrue(sf.NOISE_SUBSTR.search("/meet-the-fellows"))
+        self.assertTrue(sf.LAST_SEGMENT_NOISE.search("winners"))
+        self.assertTrue(sf.HACKATHON.search("/hackathon-fellowship"))
+        self.assertIsNone(fp.classify_path("https://a.org/news/2026/fellowship-winners"))
+        self.assertEqual(fp.classify_path("https://a.org/programs/summer-research-fellowship"), "")
+
+
 class ScanTests(unittest.TestCase):
     def test_scan_host_end_to_end(self):
         front = ("<html><body><main><a href='/admissions/international-scholarships'>International scholarships</a>"

@@ -251,3 +251,23 @@ def heal_seed_urls(seeds: Sequence[dict]) -> List[dict]:
             claimed.add(seed["official_url"])
         out.append(seed)
     return out
+
+
+# Programme-page URL path rules, shared by pipeline.find_programmes (which re-exports them) and
+# core.university_programmes. Moved verbatim from find_programmes.
+HACKATHON = re.compile(r"hackathon")
+EXCLUDED_SEGMENTS = frozenset({
+    "news", "newsroom", "blog", "blogs", "event", "events", "people", "person", "profile", "profiles",
+    "staff", "faculty", "team", "login", "signin", "sign-in", "search", "tag", "tags", "category",
+    "categories", "feed", "rss", "press", "story", "stories", "article", "articles", "archive",
+    "archives", "alumni", "directory", "calendar", "wp-content", "wp-json", "author", "podcast",
+    "videos", "video", "drafts", "draft", "resources", "insights", "updates", "media", "publications",
+    "newsletter", "newsletters", "stories", "testimonials", "jobs", "careers", "past", "winners", "recipients", "announcements",
+    "product-page", "shop", "store", "merch", "post", "posts", "legal", "terms", "privacy", "dashboards", "gala", "venue",
+    "registration", "faculty-awards", "roll-of-honour", "rankings", "leads", "experiences", "admin", "template", "templates",
+    "handbook", "after-your-award", "reviewer", "reviewers", "collection", "collections", "board", "gifted-blog",
+})
+NOISE_SUBSTR = re.compile(r"product-page|faculty-awards|roll-of-honou?r|meet-the|after-your-award|gifted-blog|/fellows/")
+EXCLUDED_EXT = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|svg|webp|zip|mp4|mp3|xml|json|rss|atom|ics)$", re.I)
+DATE_PATH = re.compile(r"/(?:19|20)\d{2}/\d{1,2}(?:/|$)|/(?:19|20)\d{2}-\d{2}-\d{2}")
+LAST_SEGMENT_NOISE = re.compile(r"^(?:faqs?|fellows|alumni|contact|get-in-touch|about|eligibility|overview|apply)$|blog|reflection|focus|-old$|winners?|recipients?|announce|awarded|congratulat|results?|^page-?\d+$|^\d+$", re.I)
