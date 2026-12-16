@@ -1685,5 +1685,196 @@
     2
    ]
   }
+ },
+ {
+  "ts": "2026-12-16T03:06:45+00:00",
+  "live": {
+   "jobs": 47661,
+   "internships": 8033,
+   "fellowships": 343,
+   "scholarships": 580,
+   "grants": 122,
+   "research": 280,
+   "hackathons": 62,
+   "open_source": 7160,
+   "startup": 83,
+   "community": 28
+  },
+  "coverage": {
+   "india": {
+    "community": [
+     5,
+     7,
+     6
+    ],
+    "fellowships": [
+     21,
+     31,
+     26
+    ],
+    "grants": [
+     5,
+     7,
+     6
+    ],
+    "hackathons": [
+     1,
+     6,
+     3
+    ],
+    "internships": [
+     4,
+     12,
+     4
+    ],
+    "open_source": [
+     4,
+     8,
+     8
+    ],
+    "research": [
+     35,
+     60,
+     49
+    ],
+    "scholarships": [
+     48,
+     94,
+     61
+    ]
+   },
+   "international": {
+    "community": [
+     0,
+     1,
+     0
+    ],
+    "fellowships": [
+     22,
+     35,
+     27
+    ],
+    "grants": [
+     15,
+     19,
+     18
+    ],
+    "hackathons": [
+     1,
+     12,
+     5
+    ],
+    "internships": [
+     8,
+     17,
+     8
+    ],
+    "open_source": [
+     11,
+     16,
+     14
+    ],
+    "research": [
+     32,
+     39,
+     34
+    ],
+    "scholarships": [
+     59,
+     96,
+     80
+    ],
+    "startup": [
+     7,
+     11,
+     9
+    ]
+   },
+   "us": {
+    "community": [
+     9,
+     14,
+     9
+    ],
+    "fellowships": [
+     36,
+     45,
+     38
+    ],
+    "grants": [
+     3,
+     5,
+     4
+    ],
+    "hackathons": [
+     3,
+     8,
+     7
+    ],
+    "internships": [
+     11,
+     21,
+     11
+    ],
+    "open_source": [
+     0,
+     1,
+     1
+    ],
+    "research": [
+     33,
+     43,
+     37
+    ],
+    "scholarships": [
+     45,
+     58,
+     49
+    ],
+    "startup": [
+     9,
+     10,
+     10
+    ]
+   }
+  },
+  "deadline_audit": {
+   "community": [
+    0,
+    0
+   ],
+   "fellowships": [
+    62,
+    67
+   ],
+   "grants": [
+    6,
+    7
+   ],
+   "hackathons": [
+    31,
+    33
+   ],
+   "internship_programmes": [
+    1,
+    1
+   ],
+   "open_source": [
+    4,
+    4
+   ],
+   "research": [
+    97,
+    100
+   ],
+   "scholarships": [
+    172,
+    182
+   ],
+   "startup": [
+    2,
+    2
+   ]
+  }
  }
 ]
