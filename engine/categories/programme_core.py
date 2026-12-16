@@ -127,7 +127,7 @@ def load_generated_seeds(stem: str) -> tuple:
     if not generated_dir:
         return ()
     seeds = []
-    for name in (stem, "finder_" + stem, "benchmark_" + stem, "reu_" + stem):
+    for name in (stem, "finder_" + stem, "benchmark_" + stem, "reu_" + stem, "list_" + stem):
         path = os.path.join(generated_dir, "{}.json".format(name))
         if not os.path.isfile(path):
             continue
@@ -142,9 +142,9 @@ def load_generated_seeds(stem: str) -> tuple:
                 stem, seed.get("programme_name"), seed.get("official_url"))]
         elif name == "finder_" + stem:
             loaded = _finder_seeds_kept(stem, loaded, {s.get("official_url") for s in seeds})
-        elif name in ("benchmark_" + stem, "reu_" + stem):
+        elif name in ("benchmark_" + stem, "reu_" + stem, "list_" + stem):
             # benchmark: curated from the coverage benchmark; reu_: NSF REU leads confirmed on the site's own page
-            # (pipeline.reu_leads). Both are already filtered at the source; only de-duplicated.
+            # (pipeline.reu_leads); list_: official structured lists (pipeline.list_leads). All are already filtered at the source; only de-duplicated.
             # Curated from the coverage benchmark (pipeline.benchmark_seeds); only de-duplicated.
             taken = {s.get("official_url") for s in seeds}
             loaded = [seed for seed in loaded if isinstance(seed, dict) and seed.get("official_url") not in taken]

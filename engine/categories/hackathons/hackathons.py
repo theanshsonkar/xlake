@@ -1107,14 +1107,35 @@ def _fetch_year(checked_at):
     return datetime.now(timezone.utc).year
 
 
-def mlh_fetch(checked_at=None):
+MLH_MAX_PAGES = 8
+_MLH_NEXT_PAGE = re.compile(r'"upcomingEvents":\{[^{}]*?"nextPage":(\d+|null)')
+
+
+def mlh_next_page(html):
+    """The page number MLH's own paging data names after this one (``upcomingEvents.nextPage``), else None."""
+    match = _MLH_NEXT_PAGE.search(html or "")
+    return int(match.group(1)) if match and match.group(1) != "null" else None
+
+
+def mlh_fetch(checked_at=None, fetch_text=None, delay=HOST_DELAY):
+    """A season's events page and the pages after it (the list is paged ``?upcoming_page=N``, 24 events a
+    page; MLH says where it ends). A page that fails ends that season's read with what was read."""
+    fetch_text = fetch_text or _http_text
     year = _fetch_year(checked_at)
     pages = []
     for season in (year, year + 1):
         season_url = "https://mlh.io/seasons/{}/events".format(season)
-        html = _http_text(season_url)
-        if html is not None:
-            pages.append((html, season_url))
+        number, seen = 1, set()
+        while number and number not in seen and len(seen) < MLH_MAX_PAGES:
+            seen.add(number)
+            url = season_url if number == 1 else "{}?upcoming_page={}".format(season_url, number)
+            html = fetch_text(url)
+            if html is None:
+                break
+            pages.append((html, url))
+            number = mlh_next_page(html)
+            if number:
+                time.sleep(delay)
     return pages if pages else None
 
 
