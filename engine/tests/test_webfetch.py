@@ -118,6 +118,23 @@ class T(unittest.TestCase):
         webfetch.fetch_page("https://a.org/p", opener=opener, polite=False)
         self.assertEqual(seen, [45, webfetch.TIMEOUT])
 
+    def test_redirect_to_robots_disallowed_url_is_not_followed(self):
+        f = Fake([err(302, Location="https://b.org/blocked?q=1"), Resp()])
+        with mock.patch.object(webfetch.robots, "allowed", return_value=(True, "ok")), \
+                mock.patch.object(webfetch, "_throttle_pair", return_value=(None, None)), \
+                mock.patch.object(webfetch, "_robots_ok", side_effect=lambda u: "blocked" not in u):
+            st, fin, html, e = webfetch.fetch_page("https://a.org/p", opener=f, sleep=lambda s: None, polite=True)
+        self.assertEqual((st, html, e, len(f.calls)), (None, "", "robots_disallowed_redirect", 1))
+        self.assertIn("b.org/blocked", fin)
+
+    def test_redirect_to_allowed_url_is_followed_when_polite(self):
+        f = Fake([err(302, Location="/new"), Resp()])
+        with mock.patch.object(webfetch.robots, "allowed", return_value=(True, "ok")), \
+                mock.patch.object(webfetch, "_throttle_pair", return_value=(None, None)), \
+                mock.patch.object(webfetch, "_robots_ok", return_value=True):
+            st, fin, _, e = webfetch.fetch_page("https://a.org/p", opener=f, sleep=lambda s: None, polite=True)
+        self.assertEqual((st, e, len(f.calls)), (200, None, 2))
+
     def test_403_no_retry_when_robots_disallows(self):
         f = Fake([err(403)])
         with mock.patch.object(webfetch, "_robots_ok", return_value=False), \
