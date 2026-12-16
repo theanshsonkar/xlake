@@ -211,6 +211,9 @@ def _one(url, user_agent, opener, sleep, polite, timeout=None, pdf_max=None):
                         current = normalize_url(urllib.parse.urljoin(current, loc))
                     except InvalidSeedURL:
                         return code, current, "", "bad_redirect_location", None
+                    if polite and not _robots_ok(current):
+                        # robots.txt is checked for every hop, not only the first URL.
+                        return None, current, "", "robots_disallowed_redirect", None
                     continue
                 if code in (429, 503) and attempt < MAX_RETRIES:
                     wait = _retry_after(e.headers, attempt)
