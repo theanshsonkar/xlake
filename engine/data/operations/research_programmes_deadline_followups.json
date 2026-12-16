@@ -5,6 +5,18 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "research-amgen-scholars-at-duke": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-asbmb-summer-research-programs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-bench-biosciences-stanford-edu-e63969": {
   "outcome": "found",
   "checked_on": "2026-12-15",
@@ -116,6 +128,32 @@
   "method": 2,
   "url": "https://www.bu.edu/urop/get-involved/deadlines/"
  },
+ "research-caltech-amgen-scholars": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://sfp.caltech.edu/undergraduate-research/programs/amgen_scholars/application_information"
+ },
+ "research-caltech-ligo-surf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-caltech-off-campus-surf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-caltech-surf-jpl": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/application-information"
+ },
  "research-caltech-surf-sfp": {
   "outcome": "found",
   "checked_on": "2026-12-12",
@@ -143,6 +181,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-cra-outstanding-undergraduate-researcher-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-cshl-summer-research-internship-for-medical-students-srims": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-daad-rise-germany": {
@@ -794,6 +844,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-mote-marine-laboratory-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-msr-india-academic": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1222,6 +1278,12 @@
   "method": 2,
   "url": "https://www.ias.ac.in/public/Resources/News/SRFP2027_Announcement.pdf"
  },
+ "research-stanford-simr": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-stanford-ssrp": {
   "outcome": "found",
   "checked_on": "2026-12-15",
@@ -1255,11 +1317,24 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-ucar-soars-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-ucar-sparc": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "research-unc-summer-undergraduate-research-fellowships-surf": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
  },
  "research-utaustin-fri": {
   "outcome": "not_found",

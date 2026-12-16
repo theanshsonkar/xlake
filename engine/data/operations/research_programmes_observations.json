@@ -440576,5 +440576,2188 @@
   "result": "non_actionable",
   "state": "dead",
   "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-cmi-ac-in-admissions-internships-php-3c84a4",
+  "programme_id": "research-hub-www-cmi-ac-in-admissions-internships-php-3c84a4",
+  "official_url": "https://www.cmi.ac.in/admissions/internships.php",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The deadline to apply for: Mathematics internships for summer 2027 is 30 November,",
+    "url": "https://www.cmi.ac.in/admissions/internships.php"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "The deadline to apply for: Mathematics internships for summer 2027 is 30 November,",
+    "url": "https://www.cmi.ac.in/admissions/internships.php"
+   },
+   "deadline": {
+    "quote": "The deadline to apply for: Mathematics internships for summer 2027 is 30 November,",
+    "url": "https://www.cmi.ac.in/admissions/internships.php"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Students should have a background in programming, and preferrably some exposure to algorithms and/or automata theory.",
+    "url": "https://www.cmi.ac.in/admissions/internships.php"
+   }
+  }
+ },
+ {
+  "source_id": "mbl-reu",
+  "programme_id": "research-mbl-reu",
+  "official_url": "https://www.mbl.edu/education/advanced-research-training-courses/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "era-cambridge",
+  "programme_id": "research-era-cambridge",
+  "official_url": "https://erafellowship.org/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications have now closed.",
+    "url": "https://erafellowship.org/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-umn-cs",
+  "programme_id": "research-reu-umn-cs",
+  "official_url": "https://reu.cs.umn.edu/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application for summer 2026 is now closed.",
+    "url": "https://reu.cs.umn.edu/"
+   }
+  }
+ },
+ {
+  "source_id": "reu-columbia-mrsec",
+  "programme_id": "research-reu-columbia-mrsec",
+  "official_url": "https://mrsec.columbia.edu/content/research-experiences-undergraduates-reu",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "reu-stanford-med",
+  "programme_id": "research-reu-stanford-med",
+  "official_url": "https://med.stanford.edu/rsl/education/2025-research-experience-for-undergraduates--reu-1.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "reu-umich-math",
+  "programme_id": "research-reu-umich-math",
+  "official_url": "https://lsa.umich.edu/math/undergraduates/research-and-career-opportunities/research/research-experience-for-undergraduates--reu-.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "surf-umich-nuro",
+  "programme_id": "research-surf-umich-nuro",
+  "official_url": "https://medschool.umich.edu/interdisciplinary-programs/neuroscience-graduate-program/summer-research-opportunities/nuro-program",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "research-iitr-spark",
+  "programme_id": "research-iitr-spark",
+  "official_url": "https://spark.iitr.ac.in/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "research-iit-jodhpur-suraj-summer-research-internship",
+  "programme_id": "research-iit-jodhpur-suraj-summer-research-internship",
+  "official_url": "https://iitj.ac.in/suraj/en/about",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "research-iit-palakkad-summer-internship-programme",
+  "programme_id": "research-iit-palakkad-summer-internship-programme",
+  "official_url": "https://sun.iitpkd.ac.in/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "research-un-women-internship",
+  "programme_id": "research-un-women-internship",
+  "official_url": "https://www.unwomen.org/en/about-us/employment/internship-programme",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "research-mitacs-globalink-graduate-fellowship",
+  "programme_id": "research-mitacs-globalink-graduate-fellowship",
+  "official_url": "https://www.mitacs.ca/our-programs/globalink-graduate-fellowship/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for the Globalink Graduate Fellowship 2024 are now closed.",
+    "url": "https://www.mitacs.ca/our-programs/globalink-graduate-fellowship/"
+   }
+  }
+ },
+ {
+  "source_id": "research-mitacs-canadian-science-policy-fellowship",
+  "programme_id": "research-mitacs-canadian-science-policy-fellowship",
+  "official_url": "https://www.mitacs.ca/our-programs/canadian-science-policy-fellowship/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The call for fellow applications is now closed!",
+    "url": "https://www.mitacs.ca/our-programs/canadian-science-policy-fellowship/"
+   }
+  }
+ },
+ {
+  "source_id": "research-sutd-global-innovation-internships",
+  "programme_id": "research-sutd-global-innovation-internships",
+  "official_url": "https://www.sutd.edu.sg/dive/global-innovation-internships/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "research-iit-delhi-tropx-summer-research-internship",
+  "programme_id": "research-iit-delhi-tropx-summer-research-internship",
+  "official_url": "https://tropx.iitd.ac.in/openings",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "research-vnit-nagpur-internship-programme",
+  "programme_id": "research-vnit-nagpur-internship-programme",
+  "official_url": "https://vnit.ac.in/ip/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "research-florida-space-grant-esmd-summer-research",
+  "programme_id": "research-florida-space-grant-esmd-summer-research",
+  "official_url": "https://floridaspacegrant.org/program/esmd-summer-research/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The research tasks are directly related to the ESMD Science Technical Programs (ESR&T, HSR&T, PNS&T, and Constellation Systems).",
+    "url": "https://floridaspacegrant.org/program/esmd-summer-research/"
+   },
+   "programme_name": {
+    "quote": "Florida Space Grant: ESMD Summer Research",
+    "url": "https://floridaspacegrant.org/program/esmd-summer-research/"
+   },
+   "organizer": {
+    "quote": "Florida Space Grant Consortium",
+    "url": "https://floridaspacegrant.org/program/esmd-summer-research/"
+   },
+   "official_url": {
+    "quote": "https://floridaspacegrant.org/program/esmd-summer-research/",
+    "url": "https://floridaspacegrant.org/program/esmd-summer-research/"
+   }
+  }
+ },
+ {
+  "source_id": "research-illinois-space-grant-undergraduate-research-opportunity-program-uiuc-students",
+  "programme_id": "research-illinois-space-grant-undergraduate-research-opportunity-program-uiuc-students",
+  "official_url": "https://isgc.aerospace.illinois.edu/students/undergraduate-research-opportunities-program/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "11 Dec 2026 \u2013 Student Application Opens. 1 Feb 2027 \u2013 Student Application Closes: 8 Feb 2027 \u2013 Applicant information/recommendation sent to faculty/mentor(s).",
+    "url": "https://isgc.aerospace.illinois.edu/students/undergraduate-research-opportunities-program/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "11 Dec 2026 \u2013 Student Application Opens. 1 Feb 2027 \u2013 Student Application Closes: 8 Feb 2027 \u2013 Applicant information/recommendation sent to faculty/mentor(s).",
+    "url": "https://isgc.aerospace.illinois.edu/students/undergraduate-research-opportunities-program/"
+   },
+   "deadline": {
+    "quote": "11 Dec 2026 \u2013 Student Application Opens. 1 Feb 2027 \u2013 Student Application Closes: 8 Feb 2027 \u2013 Applicant information/recommendation sent to faculty/mentor(s).",
+    "url": "https://isgc.aerospace.illinois.edu/students/undergraduate-research-opportunities-program/"
+   },
+   "funding": {
+    "quote": "Each student will receive a maximum award of $7,000.",
+    "url": "https://isgc.aerospace.illinois.edu/students/undergraduate-research-opportunities-program/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Student Activities: Students should be familiar with spacecraft design, especially CubeSats.",
+    "url": "https://isgc.aerospace.illinois.edu/students/undergraduate-research-opportunities-program/"
+   }
+  }
+ },
+ {
+  "source_id": "research-vermont-space-grant-research-experience-for-undergraduates",
+  "programme_id": "research-vermont-space-grant-research-experience-for-undergraduates",
+  "official_url": "https://www.uvm.edu/spacegrant/vtsgc-research-experience-undergraduates-reu",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for the 2026-2027 academic year are now closed.",
+    "url": "https://www.uvm.edu/spacegrant/vtsgc-research-experience-undergraduates-reu"
+   }
+  }
+ },
+ {
+  "source_id": "research-west-virginia-space-grant-ai-summer-research",
+  "programme_id": "research-west-virginia-space-grant-ai-summer-research",
+  "official_url": "https://www.wvspacegrant.org/ai-summer-research-internships/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Deadline: March 1, 2027 (11:59 p.",
+    "url": "https://www.wvspacegrant.org/ai-summer-research-internships/"
+   },
+   "application": {
+    "quote": "Funding Application Forms",
+    "url": "https://www.wvspacegrant.org/program-applications/"
+   },
+   "application_url": {
+    "quote": "Funding Application Forms",
+    "url": "https://www.wvspacegrant.org/program-applications/"
+   },
+   "opening_date": {
+    "quote": "Application Deadline: March 1, 2027 (11:59 p.",
+    "url": "https://www.wvspacegrant.org/ai-summer-research-internships/"
+   },
+   "deadline": {
+    "quote": "Application Deadline: March 1, 2027 (11:59 p.",
+    "url": "https://www.wvspacegrant.org/ai-summer-research-internships/"
+   },
+   "funding": {
+    "quote": "Paid summer research experience (Stipend of $6300 ($700/week) + Food allowance of $1800 ($120/week) ).",
+    "url": "https://www.wvspacegrant.org/ai-summer-research-internships/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Be enrolled at a NASA West Virginia Space Grant Consortium (WVSGC) Academic Affiliate Institution or be a West Virginia resident attending an accredited college or university.",
+    "url": "https://www.wvspacegrant.org/ai-summer-research-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "research-cra-outstanding-undergraduate-researcher-award",
+  "programme_id": "research-cra-outstanding-undergraduate-researcher-award",
+  "official_url": "https://cra.org/about/awards/outstanding-undergraduate-researcher-award/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "CRA Trustworthy AI Research Fellowship.",
+    "url": "https://cra.org/about/awards/outstanding-undergraduate-researcher-award/"
+   },
+   "programme_name": {
+    "quote": "CRA Outstanding Undergraduate Researcher Award",
+    "url": "https://cra.org/about/awards/outstanding-undergraduate-researcher-award/"
+   },
+   "organizer": {
+    "quote": "Computing Research Association",
+    "url": "https://cra.org/about/awards/outstanding-undergraduate-researcher-award/"
+   },
+   "official_url": {
+    "quote": "https://cra.org/about/awards/outstanding-undergraduate-researcher-award/",
+    "url": "https://cra.org/about/awards/outstanding-undergraduate-researcher-award/"
+   }
+  }
+ },
+ {
+  "source_id": "research-amgen-scholars-at-duke",
+  "programme_id": "research-amgen-scholars-at-duke",
+  "official_url": "https://undergraduateresearch.duke.edu/amgen-scholars-program-duke",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Amgen Scholars Program at Duke.",
+    "url": "https://undergraduateresearch.duke.edu/amgen-scholars-program-duke"
+   },
+   "programme_name": {
+    "quote": "Amgen Scholars at Duke",
+    "url": "https://undergraduateresearch.duke.edu/amgen-scholars-program-duke"
+   },
+   "organizer": {
+    "quote": "Duke",
+    "url": "https://undergraduateresearch.duke.edu/amgen-scholars-program-duke"
+   },
+   "official_url": {
+    "quote": "https://undergraduateresearch.duke.edu/amgen-scholars-program-duke",
+    "url": "https://undergraduateresearch.duke.edu/amgen-scholars-program-duke"
+   },
+   "application_url": {
+    "quote": "Application Instructions",
+    "url": "https://undergraduateresearch.duke.edu/amgen-application-instructions"
+   }
+  }
+ },
+ {
+  "source_id": "research-memorial-sloan-kettering-summer-undergraduate-research-program",
+  "programme_id": "research-memorial-sloan-kettering-summer-undergraduate-research-program",
+  "official_url": "https://www.mskcc.org/education-training/summer-scientific-undergraduate-programs/mechanistic-biology-summer-program",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "February 1, 2027: Application closes at 8:00 a.",
+    "url": "https://www.mskcc.org/education-training/summer-scientific-undergraduate-programs/mechanistic-biology-summer-program"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://sam.mskcc.org"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://sam.mskcc.org"
+   },
+   "opening_date": {
+    "quote": "February 1, 2027: Application closes at 8:00 a.",
+    "url": "https://www.mskcc.org/education-training/summer-scientific-undergraduate-programs/mechanistic-biology-summer-program"
+   },
+   "deadline": {
+    "quote": "February 1, 2027: Application closes at 8:00 a.",
+    "url": "https://www.mskcc.org/education-training/summer-scientific-undergraduate-programs/mechanistic-biology-summer-program"
+   },
+   "funding": {
+    "quote": "Students who are accepted into the summer program will be offered a stipend of $6,500 and housing accommodations.",
+    "url": "https://www.mskcc.org/education-training/summer-scientific-undergraduate-programs/mechanistic-biology-summer-program"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "We invite domestic and international* undergraduate sophomores and juniors who are contemplating a career in the biomedical sciences to apply to the Mechanistic Biology Summer Program.",
+    "url": "https://www.mskcc.org/education-training/summer-scientific-undergraduate-programs/mechanistic-biology-summer-program"
+   },
+   "eligibility": {
+    "quote": "Applicants should have a minimum GPA of 3.0, have completed college-level general biology and/or introductory chemistry, have taken some advanced science courses, and have research experience.",
+    "url": "https://www.mskcc.org/education-training/summer-scientific-undergraduate-programs/mechanistic-biology-summer-program"
+   }
+  }
+ },
+ {
+  "source_id": "research-ucar-soars-program",
+  "programme_id": "research-ucar-soars-program",
+  "official_url": "https://soars.ucar.edu/about",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "National Science Foundation Significant Opportunities in Atmospheric Research and Science (NSF SOARS) is an undergraduate-to-graduate bridge and career pathways program designed to promote and support research, mentoring, and community in the atmospheric and Earth system sciences.",
+    "url": "https://soars.ucar.edu/about"
+   },
+   "programme_name": {
+    "quote": "UCAR SOARS Program",
+    "url": "https://soars.ucar.edu/about"
+   },
+   "organizer": {
+    "quote": "UCAR",
+    "url": "https://soars.ucar.edu/about"
+   },
+   "official_url": {
+    "quote": "https://soars.ucar.edu/about",
+    "url": "https://soars.ucar.edu/about"
+   }
+  }
+ },
+ {
+  "source_id": "research-asbmb-summer-research-programs",
+  "programme_id": "research-asbmb-summer-research-programs",
+  "official_url": "https://www.asbmb.org/professional-development/summer-research-programs",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Home Professional development Summer research programs.",
+    "url": "https://www.asbmb.org/professional-development/summer-research-programs"
+   },
+   "programme_name": {
+    "quote": "ASBMB Summer Research Programs",
+    "url": "https://www.asbmb.org/professional-development/summer-research-programs"
+   },
+   "organizer": {
+    "quote": "American Society for Biochemistry and Molecular Biology",
+    "url": "https://www.asbmb.org/professional-development/summer-research-programs"
+   },
+   "official_url": {
+    "quote": "https://www.asbmb.org/professional-development/summer-research-programs",
+    "url": "https://www.asbmb.org/professional-development/summer-research-programs"
+   }
+  }
+ },
+ {
+  "source_id": "research-salk-institute-summer-research-opportunities",
+  "programme_id": "research-salk-institute-summer-research-opportunities",
+  "official_url": "https://www.salk.edu/about/our-community/research-and-training-opportunities/summer-research-opportunities/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application is now closed for the 2027 program.",
+    "url": "https://www.salk.edu/about/our-community/research-and-training-opportunities/summer-research-opportunities/"
+   }
+  }
+ },
+ {
+  "source_id": "research-stanford-simr",
+  "programme_id": "research-stanford-simr",
+  "official_url": "https://simr.stanford.edu/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Stanford Medicine Stanford Institutes of Medicine Summer Research Program \u2013 SIMR.",
+    "url": "https://simr.stanford.edu/"
+   },
+   "programme_name": {
+    "quote": "Stanford SIMR",
+    "url": "https://simr.stanford.edu/"
+   },
+   "organizer": {
+    "quote": "Stanford",
+    "url": "https://simr.stanford.edu/"
+   },
+   "official_url": {
+    "quote": "https://simr.stanford.edu/",
+    "url": "https://simr.stanford.edu/"
+   }
+  }
+ },
+ {
+  "source_id": "research-mote-marine-laboratory-internships",
+  "programme_id": "research-mote-marine-laboratory-internships",
+  "official_url": "https://mote.org/internships/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Please visit the pages below for additional details and the application process for each program.",
+    "url": "https://mote.org/internships/"
+   },
+   "programme_name": {
+    "quote": "Mote Marine Laboratory Internships",
+    "url": "https://mote.org/internships/"
+   },
+   "organizer": {
+    "quote": "Mote",
+    "url": "https://mote.org/internships/"
+   },
+   "official_url": {
+    "quote": "https://mote.org/internships/",
+    "url": "https://mote.org/internships/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "http://mote.smapply.org/"
+   },
+   "eligibility": {
+    "quote": "Only U.S. citizens and Permanent Residents\u2014 candidates having a U.S. Social Security Number\u2014are eligible to apply.",
+    "url": "https://mote.org/internships/college/need-based-stipend-opportunities/"
+   },
+   "funding": {
+    "quote": "Mote Marine Laboratory offers need-based stipend funds for Mote College Internship Program participants with financial needs.",
+    "url": "https://mote.org/internships/college/need-based-stipend-opportunities/"
+   }
+  }
+ },
+ {
+  "source_id": "research-caltech-off-campus-surf",
+  "programme_id": "research-caltech-off-campus-surf",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/off-campus-surf",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Caltech Accountability Partners Program (CAPP).",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/off-campus-surf"
+   },
+   "programme_name": {
+    "quote": "Caltech: Off-Campus SURF",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/off-campus-surf"
+   },
+   "organizer": {
+    "quote": "Caltech Student-Faculty Programs",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/off-campus-surf"
+   },
+   "official_url": {
+    "quote": "https://sfp.caltech.edu/undergraduate-research/programs/off-campus-surf",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/off-campus-surf"
+   },
+   "eligibility": {
+    "quote": "Students will be responsible for managing (and paying for) all visa requirements, travel, and housing.",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/off-campus-surf"
+   }
+  }
+ },
+ {
+  "source_id": "research-caltech-surf-jpl",
+  "programme_id": "research-caltech-surf-jpl",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/surfjpl",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/application-information",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "SURF@JPL applications are due on February 22.",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/application-information"
+   },
+   "application": {
+    "quote": "Application Information",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/application-information"
+   },
+   "application_url": {
+    "quote": "Application Information",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/application-information"
+   },
+   "opening_date": {
+    "quote": "SURF@JPL applications are due on February 22.",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/application-information"
+   },
+   "deadline": {
+    "quote": "SURF@JPL applications are due on February 22.",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/application-information"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "research-caltech-amgen-scholars",
+  "programme_id": "research-caltech-amgen-scholars",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/amgen_scholars",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://sfp.caltech.edu/undergraduate-research/programs/amgen_scholars/application_information",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are due on or before February 1st.",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/amgen_scholars/application_information"
+   },
+   "application": {
+    "quote": "Application Information",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/amgen_scholars/application_information"
+   },
+   "application_url": {
+    "quote": "Application Information",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/amgen_scholars/application_information"
+   },
+   "opening_date": {
+    "quote": "Applications are due on or before February 1st.",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/amgen_scholars/application_information"
+   },
+   "deadline": {
+    "quote": "Applications are due on or before February 1st.",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/amgen_scholars/application_information"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "research-caltech-ligo-surf",
+  "programme_id": "research-caltech-ligo-surf",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/ligo_surf",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Caltech Accountability Partners Program (CAPP).",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/ligo_surf"
+   },
+   "programme_name": {
+    "quote": "Caltech: LIGO SURF",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/ligo_surf"
+   },
+   "organizer": {
+    "quote": "Caltech Student-Faculty Programs",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/ligo_surf"
+   },
+   "official_url": {
+    "quote": "https://sfp.caltech.edu/undergraduate-research/programs/ligo_surf",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/ligo_surf"
+   }
+  }
+ },
+ {
+  "source_id": "research-cshl-summer-research-internship-for-medical-students-srims",
+  "programme_id": "research-cshl-summer-research-internship-for-medical-students-srims",
+  "official_url": "https://www.cshl.edu/research/translational-training/summer-research-internship/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Office of Sponsored Programs/Grants.",
+    "url": "https://www.cshl.edu/research/translational-training/summer-research-internship/"
+   },
+   "programme_name": {
+    "quote": "CSHL: Summer Research Internship for Medical Students (SRIMS)",
+    "url": "https://www.cshl.edu/research/translational-training/summer-research-internship/"
+   },
+   "organizer": {
+    "quote": "Cold Spring Harbor Laboratory",
+    "url": "https://www.cshl.edu/research/translational-training/summer-research-internship/"
+   },
+   "official_url": {
+    "quote": "https://www.cshl.edu/research/translational-training/summer-research-internship/",
+    "url": "https://www.cshl.edu/research/translational-training/summer-research-internship/"
+   },
+   "eligibility": {
+    "quote": "First year students are encouraged to apply during the winter months.",
+    "url": "https://www.cshl.edu/research/translational-training/summer-research-internship/"
+   },
+   "application_url": {
+    "quote": "Application Process",
+    "url": "https://www.cshl.edu/research/translational-training/summer-research-internship/#application-process"
+   }
+  }
+ },
+ {
+  "source_id": "research-simons-foundation-shenoy-undergraduate-research-fellowship-in-neuroscience",
+  "programme_id": "research-simons-foundation-shenoy-undergraduate-research-fellowship-in-neuroscience",
+  "official_url": "https://www.simonsfoundation.org/autism-neuroscience/shenoy-undergraduate-research-fellowship-in-neuroscience/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "October 14, 2026. How SURFiN Fellowships Jump-Started These 3 Neuroscience Students\u2019 STEM Careers. March 18, 2026. Applications Open for 2026\u20132027 Undergraduate Research Fellowships in Neuroscience. March 10, 2026.",
+    "url": "https://www.simonsfoundation.org/autism-neuroscience/shenoy-undergraduate-research-fellowship-in-neuroscience/"
+   },
+   "last_deadline": {
+    "quote": "October 14, 2026. How SURFiN Fellowships Jump-Started These 3 Neuroscience Students\u2019 STEM Careers. March 18, 2026. Applications Open for 2026\u20132027 Undergraduate Research Fellowships in Neuroscience. March 10, 2026.",
+    "url": "https://www.simonsfoundation.org/autism-neuroscience/shenoy-undergraduate-research-fellowship-in-neuroscience/"
+   },
+   "programme_name": {
+    "quote": "Simons Foundation: Shenoy Undergraduate Research Fellowship in Neuroscience",
+    "url": "https://www.simonsfoundation.org/autism-neuroscience/shenoy-undergraduate-research-fellowship-in-neuroscience/"
+   },
+   "organizer": {
+    "quote": "Simons Foundation",
+    "url": "https://www.simonsfoundation.org/autism-neuroscience/shenoy-undergraduate-research-fellowship-in-neuroscience/"
+   },
+   "official_url": {
+    "quote": "https://www.simonsfoundation.org/autism-neuroscience/shenoy-undergraduate-research-fellowship-in-neuroscience/",
+    "url": "https://www.simonsfoundation.org/autism-neuroscience/shenoy-undergraduate-research-fellowship-in-neuroscience/"
+   },
+   "application_url": {
+    "quote": "Shenoy Undergraduate Research Fellowship in Neuroscience (SURFiN) \u2013 2026 Request for Applications",
+    "url": "https://www.simonsfoundation.org/funding/shenoy-undergraduate-research-fellowship-in-neuroscience-surfin-2026/"
+   },
+   "eligibility": {
+    "quote": "All applicants and key collaborators must hold a Ph.D., M.D. or equivalent degree and have a faculty position or the equivalent at a college, university, medical school or other research facility.",
+    "url": "https://www.simonsfoundation.org/funding/new-ideas-request-for-applications-2026/"
+   },
+   "funding": {
+    "quote": "Award Amount: Up to $300,000 USD per year, inclusive of 20 percent indirect costs (see grant policies).",
+    "url": "https://www.simonsfoundation.org/funding/new-ideas-request-for-applications-2026/"
+   }
+  }
+ },
+ {
+  "source_id": "research-jax-nyscf-summer-science-internship",
+  "programme_id": "research-jax-nyscf-summer-science-internship",
+  "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/nyscf-summer-research-internship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "2027 Application Opens: January 4, 2027. 2027 Applications Due: March 15, 2027, 5:00 p.",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/nyscf-summer-research-internship"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "2027 Application Opens: January 4, 2027.",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/nyscf-summer-research-internship"
+   },
+   "deadline": {
+    "quote": "2027 Application Opens: January 4, 2027. 2027 Applications Due: March 15, 2027, 5:00 p.",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/nyscf-summer-research-internship"
+   },
+   "funding": {
+    "quote": "Admitted students will receive a $7,000 stipend and an OMNY card.",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/nyscf-summer-research-internship"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "research-lanl-beam-bridging-education-in-optics-and-applied-stem",
+  "programme_id": "research-lanl-beam-bridging-education-in-optics-and-applied-stem",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/beam",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-los-alamos-national-laboratory-s-remote-sensing-summer-school",
+  "programme_id": "research-lanl-los-alamos-national-laboratory-s-remote-sensing-summer-school",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/remote-sensing",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-michigan-sparc-student-summer-program",
+  "programme_id": "research-lanl-michigan-sparc-student-summer-program",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/sparc-summer-program",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-los-alamos-dynamics-summer-school",
+  "programme_id": "research-lanl-los-alamos-dynamics-summer-school",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/ladss",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-dr-g-robert-keepin-nonproliferation-science-summer-school",
+  "programme_id": "research-lanl-dr-g-robert-keepin-nonproliferation-science-summer-school",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/keepin",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-community-data-science-fellowship",
+  "programme_id": "research-lanl-community-data-science-fellowship",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/cdsf",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-robotics-automation-summer-school-rass",
+  "programme_id": "research-lanl-robotics-automation-summer-school-rass",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/robotics-automation-summer-school",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-quantum-computing-summer-school-fellowship",
+  "programme_id": "research-lanl-quantum-computing-summer-school-fellowship",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/quantumschool",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-supercomputer-institute",
+  "programme_id": "research-lanl-supercomputer-institute",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/supercomputer",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-space-weather-summer-school",
+  "programme_id": "research-lanl-space-weather-summer-school",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/space-weather",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-data-science-at-scale",
+  "programme_id": "research-lanl-data-science-at-scale",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/dss",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-advancing-machine-learning-for-scientific-discovery-fellowship",
+  "programme_id": "research-lanl-advancing-machine-learning-for-scientific-discovery-fellowship",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/advancing-machine-learning-fellowship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-lanl-parallel-computing-summer-workshop",
+  "programme_id": "research-lanl-parallel-computing-summer-workshop",
+  "official_url": "https://www.lanl.gov/engage/organizations/xcp/parallel-computing-summer-research-internship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "research-md-anderson-cprit-cure-summer-undergraduate-program",
+  "programme_id": "research-md-anderson-cprit-cure-summer-undergraduate-program",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprit-cure.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprit-cure.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprit-cure.html"
+   },
+   "deadline": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprit-cure.html"
+   },
+   "funding": {
+    "quote": "On site participants receive a stipend of up to $7,200 for the full 10-week program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprit-cure.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "International students may apply if they hold a current visa through the duration of the program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprit-cure.html"
+   },
+   "eligibility": {
+    "quote": "College or university students who have completed their freshman, sophomore or junior year by June 2027 and are in good academic standing are eligible to apply.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprit-cure.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-cancer-prevention-summer-research-experience",
+  "programme_id": "research-md-anderson-cancer-prevention-summer-research-experience",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprtp-summer-research-experience.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Opens: November 16, 2026. Deadline: January 13, 2027, at 11:59 p.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprtp-summer-research-experience.html"
+   },
+   "application": {
+    "quote": "apply to other MD Anderson CATALYST summer programs.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs.html"
+   },
+   "application_url": {
+    "quote": "apply to other MD Anderson CATALYST summer programs.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs.html"
+   },
+   "opening_date": {
+    "quote": "Opens: November 16, 2026.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprtp-summer-research-experience.html"
+   },
+   "deadline": {
+    "quote": "Opens: November 16, 2026. Deadline: January 13, 2027, at 11:59 p.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprtp-summer-research-experience.html"
+   },
+   "funding": {
+    "quote": "This internship pays $18 per hour ($7,200 before taxes over 10 weeks) and is funded by a National Cancer Institute R25 grant award (R25 CA056452) and supplemented by other sources.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprtp-summer-research-experience.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Local Houston students are not eligible for housing.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprtp-summer-research-experience.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-daccpm-summer-research-program",
+  "programme_id": "research-md-anderson-daccpm-summer-research-program",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/daccpm-summer-research-program.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for the 2027 program open on Nov 16, 2026, and will close on Jan 18, 2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/daccpm-summer-research-program.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications for the 2027 program open on Nov 16, 2026, and will close on Jan 18, 2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/daccpm-summer-research-program.html"
+   },
+   "deadline": {
+    "quote": "Applications for the 2027 program open on Nov 16, 2026, and will close on Jan 18, 2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/daccpm-summer-research-program.html"
+   },
+   "funding": {
+    "quote": "MS1 students will receive a $7,200 stipend (pre-tax).",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/daccpm-summer-research-program.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "We do not accept international students at this time.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/daccpm-summer-research-program.html"
+   },
+   "eligibility": {
+    "quote": "Students also are eligible to participate in a symposium near the end of the internships.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/daccpm-summer-research-program.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-discover-program",
+  "programme_id": "research-md-anderson-discover-program",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/discover-program.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/discover-program.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/discover-program.html"
+   },
+   "deadline": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/discover-program.html"
+   },
+   "funding": {
+    "quote": "Participants receive a stipend of up to $7,200 for the 10-week program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/discover-program.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Pre-veterinary undergraduate students are also eligible to apply.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/discover-program.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-ideas-lab",
+  "programme_id": "research-md-anderson-ideas-lab",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/ideas-lab.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/ideas-lab.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/ideas-lab.html"
+   },
+   "deadline": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/ideas-lab.html"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "College and graduate student must be enrolled in an engineering (mechanical, electrical, biomedical, etc.,) degree program at a degree-granting institution within the United States.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/ideas-lab.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-itert-step-stem-training-and-education-program",
+  "programme_id": "research-md-anderson-itert-step-stem-training-and-education-program",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/itert-summer-program.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/itert-summer-program.html"
+   },
+   "application": {
+    "quote": "Apply here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=6a5fbe6d-9c94-4ff0-a261-d389294d856c&sys:app:app_faculty=keleonard&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=6a5fbe6d-9c94-4ff0-a261-d389294d856c&sys:app:app_faculty=keleonard&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications will close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/itert-summer-program.html"
+   },
+   "deadline": {
+    "quote": "Applications will close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/itert-summer-program.html"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "citizen, permanent resident, or international student on F1 or J1 visa to apply.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/itert-summer-program.html"
+   },
+   "eligibility": {
+    "quote": "Applicants must be a college or university student who has completed their freshman, sophomore or junior year by June 2027 and are in good academic standing.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/itert-summer-program.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-radiation-oncology-advanced-development-and-applied-research-for-medical-students",
+  "programme_id": "research-md-anderson-radiation-oncology-advanced-development-and-applied-research-for-medical-students",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/radiation-oncology-first-year-medical-student-program.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/radiation-oncology-first-year-medical-student-program.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/radiation-oncology-first-year-medical-student-program.html"
+   },
+   "deadline": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/radiation-oncology-first-year-medical-student-program.html"
+   },
+   "funding": {
+    "quote": "Participants receive a stipend of up to $18/hr or $7,200 (pre-tax) for the 10-week program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/radiation-oncology-first-year-medical-student-program.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Students completing the first year of medical school are eligible to apply.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/radiation-oncology-first-year-medical-student-program.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-med-students-soar-program",
+  "programme_id": "research-md-anderson-med-students-soar-program",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/medical-students-soar-program.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will close on January 13, 2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/medical-students-soar-program.html"
+   },
+   "application": {
+    "quote": "APPLY NOW",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=6a5fbe6d-9c94-4ff0-a261-d389294d856c&sys:app:app_faculty=keleonard&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=6a5fbe6d-9c94-4ff0-a261-d389294d856c&sys:app:app_faculty=keleonard&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications will close on January 13, 2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/medical-students-soar-program.html"
+   },
+   "deadline": {
+    "quote": "Applications will close on January 13, 2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/medical-students-soar-program.html"
+   },
+   "funding": {
+    "quote": "Additional financial support include up to $600 for research funds.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/medical-students-soar-program.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Must be a U.S. citizen or permanent resident and legally approved to be in the United States during the entire length of the summer program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/medical-students-soar-program.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-neuro-oncology-clinical-research-summer-program",
+  "programme_id": "research-md-anderson-neuro-oncology-clinical-research-summer-program",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/neuro-oncology-clinical-research-summer-program.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/neuro-oncology-clinical-research-summer-program.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=6a5fbe6d-9c94-4ff0-a261-d389294d856c&sys:app:app_faculty=keleonard&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=6a5fbe6d-9c94-4ff0-a261-d389294d856c&sys:app:app_faculty=keleonard&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications will close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/neuro-oncology-clinical-research-summer-program.html"
+   },
+   "deadline": {
+    "quote": "Applications will close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/neuro-oncology-clinical-research-summer-program.html"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Eligible trainees must be a current undergraduate student (rising sophomores-rising seniors) and applicants should identify as underserved which includes, but is not limited to, educationally disadvantaged, economically disadvantaged, with disabilities, and/or a first generation college student.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-partnership-careers-in-cancer-science-medicine",
+  "programme_id": "research-md-anderson-partnership-careers-in-cancer-science-medicine",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-for-careers-in-cancer-science-and-medicine.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications Open: Nov 16, 2026. Applications Close: Jan 13, 2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-for-careers-in-cancer-science-and-medicine.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=6a5fbe6d-9c94-4ff0-a261-d389294d856c&sys:app:app_faculty=keleonard&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=6a5fbe6d-9c94-4ff0-a261-d389294d856c&sys:app:app_faculty=keleonard&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications Open: Nov 16, 2026.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-for-careers-in-cancer-science-and-medicine.html"
+   },
+   "deadline": {
+    "quote": "Applications Open: Nov 16, 2026. Applications Close: Jan 13, 2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-for-careers-in-cancer-science-and-medicine.html"
+   },
+   "funding": {
+    "quote": "Students receive a stipend of $7,200 before taxes for the 10-week program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-for-careers-in-cancer-science-and-medicine.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Our program does not accept applications directly from students.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-for-careers-in-cancer-science-and-medicine.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-cancer-advancement-through-partnerships-in-research-infrastructure",
+  "programme_id": "research-md-anderson-cancer-advancement-through-partnerships-in-research-infrastructure",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-summer-research-program.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-summer-research-program.html"
+   },
+   "deadline": {
+    "quote": "Applications close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-summer-research-program.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-pathway-in-systems-imaging-summer-research-program",
+  "programme_id": "research-md-anderson-pathway-in-systems-imaging-summer-research-program",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/pathway-in-systems-imaging-summer-research-program-.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/pathway-in-systems-imaging-summer-research-program-.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=6a5fbe6d-9c94-4ff0-a261-d389294d856c&sys:app:app_faculty=keleonard&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=6a5fbe6d-9c94-4ff0-a261-d389294d856c&sys:app:app_faculty=keleonard&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications will close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/pathway-in-systems-imaging-summer-research-program-.html"
+   },
+   "deadline": {
+    "quote": "Applications will close January 13th.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/pathway-in-systems-imaging-summer-research-program-.html"
+   },
+   "funding": {
+    "quote": "On-site participants receive a stipend of up to $7,200 for the 10-week program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/pathway-in-systems-imaging-summer-research-program-.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Participants are paired with faculty mentors who are internationally recognized leaders in cancer imaging, systems biology, and therapeutic and imaging agent discovery.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/pathway-in-systems-imaging-summer-research-program-.html"
+   },
+   "eligibility": {
+    "quote": "Undergraduate or graduate students that have completed their freshman year of college by June 2027 and are at least 18 years of age.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/pathway-in-systems-imaging-summer-research-program-.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-stronger-scholar-summer-research-experience",
+  "programme_id": "research-md-anderson-stronger-scholar-summer-research-experience",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/supporting-tobacco-related-ongoing-education-and-research.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/supporting-tobacco-related-ongoing-education-and-research.html"
+   },
+   "last_deadline": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/supporting-tobacco-related-ongoing-education-and-research.html"
+   },
+   "programme_name": {
+    "quote": "MD Anderson: STRONGER Scholar Summer Research Experience",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/supporting-tobacco-related-ongoing-education-and-research.html"
+   },
+   "organizer": {
+    "quote": "MD Anderson Cancer Center",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/supporting-tobacco-related-ongoing-education-and-research.html"
+   },
+   "official_url": {
+    "quote": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/supporting-tobacco-related-ongoing-education-and-research.html",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/supporting-tobacco-related-ongoing-education-and-research.html"
+   },
+   "funding": {
+    "quote": "Accepted scholars will receive a $7,200 stipend for their participation in the program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/supporting-tobacco-related-ongoing-education-and-research.html"
+   },
+   "application_url": {
+    "quote": "Apply here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-summer-imaging-research-program-sirp",
+  "programme_id": "research-md-anderson-summer-imaging-research-program-sirp",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-imaging-research-program.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-imaging-research-program.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-imaging-research-program.html"
+   },
+   "deadline": {
+    "quote": "Applications open November 16- January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-imaging-research-program.html"
+   },
+   "funding": {
+    "quote": "On-site participants receive a stipend of up to $7,200 (pre-tax) for the 10-week program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-imaging-research-program.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Students within their first two years of medical school or final three years of undergraduate studies are eligible to apply.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-imaging-research-program.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-summer-program-in-cancer-research",
+  "programme_id": "research-md-anderson-summer-program-in-cancer-research",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-program-in-cancer-research.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will open: 11/16/2026. Applications will close: 01/13/2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-program-in-cancer-research.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications will open: 11/16/2026.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-program-in-cancer-research.html"
+   },
+   "deadline": {
+    "quote": "Applications will open: 11/16/2026. Applications will close: 01/13/2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-program-in-cancer-research.html"
+   },
+   "funding": {
+    "quote": "Students will receive up to $7,200 (pre-tax) in support over the 10-week training period.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-program-in-cancer-research.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Must be enrolled in an undergraduate degree program at a degree-granting institution within the United States, during the spring and fall semesters of the application year.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-program-in-cancer-research.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-therapeutics-discovery-division-summer-program",
+  "programme_id": "research-md-anderson-therapeutics-discovery-division-summer-program",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/therapeutics-discovery-and-development-internship-program-.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications Open: Nov 16, 2026. Applications Close: Jan 13, 2027 at 11:59 p.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/therapeutics-discovery-and-development-internship-program-.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications Open: Nov 16, 2026.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/therapeutics-discovery-and-development-internship-program-.html"
+   },
+   "deadline": {
+    "quote": "Applications Open: Nov 16, 2026. Applications Close: Jan 13, 2027 at 11:59 p.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/therapeutics-discovery-and-development-internship-program-.html"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "10-Week Program: Open to eligible college students, running from June 7, 2027, through August 13, 2027.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/therapeutics-discovery-and-development-internship-program-.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-university-outreach-summer-programs",
+  "programme_id": "research-md-anderson-university-outreach-summer-programs",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/university-outreach-summer-programs.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/university-outreach-summer-programs.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/university-outreach-summer-programs.html"
+   },
+   "deadline": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/university-outreach-summer-programs.html"
+   },
+   "funding": {
+    "quote": "Students receive a stipend of $6,000 for the 10-week program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/university-outreach-summer-programs.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "The internship is open to students of all majors who seek an exceptional experience in applying their skills to real-world challenges.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/university-outreach-summer-programs.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-md-anderson-upwards-summer-program",
+  "programme_id": "research-md-anderson-upwards-summer-program",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/upwards-summer-program.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/upwards-summer-program.html"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://trainees.mdanderson.org/register/?id=1be25228-9551-4198-bab6-c9df98721d0f&sys:app:position_ID_id=17194CD2-8F87-040A-6D6F-27EDA9E87449&sys:app:app_psdept=12f99ea3-9f6a-4104-aa51-5785b489fdea&sys:app:app_faculty=rahernandez2&sys:app:app_title=CATALYST%20Trainee&sys:app:app_requisition_num=140200-202310101123&sys:app:app_apply_form=d0ba34e1-cd5e-4803-98a7-8f2154fe424a&sys:app:app_other_faculty1=&sys:app:app_pos_progname=4e4bbd11-a262-40fe-85e1-c69ced0192ae&sys:app:app_is_program=1"
+   },
+   "opening_date": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/upwards-summer-program.html"
+   },
+   "deadline": {
+    "quote": "Applications will close January 13.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/upwards-summer-program.html"
+   },
+   "funding": {
+    "quote": "On-site participants receive a stipend of up to $7,200 for the full 10-week program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/upwards-summer-program.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "International students may apply if they hold a current visa through the duration of the program.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/upwards-summer-program.html"
+   },
+   "eligibility": {
+    "quote": "Applicants must be a college or university student who has completed their freshman, sophomore or junior year by June 2027 and are in good academic standing.",
+    "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/upwards-summer-program.html"
+   }
+  }
+ },
+ {
+  "source_id": "research-unc-summer-undergraduate-research-fellowships-surf",
+  "programme_id": "research-unc-summer-undergraduate-research-fellowships-surf",
+  "official_url": "https://our.unc.edu/fund/surf/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Home / Fund Your Research / Summer Undergraduate Research Fellowships.",
+    "url": "https://our.unc.edu/fund/surf/"
+   },
+   "programme_name": {
+    "quote": "UNC Summer Undergraduate Research Fellowships (SURF)",
+    "url": "https://our.unc.edu/fund/surf/"
+   },
+   "organizer": {
+    "quote": "University of North Carolina at Chapel Hill",
+    "url": "https://our.unc.edu/fund/surf/"
+   },
+   "official_url": {
+    "quote": "https://our.unc.edu/fund/surf/",
+    "url": "https://our.unc.edu/fund/surf/"
+   },
+   "eligibility": {
+    "quote": "Non-UNC students are NOT eligible to apply.",
+    "url": "https://our.unc.edu/fund/surf/"
+   },
+   "application_url": {
+    "quote": "UNC-CH Amgen Scholars Application",
+    "url": "https://our.unc.edu/amgen-scholars/unc-ch-amgen-scholars-application/"
+   }
+  }
+ },
+ {
+  "source_id": "research-michigan-state-university-summer-research-opportunities-program-srop",
+  "programme_id": "research-michigan-state-university-summer-research-opportunities-program-srop",
+  "official_url": "https://grad.msu.edu/diversity-and-community/community-programs/summer-research-opportunities-program",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-research-ai-google-research-800bdd",
+  "programme_id": "research-hub-ai-google-research-800bdd",
+  "official_url": "https://ai.google/research",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-apply-mpi-sws-org-register-internship-c0ea39",
+  "programme_id": "research-hub-apply-mpi-sws-org-register-internship-c0ea39",
+  "official_url": "https://apply.mpi-sws.org/register/internship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-asta-allen-ai-e6214b",
+  "programme_id": "research-hub-asta-allen-ai-e6214b",
+  "official_url": "https://asta.allen.ai/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-blog-google-translate-goog-intl-de-de-b11f7e",
+  "programme_id": "research-hub-blog-google-translate-goog-intl-de-de-b11f7e",
+  "official_url": "https://blog-google.translate.goog/intl/de-de/unternehmen/technologie/google-tu-munchen-tum-investition-cybersecurity-forschung?_x_tr_hl=de&_x_tr_pto=wapp&_x_tr_sl=auto&_x_tr_tl=en",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-blog-google-technology-research-3e68c2",
+  "programme_id": "research-hub-blog-google-technology-research-3e68c2",
+  "official_url": "https://blog.google/technology/research/rajavi-mishra-becoming-computer-science-researcher",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: malformed_title"
+ },
+ {
+  "source_id": "hub-research-www-bvp-com-bessemer-fellows-ee2f77",
+  "programme_id": "research-hub-www-bvp-com-bessemer-fellows-ee2f77",
+  "official_url": "https://www.bvp.com/bessemer-fellows",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-careers-pruna-ai-jobs-5116044-working-student-master-thesis-1e15db",
+  "programme_id": "research-hub-careers-pruna-ai-jobs-5116044-working-student-master-thesis-1e15db",
+  "official_url": "https://careers.pruna.ai/jobs/5116044-working-student-master-thesis-internship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-careers-smartrecruiters-com-cern-tech-89e81e",
+  "programme_id": "research-hub-careers-smartrecruiters-com-cern-tech-89e81e",
+  "official_url": "https://careers.smartrecruiters.com/CERN/tech",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-www-cse-gatech-edu-research-cruise-9d9e64",
+  "programme_id": "research-hub-www-cse-gatech-edu-research-cruise-9d9e64",
+  "official_url": "https://www.cse.gatech.edu/research/cruise",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-dssg-uchicago-edu-b0d723",
+  "programme_id": "research-hub-dssg-uchicago-edu-b0d723",
+  "official_url": "https://dssg.uchicago.edu/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-dst-gov-in-scientific-programmes-scientific-engineering-rese-ef3a17",
+  "programme_id": "research-hub-dst-gov-in-scientific-programmes-scientific-engineering-rese-ef3a17",
+  "official_url": "https://dst.gov.in/scientific-programmes/scientific-engineering-research/human-resource-development-and-nurturing-young-talent-swarnajayanti-fellowships-scheme",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-fokos-info-en-home-299a9c",
+  "programme_id": "research-hub-fokos-info-en-home-299a9c",
+  "official_url": "https://fokos.info/en/home/stipendium",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-www-ggvc-com-ggv-nextgen-fellow-fd1f5f",
+  "programme_id": "research-hub-www-ggvc-com-ggv-nextgen-fellow-fd1f5f",
+  "official_url": "https://www.ggvc.com/ggv-nextgen-fellow",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-huggingface-co-coherelabs-65fbae",
+  "programme_id": "research-hub-huggingface-co-coherelabs-65fbae",
+  "official_url": "https://huggingface.co/CohereLabs",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-www-iitb-ac-in-en-education-b84b9d",
+  "programme_id": "research-hub-www-iitb-ac-in-en-education-b84b9d",
+  "official_url": "http://www.iitb.ac.in/en/education/research-internship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-iitb-ac-in-en-education-e63d02",
+  "programme_id": "research-hub-www-iitb-ac-in-en-education-e63d02",
+  "official_url": "http://www.iitb.ac.in/en/education/research-internship)(http://www.iitb.ac.in/newacadhome/toTraining.jsp)(https://www.it.iitb.ac.in/summerinternship2020/selectionlist.html",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-www-iitrpr-ac-in-sites-default-51c0e8",
+  "programme_id": "research-hub-www-iitrpr-ac-in-sites-default-51c0e8",
+  "official_url": "https://www.iitrpr.ac.in/sites/default/files/Advertisement%20for%20Summer%20Internship%202021.pdf",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-www-impactlabs-io-fellowship-7f1e15",
+  "programme_id": "research-hub-www-impactlabs-io-fellowship-7f1e15",
+  "official_url": "https://www.impactlabs.io/fellowship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for The 2025 Impact Fellowship are now closed.",
+    "url": "https://www.impactlabs.io/fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "hub-research-www-inde-campusfrance-org-en-page-64e379",
+  "programme_id": "research-hub-www-inde-campusfrance-org-en-page-64e379",
+  "official_url": "http://www.inde.campusfrance.org/en/page/charpak-research-internship-program",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-inde-campusfrance-org-charpak-research-interns-986032",
+  "programme_id": "research-hub-www-inde-campusfrance-org-charpak-research-interns-986032",
+  "official_url": "http://www.inde.campusfrance.org/\u2026/charpak-research-interns\u2026",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-www-inria-fr-en-do-internship-98f222",
+  "programme_id": "research-hub-www-inria-fr-en-do-internship-98f222",
+  "official_url": "https://www.inria.fr/en/do-internship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "hub-research-www-internships-yesatyale-org-students-beccb8",
+  "programme_id": "research-hub-www-internships-yesatyale-org-students-beccb8",
+  "official_url": "https://www.internships.yesatyale.org/students",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: internship_title"
+ },
+ {
+  "source_id": "hub-research-jobs-cisco-com-jobs-projectdetail-49f5c7",
+  "programme_id": "research-hub-jobs-cisco-com-jobs-projectdetail-49f5c7",
+  "official_url": "https://jobs.cisco.com/jobs/ProjectDetail/Software-Engineer-Bachelor-s-Intern-United-States/1295250?source=Pitt+CSC&tags=CDC+SnNG+students-and-new-graduate-programs",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-research-labs-oracle-com-pls-apex-1ca0e5",
+  "programme_id": "research-hub-labs-oracle-com-pls-apex-1ca0e5",
+  "official_url": "https://labs.oracle.com/pls/apex/r/labs/labs/internships",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-mae-osu-edu-riya-5d4581",
+  "programme_id": "research-hub-mae-osu-edu-riya-5d4581",
+  "official_url": "https://mae.osu.edu/RIYA",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-research-www-mitacs-ca-globa-e18074",
+  "programme_id": "research-hub-www-mitacs-ca-globa-e18074",
+  "official_url": "https://www.mitacs.ca/\u2026/globa\u2026/globalink-research-internship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "invalid_seed"
+ },
+ {
+  "source_id": "hub-research-oga-nthu-edu-tw-news-php-7dbca8",
+  "programme_id": "research-hub-oga-nthu-edu-tw-news-php-7dbca8",
+  "official_url": "http://oga.nthu.edu.tw/news.php?id=233&lang=en",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-pg-ust-hk-prospective-students-programs-6fe9bd",
+  "programme_id": "research-hub-pg-ust-hk-prospective-students-programs-6fe9bd",
+  "official_url": "https://pg.ust.hk/prospective-students/programs/short-term-study/international-visiting-internship-student-program",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-research-adobe-com-adobe-india-women-in-technology-scholarsh-e0dd0b",
+  "programme_id": "research-hub-research-adobe-com-adobe-india-women-in-technology-scholarsh-e0dd0b",
+  "official_url": "https://research.adobe.com/adobe-india-women-in-technology-scholarship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-research-fb-com-programs-fellowship-c0478b",
+  "programme_id": "research-hub-research-fb-com-programs-fellowship-c0478b",
+  "official_url": "https://research.fb.com/programs/fellowship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-research-sfp-iitm-ac-in-540af5",
+  "programme_id": "research-hub-sfp-iitm-ac-in-540af5",
+  "official_url": "https://sfp.iitm.ac.in/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-www-shastriinstitute-org-shastri-research-student-fellowship-4e27a9",
+  "programme_id": "research-hub-www-shastriinstitute-org-shastri-research-student-fellowship-4e27a9",
+  "official_url": "https://www.shastriinstitute.org/shastri-research-student-fellowship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-research-www-smithsonianofi-com-fellowship-opportunities-smithsonian-372c41",
+  "programme_id": "research-hub-www-smithsonianofi-com-fellowship-opportunities-smithsonian-372c41",
+  "official_url": "https://www.smithsonianofi.com/fellowship-opportunities/smithsonian-institution-fellowship-program",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 111] Connection refused>"
+ },
+ {
+  "source_id": "hub-research-spike-unist-ac-kr-main-main-php-a42b4d",
+  "programme_id": "research-hub-spike-unist-ac-kr-main-main-php-a42b4d",
+  "official_url": "http://spike.unist.ac.kr/main/main.php",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-research-www-sserd-org-internship-e05f59",
+  "programme_id": "research-hub-www-sserd-org-internship-e05f59",
+  "official_url": "https://www.sserd.org/internship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-research-susaventures-com-summer-fellows-236d23",
+  "programme_id": "research-hub-susaventures-com-summer-fellows-236d23",
+  "official_url": "https://susaventures.com/summer-fellows",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-research-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb",
+  "programme_id": "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb",
+  "official_url": "https://www.ugc.ac.in/oldpdf/xiplanpdf/JRFE-T.pdf",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-research-undergraduateresearch-princeton-edu-programs-summer-programs-773fd8",
+  "programme_id": "research-hub-undergraduateresearch-princeton-edu-programs-summer-programs-773fd8",
+  "official_url": "https://undergraduateresearch.princeton.edu/programs/summer-programs?field_class_year_eligibility_value=Juniors&field_division_value=Engineering&field_princeton_status_eligibili_value=Non-Princeton+undergrads",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-research-www-weizmann-ac-il-feinberg-admissions-c56b6c",
+  "programme_id": "research-hub-www-weizmann-ac-il-feinberg-admissions-c56b6c",
+  "official_url": "https://www.weizmann.ac.il/feinberg/admissions/kupcinet-getz-international-summer-school/about-program-0",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "missing_programme_noun_page"
+ },
+ {
+  "source_id": "hub-research-www8-gsb-columbia-edu-programs-pre-doctoral-research-18922c",
+  "programme_id": "research-hub-www8-gsb-columbia-edu-programs-pre-doctoral-research-18922c",
+  "official_url": "https://www8.gsb.columbia.edu/programs/pre-doctoral-research/summer-research-internship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-hour-jhu-edu-93f8cb",
+  "programme_id": "research-bench-hour-jhu-edu-93f8cb",
+  "official_url": "https://hour.jhu.edu/opportunities/pura/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-uraf-harvard-edu-938d70",
+  "programme_id": "research-bench-uraf-harvard-edu-938d70",
+  "official_url": "https://uraf.harvard.edu/prise",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-uraf-harvard-edu-a39d16",
+  "programme_id": "research-bench-uraf-harvard-edu-a39d16",
+  "official_url": "https://uraf.harvard.edu/summer-research-programs",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-www-anl-gov-75b1cb",
+  "programme_id": "research-bench-www-anl-gov-75b1cb",
+  "official_url": "https://www.anl.gov/education",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-research-www-lanl-gov-2c0c72",
+  "programme_id": "research-bench-www-lanl-gov-2c0c72",
+  "official_url": "https://www.lanl.gov/careers/career-options/student-internships/undergraduate/",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-research-www-oist-jp-3ff46e",
+  "programme_id": "research-bench-www-oist-jp-3ff46e",
+  "official_url": "https://www.oist.jp/education/internship",
+  "checked_at": "2026-12-16T08:29:24+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
  }
 ]
