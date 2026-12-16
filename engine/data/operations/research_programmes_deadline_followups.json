@@ -717,6 +717,74 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "research-in-csir-serc-professor-g-s-ramaswamy-internship-for-undergraduate-dual-degree-stude": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-in-iiit-sri-city-summer-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-in-iiit-vadodara-research-internship-for-external-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-in-iisc-cense-summer-and-winter-school": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "research-in-iit-bombay-internship-programmes-academic-office": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-in-iit-hyderabad-sure-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-in-inst-mohali-internship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-in-inst-mohali-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-in-nit-silchar-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-in-nit-silchar-satyendra-nath-bose-summer-internship-programme": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.nits.ac.in/storage/files/2026-summer-internship-advertisement-at-nit-silchar.pdf"
+ },
+ "research-in-nit-tiruchirappalli-internship-ug-and-pg": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "research-isi-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1396,6 +1464,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-un-women-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "research-unc-summer-undergraduate-research-fellowships-surf": {
