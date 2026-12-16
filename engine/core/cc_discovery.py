@@ -33,7 +33,7 @@ import zlib
 from datetime import date, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from core import seed_filters
+from core import org_names, seed_filters
 from core import university_programmes as up
 
 SEED_ORIGIN = "common_crawl"
@@ -318,10 +318,11 @@ _TITLE_SPLIT = re.compile(r"\s+(?:\||-|–|—|::|·|»)\s+")
 
 
 def organiser_name(title: str, site_name: str, url: str) -> str:
-    """The organisation's name: ``og:site_name``, else the last title part that reads as an organisation, else the
+    """The organisation's name: ``og:site_name`` (``core.org_names.accept``), else the last title part that reads as an organisation, else the
     site's registrable domain."""
-    if site_name and 2 < len(site_name.strip()) <= 90:
-        return re.sub(r"\s+", " ", site_name).strip()
+    stated = org_names.accept(site_name, host_of(url), need_host=False) if site_name else None
+    if stated:  # never a generic label ("Home"), a CMS default, an aggregator or a bare host
+        return stated
     parts = [p.strip() for p in _TITLE_SPLIT.split(title or "") if p.strip()]
     for part in reversed(parts[1:]):
         if _ORG_WORD.search(part) and len(part) <= 90:

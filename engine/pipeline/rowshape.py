@@ -165,6 +165,15 @@ def real_org_name(*candidates: Any) -> Optional[str]:
     return next((n for n in names if not ps._looks_like_hostname(n)), names[0] if names else None)
 
 
+def programme_org(row: dict) -> Optional[str]:
+    """A programme's organiser as served: its stored name, else the name its own site states
+    (``organizer_name``, set by ``pipeline.org_names`` from ``core.org_names``), never a bare host
+    when a name exists."""
+    stated = row.get("organizer_name") if isinstance(row.get("organizer_name"), dict) else {}
+    return real_org_name(ps._display_company(row), row.get("organiser"), stated.get("name"),
+                         row.get("site_name"), row.get("og_site_name"))
+
+
 def pick_url(*urls: Any) -> Optional[str]:
     """First url that is not a login/auth page (falls back to the first url)."""
     urls = [u for u in urls if u]
@@ -386,8 +395,7 @@ def map_programme(row: dict) -> Dict[str, Any]:
         next_cycle = scrub(row.get("next_cycle_hint"), 120) or scrub(
             cycles.next_cycle_text(cycles.predict_next(row, today)), 120)
     return {
-        "org": real_org_name(ps._display_company(row), row.get("organiser"), row.get("site_name"),
-                             row.get("og_site_name")),
+        "org": programme_org(row),
         "logo": programme_logo(row, url),
         "url": url, "apply_url": programme_apply_url(row.get("application_url"), url),
         "opens": None if predicted else _dated_opens(row),  # last cycle's opening is history
