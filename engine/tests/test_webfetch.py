@@ -126,6 +126,40 @@ class T(unittest.TestCase):
             st, _, _, e = webfetch.fetch_page("https://a.org/p", opener=f, sleep=lambda s: None, polite=True)
         self.assertEqual((st, len(f.calls)), (403, 1))
 
+    def _polite(self, script, disallowed=()):
+        f = Fake(script)
+        checked = []
+
+        def allowed(u):
+            checked.append(u)
+            return (False, "robots_disallow") if u in disallowed else (True, "ok")
+        with mock.patch.object(webfetch.robots, "allowed", side_effect=allowed), \
+                mock.patch.object(webfetch, "_throttle_pair", return_value=(None, None)):
+            out = webfetch.fetch_page("https://a.org/funding/search", opener=f,
+                                      sleep=lambda s: None, polite=True)
+        return out, f, checked
+
+    def test_redirect_to_robots_allowed_url_is_followed(self):
+        (st, fin, html, e), f, checked = self._polite([err(301, Location="/funding/all"), Resp()])
+        self.assertEqual((st, fin, e), (200, "https://a.org/funding/all", None))
+        self.assertIn("ok", html)
+        self.assertEqual(checked, ["https://a.org/funding/search", "https://a.org/funding/all"])
+        self.assertEqual(len(f.calls), 2)
+
+    def test_redirect_to_robots_disallowed_url_stops(self):
+        # EURAXESS case: an allowed search page redirects into /jobs/*?..., which robots forbids.
+        bad = "https://a.org/jobs/search?f=funding"
+        (st, fin, html, e), f, _ = self._polite(
+            [err(302, Location="/jobs/search?f=funding"), Resp()], disallowed={bad})
+        self.assertEqual((st, fin, html, e), (None, bad, "", "robots_disallow"))
+        self.assertEqual(len(f.calls), 1)  # the disallowed location is never requested
+
+    def test_redirect_robots_not_checked_when_not_polite(self):
+        with mock.patch.object(webfetch.robots, "allowed") as allowed:
+            (st, _, _, e), _, _ = run([err(302, Location="/jobs/x"), Resp()])
+        self.assertEqual((st, e), (200, None))
+        allowed.assert_not_called()
+
     def test_tls_tries_www_variant(self):
         bad = urllib.error.URLError(ssl.SSLCertVerificationError("Hostname mismatch"))
         (st, fin, *_), f, _ = run([bad, Resp()], url="https://a.org/p")

@@ -10,7 +10,8 @@ Behaviour:
   - on 403 with that UA, one retry with the plain, honest bot UA (robots.UA), only if
     robots.txt allows the path. Never a disguised browser UA: a 403 to an identified bot
     is bot protection, and the rules say respect it (2026-12-16);
-  - redirects 301/302/303/307/308 followed manually (max 5), final URL kept;
+  - redirects 301/302/303/307/308 followed manually (max 5), final URL kept; with
+    polite on, each hop must pass robots.txt or the fetch stops with its reason;
   - 429/503: honour Retry-After (capped at 20s), up to 2 retries with backoff;
   - non-ASCII URL parts percent-encoded; seeds containing "…" or ")(" rejected;
   - TLS: verifying context from core.tls (system roots plus shipped public
@@ -208,9 +209,15 @@ def _one(url, user_agent, opener, sleep, polite, timeout=None, pdf_max=None):
                     if redirects > MAX_REDIRECTS:
                         return code, current, "", "too_many_redirects", None
                     try:
-                        current = normalize_url(urllib.parse.urljoin(current, loc))
+                        nxt = normalize_url(urllib.parse.urljoin(current, loc))
                     except InvalidSeedURL:
                         return code, current, "", "bad_redirect_location", None
+                    # Every hop is a new fetch: robots.txt must allow it too, or a redirect
+                    # from an allowed page lands the bot on a disallowed one.
+                    ok, why = robots.allowed(nxt) if polite else (True, "ok")
+                    if not ok:
+                        return None, nxt, "", why, None
+                    current = nxt
                     continue
                 if code in (429, 503) and attempt < MAX_RETRIES:
                     wait = _retry_after(e.headers, attempt)
