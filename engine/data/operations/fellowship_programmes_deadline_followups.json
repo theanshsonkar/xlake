@@ -11,6 +11,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-adobe-research-gem-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-aga-khan-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -25,6 +31,12 @@
   "url": "https://aif.org/fellowship/apply-for-service-in-us/"
  },
  "fellowship-alabama-space-grant-graduate-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-alpfa-fellowships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -524,6 +536,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-microsoft-research-fellowship": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/how-to-apply/"
+ },
  "fellowship-mit-fellowships": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -996,6 +1015,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://www.truman.gov/apply/applying/important-dates"
+ },
+ "fellowship-two-sigma-team-phd-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "fellowship-ugc-fellowship-and-research-grants": {
   "outcome": "not_found",
@@ -1581,6 +1606,13 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-hub-www-daad-de-rise-en-1f12f2": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/application-portal/"
+ },
  "fellowships-hub-www-dallasadex-org-education-scholarships-fellowships-c30e18": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -1950,5 +1982,41 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/international-climate-protection-fellowship"
+ },
+ "fellowships-list-daad-50015315": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowships-list-daad-50015492": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowships-list-daad-50019749": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowships-list-daad-50110016": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowships-list-daad-57379863": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowships-list-daad-57742121": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  }
 }
