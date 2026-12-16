@@ -952,10 +952,122 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-in-alliance-university-merit-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-amrita-vishwa-vidyapeetham-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-bennett-university-merit-based-scholarships": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarship-in-iccr": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-in-inspire-awards-manak": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-lpu-national-entrance-test-scholarships": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarship-in-lpu-scholarships": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarship-in-manipal-academy-of-higher-education-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-noida-international-university-scholarship-scheme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-plaksha-axis-bank-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-plaksha-bharti-airtel-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-plaksha-crescent-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-plaksha-dr-nikunj-tijoriwala-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-plaksha-eclerx-future-leaders-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-plaksha-jefferies-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-plaksha-ms-in-artificial-intelligence-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-plaksha-rama-and-jd-gupta-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-srmist-engineering-scholarships": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarship-in-thapar-institute-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-in-ugc-ishan-uday": {
@@ -964,7 +1076,68 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-in-ugc-ishan-uday-special-scholarship-for-north-eastern-region": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-ugc-national-scholarship-for-post-graduate-studies": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-ugc-pg-scholarship-for-gate-gpat-qualified-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-ugc-pg-scholarship-for-professional-courses-for-sc-st-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-ugc-pg-scholarship-for-university-rank-holders": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-vgu-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-woxsen-university-scholarships": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarship-in-xim-university-ug-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-indiana-adult-student-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-international-foundation-year-regional-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-international-regional-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -1216,6 +1389,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-masters-international-regional-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-mcgill": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1454,6 +1633,12 @@
   "url": "http://apply.optica.org/prog/optica_women_scholars_2027"
  },
  "scholarship-organization-of-american-states-academic-scholarships-progra": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-overseas-koreans-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -1772,6 +1957,12 @@
   "retry_after": "2026-12-18",
   "method": 2,
   "fail_count": 3
+ },
+ "scholarship-undergraduate-international-regional-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "scholarship-undergraduate-pathway-scholarship-for-china": {
   "outcome": "not_found",
