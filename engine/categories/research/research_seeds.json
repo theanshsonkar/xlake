@@ -2735,5 +2735,149 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India"
+ },
+ {
+  "source_id": "research-florida-space-grant-esmd-summer-research",
+  "programme_id": "research-florida-space-grant-esmd-summer-research",
+  "programme_name": "Florida Space Grant: ESMD Summer Research",
+  "organizer": "Florida Space Grant Consortium",
+  "official_url": "https://floridaspacegrant.org/program/esmd-summer-research/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-illinois-space-grant-undergraduate-research-opportunity-program-uiuc-students",
+  "programme_id": "research-illinois-space-grant-undergraduate-research-opportunity-program-uiuc-students",
+  "programme_name": "Illinois Space Grant: Undergraduate Research Opportunity Program – UIUC Students",
+  "organizer": "Illinois Space Grant Consortium",
+  "official_url": "https://isgc.aerospace.illinois.edu/students/undergraduate-research-opportunities-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-louisiana-space-grant-graduate-student-research-assistance-gsra",
+  "programme_id": "research-louisiana-space-grant-graduate-student-research-assistance-gsra",
+  "programme_name": "Louisiana Space Grant: Graduate Student Research Assistance (GSRA)",
+  "organizer": "Louisiana Space Grant Consortium",
+  "official_url": "https://laspace.lsu.edu/gsra/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-louisiana-space-grant-undergraduate-research-assistantship-lura",
+  "programme_id": "research-louisiana-space-grant-undergraduate-research-assistantship-lura",
+  "programme_name": "Louisiana Space Grant: Undergraduate Research Assistantship (LURA)",
+  "organizer": "Louisiana Space Grant Consortium",
+  "official_url": "https://laspace.lsu.edu/lura/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-maine-space-grant-undergraduate-research-experiences",
+  "programme_id": "research-maine-space-grant-undergraduate-research-experiences",
+  "programme_name": "Maine Space Grant: Undergraduate Research Experiences",
+  "organizer": "Maine Space Grant Consortium",
+  "official_url": "https://msgc.org/students/student-research-opportunities/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-south-carolina-space-grant-undergraduate-student-research-award",
+  "programme_id": "research-south-carolina-space-grant-undergraduate-student-research-award",
+  "programme_name": "South Carolina Space Grant: Undergraduate Student Research Award",
+  "organizer": "South Carolina Space Grant Consortium",
+  "official_url": "https://scspacegrant.charleston.edu/undergradresearchaward/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-south-carolina-space-grant-technical-college-research-award",
+  "programme_id": "research-south-carolina-space-grant-technical-college-research-award",
+  "programme_name": "South Carolina Space Grant: Technical College Research Award",
+  "organizer": "South Carolina Space Grant Consortium",
+  "official_url": "https://scspacegrant.charleston.edu/technicalcollegeresearchaward/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-vermont-space-grant-research-experience-for-undergraduates",
+  "programme_id": "research-vermont-space-grant-research-experience-for-undergraduates",
+  "programme_name": "Vermont Space Grant: Research Experience for Undergraduates",
+  "organizer": "Vermont Space Grant Consortium",
+  "official_url": "https://www.uvm.edu/spacegrant/vtsgc-research-experience-undergraduates-reu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-washington-space-grant-summer-undergraduate-research-program",
+  "programme_id": "research-washington-space-grant-summer-undergraduate-research-program",
+  "programme_name": "Washington Space Grant: Summer Undergraduate Research Program",
+  "organizer": "Washington Space Grant Consortium",
+  "official_url": "https://waspacegrant.org/program-overview/summer-undergraduate-research-program-surp/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-west-virginia-space-grant-ai-summer-research",
+  "programme_id": "research-west-virginia-space-grant-ai-summer-research",
+  "programme_name": "West Virginia Space Grant: AI Summer Research",
+  "organizer": "West Virginia Space Grant Consortium",
+  "official_url": "https://www.wvspacegrant.org/ai-summer-research-internships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-louisiana-sea-grant-undergraduate-research-opportunities-program-urop",
+  "programme_id": "research-louisiana-sea-grant-undergraduate-research-opportunities-program-urop",
+  "programme_name": "Louisiana Sea Grant Undergraduate Research Opportunities Program (UROP)",
+  "organizer": "Louisiana Sea Grant",
+  "official_url": "https://www.laseagrant.org/research/student-research/urop/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-maryland-sea-grant-research-experiences-for-undergraduates-reu",
+  "programme_id": "research-maryland-sea-grant-research-experiences-for-undergraduates-reu",
+  "programme_name": "Maryland Sea Grant Research Experiences for Undergraduates (REU)",
+  "organizer": "Maryland Sea Grant",
+  "official_url": "https://www.mdsg.umd.edu/reu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
  }
 ]
