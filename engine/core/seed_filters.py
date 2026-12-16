@@ -5,6 +5,7 @@ Moved verbatim out of hub_seeds; hub_seeds re-exports every name."""
 from __future__ import annotations
 
 import re
+from datetime import date
 from typing import List, Optional, Sequence
 from urllib import parse as urlparse
 
@@ -38,6 +39,12 @@ _GRANT_NEWS_TITLE_KEYWORDS = ("announces", "recipients")
 
 _ADMISSION_CURRENT_YEAR = 2026
 
+
+def _admission_today() -> date:
+    """The clock for season/month staleness; tests patch this (the year rule above stays a constant)."""
+    return date.today()
+
+
 _ADMISSION_YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 
 _ADMISSION_STALE_MARKER = re.compile(r"\b(?:previous|outdated|archived|archive)\b", re.IGNORECASE)
@@ -58,6 +65,42 @@ def _without_founding_years(text: str) -> str:
     return _FOUNDING_YEAR.sub(" ", text or "")
 
 
+# Season -> (last month, years after the named year in which it ends). Winter runs into February of the next year.
+_SEASON_END = {"spring": (5, 0), "summer": (8, 0), "fall": (11, 0), "autumn": (11, 0), "winter": (2, 1)}
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august",
+           "september", "october", "november", "december")
+_SEASON_RE = "|".join(_SEASON_END)
+_SEASON_YEAR = re.compile(
+    r"(?<![a-z0-9])(?:({s})[\s_\-/]*((?:19|20)\d{{2}})|((?:19|20)\d{{2}})[\s_\-/]*({s}))(?![a-z0-9])".format(s=_SEASON_RE),
+    re.IGNORECASE,
+)
+_MONTH_RE = "|".join(_MONTHS)
+# "March 2026 intake/cohort/deadline" in titles and headings.
+_MONTH_YEAR_TEXT = re.compile(
+    r"(?<![a-z0-9])({m})\s+((?:19|20)\d{{2}})\s+(?:intake|cohort|deadline)(?![a-z0-9])".format(m=_MONTH_RE), re.IGNORECASE)
+# "march-2026" as a URL slug segment.
+_MONTH_YEAR_SLUG = re.compile(
+    r"(?<![a-z0-9])({m})[\-_]((?:19|20)\d{{2}})(?![a-z0-9])".format(m=_MONTH_RE), re.IGNORECASE)
+
+
+def _has_ended_period(text: str, is_url: bool, today: date) -> bool:
+    """True when the text names a season or month of the current year that is already over."""
+    if any(int(y) > today.year for y in _ADMISSION_YEAR.findall(text)):
+        return False  # a future cycle named alongside it keeps the page
+    for m in _SEASON_YEAR.finditer(text):
+        season = (m.group(1) or m.group(4)).casefold()
+        year = int(m.group(2) or m.group(3))
+        end_month, add = _SEASON_END[season]
+        if year == today.year and (today.year, today.month) > (year + add, end_month):
+            return True
+    pattern = _MONTH_YEAR_SLUG if is_url else _MONTH_YEAR_TEXT
+    for m in pattern.finditer(text):
+        year = int(m.group(2))
+        if year == today.year and today.month > _MONTHS.index(m.group(1).casefold()) + 1:
+            return True
+    return False
+
+
 def _admission_is_stale_year(title: str, h1: str, *urls: str) -> bool:
     # H1 years are source evidence too; only a current/future title year can
     # establish that an otherwise stale page is the current cycle.
@@ -66,21 +109,25 @@ def _admission_is_stale_year(title: str, h1: str, *urls: str) -> bool:
     source_years = title_years + [
         int(item) for item in _ADMISSION_YEAR.findall(_without_founding_years(h1))
     ]
+    paths = []
     for url in urls:
         try:
-            source_years.extend(
-                int(item) for item in _ADMISSION_YEAR.findall(_without_founding_years(urlparse.urlsplit(url).path or ""))
-            )
+            path = _without_founding_years(urlparse.urlsplit(url).path or "")
         except (TypeError, ValueError):
             continue
+        paths.append(path)
+        source_years.extend(int(item) for item in _ADMISSION_YEAR.findall(path))
     has_past_source_year = any(year <= _ADMISSION_CURRENT_YEAR - 1 for year in source_years)
     has_current_title_year = any(
         int(item) >= _ADMISSION_CURRENT_YEAR
         for item in _ADMISSION_YEAR.findall(title_text)
     )
-    return (has_past_source_year and not has_current_title_year) or bool(
-        _ADMISSION_STALE_MARKER.search(title_text)
-    )
+    if (has_past_source_year and not has_current_title_year) or _ADMISSION_STALE_MARKER.search(title_text):
+        return True
+    # Title, h1, name and URL path only (never body text): a season or month of this year that is over.
+    today = _admission_today()
+    texts = [(title_text, False), (_without_founding_years(h1), False)] + [(p, True) for p in paths]
+    return any(_has_ended_period(text, is_url, today) for text, is_url in texts if text)
 
 def _is_github_list_url(url: object) -> bool:
     """Reject GitHub repositories/README pages and obvious awesome lists."""
