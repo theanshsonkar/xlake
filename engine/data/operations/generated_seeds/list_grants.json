@@ -1,0 +1,92 @@
+[
+ {
+  "allowed_path_hints": [
+   "programs-and-events/google-academic-research-awards"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-faculty",
+  "official_url": "https://research.google/programs-and-events/google-academic-research-awards/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-faculty-google-academic-research-awards-73dd436c",
+  "programme_name": "Google academic research awards",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-faculty-google-academic-research-awards-73dd436c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/collaboration/accelerating-foundation-models-research"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:microsoft-research-academic",
+  "official_url": "https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/",
+  "organizer": "Microsoft Research",
+  "programme_id": "grants-list-hub-microsoft-research-academic-accelerating-foundation-models-research-6c00c8b4",
+  "programme_name": "Accelerating Foundation Models Research",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-microsoft-research-academic-accelerating-foundation-models-research-6c00c8b4",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "codesupply"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nlnet",
+  "official_url": "https://nlnet.nl/codesupply/",
+  "organizer": "NLnet Foundation",
+  "programme_id": "grants-list-hub-nlnet-nlnet-codesupply-e2727b26",
+  "programme_name": "NLnet: CodeSupply",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-nlnet-nlnet-codesupply-e2727b26",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "restack"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nlnet",
+  "official_url": "https://nlnet.nl/restack/",
+  "organizer": "NLnet Foundation",
+  "programme_id": "grants-list-hub-nlnet-nlnet-restack-013da460",
+  "programme_name": "NLnet: Restack",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-nlnet-nlnet-restack-013da460",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/challenges"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:sovereign-tech-agency",
+  "official_url": "https://www.sovereign.tech/programs/challenges",
+  "organizer": "Sovereign Tech Agency",
+  "programme_id": "grants-list-hub-sovereign-tech-agency-sovereign-tech-challenge-0f4351c8",
+  "programme_name": "Sovereign Tech Challenge",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-sovereign-tech-agency-sovereign-tech-challenge-0f4351c8",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/standards"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:sovereign-tech-agency",
+  "official_url": "https://www.sovereign.tech/programs/standards",
+  "organizer": "Sovereign Tech Agency",
+  "programme_id": "grants-list-hub-sovereign-tech-agency-sovereign-tech-standards-6b93a71c",
+  "programme_name": "Sovereign Tech Standards",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-sovereign-tech-agency-sovereign-tech-standards-6b93a71c",
+  "source_kind": "official"
+ }
+]
