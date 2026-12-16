@@ -19,7 +19,9 @@ whether a page is about the programme, and when a row is due again.
 - ``pdf_names_programme``: the PDF's first pages carry the distinctive name words (all of
   one or two, else 60%, as ``official_link`` titles).
 - ``names_programme``: the page's title, og:title or first h1 carries a distinctive word of
-  the programme's name, or the page sits under the official page's own path on the same host.
+  the programme's name, or the page sits under the official page's own path on the same host,
+  or its last path segment extends the official page's own slug of two or more words
+  ("/research-fellowships" -> "/research-fellowships-faq").
 - ``due`` / ``next_record``: per-row retry state. Found -> read again next day (the row's
   dates stay confirmed); nothing found -> ``NOT_FOUND_DAYS``; a failed or refused read ->
   1 day doubling up to ``FAILED_MAX_DAYS``. A failed read never closes or changes anything.
@@ -227,6 +229,26 @@ def page_heads(page: str) -> str:
     return " ".join(_html.unescape(" ".join(heads)).split())
 
 
+SIBLING_SLUG_WORDS = 2  # words the official page's own slug needs to name a page family
+
+
+def _sibling_slug(url: str, official_url: str) -> bool:
+    """Same host, and the page's last path segment extends the official page's own last
+    segment of at least ``SIBLING_SLUG_WORDS`` words ("/research-fellowships" ->
+    "/research-fellowships-frequently-asked-questions"): the site names it as a page of
+    the same programme. A one-word slug ("/scholarships") names no one programme."""
+    if _host(url) != _host(official_url):
+        return False
+    own = [seg for seg in (urlsplit(official_url or "").path or "").lower().split("/") if seg]
+    page = [seg for seg in (urlsplit(url or "").path or "").lower().split("/") if seg]
+    if not own or not page:
+        return False
+    slug = re.sub(r"\.(?:html?|php|aspx?)$", "", own[-1])
+    if len([w for w in re.split(r"[-_]+", slug) if w]) < SIBLING_SLUG_WORDS:
+        return False
+    return page[-1] != own[-1] and re.match(re.escape(slug) + r"[-_]", page[-1]) is not None
+
+
 def _under(url: str, official_url: str) -> bool:
     a, b = urlsplit(url or ""), urlsplit(official_url or "")
     root = (b.path or "/").rstrip("/")
@@ -237,7 +259,7 @@ def _under(url: str, official_url: str) -> bool:
 def names_programme(page: str, url: str, name: str, organiser: str, official_url: str) -> bool:
     """The page is about this programme: its title / og:title / h1 carries a distinctive name
     word, or it sits under the official page's own path on the same host."""
-    if _under(url, official_url):
+    if _under(url, official_url) or _sibling_slug(url, official_url):
         return True
     words = set(_WORD.findall(page_heads(page).casefold()))
     return any(t in words for t in name_tokens(name, organiser))
