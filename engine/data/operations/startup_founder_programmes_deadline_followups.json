@@ -1,4 +1,10 @@
 {
+ "startup-100x-vc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "startup-500-global": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -9,6 +15,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-10",
   "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "startup-accel-atoms": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "startup-aic": {
@@ -75,6 +87,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "startup-cie-iiit-hyderabad": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "startup-collegiate-inventors": {
@@ -442,6 +460,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "startup-tides-iit-roorkee": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "startup-velocity-waterloo": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -453,6 +477,13 @@
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
   "method": 2
+ },
+ "startup-venturewell": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://venturewell.org/e-team-program/"
  },
  "startup-village-global": {
   "outcome": "not_found",
