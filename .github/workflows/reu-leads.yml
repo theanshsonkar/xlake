@@ -1,10 +1,12 @@
 name: reu-leads
 
-# Weekly: NSF REU Site awards (discovery only) -> confirmed official pages -> generated research seeds.
-# Commits data/operations/reu_leads.json and generated_seeds/reu_research.json; the research workflow reads the seeds.
+# Daily: NSF REU Site awards (discovery only) -> confirmed official pages -> generated research seeds.
+# Rolling: each run reads what its request budget allows and records per-lead outcomes with retry dates, so
+# every lead is tried within a few days and re-tried monthly. Commits data/operations/reu_leads.json and
+# generated_seeds/reu_research.json; the research workflow reads the seeds.
 on:
   schedule:
-    - cron: "41 5 * * 3"     # Wednesday 11:11 IST
+    - cron: "41 5 * * *"     # daily 11:11 IST
   workflow_dispatch:
     inputs:
       dry_run:
@@ -12,6 +14,11 @@ on:
         required: false
         type: boolean
         default: false
+      max_requests:
+        description: "Page-read budget for this run"
+        required: false
+        type: number
+        default: 1500
 
 concurrency:
   group: xlake-reu-leads
@@ -23,7 +30,7 @@ permissions:
 jobs:
   leads:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: engine
@@ -35,7 +42,7 @@ jobs:
       - name: Refresh REU leads and confirm official pages
         run: |
           set -euo pipefail
-          ARGS="--max-requests 600 --max-confirm 150"
+          ARGS="--max-requests ${{ inputs.max_requests || 1500 }} --max-confirm 300"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python3 -u -m pipeline.reu_leads $ARGS | tee "$RUNNER_TEMP/reu.log"
           if grep -q "api_error=" "$RUNNER_TEMP/reu.log" && ! grep -q "api_error=none" "$RUNNER_TEMP/reu.log"; then
@@ -59,7 +66,7 @@ jobs:
             cp "$TMP/reu_research.json" data/operations/generated_seeds/reu_research.json
             git add -- data/operations/reu_leads.json data/operations/generated_seeds/reu_research.json
             if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
-            git commit -m "reu-leads: weekly $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "reu-leads: daily $(date -u +%Y-%m-%dT%H:%MZ)"
             if git push origin HEAD:main; then exit 0; fi
             sleep $((attempt*5 + RANDOM % 10))
           done

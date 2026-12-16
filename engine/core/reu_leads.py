@@ -7,7 +7,10 @@ The served page must be the site's own official page, confirmed by ``core.offici
 ranks and judges, so it is unit-tested offline from fixtures.
 
 No personal data is kept: the API returns PI names, emails and phones with every award, and ``parse_awards``
-copies only ``award_id, title, institution, state, exp_date`` and public programme URLs found in the abstract.
+copies only ``award_id, title, institution, state, exp_date``, public programme URLs found in the abstract and
+``org_host``: the institution's host part of the PI address (``chem.example.edu``), never the address itself.
+It only points the finder at the institution's (often the department's) own site; free-mail hosts are dropped.
+``division`` (NSF division, e.g. ``CHE``) names the department hosts worth a look (``chem.<domain>``).
 """
 
 from __future__ import annotations
@@ -27,6 +30,8 @@ MAX_NAME = 150
 # NSF / federal hosts are the funder's, never the programme's own page.
 NSF_HOSTS = ("nsf.gov", "research.gov", "grants.gov", "doi.org", "usa.gov")
 OFFICIAL_RETRY_DAYS = 30
+# Bump when the finding or confirming rules change: records made by older rules (not confirmed) are read again.
+FINDER_VERSION = 2
 FETCH_BACKOFF_START_DAYS, FETCH_BACKOFF_MAX_DAYS = 1, 30
 
 _REU_TITLE = re.compile(r"\bREU\s+Sites?\b", re.I)
@@ -38,6 +43,19 @@ _GENERIC = frozenset({"university", "college", "institute", "school", "state", "
                       "foundation", "corporation", "system", "campus", "engineering", "experiment", "station",
                       "community", "polytechnic", "science", "sciences"})
 _STATE = re.compile(r"^[A-Z]{2}$")
+_DIVISION = re.compile(r"^[A-Z]{2,5}$")
+# NSF division -> the department host labels a university commonly uses for it (a word list, no per-site code).
+DEPT_LABELS = {"PHY": ("physics",), "CHE": ("chem", "chemistry"), "MMS": ("math",), "DMS": ("math",),
+               "AST": ("astro", "physics"), "MRS": ("mse", "physics"), "DMR": ("mse", "physics"),
+               "IIC": ("bio", "biology"), "DBI": ("bio", "biology"), "HCCE": ("cs", "cse"), "CNS": ("cs", "cse"),
+               "EEC": ("engineering", "eng"), "GCP": ("geo", "geology"), "OCE": ("ocean", "geo"), "EAR": ("geo", "geology"),
+               "SCP": ("psych", "psychology"), "SMA": ("psych", "psychology")}
+# Legal-entity words in NSF awardee names ("Regents of the University of Michigan", "... Research Foundation"):
+# a homepage never has to carry them.
+_LEGAL = frozenset({"regents", "board", "trustees", "obo", "nshe", "corporation", "corp", "enterprises", "foundation",
+                    "main", "campus", "univ", "inc", "llc", "research"})
+# Mail-server labels in an address host ("mail.wvu.edu"): not a department site.
+_MAIL_LABELS = frozenset({"mail", "email", "e-mail", "exchange", "student", "students", "alumni", "my", "post"})
 
 
 # --------------------------------------------------------------------------- parsing the API response
@@ -67,6 +85,19 @@ def site_title(award_title: Any) -> str:
     return text.strip()
 
 
+# Words every REU page carries: they never tell one site from another, so they are not matched as title words.
+_REU_GENERIC = frozenset({"reu", "reus", "site", "sites", "research", "researchers", "experience", "experiences",
+                          "undergraduate", "undergraduates", "undergrad", "students", "student", "program", "programs",
+                          "summer", "training", "opportunities", "opportunity", "renewal", "collaborative", "nsf"})
+
+
+def site_topic(award_title: Any) -> str:
+    """The site title without words every REU page carries ("Research Experiences for Undergraduates in
+    Robotics" -> "in Robotics"): what tells this site from another. Pure."""
+    return " ".join(w for w in re.findall(r"\S+", site_title(award_title))
+                    if not set(_words(w)) or not set(_words(w)) <= _REU_GENERIC)
+
+
 def is_nsf_host(host: Any) -> bool:
     h = str(host or "").lower()
     return any(h == n or h.endswith("." + n) for n in NSF_HOSTS)
@@ -87,6 +118,24 @@ def hint_urls(abstract: Any) -> List[str]:
         if len(found) >= MAX_HINTS:
             break
     return found
+
+
+def org_host(email: Any) -> str:
+    """The institution host of an address (``a@chem.x.edu`` -> ``chem.x.edu``; ``a@mail.x.edu`` -> ``x.edu``), or ''
+    for free-mail, NSF, excluded or malformed hosts. Only the host is returned; the address is never kept."""
+    text = str(email or "").strip().lower()
+    if text.count("@") != 1:
+        return ""
+    host = text.split("@", 1)[1].strip(".")
+    if not re.match(r"^[a-z0-9.-]+\.[a-z]{2,}$", host):
+        return ""
+    reg = ol.registrable(host)
+    if not reg or reg in ol.FREE_MAIL_DOMAINS or is_nsf_host(reg) or ol.is_excluded_host(reg):
+        return ""
+    labels = host[: -len(reg)].strip(".").split(".") if host != reg else []
+    while labels and labels[0] in _MAIL_LABELS:
+        labels.pop(0)
+    return ".".join(labels + [reg])
 
 
 def parse_awards(payload: Any, today: date) -> Tuple[List[Dict[str, Any]], int]:
@@ -119,9 +168,16 @@ def parse_awards(payload: Any, today: date) -> Tuple[List[Dict[str, Any]], int]:
         if not (exp and award_id.isdigit() and institution and site_title(title)) or exp < today.isoformat():
             continue
         state = str(award.get("awardeeStateCode") or "").strip().upper()
-        leads.append({"award_id": award_id, "title": title, "institution": institution,
-                      "state": state if _STATE.match(state) else "", "exp_date": exp,
-                      "hints": hint_urls(award.get("abstractText"))})
+        lead = {"award_id": award_id, "title": title, "institution": institution,
+                "state": state if _STATE.match(state) else "", "exp_date": exp,
+                "hints": hint_urls(award.get("abstractText"))}
+        host = org_host(award.get("piEmail"))
+        if host:
+            lead["org_host"] = host
+        division = str(award.get("divAbbr") or "").strip().upper()
+        if _DIVISION.match(division):
+            lead["division"] = division
+        leads.append(lead)
     return leads, total
 
 
@@ -173,12 +229,25 @@ def _prefix_hit(token: str, page_words: Iterable[str]) -> bool:
                for w in page_words)
 
 
-def homepage_matches(institution: Any, page: Any) -> bool:
-    """True when a homepage carries every distinctive word of the institution's name."""
+def _head(page: str) -> str:
+    """The page's own name: <title>, og:title and og:site_name."""
+    heads = [m.group(1) for m in [ol._TITLE_TAG.search(page)] if m]
+    for tag in ol._META.findall(page):
+        attrs = {k.lower(): v for k, v in ol._ATTR.findall(tag)}
+        if (attrs.get("property") or attrs.get("name") or "").lower() in ("og:title", "og:site_name"):
+            heads.append(attrs.get("content", ""))
+    return " ".join(heads)
+
+
+def homepage_matches(institution: Any, page: Any, head_only: bool = False) -> bool:
+    """True when a homepage carries every word of the institution's name (legal-entity words aside). For a
+    guessed domain (``head_only``) the words must be in the page's own name (title, og:title, og:site_name):
+    the University of Washington's homepage mentions "state" somewhere but is not Washington State's."""
     if not isinstance(page, str) or not page.strip():
         return False
-    words = set(_words(ol._page_text(page)[:20000]))
-    tokens = name_words(institution)  # every word, generic ones too: "University of Rochester" is not RIT
+    words = set(_words(_head(page) if head_only else ol._page_text(page)[:20000]))
+    # every word, generic ones too ("University of Rochester" is not RIT), except legal-entity words
+    tokens = [w for w in name_words(institution) if w not in _LEGAL] or name_words(institution)
     return bool(tokens) and all(_prefix_hit(t, words) for t in tokens)
 
 
@@ -196,6 +265,40 @@ def domain_from_hints(hints: Iterable[str], institution: Any) -> Optional[str]:
     return None
 
 
+def site_hosts(lead: Dict[str, Any], domain: Optional[str], main: Optional[str] = None) -> List[str]:
+    """Hosts to look for the site's page on: the department host from ``org_host`` when it is under the
+    institution's domain, the department hosts its NSF division suggests (``DEPT_LABELS``), then ``main`` (the
+    host whose homepage verified the domain), else ``www.`` + the domain (a bare domain often has no web server
+    of its own). Pure."""
+    if not domain:
+        return []
+    main = main if main and main != domain else "www." + domain
+    dept = str(lead.get("org_host") or "")
+    hosts = [dept] if dept.endswith("." + domain) and dept != main else []
+    hosts += ["%s.%s" % (label, domain) for label in DEPT_LABELS.get(str(lead.get("division") or ""), ())]
+    return list(dict.fromkeys(h for h in hosts + [main] if h))
+
+
+_ACRONYM = re.compile(r"\(([A-Za-z][A-Za-z0-9-]{2,11})\)")
+_NOT_ACRONYM = frozenset({"reu", "reus", "nsf", "usa", "stem", "iot", "phd"})
+
+
+def title_acronyms(title: Any) -> List[str]:
+    """The site's own short names in its award title ("... Environment Program (BUEE)" -> ["buee"]), lowercased:
+    a site often lives at ``<acronym>.<institution domain>``. Generic ones (REU, NSF, STEM) are dropped. Pure."""
+    out = [a.lower() for a in _ACRONYM.findall(str(title or "")) if sum(c.isupper() for c in a) >= 2]
+    return [a for a in dict.fromkeys(out) if a not in _NOT_ACRONYM]
+
+
+def probe_landed(probe: str, final: str) -> bool:
+    """A guessed URL counts only where it landed on itself: the same host, and for a path (``/reu``) a final URL
+    that still names REU. A guess redirected to a department's front page or another host is no page. Pure."""
+    p, f = urllib.parse.urlsplit(probe), urllib.parse.urlsplit(str(final or probe))
+    if (p.hostname or "").removeprefix("www.") != (f.hostname or "").removeprefix("www."):
+        return False
+    return p.path.strip("/") == "" or is_reu_path(str(final or probe))
+
+
 # --------------------------------------------------------------------------- candidate pages
 def _path_tokens(url: str) -> List[str]:
     p = urllib.parse.urlsplit(url)
@@ -207,34 +310,149 @@ _BAD_PATH = re.compile(r"/(?:news|events?|blog|people|person|profiles?|faculty|s
 # A path segment joining such words ("news-events", "press-releases", "news-and-events") is a story too.
 _BAD_SEGMENT = re.compile(r"/(?:[a-z0-9]+-)*(?:news|events?|press|stories|story|blog)(?:-[a-z0-9]+)*(?:/|$)", re.I)
 _BAD_EXT = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|svg|zip|mp4|xml|json|ics)$", re.I)
+# A dated post (/2019/02/08/...) or a slug that tells a story ("nsf-grant-establishes-...", "...-receives-...").
+_DATED = re.compile(r"/(?:19|20)\d{2}/\d{1,2}(?:/|$)|/(?:19|20)\d{2}-\d{2}-\d{2}")
+_STORY_SLUG = re.compile(r"(?:^|-)(?:establish(?:es|ed)|awarded|receives?|received|wins?|won|announc\w*|"
+                         r"launch(?:es|ed)|congratulat\w*|celebrat\w*)(?:-|$)", re.I)
+
+
+def is_reu_path(url: str) -> bool:
+    """A page URL whose host or path names REU or undergraduate research ("research-experiences-undergraduates"),
+    and is not a story, people page or file."""
+    if is_bad_path(url):
+        return False
+    words = set(_path_tokens(url))
+    return bool({"reu", "reus"} & words or ({"undergraduate", "undergraduates", "undergrad"} & words
+                                           and "research" in words))
+
+
+_BARE_REU = re.compile(r"^(?:/[^/]+)*?/(?:nsf-?)?reus?(?:-?(?:site|program|programs))?/?(?:index\.\w+)?$", re.I)
 
 
 def is_bad_path(url: str) -> bool:
     """News, events, people pages and non-HTML files: never a programme's own page."""
     path = urllib.parse.urlsplit(url).path
-    return bool(_BAD_EXT.search(url) or _BAD_PATH.search(path) or _BAD_SEGMENT.search(path))
+    last = path.rstrip("/").rsplit("/", 1)[-1]
+    return bool(_BAD_EXT.search(url) or _BAD_PATH.search(path) or _BAD_SEGMENT.search(path) or _DATED.search(path)
+                or _STORY_SLUG.search(last))
 
 
 def rank_urls(urls: Iterable[str], title: Any, institution: Any = None, limit: int = 3) -> List[str]:
-    """Sitemap URLs most likely to be this site's page: the path must name REU (or 'undergraduate research')
-    and carry a distinctive title word; ranked by title-word overlap, then shortest path. Pure, deterministic."""
-    tokens = set(ol.title_tokens(site_title(title), institution))
+    """Sitemap URLs most likely to be this site's page: the path must name REU (or 'undergraduate research');
+    ranked by title-word overlap, then shortest path. A path with no title word is kept only when its last
+    segment is a bare REU name ("/reu", "/nsf-reu"): it is read and judged by ``confirm_site``. Pure."""
+    tokens = set(ol.title_tokens(site_topic(title), institution))
     scored: List[Tuple[int, int, str]] = []
     for url in dict.fromkeys(urls):
-        if is_bad_path(url):
+        if not is_reu_path(url):
             continue
         words = _path_tokens(url)
-        if not ({"reu", "reus"} & set(words) or ("undergraduate" in words and "research" in words)):
-            continue
         hits = len(tokens & set(words))
-        if tokens and hits == 0:
+        if tokens and hits == 0 and not _BARE_REU.match(urllib.parse.urlsplit(url).path):
             continue
         scored.append((-hits, len(urllib.parse.urlsplit(url).path), url))
     scored.sort()
     return [u for _, _, u in scored[:limit]]
 
 
+def rank_links(anchors: Iterable[Tuple[str, str]], lead: Dict[str, Any], domain: Optional[str],
+               limit: int = 3) -> List[str]:
+    """Links on an REU hub page (a department's or the institution's REU list) likely to be this site's page:
+    on the institution's domain, not a story or file, path or anchor text carrying a distinctive title word;
+    ranked by title words hit, REU named, shortest path. Pure."""
+    tokens = set(ol.title_tokens(site_topic(lead.get("title")), lead.get("institution")))
+    scored: List[Tuple[int, int, int, str]] = []
+    seen = set()
+    for url, text in anchors:
+        clean = ol.clean_url(url)
+        if not clean or not domain or ol.registrable(clean) != domain or is_bad_path(clean) or clean in seen:
+            continue
+        seen.add(clean)
+        path = urllib.parse.urlsplit(clean).path
+        if path.strip("/") == "":
+            continue
+        words = set(_path_tokens(clean)) | set(_words(text))
+        hits = len(tokens & words)
+        if hits == 0:
+            continue
+        reu = bool({"reu", "reus"} & words or _REU_PAGE.search(str(text)))
+        scored.append((-hits, -int(reu), len(path), clean))
+    scored.sort()
+    return [u for _, _, _, u in scored[:limit]]
+
+
+def named_link(anchors: Iterable[Tuple[str, str]], lead: Dict[str, Any], domain: Optional[str],
+               url: str) -> Optional[str]:
+    """A link on a confirmed page whose own anchor text names the site (``official_link.names_title``), on the
+    institution's domain and not the page itself: the page may be a list of programmes and the link the site's
+    own page, which is read first. Pure."""
+    for link, text in anchors:
+        clean = ol.clean_url(link)
+        if not clean or not domain or ol.registrable(clean) != domain or is_bad_path(clean) or ol.same_url(clean, url):
+            continue
+        if urllib.parse.urlsplit(clean).path.strip("/") and ol.names_title(text, site_topic(lead.get("title")),
+                                                                           lead.get("institution")):
+            return clean
+    return None
+
+
 # --------------------------------------------------------------------------- confirming
+def is_reu_page(page: Any) -> bool:
+    """The page says REU or 'Research Experiences for Undergraduates'."""
+    return isinstance(page, str) and bool(_REU_PAGE.search(ol._page_text(page)))
+
+
+_AWARD_NO = re.compile(r"(?:award|grant|nsf|no\.|#|\b[A-Z]{3,4}-)\D{0,25}?(?<![\d.,])([12]\d{6})(?!\d|[.,]\d)", re.I)
+
+
+def names_award(page: Any, award_id: Any) -> bool:
+    """The page names this award's number (``2349136``, ``OCE-2349136``, ``#2349136``) and no other award number:
+    a page citing several awards is a list of sites or grants, not this site's own page."""
+    aid = str(award_id or "")
+    if not (aid.isdigit() and len(aid) == 7 and isinstance(page, str)):
+        return False
+    text = ol._page_text(page)
+    if not re.search(r"(?<![\d.,])%s(?!\d|[.,]\d)" % aid, text):
+        return False
+    return not ({m for m in _AWARD_NO.findall(text)} - {aid})
+
+
+_CONTACT = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}")
+
+
+# Posts, not programme pages. Neither og:type "article" nor article:published_time is used: some sites (Drupal)
+# mark every page that way.
+_ARTICLE = re.compile(r"[\"']@type[\"']\s*:\s*[\"'](?:NewsArticle|BlogPosting)[\"']", re.I)
+
+
+def is_site_page(page: str, lead: Dict[str, Any], url: str) -> bool:
+    """The page is about one REU site, not a department's front, degree or general research page that mentions
+    REU: its own title names REU, or its URL does ("/reu", "/moereu", "reu.x.edu"), or its host is named for the
+    site's acronym, or its last path segment carries the site's topic words ("/summer-systematics-institute")."""
+    if _REU_PAGE.search(_head(page)):
+        return True
+    parts = urllib.parse.urlsplit(url)
+    labels = (parts.hostname or "").split(".")
+    path_words = _words(urllib.parse.unquote(parts.path))
+    if any(w in ("reu", "reus") or (len(w) > 4 and w.endswith(("reu", "reus"))) for w in path_words + labels[:1]):
+        return True
+    acronyms = title_acronyms(lead.get("title"))
+    last_segment = parts.path.rstrip("/").rsplit("/", 1)[-1].lower()
+    if labels and labels[0] in acronyms or last_segment in acronyms:
+        return True
+    tokens = set(ol.title_tokens(site_topic(lead.get("title")), lead.get("institution")))
+    last = set(_words(urllib.parse.unquote(parts.path.rstrip("/").rsplit("/", 1)[-1])))
+    return len(tokens & last) >= 2  # one word ("/applied-physics") is not enough
+
+
+def _head_says_reu(page: str, lead: Dict[str, Any]) -> bool:
+    """The page's own title (<title> / og:title) names REU or a distinctive title word: a programme page, not a
+    CV or a grants list that happens to cite the award."""
+    head = _head(page)
+    tokens = set(ol.title_tokens(site_topic(lead.get("title")), lead.get("institution")))
+    return bool(_REU_PAGE.search(head) or tokens & set(_words(head)))
+
+
 def confirm_site(page: Any, lead: Dict[str, Any], url: str, domain: Optional[str] = None,
                  today: Optional[date] = None) -> Optional[Dict[str, Any]]:
     """Evidence that ``url``'s page is this REU site's own page, else None.
@@ -243,10 +461,27 @@ def confirm_site(page: Any, lead: Dict[str, Any], url: str, domain: Optional[str
     'Research Experiences for Undergraduates'; the NSF and other funder or aggregator hosts never pass."""
     if is_nsf_host(urllib.parse.urlsplit(str(url)).hostname) or is_bad_path(str(url)):
         return None  # a hint URL from the award abstract can be a news story about the award
-    if not isinstance(page, str) or not _REU_PAGE.search(ol._page_text(page)):
+    if not is_reu_page(page):
         return None
-    return ol.confirm(page, site_title(lead.get("title")), lead.get("institution"), url,
-                      organiser_domain=domain, today=today)
+    if _ARTICLE.search(page):
+        return None  # a news or blog post about the site, not the site's page
+    topic = site_topic(lead.get("title"))
+    ev = ol.confirm(page, topic, lead.get("institution"), url, organiser_domain=domain, today=today)
+    if ev and not is_site_page(page, lead, str(url)):
+        ev = None
+    if ev or not domain or ol.registrable(url) != domain or ol.is_parked(page):
+        return ev
+    # The page cites this award's number, is on the institution's own domain and its title names REU or the
+    # site's topic: it is this site's page even when its wording differs from the award title.
+    if names_award(page, lead.get("award_id")) and _head_says_reu(page, lead):
+        text = ol._page_text(page)
+        aid = str(lead["award_id"])
+        line = next((ln for ln in text.split("\n") if aid in ln), "")
+        i = line.find(aid)
+        quote = _CONTACT.sub("", line[max(0, i - 120): i + 120]).strip()
+        return {"url": ol.clean_url(url), "quote": " ".join(quote.split())[:ol.QUOTE_MAX], "title_tokens": "award",
+                "organiser_basis": "award_on_page"}
+    return None
 
 
 # --------------------------------------------------------------------------- records and seeds
@@ -260,12 +495,15 @@ def next_retry(outcome: str, today: date, previous: Optional[Dict[str, Any]] = N
     return (today + timedelta(days=days)).isoformat(), fails
 
 
-def due(record: Optional[Dict[str, Any]], today: date) -> bool:
-    """A lead is read when it has no record, or a non-confirmed record whose retry date has come."""
+def due(record: Optional[Dict[str, Any]], today: date, version: Optional[int] = None) -> bool:
+    """A lead is read when it has no record, or a non-confirmed record whose retry date has come or (given
+    ``version``) that older finding rules made."""
     if not record:
         return True
     if record.get("outcome") == "confirmed":
         return is_bad_path(str(record.get("url") or ""))  # confirmed under an older, looser path rule
+    if version is not None and int(record.get("v") or 1) < version:
+        return True  # judged by older finding rules: read again under the current ones
     return str(record.get("retry_after") or "") <= today.isoformat()
 
 
@@ -291,9 +529,13 @@ def seed_for(lead: Dict[str, Any], official: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def build_seeds(leads: Iterable[Dict[str, Any]], today: date) -> List[Dict[str, Any]]:
-    """Seeds for every confirmed lead whose award is still active, one per official URL, sorted. Deterministic."""
+    """Seeds for every confirmed lead whose award is still active, one per official URL, sorted. Deterministic.
+
+    A URL confirmed for two sites with different topics is a page about several sites (a department's REU list):
+    it is ambiguous and seeds neither. The same site under two awards (collaborative or renewed) seeds once."""
     seeds: List[Dict[str, Any]] = []
     seen_urls = set()
+    live = []
     for lead in sorted(leads, key=lambda l: l["award_id"]):
         official = lead.get("official") or {}
         if official.get("outcome") != "confirmed" or not ol.clean_url(official.get("url")) \
@@ -302,8 +544,12 @@ def build_seeds(leads: Iterable[Dict[str, Any]], today: date) -> List[Dict[str, 
         if str(lead.get("exp_date") or "") < today.isoformat():
             continue
         parts = urllib.parse.urlsplit(ol.clean_url(official["url"]))
-        key = ((parts.hostname or "").removeprefix("www."), parts.path.rstrip("/").lower())
-        if key in seen_urls:
+        live.append((((parts.hostname or "").removeprefix("www."), parts.path.rstrip("/").lower()), lead, official))
+    topics: Dict[Any, set] = {}
+    for key, lead, _ in live:
+        topics.setdefault(key, set()).add(" ".join(_words(site_topic(lead["title"]))))
+    for key, lead, official in live:
+        if key in seen_urls or len(topics[key]) > 1:
             continue
         seen_urls.add(key)
         seeds.append(seed_for(lead, official))

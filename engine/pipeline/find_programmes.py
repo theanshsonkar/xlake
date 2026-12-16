@@ -203,8 +203,10 @@ robots_sitemaps = discovery.robots_sitemaps
 
 
 def sitemap_urls(host: str, budget: Budget, get: Callable[[str], bytes],
-                 allowed: Callable[[str], bool]) -> Tuple[List[str], bool]:
-    """URLs from the host's sitemaps. Returns (urls, robots_blocked)."""
+                 allowed: Callable[[str], bool], max_files: int = MAX_SITEMAP_FILES,
+                 keep: Optional[Callable[[str], bool]] = None) -> Tuple[List[str], bool]:
+    """URLs from the host's sitemaps (at most ``max_files`` sitemap files; only those ``keep`` accepts, so a
+    large sitemap is filtered as it is read). Returns (urls, robots_blocked)."""
     origin = "https://" + host
     if not allowed(origin + "/"):
         return [], True
@@ -214,10 +216,11 @@ def sitemap_urls(host: str, budget: Budget, get: Callable[[str], bytes],
             listed = robots_sitemaps(get(origin + "/robots.txt").decode("utf-8", "replace"))
         except Exception:  # noqa: BLE001
             listed = []
-    queue = [u for u in listed if host_of(u) == host or host_of(u).endswith("." + host)] or [origin + "/sitemap.xml"]
+    bare = host_of(origin)  # "www.x.edu" lists "https://www.x.edu/sitemap.xml"
+    queue = [u for u in listed if host_of(u) == bare or host_of(u).endswith("." + bare)] or [origin + "/sitemap.xml"]
     urls: List[str] = []
     files, seen = 0, set()
-    while queue and files < MAX_SITEMAP_FILES and len(urls) < MAX_HOST_URLS:
+    while queue and files < max_files and len(urls) < MAX_HOST_URLS:
         sm = queue.pop(0)
         if sm in seen or not allowed(sm) or not budget.take(host_of(sm) or host):
             continue
@@ -231,7 +234,7 @@ def sitemap_urls(host: str, budget: Budget, get: Callable[[str], bytes],
             if len(seen) == 1:  # one level only
                 queue.extend(locs)
         else:
-            urls.extend(locs)
+            urls.extend(u for u in locs if keep is None or keep(u))
     return urls[:MAX_HOST_URLS], False
 
 

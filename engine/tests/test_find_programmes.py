@@ -45,6 +45,17 @@ class SitemapTests(unittest.TestCase):
         self.assertEqual(urls, ["https://a.org/fellowship/x"])
         self.assertFalse(blocked)
 
+    def test_www_host_uses_its_listed_sitemap_and_keep_filters_and_files_cap(self):
+        index = b"<sitemapindex>" + b"".join(
+            b"<sitemap><loc>https://www.a.edu/s%d.xml</loc></sitemap>" % i for i in range(3)) + b"</sitemapindex>"
+        leaf = lambda i: b"<urlset><url><loc>https://www.a.edu/p%d</loc></url><url><loc>https://www.a.edu/reu%d</loc></url></urlset>" % (i, i)
+        files = {"https://www.a.edu/robots.txt": b"Sitemap: https://www.a.edu/index.xml\n",
+                 "https://www.a.edu/index.xml": index}
+        files.update({"https://www.a.edu/s%d.xml" % i: leaf(i) for i in range(3)})
+        urls, _ = fp.sitemap_urls("www.a.edu", self.budget, lambda u: files[u], lambda u: True, 3,
+                                  keep=lambda u: "reu" in u)
+        self.assertEqual(urls, ["https://www.a.edu/reu0", "https://www.a.edu/reu1"])  # index + 2 leaves
+
     def test_disallowed_candidate_dropped(self):
         urls = {"https://a.org/fellowship/x": "finder:sitemap", "https://a.org/private/fellowship/y": "finder:sitemap"}
         ok = {u: s for u, s in urls.items() if "private" not in u}
