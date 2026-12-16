@@ -54,7 +54,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from core import aggregators, cycles, jobmeta, lifecycle, linkcheck, page_subject, removal_guard, roles, serving_quality, shards, webfetch
+from core import aggregators, cycles, jobmeta, lifecycle, linkcheck, org_names, page_subject, removal_guard, roles, serving_quality, shards, webfetch
 from categories.programme_enrich import clean_location
 
 LAKE_PATH = Path("data/lake/opportunities.json")
@@ -286,11 +286,7 @@ def _display_title(r: dict, t: str):
     return title
 
 
-_HOSTNAME = re.compile(r"^(?:https?://)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:/\S*)?$", re.I)
-
-
-def _looks_like_hostname(v) -> bool:
-    return bool(isinstance(v, str) and " " not in v.strip() and _HOSTNAME.match(v.strip()))
+_looks_like_hostname = org_names.is_hostname  # the one hostname rule (core/org_names)
 
 
 def _display_company(r: dict):

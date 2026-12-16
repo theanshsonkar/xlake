@@ -3,11 +3,13 @@
 ``PoliteReader.read`` takes one request from the run budget (global and per-host delay), honours robots through the
 injected fetch, and counts 403/429 answers per host: a host that refused twice is skipped for the rest of the run.
 ``sitemap`` returns the robots-allowed sitemap URLs of a host (index and gz handled by ``find_programmes``), once per run.
-Used by ``pipeline.reu_leads`` and ``pipeline.deep_links``; no per-site code.
+``read_cached`` reads a page at most once per run; ``homepage`` is the cached read of a host's front page.
+Used by ``pipeline.reu_leads``, ``pipeline.deep_links`` and ``pipeline.org_names``; no per-site code.
 """
 
 from __future__ import annotations
 
+import urllib.parse
 from typing import Callable, Dict, List, Optional, Tuple
 
 from core import robots
@@ -24,6 +26,7 @@ class PoliteReader:
         self.fetch, self.budget, self.get = fetch, budget, get
         self.allowed = allowed or (lambda u: robots.allowed(u)[0])
         self.sitemaps: Dict[str, List[str]] = {}
+        self.pages: Dict[str, Tuple[str, str, str]] = {}
         self.refused: Dict[str, int] = {}
         self.sitemap_files, self.sitemap_keep = sitemap_files, sitemap_keep
 
@@ -42,6 +45,21 @@ class PoliteReader:
         if err or status is None or status >= 400 or not html:
             return "failed", "", final
         return "ok", html, final
+
+    def read_cached(self, url: str) -> Tuple[str, str, str]:
+        """``read``, at most once per URL per run (a ``skipped`` read is not kept: it may be read later)."""
+        key = fp.url_key(url)
+        if key not in self.pages:
+            result = self.read(url)
+            if result[0] == "skipped":
+                return result
+            self.pages[key] = result
+        return self.pages[key]
+
+    def homepage(self, url: str) -> Tuple[str, str, str]:
+        """(kind, html, final_url) of the front page of ``url``'s host (a bare host is read over https), once per run."""
+        parts = urllib.parse.urlsplit(url if "//" in url else "https://" + url)
+        return self.read_cached("%s://%s/" % (parts.scheme or "https", parts.netloc))
 
     def sitemap(self, host: str) -> List[str]:
         if host not in self.sitemaps:

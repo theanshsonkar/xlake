@@ -28,7 +28,6 @@ import json
 import os
 import sys
 import time
-import urllib.parse
 from datetime import date
 from typing import Any, Callable, Dict, List, Optional
 
@@ -72,16 +71,6 @@ class DeepLinkFinder(PoliteReader):
                  allowed: Optional[Callable[[str], bool]] = None):
         super().__init__(fetch, budget, get, allowed)
         self.today = today
-        self.pages: Dict[str, tuple] = {}
-
-    def read_cached(self, url: str) -> tuple:
-        key = fp.url_key(url)
-        if key not in self.pages:
-            result = self.read(url)
-            if result[0] == "skipped":
-                return result
-            self.pages[key] = result
-        return self.pages[key]
 
     def candidates(self, item: Dict[str, Any], kinds: List[str]) -> List[str]:
         """Up to PAGES_PER_ITEM urls, best first. ``kinds`` collects the read kinds of the pages used to find them."""
@@ -107,8 +96,7 @@ class DeepLinkFinder(PoliteReader):
 
     def site(self, url: str) -> tuple:
         """(read kind, ``core.deep_links.site_names``) of the homepage of ``url``'s host, read once per run."""
-        home = urllib.parse.urlsplit(url)
-        kind, html, _final = self.read_cached("%s://%s/" % (home.scheme or "https", home.netloc))
+        kind, html, _final = self.homepage(url)
         return kind, dl.site_names(html) if kind == "ok" else frozenset()
 
     def resolve(self, item: Dict[str, Any], previous: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:

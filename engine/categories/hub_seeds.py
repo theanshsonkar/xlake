@@ -25,6 +25,7 @@ if str(ENGINE_ROOT) not in sys.path:
 from categories.research import harvest as research_harvest
 from categories.open_source import harvest as open_source_harvest
 from categories.startup_founder import harvest as startup_harvest
+from core import org_names
 
 try:
     from categories.fellowships import fellowships as fellowships_category
@@ -701,6 +702,11 @@ def admit_seeds(
             continue
         admitted_seed = dict(seed)
         admitted_seed["programme_name"] = name
+        if org_names.is_hostname(admitted_seed.get("organizer")):
+            # The organiser's name as the admitted page states it about its own site, never just its host.
+            stated = org_names.page_name(html, final_url or url, name)
+            if stated:
+                admitted_seed["organizer"] = stated[0]
         admitted_seed["tech_ok"] = True
         admitted.append(admitted_seed)
     LAST_ADMISSION_STATS = {
