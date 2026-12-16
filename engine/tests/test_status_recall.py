@@ -27,6 +27,7 @@ from categories.programme_core import ProgrammeConfig, collect as core_collect  
 from core import deadline_followup as fu  # noqa: E402
 from core import lifecycle  # noqa: E402
 from core import opportunity_text as ot  # noqa: E402
+from core import programme_site  # noqa: E402
 
 TODAY = date(2026, 12, 16)
 NOW = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
@@ -122,12 +123,12 @@ class ClosedWording(unittest.TestCase):
         w = windows(text)
         self.assertEqual(ot.classify_status(text, w, TODAY, True, None), "opening_soon")
 
-    def test_closed_page_gives_no_live_record(self):
+    def test_closed_page_gives_a_closed_record(self):
         seed = {"source_id": "x", "programme_id": "x", "programme_name": "Example Award Scholarship",
                 "organizer": "Example Foundation", "official_url": "https://award.example.org/"}
         record, observation = pc.parse_programme(seed, fixture("closed_statement.html"), NOW,
                                                  config=config(seed, "scholarship"))
-        self.assertIsNone(record)
+        self.assertEqual((record["programme_status"], record["lifecycle"]), ("closed", lifecycle.CLOSED))
         self.assertEqual(observation["state"], "closed")
         self.assertEqual(observation["official_evidence"]["programme_status"]["quote"],
                          "Applications for the 2027 Example Award are closed.")
@@ -257,6 +258,150 @@ class OpenFromPage(unittest.TestCase):
                          ("open", "2026-10-21", "2027-02-07"))
         self.assertEqual(record["official_evidence"]["deadline"]["quote"],
                          "Applications are open from october 21st to February 7th.")
+
+
+def collect_one(seed, pages, category="fellowship"):
+    """``collect`` of one seed over ``pages`` ({url: html}); robots allowed, no PDFs."""
+    def fetch(url):
+        if url in pages:
+            return pages[url], url
+        raise RuntimeError("http_404")
+
+    with tempfile.TemporaryDirectory() as td, \
+            patch("categories.programme_core.robots.allowed", return_value=(True, "ok")):
+        result = core_collect(config(seed, category), fetch=fetch, checked_at=NOW,
+                              lake_path=os.path.join(td, "lake.json"),
+                              observations_path=os.path.join(td, "x_observations.json"),
+                              pdf_fetch=lambda url: (_ for _ in ()).throw(RuntimeError("http_404")))
+    return result["records"][0] if result["records"] else None
+
+
+class ProgrammeSite(unittest.TestCase):
+    CNE = "Erasmus Mundus scholarships: Chemical Nano-Engineering (CNE)"
+    CNE_ORG = "CNE consortium (Erasmus Mundus Joint Master, European Commission)"
+
+    def test_rules(self):
+        self.assertEqual(programme_site.programme_site("master-cne.eu", self.CNE, self.CNE_ORG, "scholarship"),
+                         "degree_acronym")
+        self.assertEqual(programme_site.programme_site("www.gatescambridge.org", "Gates Cambridge Scholarship",
+                                                       "Gates Cambridge Trust", "scholarships"), "run_together")
+
+    def test_not_a_programme_site(self):
+        # a bare acronym may be the organisation; another programme's acronym; a grant; a company
+        self.assertIsNone(programme_site.programme_site("iisc.ac.in", "IISc Research Fellowship (IISC)",
+                                                        "Indian Institute of Science", "fellowship"))
+        self.assertIsNone(programme_site.programme_site("master-abc.eu", self.CNE, self.CNE_ORG, "scholarship"))
+        self.assertIsNone(programme_site.programme_site("master-cne.eu", self.CNE, self.CNE_ORG, "grant"))
+        self.assertIsNone(programme_site.programme_site("packard.org", "Packard Fellowships",
+                                                        "David and Lucile Packard Foundation", "fellowship"))
+
+    def test_one_same_programme_check_for_followup_and_info_hops(self):
+        official = "https://master-cne.eu/"
+        url = "https://master-cne.eu/index.php/application-information"
+        self.assertTrue(fu.same_programme_url(url, official, self.CNE, self.CNE_ORG, "scholarship"))
+        self.assertTrue(fu.names_programme("<title>Application Information</title>", url, self.CNE, self.CNE_ORG,
+                                           official, "scholarship"))
+        seed = {"programme_name": self.CNE, "organizer": self.CNE_ORG, "official_url": official}
+        self.assertTrue(pc._hop_page_matches_seed(seed, url, "<p>Application information</p>", "scholarship"))
+        # an organisation's front page: every page on it is not the programme's
+        self.assertFalse(fu.same_programme_url("https://www.packard.org/grantees/funding-opportunties/",
+                                               "https://www.packard.org/", "Packard Fellowships",
+                                               "David and Lucile Packard Foundation", "fellowship"))
+
+    def test_cne_homepage_seed_reads_its_application_page(self):
+        seed = {"source_id": "cne", "programme_id": "scholarship-emjm-cne", "programme_name": self.CNE,
+                "organizer": self.CNE_ORG, "official_url": "https://master-cne.eu/"}
+        record = collect_one(seed, {"https://master-cne.eu/": fixture("cne_home.html"),
+                                    "https://master-cne.eu/index.php/application-information":
+                                        fixture("cne_application.html")}, "scholarship")
+        self.assertEqual((record["opening_date"], record["deadline"]), ("2026-11-01", "2027-02-15"))
+        self.assertEqual(record["official_evidence"]["deadline"]["url"],
+                         "https://master-cne.eu/index.php/application-information")
+        self.assertEqual(lifecycle.infer(record, TODAY), lifecycle.OPEN)
+
+
+class StatedNextOpening(unittest.TestCase):
+    SEED = {"source_id": "s", "programme_id": "scholarship-example-scholars", "programme_name": "Example Scholars",
+            "organizer": "Example Scholars", "official_url": "https://scholars.example.org/"}
+
+    def stated(self, text):
+        return pc.stated_next_opening(text, self.SEED, TODAY)
+
+    def test_future_opening_of_this_programme(self):
+        found = self.stated("The application for the class of 2028-2029 will be open from April 2027 to September 2027.")
+        self.assertEqual((found["month"], found["year"]), (4, 2027))
+        self.assertTrue(self.stated("Applications for Example Scholars will open in March 2027."))
+
+    def test_negative_openings(self):
+        for text in ("The application for the class of 2027-2028 was open from April 2026 to September 2026.",
+                     "Applications will open in April 2026.",                  # past
+                     "Applications will open in December 2026.",               # this month: not ahead
+                     "Applications for the Summer School will open in March 2027.",  # another programme
+                     "Registration for the information webinar will open in January 2027.",
+                     "Applications for the Example Scholars alumni event will open in March 2027."):
+            self.assertIsNone(self.stated(text), text)
+
+    def test_undated_page_stating_the_next_opening_is_upcoming_never_open(self):
+        sentence = "The application for Example Scholars will be open from March 2027 to May 2027."
+        html = fixture("scholars_home.html").replace("</body>", "<p>{}</p></body>".format(sentence))
+        record, observation = pc.parse_programme(self.SEED, html, NOW, config=config(self.SEED, "scholarship"))
+        self.assertEqual((record["programme_status"], record["deadline"], record["opening_date"]),
+                         ("upcoming", None, None))
+        self.assertEqual(record["lifecycle"], lifecycle.UPCOMING)
+        self.assertEqual(lifecycle.infer(record, TODAY), lifecycle.UPCOMING)
+        self.assertEqual(record["official_evidence"]["next_opening"]["quote"], sentence)
+        self.assertEqual(observation["state"], "actionable")
+        # The older lexical "will open" path is upcoming through lifecycle too, never open.
+        html = fixture("scholars_home.html").replace(
+            "</body>", "<p>Applications for Example Scholars will open in March 2027.</p></body>")
+        record, _obs = pc.parse_programme(self.SEED, html, NOW, config=config(self.SEED, "scholarship"))
+        self.assertEqual(lifecycle.infer(record, TODAY), lifecycle.UPCOMING)
+
+    def test_past_or_other_programme_opening_stays_unverified(self):
+        for sentence in ("Applications for Example Scholars opened in March 2026.",
+                         "Applications for the Summer School will open in March 2027."):
+            html = fixture("scholars_home.html").replace("</body>", "<p>{}</p></body>".format(sentence))
+            record, _obs = pc.parse_programme(self.SEED, html, NOW, config=config(self.SEED, "scholarship"))
+            self.assertEqual(record.get("lifecycle"), lifecycle.UNVERIFIED, sentence)
+            self.assertNotIn(record.get("programme_status"), ("upcoming", "opening_soon", "open"), sentence)
+
+    def test_closed_page_with_next_opening_is_upcoming(self):
+        record, _obs = pc.parse_programme(self.SEED, fixture("admissions_closed_next.html"), NOW,
+                                          config=config(self.SEED, "scholarship"))
+        self.assertEqual((record["programme_status"], record["lifecycle"]), ("upcoming", lifecycle.UPCOMING))
+        self.assertIn("now closed", record["official_evidence"]["programme_status"]["quote"])
+        self.assertIn("April 2027", record["official_evidence"]["next_opening"]["quote"])
+
+    def test_closed_page_with_a_past_opening_stays_closed(self):
+        html = fixture("admissions_closed_next.html").replace("April 2027 to September 2027", "April 2026 to September 2026")
+        record, _obs = pc.parse_programme(self.SEED, html, NOW, config=config(self.SEED, "scholarship"))
+        self.assertEqual(record["lifecycle"], lifecycle.CLOSED)
+
+    def test_followup_promotes_the_admissions_page_as_upcoming(self):
+        record = collect_one(self.SEED, {"https://scholars.example.org/": fixture("scholars_home.html"),
+                                         "https://scholars.example.org/admissions/":
+                                             fixture("admissions_closed_next.html")}, "scholarship")
+        self.assertEqual(record["programme_status"], "upcoming")
+        self.assertEqual(record["official_url"], self.SEED["official_url"])
+        self.assertEqual(record["official_evidence"]["next_opening"]["url"], "https://scholars.example.org/admissions/")
+        self.assertEqual(lifecycle.infer(record, TODAY), lifecycle.UPCOMING)
+
+
+class DeadlineIsNotAnOpening(unittest.TestCase):
+    def test_faq_deadline_sets_no_opening_date(self):
+        seed = {"source_id": "rf", "programme_id": "rf", "programme_name": "Example Commission Research Fellowships",
+                "organizer": "Example Commission",
+                "official_url": "https://commission.example.org/research-fellowships-frequently-asked-questions"}
+        record, _obs = pc.parse_programme(seed, fixture("research_fellowships_faq.html"), NOW, config=config(seed))
+        self.assertEqual((record["deadline"], record["opening_date"]), ("2027-01-20", None))
+
+    def test_a_labelled_opening_is_kept(self):
+        seed = {"source_id": "w", "programme_id": "w", "programme_name": "Example Winter Fellowship",
+                "organizer": "Example Lab", "official_url": "https://lab.example.org/winter-fellowship"}
+        html = ("<h1>Example Winter Fellowship</h1><p>The fellowship programme for students.</p>"
+                "<p>Applications open on 10 January 2027 and close on 10 February 2027.</p>")
+        record, _obs = pc.parse_programme(seed, html, NOW, config=config(seed))
+        self.assertEqual((record["opening_date"], record["deadline"]), ("2027-01-10", "2027-02-10"))
 
 
 if __name__ == "__main__":

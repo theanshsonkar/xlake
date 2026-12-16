@@ -36,7 +36,7 @@ from urllib.parse import urlsplit
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, read_state  # noqa: E402
+from core import aggregators, programme_site, read_state  # noqa: E402
 from core.seed_filters import non_page_host_reason  # noqa: E402
 from pipeline import coverage, source_reads  # noqa: E402
 
@@ -56,7 +56,7 @@ DEAD_STATUS = (404, 410)
 DISCONTINUED = re.compile(r"discontinu|\bended\b|no cycle|no longer|defunct|\bsuspended\b|\bwound down\b", re.I)
 # Bare-homepage rule (see homepage_reject_reason). Generic words never identify a programme.
 BIG_ORG_SUFFIXES = tuple(sorted(coverage.SHARED_DOMAINS))
-GENERIC_LABELS = {"www", "home", "portal", "en", "web", "apply", "online", "main", "site"}
+GENERIC_LABELS = programme_site.GENERIC_LABELS
 GENERIC_TOKENS = {
     "scholarship", "scholarships", "fellowship", "fellowships", "fellows", "fellow", "scholars", "scholar",
     "programme", "programmes", "program", "programs", "scheme", "award", "awards", "summer", "research",
@@ -68,23 +68,9 @@ GENERIC_TOKENS = {
 MIN_TOKEN = 4
 # A host that names the programme with one of these words in a label is its own site (lampfellowship.org).
 PROGRAMME_WORDS = ("scholar", "fellow", "program", "corps", "prize", "award", "yatra", "intern")
-ACRONYM_SKIP = {"of", "and", "the", "for", "in"}
-# Dedicated-programme-site rule (see _is_programme_site).
-TYPE_WORDS = ("scholar", "fellow")  # the item is a scholarship/fellowship, not a grant or a community programme
-# A host label ending in one of these names an organisation (tatatrusts, bhartifoundation), not a programme.
-ORG_WORDS = ("trust", "trusts", "foundation", "foundations", "initiative", "institute", "society", "council",
-             "fund", "bank", "group", "corporation", "ministry", "department", "commission", "university",
-             "philanthropy")
-# An organiser that is a company: its host is the company's front page (adityabirla.com, powergrid.in).
-CORPORATE_WORDS = {"corporation", "limited", "ltd", "company", "group", "bank", "inc", "capital", "industries"}
-SCHOLAR_CATEGORIES = ("scholarships", "fellowships")
-# A scholarship-portal label on a government host (scholarship.up.gov.in, postmatric-scholarship.cg.nic.in).
-PORTAL_WORDS = ("scholar", "postmatric", "pms", "epass", "chhatravratti", "chhatravritti")
-# Words a run-together host may leave out of the name (gatescambridge for "Gates Cambridge Scholarship";
-# kheloindia is not "Khelo India Athlete Scholarship").
-KIND_WORDS = ("scholar", "fellow", "program", "portal", "award", "scheme")
-COUNTRY_CODE = re.compile(r"^[a-z]{2}$")
-SECOND_LEVEL = {"ac", "edu", "gov", "co", "com", "org", "net", "res", "nic", "go", "gc", "or", "ne"}
+# The programme's-own-site rule and its word lists live in core.programme_site (one rule for seeds and
+# for the deadline follow-up's same-programme check).
+ACRONYM_SKIP = programme_site.ACRONYM_SKIP
 
 
 
@@ -113,25 +99,9 @@ def _distinct_names_by_domain(items):
     return names
 
 
-def _suffix_len(labels):
-    """Public-suffix length of a host (2 for ac.in, res.in, gov.in, edu.au, co.uk ...; else 1)."""
-    return 2 if len(labels) > 2 and len(labels[-1]) == 2 and labels[-2] in SECOND_LEVEL else 1
-
-
-def _host_parts(host):
-    labels = [l for l in host.split(".") if l]
-    if labels[:1] == ["www"]:
-        labels = labels[1:]
-    n = _suffix_len(labels)
-    return labels, labels[len(labels) - n:], labels[:len(labels) - n]
-
-
-def _is_academic(suffix):
-    return suffix[-1] == "edu" or (len(suffix) == 2 and suffix[0] in ("ac", "edu", "res"))
-
-
-def _is_government(suffix):
-    return "gov" in suffix or suffix == ["nic", "in"] or (len(suffix) == 2 and suffix[0] in ("go", "gc"))
+_host_parts = programme_site.host_parts
+_is_academic = programme_site.is_academic
+_is_government = programme_site.is_government
 
 
 def _tokens(text):
@@ -194,52 +164,11 @@ def _names_programme(item, labels, host_text):
     return _org_is_programme(item, host_text)
 
 
-def _name_words(item):
-    """Consecutive-word source texts: the name and aliases without parentheses, as lowercase words."""
-    texts = [item.get("name") or ""] + list(item.get("aliases") or [])
-    return [re.findall(r"[a-z0-9]+", re.sub(r"\([^)]*\)", " ", t.lower())) for t in texts]
-
-
-def _is_programme_site(item, labels, suffix):
-    """The host is itself this scholarship/fellowship's own site, not its organisation's front page.
-
-    Only for scholarship and fellowship items (category and name say so). Any one of:
-      run_together   a host label is a run-together of all the words of the name or an alias except kind
-                     words (gatescambridge.org for "Gates Cambridge Scholarship"; not kheloindia.gov.in for
-                     "Khelo India Athlete Scholarship") and
-                     does not end in an organisation word (tatatrusts, bhartifoundation, openphilanthropy
-                     stay organisation sites) and is not a company's host (adityabirla.com)
-      gov_portal     a government host, or a subdomain of an institution, whose label carries a
-                     scholarship-portal word (scholarship.up.gov.in, postmatric-scholarship.cg.nic.in,
-                     pmsonline.bihar.gov.in, harchhatravratti.highereduhry.ac.in)
-      org_acronym    a government host whose label is the organiser's initials plus a country code
-                     (cscuk.fcdo.gov.uk for Commonwealth Scholarship Commission); the bare initials
-                     (isro.gov.in) are still the organisation"""
-    if item.get("category") not in SCHOLAR_CATEGORIES or \
-            not any(w in (item.get("name") or "").lower() for w in TYPE_WORDS):
-        return False
-    subdomain = len(labels) - len(suffix) >= 2
-    labels = [l.replace("-", "") for l in labels if l not in GENERIC_LABELS]
-    if (_is_government(suffix) or subdomain) and any(w in l for w in PORTAL_WORDS for l in labels):
-        return True
-    if _is_government(suffix):
-        initials = "".join(w[0] for w in re.findall(r"[a-z0-9]+", (item.get("organiser") or "").lower())
-                           if w not in ACRONYM_SKIP)
-        if len(initials) >= 3 and any(l.startswith(initials) and COUNTRY_CODE.match(l[len(initials):])
-                                      for l in labels):
-            return True
-    organiser_words = set(re.findall(r"[a-z0-9]+", (item.get("organiser") or "").lower()))
-    if organiser_words & CORPORATE_WORDS or suffix[0] == "co" or suffix == ["com"]:
-        return False  # a company's own host is its front page
-    for words in _name_words(item):
-        for i in range(len(words)):
-            for j in range(i + 2, len(words) + 1):
-                if any(not w.startswith(KIND_WORDS) for w in words[:i] + words[j:]):
-                    continue  # the host must carry every word of the name but the kind words
-                run = "".join(words[i:j])
-                if run in labels and not run.endswith(ORG_WORDS):
-                    return True
-    return False
+def _is_programme_site(item):
+    """The host is this scholarship/fellowship's own site (``core.programme_site``)."""
+    return programme_site.is_programme_site(coverage.host(item["official_url"]), item.get("name") or "",
+                                            item.get("organiser") or "", item.get("category") or "",
+                                            item.get("aliases") or ())
 
 
 def homepage_reject_reason(item):
@@ -258,7 +187,7 @@ def homepage_reject_reason(item):
     labels, suffix, names = _host_parts(coverage.host(item["official_url"]))
     if _is_academic(suffix) and len(names) == 1:
         return "academic_root"
-    if _is_programme_site(item, labels, suffix):
+    if _is_programme_site(item):
         return ""
     host_text = "".join(l for l in labels if l not in GENERIC_LABELS)
     if not _names_programme(item, [l for l in labels if l not in GENERIC_LABELS], host_text):

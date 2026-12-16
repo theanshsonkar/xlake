@@ -427,7 +427,9 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         checked = datetime(2026, 8, 16, tzinfo=timezone.utc)
         record, observation = parse_programme(
             seed, "<html><body><h1>Outreachy Fellowship</h1><p>Applications for the 2026 Fellowship are now closed.</p></body></html>", checked)
-        self.assertIsNone(record)
+        # Kept as a closed row (never live) so the page's next-cycle statements reach core.cycles.
+        self.assertEqual((record["programme_status"], record["lifecycle"]), ("closed", "closed"))
+        self.assertFalse(live(record))
         self.assertEqual(observation["state"], "closed")
         self.assertEqual(observation["official_evidence"]["programme_status"]["quote"], "Applications for the 2026 Fellowship are now closed.")
         for phrase in ("Applications open in September 2026.", "Applications will open soon.", "Check back for fellowship applications."):
