@@ -280,6 +280,10 @@ class CoverageTests(unittest.TestCase):
         self.assertFalse(ll.drop_is_sharp(0, 5))
 
 
+def NO_POST(url, payload):  # the EU portal's search service is never called by an offline test
+    return 503, url, "", "http 503"
+
+
 class RunTests(unittest.TestCase):
     def _fetch(self, pages):
         return lambda url: (200, url, pages[url], None) if url in pages else (404, url, "", "http 404")
@@ -298,7 +302,7 @@ class RunTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             state, seeds_dir = os.path.join(tmp, "state.json"), os.path.join(tmp, "seeds")
             result = run_mod.run("all", state, seeds_dir, TODAY, self._fetch(self._pages()), 50,
-                                 sleep=lambda s: None, known=["https://maiamaster.org/"])
+                                 sleep=lambda s: None, post=NO_POST, known=["https://maiamaster.org/"])
             with open(os.path.join(seeds_dir, "list_scholarships.json")) as handle:
                 scholarships = json.load(handle)
             with open(os.path.join(seeds_dir, "list_fellowships.json")) as handle:
@@ -316,15 +320,15 @@ class RunTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             state, seeds_dir = os.path.join(tmp, "state.json"), os.path.join(tmp, "seeds")
             args = ("all", state, seeds_dir, TODAY)
-            run_mod.run(*args, fetch=self._fetch(self._pages()), max_requests=50, sleep=lambda s: None, known=[])
+            run_mod.run(*args, fetch=self._fetch(self._pages()), max_requests=50, sleep=lambda s: None, post=NO_POST, known=[])
             path = os.path.join(seeds_dir, "list_scholarships.json")
             before = open(path).read()
             dead = lambda url: (503, url, "", "http 503")  # noqa: E731
-            result = run_mod.run(*args, fetch=dead, max_requests=50, sleep=lambda s: None, known=[])
+            result = run_mod.run(*args, fetch=dead, max_requests=50, sleep=lambda s: None, post=NO_POST, known=[])
             self.assertEqual(result["report"]["emjm"]["outcome"], "failed")
             self.assertEqual(result["report"]["daad"]["outcome"], "failed")
             self.assertEqual(open(path).read(), before)
-            run_mod.run(*args, fetch=dead, max_requests=50, sleep=lambda s: None, known=[], dry_run=True)
+            run_mod.run(*args, fetch=dead, max_requests=50, sleep=lambda s: None, post=NO_POST, known=[], dry_run=True)
             self.assertEqual(open(path).read(), before)
 
     def test_a_sharp_drop_is_a_failed_read(self):
@@ -344,7 +348,7 @@ class RunTests(unittest.TestCase):
             return self._fetch(self._pages())(url)
         with tempfile.TemporaryDirectory() as tmp:
             run_mod.run("all", os.path.join(tmp, "s.json"), os.path.join(tmp, "d"), TODAY, fetch, 3,
-                        sleep=lambda s: None, known=[])
+                        sleep=lambda s: None, post=NO_POST, known=[])
         self.assertLessEqual(len(calls), 3)
 
 

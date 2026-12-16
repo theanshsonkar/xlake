@@ -24,11 +24,13 @@ Behaviour:
 from __future__ import annotations
 
 import gzip
+import json
 import ssl
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 import zlib
 from typing import Callable, Optional, Tuple
 
@@ -269,6 +271,40 @@ def fetch_page(url: str, opener: Optional[Callable] = None,
         if s2 is not None and s2 < 400:
             return s2, f2, h2, e2
     return status, final, html, err
+
+
+def post_json(url: str, payload: dict, opener: Optional[Callable] = None,
+              polite: Optional[bool] = None, timeout: Optional[float] = None) -> Tuple[Optional[int], str, str, Optional[str]]:
+    """POST ``payload`` to a public search API as a multipart form with one JSON part per key (the form the EU
+    portal's search service reads: a JSON body is accepted but its query is ignored), politely (robots, per-host
+    throttle), and return the answer as ``fetch_page`` does: (status, url, body, error). No redirects and no
+    retries: a caller treats any error as a failed read."""
+    opener = opener or _default_opener
+    if polite is None:
+        polite = opener is _default_opener
+    ok, why = robots.allowed(url) if polite else (True, "ok")
+    if not ok:
+        return None, url, "", why
+    boundary = "xlake" + uuid.uuid4().hex
+    body = b"".join(
+        ('--{}\r\nContent-Disposition: form-data; name="{}"; filename="blob"\r\n'
+         'Content-Type: application/json\r\n\r\n{}\r\n'.format(boundary, key, json.dumps(value))).encode("utf-8")
+        for key, value in payload.items()) + "--{}--\r\n".format(boundary).encode("ascii")
+    lock, release = _throttle_pair(url) if polite else (None, None)
+    try:
+        hdrs = dict(headers(), **{"Content-Type": "multipart/form-data; boundary=" + boundary,
+                                  "Accept": "application/json"})
+        req = urllib.request.Request(url, data=body, headers=hdrs, method="POST")
+        try:
+            with opener(req, timeout or TIMEOUT) as resp:
+                return resp.getcode(), url, _read(resp), None
+        except urllib.error.HTTPError as e:
+            return e.code, url, "", "http_{}".format(e.code)
+        except Exception as e:  # noqa: BLE001
+            return None, url, "", "{}: {}".format(type(e).__name__, str(e)[:120])
+    finally:
+        if release and lock:
+            release(url, lock)
 
 
 def fetch_html(url: str, **kw) -> Tuple[str, str]:

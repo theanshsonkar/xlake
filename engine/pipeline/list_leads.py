@@ -1,7 +1,7 @@
 """Official structured lists -> official-page seeds for the programme collectors.
 
 Usage (from ``engine/``):
-  python3 -m pipeline.list_leads [--source daad|emjm|campusbourses|award_db|hubs|all] [--max-requests 220] [--dry-run]
+  python3 -m pipeline.list_leads [--source daad|emjm|campusbourses|award_db|hubs|eu_cascade|all] [--max-requests 220] [--dry-run]
       [--state PATH] [--seeds-dir DIR]
 
 Sources (rules in ``core/list_leads``, no per-site code in the collectors):
@@ -15,6 +15,10 @@ Sources (rules in ``core/list_leads``, no per-site code in the collectors):
   hubs  official programme hubs of tech organisers listed in ``data/operations/programme_hubs.json``
         (``core/programme_hubs``): each hub page or sitemap, then each programme's own page (programmes one applies
         to, tech only) -> startup/founder and grant seeds; read like the award databases
+  eu_cascade  open calls for third parties (cascade funding) of EU projects, from the Funding & Tenders portal's
+        public search service (``core/eu_cascade``): calls open now with a deadline ahead, for startups, SMEs,
+        companies, developers or individuals, tech only; the seed link is the organiser's or consortium's own call
+        page named in the call (a call with only a platform link is left out) -> startup/founder and grant seeds
 
 A list entry is a lead, never a fact: each becomes a seed whose link is the organiser's own page, and the category
 collector reads that page and decides open / closed / unverified from its own words. Seeds another seed already
@@ -44,6 +48,7 @@ if ENGINE_ROOT not in sys.path:
     sys.path.insert(0, ENGINE_ROOT)
 
 from core import award_db as ad  # noqa: E402
+from core import eu_cascade as ec  # noqa: E402
 from core import list_leads as ll  # noqa: E402
 from core import programme_hubs as ph  # noqa: E402
 
@@ -53,17 +58,19 @@ HUB_REGISTRY_PATH = os.path.join(ENGINE_ROOT, "data", "operations", "programme_h
 SEEDS_DIR = os.path.join(ENGINE_ROOT, "data", "operations", "generated_seeds")
 # categories this pipeline writes seeds for
 STEMS = ("scholarships", "fellowships", "startup_founder", "grants")
-ORIGINS = {"daad": ll.SEED_ORIGIN_DAAD, "emjm": ll.SEED_ORIGIN_EMJM, "campusbourses": ll.SEED_ORIGIN_CAMPUSBOURSES,
+# eu_cascade first: it needs two requests, and the page readers spend whatever budget is left.
+ORIGINS = {"eu_cascade": ec.SEED_ORIGIN, "daad": ll.SEED_ORIGIN_DAAD, "emjm": ll.SEED_ORIGIN_EMJM, "campusbourses": ll.SEED_ORIGIN_CAMPUSBOURSES,
            "award_db": ad.SEED_ORIGIN, "hubs": ph.SEED_ORIGIN}
 # Origins whose seed names come from the organiser's page: a hand seed naming the same programme on another page
 # covers them (the name check in ``run``).
-NAMED_ORIGINS = (ad.SEED_ORIGIN, ph.SEED_ORIGIN)
+NAMED_ORIGINS = (ad.SEED_ORIGIN, ph.SEED_ORIGIN, ec.SEED_ORIGIN)
 PAGE_CACHES = ("daad_pages", "campusbourses_pages", "award_pages", "hub_pages")  # per-entry detail caches
 DELAY = 2.0
 DETAIL_MAX_AGE_DAYS = 90
 EMJM_MAX_PAGES = 30
 LISTING_MAX_BYTES = 3_990_000  # just under core.webfetch.MAX_BYTES: a listing this large may have been cut short
 Fetch = Callable[[str], Tuple[Optional[int], str, str, Optional[str]]]
+Post = Callable[[str, Dict[str, Any]], Tuple[Optional[int], str, str, Optional[str]]]
 
 
 def load_state(path: str = STATE_PATH) -> Dict[str, Any]:
@@ -90,18 +97,28 @@ def _write_json(path: str, data: Any) -> None:
 class Requests:
     """A request budget with the run's own polite gap; robots and per-host pacing are ``fetch``'s."""
 
-    def __init__(self, fetch: Fetch, limit: int, sleep: Callable[[float], None] = time.sleep):
-        self.fetch, self.left, self.sleep, self.used = fetch, limit, sleep, 0
+    def __init__(self, fetch: Fetch, limit: int, sleep: Callable[[float], None] = time.sleep,
+                 post: Optional[Post] = None):
+        self.fetch, self.left, self.sleep, self.used, self._post = fetch, limit, sleep, 0, post
 
-    def get(self, url: str) -> Optional[str]:
+    def _answer(self, call: Callable[[], Tuple[Optional[int], str, str, Optional[str]]]) -> Optional[str]:
         if self.left <= 0:
             return None
         if self.used:
             self.sleep(DELAY)
         self.left -= 1
         self.used += 1
-        status, _final, html, err = self.fetch(url)
-        return html if not err and status is not None and status < 400 and html else None
+        status, _final, body, err = call()
+        return body if not err and status is not None and status < 400 and body else None
+
+    def get(self, url: str) -> Optional[str]:
+        return self._answer(lambda: self.fetch(url))
+
+    def post(self, url: str, payload: Dict[str, Any]) -> Optional[str]:
+        if self._post is None:
+            from core import webfetch
+            self._post = webfetch.post_json
+        return self._answer(lambda: self._post(url, payload))
 
 
 # --------------------------------------------------------------------------- readers
@@ -303,9 +320,32 @@ def read_hubs(req: Requests, state: Dict[str, Any], today: date,
     return read_page_registry(req, state, today, "hubs", registry, HUB_SOURCE)
 
 
+def read_eu_cascade(req: Requests, state: Dict[str, Any], today: date) -> Read:
+    """Open cascade-funding calls of EU projects (``core/eu_cascade``) from the Funding & Tenders portal's public
+    search service: every page of the list is read (a missing page or a total that does not add up is a failed
+    read, never a short list), each call judged from its own record (open, for companies, tech, with a page of
+    its own) -> startup/founder and grant seeds. The portal page is only the list entry; the seed link is the
+    organiser's call page named in the call."""
+    calls: List[Dict[str, Any]] = []
+    total = 0
+    for page in range(1, ec.MAX_PAGES + 1):
+        parsed = ec.parse_search(req.post(ec.SEARCH_URL.format(size=ec.PAGE_SIZE, page=page), ec.search_payload()) or "")
+        if parsed is None:
+            return None
+        total, found = parsed
+        calls += found
+        if len(calls) >= total or not found:
+            break
+    if not total or len(calls) != total:
+        return None  # an unread or partial list never retires a call
+    verdicts = [ec.judge(call, today) for call in calls]
+    seeds, skipped = ec.seeds_for(verdicts)
+    return len(calls), seeds, skipped
+
+
 READERS: Dict[str, Callable[[Requests, Dict[str, Any], date], Read]] = {
     "daad": read_daad, "emjm": read_emjm, "campusbourses": read_campusbourses, "award_db": read_award_db,
-    "hubs": read_hubs}
+    "hubs": read_hubs, "eu_cascade": read_eu_cascade}
 
 
 # --------------------------------------------------------------------------- coverage and writing
@@ -336,7 +376,7 @@ def previous_seeds(seeds_dir: str, stem: str) -> List[Dict[str, Any]]:
 
 def run(source: str = "all", state_path: str = STATE_PATH, seeds_dir: str = SEEDS_DIR, today: Optional[date] = None,
         fetch: Optional[Fetch] = None, max_requests: int = 220, dry_run: bool = False,
-        sleep: Callable[[float], None] = time.sleep, known: Optional[List[str]] = None,
+        sleep: Callable[[float], None] = time.sleep, post: Optional[Post] = None, known: Optional[List[str]] = None,
         known_names: Optional[List[str]] = None,
         readers: Optional[Dict[str, Callable[[Requests, Dict[str, Any], date], Read]]] = None) -> Dict[str, Any]:
     """Read the asked sources (``readers`` overrides ``READERS``, e.g. an award registry in tests), keep every
@@ -349,7 +389,7 @@ def run(source: str = "all", state_path: str = STATE_PATH, seeds_dir: str = SEED
         from core import webfetch
         fetch = webfetch.fetch_page
     state = load_state(state_path)
-    req = Requests(fetch, max_requests, sleep)
+    req = Requests(fetch, max_requests, sleep, post)
     names = list(ORIGINS) if source == "all" else [source]
     fresh: Dict[str, Dict[str, List[Dict]]] = {}
     report: Dict[str, Any] = {}
