@@ -89,7 +89,7 @@ class SeedFileTests(unittest.TestCase):
         self._check(scholarships.STATIC_SOURCE_REGISTRY, 140)
 
     def test_grant_seeds(self):
-        self._check(grants.STATIC_SOURCE_REGISTRY, 90)
+        self._check(grants.STATIC_SOURCE_REGISTRY, 150)
 
     def test_region_hints_are_known(self):
         for registry in (scholarships.STATIC_SOURCE_REGISTRY, grants.STATIC_SOURCE_REGISTRY):

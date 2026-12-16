@@ -1763,5 +1763,356 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "Europe"
+ },
+ {
+  "source_id": "grant-floss-fund",
+  "programme_id": "grant-floss-fund",
+  "programme_name": "FLOSS/fund",
+  "organizer": "Zerodha",
+  "official_url": "https://floss.fund/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-hrf-bitcoin-dev",
+  "programme_id": "grant-hrf-bitcoin-dev",
+  "programme_name": "HRF Bitcoin Development Fund",
+  "organizer": "Human Rights Foundation",
+  "official_url": "https://hrf.org/program/financial-freedom/bitcoin-development-fund/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-wenner-gren-dissertation",
+  "programme_id": "grant-wenner-gren-dissertation",
+  "programme_name": "Wenner-Gren Dissertation Fieldwork Grants",
+  "organizer": "Wenner-Gren Foundation",
+  "official_url": "https://wennergren.org/program/dissertation-fieldwork-grant/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-mbz-species",
+  "programme_id": "grant-mbz-species",
+  "programme_name": "Mohamed bin Zayed Species Conservation Fund",
+  "organizer": "MBZ Species Conservation Fund",
+  "official_url": "https://www.speciesconservation.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-bes-grants",
+  "programme_id": "grant-bes-grants",
+  "programme_name": "British Ecological Society Grants",
+  "organizer": "British Ecological Society",
+  "official_url": "https://www.britishecologicalsociety.org/section-type/funding/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-kscst-spp",
+  "programme_id": "grant-kscst-spp",
+  "programme_name": "KSCST Student Project Programme",
+  "organizer": "Karnataka State Council for Science and Technology",
+  "official_url": "https://kscst.org.in/spp.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "grant-ieee-epics",
+  "programme_id": "grant-ieee-epics",
+  "programme_name": "IEEE EPICS in IEEE",
+  "organizer": "IEEE",
+  "official_url": "https://epics.ieee.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-youngarts",
+  "programme_id": "grant-youngarts",
+  "programme_name": "National YoungArts Foundation Awards",
+  "organizer": "YoungArts",
+  "official_url": "https://youngarts.org/apply",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-eth-esp-small",
+  "programme_id": "grant-eth-esp-small",
+  "programme_name": "Ethereum Foundation Small Grants",
+  "organizer": "Ethereum Foundation",
+  "official_url": "https://esp.ethereum.foundation/applicants",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-natgeo-grants",
+  "programme_id": "grant-natgeo-grants",
+  "programme_name": "National Geographic Society Grants",
+  "organizer": "National Geographic Society",
+  "official_url": "https://www.nationalgeographic.org/explore/grants-investments/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-ensgrants",
+  "programme_id": "grant-ensgrants",
+  "programme_name": "ENS Small Grants",
+  "organizer": "ENS DAO",
+  "official_url": "https://ensgrants.xyz/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-manifund",
+  "programme_id": "grant-manifund",
+  "programme_name": "Manifund",
+  "organizer": "Manifund",
+  "official_url": "https://manifund.org/about",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-openai-researcher-access",
+  "programme_id": "grant-openai-researcher-access",
+  "programme_name": "OpenAI Researcher Access Program",
+  "organizer": "OpenAI",
+  "official_url": "https://openai.com/form/researcher-access-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-anthropic-researcher-access",
+  "programme_id": "grant-anthropic-researcher-access",
+  "programme_name": "Anthropic External Researcher Access Program",
+  "organizer": "Anthropic",
+  "official_url": "https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-arts-council-ireland-bursary",
+  "programme_id": "grant-arts-council-ireland-bursary",
+  "programme_name": "Arts Council Ireland Bursary Award",
+  "organizer": "Arts Council of Ireland",
+  "official_url": "https://artscouncil.ie/funding-opportunities/bursary-award-round-1/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-usenix-student-grants",
+  "programme_id": "grant-usenix-student-grants",
+  "programme_name": "USENIX Student Grants",
+  "organizer": "USENIX",
+  "official_url": "https://www.usenix.org/conferences/grants",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-europython-finaid",
+  "programme_id": "grant-europython-finaid",
+  "programme_name": "EuroPython Financial Aid",
+  "organizer": "EuroPython Society",
+  "official_url": "https://ep2026.europython.eu/finaid/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-debconf-bursaries",
+  "programme_id": "grant-debconf-bursaries",
+  "programme_name": "DebConf Bursaries",
+  "organizer": "Debian",
+  "official_url": "https://debconf26.debconf.org/about/bursaries/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-american-alpine-club-grants",
+  "programme_id": "grant-american-alpine-club-grants",
+  "programme_name": "American Alpine Club Grants",
+  "organizer": "American Alpine Club",
+  "official_url": "https://americanalpineclub.org/grants",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-ieee-student-grants",
+  "programme_id": "grant-ieee-student-grants",
+  "programme_name": "IEEE Humanitarian Technology Grants",
+  "organizer": "IEEE",
+  "official_url": "https://sight.ieee.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-biologists-travel",
+  "programme_id": "grant-biologists-travel",
+  "programme_name": "Company of Biologists Travelling Fellowships",
+  "organizer": "The Company of Biologists",
+  "official_url": "https://www.biologists.com/grants/travelling-fellowships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-lms-grants",
+  "programme_id": "grant-lms-grants",
+  "programme_name": "London Mathematical Society Grants",
+  "organizer": "London Mathematical Society",
+  "official_url": "https://www.lms.ac.uk/grants",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-osm-microgrants",
+  "programme_id": "grant-osm-microgrants",
+  "programme_name": "OpenStreetMap Foundation Microgrants",
+  "organizer": "OpenStreetMap Foundation",
+  "official_url": "https://wiki.openstreetmap.org/wiki/Microgrants",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-genetics-society-grants",
+  "programme_id": "grant-genetics-society-grants",
+  "programme_name": "Genetics Society Grants",
+  "organizer": "Genetics Society",
+  "official_url": "https://genetics.org.uk/grants/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-gandhian-yti",
+  "programme_id": "grant-gandhian-yti",
+  "programme_name": "Gandhian Young Technological Innovation Awards",
+  "organizer": "SRISTI",
+  "official_url": "https://gyti.techpedia.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "grant-starknet-grants",
+  "programme_id": "grant-starknet-grants",
+  "programme_name": "Starknet Foundation Grants",
+  "organizer": "Starknet Foundation",
+  "official_url": "https://www.starknet.io/grants/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-base-grants",
+  "programme_id": "grant-base-grants",
+  "programme_name": "Base Builder Grants",
+  "organizer": "Base",
+  "official_url": "https://paragraph.com/@grants.base.eth/calling-based-builders",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
  }
 ]

@@ -325,5 +325,1032 @@
   "official_url": "https://www.startupchile.org/",
   "allowed_path_hints": [],
   "check_cadence": "daily"
+ },
+ {
+  "source_id": "startup-startx",
+  "programme_id": "startup-startx",
+  "programme_name": "StartX Accelerator",
+  "organizer": "StartX",
+  "official_url": "https://startx.com/apply",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-berkeley-skydeck",
+  "programme_id": "startup-berkeley-skydeck",
+  "programme_name": "Berkeley SkyDeck Accelerator",
+  "organizer": "UC Berkeley SkyDeck",
+  "official_url": "https://skydeck.berkeley.edu/apply/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-rice-business-plan",
+  "programme_id": "startup-rice-business-plan",
+  "programme_name": "Rice Business Plan Competition",
+  "organizer": "Rice University",
+  "official_url": "https://rbpc.rice.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-dorm-room-fund",
+  "programme_id": "startup-dorm-room-fund",
+  "programme_name": "Dorm Room Fund",
+  "organizer": "Dorm Room Fund",
+  "official_url": "https://dormroomfund.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-hult-prize",
+  "programme_id": "startup-hult-prize",
+  "programme_name": "Hult Prize",
+  "organizer": "Hult Prize Foundation",
+  "official_url": "https://www.hultprize.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-cdl",
+  "programme_id": "startup-cdl",
+  "programme_name": "Creative Destruction Lab",
+  "organizer": "Creative Destruction Lab",
+  "official_url": "https://creativedestructionlab.com/application-triage/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-eit-jumpstarter",
+  "programme_id": "startup-eit-jumpstarter",
+  "programme_name": "EIT Jumpstarter",
+  "organizer": "EIT",
+  "official_url": "https://eitjumpstarter.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-hello-tomorrow",
+  "programme_id": "startup-hello-tomorrow",
+  "programme_name": "Hello Tomorrow Global Challenge",
+  "organizer": "Hello Tomorrow",
+  "official_url": "https://www.hello-tomorrow.org/challenge/hello-tomorrow-challenge",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-startmate",
+  "programme_id": "startup-startmate",
+  "programme_name": "Startmate Accelerator",
+  "organizer": "Startmate",
+  "official_url": "https://www.startmate.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-velocity-waterloo",
+  "programme_id": "startup-velocity-waterloo",
+  "programme_name": "Velocity Incubator",
+  "organizer": "University of Waterloo Velocity",
+  "official_url": "https://velocityincubator.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-gfs-na",
+  "programme_id": "startup-gfs-na",
+  "programme_name": "Google for Startups Accelerator North America",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/accelerator/north-america/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-gfs-india",
+  "programme_id": "startup-gfs-india",
+  "programme_name": "Google for Startups Accelerator India",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/accelerator/india/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-gfs-europe",
+  "programme_id": "startup-gfs-europe",
+  "programme_name": "Google for Startups Accelerator Europe",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/accelerator/europe-israel/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-gfs-founders-academy",
+  "programme_id": "startup-gfs-founders-academy",
+  "programme_name": "Google for Startups Founders Academy",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/founders-academy/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-sine-iitb",
+  "programme_id": "startup-sine-iitb",
+  "programme_name": "SINE IIT Bombay",
+  "organizer": "IIT Bombay",
+  "official_url": "https://www.sineiitb.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-siic-iitk",
+  "programme_id": "startup-siic-iitk",
+  "programme_name": "SIIC IIT Kanpur",
+  "organizer": "IIT Kanpur",
+  "official_url": "https://siicincubator.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-fitt-iitd",
+  "programme_id": "startup-fitt-iitd",
+  "programme_name": "FITT IIT Delhi",
+  "organizer": "IIT Delhi",
+  "official_url": "https://fitt-iitd.in/web/home",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-startuptn",
+  "programme_id": "startup-startuptn",
+  "programme_name": "StartupTN",
+  "organizer": "Startup TN",
+  "official_url": "https://startuptn.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-startup-haryana",
+  "programme_id": "startup-startup-haryana",
+  "programme_name": "Startup Haryana",
+  "organizer": "Government of Haryana",
+  "official_url": "https://startupharyana.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-startinup",
+  "programme_id": "startup-startinup",
+  "programme_name": "Start-up UP",
+  "organizer": "Government of Uttar Pradesh",
+  "official_url": "https://startinup.up.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-startup-bihar",
+  "programme_id": "startup-startup-bihar",
+  "programme_name": "Bihar Startup",
+  "organizer": "Government of Bihar",
+  "official_url": "https://startup.bihar.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-aic",
+  "programme_id": "startup-aic",
+  "programme_name": "Atal Incubation Centres",
+  "organizer": "Atal Innovation Mission",
+  "official_url": "https://aim.gov.in/aic.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-msins",
+  "programme_id": "startup-msins",
+  "programme_name": "Maharashtra State Innovation Society Startup Yatra",
+  "organizer": "MSInS",
+  "official_url": "https://msins.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-ihub-gujarat",
+  "programme_id": "startup-ihub-gujarat",
+  "programme_name": "iHub Gujarat",
+  "organizer": "Gujarat",
+  "official_url": "https://ihubgujarat.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-nsrcel-campus-founders",
+  "programme_id": "startup-nsrcel-campus-founders",
+  "programme_name": "NSRCEL Campus Founders",
+  "organizer": "NSRCEL IIM Bangalore",
+  "official_url": "https://nsrcel.org/campus-founders/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-nsrcel-launchpad",
+  "programme_id": "startup-nsrcel-launchpad",
+  "programme_name": "NSRCEL Launchpad",
+  "organizer": "NSRCEL IIM Bangalore",
+  "official_url": "https://nsrcel.org/launchpad/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-nsrcel-healthcare",
+  "programme_id": "startup-nsrcel-healthcare",
+  "programme_name": "NSRCEL Healthcare Incubation Program",
+  "organizer": "NSRCEL IIM Bangalore",
+  "official_url": "https://nsrcel.org/healthcare-incubation-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-nsrcel-climate-hub",
+  "programme_id": "startup-nsrcel-climate-hub",
+  "programme_name": "NSRCEL Climate Incubation Hub",
+  "organizer": "NSRCEL IIM Bangalore",
+  "official_url": "https://nsrcel.org/climate-incubation-hub/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-nsrcel-impact-orbit",
+  "programme_id": "startup-nsrcel-impact-orbit",
+  "programme_name": "NSRCEL Impact Orbit",
+  "organizer": "NSRCEL IIM Bangalore",
+  "official_url": "https://nsrcel.org/impact-orbit/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-nsrcel-10000-women",
+  "programme_id": "startup-nsrcel-10000-women",
+  "programme_name": "NSRCEL Goldman Sachs 10,000 Women",
+  "organizer": "NSRCEL IIM Bangalore",
+  "official_url": "https://nsrcel.org/10000-women/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-nsrcel-velocity",
+  "programme_id": "startup-nsrcel-velocity",
+  "programme_name": "NSRCEL Velocity Kotak BizLabs",
+  "organizer": "NSRCEL IIM Bangalore",
+  "official_url": "https://nsrcel.org/velocity/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-nsrcel-circular-bharat",
+  "programme_id": "startup-nsrcel-circular-bharat",
+  "programme_name": "NSRCEL Circular Bharat Accelerator",
+  "organizer": "NSRCEL IIM Bangalore",
+  "official_url": "https://nsrcel.org/circular-bharat-accelerator/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-nsrcel-mobility",
+  "programme_id": "startup-nsrcel-mobility",
+  "programme_name": "NSRCEL Sustainable Mobility Incubation Program",
+  "organizer": "NSRCEL IIM Bangalore",
+  "official_url": "https://nsrcel.org/sustainable-mobility-incubation/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-nsrcel-renewable",
+  "programme_id": "startup-nsrcel-renewable",
+  "programme_name": "NSRCEL Renewable Energy Incubation Centre",
+  "organizer": "NSRCEL IIM Bangalore",
+  "official_url": "https://nsrcel.org/renewable-energy-incubation-centre/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-aim-acic",
+  "programme_id": "startup-aim-acic",
+  "programme_name": "Atal Community Innovation Centre",
+  "organizer": "Atal Innovation Mission",
+  "official_url": "https://aim.gov.in/acic.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-aim-arise",
+  "programme_id": "startup-aim-arise",
+  "programme_name": "ARISE Challenge",
+  "organizer": "Atal Innovation Mission",
+  "official_url": "https://aim.gov.in/arise.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-aim-rise",
+  "programme_id": "startup-aim-rise",
+  "programme_name": "AIM RISE Accelerator",
+  "organizer": "Atal Innovation Mission",
+  "official_url": "https://aim.gov.in/rise.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-aim-prime",
+  "programme_id": "startup-aim-prime",
+  "programme_name": "AIM-PRIME Programme",
+  "organizer": "Atal Innovation Mission",
+  "official_url": "https://aim.gov.in/primeprogram.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-aim-icrest",
+  "programme_id": "startup-aim-icrest",
+  "programme_name": "AIM-iCREST",
+  "organizer": "Atal Innovation Mission",
+  "official_url": "https://aim.gov.in/aim-icrest.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-aim-ileap",
+  "programme_id": "startup-aim-ileap",
+  "programme_name": "AIM-iLEAP",
+  "organizer": "Atal Innovation Mission",
+  "official_url": "https://aim.gov.in/ileap.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-aim-south-south",
+  "programme_id": "startup-aim-south-south",
+  "programme_name": "South-South Innovation Challenge",
+  "organizer": "Atal Innovation Mission",
+  "official_url": "https://aim.gov.in/south-south-innovation-challenge.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-aim-millet",
+  "programme_id": "startup-aim-millet",
+  "programme_name": "ANIC Millet Challenge",
+  "organizer": "Atal Innovation Mission",
+  "official_url": "https://aim.gov.in/anic-millet-challenge.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-startupchile-build",
+  "programme_id": "startup-startupchile-build",
+  "programme_name": "Start-Up Chile Build",
+  "organizer": "Start-Up Chile",
+  "official_url": "https://startupchile.org/postula/build/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-startupchile-ignite",
+  "programme_id": "startup-startupchile-ignite",
+  "programme_name": "Start-Up Chile Ignite",
+  "organizer": "Start-Up Chile",
+  "official_url": "https://startupchile.org/postula/ignite/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-startupchile-growth",
+  "programme_id": "startup-startupchile-growth",
+  "programme_name": "Start-Up Chile Growth",
+  "organizer": "Start-Up Chile",
+  "official_url": "https://startupchile.org/postula/growth/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-startupchile-ffa",
+  "programme_id": "startup-startupchile-ffa",
+  "programme_name": "Female Founder Factor",
+  "organizer": "Start-Up Chile",
+  "official_url": "https://startupchile.org/female-founder-factor/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-eit-student-venture-builder",
+  "programme_id": "startup-eit-student-venture-builder",
+  "programme_name": "EIT Student Venture Builder Open Call",
+  "organizer": "EIT",
+  "official_url": "https://www.eit.europa.eu/our-activities/opportunities/student-venture-builder-open-call",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-eit-seedbed",
+  "programme_id": "startup-eit-seedbed",
+  "programme_name": "EIT Seedbed Venture Catalyst Call for Startups",
+  "organizer": "EIT",
+  "official_url": "https://www.eit.europa.eu/our-activities/opportunities/seedbed-venture-catalyst-call-startups",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-eit-rocket",
+  "programme_id": "startup-eit-rocket",
+  "programme_name": "EIT Rocket Take Your Startup to a New European Market",
+  "organizer": "EIT",
+  "official_url": "https://www.eit.europa.eu/our-activities/opportunities/rocket-2027-take-your-startup-new-european-market",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-techstars-anywhere",
+  "programme_id": "startup-techstars-anywhere",
+  "programme_name": "Techstars Anywhere Accelerator",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/anywhere",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-techstars-boston",
+  "programme_id": "startup-techstars-boston",
+  "programme_name": "Techstars Boston Accelerator",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/boston",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-techstars-boulder",
+  "programme_id": "startup-techstars-boulder",
+  "programme_name": "Techstars Boulder",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/boulder",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-techstars-chicago",
+  "programme_id": "startup-techstars-chicago",
+  "programme_name": "Techstars Chicago",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/chicago",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-techstars-london",
+  "programme_id": "startup-techstars-london",
+  "programme_name": "Techstars London Accelerator",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/london",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-techstars-nyc",
+  "programme_id": "startup-techstars-nyc",
+  "programme_name": "Techstars New York City Accelerator",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/nyc",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-techstars-tokyo",
+  "programme_id": "startup-techstars-tokyo",
+  "programme_name": "Techstars Tokyo Accelerator",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/tokyo",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-techstars-space",
+  "programme_id": "startup-techstars-space",
+  "programme_name": "Techstars Space Accelerator",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/space",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-techstars-future-of-food",
+  "programme_id": "startup-techstars-future-of-food",
+  "programme_name": "Techstars Future of Food",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/future-of-food",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-techstars-usc",
+  "programme_id": "startup-techstars-usc",
+  "programme_name": "USC and Techstars Accelerator",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/usc-and-techstars",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-techstars-osu",
+  "programme_id": "startup-techstars-osu",
+  "programme_name": "Techstars Columbus Powered by The Ohio State University",
+  "organizer": "Techstars",
+  "official_url": "https://www.techstars.com/accelerators/ohio-state-university-accelerator",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-gfs-accelerator-africa",
+  "programme_id": "startup-gfs-accelerator-africa",
+  "programme_name": "Google for Startups Accelerator Africa",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/accelerator/africa/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-gfs-americas",
+  "programme_id": "startup-gfs-americas",
+  "programme_name": "Google for Startups Accelerator Americas",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/accelerator/americas/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-gfs-emea",
+  "programme_id": "startup-gfs-emea",
+  "programme_name": "Google for Startups Accelerator Europe Middle East Africa",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/accelerator/europe-middle-east-africa/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-gfs-apac",
+  "programme_id": "startup-gfs-apac",
+  "programme_name": "Google for Startups Accelerator Asia Pacific",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/accelerator/asia-pacific/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-gfs-startup-school",
+  "programme_id": "startup-gfs-startup-school",
+  "programme_name": "Google for Startups Startup School",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/startup-school/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-gfs-immersion",
+  "programme_id": "startup-gfs-immersion",
+  "programme_name": "Google for Startups Immersion Programs",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/immersion/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-gfs-black-founders",
+  "programme_id": "startup-gfs-black-founders",
+  "programme_name": "Google for Startups Black Founders Fund",
+  "organizer": "Google for Startups",
+  "official_url": "https://startup.google.com/programs/black-founders-fund/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-antler-pitch",
+  "programme_id": "startup-antler-pitch",
+  "programme_name": "Antler India Residency",
+  "organizer": "Antler",
+  "official_url": "https://india.antler.co/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-founders-factory-africa",
+  "programme_id": "startup-founders-factory-africa",
+  "programme_name": "Founders Factory Africa",
+  "organizer": "Founders Factory",
+  "official_url": "https://foundersfactory.africa/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-stanford-seed",
+  "programme_id": "startup-stanford-seed",
+  "programme_name": "Stanford Seed",
+  "organizer": "Stanford GSB",
+  "official_url": "https://www.gsb.stanford.edu/seed",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-wharton-venture-initiation",
+  "programme_id": "startup-wharton-venture-initiation",
+  "programme_name": "Wharton Venture Initiation Program",
+  "organizer": "Wharton",
+  "official_url": "https://entrepreneurship.wharton.upenn.edu/programs/venture-initiation-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-georgia-tech-create-x",
+  "programme_id": "startup-georgia-tech-create-x",
+  "programme_name": "Georgia Tech Create-X",
+  "organizer": "Georgia Tech",
+  "official_url": "https://create-x.gatech.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-mit-sandbox",
+  "programme_id": "startup-mit-sandbox",
+  "programme_name": "MIT Sandbox Innovation Fund",
+  "organizer": "MIT",
+  "official_url": "https://sandbox.mit.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-mit-100k",
+  "programme_id": "startup-mit-100k",
+  "programme_name": "MIT $100K Entrepreneurship Competition",
+  "organizer": "MIT",
+  "official_url": "https://www.mit100k.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-collegiate-inventors",
+  "programme_id": "startup-collegiate-inventors",
+  "programme_name": "Collegiate Inventors Competition",
+  "organizer": "National Inventors Hall of Fame",
+  "official_url": "https://www.invent.org/collegiate-inventors",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-diamond-challenge",
+  "programme_id": "startup-diamond-challenge",
+  "programme_name": "Diamond Challenge",
+  "organizer": "University of Delaware",
+  "official_url": "https://diamondchallenge.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-epfl-innogrants",
+  "programme_id": "startup-epfl-innogrants",
+  "programme_name": "EPFL Innogrants",
+  "organizer": "EPFL",
+  "official_url": "https://www.epfl.ch/innovation/startup/programs/innogrants/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-vit-tbi",
+  "programme_id": "startup-vit-tbi",
+  "programme_name": "VIT TBI",
+  "organizer": "VIT",
+  "official_url": "https://vit.ac.in/tbi",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-mahe-incubator",
+  "programme_id": "startup-mahe-incubator",
+  "programme_name": "Manipal Incubator",
+  "organizer": "Manipal",
+  "official_url": "https://manipal.edu/mu/research-and-innovation/incubator.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
  }
 ]
