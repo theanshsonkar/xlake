@@ -184,6 +184,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowship-commonwealth-professional-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-commonwealth-scholarship": {
   "outcome": "found",
   "checked_on": "2026-12-10",
@@ -460,6 +466,18 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-ista-graduate-school-phd-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-itto-fellowship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "fellowship-iusstf-american-physical-society-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -522,6 +540,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-10",
   "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "fellowship-max-planck-schools": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "fellowship-mercator-fellowship-on-international-affairs": {
@@ -685,6 +709,13 @@
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
   "method": 2
+ },
+ "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-biology": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-biology/application-process.html"
  },
  "fellowship-obama-leaders": {
   "outcome": "not_found",
@@ -1029,6 +1060,12 @@
   "method": 2
  },
  "fellowship-virginia-space-grant-graduate-stem-research-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "fellowship-wasp-graduate-school": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
