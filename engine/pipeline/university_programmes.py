@@ -1,8 +1,8 @@
 """Universities and research institutes (ROR) -> programme pages open to external applicants -> generated seeds.
 
 Usage (from ``engine/``):
-  python3 -m pipeline.university_programmes [--countries US,IN,GB,...] [--max-hosts 40] [--per-host 4]
-      [--pages-per-host 8] [--max-requests 1200] [--refresh-pages 120 | 0] [--commoncrawl]
+  python3 -m pipeline.university_programmes [--countries US,IN,GB,...] [--max-hosts 40] [--per-host 6]
+      [--pages-per-host 12] [--max-requests 1200] [--refresh-pages 120 | 0] [--commoncrawl]
       [--dry-run] [--samples N] [--hosts host1,host2]
 
 1. Institutions: ROR (Research Organization Registry, CC0, public API, no key) lists universities (type education)
@@ -10,8 +10,9 @@ Usage (from ``engine/``):
    (``core.ror``). The list is a local cache (``data/raw/ror_institutions.json``, not committed); a country is
    re-read every 30 days, at most ``--refresh-pages`` API pages per run, and only a complete read replaces it.
 2. Hosts: ``core.ror.pick_hosts`` (never-scanned first by score, then due rescans, round-robin over countries).
-   Per host, with robots respected and the finder's polite budget (>= 2 s per host): the front page, up to two
-   funding/admissions hub pages it links to, the sitemap(s), and optionally one Common Crawl domain query.
+   Per host, with robots respected and the finder's polite budget (>= 2 s per host): the front page, up to four
+   funding/admissions/research hub pages (two link levels), the host's sitemap and up to two hub subdomains'
+   sitemaps, and optionally one Common Crawl domain query.
 3. Gates (``core.university_programmes``): URL negatives, then a page read: programme name, main-content external
    audience cue, no internal cue. Only passing pages become seeds in ``generated_seeds/uni_<category>.json``
    (append-only, ``seed_origin: ror_university``, ``discovered_from: ror:<id>``). The category collectors read each
@@ -260,7 +261,7 @@ def append_seeds(seeds_dir: str, seeds: List[Dict[str, Any]]) -> Dict[str, int]:
 
 
 # --------------------------------------------------------------------------- run
-def run(countries: List[str], max_hosts: int = 40, per_host: int = 4, pages_per_host: int = 8,
+def run(countries: List[str], max_hosts: int = 40, per_host: int = 6, pages_per_host: int = 12,
         max_requests: int = 1200, refresh_pages: int = 120, types: Optional[List[str]] = None,
         dry_run: bool = False, registry_path: str = REGISTRY_PATH, state_path: str = STATE_PATH,
         seeds_dir: str = SEEDS_DIR, today: Optional[date] = None, fetch=None, get=fp.http_get,
@@ -349,8 +350,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--countries", default=COUNTRIES)
     ap.add_argument("--types", default=",".join(ror.DEFAULT_TYPES))
     ap.add_argument("--max-hosts", type=int, default=40)
-    ap.add_argument("--per-host", type=int, default=4)
-    ap.add_argument("--pages-per-host", type=int, default=8)
+    ap.add_argument("--per-host", type=int, default=6)
+    ap.add_argument("--pages-per-host", type=int, default=12)
     ap.add_argument("--max-requests", type=int, default=1200)
     ap.add_argument("--refresh-pages", type=int, default=120, help="ROR API pages per run (0 = no refresh)")
     ap.add_argument("--commoncrawl", action="store_true", help="also one Common Crawl domain query per host")

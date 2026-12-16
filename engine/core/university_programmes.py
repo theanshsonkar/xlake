@@ -171,7 +171,7 @@ CAMPUS_WORDS = re.compile(r"(?:^|[-_])(?:current|continuing|returning|alumni|don
                           r"faculty|staff|employees?|postdocs?|postdoctoral|residency|clinical|recipients?|awardees?|"
                           r"winners?|announce[ds]?|named|memorial-fund|stewardship|thank|external|outside|"
                           r"teaching|digital-scholarship|scholarly|commons|internal|nominat\w*|news|press|pressroom|wire|blogs?|"
-                          r"tax|taxation|taxinformation|glossary)(?:$|[-_])", re.I)
+                          r"tax|taxation|taxinformation|glossary|contact|contact-us|disclosure|consumer-disclosure)(?:$|[-_])", re.I)
 REPO_HOST_LABELS = frozenset({"scholarship", "scholarlycommons", "digitalcommons", "scholarworks", "repository",
                               "ir", "eprints", "dspace", "commons", "catalog", "catalogue", "bulletin", "news",
                               "alumni", "giving", "give", "library", "lib", "my", "portal", "intranet", "events",
@@ -293,7 +293,12 @@ university universities institute department centre center division faculty stud
 applications how support fees fee costs cost money finance finances financing scholars scholar opportunity
 prize prizes bursaries awards
 living tuition prospective future your
+international global incoming entering entrance freshmen freshman first year years merit academic general masters
+master bachelor bachelors honours honors doctoral phd domestic new commencing current specific wide available types
+various range research coursework level
 """.split())
+# A hub page ("Scholarships for international students", "Merit scholarships") lists many awards: it is not one
+# programme, and its row could carry no single deadline. Audience and level words are generic for that reason.
 
 
 def programme_name(title: str, h1: str, org: str) -> str:
@@ -331,7 +336,7 @@ GUIDE_NAME = re.compile(r"\b(?:tips?|how to|guide|guidance|writing|references?|r
                         r"finder|explorer|overview|introduction|welcome|contacts?|enquir\w*|apply now|applying|understanding|"
                         r"glossary|terms|taxation|tax|nonresident alien|other|all|more|various|types of|deadlines?|key dates|"
                         r"dates|timelines?|guidelines|regulations|rules|apply for|application process|criteria|application|apply|"
-                        r"find|search|costs?|visas?|fees)\b", re.I)
+                        r"find|search|costs?|visas?|fees|information|portal|database|universe)\b", re.I)
 
 
 def name_reason(name: str, org: str) -> str:
@@ -397,6 +402,10 @@ INTERNAL_CUES = [re.compile(p, re.I) for p in (
     r"\binternal (?:\w+ )?(?:application|competition|selection|nomination)",
     r"\bcontinuing (?:\w+ ){0,4}students\b|\b(?:open|available) to (?:all )?current\b",
     r"\bbe enrolled (?:on|in) a (?:full|part)[- ]time (?:or (?:full|part)[- ]time )?basis\b",
+    r"\bscholarships? (?:database|portal|search engine)\b|\bone-stop (?:solution|portal|shop)\b|"
+    r"\bnational scholarships? portal\b",
+    r"\balumni who have (?:completed|graduated|studied)\b|\b(?:students|graduates) or alumni\b|"
+    r"\bfinal[- ]year (?:\w+ ){1,4}students\b",
     r"\bas part of (?:their|your) (?:\w+ )?(?:program(?:me)?|degree|course)\b(?! at (?:their|your) home)",
 )]
 # A news story or announcement about past awardees, not the programme's own page.

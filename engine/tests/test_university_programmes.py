@@ -211,6 +211,15 @@ class NameGateTests(unittest.TestCase):
                      "Memorial Entrance Scholarship Application"):
             self.assertEqual(up.name_reason(name, "Example University"), "guide_name", name)
 
+    def test_hub_pages_are_not_one_programme(self):
+        for name in ("Scholarships for international students", "Merit scholarships",
+                     "General international research scholarships", "Scholarships Incoming Freshmen",
+                     "International Student Scholarship Information", "Scholarship Universe"):
+            self.assertNotEqual(up.name_reason(name, "Example University"), "", name)
+        for name in ("Global Excellence Scholarships", "Khodorkovsky Scholarships", "Summer Research Scholarship",
+                     "Visiting Students Programme"):
+            self.assertEqual(up.name_reason(name, "Example University"), "", name)
+
     def test_category_routing(self):
         self.assertEqual(up.category_for("Summer Research Fellowship Programme"), "research")
         self.assertEqual(up.category_for("SURF"), "research")
@@ -271,6 +280,14 @@ class AudienceTests(unittest.TestCase):
         own = "Bursaries for international students attending mandatory placements in their program."
         self.assertEqual(up.audience(own)[0], "unknown")
         self.assertEqual(up.audience(own + " Students commencing in 2027 are eligible.")[0], "external")
+
+    def test_portal_pages_veto(self):
+        self.assertEqual(up.audience("National Scholarships Portal is a one-stop solution for students across "
+                                     "the country.")[0], "internal")
+
+    def test_own_students_and_alumni_veto(self):
+        self.assertEqual(up.audience("Who can apply? Final year National College students. Alumni who have "
+                                     "completed a degree. International students commencing in 2027.")[0], "internal")
 
     def test_internal_application_vetoes(self):
         self.assertEqual(up.audience("Prospective students complete the internal bursary application.")[0],
