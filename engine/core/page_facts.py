@@ -16,6 +16,7 @@ the eligibility statement (``core.fact_quotes``), which is the official text its
   prizes       a line with a prize word or a currency that states every amount of the row's prize
   location     a line that names the row's place (an online event has no place to quote)
   eligibility  the page's statement of who can take part (``fact_quotes.eligibility_quote``)
+  level        the sentence naming the participants' study level (``core.levels.statement``)
 
 Every quote is an exact substring of one normalised page line (``fact_quotes.normalise``), at most
 ``QUOTE_MAX`` characters: the sentence that holds the match, else a window around it.
@@ -26,7 +27,7 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Optional
 
-from core import fact_quotes, pagetext
+from core import fact_quotes, levels, pagetext
 from core.opportunity_text import date_roles, detect_applicant_windows
 
 QUOTE_MAX = 300
@@ -157,5 +158,6 @@ def quote_facts(page: Any, row: Dict, url: str, today: Optional[date] = None) ->
         "prizes": _prizes(page_lines, row.get("prize") or row.get("top_prize")),
         "location": None if row.get("is_online") else place_quote(page_lines, row.get("location")),
         "eligibility": fact_quotes.eligibility_quote(" ".join(page_lines)),
+        "level": levels.statement(" ".join(page_lines))[1],
     }
     return {key: {"quote": quote, "url": url} for key, quote in found.items() if quote}

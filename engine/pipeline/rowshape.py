@@ -420,6 +420,7 @@ def map_hackathon(row: dict) -> Dict[str, Any]:
         "url": url, "apply_url": _first(row.get("application_url"), url),
         "opens": _hackathon_opens(row),
         "skills": _list(row.get("skills")),
+        "level": _level_of(row.get("levels")),  # only as an official quote names them (official_facts)
         "location": scrub(row.get("location"), 120),
         "country": _country(row.get("location")),
         "workplace": _workplace(row.get("mode"), "remote" if row.get("is_online") is True else None),
