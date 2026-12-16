@@ -9415,5 +9415,1604 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-sanctuary-scholarships",
+  "programme_id": "scholarship-sanctuary-scholarships",
+  "programme_name": "Sanctuary Scholarships",
+  "organizer": "University of Sheffield",
+  "official_url": "https://sheffield.ac.uk/funding/sanctuary-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-newcastle-university-sanctuary-scholarships",
+  "programme_id": "scholarship-newcastle-university-sanctuary-scholarships",
+  "programme_name": "Newcastle University Sanctuary Scholarships",
+  "organizer": "Newcastle University",
+  "official_url": "https://www.ncl.ac.uk/undergraduate/fees-funding/scholarships-bursaries/sanctuary/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-sanctuary-scholarship",
+  "programme_id": "scholarship-sanctuary-scholarship",
+  "programme_name": "Sanctuary Scholarship",
+  "organizer": "University of Leeds",
+  "official_url": "https://www.leeds.ac.uk/international-students/doc/sanctuary-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-lancaster-sanctuary-scholarship",
+  "programme_id": "scholarship-lancaster-sanctuary-scholarship",
+  "programme_name": "Lancaster Sanctuary Scholarship",
+  "organizer": "Lancaster University",
+  "official_url": "https://www.lancaster.ac.uk/study/fees-and-funding/scholarships-and-bursaries/lancaster-sanctuary-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-postgraduate-taught-equitable-futures-scholarship-environmental-and-life-sciences",
+  "programme_id": "scholarship-postgraduate-taught-equitable-futures-scholarship-environmental-and-life-sciences",
+  "programme_name": "Postgraduate Taught Equitable Futures Scholarship (Environmental and Life Sciences)",
+  "organizer": "University of Southampton",
+  "official_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/equitable",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-international-excellence-scholarships",
+  "programme_id": "scholarship-international-excellence-scholarships",
+  "programme_name": "International Excellence Scholarships",
+  "organizer": "University of Leeds",
+  "official_url": "https://www.leeds.ac.uk/excellence-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-international-regional-scholarships",
+  "programme_id": "scholarship-international-regional-scholarships",
+  "programme_name": "International Regional Scholarships",
+  "organizer": "University of Leeds",
+  "official_url": "https://www.leeds.ac.uk/int-masters-regional-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-undergraduate-international-regional-scholarships",
+  "programme_id": "scholarship-undergraduate-international-regional-scholarships",
+  "programme_name": "Undergraduate International Regional Scholarships",
+  "organizer": "University of Leeds",
+  "official_url": "https://www.leeds.ac.uk/scholarship/13/undergraduate-international-regional-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-masters-international-regional-scholarships",
+  "programme_id": "scholarship-masters-international-regional-scholarships",
+  "programme_name": "Masters International Regional Scholarships",
+  "organizer": "University of Leeds",
+  "official_url": "https://www.leeds.ac.uk/scholarship/14/masters-international-regional-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-international-foundation-year-excellence-scholarships",
+  "programme_id": "scholarship-international-foundation-year-excellence-scholarships",
+  "programme_name": "International Foundation Year Excellence Scholarships",
+  "organizer": "University of Leeds",
+  "official_url": "https://www.leeds.ac.uk/scholarship/8/international-foundation-year-excellence-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-international-foundation-year-regional-scholarships",
+  "programme_id": "scholarship-international-foundation-year-regional-scholarships",
+  "programme_name": "International Foundation Year Regional Scholarships",
+  "organizer": "University of Leeds",
+  "official_url": "https://www.leeds.ac.uk/scholarship/39/international-foundation-year-regional-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-bioscience-futures-scholarship",
+  "programme_id": "scholarship-bioscience-futures-scholarship",
+  "programme_name": "Bioscience Futures Scholarship",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/bioscience-futures-scholarship-20252026.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-empowering-futures-scholarship",
+  "programme_id": "scholarship-empowering-futures-scholarship",
+  "programme_name": "Empowering Futures Scholarship",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/empowering-futures-scholarship-20252026.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-mim-future-leaders-scholarship",
+  "programme_id": "scholarship-mim-future-leaders-scholarship",
+  "programme_name": "MiM Future Leaders Scholarship",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/mim-future-leaders-scholarship-20272028.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-india-future-leaders-scholarship",
+  "programme_id": "scholarship-india-future-leaders-scholarship",
+  "programme_name": "India Future Leaders Scholarship",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/india-future-leaders-scholarship-20252026.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-female-future-leaders-scholarship",
+  "programme_id": "scholarship-female-future-leaders-scholarship",
+  "programme_name": "Female Future Leaders Scholarship",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/female-future-leaders-scholarship-20272028.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-global-future-leaders-scholarship",
+  "programme_id": "scholarship-global-future-leaders-scholarship",
+  "programme_name": "Global Future Leaders Scholarship",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/global-future-leaders-scholarship-20272028.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-alan-howard-scholarship",
+  "programme_id": "scholarship-alan-howard-scholarship",
+  "programme_name": "Alan Howard Scholarship",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/alan-howard-scholarship-20252026.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-chevening-royal-holloway-scholarship",
+  "programme_id": "scholarship-chevening-royal-holloway-scholarship",
+  "programme_name": "Chevening Royal Holloway Scholarship",
+  "organizer": "Royal Holloway University of London",
+  "official_url": "https://www.royalholloway.ac.uk/studying-here/fees-and-funding/scholarships/chevening-royal-holloway-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-postgraduate-international-regional-scholarship",
+  "programme_id": "scholarship-postgraduate-international-regional-scholarship",
+  "programme_name": "Postgraduate International Regional Scholarship",
+  "organizer": "Lancaster University",
+  "official_url": "https://www.lancaster.ac.uk/study/fees-and-funding/scholarships-and-bursaries/postgraduate-international-regional-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-postgraduate-international-early-acceptance-scholarship",
+  "programme_id": "scholarship-postgraduate-international-early-acceptance-scholarship",
+  "programme_name": "Postgraduate International Early Acceptance Scholarship",
+  "organizer": "Lancaster University",
+  "official_url": "https://www.lancaster.ac.uk/study/fees-and-funding/scholarships-and-bursaries/postgraduate-international-early-acceptance-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-postgraduate-india-scholarship",
+  "programme_id": "scholarship-postgraduate-india-scholarship",
+  "programme_name": "Postgraduate India Scholarship",
+  "organizer": "Lancaster University",
+  "official_url": "https://www.lancaster.ac.uk/study/fees-and-funding/scholarships-and-bursaries/postgraduate-india-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-master-s-excellence-scholarship",
+  "programme_id": "scholarship-master-s-excellence-scholarship",
+  "programme_name": "Master's Excellence Scholarship",
+  "organizer": "Lancaster University",
+  "official_url": "https://www.lancaster.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters-excellence-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-cowrie-foundation-scholarship",
+  "programme_id": "scholarship-cowrie-foundation-scholarship",
+  "programme_name": "Cowrie Foundation Scholarship",
+  "organizer": "Lancaster University",
+  "official_url": "https://www.lancaster.ac.uk/study/fees-and-funding/scholarships-and-bursaries/cowrie-foundation-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-international-excellence-entrance-scholarship",
+  "programme_id": "scholarship-international-excellence-entrance-scholarship",
+  "programme_name": "International Excellence Entrance Scholarship",
+  "organizer": "University of Manitoba",
+  "official_url": "https://umanitoba.ca/financial-aid-and-awards/entrance-awards/international-excellence-entrance-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-scholarships-for-international-students-studying-in-english",
+  "programme_id": "scholarship-scholarships-for-international-students-studying-in-english",
+  "programme_name": "Scholarships for international students studying in English",
+  "organizer": "University of Ottawa",
+  "official_url": "https://www.uottawa.ca/study/fees-financial-support/international-english-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-future-leaders-scholarship",
+  "programme_id": "scholarship-future-leaders-scholarship",
+  "programme_name": "Future Leaders Scholarship",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/future-leaders-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-medibank-international-atar-greater-china-region-scholarship",
+  "programme_id": "scholarship-medibank-international-atar-greater-china-region-scholarship",
+  "programme_name": "Medibank International ATAR (Greater China Region) Scholarship",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/medibank-china-atar-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-medibank-excellence-scholarship",
+  "programme_id": "scholarship-medibank-excellence-scholarship",
+  "programme_name": "Medibank Excellence Scholarship",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/medibank-excellence-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-foundation-academic-scholarships",
+  "programme_id": "scholarship-foundation-academic-scholarships",
+  "programme_name": "Foundation Academic Scholarships",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/foundation-academic-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-academic-merit-scholarship-for-southeast-asia",
+  "programme_id": "scholarship-academic-merit-scholarship-for-southeast-asia",
+  "programme_name": "Academic Merit Scholarship for Southeast Asia",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/academic-merit-scholarship-southeast-asia",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-cobl-academic-merit-scholarships-for-vietnam",
+  "programme_id": "scholarship-cobl-academic-merit-scholarships-for-vietnam",
+  "programme_name": "COBL Academic Merit Scholarships for Vietnam",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/cobl-academic-merit-scholarships-for-vietnam",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-medibank-high-achiever-international-scholarship",
+  "programme_id": "scholarship-medibank-high-achiever-international-scholarship",
+  "programme_name": "Medibank High Achiever International Scholarship",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/medibank-high-achiever-international-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-undergraduate-pathway-scholarship-for-china",
+  "programme_id": "scholarship-undergraduate-pathway-scholarship-for-china",
+  "programme_name": "Undergraduate Pathway Scholarship for China",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/pathway-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-postgraduate-pathway-scholarship-for-china",
+  "programme_id": "scholarship-postgraduate-pathway-scholarship-for-china",
+  "programme_name": "Postgraduate Pathway Scholarship for China",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/postgraduate-pathway-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-fast-track-university-pathway-academic-scholarship",
+  "programme_id": "scholarship-fast-track-university-pathway-academic-scholarship",
+  "programme_name": "Fast Track University Pathway Academic Scholarship",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/fast-track-university-pathway-academic-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-school-of-education-academic-merit-scholarship-for-china",
+  "programme_id": "scholarship-school-of-education-academic-merit-scholarship-for-china",
+  "programme_name": "School of Education Academic Merit Scholarship for China",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/school-of-education-academic-merit-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-academic-merit-scholarship-for-central-asia-and-mongolia",
+  "programme_id": "scholarship-academic-merit-scholarship-for-central-asia-and-mongolia",
+  "programme_name": "Academic Merit Scholarship for Central Asia and Mongolia",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/academic-merit-scholarship-central-asia-mongolia",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-rmit-vietnam-postgraduate-pathway-scholarship",
+  "programme_id": "scholarship-rmit-vietnam-postgraduate-pathway-scholarship",
+  "programme_name": "RMIT Vietnam Postgraduate Pathway Scholarship",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/vietnam-postgraduate-pathway-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-action-trust-scholarship",
+  "programme_id": "scholarship-action-trust-scholarship",
+  "programme_name": "ACTION Trust Scholarship",
+  "organizer": "Australian National University",
+  "official_url": "https://study.anu.edu.au/scholarships/find-scholarship/action-trust-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-future-leaders-mba-scholarship",
+  "programme_id": "scholarship-future-leaders-mba-scholarship",
+  "programme_name": "Future Leaders MBA Scholarship",
+  "organizer": "University of Sydney",
+  "official_url": "https://www.sydney.edu.au/business/study/scholarships/future-leaders-mba-scholarship.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-anstice-mba-scholarship-for-community-leadership",
+  "programme_id": "scholarship-anstice-mba-scholarship-for-community-leadership",
+  "programme_name": "Anstice MBA Scholarship for Community Leadership",
+  "organizer": "University of Sydney",
+  "official_url": "https://www.sydney.edu.au/business/study/scholarships/anstice-mba-scholarship.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-un-women-australia-mba-scholarship",
+  "programme_id": "scholarship-un-women-australia-mba-scholarship",
+  "programme_name": "UN Women Australia MBA Scholarship",
+  "organizer": "University of Sydney",
+  "official_url": "https://www.sydney.edu.au/business/study/scholarships/un-women-mba-scholarship.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-leslie-rich-scholarship",
+  "programme_id": "scholarship-leslie-rich-scholarship",
+  "programme_name": "Leslie Rich Scholarship",
+  "organizer": "University of Sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/e/leslie-rich-scholarship.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-taiwan-university-of-sydney-scholarship",
+  "programme_id": "scholarship-taiwan-university-of-sydney-scholarship",
+  "programme_name": "Taiwan – University of Sydney Scholarship",
+  "organizer": "University of Sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/e/Taiwan-university-of-sydney-scholarship.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-cicada-innovations-postgraduate-research-placement-scholarship",
+  "programme_id": "scholarship-cicada-innovations-postgraduate-research-placement-scholarship",
+  "programme_name": "Cicada Innovations Postgraduate Research Placement Scholarship",
+  "organizer": "University of Sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/e/cicada-innovations-postgraduate-research-placement-scholarship.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-uow-future-leaders-scholarship",
+  "programme_id": "scholarship-uow-future-leaders-scholarship",
+  "programme_name": "UOW Future Leaders Scholarship",
+  "organizer": "University of Wollongong",
+  "official_url": "https://www.uow.edu.au/study/scholarships/international/uow-future-leaders-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-vice-chancellor-s-leadership-scholarship-india",
+  "programme_id": "scholarship-vice-chancellor-s-leadership-scholarship-india",
+  "programme_name": "Vice-Chancellor’s Leadership Scholarship - India",
+  "organizer": "University of Wollongong",
+  "official_url": "https://www.uow.edu.au/study/scholarships/international/vc-leadership-scholarship-india/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-humanitarian-scholarship",
+  "programme_id": "scholarship-humanitarian-scholarship",
+  "programme_name": "Humanitarian scholarship",
+  "organizer": "University of Wollongong",
+  "official_url": "https://www.uow.edu.au/study/scholarships/international/humanitarian-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-adelaide-academic-excellence-scholarship-50",
+  "programme_id": "scholarship-adelaide-academic-excellence-scholarship-50",
+  "programme_name": "Adelaide Academic Excellence Scholarship (50%)",
+  "organizer": "University of Adelaide",
+  "official_url": "https://adelaide.edu.au/study/scholarships/int/adelaide-academic-excellence-scholarship-50/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-uts-academic-excellence-international-scholarship",
+  "programme_id": "scholarship-uts-academic-excellence-international-scholarship",
+  "programme_name": "UTS Academic Excellence International Scholarship",
+  "organizer": "University of Technology Sydney",
+  "official_url": "https://www.uts.edu.au/for-students/admissions-entry/scholarships/scholarships-search/uts-academic-excellence-international-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-uts-vice-chancellor-s-international-undergraduate-scholarship",
+  "programme_id": "scholarship-uts-vice-chancellor-s-international-undergraduate-scholarship",
+  "programme_name": "UTS Vice-Chancellor's International Undergraduate Scholarship",
+  "organizer": "University of Technology Sydney",
+  "official_url": "https://www.uts.edu.au/for-students/admissions-entry/scholarships/scholarships-search/uts-vice-chancellors-international-undergraduate-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-uts-international-articulation-scholarship",
+  "programme_id": "scholarship-uts-international-articulation-scholarship",
+  "programme_name": "UTS International Articulation Scholarship",
+  "organizer": "University of Technology Sydney",
+  "official_url": "https://www.uts.edu.au/for-students/admissions-entry/scholarships/scholarships-search/uts-international-articulation-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-uts-southeast-asia-international-scholarship",
+  "programme_id": "scholarship-uts-southeast-asia-international-scholarship",
+  "programme_name": "UTS Southeast Asia International Scholarship",
+  "organizer": "University of Technology Sydney",
+  "official_url": "https://www.uts.edu.au/for-students/admissions-entry/scholarships/scholarships-search/uts-southeast-asia-international-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-uts-scholarship-for-european-undergraduate-students",
+  "programme_id": "scholarship-uts-scholarship-for-european-undergraduate-students",
+  "programme_name": "UTS Scholarship for European Undergraduate Students",
+  "organizer": "University of Technology Sydney",
+  "official_url": "https://www.uts.edu.au/for-students/admissions-entry/scholarships/scholarships-search/uts-scholarship-for-european-undergraduate-students",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-uts-vice-chancellor-s-international-postgraduate-coursework-scholarship",
+  "programme_id": "scholarship-uts-vice-chancellor-s-international-postgraduate-coursework-scholarship",
+  "programme_name": "UTS Vice-Chancellor’s International Postgraduate Coursework Scholarship",
+  "organizer": "University of Technology Sydney",
+  "official_url": "https://www.uts.edu.au/for-students/admissions-entry/scholarships/scholarships-search/uts-vice-chancellors-international-postgraduate-coursework-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-uts-study-abroad-excellence-scholarship",
+  "programme_id": "scholarship-uts-study-abroad-excellence-scholarship",
+  "programme_name": "UTS Study Abroad Excellence Scholarship",
+  "organizer": "University of Technology Sydney",
+  "official_url": "https://www.uts.edu.au/for-students/admissions-entry/scholarships/scholarships-search/uts-study-abroad-excellence-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-aspire-scholarship-undergraduate",
+  "programme_id": "scholarship-aspire-scholarship-undergraduate",
+  "programme_name": "Aspire Scholarship - Undergraduate",
+  "organizer": "University of Wollongong",
+  "official_url": "https://www.uow.edu.au/india/support/scholarships/aspire-scholarship---undergraduate/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-high-achiever-scholarship-postgraduate",
+  "programme_id": "scholarship-high-achiever-scholarship-postgraduate",
+  "programme_name": "High Achiever Scholarship - Postgraduate",
+  "organizer": "University of Wollongong",
+  "official_url": "https://www.uow.edu.au/india/support/scholarships/high-achiever-scholarship---postgraduate/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-aspire-scholarship-postgraduate",
+  "programme_id": "scholarship-aspire-scholarship-postgraduate",
+  "programme_name": "Aspire Scholarship - Postgraduate",
+  "organizer": "University of Wollongong",
+  "official_url": "https://www.uow.edu.au/india/support/scholarships/aspire-scholarship---postgraduate/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-high-achiever-scholarship-undergraduate",
+  "programme_id": "scholarship-high-achiever-scholarship-undergraduate",
+  "programme_name": "High Achiever Scholarship - Undergraduate",
+  "organizer": "University of Wollongong",
+  "official_url": "https://www.uow.edu.au/india/support/scholarships/high-achiever-scholarship---undergraduate/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-uc-business-school-international-school-leavers-scholarship",
+  "programme_id": "scholarship-uc-business-school-international-school-leavers-scholarship",
+  "programme_name": "UC Business School International School Leavers Scholarship",
+  "organizer": "University of Canterbury",
+  "official_url": "https://www.canterbury.ac.nz/study/academic-study/business/international-students-at-uc-business/uc-business-school-international-school-leavers-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "New Zealand"
+ },
+ {
+  "source_id": "scholarship-the-religious-roots-of-europe-scholarship",
+  "programme_id": "scholarship-the-religious-roots-of-europe-scholarship",
+  "programme_name": "The Religious Roots of Europe Scholarship",
+  "organizer": "Lund University",
+  "official_url": "https://www.ctr.lu.se/utbildning/masters-programme-religious-roots-of-europe-120-ects-credits/the-religious-roots-of-europe-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-asml-technology-scholarship",
+  "programme_id": "scholarship-asml-technology-scholarship",
+  "programme_name": "ASML Technology Scholarship",
+  "organizer": "University of Twente",
+  "official_url": "https://www.utwente.nl/en/education/scholarship-finder/asml-technology-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-education-future-international-scholarship",
+  "programme_id": "scholarship-education-future-international-scholarship",
+  "programme_name": "Education Future International Scholarship",
+  "organizer": "University of Twente",
+  "official_url": "https://www.utwente.nl/en/education/scholarship-finder/education-future-international-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-itc-excellence-scholarship-programme",
+  "programme_id": "scholarship-itc-excellence-scholarship-programme",
+  "programme_name": "ITC Excellence Scholarship Programme",
+  "organizer": "University of Twente",
+  "official_url": "https://www.utwente.nl/en/education/scholarship-finder/itc-excellence-scholarship-programme/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-icp-master-scholarship",
+  "programme_id": "scholarship-icp-master-scholarship",
+  "programme_name": "ICP Master Scholarship",
+  "organizer": "Vrije Universiteit Brussel",
+  "official_url": "https://www.vub.be/en/studying-vub/practical-info-for-students/how-much-does-studying-cost/financial-support/icp-master-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-the-william-jefferson-clinton-scholarship",
+  "programme_id": "scholarship-the-william-jefferson-clinton-scholarship",
+  "programme_name": "The William Jefferson Clinton Scholarship",
+  "organizer": "American University in Dubai",
+  "official_url": "https://www.aud.edu/international-mobility-opportunities/incoming-students/incoming-study-abroad/the-william-jefferson-clinton-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-silk-road-scholarship",
+  "programme_id": "scholarship-silk-road-scholarship",
+  "programme_name": "Silk-road Scholarship",
+  "organizer": "Seoul National University",
+  "official_url": "https://oga.snu.ac.kr/students/incoming/degree-program/scholarship/silk-road-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-global-hope-scholarship",
+  "programme_id": "scholarship-global-hope-scholarship",
+  "programme_name": "Global Hope Scholarship",
+  "organizer": "Seoul National University",
+  "official_url": "https://oga.snu.ac.kr/students/incoming/degree-program/scholarship/global-hope-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-graduate-scholarship-for-excellent-foreign-students-gsfs",
+  "programme_id": "scholarship-graduate-scholarship-for-excellent-foreign-students-gsfs",
+  "programme_name": "Graduate Scholarship for Excellent Foreign Students (GSFS)",
+  "organizer": "Seoul National University",
+  "official_url": "https://oga.snu.ac.kr/students/incoming/degree-program/scholarship/graduate-scholarship-for-excellent-foreign-students-gsfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-overseas-koreans-scholarship",
+  "programme_id": "scholarship-overseas-koreans-scholarship",
+  "programme_name": "Overseas Koreans Scholarship",
+  "organizer": "Seoul National University",
+  "official_url": "https://oga.snu.ac.kr/scholarship/overseas-koreans-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-hyundai-motor-chung-mong-koo-global-scholarship",
+  "programme_id": "scholarship-hyundai-motor-chung-mong-koo-global-scholarship",
+  "programme_name": "Hyundai Motor Chung Mong-Koo Global Scholarship",
+  "organizer": "Seoul National University",
+  "official_url": "https://oga.snu.ac.kr/scholarship/hyundai-motor-chung-mong-koo-global-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-scholarship-scheme-for-international-asian-olympiad-medalists",
+  "programme_id": "scholarship-scholarship-scheme-for-international-asian-olympiad-medalists",
+  "programme_name": "Scholarship Scheme for International/Asian Olympiad Medalists",
+  "organizer": "HKUST",
+  "official_url": "https://join.hkust.edu.hk/scholarship-scheme-for-international/asian-olympiad-medalists",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-duke-kunshan-university-full-scholarship",
+  "programme_id": "scholarship-duke-kunshan-university-full-scholarship",
+  "programme_name": "Duke Kunshan University Full Scholarship",
+  "organizer": "Duke Kunshan University",
+  "official_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-partial-scholarships-for-international-students",
+  "programme_id": "scholarship-partial-scholarships-for-international-students",
+  "programme_name": "Partial Scholarships for International Students",
+  "organizer": "Khalifa University",
+  "official_url": "https://www.ku.ac.ae/partial-scholarships-for-international-students",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-ucd-ify-scholarships",
+  "programme_id": "scholarship-ucd-ify-scholarships",
+  "programme_name": "UCD IFY Scholarships",
+  "organizer": "University College Dublin",
+  "official_url": "https://www.ucd.ie/global/study-at-ucd/scholarshipsfinances/scholarships/ucdifyscholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-hrh-princess-thailand-scholarship-programme",
+  "programme_id": "scholarship-hrh-princess-thailand-scholarship-programme",
+  "programme_name": "HRH Princess Thailand Scholarship Programme",
+  "organizer": "University College Dublin",
+  "official_url": "https://www.ucd.ie/global/study-at-ucd/scholarshipsfinances/scholarships/thaischolarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-college-of-science-and-engineering-global-scholarships",
+  "programme_id": "scholarship-college-of-science-and-engineering-global-scholarships",
+  "programme_name": "College of Science and Engineering Global Scholarships",
+  "organizer": "University of Galway",
+  "official_url": "https://www.universityofgalway.ie/global-galway/globalscholarships/collegeofscienceandengineeringglobalscholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-claddagh-scholarships",
+  "programme_id": "scholarship-claddagh-scholarships",
+  "programme_name": "Claddagh Scholarships",
+  "organizer": "Dublin City University",
+  "official_url": "https://www.dcu.ie/global/claddagh-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-irish-diaspora-education-alliance-idea-scholarship",
+  "programme_id": "scholarship-irish-diaspora-education-alliance-idea-scholarship",
+  "programme_name": "Irish Diaspora Education Alliance (IDEA) Scholarship",
+  "organizer": "Dublin City University",
+  "official_url": "https://www.dcu.ie/global/irish-diaspora-education-alliance-idea-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-padua-international-excellence-scholarship-programme",
+  "programme_id": "scholarship-padua-international-excellence-scholarship-programme",
+  "programme_name": "Padua International Excellence Scholarship Programme",
+  "organizer": "University of Padua",
+  "official_url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-asylum-seeker-scholarship",
+  "programme_id": "scholarship-asylum-seeker-scholarship",
+  "programme_name": "Asylum Seeker Scholarship",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://registryservices.ed.ac.uk/student-funding/undergraduate/international/asylum-seeker-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-rosedale-ossd-university-of-edinburgh-scholarship",
+  "programme_id": "scholarship-rosedale-ossd-university-of-edinburgh-scholarship",
+  "programme_name": "Rosedale OSSD University of Edinburgh Scholarship",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-undergraduates/international-and-eu-students/rosedale",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-edinburgh-global-undergraduate-mathematics-scholarships",
+  "programme_id": "scholarship-edinburgh-global-undergraduate-mathematics-scholarships",
+  "programme_name": "Edinburgh Global Undergraduate Mathematics Scholarships",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://registryservices.ed.ac.uk/student-funding/undergraduate/international/mathematics",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-global-talent-fund-big-scholarships",
+  "programme_id": "scholarship-global-talent-fund-big-scholarships",
+  "programme_name": "Global Talent Fund BIG Scholarships",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-undergraduates/international-and-eu-students/global",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-the-defne-muhtar-kent-education-foundation-scholarship-at-the-university-of-edinburgh",
+  "programme_id": "scholarship-the-defne-muhtar-kent-education-foundation-scholarship-at-the-university-of-edinburgh",
+  "programme_name": "The Defne-Muhtar Kent Education Foundation Scholarship at the University of Edinburgh",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-undergraduates/international-and-eu-students/the-defne",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-andrew-grant-postgraduate-scholarships",
+  "programme_id": "scholarship-andrew-grant-postgraduate-scholarships",
+  "programme_name": "Andrew Grant Postgraduate Scholarships",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/edinburgh-college-of-art/andrew-grant",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-leverhulme-master-s-studentship-in-global-urbanism-and-heritage",
+  "programme_id": "scholarship-leverhulme-master-s-studentship-in-global-urbanism-and-heritage",
+  "programme_name": "Leverhulme Master’s Studentship in Global Urbanism and Heritage",
+  "organizer": "University of Liverpool",
+  "official_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/leverhulme-studentship-in-global-urbanism-and-heritage/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-musicfutures-scholarship-for-international-intellectual-property-law-llm",
+  "programme_id": "scholarship-musicfutures-scholarship-for-international-intellectual-property-law-llm",
+  "programme_name": "MusicFutures Scholarship for International Intellectual Property Law LLM",
+  "organizer": "University of Liverpool",
+  "official_url": "https://www.liverpool.ac.uk/study/fees-and-funding/scholarships-and-bursaries/masters/musicfutures-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-warwick-taught-masters-scholarship-scheme",
+  "programme_id": "scholarship-warwick-taught-masters-scholarship-scheme",
+  "programme_name": "Warwick Taught Masters Scholarship Scheme",
+  "organizer": "University of Warwick",
+  "official_url": "https://warwick.ac.uk/study/outreach/scholarships/wtmss/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-allan-and-nesta-ferguson-charitable-trust-masters-scholarships",
+  "programme_id": "scholarship-allan-and-nesta-ferguson-charitable-trust-masters-scholarships",
+  "programme_name": "Allan and Nesta Ferguson Charitable Trust Masters Scholarships",
+  "organizer": "University of Sheffield",
+  "official_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate/ferguson",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-gaza-palestine-postgraduate-taught-scholarship",
+  "programme_id": "scholarship-gaza-palestine-postgraduate-taught-scholarship",
+  "programme_name": "Gaza-Palestine Postgraduate Taught Scholarship",
+  "organizer": "University of Sheffield",
+  "official_url": "https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate/gaza",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-75th-anniversary-global-postgraduate-excellence-scholarships",
+  "programme_id": "scholarship-75th-anniversary-global-postgraduate-excellence-scholarships",
+  "programme_name": "75th Anniversary Global Postgraduate Excellence Scholarships",
+  "organizer": "University of Southampton",
+  "official_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/global-excellence",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-sp-rck-ai-scholarship",
+  "programme_id": "scholarship-sp-rck-ai-scholarship",
+  "programme_name": "Spärck AI Scholarship",
+  "organizer": "University of Southampton",
+  "official_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/sparck-ai-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-75th-anniversary-undergraduate-excellence-scholarships",
+  "programme_id": "scholarship-75th-anniversary-undergraduate-excellence-scholarships",
+  "programme_name": "75th Anniversary Undergraduate Excellence Scholarships",
+  "organizer": "University of Southampton",
+  "official_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/undergraduate-global-excellence",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-global-talent-in-adult-nursing-scholarship",
+  "programme_id": "scholarship-global-talent-in-adult-nursing-scholarship",
+  "programme_name": "Global Talent in Adult Nursing Scholarship",
+  "organizer": "University of Southampton",
+  "official_url": "https://www.southampton.ac.uk/study/fees-funding/scholarships/global-talent-adult-nursing",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-michael-wong-pakshong-bursary",
+  "programme_id": "scholarship-michael-wong-pakshong-bursary",
+  "programme_name": "Michael Wong Pakshong bursary",
+  "organizer": "University of Bristol",
+  "official_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/wong-pakshong-bursary/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-university-of-bristol-india-excellence-scholarship",
+  "programme_id": "scholarship-university-of-bristol-india-excellence-scholarship",
+  "programme_name": "University of Bristol India Excellence Scholarship",
+  "organizer": "University of Bristol",
+  "official_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/india-excellence-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-think-big-scholarships-for-international-students",
+  "programme_id": "scholarship-think-big-scholarships-for-international-students",
+  "programme_name": "Think Big Scholarships for international students",
+  "organizer": "University of Bristol",
+  "official_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/think-big-undergraduate/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-americas-and-europe-non-eu-scholarship",
+  "programme_id": "scholarship-americas-and-europe-non-eu-scholarship",
+  "programme_name": "Americas and Europe (Non-EU) Scholarship",
+  "organizer": "Heriot-Watt University",
+  "official_url": "https://www.hw.ac.uk/study/fees-and-funding/scholarships-and-bursaries/americas-and-europe-non-eu-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-president-s-international-scholarship-of-excellence",
+  "programme_id": "scholarship-president-s-international-scholarship-of-excellence",
+  "programme_name": "President’s International Scholarship of Excellence",
+  "organizer": "York University",
+  "official_url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-international-transfer-scholarships",
+  "programme_id": "scholarship-international-transfer-scholarships",
+  "programme_name": "International Transfer Scholarships",
+  "organizer": "University of Alberta",
+  "official_url": "https://www.ualberta.ca/en/admissions/tuition-and-scholarships/international-entrance-scholarships/transfer-scholarships.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-seeley-international-scholarship",
+  "programme_id": "scholarship-seeley-international-scholarship",
+  "programme_name": "Seeley International Scholarship",
+  "organizer": "Flinders University",
+  "official_url": "https://www.flinders.edu.au/scholarships/seeley-international-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-khodorkovsky-scholarships",
+  "programme_id": "scholarship-khodorkovsky-scholarships",
+  "programme_name": "Khodorkovsky Scholarships",
+  "organizer": "Durham University",
+  "official_url": "https://www.durham.ac.uk/study/scholarships/international/khodorkovsky-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-global-leaders-scholarship",
+  "programme_id": "scholarship-global-leaders-scholarship",
+  "programme_name": "Global Leaders Scholarship",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/global-leaders-scholarship-20272028.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-yunqi-phd-scholarship-in-science-and-technology",
+  "programme_id": "scholarship-yunqi-phd-scholarship-in-science-and-technology",
+  "programme_name": "Yunqi PhD Scholarship in Science and Technology",
+  "organizer": "Nanyang Technological University",
+  "official_url": "https://www.ntu.edu.sg/graduate-college/admissions/scholarships/yunqi-phd-scholarship-in-science-and-technology",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-international-thesis-scholarship",
+  "programme_id": "scholarship-international-thesis-scholarship",
+  "programme_name": "International Thesis Scholarship",
+  "organizer": "Sapienza University of Rome",
+  "official_url": "https://www.uniroma1.it/en/pagina/international-thesis-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-global-learners-scholarship",
+  "programme_id": "scholarship-global-learners-scholarship",
+  "programme_name": "Global Learners Scholarship",
+  "organizer": "HKUST",
+  "official_url": "https://join.hkust.edu.hk/global-learners-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-scholarships-for-meritorious-students-from-italian-and-international-universities",
+  "programme_id": "scholarship-scholarships-for-meritorious-students-from-italian-and-international-universities",
+  "programme_name": "Scholarships for Meritorious Students from Italian and International Universities",
+  "organizer": "Sapienza University of Rome",
+  "official_url": "https://www.uniroma1.it/en/pagina/scholarships-meritorious-students-italian-and-international-universities",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-academic-merit-scholarship-for-africa",
+  "programme_id": "scholarship-academic-merit-scholarship-for-africa",
+  "programme_name": "Academic Merit Scholarship for Africa",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/international-scholarships/academic-merit-scholarship-africa",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-scholarships-for-masters-in-photonics-engineering",
+  "programme_id": "scholarship-scholarships-for-masters-in-photonics-engineering",
+  "programme_name": "Scholarships for Masters in Photonics Engineering",
+  "organizer": "Vrije Universiteit Brussel",
+  "official_url": "https://www.vub.be/en/studying-vub/practical-info-for-students/how-much-does-studying-cost/financial-support/scholarships-for-masters-in-photonics-engineering",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-w-l-bill-byrnes-global-scholarship",
+  "programme_id": "scholarship-w-l-bill-byrnes-global-scholarship",
+  "programme_name": "W L “Bill” Byrnes Global Scholarship",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/w-l-bill-byrnes-global-scholarship-20262027.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-global-changemaker-scholarship",
+  "programme_id": "scholarship-global-changemaker-scholarship",
+  "programme_name": "Global Changemaker Scholarship",
+  "organizer": "University of Amsterdam",
+  "official_url": "https://www.uva.nl/en/exchange/global-exchange-programme/global-changemaker-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-glasgow-global-leadership-scholarship",
+  "programme_id": "scholarship-glasgow-global-leadership-scholarship",
+  "programme_name": "Glasgow Global Leadership Scholarship",
+  "organizer": "University of Glasgow",
+  "official_url": "https://www.gla.ac.uk/scholarships/globalleadershipscholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-ucl-global-undergraduate-scholarship",
+  "programme_id": "scholarship-ucl-global-undergraduate-scholarship",
+  "programme_name": "UCL Global Undergraduate Scholarship",
+  "organizer": "UCL",
+  "official_url": "https://www.ucl.ac.uk/scholarships/ucl-global-undergraduate-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-eth-zurich-excellence-scholarship-and-opportunity-programme",
+  "programme_id": "scholarship-eth-zurich-excellence-scholarship-and-opportunity-programme",
+  "programme_name": "ETH Zurich Excellence Scholarship and Opportunity Programme",
+  "organizer": "ETH Zurich",
+  "official_url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "scholarship-mastercard-foundation-scholars-program-at-the-american-university-of-beirut",
+  "programme_id": "scholarship-mastercard-foundation-scholars-program-at-the-american-university-of-beirut",
+  "programme_name": "Mastercard Foundation Scholars Program at the American University of Beirut",
+  "organizer": "AUB",
+  "official_url": "https://www.aub.edu.lb/mcf/Pages/default.aspx",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-turkiye-scholarships",
+  "programme_id": "scholarship-turkiye-scholarships",
+  "programme_name": "Turkiye Scholarships",
+  "organizer": "Turkiye Burslari",
+  "official_url": "https://www.turkiyeburslari.gov.tr/en",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-helmut-schmidt-programme",
+  "programme_id": "scholarship-helmut-schmidt-programme",
+  "programme_name": "Helmut Schmidt Programme",
+  "organizer": "DAAD",
+  "official_url": "https://www.daad.de/en/study-and-research-in-germany/scholarships/helmut-schmidt-programme/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-university-of-southampton-business-school-studentships",
+  "programme_id": "scholarship-university-of-southampton-business-school-studentships",
+  "programme_name": "University of Southampton Business School studentships",
+  "organizer": "University of Southampton",
+  "official_url": "https://www.southampton.ac.uk/study/postgraduate-research/projects/university-of-southampton-business-school-studentships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-loughborough-postgraduate-excellence-scholarships",
+  "programme_id": "scholarship-loughborough-postgraduate-excellence-scholarships",
+  "programme_name": "Loughborough Postgraduate Excellence Scholarships",
+  "organizer": "Loughborough University",
+  "official_url": "https://www.lboro.ac.uk/study/postgraduate/fees-funding/masters-funding/excellence-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-imperial-latam-regional-scholarship",
+  "programme_id": "scholarship-imperial-latam-regional-scholarship",
+  "programme_name": "Imperial LATAM Regional Scholarship",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/latam-regional-scholarship-20252026.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
  }
 ]

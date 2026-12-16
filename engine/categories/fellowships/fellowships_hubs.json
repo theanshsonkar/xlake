@@ -4277,5 +4277,293 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-president-s-phd-scholarships",
+    "programme_id": "fellowship-president-s-phd-scholarships",
+    "programme_name": "President's PhD scholarships",
+    "organizer": "Imperial College London",
+    "official_url": "https://www.imperial.ac.uk/study/pg/fees-and-funding/scholarships/icphd/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-itto-fellowship-programme",
+    "programme_id": "fellowship-itto-fellowship-programme",
+    "programme_name": "ITTO Fellowship Programme",
+    "organizer": "University of Twente",
+    "official_url": "https://www.utwente.nl/en/education/scholarship-finder/itto-fellowship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-the-burdett-fellows-studentship",
+    "programme_id": "fellowship-the-burdett-fellows-studentship",
+    "programme_name": "The Burdett Fellows Studentship",
+    "organizer": "University of Edinburgh",
+    "official_url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/health-social-science/the-burdett-fellows-studentship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ista-graduate-school-phd-programme",
+    "programme_id": "fellowship-ista-graduate-school-phd-programme",
+    "programme_name": "ISTA Graduate School PhD Programme",
+    "organizer": "Institute of Science and Technology Austria",
+    "official_url": "https://ista.ac.at/en/education/graduate-school/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-max-planck-schools",
+    "programme_id": "fellowship-max-planck-schools",
+    "programme_name": "Max Planck Schools",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.maxplanckschools.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-sissa-phd-programme",
+    "programme_id": "fellowship-sissa-phd-programme",
+    "programme_name": "SISSA PhD Programme",
+    "organizer": "SISSA",
+    "official_url": "https://www.sissa.it/phd-admissions",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-rhodes-scholarship-india",
+    "programme_id": "fellowship-rhodes-scholarship-india",
+    "programme_name": "Rhodes Scholarship India",
+    "organizer": "Rhodes Trust",
+    "official_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/india/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-commonwealth-professional-fellowships",
+    "programme_id": "fellowship-commonwealth-professional-fellowships",
+    "programme_name": "Commonwealth Professional Fellowships",
+    "organizer": "CSC",
+    "official_url": "https://cscuk.fcdo.gov.uk/fellowships/commonwealth-professional-fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-wasp-graduate-school",
+    "programme_id": "fellowship-wasp-graduate-school",
+    "programme_name": "WASP Graduate School",
+    "organizer": "WASP",
+    "official_url": "https://wasp-sweden.org/graduate-school/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-biology",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-biology",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Biology",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-biology.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-physics",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-physics",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Physics",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-physics.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-chemistry",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-chemistry",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Chemistry",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-chemistry.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-sociology",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-sociology",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Sociology",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-sociology.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-psychology",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-psychology",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Psychology",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-psychology.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-mathematics",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-mathematics",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Mathematics",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-mathematics.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-urban-systems",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-urban-systems",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Urban Systems",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-urban-systems.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-computer-science",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-computer-science",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Computer Science",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-computer-science.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-music-technology",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-music-technology",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Music Technology",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-music-technology.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-civil-engineering",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-civil-engineering",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Civil Engineering",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-civil-engineering.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-chemical-engineering",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-chemical-engineering",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Chemical Engineering",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-chemical-engineering.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-biomedical-engineering",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-biomedical-engineering",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Biomedical Engineering",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-biomedical-engineering.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-electrical-engineering",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-electrical-engineering",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Electrical Engineering",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-electrical-engineering.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-mechanical-engineering",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-mechanical-engineering",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Mechanical Engineering",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-mechanical-engineering.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-transportation-systems",
+    "programme_id": "fellowship-nyu-abu-dhabi-global-phd-student-fellowship-in-transportation-systems",
+    "programme_name": "NYU Abu Dhabi Global PhD Student Fellowship in Transportation Systems",
+    "organizer": "New York University Abu Dhabi",
+    "official_url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-transportation-systems.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
   }
 ]
