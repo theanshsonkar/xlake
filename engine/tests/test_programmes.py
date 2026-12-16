@@ -624,6 +624,23 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         self.assertTrue(live(result[2]))
         self.assertTrue(live(result[3]))
 
+    def test_retire_orphans_keeps_row_whose_seed_moved_and_failed_to_read(self):
+        # The seed still exists under the same programme_id but now points at a new page whose read
+        # failed this run: the row keeps its old link and must not be withdrawn (a failed read never retires).
+        rows = [
+            {"record_type": "programme", "category": "grant", "programme_id": "moved", "official_url": "https://old.example/what-we-do", "lifecycle": "open"},
+            {"record_type": "programme", "category": "grant", "programme_id": "gone", "official_url": "https://gone.example/g", "lifecycle": "open"},
+        ] + [
+            {"record_type": "programme", "category": "grant", "programme_id": "k%d" % i, "official_url": "https://k%d.example/g" % i, "lifecycle": "open"}
+            for i in range(4)
+        ]
+        retire_orphans("grant", ["https://k%d.example/g" % i for i in range(4)] + ["https://new.example/db?detail=1"],
+                       rows, "2026-08-20T00:00:00+00:00", current_seed_ids=["moved", "k0", "k1", "k2", "k3"])
+        self.assertTrue(live(rows[0]))
+        self.assertNotIn("hidden_reason", rows[0])
+        self.assertFalse(live(rows[1]))
+        self.assertEqual(rows[1]["hidden_reason"], "source_removed")
+
     def test_retire_orphans_leaves_already_closed_rows_alone(self):
         base = {"record_type": "programme", "category": "grant"}
         rows = [
