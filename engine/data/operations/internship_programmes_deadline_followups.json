@@ -1,4 +1,16 @@
 {
+ "internship-adobe-research-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-aias-hbcu-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-alaska-space-grant-apprenticeships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -6,6 +18,12 @@
   "method": 2
  },
  "internship-ames-national-laboratory-metallic-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-anitab-org-apprenticeship-pathway-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -23,7 +41,31 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-asa-statistics-internships-and-fellowships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-asme-met-apprenticeship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-connecticut-space-grant-student-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-cshl-internships-for-graduate-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-dc-space-grant-nasa-pathways-internship-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -59,6 +101,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-google-software-engineering-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-guam-sea-grant-internships": {
   "outcome": "fetch_failed",
   "checked_on": "2026-12-16",
@@ -73,6 +121,25 @@
   "method": 2
  },
  "internship-iowa-space-grant-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jax-facilities-apprenticeship-program": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://www.jax.org/careers-and-training/programs/animal-care-apprenticeship/faq"
+ },
+ "internship-jax-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-jpl-year-round-internship-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -101,6 +168,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-11",
   "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "internship-microsoft-research-undergraduate-research-internship-in-computing": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-minnesota-space-grant-summer-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "internship-montana-space-grant-apprenticeships": {
@@ -146,6 +225,12 @@
   "method": 2
  },
  "internship-new-mexico-space-grant-nasa-internships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-nih-office-of-communications-and-public-liaison-summer-internship-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -211,6 +296,24 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-ornl-career-accelerator-internship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-ornl-legal-internship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-ornl-office-of-science-graduate-student-research-scgsr-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "internship-pennsylvania-space-grant-pa-space-grant-undergraduate-research-internship-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -218,6 +321,12 @@
   "method": 2
  },
  "internship-rbi-summer-placement": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "internship-scripps-research-student-research-internship-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
@@ -234,6 +343,13 @@
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
   "method": 2
+ },
+ "internship-st-jude-internships": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
  },
  "internship-vermont-space-grant-nasa-internships-and-other-programs": {
   "outcome": "not_found",

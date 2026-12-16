@@ -7328,5 +7328,1475 @@
   "result": "failed",
   "state": "failed",
   "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-arizona-space-grant-statewide-space-industry-internship",
+  "programme_id": "internship-arizona-space-grant-statewide-space-industry-internship",
+  "official_url": "https://spacegrant.arizona.edu/industry-internships",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "*Applications for the 2026-27 academic year are now closed.",
+    "url": "https://spacegrant.arizona.edu/industry-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-iowa-space-grant-internships",
+  "programme_id": "internship-iowa-space-grant-internships",
+  "official_url": "https://www.iaspacegrant.org/internships/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Explore opportunities with NASA and other pioneering aerospace industries through our exclusive internship programs.",
+    "url": "https://www.iaspacegrant.org/internships/"
+   },
+   "programme_name": {
+    "quote": "Iowa Space Grant: Internships",
+    "url": "https://www.iaspacegrant.org/internships/"
+   },
+   "organizer": {
+    "quote": "Iowa Space Grant Consortium",
+    "url": "https://www.iaspacegrant.org/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.iaspacegrant.org/internships/",
+    "url": "https://www.iaspacegrant.org/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-maryland-sea-grant-science-management-and-policy-internship",
+  "programme_id": "internship-maryland-sea-grant-science-management-and-policy-internship",
+  "official_url": "https://www.mdsg.umd.edu/topics/science-management-and-policy-internship",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are closed for this position.",
+    "url": "https://www.mdsg.umd.edu/topics/science-management-and-policy-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-dc-space-grant-nasa-pathways-internship-program",
+  "programme_id": "internship-dc-space-grant-nasa-pathways-internship-program",
+  "official_url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The NASA Pathways Internship Program offers current students and recent graduates paid internships that are direct pipelines to full-time employment at NASA upon graduation.",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   },
+   "programme_name": {
+    "quote": "DC Space Grant: NASA Pathways Internship Program",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   },
+   "organizer": {
+    "quote": "District of Columbia Space Grant Consortium",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   },
+   "official_url": {
+    "quote": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   },
+   "eligibility": {
+    "quote": "Applicants must be at least 16 years of age, a U.S. citizen, be enrolled as (at least) a part-time student at an accredited college or university, have at least a 2.9 GPA, and be able to complete at least 640 hours of work in the NASA Pathways Program prior to completing their degree.",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-arizona-space-grant-asu-internships",
+  "programme_id": "internship-arizona-space-grant-asu-internships",
+  "official_url": "https://nasa.asu.edu/students/undergraduate-internships",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Intake Status: AY 2027-28 Will Open Spring 2027.",
+    "url": "https://nasa.asu.edu/students/undergraduate-internships"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Interns earn a stipend of $1700 per semester ($3400 for the academic year) while gaining valuable research experience in their field.",
+    "url": "https://nasa.asu.edu/students/undergraduate-internships"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Students must be enrolled full-time to be considered for a Space Grant internship.",
+    "url": "https://nasa.asu.edu/students/undergraduate-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-google-software-engineering-internship",
+  "programme_id": "internship-google-software-engineering-internship",
+  "official_url": "https://www.google.com/about/careers/applications/students/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-adobe-research-internships",
+  "programme_id": "internship-adobe-research-internships",
+  "official_url": "https://research.adobe.com/careers/internships/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Adobe Research is now accepting applications for 2027 research internships from PhD and master\u2019s students.",
+    "url": "https://research.adobe.com/careers/internships/"
+   },
+   "application": {
+    "quote": "Apply to Internships",
+    "url": "https://careers.adobe.com/us/en/job/R172064/2027-Intern-Applied-and-Research-Scientist-Engineer"
+   },
+   "application_url": {
+    "quote": "Apply to Internships",
+    "url": "https://careers.adobe.com/us/en/job/R172064/2027-Intern-Applied-and-Research-Scientist-Engineer"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-aias-hbcu-internship-program",
+  "programme_id": "internship-aias-hbcu-internship-program",
+  "official_url": "https://www.aia.org/resource-center/aias-inaugural-hbcu-internship-program-designing-aias-future",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "AIA's Inaugural HBCU internship program: Designing AIA\u2019s future.",
+    "url": "https://www.aia.org/resource-center/aias-inaugural-hbcu-internship-program-designing-aias-future"
+   },
+   "programme_name": {
+    "quote": "AIAS HBCU Internship Program",
+    "url": "https://www.aia.org/resource-center/aias-inaugural-hbcu-internship-program-designing-aias-future"
+   },
+   "organizer": {
+    "quote": "The American Institute of Architects",
+    "url": "https://www.aia.org/resource-center/aias-inaugural-hbcu-internship-program-designing-aias-future"
+   },
+   "official_url": {
+    "quote": "https://www.aia.org/resource-center/aias-inaugural-hbcu-internship-program-designing-aias-future",
+    "url": "https://www.aia.org/resource-center/aias-inaugural-hbcu-internship-program-designing-aias-future"
+   }
+  }
+ },
+ {
+  "source_id": "internship-anitab-org-apprenticeship-pathway-program",
+  "programme_id": "internship-anitab-org-apprenticeship-pathway-program",
+  "official_url": "https://anitab.org/apprenticeship-pathway-program",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "org Apprenticeship Pathway Program (APP) is your gateway into the industry.",
+    "url": "https://anitab.org/apprenticeship-pathway-program"
+   },
+   "programme_name": {
+    "quote": "AnitaB.org Apprenticeship Pathway Program",
+    "url": "https://anitab.org/apprenticeship-pathway-program"
+   },
+   "organizer": {
+    "quote": "AnitaB.org",
+    "url": "https://anitab.org/apprenticeship-pathway-program"
+   },
+   "official_url": {
+    "quote": "https://anitab.org/apprenticeship-pathway-program",
+    "url": "https://anitab.org/apprenticeship-pathway-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "programme_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-microsoft-research-undergraduate-research-internship-in-computing",
+  "programme_id": "internship-microsoft-research-undergraduate-research-internship-in-computing",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Data platforms and analytics Hardware & devices Programming languages & software engineering Quantum computing Security, privacy & cryptography Systems & networking.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/"
+   },
+   "programme_name": {
+    "quote": "Microsoft Research Undergraduate Research Internship in Computing",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/"
+   },
+   "organizer": {
+    "quote": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/"
+   },
+   "eligibility": {
+    "quote": "Candidates must be rising junior or rising senior students enrolled in a bachelor\u2019s degree program majoring in computer science, computer engineering, software engineering, information science or related major.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-asa-statistics-internships-and-fellowships",
+  "programme_id": "internship-asa-statistics-internships-and-fellowships",
+  "official_url": "https://www.amstat.org/education/statistics-students/internships-and-fellowships",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "ASA Statistics Internships and Fellowships",
+    "url": "https://www.amstat.org/education/statistics-students/internships-and-fellowships"
+   },
+   "organizer": {
+    "quote": "American Statistical Association",
+    "url": "https://www.amstat.org/education/statistics-students/internships-and-fellowships"
+   },
+   "official_url": {
+    "quote": "https://www.amstat.org/education/statistics-students/internships-and-fellowships",
+    "url": "https://www.amstat.org/education/statistics-students/internships-and-fellowships"
+   },
+   "funding": {
+    "quote": "Innovation in Regulatory Science Award: $500,000 over 5 years to academic investigators.",
+    "url": "https://www.amstat.org/your-career/external-funding-sources"
+   }
+  }
+ },
+ {
+  "source_id": "internship-minnesota-space-grant-summer-internships",
+  "programme_id": "internship-minnesota-space-grant-summer-internships",
+  "official_url": "https://www.mnspacegrant.org/minnesota-space-grant-recruiting-summer-interns/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Minnesota Space Grant Summer 2026 Internships \u2013 now filled.",
+    "url": "https://www.mnspacegrant.org/minnesota-space-grant-recruiting-summer-interns/"
+   },
+   "programme_name": {
+    "quote": "Minnesota Space Grant: Summer Internships",
+    "url": "https://www.mnspacegrant.org/minnesota-space-grant-recruiting-summer-interns/"
+   },
+   "organizer": {
+    "quote": "Minnesota Space Grant Consortium",
+    "url": "https://www.mnspacegrant.org/minnesota-space-grant-recruiting-summer-interns/"
+   },
+   "official_url": {
+    "quote": "https://www.mnspacegrant.org/minnesota-space-grant-recruiting-summer-interns/",
+    "url": "https://www.mnspacegrant.org/minnesota-space-grant-recruiting-summer-interns/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-asme-the-eclipse-program",
+  "programme_id": "internship-asme-the-eclipse-program",
+  "official_url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Download the application checklist. Apply Now. Application deadline is Monday, February 1, 2027. Why ECLIPSE?.",
+    "url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://access.asme.org/engagement/opportunity/?c__opportunityId=a8jTN0000000DJpYAM"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://access.asme.org/engagement/opportunity/?c__opportunityId=a8jTN0000000DJpYAM"
+   },
+   "opening_date": {
+    "quote": "Download the application checklist. Apply Now. Application deadline is Monday, February 1, 2027. Why ECLIPSE?.",
+    "url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program"
+   },
+   "deadline": {
+    "quote": "Download the application checklist. Apply Now. Application deadline is Monday, February 1, 2027. Why ECLIPSE?.",
+    "url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-asme-met-apprenticeship-program",
+  "programme_id": "internship-asme-met-apprenticeship-program",
+  "official_url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our program aims to strengthen career pathways into skilled technical roles by preparing individuals for a career as a Mechanical Engineering Technician.",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   },
+   "programme_name": {
+    "quote": "ASME: MET Apprenticeship Program",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   },
+   "organizer": {
+    "quote": "ASME",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   },
+   "official_url": {
+    "quote": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   },
+   "eligibility": {
+    "quote": "Tax credit incentives are available to most companies.",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   },
+   "application_url": {
+    "quote": "Start a Certificate Application",
+    "url": "https://www.asme.org/certification-accreditation/asme-certification-process/to-start-a-certificate-application"
+   }
+  }
+ },
+ {
+  "source_id": "internship-sme-board-of-directors-internship-program",
+  "programme_id": "internship-sme-board-of-directors-internship-program",
+  "official_url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply by June 1 for Consideration.",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "application": {
+    "quote": "SME Board of Directors Application (PDF)",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "application_url": {
+    "quote": "SME Board of Directors Application (PDF)",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "opening_date": {
+    "quote": "Apply by June 1 for Consideration.",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "deadline": {
+    "quote": "Apply by June 1 for Consideration.",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Industry Events Calendar MINEXCHANGE - SME Annual Conference & Expo CMSP Review Course CMSP Exam SME Arizona Section Conference FGIM | Forum on the Geology of Industrial Minerals International Conference on Ground Control in Mining PE Review Course RETC (Rapid Excavation & Tunneling Conference) SME Minerals Forum Latin America SME Minnesota Section Conference UCA Cutting Edge Conference UCA George Fox Conference UCA North American Tunneling Conference.",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "eligibility": {
+    "quote": "To be considered, please submit your application, reference letters, and a 500 word essays by June 1.",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-cshl-ellen-brenner-memorial-summer-internship",
+  "programme_id": "internship-cshl-ellen-brenner-memorial-summer-internship",
+  "official_url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/ellen-brenner-memorial-internship/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are to be submitted by May 1 of each calendar year and must include a resume, statement of interest, and letter of recommendation from teacher or guidance counselor.",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/ellen-brenner-memorial-internship/"
+   },
+   "application": {
+    "quote": "Application Instructions",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/ellen-brenner-memorial-internship/#application-instructions"
+   },
+   "application_url": {
+    "quote": "Application Instructions",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/ellen-brenner-memorial-internship/#application-instructions"
+   },
+   "opening_date": {
+    "quote": "Applications are to be submitted by May 1 of each calendar year and must include a resume, statement of interest, and letter of recommendation from teacher or guidance counselor.",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/ellen-brenner-memorial-internship/"
+   },
+   "deadline": {
+    "quote": "Applications are to be submitted by May 1 of each calendar year and must include a resume, statement of interest, and letter of recommendation from teacher or guidance counselor.",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/ellen-brenner-memorial-internship/"
+   },
+   "funding": {
+    "quote": "Multiple Ellen Brenner Internships will be awarded each year, with a stipend of up to $1785.",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/ellen-brenner-memorial-internship/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "High school students currently in 11th or 12th grade are eligible to apply for the internship that will occur in the summer.",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/ellen-brenner-memorial-internship/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-cshl-internships-for-graduate-students",
+  "programme_id": "internship-cshl-internships-for-graduate-students",
+  "official_url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/internships-for-graduate-students/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Office of Sponsored Programs/Grants.",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/internships-for-graduate-students/"
+   },
+   "programme_name": {
+    "quote": "CSHL: Internships for graduate students",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/internships-for-graduate-students/"
+   },
+   "organizer": {
+    "quote": "Cold Spring Harbor Laboratory",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/internships-for-graduate-students/"
+   },
+   "official_url": {
+    "quote": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/internships-for-graduate-students/",
+    "url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/internships-for-graduate-students/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-simons-foundation-internship-opportunities",
+  "programme_id": "internship-simons-foundation-internship-opportunities",
+  "official_url": "https://www.simonsfoundation.org/careers/internship-opportunities/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Internships are typically three months in duration and will be posted on a rolling basis.. Autism in the Workplace. News. Simons Foundation Summer Interns Explore Science and Self-Discovery. October 19, 2026.",
+    "url": "https://www.simonsfoundation.org/careers/internship-opportunities/"
+   },
+   "last_deadline": {
+    "quote": "Internships are typically three months in duration and will be posted on a rolling basis.. Autism in the Workplace. News. Simons Foundation Summer Interns Explore Science and Self-Discovery. October 19, 2026.",
+    "url": "https://www.simonsfoundation.org/careers/internship-opportunities/"
+   },
+   "programme_name": {
+    "quote": "Simons Foundation: Internship Opportunities",
+    "url": "https://www.simonsfoundation.org/careers/internship-opportunities/"
+   },
+   "organizer": {
+    "quote": "Simons Foundation",
+    "url": "https://www.simonsfoundation.org/careers/internship-opportunities/"
+   },
+   "official_url": {
+    "quote": "https://www.simonsfoundation.org/careers/internship-opportunities/",
+    "url": "https://www.simonsfoundation.org/careers/internship-opportunities/"
+   },
+   "eligibility": {
+    "quote": "All applicants and key collaborators must hold a Ph.D., M.D. or equivalent degree and have a faculty position or the equivalent at a college, university, medical school or other research facility.",
+    "url": "https://www.simonsfoundation.org/funding/new-ideas-request-for-applications-2026/"
+   },
+   "funding": {
+    "quote": "Award Amount: Up to $300,000 USD per year, inclusive of 20 percent indirect costs (see grant policies).",
+    "url": "https://www.simonsfoundation.org/funding/new-ideas-request-for-applications-2026/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://sam.simonsfoundation.org/s_Login.jsp?dest=/Apps/app_editopportunity.jsp%3Fappid%3D105214%26nextlevel%3D1%26opportunityid%3D0%26defaultpersonid%3D87977040%26branchid%3D1594853%26opportunitytypeid%3D28016%26defaultstatusid%3D35519%26providertoken%3DakZINlxJHwk7S0EFJxUbHj0xNlQvbhVsH2JdU0tHZVFUXV1VGw4PTQccYlpcRg5Y%26initnew%3D0"
+   }
+  }
+ },
+ {
+  "source_id": "internship-scripps-research-student-research-internship-program",
+  "programme_id": "internship-scripps-research-student-research-internship-program",
+  "official_url": "https://www.scripps.edu/science/translational-institute/education-training/student-research-internship-program/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We offer a 10-week summer program designed to enable students to test-drive a career in translational science research.",
+    "url": "https://www.scripps.edu/science/translational-institute/education-training/student-research-internship-program/"
+   },
+   "programme_name": {
+    "quote": "Scripps Research: Student Research Internship Program",
+    "url": "https://www.scripps.edu/science/translational-institute/education-training/student-research-internship-program/"
+   },
+   "organizer": {
+    "quote": "Scripps Research",
+    "url": "https://www.scripps.edu/science/translational-institute/education-training/student-research-internship-program/"
+   },
+   "official_url": {
+    "quote": "https://www.scripps.edu/science/translational-institute/education-training/student-research-internship-program/",
+    "url": "https://www.scripps.edu/science/translational-institute/education-training/student-research-internship-program/"
+   },
+   "application_url": {
+    "quote": "Apply Today",
+    "url": "https://apply.scripps.edu/apply/?sr=c402b5a7-30eb-4169-8a72-e9b719abc3c1"
+   }
+  }
+ },
+ {
+  "source_id": "internship-st-jude-internships",
+  "programme_id": "internship-st-jude-internships",
+  "official_url": "https://www.stjude.org/education-training/professional-development/internships.html",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Imagine Academy School Program Internship.",
+    "url": "https://www.stjude.org/education-training/professional-development/internships.html"
+   },
+   "programme_name": {
+    "quote": "St. Jude: Internships",
+    "url": "https://www.stjude.org/education-training/professional-development/internships.html"
+   },
+   "organizer": {
+    "quote": "St. Jude Children's Research Hospital",
+    "url": "https://www.stjude.org/education-training/professional-development/internships.html"
+   },
+   "official_url": {
+    "quote": "https://www.stjude.org/education-training/professional-development/internships.html",
+    "url": "https://www.stjude.org/education-training/professional-development/internships.html"
+   },
+   "eligibility": {
+    "quote": "This national award is awarded to individuals who have made the most valuable contributions and impact in saving lives from cancer through basic research, clinical research and cancer control.",
+    "url": "https://www.stjude.org/about-st-jude/history/timeline.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nih-office-of-communications-and-public-liaison-summer-internship-program",
+  "programme_id": "internship-nih-office-of-communications-and-public-liaison-summer-internship-program",
+  "official_url": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "NIH Office of Communications and Public Liaison Summer Internship Program.",
+    "url": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program"
+   },
+   "programme_name": {
+    "quote": "NIH Office of Communications and Public Liaison: Summer Internship Program",
+    "url": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program"
+   },
+   "organizer": {
+    "quote": "National Institutes of Health",
+    "url": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program"
+   },
+   "official_url": {
+    "quote": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program",
+    "url": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program"
+   },
+   "eligibility": {
+    "quote": "Applications must be received via USAJobs to be considered.",
+    "url": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-jax-academic-year-fellowships",
+  "programme_id": "internship-jax-academic-year-fellowships",
+  "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/academic-year-internships",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Online applications are accepted on a rolling basis until August 24, 2026.",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/academic-year-internships"
+   },
+   "application": {
+    "quote": "Apply Now +",
+    "url": "https://education-apply.jax.org/portal/AYF_26"
+   },
+   "application_url": {
+    "quote": "Apply Now +",
+    "url": "https://education-apply.jax.org/portal/AYF_26"
+   },
+   "opening_date": {
+    "quote": "Online applications are accepted on a rolling basis until August 24, 2026.",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/academic-year-internships"
+   },
+   "deadline": {
+    "quote": "Online applications are accepted on a rolling basis until August 24, 2026.",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/academic-year-internships"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "High school students must be enrolled as juniors or seniors in good standing at a high school.",
+    "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/academic-year-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-jax-internship-program",
+  "programme_id": "internship-jax-internship-program",
+  "official_url": "https://www.jax.org/careers-and-training/programs/internships",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Animal Care Pre-Apprentice Program.",
+    "url": "https://www.jax.org/careers-and-training/programs/internships"
+   },
+   "programme_name": {
+    "quote": "JAX Internship Program",
+    "url": "https://www.jax.org/careers-and-training/programs/internships"
+   },
+   "organizer": {
+    "quote": "The Jackson Laboratory",
+    "url": "https://www.jax.org/careers-and-training/programs/internships"
+   },
+   "official_url": {
+    "quote": "https://www.jax.org/careers-and-training/programs/internships",
+    "url": "https://www.jax.org/careers-and-training/programs/internships"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://www.jax.org/careers-and-training/programs/animal-care-apprenticeship/how-to-apply"
+   },
+   "eligibility": {
+    "quote": "Onsite fitness centers (open to employees and their spouses) with dedicated athletic trainers.",
+    "url": "https://www.jax.org/careers-and-training/benefits/international-support"
+   }
+  }
+ },
+ {
+  "source_id": "internship-jax-facilities-apprenticeship-program",
+  "programme_id": "internship-jax-facilities-apprenticeship-program",
+  "official_url": "https://www.jax.org/careers-and-training/programs/facilities-apprenticeship-program",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.jax.org/careers-and-training/programs/animal-care-apprenticeship/faq",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are due March 27.",
+    "url": "https://www.jax.org/careers-and-training/programs/animal-care-apprenticeship/faq"
+   },
+   "application": {
+    "quote": "apply for a full-time position",
+    "url": "https://www.jax.org/careers-and-training/programs/animal-care-apprenticeship/faq"
+   },
+   "application_url": {
+    "quote": "apply for a full-time position",
+    "url": "https://www.jax.org/careers-and-training/programs/animal-care-apprenticeship/faq"
+   },
+   "opening_date": {
+    "quote": "Applications are due March 27.",
+    "url": "https://www.jax.org/careers-and-training/programs/animal-care-apprenticeship/faq"
+   },
+   "deadline": {
+    "quote": "Applications are due March 27.",
+    "url": "https://www.jax.org/careers-and-training/programs/animal-care-apprenticeship/faq"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "If you are a current senior and graduating with your high school diploma or GED this summer, you are not eligible to participate in the Animal Care Pre-Apprenticeship Program.",
+    "url": "https://www.jax.org/careers-and-training/programs/animal-care-apprenticeship/faq"
+   }
+  }
+ },
+ {
+  "source_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "programme_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-lanl-machinist-apprentice-program",
+  "programme_id": "internship-lanl-machinist-apprentice-program",
+  "official_url": "https://www.lanl.gov/engage/organizations/weapons-engineering/machinist-apprentice-program",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-ornl-science-undergraduate-laboratory-internships",
+  "programme_id": "internship-ornl-science-undergraduate-laboratory-internships",
+  "official_url": "https://www.ornl.gov/internships/suli/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications close January 6, 2026 at 5 p.",
+    "url": "https://www.ornl.gov/internships/suli/"
+   },
+   "last_deadline": {
+    "quote": "Applications close January 6, 2026 at 5 p.",
+    "url": "https://www.ornl.gov/internships/suli/"
+   },
+   "programme_name": {
+    "quote": "ORNL: Science Undergraduate Laboratory Internships",
+    "url": "https://www.ornl.gov/internships/suli/"
+   },
+   "organizer": {
+    "quote": "Oak Ridge National Laboratory",
+    "url": "https://www.ornl.gov/internships/suli/"
+   },
+   "official_url": {
+    "quote": "https://www.ornl.gov/internships/suli/",
+    "url": "https://www.ornl.gov/internships/suli/"
+   },
+   "application_url": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/suli/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ornl-next-generation-stem-internship-ngsi",
+  "programme_id": "internship-ornl-next-generation-stem-internship-ngsi",
+  "official_url": "https://www.ornl.gov/next-generation-stem-internship/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Summer 2027 applications are open through February 26, 2027.",
+    "url": "https://www.ornl.gov/next-generation-stem-internship/"
+   },
+   "application": {
+    "quote": "Apply for Summer 2027",
+    "url": "https://www.ornl.gov/next-generation-stem-internship/"
+   },
+   "application_url": {
+    "quote": "Apply for Summer 2027",
+    "url": "https://www.ornl.gov/next-generation-stem-internship/"
+   },
+   "opening_date": {
+    "quote": "Summer 2027 applications are open through February 26, 2027.",
+    "url": "https://www.ornl.gov/next-generation-stem-internship/"
+   },
+   "deadline": {
+    "quote": "Summer 2027 applications are open through February 26, 2027.",
+    "url": "https://www.ornl.gov/next-generation-stem-internship/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Be a U.S. citizen or legal permanent resident at the time of application.",
+    "url": "https://www.ornl.gov/next-generation-stem-internship/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ornl-community-college-internship-program",
+  "programme_id": "internship-ornl-community-college-internship-program",
+  "official_url": "https://www.ornl.gov/internships/cci/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications close January 6, 2026 at 5 p.",
+    "url": "https://www.ornl.gov/internships/cci/"
+   },
+   "last_deadline": {
+    "quote": "Applications close January 6, 2026 at 5 p.",
+    "url": "https://www.ornl.gov/internships/cci/"
+   },
+   "programme_name": {
+    "quote": "ORNL: Community College Internship Program",
+    "url": "https://www.ornl.gov/internships/cci/"
+   },
+   "organizer": {
+    "quote": "Oak Ridge National Laboratory",
+    "url": "https://www.ornl.gov/internships/cci/"
+   },
+   "official_url": {
+    "quote": "https://www.ornl.gov/internships/cci/",
+    "url": "https://www.ornl.gov/internships/cci/"
+   },
+   "application_url": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/cci/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ornl-research-student-internships",
+  "programme_id": "internship-ornl-research-student-internships",
+  "official_url": "https://www.ornl.gov/internships/rsi/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Summer 2027 applications close February 25, 2027 at 11:59 p.",
+    "url": "https://www.ornl.gov/internships/rsi/"
+   },
+   "application": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/rsi/"
+   },
+   "application_url": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/rsi/"
+   },
+   "opening_date": {
+    "quote": "Summer 2027 applications close February 25, 2027 at 11:59 p.",
+    "url": "https://www.ornl.gov/internships/rsi/"
+   },
+   "deadline": {
+    "quote": "Summer 2027 applications close February 25, 2027 at 11:59 p.",
+    "url": "https://www.ornl.gov/internships/rsi/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "RSI offers flexible eligibility across academic levels, making it a distinctive pathway for students seeking direct entry into ORNL\u2019s research ecosystem.",
+    "url": "https://www.ornl.gov/internships/rsi/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ornl-office-of-science-graduate-student-research-scgsr-internship",
+  "programme_id": "internship-ornl-office-of-science-graduate-student-research-scgsr-internship",
+  "official_url": "https://www.ornl.gov/internships/scgsr/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Office of Science Graduate Student Research (SCGSR) program is a Department of Energy Office of Science initiative that supports dissertation-based doctoral students conducting part of their dissertation research at a DOE national laboratory.",
+    "url": "https://www.ornl.gov/internships/scgsr/"
+   },
+   "programme_name": {
+    "quote": "ORNL: Office of Science Graduate Student Research (SCGSR) Internship",
+    "url": "https://www.ornl.gov/internships/scgsr/"
+   },
+   "organizer": {
+    "quote": "Oak Ridge National Laboratory",
+    "url": "https://www.ornl.gov/internships/scgsr/"
+   },
+   "official_url": {
+    "quote": "https://www.ornl.gov/internships/scgsr/",
+    "url": "https://www.ornl.gov/internships/scgsr/"
+   },
+   "application_url": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/scgsr/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ornl-pathways-to-computing-internship-program",
+  "programme_id": "internship-ornl-pathways-to-computing-internship-program",
+  "official_url": "https://www.ornl.gov/internships/pcip/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Summer 2027 Applications close January 29, 2027.",
+    "url": "https://www.ornl.gov/internships/pcip/"
+   },
+   "application": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/pcip/"
+   },
+   "application_url": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/pcip/"
+   },
+   "opening_date": {
+    "quote": "Summer 2027 Applications close January 29, 2027.",
+    "url": "https://www.ornl.gov/internships/pcip/"
+   },
+   "deadline": {
+    "quote": "Summer 2027 Applications close January 29, 2027.",
+    "url": "https://www.ornl.gov/internships/pcip/"
+   },
+   "funding": {
+    "quote": "$750 weekly stipend.",
+    "url": "https://www.ornl.gov/internships/pcip/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "For questions about PCIP eligibility or the application process, email [email protected].",
+    "url": "https://www.ornl.gov/internships/pcip/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ornl-graduate-research-internships",
+  "programme_id": "internship-ornl-graduate-research-internships",
+  "official_url": "https://www.ornl.gov/internships/gro/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are reviewed on a rolling basis.",
+    "url": "https://www.ornl.gov/internships/gro/"
+   },
+   "application": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/gro/"
+   },
+   "application_url": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/gro/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "$3,800 monthly stipend.",
+    "url": "https://www.ornl.gov/internships/gro/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Participation requires active enrollment in a thesis- or dissertation-based graduate program, and research conducted at ORNL must directly support degree requirements.",
+    "url": "https://www.ornl.gov/internships/gro/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ornl-legal-internship-program",
+  "programme_id": "internship-ornl-legal-internship-program",
+  "official_url": "https://www.ornl.gov/internships/legal/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The internship provides exposure to a wide range of practice areas, including procurement, ethics, export control, data privacy, and labor and employment.",
+    "url": "https://www.ornl.gov/internships/legal/"
+   },
+   "programme_name": {
+    "quote": "ORNL Legal Internship Program",
+    "url": "https://www.ornl.gov/internships/legal/"
+   },
+   "organizer": {
+    "quote": "Oak Ridge National Laboratory",
+    "url": "https://www.ornl.gov/internships/legal/"
+   },
+   "official_url": {
+    "quote": "https://www.ornl.gov/internships/legal/",
+    "url": "https://www.ornl.gov/internships/legal/"
+   },
+   "application_url": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/legal/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ornl-technical-professional-internships",
+  "programme_id": "internship-ornl-technical-professional-internships",
+  "official_url": "https://www.ornl.gov/internships/tpi/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications close February 25, 2027, at 11:59 p.",
+    "url": "https://www.ornl.gov/internships/tpi/"
+   },
+   "application": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/tpi/"
+   },
+   "application_url": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/tpi/"
+   },
+   "opening_date": {
+    "quote": "Applications close February 25, 2027, at 11:59 p.",
+    "url": "https://www.ornl.gov/internships/tpi/"
+   },
+   "deadline": {
+    "quote": "Applications close February 25, 2027, at 11:59 p.",
+    "url": "https://www.ornl.gov/internships/tpi/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-ornl-career-accelerator-internship-programme",
+  "programme_id": "internship-ornl-career-accelerator-internship-programme",
+  "official_url": "https://www.ornl.gov/internships/ornl-career-accelerator/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Interns have opportunities to participate in volunteer programs and community engagement activities, reinforcing the connection between scientific innovation and public benefit.",
+    "url": "https://www.ornl.gov/internships/ornl-career-accelerator/"
+   },
+   "programme_name": {
+    "quote": "ORNL: Career Accelerator Internship Programme",
+    "url": "https://www.ornl.gov/internships/ornl-career-accelerator/"
+   },
+   "organizer": {
+    "quote": "Oak Ridge National Laboratory",
+    "url": "https://www.ornl.gov/internships/ornl-career-accelerator/"
+   },
+   "official_url": {
+    "quote": "https://www.ornl.gov/internships/ornl-career-accelerator/",
+    "url": "https://www.ornl.gov/internships/ornl-career-accelerator/"
+   },
+   "application_url": {
+    "quote": "Application Resources",
+    "url": "https://www.ornl.gov/internships/ornl-career-accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-jpl-summer-internship-program",
+  "programme_id": "internship-jpl-summer-internship-program",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "How to Apply. Click the \"Apply Now\" button below to fill out the online application.. Application Deadline: Friday, March 12, 2027 at 5 p.m.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program/"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://jpleducation-external.jpl.nasa.gov/student_application/?program=JPLSIP"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://jpleducation-external.jpl.nasa.gov/student_application/?program=JPLSIP"
+   },
+   "opening_date": {
+    "quote": "How to Apply. Click the \"Apply Now\" button below to fill out the online application.. Application Deadline: Friday, March 12, 2027 at 5 p.m.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program/"
+   },
+   "deadline": {
+    "quote": "How to Apply. Click the \"Apply Now\" button below to fill out the online application.. Application Deadline: Friday, March 12, 2027 at 5 p.m.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Open to U.S. citizens and lawful permanent residents (LPRs).",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-jpl-year-round-internship-program",
+  "programme_id": "internship-jpl-year-round-internship-program",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-year-round-internship-program/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Explore Programs & Apply.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-year-round-internship-program/"
+   },
+   "programme_name": {
+    "quote": "JPL Year-Round Internship Program",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-year-round-internship-program/"
+   },
+   "organizer": {
+    "quote": "NASA Jet Propulsion Laboratory",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-year-round-internship-program/"
+   },
+   "official_url": {
+    "quote": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-year-round-internship-program/",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-year-round-internship-program/"
+   },
+   "eligibility": {
+    "quote": "Open to students whose colleges and universities allow them to pursue off-campus, independent study during terms or semesters of the academic year as well as summers.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-year-round-internship-program/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://jpleducation-external.jpl.nasa.gov/student_application/?program=JPLYIP"
+   }
+  }
+ },
+ {
+  "source_id": "internship-jpl-visiting-student-research-program",
+  "programme_id": "internship-jpl-visiting-student-research-program",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-visiting-student-research-program/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "internship-jpl-student-independent-research-internship",
+  "programme_id": "internship-jpl-student-independent-research-internship",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "internship-jpl-nasa-community-college-aerospace-scholars",
+  "programme_id": "internship-jpl-nasa-community-college-aerospace-scholars",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "internship-md-anderson-mba-mha-summer-internship",
+  "programme_id": "internship-md-anderson-mba-mha-summer-internship",
+  "official_url": "https://www.mdanderson.org/education-training/continuing-education-professional-development/administrative-internships-fellowships/md-anderson-mba-mha-summer-internship.html",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications will be accepted through March 3, 2026 at 11:59pm cst.",
+    "url": "https://www.mdanderson.org/education-training/continuing-education-professional-development/administrative-internships-fellowships/md-anderson-mba-mha-summer-internship.html"
+   },
+   "last_deadline": {
+    "quote": "Applications will be accepted through March 3, 2026 at 11:59pm cst.",
+    "url": "https://www.mdanderson.org/education-training/continuing-education-professional-development/administrative-internships-fellowships/md-anderson-mba-mha-summer-internship.html"
+   },
+   "programme_name": {
+    "quote": "MD Anderson MBA/MHA Summer Internship",
+    "url": "https://www.mdanderson.org/education-training/continuing-education-professional-development/administrative-internships-fellowships/md-anderson-mba-mha-summer-internship.html"
+   },
+   "organizer": {
+    "quote": "MD Anderson Cancer Center",
+    "url": "https://www.mdanderson.org/education-training/continuing-education-professional-development/administrative-internships-fellowships/md-anderson-mba-mha-summer-internship.html"
+   },
+   "official_url": {
+    "quote": "https://www.mdanderson.org/education-training/continuing-education-professional-development/administrative-internships-fellowships/md-anderson-mba-mha-summer-internship.html",
+    "url": "https://www.mdanderson.org/education-training/continuing-education-professional-development/administrative-internships-fellowships/md-anderson-mba-mha-summer-internship.html"
+   },
+   "funding": {
+    "quote": "For a full time 12-week program, students will receive approximately $8,000 stipend minus taxes.",
+    "url": "https://www.mdanderson.org/education-training/continuing-education-professional-development/administrative-internships-fellowships/md-anderson-mba-mha-summer-internship.html"
+   },
+   "eligibility": {
+    "quote": "Applicants must be currently enrolled in an MBA or MHA program at one of the following universities and have completed the first year of their program (summer term after the first year of a two-year program).",
+    "url": "https://www.mdanderson.org/education-training/continuing-education-professional-development/administrative-internships-fellowships/md-anderson-mba-mha-summer-internship.html"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://trainees.mdanderson.org/register/?id=b5ac2de8-e522-4fb7-be29-b09aeaae1578&sys:app:position_ID_id=EDD0E6FE-2F7F-FECC-8084-F721DE1908E7&sys:app:app_psdept=e1c8c6e2-0ca3-4d78-8c95-ce6e550e0ebf&sys:app:app_faculty=clholladay&sys:app:app_title=Graduate%20Student&sys:app:app_requisition_num=710721-202211100830&sys:app:app_apply_form=e865b493-9c28-4d1b-ac94-1f13379f0f3d&sys:app:app_other_faculty1=&sys:app:app_pos_progname=81efe80c-3d35-4e53-9fdf-244e7df744a9&sys:app:app_is_program=1"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adobe-com-d063cf",
+  "programme_id": "internship_programmes-bench-www-adobe-com-d063cf",
+  "official_url": "https://www.adobe.com/careers/university.html",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-fbijobs-gov-d295b1",
+  "programme_id": "internship_programmes-bench-www-fbijobs-gov-d295b1",
+  "official_url": "https://www.fbijobs.gov/students-and-graduates",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications Are Closed.",
+    "url": "https://www.fbijobs.gov/students-and-graduates"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-si-edu-d84b4a",
+  "programme_id": "internship_programmes-bench-www-si-edu-d84b4a",
+  "official_url": "https://www.si.edu/ofi/intern",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unesco-org-f46be9",
+  "programme_id": "internship_programmes-bench-www-unesco-org-f46be9",
+  "official_url": "https://www.unesco.org/en/careers",
+  "checked_at": "2026-12-16T08:29:46+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
  }
 ]
