@@ -1352,5 +1352,96 @@
   "check_cadence": "weekly",
   "source_kind": "official",
   "region_hint": "India"
+ },
+ {
+  "source_id": "startup-venturewell",
+  "programme_id": "startup-venturewell",
+  "programme_name": "VentureWell",
+  "organizer": "VentureWell",
+  "official_url": "https://venturewell.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-south-park-commons",
+  "programme_id": "startup-south-park-commons",
+  "programme_name": "South Park Commons",
+  "organizer": "South Park Commons",
+  "official_url": "https://www.southparkcommons.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-meity-startup-hub",
+  "programme_id": "startup-meity-startup-hub",
+  "programme_name": "MeitY Startup Hub",
+  "organizer": "MeitY",
+  "official_url": "https://msh.meity.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-accel-atoms",
+  "programme_id": "startup-accel-atoms",
+  "programme_name": "Accel Atoms",
+  "organizer": "Accel",
+  "official_url": "https://atoms.accel.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-100x-vc",
+  "programme_id": "startup-100x-vc",
+  "programme_name": "100X.VC",
+  "organizer": "100X.VC",
+  "official_url": "https://www.100x.vc/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-tides-iit-roorkee",
+  "programme_id": "startup-tides-iit-roorkee",
+  "programme_name": "TIDES IIT Roorkee",
+  "organizer": "IIT Roorkee",
+  "official_url": "https://tides.iitr.ac.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-cie-iiit-hyderabad",
+  "programme_id": "startup-cie-iiit-hyderabad",
+  "programme_name": "CIE IIIT Hyderabad",
+  "organizer": "IIIT Hyderabad",
+  "official_url": "https://cie.iiit.ac.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "weekly",
+  "source_kind": "official",
+  "region_hint": "India"
  }
 ]

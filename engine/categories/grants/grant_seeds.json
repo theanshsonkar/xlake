@@ -2101,5 +2101,44 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-aps-travel-grants",
+  "programme_id": "grant-aps-travel-grants",
+  "programme_name": "APS Travel Grants",
+  "organizer": "American Physical Society",
+  "official_url": "https://www.aps.org/funding-recognition/travel-grants",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-processing-foundation-fellowships",
+  "programme_id": "grant-processing-foundation-fellowships",
+  "programme_name": "Processing Foundation Fellowships",
+  "organizer": "Processing Foundation",
+  "official_url": "https://processingfoundation.org/programs/fellowships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-open-phil-technical-ai-safety-rfp",
+  "programme_id": "grant-open-phil-technical-ai-safety-rfp",
+  "programme_name": "Request for Proposals: Technical AI Safety Research",
+  "organizer": "Open Philanthropy",
+  "official_url": "https://coefficientgiving.org/funds/navigating-transformative-ai/request-for-proposals-technical-ai-safety-research/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
  }
 ]
