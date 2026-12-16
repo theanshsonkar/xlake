@@ -43,6 +43,7 @@ from core.opportunity_text import (  # noqa: F401 - re-exported for existing cal
     detect_deadline_varies,
     detect_next_opening,
     detect_opens_pattern,
+    detect_stated_opening,
     is_quality_evidence,
     official_opening_quote,
     parse_date,
@@ -444,8 +445,10 @@ _HOP_NAME_STOPWORDS = {
 }
 
 
-def _hop_page_matches_seed(seed: Dict, hop_url: str, hop_text: str) -> bool:
-    """Return whether a same-origin hop is plausibly about the seed programme."""
+def _hop_page_matches_seed(seed: Dict, hop_url: str, hop_text: str, category: str = "") -> bool:
+    """Return whether a same-origin hop is plausibly about the seed programme: its text carries
+    most distinctive name words, or its URL is one of the programme's
+    (``deadline_followup.same_programme_url``, the one same-programme URL check)."""
     words = re.findall(r"[a-z0-9]{3,}", str(seed.get("programme_name", "")).casefold())
     distinctive = [word for word in words if word not in _HOP_NAME_STOPWORDS]
     if not distinctive:
@@ -460,18 +463,8 @@ def _hop_page_matches_seed(seed: Dict, hop_url: str, hop_text: str) -> bool:
     )
     if matched / len(set(distinctive)) >= 0.6:
         return True
-
-    seed_parts, hop_parts = urlparse(seed.get("official_url", "")), urlparse(hop_url or "")
-    if not seed_parts.hostname or not hop_parts.hostname:
-        return False
-    seed_path = (seed_parts.path or "/").rstrip("/")
-    hop_path = hop_parts.path or "/"
-    return (
-        seed_parts.hostname.casefold() == hop_parts.hostname.casefold()
-        and bool(seed_path)
-        and seed_path != "/"
-        and (hop_path == seed_path or hop_path.startswith(seed_path + "/"))
-    )
+    return followup.same_programme_url(hop_url, seed.get("official_url", ""), seed.get("programme_name", ""),
+                                       seed.get("organizer", ""), category)
 
 
 def _hop_links(html: str, base_url: str, limit: int = HOP_LINK_LIMIT) -> List[str]:
@@ -884,6 +877,8 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             windows.insert(0, min(future, key=lambda w: w["end"]))
     status = classify_status(text, windows, today, formal, resolved_apply)
     lexical_status, lexical_quote = _lexical_status(text, today) if status == "non_actionable" else (None, None)
+    if lexical_status == "opening_soon" and not opening_is_this_programmes(lexical_quote or "", seed):
+        lexical_status, lexical_quote = None, None  # another programme's or an event's opening
     if lexical_status:
         status = lexical_status
     # Explicit dated deadlines are still useful closed observations even where
@@ -929,6 +924,12 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             record["deadline"] = None
             lifecycle.initial(record, lifecycle.UNVERIFIED)
             _apply_enrichment(record, evidence, enriched, seed, resolved_apply, apply_link, None)
+            _set_cycle_patterns(record, text, seed["official_url"], today)
+            stated = stated_next_opening(text, seed, today) if config.next_cycle else None
+            if stated:
+                _mark_stated_upcoming(record, evidence, stated, seed["official_url"])
+                return record, _observation(seed, checked, "actionable",
+                                            "official page states the next opening", evidence)
             if config.next_cycle and seed.get("cycle_hint"):
                 # Curated recurring-cycle note: saveable as upcoming, never open.
                 record["programme_status"] = "upcoming"
@@ -938,6 +939,29 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
                 return record, _observation(seed, checked, "actionable", "recurring programme; curated cycle note", evidence)
             _mark_deadline_varies(record, text, seed["official_url"])
             return record, _observation(seed, checked, "needs_confirmation", "official formal programme page; current status or deadline is not stated", evidence)
+        if status == "closed" and not windows and lexical_quote and formal and evidence:
+            # "Applications are currently closed": no dated window. Kept as a closed row with
+            # the page's own next-cycle statements (core.cycles); a stated future opening of
+            # this programme makes it upcoming (observed, quoted), never open.
+            record_evidence = dict(evidence, **{
+                "programme_name": {"quote": seed["programme_name"], "url": seed["official_url"]},
+                "organizer": {"quote": seed["organizer"], "url": seed["official_url"]},
+                "official_url": {"quote": seed["official_url"], "url": seed["official_url"]},
+            })
+            record = _base(seed, checked, record_evidence, config)
+            record["programme_status"] = "closed"
+            record["application_url"] = resolved_apply
+            _set_cycle_patterns(record, text, seed["official_url"], today)
+            record["discontinued"] = enrich.is_discontinued(text)
+            lifecycle.initial(record, lifecycle.CLOSED)
+            _apply_enrichment(record, record_evidence, enriched, seed, resolved_apply, apply_link, None)
+            stated = stated_next_opening(text, seed, today) if config.next_cycle else None
+            if stated:
+                _mark_stated_upcoming(record, record_evidence, stated, seed["official_url"])
+                return record, _observation(seed, checked, "actionable",
+                                            "applications closed; official page states the next opening",
+                                            record_evidence)
+            return record, _observation(seed, checked, status, "official page says applications are closed", evidence)
         if status == "closed" and windows and config.next_cycle and formal:
             last_deadline = windows[0]["end"]
             if enrich.is_recurring_programme(text, last_deadline, today):
@@ -1017,11 +1041,13 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             opening_evidence = evidence.get("opening_date", {})
             deadline_quote = str(deadline_evidence.get("quote", ""))
             opening_quote = str(opening_evidence.get("quote", ""))
-            opening_signal = re.search(r"\b(?:open(?:ing)?|start(?:s|ed|ing)?|begin(?:s|ning)?)\b", opening_quote, re.I)
             if "deadline" in deadline_quote.lower():
                 parsed_date = record["opening_date"]
                 record["deadline"] = parsed_date
-                if not opening_signal:
+                # One date that the quote calls the deadline is an opening too only when the
+                # quote labels it as one ("When do applications open? ... The deadline is 20
+                # January 2027" states no opening date).
+                if not official_opening_quote(opening_quote, parsed_date):
                     record["opening_date"] = None
     international = _quote_with(text, ("worldwide", "international"), 3)
     if international:
@@ -1053,6 +1079,72 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     if status != "rolling":
         _mark_deadline_varies(record, text, seed["official_url"])
     return record, _observation(seed, checked, "actionable", "generic evidence-based applicant window", evidence)
+
+
+# A stated next opening must be about this programme's applications, not an event's.
+_STATED_EVENT = re.compile(r"\b(?:webinars?|info(?:rmation)?\s+sessions?|open\s+(?:days?|house)|workshops?|"
+                           r"exhibitions?|events?|conferences?|summits?|registration\s+for\s+the\s+(?:webinar|event))\b",
+                           re.I)
+# A named programme in a quote: capitalised words, then a programme noun ("the Summer School",
+# "the Young Leaders Fellowship"). A bare "fellowship applications" names no other programme.
+_NAMED_PROGRAMME = re.compile(r"((?:\b[A-Z][\w\-]*\s+){1,5})(?:Programm?e?s?|Fellowships?|Scholarships?|Awards?|Prizes?|"
+                              r"Schools?|Courses?|Internships?|Grants?|Competitions?|Challenges?|Accelerators?|"
+                              r"Bootcamps?)\b")
+_SENTENCE_START_WORDS = frozenset(("applications", "application", "the", "our", "this", "next", "new", "all"))
+
+
+def stated_next_opening(text: str, seed: Dict, today: date) -> Optional[Dict]:
+    """The page's year-bound statement of this programme's next opening
+    (``opportunity_text.detect_stated_opening``: "The application for the class of 2028-2029
+    will be open from April 2027") when that opening is still ahead, else None. Never an
+    event's or webinar's opening, and never one that names another programme: a quote with a
+    programme noun must carry a distinctive word of this programme's name."""
+    pattern = detect_stated_opening(text, seed["official_url"], today)
+    opening = lifecycle.stated_opening(pattern)
+    if not pattern or not opening or opening <= today:
+        return None
+    return pattern if opening_is_this_programmes(str(pattern.get("quote") or ""), seed) else None
+
+
+def opening_is_this_programmes(quote: str, seed: Dict) -> bool:
+    """An opening statement about this programme's applications: never an event's or a
+    webinar's, and a programme the quote names ("the Summer School") must be this one: one of
+    its capitalised words is a word of this programme's name or organiser."""
+    if _STATED_EVENT.search(quote):
+        return False
+    own = set(re.findall(r"[a-z0-9]+", "{} {}".format(seed.get("programme_name", ""),
+                                                      seed.get("organizer", "")).casefold()))
+    for match in _NAMED_PROGRAMME.finditer(quote):
+        words = [w.casefold() for w in re.findall(r"[\w\-]+", match.group(1))]
+        words = [w for w in words if w not in _SENTENCE_START_WORDS]
+        if words and not any(w in own for w in words):
+            return False
+    return True
+
+
+def _set_cycle_patterns(record: Dict, text: str, url: str, today: date) -> None:
+    """The page's own next-cycle statements (quoted) for ``core.cycles`` and lifecycle."""
+    opens = detect_next_opening(text, url, today)
+    if opens:
+        record["opens_pattern"] = opens
+    deadline_pattern = detect_deadline_pattern(text, url)
+    if deadline_pattern:
+        record["deadline_pattern"] = deadline_pattern
+
+
+def _mark_stated_upcoming(record: Dict, evidence: Dict, stated: Dict, url: str) -> None:
+    """An undated row whose official page states its next opening: upcoming (observed, the
+    statement quoted), no deadline and no opening day; lifecycle serves it as upcoming."""
+    record["opens_pattern"] = stated
+    record["programme_status"] = "upcoming"
+    record["deadline"] = None
+    record["opening_date"] = None
+    record["deadline_basis"] = "next_cycle"
+    record["next_cycle_hint"] = "opens {} {}".format(MONTHS[stated["month"] - 1], stated["year"])
+    evidence["next_opening"] = {"quote": stated["quote"], "url": url}
+    if "programme_status" not in evidence or not evidence.get("programme_status"):
+        evidence["programme_status"] = {"quote": stated["quote"], "url": url}
+    lifecycle.initial(record, lifecycle.UPCOMING)
 
 
 def _mark_deadline_varies(record: Dict, text: str, url: str) -> None:
@@ -3200,10 +3292,16 @@ def _promote_hop(seed: Dict, hop_record: Optional[Dict], hop_observation: Dict, 
     official_url with the page's quotes as evidence; None when the page states nothing
     usable. Open / rolling / opening-soon pages promote (``dated`` when a date backs them);
     a passed applicant deadline promotes a closed record, or the next cycle (upcoming with
-    ``last_deadline``) when the category tracks recurring programmes."""
+    ``last_deadline``) when the category tracks recurring programmes; so does a page that
+    states this programme's next opening month and year (``stated_next_opening``), dated or
+    not: upcoming, never open."""
     status = hop_record.get("programme_status") if hop_record else None
     dated = _has_dated_evidence(hop_record, hop_observation)
-    if status in ("open", "rolling", "opening_soon") or (status == "upcoming" and hop_record.get("last_deadline")):
+    stated_upcoming = (status == "upcoming" and hop_record.get("deadline_basis") == "next_cycle"
+                       and lifecycle.stated_opening(hop_record.get("opens_pattern")) is not None
+                       and "next_opening" in (hop_record.get("official_evidence") or {}))
+    if status in ("open", "rolling", "opening_soon") or (status == "upcoming" and hop_record.get("last_deadline")) \
+            or stated_upcoming:
         promoted = deepcopy(hop_record)
         promoted.update({
             "programme_id": seed["programme_id"],
@@ -3311,8 +3409,8 @@ def _date_followup(seed: Dict, html: str, base_url: str, record: Optional[Dict],
                                                      seed.get("organizer", ""))):
                 continue
         elif not (followup.names_programme(hop_html, hop_url, seed.get("programme_name", ""), seed.get("organizer", ""),
-                                           seed.get("official_url", ""))
-                  and _hop_page_matches_seed(seed, hop_url, hop_html)):
+                                           seed.get("official_url", ""), config.category)
+                  and _hop_page_matches_seed(seed, hop_url, hop_html, config.category)):
             continue
         promoted = _page_dates(seed, hop_url, hop_html, hop_final_url, checked_value, config)
         if not promoted or (is_pdf and not promoted[2]):
@@ -3378,14 +3476,15 @@ def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Option
             if fetched is _HOP_CAPPED:
                 break
             hop_html, hop_final_url = fetched
-            if not hop_html or not _hop_page_matches_seed(seed, hop_url, hop_html):
+            if not hop_html or not _hop_page_matches_seed(seed, hop_url, hop_html, config.category):
                 continue
             hop_text, hop_links = _text(hop_html)
             pending_facts.append((hop_url, enrich.enrich_fields(hop_html, hop_text, hop_url, hop_final_url, hop_links)))
         except Exception:
             continue
         if not dated and followup.names_programme(hop_html, hop_url, seed.get("programme_name", ""),
-                                                  seed.get("organizer", ""), seed.get("official_url", "")):
+                                                  seed.get("organizer", ""), seed.get("official_url", ""),
+                                                  config.category):
             # An info page about this programme read for facts may state the dates too (e.g.
             # an "Application information" page): no extra request, same promotion rules.
             promoted = _page_dates(seed, hop_url, hop_html, hop_final_url, checked_value, config)

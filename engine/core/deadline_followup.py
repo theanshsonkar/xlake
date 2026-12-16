@@ -21,7 +21,8 @@ whether a page is about the programme, and when a row is due again.
 - ``names_programme``: the page's title, og:title or first h1 carries a distinctive word of
   the programme's name, or the page sits under the official page's own path on the same host,
   or its last path segment extends the official page's own slug of two or more words
-  ("/research-fellowships" -> "/research-fellowships-faq").
+  ("/research-fellowships" -> "/research-fellowships-faq"), or the host is the programme's own
+  site (``core.programme_site``): ``same_programme_url``.
 - ``due`` / ``next_record``: per-row retry state. Found -> read again next day (the row's
   dates stay confirmed); nothing found -> ``NOT_FOUND_DAYS``; a failed or refused read ->
   1 day doubling up to ``FAILED_MAX_DAYS``. A failed read never closes or changes anything.
@@ -36,6 +37,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import unquote, urljoin, urlsplit
 
 from core import official_link as ol
+from core import programme_site
 from core.reu_leads import is_bad_path
 
 DATE_PAGES = 2            # date pages read per row and read
@@ -256,10 +258,23 @@ def _under(url: str, official_url: str) -> bool:
             and ((a.path or "/") == root or (a.path or "/").startswith(root + "/")))
 
 
-def names_programme(page: str, url: str, name: str, organiser: str, official_url: str) -> bool:
-    """The page is about this programme: its title / og:title / h1 carries a distinctive name
-    word, or it sits under the official page's own path on the same host."""
+def same_programme_url(url: str, official_url: str, name: str = "", organiser: str = "",
+                       category: str = "") -> bool:
+    """The URL alone shows a page of this programme: under the official page's own path on the
+    same host, a sibling page extending its slug (``_sibling_slug``), or any page of a host that
+    is the programme's own site (``core.programme_site``, e.g. master-cne.eu). The one
+    same-programme URL check of the follow-up and the info hops."""
     if _under(url, official_url) or _sibling_slug(url, official_url):
+        return True
+    return (bool(_host(url)) and _host(url) == _host(official_url)
+            and programme_site.is_programme_site(official_url, name, organiser, category))
+
+
+def names_programme(page: str, url: str, name: str, organiser: str, official_url: str,
+                    category: str = "") -> bool:
+    """The page is about this programme: its title / og:title / h1 carries a distinctive name
+    word, or its URL is one of the programme's (``same_programme_url``)."""
+    if same_programme_url(url, official_url, name, organiser, category):
         return True
     words = set(_WORD.findall(page_heads(page).casefold()))
     return any(t in words for t in name_tokens(name, organiser))
