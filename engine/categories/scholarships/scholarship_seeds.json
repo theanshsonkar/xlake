@@ -12756,5 +12756,18 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-in-amazon-future-engineer-india",
+  "programme_id": "scholarship-in-amazon-future-engineer-india",
+  "programme_name": "Amazon Future Engineer India",
+  "organizer": "Amazon",
+  "official_url": "https://www.amazonfutureengineer.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
  }
 ]

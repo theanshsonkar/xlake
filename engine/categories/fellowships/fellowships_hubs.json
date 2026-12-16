@@ -4781,5 +4781,29 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "New Zealand"
+  },
+  {
+    "source_id": "fellowship-in-google-women-engineers-programme",
+    "programme_id": "fellowship-in-google-women-engineers-programme",
+    "programme_name": "Google Women Engineers (WE) Programme",
+    "organizer": "TalentSprint with Google",
+    "official_url": "https://we.talentsprint.com/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-in-de-shaw-ascend-educare",
+    "programme_id": "fellowship-in-de-shaw-ascend-educare",
+    "programme_name": "D. E. Shaw Ascend Educare",
+    "organizer": "D. E. Shaw India",
+    "official_url": "https://www.deshawindia.com/ascend-educare",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
   }
 ]

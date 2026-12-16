@@ -2130,5 +2130,89 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "UK"
+  },
+  {
+    "source_id": "internship-in-cisco-apprenticeship-programme",
+    "programme_id": "internship-in-cisco-apprenticeship-programme",
+    "programme_name": "Cisco Apprenticeship Programme India",
+    "organizer": "Cisco",
+    "official_url": "https://careers.cisco.com/global/en/india/etr/apprenticeships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-cisco-women-internship-programme",
+    "programme_id": "internship-in-cisco-women-internship-programme",
+    "programme_name": "Cisco Women Internship Program India",
+    "organizer": "Cisco",
+    "official_url": "https://careers.cisco.com/global/en/india/cwip",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-intuit-internship-and-co-op-bangalore",
+    "programme_id": "internship-in-intuit-internship-and-co-op-bangalore",
+    "programme_name": "Intuit Internship and Co-op Program Bangalore",
+    "organizer": "Intuit",
+    "official_url": "https://www.intuit.com/in/careers/internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-zoho-schools-of-learning",
+    "programme_id": "internship-in-zoho-schools-of-learning",
+    "programme_name": "Zoho Schools of Learning Programme",
+    "organizer": "Zoho",
+    "official_url": "https://www.zohoschools.com/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-fossee-semester-long-internship-2026",
+    "programme_id": "internship-in-fossee-semester-long-internship-2026",
+    "programme_name": "FOSSEE Semester Long Internship 2026",
+    "organizer": "FOSSEE, IIT Bombay",
+    "official_url": "https://fossee.in/semester-internship/2026",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-qualcomm-india-internships",
+    "programme_id": "internship-in-qualcomm-india-internships",
+    "programme_name": "Qualcomm India Internships and Early Career Opportunities",
+    "organizer": "Qualcomm",
+    "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/india",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-in-goldman-sachs-india-summer-analyst-program",
+    "programme_id": "internship-in-goldman-sachs-india-summer-analyst-program",
+    "programme_name": "Goldman Sachs India Summer Analyst Program",
+    "organizer": "Goldman Sachs",
+    "official_url": "https://www.goldmansachs.com/careers/students/programs-and-internships/india/summer-analyst-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
   }
 ]
