@@ -4529,5 +4529,149 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-presidential-innovation-fellows",
+    "programme_id": "fellowship-presidential-innovation-fellows",
+    "programme_name": "Presidential Innovation Fellows Program",
+    "organizer": "U.S. General Services Administration",
+    "official_url": "https://presidentialinnovationfellows.gov/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-noaa-educational-partnership-program-msi",
+    "programme_id": "fellowship-noaa-educational-partnership-program-msi",
+    "programme_name": "NOAA Educational Partnership Program with Minority Serving Institutions (EPP/MSI)",
+    "organizer": "NOAA Office of Education",
+    "official_url": "https://www.noaa.gov/office-education/epp-msi",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-ssrc-dissertation-fellowships",
+    "programme_id": "fellowship-ssrc-dissertation-fellowships",
+    "programme_name": "SSRC Fellowships and Grants",
+    "organizer": "Social Science Research Council",
+    "official_url": "https://www.ssrc.org/fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-james-madison-fellowship",
+    "programme_id": "fellowship-james-madison-fellowship",
+    "programme_name": "James Madison Fellowship",
+    "organizer": "James Madison Memorial Fellowship Foundation",
+    "official_url": "https://www.jamesmadison.gov/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nih-f30-md-phd-fellowship",
+    "programme_id": "fellowship-nih-f30-md-phd-fellowship",
+    "programme_name": "NIH F30 Fellowship for MD/PhD and Other Dual-Doctoral Degree Students",
+    "organizer": "National Institutes of Health",
+    "official_url": "https://researchtraining.nih.gov/programs/fellowships/F30",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nih-k99-pathway-to-independence",
+    "programme_id": "fellowship-nih-k99-pathway-to-independence",
+    "programme_name": "NIH Pathway to Independence Award (K99/R00)",
+    "organizer": "National Institutes of Health",
+    "official_url": "https://researchtraining.nih.gov/programs/career-development/K99-R00",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-report-for-america",
+    "programme_id": "fellowship-report-for-america",
+    "programme_name": "Report for America Program",
+    "organizer": "The GroundTruth Project",
+    "official_url": "https://www.reportforamerica.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-ire-fellowships",
+    "programme_id": "fellowship-ire-fellowships",
+    "programme_name": "IRE Fellowships",
+    "organizer": "Investigative Reporters and Editors",
+    "official_url": "https://www.ire.org/training/fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-naed-spencer-dissertation-fellowship",
+    "programme_id": "fellowship-naed-spencer-dissertation-fellowship",
+    "programme_name": "NAEd/Spencer Dissertation Fellowship",
+    "organizer": "National Academy of Education",
+    "official_url": "https://naeducation.org/naed-spencer-dissertation-fellowship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-boren-scholarships-apply",
+    "programme_id": "fellowship-boren-scholarships-apply",
+    "programme_name": "Boren Scholarships",
+    "organizer": "National Security Education Program",
+    "official_url": "https://www.borenawards.org/application-instructions-boren-scholarships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nasa-finesst-roses-graduate-student-research",
+    "programme_id": "fellowship-nasa-finesst-roses-graduate-student-research",
+    "programme_name": "NASA FINESST Graduate Student Research Program",
+    "organizer": "NASA Science Mission Directorate",
+    "official_url": "https://science.nasa.gov/researchers/solicitations/roses-2025/amendment-52-nasa-smd-graduate-student-research-solicitation-future-investigators-in-nasa-earth-and-space-science-and-technology/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-americorps-nccc-corps",
+    "programme_id": "fellowship-americorps-nccc-corps",
+    "programme_name": "AmeriCorps NCCC Program",
+    "organizer": "AmeriCorps",
+    "official_url": "https://www.americorps.gov/serve/americorps/americorps-nccc",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
   }
 ]

@@ -11482,5 +11482,200 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-questbridge-college-prep-scholars",
+  "programme_id": "scholarship-questbridge-college-prep-scholars",
+  "programme_name": "QuestBridge College Prep Scholars Program",
+  "organizer": "QuestBridge",
+  "official_url": "https://www.questbridge.org/high-school-students/college-prep-scholars",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-burger-king-scholars",
+  "programme_id": "scholarship-burger-king-scholars",
+  "programme_name": "Burger King Scholars Program",
+  "organizer": "Burger King McLamore Foundation",
+  "official_url": "https://burgerking.scholarsapply.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-apiasf-scholarships",
+  "programme_id": "scholarship-apiasf-scholarships",
+  "programme_name": "APIA Scholars Scholarships",
+  "organizer": "APIA Scholars",
+  "official_url": "https://www.apiascholars.org/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-acmw-scholarships",
+  "programme_id": "scholarship-acmw-scholarships",
+  "programme_name": "ACM-W Scholarships",
+  "organizer": "ACM Women's Council",
+  "official_url": "https://women.acm.org/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-jacl-national-scholarship",
+  "programme_id": "scholarship-jacl-national-scholarship",
+  "programme_name": "JACL National Scholarship",
+  "organizer": "Japanese American Citizens League",
+  "official_url": "https://jacl.org/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-national-scholastic-art-writing-awards",
+  "programme_id": "scholarship-national-scholastic-art-writing-awards",
+  "programme_name": "Scholastic Art & Writing Awards",
+  "organizer": "Alliance for Young Artists & Writers",
+  "official_url": "https://www.artandwriting.org/awards/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-american-society-of-civil-engineers-scholarships",
+  "programme_id": "scholarship-american-society-of-civil-engineers-scholarships",
+  "programme_name": "ASCE Scholarships",
+  "organizer": "American Society of Civil Engineers",
+  "official_url": "https://www.asce.org/career-growth/awards-and-honors/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asian-pacific-fund-scholarships",
+  "programme_id": "scholarship-asian-pacific-fund-scholarships",
+  "programme_name": "Asian Pacific Fund Scholarships",
+  "organizer": "Asian Pacific Fund",
+  "official_url": "https://www.asianpacificfund.org/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-national-press-club-scholarships",
+  "programme_id": "scholarship-national-press-club-scholarships",
+  "programme_name": "National Press Club Scholarships",
+  "organizer": "National Press Club Journalism Institute",
+  "official_url": "https://www.press.org/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-folds-of-honor-scholarships",
+  "programme_id": "scholarship-folds-of-honor-scholarships",
+  "programme_name": "Folds of Honor Scholarships",
+  "organizer": "Folds of Honor Foundation",
+  "official_url": "https://www.foldsofhonor.org/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-aaja-scholarships",
+  "programme_id": "scholarship-aaja-scholarships",
+  "programme_name": "AAJA Scholarships and Internships",
+  "organizer": "Asian American Journalists Association",
+  "official_url": "https://www.aaja.org/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-fisher-house-foundation-scholarship-programs",
+  "programme_id": "scholarship-fisher-house-foundation-scholarship-programs",
+  "programme_name": "Fisher House Foundation Scholarship Programs",
+  "organizer": "Fisher House Foundation",
+  "official_url": "https://www.militaryscholar.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asme-scholarships-high-school-seniors",
+  "programme_id": "scholarship-asme-scholarships-high-school-seniors",
+  "programme_name": "ASME Scholarships (High School Seniors)",
+  "organizer": "American Society of Mechanical Engineers",
+  "official_url": "https://www.asme.org/asme-programs/students-and-faculty/scholarships/available-high-school-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ans-incoming-freshman-scholarship",
+  "programme_id": "scholarship-ans-incoming-freshman-scholarship",
+  "programme_name": "ANS Incoming Freshman Scholarship",
+  "organizer": "American Nuclear Society",
+  "official_url": "https://www.ans.org/scholarships/freshman/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-pat-tillman-scholars",
+  "programme_id": "scholarship-pat-tillman-scholars",
+  "programme_name": "Tillman Scholars Program",
+  "organizer": "Pat Tillman Foundation",
+  "official_url": "https://pattillmanfoundation.org/eligibility-and-compensation/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
  }
 ]

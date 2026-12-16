@@ -1409,5 +1409,654 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "India"
+  },
+  {
+    "source_id": "internship-goldman-sachs-americas-summer-analyst-program",
+    "programme_id": "internship-goldman-sachs-americas-summer-analyst-program",
+    "programme_name": "Goldman Sachs Americas Summer Analyst Program",
+    "organizer": "Goldman Sachs",
+    "official_url": "https://www.goldmansachs.com/careers/students/programs-and-internships/americas/2027-summer-analyst-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-citi-internships",
+    "programme_id": "internship-citi-internships",
+    "programme_name": "Citi Internships",
+    "organizer": "Citi",
+    "official_url": "https://jobs.citi.com/early-career-programs-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-citi-pre-internships",
+    "programme_id": "internship-citi-pre-internships",
+    "programme_name": "Citi Pre-Internships",
+    "organizer": "Citi",
+    "official_url": "https://jobs.citi.com/early-career-programs-pre-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-google-business-internships",
+    "programme_id": "internship-google-business-internships",
+    "programme_name": "Google Business Internships",
+    "organizer": "Google",
+    "official_url": "https://careers.google.com/students/business-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-microsoft-university-internships",
+    "programme_id": "internship-microsoft-university-internships",
+    "programme_name": "Microsoft University Internships",
+    "organizer": "Microsoft",
+    "official_url": "https://careers.microsoft.com/v2/global/en/universityinternship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-microsoft-discovery-program",
+    "programme_id": "internship-microsoft-discovery-program",
+    "programme_name": "Microsoft Discovery Program",
+    "organizer": "Microsoft",
+    "official_url": "https://careers.microsoft.com/v2/global/en/discoveryprogram",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-pnnl-wdts-internships",
+    "programme_id": "internship-pnnl-wdts-internships",
+    "programme_name": "PNNL WDTS Internships",
+    "organizer": "Pacific Northwest National Laboratory",
+    "official_url": "https://www.pnnl.gov/wdts-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-pnnl-project-interns",
+    "programme_id": "internship-pnnl-project-interns",
+    "programme_name": "PNNL Project Intern Program",
+    "organizer": "Pacific Northwest National Laboratory",
+    "official_url": "https://www.pnnl.gov/project-interns",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-pnnl-energy-and-environment-internship-program",
+    "programme_id": "internship-pnnl-energy-and-environment-internship-program",
+    "programme_name": "PNNL Energy and Environment Internship Program",
+    "organizer": "Pacific Northwest National Laboratory",
+    "official_url": "https://www.pnnl.gov/energy-and-environment-internship-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-pnnl-business-intern",
+    "programme_id": "internship-pnnl-business-intern",
+    "programme_name": "PNNL Business Internship Program",
+    "organizer": "Pacific Northwest National Laboratory",
+    "official_url": "https://www.pnnl.gov/business-intern",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-lanl-undergraduate-student-programs",
+    "programme_id": "internship-lanl-undergraduate-student-programs",
+    "programme_name": "LANL Undergraduate Student Programs",
+    "organizer": "Los Alamos National Laboratory",
+    "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-lanl-graduate-student-programs",
+    "programme_id": "internship-lanl-graduate-student-programs",
+    "programme_name": "LANL Graduate Student Programs",
+    "organizer": "Los Alamos National Laboratory",
+    "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/graduate",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-lanl-internships",
+    "programme_id": "internship-lanl-internships",
+    "programme_name": "LANL Internships",
+    "organizer": "Los Alamos National Laboratory",
+    "official_url": "https://www.lanl.gov/engage/collaboration/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-lanl-summer-schools",
+    "programme_id": "internship-lanl-summer-schools",
+    "programme_name": "LANL Summer Schools",
+    "organizer": "Los Alamos National Laboratory",
+    "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-bnl-college-students",
+    "programme_id": "internship-bnl-college-students",
+    "programme_name": "Brookhaven Lab Programs for College Students",
+    "organizer": "Brookhaven National Laboratory",
+    "official_url": "https://www.bnl.gov/education/college-students.php",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-slac-summer-internship-program",
+    "programme_id": "internship-slac-summer-internship-program",
+    "programme_name": "SLAC Summer Internship Program",
+    "organizer": "SLAC National Accelerator Laboratory",
+    "official_url": "https://careers.slac.stanford.edu/slac-summer-internship-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-slac-suli",
+    "programme_id": "internship-slac-suli",
+    "programme_name": "SLAC Science Undergraduate Laboratory Internship (SULI)",
+    "organizer": "SLAC National Accelerator Laboratory",
+    "official_url": "https://careers.slac.stanford.edu/science-undergraduate-laboratory-internship-suli-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-slac-star-program",
+    "programme_id": "internship-slac-star-program",
+    "programme_name": "SLAC STEM Teacher and Researcher (STAR) Program",
+    "organizer": "SLAC National Accelerator Laboratory",
+    "official_url": "https://careers.slac.stanford.edu/stem-teacher-and-researcher-star-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-slac-lcls-internships",
+    "programme_id": "internship-slac-lcls-internships",
+    "programme_name": "LCLS Summer Internships",
+    "organizer": "SLAC National Accelerator Laboratory",
+    "official_url": "https://lcls.slac.stanford.edu/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ames-student-opportunities",
+    "programme_id": "internship-ames-student-opportunities",
+    "programme_name": "Ames National Laboratory Student Programs",
+    "organizer": "Ames National Laboratory",
+    "official_url": "https://www.ameslab.gov/education-programs/student-opportunities",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-barclays-summer-analyst",
+    "programme_id": "internship-barclays-summer-analyst",
+    "programme_name": "Barclays Summer Internship Programmes",
+    "organizer": "Barclays",
+    "official_url": "https://search.jobs.barclays/early-careers",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-deutsche-bank-summer-internship",
+    "programme_id": "internship-deutsche-bank-summer-internship",
+    "programme_name": "Deutsche Bank Internship Programs",
+    "organizer": "Deutsche Bank",
+    "official_url": "https://careers.db.com/students-graduates/index",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-evercore-summer-analyst",
+    "programme_id": "internship-evercore-summer-analyst",
+    "programme_name": "Evercore Summer Analyst Program",
+    "organizer": "Evercore",
+    "official_url": "https://www.evercore.com/careers/students-graduates/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-blackrock-summer-internship",
+    "programme_id": "internship-blackrock-summer-internship",
+    "programme_name": "BlackRock Summer Internship Program",
+    "organizer": "BlackRock",
+    "official_url": "https://careers.blackrock.com/early-careers",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-mastercard-internships",
+    "programme_id": "internship-mastercard-internships",
+    "programme_name": "Mastercard Internships",
+    "organizer": "Mastercard",
+    "official_url": "https://careers.mastercard.com/us/en/students",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-deloitte-internships",
+    "programme_id": "internship-deloitte-internships",
+    "programme_name": "Deloitte Internships",
+    "organizer": "Deloitte",
+    "official_url": "https://www.deloitte.com/us/en/careers/students.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-stripe-internships",
+    "programme_id": "internship-stripe-internships",
+    "programme_name": "Stripe University Internships",
+    "organizer": "Stripe",
+    "official_url": "https://stripe.com/jobs/university",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-databricks-internships",
+    "programme_id": "internship-databricks-internships",
+    "programme_name": "Databricks Internships and Early Careers Program",
+    "organizer": "Databricks",
+    "official_url": "https://www.databricks.com/company/careers/university-recruiting",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-general-motors-internships",
+    "programme_id": "internship-general-motors-internships",
+    "programme_name": "GM Internships",
+    "organizer": "General Motors",
+    "official_url": "https://search-careers.gm.com/en/early-careers/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-oracle-university-internships",
+    "programme_id": "internship-oracle-university-internships",
+    "programme_name": "Oracle University Internships",
+    "organizer": "Oracle",
+    "official_url": "https://www.oracle.com/careers/students-grads/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nasa-jpl-internships",
+    "programme_id": "internship-nasa-jpl-internships",
+    "programme_name": "JPL Internships",
+    "organizer": "NASA Jet Propulsion Laboratory",
+    "official_url": "https://www.jpl.nasa.gov/edu/internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpmorgan-markets-internship",
+    "programme_id": "internship-jpmorgan-markets-internship",
+    "programme_name": "J.P. Morgan Markets Internship",
+    "organizer": "J.P. Morgan",
+    "official_url": "https://careers.jpmorgan.com/us/en/students/programs/markets-summer-analyst",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpmorgan-asset-management-internship",
+    "programme_id": "internship-jpmorgan-asset-management-internship",
+    "programme_name": "J.P. Morgan Asset Management Internship",
+    "organizer": "J.P. Morgan",
+    "official_url": "https://careers.jpmorgan.com/global/en/students/programs/asset-management-summer-analyst",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpmorgan-securities-services-leadership-program",
+    "programme_id": "internship-jpmorgan-securities-services-leadership-program",
+    "programme_name": "J.P. Morgan Securities Services Leadership Program",
+    "organizer": "J.P. Morgan",
+    "official_url": "https://careers.jpmorgan.com/us/en/students/programs/sslp-summer-analyst",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpmorgan-chase-leadership-development-program",
+    "programme_id": "internship-jpmorgan-chase-leadership-development-program",
+    "programme_name": "J.P. Morgan Chase Leadership Development Program",
+    "organizer": "J.P. Morgan",
+    "official_url": "https://careers.jpmorgan.com/us/en/students/programs/cl-summer-analyst",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpmorgan-investment-banking-analyst-internship",
+    "programme_id": "internship-jpmorgan-investment-banking-analyst-internship",
+    "programme_name": "J.P. Morgan Investment Banking Analyst Internship",
+    "organizer": "J.P. Morgan",
+    "official_url": "https://careers.jpmorgan.com/us/en/students/programs/investment-banking-summer-analyst",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpmorgan-operations-analyst-program",
+    "programme_id": "internship-jpmorgan-operations-analyst-program",
+    "programme_name": "J.P. Morgan Operations Analyst Program",
+    "organizer": "J.P. Morgan",
+    "official_url": "https://careers.jpmorgan.com/us/en/students/programs/oap-summer-analyst",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpmorgan-global-private-bank-internship",
+    "programme_id": "internship-jpmorgan-global-private-bank-internship",
+    "programme_name": "J.P. Morgan Global Private Bank Internship",
+    "organizer": "J.P. Morgan",
+    "official_url": "https://careers.jpmorgan.com/us/en/students/programs/wealth-management-summer-analyst",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpmorgan-payments-internship",
+    "programme_id": "internship-jpmorgan-payments-internship",
+    "programme_name": "J.P. Morgan Payments Internship",
+    "organizer": "J.P. Morgan",
+    "official_url": "https://careers.jpmorgan.com/us/en/students/programs/payments-summer",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpmorgan-commercial-real-estate-summer-analyst",
+    "programme_id": "internship-jpmorgan-commercial-real-estate-summer-analyst",
+    "programme_name": "J.P. Morgan Commercial Real Estate Summer Analyst",
+    "organizer": "J.P. Morgan",
+    "official_url": "https://careers.jpmorgan.com/global/en/students/programs/cre-summer",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpmorgan-commercial-and-specialized-industries-program",
+    "programme_id": "internship-jpmorgan-commercial-and-specialized-industries-program",
+    "programme_name": "J.P. Morgan Commercial & Specialized Industries Program",
+    "organizer": "J.P. Morgan",
+    "official_url": "https://careers.jpmorgan.com/global/en/students/programs/mmbsi-summer",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-draper-scholars-program",
+    "programme_id": "internship-draper-scholars-program",
+    "programme_name": "Draper Scholars Program",
+    "organizer": "Draper",
+    "official_url": "https://www.draper.com/education-programs/draper-scholars-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-undergraduate-student-opportunities",
+    "programme_id": "internship-ornl-undergraduate-student-opportunities",
+    "programme_name": "ORNL Undergraduate Internship Programs",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/undergraduates/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-recent-graduates-internships",
+    "programme_id": "internship-ornl-recent-graduates-internships",
+    "programme_name": "ORNL Recent Graduates Internships",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/recent-graduates/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nasa-internship-programs",
+    "programme_id": "internship-nasa-internship-programs",
+    "programme_name": "NASA Internship Programs (OSTEM and Pathways)",
+    "organizer": "NASA",
+    "official_url": "https://www.nasa.gov/learning-resources/internship-programs/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nasa-gsfc-etd-internships",
+    "programme_id": "internship-nasa-gsfc-etd-internships",
+    "programme_name": "NASA Goddard Engineering Technology Directorate Internships",
+    "organizer": "NASA Goddard Space Flight Center",
+    "official_url": "https://etd.gsfc.nasa.gov/careers/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-smithsonian-science-fellowships-and-internships",
+    "programme_id": "internship-smithsonian-science-fellowships-and-internships",
+    "programme_name": "Smithsonian Science Fellowships and Internships",
+    "organizer": "Smithsonian Institution",
+    "official_url": "https://science.si.edu/fellowships-and-internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-smithsonian-libraries-internships-and-fellowships",
+    "programme_id": "internship-smithsonian-libraries-internships-and-fellowships",
+    "programme_name": "Smithsonian Libraries and Archives Internships and Fellowships",
+    "organizer": "Smithsonian Libraries and Archives",
+    "official_url": "https://library.si.edu/internships-and-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+
+  {
+    "source_id": "internship-wells-fargo-early-careers-finance-internship",
+    "programme_id": "internship-wells-fargo-early-careers-finance-internship",
+    "programme_name": "Wells Fargo Finance Summer Internship",
+    "organizer": "Wells Fargo",
+    "official_url": "https://www.wellsfargojobs.com/en/early-careers/undergraduate-programs/finance/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-wells-fargo-early-careers-consumer-banking-internship",
+    "programme_id": "internship-wells-fargo-early-careers-consumer-banking-internship",
+    "programme_name": "Wells Fargo Consumer Banking and Lending Summer Internship",
+    "organizer": "Wells Fargo",
+    "official_url": "https://www.wellsfargojobs.com/en/early-careers/undergraduate-programs/consumer-banking-and-lending/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ubs-tomorrows-talent-spring-insight",
+    "programme_id": "internship-ubs-tomorrows-talent-spring-insight",
+    "programme_name": "UBS Tomorrow's Talent (Spring Insight) Program",
+    "organizer": "UBS",
+    "official_url": "https://www.ubs.com/global/en/careers/early-careers/tomorrows-talent-program.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nasa-pathways-careers",
+    "programme_id": "internship-nasa-pathways-careers",
+    "programme_name": "NASA Pathways Programs",
+    "organizer": "NASA",
+    "official_url": "https://www.nasa.gov/careers/pathways/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-pnnl-utep-students",
+    "programme_id": "internship-pnnl-utep-students",
+    "programme_name": "PNNL University Teaming for Energy Programs (UTEP) Students",
+    "organizer": "Pacific Northwest National Laboratory",
+    "official_url": "https://www.pnnl.gov/projects/utep/students",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-epa-student-opportunities",
+    "programme_id": "internship-epa-student-opportunities",
+    "programme_name": "EPA Student Internship Programs",
+    "organizer": "U.S. Environmental Protection Agency",
+    "official_url": "https://www.epa.gov/careers/student-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
   }
 ]

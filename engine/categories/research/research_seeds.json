@@ -4055,5 +4055,473 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India"
+ },
+ {
+  "source_id": "research-amgen-scholars-stanford",
+  "programme_id": "research-amgen-scholars-stanford",
+  "programme_name": "Amgen Scholars Program at Stanford",
+  "organizer": "Stanford University",
+  "official_url": "https://amgenscholars.com/programs/stanford-university/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-amgen-scholars-harvard-hms",
+  "programme_id": "research-amgen-scholars-harvard-hms",
+  "programme_name": "Amgen Scholars Program at Harvard / HMS",
+  "organizer": "Harvard University",
+  "official_url": "https://amgenscholars.com/programs/harvard-university/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-amgen-scholars-yale",
+  "programme_id": "research-amgen-scholars-yale",
+  "programme_name": "Amgen Scholars Program at Yale",
+  "organizer": "Yale University",
+  "official_url": "https://amgenscholars.com/programs/yale-university/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-amgen-scholars-wustl",
+  "programme_id": "research-amgen-scholars-wustl",
+  "programme_name": "Amgen Scholars Program at Washington University in St. Louis",
+  "organizer": "WashU",
+  "official_url": "https://amgenscholars.com/programs/washington-university-in-st-louis/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-amgen-scholars-columbia",
+  "programme_id": "research-amgen-scholars-columbia",
+  "programme_name": "Amgen Scholars Program at Columbia",
+  "organizer": "Columbia University",
+  "official_url": "https://amgenscholars.com/programs/columbia-university/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-amgen-scholars-nih",
+  "programme_id": "research-amgen-scholars-nih",
+  "programme_name": "Amgen Scholars Program at NIH",
+  "organizer": "NIH",
+  "official_url": "https://amgenscholars.com/programs/national-institutes-of-health/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-nsf-reu-sites",
+  "programme_id": "research-nsf-reu-sites",
+  "programme_name": "NSF Research Experiences for Undergraduates",
+  "organizer": "National Science Foundation",
+  "official_url": "https://www.nsf.gov/funding/opportunities/reu-research-experiences-undergraduates",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-illinois-summer-research-program",
+  "programme_id": "research-illinois-summer-research-program",
+  "programme_name": "Illinois Summer Research Program (ISRP)",
+  "organizer": "University of Illinois Urbana-Champaign",
+  "official_url": "https://grad.illinois.edu/diversity/srop",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-mayo-clinic-nusurf",
+  "programme_id": "research-mayo-clinic-nusurf",
+  "programme_name": "Mayo Clinic Nephrology and Urology SURF (nuSURF) Program",
+  "organizer": "Mayo Clinic College of Medicine and Science",
+  "official_url": "https://college.mayo.edu/academics/biomedical-research-training/nephrology-and-urology-summer-undergraduate-research-fellowship-nusurf/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-penn-state-summer-research-opportunities-program",
+  "programme_id": "research-penn-state-summer-research-opportunities-program",
+  "programme_name": "Penn State Summer Research Opportunities Program",
+  "organizer": "Penn State Graduate School",
+  "official_url": "https://gradschool.psu.edu/engagement/summer-research-opportunities",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-nih-additional-summer-programs",
+  "programme_id": "research-nih-additional-summer-programs",
+  "programme_name": "NIH Additional Summer Programs (NCI, NIDDK, NLM)",
+  "organizer": "NIH Office of Intramural Training and Education",
+  "official_url": "https://www.training.nih.gov/additional-summer-programs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-duke-medical-school-summer-undergraduate-research",
+  "programme_id": "research-duke-medical-school-summer-undergraduate-research",
+  "programme_name": "Duke School of Medicine Summer Undergraduate Research Opportunities Program",
+  "organizer": "Duke University School of Medicine",
+  "official_url": "https://medschool.duke.edu/research/summer-undergraduate-research-opportunities",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-northwestern-summer-research-opportunity-program",
+  "programme_id": "research-northwestern-summer-research-opportunity-program",
+  "programme_name": "Northwestern Summer Research Opportunity Program (SROP)",
+  "organizer": "Northwestern University The Graduate School",
+  "official_url": "https://www.tgs.northwestern.edu/success/thoughtful-recruitment/summer-research-opportunity-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-purdue-summer-research-opportunity-program",
+  "programme_id": "research-purdue-summer-research-opportunity-program",
+  "programme_name": "Purdue Summer Research Opportunity Program (SROP)",
+  "organizer": "Purdue University",
+  "official_url": "https://www.purdue.edu/academics/ogsps/ogrs/summer-research-opportunity-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-iu-isurp-summer-program",
+  "programme_id": "research-iu-isurp-summer-program",
+  "programme_name": "IU International Summer Undergraduate Research Program (IU-ISURP)",
+  "organizer": "Indiana University Bloomington",
+  "official_url": "https://graduate.indiana.edu/funding-professional-dev/undergrad-research/iu-isurp-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-iu-undergraduate-research-summer-program",
+  "programme_id": "research-iu-undergraduate-research-summer-program",
+  "programme_name": "Indiana University Summer Research Program",
+  "organizer": "Indiana University Bloomington",
+  "official_url": "https://undergradresearch.indiana.edu/programs/summer-research.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-uw-madison-freshwater-summer-research",
+  "programme_id": "research-uw-madison-freshwater-summer-research",
+  "programme_name": "Freshwater@UW Summer Research Opportunities Program",
+  "organizer": "University of Wisconsin-Madison",
+  "official_url": "https://water.wisc.edu/wateruw-madison-undergraduate-research/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-uw-madison-astronomy-reu",
+  "programme_id": "research-uw-madison-astronomy-reu",
+  "programme_name": "UW-Madison Astronomy REU Program",
+  "organizer": "University of Wisconsin-Madison",
+  "official_url": "https://www.astro.wisc.edu/reu-application-information/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-umd-summer-research-opportunities-programs",
+  "programme_id": "research-umd-summer-research-opportunities-programs",
+  "programme_name": "University of Maryland Summer Research Opportunities Programs",
+  "organizer": "University of Maryland Graduate School",
+  "official_url": "https://gradschool.umd.edu/summerresearch",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-umd-bsos-summer-research-initiative",
+  "programme_id": "research-umd-bsos-summer-research-initiative",
+  "programme_name": "UMD BSOS Summer Research Initiative",
+  "organizer": "University of Maryland College of Behavioral and Social Sciences",
+  "official_url": "https://bsos.umd.edu/diversity/summer-research-initiative",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-osu-summer-research-opportunities-program",
+  "programme_id": "research-osu-summer-research-opportunities-program",
+  "programme_name": "Ohio State Summer Research Opportunities Program (SROP)",
+  "organizer": "The Ohio State University Graduate School",
+  "official_url": "https://gradsch.osu.edu/faculty-and-staff/graduate-student-access-and-fairness/summer-research-opportunities-program-srop",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-osu-cfaes-summer-research-opportunities-program",
+  "programme_id": "research-osu-cfaes-summer-research-opportunities-program",
+  "programme_name": "Ohio State CFAES Summer Research Opportunities Program",
+  "organizer": "The Ohio State University CFAES",
+  "official_url": "https://cfaes.osu.edu/current-students/undergraduate-students/undergraduate-research/summer-research-opportunities-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-rutgers-njms-biomedical-summer-undergraduate-research",
+  "programme_id": "research-rutgers-njms-biomedical-summer-undergraduate-research",
+  "programme_name": "Rutgers Biomedical Summer Undergraduate Research Program",
+  "organizer": "Rutgers School of Graduate Studies Newark",
+  "official_url": "https://njms.rutgers.edu/sgs/prospective_students/info/summer_undergrad_research.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-uiowa-summer-research-opportunities-program",
+  "programme_id": "research-uiowa-summer-research-opportunities-program",
+  "programme_name": "University of Iowa Summer Research Opportunities Program (SROP)",
+  "organizer": "University of Iowa Graduate College",
+  "official_url": "https://grad.uiowa.edu/grad-success/recruitment-retention/srop",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-uiowa-medicine-summer-undergraduate-research-programs",
+  "programme_id": "research-uiowa-medicine-summer-undergraduate-research-programs",
+  "programme_name": "University of Iowa Carver College of Medicine Summer Undergraduate Research Programs",
+  "organizer": "University of Iowa",
+  "official_url": "https://ogps.medicine.uiowa.edu/summer-undergraduate-research-programs",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-vanderbilt-summer-science-academy",
+  "programme_id": "research-vanderbilt-summer-science-academy",
+  "programme_name": "Vanderbilt Summer Science Academy (VSSA)",
+  "organizer": "Vanderbilt University School of Medicine",
+  "official_url": "https://medschool.vanderbilt.edu/vssa/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-wustl-dbbs-summer-undergraduate-research-programs",
+  "programme_id": "research-wustl-dbbs-summer-undergraduate-research-programs",
+  "programme_name": "WashU DBBS Summer Undergraduate Research Programs",
+  "organizer": "Washington University in St. Louis",
+  "official_url": "https://dbbs.wustl.edu/admissions/summer-undergraduate-research-programs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-baylor-smart-program",
+  "programme_id": "research-baylor-smart-program",
+  "programme_name": "Baylor College of Medicine SMART Program",
+  "organizer": "Baylor College of Medicine",
+  "official_url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-utsw-summer-undergraduate-research-fellowship",
+  "programme_id": "research-utsw-summer-undergraduate-research-fellowship",
+  "programme_name": "UT Southwestern Summer Undergraduate Research Fellowship (SURF)",
+  "organizer": "UT Southwestern Graduate School of Biomedical Sciences",
+  "official_url": "https://gsbs.utsouthwestern.edu/research-opportunities/surf/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-catalyst-summer-research-programs",
+  "programme_id": "research-md-anderson-catalyst-summer-research-programs",
+  "programme_name": "MD Anderson Summer Research Programs (CATALYST)",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-cornell-cnf-reu",
+  "programme_id": "research-cornell-cnf-reu",
+  "programme_name": "Cornell NanoScale Facility Summer REU Program",
+  "organizer": "Cornell NanoScale Science and Technology Facility",
+  "official_url": "https://cnf.cornell.edu/education/reu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-cornell-cals-mbg-reu",
+  "programme_id": "research-cornell-cals-mbg-reu",
+  "programme_name": "Cornell CALS Molecular Biology and Genetics Summer REU Program",
+  "organizer": "Cornell University",
+  "official_url": "https://cals.cornell.edu/molecular-biology-genetics/academics/undergraduate/summer-research-experience-for-undergraduates-reu-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-cornell-classe-reu",
+  "programme_id": "research-cornell-classe-reu",
+  "programme_name": "Cornell CLASSE Research Experiences for Undergraduates",
+  "organizer": "Cornell Laboratory for Accelerator-based Sciences and Education",
+  "official_url": "https://www.classe.cornell.edu/opportunities/students/undergraduate-research/research-experiences-undergraduates-reu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-cornell-ai-mi-surp",
+  "programme_id": "research-cornell-ai-mi-surp",
+  "programme_name": "Cornell AI-MI Summer Undergraduate Research Program",
+  "organizer": "Cornell AI Materials Institute",
+  "official_url": "https://aimi.cornell.edu/surp/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-weill-cornell-undergraduate-summer-research-programs",
+  "programme_id": "research-weill-cornell-undergraduate-summer-research-programs",
+  "programme_name": "Weill Cornell Undergraduate Summer Research Programs",
+  "organizer": "Weill Cornell Medicine Graduate School",
+  "official_url": "https://gradschool.weill.cornell.edu/academics/undergraduate-summer-research-programs",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-weill-cornell-access-summer-internship-program",
+  "programme_id": "research-weill-cornell-access-summer-internship-program",
+  "programme_name": "Weill Cornell ACCESS Summer Internship Program",
+  "organizer": "Weill Cornell Medicine Graduate School",
+  "official_url": "https://gradschool.weill.cornell.edu/access-and-belonging/capacity-building-programs/access",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-weill-cornell-gateways-md-phd-summer-program",
+  "programme_id": "research-weill-cornell-gateways-md-phd-summer-program",
+  "programme_name": "Weill Cornell Tri-Institutional MD-PhD Undergraduate Summer Program",
+  "organizer": "Weill Cornell Medicine",
+  "official_url": "https://teach.weill.cornell.edu/mdphd/undergraduate-summer-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-weill-cornell-summer-research-fellowship",
+  "programme_id": "research-weill-cornell-summer-research-fellowship",
+  "programme_name": "Weill Cornell Summer Research Fellowship",
+  "organizer": "Weill Cornell Medicine",
+  "official_url": "https://teach.weill.cornell.edu/medical-education/programs/summer-research-fellowship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-cdc-fellowships-training",
+  "programme_id": "research-cdc-fellowships-training",
+  "programme_name": "CDC Fellowships and Training Opportunities",
+  "organizer": "Centers for Disease Control and Prevention",
+  "official_url": "https://www.cdc.gov/fellowships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
  }
 ]
