@@ -828,6 +828,8 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
             record["region"] = fallback
     if seed.get("source_kind"):
         record["source_kind"] = seed["source_kind"]
+    if seed.get("tech_ok") is True:
+        record["tech_ok"] = True  # its page passed the seed tech gate (core.tech_field: weak evidence only)
     if window:
         record["deadline_basis"] = window.get("basis") or ("applicant_deadline" if window.get("deadline_cue") else "application_window")
     else:

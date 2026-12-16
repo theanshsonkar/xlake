@@ -716,7 +716,8 @@ def add_columns(client, title: str) -> None:
     one ALTER each; a column that is already there is fine. Live runs only: a dry run never writes."""
     for col in SYNC_COLUMNS + ex.ADDED_COLUMNS:
         try:
-            client.query(title, "ALTER TABLE opportunities ADD COLUMN %s TEXT;" % col)
+            client.query(title, "ALTER TABLE opportunities ADD COLUMN %s %s;" % (
+                col, ex.ADDED_COLUMN_TYPES.get(col, "TEXT")))
         except D1Error as e:
             if "duplicate column" not in str(e).lower():
                 raise

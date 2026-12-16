@@ -25,7 +25,7 @@ import os
 import sys
 import unittest
 from datetime import date
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -269,10 +269,18 @@ def _with_role_facts(rec: Dict, as_json: bool = False) -> Dict:
     return out
 
 
+def _fixture_tech(rec: Dict) -> Optional[int]:
+    """The ``tech`` column of a fixture record (core.tech_field): hackathons are tech by nature, these
+    programme fixtures ("Test Fellowship 0") name no tech word, postings carry none."""
+    if str(rec["id"]).startswith("job:") or rec["type"] == "open_source" and not str(rec["id"]).startswith("programme:"):
+        return None
+    return 1 if rec["type"] in ("hackathon", "open_source") else 0
+
+
 def upgrade_golden(golden: Dict) -> Dict:
     """The stored golden with the additive eligibility keys of row shape v2, site-icon logos,
-    the role facts of jobs and internships and the D1 ``topics`` column (none of these
-    fixture rows holds eligibility text, a description or themes, so it is null)."""
+    the role facts of jobs and internships, the D1 ``topics`` column (none of these
+    fixture rows holds eligibility text, a description or themes, so it is null) and ``tech``."""
     g = copy.deepcopy(golden)
     for out in g["rows"].values():
         std = json.loads(out["to_standard"])
@@ -285,8 +293,13 @@ def upgrade_golden(golden: Dict) -> Dict:
         for i, rec in enumerate(records):
             rec["eligibility"] = export_d1._json(_with_applicants(json.loads(rec["eligibility"])))
             _with_site_icon(rec)
-            records[i] = dict(_with_role_facts(rec, as_json=True), topics=None)
+            records[i] = dict(_with_role_facts(rec, as_json=True), topics=None, tech=_fixture_tech(rec))
     g["d1_route"] = json.dumps(routed, sort_keys=True, default=str)
+    report = json.loads(g["d1_report"])
+    for name, records in routed.items():
+        if name in report and any(rec["tech"] is not None for rec in records):
+            report[name]["served_tech"] = sum(1 for rec in records if rec["tech"] == 1)
+    g["d1_report"] = json.dumps(report, sort_keys=True, default=str)
     return g
 
 
