@@ -186,7 +186,7 @@ class PageFactsTest(unittest.TestCase):
         row = mlh_row(start_date="2027-03-01", end_date="2027-03-02", location="Denver, CO",
                       deadline="2027-02-01", prize="$9,000")
         facts = page_facts.quote_facts(EVENT_PAGE, row, SITE, TODAY)
-        self.assertEqual(set(facts), {"eligibility"})
+        self.assertEqual(set(facts), {"eligibility", "level"})  # level and eligibility: page words, not row values
 
     def test_a_deadline_date_is_not_the_event_date(self):
         row = mlh_row(start_date="2027-01-20", end_date=None)
@@ -256,7 +256,9 @@ class OfficialFactsRunTest(unittest.TestCase):
         self.assertEqual((rec["state"], rec["url"]), ("read", SITE))
         self.assertIn("undergraduate", row["eligibility"])
         doc = rd.reference_doc(row, TODAY)
-        self.assertEqual(set(doc["facts"]), {"event_dates", "eligibility", "location"}, doc["facts"])
+        self.assertEqual(set(doc["facts"]), {"event_dates", "eligibility", "location", "level"}, doc["facts"])
+        self.assertEqual(row["levels"], ["undergraduate"])
+        self.assertEqual(doc["facts"]["level"]["value"], ["undergrad"])
         self.assertTrue(doc["indexable"], doc["noindex_reason"])
 
     def test_read_record_is_not_due_until_the_recheck_window(self):
