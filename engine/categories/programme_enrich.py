@@ -754,33 +754,46 @@ def region_from_host(url: str) -> Optional[str]:
 
 def infer_region(url: str, text: str, structured: Optional[Dict] = None,
                  intl_eligible: Optional[bool] = None, remote: bool = False) -> Optional[str]:
+    return infer_region_basis(url, text, structured, intl_eligible, remote)[0]
+
+
+# How a region was found (infer_region_basis). Only "host" (the site's domain or TLD) is a guess a seed's own
+# region_hint may replace: a .edu site is usually but not always American (isb.edu is in India).
+REGION_FROM_HOST = "host"
+
+
+def infer_region_basis(url: str, text: str, structured: Optional[Dict] = None,
+                       intl_eligible: Optional[bool] = None, remote: bool = False) -> Tuple[Optional[str], str]:
+    """(region, basis): basis is "restricted" (eligibility limited to a country's people), "structured" (the
+    page's stated region), "host" (domain/TLD), "global" (open-to-all wording), "text" (repeated country
+    mentions), "eligibility" (a country near an eligibility cue), "remote", or "" when nothing was found."""
     structured = structured or {}
     text = text or ""
     if intl_eligible is False:
         counts = [(len(p.findall(text)), name) for name, p in _REGION_TEXT]
         counts = [item for item in counts if item[0]]
         if counts:
-            return max(counts)[1]
+            return max(counts)[1], "restricted"
     hint = clean_text(structured.get("region_text", ""))
     if hint:
         for name, pattern in _REGION_TEXT:
             if pattern.search(hint + " citizens") or hint.casefold() in ("us", "usa", "united states", name.casefold()):
-                return name
+                return name, "structured"
         if re.search(r"worldwide|global|\bearth\b", hint, re.I):
-            return "Global"
+            return "Global", "structured"
     region = region_from_host(url)
     if region:
-        return region
+        return region, REGION_FROM_HOST
     if intl_eligible is True or _GLOBAL_TEXT.search(text):
-        return "Global"
+        return "Global", "global"
     counts = [(len(p.findall(text)), name) for name, p in _REGION_TEXT]
     counts = [item for item in counts if item[0] >= 2]
     if counts:
-        return max(counts)[1]
+        return max(counts)[1], "text"
     country = country_near_eligibility(text)
     if country:
-        return country
-    return "Global/Remote" if remote else None
+        return country, "eligibility"
+    return ("Global/Remote", "remote") if remote else (None, "")
 
 
 def country_near_eligibility(text: str) -> Optional[str]:
@@ -1306,9 +1319,10 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         out["levels"] = levels
     remote_match = re.search(r"\b(?:fully remote|remote program|virtual program|online program|100% (?:remote|online))", text, re.I)
     remote = bool(remote_match)
-    region = infer_region(base, " ".join(cues) or text[:4000], structured, intl, remote)
+    region, basis = infer_region_basis(base, " ".join(cues) or text[:4000], structured, intl, remote)
     if region:
         out["region"] = region
+        out["_region_basis"] = basis
     location = clean_location(structured.get("location_text"))
     page = [fact_quotes.normalise(text)]
     if location:
