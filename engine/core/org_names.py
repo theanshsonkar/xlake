@@ -46,7 +46,7 @@ MAX_WORDS = 8
 MIN_WORD = 4  # shortest name word that may match inside a host label
 
 _HOSTNAME = re.compile(r"^(?:https?://)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:/\S*)?$", re.I)
-_SEGMENTS = re.compile(r"\s+(?:\||-|–|—|::|:|·|»|•)\s+")
+_SEGMENTS = re.compile(r"\s+(?:\||-|–|—|::|:|·|»|•)\s+|(?<=\w):\s+")
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
 _WELCOME = re.compile(r"^(?:welcome\s+to\s+(?:the\s+)?)", re.I)
 _TRAILING_HOME = re.compile(r"\s+(?:home\s*page|homepage|home|official\s+(?:web\s*)?site|website)$", re.I)
@@ -54,7 +54,20 @@ _LINKISH = re.compile(r"https?://|www\.|@|\.(?:com|org|net|edu)\b", re.I)
 _PROGRAMME_WORD = re.compile(
     r"\b(?:scholarships?|fellowships?|grants?|internships?|awards?|prizes?|programs?|programmes?|competitions?|"
     r"hackathons?|challenges?|apply|application|applications|admissions?|deadlines?|courses?|jobs?|careers?|"
-    r"vacanc(?:y|ies)|news|blog|events?|login|log in|sign in)\b", re.I)
+    r"vacanc(?:y|ies)|news|blog|events?|login|log in|sign in|scholars|fellows|portal|candidates?|forms?|submit|"
+    r"formation|bourses?|becas?|stipendi(?:um|en))\b", re.I)
+# Words many organisations share: they never show by themselves that a name is this host's ("Life Science
+# Incubator" is not creagenincubator.com), though a host label that IS one of them still matches it exactly.
+_SHARED_WORDS = frozenset({
+    "incubator", "accelerator", "ventures", "venture", "capital", "partners", "group", "labs", "lab", "tech",
+    "digital", "health", "data", "science", "sciences", "research", "institute", "foundation", "university",
+    "college", "school", "academy", "society", "association", "council", "center", "centre", "network", "project",
+    "international", "global", "national", "community", "education", "business", "design", "music", "studio",
+    "studios", "media", "systems", "solutions", "services", "software", "online", "world", "india", "america",
+    "american", "trust", "fund", "office", "agency", "program", "programme", "scholarship", "fellowship", "grant",
+})
+_SLOGAN = re.compile(r"^(?:we|we're|we are|our|your|you|join|discover|learn|get|become|why|how|what|select|"
+                     r"choose|find|explore|meet|make|build|empowering|welcome)\b", re.I)
 _GENERIC = frozenset({
     "home", "homepage", "home page", "welcome", "index", "main", "main page", "start", "start page", "default",
     "official website", "official site", "website", "web site", "site", "portal", "page", "untitled",
@@ -120,7 +133,9 @@ def names_host(name: str, host: Any) -> bool:
     if len(label) >= 2 and label in ("".join(w[0] for w in words), "".join(w[0] for w in main)):
         return True
     for w in main:
-        if w == label or (len(w) >= MIN_WORD and w in label) or (len(label) >= MIN_WORD and label in w):
+        if w == label:
+            return True
+        if w not in _SHARED_WORDS and ((len(w) >= MIN_WORD and w in label) or (len(label) >= MIN_WORD and label in w)):
             return True
     return False
 
@@ -165,6 +180,12 @@ def _one_ok(name: str, host: Any, label: str, programme: str, need_host: bool = 
         return False
     if programme and key == _norm(programme):
         return False
+    if _SLOGAN.search(name):
+        return False
+    if len(words) == 1 and name.islower() and words[0] == label:
+        return False  # the host restated ("pickeringfellowship")
+    if _PROGRAMME_WORD.search(words[-1]):
+        return False  # ends in a programme word: a programme's name ("GEM Fellowship"), not its organiser's
     if (_PROGRAMME_WORD.search(name) and words[-1] not in _ORG_NOUNS
             and label not in ("".join(words), "".join(w for w in words if w not in _JOINERS))):
         return False
