@@ -857,5 +857,485 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "US"
+  },
+  {
+    "source_id": "internship-dc-space-grant-nasa-pathways-internship-program",
+    "programme_id": "internship-dc-space-grant-nasa-pathways-internship-program",
+    "programme_name": "DC Space Grant: NASA Pathways Internship Program",
+    "organizer": "District of Columbia Space Grant Consortium",
+    "official_url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-arizona-space-grant-asu-internships",
+    "programme_id": "internship-arizona-space-grant-asu-internships",
+    "programme_name": "Arizona Space Grant: ASU Internships",
+    "organizer": "Arizona Space Grant Consortium",
+    "official_url": "https://nasa.asu.edu/students/undergraduate-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-google-software-engineering-internship",
+    "programme_id": "internship-google-software-engineering-internship",
+    "programme_name": "Google Software Engineering Internship",
+    "organizer": "Google",
+    "official_url": "https://www.google.com/about/careers/applications/students/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-adobe-research-internships",
+    "programme_id": "internship-adobe-research-internships",
+    "programme_name": "Adobe Research Internships",
+    "organizer": "Adobe Research",
+    "official_url": "https://research.adobe.com/careers/internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-aias-hbcu-internship-program",
+    "programme_id": "internship-aias-hbcu-internship-program",
+    "programme_name": "AIAS HBCU Internship Program",
+    "organizer": "The American Institute of Architects",
+    "official_url": "https://www.aia.org/resource-center/aias-inaugural-hbcu-internship-program-designing-aias-future",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-anitab-org-apprenticeship-pathway-program",
+    "programme_id": "internship-anitab-org-apprenticeship-pathway-program",
+    "programme_name": "AnitaB.org Apprenticeship Pathway Program",
+    "organizer": "AnitaB.org",
+    "official_url": "https://anitab.org/apprenticeship-pathway-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+    "programme_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+    "programme_name": "Qualcomm Internships and Early-in-Career Opportunities",
+    "organizer": "Qualcomm",
+    "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-microsoft-research-undergraduate-research-internship-in-computing",
+    "programme_id": "internship-microsoft-research-undergraduate-research-internship-in-computing",
+    "programme_name": "Microsoft Research Undergraduate Research Internship in Computing",
+    "organizer": "Microsoft Research",
+    "official_url": "https://www.microsoft.com/en-us/research/academic-program/undergraduate-research-internship-computing/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-asa-statistics-internships-and-fellowships",
+    "programme_id": "internship-asa-statistics-internships-and-fellowships",
+    "programme_name": "ASA Statistics Internships and Fellowships",
+    "organizer": "American Statistical Association",
+    "official_url": "https://www.amstat.org/education/statistics-students/internships-and-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-minnesota-space-grant-summer-internships",
+    "programme_id": "internship-minnesota-space-grant-summer-internships",
+    "programme_name": "Minnesota Space Grant: Summer Internships",
+    "organizer": "Minnesota Space Grant Consortium",
+    "official_url": "https://www.mnspacegrant.org/minnesota-space-grant-recruiting-summer-interns/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-asme-the-eclipse-program",
+    "programme_id": "internship-asme-the-eclipse-program",
+    "programme_name": "ASME: The ECLIPSE Program",
+    "organizer": "ASME",
+    "official_url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-asme-met-apprenticeship-program",
+    "programme_id": "internship-asme-met-apprenticeship-program",
+    "programme_name": "ASME: MET Apprenticeship Program",
+    "organizer": "ASME",
+    "official_url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-sme-board-of-directors-internship-program",
+    "programme_id": "internship-sme-board-of-directors-internship-program",
+    "programme_name": "SME Board of Directors Internship Program",
+    "organizer": "SME",
+    "official_url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-cshl-ellen-brenner-memorial-summer-internship",
+    "programme_id": "internship-cshl-ellen-brenner-memorial-summer-internship",
+    "programme_name": "CSHL: Ellen Brenner Memorial Summer Internship",
+    "organizer": "Cold Spring Harbor Laboratory",
+    "official_url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/ellen-brenner-memorial-internship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-cshl-internships-for-graduate-students",
+    "programme_id": "internship-cshl-internships-for-graduate-students",
+    "programme_name": "CSHL: Internships for graduate students",
+    "organizer": "Cold Spring Harbor Laboratory",
+    "official_url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/internships-for-graduate-students/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-simons-foundation-internship-opportunities",
+    "programme_id": "internship-simons-foundation-internship-opportunities",
+    "programme_name": "Simons Foundation: Internship Opportunities",
+    "organizer": "Simons Foundation",
+    "official_url": "https://www.simonsfoundation.org/careers/internship-opportunities/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-scripps-research-student-research-internship-program",
+    "programme_id": "internship-scripps-research-student-research-internship-program",
+    "programme_name": "Scripps Research: Student Research Internship Program",
+    "organizer": "Scripps Research",
+    "official_url": "https://www.scripps.edu/science/translational-institute/education-training/student-research-internship-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-st-jude-internships",
+    "programme_id": "internship-st-jude-internships",
+    "programme_name": "St. Jude: Internships",
+    "organizer": "St. Jude Children's Research Hospital",
+    "official_url": "https://www.stjude.org/education-training/professional-development/internships.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-nih-office-of-communications-and-public-liaison-summer-internship-program",
+    "programme_id": "internship-nih-office-of-communications-and-public-liaison-summer-internship-program",
+    "programme_name": "NIH Office of Communications and Public Liaison: Summer Internship Program",
+    "organizer": "National Institutes of Health",
+    "official_url": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jax-academic-year-fellowships",
+    "programme_id": "internship-jax-academic-year-fellowships",
+    "programme_name": "JAX: Academic Year Fellowships",
+    "organizer": "The Jackson Laboratory",
+    "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/academic-year-internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jax-internship-program",
+    "programme_id": "internship-jax-internship-program",
+    "programme_name": "JAX Internship Program",
+    "organizer": "The Jackson Laboratory",
+    "official_url": "https://www.jax.org/careers-and-training/programs/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jax-facilities-apprenticeship-program",
+    "programme_id": "internship-jax-facilities-apprenticeship-program",
+    "programme_name": "JAX: Facilities Apprenticeship Program",
+    "organizer": "The Jackson Laboratory",
+    "official_url": "https://www.jax.org/careers-and-training/programs/facilities-apprenticeship-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+    "programme_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+    "programme_name": "LANL: Service Academies and ROTC Research Associates (SARRA)",
+    "organizer": "Los Alamos National Laboratory",
+    "official_url": "https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-lanl-machinist-apprentice-program",
+    "programme_id": "internship-lanl-machinist-apprentice-program",
+    "programme_name": "LANL: Machinist Apprentice Program",
+    "organizer": "Los Alamos National Laboratory",
+    "official_url": "https://www.lanl.gov/engage/organizations/weapons-engineering/machinist-apprentice-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-science-undergraduate-laboratory-internships",
+    "programme_id": "internship-ornl-science-undergraduate-laboratory-internships",
+    "programme_name": "ORNL: Science Undergraduate Laboratory Internships",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/suli/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-next-generation-stem-internship-ngsi",
+    "programme_id": "internship-ornl-next-generation-stem-internship-ngsi",
+    "programme_name": "ORNL: Next Generation STEM Internship (NGSI)",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/next-generation-stem-internship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-community-college-internship-program",
+    "programme_id": "internship-ornl-community-college-internship-program",
+    "programme_name": "ORNL: Community College Internship Program",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/cci/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-research-student-internships",
+    "programme_id": "internship-ornl-research-student-internships",
+    "programme_name": "ORNL: Research Student Internships",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/rsi/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-office-of-science-graduate-student-research-scgsr-internship",
+    "programme_id": "internship-ornl-office-of-science-graduate-student-research-scgsr-internship",
+    "programme_name": "ORNL: Office of Science Graduate Student Research (SCGSR) Internship",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/scgsr/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-pathways-to-computing-internship-program",
+    "programme_id": "internship-ornl-pathways-to-computing-internship-program",
+    "programme_name": "ORNL: Pathways to Computing Internship Program",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/pcip/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-graduate-research-internships",
+    "programme_id": "internship-ornl-graduate-research-internships",
+    "programme_name": "ORNL: Graduate Research Internships",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/gro/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-legal-internship-program",
+    "programme_id": "internship-ornl-legal-internship-program",
+    "programme_name": "ORNL Legal Internship Program",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/legal/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-technical-professional-internships",
+    "programme_id": "internship-ornl-technical-professional-internships",
+    "programme_name": "ORNL: Technical Professional Internships",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/tpi/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-ornl-career-accelerator-internship-programme",
+    "programme_id": "internship-ornl-career-accelerator-internship-programme",
+    "programme_name": "ORNL: Career Accelerator Internship Programme",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://www.ornl.gov/internships/ornl-career-accelerator/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpl-summer-internship-program",
+    "programme_id": "internship-jpl-summer-internship-program",
+    "programme_name": "JPL Summer Internship Program",
+    "organizer": "NASA Jet Propulsion Laboratory",
+    "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpl-year-round-internship-program",
+    "programme_id": "internship-jpl-year-round-internship-program",
+    "programme_name": "JPL Year-Round Internship Program",
+    "organizer": "NASA Jet Propulsion Laboratory",
+    "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-year-round-internship-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpl-visiting-student-research-program",
+    "programme_id": "internship-jpl-visiting-student-research-program",
+    "programme_name": "JPL Visiting Student Research Program",
+    "organizer": "NASA Jet Propulsion Laboratory",
+    "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-visiting-student-research-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpl-student-independent-research-internship",
+    "programme_id": "internship-jpl-student-independent-research-internship",
+    "programme_name": "JPL: Student Independent Research Internship",
+    "organizer": "NASA Jet Propulsion Laboratory",
+    "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jpl-nasa-community-college-aerospace-scholars",
+    "programme_id": "internship-jpl-nasa-community-college-aerospace-scholars",
+    "programme_name": "JPL: NASA Community College Aerospace Scholars",
+    "organizer": "NASA Jet Propulsion Laboratory",
+    "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-md-anderson-mba-mha-summer-internship",
+    "programme_id": "internship-md-anderson-mba-mha-summer-internship",
+    "programme_name": "MD Anderson MBA/MHA Summer Internship",
+    "organizer": "MD Anderson Cancer Center",
+    "official_url": "https://www.mdanderson.org/education-training/continuing-education-professional-development/administrative-internships-fellowships/md-anderson-mba-mha-summer-internship.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
   }
 ]

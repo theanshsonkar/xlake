@@ -8817,5 +8817,668 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-arkansas-space-grant-student-opportunities",
+  "programme_id": "scholarship-arkansas-space-grant-student-opportunities",
+  "programme_name": "Arkansas Space Grant: Student Opportunities",
+  "organizer": "Arkansas Space Grant Consortium",
+  "official_url": "https://www.arkansasspacegrant.org/studentopportunities",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-new-york-space-grant-student-funding-opportunities",
+  "programme_id": "scholarship-new-york-space-grant-student-funding-opportunities",
+  "programme_name": "New York Space Grant: Student Funding Opportunities",
+  "organizer": "New York Space Grant Consortium",
+  "official_url": "https://www.nyspacegrant.org/funding-opportunites",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-texas-space-grant-fellowships-and-scholarships",
+  "programme_id": "scholarship-texas-space-grant-fellowships-and-scholarships",
+  "programme_name": "Texas Space Grant: Fellowships and Scholarships",
+  "organizer": "Texas Space Grant Consortium",
+  "official_url": "https://ig.utexas.edu/tsgc/fellowships-and-scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ieee-computer-society-scholarships",
+  "programme_id": "scholarship-ieee-computer-society-scholarships",
+  "programme_name": "IEEE Computer Society Scholarships",
+  "organizer": "IEEE Computer Society",
+  "official_url": "https://www.computer.org/volunteering/awards/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-seg-scholarships",
+  "programme_id": "scholarship-seg-scholarships",
+  "programme_name": "SEG Scholarships",
+  "organizer": "Society of Exploration Geophysicists",
+  "official_url": "https://seg.org/programs/student-programs/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ans-graduate-scholarships",
+  "programme_id": "scholarship-ans-graduate-scholarships",
+  "programme_name": "ANS Graduate Scholarships",
+  "organizer": "American Nuclear Society",
+  "official_url": "https://www.ans.org/scholarships/graduate/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-esa-seeds-programme",
+  "programme_id": "scholarship-esa-seeds-programme",
+  "programme_name": "ESA SEEDS Programme",
+  "organizer": "Ecological Society of America",
+  "official_url": "https://esa.org/seeds/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-aia-architects-foundation-scholarships",
+  "programme_id": "scholarship-aia-architects-foundation-scholarships",
+  "programme_name": "AIA Architects Foundation Scholarships",
+  "organizer": "American Institute of Architects",
+  "official_url": "https://architectsfoundation.org/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-naba-scholarships",
+  "programme_id": "scholarship-naba-scholarships",
+  "programme_name": "NABA Scholarships",
+  "organizer": "National Association of Black Accountants",
+  "official_url": "https://nabainc.org/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-alpfa-scholarships",
+  "programme_id": "scholarship-alpfa-scholarships",
+  "programme_name": "ALPFA Scholarships",
+  "organizer": "ALPFA",
+  "official_url": "https://alpfa.org/scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ieee-computer-society-lance-stafford-larson-student-scholarship",
+  "programme_id": "scholarship-ieee-computer-society-lance-stafford-larson-student-scholarship",
+  "programme_name": "IEEE Computer Society: Lance Stafford Larson Student Scholarship",
+  "organizer": "IEEE Computer Society",
+  "official_url": "https://www.computer.org/volunteering/awards/scholarships/larson",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ieee-computer-society-career-catalyst-scholarship",
+  "programme_id": "scholarship-ieee-computer-society-career-catalyst-scholarship",
+  "programme_name": "IEEE Computer Society: Career Catalyst Scholarship",
+  "organizer": "IEEE Computer Society",
+  "official_url": "https://www.computer.org/volunteering/awards/scholarships/career-catalyst",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ieee-computer-society-weigd-student-fund",
+  "programme_id": "scholarship-ieee-computer-society-weigd-student-fund",
+  "programme_name": "IEEE Computer Society: WEIGD Student Fund",
+  "organizer": "IEEE Computer Society",
+  "official_url": "https://www.computer.org/volunteering/awards/scholarships/weigd-student-fund",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-aia-architecture-scholarships",
+  "programme_id": "scholarship-aia-architecture-scholarships",
+  "programme_name": "AIA: Architecture Scholarships",
+  "organizer": "The American Institute of Architects",
+  "official_url": "https://www.aia.org/resource-center/architecture-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asa-awards-and-scholarships-statistics",
+  "programme_id": "scholarship-asa-awards-and-scholarships-statistics",
+  "programme_name": "ASA Awards and Scholarships (Statistics)",
+  "organizer": "American Statistical Association",
+  "official_url": "https://www.amstat.org/your-career/awards-and-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-shpe-named-scholarships",
+  "programme_id": "scholarship-shpe-named-scholarships",
+  "programme_name": "SHPE Named Scholarships",
+  "organizer": "Society of Hispanic Professional Engineers",
+  "official_url": "https://shpe.org/support/named-scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-swe-society-selected-scholarships",
+  "programme_id": "scholarship-swe-society-selected-scholarships",
+  "programme_name": "SWE Society-Selected Scholarships",
+  "organizer": "Society of Women Engineers",
+  "official_url": "https://swe.org/society-selected-scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-swe-scholarships-overview",
+  "programme_id": "scholarship-swe-scholarships-overview",
+  "programme_name": "SWE Scholarships Overview",
+  "organizer": "Society of Women Engineers",
+  "official_url": "https://swe.org/scholarships-overview/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asbmb-undergraduate-scholarship",
+  "programme_id": "scholarship-asbmb-undergraduate-scholarship",
+  "programme_name": "ASBMB Undergraduate Scholarship",
+  "organizer": "American Society for Biochemistry and Molecular Biology",
+  "official_url": "https://www.asbmb.org/awards-grants/undergraduate-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-gsa-kleinman-grant-for-female-students",
+  "programme_id": "scholarship-gsa-kleinman-grant-for-female-students",
+  "programme_name": "GSA Kleinman Grant for Female Students",
+  "organizer": "Geological Society of America",
+  "official_url": "https://www.geosociety.org/grants-scholarships/kleinman",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-gsa-field-experiences-grants",
+  "programme_id": "scholarship-gsa-field-experiences-grants",
+  "programme_name": "GSA Field Experiences Grants",
+  "organizer": "Geological Society of America",
+  "official_url": "https://www.geosociety.org/grants-scholarships/field-experiences",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asabe-student-awards-competitions-and-scholarships",
+  "programme_id": "scholarship-asabe-student-awards-competitions-and-scholarships",
+  "programme_name": "ASABE Student Awards, Competitions and Scholarships",
+  "organizer": "ASABE",
+  "official_url": "https://asabe.org/awards-competitions/student-awards-competitions-scholarships/undergraduate-competitions-awards-and-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-aicpa-national-accounting-scholarship-search",
+  "programme_id": "scholarship-aicpa-national-accounting-scholarship-search",
+  "programme_name": "AICPA National Accounting Scholarship Search",
+  "organizer": "AICPA",
+  "official_url": "https://www.thiswaytocpa.com/education/scholarship-search/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-minnesota-space-grant-student-opportunities",
+  "programme_id": "scholarship-minnesota-space-grant-student-opportunities",
+  "programme_name": "Minnesota Space Grant: Student Opportunities",
+  "organizer": "Minnesota Space Grant Consortium",
+  "official_url": "https://www.mnspacegrant.org/opportunities/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-utah-space-grant-student-opportunities",
+  "programme_id": "scholarship-utah-space-grant-student-opportunities",
+  "programme_name": "Utah Space Grant: Student Opportunities",
+  "organizer": "Utah NASA Space Grant Consortium",
+  "official_url": "https://www.utahspacegrant.org/student-opportunities",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asme-scholarships",
+  "programme_id": "scholarship-asme-scholarships",
+  "programme_name": "ASME Scholarships",
+  "organizer": "ASME",
+  "official_url": "https://www.asme.org/asme-programs/engineering-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asme-engineering-scholarships-for-community-college-2-year-technical-programs",
+  "programme_id": "scholarship-asme-engineering-scholarships-for-community-college-2-year-technical-programs",
+  "programme_name": "ASME: Engineering Scholarships for Community College, 2-Year Technical Programs",
+  "organizer": "ASME",
+  "official_url": "https://www.asme.org/asme-programs/students-and-faculty/scholarships/community-college-2-year-associates",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asme-scholarships-4-year-baccalaureate-and-graduate-students",
+  "programme_id": "scholarship-asme-scholarships-4-year-baccalaureate-and-graduate-students",
+  "programme_name": "ASME Scholarships: 4-Year Baccalaureate and Graduate Students",
+  "organizer": "ASME",
+  "official_url": "https://www.asme.org/asme-programs/students-and-faculty/scholarships/4-year-baccalaureate-graduate-students",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asme-the-asme-igti-student-scholarship-program",
+  "programme_id": "scholarship-asme-the-asme-igti-student-scholarship-program",
+  "programme_name": "ASME: The ASME IGTI Student Scholarship Program",
+  "organizer": "ASME",
+  "official_url": "https://www.asme.org/about-asme/honors-awards/unit-awards/asme-igti-student-scholarship-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asce-john-lenard-civil-engineering-scholarship",
+  "programme_id": "scholarship-asce-john-lenard-civil-engineering-scholarship",
+  "programme_name": "ASCE: John Lenard Civil Engineering Scholarship",
+  "organizer": "ASCE",
+  "official_url": "https://www.asce.org/career-growth/awards-and-honors/scholarships/john-lenard-civil-engineering-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asce-eugene-c-figg-jr-civil-engineering-scholarship",
+  "programme_id": "scholarship-asce-eugene-c-figg-jr-civil-engineering-scholarship",
+  "programme_name": "ASCE: Eugene C. Figg, Jr. Civil Engineering Scholarship",
+  "organizer": "ASCE",
+  "official_url": "https://www.asce.org/career-growth/awards-and-honors/scholarships/eugene-c-figg-jr-civil-engineering-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asce-robert-b-b-and-josephine-n-moorman-scholarship",
+  "programme_id": "scholarship-asce-robert-b-b-and-josephine-n-moorman-scholarship",
+  "programme_name": "ASCE: Robert B. B. and Josephine N. Moorman Scholarship",
+  "organizer": "ASCE",
+  "official_url": "https://www.asce.org/career-growth/awards-and-honors/scholarships/robert-b-b-and-josephine-n-moorman-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asce-samuel-fletcher-tapman-asce-student-chapter-scholarship",
+  "programme_id": "scholarship-asce-samuel-fletcher-tapman-asce-student-chapter-scholarship",
+  "programme_name": "ASCE: Samuel Fletcher Tapman ASCE Student Chapter Scholarship",
+  "organizer": "ASCE",
+  "official_url": "https://www.asce.org/career-growth/awards-and-honors/scholarships/samuel-fletcher-tapman-asce-student-chapter-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asce-y-c-yang-civil-engineering-scholarship",
+  "programme_id": "scholarship-asce-y-c-yang-civil-engineering-scholarship",
+  "programme_name": "ASCE: Y. C. Yang Civil Engineering Scholarship",
+  "organizer": "ASCE",
+  "official_url": "https://www.asce.org/career-growth/awards-and-honors/scholarships/y-c-yang-civil-engineering-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asce-lawrence-w-francis-w-cox-scholarship",
+  "programme_id": "scholarship-asce-lawrence-w-francis-w-cox-scholarship",
+  "programme_name": "ASCE: Lawrence W. & Francis W. Cox Scholarship",
+  "organizer": "ASCE",
+  "official_url": "https://www.asce.org/career-growth/awards-and-honors/scholarships/lawrence-w-and-francis-w-cox-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asce-burton-and-erma-lewis-structural-engineering-scholarship",
+  "programme_id": "scholarship-asce-burton-and-erma-lewis-structural-engineering-scholarship",
+  "programme_name": "ASCE: Burton and Erma Lewis Structural Engineering Scholarship",
+  "organizer": "ASCE",
+  "official_url": "https://www.asce.org/career-growth/awards-and-honors/scholarships/burton-and-erma-lewis-structural-engineering-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asce-b-charles-tiney-memorial-asce-student-chapter-scholarship",
+  "programme_id": "scholarship-asce-b-charles-tiney-memorial-asce-student-chapter-scholarship",
+  "programme_name": "ASCE: B. Charles Tiney Memorial ASCE Student Chapter Scholarship",
+  "organizer": "ASCE",
+  "official_url": "https://www.asce.org/career-growth/awards-and-honors/scholarships/b-charles-tiney-memorial-asce-student-chapter-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asce-robert-p-wadell-transportation-engineering-scholarship",
+  "programme_id": "scholarship-asce-robert-p-wadell-transportation-engineering-scholarship",
+  "programme_name": "ASCE: Robert P. Wadell Transportation Engineering Scholarship",
+  "organizer": "ASCE",
+  "official_url": "https://www.asce.org/career-growth/awards-and-honors/scholarships/robert-p-wadell-transportation-engineering-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-optica-amplify-scholarship",
+  "programme_id": "scholarship-optica-amplify-scholarship",
+  "programme_name": "Optica: Amplify Scholarship",
+  "organizer": "Optica Foundation",
+  "official_url": "https://www.optica.org/foundation/opportunities/scholarships/amplify_scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-optica-boris-p-stoicheff-memorial-scholarship",
+  "programme_id": "scholarship-optica-boris-p-stoicheff-memorial-scholarship",
+  "programme_name": "Optica: Boris P. Stoicheff Memorial Scholarship",
+  "organizer": "Optica Foundation",
+  "official_url": "https://www.optica.org/foundation/opportunities/scholarships/boris_p_stoicheff_memorial_scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-optica-corning-women-in-optical-communications-scholarship",
+  "programme_id": "scholarship-optica-corning-women-in-optical-communications-scholarship",
+  "programme_name": "Optica: Corning Women in Optical Communications Scholarship",
+  "organizer": "Optica Foundation",
+  "official_url": "https://www.optica.org/foundation/opportunities/scholarships/corningwomenscholars/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-optica-harvey-m-pollicove-memorial-scholarship",
+  "programme_id": "scholarship-optica-harvey-m-pollicove-memorial-scholarship",
+  "programme_name": "Optica: Harvey M. Pollicove Memorial Scholarship",
+  "organizer": "Optica Foundation",
+  "official_url": "https://www.optica.org/foundation/opportunities/scholarships/harvey_m_pollicove_memorial_scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-optica-women-scholars",
+  "programme_id": "scholarship-optica-women-scholars",
+  "programme_name": "Optica Women Scholars",
+  "organizer": "Optica Foundation",
+  "official_url": "https://www.optica.org/foundation/opportunities/scholarships/optica_women_scholars/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-aapg-foundation-about-field-camp-scholarship",
+  "programme_id": "scholarship-aapg-foundation-about-field-camp-scholarship",
+  "programme_name": "AAPG Foundation: About Field Camp Scholarship",
+  "organizer": "AAPG Foundation",
+  "official_url": "https://aapgfoundation.org/how-we-help/field-camp-scholarship/about-field-camp-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-aapg-foundation-military-veterans-geoscience-scholarship-program",
+  "programme_id": "scholarship-aapg-foundation-military-veterans-geoscience-scholarship-program",
+  "programme_name": "AAPG Foundation: Military Veterans Geoscience Scholarship Program",
+  "organizer": "AAPG Foundation",
+  "official_url": "https://aapgfoundation.org/how-we-help/military-veterans-geoscience-scholarship-program/about-mvgsp",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-asa-scholarships-available",
+  "programme_id": "scholarship-asa-scholarships-available",
+  "programme_name": "ASA Scholarships Available",
+  "organizer": "Acoustical Society of America",
+  "official_url": "https://acousticalsociety.org/asa-scholarships-available/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-esa-excellence-in-ecology-eee-scholarships",
+  "programme_id": "scholarship-esa-excellence-in-ecology-eee-scholarships",
+  "programme_name": "ESA Excellence in Ecology (EEE) Scholarships",
+  "organizer": "Ecological Society of America",
+  "official_url": "https://esa.org/about/community-in-ecology/eee-scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-esa-annual-meeting-diversity-and-inclusion-scholarship",
+  "programme_id": "scholarship-esa-annual-meeting-diversity-and-inclusion-scholarship",
+  "programme_name": "ESA Annual Meeting Diversity and Inclusion Scholarship",
+  "organizer": "Ecological Society of America",
+  "official_url": "https://esa.org/about/community-in-ecology/di-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-sme-stantec-mcintosh-engineering-scholarship",
+  "programme_id": "scholarship-sme-stantec-mcintosh-engineering-scholarship",
+  "programme_name": "SME: Stantec/McIntosh Engineering Scholarship",
+  "organizer": "SME",
+  "official_url": "https://www.smenet.org/stantec-mcintosh-engineering-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-jax-college-scholarship-program-for-high-school-seniors",
+  "programme_id": "scholarship-jax-college-scholarship-program-for-high-school-seniors",
+  "programme_name": "JAX College Scholarship Program for High School Seniors",
+  "organizer": "The Jackson Laboratory",
+  "official_url": "https://www.jax.org/scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-jax-worthington-jax-biomedical-fellows-scholarship",
+  "programme_id": "scholarship-jax-worthington-jax-biomedical-fellows-scholarship",
+  "programme_name": "JAX: Worthington–JAX Biomedical Fellows Scholarship",
+  "organizer": "The Jackson Laboratory",
+  "official_url": "https://www.jax.org/education-and-learning/worthington-jax-biomedical-fellows-scholarship-fund",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
  }
 ]

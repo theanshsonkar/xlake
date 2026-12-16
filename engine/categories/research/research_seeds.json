@@ -3095,5 +3095,593 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US"
+ },
+ {
+  "source_id": "research-cra-outstanding-undergraduate-researcher-award",
+  "programme_id": "research-cra-outstanding-undergraduate-researcher-award",
+  "programme_name": "CRA Outstanding Undergraduate Researcher Award",
+  "organizer": "Computing Research Association",
+  "official_url": "https://cra.org/about/awards/outstanding-undergraduate-researcher-award/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-caltech-summer-undergraduate-research-fellowships-surf",
+  "programme_id": "research-caltech-summer-undergraduate-research-fellowships-surf",
+  "programme_name": "Caltech Summer Undergraduate Research Fellowships (SURF)",
+  "organizer": "Caltech",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/surf",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-amgen-scholars-at-duke",
+  "programme_id": "research-amgen-scholars-at-duke",
+  "programme_name": "Amgen Scholars at Duke",
+  "organizer": "Duke",
+  "official_url": "https://undergraduateresearch.duke.edu/amgen-scholars-program-duke",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-memorial-sloan-kettering-summer-undergraduate-research-program",
+  "programme_id": "research-memorial-sloan-kettering-summer-undergraduate-research-program",
+  "programme_name": "Memorial Sloan Kettering Summer Undergraduate Research Program",
+  "organizer": "Memorial Sloan Kettering",
+  "official_url": "https://www.mskcc.org/education-training/summer-scientific-undergraduate-programs/mechanistic-biology-summer-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-ucar-soars-program",
+  "programme_id": "research-ucar-soars-program",
+  "programme_name": "UCAR SOARS Program",
+  "organizer": "UCAR",
+  "official_url": "https://soars.ucar.edu/about",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-asbmb-summer-research-programs",
+  "programme_id": "research-asbmb-summer-research-programs",
+  "programme_name": "ASBMB Summer Research Programs",
+  "organizer": "American Society for Biochemistry and Molecular Biology",
+  "official_url": "https://www.asbmb.org/professional-development/summer-research-programs",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-salk-institute-summer-research-opportunities",
+  "programme_id": "research-salk-institute-summer-research-opportunities",
+  "programme_name": "Salk Institute Summer Research Opportunities",
+  "organizer": "Salk Institute",
+  "official_url": "https://www.salk.edu/about/our-community/research-and-training-opportunities/summer-research-opportunities/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-stanford-simr",
+  "programme_id": "research-stanford-simr",
+  "programme_name": "Stanford SIMR",
+  "organizer": "Stanford",
+  "official_url": "https://simr.stanford.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-mote-marine-laboratory-internships",
+  "programme_id": "research-mote-marine-laboratory-internships",
+  "programme_name": "Mote Marine Laboratory Internships",
+  "organizer": "Mote",
+  "official_url": "https://mote.org/internships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-caltech-off-campus-surf",
+  "programme_id": "research-caltech-off-campus-surf",
+  "programme_name": "Caltech: Off-Campus SURF",
+  "organizer": "Caltech Student-Faculty Programs",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/off-campus-surf",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-caltech-surf-jpl",
+  "programme_id": "research-caltech-surf-jpl",
+  "programme_name": "Caltech: SURF@JPL",
+  "organizer": "Caltech Student-Faculty Programs",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/surfjpl",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-caltech-amgen-scholars",
+  "programme_id": "research-caltech-amgen-scholars",
+  "programme_name": "Caltech: Amgen Scholars",
+  "organizer": "Caltech Student-Faculty Programs",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/amgen_scholars",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-caltech-ligo-surf",
+  "programme_id": "research-caltech-ligo-surf",
+  "programme_name": "Caltech: LIGO SURF",
+  "organizer": "Caltech Student-Faculty Programs",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/ligo_surf",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-cshl-summer-research-internship-for-medical-students-srims",
+  "programme_id": "research-cshl-summer-research-internship-for-medical-students-srims",
+  "programme_name": "CSHL: Summer Research Internship for Medical Students (SRIMS)",
+  "organizer": "Cold Spring Harbor Laboratory",
+  "official_url": "https://www.cshl.edu/research/translational-training/summer-research-internship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-simons-foundation-shenoy-undergraduate-research-fellowship-in-neuroscience",
+  "programme_id": "research-simons-foundation-shenoy-undergraduate-research-fellowship-in-neuroscience",
+  "programme_name": "Simons Foundation: Shenoy Undergraduate Research Fellowship in Neuroscience",
+  "organizer": "Simons Foundation",
+  "official_url": "https://www.simonsfoundation.org/autism-neuroscience/shenoy-undergraduate-research-fellowship-in-neuroscience/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-jax-nyscf-summer-science-internship",
+  "programme_id": "research-jax-nyscf-summer-science-internship",
+  "programme_name": "JAX: NYSCF Summer Science Internship",
+  "organizer": "The Jackson Laboratory",
+  "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/nyscf-summer-research-internship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-beam-bridging-education-in-optics-and-applied-stem",
+  "programme_id": "research-lanl-beam-bridging-education-in-optics-and-applied-stem",
+  "programme_name": "LANL: BEAM - Bridging Education in Optics and Applied STEM",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/beam",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-los-alamos-national-laboratory-s-remote-sensing-summer-school",
+  "programme_id": "research-lanl-los-alamos-national-laboratory-s-remote-sensing-summer-school",
+  "programme_name": "LANL: Los Alamos National Laboratory’s Remote Sensing Summer School",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/remote-sensing",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-michigan-sparc-student-summer-program",
+  "programme_id": "research-lanl-michigan-sparc-student-summer-program",
+  "programme_name": "LANL Michigan SPARC Student Summer Program",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/sparc-summer-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-los-alamos-dynamics-summer-school",
+  "programme_id": "research-lanl-los-alamos-dynamics-summer-school",
+  "programme_name": "LANL: Los Alamos Dynamics Summer School",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/ladss",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-dr-g-robert-keepin-nonproliferation-science-summer-school",
+  "programme_id": "research-lanl-dr-g-robert-keepin-nonproliferation-science-summer-school",
+  "programme_name": "LANL: Dr. G. Robert Keepin Nonproliferation Science Summer School",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/keepin",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-community-data-science-fellowship",
+  "programme_id": "research-lanl-community-data-science-fellowship",
+  "programme_name": "LANL: Community Data Science Fellowship",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/cdsf",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-robotics-automation-summer-school-rass",
+  "programme_id": "research-lanl-robotics-automation-summer-school-rass",
+  "programme_name": "LANL: Robotics & Automation Summer School (RASS)",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/robotics-automation-summer-school",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-quantum-computing-summer-school-fellowship",
+  "programme_id": "research-lanl-quantum-computing-summer-school-fellowship",
+  "programme_name": "LANL: Quantum Computing Summer School Fellowship",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/quantumschool",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-supercomputer-institute",
+  "programme_id": "research-lanl-supercomputer-institute",
+  "programme_name": "LANL: Supercomputer Institute",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/supercomputer",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-space-weather-summer-school",
+  "programme_id": "research-lanl-space-weather-summer-school",
+  "programme_name": "LANL: Space Weather Summer School",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/space-weather",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-data-science-at-scale",
+  "programme_id": "research-lanl-data-science-at-scale",
+  "programme_name": "LANL: Data Science at Scale",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/dss",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-advancing-machine-learning-for-scientific-discovery-fellowship",
+  "programme_id": "research-lanl-advancing-machine-learning-for-scientific-discovery-fellowship",
+  "programme_name": "LANL: Advancing Machine Learning for Scientific Discovery Fellowship",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/advancing-machine-learning-fellowship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-lanl-parallel-computing-summer-workshop",
+  "programme_id": "research-lanl-parallel-computing-summer-workshop",
+  "programme_name": "LANL: Parallel Computing Summer Workshop",
+  "organizer": "Los Alamos National Laboratory",
+  "official_url": "https://www.lanl.gov/engage/organizations/xcp/parallel-computing-summer-research-internship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-cprit-cure-summer-undergraduate-program",
+  "programme_id": "research-md-anderson-cprit-cure-summer-undergraduate-program",
+  "programme_name": "MD Anderson: CPRIT CURE Summer Undergraduate Program",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprit-cure.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-cancer-prevention-summer-research-experience",
+  "programme_id": "research-md-anderson-cancer-prevention-summer-research-experience",
+  "programme_name": "MD Anderson: Cancer Prevention Summer Research Experience",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/cprtp-summer-research-experience.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-daccpm-summer-research-program",
+  "programme_id": "research-md-anderson-daccpm-summer-research-program",
+  "programme_name": "MD Anderson: DACCPM Summer Research Program",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/daccpm-summer-research-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-discover-program",
+  "programme_id": "research-md-anderson-discover-program",
+  "programme_name": "MD Anderson: DISCOVER Program",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/discover-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-ideas-lab",
+  "programme_id": "research-md-anderson-ideas-lab",
+  "programme_name": "MD Anderson: IDEAS Lab",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/ideas-lab.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-itert-step-stem-training-and-education-program",
+  "programme_id": "research-md-anderson-itert-step-stem-training-and-education-program",
+  "programme_name": "MD Anderson: ITERT - STEP (STEM Training and Education Program)",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/itert-summer-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-radiation-oncology-advanced-development-and-applied-research-for-medical-students",
+  "programme_id": "research-md-anderson-radiation-oncology-advanced-development-and-applied-research-for-medical-students",
+  "programme_name": "MD Anderson: Radiation Oncology Advanced Development and Applied Research for Medical Students",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/radiation-oncology-first-year-medical-student-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-med-students-soar-program",
+  "programme_id": "research-md-anderson-med-students-soar-program",
+  "programme_name": "MD Anderson: Med Students SOAR Program",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/medical-students-soar-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-neuro-oncology-clinical-research-summer-program",
+  "programme_id": "research-md-anderson-neuro-oncology-clinical-research-summer-program",
+  "programme_name": "MD Anderson: Neuro-Oncology Clinical Research Summer Program",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/neuro-oncology-clinical-research-summer-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-partnership-careers-in-cancer-science-medicine",
+  "programme_id": "research-md-anderson-partnership-careers-in-cancer-science-medicine",
+  "programme_name": "MD Anderson: Partnership: Careers in Cancer Science & Medicine",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-for-careers-in-cancer-science-and-medicine.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-cancer-advancement-through-partnerships-in-research-infrastructure",
+  "programme_id": "research-md-anderson-cancer-advancement-through-partnerships-in-research-infrastructure",
+  "programme_name": "MD Anderson: Cancer Advancement through Partnerships in Research & Infrastructure",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/partnership-summer-research-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-pathway-in-systems-imaging-summer-research-program",
+  "programme_id": "research-md-anderson-pathway-in-systems-imaging-summer-research-program",
+  "programme_name": "MD Anderson: Pathway in Systems Imaging Summer Research Program",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/pathway-in-systems-imaging-summer-research-program-.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-stronger-scholar-summer-research-experience",
+  "programme_id": "research-md-anderson-stronger-scholar-summer-research-experience",
+  "programme_name": "MD Anderson: STRONGER Scholar Summer Research Experience",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/supporting-tobacco-related-ongoing-education-and-research.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-summer-imaging-research-program-sirp",
+  "programme_id": "research-md-anderson-summer-imaging-research-program-sirp",
+  "programme_name": "MD Anderson: Summer Imaging Research Program (SIRP)",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-imaging-research-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-summer-program-in-cancer-research",
+  "programme_id": "research-md-anderson-summer-program-in-cancer-research",
+  "programme_name": "MD Anderson: Summer Program in Cancer Research",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/summer-program-in-cancer-research.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-therapeutics-discovery-division-summer-program",
+  "programme_id": "research-md-anderson-therapeutics-discovery-division-summer-program",
+  "programme_name": "MD Anderson: Therapeutics Discovery Division Summer Program",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/therapeutics-discovery-and-development-internship-program-.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-university-outreach-summer-programs",
+  "programme_id": "research-md-anderson-university-outreach-summer-programs",
+  "programme_name": "MD Anderson: University Outreach Summer Programs",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/university-outreach-summer-programs.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-md-anderson-upwards-summer-program",
+  "programme_id": "research-md-anderson-upwards-summer-program",
+  "programme_name": "MD Anderson: UPWARDS Summer Program",
+  "organizer": "MD Anderson Cancer Center",
+  "official_url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/upwards-summer-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-unc-summer-undergraduate-research-fellowships-surf",
+  "programme_id": "research-unc-summer-undergraduate-research-fellowships-surf",
+  "programme_name": "UNC Summer Undergraduate Research Fellowships (SURF)",
+  "organizer": "University of North Carolina at Chapel Hill",
+  "official_url": "https://our.unc.edu/fund/surf/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-michigan-state-university-summer-research-opportunities-program-srop",
+  "programme_id": "research-michigan-state-university-summer-research-opportunities-program-srop",
+  "programme_name": "Michigan State University Summer Research Opportunities Program (SROP)",
+  "organizer": "Michigan State University",
+  "official_url": "https://grad.msu.edu/diversity-and-community/community-programs/summer-research-opportunities-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
  }
 ]
