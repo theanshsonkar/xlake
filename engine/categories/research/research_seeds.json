@@ -2892,66 +2892,66 @@
   "check_cadence": "monthly",
   "region_hint": "India"
  },
-{
- "source_id": "research-berkeley-lab-internships",
- "programme_id": "research-berkeley-lab-internships",
- "programme_name": "Berkeley Lab Undergraduate and Graduate Internships",
- "organizer": "Lawrence Berkeley National Laboratory",
- "official_url": "https://education.lbl.gov/internships/",
- "allowed_path_hints": [
-  "internships"
- ],
- "check_cadence": "monthly",
- "region_hint": "US"
-},
-{
- "source_id": "research-llnl-student-internships",
- "programme_id": "research-llnl-student-internships",
- "programme_name": "Lawrence Livermore National Laboratory Student Internships",
- "organizer": "Lawrence Livermore National Laboratory",
- "official_url": "https://www.llnl.gov/join-our-team/careers/student-internship-veteran-programs",
- "allowed_path_hints": [
-  "join-our-team/careers/student-internship-veteran-programs"
- ],
- "check_cadence": "monthly",
- "region_hint": "US"
-},
-{
- "source_id": "research-afrl-scholars",
- "programme_id": "research-afrl-scholars",
- "programme_name": "AFRL Scholars Program",
- "organizer": "Air Force Research Laboratory (USRA)",
- "official_url": "https://afrlscholars.usra.edu/",
- "allowed_path_hints": [
-  ""
- ],
- "check_cadence": "monthly",
- "region_hint": "US"
-},
-{
- "source_id": "research-doe-mlef",
- "programme_id": "research-doe-mlef",
- "programme_name": "DOE Mickey Leland Energy Fellowship (MLEF)",
- "organizer": "U.S. Department of Energy Office of Fossil Energy and Carbon Management",
- "official_url": "https://orise.orau.gov/mlef/",
- "allowed_path_hints": [
-  "mlef"
- ],
- "check_cadence": "monthly",
- "region_hint": "US"
-},
-{
- "source_id": "research-amgen-scholars-us",
- "programme_id": "research-amgen-scholars-us",
- "programme_name": "Amgen Scholars Program (United States)",
- "organizer": "Amgen Foundation",
- "official_url": "https://amgenscholars.com/us-program/",
- "allowed_path_hints": [
-  "us-program"
- ],
- "check_cadence": "monthly",
- "region_hint": "US"
-},
+ {
+  "source_id": "research-berkeley-lab-internships",
+  "programme_id": "research-berkeley-lab-internships",
+  "programme_name": "Berkeley Lab Undergraduate and Graduate Internships",
+  "organizer": "Lawrence Berkeley National Laboratory",
+  "official_url": "https://education.lbl.gov/internships/",
+  "allowed_path_hints": [
+   "internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-llnl-student-internships",
+  "programme_id": "research-llnl-student-internships",
+  "programme_name": "Lawrence Livermore National Laboratory Student Internships",
+  "organizer": "Lawrence Livermore National Laboratory",
+  "official_url": "https://www.llnl.gov/join-our-team/careers/student-internship-veteran-programs",
+  "allowed_path_hints": [
+   "join-our-team/careers/student-internship-veteran-programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-afrl-scholars",
+  "programme_id": "research-afrl-scholars",
+  "programme_name": "AFRL Scholars Program",
+  "organizer": "Air Force Research Laboratory (USRA)",
+  "official_url": "https://afrlscholars.usra.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-doe-mlef",
+  "programme_id": "research-doe-mlef",
+  "programme_name": "DOE Mickey Leland Energy Fellowship (MLEF)",
+  "organizer": "U.S. Department of Energy Office of Fossil Energy and Carbon Management",
+  "official_url": "https://orise.orau.gov/mlef/",
+  "allowed_path_hints": [
+   "mlef"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-amgen-scholars-us",
+  "programme_id": "research-amgen-scholars-us",
+  "programme_name": "Amgen Scholars Program (United States)",
+  "organizer": "Amgen Foundation",
+  "official_url": "https://amgenscholars.com/us-program/",
+  "allowed_path_hints": [
+   "us-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
  {
   "source_id": "research-florida-space-grant-esmd-summer-research",
   "programme_id": "research-florida-space-grant-esmd-summer-research",
