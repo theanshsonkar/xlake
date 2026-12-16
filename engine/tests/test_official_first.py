@@ -127,7 +127,7 @@ class ProjectionTests(unittest.TestCase):
         self.assertEqual(report["internships"], Counter(served=2, served_official_over_aggregator=1,
                                                         aggregator_only=1))
         self.assertEqual(report["hackathons"], Counter(served=1, served_official_over_aggregator=1,
-                                                       aggregator_only=1))
+                                                       aggregator_only=1, served_tech=1))
         self.assertTrue(any("withheld: aggregator_only=1" in line for line in ex.format_report(report)))
 
     def test_supabase_never_publishes_aggregator_links(self):

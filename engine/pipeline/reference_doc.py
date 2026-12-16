@@ -71,7 +71,7 @@ import unicodedata
 from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional
 
-from core import aggregators, cycles, lifecycle, page_facts, serving_quality, shards
+from core import aggregators, cycles, lifecycle, page_facts, serving_quality, shards, tech_field
 from pipeline import deadline_audit, rowshape
 from pipeline import publish_supabase as ps
 
@@ -567,8 +567,9 @@ def index_entry(doc: dict, row: dict, lastmod: Optional[str]) -> dict:
     """One ``ref_index`` entry (hubs, sitemap, old-id redirects) for a doc. Dates are
     the quoted facts, or the prediction's expected dates when the page is predicted
     (``predicted`` says which); ``country`` is the standard row's country; ``level``
-    only the quoted levels."""
+    only the quoted levels; ``tech`` the serving tech field (core.tech_field)."""
     facts = doc.get("facts") or {}
+    std = rowshape.to_standard(row)
     pred = doc.get("prediction") if doc.get("predicted") else None
     if pred:
         deadline, opens = pred.get("expected_deadline"), pred.get("expected_opens")
@@ -580,7 +581,9 @@ def index_entry(doc: dict, row: dict, lastmod: Optional[str]) -> dict:
         "logo": doc.get("logo"),
         "state": doc["state"], "predicted": bool(doc.get("predicted")),
         "deadline": deadline, "opens": opens,
-        "country": rowshape.to_standard(row).get("country"),
+        "country": std.get("country"),
         "level": (facts.get("level") or {}).get("value") or [],
         "indexable": bool(doc.get("indexable")), "lastmod": lastmod,
+        # Tech-first default order (core.tech_field, the same rule as opportunities.tech).
+        "tech": tech_field.row_tech(row, std),
     }
