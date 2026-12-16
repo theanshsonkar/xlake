@@ -1,6 +1,23 @@
 [
  {
   "allowed_path_hints": [
+   "projects/computer-science-high-school-internship-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://cereal.wordpress.ncsu.edu/projects/computer-science-high-school-internship-program/",
+  "organizer": "ncsu.edu",
+  "programme_id": "internship_programmes-cc-cereal-wordpress-ncsu-edu-783c29e8",
+  "programme_name": "Computer Science High School Internship Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-cereal-wordpress-ncsu-edu-783c29e8",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
    "study/cyber-security-internship-program"
   ],
   "check_cadence": "monthly",
@@ -18,6 +35,57 @@
  },
  {
   "allowed_path_hints": [
+   "bds-summer-internship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://datascience.unm.edu/bds-summer-internship/",
+  "organizer": "unm.edu",
+  "programme_id": "internship_programmes-cc-datascience-unm-edu-4b8fc2c0",
+  "programme_name": "Biomedical Data Science Summer Internship",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-datascience-unm-edu-4b8fc2c0",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "undergraduate/programs-and-partnerships/center-for-experiential-learning/internships-and-co-ops/internship-programs"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://www.eng.ufl.edu/undergraduate/programs-and-partnerships/center-for-experiential-learning/internships-and-co-ops/internship-programs/",
+  "organizer": "Engineering Undergraduate Student Affairs",
+  "programme_id": "internship_programmes-cc-eng-ufl-edu-53ad2159",
+  "programme_name": "Internship Programs",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-eng-ufl-edu-53ad2159",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "undergraduate/internship-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://engineering.uic.edu/undergraduate/internship-program/",
+  "organizer": "University of Illinois Chicago",
+  "programme_id": "internship_programmes-cc-engineering-uic-edu-524be6fc",
+  "programme_name": "Early Access to Paid Internships Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-engineering-uic-edu-524be6fc",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
    "stem/high-school-summer-internship"
   ],
   "check_cadence": "monthly",
@@ -30,6 +98,40 @@
   "region_hint": "US",
   "seed_origin": "common_crawl",
   "source_id": "cc-internship_programmes-gtri-gatech-edu-dee096be",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "students/international-graduate-assistant-internship-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://resources.coe.uga.edu/students/international-graduate-assistant-internship-program/",
+  "organizer": "College of Education",
+  "programme_id": "internship_programmes-cc-resources-coe-uga-edu-ba4ae9f0",
+  "programme_name": "International Graduate Assistant Internship Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-resources-coe-uga-edu-ba4ae9f0",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "research-and-industry/student-internship-programme/student-internship-programme-eng.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-47",
+  "first_seen": "2026-12-16",
+  "official_url": "https://www.tp.edu.sg/research-and-industry/student-internship-programme/student-internship-programme-eng.html",
+  "organizer": "Temasek Polytechnic",
+  "programme_id": "internship_programmes-cc-tp-edu-sg-a6d84a2c",
+  "programme_name": "Student Internship Programme",
+  "region_hint": "Asia",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-tp-edu-sg-a6d84a2c",
   "source_kind": "official",
   "tech_ok": true
  }

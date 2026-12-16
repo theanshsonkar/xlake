@@ -661,6 +661,12 @@
    "r": "no_applicant_cue",
    "v": "reject"
   },
+  "cereal.wordpress.ncsu.edu/projects/computer-science-high-school-internship-program": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "admitted",
+   "v": "admit"
+  },
   "chaminade.edu/alumna-creates-scholarship-to-pay-it-forward": {
    "at": "2026-12-16",
    "c": "scholarships",
@@ -743,6 +749,12 @@
    "at": "2026-12-16",
    "c": "internship_programmes",
    "r": "guide_name",
+   "v": "reject"
+  },
+  "clemson.edu/business/academics/graphics/internship-program/print-packaging.html": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "no_programme_name",
    "v": "reject"
   },
   "cmich.edu/academics/colleges/college-science-engineering/integration-of-science-technology-and-engineering/inscite-scholarships": {
@@ -1117,6 +1129,12 @@
    "r": "no_programme_signal",
    "v": "reject"
   },
+  "ctsi.wakehealth.edu/service/data-and-design/data-extraction/informatics-internship-programs": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "no_applicant_cue",
+   "v": "reject"
+  },
   "cuesta.edu/academics/divisions/library-learn-resources/library-information-technology-program/scholarships.html": {
    "at": "2026-12-16",
    "c": "scholarships",
@@ -1194,6 +1212,12 @@
    "c": "fellowships",
    "r": "article_or_job",
    "v": "reject"
+  },
+  "datascience.unm.edu/bds-summer-internship": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "admitted",
+   "v": "admit"
   },
   "davidson.edu/academic-departments/engineering/research-internships-careers-and-graduate-school": {
    "at": "2026-12-16",
@@ -1381,6 +1405,12 @@
    "r": "no_programme_name",
    "v": "reject"
   },
+  "eecs.utk.edu/ut-establishing-internship-program-with-techstars": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "article_or_job",
+   "v": "reject"
+  },
   "eee.nitk.ac.in/research-scholar/brijesh-p-v": {
    "at": "2026-12-16",
    "c": "research",
@@ -1495,6 +1525,12 @@
    "r": "no_name",
    "v": "reject"
   },
+  "eng.ufl.edu/undergraduate/programs-and-partnerships/center-for-experiential-learning/internships-and-co-ops/internship-programs": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "admitted",
+   "v": "admit"
+  },
   "engineering.berkeley.edu/social/fung-fellowship": {
    "at": "2026-12-16",
    "c": "fellowships",
@@ -1560,6 +1596,12 @@
    "c": "research",
    "r": "article_or_job",
    "v": "reject"
+  },
+  "engineering.uic.edu/undergraduate/internship-program": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "admitted",
+   "v": "admit"
   },
   "engineeringscience.berkeley.edu/energy-engineering/e194-undergraduate-research": {
    "at": "2026-12-16",
@@ -1685,6 +1727,12 @@
    "at": "2026-12-16",
    "c": "internship_programmes",
    "r": "guide_name",
+   "v": "reject"
+  },
+  "fpcc.edu/digital-footprint/college-notes/summer-internship-in-hoonah-alaska": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "no_student_cue",
    "v": "reject"
   },
   "furman.edu/academics/physics/student-experiences/research-internship": {
@@ -2821,6 +2869,12 @@
    "r": "no_application_signal",
    "v": "reject"
   },
+  "noc.edu/noc-internship/noc-math-student-completes-summer-internship": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "no_applicant_cue",
+   "v": "reject"
+  },
   "ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-opportunities/detail/ntu-science-and-technology-undergraduate-scholarship": {
    "at": "2026-12-16",
    "c": "scholarships",
@@ -2989,6 +3043,12 @@
    "r": "no_name",
    "v": "reject"
   },
+  "physics.howard.edu/index.php/summer-internship-opportunities": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "bad_name",
+   "v": "reject"
+  },
   "physics.howard.edu/summer-internship-opportunities/reu": {
    "at": "2026-12-16",
    "c": "research",
@@ -3127,6 +3187,18 @@
    "r": "no_name",
    "v": "reject"
   },
+  "ptc.edu/jobs-a-glance/engineering-summer-internship-0": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "dated_story",
+   "v": "reject"
+  },
+  "ptc.edu/jobs-a-glance/mechanical-equipment-designer-summer-internship": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "dated_story",
+   "v": "reject"
+  },
   "publichealth.columbia.edu/research/programs/columbia-university-northern-plains-superfund-research-program/about/tribal-data-sovereignty": {
    "at": "2026-12-16",
    "c": "research",
@@ -3205,6 +3277,12 @@
    "r": "no_name",
    "v": "reject"
   },
+  "resources.coe.uga.edu/students/international-graduate-assistant-internship-program": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "admitted",
+   "v": "admit"
+  },
   "rhodeshouse.ox.ac.uk/scholarships/application-data-protection-statement": {
    "at": "2026-12-16",
    "c": "scholarships",
@@ -3245,6 +3323,12 @@
    "at": "2026-12-16",
    "c": "scholarships",
    "r": "no_application_signal",
+   "v": "reject"
+  },
+  "sds.charlotte.edu/academic-programs/undergraduate-program/sports-analytics-internship-program": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "no_programme_name",
    "v": "reject"
   },
   "seh.ox.ac.uk/subjects/visiting-students/physics": {
@@ -3310,6 +3394,12 @@
   "sjec.ac.in/department/electrical-electronics/activity/talk-on-scholarship-and-exploring-career-paths": {
    "at": "2026-12-16",
    "c": "scholarships",
+   "r": "bad_name",
+   "v": "reject"
+  },
+  "sjsu.edu/statistics/internships/student-internship-reports.php": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
    "r": "bad_name",
    "v": "reject"
   },
@@ -3553,6 +3643,18 @@
    "r": "audience_unknown",
    "v": "reject"
   },
+  "tp.edu.sg/research-and-industry/student-internship-programme/student-internship-programme-eng.html": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "admitted",
+   "v": "admit"
+  },
+  "tp.edu.sg/research-and-industry/student-internship-programme/student-internship-programme-eng/sip-projects/the-eye.html": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "no_programme_name",
+   "v": "reject"
+  },
   "tp.edu.sg/schools-and-courses/students/schools/eng/our-psc-scholars.html": {
    "at": "2026-12-16",
    "c": "fellowships",
@@ -3583,6 +3685,18 @@
    "r": "audience_unknown",
    "v": "reject"
   },
+  "umt.edu/computer-science/jobs-internships/student-internship-pages/brianna_daniels.php": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "no_applicant_cue",
+   "v": "reject"
+  },
+  "umt.edu/computer-science/jobs-internships/student-internship-pages/michael_niekamp.php": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "no_applicant_cue",
+   "v": "reject"
+  },
   "unisc.edu.au/study/scholarships/equity-scholarships/sheldon-indigenous-engineering-bursary": {
    "at": "2026-12-16",
    "c": "scholarships",
@@ -3599,6 +3713,12 @@
    "at": "2026-12-16",
    "c": "scholarships",
    "r": "audience_unknown",
+   "v": "reject"
+  },
+  "unomaha.edu/college-of-information-science-and-technology/engagement/high-school-internship-program.php": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "article_or_job",
    "v": "reject"
   },
   "unsw.edu.au/engineering/student-life/undergraduate-research-opportunities": {
@@ -3647,6 +3767,18 @@
    "at": "2026-12-16",
    "c": "scholarships",
    "r": "audience_unknown",
+   "v": "reject"
+  },
+  "viterbicareers.usc.edu/summer-2027-technology-internship-program-with-cbre": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "article_or_job",
+   "v": "reject"
+  },
+  "viterbicareers.usc.edu/summer-2027-technology-internship-program-with-cbre/cbre-logo": {
+   "at": "2026-12-16",
+   "c": "internship_programmes",
+   "r": "no_programme_name",
    "v": "reject"
   },
   "vu.edu.au/apply-to-study/scholarships/international-scholarships/stem-accommodation-scholarship": {
@@ -3816,14 +3948,6 @@
   {
    "c": "research",
    "url": "https://www.ntu.edu.sg/ciss/research-capabilities/research-programmes/cosmo/tech-offers"
-  },
-  {
-   "c": "internship_programmes",
-   "url": "https://www.tp.edu.sg/research-and-industry/student-internship-programme/student-internship-programme-eng.html"
-  },
-  {
-   "c": "internship_programmes",
-   "url": "https://www.tp.edu.sg/research-and-industry/student-internship-programme/student-internship-programme-eng/sip-projects/the-eye.html"
   },
   {
    "c": "fellowships",
@@ -4107,10 +4231,6 @@
    "url": "https://engineering.charlotte.edu/academics/department/mechanical-engineering-engineering-science/research/individual-research-groups/motorsports-engineering/kulwicki-scholarship/"
   },
   {
-   "c": "internship_programmes",
-   "url": "https://sds.charlotte.edu/academic-programs/undergraduate-program/sports-analytics-internship-program"
-  },
-  {
    "c": "scholarships",
    "url": "https://c4cyi.cityu.edu/scholarships/chi-grant/learn-to-teach-your-students-cybersecurity/"
   },
@@ -4129,10 +4249,6 @@
   {
    "c": "scholarships",
    "url": "https://blogs.clemson.edu/environmental-engineering-and-earth-science/eees-graduate-students-win-prestigious-environmental-scholarships/"
-  },
-  {
-   "c": "internship_programmes",
-   "url": "https://www.clemson.edu/business/academics/graphics/internship-program/print-packaging.html"
   },
   {
    "c": "scholarships",
@@ -4431,10 +4547,6 @@
    "url": "https://www.fortlewis.edu/academics/schools-departments/departments/physics-engineering-department/research/research-internships"
   },
   {
-   "c": "internship_programmes",
-   "url": "https://www.fpcc.edu/digital-footprint/college-notes/summer-internship-in-hoonah-alaska"
-  },
-  {
    "c": "research",
    "url": "https://www.furman.edu/academics/mathematics/student-experiences/research-internship/"
   },
@@ -4565,10 +4677,6 @@
   {
    "c": "research",
    "url": "https://www.hmc.edu/cs/research/summer-research/sponsor-summer-of-cs/"
-  },
-  {
-   "c": "internship_programmes",
-   "url": "https://physics.howard.edu/index.php/summer-internship-opportunities"
   },
   {
    "c": "scholarships",
@@ -5017,6 +5125,3050 @@
    "c": "research",
    "tries": 1,
    "url": "https://ptu.ac.in/electronics-communication-engineering/research-scholars/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.mayo.edu/research/centers-programs/center-multiple-sclerosis-autoimmune-neurology/research-programs/stem-cell-therapy"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mcckc.edu/programs/veterinary-technology/scholarships.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mccneb.edu/foundation-give/about-the-mcc-foundation/full-list/cornhusker-international-rick-childers-diesel-technology-scholarship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://online.maryville.edu/cybersecurity/scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.memphis.edu/physics-reu/areas.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.memphis.edu/physics/undergraduate/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.memphis.edu/physics/undergraduate/robert-marchini-scholarship.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://bioethics.miami.edu/research-and-scholarship/ibhp-programs/stem-cell-research-and-regenerative-medicine-program/index.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www.cs.miami.edu/reu-cfs/2026-recruit/"
+  },
+  {
+   "c": "research",
+   "url": "https://idsc.miami.edu/ai/fda-visiting-research-scholars/"
+  },
+  {
+   "c": "research",
+   "url": "https://idsc.miami.edu/ai-and-computer-simulations-lift-research-experience/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://mgccc.edu/paying-for-college/scholarships/excelerate-in-stem-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://miamioh.edu/cec/centers-institutes/paper-science-engineering-foundation/students/scholarships.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.middlebury.edu/information-technology-services/about-us/technology-fellowship-program"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.millikin.edu/academics/scholars-academy/big-blue-stem-scholars"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://orgs.mines.edu/swe/colorado-school-of-mines-society-of-women-engineers-2/scholarships-awards/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.missouri.edu/research/undergraduate-research/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.missouri.edu/admissions/scholarships/transfer-students/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.missouri.edu/admissions/scholarships/first-year-students/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.missouri.edu/admissions/scholarships/first-year-students/first/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://math.missouri.edu/undergrad/department-scholarships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://math.missouri.edu/grad/fellowships-and-financial-support"
+  },
+  {
+   "c": "research",
+   "url": "https://math.missouristate.edu/reu/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://miracosta.edu/academics/degree-and-certificate-programs/math-and-sciences/horticulture/scholarships-and-sponsored-internships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://betterworld.mit.edu/supporting-scholarships-at-mit/scholarships-data-d-2/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://betterworld.mit.edu/strength-starts-with-scholarships/a-passion-for-tech-02-2/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://betterworld.mit.edu/greenspan-fellowship-honors-legacy-of-applied-math-pioneer-at-mit/051021_ag_mit_campus_0049/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://chemistry.mit.edu/support-chemistry/xtalpi-ai-for-science-fellowships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://cis.mit.edu/opportunities/fellows-affiliates/security-studies-fellowships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://computing.mit.edu/ethics-ai/social-and-ethical-responsibilities-of-computing/serc-scholars-program/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.eecs.mit.edu/community-equity/mit-summer-research-program-msrp/"
+  },
+  {
+   "c": "research",
+   "url": "https://eecsg.mit.edu/superurop-undergrad-research-program-goes-engineering-wide/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engineering.mit.edu/graduate/graduate-student-fellowships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.mit.edu/undergraduate/henry-ford-ii-scholarship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.mit.edu/undergraduate/barry-goldwater-scholarship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://physics.mit.edu/research/pappalardo-fellowships-in-physics/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://physics.mit.edu/research/pappalardo-fellowships-in-physics/competition/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://physics.mit.edu/research/pappalardo-fellowships-in-physics/gillian-kopp/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://physics.mit.edu/research/pappalardo-fellowships-in-physics/richard-nally/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cset.mnsu.edu/departments/physics-and-astronomy/pa-scholarships/weigel-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cset.mnsu.edu/departments/physics-and-astronomy/pa-scholarships/wissink-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cset.mnsu.edu/departments/department-of-electrical-computer-and-robotics-engineering/scholarships/research/microelectronicslab/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cset.mnsu.edu/departments/department-of-electrical-computer-and-robotics-engineering/scholarships/partnerships/cadence-university-program2/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mnstate.edu/academics/majors/physics-education/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://mnstate.edu/academics/majors/computational-mathematics/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://der.monash.edu/phd-scholarship-available-ai-education/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mondragon.edu/en/bachelor-degree-energy-engineering/fees-grants-scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mondragon.edu/en/bachelors-degree-mechatronics-engineering/fees-grants-scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mondragon.edu/en/advanced-technician-industrial-mechatronics/fees-grants-scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mondragon.edu/en/master-degree-applied-artificial-intelligence/fees-grants-scholarships"
+  },
+  {
+   "c": "research",
+   "url": "https://www.monmouth.edu/career-development/job/computer-vision-research-intern-3/"
+  },
+  {
+   "c": "research",
+   "url": "https://inside.montclair.edu/colleges-schools-research/math-science/programs-and-opportunities/ires-summer-biology-research-program-japan"
+  },
+  {
+   "c": "research",
+   "url": "https://inside.montclair.edu/colleges-schools-research/math-science/programs-and-opportunities/ires-summer-biology-research-program-japan/ires-previous-students"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://inside.montclair.edu/colleges-schools-research/math-science/programs-and-opportunities/weston-science-scholars"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://inside.montclair.edu/colleges-schools-research/math-science/centers-and-institutes/clean-energy-and-sustainability-analytics-center-cesac/fellowships"
+  },
+  {
+   "c": "research",
+   "url": "https://physics.montana.edu/reu.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www.moravian.edu/mathematics/reu"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.moreheadstate.edu/academics/colleges/business-technology/business-administration/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.che.msstate.edu/che-students-receive-mississippi-engineering-society-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cs.mst.edu/undergraduate-degree/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ece.msstate.edu/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.math.msstate.edu/undergrad/undergrad-financial/scholarships"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.msu.edu/research/undergraduate-research"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://math.msu.edu/Undergraduate/scholarships.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "http://aerospace.mtsu.edu/scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://lits.mtholyoke.edu/tech-support/security-and-privacy/cyber-scams/job-research-internship-scams"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.msudenver.edu/aviation-aerospace/spacetech-scholars/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.msudenver.edu/advanced-stem-education/rm-amp/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.msudenver.edu/engineering-engineering-technology/eaet-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.msudenver.edu/advanced-stem-education/build-scholarship-program/build-research/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mtc.edu/financial-aid/s-stem-scholarship.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mtu.edu/cs/undergraduate/research-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://undergrad.msu.edu/about/scholarships/leinweber-stem-scholarship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://in.nau.edu/department-stem-education/robert-noyce-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://in.nau.edu/school-informatics-computing-cyber-systems/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://in.nau.edu/school-informatics-computing-cyber-systems/vmware-fellow-martin-casado-computer-science-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mus.edu/Prepare/Pay/Scholarships/FAQ_MUSHS_STEM.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.muw.edu/scimath/mathematics/scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://carta.ncsu.edu/beehive-analytics-reu/"
+  },
+  {
+   "c": "research",
+   "url": "https://carta.ncsu.edu/beehive-analytics-reu/beehive-reu-application/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://ced.ncsu.edu/stem-ed-scholars/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ncat.edu/cost/departments/physics/academics/scholarship.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ncat.edu/cost/departments/computer-systems-technology/scholarships.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.nccu.edu/research/institutes-and-special-facilities/iaier/ai-emerging-scholars-leaders-programs"
+  },
+  {
+   "c": "research",
+   "url": "https://www2.naz.edu/dept/mathematics-data-science/student-research/summer-reu/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.nd.edu/research-overview/undergraduate-research/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.neiu.edu/academics/our-centers-and-programs/student-center-science-engagement/opportunities-stem/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://yns.nebraska.edu/gain-hands-on-experience-in-stem/summer-camps/stem-scholarships"
+  },
+  {
+   "c": "research",
+   "url": "https://yns.nebraska.edu/stem-tools-for-classrooms/research-experience-for-teachers"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engineering.njit.edu/nce-grand-challenges-scholars-program"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://nl.edu/ctle/research-and-scholarship/learning-analytics-fellowship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://nl.edu/national-college-of-education/centers-and-scholarship/center-for-inquiry-in-education/ai-conference/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cssh.northeastern.edu/cssh-arlington-stem-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://math.nmsu.edu/research/summer-undergraduate-research-program/summer2025.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://ciera.northwestern.edu/programs/lsstc-data-science-fellowship-program/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ece.northsouth.edu/scholarship-opportunities-for-talented-problem-solvers/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://northseattle.edu/programs/early-childhood-education/support-ece-scholarships"
+  },
+  {
+   "c": "research",
+   "url": "https://stem.northeastern.edu/summer/reu/d3/"
+  },
+  {
+   "c": "research",
+   "url": "https://stem.northeastern.edu/reu-power-d3-reu-1st-week/img_0450-2/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://home.norwich.edu/on/admissions-aid/scholarships-awards-military-benefits/engineering-eng-s-stem-scholarship"
+  },
+  {
+   "c": "research",
+   "url": "https://www.ntnu.edu/norwai/record-participants-at-ai-summer-school"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.nyit.edu/admissions/costs-and-aid/financial-aid/scholarships-and-grants/new-york-tech/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.nyit.edu/admissions/costs-and-aid/financial-aid/scholarships-and-grants/new-york-tech/international-leadership-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.nyit.edu/academics/engineering-and-computing-sciences/research/research-experiences-for-undergraduates-reu/project-archives/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://c2smart.engineering.nyu.edu/c2smarts-farnoosh-namdarour-wins-infratech-graduate-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cyber.nyu.edu/department-defense-cyber-scholarship-program/dod-cysp-how-to-apply/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cyber.nyu.edu/student-scholarships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://cyber.nyu.edu/project/past-scholars/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cyber.nyu.edu/the-sk-scholarship-program/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.nyu.edu/research/student-research/undergraduate-summer-research-program/thompson-bartlett-fellowship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engineering.nyu.edu/academics/departments/technology-management-and-innovation/degrees-and-programs/nyu-mot-fellowship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-physics/research.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-chemical-engineering.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-electrical-engineering/people.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://nyuad.nyu.edu/en/academics/graduate-and-phd/phd-programs/global-phd-student-fellowship-in-mechanical-engineering/people.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www.odu.edu/academics/research-experiences/reu/cis"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.odu.edu/ece/students/undergraduate/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.odu.edu/computer-science/scholarships/levinstein"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://tisch.nyu.edu/cinema-studies/research/cs-visiting-scholars"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ohio.edu/engineering/aviation/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ohiodominican.edu/financial-aid/scholarships/choose-ohio-first-science-math.html"
+  },
+  {
+   "c": "research",
+   "url": "https://sites.wp.odu.edu/VisionLab/nsf-research-experiences-for-undergraduates-cybersecurity/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.olemiss.edu/research-and-impact/undergraduate-research/nanoengineering-summer-reu/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.olc.edu/olc-calendar/view/attendance-scholarship-reading-math-scholarship-disbursement/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ollusa.edu/admissions/freshman-admissions/scholarships-aid/branch-scholarship-for-stem-majors.html"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.oregonstate.edu/all-stories/recruiting-undergraduate-researchers-several-projects"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engineering.oregonstate.edu/NSE/MyNSE/scholarships-fellowships"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world/projects"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.oregonstate.edu/research/research-resources/research-experiences"
+  },
+  {
+   "c": "research",
+   "url": "https://web.engr.oregonstate.edu/~zhange/surf_param_model_download.html"
+  },
+  {
+   "c": "research",
+   "url": "https://math.osu.edu/visiting-students"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://math.osu.edu/undergrad/future-students/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.oswego.edu/stem-pipeline/stem-scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ozarks.edu/admissions-aid/costs-and-aid/grants-and-scholarships/computer-science-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://physics.osu.edu/physics-magazine/2026-physics-magazine/physics-summer-research-program"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://physics.osu.edu/scholarships-and-awards-0"
+  },
+  {
+   "c": "research",
+   "url": "https://research.osu.edu/building-your-research-program/find-funding/battelle-engineering-technology-and-human-affairs-betha"
+  },
+  {
+   "c": "research",
+   "url": "https://www-symbiotic.cs.ou.edu/reu/mentor.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www-symbiotic.cs.ou.edu/reu/faculty.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www-symbiotic.cs.ou.edu/reu/benefits.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www-symbiotic.cs.ou.edu/reu/proj/art.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www.palomar.edu/stem/cirm-bridges-to-stem-cell-research-internship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.pasadena.edu/academics/divisions/mathematics/awards-and-scholarships.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.pct.edu/admissions/financial-aid/scholarships/stem-scholars"
+  },
+  {
+   "c": "research",
+   "url": "https://www.cs.pitt.edu/research/undergraduate-research"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.cs.pitt.edu/awards/cs-50-fellowship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.cs.pitt.edu/awards/russ-howard-fellowship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engineering.pitt.edu/departments/electrical-computer/graduate/fellowships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.engineering.pitt.edu/departments/mems/undergraduate/student-resources/scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.mathematics.pitt.edu/research/undergraduate-research"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://pittcc.edu/associate-in-engineering-student-earns-mac-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://ucsur.pitt.edu/programs/survey-research-program/interviewing-data-collection"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.pnw.edu/cybersecurity/scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.pomona.edu/academics/departments/mathematics-statistics/research/research-experience"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://cdh.princeton.edu/funding/cdh-data-fellowships/cfp-data-fellowships/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.princeton.edu/undergraduate-studies/summer-research-experiences"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.eecs.psu.edu/students/undergraduate/Scholarships-and-Financial-Aid.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.engr.psu.edu/undergraduate/scholarships-aid/incoming-first-year-student-scholarships.aspx"
+  },
+  {
+   "c": "research",
+   "url": "https://pure.psu.edu/en/projects/reu-site-in-biomolecular-engineering-2/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://pure.psu.edu/en/projects/engineering-pathways-an-undergraduate-scholars-program-2/"
+  },
+  {
+   "c": "research",
+   "url": "https://pure.psu.edu/en/projects/chemical-engineering-research-experience-for-undergraduates-4/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://science.psu.edu/physics/undergraduate/awards/nsf-graduate-fellowship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://web.aws.science.psu.edu/math/graduate/admission/fellowships-and-financial-aid"
+  },
+  {
+   "c": "research",
+   "url": "https://cs.purdue.edu/undergraduate/undergraduate-research.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www.cs.purdue.edu/undergraduate/undergraduate-research-opportunities.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cs.purdue.edu/corporate/scholarships/milliman.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.cs.purdue.edu/graduate/financial_support/fellowships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.purdue.edu/CCE/Academics/Undergraduate/CNE/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ramapo.edu/dmc/nsf-s-stem-roads-scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.rice.edu/academics/undergraduate-programs/undergraduate-research"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.rice.edu/academics/undergraduate-programs/undergraduate-research/research-opportunities-department"
+  },
+  {
+   "c": "community",
+   "url": "https://engineering.rice.edu/academics/undergraduate-programs/student-ambassadors"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.rhodes.edu/admission-aid/cost-affordability/rhodes-institutional-aid/jack-h-taylor-scholarship-physics"
+  },
+  {
+   "c": "research",
+   "url": "https://statistics.rice.edu/academics/undergraduate/research-experiences-undergraduates"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.cs.rochester.edu/graduate/phd-fellowships.html"
+  },
+  {
+   "c": "research",
+   "url": "https://math.richmond.edu/research/reu.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://csm.rowan.edu/departments/cs/students/scholarships-fellowships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://aiethicslab.rutgers.edu/handshake-ai-move-fellowship/"
+  },
+  {
+   "c": "research",
+   "url": "https://ece.rutgers.edu/undergraduate-research"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.math.rutgers.edu/academics/graduate-program/financial-support/1282-the-janice-pattwell-annual-mathematics-fellowship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://faculty.saintleo.edu/ai-resources-for-scholarship-2/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://physics.sas.rutgers.edu/academics/graduate-program/awards-prizes-and-fellowships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://mathematics.santarosa.edu/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://onlinedegrees.sandiego.edu/data-science-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://onlinedegrees.sandiego.edu/cyber-security-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.saintpaul.edu/stem-student-earns-prestigious-cooke-foundation-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/scholarship.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://salve.edu/admissions/financial-aid/undergraduate-financial-aid-process/merit-based-financial-aid/stem-scholarship-and-support"
+  },
+  {
+   "c": "research",
+   "url": "https://www.sandiego.edu/engineering/virtual/international-research-experience-students-ires.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.sandiego.edu/engineering/student-resources/scholarships-tuition-aid.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.sandiego.edu/engineering/student-innovation/industry-scholars-program.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.sans.edu/canadian-cybersecurity-scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://stem.santarosa.edu/s-stem-miles-scholarship-program"
+  },
+  {
+   "c": "research",
+   "url": "https://cse.sc.edu/job/department-energy-summer-research-program"
+  },
+  {
+   "c": "research",
+   "url": "https://cse.sc.edu/job/undergraduate-research-assistant-statistics-department"
+  },
+  {
+   "c": "research",
+   "url": "https://cse.sc.edu/job/undergraduate-research-opportunity-ai-and-machine-learning"
+  },
+  {
+   "c": "research",
+   "url": "https://cse.sc.edu/job/reu-university-alabama"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://sc.edu/study/colleges_schools/engineering_and_computing/academics/admissions_and_aid/undergraduate_scholarships/CTapps.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://sc.edu/study/colleges_schools/engineering_and_computing/academics/admissions_and_aid/undergraduate_scholarships/Freshmenapps.php"
+  },
+  {
+   "c": "research",
+   "url": "https://sc.edu/study/colleges_schools/artsandsciences/mathematics/research/rtg/reu_with_application_form.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://sc.edu/study/colleges_schools/education/my_coe/gamecock_edquarters/scholarships_and_aid/teach_grant.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.scu.edu/engineering/beyond-the-classroom/grand-challenges-scholars-program/faqs-gcsp/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.scu.edu/engineering/beyond-the-classroom/grand-challenges-scholars-program/about-the-program/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.scu.edu/engineering/beyond-the-classroom/grand-challenges-scholars-program/become-a-gcsp-scholar/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.scu.edu/engineering/beyond-the-classroom/grand-challenges-scholars-program/about-the-program/program-requirements/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.sdstate.edu/chemistry-biochemistry-physics/undergraduate-research-chemistry-biochemistry-physics"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.sdstate.edu/mccomish-electrical-engineering-computer-science/ee-cs-scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.sdstate.edu/civil-environmental-engineering/employment-scholarships-opportunities-civil-environmental"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.seattleu.edu/science-engineering/deans-office/scholarships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.seattleu.edu/science-engineering/deans-office/bannan-scholars-enrichment-program/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.seattleu.edu/science-engineering/academic-departments/department-of-electrical-and-computer-engineering/ece-student-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.seattleu.edu/science-engineering/academic-departments/department-of-civil-and-environmental-engineering/civil-and-environmental-engineering-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.seminolestate.edu/math/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://semo.edu/colleges-departments/stem/agriculture/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.sfasu.edu/academics/colleges/sciences-math/student-resources/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://math.sfsu.edu/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ship.edu/academics/cas/math/nsf-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ship.edu/academics/cas/math/nsf-scholarship/program-team/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.siu.edu/academics/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.sinclair.edu/academics/divisions/science-technology-engineering-mathematics/avt/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://sjsu.edu/applied-data-science/students/scholarships.php"
+  },
+  {
+   "c": "community",
+   "url": "https://stemcenter.siue.edu/stem-student-ambassadors/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://gs.sjsu.edu/applied-data-science/students/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ics.skku.edu/eng_biomecha/grd_scholarship.do"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ics.skku.edu/physics/scholarship_grad_all.do"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ics.skku.edu/physics/scholarship_under_collab.do"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://rules.skku.edu/eng/CampusLife/support/scholarship.do"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://scos.skku.edu/eng_scos/campus/scholarships.do"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://sjsu.edu/math/student-resources/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://sjsu.edu/math/student-resources/advising/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://skb.skku.edu/eng_liberal/campus/scholarships.do"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://skkuzine.skku.edu/eng/CampusLife/support/scholarship.do"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://new.smith.edu/your-campus/offices-services/international-students-scholars/graduated-students/stem-opt-extension"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.slu.edu/cttl/programs/stem_fellowship.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.slu.edu/science-and-engineering/student-life/financial-assistance/bold-scholarship.php"
+  },
+  {
+   "c": "research",
+   "url": "https://www.smc.edu/student-support/career-services/get-the-job/stem/stem-experiential-opportunities/national-science-foundation-research-reu-engineering.php"
+  },
+  {
+   "c": "research",
+   "url": "https://www.smc.edu/student-support/career-services/get-the-job/stem/stem-experiential-opportunities/national-science-foundation-research-reu-ocean-sciences.php"
+  },
+  {
+   "c": "research",
+   "url": "https://www.smc.edu/student-support/career-services/get-the-job/stem/stem-experiential-opportunities/national-science-foundation-research-reu-biological-sciences.php"
+  },
+  {
+   "c": "community",
+   "url": "https://www.smcvt.edu/ambassadors/ambassador-programs/statistics/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.smith.edu/your-campus/offices-services/international-students-scholars/graduated-students/stem-opt-extension"
+  },
+  {
+   "c": "research",
+   "url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu/2026-reu-participants"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://nano.southernct.edu/use-inspired-research-fellowships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://snow.edu/academics/science_math/biological/utah-health-scholars/index.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.southeastern.edu/department-of-computer-science/student_success/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.southeastern.edu/department-of-chemistry-and-physics/student_success/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.southernct.edu/academics/computer-science/scholarships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://ccsre.stanford.edu/technology-racial-equity-practitioner-fellowship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.cs.stanford.edu/phd-program-overview/phd-cs-phd-student-resources/phd-fellowship-opportunities"
+  },
+  {
+   "c": "research",
+   "url": "https://ee.stanford.edu/academics/reu/how-to-apply"
+  },
+  {
+   "c": "research",
+   "url": "https://ee.stanford.edu/academics/reu/eligibility-and-requirements"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.stanford.edu/SURF"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.stanford.edu/students-academics/global-engineering-programs/undergraduate-visiting-research-program"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://spcollege.edu/future-students/degrees-training/science-and-mathematics/science/advanced-scholars-program"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://hai.stanford.edu/programs/stanford-data-science-scholars-program"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://hai.stanford.edu/programs/stanford-data-science-scholars-program/program-details"
+  },
+  {
+   "c": "research",
+   "url": "https://mathematics.stanford.edu/research/undergraduate-research"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://otl.stanford.edu/researchers/high-impact-technology-hit-fund/mba-fellowship-program"
+  },
+  {
+   "c": "research",
+   "url": "https://physics.stanford.edu/undergraduate/undergraduate-research/research-positions"
+  },
+  {
+   "c": "research",
+   "url": "https://www.cs.stonybrook.edu/research/undergraduate-research-opportunities.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.cs.stonybrook.edu/students/scholarships-and-fellowships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://enroll.stonybrook.edu/register/simons-STEM-scholarship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://researchconnect.stonybrook.edu/en/projects/moissi-software-fellowship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://scholar.stlawu.edu/fellowship-fund/emerson-foundation-data-science-fund"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://scholar.stlawu.edu/index.php/fellowship-fund/emerson-foundation-data-science-fund"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.stjohns.edu/academics/schools/school-education/grants-and-research/national-science-foundation-robert-noyce-teacher-scholarship-program-you-may-be-eligible-36000/undergraduate-stem-pathway-programs"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.stockton.edu/sciences-math/soaring-scholars.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.stockton.edu/sciences-math/goldwater_scholarship.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://wp.stolaf.edu/physics/goldwater-scholars/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://wp.stolaf.edu/physics/rossing-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cis.stvincent.edu/html/scholarships/competitive/samples.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.stthomas.edu/admissions/undergraduate-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.stthomas.edu/admissions/undergraduate-scholarships/board-governors/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.stthomas.edu/info-for/transfer-students/apex-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://researchconnect.suny.edu/en/projects/research-internship-in-advanced-semiconductor-assembly-2/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.swarthmore.edu/computer-science/summer-research"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.swosu.edu/undergraduate/engineering-physics/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://soe.syr.edu/admissions/financial-aid-scholarships/impress/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://soe.syr.edu/admissions/financial-aid-scholarships/graduate-scholarships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://soe.syr.edu/soe-2026-remembrance-scholars/"
+  },
+  {
+   "c": "research",
+   "url": "https://arl.physics.tamu.edu/research/superconducting-radio-frequency-srf-cavities-program/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.tamu.edu/cse/research/undergraduate-research.html"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.tamu.edu/civil/research/undergraduate-research.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.tamu.edu/admissions-and-aid/scholarships/coe-undergrad.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.tamu.edu/civil/admissions-and-aid/scholarships-aid/index.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://kezunovic.engr.tamu.edu/visting-scholars/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://kimlab-materials.engr.tamu.edu/people_type/former-members-visiting-scholars/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://morpheuslab.engr.tamu.edu/about/scholarship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://oesem.engr.tamu.edu/people_type/visiting-scholars/"
+  },
+  {
+   "c": "research",
+   "url": "https://oreu.engr.tamu.edu/previous-o-reu-students/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.tamusa.edu/academics/college-of-arts-and-sciences/computational-engineering-mathematical-science/computer-science/scholarship-opportunities.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.tarleton.edu/summercamps/math-scholars/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.acquiadev.temple.edu/academics/degree-programs/physics-phd-st-phys-phd/scholarships-financial-aid"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.acquiadev.temple.edu/academics/degree-programs/mathematics-ms-st-math-ms/scholarships-financial-aid"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.acquiadev.temple.edu/academics/degree-programs/engineering-meng-en-engr-meng/scholarships-financial-aid"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.acquiadev.temple.edu/academics/degree-programs/civil-engineering-ms-en-cee-msce/scholarships-financial-aid"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://coe.tcu.edu/research-outreach/trio-programs/mcnair-scholars-advisory-board.php"
+  },
+  {
+   "c": "research",
+   "url": "https://cse.tcu.edu/physics-astronomy/research/reu.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cse.tcu.edu/environmental-geological/environmental/undergraduate-programs/dept-awards-scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.temple.edu/students/our-students/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.temple.edu/academics/degree-programs/physics-ms-st-phys-ms/scholarships-financial-aid"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.temple.edu/academics/degree-programs/english-phd-la-eng-phd/scholarships-financial-aid"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.temple.edu/academics/degree-programs/cybersecurity-major-st-cybr-bs/scholarships-financial-aid"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.temple.edu/academics/schools-and-colleges/college-of-engineering/eng-phd-scholarships-financial-aid"
+  },
+  {
+   "c": "scholarships",
+   "url": "http://cis.tennessee.edu/philip-trauernicht-memorial-scholarship-rural-leaders-0"
+  },
+  {
+   "c": "research",
+   "url": "https://sites.temple.edu/livingstone/2026-livingstone-undergraduate-research-award-in-stem/"
+  },
+  {
+   "c": "research",
+   "url": "https://ouweb.tntech.edu/engineering/research/cesr/reu-irest.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ouweb.tntech.edu/engineering/programs/che/scholarships.php"
+  },
+  {
+   "c": "research",
+   "url": "https://research.tilburguniversity.edu/en/activities/summer-school-ai-and-law/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.tnstate.edu/ece/scholarships.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.tnstate.edu/academics/engineering/scholarship-opportunities/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.tntech.edu/cas/physics/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.tntech.edu/engineering/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.tntech.edu/cas/math/scholarship-information.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.tntech.edu/engineering/programs/csc/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.towson.edu/fcsm/departments/physics/scholarships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.tri-c.edu/programs/automotive-technology/scholarship-information.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.trincoll.edu/tdi/academic-technology/research-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.troy.edu/academics/colleges-schools/college-science-engineering/departments/geospatial-informatics/scholarships.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.truman.edu/academics/school-of-science-and-mathematics/about-the-health-science-department/hs-articulation-agreements/atsu-kcom-still-scholars-early-acceptance-program/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.tufts.edu/research/undergraduate-research"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.tufts.edu/cs/research/undergraduate-research"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.tufts.edu/cs/research/undergraduate-research/how-get-involved-research-undergraduate"
+  },
+  {
+   "c": "research",
+   "url": "https://graduate.ua.edu/academics/summer-research-programs-for-undergraduate-students/mechanical-engineering/"
+  },
+  {
+   "c": "research",
+   "url": "https://graduate.ua.edu/academics/summer-research-programs-for-undergraduate-students/ai-for-operational-hydrology/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.math.txst.edu/about/scholarships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.math.txst.edu/programs-degrees/masters/financial-supp/dept-scholarships.html"
+  },
+  {
+   "c": "research",
+   "url": "https://reu.eng.ua.edu/programs/innovative-macromolecular-polymer-research-experience-san-sebastian-impress/impress-projects/"
+  },
+  {
+   "c": "research",
+   "url": "https://reu.eng.ua.edu/programs/innovative-macromolecular-polymer-research-experience-san-sebastian-impress/impress-application/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.txst.edu/physics/student-resources/scholarships-and-awards/graduate-scholarships.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www.uab.edu/engineering/bme/undergraduate/undergraduate-research"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.uab.edu/medicine/radiology/education/radiology-fellowships/imaging-informatics-fellowship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uakron.edu/statistics/scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.uark.edu/chemical-engineering/reu.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://physics.uark.edu/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://uapb.edu/academics/sas/dept-of-mathematics-and-computer-science/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.cech.uc.edu/Academics/school-of-information-technology/centers/center-for-academic-excellence-in-cyber-defense-education/nsa-5k-scholarship.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.cech.uc.edu/Academics/school-of-information-technology/centers/center-for-academic-excellence-in-cyber-defense-education/cybercorps-scholarship-for-service/sfs-testimonials.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.cech.uc.edu/Academics/school-of-information-technology/centers/center-for-academic-excellence-in-cyber-defense-education/cybercorps-scholarship-for-service/sfs-reimbursement-form.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://coe.uccs.edu/scholarships-grants-internships"
+  },
+  {
+   "c": "research",
+   "url": "https://heliophysics.ucar.edu/summer-school-courses-plasma-physics"
+  },
+  {
+   "c": "research",
+   "url": "https://heliophysics.ucar.edu/summer-school-topic/examples-helio-apps-ml"
+  },
+  {
+   "c": "research",
+   "url": "https://heliophysics.ucar.edu/summer-school-topic/intro-ml-generative-models"
+  },
+  {
+   "c": "research",
+   "url": "https://heliophysics.ucar.edu/summer-school-topic/intro-ml-explorative-models"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://impacts.ucar.edu/en/activities/bartlett-stem-scholarship-selection-committee/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://impacts.ucar.edu/en/activities/better-scientific-software-fellowship-community-bof/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://uca.edu/math/scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.ucc.edu/academics/academic-divisions/division-of-stem-science-technology-engineering-and-mathematics/undergraduate-research-journal/"
+  },
+  {
+   "c": "research",
+   "url": "https://chertok.physics.ucdavis.edu/undergraduate-research/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://clas.ucdenver.edu/physics/academics/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "http://www.cecs.ucf.edu/college-of-engineering-scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.crcv.ucf.edu/REU/reu2012/cody/REU/projects/data/ucf-qnrf/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.crcv.ucf.edu/news&info/fat_analysis.php/projects/data/RSNA2018/data/RSNA2018/news&info/REU/news&info/projects/REU"
+  },
+  {
+   "c": "research",
+   "url": "https://www.crcv.ucf.edu/news&info/fat_analysis.php/projects/data/RSNA2018/data/RSNA2018/news&info/REU/news&info/projects/data/ucf-qnrf/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.crcv.ucf.edu/news&info/fat_analysis.php/projects/data/RSNA2018/data/RSNA2018/news&info/REU/news&info/projects/projects/ego2top/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.ece.ucf.edu/doctoral-student-earns-ucf-trustee-fellowship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ece.ucf.edu/electrical-engineering-students-earn-scholarships-from-ieee/"
+  },
+  {
+   "c": "research",
+   "url": "http://vision.eecs.ucf.edu/reu-web/reu2009/PhilNap/"
+  },
+  {
+   "c": "research",
+   "url": "http://vision.eecs.ucf.edu/reu-web/reu2009/silvino/"
+  },
+  {
+   "c": "research",
+   "url": "http://vision.eecs.ucf.edu/reu-web/reu2009/BenMears/"
+  },
+  {
+   "c": "research",
+   "url": "http://vision.eecs.ucf.edu/reu-web/reu2009/mcmillan/"
+  },
+  {
+   "c": "research",
+   "url": "https://cs.uchicago.edu/academics/undergraduate/summer-research/"
+  },
+  {
+   "c": "research",
+   "url": "https://cs.uchicago.edu/academics/undergraduate/summer-research/student-summer-research-fellowship-program/"
+  },
+  {
+   "c": "research",
+   "url": "https://datascience.uchicago.edu/research/ai-science/partnerships/summer-school/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://datascience.uchicago.edu/fellows-and-scholars/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://grad.uchicago.edu/fellowship/revpart-stem-scholarship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://grad.uchicago.edu/fellowship/save-our-seas-foundation-small-grants/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://grad.uchicago.edu/fellowship/bloomberg-data-science-ph-d-fellowship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://grad.uchicago.edu/fellowship/society-of-women-engineers-swe-scholarships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://harris.uchicago.edu/research-impact/initiatives-partnerships/applied-data-fellowship"
+  },
+  {
+   "c": "research",
+   "url": "https://sciences.ucf.edu/physics/reu-energy/research-projects/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://sciences.ucf.edu/physics/kang-group/alyssa-won-the-hut-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://stem.ucf.edu/strong-scholarships-available-now-for-transfer-students/"
+  },
+  {
+   "c": "research",
+   "url": "https://circ.eng.uci.edu/research/edwards-summer-undergraduate-research-program/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://devcell.bio.uci.edu/congratulations-to-mia-brantley-for-receiving-a-rose-hills-foundation-science-and-engineering-fellowship/mia-brantley-2/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://mathematics.uchicago.edu/young-scholars-program/location/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://mathematics.uchicago.edu/young-scholars-program/academic-year/"
+  },
+  {
+   "c": "research",
+   "url": "https://mathematics.uchicago.edu/undergraduate/mathematics-reu-program/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://mathematics.uchicago.edu/young-scholars-program/about-the-program/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://pediatrics.uchicago.edu/education/ai-fellowship"
+  },
+  {
+   "c": "research",
+   "url": "https://physics.uchicago.edu/about/prizes-and-fellowships/selove-summer-research-prize/"
+  },
+  {
+   "c": "research",
+   "url": "https://pme.uchicago.edu/academics/stem-education-community-outreach/summer-research-experiences-programs/research"
+  },
+  {
+   "c": "research",
+   "url": "https://pme.uchicago.edu/academics/stem-education-community-outreach/summer-research-experiences-programs/after-school"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://pme.uchicago.edu/academics/stem-education-community-outreach/k-12-student-programs/collegiate-scholars-program"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.quantum.uchicago.edu/programs-pathways/fellowships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://biodesign.ucla.edu/programs/ai-fellowship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://communityengagement.ucla.edu/programs/data-justice-scholars-program/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://communitypartnerships.ucla.edu/project/data-justice-scholars/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.ee.ucla.edu/graduate-students-receive-prestigious-ndseg-fellowship/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.ipam.ucla.edu/programs/summer-schools/graduate-summer-school-computer-vision/"
+  },
+  {
+   "c": "research",
+   "url": "https://org.ee.ucla.edu/undergraduate-research/"
+  },
+  {
+   "c": "research",
+   "url": "https://org.ee.ucla.edu/hhmi/undergraduate-researchers/kyle-liang/"
+  },
+  {
+   "c": "research",
+   "url": "https://org.ee.ucla.edu/hhmi/undergraduate-researchers/karina-nugroho/"
+  },
+  {
+   "c": "research",
+   "url": "https://org.ee.ucla.edu/hhmi/undergraduate-researchers/sarah-bazargan/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://curtiscenter.math.ucla.edu/undergraduates/math-for-la-scholarship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://mii.ucla.edu/training/training-and-fellowships/medical-imaging-informatics"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://mii.ucla.edu/training/training-and-fellowships/biomedical-data-science-for-precision-health-equity"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://samueli.ucla.edu/ucla-engineering-professor-receives-packard-fellowship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.scholarshipcenter.ucla.edu/prestigious-scholars/foreign-affairs-information-technology-fellowship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://statistics.ucla.edu/index.php/people1/researchers/visiting-professors-and-scholars/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://ww3.math.ucla.edu/opportunities_ugrad/doe-scholars-program-accepting-applications/"
+  },
+  {
+   "c": "research",
+   "url": "https://chemical-biomolecular.engineering.uconn.edu/undergraduate/undergraduate-research/"
+  },
+  {
+   "c": "research",
+   "url": "https://ctnt-summer.math.uconn.edu/summer-school-24/"
+  },
+  {
+   "c": "research",
+   "url": "https://ctnt-summer.math.uconn.edu/summer-school-26/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ece.uconn.edu/students-parents/student-scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://ee-reu.engr.uconn.edu/reu-postponed/"
+  },
+  {
+   "c": "research",
+   "url": "https://engr.ucr.edu/undergraduate-research"
+  },
+  {
+   "c": "research",
+   "url": "https://fife.engr.uconn.edu/summer-research/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://grad.engineering.uconn.edu/prospective-students/financial/scholarships-fellowships/"
+  },
+  {
+   "c": "research",
+   "url": "https://luke-rogers.math.uconn.edu/reu/"
+  },
+  {
+   "c": "research",
+   "url": "https://mathreu.uconn.edu/3rd-northeast-mathematics-undergraduate-research-mini-symposium/"
+  },
+  {
+   "c": "research",
+   "url": "https://mathreu.uconn.edu/5th-northeast-mathematics-undergraduate-research-mini-symposium/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://mechanical-aerospace-manufacturing.engineering.uconn.edu/graduate-programs/graduate-funding/graduate-fellowships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://mechatronics.ucmerced.edu/members/international-visiting-scholars"
+  },
+  {
+   "c": "research",
+   "url": "https://mechatronics.ucmerced.edu/research/undergraduate-research-projects"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://mse.engr.uconn.edu/mse-alumna-wins-tms-scholarship.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://mse.engr.uconn.edu/andres-godoy-wins-chateaubriand-fellowship.php"
+  },
+  {
+   "c": "research",
+   "url": "https://statistics.uconn.edu/visiting-research-scholars/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://undergrad.engineering.uconn.edu/experiential-education/nsf-ires-hstc-scholars-program/apply-now/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://undergrad.engineering.uconn.edu/experiential-education/nsf-ires-hstc-scholars-program/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://undergrad.engineering.uconn.edu/experiential-education/nsf-ires-hstc-scholars-program/research/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://undergrad.engineering.uconn.edu/experiential-education/nsf-ires-hstc-scholars-program/organizers/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://apps.engineering.ucsb.edu/scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.engineering.ucsb.edu/undergraduate/undergraduate-research"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.ucsb.edu/undergraduate/scholarships-financial-aid"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://esc.engineering.ucsb.edu/scholarships"
+  },
+  {
+   "c": "community",
+   "url": "https://mathdept.ucr.edu/math-grad-student-ambassadors"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://web.physics.ucsb.edu/~Women/fellowships.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://cse.ucsd.edu/graduate/arcs-scholars"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://cse.ucsd.edu/graduate/gem-fellowship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://cse.ucsd.edu/graduate/deepmind-fellowships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://cse.ucsd.edu/graduate/google-phd-fellowship"
+  },
+  {
+   "c": "research",
+   "url": "https://jduarte.physics.ucsd.edu/iaifi-summer-school/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://kastner.ucsd.edu/sighpcintel-computational-and-data-science-fellowship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://math.ucsd.edu/students/graduate/funding-sources/fellowships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://physics.ucsd.edu/fellowships-and-awards/bhadra"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://tritongivingday.ucsd.edu/campaigns/summer-engineering-institute-sei-scholarship-support"
+  },
+  {
+   "c": "research",
+   "url": "https://udayton.edu/engineering/research/surf.php"
+  },
+  {
+   "c": "research",
+   "url": "https://udayton.edu/engineering/research/reu-stem.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://udayton.edu/engineering/opportunities/experiential-learning/stitt-scholars.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.ai.ufl.edu/learning/ai-scholars/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://ai.ufl.edu/learning/meet-scholars/biography/alvin-wong.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://ai.ufl.edu/learning/meet-scholars/biography/devon-borg.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://ai.ufl.edu/learning/meet-scholars/biography/joanne-kim.html"
+  },
+  {
+   "c": "research",
+   "url": "https://ece.ufl.edu/academics/undergraduate/experiential-learning/undergraduate-research/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ece.ufl.edu/academics/undergraduate/advising/department-scholarship-application/"
+  },
+  {
+   "c": "community",
+   "url": "https://education.ufl.edu/student-services/coe-student-ambassadors/ambassador-protocol/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.eng.ufl.edu/nimet/education/nimet-fellowship/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.eng.ufl.edu/undergraduate/programs-and-partnerships/center-for-experiential-learning/join-a-research-lab/exxonmobil-foundation-research-scholars-program/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engr.udel.edu/undergraduate-education/grand-challenges-scholars/"
+  },
+  {
+   "c": "research",
+   "url": "https://faculty.eng.ufl.edu/smartsystems/openings/undergraduate-research/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ffgs.ifas.ufl.edu/geomatics-get-stem-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://ise.ufl.edu/academics/undergraduate/undergraduate-research/undergraduate-research-projects-in-data-analytics/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://coe.uga.edu/students/financial-aid/centralized-scholarship-application/"
+  },
+  {
+   "c": "research",
+   "url": "https://computing.uga.edu/undergraduate-research-support"
+  },
+  {
+   "c": "research",
+   "url": "https://cs.uga.edu/spark-undergraduate-research-award-award-computer-science"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.cs.uga.edu/scholarships"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.uga.edu/doctoral-students-earn-uga-summer-research-grants/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.uga.edu/research/undergraduate-research-opportunities/fareeu/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.uga.edu/research/undergraduate-research-opportunities/36599-057-dng/"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.uga.edu/research/undergraduate-research-opportunities/projects-dr-guoyu-lu/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uh.edu/cse/scholarships/index.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uh.edu/cse/scholarships/ellucian/index.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uh.edu/cse/scholarships/martinez-family-first-generation-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://cs.uic.edu/undergraduate/undergrad-courses/cs-398-undergraduate-research-2/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ece.uh.edu/undergraduate/scholarships-careers"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ee.uh.edu/undergraduate/scholarships-careers"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.egr.uh.edu/academics/graduate-programs-policies/engineering-dean-masters-scholarship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.uic.edu/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "http://www.sa.uh.edu/cse/scholarships/empowerment/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.uh.edu/nsm/computer-science/reu/index.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.uhcl.edu/academics/degrees/computer-science-scholars-plan-bs-ms"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cs.uiowa.edu/undergraduate/scholarships"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.uiowa.edu/research/undergraduate-research-opportunities"
+  },
+  {
+   "c": "community",
+   "url": "https://engineering.uiowa.edu/future-students/future-undergraduate-students/student-ambassadors"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.uiowa.edu/future-students/future-undergraduate-students/engineering-scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.uiowa.edu/scholarships-and-funding"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://math.uiowa.edu/undergraduate/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://physics.uiowa.edu/undergraduate/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ci.uky.edu/students/scholarships-aid-and-awards/information-communication-technology-scholarships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://ece.engr.uky.edu/students-2/graduate/gaann-fellowships"
+  },
+  {
+   "c": "research",
+   "url": "https://engr.uky.edu/admissions/transfer/summer-school-credit"
+  },
+  {
+   "c": "research",
+   "url": "https://engr.uky.edu/academics/undergraduate-studies/academic-enhancements/undergraduate-research/summer-research"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engr.uky.edu/student-success/halcomb-family-fellowship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engr.uky.edu/student-success/halcomb-family-fellowship/application"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://libraries.uky.edu/research-scholarship/managing-analyzing-research-data"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://mae.engr.uky.edu/graduate-programs/fellowships-and-assistantships"
+  },
+  {
+   "c": "research",
+   "url": "https://researchsafety.uky.edu/chemical-safety/cs-policies-and-procedures/safety-minors-research-program/minors-research-approval"
+  },
+  {
+   "c": "research",
+   "url": "https://www2.cs.uky.edu/dri/research-experiences/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cyber.cs.umass.edu/content/umass-amherst-scholarship-service"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://infosec.cs.umass.edu/content/umass-amherst-scholarship-service"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://security.cs.umass.edu/content/umass-amherst-scholarship-service"
+  },
+  {
+   "c": "research",
+   "url": "https://www.umass.edu/engineering/research/undergraduate-research/independent-study-topics-mie"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.umass.edu/engineering/rise-scholars"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.umass.edu/natural-sciences/student-success/cns-scholarships/s-stem-scholars-program"
+  },
+  {
+   "c": "research",
+   "url": "https://www.umassd.edu/engineering/research/undergraduate-research-incentive-program/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.umassd.edu/research/research-awards/lloyd-center-stem-education-phd-fellowship-program.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.umb.edu/academics/seas/pre-collegiate-programs/urban-scholars/academics/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.umb.edu/academics/seas/pre-collegiate-programs/urban-scholars/about-program/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.umb.edu/academics/seas/pre-collegiate-programs/urban-scholars/trang-ho-memorial-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/research-experiences-for-undergraduates/application-details/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.csee.umbc.edu/graduate/computer-science-m-s-ph-d/scholarships-fellowships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cybersecurity.umbc.edu/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cybersecurity.umbc.edu/scholarship-for-service-sfs/eligibility-program-requirements/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://socialscience.umbc.edu/research/data-science-scholars/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.cs.umd.edu/grad/fellowships"
+  },
+  {
+   "c": "research",
+   "url": "https://eng.umd.edu/undergraduate-research-immersion-program"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://eng.umd.edu/student-story/clark-scholars-summer-program-amaya-caggino"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://eng.umd.edu/scholarships/application"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://eng.umd.edu/academics-students/scholarships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/connect-isss/reports-statistics"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/life-umd/fearlessly-forward-international-terps/inspiration-innovation-fire-protection-engineering"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/employment-taxes/employment-f-1-international-students/optional-practical-training-opt/opt-stem-extension"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://megrad.umd.edu/grace-hopper-fellowship-in-computing-sciences/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://photonics.umd.edu/mehdi-jadidi-fellowship-award/"
+  },
+  {
+   "c": "research",
+   "url": "https://robotics.umd.edu/REU"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://businesstech.bus.umich.edu/team-member-type/tech-scholars-2/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www-math.umd.edu/undergraduate-awards/aziz-mathematics-scholarship.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "http://prod.lsa.umich.edu/math/undergraduates/awards--scholarships--and-prizes.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://si.umich.edu/programs/master-health-informatics/tuition-and-funding/umsi-scholarships/umsi-go-blue-graduate"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.si.umich.edu/programs/master-health-informatics/master-health-informatics-tuition-and-funding/umsi-scholarships"
+  },
+  {
+   "c": "research",
+   "url": "https://www.uml.edu/engineering/reu/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cla.umn.edu/statistics/undergraduate/scholarships-grants"
+  },
+  {
+   "c": "research",
+   "url": "https://cse.umn.edu/ftpi/previous-summer-schools"
+  },
+  {
+   "c": "research",
+   "url": "https://cse.umn.edu/aem/undergraduate-research-opportunities"
+  },
+  {
+   "c": "research",
+   "url": "https://cse.umn.edu/college/collegiate-life/undergraduate-research"
+  },
+  {
+   "c": "research",
+   "url": "https://cse.umn.edu/chem/undergraduate-research-opportunity-program"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://experts.umn.edu/en/projects/bioinformatics-fellowship/fingerprints/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://experts.umn.edu/en/projects/biomedical-engineering-phd-fellowship-program-5/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://experts.umn.edu/en/projects/biomedical-engineering-phd-fellowship-program-7/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://experts.umn.edu/en/projects/biomedical-engineering-phd-fellowship-program/fingerprints/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://scse.d.umn.edu/departments-and-programs/physics-astronomy-department/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://scse.d.umn.edu/departments-and-programs/computer-science-department/awards-scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://scse.d.umn.edu/departments-and-programs/mechanical-industrial-engineering-department/awards-scholarships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://grad.umn.edu/3m-science-technology-graduate-fellowship"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.sph.umn.edu/research/centers/midwest-analytics-and-disease-modeling/education/summer-fellowship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.umt.edu/math/graduate/research-scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.umt.edu/math/undergraduate/majors/support/scholarships.php"
+  },
+  {
+   "c": "research",
+   "url": "https://www.una.edu/math/undergraduate-research.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://arts-sciences.und.edu/academics/math/scholarships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://new.cs.unca.edu/new-datasci-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.unca.edu/math/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.unca.edu/feature/computer-science-concentrations-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uncw.edu/academics/colleges/cse/departments/engineering/pre-engineering/prospective-students/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uncw.edu/myuncw/academics/colleges/cse/departments/psychology/undergrad-student-resources/awards-scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://und.edu/academics/national-scholarships/science-technology-engineering-and-math.html"
+  },
+  {
+   "c": "research",
+   "url": "https://chas.uni.edu/math/students/undergraduate-research"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://chas.uni.edu/applied-engineering/prospective-students/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://coe.uni.edu/graduate-scholarship-application"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://scholars.unf.edu/en/projects/mathematics-engineering-physics-scholars/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.unh.edu/fellowships-office/resource-topic/stem"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.unh.edu/fellowships-office/resource-tags/computer-science"
+  },
+  {
+   "c": "research",
+   "url": "https://www.unh.edu/leitzel-center/programs/research-experience-teachers-engineering-rete"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.unl.edu/undergraduate-programs/undergraduate-research-scholarship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engineering.unl.edu/pkf-engineering-academy/future-scholars/program-expectations/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engineering.unl.edu/pkf-engineering-academy/future-scholars/scholarship-benefits/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://engineering.unl.edu/kiewit-scholars/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.union.edu/me/engineering-reu-site"
+  },
+  {
+   "c": "community",
+   "url": "https://www.union.edu/engineering/engineering-student-ambassadors"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://math.unl.edu/freshman-eastman-scholarship-form/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.unlv.edu/engineering/scholarships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://ar.hsc.unm.edu/pharmacy/practice/residencies-fellowships/informatics-pgy2.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://de.hsc.unm.edu/pharmacy/practice/residencies-fellowships/informatics-pgy2.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "http://ece.unm.edu/opportunities/scholarships.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://ja.hsc.unm.edu/pharmacy/practice/residencies-fellowships/informatics-pgy2.html"
+  },
+  {
+   "c": "research",
+   "url": "https://physics.unm.edu/undergraduate/reu-projects.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.unmc.edu/academy/toolkits/ed-scholarship-toolkit/software-technology.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.unomaha.edu/college-of-arts-and-sciences/physics/student-opportunities/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.unomaha.edu/college-of-arts-and-sciences/mathematics/student-opportunities/scholarships/downey.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.unomaha.edu/college-of-arts-and-sciences/mathematics/student-opportunities/scholarships/g-scholarships.php"
+  },
+  {
+   "c": "research",
+   "url": "https://www.unr.edu/engineering/research/reu-nevada-summer-engineering-academy"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.unr.edu/cse/graduate-program/fellowships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.unr.edu/engineering/student-resources/scholarships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://zh-cn.hsc.unm.edu/pharmacy/practice/residencies-fellowships/informatics-pgy2.html"
+  },
+  {
+   "c": "research",
+   "url": "https://caiaa.unt.edu/cyber-crews/summer-undergraduate-research-assistantship.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://cos.unt.edu/math/undergraduate/scholarships.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://datascience.unt.edu/sinha-scholars-scholarship-data-science.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.unt.edu/mse/students/scholarships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://engineering.unt.edu/support/scholarships-deans-scholarship.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www.cs.uoregon.edu/research/summerschool/summer15/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.cs.uoregon.edu/research/summerschool/summer18/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.cs.uoregon.edu/research/summerschool/summer18/index.php"
+  },
+  {
+   "c": "research",
+   "url": "https://www.cs.uoregon.edu/research/summerschool/summer13/index.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://csws.uoregon.edu/steam-fellowship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://naturalsciences.uoregon.edu/physics/undergraduate-programs/scholarships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://academics.engineering.upenn.edu/ugrad/scholars/ben-franklin-scholars-program/"
+  },
+  {
+   "c": "research",
+   "url": "https://agarwal.engineering.upenn.edu/http:/agarwal.seas.upenn.edu/visiting-researchers"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://be.engineering.upenn.edu/academics/doctoral/doctoral-program-options/fellowships-support/"
+  },
+  {
+   "c": "research",
+   "url": "https://beblogarchive.engineering.upenn.edu/undergraduates-penn-cemb-reu/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://beblogarchive.engineering.upenn.edu/lab-associate-gets-goldwater-scholarship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://blog.cis.upenn.edu/ai-month-nsf-fellowship-enhancing-language-models/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.cis.upenn.edu/research/undergraduate-research/"
+  },
+  {
+   "c": "research",
+   "url": "https://engheta.engineering.upenn.edu/research-programs/"
+  },
+  {
+   "c": "research",
+   "url": "https://engheta.engineering.upenn.edu/research-programs-og/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://epm.engineering.upenn.edu/2026-graduate-research-fellowship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://kimlab.engineering.upenn.edu/dohyung-receives-the-packard-fellowship/"
+  },
+  {
+   "c": "research",
+   "url": "https://littlab.engineering.upenn.edu/undergraduate-summer-research-presentations/"
+  },
+  {
+   "c": "research",
+   "url": "https://mseblog.engineering.upenn.edu/undergraduate-research-mentoring-award/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://online.engineering.upenn.edu/admissions/scholarship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://online.engineering.upenn.edu/admissions/tuition-financial-aid/the-khan-fellowship/"
+  },
+  {
+   "c": "research",
+   "url": "https://polymer.engineering.upenn.edu/surgg-penns-summer-undergraduate-research-group-grant/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://polymer.engineering.upenn.edu/welcome-to-our-new-rachleff-scholars/"
+  },
+  {
+   "c": "research",
+   "url": "https://react.engineering.upenn.edu/summer-research-closes-with-success/"
+  },
+  {
+   "c": "research",
+   "url": "https://react.engineering.upenn.edu/program-component/international-summer-research-at-giant/"
+  },
+  {
+   "c": "research",
+   "url": "https://react.engineering.upenn.edu/education-and-training/apply-to-be-a-react-summer-researcher/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://soft-ae.engineering.upenn.edu/training/fellowship-opportunities/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://vuchic.engineering.upenn.edu/vuchic-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://ece.uprm.edu/ciesese-summer-research-internship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uprm.edu/engineering/lockheed-martin-stem-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://web.uri.edu/undergraduate-research/coe-imaging-seminars/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://web.uri.edu/cs/igt-scholarships-in-computer-science/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://web.uri.edu/cs/scholarships/abm-degree-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://web.uri.edu/cs/scholarships/cybersecurity-graduate-degree-scholarships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://cbc.ict.usc.edu/digital-health-fellowship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://hscnews.usc.edu/usc-stem-cell-scientist-earns-prized-fellowship"
+  },
+  {
+   "c": "research",
+   "url": "https://www.usf.edu/engineering/bme/research/reu.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.usf.edu/engineering/student-services/academic-resources/scholarships.aspx"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://viterbischool.usc.edu/engineering-plus/grand-challenges-scholars-program/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://viterbischool.usc.edu/mediacoverage/alexander-spangher-wins-bloomberg-data-science-phd-fellowship/alex-600/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.fio.usf.edu/research-programs/centers-of-excellence-program/coe-products/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.usfca.edu/education/programs/masters/educational-technology-credential/scholarships-aid"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.usi.edu/health/radiologic-and-imaging-sciences/radiologic-technology-standard-bachelors-degree-program/tuition-fees-scholarships-and-aid"
+  },
+  {
+   "c": "research",
+   "url": "https://www.usm.edu/mathematics-natural-sciences/undergraduate-research-mathematics.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.usm.edu/mathematics-natural-sciences/scholarships-physics.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.usm.edu/ocean-science-engineering/coastal-enterprise-entrepreneurship-scholarship.php"
+  },
+  {
+   "c": "research",
+   "url": "https://icmms2024.usuhs.edu/research/collaborate/technology-research-program"
+  },
+  {
+   "c": "research",
+   "url": "https://www.ut.edu/academics/college-of-social-sciences-mathematics-and-education/cssme-undergraduate-research-conference"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.ut.edu/academics/sykes-college-of-business/centers-and-institutes/center-for-cybersecurity/department-of-defense-cyber-scholarship-program"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uta.edu/academics/schools-colleges/engineering/academics/departments/electrical/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uta.edu/academics/schools-colleges/engineering/academics/departments/cse/students/scholarships"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.uta.edu/academics/schools-colleges/science/departments/physics/degree-programs/graduate/gaann-graduate-fellowships"
+  },
+  {
+   "c": "fellowships",
+   "url": "http://math.utah.edu/vigre/gradfellowships.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www.math.utah.edu/undergraduate/reu-archive.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "http://www.math.utah.edu/undergraduate/scholarships.php"
+  },
+  {
+   "c": "research",
+   "url": "http://www.math.utah.edu/vigre/ugrad/reu/part/mentor.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.mech.utah.edu/aerospace-scholars-program-accepting-applications/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://mse.utah.edu/materials-science-engineering-scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.physics.utah.edu/undergraduate-program/undergraduate-research/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.utc.edu/arts-and-sciences/mathematics/research-experiences-for-undergraduates/reu-application"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.utc.edu/engineering-and-computer-science/center-for-student-success/student-organizations/scholarships-available"
+  },
+  {
+   "c": "research",
+   "url": "https://www.utc.edu/engineering-and-computer-science/academic-programs/computer-science-and-engineering/research/icompbio-reu"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.utc.edu/health-education-and-professional-studies/stem-education/scholarships-research-grants/research/grace-mcpherson"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.utep.edu/engineering/ece/student-resources/scholarships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://xanadu.math.utah.edu/undergraduate/scholarships.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.cs.utexas.edu/turing-scholars-honors-program"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://nuclear.engr.utexas.edu/academics/scholarships-and-fellowships"
+  },
+  {
+   "c": "scholarships",
+   "url": "http://software.utica.edu/tuition-and-financial-aid/understanding-financial-aid/university-scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://caicc.utsa.edu/computer-science/scholarships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://caicc.utsa.edu/information-systems-cybersecurity/student-resources/kudla-fellowship.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://caicc.utsa.edu/information-systems-cybersecurity/student-resources/Department-of-Defense-Scholarship.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ceid.utsa.edu/scholarships/dawson-family-annual-engineering-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://math.utk.edu/undergraduate/scholarships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://physics.utk.edu/graduate/bains-fellowship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://physics.utk.edu/undergraduate/scholarships-and-awards/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.utmb.edu/aerospace/programs/undersea-hyperbaric-medicine-fellowship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.utmb.edu/som/som-educational-affairs/office-of-research-scholarship/areas-of-concentration/aerospace-medicine"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.utrgv.edu/library/departments/open-scholarship/openaccess/open-access-publishing-agreements/institute-of-physics-journals/index.htm"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uttyler.edu/academics/colleges-schools/engineering/departments/chemical/research-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uttyler.edu/academics/colleges-schools/engineering/departments/chemical/research-scholarship/cheme-labs/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.uttyler.edu/academics/colleges-schools/arts-sciences/departments/mathematics/research-experience-for-undergraduates/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.uvm.edu/admissions/undergraduate/stemscholars/about-stem-scholars"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://cep.be.uw.edu/foreign-affairs-information-technology-fellowship-program/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://doit.uw.edu/scholarships/ncwit-award-for-aspirations-in-computing/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://grad.uw.edu/funding_posts/national-defense-science-and-engineering-graduate-fellowship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ischool.uw.edu/programs/informatics/financial-aid-scholarships/scholarships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uvu.edu/career-internship/students/credit_and_scholarships/engtech/transp_tech.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uvu.edu/career-internship/students/credit_and_scholarships/engtech/eng_tech_main_application.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.cavehill.uwi.edu/studentfinancing/ch-scholarships/the-cibc-caribbean-software-engineering-scholarshi/"
+  },
+  {
+   "c": "research",
+   "url": "https://hpc.uwec.edu/explore-opportunities/nsf-reu/projects/"
+  },
+  {
+   "c": "research",
+   "url": "https://hpc.uwec.edu/explore-opportunities/nsf-reu/past-research-students/"
+  },
+  {
+   "c": "research",
+   "url": "https://hpc.uwec.edu/explore-opportunities/nsf-reu/past-reu-publications-posters/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mona.uwi.edu/fpas/gk-offers-stem-scholarship-deadline-july-15"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mona.uwi.edu/engineering/engineering/carreras-seek-scholarship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mona.uwi.edu/engineering/engineering/inez-morrison-scholarship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.mona.uwi.edu/fst/fst/gk-offers-stem-scholarship-deadline-july-15"
+  },
+  {
+   "c": "research",
+   "url": "https://sta.uwi.edu/eng/ei/SummerSchoolCourses.asp"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.tacoma.uw.edu/set/programs/engineering-fellowships"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://uwf.edu/hmcse/departments/computer-science/student-resources/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uwgb.edu/engineering/scholarships/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.uwlax.edu/academics/department/physics/research/undergraduate-research/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://uwm.edu/engineering/students/fellowships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://uwm.edu/physics/students/scholarships-awards/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://uwm.edu/rehabilitation-sciences-technology/students/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://uwm.edu/advancing-learning/custom-ai-agents-for-learning-and-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.uwstout.edu/outreach-engagement/research/robotics-reu-research-projects"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.uwstout.edu/academics/colleges-schools/college-science-technology-engineering-mathematics-management/cybersecurity-research-outreach-center-cyroc/student-scholarships/us-department-defense-cyber-scholarship"
+  },
+  {
+   "c": "research",
+   "url": "https://engineering.vanderbilt.edu/research/undergraduate-summer-research/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://uwsuper.edu/scholarships/hulbert-hanson-mathematics-scholarship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://uwsuper.edu/scholarships/john-o-danielson-mathematics-scholarship/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.uwyo.edu/physics/reu-info.html"
+  },
+  {
+   "c": "research",
+   "url": "https://www.vanderbilt.edu/valiant/ai-summer-school/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.vanderbilt.edu/valiant/get-involved/ai-scholars/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.vanderbilt.edu/datascience/tuition-fees-and-scholarships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://iesc.soe.vcu.edu/specialty-programs/visiting-scholars-program/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://vfs.edu/content/the-digibc-creative-technology-gateway-scholarship"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.villanova.edu/university/research-scholarship/innovation-technology.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.villanova.edu/university/research-scholarship/facilities/high-performance-computing.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.villanova.edu/university/research-scholarship/innovation-technology/available-inventions.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.villanova.edu/university/research-scholarship/innovation-technology/innovation-challenge.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://datascience.virginia.edu/degrees/info/fellowship-healthy-choices"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://bme.vt.edu/graduate/biomedical/virginia-tech-carilion-clinic-biodesign-fellowship-program.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://bme.vt.edu/content/beam_vt_edu/en/graduate/biomedical/virginia-tech-carilion-clinic-biodesign-fellowship-program/biodesign-partners.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://eng.vt.edu/content/eng_vt_edu/en/graduate/cost/fellowships.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://eng.vt.edu/ceed/ceed-undergraduate-programs/clark-scholars-program/vt_clarkscholar_alumni.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://finaid.vt.edu/university-scholarships-and-financial-aid-home-page-Virginia-Tech-Scholarships/financial-aid-scholarship-help-guides.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://hume.vt.edu/undergraduate-education/workforce-development-programs/dod-cyber-scholarship-program.html"
+  },
+  {
+   "c": "research",
+   "url": "https://stem.dcarea.vt.edu/programs-and-services/professional-experiences-and-internships/research-experiences.html"
+  },
+  {
+   "c": "research",
+   "url": "https://stem.dcarea.vt.edu/programs-and-services/professional-experiences-and-internships/research-experiences/work-based-learning-and-student-research-partnerships.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://students.cs.vt.edu/Graduate/Funding/fellowships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.viterbo.edu/academics/college-engineering-letters-sciences/school-stem/scholarship-opportunities"
+  },
+  {
+   "c": "research",
+   "url": "https://www.vsu.edu/research/undergraduate-research/stip/robotics.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://website.cs.vt.edu/academic/graduate/Funding/fellowships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://liberalarts.vt.edu/content/liberalarts_vt_edu/en/student-experience/scholarships-and-awards/science-technology-and-society-scholarships.html"
+  },
+  {
+   "c": "research",
+   "url": "https://math.vt.edu/undergrad-math/undergraduate-research.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.sec.vt.edu/content/sec_vt_edu/en/philanthropy/awards-scholarships/coe-sporn-award.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.waketech.edu/wake-tech-foundation/students/scholarship-guidelines"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://cnt.cs.washington.edu/education/k-12/young-scholars-program-reach/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.cs.washington.edu/academics/undergraduate/student-resources/scholarships-awards/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://csde.washington.edu/training/fellowship-funding/data-science-demography-population-health-training/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ee.washington.edu/engage/students/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.washburn.edu/academics/college-schools/arts-sciences/mathematics-statistics/form-new-scholarship.html"
+  },
+  {
+   "c": "research",
+   "url": "https://cse.washu.edu/academics/undergraduate/undergraduate-research.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://math.washington.edu/research-assistantships-and-fellowships"
+  },
+  {
+   "c": "research",
+   "url": "https://math.washu.edu/undergraduate-research"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://mem-c.washington.edu/seed_ai_fellowships/"
+  },
+  {
+   "c": "research",
+   "url": "https://www.quantumx.washington.edu/reu-speaker-series-srivatsa-chakravarthi-microsoft-quantum/"
+  },
+  {
+   "c": "research",
+   "url": "https://physics.washu.edu/undergraduate-research"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://physics.washu.edu/fellowships-and-prizes"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://sites.wccnet.edu/afford/financial-aid/scholarships/stem.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://math.wcupa.edu/business-PublicManagement/prelaw/scholarships.aspx"
+  },
+  {
+   "c": "community",
+   "url": "https://www.wcupa.edu/sciences-mathematics/ambassadorProgram.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.wcupa.edu/sciences-mathematics/mathematics/scholarships.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.wcupa.edu/sciences-mathematics/computerScience/scholarships.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.wcupa.edu/sciences-mathematics/politicalScience/scholarships.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.wdt.edu/paying-for-school/scholarships/electrical-trades-autonomous-equipment-technician-scholarship-opportunities/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.weber.edu/physics/scholarships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.weber.edu/mathematics/scholarships.html"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.webster.edu/education/soe-scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.westernwyoming.edu/academics/major-programs/business-technology/business-management/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.westernwyoming.edu/academics/major-programs/stem/engineering/electrical-engineering/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.westernwyoming.edu/academics/major-programs/manufacturing-industry/electrical-instrumentation/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.westernwyoming.edu/academics/major-programs/manufacturing-industry/natural-gas-compression-technology/scholarships.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.business.wfu.edu/masters-in-business-analytics/scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.westminster.edu/academics/schools/physical-mathematical/physics/albright-scholarship-application.cfm"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.wheatoncollege.edu/academics/special-projects-initiatives/wheaton-outstanding-stem-scholars/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://wheatoncollege.edu/academics/special-projects-initiatives/wheaton-inclusive-stem-excellence/wise-stem-research-fellowships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://academics.winona.edu/new-engineering-scholarship-opportunity/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ee.whu.edu/information/diversity-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://ee.whu.edu/de/information/diversity-scholarships/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.wichita.edu/academics/engineering/scholarships/index.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.wichita.edu/academics/engineering/scholarships/wallace/wise.php"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://www.wichita.edu/academics/engineering/scholarships/wallace/index.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.wichita.edu/academics/engineering/SoC/success/sawan-fellowship.php"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://www.winthrop.edu/ceshs/sas/coe-student-scholars.aspx"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://administrativeservices.education.wisc.edu/office-of-research-scholarship/soe-bridge-funding/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://chtc.cs.wisc.edu/fellowships/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://chtc.cs.wisc.edu/fellowships/index.html"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://gers.engr.wisc.edu/gers-scholars/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://place.education.wisc.edu/disillusioning-ai-for-teachers-fellowship/"
+  },
+  {
+   "c": "fellowships",
+   "url": "https://skunkworks.engr.wisc.edu/vaness-meschke-wins-citrine-nextgen-fellowship/"
+  },
+  {
+   "c": "scholarships",
+   "url": "https://tbp.slc.engr.wisc.edu/documents/scholarship-info-sheet/"
   }
  ],
  "progress": {
@@ -5024,7 +8176,7 @@
    "ac.in": "done",
    "ac.nz": "done",
    "ac.uk": "done",
-   "edu": 529196,
+   "edu": 533022,
    "edu.au": "done",
    "edu.in": "done",
    "edu.sg": "done",
