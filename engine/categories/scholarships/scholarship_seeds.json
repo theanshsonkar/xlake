@@ -8819,45 +8819,6 @@
   "region_hint": "US"
  },
  {
-  "source_id": "scholarship-arkansas-space-grant-student-opportunities",
-  "programme_id": "scholarship-arkansas-space-grant-student-opportunities",
-  "programme_name": "Arkansas Space Grant: Student Opportunities",
-  "organizer": "Arkansas Space Grant Consortium",
-  "official_url": "https://www.arkansasspacegrant.org/studentopportunities",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "scholarship-new-york-space-grant-student-funding-opportunities",
-  "programme_id": "scholarship-new-york-space-grant-student-funding-opportunities",
-  "programme_name": "New York Space Grant: Student Funding Opportunities",
-  "organizer": "New York Space Grant Consortium",
-  "official_url": "https://www.nyspacegrant.org/funding-opportunites",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "scholarship-texas-space-grant-fellowships-and-scholarships",
-  "programme_id": "scholarship-texas-space-grant-fellowships-and-scholarships",
-  "programme_name": "Texas Space Grant: Fellowships and Scholarships",
-  "organizer": "Texas Space Grant Consortium",
-  "official_url": "https://ig.utexas.edu/tsgc/fellowships-and-scholarships/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
   "source_id": "scholarship-ieee-computer-society-scholarships",
   "programme_id": "scholarship-ieee-computer-society-scholarships",
   "programme_name": "IEEE Computer Society Scholarships",
@@ -9110,32 +9071,6 @@
   "programme_name": "AICPA National Accounting Scholarship Search",
   "organizer": "AICPA",
   "official_url": "https://www.thiswaytocpa.com/education/scholarship-search/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "scholarship-minnesota-space-grant-student-opportunities",
-  "programme_id": "scholarship-minnesota-space-grant-student-opportunities",
-  "programme_name": "Minnesota Space Grant: Student Opportunities",
-  "organizer": "Minnesota Space Grant Consortium",
-  "official_url": "https://www.mnspacegrant.org/opportunities/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "US"
- },
- {
-  "source_id": "scholarship-utah-space-grant-student-opportunities",
-  "programme_id": "scholarship-utah-space-grant-student-opportunities",
-  "programme_name": "Utah Space Grant: Student Opportunities",
-  "organizer": "Utah NASA Space Grant Consortium",
-  "official_url": "https://www.utahspacegrant.org/student-opportunities",
   "allowed_path_hints": [
    ""
   ],
