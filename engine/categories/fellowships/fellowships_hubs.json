@@ -5225,5 +5225,665 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-hiit-postdoctoral-fellowship-programme",
+    "programme_id": "fellowship-hiit-postdoctoral-fellowship-programme",
+    "programme_name": "HIIT Postdoctoral Fellowship Programme",
+    "organizer": "Helsinki Institute for Information Technology",
+    "official_url": "https://www.hiit.fi/hiit-postdoctoral-fellowship-programme",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-dlr-daad-research-fellowships",
+    "programme_id": "fellowship-dlr-daad-research-fellowships",
+    "programme_name": "DLR-DAAD Research Fellowships",
+    "organizer": "German Aerospace Center DLR",
+    "official_url": "https://www.dlr.de/en/careers-and-education/research-and-promotion/dlr-daad-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-amii-research-fellows",
+    "programme_id": "fellowship-amii-research-fellows",
+    "programme_name": "Amii Research Fellows",
+    "organizer": "Amii",
+    "official_url": "https://www.amii.ca/research-talent/research-fellows",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Canada"
+  },
+  {
+    "source_id": "fellowship-a-star-international-fellowship",
+    "programme_id": "fellowship-a-star-international-fellowship",
+    "programme_name": "A*STAR International Fellowship",
+    "organizer": "A*STAR",
+    "official_url": "https://www.a-star.edu.sg/scholarships/scholarships/astar-international-fellowship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-hong-kong-phd-fellowship-scheme-hkust",
+    "programme_id": "fellowship-hong-kong-phd-fellowship-scheme-hkust",
+    "programme_name": "Hong Kong PhD Fellowship Scheme (HKUST)",
+    "organizer": "HKUST",
+    "official_url": "https://fytgs.hkust.edu.hk/scholarships/hong-kong-phd-fellowship-scheme",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-hong-kong-phd-fellowship-scheme-polyu",
+    "programme_id": "fellowship-hong-kong-phd-fellowship-scheme-polyu",
+    "programme_name": "Hong Kong PhD Fellowship Scheme (PolyU)",
+    "organizer": "PolyU",
+    "official_url": "https://www.polyu.edu.hk/gs/prospective-students/fellowship-scholarship-schemes/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-impa-summer-postdoctoral-program",
+    "programme_id": "fellowship-impa-summer-postdoctoral-program",
+    "programme_name": "IMPA Summer Postdoctoral Program",
+    "organizer": "IMPA",
+    "official_url": "https://impa.br/post-doctorate/?lang=en",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Latin America"
+  },
+  {
+    "source_id": "fellowship-ellis-phd-postdoc-program",
+    "programme_id": "fellowship-ellis-phd-postdoc-program",
+    "programme_name": "ELLIS PhD & Postdoc Program",
+    "organizer": "ELLIS",
+    "official_url": "https://ellis.eu/research/phd-postdoc/phd-postdoc-program-details",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-edinburgh-cdt-in-machine-learning-systems",
+    "programme_id": "fellowship-edinburgh-cdt-in-machine-learning-systems",
+    "programme_name": "Edinburgh CDT in Machine Learning Systems",
+    "organizer": "University of Edinburgh",
+    "official_url": "https://informatics.ed.ac.uk/cdt-in-machine-learning-systems",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-lise-meitner-excellence-program",
+    "programme_id": "fellowship-lise-meitner-excellence-program",
+    "programme_name": "Lise Meitner Excellence Program",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.mpg.de/lise-meitner-excellence-program",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-cwi-constance-van-eeden-phd-fellowship",
+    "programme_id": "fellowship-cwi-constance-van-eeden-phd-fellowship",
+    "programme_name": "CWI Constance van Eeden PhD Fellowship",
+    "organizer": "CWI",
+    "official_url": "https://www.cwi.nl/en/jobs/constance-van-eeden-phd-fellowship/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-jsps-invitational-fellowships-for-research-in-japan",
+    "programme_id": "fellowship-jsps-invitational-fellowships-for-research-in-japan",
+    "programme_name": "JSPS Invitational Fellowships for Research in Japan",
+    "organizer": "JSPS",
+    "official_url": "https://www.jsps.go.jp/english/e-inv/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-jsps-bridge-fellowship-program",
+    "programme_id": "fellowship-jsps-bridge-fellowship-program",
+    "programme_name": "JSPS BRIDGE Fellowship Program",
+    "organizer": "JSPS",
+    "official_url": "https://www.jsps.go.jp/english/e-plaza/bridge/index.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-aisg-phd-fellowship-programme",
+    "programme_id": "fellowship-aisg-phd-fellowship-programme",
+    "programme_name": "AISG PhD Fellowship Programme",
+    "organizer": "AI Singapore",
+    "official_url": "https://aisingapore.org/research/phd-fellowship-programme/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-eth-zurich-doctoral-programme-computer-science",
+    "programme_id": "fellowship-eth-zurich-doctoral-programme-computer-science",
+    "programme_name": "ETH Zurich Doctoral Programme Computer Science",
+    "organizer": "ETH Zurich",
+    "official_url": "https://inf.ethz.ch/doctorate.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-epfl-doctoral-program-in-computer-science-edic",
+    "programme_id": "fellowship-epfl-doctoral-program-in-computer-science-edic",
+    "programme_name": "EPFL Doctoral Program in Computer Science EDIC",
+    "organizer": "EPFL",
+    "official_url": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Lifelong Safety Assurance of AI-enabled Autonomous Systems (SAINTS)",
+    "organizer": "UKRI",
+    "official_url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-sustainable-understandable-agri-food-systems-transformed-by-artificial-intelligence-sustain",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-sustainable-understandable-agri-food-systems-transformed-by-artificial-intelligence-sustain",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Sustainable Understandable agri-food Systems Transformed by Artificial INtelligence (SUSTAIN)",
+    "organizer": "UKRI",
+    "official_url": "https://www.sustain-cdt.ai/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-responsible-and-trustworthy-in-the-world-natural-language-processing",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-responsible-and-trustworthy-in-the-world-natural-language-processing",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Responsible and Trustworthy in-the-world Natural Language Processing",
+    "organizer": "UKRI",
+    "official_url": "https://responsiblenlp.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-sustainability",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-sustainability",
+    "programme_name": "UKRI AI Centre for Doctoral Training in AI for Sustainability",
+    "organizer": "UKRI",
+    "official_url": "https://www.sustai.info/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-citizen-centred-artificial-intelligence",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-citizen-centred-artificial-intelligence",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Citizen-Centred Artificial Intelligence",
+    "organizer": "UKRI",
+    "official_url": "https://www.northumbria.ac.uk/about-us/our-schools/school-of-computer-science/citizen-centred-artificial-intelligence/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-practice-oriented-artificial-intelligence-pro-ai",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-practice-oriented-artificial-intelligence-pro-ai",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Practice-Oriented Artificial Intelligence (PrO-AI)",
+    "organizer": "University of Bristol",
+    "official_url": "https://www.bristol.ac.uk/cdt/practice-oriented-ai/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-decision-making-for-complex-systems",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-decision-making-for-complex-systems",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Decision Making for Complex Systems",
+    "organizer": "UKRI",
+    "official_url": "https://www.ai-decisions-cdt.ac.uk/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-dependable-and-deployable-artificial-intelligence-for-robotics-d2air",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-dependable-and-deployable-artificial-intelligence-for-robotics-d2air",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Dependable and Deployable Artificial Intelligence for Robotics (D2AIR)",
+    "organizer": "UKRI",
+    "official_url": "https://www.cdt-d2air.uk/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-biomedical-innovation",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-biomedical-innovation",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Biomedical Innovation",
+    "organizer": "University of Edinburgh",
+    "official_url": "https://ai4bi-cdt.ed.ac.uk/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-environment-intelligent-earth",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-environment-intelligent-earth",
+    "programme_name": "UKRI AI Centre for Doctoral Training in AI for the Environment (Intelligent Earth)",
+    "organizer": "University of Oxford",
+    "official_url": "https://intelligent-earth.ox.ac.uk/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-digital-media-inclusion",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-digital-media-inclusion",
+    "programme_name": "UKRI AI Centre for Doctoral Training in AI for Digital Media Inclusion",
+    "organizer": "UKRI",
+    "official_url": "https://www.surrey.ac.uk/artificial-intelligence/cdt",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-natural-language-processing",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-natural-language-processing",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Natural Language Processing",
+    "organizer": "University of Edinburgh",
+    "official_url": "https://informatics.ed.ac.uk/ukri-cdt-in-natural-language-processing",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-accountable-responsible-and-transparent-ai",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-accountable-responsible-and-transparent-ai",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Accountable, Responsible and Transparent AI",
+    "organizer": "University of Bath",
+    "official_url": "https://cdt-art-ai.ac.uk/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-machine-intelligence-for-nano-electronic-devices-and-systems",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-machine-intelligence-for-nano-electronic-devices-and-systems",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Machine Intelligence for Nano- Electronic Devices and Systems",
+    "organizer": "UKRI",
+    "official_url": "https://www.mindscdt.southampton.ac.uk/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-biomedical-artificial-intelligence",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-biomedical-artificial-intelligence",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Biomedical Artificial Intelligence",
+    "organizer": "University of Edinburgh",
+    "official_url": "https://informatics.ed.ac.uk/ukri-cdt-in-biomedical-ai",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-study-of-environmental-risks",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-study-of-environmental-risks",
+    "programme_name": "UKRI AI Centre for Doctoral Training in AI for the Study of Environmental Risks",
+    "organizer": "University of Cambridge",
+    "official_url": "https://ai4er-cdt.esc.cam.ac.uk/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-safe-and-trusted-artificial-intelligence",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-safe-and-trusted-artificial-intelligence",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Safe and Trusted Artificial Intelligence",
+    "organizer": "UKRI",
+    "official_url": "https://www.kcl.ac.uk/informatics/research/safe-trusted-ai",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-artificial-intelligence-for-medical-diagnosis-and-care",
+    "programme_id": "fellowship-ukri-ai-centre-for-doctoral-training-in-artificial-intelligence-for-medical-diagnosis-and-care",
+    "programme_name": "UKRI AI Centre for Doctoral Training in Artificial Intelligence for Medical Diagnosis and Care",
+    "organizer": "University of Leeds",
+    "official_url": "https://ai-medical.leeds.ac.uk/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-imprs-for-biology-maths-ai-and-physics",
+    "programme_id": "fellowship-imprs-for-biology-maths-ai-and-physics",
+    "programme_name": "IMPRS for Biology, Maths, AI, and Physics",
+    "organizer": "Max Planck Society",
+    "official_url": "https://imprs.mpi-cbg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-quantum-dynamics-and-control",
+    "programme_id": "fellowship-imprs-for-quantum-dynamics-and-control",
+    "programme_name": "IMPRS for Quantum Dynamics and Control",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.imprs-pks.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-biology-and-computation",
+    "programme_id": "fellowship-imprs-for-biology-and-computation",
+    "programme_name": "IMPRS for Biology and Computation",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.molgen.mpg.de/en/imprs",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-on-elementary-particle-physics",
+    "programme_id": "fellowship-imprs-on-elementary-particle-physics",
+    "programme_name": "IMPRS on Elementary Particle Physics",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.mpp.mpg.de/en/studying-and-working/imprs-phd-studies",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-systems-and-process-engineering-for-a-sustainable-chemical-production",
+    "programme_id": "fellowship-imprs-for-systems-and-process-engineering-for-a-sustainable-chemical-production",
+    "programme_name": "IMPRS for Systems and Process Engineering for a Sustainable Chemical Production",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.mpi-magdeburg.mpg.de/imprs",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-precision-tests-of-fundamental-symmetries",
+    "programme_id": "fellowship-imprs-for-precision-tests-of-fundamental-symmetries",
+    "programme_name": "IMPRS for Precision Tests of Fundamental Symmetries",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.mpi-hd.mpg.de/imprs-ptfs/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-gravity-at-the-extreme-from-theory-to-observation",
+    "programme_id": "fellowship-imprs-for-gravity-at-the-extreme-from-theory-to-observation",
+    "programme_name": "IMPRS for Gravity at the Extreme: from Theory to Observation",
+    "organizer": "Max Planck Society",
+    "official_url": "https://imprs.aei.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-ultrafast-imaging-and-structural-dynamics",
+    "programme_id": "fellowship-imprs-for-ultrafast-imaging-and-structural-dynamics",
+    "programme_name": "IMPRS for Ultrafast Imaging and Structural Dynamics",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.mpsd.mpg.de/imprs",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-condensed-matter-science",
+    "programme_id": "fellowship-imprs-for-condensed-matter-science",
+    "programme_name": "IMPRS for Condensed Matter Science",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.imprs-cms.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-mathematics-in-the-sciences",
+    "programme_id": "fellowship-imprs-mathematics-in-the-sciences",
+    "programme_name": "IMPRS Mathematics in the Sciences",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.mis.mpg.de/career/imprs",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-moduli-spaces",
+    "programme_id": "fellowship-imprs-for-moduli-spaces",
+    "programme_name": "IMPRS for Moduli Spaces",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.mpim-bonn.mpg.de/node/78/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-science-and-technology-of-nano-systems",
+    "programme_id": "fellowship-imprs-for-science-and-technology-of-nano-systems",
+    "programme_name": "IMPRS for Science and Technology of Nano-Systems",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.imprs-stns.mpg.de",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-advanced-photon-science",
+    "programme_id": "fellowship-imprs-for-advanced-photon-science",
+    "programme_name": "IMPRS for Advanced Photon Science",
+    "organizer": "Max Planck Society",
+    "official_url": "https://imprs-aps.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-population-health-and-data-science",
+    "programme_id": "fellowship-imprs-for-population-health-and-data-science",
+    "programme_name": "IMPRS for Population, Health and Data Science",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.imprs-phds.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-privacy-enhancing-technologies-for-the-digital-society",
+    "programme_id": "fellowship-imprs-for-privacy-enhancing-technologies-for-the-digital-society",
+    "programme_name": "IMPRS for Privacy Enhancing Technologies for the Digital Society",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.mpi-sp.org/imprs",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-quantum-science-and-technology",
+    "programme_id": "fellowship-imprs-for-quantum-science-and-technology",
+    "programme_name": "IMPRS for Quantum Science and Technology",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.imprs-quantum.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-for-chemistry-and-physics-of-quantum-materials",
+    "programme_id": "fellowship-imprs-for-chemistry-and-physics-of-quantum-materials",
+    "programme_name": "IMPRS for Chemistry and Physics of Quantum Materials",
+    "organizer": "Max Planck Society",
+    "official_url": "https://imprs-cpqm.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-on-trustworthy-computing",
+    "programme_id": "fellowship-imprs-on-trustworthy-computing",
+    "programme_name": "IMPRS on Trustworthy Computing",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.imprs-trust.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-ntu-graduate-college-fellowships",
+    "programme_id": "fellowship-ntu-graduate-college-fellowships",
+    "programme_name": "NTU Graduate College Fellowships",
+    "organizer": "Nanyang Technological University",
+    "official_url": "https://www.ntu.edu.sg/graduate-college/student-life/postgraduate-professional-development/fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Asia"
+  },
+  {
+    "source_id": "fellowship-imprs-for-astronomy-and-cosmic-physics",
+    "programme_id": "fellowship-imprs-for-astronomy-and-cosmic-physics",
+    "programme_name": "IMPRS for Astronomy and Cosmic Physics",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.imprs-hd.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-imprs-on-astrophysics",
+    "programme_id": "fellowship-imprs-on-astrophysics",
+    "programme_name": "IMPRS on Astrophysics",
+    "organizer": "Max Planck Society",
+    "official_url": "https://www.imprs-astro.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
   }
 ]

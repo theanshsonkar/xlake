@@ -6071,5 +6071,521 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India"
+ },
+ {
+  "source_id": "research-cispa-excellence-program",
+  "programme_id": "research-cispa-excellence-program",
+  "programme_name": "CISPA Excellence Program",
+  "organizer": "CISPA Helmholtz Center for Information Security",
+  "official_url": "https://cispa.de/en/career/excellence-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-cispa-summer-school",
+  "programme_id": "research-cispa-summer-school",
+  "programme_name": "CISPA Summer School",
+  "organizer": "CISPA Helmholtz Center for Information Security",
+  "official_url": "https://cispa.de/en/summer-school",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-esrf-summer-student-programme",
+  "programme_id": "research-esrf-summer-student-programme",
+  "programme_name": "ESRF Summer Student Programme",
+  "organizer": "European Synchrotron Radiation Facility",
+  "official_url": "https://www.esrf.fr/home/education/summer-student-programme.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-ill-esrf-summer-programme",
+  "programme_id": "research-ill-esrf-summer-programme",
+  "programme_name": "ILL ESRF Summer Programme",
+  "organizer": "Institut Laue-Langevin",
+  "official_url": "https://www.ill.eu/en/education/ill-esrf-summer-programme/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-simula-courses-and-summer-schools",
+  "programme_id": "research-simula-courses-and-summer-schools",
+  "programme_name": "Simula Courses and Summer Schools",
+  "organizer": "Simula Research Laboratory",
+  "official_url": "https://www.simula.no/education/courses-summer-schools",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-snu-international-summer-program",
+  "programme_id": "research-snu-international-summer-program",
+  "programme_name": "SNU International Summer Program",
+  "organizer": "Seoul National University",
+  "official_url": "https://en.snu.ac.kr/admission/summer",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-nii-international-advanced-lectures-series-on-ict",
+  "programme_id": "research-nii-international-advanced-lectures-series-on-ict",
+  "programme_name": "NII International Advanced Lectures Series on ICT",
+  "organizer": "National Institute of Informatics",
+  "official_url": "https://www.nii.ac.jp/en/about/international/ictlec/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-tsinghua-global-summer-school",
+  "programme_id": "research-tsinghua-global-summer-school",
+  "programme_name": "Tsinghua Global Summer School",
+  "organizer": "Tsinghua University",
+  "official_url": "https://www.tsinghua.edu.cn/gss/Home.htm",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-iqc-mitacs-internship-program",
+  "programme_id": "research-iqc-mitacs-internship-program",
+  "programme_name": "IQC-Mitacs Internship Program",
+  "organizer": "Institute for Quantum Computing",
+  "official_url": "https://uwaterloo.ca/institute-for-quantum-computing/info-for/iqc-mitacs-internship-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "research-iqc-quantum-key-distribution-summer-school",
+  "programme_id": "research-iqc-quantum-key-distribution-summer-school",
+  "programme_name": "IQC Quantum Key Distribution Summer School",
+  "organizer": "Institute for Quantum Computing",
+  "official_url": "https://uwaterloo.ca/institute-for-quantum-computing/events/workshops/quantum-key-distribution-summer-school",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "research-nus-school-of-computing-summer-research-internship",
+  "programme_id": "research-nus-school-of-computing-summer-research-internship",
+  "programme_name": "NUS School of Computing Summer Research Internship",
+  "organizer": "NUS School of Computing",
+  "official_url": "https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-ntu-ccds-talented-undergraduate-summer-research-programme",
+  "programme_id": "research-ntu-ccds-talented-undergraduate-summer-research-programme",
+  "programme_name": "NTU CCDS Talented Undergraduate Summer Research Programme",
+  "organizer": "Nanyang Technological University",
+  "official_url": "https://www.ntu.edu.sg/computing/news-events/ntu-ccds-talented-undergraduate-summer-research-programme-2026",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-ntu-ccds-short-term-internship-for-overseas-undergraduates",
+  "programme_id": "research-ntu-ccds-short-term-internship-for-overseas-undergraduates",
+  "programme_name": "NTU CCDS Short Term Internship for Overseas Undergraduates",
+  "organizer": "Nanyang Technological University",
+  "official_url": "https://www.ntu.edu.sg/computing/admissions/undergraduate-programmes/short-term-internship-for-overseas-undergraduates",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-ntu-college-of-science-research-internship-cosri",
+  "programme_id": "research-ntu-college-of-science-research-internship-cosri",
+  "programme_name": "NTU College of Science Research Internship (CoSRI)",
+  "organizer": "Nanyang Technological University",
+  "official_url": "https://ntu.edu.sg/science/CoSResearchInternship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-ntu-ccds-global-attachment-programmes",
+  "programme_id": "research-ntu-ccds-global-attachment-programmes",
+  "programme_name": "NTU CCDS Global Attachment Programmes",
+  "organizer": "Nanyang Technological University",
+  "official_url": "https://www.ntu.edu.sg/computing/admissions/undergraduate-programmes/exciting-global-attachment-programmes",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-kai-x-summer-research-internship-program",
+  "programme_id": "research-kai-x-summer-research-internship-program",
+  "programme_name": "KAI-X Summer Research Internship Program",
+  "organizer": "KAIST",
+  "official_url": "https://kai-x.kaist.ac.kr/experience-internship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-anu-mathematical-sciences-institute-summer-research-program",
+  "programme_id": "research-anu-mathematical-sciences-institute-summer-research-program",
+  "programme_name": "ANU Mathematical Sciences Institute Summer Research Program",
+  "organizer": "Australian National University",
+  "official_url": "https://maths.anu.edu.au/study/pathways/summer-research-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "research-riken-r-ccs-internship-programs",
+  "programme_id": "research-riken-r-ccs-internship-programs",
+  "programme_name": "RIKEN R-CCS Internship Programs",
+  "organizer": "RIKEN Center for Computational Science",
+  "official_url": "https://www.r-ccs.riken.jp/en/about/careers/internship/index.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-technion-summer-research-program-in-science-and-engineering",
+  "programme_id": "research-technion-summer-research-program-in-science-and-engineering",
+  "programme_name": "Technion Summer Research Program in Science and Engineering",
+  "organizer": "Technion",
+  "official_url": "https://int.technion.ac.il/programs/summer-research-program-in-science-and-engineering/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-tel-aviv-university-summer-research-program",
+  "programme_id": "research-tel-aviv-university-summer-research-program",
+  "programme_name": "Tel Aviv University Summer Research Program",
+  "organizer": "Tel Aviv University",
+  "official_url": "https://international.tau.ac.il/node/657",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-sjtu-summer-research-internship-program",
+  "programme_id": "research-sjtu-summer-research-internship-program",
+  "programme_name": "SJTU Summer Research Internship Program",
+  "organizer": "Shanghai Jiao Tong University",
+  "official_url": "https://global.sjtu.edu.cn/en/summer-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-pku-school-of-computer-science-international-summer-school",
+  "programme_id": "research-pku-school-of-computer-science-international-summer-school",
+  "programme_name": "PKU School of Computer Science International Summer School",
+  "organizer": "Peking University",
+  "official_url": "https://cs.pku.edu.cn/internationalization/Summer_School.htm",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-tohoku-university-stem-research-internship-program",
+  "programme_id": "research-tohoku-university-stem-research-internship-program",
+  "programme_name": "Tohoku University STEM Research Internship Program",
+  "organizer": "Tohoku University",
+  "official_url": "https://www.tohoku.ac.jp/en/academics/summer_programs.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-hkust-postgraduate-visiting-and-internship-students",
+  "programme_id": "research-hkust-postgraduate-visiting-and-internship-students",
+  "programme_name": "HKUST Postgraduate Visiting and Internship Students",
+  "organizer": "HKUST",
+  "official_url": "https://fytgs.hkust.edu.hk/admissions/short-term-study-Hong-Kong-Campus/pg-visiting-internship-students",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-hkust-engineering-summer-camp",
+  "programme_id": "research-hkust-engineering-summer-camp",
+  "programme_name": "HKUST Engineering Summer Camp",
+  "organizer": "HKUST",
+  "official_url": "https://seng.hkust.edu.hk/academics/research-postgraduate/summer-camp",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-impa-summer-program",
+  "programme_id": "research-impa-summer-program",
+  "programme_name": "IMPA Summer Program",
+  "organizer": "IMPA",
+  "official_url": "https://impa.br/summer-school-and-refresher-courses/summer-school/?lang=en",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Latin America"
+ },
+ {
+  "source_id": "research-cambridge-mathematics-open-internships",
+  "programme_id": "research-cambridge-mathematics-open-internships",
+  "programme_name": "Cambridge Mathematics Open Internships",
+  "organizer": "University of Cambridge",
+  "official_url": "https://www.maths.cam.ac.uk/internships/cambridge-mathematics-open-internships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-edinburgh-mathematics-vacation-scholarships-for-students-from-outside-edinburgh",
+  "programme_id": "research-edinburgh-mathematics-vacation-scholarships-for-students-from-outside-edinburgh",
+  "programme_name": "Edinburgh Mathematics Vacation Scholarships for Students from Outside Edinburgh",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://teaching.maths.ed.ac.uk/undergraduate/opportunities/vacation-scholarships/outside-edinburgh",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-kaist-summer-individual-research-program",
+  "programme_id": "research-kaist-summer-individual-research-program",
+  "programme_name": "KAIST Summer Individual Research Program",
+  "organizer": "KAIST",
+  "official_url": "https://summer.kaist.ac.kr/programs/program1",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-riken-aip-overseas-student-collaboration-program",
+  "programme_id": "research-riken-aip-overseas-student-collaboration-program",
+  "programme_name": "RIKEN AIP Overseas Student Collaboration Program",
+  "organizer": "RIKEN AIP",
+  "official_url": "https://aip.riken.jp/aip-osc2-0/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-weizmann-kupcinet-getz-international-summer-program",
+  "programme_id": "research-weizmann-kupcinet-getz-international-summer-program",
+  "programme_name": "Weizmann Kupcinet-Getz International Summer Program",
+  "organizer": "Weizmann Institute of Science",
+  "official_url": "https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-keio-research-internship-at-science-and-technology",
+  "programme_id": "research-keio-research-internship-at-science-and-technology",
+  "programme_name": "Keio Research Internship at Science and Technology",
+  "organizer": "Keio University",
+  "official_url": "https://www.keio.ac.jp/en/st/admissions-en/research_internship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-nottingham-summer-ai-research-internship-programme",
+  "programme_id": "research-nottingham-summer-ai-research-internship-programme",
+  "programme_name": "Nottingham Summer AI Research Internship Programme",
+  "organizer": "University of Nottingham",
+  "official_url": "https://www.nottingham.ac.uk/computerscience/internships/summer-2026.aspx",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-data-science-africa",
+  "programme_id": "research-data-science-africa",
+  "programme_name": "Data Science Africa",
+  "organizer": "Data Science Africa",
+  "official_url": "https://www.datascienceafrica.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Africa"
+ },
+ {
+  "source_id": "research-university-of-sydney-engineering-vacation-research-internship-program",
+  "programme_id": "research-university-of-sydney-engineering-vacation-research-internship-program",
+  "programme_name": "University of Sydney Engineering Vacation Research Internship Program",
+  "organizer": "University of Sydney",
+  "official_url": "https://www.sydney.edu.au/engineering/study/scholarships/engineering-vacation-research-internship-program.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "research-nyu-abu-dhabi-visiting-student-summer-undergraduate-research-program",
+  "programme_id": "research-nyu-abu-dhabi-visiting-student-summer-undergraduate-research-program",
+  "programme_name": "NYU Abu Dhabi Visiting Student Summer Undergraduate Research Program",
+  "organizer": "NYU Abu Dhabi",
+  "official_url": "https://nyuad.nyu.edu/en/academics/undergraduate/visiting-students/visiting-undergraduate-research.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-nyu-abu-dhabi-visiting-student-research-assistantships",
+  "programme_id": "research-nyu-abu-dhabi-visiting-student-research-assistantships",
+  "programme_name": "NYU Abu Dhabi Visiting Student Research Assistantships",
+  "organizer": "NYU Abu Dhabi",
+  "official_url": "https://nyuad.nyu.edu/en/academics/undergraduate/visiting-students/visiting-undergraduate-research-assistantship.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-kaust-cemse-internship-opportunities",
+  "programme_id": "research-kaust-cemse-internship-opportunities",
+  "programme_name": "KAUST CEMSE Internship Opportunities",
+  "organizer": "KAUST CEMSE",
+  "official_url": "https://cemse.kaust.edu.sa/internship-opportunities",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-hebrew-university-applied-physics-institute-reu",
+  "programme_id": "research-hebrew-university-applied-physics-institute-reu",
+  "programme_name": "Hebrew University Applied Physics Institute REU",
+  "organizer": "Hebrew University of Jerusalem",
+  "official_url": "https://en.aph.huji.ac.il/research-experience-undergraduates-reu-applied-physics-institute",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-leiden-frontiers-of-modern-physics-summer-school",
+  "programme_id": "research-leiden-frontiers-of-modern-physics-summer-school",
+  "programme_name": "Leiden Frontiers of Modern Physics Summer School",
+  "organizer": "Leiden University",
+  "official_url": "https://www.universiteitleiden.nl/en/education/study-programmes/summer-schools/frontiers-of-modern-physics",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-cambridge-experimental-physics-summer-school",
+  "programme_id": "research-cambridge-experimental-physics-summer-school",
+  "programme_name": "Cambridge Experimental Physics Summer School",
+  "organizer": "University of Cambridge",
+  "official_url": "https://www.phy.cam.ac.uk/study/short-courses/experimental-physics-summer-school/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-unsw-science-summer-vacation-research-scholarships",
+  "programme_id": "research-unsw-science-summer-vacation-research-scholarships",
+  "programme_name": "UNSW Science Summer Vacation Research Scholarships",
+  "organizer": "UNSW Sydney",
+  "official_url": "https://www.unsw.edu.au/science/student-life-resources/student-opportunities/research-integrated-learning/summer-vacation-research-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "research-sussex-physics-summer-school",
+  "programme_id": "research-sussex-physics-summer-school",
+  "programme_name": "Sussex Physics Summer School",
+  "organizer": "University of Sussex",
+  "official_url": "https://www.sussex.ac.uk/study/study-abroad-at-sussex/our-programs/summer-school/physics-summer-school",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
  }
 ]

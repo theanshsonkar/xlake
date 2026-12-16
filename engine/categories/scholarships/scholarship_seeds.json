@@ -13809,5 +13809,187 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-nus-computing-scholarships",
+  "programme_id": "scholarship-nus-computing-scholarships",
+  "programme_name": "NUS Computing Scholarships",
+  "organizer": "National University of Singapore School of Computing",
+  "official_url": "https://www.comp.nus.edu.sg/giving/nurturing-computing-talent/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-technion-decart-excellence-program",
+  "programme_id": "scholarship-technion-decart-excellence-program",
+  "programme_name": "Technion-Decart Excellence Program",
+  "organizer": "Technion",
+  "official_url": "https://www.technion.ac.il/en/technion-decart-excellence-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-iqc-graduate-scholarships-and-awards",
+  "programme_id": "scholarship-iqc-graduate-scholarships-and-awards",
+  "programme_name": "IQC Graduate Scholarships and Awards",
+  "organizer": "Institute for Quantum Computing",
+  "official_url": "https://uwaterloo.ca/institute-for-quantum-computing/graduate-studies/scholarships-and-awards",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-imperial-computing-phd-scholarships",
+  "programme_id": "scholarship-imperial-computing-phd-scholarships",
+  "programme_name": "Imperial Computing PhD Scholarships",
+  "organizer": "Imperial College London Department of Computing",
+  "official_url": "https://www.imperial.ac.uk/computing/prospective-students/phd/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-imperial-computing-deepmind-scholarships",
+  "programme_id": "scholarship-imperial-computing-deepmind-scholarships",
+  "programme_name": "Imperial Computing DeepMind Scholarships",
+  "organizer": "Imperial College London Department of Computing",
+  "official_url": "https://www.imperial.ac.uk/computing/prospective-students/deepmind-scholars/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-imperial-computing-scholarships-and-bursaries",
+  "programme_id": "scholarship-imperial-computing-scholarships-and-bursaries",
+  "programme_name": "Imperial Computing Scholarships and Bursaries",
+  "organizer": "Imperial College London Department of Computing",
+  "official_url": "https://www.imperial.ac.uk/computing/prospective-students/scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-edinburgh-informatics-project-related-studentships",
+  "programme_id": "scholarship-edinburgh-informatics-project-related-studentships",
+  "programme_name": "Edinburgh Informatics Project Related Studentships",
+  "organizer": "University of Edinburgh School of Informatics",
+  "official_url": "https://informatics.ed.ac.uk/study-with-us/our-degrees/postgraduate-research-programmes-and-centres-doctoral-training/postgraduate-research-funding",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-a-star-research-attachment-programme-arap",
+  "programme_id": "scholarship-a-star-research-attachment-programme-arap",
+  "programme_name": "A*STAR Research Attachment Programme (ARAP)",
+  "organizer": "A*STAR",
+  "official_url": "https://www.a-star.edu.sg/scholarships/international-awards/astar-research-attachment-programme-arap",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-singapore-research-attachment-programme",
+  "programme_id": "scholarship-singapore-research-attachment-programme",
+  "programme_name": "Singapore Research Attachment Programme",
+  "organizer": "A*STAR",
+  "official_url": "https://www.a-star.edu.sg/scholarships/international-awards/singapore-research-attachment-programme",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-national-science-scholarship-phd",
+  "programme_id": "scholarship-national-science-scholarship-phd",
+  "programme_name": "National Science Scholarship (PhD)",
+  "organizer": "A*STAR",
+  "official_url": "https://www.a-star.edu.sg/scholarships/scholarships/national-science-scholarship-(phd)",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-sg-digital-scholarship",
+  "programme_id": "scholarship-sg-digital-scholarship",
+  "programme_name": "SG Digital Scholarship",
+  "organizer": "IMDA",
+  "official_url": "https://www.imda.gov.sg/how-we-can-help/singapore-digital-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "scholarship-aims-ghana-african-master-s-in-machine-learning",
+  "programme_id": "scholarship-aims-ghana-african-master-s-in-machine-learning",
+  "programme_name": "AIMS Ghana African Master’s in Machine Learning",
+  "organizer": "AIMS Ghana",
+  "official_url": "https://aims.edu.gh/african-masters-in-machine-learning/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Africa"
+ },
+ {
+  "source_id": "scholarship-cmu-africa-mastercard-foundation-scholars-program",
+  "programme_id": "scholarship-cmu-africa-mastercard-foundation-scholars-program",
+  "programme_name": "CMU-Africa Mastercard Foundation Scholars Program",
+  "organizer": "Carnegie Mellon University Africa",
+  "official_url": "https://africa.engineering.cmu.edu/impact/mastercard-foundation-scholars.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Africa"
+ },
+ {
+  "source_id": "scholarship-google-deepmind-ai-masters-scholarships-makerere",
+  "programme_id": "scholarship-google-deepmind-ai-masters-scholarships-makerere",
+  "programme_name": "Google DeepMind AI Masters Scholarships Makerere",
+  "organizer": "Makerere University",
+  "official_url": "https://cs.mak.ac.ug/funding/scholarships/2026/deepmind/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Africa"
  }
 ]
