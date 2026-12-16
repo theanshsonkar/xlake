@@ -4643,5 +4643,941 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-mila-research-internships",
+  "programme_id": "research-mila-research-internships",
+  "programme_name": "Mila Research Internships",
+  "organizer": "Mila",
+  "official_url": "https://mila.quebec/en/prospective-students/research-internships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "research-cohere-labs-catalyst-grants",
+  "programme_id": "research-cohere-labs-catalyst-grants",
+  "programme_name": "Cohere Labs Catalyst Grants",
+  "organizer": "Cohere Labs",
+  "official_url": "https://cohere.com/research/grants",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "research-mit-primes",
+  "programme_id": "research-mit-primes",
+  "programme_name": "MIT PRIMES",
+  "organizer": "MIT",
+  "official_url": "https://math.mit.edu/research/highschool/primes/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-arena-ai-safety-education",
+  "programme_id": "research-arena-ai-safety-education",
+  "programme_name": "ARENA AI Safety Education",
+  "organizer": "ARENA",
+  "official_url": "https://www.arena.education/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-oxford-machine-learning-school-oxml",
+  "programme_id": "research-oxford-machine-learning-school-oxml",
+  "programme_name": "Oxford Machine Learning School (OxML)",
+  "organizer": "Oxford ML Summer School",
+  "official_url": "https://www.oxfordml.school/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-eastern-european-machine-learning-summer-school",
+  "programme_id": "research-eastern-european-machine-learning-summer-school",
+  "programme_name": "Eastern European Machine Learning Summer School",
+  "organizer": "EEML",
+  "official_url": "https://www.eeml.eu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-ai2-predoctoral-young-investigators-program",
+  "programme_id": "research-ai2-predoctoral-young-investigators-program",
+  "programme_name": "Ai2 Predoctoral Young Investigators Program",
+  "organizer": "Allen Institute for AI",
+  "official_url": "https://allenai.org/predoctoral-young-investigators",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-prace-summer-of-hpc-at-juelich",
+  "programme_id": "research-prace-summer-of-hpc-at-juelich",
+  "programme_name": "PRACE Summer of HPC at Juelich",
+  "organizer": "Juelich Supercomputing Centre",
+  "official_url": "https://www.fz-juelich.de/en/jsc/education/master-students/prace-summer-of-hpc",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-mila-summer-school-in-responsible-ai-and-human-rights",
+  "programme_id": "research-mila-summer-school-in-responsible-ai-and-human-rights",
+  "programme_name": "Mila Summer School in Responsible AI and Human Rights",
+  "organizer": "Mila",
+  "official_url": "https://mila.quebec/en/continuing-education/summer-school-in-responsible-ai-and-human-rights",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "research-nsf-cise-reu-sites",
+  "programme_id": "research-nsf-cise-reu-sites",
+  "programme_name": "NSF CISE REU Sites",
+  "organizer": "National Science Foundation",
+  "official_url": "https://www.nsf.gov/funding/opportunities/cise-reu-sites-cise-research-experiences-undergraduates-sites",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-nsf-chemistry-reu-sites",
+  "programme_id": "research-nsf-chemistry-reu-sites",
+  "programme_name": "NSF Chemistry REU Sites",
+  "organizer": "National Science Foundation",
+  "official_url": "https://www.nsf.gov/funding/opportunities/che-reu-sites-chemistry-research-experiences-undergraduates-sites",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-nsf-astronomy-reu-sites",
+  "programme_id": "research-nsf-astronomy-reu-sites",
+  "programme_name": "NSF Astronomy REU Sites",
+  "organizer": "National Science Foundation",
+  "official_url": "https://www.nsf.gov/funding/opportunities/ast-reu-sites-astronomy-research-experiences-undergraduates-sites",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-georgia-tech-undergraduate-research-opportunities",
+  "programme_id": "research-georgia-tech-undergraduate-research-opportunities",
+  "programme_name": "Georgia Tech Undergraduate Research Opportunities",
+  "organizer": "Georgia Institute of Technology",
+  "official_url": "https://experiential.learning.gatech.edu/urop/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-allen-school-undergraduate-research-opportunities",
+  "programme_id": "research-allen-school-undergraduate-research-opportunities",
+  "programme_name": "Allen School Undergraduate Research Opportunities",
+  "organizer": "University of Washington",
+  "official_url": "https://www.cs.washington.edu/academics/undergraduate/research-opportunities/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-cmu-summer-academy-for-math-and-science",
+  "programme_id": "research-cmu-summer-academy-for-math-and-science",
+  "programme_name": "CMU Summer Academy for Math and Science",
+  "organizer": "Carnegie Mellon University",
+  "official_url": "https://www.cmu.edu/pre-college/academic-programs/sams.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-promys",
+  "programme_id": "research-promys",
+  "programme_name": "PROMYS",
+  "organizer": "Boston University",
+  "official_url": "https://promys.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-ross-mathematics-program",
+  "programme_id": "research-ross-mathematics-program",
+  "programme_name": "Ross Mathematics Program",
+  "organizer": "Ross Program",
+  "official_url": "https://rossprogram.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-canada-usa-mathcamp",
+  "programme_id": "research-canada-usa-mathcamp",
+  "programme_name": "Canada/USA Mathcamp",
+  "organizer": "Mathcamp",
+  "official_url": "https://www.mathcamp.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-promys-europe",
+  "programme_id": "research-promys-europe",
+  "programme_name": "PROMYS Europe",
+  "organizer": "PROMYS Europe",
+  "official_url": "https://promys-europe.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-harvard-amgen-scholars-program",
+  "programme_id": "research-harvard-amgen-scholars-program",
+  "programme_name": "Harvard Amgen Scholars Program",
+  "organizer": "Harvard University",
+  "official_url": "https://amgenscholars.com/university/harvard-university/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-google-student-engagement-programs",
+  "programme_id": "research-google-student-engagement-programs",
+  "programme_name": "Google Student Engagement Programs",
+  "organizer": "Google Research",
+  "official_url": "https://research.google/programs-and-events/student-engagement/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "research-microsoft-research-academic-programs",
+  "programme_id": "research-microsoft-research-academic-programs",
+  "programme_name": "Microsoft Research Academic Programs",
+  "organizer": "Microsoft Research",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-programs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "research-princeton-research-experience-for-undergraduates-on-ai-and-machine-learning",
+  "programme_id": "research-princeton-research-experience-for-undergraduates-on-ai-and-machine-learning",
+  "programme_name": "Princeton Research Experience for Undergraduates on AI and Machine Learning",
+  "organizer": "Princeton University",
+  "official_url": "https://cs.princeton.edu/index.php/diversity-and-outreach/princeton-research-experience-undergrads-ai-and-machine-learning",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-raeng-google-deepmind-research-ready-summer-internships",
+  "programme_id": "research-raeng-google-deepmind-research-ready-summer-internships",
+  "programme_name": "RAEng Google DeepMind Research Ready Summer Internships",
+  "organizer": "Royal Academy of Engineering",
+  "official_url": "https://www.ai-fun.manchester.ac.uk/connect/raenginternships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-edinburgh-cdt-in-machine-learning-systems-undergraduate-research-experience",
+  "programme_id": "research-edinburgh-cdt-in-machine-learning-systems-undergraduate-research-experience",
+  "programme_name": "Edinburgh CDT in Machine Learning Systems Undergraduate Research Experience",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://informatics.ed.ac.uk/cdt-in-machine-learning-systems/ug-research-experience",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-pathways-to-discovery",
+  "programme_id": "research-pathways-to-discovery",
+  "programme_name": "Pathways to Discovery",
+  "organizer": "UC San Diego",
+  "official_url": "https://lau.ucsd.edu/pathways-2027/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-ai-in-rna-summer-research-program",
+  "programme_id": "research-ai-in-rna-summer-research-program",
+  "programme_name": "AI in RNA Summer Research Program",
+  "organizer": "University at Albany",
+  "official_url": "https://www.albany.edu/rna/ai-rna-summer-research-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-binghamton-ai-for-the-public-good-summer-research",
+  "programme_id": "research-binghamton-ai-for-the-public-good-summer-research",
+  "programme_name": "Binghamton AI for the Public Good Summer Research",
+  "organizer": "Binghamton University",
+  "official_url": "https://www.binghamton.edu/centers/ai-for-the-public-good/summer-research-opps.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-ohio-supercomputer-center-ai-research-experience-for-undergraduates",
+  "programme_id": "research-ohio-supercomputer-center-ai-research-experience-for-undergraduates",
+  "programme_name": "Ohio Supercomputer Center AI Research Experience for Undergraduates",
+  "organizer": "Ohio Supercomputer Center",
+  "official_url": "https://www.osc.edu/node/6489",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-rochester-reu-computational-methods-for-understanding-music-media-and-minds",
+  "programme_id": "research-rochester-reu-computational-methods-for-understanding-music-media-and-minds",
+  "programme_name": "Rochester REU Computational Methods for Understanding Music, Media, and Minds",
+  "organizer": "University of Rochester",
+  "official_url": "https://hajim.rochester.edu/dsc/undergraduate/reu.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-mississippi-state-undergraduate-research-in-cybersecurity",
+  "programme_id": "research-mississippi-state-undergraduate-research-in-cybersecurity",
+  "programme_name": "Mississippi State Undergraduate Research in Cybersecurity",
+  "organizer": "Mississippi State University",
+  "official_url": "https://www.cse.msstate.edu/cyberreu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-usf-sees-reu-site-on-hardware-security",
+  "programme_id": "research-usf-sees-reu-site-on-hardware-security",
+  "programme_name": "USF SEES REU Site on Hardware Security",
+  "organizer": "University of South Florida",
+  "official_url": "https://www.usf.edu/ai-cybersecurity-computing/research/sees_reu.aspx",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-umkc-reu-site-ai-empowered-cybersecurity",
+  "programme_id": "research-umkc-reu-site-ai-empowered-cybersecurity",
+  "programme_name": "UMKC REU Site AI-Empowered Cybersecurity",
+  "organizer": "University of Missouri-Kansas City",
+  "official_url": "https://sites.google.com/view/nsf-reu-aiec-umkc/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-suny-buffalo-reu-frontier-technologies-in-biometrics-and-authentication",
+  "programme_id": "research-suny-buffalo-reu-frontier-technologies-in-biometrics-and-authentication",
+  "programme_name": "SUNY Buffalo REU Frontier Technologies in Biometrics and Authentication",
+  "organizer": "University at Buffalo",
+  "official_url": "https://cse.buffalo.edu/~wenyaoxu/project/reubiometrics.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-wright-state-nsf-research-experiences-for-undergraduates",
+  "programme_id": "research-wright-state-nsf-research-experiences-for-undergraduates",
+  "programme_name": "Wright State NSF Research Experiences for Undergraduates",
+  "organizer": "Wright State University",
+  "official_url": "https://engineering-computer-science.wright.edu/research/nsf-research-experiences-for-undergraduates",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-michigan-robotics-sure",
+  "programme_id": "research-michigan-robotics-sure",
+  "programme_name": "Michigan Robotics SURE",
+  "organizer": "University of Michigan",
+  "official_url": "https://robotics.umich.edu/academics/undergraduate/sure/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-unr-robotics-research-experience-for-undergraduates",
+  "programme_id": "research-unr-robotics-research-experience-for-undergraduates",
+  "programme_name": "UNR Robotics Research Experience for Undergraduates",
+  "organizer": "University of Nevada, Reno",
+  "official_url": "https://www.unr.edu/cse/research/intelligent-systems/reu",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-nc-state-aeris-lab-reu",
+  "programme_id": "research-nc-state-aeris-lab-reu",
+  "programme_name": "NC State AERIS Lab REU",
+  "organizer": "North Carolina State University",
+  "official_url": "https://research.csc.ncsu.edu/aerislab/reu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-cornell-cropps-research-experience-for-undergraduates",
+  "programme_id": "research-cornell-cropps-research-experience-for-undergraduates",
+  "programme_name": "Cornell CROPPS Research Experience for Undergraduates",
+  "organizer": "Cornell University",
+  "official_url": "https://cropps.cornell.edu/research-experience-for-undergrads",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-undergraduate-school-on-experimental-quantum-information-processing-useqip",
+  "programme_id": "research-undergraduate-school-on-experimental-quantum-information-processing-useqip",
+  "programme_name": "Undergraduate School on Experimental Quantum Information Processing (USEQIP)",
+  "organizer": "Institute for Quantum Computing, University of Waterloo",
+  "official_url": "https://uwaterloo.ca/institute-for-quantum-computing/events/undergraduate-school-experimental-quantum-information-0",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "research-iquist-internship-opportunities",
+  "programme_id": "research-iquist-internship-opportunities",
+  "programme_name": "IQUIST Internship Opportunities",
+  "organizer": "Illinois Quantum Information Science and Technology Center",
+  "official_url": "https://iquist.illinois.edu/education/internships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-missouri-quantum-innovation-center-internship-program",
+  "programme_id": "research-missouri-quantum-innovation-center-internship-program",
+  "programme_name": "Missouri Quantum Innovation Center Internship Program",
+  "organizer": "University of Missouri",
+  "official_url": "https://engineering.missouri.edu/quantum-innovation-center/internship-program/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-ucl-quantum-undergraduate-summer-placements",
+  "programme_id": "research-ucl-quantum-undergraduate-summer-placements",
+  "programme_name": "UCL Quantum Undergraduate Summer Placements",
+  "organizer": "University College London",
+  "official_url": "https://www.ucl.ac.uk/mathematical-physical-sciences/quantum/study/undergraduate-summer-placements",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-cqiqc-undergraduate-summer-research-program",
+  "programme_id": "research-cqiqc-undergraduate-summer-research-program",
+  "programme_name": "CQIQC Undergraduate Summer Research Program",
+  "organizer": "University of Toronto",
+  "official_url": "https://cqiqc.physics.utoronto.ca/cqiqc-programs/undergraduates/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "research-wpi-data-science-reu",
+  "programme_id": "research-wpi-data-science-reu",
+  "programme_name": "WPI Data Science REU",
+  "organizer": "Worcester Polytechnic Institute",
+  "official_url": "https://www.wpi.edu/academics/departments/data-science/students/reu-program",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-carnegie-mellon-dasie-data-science-program",
+  "programme_id": "research-carnegie-mellon-dasie-data-science-program",
+  "programme_name": "Carnegie Mellon DASIE Data Science Program",
+  "organizer": "Carnegie Mellon University",
+  "official_url": "https://www.cmu.edu/mcs/academics/undergrad/dasie",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-illinois-tech-sure",
+  "programme_id": "research-illinois-tech-sure",
+  "programme_name": "Illinois Tech SURE",
+  "organizer": "Illinois Institute of Technology",
+  "official_url": "https://www.iit.edu/research/student-research/sure-summer-undergraduate-research-experience",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-kent-state-mathematics-reu",
+  "programme_id": "research-kent-state-mathematics-reu",
+  "programme_name": "Kent State Mathematics REU",
+  "organizer": "Kent State University",
+  "official_url": "https://www.kent.edu/math/research-experiences-undergraduates",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-uconn-mathematics-reu",
+  "programme_id": "research-uconn-mathematics-reu",
+  "programme_name": "UConn Mathematics REU",
+  "organizer": "University of Connecticut",
+  "official_url": "https://mathreu.uconn.edu/apply/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-university-of-southern-mississippi-mathematics-reu",
+  "programme_id": "research-university-of-southern-mississippi-mathematics-reu",
+  "programme_name": "University of Southern Mississippi Mathematics REU",
+  "organizer": "University of Southern Mississippi",
+  "official_url": "https://www.usm.edu/mathematics-natural-sciences/mathreu.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-iit-kharagpur-cse-internship",
+  "programme_id": "research-iit-kharagpur-cse-internship",
+  "programme_name": "IIT Kharagpur CSE Internship",
+  "organizer": "IIT Kharagpur",
+  "official_url": "https://cse.iitkgp.ac.in/internship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-rit-castle-research-experience-for-undergraduates",
+  "programme_id": "research-rit-castle-research-experience-for-undergraduates",
+  "programme_name": "RIT CASTLE Research Experience for Undergraduates",
+  "organizer": "Rochester Institute of Technology",
+  "official_url": "https://www.rit.edu/castle/research-experience-undergraduates",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-stevens-ai-research-summer-fellowship",
+  "programme_id": "research-stevens-ai-research-summer-fellowship",
+  "programme_name": "Stevens AI Research Summer Fellowship",
+  "organizer": "Stevens Institute for Artificial Intelligence",
+  "official_url": "https://www.stevens.edu/page-right-nav/ai-research-summer-fellowship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-insait-summer-undergraduate-research-fellowship-surf",
+  "programme_id": "research-insait-summer-undergraduate-research-fellowship-surf",
+  "programme_name": "INSAIT Summer Undergraduate Research Fellowship (SURF)",
+  "organizer": "INSAIT",
+  "official_url": "https://insait.ai/surf/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-birmingham-summer-undergraduate-research-experience-bsure",
+  "programme_id": "research-birmingham-summer-undergraduate-research-experience-bsure",
+  "programme_name": "Birmingham Summer Undergraduate Research Experience (BSURE)",
+  "organizer": "University of Birmingham",
+  "official_url": "https://www.birmingham.ac.uk/about/college-of-engineering-and-physical-sciences/computer-science/about/bsure",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-boulder-school-2027-machine-learning-and-condensed-matter",
+  "programme_id": "research-boulder-school-2027-machine-learning-and-condensed-matter",
+  "programme_name": "Boulder School 2027 Machine Learning and Condensed Matter",
+  "organizer": "Boulder School for Condensed Matter and Materials Physics",
+  "official_url": "https://www.colorado.edu/conference/bss/2027/boulder-school-2027",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-machine-learning-summer-school-2027-okinawa",
+  "programme_id": "research-machine-learning-summer-school-2027-okinawa",
+  "programme_name": "Machine Learning Summer School 2027 Okinawa",
+  "organizer": "OIST",
+  "official_url": "https://oist.github.io/mlss2027okinawa/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "research-simons-machine-learning-for-molecular-simulations-summer-school",
+  "programme_id": "research-simons-machine-learning-for-molecular-simulations-summer-school",
+  "programme_name": "Simons Machine Learning for Molecular Simulations Summer School",
+  "organizer": "Flatiron Institute",
+  "official_url": "https://www.simonsfoundation.org/events/machine-learning-for-molecular-simulations-summer-school/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-simons-machine-learning-for-beginners-summer-school",
+  "programme_id": "research-simons-machine-learning-for-beginners-summer-school",
+  "programme_name": "Simons Machine Learning for Beginners Summer School",
+  "organizer": "Simons Foundation",
+  "official_url": "https://www.simonsfoundation.org/events/machine-learning-for-beginners-summer-school-4/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-ciml-summer-institute",
+  "programme_id": "research-ciml-summer-institute",
+  "programme_name": "CIML Summer Institute",
+  "organizer": "San Diego Supercomputer Center",
+  "official_url": "https://www.sdsc.edu/education/training-programs/CIML.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-imperial-quantitative-sciences-institute-summer-school",
+  "programme_id": "research-imperial-quantitative-sciences-institute-summer-school",
+  "programme_name": "Imperial Quantitative Sciences Institute Summer School",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/a-z-research/quantitative-sciences-institute/summer-school/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-ellis-machine-learning-summer-school-on-reliability-and-safety",
+  "programme_id": "research-ellis-machine-learning-summer-school-on-reliability-and-safety",
+  "programme_name": "ELLIS Machine Learning Summer School on Reliability and Safety",
+  "organizer": "ELLIS",
+  "official_url": "https://ellis.eu/events/machine-learning-summer-school-on-reliability-safety-mlss-rs",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-epcc-hpc-summer-school",
+  "programme_id": "research-epcc-hpc-summer-school",
+  "programme_name": "EPCC HPC Summer School",
+  "organizer": "EPCC University of Edinburgh",
+  "official_url": "https://www.epcc.ed.ac.uk/whats-happening/articles/epcc-hpc-summer-school-2026",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "research-international-hpc-summer-school",
+  "programme_id": "research-international-hpc-summer-school",
+  "programme_name": "International HPC Summer School",
+  "organizer": "International HPC Summer School",
+  "official_url": "https://www.nersc.gov/news-and-events/calendar-of-events/international-hpc-summer-school-2026",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "research-kth-summer-school",
+  "programme_id": "research-kth-summer-school",
+  "programme_name": "KTH Summer School",
+  "organizer": "KTH Royal Institute of Technology",
+  "official_url": "https://www.kth.se/kcsc/news-events/events/summer-school/2026",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-internships-at-max-planck-institutes-in-computer-science",
+  "programme_id": "research-internships-at-max-planck-institutes-in-computer-science",
+  "programme_name": "Internships at Max Planck Institutes in Computer Science",
+  "organizer": "Max Planck Institutes for Informatics, Software Systems and Security and Privacy",
+  "official_url": "https://www.mpi-sp.org/24861/internships-at-cs-mpis1",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-computer-and-cognition-tubingen-summer-internship-cactus",
+  "programme_id": "research-computer-and-cognition-tubingen-summer-internship-cactus",
+  "programme_name": "Computer and Cognition Tübingen Summer Internship (CaCTüS)",
+  "organizer": "Max Planck Institute for Biological Cybernetics",
+  "official_url": "https://www.kyb.tuebingen.mpg.de/701943/cactues",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Europe"
+ },
+ {
+  "source_id": "research-microsoft-research-india-research-fellows-program",
+  "programme_id": "research-microsoft-research-india-research-fellows-program",
+  "programme_name": "Microsoft Research India Research Fellows Program",
+  "organizer": "Microsoft Research India",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/research-fellows-program-at-microsoft-research-india/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "research-santa-fe-institute-complex-systems-summer-school",
+  "programme_id": "research-santa-fe-institute-complex-systems-summer-school",
+  "programme_name": "Santa Fe Institute Complex Systems Summer School",
+  "organizer": "Santa Fe Institute",
+  "official_url": "https://santafe.edu/engage/learn/programs/sfi-complex-systems-summer-school",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "research-girls-who-code-programs",
+  "programme_id": "research-girls-who-code-programs",
+  "programme_name": "Girls Who Code Programs",
+  "organizer": "Girls Who Code",
+  "official_url": "https://girlswhocode.com/programs",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-technovation-girls",
+  "programme_id": "research-technovation-girls",
+  "programme_name": "Technovation Girls",
+  "organizer": "Technovation",
+  "official_url": "https://technovation.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "research-ai4all-programs",
+  "programme_id": "research-ai4all-programs",
+  "programme_name": "AI4ALL Programs",
+  "organizer": "AI4ALL",
+  "official_url": "https://ai-4-all.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-kode-with-klossy",
+  "programme_id": "research-kode-with-klossy",
+  "programme_name": "Kode With Klossy",
+  "organizer": "Kode With Klossy",
+  "official_url": "https://www.kodewithklossy.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-inria-chile-summer-internships",
+  "programme_id": "research-inria-chile-summer-internships",
+  "programme_name": "Inria Chile Summer Internships",
+  "organizer": "Inria Chile",
+  "official_url": "https://inria.cl/en/inria-chile-summer-internships-2026-university-students-complete-their-insertion-ai-computational",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Latin America"
+ },
+ {
+  "source_id": "research-wids-worldwide-datathon",
+  "programme_id": "research-wids-worldwide-datathon",
+  "programme_name": "WiDS Worldwide Datathon",
+  "organizer": "Stanford Women in Data Science",
+  "official_url": "https://www.widsworldwide.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "research-mit-beaver-works-summer-institute",
+  "programme_id": "research-mit-beaver-works-summer-institute",
+  "programme_name": "MIT Beaver Works Summer Institute",
+  "organizer": "MIT Beaver Works",
+  "official_url": "https://beaverworks.ll.mit.edu/classes",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "research-iqc-undergraduate-research-award",
+  "programme_id": "research-iqc-undergraduate-research-award",
+  "programme_name": "IQC Undergraduate Research Award",
+  "organizer": "Institute for Quantum Computing, University of Waterloo",
+  "official_url": "https://uwaterloo.ca/institute-for-quantum-computing/programs/ura",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "research-berkeley-eecs-undergraduate-summer-research",
+  "programme_id": "research-berkeley-eecs-undergraduate-summer-research",
+  "programme_name": "Berkeley EECS Undergraduate Summer Research",
+  "organizer": "UC Berkeley EECS",
+  "official_url": "https://eecs.berkeley.edu/academics/undergraduate/summer-research/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US"
  }
 ]

@@ -4781,5 +4781,329 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "New Zealand"
+  },
+  {
+    "source_id": "fellowship-imprs-is-international-max-planck-research-school-for-intelligent-systems",
+    "programme_id": "fellowship-imprs-is-international-max-planck-research-school-for-intelligent-systems",
+    "programme_name": "IMPRS-IS International Max Planck Research School for Intelligent Systems",
+    "organizer": "Max Planck Institute for Intelligent Systems",
+    "official_url": "https://imprs.is.mpg.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-simons-institute-research-fellowships",
+    "programme_id": "fellowship-simons-institute-research-fellowships",
+    "programme_name": "Simons Institute Research Fellowships",
+    "organizer": "Simons Institute for the Theory of Computing",
+    "official_url": "https://simons.berkeley.edu/research-fellowship-call-applications",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-simons-institute-postdoctoral-research-fellowships",
+    "programme_id": "fellowship-simons-institute-postdoctoral-research-fellowships",
+    "programme_name": "Simons Institute Postdoctoral Research Fellowships",
+    "organizer": "Simons Institute for the Theory of Computing",
+    "official_url": "https://simons.berkeley.edu/participate/postdoctoral-research-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-simons-ciqc-postdoctoral-fellowships-in-quantum-computation",
+    "programme_id": "fellowship-simons-ciqc-postdoctoral-fellowships-in-quantum-computation",
+    "programme_name": "Simons-CIQC Postdoctoral Fellowships in Quantum Computation",
+    "organizer": "Simons Institute for the Theory of Computing",
+    "official_url": "https://simons.berkeley.edu/simons-quantum-postdoctoral-fellowship-application",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-santa-fe-institute-postdoctoral-fellowships",
+    "programme_id": "fellowship-santa-fe-institute-postdoctoral-fellowships",
+    "programme_name": "Santa Fe Institute Postdoctoral Fellowships",
+    "organizer": "Santa Fe Institute",
+    "official_url": "https://www.santafe.edu/research/fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-santa-fe-institute-miller-scholarships",
+    "programme_id": "fellowship-santa-fe-institute-miller-scholarships",
+    "programme_name": "Santa Fe Institute Miller Scholarships",
+    "organizer": "Santa Fe Institute",
+    "official_url": "https://www.santafe.edu/research/initiatives/miller-scholarship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-csgrad4us-fellowship-and-mentoring-program",
+    "programme_id": "fellowship-csgrad4us-fellowship-and-mentoring-program",
+    "programme_name": "CSGrad4US Fellowship and Mentoring Program",
+    "organizer": "Computing Research Association",
+    "official_url": "https://cra.org/csgrad4us/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-wicys-fellowship-program",
+    "programme_id": "fellowship-wicys-fellowship-program",
+    "programme_name": "WiCyS Fellowship Program",
+    "organizer": "Women in CyberSecurity (WiCyS)",
+    "official_url": "https://www.wicys.org/benefits/fellowship-program/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-ellis-phd-and-postdoc-programme",
+    "programme_id": "fellowship-ellis-phd-and-postdoc-programme",
+    "programme_name": "ELLIS PhD and Postdoc Programme",
+    "organizer": "ELLIS",
+    "official_url": "https://ellis.eu/research/phd-postdoc",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-mila-postdoctoral-fellowships",
+    "programme_id": "fellowship-mila-postdoctoral-fellowships",
+    "programme_name": "Mila Postdoctoral Fellowships",
+    "organizer": "Mila",
+    "official_url": "https://mila.quebec/en/prospective-students/postdoctoral-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Canada"
+  },
+  {
+    "source_id": "fellowship-constellation-programs",
+    "programme_id": "fellowship-constellation-programs",
+    "programme_name": "Constellation Programs",
+    "organizer": "Constellation",
+    "official_url": "https://constellation.org/programs",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-techcongress-congressional-innovation-fellowship",
+    "programme_id": "fellowship-techcongress-congressional-innovation-fellowship",
+    "programme_name": "TechCongress Congressional Innovation Fellowship",
+    "organizer": "TechCongress",
+    "official_url": "https://techcongress.io/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-ut-austin-bioml-fellowships",
+    "programme_id": "fellowship-ut-austin-bioml-fellowships",
+    "programme_name": "UT Austin BioML Fellowships",
+    "organizer": "UT Austin",
+    "official_url": "https://biologics.utexas.edu/programs/biology-machine-learning-bioml",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-ut-austin-ic2-graduate-research-fellowship",
+    "programme_id": "fellowship-ut-austin-ic2-graduate-research-fellowship",
+    "programme_name": "UT Austin IC2 Graduate Research Fellowship",
+    "organizer": "UT Austin Institute for Computational Science",
+    "official_url": "https://ic2.utexas.edu/graduate-research-fellows/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-apple-new-silicon-initiative-phd-fellowship-at-carnegie-mellon",
+    "programme_id": "fellowship-apple-new-silicon-initiative-phd-fellowship-at-carnegie-mellon",
+    "programme_name": "Apple New Silicon Initiative PhD Fellowship at Carnegie Mellon",
+    "organizer": "Carnegie Mellon University",
+    "official_url": "https://www.ece.cmu.edu/academics/new-silicon-initiative.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-hawaii-fellowships-in-computational-and-data-science",
+    "programme_id": "fellowship-hawaii-fellowships-in-computational-and-data-science",
+    "programme_name": "Hawaii Fellowships in Computational and Data Science",
+    "organizer": "University of Hawaii",
+    "official_url": "https://datascience.hawaii.edu/20000-yr-fellowships-in-computational-and-data-science/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-amazon-robotics-graduate-fellowship-at-wpi",
+    "programme_id": "fellowship-amazon-robotics-graduate-fellowship-at-wpi",
+    "programme_name": "Amazon Robotics Graduate Fellowship at WPI",
+    "organizer": "Worcester Polytechnic Institute",
+    "official_url": "https://www.wpi.edu/academics/departments/robotics-engineering/robotics-at-wpi/amazon-robotics-graduate-fellowship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-dr-glenn-yee-graduate-awards-in-robotics",
+    "programme_id": "fellowship-dr-glenn-yee-graduate-awards-in-robotics",
+    "programme_name": "Dr. Glenn Yee Graduate Awards in Robotics",
+    "organizer": "Worcester Polytechnic Institute",
+    "official_url": "https://www.wpi.edu/academics/departments/robotics-engineering/glenn-yee-graduate-awards",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-stanford-robotics-center-robotics-scholars-program",
+    "programme_id": "fellowship-stanford-robotics-center-robotics-scholars-program",
+    "programme_name": "Stanford Robotics Center Robotics Scholars Program",
+    "organizer": "Stanford Robotics Center",
+    "official_url": "https://src.stanford.edu/src-robotics-scholars",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-university-of-michigan-robotics-graduate-fellowships",
+    "programme_id": "fellowship-university-of-michigan-robotics-graduate-fellowships",
+    "programme_name": "University of Michigan Robotics Graduate Fellowships",
+    "organizer": "University of Michigan Robotics",
+    "official_url": "https://robotics.umich.edu/academics/graduate/fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-black-in-robotics-3m-master-student-tuition-fellowship",
+    "programme_id": "fellowship-black-in-robotics-3m-master-student-tuition-fellowship",
+    "programme_name": "Black in Robotics 3M Master Student Tuition Fellowship",
+    "organizer": "Black in Robotics",
+    "official_url": "https://blackinrobotics.org/bir-3m-ms-student-tuition-fellowship",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-nqcc-doctoral-studentship-scheme",
+    "programme_id": "fellowship-nqcc-doctoral-studentship-scheme",
+    "programme_name": "NQCC Doctoral Studentship Scheme",
+    "organizer": "National Quantum Computing Centre",
+    "official_url": "https://www.nqcc.ac.uk/nqcc-doctoral-studentship-scheme-2027/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-draper-quantum-fellowship",
+    "programme_id": "fellowship-draper-quantum-fellowship",
+    "programme_name": "Draper Quantum Fellowship",
+    "organizer": "MIT Center for Quantum Engineering",
+    "official_url": "https://cqe.mit.edu/draper-fellows/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-stanford-q-farm-postdoc-and-student-fellowships",
+    "programme_id": "fellowship-stanford-q-farm-postdoc-and-student-fellowships",
+    "programme_name": "Stanford Q-FARM Postdoc and Student Fellowships",
+    "organizer": "Stanford Q-FARM",
+    "official_url": "https://qfarm.stanford.edu/opportunities/postdoc-student-fellowships/postdoc-student-fellowships/postdoc-student-fellowships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-uw-amazon-robotics-award",
+    "programme_id": "fellowship-uw-amazon-robotics-award",
+    "programme_name": "UW Amazon Robotics Award",
+    "organizer": "University of Washington",
+    "official_url": "https://advisingblog.ece.uw.edu/2026/05/11/amazon-robotics-award-apply-by-5-25/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-microsoft-research-india-phd-award",
+    "programme_id": "fellowship-microsoft-research-india-phd-award",
+    "programme_name": "Microsoft Research India PhD Award",
+    "organizer": "Microsoft Research India",
+    "official_url": "https://www.microsoft.com/en-us/research/lab/microsoft-research-india/programs/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-wsai-post-baccalaureate-fellowship-for-women",
+    "programme_id": "fellowship-wsai-post-baccalaureate-fellowship-for-women",
+    "programme_name": "WSAI Post Baccalaureate Fellowship for Women",
+    "organizer": "Wadhwani School of Data Science and AI, IIT Madras",
+    "official_url": "https://wsai.iitm.ac.in/fellowships/women-post-baccalaureate-fellowships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
   }
 ]

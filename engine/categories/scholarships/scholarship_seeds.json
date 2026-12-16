@@ -12756,5 +12756,369 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-jane-street-wise-program",
+  "programme_id": "scholarship-jane-street-wise-program",
+  "programme_name": "Jane Street WiSE Program",
+  "organizer": "Jane Street",
+  "official_url": "https://www.janestreet.com/join-jane-street/programs-and-events/wise/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ncwit-aspirations-in-computing",
+  "programme_id": "scholarship-ncwit-aspirations-in-computing",
+  "programme_name": "NCWIT Aspirations in Computing",
+  "organizer": "NCWIT",
+  "official_url": "https://www.aspirations.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-sans-cyber-academies",
+  "programme_id": "scholarship-sans-cyber-academies",
+  "programme_name": "SANS Cyber Academies",
+  "organizer": "SANS Institute",
+  "official_url": "https://www.sans.org/cyber-academy/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-wicys-scholarships",
+  "programme_id": "scholarship-wicys-scholarships",
+  "programme_name": "WiCyS Scholarships",
+  "organizer": "Women in CyberSecurity (WiCyS)",
+  "official_url": "https://www.wicys.org/events/wicys-2027/wicys-2027-scholarships/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-wicys-security-training-scholarship",
+  "programme_id": "scholarship-wicys-security-training-scholarship",
+  "programme_name": "WiCyS Security Training Scholarship",
+  "organizer": "Women in CyberSecurity (WiCyS)",
+  "official_url": "https://www.wicys.org/benefits/security-training-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-waterloo-wics-graduate-student-scholarship",
+  "programme_id": "scholarship-waterloo-wics-graduate-student-scholarship",
+  "programme_name": "Waterloo WiCS Graduate Student Scholarship",
+  "organizer": "University of Waterloo",
+  "official_url": "https://uwaterloo.ca/women-in-computer-science/wics-graduate-student-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-dalhousie-weareallcs-women-in-technology-entrance-scholarship",
+  "programme_id": "scholarship-dalhousie-weareallcs-women-in-technology-entrance-scholarship",
+  "programme_name": "Dalhousie WeAreAllCS Women in Technology Entrance Scholarship",
+  "organizer": "Dalhousie University",
+  "official_url": "https://www.dal.ca/faculty/computerscience/about/study_here/entrance_scholarships/womenintech_scholarship.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Canada"
+ },
+ {
+  "source_id": "scholarship-rmit-stem-women-in-computing-technologies-scholarship",
+  "programme_id": "scholarship-rmit-stem-women-in-computing-technologies-scholarship",
+  "programme_name": "RMIT STEM Women in Computing Technologies Scholarship",
+  "organizer": "RMIT University",
+  "official_url": "https://www.rmit.edu.au/scholarships/coursework/stem-women-in-comptech",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Australia"
+ },
+ {
+  "source_id": "scholarship-illinois-semiconductor-workforce-network-undergraduate-fellowship-program",
+  "programme_id": "scholarship-illinois-semiconductor-workforce-network-undergraduate-fellowship-program",
+  "programme_name": "Illinois Semiconductor Workforce Network Undergraduate Fellowship Program",
+  "organizer": "University of Illinois Urbana-Champaign",
+  "official_url": "https://iswn.grainger.illinois.edu/initiatives/undergraduate",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-apple-stanford-ee-coterm-scholarship-in-integrated-systems",
+  "programme_id": "scholarship-apple-stanford-ee-coterm-scholarship-in-integrated-systems",
+  "programme_name": "Apple Stanford EE Coterm Scholarship in Integrated Systems",
+  "organizer": "Stanford University",
+  "official_url": "https://ee.stanford.edu/apple-scholar/integrated-systems/coterm",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-berkeley-eecs-apple-ms-scholarship",
+  "programme_id": "scholarship-berkeley-eecs-apple-ms-scholarship",
+  "programme_name": "Berkeley EECS Apple MS Scholarship",
+  "organizer": "UC Berkeley EECS",
+  "official_url": "https://eecs.berkeley.edu/academics/graduate/fellowships/apple-ms-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-texas-tech-chip-scholars-program",
+  "programme_id": "scholarship-texas-tech-chip-scholars-program",
+  "programme_name": "Texas Tech CHIP Scholars Program",
+  "organizer": "Texas Tech University",
+  "official_url": "https://www.depts.ttu.edu/ece/undergrad/chipscholars.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-uk-semiconductor-talent-award",
+  "programme_id": "scholarship-uk-semiconductor-talent-award",
+  "programme_name": "UK Semiconductor Talent Award",
+  "organizer": "UK Electronic Skills Foundation",
+  "official_url": "https://www.ukesf.org/semiconductor-talent-award/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-fs-isac-scholarship-program",
+  "programme_id": "scholarship-fs-isac-scholarship-program",
+  "programme_name": "FS-ISAC Scholarship Program",
+  "organizer": "FS-ISAC",
+  "official_url": "https://www.fsisac.com/scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-sparck-ai-scholarships-at-imperial-college-london",
+  "programme_id": "scholarship-sparck-ai-scholarships-at-imperial-college-london",
+  "programme_name": "Spärck AI Scholarships at Imperial College London",
+  "organizer": "Imperial College London",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/sparck-ai-scholarships-20262027.php",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-sparck-ai-scholarship-at-university-of-bristol",
+  "programme_id": "scholarship-sparck-ai-scholarship-at-university-of-bristol",
+  "programme_name": "Spärck AI Scholarship at University of Bristol",
+  "organizer": "University of Bristol",
+  "official_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/sparck-ai-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-sparck-ai-scholarship-at-university-of-manchester",
+  "programme_id": "scholarship-sparck-ai-scholarship-at-university-of-manchester",
+  "programme_name": "Spärck AI Scholarship at University of Manchester",
+  "organizer": "University of Manchester",
+  "official_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/masters-student-funding/sparck-ai-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "scholarship-uah-ccre-cybersecurity-scholarships",
+  "programme_id": "scholarship-uah-ccre-cybersecurity-scholarships",
+  "programme_name": "UAH CCRE Cybersecurity Scholarships",
+  "organizer": "University of Alabama in Huntsville",
+  "official_url": "https://www.uah.edu/ccre/cybersecurity-scholarships",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-umbc",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-umbc",
+  "programme_name": "CyberCorps Scholarship for Service at UMBC",
+  "organizer": "UMBC",
+  "official_url": "https://cybersecurity.umbc.edu/scholarship-for-service-sfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-unlv",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-unlv",
+  "programme_name": "CyberCorps Scholarship for Service at UNLV",
+  "organizer": "UNLV",
+  "official_url": "https://www.unlv.edu/cybersecurity/scholarships/sfs-scholarship",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-wpi",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-wpi",
+  "programme_name": "CyberCorps Scholarship for Service at WPI",
+  "organizer": "Worcester Polytechnic Institute",
+  "official_url": "https://www.wpi.edu/academics/departments/cybersecurity/cybercorps",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-memphis",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-university-of-memphis",
+  "programme_name": "CyberCorps Scholarship for Service at University of Memphis",
+  "organizer": "University of Memphis",
+  "official_url": "https://www.memphis.edu/sfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-binghamton-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-binghamton-university",
+  "programme_name": "CyberCorps Scholarship for Service at Binghamton University",
+  "organizer": "Binghamton University",
+  "official_url": "https://www.binghamton.edu/computer-science/about/scholarship-for-service.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-michigan-tech",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-michigan-tech",
+  "programme_name": "CyberCorps Scholarship for Service at Michigan Tech",
+  "organizer": "Michigan Technological University",
+  "official_url": "https://www.mtu.edu/sfs/index.html",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cybercorps-scholarship-for-service-at-florida-atlantic-university",
+  "programme_id": "scholarship-cybercorps-scholarship-for-service-at-florida-atlantic-university",
+  "programme_name": "CyberCorps Scholarship for Service at Florida Atlantic University",
+  "organizer": "Florida Atlantic University",
+  "official_url": "https://www.fau.edu/engineering/research/sfs/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-cu-boulder-quantum-scholars",
+  "programme_id": "scholarship-cu-boulder-quantum-scholars",
+  "programme_name": "CU Boulder Quantum Scholars",
+  "organizer": "University of Colorado Boulder",
+  "official_url": "https://www.colorado.edu/program/quantum-scholars/apply",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-ncwit-bridgeup-stem-scholars",
+  "programme_id": "scholarship-ncwit-bridgeup-stem-scholars",
+  "programme_name": "NCWIT BridgeUP STEM Scholars",
+  "organizer": "NCWIT",
+  "official_url": "https://ncwit.org/program/bridgeup-stem/bridgeup-stem-scholars/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "scholarship-indiana-tech-nsf-scholarship-in-computing",
+  "programme_id": "scholarship-indiana-tech-nsf-scholarship-in-computing",
+  "programme_name": "Indiana Tech NSF Scholarship in Computing",
+  "organizer": "Indiana Tech",
+  "official_url": "https://academics.indianatech.edu/nsf-scholarship/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
  }
 ]

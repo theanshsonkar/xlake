@@ -2130,5 +2130,209 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "UK"
+  },
+  {
+    "source_id": "internship-jane-street-amp-academy-of-math-and-programming",
+    "programme_id": "internship-jane-street-amp-academy-of-math-and-programming",
+    "programme_name": "Jane Street AMP Academy of Math and Programming",
+    "organizer": "Jane Street",
+    "official_url": "https://www.janestreet.com/join-jane-street/programs-and-events/amp/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-jane-street-fttp-program",
+    "programme_id": "internship-jane-street-fttp-program",
+    "programme_name": "Jane Street FTTP Program",
+    "organizer": "Jane Street",
+    "official_url": "https://www.janestreet.com/join-jane-street/programs-and-events/fttp/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-isro-internship",
+    "programme_id": "internship-isro-internship",
+    "programme_name": "ISRO Internship",
+    "organizer": "ISRO",
+    "official_url": "https://www.isro.gov.in/Internship.html",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-cloudflare-early-talent-programs",
+    "programme_id": "internship-cloudflare-early-talent-programs",
+    "programme_name": "Cloudflare Early Talent Programs",
+    "organizer": "Cloudflare",
+    "official_url": "https://www.cloudflare.com/careers/early-talent/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-sony-ai-internships",
+    "programme_id": "internship-sony-ai-internships",
+    "programme_name": "Sony AI Internships",
+    "organizer": "Sony AI",
+    "official_url": "https://ai.sony/join-us",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "internship-spotify-student-programmes",
+    "programme_id": "internship-spotify-student-programmes",
+    "programme_name": "Spotify Student Programmes",
+    "organizer": "Spotify",
+    "official_url": "https://www.lifeatspotify.com/start-your-journey/students",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "internship-adobe-university-programs",
+    "programme_id": "internship-adobe-university-programs",
+    "programme_name": "Adobe University Programs",
+    "organizer": "Adobe",
+    "official_url": "https://careers.adobe.com/us/en/university",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-google-student-programs-india",
+    "programme_id": "internship-google-student-programs-india",
+    "programme_name": "Google Student Programs (India)",
+    "organizer": "Google India",
+    "official_url": "https://www.google.com/about/careers/applications/students/in/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "internship-goldman-sachs-programs-and-internships",
+    "programme_id": "internship-goldman-sachs-programs-and-internships",
+    "programme_name": "Goldman Sachs Programs and Internships",
+    "organizer": "Goldman Sachs",
+    "official_url": "https://www.goldmansachs.com/careers/students/programs-and-internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-amazon-internships-for-students",
+    "programme_id": "internship-amazon-internships-for-students",
+    "programme_name": "Amazon Internships for Students",
+    "organizer": "Amazon",
+    "official_url": "https://atoz.amazon/en-us/jobs/career-programs/university/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-break-through-tech-programs",
+    "programme_id": "internship-break-through-tech-programs",
+    "programme_name": "Break Through Tech Programs",
+    "organizer": "Break Through Tech",
+    "official_url": "https://www.breakthroughtech.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-two-sigma-internship-program",
+    "programme_id": "internship-two-sigma-internship-program",
+    "programme_name": "Two Sigma Internship Program",
+    "organizer": "Two Sigma",
+    "official_url": "https://www.twosigma.com/careers/internships/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-cohere-internship-program",
+    "programme_id": "internship-cohere-internship-program",
+    "programme_name": "Cohere Internship Program",
+    "organizer": "Cohere",
+    "official_url": "https://cohere.com/careers/internships",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "internship-lyft-early-talent-programs",
+    "programme_id": "internship-lyft-early-talent-programs",
+    "programme_name": "Lyft Early Talent Programs",
+    "organizer": "Lyft",
+    "official_url": "https://www.lyft.com/careers/early-talent",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-bytedance-early-careers-program",
+    "programme_id": "internship-bytedance-early-careers-program",
+    "programme_name": "ByteDance Early Careers Program",
+    "organizer": "ByteDance",
+    "official_url": "https://joinbytedance.com/earlycareers",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "internship-llnl-computing-internships",
+    "programme_id": "internship-llnl-computing-internships",
+    "programme_name": "LLNL Computing Internships",
+    "organizer": "Lawrence Livermore National Laboratory",
+    "official_url": "https://computing.llnl.gov/careers/interns",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "internship-doe-community-college-internships-cci",
+    "programme_id": "internship-doe-community-college-internships-cci",
+    "programme_name": "DOE Community College Internships (CCI)",
+    "organizer": "U.S. Department of Energy",
+    "official_url": "https://science.osti.gov/wdts/cci/how-to-apply",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
   }
 ]
