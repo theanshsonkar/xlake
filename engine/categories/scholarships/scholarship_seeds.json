@@ -14030,5 +14030,18 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-manchester-equity",
+  "programme_id": "scholarship-manchester-equity",
+  "programme_name": "Manchester Equity and Merit Scholarship",
+  "organizer": "University of Manchester",
+  "official_url": "https://www.manchester.ac.uk/study/masters/fees-and-funding/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
  }
 ]
