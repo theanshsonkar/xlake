@@ -2321,8 +2321,8 @@
  },
  "scholarship-legion": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://www.legion.org/get-involved/youth-programs/scholarships/the-american-legion-legacy-scholarship"
  },
@@ -2352,8 +2352,8 @@
  },
  "scholarship-lic-golden-jubilee": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://licindia.in/documents/d/guest/golden-jubilee-scholarship-scheme-2026"
  },
@@ -4495,6 +4495,24 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-cc-stchads-ac-uk-9889342f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-cc-strath-ac-uk-6a564621": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-cc-vu-edu-au-a0ce8445": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarships-find-aalto-fi-7eeab9": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -4533,8 +4551,8 @@
  },
  "scholarships-hub-hertzfoundation-org-fellowships-application-680e58": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://www.hertzfoundation.org/hertz-fellowship/application-help/faq/"
  },
@@ -4552,8 +4570,8 @@
  },
  "scholarships-hub-knight-hennessy-stanford-edu-758d02": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines"
  },
@@ -4572,8 +4590,8 @@
  },
  "scholarships-hub-pickeringfellowship-org-0cbef1": {
   "outcome": "found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://apply.pickeringfellowship.org/"
  },
@@ -4869,6 +4887,510 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarships-list-award-auckland-buckley-glavish-undergraduate-scholarshi-6c80e268": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-auckland-gillies-scholarship-d4d2d5c9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-auckland-jarvis-family-award-cc42c320": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-auckland-jennie-and-arthur-loo-first-in-family-sc-f4b6e69d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-auckland-moore-high-achiever-undergraduate-schola-d90c24eb": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-auckland-sinclair-scholarship-a7f4bd95": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-edinburgh-higgs-scholarships-02c509b3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-edinburgh-mathematics-access-scholarships-989622bd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-edinburgh-postgraduate-research-scholarship-school-c3ac080d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-edinburgh-richard-davidson-postgraduate-scholarshi-12d25bdb": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-edinburgh-the-alistair-henderson-bursary-042aad11": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-appen-inclusive-ai-scholarship-in-lingui-b586c25a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-csiro-industry-phd-scholarship-in-synthe-101916c0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-defence-innovation-network-postgraduate-53bd6695": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-engineering-undergraduate-merit-scholars-db45588e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-faculty-of-engineering-international-tui-3730723e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-faculty-of-engineering-postgraduate-meri-6186e290": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-faculty-of-engineering-women-in-engineer-5cc1262d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-postgraduate-research-scholarship-in-add-c7a58726": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-postgraduate-research-scholarship-in-adv-17cd1d49": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-postgraduate-research-scholarship-in-col-3531858c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-postgraduate-research-scholarship-to-dev-0eb82601": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-research-scholarship-in-miniaturised-bio-2f2a5981": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-scholarship-in-novel-high-performance-co-30fae826": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-sydney-school-of-architecture-design-and-399b1f23": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-the-winifred-margaret-neirous-memorial-s-36c9f784": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-vonwiller-foundation-postgraduate-resear-3c8eba83": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-adam-richard-leinweber-entrance-scholars-0595761f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-alex-r-cummings-bursary-e7e94620": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-dean-wirasinghe-scholarship-in-engineeri-1b9249f8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-diversity-champions-in-engineering-award-03e3f53e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-gerald-j-maier-dean-wirasinghe-entrance-75ea9d96": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-hans-m-nielsen-memorial-entrance-bursary-0c5e4953": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-janet-lee-phillips-scholarship-3b586709": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-jarrett-family-bursary-in-engineering-ee43f433": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-joy-taylor-memorial-entrance-scholarship-167698ce": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-kennedy-scholars-academic-excellence-sch-2a4216b3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-kennedy-scholars-academic-excellence-sch-d83f8eb9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-mckenzie-family-bursary-in-science-engin-8d3c6316": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-michael-lazar-memorial-bursary-03dd9d93": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-navin-and-usha-varshney-international-bu-c1165507": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-norman-and-ruth-mactavish-mani-engineeri-491b3699": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-parallax-energy-student-award-in-enginee-9fc97f64": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-ray-lowry-memorial-bursary-af81d9e4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-roy-oliver-lindseth-undergraduate-award-bc1874af": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-sardarni-mohinder-kaur-gahunia-award-a46483e3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-schulich-leader-scholarship-40993c1d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-schulich-school-of-engineering-scholarsh-f4178080": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-soong-family-memorial-bursary-0f1f780d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-tc-energy-award-fc6b9156": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-ted-rogers-legacy-scholarship-1fb508ef": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-university-of-calgary-engineering-alumni-dd0fdb75": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-ucalgary-w-g-bill-howard-memorial-foundation-entr-542dd439": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-75th-anniversary-scholarship-in-forestry-b8b3c712": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-apegnb-saint-john-branch-scholarship-1354d7bc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-apegnb-td-insurance-entrance-scholarship-4d1ecf97": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-betts-wilbur-memorial-scholarship-b8c0963c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-bruce-dempsey-bursary-65d0e5fd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-day-ross-scholarship-7974b93b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-dr-salem-laila-masry-scholarship-29aaeadb": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-dr-sushila-chandrakant-toal-ltcol-m-bobd-2e8e7f4c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-frank-mckenna-computer-science-scholarsh-3efcc2fa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-girls-stem-up-scholarship-4ab46f44": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-gordon-j-glencross-scholarship-78424519": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-hon-c-d-richards-scholarship-cebf4fe2": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-ibw-surveyors-scholarship-adeb4c44": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-james-m-saunders-renewable-scholarship-4025aef0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-john-r-dean-scholarship-a35c6df4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-joseph-g-azar-scholarship-16bc50b3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-mary-cronin-women-in-engineering-bursary-54cbbf21": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-mary-goggin-scholarship-2bfeb8df": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-murdock-m-and-bessie-mann-memorial-schol-3dd0f2d1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-norval-hallett-otty-scholarship-d7d61839": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-p-william-bishop-memorial-scholarship-7e1541fe": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-paul-lister-memorial-scholarship-0fd76b9d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-schulich-leader-scholarship-1e869a6c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-stanley-frank-trzop-sr-and-jr-memorial-s-6a0d32d5": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-ted-rogers-legacy-scholarship-72e12759": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-william-macneill-scholarship-c91c2570": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unb-woon-wong-family-scholarship-f82db55c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unsw-sir-rupert-myers-scholarship-e1d7fb31": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unsw-unsw-cyber-security-scholarship-c12a82f1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unsw-unsw-school-of-computer-science-engineer-38b4d0b0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-award-unsw-unsw-women-in-engineering-india-award-fo-6ae2415a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarships-list-cb-1022": {
