@@ -1,4 +1,10 @@
 {
+ "scholarship-aapg-foundation-military-veterans-geoscience-scholarship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-academia-partnerships-africa-france-programme": {
   "outcome": "blocked",
   "checked_on": "2026-12-16",
@@ -25,6 +31,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-aia-architecture-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-aist": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -43,6 +55,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://acpe.alaska.gov/FAFSA"
+ },
+ "scholarship-alpfa-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
  },
  "scholarship-amazon-future-engineer-scholarship-india": {
   "outcome": "not_found",
@@ -68,10 +86,35 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-asa-awards-and-scholarships-statistics": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-asia-thailand-tica": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-asme-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-asme-scholarships-4-year-baccalaureate-and-graduate-students": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarship-asme-the-asme-igti-student-scholarship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-asu": {
@@ -523,6 +566,12 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "scholarship-esa-seeds-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-eu-deutschlandstipendium": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -705,6 +754,24 @@
   "method": 2,
   "url": "https://www.ibs.re.kr/eng/sub04_10.do"
  },
+ "scholarship-ieee-computer-society-lance-stafford-larson-student-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-ieee-computer-society-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-ieee-computer-society-weigd-student-fund": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-ieee-pes": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -794,6 +861,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "scholarship-jax-college-scholarship-program-for-high-school-seniors": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-jax-worthington-jax-biomedical-fellows-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
   "method": 2
  },
  "scholarship-jefferson": {
@@ -1156,6 +1235,38 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-optica-amplify-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-optica-boris-p-stoicheff-memorial-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-optica-corning-women-in-optical-communications-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-optica-harvey-m-pollicove-memorial-scholarship": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "https://apply.optica.org/prog/2026_harvey_pollicove_memorial_scholarship/"
+ },
+ "scholarship-optica-women-scholars": {
+  "outcome": "found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-17",
+  "method": 2,
+  "url": "http://apply.optica.org/prog/optica_women_scholars_2027"
+ },
  "scholarship-organization-of-american-states-academic-scholarships-progra": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1218,6 +1329,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarship-shpe-named-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-si-leadership-programmes": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1255,6 +1372,12 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "scholarship-sme-stantec-mcintosh-engineering-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
  "scholarship-south-dakota-build-dakota-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1274,6 +1397,12 @@
   "method": 2
  },
  "scholarship-sutd-undergraduate-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-16",
+  "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-swe-society-selected-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
