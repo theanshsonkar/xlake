@@ -193,6 +193,35 @@ class TestRegionLocationLogo(unittest.TestCase):
         self.assertEqual(enrich.infer_region("https://example.com/x", "Open to applicants from any country."), "Global")
         self.assertEqual(enrich.infer_region("https://example.com", "Open to U.S. citizens only.", None, False), "US")
 
+    def test_region_basis_says_how_the_region_was_found(self):
+        self.assertEqual(enrich.infer_region_basis("https://www.isb.edu/x", ""), ("US", enrich.REGION_FROM_HOST))
+        self.assertEqual(enrich.infer_region_basis("https://example.com", "Open to U.S. citizens only.", None, False),
+                         ("US", "restricted"))
+        self.assertEqual(enrich.infer_region_basis("https://example.com/x", "Open to applicants from any country."),
+                         ("Global", "global"))
+        self.assertEqual(enrich.infer_region_basis("https://example.com/x", "A programme."), (None, ""))
+
+    def _applied(self, enriched, hint):
+        seed = {"official_url": "https://www.isb.edu/x", "region_hint": hint} if hint else {"official_url": "https://www.isb.edu/x"}
+        record = {}
+        core._apply_enrichment(record, {}, enriched, seed, None, None, None)
+        return record.get("region")
+
+    def test_seed_region_hint_beats_a_domain_guess(self):
+        # isb.edu is the Indian School of Business: the .edu guess says US, the seed says India.
+        self.assertEqual(self._applied({"region": "US", "_region_basis": enrich.REGION_FROM_HOST}, "India"), "India")
+
+    def test_seed_region_hint_does_not_beat_page_evidence(self):
+        self.assertEqual(self._applied({"region": "US", "_region_basis": "restricted"}, "India"), "US")
+        self.assertEqual(self._applied({"region": "Global", "_region_basis": "global"}, "India"), "Global")
+
+    def test_global_hint_never_replaces_a_country(self):
+        self.assertEqual(self._applied({"region": "US", "_region_basis": enrich.REGION_FROM_HOST}, "Global"), "US")
+
+    def test_hint_fills_a_missing_region_and_no_hint_keeps_the_guess(self):
+        self.assertEqual(self._applied({}, "India"), "India")
+        self.assertEqual(self._applied({"region": "US", "_region_basis": enrich.REGION_FROM_HOST}, None), "US")
+
     def test_junk_location_rejected(self):
         for junk in ("our program was designed to be", "Our program was designed to be remote from the beginning.",
                      "x" * 41, "Learn from wherever you are", "not_stated", "Applications are open now"):

@@ -820,8 +820,12 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
         label = apply_link[0] if apply_link else enriched.get("_application_label")
         if label and _evidence(label, record["application_url"]):
             evidence["application_url"] = _evidence(label, record["application_url"])
-    if not record.get("region") and seed.get("region_hint"):
-        record["region"] = seed["region_hint"]
+    hint = seed.get("region_hint")
+    # A seed's own region (set by a person or by its generator from the organiser's country) beats a region guessed
+    # only from the site's domain; "Global" is no country, so it never replaces one.
+    if hint and (not record.get("region") or (
+            enriched.get("_region_basis") == enrich.REGION_FROM_HOST and hint not in ("Global", "Global/Remote"))):
+        record["region"] = hint
     if not record.get("region"):
         fallback = enrich.fallback_region(record)
         if fallback:
