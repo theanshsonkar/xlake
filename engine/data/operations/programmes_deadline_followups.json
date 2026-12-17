@@ -137,6 +137,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "open_source-hub-docs-linuxfoundation-org-lfx-mentorship-fd94c6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-31",
+  "method": 2
+ },
  "open_source-hub-ethereum-org-contributing-translation-program-8fb22d": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -175,8 +181,8 @@
  },
  "open_source-hub-www-millenniumfellows-org-702885": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-18",
   "method": 2,
   "url": "https://www.millenniumfellows.org/apply"
  },
