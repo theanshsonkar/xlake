@@ -30,7 +30,6 @@ import time
 from collections import OrderedDict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from html.parser import HTMLParser
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 from urllib import error as urllib_error
@@ -38,6 +37,7 @@ from urllib import parse as urllib_parse
 from urllib import request as urllib_request
 
 from core import robots
+from core.anchors import AnchorParser, parse_html_links  # noqa: F401  (re-exported)
 from core.url_clean import clean_url
 
 
@@ -130,53 +130,6 @@ class FetchResult:
 class Candidate:
     url: str
     memberships: Dict[str, Tuple[str, str]] = field(default_factory=dict)
-
-
-class AnchorParser(HTMLParser):
-    """Collect HTML anchors while preserving their first-seen order."""
-
-    def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
-        self.links: List[Tuple[str, str]] = []
-        self._active_href: Optional[str] = None
-        self._active_text: List[str] = []
-        self._depth = 0
-
-    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
-        if tag.lower() != "a":
-            if self._active_href is not None:
-                self._depth += 1
-            return
-        if self._active_href is not None:
-            self._finish_anchor()
-        href = dict(attrs).get("href")
-        self._active_href = href
-        self._active_text = []
-        self._depth = 0
-
-    def handle_endtag(self, tag: str) -> None:
-        if self._active_href is None:
-            return
-        if tag.lower() == "a" and self._depth == 0:
-            self._finish_anchor()
-        elif self._depth:
-            self._depth -= 1
-
-    def handle_data(self, data: str) -> None:
-        if self._active_href is not None:
-            self._active_text.append(data)
-
-    def close(self) -> None:
-        super().close()
-        if self._active_href is not None:
-            self._finish_anchor()
-
-    def _finish_anchor(self) -> None:
-        if self._active_href is not None:
-            self.links.append((self._active_href, clean_text(" ".join(self._active_text))))
-        self._active_href = None
-        self._active_text = []
-        self._depth = 0
 
 
 class NoRedirectHandler(urllib_request.HTTPRedirectHandler):
@@ -491,13 +444,6 @@ def github_readme_base(
 def is_github_raw_response(result: FetchResult) -> bool:
     content_type = result.response_headers.get("content-type", "").lower()
     return "json" not in content_type and not result.body.lstrip().startswith("{")
-
-
-def parse_html_links(text: str) -> List[Tuple[str, str]]:
-    parser = AnchorParser()
-    parser.feed(text)
-    parser.close()
-    return parser.links
 
 
 _GENERIC_LINK_ANCHOR = re.compile(

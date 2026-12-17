@@ -749,6 +749,40 @@ def _page_has_programme_noun(html: str) -> bool:
     return any(_PAGE_PROGRAMME_NOUN.search(value or "") for value in (title, h1, visible[:3000]))
 
 
+# Why a good read of a seed page gives no record (``_seed_page_gate``). Both are about the
+# seed, not the read (``core.read_state``): the seed stays current, and an existing row is
+# never retired by such a read.
+PAGE_NO_PROGRAMME_NOUN = "missing_programme_noun_page"
+PAGE_NAME_NOT_ON_PAGE = "generated_seed_name_not_on_page"
+
+
+def _seed_page_gate(seed: Dict, html: str, final_url: Optional[str]) -> Tuple[Dict, Optional[str]]:
+    """``(seed, reason)``: may this page be parsed as ``seed``'s programme page?
+
+    1. A seed flagged ``needs_page_noun`` needs a programme noun on the page.
+    2. A generic link-text name ("Apply / details") or a bare organisation name ("Cornell")
+       is replaced by the page's own programme name (``page_subject.name_for_generic_seed``).
+    3. A generated (hub) seed's name is the hub's link text: the page must name it
+       (``page_subject.page_names``), else the page is another programme's and its facts,
+       logo and link would be recorded under the wrong name.
+    ``reason`` is None when the page may be parsed; ``seed`` carries any page-given name."""
+    if seed.get("needs_page_noun") and not _page_has_programme_noun(html or ""):
+        return seed, PAGE_NO_PROGRAMME_NOUN
+    if not html:
+        return seed, None
+    named = page_subject.name_for_generic_seed(seed.get("programme_name"), html,
+                                               seed.get("organizer"), seed.get("official_url"))
+    if named != seed.get("programme_name"):
+        seed = dict(seed, programme_name=named)
+    if _is_generated_seed(seed):
+        title, h1 = page_subject.headings(html)
+        visible, _links = _text(html)
+        if not page_subject.page_names(seed.get("programme_name"), title, h1, visible,
+                                       final_url, seed.get("official_url")):
+            return seed, PAGE_NAME_NOT_ON_PAGE
+    return seed, None
+
+
 _MONTH_NUM.update({"jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12})
 
 
@@ -2949,6 +2983,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         "title_rejected": Counter(),
         "page_noun_accepted": 0,
         "page_noun_dropped": 0,
+        "name_not_on_page": 0,
         "fetched": 0,
         "fetch_errors": 0,
         "robots_blocked": 0,
@@ -3003,27 +3038,20 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
             delta["fetched"] += 1
             html, final_url = fetched if isinstance(fetched, tuple) else (fetched, None)
             out["fetch_succeeded"] = bool(html)
-            if seed.get("needs_page_noun") and not _page_has_programme_noun(html or ""):
+            seed, page_reason = _seed_page_gate(seed, html, final_url)
+            if seed.get("needs_page_noun"):
+                delta["page_noun_dropped" if page_reason == PAGE_NO_PROGRAMME_NOUN else "page_noun_accepted"] += 1
+            if page_reason:
+                # This read is not this seed's programme page (a consent, error or partial page,
+                # or another programme's page): no record from it, but the seed stays current, so
+                # an existing row is never retired by one such read.
                 checked = checked_at.isoformat(timespec="seconds")
-                observation = _observation(
-                    seed, checked, "failed", "missing_programme_noun_page",
-                )
+                observation = _observation(seed, checked, "failed", page_reason)
                 record = None
-                outcome = "rejected_missing_programme_noun_page"
-                delta["page_noun_dropped"] += 1
-                # This read is not a programme page (it may be a consent, error or partial
-                # page): no record from it, but the seed stays current, so an existing row
-                # is never retired by one such read (a failed read never retires anything).
+                outcome = "rejected_{}".format(page_reason)
+                if page_reason == PAGE_NAME_NOT_ON_PAGE:
+                    delta["name_not_on_page"] += 1
             else:
-                if seed.get("needs_page_noun"):
-                    delta["page_noun_accepted"] += 1
-                if html:
-                    # A generic link-text name ("Apply / details") or a bare organisation name ("Cornell")
-                    # is replaced by the page's own programme name.
-                    named = page_subject.name_for_generic_seed(seed.get("programme_name"), html,
-                                                               seed.get("organizer"), seed.get("official_url"))
-                    if named != seed.get("programme_name"):
-                        seed = dict(seed, programme_name=named)
                 record, observation = parse_programme(seed, html, checked_at, final_url, config=config)
                 if out["fetch_succeeded"]:
                     first_record = record

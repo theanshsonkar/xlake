@@ -261,6 +261,21 @@ def names_row(name: str, subject: Dict) -> bool:
     return not words
 
 
+def page_names(name: object, title: str, h1: str, visible: str,
+               final_url: object = None, official_url: object = None) -> bool:
+    """The page names the programme anywhere a reader sees it: a distinctive word or an
+    acronym of ``name`` in its title, h1 or visible text, or in the URL it was read at; or
+    the official URL's path names it. A name of generic words only cannot be judged (True).
+
+    The read-time check for a generated (hub) seed, whose name is a hub's link text and not
+    the page's own: a page that never names it is another programme's page (a hub link
+    paired with the next item's title), so its facts are not this name's facts. Leans to
+    True like ``names_row``: one matching word anywhere on the page is enough."""
+    text = str(name or "")
+    subject = {"title": title or "", "h1": " ".join((h1 or "", visible or "")), "final_url": final_url}
+    return names_row(text, subject) or _path_names(text, official_url)
+
+
 def _subject_segments(subject: Dict) -> List[str]:
     """The headline that says what the page is about: the h1 when it has a programme noun,
     else the first segment of the title (the rest of a title is usually the site name)."""

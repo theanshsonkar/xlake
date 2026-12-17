@@ -103,6 +103,7 @@ def _print_research_stats(stats: Dict) -> None:
     print("title_rejected_by_reason={}".format(json.dumps(title_rejected, sort_keys=True)))
     print("page_noun_accepted={}".format(stats.get("page_noun_accepted", 0)))
     print("page_noun_dropped={}".format(stats.get("page_noun_dropped", 0)))
+    print("name_not_on_page={}".format(stats.get("name_not_on_page", 0)))
     print("fetched={}".format(stats.get("fetched", 0)))
     print("fetch_errors={}".format(stats.get("fetch_errors", 0)))
     print("robots_blocked={}".format(stats.get("robots_blocked", 0)))

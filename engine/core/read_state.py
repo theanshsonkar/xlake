@@ -46,7 +46,7 @@ _UNREACHABLE_WORDS = (
     "network is unreachable", "too_many_redirects", "exception",
 )
 # Not about the read: no state.
-_NOT_A_READ = ("generated seed rejected", "invalid_seed", "capped", "missing_programme_noun",
+_NOT_A_READ = ("generated seed rejected", "invalid_seed", "capped", "missing_programme_noun", "name_not_on_page",
                "unicodeencodeerror")
 
 
