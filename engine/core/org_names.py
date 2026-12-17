@@ -290,6 +290,9 @@ def home_name(page: Any, host: Any) -> Optional[Tuple[str, str]]:
 # blocked -> a named record keeps its name (a failed read never removes a fact) with a retry date, anything else
 # becomes fetch_failed | robots_blocked. ``due``: no record -> read; named -> again after NAMED_DAYS; no_name ->
 # after NO_NAME_DAYS; failed -> backoff 1, 2, 4 ... 30 days by ``fail_count``; robots -> after BLOCKED_DAYS.
+# The same read also judges the organiser's logo (``core.org_logo``): an ok read stores ``logo`` (the
+# ``org_logo.next_logo`` record the caller passes); a failed or blocked read keeps the earlier ``logo`` untouched.
+# A record read before logos were judged (no ``logo``) is due again, on the same backoff as any other read.
 STATES = ("named", "no_name", "fetch_failed", "robots_blocked")
 NAMED_DAYS = 180
 NO_NAME_DAYS = 60
@@ -302,22 +305,29 @@ def backoff_days(fail_count: int) -> int:
 
 
 def next_record(prev: Optional[dict], outcome: str, today: "date", url: str = "",
-                named: Optional[Tuple[str, str]] = None) -> dict:
+                named: Optional[Tuple[str, str]] = None, logo: Optional[dict] = None) -> dict:
     """The host's record after one homepage read. ``outcome``: ok | failed | robots; ``named``: ``home_name``'s
-    answer for an ok read."""
+    answer for an ok read; ``logo``: the ``org_logo.next_logo`` record of an ok read (None: logos not judged)."""
     from datetime import timedelta
     day = today.isoformat()
     prev = prev if isinstance(prev, dict) else {}
     if outcome == "ok":
         if named:
-            return {"state": "named", "name": named[0], "source": "home_" + named[1], "url": url, "checked_at": day,
-                    "retry_after": (today + timedelta(days=NAMED_DAYS)).isoformat()}
-        return {"state": "no_name", "url": url, "checked_at": day,
-                "retry_after": (today + timedelta(days=NO_NAME_DAYS)).isoformat()}
+            rec = {"state": "named", "name": named[0], "source": "home_" + named[1], "url": url, "checked_at": day,
+                   "retry_after": (today + timedelta(days=NAMED_DAYS)).isoformat()}
+        else:
+            rec = {"state": "no_name", "url": url, "checked_at": day,
+                   "retry_after": (today + timedelta(days=NO_NAME_DAYS)).isoformat()}
+        logo = logo if logo is not None else prev.get("logo")
+        if isinstance(logo, dict):
+            rec["logo"] = logo
+        return rec
     fails = int(prev.get("fail_count") or 0) + 1
     wait = BLOCKED_DAYS if outcome == "robots" else backoff_days(fails)
     rec = dict(prev) if prev.get("state") == "named" else {
         "state": "robots_blocked" if outcome == "robots" else "fetch_failed", "url": url}
+    if isinstance(prev.get("logo"), dict):
+        rec["logo"] = prev["logo"]  # a failed read never removes a logo
     rec.update(fail_count=fails, last_attempt=day, retry_after=(today + timedelta(days=wait)).isoformat())
     return rec
 
@@ -325,6 +335,8 @@ def next_record(prev: Optional[dict], outcome: str, today: "date", url: str = ""
 def due(rec: Optional[dict], today: "date") -> bool:
     if not isinstance(rec, dict) or rec.get("state") not in STATES:
         return True
+    if rec.get("state") in ("named", "no_name") and not isinstance(rec.get("logo"), dict):
+        return True  # read before logos were judged
     return str(rec.get("retry_after") or "") <= today.isoformat()
 
 

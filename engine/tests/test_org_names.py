@@ -15,6 +15,7 @@ from pipeline.polite_reader import PoliteReader
 from pipeline import find_programmes as fp
 
 TODAY = date(2026, 12, 16)
+LOGO_NONE = {"state": "none", "checked_at": "2026-12-16"}
 NOW = datetime(2026, 12, 16, 12, tzinfo=timezone.utc)
 
 
@@ -153,7 +154,7 @@ class RecordTransitionsTest(unittest.TestCase):
         self.assertTrue(on.due(None, TODAY))
 
     def test_ok_named(self):
-        rec = on.next_record(None, "ok", TODAY, "https://k/", ("Krell Institute", "og_site_name"))
+        rec = on.next_record(None, "ok", TODAY, "https://k/", ("Krell Institute", "og_site_name"), LOGO_NONE)
         self.assertEqual((rec["state"], rec["name"], rec["source"]), ("named", "Krell Institute", "home_og_site_name"))
         self.assertFalse(on.due(rec, TODAY))
         self.assertTrue(on.due(rec, date(2027, 6, 15)))
@@ -275,7 +276,7 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(rows[0]["organizer_name"]["name"], "Krell Institute")
 
     def test_cap(self):
-        rows = [row(org="a%d.org" % i) for i in range(5)]
+        rows = [row(org="a%d.org" % i, official_url="https://a%d.org/p" % i) for i in range(5)]
         out, fetch = self.run_(rows, {}, cap=2)
         self.assertEqual((len(fetch.calls), out["deferred"]), (2, 3))
 
@@ -290,24 +291,28 @@ class RunnerTest(unittest.TestCase):
 
     def test_page_name_untouched_and_not_read(self):
         r = row(organizer_name={"name": "Krell Institute", "source": "page_og_site_name", "url": "u"})
-        out, fetch = self.run_([r], {})
-        self.assertEqual((fetch.calls, out.get("hostname_rows", 0)), ([], 0))
+        out, fetch = self.run_([r], {"https://krellinst.org/": html(og("Other Krell Institute"))})
+        self.assertEqual((out.get("hostname_rows", 0), r["organizer_name"]["source"]), (0, "page_og_site_name"))
 
     def test_aggregator_and_shared_hosts_never_read(self):
-        out, fetch = self.run_([row(org="devpost.com"), row(org="sites.google.com")], {})
+        out, fetch = self.run_([row(org="devpost.com", official_url="https://devpost.com/x"),
+                                row(org="sites.google.com", official_url="https://sites.google.com/view/x")], {})
         self.assertEqual(fetch.calls, [])
 
     def test_name_removed_when_host_loses_it(self):
         r = row(organizer_name={"name": "Krell Institute", "source": "home_title", "url": "u"})
-        rec = on.next_record(None, "ok", TODAY, "https://krellinst.org/")
+        rec = on.next_record(None, "ok", TODAY, "https://krellinst.org/", None, LOGO_NONE)
         pon.save("fellowships", {"krellinst.org": rec}, self.dir)
         out, fetch = self.run_([r], {})
         self.assertNotIn("organizer_name", r)
         self.assertEqual(fetch.calls, [])
 
     def test_non_programme_and_named_rows_skipped(self):
-        out, fetch = self.run_([dict(row(), record_type="hackathon"), row(org="Krell Institute")], {})
-        self.assertEqual(fetch.calls, [])
+        rows = [dict(row(), record_type="hackathon"), row(org="Krell Institute")]
+        out, fetch = self.run_(rows, {"https://krellinst.org/": html(og("Krell Institute"))})
+        self.assertEqual(fetch.calls, ["https://krellinst.org/"])  # read once, for the logo only
+        self.assertEqual((out.get("named_rows", 0), out.get("hostname_rows", 0)), (0, 0))
+        self.assertTrue(all("organizer_name" not in r for r in rows))
 
     def test_dry_run_writes_nothing(self):
         self.run_([row()], {"https://krellinst.org/": html(og("Krell Institute"))}, dry_run=True)

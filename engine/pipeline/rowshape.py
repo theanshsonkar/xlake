@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from categories.programme_enrich import clean_location, is_placeholder
-from core import aggregators, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, roles, serving_quality
+from core import aggregators, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, org_logo, roles, serving_quality
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -215,8 +215,22 @@ def clean_logo(url: Any) -> Optional[str]:
 
 
 def programme_logo(row: dict, url: Optional[str]) -> Optional[str]:
-    """A programme's logo: its stored one, else the organiser's site icon (never a job board's)."""
-    return clean_logo(row.get("logo_url")) or jobmeta.favicon_logo(urlparse(url or "").hostname)
+    """A programme's logo (never a job board's), by the one serving rule ``core.org_logo.serve``: the stored logo
+    when it is the host's crisp logo, then the host's crisp logo (``host_logo``, set by ``pipeline.org_names``), then
+    a stored logo not known to be bad; a host never checked keeps its stored logo, else its s2 site icon. A host
+    checked with no crisp logo serves none (the site shows the organiser's name)."""
+    return org_logo.serve(clean_logo(row.get("logo_url")), row.get("host_logo"),
+                          jobmeta.favicon_logo(urlparse(url or "").hostname))
+
+
+def page_url(row: dict) -> Optional[str]:
+    """The official page a non-job row is served with (its ``url``), by record type."""
+    t = row.get("record_type")
+    if t == "hackathon":
+        return pick_url(row.get("official_url"), row.get("application_url"))
+    if t == "contribution":
+        return _first(row.get("official_url"), row.get("application_url"))
+    return pick_url(row.get("official_url"), row.get("url"), row.get("application_url"))
 
 
 def _country(*texts: Any) -> Optional[str]:
@@ -399,7 +413,7 @@ def map_job(row: dict) -> Dict[str, Any]:
 
 def map_programme(row: dict) -> Dict[str, Any]:
     """Fellowships, scholarships, grants, research, startup, community, open-source programmes."""
-    url = pick_url(row.get("official_url"), row.get("url"), row.get("application_url"))
+    url = page_url(row)
     apply_url = programme_apply_url(row.get("application_url"), url, _apply_label(row),
                                     row.get("programme_name") or row.get("title"), ps._display_company(row))
     funding = scrub(row.get("funding"), 120)
@@ -462,7 +476,7 @@ def _prediction_proof(row: dict, url: Optional[str]) -> Dict[str, Any]:
 
 
 def map_hackathon(row: dict) -> Dict[str, Any]:
-    url = pick_url(row.get("official_url"), row.get("application_url"))
+    url = page_url(row)
     pool = _number(row.get("prize_pool_usd"))
     return {
         "org": real_org(row.get("organizer")),
@@ -499,7 +513,7 @@ def _hackathon_proof(row: dict, url: Optional[str]) -> Dict[str, Any]:
 
 
 def map_contribution(row: dict) -> Dict[str, Any]:
-    url = _first(row.get("official_url"), row.get("application_url"))
+    url = page_url(row)
     return {
         "org": real_org(row.get("organizer")),
         "logo": programme_logo(row, url),

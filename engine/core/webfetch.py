@@ -273,6 +273,59 @@ def fetch_page(url: str, opener: Optional[Callable] = None,
     return status, final, html, err
 
 
+IMAGE_ACCEPT = "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8"
+
+
+def fetch_bytes(url: str, max_bytes: int, opener: Optional[Callable] = None,
+                timeout: Optional[float] = None) -> Tuple[Optional[int], str, bytes, str, Optional[str]]:
+    """GET a small binary resource (an image) politely: robots for every hop, per-host throttle, redirects followed
+    (max 5), the honest bot user agent, at most ``max_bytes`` (a larger body is the error ``too_large`` with no
+    bytes). Returns (status, final_url, body, content_type, error); a robots refusal is status None, error
+    ``robots...``. No retries: one image read is one request (the caller's budget counts it)."""
+    opener = opener or _default_opener
+    polite = opener is _default_opener
+    try:
+        current = normalize_url(url)
+    except InvalidSeedURL as exc:
+        return None, str(url), b"", "", str(exc)
+    for _ in range(MAX_REDIRECTS + 1):
+        if polite:
+            ok, why = robots.allowed(current)
+            if not ok:
+                return None, current, b"", "", why
+        lock, release = _throttle_pair(current) if polite else (None, None)
+        try:
+            req = urllib.request.Request(current, headers={"User-Agent": BOT_UA, "Accept": IMAGE_ACCEPT,
+                                                           "Accept-Encoding": "gzip, deflate"})
+            try:
+                with opener(req, timeout or TIMEOUT) as resp:
+                    hdrs = getattr(resp, "headers", None) or {}
+                    ctype = str(hdrs.get("Content-Type", "") if hdrs else "")
+                    raw = resp.read(max_bytes + 1)
+                    if len(raw) > max_bytes:
+                        return resp.getcode(), current, b"", ctype, "too_large"
+                    body = _decode(raw, hdrs.get("Content-Encoding", "") if hdrs else "")
+                    if len(body) > max_bytes:
+                        return resp.getcode(), current, b"", ctype, "too_large"
+                    return resp.getcode(), current, body, ctype, None
+            except urllib.error.HTTPError as e:
+                loc = e.headers.get("Location") if e.headers else None
+                if e.code in REDIRECT_CODES and loc:
+                    try:
+                        current = normalize_url(urllib.parse.urljoin(current, loc))
+                    except InvalidSeedURL:
+                        return e.code, current, b"", "", "bad_redirect_location"
+                    continue
+                ctype = str(e.headers.get("Content-Type", "") if e.headers else "")
+                return e.code, current, b"", ctype, "http_{}".format(e.code)
+            except Exception as e:  # noqa: BLE001
+                return None, current, b"", "", "{}: {}".format(type(e).__name__, str(e)[:120])
+        finally:
+            if release and lock:
+                release(current, lock)
+    return None, current, b"", "", "too_many_redirects"
+
+
 def post_json(url: str, payload: dict, opener: Optional[Callable] = None,
               polite: Optional[bool] = None, timeout: Optional[float] = None) -> Tuple[Optional[int], str, str, Optional[str]]:
     """POST ``payload`` to a public search API as a multipart form with one JSON part per key (the form the EU
