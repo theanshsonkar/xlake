@@ -453,5 +453,40 @@
   "company": "www.careers.zurich.com",
   "count": 682,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "ralliant|ralliant.com",
+  "company": "ralliant|ralliant.com",
+  "count": 349,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "powerdigitalmarketing",
+  "company": "powerdigitalmarketing",
+  "count": 235,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "privateequityinsights",
+  "company": "privateequityinsights",
+  "count": 1145,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "successfactors",
+  "token": "careers.sunpharma.com",
+  "company": "careers.sunpharma.com",
+  "count": 275,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "zohorecruit",
+  "token": "itcportal.zohorecruit.in",
+  "company": "itcportal.zohorecruit.in",
+  "count": 48,
+  "reason": "agency_pattern"
  }
 ]
