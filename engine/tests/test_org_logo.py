@@ -83,6 +83,12 @@ class CandidatesTest(unittest.TestCase):
     def test_small_icon_is_no_candidate(self):
         self.assertEqual(self.cands(page('<link rel="icon" sizes="32x32" href="/favicon-32.png">')), [])
 
+    def test_icon_without_size_is_last(self):
+        html = page('<link href="/cdn/i/favicon-128.png" rel="icon" type="image/png">',
+                    '<header><img class="site-logo" src="/k.png"></header>')
+        self.assertEqual(self.cands(html), [("header_img", "https://www.krellinst.org/k.png"),
+                                            ("plain_icon", "https://www.krellinst.org/cdn/i/favicon-128.png")])
+
     def test_image_object_and_publisher(self):
         html = page(ld({"@type": "WebSite", "url": self.BASE,
                         "publisher": {"@type": "Organization", "name": "Krell Institute",
@@ -99,6 +105,17 @@ class CandidatesTest(unittest.TestCase):
                          'src="/k.png"></header>')
         self.assertEqual(self.cands(html), [("header_img", "https://www.krellinst.org/k.png")])
 
+    def test_header_logo_naming_host_first(self):
+        html = page(body='<header><img class="logo" src="/images/csir-logo.png"><img src="/images/logo/krell-logo.png">'
+                         '<img src="/cdn/trustees/acme-logo.png" alt="Acme"></header>')
+        self.assertEqual([u for _, u in self.cands(html)], ["https://www.krellinst.org/images/logo/krell-logo.png",
+                                                            "https://www.krellinst.org/images/csir-logo.png"])
+
+    def test_logo_for_dark_backgrounds_refused(self):
+        html = page(ld({"@type": "Organization", "name": "Krell Institute", "logo": "/logo-white.svg"}),
+                    '<header><img class="logo" src="/logo_inverse.png"><img class="logo" src="/logo.png"></header>')
+        self.assertEqual([u for _, u in self.cands(html)], ["https://www.krellinst.org/logo.png"])
+
     def test_header_img_needs_logo_word(self):
         self.assertEqual(self.cands(page(body='<header><img src="/photo.jpg" alt="campus"></header>')), [])
 
@@ -108,6 +125,18 @@ class CandidatesTest(unittest.TestCase):
                     '<link rel="apple-touch-icon" href="https://unstop.com/logo.png">'
                     '<link rel="apple-touch-icon" href="https://scontent.fbcdn.net/k.png">')
         self.assertEqual([u for _, u in self.cands(html)], ["https://d1abc.cloudfront.net/krell.png"])
+
+    def test_cross_site_only_on_static_hosts(self):
+        html = page('<link rel="apple-touch-icon" sizes="180x180" href="https://www.parentbody.org/doc-logo.png">'
+                    '<link rel="apple-touch-icon" sizes="152x152" href="https://cdn.prod.website-files.com/x/k.png">'
+                    '<link rel="apple-touch-icon" sizes="120x120" href="https://static.krell-assets.net/k.png">'
+                    '<link rel="apple-touch-icon" sizes="100x100" '
+                    'href="https://1.fs1.hubspotusercontent-na1.net/hubfs/1/k.png">')
+        self.assertEqual([u for _, u in self.cands(html)], [
+            "https://cdn.prod.website-files.com/x/k.png", "https://static.krell-assets.net/k.png",
+            "https://1.fs1.hubspotusercontent-na1.net/hubfs/1/k.png"])
+        self.assertFalse(lg.is_static_host("www.degreesofchange.org"))
+        self.assertFalse(lg.is_static_host("filesharing-partner.org"))
 
     def test_default_port_is_same_url(self):
         html = page(ld({"@type": "Organization", "name": "Krell Institute", "logo": "/logo.png"}),
@@ -322,7 +351,7 @@ class LogoRunTest(unittest.TestCase):
         self.assertEqual((out["logo_crisp"], out["crisp_logo_rows"]), (1, 1))
 
     def test_small_first_candidate_then_second(self):
-        html = page('<link rel="apple-touch-icon" href="/a.png">', '<header><img src="/logo.png"></header>')
+        html = page('<link rel="apple-touch-icon" href="/a.png">', '<header><img class="logo" src="/logo.png"></header>')
         self.run_([prow()], html, {"https://krellinst.org/a.png": ("image/png", png(32, 32)),
                                    "https://krellinst.org/logo.png": ("image/png", png(400, 100))})
         logo = self.saved()["logo"]
@@ -339,9 +368,14 @@ class LogoRunTest(unittest.TestCase):
         self.assertEqual(self.saved()["logo"]["source"], "row")
 
     def test_no_candidates_tries_conventional_icon(self):
-        out, imgs = self.run_([prow()], page(), {})
-        self.assertEqual(imgs.calls, ["https://krellinst.org/apple-touch-icon.png"])
-        self.assertEqual(self.saved()["logo"]["state"], "none")
+        out, imgs = self.run_([prow()], page(), {"https://krellinst.org/favicon.ico": ("image/x-icon", ico(16, 0))})
+        self.assertEqual(imgs.calls, ["https://krellinst.org/apple-touch-icon.png", "https://krellinst.org/favicon.ico"])
+        self.assertEqual((self.saved()["logo"]["source"], self.saved()["logo"]["px"]), ("favicon_default", 256))
+        self.run_([prow()], page(), {}, )  # not due again: no further reads
+        d = tempfile.mkdtemp()
+        pon.run([prow()], "fellowships", now=NOW, fetch=fake_fetch({HOME: page()}), fetch_image=fake_images({}),
+                state_dir=d, sleep=lambda s: None, allowed=lambda u: True)
+        self.assertEqual(pon.load_all(d)["krellinst.org"]["logo"]["state"], "none")
         self.assertFalse(any("google.com/s2" in u for u in imgs.calls))
 
     def test_manifest_read_only_without_other_candidates(self):
@@ -359,7 +393,7 @@ class LogoRunTest(unittest.TestCase):
                  "checked_at": "2026-01-01"}
         old = on.next_record(None, "ok", date(2026, 1, 1), HOME, ("Krell Institute", "title"), crisp)
         pon.save("fellowships", {"krellinst.org": old}, self.dir)
-        html = page(body='<header><img src="/logo.png"></header>')
+        html = page(body='<header><img class="logo" src="/logo.png"></header>')
         rows = [prow()]
         self.run_(rows, html, {"https://krellinst.org/logo.png": "down"})
         logo = self.saved()["logo"]
@@ -367,7 +401,7 @@ class LogoRunTest(unittest.TestCase):
         self.assertEqual(rowshape.to_standard(rows[0])["logo"], crisp["url"])
 
     def test_robots_blocked_image_is_failed_not_bad(self):
-        html = page(body='<header><img src="/logo.png"></header>')
+        html = page(body='<header><img class="logo" src="/logo.png"></header>')
         self.run_([prow()], html, {"https://krellinst.org/logo.png": "robots"})
         logo = self.saved()["logo"]
         self.assertEqual((logo["state"], logo.get("rejected")), ("failed", None))
@@ -382,7 +416,7 @@ class LogoRunTest(unittest.TestCase):
         self.assertEqual(imgs.calls, [])
 
     def test_no_image_fetcher_in_tests_reads_no_images(self):
-        fetch = fake_fetch({HOME: page(body='<header><img src="/logo.png"></header>')})
+        fetch = fake_fetch({HOME: page(body='<header><img class="logo" src="/logo.png"></header>')})
         pon.run([prow()], "fellowships", now=NOW, fetch=fetch, state_dir=self.dir, sleep=lambda s: None,
                 allowed=lambda u: True)
         self.assertEqual(self.saved()["logo"]["state"], "failed")
@@ -408,7 +442,7 @@ class PoliteReaderImageTest(unittest.TestCase):
     def test_too_large_image_is_rejected_not_failed(self):
         imgs = fake_images({})
         imgs_big = lambda u: (200, u, b"", "image/png", "too_large")  # noqa: E731
-        html = page(body='<header><img src="/logo.png"></header>')
+        html = page(body='<header><img class="logo" src="/logo.png"></header>')
         d = tempfile.mkdtemp()
         pon.run([prow()], "fellowships", now=NOW, fetch=fake_fetch({HOME: html}), fetch_image=imgs_big,
                 state_dir=d, sleep=lambda s: None, allowed=lambda u: True)
