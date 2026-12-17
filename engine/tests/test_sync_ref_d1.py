@@ -186,7 +186,7 @@ class SyncRefTest(unittest.TestCase):
         self.assertEqual(st.changed, 0)
 
     def test_not_a_reference_category(self):
-        st = sr.sync("open_source", self.d1, rows=rows(), log=lambda *_: None)
+        st = sr.sync("jobs-greenhouse", self.d1, rows=rows(), log=lambda *_: None)
         self.assertEqual((st.c["docs"], self.d1.log), (0, []))
 
     def test_schema_is_idempotent_and_leaves_opportunities_alone(self):
@@ -243,6 +243,28 @@ class MoreCategoriesSyncTest(unittest.TestCase):
         self.assertEqual({r[0] for r in c.execute("SELECT category FROM programme_ref")}, {"internship_programmes"})
         self.assertEqual([r[0] for r in c.execute("SELECT category FROM ref_index")], ["internship_programmes"])
         self.assertEqual(c.execute("SELECT id, title FROM opportunities").fetchall(), [("job:1", "Intern")])
+        self.assertFalse([sql for sql in self.d1.log if "opportunities" in sql])
+
+    def test_open_source_programmes_sync_beside_its_issues(self):
+        # Programmes get pages; the shard's single issues (contribution rows) get none and the
+        # opportunities table they are served from is never touched.
+        db = "xlake-open-source"
+        self.assertEqual(sr.ref_db("open_source"), db)
+        self.d1.con(db).executescript(ex.SCHEMA)
+        self.d1.con(db).execute("INSERT INTO opportunities (id, type, title, url, status) "
+                                "VALUES ('contribution:1', 'open_source', 'Fix it', 'https://github.com/a/b/issues/1', 'open')")
+        issue = {"record_type": "contribution", "category": "open-source-contributions",
+                 "opportunity_type": "open_source_contribution", "id": "contribution:1", "title": "Fix it",
+                 "official_url": "https://github.com/a/b/issues/1", "lifecycle": "open"}
+        rs = [prog(category="open-source-programmes", opportunity_type="open_source_programme",
+                   programme_id="os%d" % i, programme_name="Summer of Code %s" % "ABC"[i]) for i in range(2)]
+        st = self.sync("open_source", rs + [issue])
+        self.assertEqual((st.c["docs"], st.written), (2, 2))
+        self.assertEqual(set(self.d1.dbs), {db})
+        c = self.d1.con(db)
+        self.assertEqual({r[0] for r in c.execute("SELECT category FROM programme_ref")}, {"open_source"})
+        self.assertEqual(c.execute("SELECT count(*) FROM programme_ref WHERE id LIKE 'contribution:%'").fetchone(), (0,))
+        self.assertEqual([r[0] for r in c.execute("SELECT category FROM ref_index")], ["open_source"])
         self.assertFalse([sql for sql in self.d1.log if "opportunities" in sql])
 
     def test_startup_and_community_sync_into_their_dbs(self):

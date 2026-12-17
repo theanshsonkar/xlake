@@ -254,7 +254,20 @@ class IndexEntryTest(unittest.TestCase):
         self.assertEqual(e["level"], doc["facts"]["level"]["value"])
         self.assertTrue(e["level"])
         self.assertEqual(sorted(e), sorted(["slug", "id", "title", "org", "state", "predicted", "deadline",
-                                            "opens", "country", "level", "indexable", "lastmod", "logo", "tech"]))
+                                            "opens", "country", "level", "indexable", "lastmod", "logo", "tech",
+                                            "withheld"]))
+        self.assertFalse(e["withheld"])
+
+    def test_withheld_doc_is_marked_in_the_index(self):
+        # Another category owns it: the page resolves, listings leave it out (not even "not yet confirmed").
+        for reason in ("duplicate_other_category", "duplicate_same_category", "source_removed"):
+            row = prog(hidden_reason=reason)
+            doc = rd.reference_doc(row, TODAY, "s")
+            e = rd.index_entry(doc, row, None)
+            self.assertEqual((e["indexable"], e["withheld"]), (False, True), reason)
+        row = prog(last_checked_at="2025-01-01T00:00:00+00:00")  # stale: noindex, but not withheld
+        e = rd.index_entry(rd.reference_doc(row, TODAY, "s"), row, None)
+        self.assertEqual((e["indexable"], e["withheld"]), (False, False))
 
     def test_logo_official_carried_to_doc_and_index(self):
         logo = "https://example.org/static/logo.png"
@@ -397,17 +410,31 @@ class CategoryDbTest(unittest.TestCase):
         from core import shards
         from pipeline import export_d1, rowshape
         self.assertEqual(rd.CATEGORIES, ("scholarships", "fellowships", "research", "grants", "startup",
-                                         "community", "internship_programmes", "hackathons"))
+                                         "community", "internship_programmes", "hackathons", "open_source"))
         self.assertEqual(rd.CATEGORY_DB["internship_programmes"], "internships")
+        self.assertEqual(rd.CATEGORY_DB["open_source"], "open_source")
         # One reference category per DB: slugs never collide in a DB's programme_ref.
         self.assertEqual(len(set(rd.CATEGORY_DB.values())), len(rd.CATEGORY_DB))
         for shard, db in rd.CATEGORY_DB.items():
             self.assertIn(shard, shards.CATEGORY_SHARDS, shard)  # has a slug registry
-            # The DB the shard's rows are served from (export_d1.route by type).
-            ((rtype, cat),) = shards.SHARD_SCOPES[shard]
+            # The DB the shard's page rows are served from (export_d1.route by type). Only the scopes
+            # whose record type gets a doc count: open_source's contribution rows never get one.
+            scopes = [(t, c) for t, c in shards.SHARD_SCOPES[shard] if t in rd.DOC_FACTS]
+            self.assertEqual(len(scopes), 1, shard)
+            ((rtype, cat),) = scopes
             typ = rowshape._PROGRAMME_TYPES[cat] if rtype == "programme" else rtype
             self.assertEqual(export_d1._TYPE_DB[typ], db, shard)
             self.assertIn(db, export_d1.DB_NAMES, shard)
+
+    def test_open_source_issues_get_no_page(self):
+        # The open_source shard holds programmes (pages) and single issues (API-only).
+        issue = {"record_type": "contribution", "category": "open-source-contributions",
+                 "opportunity_type": "open_source_contribution", "title": "Fix the parser",
+                 "official_url": "https://github.com/acme/parser/issues/1", "lifecycle": "open"}
+        self.assertEqual(rd.ps.record_type(issue), "contribution")
+        self.assertNotIn("contribution", rd.DOC_FACTS)
+        self.assertIsNone(rd.reference_doc(issue, TODAY))
+        self.assertEqual(rd.slugs_for([issue]), {})
 
 
 class HackathonDocTest(unittest.TestCase):

@@ -80,11 +80,15 @@ from pipeline import publish_supabase as ps
 # place that names them. The DB is the one the shard's rows are served from
 # (``export_d1.route`` by type): ``internship_programmes`` rows are type internship, so its
 # pages sit in the internships DB beside the board sweep's postings (which never get pages).
+# ``open_source`` gets pages for its programme rows only (GSoC, Outreachy, LFX ...): its single
+# open-source issues are record type contribution, never in ``DOC_FACTS``, so they get no doc and
+# stay API-only, beside the programmes in the same DB.
 # Each DB holds one reference category, so a slug is unique in its DB's ``programme_ref``.
 CATEGORY_DB = {
     "scholarships": "scholarships", "fellowships": "fellowships", "research": "research",
     "grants": "grants", "startup": "startup", "community": "community",
     "internship_programmes": "internships", "hackathons": "hackathons",
+    "open_source": "open_source",
 }
 CATEGORIES = tuple(CATEGORY_DB)
 MIN_QUOTED_FACTS = 2
@@ -574,7 +578,8 @@ def index_entry(doc: dict, row: dict, lastmod: Optional[str]) -> dict:
     """One ``ref_index`` entry (hubs, sitemap, old-id redirects) for a doc. Dates are
     the quoted facts, or the prediction's expected dates when the page is predicted
     (``predicted`` says which); ``country`` is the standard row's country; ``level``
-    only the quoted levels; ``tech`` the serving tech field (core.tech_field)."""
+    only the quoted levels; ``tech`` the serving tech field (core.tech_field); ``withheld`` when the
+    doc's noindex reason is ``withheld``."""
     facts = doc.get("facts") or {}
     std = rowshape.to_standard(row)
     pred = doc.get("prediction") if doc.get("predicted") else None
@@ -591,6 +596,9 @@ def index_entry(doc: dict, row: dict, lastmod: Optional[str]) -> dict:
         "country": std.get("country"),
         "level": (facts.get("level") or {}).get("value") or [],
         "indexable": bool(doc.get("indexable")), "lastmod": lastmod,
+        # Not ours to serve (a duplicate, another category's programme, a removed source): the page
+        # still resolves, but listings never show it, not even as "not yet confirmed".
+        "withheld": doc.get("noindex_reason") == "withheld",
         # Tech-first default order (core.tech_field, the same rule as opportunities.tech).
         "tech": tech_field.row_tech(row, std),
     }

@@ -141,6 +141,22 @@ class TestGenericProgrammePipeline(unittest.TestCase):
                     (False, "missing_programme_noun"),
                 )
 
+    def test_open_source_title_gate_requires_an_open_source_noun(self):
+        # The open-source category lists real open-source programmes only (decision 2026-12-17).
+        for category in ("open-source-programmes", "open_source"):
+            for title in ("Google Summer of Code", "Outreachy", "LFX Mentorship", "Season of KDE",
+                          "Kharagpur Winter of Code", "sktime Mentoring Program", "Sequoia Open Source Fellowship",
+                          "FOSS United Hack"):
+                with self.subTest(category=category, title=title):
+                    self.assertEqual(programme_title_ok(title, "https://example.test/p", category), (True, "ok"))
+            for title in ("Millennium Fellowship", "Python Software Foundation Fellowship Program",
+                          "Taiwan Fellowship Program", "Wikimedia Hackathon", "Gossip Grants Program"):
+                with self.subTest(category=category, title=title):
+                    self.assertEqual(programme_title_ok(title, "https://example.test/p", category),
+                                     (False, "missing_programme_noun"))
+        # Other categories keep the shared nouns.
+        self.assertTrue(programme_title_ok("Millennium Fellowship", "https://example.test/p", "fellowship")[0])
+
     def test_visible_text_accepts_valueless_style_attribute(self):
         text, _ = _text('<div style><p>Developer community programme</p></div>')
         self.assertIn("Developer community programme", text)

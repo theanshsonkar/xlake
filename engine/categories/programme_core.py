@@ -222,6 +222,16 @@ COMMUNITY_SPECIFIC_NOUN_PATTERN = (
     r"(?![a-z0-9])"
 )
 
+# Open-source programmes (owner decision 2026-12-17: the site's open-source category lists real
+# open-source programmes only): like community, a generated seed's name must say it is one. A
+# fellowship or grant found on an open-source list (Millennium Fellowship, PSF Grants) is not.
+OPEN_SOURCE_SPECIFIC_NOUN_PATTERN = (
+    r"(?<![a-z0-9])(?:open[\s-]?source|foss|floss|oss|outreachy|gsoc|hacktoberfest|codeheat|"
+    r"(?:summer|winter|autumn|spring|season)\s+of\s+[a-z0-9]+|mentorships?|mentoring|contributors?)"
+    r"(?![a-z0-9])"
+)
+_OPEN_SOURCE_CATEGORY_KEYS = frozenset(("open-source", "open-source-programmes"))
+
 _CATEGORY_PROGRAMME_NOUNS = {
     "startup-founder": (
         "accelerator", "accelerators", "incubator", "incubators", "startup",
@@ -337,6 +347,8 @@ def _programme_has_noun(title: str, category: str = "") -> bool:
     category_key = _noun_category(category)
     if category_key == "community":
         return re.search(COMMUNITY_SPECIFIC_NOUN_PATTERN, lowered) is not None
+    if category_key in _OPEN_SOURCE_CATEGORY_KEYS:
+        return re.search(OPEN_SOURCE_SPECIFIC_NOUN_PATTERN, lowered) is not None
     nouns = PROGRAMME_NOUNS + _CATEGORY_PROGRAMME_NOUNS.get(category_key, ())
     has_scholarship_or_fellowship = bool(
         re.search(r"\b(?:fellowships?|scholarships?)\b", lowered)

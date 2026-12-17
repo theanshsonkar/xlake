@@ -87,7 +87,8 @@ Raw lake rows carry more fields, for example `lifecycle`, `lifecycle_at`, `lifec
 page is rendered from. `CATEGORY_DB` is the one list of reference categories and the D1 DB each lives in (the DB its
 rows serve from): `scholarships`, `fellowships`, `research`, `grants`, `startup`, `community`, `hackathons` in the DB
 of their own name, `internship_programmes` in `xlake-internships` (type internship, beside the board sweep's postings,
-which never get pages). One reference category per DB, so slugs never collide in a DB. It reuses `rowshape.to_standard` for
+which never get pages), `open_source` in `xlake-open-source` (its programme rows only: GSoC, Outreachy, LFX ...; its
+single open-source issues are contribution rows, get no doc and stay API-only). One reference category per DB, so slugs never collide in a DB. It reuses `rowshape.to_standard` for
 the standard fields, `core/lifecycle` for the state, `core/cycles` for history and the served prediction,
 `deadline_audit.classify` for the deadline quote and `publish_supabase.quality_reason` for the serving quality gate.
 - Who gets a doc: a programme or hackathon row with an official link. Aggregator-only rows get none. Closed, unverified and
@@ -141,7 +142,8 @@ the standard fields, `core/lifecycle` for the state, `core/cycles` for history a
   hash changed are written; nothing is deleted. A slug whose id no longer gets a doc is set `withdrawn` in place
   (doc state `withdrawn`, noindex), so the URL still resolves; a sharp rise (over the `sync_d1` guard ratio) is a bad
   read and skipped unless `--force`; a shard with 0 docs syncs nothing. `ref_index(category PK, doc JSON list of
-  `index_entry`: slug, id, title, org, state, predicted, deadline, opens, country, level, indexable, lastmod)`: one row,
+  `index_entry`: slug, id, title, org, state, predicted, deadline, opens, country, level, indexable, lastmod, logo,
+  tech, withheld (the doc's noindex reason is `withheld`: listings leave it out, the page still resolves))`: one row,
   written when its hash changes; it lists only slugs D1 holds. Slugs D1 already serves win over the registry (a lost
   registry upload never moves a URL). A live run saves the registry before writing D1; the workflow uploads it after.
   Writes stay within `--max-writes` (estimated rows written with indexes; also a daily cap in the write ledger, key `ref:<category>`; the index row first, then withdrawals,
@@ -219,6 +221,10 @@ Bot challenges answered with HTTP 200 (Akamai "bm-verify", Cloudflare "Just a mo
 `core/read_state.py` (pure) gives every source one explicit read state from the latest classifiable entry of its `data/operations/<kind>_programmes_observations.json` (`pipeline/source_reads.Reads` loads them per category, by `source_id` and by official URL): `ok`, `blocked` (HTTP 401/403/429, robots, bot challenge), `not_found` (404/410), `unreachable` (TLS, timeout, DNS, connection refused/reset, 5xx, redirects, other HTTP errors), `unreadable` (empty or unparsable, e.g. JavaScript-only). The latest read wins (a later `ok` clears a failure); failures that are not about the read (generated seed rejected, invalid seed, cap, non-programme page) have no state and never replace a read. The state only labels: it never closes or retires anything, and a refusal is about our runner, not the programme. `programme_core.BLOCKED_READS` (row label `read_blocked`) is defined there too.
 Coverage: an item with no matching lake row whose own source (the seed `benchmark_seeds` generates for its URL or an alternate, or an existing seed that covers it) is `blocked`, `unreachable`, `not_found` or `unreadable` gets that gap class instead of `missing`, with the reason and the date of the last read (`benchmark_seeds.item_reader` passed to `coverage.evaluate(reads=...)`; `health_report` does this, so the data-health coverage table shows the count per class). `missing` now means never read, or read fine with no row. Low coverage is never a failure.
 Alternate routes are data: a benchmark item may list `alternate_urls` (official pages on the organiser's own or a partner official domain). `benchmark_seeds.alternate_urls` drops anything that is not http(s), is an aggregator (`core/aggregators`), a placeholder/CDN/asset host (`core/seed_filters.non_page_host_reason`) or the primary. When the primary is `blocked`/`unreachable`/`unreadable`, `benchmark_seeds.choose_url` seeds the first alternate whose last read was `ok` or never tried (the seed carries `alternate_for`); `not_found` does not switch. No bypass of bot protection: an item with no usable route stays labelled.
+Generated seeds pass `programme_core.programme_title_ok` at admission and again on every collection (a rejected seed's row
+retires as an orphan). Community and open-source names need their own category word (`COMMUNITY_SPECIFIC_NOUN_PATTERN`,
+`OPEN_SOURCE_SPECIFIC_NOUN_PATTERN`: open source, FOSS, Outreachy, GSoC, "summer/winter/season of ...", mentorship ...),
+so a fellowship or grant found on an open-source list is not listed as an open-source programme.
 Generators never write placeholder/CDN/image/badge hosts or asset URLs as seeds: `non_page_host_reason` runs in hub seed admission and merge, and `load_generated_seeds` drops them from every generated file.
 
 Coverage `wrong:no_deadline` is only for a served row with no deadline and no explicit basis (`coverage.no_deadline_basis`): rolling, `deadline_basis` varies, or an upcoming next cycle (last_deadline, next_cycle_hint, `deadline_basis` next_cycle or a predicted cycle), or a fresh or reconfirmed hand record whose quoted official status says not open yet (`programme_core.verified_not_yet_open`: upcoming / opening_soon, no flag, not listing-owned).
