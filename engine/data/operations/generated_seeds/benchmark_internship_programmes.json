@@ -13,32 +13,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-internship_programmes-careers-jpmorgan-com-e1eeb0",
-  "programme_id": "internship_programmes-bench-careers-jpmorgan-com-e1eeb0",
-  "programme_name": "J.P. Morgan Internships",
-  "organizer": "JPMorgan Chase",
-  "official_url": "https://careers.jpmorgan.com/us/en/students",
-  "allowed_path_hints": [
-   "us/en/students"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-internship_programmes-careers-microsoft-com-3a154c",
-  "programme_id": "internship_programmes-bench-careers-microsoft-com-3a154c",
-  "programme_name": "Microsoft Explore Program",
-  "organizer": "Microsoft",
-  "official_url": "https://careers.microsoft.com/v2/global/en/exploremicrosoft",
-  "allowed_path_hints": [
-   "v2/global/en/exploremicrosoft"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-internship_programmes-careers-state-gov-009d35",
   "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
   "programme_name": "U.S. Department of State Student Internship Program",
@@ -88,19 +62,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-internship_programmes-www-adobe-com-d063cf",
-  "programme_id": "internship_programmes-bench-www-adobe-com-d063cf",
-  "programme_name": "Adobe University Internships",
-  "organizer": "Adobe",
-  "official_url": "https://www.adobe.com/careers/university.html",
-  "allowed_path_hints": [
-   "careers/university.html"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
@@ -221,19 +182,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-internship_programmes-www-janestreet-com-9c295e",
-  "programme_id": "internship_programmes-bench-www-janestreet-com-9c295e",
-  "programme_name": "Jane Street Internships",
-  "organizer": "Jane Street",
-  "official_url": "https://www.janestreet.com/join-jane-street/internships/",
-  "allowed_path_hints": [
-   "join-jane-street/internships"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
   "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
   "programme_name": "Meta University",
@@ -283,45 +231,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-internship_programmes-www-salesforce-com-a58640",
-  "programme_id": "internship_programmes-bench-www-salesforce-com-a58640",
-  "programme_name": "Salesforce Futureforce",
-  "organizer": "Salesforce",
-  "official_url": "https://www.salesforce.com/company/careers/university/",
-  "allowed_path_hints": [
-   "company/careers/university"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-internship_programmes-www-si-edu-d84b4a",
-  "programme_id": "internship_programmes-bench-www-si-edu-d84b4a",
-  "programme_name": "Smithsonian Internships",
-  "organizer": "Smithsonian Institution",
-  "official_url": "https://www.si.edu/ofi/intern",
-  "allowed_path_hints": [
-   "ofi/intern"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-internship_programmes-www-twosigma-com-32b418",
-  "programme_id": "internship_programmes-bench-www-twosigma-com-32b418",
-  "programme_name": "Two Sigma Internships",
-  "organizer": "Two Sigma",
-  "official_url": "https://www.twosigma.com/careers/students/",
-  "allowed_path_hints": [
-   "careers/students"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
