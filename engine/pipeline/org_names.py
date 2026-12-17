@@ -20,8 +20,8 @@ served host (``logo_host``), not only hosts without a name:
   3. ``read_logo``: after an ok homepage, at most ``org_logo.MAX_CANDIDATE_READS`` candidate images (JSON-LD logo,
      SVG icon, apple-touch-icon, sized icon >= 64, manifest icons >= 192 when the manifest is linked on the same host
      and nothing before it was found, a header logo image on the same site), then, with none crisp, the host's
-     most common stored row logo is verified once, and a page with no candidate at all gets one try of the
-     conventional ``/apple-touch-icon.png``. The Google s2 icon is never fetched: google.com's robots.txt disallows
+     most common stored row logo is verified once, and a page with no candidate at all gets the conventional
+     ``/apple-touch-icon.png`` and ``/favicon.ico``. The Google s2 icon is never fetched: google.com's robots.txt disallows
      ``/s2`` for bots, so it cannot be verified (it answers 404 plus a 16px globe when it has no icon, and is never
      sharper than the site's own icons read here). Images go through ``PoliteReader.image`` (``core.webfetch.fetch_bytes``: robots, the
      per-host delay, 256 KB cap). The first crisp one is the host's logo (``org_logo.next_logo``).
@@ -208,12 +208,15 @@ def read_logo(reader: Any, host: str, html: str, final: str, stored: Optional[st
     for source, url in cands[:org_logo.MAX_CANDIDATE_READS]:
         if check(source, url):
             break
-    if not found and stored and stored not in rejected and stored not in dict(cands).values():
+    if (not found and stored and stored not in rejected and stored not in dict(cands).values()
+            and org_logo.own_site(stored, host)):
         check("row", stored)
-    if not found and not cands:
-        conventional = org_logo.conventional_icon(base, host)
-        if conventional and conventional not in rejected:
-            check("apple_touch_default", conventional)
+    if not cands:
+        for source, url in org_logo.conventional_icons(base, host):
+            if found:
+                break
+            if url not in rejected:
+                check(source, url)
     return org_logo.next_logo(prev, found, rejected, failed, day), read
 
 

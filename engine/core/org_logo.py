@@ -17,10 +17,16 @@ Candidates on a homepage, in order (``candidates``; ``SOURCES``):
   manifest       web app manifest icons >= ``MANIFEST_MIN_PX`` (``manifest_link``, ``manifest_icons``; the caller reads
                  the manifest only when it is linked, on the same host, and nothing above was found)
   header_img     an ``<img>`` in the page header whose src, alt, class or id says "logo", on the same registrable
-                 domain only
-Never a share banner (``core.logos``), an aggregator, application platform or social host. A header image on
-another registrable domain is refused (it may be a partner's or sponsor's); icons the site declares in its head
-may live on a CDN.
+                 domain only; one whose file name or alt names the host's label first (a parent body's or
+                 government's mark often comes first in a header). The image's class or id must say "logo", or
+                 its file name or alt must name the host: a strip of sponsor logos ("acme-logo.png") is not the site's
+  plain_icon     ``<link rel=icon>`` with no declared size (``favicon-128.png``, a multi-size ``favicon.ico``): only
+                 the bytes tell its size
+Never a share banner (``core.logos``), a logo for dark backgrounds ("logo-white.svg"), an aggregator, application platform or social host, and never an image on
+another organisation's site: a candidate must be on the host's registrable domain or on a static/CDN host
+(``own_site``: cdn./static./assets. hosts, Webflow, Wix, WordPress, HubSpot, S3, CloudFront ...); a parent body's,
+partner's or sponsor's domain is refused even when the site declares the icon in its head. A header image must be on
+the same registrable domain.
 
 ``judge`` mirrors the site's ``allowedImageType`` / ``imageSize`` / ``isCrisp``.
 
@@ -33,7 +39,8 @@ known to be bad is not served. Transitions: found -> crisp; all definitive -> no
 a failed image read keeps an earlier crisp logo (with ``last_attempt``), else -> failed. A failed or blocked
 homepage read never touches the logo (``core.org_names.next_record``).
 
-With no candidate on the page, the conventional ``/apple-touch-icon.png`` is tried once (``conventional_icon``).
+With no candidate on the page, the conventional ``/apple-touch-icon.png`` and ``/favicon.ico`` are tried
+(``conventional_icons``).
 The Google s2 favicon service is never fetched: google.com's robots.txt disallows ``/s2`` for bots, so the engine
 cannot verify it, and it only mirrors the site's own icons, which are read here directly.
 
@@ -56,7 +63,7 @@ MANIFEST_MIN_PX = 192
 MAX_BYTES = 256 * 1024  # the site: LOGO_MAX_BYTES
 MAX_CANDIDATE_READS = 2  # homepage candidates fetched per host read
 MAX_REJECTED = 6
-SOURCES = ("ld_logo", "svg_icon", "apple_touch", "sized_icon", "manifest", "header_img")
+SOURCES = ("ld_logo", "svg_icon", "apple_touch", "sized_icon", "manifest", "header_img", "plain_icon")
 LOGO_STATES = ("crisp", "none", "failed")
 S2_PREFIX = "https://www.google.com/s2/favicons"
 
@@ -91,14 +98,41 @@ def _same_site(url: str, host: str) -> bool:
     return bool(reg) and ol.registrable(_host(url)) == reg
 
 
+# Static-file and CDN hosts a site's own icons may live on (a cross-site candidate must be on one of these; any other
+# registrable domain may be another organisation's: a parent body, a partner, a sponsor).
+_CDN_LABEL = re.compile(r"(?:^|[.-])(?:cdn|static|assets?|media|img|images?|files|uploads?)(?=[.-]|\d|$)", re.I)
+_CDN_DOMAINS = ("website-files.com", "wixstatic.com", "wpmucdn.com", "wp.com", "cloudfront.net", "amazonaws.com",
+                "googleusercontent.com", "ctfassets.net", "imgix.net", "cloudinary.com", "squarespace-cdn.com",
+                "shopify.com", "sanity.io", "akamaized.net", "azureedge.net", "fastly.net", "b-cdn.net")
+_CDN_DOMAIN = re.compile(r"(?:^|\.)hubspotusercontent[a-z0-9-]*\.net$|(?:^|\.)hubspot\.net$", re.I)
+
+
+def is_static_host(host: str) -> bool:
+    host = aggregators.host_of(host)
+    return bool(host) and (bool(_CDN_LABEL.search(host)) or bool(_CDN_DOMAIN.search(host))
+                           or any(host == d or host.endswith("." + d) for d in _CDN_DOMAINS))
+
+
+def own_site(url: str, host: str) -> bool:
+    """The image is on the host's registrable domain, or on a static/CDN host (never another organisation's site)."""
+    return _same_site(url, host) or is_static_host(_host(url))
+
+
+# A logo drawn for dark backgrounds ("logo-white.svg", "logo_inverse.png") vanishes on the site's light cards.
+_FOR_DARK = re.compile(r"(?:^|[/_\-.])(?:white|inverse|inverted|reverse|reversed|negative|knockout)(?=$|[/_\-.])", re.I)
+
+
 def usable(url: Any) -> bool:
-    """An http(s) image URL that may be a logo at all: not a share banner, aggregator, platform or social host."""
+    """An http(s) image URL that may be a logo at all: not a share banner, a logo for dark backgrounds, an aggregator,
+    platform or social host."""
     if not isinstance(url, str) or not url.startswith(("http://", "https://")):
         return False
     host = _host(url)
     if not host or aggregators.is_aggregator_url(url) or aggregators.is_platform_url(url):
         return False
     if any(host == h or host.endswith("." + h) for h in _SOCIAL_HOSTS):
+        return False
+    if _FOR_DARK.search(urlsplit(url).path):
         return False
     return not logos.is_share_banner(url)
 
@@ -119,9 +153,15 @@ def _abs(value: Any, base: str) -> Optional[str]:
     return parts._replace(netloc=netloc, fragment="").geturl()
 
 
-def conventional_icon(base_url: str, host: str) -> Optional[str]:
-    """The conventional ``/apple-touch-icon.png`` of the homepage's origin (iOS asks for it unlinked; often 180px)."""
-    return _abs("/apple-touch-icon.png", base_url or "https://%s/" % host)
+CONVENTIONAL_PATHS = ("/apple-touch-icon.png", "/favicon.ico")
+
+
+def conventional_icons(base_url: str, host: str) -> List[Tuple[str, str]]:
+    """The conventional unlinked icons of the homepage's origin: ``/apple-touch-icon.png`` (iOS asks for it; often
+    180px), then ``/favicon.ico`` (browsers ask for it; sometimes a multi-size icon up to 256px)."""
+    base = base_url or "https://%s/" % host
+    return [(src, u) for src, u in (("apple_touch_default", _abs(CONVENTIONAL_PATHS[0], base)),
+                                    ("favicon_default", _abs(CONVENTIONAL_PATHS[1], base))) if u]
 
 
 def _attrs(tag: str) -> Dict[str, str]:
@@ -175,22 +215,40 @@ def _icon_links(page: str, base: str) -> List[Tuple[str, int, str, str]]:
     return out
 
 
+_FILE_WORDS = frozenset({"logo", "logos", "png", "svg", "jpg", "jpeg", "webp", "gif", "image", "images", "header",
+                         "site", "main", "small", "large", "color", "colour", "full"})
+
+
+def _names_label(text: str, label: str) -> bool:
+    """The file name or alt text names the host: the label run together, or a 4+ letter word of it inside the label."""
+    if not label:
+        return False
+    if label in re.sub(r"[^a-z0-9]", "", text.lower()):
+        return True
+    return any(len(w) >= 4 and w not in _FILE_WORDS and w in label for w in re.findall(r"[a-z0-9]+", text.lower()))
+
+
 def _header_imgs(page: str, host: str, base: str) -> List[str]:
     blocks = _HEADER.findall(page)
     if not blocks:
         m = _BODY.search(page)
         blocks = [page[m.start():m.start() + HEADER_FALLBACK_CHARS]] if m else []
+    from core import org_names
+    label = re.sub(r"[^a-z0-9]", "", org_names.host_label(host))
     out = []
     for block in blocks:
         for tag in _IMG.findall(block):
             a = _attrs(tag)
             src = a.get("src") or a.get("data-src") or ""
-            if not any(_LOGOISH.search(a.get(k) or "") for k in ("src", "alt", "class", "id", "data-src")):
-                continue
             url = _abs(src, base)
-            if url and _same_site(url, host):
-                out.append(url)
-    return out
+            if not url or not _same_site(url, host):
+                continue
+            names = _names_label(urlsplit(url).path.rsplit("/", 1)[-1] + " " + (a.get("alt") or ""), label)
+            marked = any(_LOGOISH.search(a.get(k) or "") for k in ("class", "id"))
+            if names and any(_LOGOISH.search(a.get(k) or "") for k in ("src", "alt", "data-src")) or marked:
+                out.append((0 if names else 1, len(out), url))
+    # A header logo that names the host ("cdri-logo.png" on cdri.res.in) before a parent body's mark ("csir-logo.png").
+    return [u for _, _, u in sorted(out)]
 
 
 def candidates(page: Any, base_url: str, host: str) -> List[Tuple[str, str]]:
@@ -207,13 +265,14 @@ def candidates(page: Any, base_url: str, host: str) -> List[Tuple[str, str]]:
     sized = sorted(((px, u) for rel, px, typ, u in icons if "apple" not in rel and px >= MIN_PX), key=lambda x: -x[0])
     found += [("sized_icon", u) for _, u in sized]
     found += [("header_img", u) for u in _header_imgs(page, host, base)]
-    return _dedupe(found)
+    found += [("plain_icon", u) for rel, px, typ, u in icons if "apple" not in rel and not px]
+    return _dedupe(found, host)
 
 
-def _dedupe(found: Iterable[Tuple[str, str]]) -> List[Tuple[str, str]]:
+def _dedupe(found: Iterable[Tuple[str, str]], host: str = "") -> List[Tuple[str, str]]:
     seen, out = set(), []
     for source, url in found:
-        if url not in seen and usable(url):
+        if url not in seen and usable(url) and (not host or own_site(url, host)):
             seen.add(url)
             out.append((source, url))
     return out
@@ -251,7 +310,7 @@ def manifest_icons(text: Any, manifest_url: str) -> List[Tuple[str, str]]:
         px = _declared_px(str(icon.get("sizes") or ""))
         if svg or px >= MANIFEST_MIN_PX:
             out.append((10 ** 6 if svg else px, url))
-    return _dedupe(("manifest", u) for _, u in sorted(out, key=lambda x: -x[0]))
+    return _dedupe((("manifest", u) for _, u in sorted(out, key=lambda x: -x[0])), aggregators.host_of(manifest_url))
 
 
 # --------------------------------------------------------------------------- judging an image
