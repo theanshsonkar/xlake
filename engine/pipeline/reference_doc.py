@@ -18,8 +18,9 @@ may index it is ``indexable``.
 Document shape::
 
   slug, id, category (shard name), title, organizer, logo, official_url, apply_url,
-  logo         the organiser's http(s) logo (``rowshape.clean_logo``: never an
-               aggregator or job-board host), else None
+  logo         the organiser's http(s) logo (``rowshape.programme_logo``: never an
+               aggregator or job-board host; the host's crisp logo from ``core.org_logo``
+               first), else None (the site then shows the organiser's name)
   state        open | upcoming | closed | unverified (see ``doc_state``)
   predicted    True when the page is upcoming from a predicted next cycle
   facts        {name: {value, quote, url}} for deadline, opens, eligibility,

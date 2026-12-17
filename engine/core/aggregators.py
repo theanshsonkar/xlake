@@ -49,6 +49,8 @@ AGGREGATOR_HOSTS: Tuple[str, ...] = (
     "fastweb.com", "scholarships.com", "studyportals.com", "scholarshipportal.com", "youthop.com",
     "opportunitiesforafricans.com", "afterschoolafrica.com", "chegg.com", "careers360.com",
     "shiksha.com", "collegedunia.com",
+    # a third-party directory of Chinese Government Scholarship posts, not the China Scholarship Council (csc.edu.cn)
+    "chinesescholarshipcouncil.com",
     # EU cascade-funding and open-call platforms (a call listed only here has no organiser page of its own)
     "f6s.com", "fundingbox.com", "grantplatform.com", "goodgrants.com", "sploro.eu", "getonepass.eu",
     "evalato.com", "b2match.com", "b2match.io",
