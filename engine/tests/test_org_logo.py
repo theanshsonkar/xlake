@@ -289,6 +289,16 @@ class ServeTest(unittest.TestCase):
         self.assertEqual(lg.serve(None, self.view("failed"), S2), S2)
         self.assertEqual(lg.serve(self.TINY, self.view("failed", rejected=[self.TINY]), S2), S2)
 
+    def test_stored_logo_of_another_organisation_never_served(self):
+        page_host = "texas.gov"
+        self.assertIsNone(lg.serve("https://ourdakotadreams.com/logo.png", None, None, page_host))
+        self.assertEqual(lg.serve("https://ourdakotadreams.com/logo.png", None, S2, page_host), S2)
+        self.assertIsNone(lg.serve("https://www.bcgame-online-betting.com/x.png", None, None, "uram.org"))
+        kept = ["https://www.texas.gov/l.png", "https://cdn.prod.website-files.com/1/l.png",
+                "https://www.gstatic.com/images/l.png", "https://i0.wp.com/texas.gov/l.png"]
+        for url in kept:
+            self.assertEqual(lg.serve(url, None, None, page_host), url)
+
     def test_row_view(self):
         self.assertIsNone(lg.row_view(None))
         self.assertIsNone(lg.row_view({"state": "bogus"}))
@@ -302,6 +312,8 @@ class ServeTest(unittest.TestCase):
         self.assertIsNone(rowshape.to_standard(row)["logo"])
         del row["host_logo"]
         self.assertEqual(rowshape.to_standard(row)["logo"], self.TINY)
+        row["logo_url"] = "https://www.janestreet.com/logo.png"  # another organisation's mark on the programme page
+        self.assertEqual(rowshape.to_standard(row)["logo"], "https://www.google.com/s2/favicons?domain=www.krellinst.org&sz=128")
 
 
 def fake_fetch(pages):

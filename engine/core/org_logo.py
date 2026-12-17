@@ -44,6 +44,9 @@ With no candidate on the page, the conventional ``/apple-touch-icon.png`` and ``
 The Google s2 favicon service is never fetched: google.com's robots.txt disallows ``/s2`` for bots, so the engine
 cannot verify it, and it only mirrors the site's own icons, which are read here directly.
 
+A stored row logo (picked from a programme page) on another organisation's site is never served: measured on the
+live site, such logos were sponsors' marks, other states' agencies' logos, or worse.
+
 ``serve`` is the one serving rule (``pipeline.rowshape.programme_logo``): the row's stored logo when it is the
 host's crisp logo, then the host's crisp logo, then a stored logo not known to be bad (never the unverifiable s2
 URL once the host was checked and has no crisp logo), else no logo, so the site shows the name instead of fetching a blank.
@@ -101,9 +104,10 @@ def _same_site(url: str, host: str) -> bool:
 
 # Static-file and CDN hosts a site's own icons may live on (a cross-site candidate must be on one of these; any other
 # registrable domain may be another organisation's: a parent body, a partner, a sponsor).
-_CDN_LABEL = re.compile(r"(?:^|[.-])(?:cdn[a-z0-9]*|static|assets?|media|img|images?|files|uploads?)(?=[.-]|\d|$)",
-                        re.I)
-_CDN_DOMAINS = ("website-files.com", "wixstatic.com", "wpmucdn.com", "wp.com", "cloudfront.net", "amazonaws.com",
+_CDN_LABEL = re.compile(r"(?:^|[.-])(?:cdn[a-z0-9]*|static|assets?|media|img|images?|files|uploads?|"
+                        r"[a-z0-9]*usercontent|[a-z0-9]*static)(?=[.-]|\d|$)", re.I)
+_CDN_DOMAINS = ("gstatic.com", "wpengine.com", "pcdn.co", "finalsite.net", "technolutions.net", "jsdelivr.net",
+                "website-files.com", "wixstatic.com", "wpmucdn.com", "wp.com", "cloudfront.net", "amazonaws.com",
                 "googleusercontent.com", "ctfassets.net", "imgix.net", "cloudinary.com", "squarespace-cdn.com",
                 "shopify.com", "sanity.io", "akamaized.net", "azureedge.net", "fastly.net", "b-cdn.net")
 _CDN_DOMAIN = re.compile(r"(?:^|\.)hubspotusercontent[a-z0-9-]*\.net$|(?:^|\.)hubspot\.net$", re.I)
@@ -466,9 +470,13 @@ def row_view(logo: Any) -> Optional[dict]:
     return view
 
 
-def serve(stored: Optional[str], host_logo: Any, fallback: Optional[str]) -> Optional[str]:
+def serve(stored: Optional[str], host_logo: Any, fallback: Optional[str], page_host: str = "") -> Optional[str]:
     """The logo to serve. ``stored``: the row's stored logo (already cleaned); ``host_logo``: the row's ``row_view``;
-    ``fallback``: the host's s2 favicon URL. A host never checked keeps the earlier rule (stored, else s2)."""
+    ``fallback``: the host's s2 favicon URL; ``page_host``: the host of the row's served page. A stored logo on another
+    organisation's site (``own_site`` false for the page host) is never served. A host never checked keeps the
+    earlier rule (stored, else s2)."""
+    if stored and page_host and not is_s2(stored) and not own_site(stored, page_host):
+        stored = None
     view = host_logo if isinstance(host_logo, dict) and host_logo.get("state") in LOGO_STATES else None
     if view is None:
         return stored or fallback

@@ -205,9 +205,10 @@ def programme_logo(row: dict, url: Optional[str]) -> Optional[str]:
     """A programme's logo (never a job board's), by the one serving rule ``core.org_logo.serve``: the stored logo
     when it is the host's crisp logo, then the host's crisp logo (``host_logo``, set by ``pipeline.org_names``), then
     a stored logo not known to be bad; a host never checked keeps its stored logo, else its s2 site icon. A host
-    checked with no crisp logo serves none (the site shows the organiser's name)."""
+    checked with no crisp logo serves none (the site shows the organiser's name). A stored logo on another
+    organisation's site than the served page is never served."""
     return org_logo.serve(clean_logo(row.get("logo_url")), row.get("host_logo"),
-                          jobmeta.favicon_logo(urlparse(url or "").hostname))
+                          jobmeta.favicon_logo(urlparse(url or "").hostname), aggregators.host_of(url or ""))
 
 
 def page_url(row: dict) -> Optional[str]:
