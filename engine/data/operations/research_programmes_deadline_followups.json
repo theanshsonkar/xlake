@@ -998,10 +998,10 @@
  },
  "research-iist-internship-and-student-visits": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-19",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-iit-gandhinagar-summer-research-internship-program-srip": {
   "outcome": "not_found",
@@ -1303,10 +1303,10 @@
  },
  "research-kaust-vsrp": {
   "outcome": "blocked",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-16",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-keio-research-internship-at-science-and-technology": {
   "outcome": "not_found",
@@ -1833,8 +1833,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-18",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
@@ -2053,10 +2053,10 @@
  },
  "research-sicc-asean-internship-programme-sutd": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-19",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-simons-machine-learning-for-beginners-summer-school": {
   "outcome": "not_found",
