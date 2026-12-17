@@ -121,17 +121,32 @@
  },
  {
   "allowed_path_hints": [
+   "glwind_reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2150000",
+  "official_url": "https://engineering.csuohio.edu/glwind_reu",
+  "organizer": "Cleveland State University",
+  "programme_id": "research-reu-2150000-engineering-csuohio-edu",
+  "programme_name": "REU Site: The Great Lakes Wind Energy Challenges (REU-GLWind)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2150000",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "research/undergraduate-research-opportunities/nanotechnology-biomedicine-reu"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2548093",
+  "discovered_from": "nsf_award:2244253",
   "official_url": "https://engineering.uga.edu/research/undergraduate-research-opportunities/nanotechnology-biomedicine-reu/",
   "organizer": "University of Georgia Research Foundation Inc",
-  "programme_id": "research-reu-2548093-engineering-uga-edu",
+  "programme_id": "research-reu-2244253-engineering-uga-edu",
   "programme_name": "REU Site: Interdisciplinary Research Experiences in Nanotechnology and Biomedicine",
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2548093",
+  "source_id": "reu-2244253",
   "source_kind": "official"
  },
  {
@@ -147,6 +162,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2149700",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2150358",
+  "official_url": "https://lumcon.edu/research/reu/",
+  "organizer": "Louisiana Board of Regents",
+  "programme_id": "research-reu-2150358-lumcon-edu",
+  "programme_name": "REU Site: Interdisciplinary Research Experiences in Louisiana's Changing Coastal Environments",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2150358",
   "source_kind": "official"
  },
  {
@@ -196,6 +226,21 @@
  },
  {
   "allowed_path_hints": [
+   "undergraduate/reu-research-experiences-for-undergraduates"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244024",
+  "official_url": "https://phys.ufl.edu/undergraduate/reu-research-experiences-for-undergraduates/",
+  "organizer": "University of Florida",
+  "programme_id": "research-reu-2244024-phys-ufl-edu",
+  "programme_name": "REU Site: Experimental and Computational Methods for Materials Discovery",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244024",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "summer-2025-physics-reu-program"
   ],
   "check_cadence": "monthly",
@@ -214,14 +259,14 @@
    "undergraduate/reu-program"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2547774",
+  "discovered_from": "nsf_award:2244130",
   "official_url": "https://physics.uark.edu/undergraduate/reu-program/",
   "organizer": "University of Arkansas",
-  "programme_id": "research-reu-2547774-physics-uark-edu",
+  "programme_id": "research-reu-2244130-physics-uark-edu",
   "programme_name": "REU Site: Summer Research in Physics at the University of Arkansas",
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2547774",
+  "source_id": "reu-2244130",
   "source_kind": "official"
  },
  {
@@ -391,6 +436,21 @@
  },
  {
   "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2150301",
+  "official_url": "https://www.chem.fsu.edu/reu/",
+  "organizer": "Florida State University",
+  "programme_id": "research-reu-2150301-www-chem-fsu-edu",
+  "programme_name": "REU Site: Sunshine Institute for the Interaction of Light with Matter",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2150301",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "research/reu"
   ],
   "check_cadence": "monthly",
@@ -436,6 +496,21 @@
  },
  {
   "allowed_path_hints": [
+   "index%2ephp/academics/research/research-experience-undergraduate-students/aset-research-experience-undergrads-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244180",
+  "official_url": "https://www.clarkson.edu/index%2ephp/academics/research/research-experience-undergraduate-students/aset-research-experience-undergrads-reu",
+  "organizer": "Clarkson University",
+  "programme_id": "research-reu-2244180-www-clarkson-edu",
+  "programme_name": "REU Site: Aquatic Sciences, Engineering, and Technology (ASET) REU at Clarkson University",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244180",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "camp-reu/index.shtml"
   ],
   "check_cadence": "monthly",
@@ -466,6 +541,36 @@
  },
  {
   "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244391",
+  "official_url": "https://www.csun.edu/reu",
+  "organizer": "The University Corporation, Northridge",
+  "programme_id": "research-reu-2244391-www-csun-edu",
+  "programme_name": "REU Site: Applying Data Science on Energy-efficient Cluster Systems and Applications",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244391",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "physics-and-autonomy/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2243991",
+  "official_url": "https://www.etamu.edu/physics-and-autonomy/reu/",
+  "organizer": "East Texas A&m University",
+  "programme_id": "research-reu-2243991-www-etamu-edu",
+  "programme_name": "REU Site: Theoretical and Application-Driven Mathematics",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2243991",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "research/smart/reu"
   ],
   "check_cadence": "monthly",
@@ -477,21 +582,6 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2447437",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "chemistry/research/reu/index.shtml"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2447503",
-  "official_url": "https://www.jmu.edu/chemistry/research/reu/index.shtml",
-  "organizer": "James Madison University",
-  "programme_id": "research-reu-2447503-www-jmu-edu",
-  "programme_name": "REU Site: A Summer Research Program that Integrates Deaf, Hearing and Sign Language Interpreting Students to Advance Chemistry Research and to Enhance",
-  "region_hint": "US",
-  "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2447503",
   "source_kind": "official"
  },
  {
@@ -672,6 +762,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2149956",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academics/departments/data-science/students/reu-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244306",
+  "official_url": "https://www.wpi.edu/academics/departments/data-science/students/reu-program",
+  "organizer": "Worcester Polytechnic Institute",
+  "programme_id": "research-reu-2244306-www-wpi-edu",
+  "programme_name": "REU Site: Research Experiences for Undergraduates in Industrial Mathematics and Statistics",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244306",
   "source_kind": "official"
  },
  {
