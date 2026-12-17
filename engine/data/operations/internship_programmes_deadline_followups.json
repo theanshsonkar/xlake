@@ -307,10 +307,10 @@
  },
  "internship-epa-student-opportunities": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-19",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "internship-europol-internships": {
   "outcome": "not_found",
@@ -430,10 +430,10 @@
  },
  "internship-guam-sea-grant-internships": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-19",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "internship-illinois-space-grant-nasa-internships": {
   "outcome": "not_found",
@@ -588,10 +588,10 @@
  },
  "internship-jpl-nasa-community-college-aerospace-scholars": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-19",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "internship-jpl-student-independent-research-internship": {
   "outcome": "not_found",
@@ -1071,10 +1071,10 @@
  },
  "internship-st-jude-internships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-19",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "internship-susquehanna-interns-and-co-ops-program": {
   "outcome": "not_found",
