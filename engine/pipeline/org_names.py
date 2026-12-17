@@ -199,12 +199,12 @@ def read_logo(reader: Any, host: str, html: str, final: str, stored: Optional[st
         return False
 
     cands = org_logo.candidates(html, base, host)
-    if not cands:
+    if not any(src in org_logo.BEFORE_MANIFEST for src, _ in cands):
         link = org_logo.manifest_link(html, base, host)
         if link:
             kind, text, _ = reader.read_cached(link)
             if kind == "ok":
-                cands = org_logo.manifest_icons(text, link)
+                cands = org_logo.manifest_icons(text, link) + cands
     for source, url in cands[:org_logo.MAX_CANDIDATE_READS]:
         if check(source, url):
             break
