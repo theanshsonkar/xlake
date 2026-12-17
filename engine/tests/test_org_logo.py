@@ -116,6 +116,23 @@ class CandidatesTest(unittest.TestCase):
                     '<header><img class="logo" src="/logo_inverse.png"><img class="logo" src="/logo.png"></header>')
         self.assertEqual([u for _, u in self.cands(html)], ["https://www.krellinst.org/logo.png"])
 
+    def test_white_app_icon_is_kept(self):
+        html = page('<link rel="apple-touch-icon" href="/icons/Theme-white/180.png">')
+        self.assertEqual(self.cands(html), [("apple_touch", "https://www.krellinst.org/icons/Theme-white/180.png")])
+
+    def test_unmarked_header_logo_without_other_name(self):
+        html = page(body='<header><img src="/images/nsp-logo.svg"><img src="/p/partner-logo.png" alt="Partner"></header>')
+        self.assertEqual(self.cands(html), [("header_img", "https://www.krellinst.org/images/nsp-logo.svg")])
+
+    def test_redirected_homepage_host_is_own_site(self):
+        html = page('<link rel="apple-touch-icon" href="https://www.jpmorganchase.com/icon-152.png">')
+        self.assertEqual(lg.candidates(html, "https://www.jpmorganchase.com/", "careers.jpmorgan.com"),
+                         [("apple_touch", "https://www.jpmorganchase.com/icon-152.png")])
+        self.assertEqual(lg.candidates(html, "https://careers.jpmorgan.com/", "careers.jpmorgan.com"), [])
+
+    def test_cdn_prefixed_label_is_static(self):
+        self.assertTrue(lg.is_static_host("cdnbbsr.s3waas.gov.in"))
+
     def test_header_img_needs_logo_word(self):
         self.assertEqual(self.cands(page(body='<header><img src="/photo.jpg" alt="campus"></header>')), [])
 
@@ -386,6 +403,16 @@ class LogoRunTest(unittest.TestCase):
         pon.run([prow()], "fellowships", now=NOW, fetch=fetch, fetch_image=imgs, state_dir=self.dir,
                 sleep=lambda s: None, allowed=lambda u: True)
         self.assertIn("https://krellinst.org/m.json", fetch.calls)
+        self.assertEqual(self.saved()["logo"]["source"], "manifest")
+
+    def test_manifest_read_when_only_header_or_plain_icons(self):
+        html = page('<link rel="manifest" href="/m.json"><link rel="icon" href="/favicon.ico">')
+        fetch = fake_fetch({HOME: html, "https://krellinst.org/m.json": json.dumps(
+            {"icons": [{"src": "/i512.png", "sizes": "512x512"}]})})
+        imgs = fake_images({"https://krellinst.org/i512.png": ("image/png", png(512, 512))})
+        pon.run([prow()], "fellowships", now=NOW, fetch=fetch, fetch_image=imgs, state_dir=self.dir,
+                sleep=lambda s: None, allowed=lambda u: True)
+        self.assertEqual(imgs.calls, ["https://krellinst.org/i512.png"])
         self.assertEqual(self.saved()["logo"]["source"], "manifest")
 
     def test_failed_image_read_keeps_earlier_logo(self):

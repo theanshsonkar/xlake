@@ -18,11 +18,11 @@ Candidates on a homepage, in order (``candidates``; ``SOURCES``):
                  the manifest only when it is linked, on the same host, and nothing above was found)
   header_img     an ``<img>`` in the page header whose src, alt, class or id says "logo", on the same registrable
                  domain only; one whose file name or alt names the host's label first (a parent body's or
-                 government's mark often comes first in a header). The image's class or id must say "logo", or
-                 its file name or alt must name the host: a strip of sponsor logos ("acme-logo.png") is not the site's
+                 government's mark often comes first in a header). An image whose alt names someone else (a
+                 strip of sponsor logos, alt "Acme") is refused unless its class or id marks it as the logo
   plain_icon     ``<link rel=icon>`` with no declared size (``favicon-128.png``, a multi-size ``favicon.ico``): only
                  the bytes tell its size
-Never a share banner (``core.logos``), a logo for dark backgrounds ("logo-white.svg"), an aggregator, application platform or social host, and never an image on
+Never a share banner (``core.logos``), a drawn logo for dark backgrounds ("logo-white.svg"), an aggregator, application platform or social host, and never an image on
 another organisation's site: a candidate must be on the host's registrable domain or on a static/CDN host
 (``own_site``: cdn./static./assets. hosts, Webflow, Wix, WordPress, HubSpot, S3, CloudFront ...); a parent body's,
 partner's or sponsor's domain is refused even when the site declares the icon in its head. A header image must be on
@@ -64,6 +64,7 @@ MAX_BYTES = 256 * 1024  # the site: LOGO_MAX_BYTES
 MAX_CANDIDATE_READS = 2  # homepage candidates fetched per host read
 MAX_REJECTED = 6
 SOURCES = ("ld_logo", "svg_icon", "apple_touch", "sized_icon", "manifest", "header_img", "plain_icon")
+BEFORE_MANIFEST = SOURCES[:SOURCES.index("manifest")]  # with none of these on the page, the manifest is read
 LOGO_STATES = ("crisp", "none", "failed")
 S2_PREFIX = "https://www.google.com/s2/favicons"
 
@@ -100,7 +101,8 @@ def _same_site(url: str, host: str) -> bool:
 
 # Static-file and CDN hosts a site's own icons may live on (a cross-site candidate must be on one of these; any other
 # registrable domain may be another organisation's: a parent body, a partner, a sponsor).
-_CDN_LABEL = re.compile(r"(?:^|[.-])(?:cdn|static|assets?|media|img|images?|files|uploads?)(?=[.-]|\d|$)", re.I)
+_CDN_LABEL = re.compile(r"(?:^|[.-])(?:cdn[a-z0-9]*|static|assets?|media|img|images?|files|uploads?)(?=[.-]|\d|$)",
+                        re.I)
 _CDN_DOMAINS = ("website-files.com", "wixstatic.com", "wpmucdn.com", "wp.com", "cloudfront.net", "amazonaws.com",
                 "googleusercontent.com", "ctfassets.net", "imgix.net", "cloudinary.com", "squarespace-cdn.com",
                 "shopify.com", "sanity.io", "akamaized.net", "azureedge.net", "fastly.net", "b-cdn.net")
@@ -123,8 +125,7 @@ _FOR_DARK = re.compile(r"(?:^|[/_\-.])(?:white|inverse|inverted|reverse|reversed
 
 
 def usable(url: Any) -> bool:
-    """An http(s) image URL that may be a logo at all: not a share banner, a logo for dark backgrounds, an aggregator,
-    platform or social host."""
+    """An http(s) image URL that may be a logo at all: not a share banner, an aggregator, platform or social host."""
     if not isinstance(url, str) or not url.startswith(("http://", "https://")):
         return False
     host = _host(url)
@@ -132,9 +133,13 @@ def usable(url: Any) -> bool:
         return False
     if any(host == h or host.endswith("." + h) for h in _SOCIAL_HOSTS):
         return False
-    if _FOR_DARK.search(urlsplit(url).path):
-        return False
     return not logos.is_share_banner(url)
+
+
+def for_dark_background(url: str) -> bool:
+    """A drawn logo made for dark backgrounds ("logo-white.svg"): invisible on the site's light cards. App icons
+    (apple-touch, manifest, favicons) are opaque squares, so "white" there names their background, not the mark."""
+    return bool(_FOR_DARK.search(urlsplit(url).path))
 
 
 def _abs(value: Any, base: str) -> Optional[str]:
@@ -243,9 +248,12 @@ def _header_imgs(page: str, host: str, base: str) -> List[str]:
             url = _abs(src, base)
             if not url or not _same_site(url, host):
                 continue
-            names = _names_label(urlsplit(url).path.rsplit("/", 1)[-1] + " " + (a.get("alt") or ""), label)
+            alt = (a.get("alt") or "").strip()
+            names = _names_label(urlsplit(url).path.rsplit("/", 1)[-1] + " " + alt, label)
             marked = any(_LOGOISH.search(a.get(k) or "") for k in ("class", "id"))
-            if names and any(_LOGOISH.search(a.get(k) or "") for k in ("src", "alt", "data-src")) or marked:
+            logoish = any(_LOGOISH.search(a.get(k) or "") for k in ("src", "alt", "data-src"))
+            # alt naming someone else ("Amentum") marks a sponsor or partner logo, unless the image is the marked logo
+            if marked or names or (logoish and (not alt or _LOGOISH.fullmatch(re.sub(r"\W", "", alt)))):
                 out.append((0 if names else 1, len(out), url))
     # A header logo that names the host ("cdri-logo.png" on cdri.res.in) before a parent body's mark ("csir-logo.png").
     return [u for _, _, u in sorted(out)]
@@ -266,13 +274,19 @@ def candidates(page: Any, base_url: str, host: str) -> List[Tuple[str, str]]:
     found += [("sized_icon", u) for _, u in sized]
     found += [("header_img", u) for u in _header_imgs(page, host, base)]
     found += [("plain_icon", u) for rel, px, typ, u in icons if "apple" not in rel and not px]
-    return _dedupe(found, host)
+    # A homepage that redirected to another host (careers.jpmorgan.com -> jpmorganchase.com) is that site's own page.
+    return _dedupe(found, host, _host(base))
 
 
-def _dedupe(found: Iterable[Tuple[str, str]], host: str = "") -> List[Tuple[str, str]]:
+DRAWN_SOURCES = ("ld_logo", "svg_icon", "header_img")
+
+
+def _dedupe(found: Iterable[Tuple[str, str]], host: str = "", final_host: str = "") -> List[Tuple[str, str]]:
     seen, out = set(), []
     for source, url in found:
-        if url not in seen and usable(url) and (not host or own_site(url, host)):
+        if source in DRAWN_SOURCES and for_dark_background(url):
+            continue
+        if url not in seen and usable(url) and (not host or own_site(url, host) or own_site(url, final_host)):
             seen.add(url)
             out.append((source, url))
     return out
