@@ -1134,6 +1134,19 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-emjm-egei": {
+  "outcome": "found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-18",
+  "method": 2,
+  "url": "https://www.master-egei.eu/how-to-apply/"
+ },
+ "scholarship-emjm-emmir": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-31",
+  "method": 2
+ },
  "scholarship-emjm-emsex": {
   "outcome": "found",
   "checked_on": "2026-12-14",
@@ -1151,6 +1164,25 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-geotech": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-31",
+  "method": 2
+ },
+ "scholarship-emjm-ibisa": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-18",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarship-emjm-idoh-next": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-31",
   "method": 2
  },
  "scholarship-emjm-jmpmb-community": {
@@ -1172,6 +1204,12 @@
   "method": 2,
   "url": "https://www.imt-atlantique.fr/en/study/masters/emjmd/me3-4s/apply-me3-4s"
  },
+ "scholarship-emjm-minder": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-31",
+  "method": 2
+ },
  "scholarship-emjm-murcs-plus": {
   "outcome": "found",
   "checked_on": "2026-12-14",
@@ -1183,6 +1221,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-relic": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-31",
   "method": 2
  },
  "scholarship-emjm-repic": {
@@ -1212,10 +1256,10 @@
  },
  "scholarship-emjm-waves-plus": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-19",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-emjm-wocc": {
   "outcome": "not_found",
@@ -3621,6 +3665,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-the-defne-muhtar-kent-education-foundation-scholarship-at-the-university-of-edinburgh": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-31",
+  "method": 2
+ },
  "scholarship-the-sir-william-tyree-engineering-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -5679,10 +5729,10 @@
  },
  "scholarships-list-cb-1561": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-19",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-cb-1570": {
   "outcome": "not_found",
@@ -5830,6 +5880,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-cb-1688": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-31",
   "method": 2
  },
  "scholarships-list-cb-1689": {
