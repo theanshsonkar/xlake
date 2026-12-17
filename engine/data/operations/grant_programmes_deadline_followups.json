@@ -11,6 +11,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-aave-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-31",
+  "method": 2
+ },
  "grant-ai-grant": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -121,10 +127,10 @@
  },
  "grant-birac-sbiri": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-cardano-catalyst": {
   "outcome": "not_found",
@@ -676,10 +682,10 @@
  },
  "grant-wikimedia-research-fund": {
   "outcome": "blocked",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-world-cinema-fund": {
   "outcome": "not_found",
@@ -913,6 +919,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grants-list-eu-cascade-grail-open-call-genesis-1st-open-call-2b6b17b4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-31",
   "method": 2
  },
  "grants-list-hub-microsoft-research-academic-accelerating-foundation-models-research-6c00c8b4": {
