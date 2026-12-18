@@ -91,6 +91,7 @@ class PrefilterTests(unittest.TestCase):
             "https://www.example.edu/scholarships": "no_tech_word",
             "https://cs.example.edu/news/2023/scholarship": "campus_segment",
             "https://cs.example.edu/fellowship-2024": "past_year",
+            "http://chi2003.example.org/scholarship-application.html": "past_year",
             "https://cs.example.edu/about-us": "no_programme_word",
             "https://cs.example.edu/scholarship?id=3": "query",
             "https://cs.example.edu/people/fellowship": "campus_segment",
@@ -257,6 +258,128 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual((seeds, reasons["fetch_failed"]), ([], 1))
         self.assertEqual(cache["pending"][0]["tries"], 1)
         self.assertEqual(cache["judged"], {})
+
+    def test_time_budget_leaves_unread_pages_queued(self):
+        from pipeline import cc_discovery as p
+        cache = cc.empty_cache()
+        cache["pending"] = [{"url": "https://cs.x{}.edu/reu".format(i), "c": "research"} for i in range(3)]
+        reads = []
+
+        class Reader:
+            def read(self, url):
+                reads.append(url)
+                return "failed", "", url
+
+        _seeds, reasons, _audit = p.verify(cache, "C", Reader(), 10, TODAY, stop=lambda: len(reads) >= 1)
+        self.assertEqual((len(reads), reasons["time_budget_left_queued"]), (1, 2))
+        self.assertEqual(len(cache["pending"]), 3)
+        self.assertEqual(sorted(int(p.get("tries", 0)) for p in cache["pending"]), [0, 0, 1])
+
+
+class ReviewRuleTests(unittest.TestCase):
+    """Rules drawn from the 2026-12-16 owner review of the first Common Crawl seeds (short neutral fixtures)."""
+
+    def test_new_routes(self):
+        cases = {
+            "https://research.example.com/ai-residency/": "fellowships",
+            "https://cs.example.edu/summer-of-code": "open_source",
+            "https://cs.example.edu/open-source-program-office/open-source-fellowships": "open_source",
+            "https://engineering.example.ac.in/startup-incubation-programme": "startup_founder",
+            "https://ai.example.org/compute-grants": "grants",
+        }
+        for url, category in cases.items():
+            self.assertEqual(cc.prefilter(url), (category, ""), url)
+        # A medical residency is never a programme lead.
+        self.assertIsNone(cc.prefilter("https://med.example.edu/surgery-residency")[0])
+
+    def test_tech_organisation_host_is_a_tech_word(self):
+        self.assertTrue(cc.has_tech_word("https://research.google/fellowship"))
+        self.assertTrue(cc.has_tech_word("https://fellowship.mlh.io/"))
+
+    def test_url_abbreviation_alone_is_not_tech(self):
+        # "csc" (a scholarship commission) and "coe" (a college of education) in a URL; the page names no tech field.
+        text = "Scholarships for a master's course in tropical medicine and public health. Apply by the deadline."
+        self.assertEqual(cc.tech_reason("Commonwealth Shared Scholarships", "",
+                                        "https://x.ac.uk/funding/csc-scholarship", text), "not_tech_none")
+        general = ("Interns come from business, design, nursing, education and engineering diplomas: "
+                   "electronics, aerospace and robotics among them.")
+        self.assertTrue(cc.tech_reason("Student Internship Programme", "", "https://x.edu.sg/eng/internship-programme",
+                                       general).startswith("not_tech_"))
+        self.assertEqual(cc.tech_reason("Summer Research in Computer Science", "", "https://cs.x.edu/a", ""), "")
+
+    def test_organiser_must_be_a_name(self):
+        self.assertEqual(cc.organiser_reason("ncsu.edu"), "no_organiser")
+        self.assertEqual(cc.organiser_reason(""), "no_organiser")
+        self.assertEqual(cc.organiser_reason("Purdue University"), "")
+        text = "Example University is proud to offer six scholarships."
+        self.assertEqual(cc.institution_in_text(text, "https://www.example.ac.uk/funding/x"), "Example University")
+        self.assertEqual(cc.institution_in_text("The University of Strathclyde offers", "https://strathclyde.ac.uk/a"),
+                         "University of Strathclyde")
+        self.assertEqual(cc.institution_in_text("GTRI offers", "https://gtri.gatech.edu/a"), "")
+        self.assertEqual(cc.organiser_name("Scholarships", "", "https://www.example.ac.uk/x", text),
+                         "Example University")
+
+    def test_queue_order_tech_then_india_then_us(self):
+        region = {"x.ac.in": "India", "x.edu": "US", "x.ac.uk": "UK"}
+        items = [{"url": u, "c": "research"} for u in (
+            "https://x.ac.uk/cs/summer-research", "https://x.edu/physics/summer-research",
+            "https://x.edu/cs/summer-research", "https://x.ac.in/cs/summer-research",
+            "https://x.ac.in/maths/summer-research")]
+        order = [i["url"] for i in cc.queue_order(items, lambda u: region[cc.host_of(u)])]
+        # Every host's best page first (tech, then India, the US, the world); then every host's second page.
+        self.assertEqual(order, ["https://x.ac.in/cs/summer-research", "https://x.edu/cs/summer-research",
+                                 "https://x.ac.uk/cs/summer-research", "https://x.ac.in/maths/summer-research",
+                                 "https://x.edu/physics/summer-research"])
+        self.assertEqual(cc.take_pending({"pending": items}, 1, lambda u: region[cc.host_of(u)])[0]["url"],
+                         "https://x.ac.in/cs/summer-research")
+        self.assertEqual(cc.priority("https://x.edu/engineering/reu", "US"), (1, 1))
+        self.assertEqual(cc.priority("https://ai.x.org/fellowship", None), (0, 2))
+
+    def test_upgrade_restarts_scan_and_reroutes_queue(self):
+        cache = cc.normalise_cache({"crawl": "C", "progress": {"C": {"edu": "done"}},
+                                    "pending": [{"url": "https://cs.x.edu/reu", "c": "research"},
+                                                {"url": "https://cs.x.edu/news/reu", "c": "research"}],
+                                    "judged": {"cs.x.edu/a": {"v": "reject"}}})
+        self.assertTrue(cc.upgrade(cache))
+        self.assertEqual(cache["progress"], {})
+        self.assertEqual([p["url"] for p in cache["pending"]], ["https://cs.x.edu/reu"])
+        self.assertEqual(cache["judged"], {"cs.x.edu/a": {"v": "reject"}})  # verdicts kept
+        self.assertFalse(cc.upgrade(cache))  # once per version
+
+    def test_target_order(self):
+        self.assertEqual(cc.target_order(["b.org", "x.gov", "y.in", "ai.example.com", "mlh.io"]),
+                         ["ai.example.com", "mlh.io", "y.in", "x.gov", "b.org"])
+
+    def test_targets_for_scans_india_and_tech_first(self):
+        from pipeline import cc_discovery as p
+        targets = p.targets_for(["https://research.google.com/fellowship", "https://www.foundation.org/award",
+                                 "https://cs.x.edu/reu", "https://scheme.gov.in/a"])
+        self.assertEqual(targets[:5], ["ac.in", "edu.in", "res.in", "gov.in", "nic.in"])
+        self.assertLess(targets.index("google.com"), targets.index("edu"))
+        self.assertLess(targets.index("google.com"), targets.index("research.google.com"))  # a domain before its hosts
+        self.assertLess(targets.index("edu"), targets.index("foundation.org"))
+        self.assertNotIn("x.edu", targets)  # under a suffix scanned whole
+
+    def test_scan_reads_hosts_of_a_domain_too_big_to_read_whole(self):
+        from pipeline import cc_discovery as p
+        blocks = [("com,big)/{:04d}".format(i), "cdx-0.gz", i * 10, 10) for i in range(50)]
+        blocks += [("com,big,research)/a", "cdx-0.gz", 500, 10), ("com,small)/", "cdx-0.gz", 510, 10),
+                   ("com,small,www)/", "cdx-0.gz", 520, 10), ("com,zz)/", "cdx-0.gz", 530, 10)]
+        reads = []
+
+        def get(url, offset, length):
+            reads.append(offset)
+            return gzip.compress(b"")
+
+        cache = cc.empty_cache()
+        stats = p.scan(cache, "C", blocks, ["big.com", "small.com", "research.big.com", "www.small.com"], get, 50, 4,
+                       set(), TODAY, sleep=lambda s: None, out=lambda s: None)
+        progress = cache["progress"]["C"]
+        self.assertEqual(progress["big.com"], "too_big")
+        self.assertEqual(stats["per_target"]["big.com"]["skipped"], "too_big")
+        self.assertEqual(progress["research.big.com"], "done")
+        self.assertEqual(progress["www.small.com"], "done")  # read with its whole domain, not again
+        self.assertEqual(stats["requests"], 2)  # small.com once, research.big.com once
 
 
 if __name__ == "__main__":

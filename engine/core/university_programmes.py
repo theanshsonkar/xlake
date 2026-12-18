@@ -24,14 +24,16 @@ from __future__ import annotations
 
 import re
 import urllib.parse
-from datetime import date
+from datetime import date, timedelta
 from html.parser import HTMLParser
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from categories.stem import is_vacancy_text
+from core import opportunity_text
 from core.official_link import registrable
 from core.seed_filters import (DATE_PATH, EXCLUDED_EXT, EXCLUDED_SEGMENTS, HACKATHON, LAST_SEGMENT_NOISE,
                                NOISE_SUBSTR)
+from core import seed_filters
 
 # ----------------------------------------------------------------------------------------------- page parsing
 _VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
@@ -170,8 +172,10 @@ CAMPUS_SEGMENTS = frozenset({
     "work-study", "loans", "loan", "external-scholarships", "outside-scholarships", "external-awards",
     "external-funding", "other-scholarships", "scholarship-search", "search", "database", "list", "a-z",
 })
+# A medical residency, never an AI or research residency ("ai-residency", "AI Residency Program").
+RESIDENCY = r"(?<!ai[-_ ])(?<!ml[-_ ])(?<!research[-_ ])(?<!software[-_ ])(?<!engineering[-_ ])residency"
 CAMPUS_WORDS = re.compile(r"(?:^|[-_])(?:current|continuing|returning|alumni|donor|donors|giving|endowed|endowment|"
-                          r"faculty|staff|employees?|postdocs?|postdoctoral|residency|clinical|recipients?|awardees?|"
+                          r"faculty|staff|employees?|postdocs?|postdoctoral|" + RESIDENCY + r"|clinical|recipients?|awardees?|"
                           r"winners?|announce[ds]?|named|memorial-fund|stewardship|thank|external|outside|"
                           r"teaching|digital-scholarship|scholarly|commons|internal|nominat\w*|news|press|pressroom|wire|blogs?|"
                           r"tax|taxation|taxinformation|glossary|contact|contact-us|disclosure|consumer-disclosure)(?:$|[-_])", re.I)
@@ -273,11 +277,11 @@ PROGRAMME_NAME = re.compile(
 BAD_NAME = re.compile(
     r"\b(?:winners?|recipients?|awardees?|announce[ds]?|announcing|congratulat\w*|news|story|stories|alumni|"
     r"donors?|donate|donating|giving|give|endow\w*|establish(?:ed|ing)?|gift|stewardship|thank\w*|"
-    r"faculty|staff|employees?|post-?doc\w*|post-doctoral|clinical|residency|residents?|teaching fellow\w*|"
+    r"faculty|staff|employees?|post-?doc\w*|post-doctoral|clinical|" + RESIDENCY + r"|residents?|teaching fellow\w*|"
     r"polic(?:y|ies)|reports?|minutes|committee|handbook|faqs?|frequently asked|terms and conditions|"
     r"forms?|search|directory|database|list of|lists|a-z|external|outside|other scholarships|"
     r"opportunities|current|continuing|returning|existing|enrolled|meet (?:our|the)|profiles?|"
-    r"past|previous|archived?|results?|selected|shortlist\w*|merit list|tuition|loans?|work[- ]study|"
+    r"past|previous|archived?|results?|selected|shortlist\w*|merit list|tuition|loans?|work[- ]study|financial aid|"
     r"jobs?|careers?|vacanc\w*|recruitment|positions?|hiring|events?|webinars?|workshop|seminar|conference|"
     r"error|not found|page not found|access denied|log ?in|sign ?in)\b", re.I)
 # Words that never identify one programme on a university site.
@@ -295,6 +299,10 @@ various range research coursework level
 """.split())
 # A hub page ("Scholarships for international students", "Merit scholarships") lists many awards: it is not one
 # programme, and its row could carry no single deadline. Audience and level words are generic for that reason.
+# A name ending in a plural programme noun lists a school's options ("Summer Research Programmes", "Internship
+# Programs"): there "summer" and "internship" are generic too ("Summer Research Scholarship" stays one programme).
+PLURAL_HUB_NOUN = re.compile(r"\b(?:programs|programmes|internships|schemes|opportunities)\s*$", re.I)
+PLURAL_HUB_WORDS = frozenset({"summer", "internship", "internships", "opportunities", "schemes"})
 
 
 def programme_name(title: str, h1: str, org: str) -> str:
@@ -317,8 +325,9 @@ def org_words(org: str) -> set:
 
 def _distinctive(name: str, org: str) -> List[str]:
     own = org_words(org)
+    hub = PLURAL_HUB_WORDS if PLURAL_HUB_NOUN.search(name) else frozenset()
     return [w for w in re.findall(r"[a-z0-9]+", name.lower())
-            if w not in GENERIC_NAME_WORDS and w not in own and not w.isdigit() and len(w) > 1]
+            if w not in GENERIC_NAME_WORDS and w not in hub and w not in own and not w.isdigit() and len(w) > 1]
 
 
 CLINICAL_NAME = re.compile(
@@ -326,7 +335,8 @@ CLINICAL_NAME = re.compile(
     r"ophthalm\w*|glaucoma|retina|cornea|spine|trauma|fetal|foetal|otology|rhinology|neonat\w*|critical care|"
     r"intensive care|emergency medicine|dermatolog\w*|psychiatr\w*|urolog\w*|nephrolog\w*|gastroenterolog\w*|"
     r"endocrinolog\w*|rheumatolog\w*|neurolog\w*|haematolog\w*|hematolog\w*|obstetric\w*|gyn(?:a)?ecolog\w*|"
-    r"paediatric\w*|pediatric\w*|geriatric\w*|palliative|clinical|residency|endoscop\w*|laparoscop\w*)\b", re.I)
+    r"paediatric\w*|pediatric\w*|geriatric\w*|palliative|clinical|" + RESIDENCY + r"|endoscop\w*|laparoscop\w*)\b",
+    re.I)
 GUIDE_NAME = re.compile(r"\b(?:tips?|how to|guide|guidance|writing|references?|referees?|preparing|steps?|"
                         r"checklist|eligibility|instructions|templates?|sample|essay|interview|calculator|"
                         r"finder|explorer|overview|introduction|welcome|contacts?|enquir\w*|apply now|applying|understanding|"
@@ -373,8 +383,10 @@ EXTERNAL_CUES = [re.compile(p, re.I) for p in (
     r"\b(?:offer (?:of admission|holders?)|(?:conditional|unconditional) offer|apply(?:ing)? for admission|"
     r"admission application|when you apply (?:to|for))\b",
     r"\bvisiting (?:students?|research (?:students?|interns?)|undergraduates?) (?:program(?:me)?|scheme|from)\b",
+    # "students from any university", never "students in any field within the College of Engineering"
     r"\bopen to (?:all )?(?:undergraduate|graduate|postgraduate|ph\.?d\.?|master'?s|bachelor'?s|engineering|science) "
-    r"students (?:from|of|in|at|across) (?:any|all|other|india|the|recogni)",
+    r"students (?:from|of|in|at|across) (?:(?:any|all|other) (?:\w+ ){0,2}(?:universit|institut|college|school|"
+    r"countr|state)|india|the (?:country|world|globe|us|usa|uk|united)|recogni)",
 )]
 INTERNAL_CUES = [re.compile(p, re.I) for p in (
     r"\b(?:only|exclusively) (?:open|available) to (?:current|continuing|enrolled|registered|existing)",
@@ -389,7 +401,7 @@ INTERNAL_CUES = [re.compile(p, re.I) for p in (
     r"(?:portal|account|system)|sign in with your (?:university|student|campus))\b",
     r"\b(?:faculty|staff|employees?) (?:members? )?(?:are|is) eligible\b",
     r"\bfor (?:faculty|staff|employees) (?:members?|only)\b",
-    r"\b(?:PGY|ACGME|residency program(?:me)?|board[- ](?:certified|eligible))\b",
+    r"\b(?:PGY|ACGME|" + RESIDENCY + r" program(?:me)?|board[- ](?:certified|eligible))\b",
     r"\bnominees?\b|\bnominated\b|\bnomination (?:is|are) (?:required|made|submitted)",
     r"\b(?:on|upon) the recommendation of (?:the |their |your )?(?:faculty|department|school|program|graduate)",
     r"\b(?:no|not a) (?:separate |direct )?application(?:s)? (?:is |are )?(?:required|necessary|accepted)\b"
@@ -403,7 +415,18 @@ INTERNAL_CUES = [re.compile(p, re.I) for p in (
     r"\balumni who have (?:completed|graduated|studied)\b|\b(?:students|graduates) or alumni\b|"
     r"\bfinal[- ]year (?:\w+ ){1,4}students\b",
     r"\bas part of (?:their|your) (?:\w+ )?(?:program(?:me)?|degree|course)\b(?! at (?:their|your) home)",
+    r"\balready (?:enrolled|registered)\b",
 )]
+# The institution's own students named on its own page ("UIC students", "graduate students at Cornell University",
+# "Master of Cyber Security students"): weaker than an internal cue, so any external cue on the same page wins
+# ("incoming first-year students ... four years as Bucknell students"). ``{own}`` is the site's own name
+# (``own_name``).
+_OWN_LEVEL = r"(?:(?:undergraduate|graduate|postgraduate|doctoral|ph\.?d\.?|master'?s|engineering|science|current|first[- ]year) )"
+OWN_STUDENT_CUES = (
+    r"\b{own}(?:['’]s)? (?:(?!and |or )\w+ )?" + _OWN_LEVEL + r"?(?:students?|undergraduates?|interns|alumni)\b",
+    r"\b(?:students?|undergraduates?|interns) (?:at|of) (?:the )?{own}\b",
+    r"\b(?:master|bachelor|doctor)(?:['’]?s)? of (?:[\w&]+ ){1,4}students (?:have|are|may|can|will|who)\b",
+)
 # A news story or announcement about past awardees, not the programme's own page.
 NEWS_TEXT = re.compile(r"\b(?:congratulat\w*|we are (?:very )?(?:pleased|delighted|proud) to (?:announce|extend|share)|"
                        r"has been awarded|have been awarded|was awarded|were awarded|recently awarded|"
@@ -418,9 +441,30 @@ STUDENT_CUE = re.compile(r"\b(?:students?|undergraduates?|graduates?|ph\.?d|doct
                          r"degree|b\.?tech|m\.?tech|m\.?sc|b\.?sc|interns?)\b", re.I)
 
 
-def audience(main: str, org: str = "") -> Tuple[str, str]:
+def own_name(url: str) -> str:
+    """The site's own short name as its pages write it: the first label of its domain (``engineering.uic.edu`` ->
+    ``uic``, ``kicnano.cornell.edu`` -> ``cornell``), or '' when that is a single letter."""
+    host = (urllib.parse.urlsplit(url or "").hostname or "").lower()
+    label = site_domain(host).split(".")[0] if host else ""
+    return label if len(label) >= 2 else ""
+
+
+def own_students(main: str, url: str) -> str:
+    """The phrase that names the site's own students (``OWN_STUDENT_CUES``), or ''."""
+    own = own_name(url)
+    for cue in OWN_STUDENT_CUES:
+        if "{own}" in cue and not own:
+            continue
+        m = re.search(cue.replace("{own}", re.escape(own)), main or "", re.I)
+        if m:
+            return m.group(0)
+    return ""
+
+
+def audience(main: str, org: str = "", url: str = "") -> Tuple[str, str]:
     """('external' | 'internal' | 'unknown', the deciding phrase). Any internal cue vetoes. An external cue that
-    names the institution itself ("students from other Harvard schools") is about its own students: not external."""
+    names the institution itself ("students from other Harvard schools") is about its own students: not external.
+    With the page's ``url``, a page with no external cue that names the site's own students is internal."""
     for rx in INTERNAL_CUES:
         m = rx.search(main or "")
         if m:
@@ -436,6 +480,9 @@ def audience(main: str, org: str = "") -> Tuple[str, str]:
     m = WEAK_EXTERNAL.search(main or "")
     if m and FUTURE_CONTEXT.search(main or ""):
         return "external", m.group(0)
+    own = own_students(main, url) if url else ""
+    if own:
+        return "internal", own
     return "unknown", ""
 
 
@@ -471,9 +518,45 @@ def category_for(name: str) -> str:
     return "scholarships"
 
 
+_MONTH_YEAR = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,? ((?:19|20)\d\d)\b", re.I)
+_MONTH_NUM = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+_COPYRIGHT = re.compile(r"(?:©|\(c\)|copyright)\s*(?:19|20)\d\d(?:\s*[-–]\s*(?:19|20)\d\d)?", re.I)
+# Page metadata, not the programme's cycle: "Last updated Mar 24, 2026", "Published 3 May 2025".
+_PAGE_DATE = re.compile(r"\b(?:last\s+)?(?:updated|modified|reviewed|published|posted)\b[^.\n]{0,25}", re.I)
+
+
+def _month_end(year: int, month: int) -> date:
+    return date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)
+
+
+def cycle_over(main: str, today: Optional[date] = None) -> str:
+    """The latest dated mention of a page whose every dated mention is over, else ''. A dated mention is a full
+    date with its year ("August 3, 2026"), a month with a year ("September 2025") or a season with a year ("Summer
+    2026", over at the season's end). A page that names a later year anywhere ("2027 pre-application"), or has no
+    dated mention at all, is never over: only a page that describes nothing but a finished cycle is."""
+    today = today or date.today()
+    text = _PAGE_DATE.sub(" ", _COPYRIGHT.sub(" ", seed_filters._without_founding_years(main or "")))
+    if any(int(y) > today.year for y in re.findall(r"\b((?:19|20)\d\d)\b", text)):
+        return ""
+    ends: List[Tuple[date, str]] = []
+    for d in opportunity_text.parse_dates(text):
+        if not d.get("inferred") and re.search(r"(?:19|20)\d\d", d.get("quote", "")):
+            ends.append((d["end"], d["quote"].strip()))
+    for m in _MONTH_YEAR.finditer(text):
+        ends.append((_month_end(int(m.group(2)), _MONTH_NUM[m.group(1).lower()[:3]]), m.group(0)))
+    for m in seed_filters._SEASON_YEAR.finditer(text):
+        season, year = (m.group(1) or m.group(4)).lower(), int(m.group(2) or m.group(3))
+        end_month, add = seed_filters._SEASON_END[season]
+        ends.append((_month_end(year + add, end_month), m.group(0)))
+    if not ends or any(end >= today for end, _q in ends):
+        return ""
+    return max(ends)[1]
+
+
 def content_verdict(main: str, today: Optional[date] = None) -> Dict[str, str]:
     """{reason[, quote]} of a programme page's main text: an applicant cue and a student cue, and not a discontinued
-    programme, a news story or a dated story. reason '' when the text passes. Shared with ``core.cc_discovery``."""
+    programme, a news story, a dated story or a finished cycle (``cycle_over``). reason '' when the text passes.
+    Shared with ``core.cc_discovery``."""
     if not APPLICANT_CUE.search(main):
         return {"reason": "no_applicant_cue"}
     if not STUDENT_CUE.search(main):
@@ -487,6 +570,9 @@ def content_verdict(main: str, today: Optional[date] = None) -> Dict[str, str]:
     m = DATED.search(main[:400])
     if m and int(m.group(1) or m.group(2)) < (today or date.today()).year - 1:
         return {"reason": "dated_story", "quote": m.group(0)}
+    over = cycle_over(main, today)
+    if over:
+        return {"reason": "past_cycle", "quote": over}
     return {"reason": ""}
 
 

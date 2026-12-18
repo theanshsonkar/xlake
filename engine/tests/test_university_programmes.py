@@ -178,7 +178,7 @@ class NameGateTests(unittest.TestCase):
     def test_generic_and_bad_names(self):
         org = "Example University"
         self.assertEqual(up.name_reason("Scholarships", org), "generic_name")
-        self.assertEqual(up.name_reason("Example University Scholarships and Financial Aid", org), "generic_name")
+        self.assertEqual(up.name_reason("Example University Scholarships and Financial Aid", org), "bad_name")
         self.assertEqual(up.name_reason("Scholarships for Current Students", org), "bad_name")
         self.assertEqual(up.name_reason("Postdoctoral Fellowships", org), "bad_name")
         self.assertEqual(up.name_reason("External Scholarships", org), "bad_name")
@@ -226,6 +226,68 @@ class NameGateTests(unittest.TestCase):
         self.assertEqual(up.category_for("Visiting Students Research Programme"), "research")
         self.assertEqual(up.category_for("Knight Graduate Fellowship"), "fellowships")
         self.assertEqual(up.category_for("Vice-Chancellor's International Scholarship"), "scholarships")
+
+
+class ReviewRuleTests(unittest.TestCase):
+    """Shared rules drawn from the 2026-12-16 review of Common Crawl seeds (short neutral fixtures)."""
+
+    def test_own_students_are_internal_without_an_external_cue(self):
+        cases = {
+            "https://engineering.uic.edu/internship-program": "One of many avenues UIC students can take to paid work.",
+            "https://kicnano.cornell.edu/fellowships": "Two fellowships for graduate students at Cornell University.",
+            "https://cyber.uq.edu.au/internship": "Master of Cyber Security students have the opportunity to apply.",
+        }
+        for url, text in cases.items():
+            self.assertEqual(up.audience(text, "", url)[0], "internal", url)
+        # Without the page's URL the rule cannot name the site, as before.
+        self.assertEqual(up.audience(cases["https://engineering.uic.edu/internship-program"], "")[0], "unknown")
+        # An external cue on the same page wins ("incoming ... students", then "as Example students").
+        both = "The programme welcomes incoming first-year students, who later continue as Bucknell students."
+        self.assertEqual(up.audience(both, "", "https://www.bucknell.edu/stem-scholars")[0], "external")
+        # "and" never joins the site's name to a student word ("Cranfield and Alumni").
+        self.assertEqual(up.own_students("Contact Cranfield and alumni services.", "https://cranfield.ac.uk/a"), "")
+
+    def test_already_enrolled_is_internal(self):
+        text = "To be eligible, students must be already enrolled or admitted to the doctoral program."
+        self.assertEqual(up.audience(text, "")[0], "internal")
+
+    def test_any_field_within_the_college_is_not_external(self):
+        text = "The fellowship is open to graduate students in any field within the College of Engineering."
+        self.assertEqual(up.audience(text, "")[0], "unknown")
+        text = "The fellowship is open to graduate students from any accredited university in the country."
+        self.assertEqual(up.audience(text, "")[0], "external")
+
+    def test_cycle_over(self):
+        today = date(2026, 12, 18)
+        self.assertTrue(up.cycle_over("Five interns took part in summer 2026; the final session was on "
+                                      "August 3, 2026.", today))
+        self.assertTrue(up.cycle_over("Deadline: June 1, 2024. Program dates: Summer 2025.", today))
+        self.assertTrue(up.cycle_over("Awards for students starting in September 2025.", today))
+        self.assertEqual(up.cycle_over("Apply by February 15, 2027 for the summer programme.", today), "")
+        self.assertEqual(up.cycle_over("Summer 2026 dates were June 1 - July 30. The 2027 call opens in April.",
+                                       today), "")  # a later year named: the next cycle is coming
+        self.assertEqual(up.cycle_over("Applications open each January.", today), "")  # no dated mention
+        self.assertEqual(up.cycle_over("Last updated Mar 24, 2025. Apply each spring. © 2025 Example", today), "")
+        self.assertEqual(up.cycle_over("Winter 2026 school", today), "")  # winter 2026 runs into 2027
+
+    def test_past_cycle_page_is_refused(self):
+        main = "Undergraduate students may apply. The application deadline was 31 May 2026."
+        self.assertEqual(up.content_verdict(main, date(2026, 12, 18))["reason"], "past_cycle")
+        self.assertEqual(up.content_verdict(main, date(2026, 5, 1))["reason"], "")
+
+    def test_plural_hub_names_are_generic(self):
+        for name in ("Summer Research Programmes", "Internship Programs", "Summer Internships"):
+            self.assertEqual(up.name_reason(name, "Example University"), "generic_name", name)
+        for name in ("Summer Research Scholarship", "Cyber Security Internship Program",
+                     "High School Summer Internship"):
+            self.assertEqual(up.name_reason(name, "Example University"), "", name)
+        self.assertEqual(up.name_reason("MS in Data Science Scholarships and Financial Aid", "X"), "bad_name")
+
+    def test_ai_residency_is_not_a_medical_residency(self):
+        self.assertEqual(up.name_reason("AI Residency Program", "Example Labs"), "")
+        self.assertEqual(up.name_reason("Surgery Residency", "Example University"), "bad_name")
+        self.assertNotEqual(up.url_reason("https://x.edu/eecs/ai-residency", "x.edu"), "campus_word")
+        self.assertEqual(up.url_reason("https://x.edu/med/family-residency", "x.edu"), "campus_word")
 
 
 class AudienceTests(unittest.TestCase):

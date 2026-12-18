@@ -16,7 +16,7 @@ on:
         description: "Category whose queued pages are judged (the index scan always queues every category)"
         required: false
         type: choice
-        options: [all, research, internship_programmes, community, fellowships, scholarships]
+        options: [all, open_source, startup_founder, research, internship_programmes, community, fellowships, scholarships, grants]
         default: all
       max_fetches:
         description: "Page reads this run (robots, >= 2 s per host)"
@@ -26,6 +26,10 @@ on:
         description: "Index byte-range reads this run (<= ~7 MB each, 1.5 s apart)"
         required: false
         default: "160"
+      max_minutes:
+        description: "Stop reading pages after this many minutes (unread pages stay queued)"
+        required: false
+        default: "60"
 
 concurrency:
   group: xlake-cc-discovery
@@ -57,6 +61,7 @@ jobs:
           set -euo pipefail
           ARGS="--category ${{ inputs.category || 'all' }} --max-fetches ${{ inputs.max_fetches || '600' }}"
           ARGS="$ARGS --max-index-requests ${{ inputs.max_index_requests || '160' }}"
+          ARGS="$ARGS --max-minutes ${{ inputs.max_minutes || '60' }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python3 -u -m pipeline.cc_discovery $ARGS | tee "$RUNNER_TEMP/cc.log"
           if grep -q "index_read_failed\|index_unreadable" "$RUNNER_TEMP/cc.log"; then
@@ -69,10 +74,9 @@ jobs:
           git config user.name  "opportunity-lake-bot"
           git config user.email "bot@users.noreply.github.com"
           TMP=$(mktemp -d)
-          FILES="cc_discovery_cache.json"
-          for c in research internship_programmes community fellowships scholarships; do
-            FILES="$FILES generated_seeds/cc_$c.json"
-          done
+          # every seed file the run can write (core.cc_discovery.CATEGORIES), so a new category is never left uncommitted
+          SEED_FILES=$(python3 -c 'from core import cc_discovery as c; print(" ".join("generated_seeds/%s%s.json" % (c.SEED_PREFIX, k) for k in c.CATEGORIES))')
+          FILES="cc_discovery_cache.json $SEED_FILES"
           for f in $FILES; do mkdir -p "$TMP/$(dirname $f)"; [ -f "data/operations/$f" ] && cp "data/operations/$f" "$TMP/$f" || true; done
           # Seeds land on the branch the run was dispatched on: a dev branch keeps them for review before main.
           REF="${GITHUB_REF_NAME}"

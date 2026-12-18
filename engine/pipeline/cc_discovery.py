@@ -2,18 +2,21 @@
 
 Usage (from ``engine/``):
   python3 -m pipeline.cc_discovery [--category all|research|scholarships|...] [--max-fetches 600]
-      [--max-index-requests 160] [--targets edu,ac.uk,...] [--per-host 4] [--dry-run] [--samples 15]
+      [--max-index-requests 160] [--targets edu,ac.uk,...] [--per-host 4] [--max-minutes 0] [--dry-run]
+      [--samples 15]
 
 1. Index (``core.cc_discovery``): the latest crawl's ``cluster.idx`` (one download per crawl, kept in
    ``data/raw/cc_cluster/``, not committed) gives the blocks of each target's SURT range; the blocks are read
    with byte-range requests from data.commoncrawl.org (at least 1.5 s apart, at most ``--max-index-requests``
-   per run). Targets: the academic suffixes (``*.edu``, ``*.ac.uk``, ``*.ac.in``, ...) whole, then every
-   organisation domain our seeds already use (smallest first; a domain over ``MAX_DOMAIN_BLOCKS`` blocks is left
-   out). A target's progress is kept per crawl, so a run that hits the budget resumes where it stopped.
+   per run). Targets (``targets_for``): India's academic and government suffixes whole, the tech organisations'
+   domains, the other academic suffixes (``*.edu``, ``*.ac.uk``, ...) whole, then every other organisation domain
+   our seeds and benchmarks use (a domain over ``MAX_DOMAIN_BLOCKS`` blocks is replaced by its seed hosts). A
+   target's progress is kept per crawl, so a run that hits the budget resumes where it stopped.
 2. Pre-filter (no fetch): ``core.cc_discovery.prefilter`` (programme word -> category, tech word, no past year,
    not news/blog/event/file/login/people/campus-only). Pages any seed already reads are dropped (host + path),
    at most ``--per-host`` per host, and the rest join the cache's queue.
-3. Verify: queued pages (spread over hosts) are read with ``core.webfetch.fetch_page`` (XlakeBot UA, robots,
+3. Verify: queued pages (``core.cc_discovery.queue_order``: spread over hosts, tech first, then India, the US,
+   the world) are read with ``core.webfetch.fetch_page`` (XlakeBot UA, robots,
    >= 2 s per host, ``PoliteReader``) and must pass ``hub_seeds.admit_candidate`` (the shared admission gate),
    ``core.cc_discovery.tech_reason`` and, on an academic host, the university crawler's audience gate
    (``university_programmes.audience``): no internal cue, and for scholarships and fellowships an external one.
@@ -145,16 +148,38 @@ def known_seeds(seeds_dir: str) -> List[Tuple[str, str]]:
     return seeds
 
 
+def benchmark_urls() -> List[str]:
+    """Official URLs of the coverage benchmarks (``data/benchmarks/<region>.json``): organisers we must cover,
+    used only as scan targets (a benchmark item is not a seed, so it never dedupes a candidate)."""
+    urls: List[str] = []
+    for path in sorted(glob.glob(os.path.join(ENGINE_ROOT, "data", "benchmarks", "*.json"))):
+        data = _read_json(path, {})
+        items = data.get("items", []) if isinstance(data, dict) else []
+        urls += [str(i["official_url"]) for i in items if isinstance(i, dict) and i.get("official_url")]
+    return urls
+
+
 def targets_for(known_urls: List[str], only: Optional[List[str]] = None) -> List[str]:
-    """Academic suffixes first, then the registrable domains of the seed hosts that no suffix already covers."""
+    """Scan order: India's suffixes; the tech organisations' domains and hosts (``cc.is_tech_target``); the other
+    suffixes scanned whole (``cc.SCAN_SUFFIXES``); the registrable domains of the other seed and benchmark hosts
+    that no suffix covers (``cc.target_order``: India, the US, the rest); then those hosts themselves. A host is
+    scanned only when its domain was too big to scan whole (``scan``)."""
     if only:
         return only
-    domains = set()
+    domains, hosts = set(), set()
     for url in known_urls:
         host = cc.host_of(url)
-        if host and not any(host == s or host.endswith("." + s) for s in cc.ACADEMIC_SUFFIXES):
-            domains.add(up.site_domain(host))
-    return list(cc.ACADEMIC_SUFFIXES) + sorted(d for d in domains if "." in d)
+        if host and not any(host == s or host.endswith("." + s) for s in cc.SCAN_SUFFIXES):
+            domain = up.site_domain(host)
+            domains.add(domain)
+            if host != domain:
+                hosts.add(host)
+    domains = {d for d in domains if "." in d}
+    tech = (cc.target_order(d for d in domains if cc.is_tech_target(d))
+            + cc.target_order(h for h in hosts if cc.is_tech_target(h)))  # a domain before its own hosts
+    india = [s for s in cc.SCAN_SUFFIXES if s.endswith(".in")]
+    return (india + tech + [s for s in cc.SCAN_SUFFIXES if s not in india]
+            + cc.target_order(domains - set(tech)) + cc.target_order(hosts - set(tech)))
 
 
 # --------------------------------------------------------------------------- index scan
@@ -171,10 +196,14 @@ def scan(cache: Dict[str, Any], crawl: str, blocks: List[Tuple[str, str, int, in
     for target in targets:
         start, end = cc.surt_range(target)
         first, last = cc.blocks_for(keys, start, end)
-        if progress.get(target) == "done":
+        if progress.get(target) in ("done", "too_big"):
             continue
-        if max_domain_blocks is not None and target not in cc.ACADEMIC_SUFFIXES and last - first > max_domain_blocks:
-            progress[target] = "done"
+        domain = up.site_domain(target)
+        if domain != target and progress.get(domain) == "done":
+            progress[target] = "done"  # read with its whole domain
+            continue
+        if max_domain_blocks is not None and target not in cc.SCAN_SUFFIXES and last - first > max_domain_blocks:
+            progress[target] = "too_big"  # its seed hosts are scanned one by one instead
             stats["per_target"][target] = {"skipped": "too_big", "blocks": last - first}
             continue
         resume = progress.get(target) if isinstance(progress.get(target), int) else first
@@ -242,20 +271,24 @@ def judge(html: str, url: str, final_url: str, category: str,
             return False, "redirect_" + why, "", ""
     fields = hub_seeds._admission_page_fields(html)
     page = up.parse_page(html)
-    organiser = cc.organiser_name(fields.title, fields.og_site_name, final_url or url)
+    organiser = cc.organiser_name(fields.title, fields.og_site_name, final_url or url, page["main"])
     name, why = cc.page_name(page["title"], page["h1"], organiser, admit_name, category)
+    if why:
+        return False, why, "", ""
+    why = cc.organiser_reason(organiser)
     if why:
         return False, why, "", ""
     content = up.content_verdict(page["main"], today)
     if content["reason"]:
         return False, content["reason"], "", ""
-    why = cc.tech_reason(name, fields.title, url, page["main"])
+    why = cc.tech_reason(name, fields.title, url, page["main"], organiser, category)
     if why:
         return False, why, "", ""
     if up.is_academic(url):
-        # On a university site an internal cue (current students only, nomination) always vetoes; scholarships and
-        # fellowships there must also name an external audience (most are awards for the university's own students).
-        kind, _quote = up.audience(page["main"], organiser)
+        # On a university site an internal cue (current students only, nomination, the site's own students named
+        # with no external cue) always vetoes; scholarships and fellowships there must also name an external
+        # audience (most are awards for the university's own students).
+        kind, _quote = up.audience(page["main"], organiser, url)
         if up.audience_vetoes(kind, category):
             return False, "audience_" + kind, "", ""
     return True, "admitted", name, organiser
@@ -267,17 +300,23 @@ def region_for(url: str) -> str:
 
 
 def verify(cache: Dict[str, Any], crawl: str, reader: PoliteReader, max_fetches: int, today: date,
-           category: str = "all", known_names: Optional[set] = None
+           category: str = "all", known_names: Optional[set] = None,
+           stop: Callable[[], bool] = lambda: False
            ) -> Tuple[List[Dict[str, Any]], Counter, List[Dict[str, str]]]:
-    """Judge up to ``max_fetches`` queued pages. Returns (new seeds, reason counts, audit rows)."""
+    """Judge up to ``max_fetches`` queued pages, until ``stop()`` (the run's time budget): pages not read then stay
+    queued as they were. Returns (new seeds, reason counts, audit rows)."""
     queue = [p for p in cache["pending"] if category == "all" or p["c"] == category]
-    picked = cc.take_pending({"pending": queue}, max_fetches)
+    picked = cc.take_pending({"pending": queue}, max_fetches, region_for)
     picked_keys = {cc.url_key(p["url"]) for p in picked}
     seeds: List[Dict[str, Any]] = []
     reasons: Counter = Counter()
     audit: List[Dict[str, str]] = []
     kept: List[Dict[str, Any]] = []
-    for item in picked:
+    for n, item in enumerate(picked):
+        if stop():
+            kept.extend(picked[n:])
+            reasons["time_budget_left_queued"] += len(picked) - n
+            break
         url, cat = item["url"], item["c"]
         kind, html, final = reader.read(url)
         if kind in ("failed", "skipped"):
@@ -329,13 +368,19 @@ def run(category: str = "all", max_fetches: int = 600, max_index_requests: int =
         targets: Optional[List[str]] = None, dry_run: bool = False, samples: int = 15,
         cache_path: str = CACHE_PATH, seeds_dir: str = SEEDS_DIR, today: Optional[date] = None,
         get: GetRange = http_range, fetch: Optional[Callable] = None, sleep: Callable[[float], None] = time.sleep,
-        out: Callable[[str], None] = print) -> Dict[str, Any]:
+        out: Callable[[str], None] = print, max_minutes: float = 0,
+        clock: Callable[[], float] = time.monotonic) -> Dict[str, Any]:
+    """One run. ``max_minutes`` (0: none) bounds the page reads, so a scheduled run always ends in time to save
+    its verdicts and queue."""
     today = today or date.today()
+    deadline = clock() + max_minutes * 60 if max_minutes > 0 else None
     cache = cc.normalise_cache(_read_json(cache_path, None))
     crawl = latest_crawl(cache)
     if not crawl:
         out("cc_discovery outcome=failed reason=no_crawl_id")
         return {"outcome": "failed"}
+    if cc.upgrade(cache):
+        out("cc_discovery rules={} scan restarts, pending={}".format(cc.RULES_VERSION, len(cache["pending"])))
     if cache["crawl"] != crawl:
         cache["progress"] = {crawl: cache["progress"].get(crawl, {})}  # a new crawl: scan every target again
         cache["crawl"] = crawl
@@ -352,15 +397,17 @@ def run(category: str = "all", max_fetches: int = 600, max_index_requests: int =
             out("cc_discovery index_unreadable crawl={} err={}".format(crawl, str(exc)[:80]))
             blocks = []
         if blocks:
-            stats = scan(cache, crawl, blocks, targets_for(known, targets), get, max_index_requests, per_host,
+            stats = scan(cache, crawl, blocks, targets_for(known + benchmark_urls(), targets), get,
+                         max_index_requests, per_host,
                          known_keys, today, sleep, out,
                          None if targets else MAX_DOMAIN_BLOCKS)
     if fetch is None:
         from core import webfetch
         fetch = webfetch.fetch_page
     reader = PoliteReader(fetch, fp.Budget(max_fetches, sleep=sleep))
-    seeds, reasons, audit = verify(cache, crawl, reader, max_fetches, today, category, known_names)
-    judged = sum(n for r, n in reasons.items() if not r.startswith("fetch_"))
+    seeds, reasons, audit = verify(cache, crawl, reader, max_fetches, today, category, known_names,
+                                   (lambda: clock() >= deadline) if deadline is not None else (lambda: False))
+    judged = sum(n for r, n in reasons.items() if not r.startswith(("fetch_", "time_budget")))
     admitted = reasons.get("admitted", 0)
     out("cc_discovery crawl={} index_requests={} urls={} prefilter_pass={} queued={} pending={}".format(
         crawl, stats["requests"], stats["urls"], stats["passed"], stats["queued"], len(cache["pending"])))
@@ -390,10 +437,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--targets", default="", help="comma-separated domains or suffixes (default: all)")
     ap.add_argument("--samples", type=int, default=15)
     ap.add_argument("--audit", default="", help="write every verdict to this JSON file")
+    ap.add_argument("--max-minutes", type=float, default=0, help="stop reading pages after this long (0: no limit)")
     ap.add_argument("--dry-run", action="store_true", help="read and report, write nothing")
     a = ap.parse_args(argv)
     result = run(a.category, a.max_fetches, a.max_index_requests, a.per_host,
-                 [t.strip() for t in a.targets.split(",") if t.strip()] or None, a.dry_run, a.samples)
+                 [t.strip() for t in a.targets.split(",") if t.strip()] or None, a.dry_run, a.samples,
+                 max_minutes=a.max_minutes)
     if a.audit and result.get("audit") is not None:
         _write_json(a.audit, result["audit"])
     return 0 if result.get("outcome") == "ok" else 1

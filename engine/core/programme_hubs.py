@@ -57,7 +57,9 @@ NAME_MUST_SAY_KIND = ("open_source", "community")
 ROUTES = ("by_name",)
 # Bump when a classifier rule changes: cached verdicts of an older version are read again. (The ``audience`` kept
 # since 2026-12-18 needed no bump: it is applied only on university hosts, and no verdict cached before it was.)
-RULES_VERSION = 1
+# 2: ``university_programmes.audience`` changed (2026-12-18: "already enrolled" is internal; "students in any field
+# within the College" is no longer an external cue).
+RULES_VERSION = 2
 
 # --------------------------------------------------------------------------- registry
 _REQUIRED = ("id", "organiser", "category", "region", "listing", "link")

@@ -12,12 +12,13 @@ Steps kept here, all offline-testable:
   1. ``surt_range`` / ``blocks_for`` / ``range_requests``: which blocks of the index cover a SURT range, grouped
      into contiguous byte-range reads.
   2. ``parse_cdx_lines``: the HTML pages of status 200 in a block's lines.
-  3. ``prefilter``: the URL alone (no fetch): a programme word routes the page to a category; a tech word in the
-     host or path; no past year; not a news, blog, event, archive, file, login, people, campus-only or job page
+  3. ``prefilter``: the URL alone (no fetch): a programme word routes the page to a category (``ROUTES``); a tech
+     word or a tech organisation in the host or path; no past year; not a news, blog, event, archive, file, login, people, campus-only or job page
      (the shared ``seed_filters`` and ``university_programmes`` URL rules).
   4. ``tech_reason``: the page-level tech check added to the shared admission gate (whose own keyword list counts
-     "research" or "data" anywhere on a page as tech).
-  5. Seeds and the judged-URL cache (``cache_*``).
+     "research" or "data" anywhere on a page as tech), with the serving rule ``tech_field.tech_evidence``;
+     ``organiser_reason``: a seed names its organiser.
+  5. Seeds, the judged-URL cache and the queue order (``queue_order``: tech first, then India, the US, the world).
 
 A URL is a lead, never a fact: only a page that the shared gate admits becomes a seed, and the category collector
 then reads that page and decides status and deadline from its own words.
@@ -31,9 +32,9 @@ import re
 import urllib.parse
 import zlib
 from datetime import date, timedelta
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from core import org_names, seed_filters
+from core import org_names, seed_filters, tech_field
 from core import university_programmes as up
 
 SEED_ORIGIN = "common_crawl"
@@ -45,6 +46,16 @@ INDEX_DIR = DATA_HOST + "/cc-index/collections/{crawl}/indexes/"
 # (~6,500 blocks); SURT order of the labels: ``uk,ac`` is ``*.ac.uk``.
 ACADEMIC_SUFFIXES = ("ac.in", "edu.in", "res.in", "ac.nz", "edu.au", "edu.sg", "ac.uk", "edu", "ac.jp", "ac.kr",
                      "edu.hk", "ac.za", "ac.il")
+# Government suffixes scanned whole: India's (``*.gov.in`` ~200 blocks, ``*.nic.in`` ~35: ministries, DST, AICTE
+# and state schemes). ``*.gov`` (~3,600 blocks) is not: US agencies come in as seed organisations' domains.
+GOV_SUFFIXES = ("gov.in", "nic.in")
+# Every suffix scanned whole, in scan order: India first, then the smaller countries, then ``*.edu``.
+SCAN_SUFFIXES = ACADEMIC_SUFFIXES[:3] + GOV_SUFFIXES + ACADEMIC_SUFFIXES[3:]
+# Bump when a rule that decides which URLs are queued (ROUTES, TECH_TOKENS, prefilter, targets) changes: the
+# current crawl's index is then scanned again from the start (pages already judged are not read again) and queued
+# pages that no longer pass the pre-filter are dropped. Page verdict rules need no bump: they only get stricter,
+# and a rejected page is judged again after ``REJUDGE_AFTER_DAYS``.
+RULES_VERSION = 2
 
 
 # --------------------------------------------------------------------------- SURT ranges and blocks
@@ -148,6 +159,13 @@ def parse_cdx_lines(text: str, start: str = "", end: str = "") -> List[str]:
 # --------------------------------------------------------------------------- URL pre-filter
 # Programme words in a URL path, in routing order: the first match decides the category.
 ROUTES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
+    ("open_source", re.compile(
+        r"open-?source-?(?:program(?:me)?s?|fellowships?|grants?|mentorships?|internships?|contributors?)"
+        r"(?:$|[/_.-])|summer-?of-?code|season-?of-?(?:docs|code)", re.I)),
+    ("startup_founder", re.compile(
+        r"(?:startups?|start-ups?|ventures?|founders?)-?(?:program(?:me)?s?|accelerators?|incubat(?:ion|ors?)|"
+        r"fellowships?|school|studio|residenc(?:y|ies))(?:$|[/_.-])|(?:accelerator|incubation|incubator)-?"
+        r"program(?:me)?s?(?:$|[/_.-])", re.I)),
     ("research", re.compile(
         r"summer-?research|undergraduate-?research|research-?(?:intern(?:ship)?s?|experiences?|program(?:me)?s?|"
         r"scholars?)(?:$|[/_.-])|(?:^|[/_-])(?:reu|surf|srfp?)(?:$|[/_.-])|visiting-?(?:student|research)|"
@@ -157,8 +175,11 @@ ROUTES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"student-?internships?(?:$|[/_.-])", re.I)),
     ("community", re.compile(r"(?:student|campus)-?ambassadors?|ambassador-?program(?:me)?s?|"
                              r"student-?(?:developer|tech)-?(?:club|program)", re.I)),
-    ("fellowships", re.compile(r"fellowships?(?:$|[/_.-])|[a-z]-scholars(?:-program(?:me)?)?(?:$|[/_.-])", re.I)),
+    ("fellowships", re.compile(r"fellowships?(?:$|[/_.-])|[a-z]-scholars(?:-program(?:me)?)?(?:$|[/_.-])|"
+                               r"(?:ai|ml|research|engineering|software|quantum|robotics)-?residenc(?:y|ies)"
+                               r"(?:$|[/_.-])", re.I)),
     ("scholarships", re.compile(r"scholarships?(?:$|[/_.-])", re.I)),
+    ("grants", re.compile(r"(?:students?|travel|micro|ai|compute|cloud)-?grants?(?:$|[/_.-])", re.I)),
 )
 CATEGORIES = tuple(name for name, _rx in ROUTES)
 # A tech word in the host labels or the path tokens (whole tokens, so "ai" never matches "aid"). Words common in
@@ -171,6 +192,16 @@ astrophysics math maths mathematics statistics stats informatics bioinformatics 
 electronics mechanical mechatronics aerospace aeronautics nanotechnology nano hpc supercomputing ict
 technology tech semiconductor semiconductors vlsi photonics optics nlp graphics hci
 """.split())
+# A tech organisation's own domain label ("research.google", "mlh.io"): its programmes are tech
+# (``core.tech_field.TECH_ORGS``, spaces dropped: "linuxfoundation").
+TECH_ORG_LABELS = frozenset(o.replace(" ", "") for o in tech_field.TECH_ORGS)
+# The core of the field (computing, AI, data, cyber, electronics, quantum): a URL holding one is judged first.
+CORE_TECH_TOKENS = frozenset("""
+cs cse eecs ece cis csc compsci computer computers computing computational software ai ml artificial-intelligence
+machine-learning data datascience data-science analytics robotics robot robots cyber cybersecurity infosec
+informatics bioinformatics quantum hpc supercomputing nlp graphics hci semiconductor semiconductors vlsi electrical
+electronics photonics
+""".split()) | TECH_ORG_LABELS
 TECH_PHRASES = re.compile(r"computer-?science|machine-?learning|artificial-?intelligence|data-?science|"
                           r"cyber-?security|deep-?learning|high-?performance-?computing", re.I)
 # Strong tech words for the page-level check (whole words).
@@ -215,12 +246,40 @@ def route(url: str) -> Optional[str]:
     return route_words(urllib.parse.urlsplit(url or "").path)
 
 
-def has_tech_word(url: str) -> bool:
+def _url_words(url: str) -> set:
+    """The host's labels (a tech organisation's label even as the top-level one: ``research.google``) and the path's
+    tokens."""
     parts = urllib.parse.urlsplit(url or "")
-    host_labels = (parts.hostname or "").lower().split(".")[:-1]
-    if TECH_PHRASES.search(parts.path or ""):
+    labels = (parts.hostname or "").lower().split(".")
+    return set(labels[:-1]) | (set(labels[-1:]) & TECH_ORG_LABELS) | set(_tokens(parts.path))
+
+
+def has_tech_word(url: str) -> bool:
+    if TECH_PHRASES.search(urllib.parse.urlsplit(url or "").path or ""):
         return True
-    return bool(TECH_TOKENS & (set(host_labels) | set(_tokens(parts.path))))
+    return bool((TECH_TOKENS | TECH_ORG_LABELS) & _url_words(url))
+
+
+def tech_tier(url: str) -> int:
+    """0: the URL names the core of the field (``CORE_TECH_TOKENS``, ``TECH_PHRASES``) or a tech organisation;
+    1: another tech word (engineering, physics, maths, STEM); 2: none."""
+    if TECH_PHRASES.search(urllib.parse.urlsplit(url or "").path or "") or CORE_TECH_TOKENS & _url_words(url):
+        return 0
+    return 1 if has_tech_word(url) else 2
+
+
+REGION_TIER = {"india": 0, "us": 1, "usa": 1, "united states": 1}
+
+
+def priority(url: str, region: Optional[str]) -> Tuple[int, int]:
+    """A queued page's rank: tech relevance first (``tech_tier``), then region (India, then the US, then the rest
+    of the world)."""
+    return tech_tier(url), REGION_TIER.get((region or "").strip().lower(), 2)
+
+
+def _past_year_host(host: str, today: date) -> bool:
+    """A host named for a past year's event ("chi2003.acm.org")."""
+    return any(int(y) < today.year for y in re.findall(r"(?<![0-9])((?:19|20)\d\d)(?![0-9])", host or ""))
 
 
 def prefilter(url: str) -> Tuple[Optional[str], str]:
@@ -243,13 +302,29 @@ def prefilter(url: str) -> Tuple[Optional[str], str]:
         return None, why
     if why == "home":
         return None, "home"
-    if seed_filters._admission_is_stale_year("", "", url):
+    if seed_filters._admission_is_stale_year("", "", url) or _past_year_host(parts.hostname, date.today()):
         return None, "past_year"
     if seed_filters.is_job_posting_url(url):
         return None, "job_posting"
     if not has_tech_word(url):
         return None, "no_tech_word"
     return category, ""
+
+
+def is_tech_target(target: str) -> bool:
+    """A domain or host whose own labels name a tech organisation or the core of the field (``ai.google``,
+    ``mlh.io``, ``cs.example.org``)."""
+    labels = target.lower().split(".")
+    return bool((set(labels[:-1]) & CORE_TECH_TOKENS) or (set(labels[-1:]) & TECH_ORG_LABELS))
+
+
+def target_order(domains: Iterable[str]) -> List[str]:
+    """Domain or host scan targets in scan order: tech targets (``is_tech_target``) first, then India's (``.in``),
+    then the US's (``.edu``, ``.gov``, ``.us``), then the rest; by name within each."""
+    def key(d: str) -> Tuple[int, int, str]:
+        tld = d.rsplit(".", 1)[-1]
+        return (0 if is_tech_target(d) else 1, 0 if tld == "in" else 1 if tld in ("edu", "gov", "us", "mil") else 2, d)
+    return sorted(set(domains), key=key)
 
 
 def best_per_host(candidates: Iterable[Tuple[str, str]], per_host: int) -> List[Tuple[str, str]]:
@@ -269,13 +344,20 @@ def best_per_host(candidates: Iterable[Tuple[str, str]], per_host: int) -> List[
 
 
 # --------------------------------------------------------------------------- page-level tech check
-def tech_reason(name: str, title: str, url: str, text: str) -> str:
-    """'' when the page is about a tech subject: a strong tech word in its name, title or URL, or at least three
-    different strong tech words in its text; else ``no_tech_subject``."""
-    if STRONG_TECH.search(" ".join((name or "", title or ""))) or has_tech_word(url):
-        return ""
-    found = {m.group(0).lower() for m in STRONG_TECH.finditer((text or "")[:20000])}
-    return "" if len(found) >= 3 else "no_tech_subject"
+def tech_reason(name: str, title: str, url: str, text: str, organiser: str = "", category: str = "") -> str:
+    """'' when the page is about a tech subject, else the reason. Two rules must agree:
+    1. a strong tech word in its name, title or URL, or at least three different strong tech words in its text
+       (``no_tech_subject``);
+    2. the serving rule (``core.tech_field.tech_evidence`` on name, organiser and text), so every seed is served as
+       tech: an abbreviation in a URL ("csc" for a scholarship commission, "coe" for a college of education) or a
+       page that lists tech among many other fields is not enough (``not_tech_<why>``)."""
+    text = (text or "")[:20000]
+    if not (STRONG_TECH.search(" ".join((name or "", title or ""))) or has_tech_word(url)):
+        found = {m.group(0).lower() for m in STRONG_TECH.finditer(text)}
+        if len(found) < 3:
+            return "no_tech_subject"
+    ok, why = tech_field.tech_evidence(name, organiser, text, category)
+    return "" if ok else "not_tech_" + why
 
 
 # --------------------------------------------------------------------------- page name
@@ -319,13 +401,27 @@ def known_programme(name: str, known_names: Iterable[frozenset], min_words: int 
 
 # --------------------------------------------------------------------------- seeds
 _ORG_WORD = re.compile(r"universit|institut|college|school|academy|foundation|society|council|laborator|centre|"
-                       r"center|department|faculty|association|trust|agency|ministry|council", re.I)
+                       r"center|department|faculty|association|trust|agency|ministry|division", re.I)
 _TITLE_SPLIT = re.compile(r"\s+(?:\||-|–|—|::|·|»)\s+")
 
 
-def organiser_name(title: str, site_name: str, url: str) -> str:
-    """The organisation's name: ``og:site_name`` (``core.org_names.accept``), else the last title part that reads as an organisation, else the
-    site's registrable domain."""
+def institution_in_text(text: str, url: str) -> str:
+    """The institution's full name as the page writes it with the site's own short name (``up.own_name``):
+    "Cranfield University", "University of Strathclyde", "Georgia Institute of Technology" is not found from
+    ``gatech`` (an abbreviation): '' then."""
+    own = up.own_name(url)
+    if len(own) < 3:
+        return ""
+    label = "(?i:{})".format(re.escape(own))
+    m = re.search(r"\b(?:(?:The )?University of {0}\b|{0}(?: State)? (?:University|College|Polytechnic|"
+                  r"Institute(?: of Technology)?)\b)".format(label), text or "")
+    return re.sub(r"^The ", "", m.group(0)) if m else ""
+
+
+def organiser_name(title: str, site_name: str, url: str, text: str = "") -> str:
+    """The organisation's name: ``og:site_name`` (``core.org_names.accept``), else the last title part that reads
+    as an organisation, else the institution's name in the page's text (``institution_in_text``), else the site's
+    registrable domain (which ``organiser_reason`` refuses)."""
     stated = org_names.accept(site_name, host_of(url), need_host=False) if site_name else None
     if stated:  # never a generic label ("Home"), a CMS default, an aggregator or a bare host
         return stated
@@ -333,7 +429,14 @@ def organiser_name(title: str, site_name: str, url: str) -> str:
     for part in reversed(parts[1:]):
         if _ORG_WORD.search(part) and len(part) <= 90:
             return part
-    return up.site_domain(host_of(url))
+    return institution_in_text(text, url) or up.site_domain(host_of(url))
+
+
+def organiser_reason(organiser: str) -> str:
+    """'' when the organiser is a name; ``no_organiser`` when it is only a domain ("ncsu.edu"): a seed must name
+    who runs the programme."""
+    org = (organiser or "").strip()
+    return "no_organiser" if not org or (" " not in org and "." in org) else ""
 
 
 def seed_for(url: str, name: str, category: str, organiser: str, region: str, crawl: str,
@@ -368,7 +471,7 @@ MAX_TRIES = 3  # a page that cannot be read this many runs is set aside (never a
 
 
 def empty_cache() -> Dict[str, Any]:
-    return {"crawl": "", "progress": {}, "pending": [], "judged": {}}
+    return {"crawl": "", "progress": {}, "pending": [], "judged": {}, "rules": 0}
 
 
 def normalise_cache(cache: Any) -> Dict[str, Any]:
@@ -422,18 +525,39 @@ def add_pending(cache: Dict[str, Any], candidates: Iterable[Tuple[str, str]], kn
     return added
 
 
-def take_pending(cache: Dict[str, Any], limit: int) -> List[Dict[str, Any]]:
-    """The next ``limit`` queued candidates, spread over hosts (one per host per round, so a run never spends its
-    fetch budget on one site)."""
-    by_host: Dict[str, List[Dict[str, Any]]] = {}
+def queue_order(items: Sequence[Dict[str, Any]],
+                region_of: Callable[[str], Optional[str]] = lambda url: None) -> List[Dict[str, Any]]:
+    """Queued pages in the order a run judges them: spread over hosts (every host's best page before any host's
+    second, so a run never spends its fetch budget on one site), and within that by ``priority`` (tech first, then
+    India, the US, the world), then by URL."""
+    ranked = sorted(items, key=lambda it: (priority(it["url"], region_of(it["url"])), it["url"]))
+    seen: Dict[str, int] = {}
+    keyed = []
+    for item in ranked:
+        host = host_of(item["url"])
+        keyed.append((seen.get(host, 0), priority(item["url"], region_of(item["url"])), item["url"], item))
+        seen[host] = seen.get(host, 0) + 1
+    return [k[-1] for k in sorted(keyed, key=lambda k: k[:3])]
+
+
+def take_pending(cache: Dict[str, Any], limit: int,
+                 region_of: Callable[[str], Optional[str]] = lambda url: None) -> List[Dict[str, Any]]:
+    """The next ``limit`` queued candidates (``queue_order``)."""
+    return queue_order(cache["pending"], region_of)[:max(limit, 0)]
+
+
+def upgrade(cache: Dict[str, Any]) -> bool:
+    """Apply a ``RULES_VERSION`` change to a normalised cache: forget the scan progress (the index is read again
+    with the new rules) and re-route the queue (a page that no longer passes ``prefilter`` leaves it). True when
+    the cache changed. Verdicts are kept."""
+    if cache.get("rules") == RULES_VERSION:
+        return False
+    cache["progress"] = {}
+    pending = []
     for item in cache["pending"]:
-        by_host.setdefault(host_of(item["url"]), []).append(item)
-    picked: List[Dict[str, Any]] = []
-    while len(picked) < limit and by_host:
-        for host in sorted(list(by_host)):
-            if len(picked) >= limit:
-                break
-            picked.append(by_host[host].pop(0))
-            if not by_host[host]:
-                del by_host[host]
-    return picked
+        category, _why = prefilter(item.get("url", ""))
+        if category:
+            pending.append(dict(item, c=category))
+    cache["pending"] = pending
+    cache["rules"] = RULES_VERSION
+    return True
