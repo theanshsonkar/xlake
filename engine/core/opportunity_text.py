@@ -9,6 +9,8 @@ import unicodedata
 from datetime import date
 from typing import Dict, Iterable, List, Optional, Tuple, Union
 
+from core import name_match
+
 MONTHS = (
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
@@ -972,7 +974,27 @@ def _lexical_status(text: str, today: date) -> Tuple[Optional[str], Optional[str
         return "opening_soon", _clean_quote(sentence)
     return None, None
 
-def _quote_with(text: str, tokens: Iterable[str], minimum_words: int = 1, prefer_relevant: bool = False, deadline_cues: bool = False) -> Optional[str]:
+# Words of a programme name that do not tell one programme from another (``_quote_with(name=...)``).
+_NAME_KIND_WORDS = frozenset((
+    "program", "programme", "scholarship", "fellowship", "grant", "award", "prize", "fund", "internship",
+    "research", "summer", "student", "undergraduate", "graduate", "international", "university", "college",
+    "foundation", "institute", "school", "national", "center", "centre", "scheme", "opportunity",
+))
+
+
+def _name_hits(sentence: str, name: Optional[str]) -> int:
+    """How many distinctive words of the programme ``name`` the sentence holds."""
+    if not name:
+        return 0
+    words = {w for w in name_match.tokens(name) if w not in _NAME_KIND_WORDS and len(w) > 2}
+    return len(words & set(name_match.tokens(sentence)))
+
+
+def _quote_with(text: str, tokens: Iterable[str], minimum_words: int = 1, prefer_relevant: bool = False,
+                deadline_cues: bool = False, name: Optional[str] = None) -> Optional[str]:
+    """First quality sentence holding one of ``tokens``. With ``name``, a sentence naming more of the
+    programme's distinctive words comes first: a page's menu names other programmes ("Behavioral
+    Health Workforce Scholarship Program." on the Massachusetts Part-Time Grant page)."""
     candidates = []
     token_values = tuple(token.casefold() for token in tokens)
     for start, _, sentence in _sentences(text):
@@ -987,10 +1009,10 @@ def _quote_with(text: str, tokens: Iterable[str], minimum_words: int = 1, prefer
         cleaned = _clean_quote(sentence)
         if is_quality_evidence(cleaned):
             relevant = any(token in lowered for token in _LEXICAL_RELEVANCE_TOKENS)
-            candidates.append((not (prefer_relevant and relevant), cleaned))
+            candidates.append((-_name_hits(cleaned, name), not (prefer_relevant and relevant), cleaned))
     if candidates:
-        candidates.sort(key=lambda item: item[0])
-        return candidates[0][1]
+        candidates.sort(key=lambda item: item[:2])
+        return candidates[0][-1]
     return None
 
 _RECUR = re.compile(r"\b(?:once\s+a\s+year|every\s+(?:year|january|february|march|april|may|june|july|august|september|october|november|december)|each\s+year|annually|yearly)\b", re.I)

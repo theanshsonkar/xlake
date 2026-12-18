@@ -223,12 +223,15 @@ def existing_seeds(category):
 
 
 def covered_by(item, seeds):
-    """True when an existing seed reads this item (same URL, or ``coverage.match`` on the seed)."""
+    """True when an existing seed reads this item: the same URL, or a ``coverage.match`` on the seed
+    whose name also names the item (``coverage.names_item``). A domain match alone is not enough:
+    the CRA Outstanding Undergraduate Researcher Award seed on cra.org does not read CRA-WP DREU,
+    and counting it as cover dropped DREU's own seed and retired its row as an orphan."""
     key = _url_key(item["official_url"])
     rows = [{"official_url": s.get("official_url"), "programme_name": s.get("programme_name")} for s in seeds]
     if any(_url_key(r["official_url"]) == key for r in rows):
         return True
-    return bool(coverage.match(item, rows))
+    return any(coverage.names_item(item, r["programme_name"]) for r in coverage.match(item, rows))
 
 
 def _url_key(url):

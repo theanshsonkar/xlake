@@ -16,7 +16,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
-from core import aggregators, fact_quotes, logos, page_facts, page_sections
+from core import aggregators, apply_label, fact_quotes, logos, page_facts, page_sections
 from core import levels as levels_rule
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
@@ -877,6 +877,36 @@ def _icon_size(sizes: str, href: str) -> int:
     return best
 
 
+_GENERIC_SITE_NAMES = frozenset((
+    "home", "homepage", "welcome", "news", "blog", "index", "main", "website", "site", "official website",
+    "apply", "application", "login", "sign in", "page", "untitled",
+))
+_HOSTLIKE = re.compile(r"^[\w.-]+\.[a-z]{2,}$", re.I)
+# Hosting services: their og:site_name is the service's name ("Google Docs", "Medium"), not the organiser's.
+_HOSTING_HOSTS = (
+    "google.com", "forms.gle", "notion.site", "notion.so", "medium.com", "substack.com", "github.io",
+    "github.com", "gitlab.io", "wordpress.com", "wixsite.com", "linktr.ee", "eventbrite.com", "typeform.com",
+    "airtable.com", "youtube.com", "forms.office.com", "hackmd.io", "canva.site",
+    "carrd.co", "webflow.io", "netlify.app", "vercel.app", "pages.dev", "blogspot.com", "tumblr.com",
+    "x.com", "twitter.com", "facebook.com", "instagram.com", "luma.com", "lu.ma", "meetup.com",
+)
+
+
+def page_site_name(structured: Dict, base_url: str) -> Optional[str]:
+    """The site's own name as its page states it (``og:site_name``), for an organiser stored only as
+    a hostname ("amazon.science"). Never from an aggregator or application-platform page (their
+    name is not the organiser's), never a hostname or a generic word."""
+    host = aggregators.host_of(base_url)
+    if not aggregators.is_official_url(base_url) or any(host == h or host.endswith("." + h) for h in _HOSTING_HOSTS):
+        return None
+    name = clean_text((structured.get("meta") or {}).get("og:site_name") or "")
+    if not (2 <= len(name) <= 80) or _HOSTLIKE.match(name) or name.casefold() in _GENERIC_SITE_NAMES:
+        return None
+    if aggregators.is_unofficial_org(name):
+        return None
+    return name
+
+
 def pick_logo(structured: Dict, base_url: str) -> Optional[str]:
     """Prefer square logos/icons; absolute https only; never a share banner (og/twitter/JSON-LD
     images are not last-resort logos: the host favicon is the fallback downstream)."""
@@ -919,8 +949,11 @@ _APPLY_PORTAL_HOSTS = (
 
 
 def find_application_link(links: Iterable[Tuple[str, str]], seed_url: str,
-                          final_url: Optional[str] = None) -> Optional[Tuple[str, str]]:
-    """Return ``(label, absolute_url)`` of the best Apply link on the page."""
+                          final_url: Optional[str] = None, name: Optional[str] = None,
+                          org: Optional[str] = None) -> Optional[Tuple[str, str]]:
+    """Return ``(label, absolute_url)`` of the best Apply link on the page. With the programme's
+    ``name`` (and ``org``), a link whose label names another programme or that is the site's
+    general admissions page (``core.apply_label.foreign``) is not this programme's application."""
     base = final_url or seed_url
     page_domain = registrable_domain(base) or registrable_domain(seed_url)
     seed_domain = registrable_domain(seed_url)
@@ -939,6 +972,8 @@ def find_application_link(links: Iterable[Tuple[str, str]], seed_url: str,
         resolved = urljoin(base, href)
         parsed = urlparse(resolved)
         if parsed.scheme not in ("http", "https") or not parsed.netloc:
+            continue
+        if name and apply_label.foreign(label, resolved, base, name, org):
             continue
         domain = registrable_domain(resolved)
         host = parsed.netloc.lower()
@@ -1333,6 +1368,9 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     if location_quote:
         # The page writes the place out: the quote for the location fact.
         out["_location_quote"] = location_quote
+    site_name = page_site_name(structured, base)
+    if site_name:
+        out["site_name"] = site_name
     logo = pick_logo(structured, base)
     if logo:
         out["logo_url"] = logo
@@ -1350,7 +1388,7 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     out.update(normalise_funding(out.get("funding")))
     out["source_kind"] = source_kind(url)
     if links:
-        apply_link = find_application_link(links, url, final_url)
+        apply_link = find_application_link(links, url, final_url, name=name)
         # No Apply link: the official page stays the action link. A PDF found by its label
         # (holiday notices, director appointments, passport guides) is never the application.
         if apply_link:

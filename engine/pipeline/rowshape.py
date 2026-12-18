@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from categories.programme_enrich import clean_location, is_placeholder
-from core import aggregators, applicant_countries, cycles, fact_quotes, jobmeta, lifecycle, logos, roles, serving_quality
+from core import aggregators, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, roles, serving_quality
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -174,13 +174,26 @@ def pick_url(*urls: Any) -> Optional[str]:
 _PDF_URL = re.compile(r"\.pdf(?:$|[?#])", re.I)
 
 
-def programme_apply_url(application_url: Any, url: Optional[str]) -> Optional[str]:
+def programme_apply_url(application_url: Any, url: Optional[str], label: Any = None,
+                        name: Any = None, org: Any = None) -> Optional[str]:
     """A programme's apply link: its application URL unless that is a PDF other than the official
     page itself (a stored label-matched PDF is a document, not an application: holiday notices,
-    guidebooks, a city's poster), else the official page."""
+    guidebooks, a city's poster) or is not this programme's application (``core.apply_label.foreign``:
+    its stored label names another programme, or it is the site's general admissions page),
+    else the official page."""
     if isinstance(application_url, str) and _PDF_URL.search(application_url) and application_url != url:
         application_url = None
+    if isinstance(application_url, str) and application_url != url and name and apply_label.foreign(
+            label, application_url, url, name, org):
+        application_url = None
     return pick_url(application_url, url)
+
+
+def _apply_label(row: dict) -> Any:
+    """The stored label of a programme's application link (its evidence quote), if any."""
+    ev = row.get("official_evidence")
+    ev = ev.get("application_url") if isinstance(ev, dict) else None
+    return ev.get("quote") if isinstance(ev, dict) else None
 
 
 def clean_logo(url: Any) -> Optional[str]:
@@ -243,13 +256,21 @@ def _level_of(values: Any) -> List[str]:
     return [lv for lv in _LEVEL_ORDER if lv in found]
 
 
-def _evidence_proof(row: dict, url: Optional[str]) -> Dict[str, Any]:
-    """Stored evidence quote+url (status/deadline first), else only the url."""
+_APPLY_EVIDENCE = ("application", "application_url")
+
+
+def _evidence_proof(row: dict, url: Optional[str], apply_url: Optional[str] = None) -> Dict[str, Any]:
+    """Stored evidence quote+url (status/deadline first), else only the url. With the served
+    ``apply_url``, an application quote for a link that is no longer served (``programme_apply_url``
+    refused it) is not proof."""
     ev = row.get("official_evidence")
     if isinstance(ev, dict):
         keys = ["status", "programme_status", "deadline", "application", "official_page"]
-        ordered = [ev[k] for k in keys if k in ev] + [v for k, v in ev.items() if k not in keys]
-        for item in ordered:
+        ordered = [(k, ev[k]) for k in keys if k in ev] + [(k, v) for k, v in ev.items() if k not in keys]
+        served = {u for u in (url, apply_url) if u}
+        for key, item in ordered:
+            if apply_url and key in _APPLY_EVIDENCE and isinstance(item, dict) and item.get("url") not in served:
+                continue
             if isinstance(item, dict) and scrub(item.get("quote")):
                 return {"quote": scrub(item["quote"]), "url": item.get("url") or url}
         for k, v in ev.items():  # flat evidence (hackathons): dates text
@@ -370,6 +391,8 @@ def map_job(row: dict) -> Dict[str, Any]:
 def map_programme(row: dict) -> Dict[str, Any]:
     """Fellowships, scholarships, grants, research, startup, community, open-source programmes."""
     url = pick_url(row.get("official_url"), row.get("url"), row.get("application_url"))
+    apply_url = programme_apply_url(row.get("application_url"), url, _apply_label(row),
+                                    row.get("programme_name") or row.get("title"), ps._display_company(row))
     funding = scrub(row.get("funding"), 120)
     amount, currency = _programme_amount(row, funding)
     today = date.today()
@@ -388,7 +411,7 @@ def map_programme(row: dict) -> Dict[str, Any]:
         "org": real_org_name(ps._display_company(row), row.get("organiser"), row.get("site_name"),
                              row.get("og_site_name")),
         "logo": programme_logo(row, url),
-        "url": url, "apply_url": programme_apply_url(row.get("application_url"), url),
+        "url": url, "apply_url": apply_url,
         "opens": None if predicted else _dated_opens(row),  # last cycle's opening is history
         "last_deadline": own_last,
         "next_cycle": next_cycle,
@@ -400,7 +423,7 @@ def map_programme(row: dict) -> Dict[str, Any]:
         "funding_amount": amount, "currency": currency,
         "duration": scrub(row.get("duration"), 60),
         "cost_to_apply": row.get("application_cost") if row.get("application_cost") in ("free", "fee") else None,
-        "proof": _prediction_proof(row, url) if predicted else _evidence_proof(row, url),
+        "proof": _prediction_proof(row, url) if predicted else _evidence_proof(row, url, apply_url),
     }
 
 
