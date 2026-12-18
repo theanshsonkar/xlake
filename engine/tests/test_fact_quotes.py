@@ -156,6 +156,44 @@ class Funding(unittest.TestCase):
     def test_per_recipient_millions_kept(self):
         self.assertFalse(fq.is_org_total("Each grantee receives up to $1 million per project."))
 
+    def test_programme_pool_rejected(self):
+        for sentence in (
+            "Amount awarded: $24,405,784",
+            "The total funding for the program is $24.4 million.",
+            "The state has a budget of $2,000,000 for this scholarship.",
+            "Up to $5 million is available for scholarships this year.",
+            "The program has awarded $3,500 scholarships to 400 students.",
+            "Scholarships are paid from a fund of $750,000 set up by alumni.",
+            "Funds are available up to $400,000 for this round of awards.",
+        ):
+            self.assertTrue(fq.is_org_total(sentence), sentence)
+            self.assertIsNone(fq.funding_quote(page(sentence)), sentence)
+
+    def test_pool_words_with_per_recipient_unit_kept(self):
+        self.assertFalse(fq.is_org_total("Funds are available up to $5,000 per student for travel."))
+        self.assertFalse(fq.is_org_total("Each scholar receives $5,000 per year."))
+
+    def test_implausible_award(self):
+        self.assertTrue(fq.implausible_award(24405784, "USD", "scholarship"))
+        self.assertTrue(fq.implausible_award(68000000, "USD", "fellowship"))
+        self.assertTrue(fq.implausible_award(10000000, "USD", "research"))
+        self.assertTrue(fq.implausible_award(100000000, "INR", "scholarship"))  # 10 crore
+        self.assertFalse(fq.implausible_award(5400000, "INR", "scholarship"))  # 54 lakh
+        self.assertFalse(fq.implausible_award(800000, "USD", "fellowship"))
+        self.assertFalse(fq.implausible_award(1000000, "USD", "fellowship"))  # the cap itself
+        self.assertFalse(fq.implausible_award(10000000, "EUR", "grant"))  # per-company grants
+        self.assertFalse(fq.implausible_award(10000000, "XYZ", "scholarship"))  # unknown currency
+        self.assertFalse(fq.implausible_award(None, "USD", "scholarship"))
+        self.assertFalse(fq.implausible_award(True, "USD", "scholarship"))
+
+    def test_counts_years_and_percentages_are_not_money(self):
+        # extract_funding needs a currency on the number: counts, years and shares never parse.
+        from categories.programme_enrich import extract_funding
+        for sentence in ("The scholarship had 13,386 recipients in 2024-25.",
+                         "The award covers 46% of tuition for each scholar.",
+                         "Fellowship applications for 2027 open in January."):
+            self.assertEqual(extract_funding(sentence)[1], None, sentence)
+
     def test_other_rejects(self):
         for sentence in (
             "The application fee is $75 for all students.",
@@ -193,6 +231,16 @@ class EnrichWiring(unittest.TestCase):
         self.assertEqual(out["_eligibility_quote"], "Students must be enrolled full-time at a U.S. college to be eligible.")
         self.assertNotIn("funding", out)
         self.assertNotIn("funding_amount_usd", out)
+
+    def test_programme_pool_line_is_dropped_at_extraction(self):
+        text = "Nebraska Opportunity Grant: By the Numbers.\nAmount awarded: $24,405,784"
+        value, usd, quote = enrich.extract_funding(text)
+        self.assertEqual((usd, quote), (24405784, "Amount awarded: $24,405,784"))  # the raw cue
+        out = {"funding": value, "_funding_quote": quote, "funding_amount_usd": usd}
+        enrich.quoted_facts(out, text)
+        self.assertNotIn("funding", out)
+        self.assertNotIn("funding_amount_usd", out)
+        self.assertEqual(enrich.normalise_funding(out.get("funding")), {})
 
     def test_fragment_with_no_replacement_is_dropped(self):
         out = {"eligibility": "Applicants must be undergraduate students who are:.",

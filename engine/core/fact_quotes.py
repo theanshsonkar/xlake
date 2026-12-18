@@ -299,6 +299,11 @@ _TOTAL = re.compile(
     r"|\b" + _NUMBER + r"\+?\s+(?:scholarships|fellowships|grants|awards|recipients|scholars|fellows)\s+"
     r"(?:have been|were|are|each year|every year|annually|a year|per year)\b",
     re.I)
+# A programme's pool ("Amount awarded: $24,405,784", "a fund of $750,000"), unless the
+# sentence says it is per recipient ("funds are available up to $5,000 per student").
+_POOL = re.compile(
+    r"\b(?:amount (?:awarded|disbursed|distributed)|"
+    r"(?:a|the) fund of|funds? (?:is|are) available|available (?:funding|funds))\b", re.I)
 _BIG = re.compile(r"(?:\d\s?(?:million|M|billion|bn|crores?|cr)\b|\d{3,}\s?lakhs?\b|\bmillions\b)", re.I)
 _NOT_AWARD = re.compile(
     r"\b(?:application|registration|processing|exam(?:ination)?|admission|entrance|late|tuition) fees? (?:is|are|of)\b|"
@@ -309,12 +314,37 @@ _NOT_AWARD = re.compile(
 
 def is_org_total(quote: Optional[str]) -> bool:
     """An organisation's total, count, history or budget ("$30M awarded each year",
-    "over 10,000 scholarships", "in total"), or a sum in millions with no per-recipient
-    unit: not what one recipient gets."""
+    "over 10,000 scholarships", "in total"), or a sum in millions or a pool ("amount
+    awarded", "a fund of") with no per-recipient unit: not what one
+    recipient gets."""
     q = normalise(quote)
     if _TOTAL.search(q):
         return True
-    return bool(_BIG.search(q)) and not _PER_RECIPIENT.search(q)
+    return bool(_BIG.search(q) or _POOL.search(q)) and not _PER_RECIPIENT.search(q)
+
+
+# One recipient's award above this (USD-equivalent) is a programme's budget or total, never a
+# scholarship, fellowship, student research place or internship. Rates are coarse on purpose:
+# the cap only has to tell a person's award from a budget, which differ by orders of magnitude.
+PER_PERSON_CAP_USD = 1_000_000
+PER_PERSON_CAPPED_TYPES = frozenset({"scholarship", "fellowship", "research", "internship"})
+_USD_PER_UNIT = {
+    "USD": 1.0, "EUR": 1.2, "GBP": 1.4, "CHF": 1.3, "CAD": 0.8, "AUD": 0.7, "NZD": 0.65, "SGD": 0.8,
+    "HKD": 0.13, "INR": 0.013, "JPY": 0.007, "CNY": 0.14, "KRW": 0.0008, "SEK": 0.1, "NOK": 0.1,
+    "DKK": 0.16, "ZAR": 0.06,
+}
+
+
+def implausible_award(amount: object, currency: Optional[str], opportunity_type: Optional[str]) -> bool:
+    """True when ``amount`` cannot be what one person gets from a programme of this type:
+    above ``PER_PERSON_CAP_USD`` (USD-equivalent) for the capped types. An unknown currency
+    or an uncapped type (grants and startup funding can be millions per team) is never refused."""
+    if opportunity_type not in PER_PERSON_CAPPED_TYPES or isinstance(amount, bool):
+        return False
+    if not isinstance(amount, (int, float)):
+        return False
+    rate = _USD_PER_UNIT.get(str(currency or "").upper())
+    return rate is not None and amount * rate > PER_PERSON_CAP_USD
 
 
 def funding_ok(sentence: Optional[str]) -> bool:

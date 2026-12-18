@@ -297,3 +297,64 @@ class DatedOpensTest(unittest.TestCase):
         self.assertIsNone(_dated_opens(dict(base, opens_quote_dated=False)))
         self.assertIsNone(_dated_opens(dict(base, official_evidence={"opening_date": {"quote": "General Application Period."}})))
         self.assertEqual(_dated_opens(dict(base, official_evidence={"opening_date": {"quote": "Opens 10 January 2027"}})), "2027-01-10")
+
+
+class HackathonCountryTests(unittest.TestCase):
+    def country(self, **kw):
+        return to_standard(hack(**kw))["country"]
+
+    def test_in_person_location_names_the_country(self):
+        for loc, want in (("Pasadena, CA", "US"), ("Atlanta, GA", "US"), ("Toronto, Ontario", "CA"),
+                          ("Vancouver, BC", "CA"), ("Rajpura, Punjab, India", "IN"), ("Thrissur, Kerala", "IN"),
+                          ("Leeds, West Yorkshire", "GB"), ("University of Pennsylvania, Philadelphia", "US")):
+            self.assertEqual(self.country(location=loc, is_online=False, mode="in-person"), want, loc)
+
+    def test_stated_source_country_wins(self):
+        self.assertEqual(self.country(location="Healey Family Student Center", country="US", mode="in-person"), "US")
+
+    def test_online_event_has_no_country(self):
+        self.assertIsNone(self.country(location="Online, India", is_online=True, mode="online"))
+        self.assertIsNone(self.country(location="Bengaluru", country="IN", mode="online"))
+
+    def test_unstated_or_ambiguous_place_stays_null(self):
+        for loc in (None, "hybrid", "Featheringill Hall", "Columbia University", "Cambridge"):
+            self.assertIsNone(self.country(location=loc, mode="in-person"), loc)
+
+    def test_hybrid_event_keeps_its_stated_place(self):
+        self.assertEqual(self.country(location="Pune, Maharashtra, India", mode="hybrid"), "IN")
+
+
+class ProgrammeAmountTests(unittest.TestCase):
+    def amount(self, **kw):
+        s = to_standard(prog(**kw))
+        return s["funding_amount"], s["currency"]
+
+    def test_stated_award_served(self):
+        self.assertEqual(self.amount(), (100000, "USD"))
+        self.assertEqual(self.amount(category="scholarship", funding="\u20b954,00,000 award",
+                                     funding_amount=5400000, funding_currency="INR"), (5400000, "INR"))
+
+    def test_amount_without_funding_text_not_served(self):
+        # An amount a later read no longer states (the text was dropped) is not served.
+        self.assertEqual(self.amount(category="scholarship", funding=None, funding_amount=None,
+                                     funding_currency=None, funding_amount_usd=246), (None, None))
+        self.assertEqual(self.amount(funding="not_stated"), (None, None))
+
+    def test_total_quote_not_served_but_text_kept(self):
+        ev = {"funding": {"quote": "Amount awarded: $24,405,784", "url": "https://test.org/f"}}
+        s = to_standard(prog(category="scholarship", funding="$24,405,784 award", funding_amount=24405784,
+                             official_evidence=ev))
+        self.assertEqual((s["funding_amount"], s["currency"]), (None, None))
+        self.assertEqual(s["funding"], "$24,405,784 award")
+
+    def test_per_person_cap_for_student_types(self):
+        big = {"funding": "$30M award per year", "funding_amount": 30000000, "funding_currency": "USD"}
+        for category in ("scholarship", "fellowship", "research", "internship"):
+            self.assertEqual(self.amount(category=category, **big), (None, None), category)
+        self.assertEqual(self.amount(category="fellowship", funding="$800,000 fellowship",
+                                     funding_amount=800000), (800000, "USD"))
+
+    def test_grants_and_startup_not_capped(self):
+        eic = {"funding": "Up to \u20ac10M funding", "funding_amount": 10000000, "funding_currency": "EUR"}
+        self.assertEqual(self.amount(category="grant", **eic), (10000000, "EUR"))
+        self.assertEqual(self.amount(category="startup-founder", **eic), (10000000, "EUR"))

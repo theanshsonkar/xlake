@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from categories.programme_enrich import clean_location, is_placeholder
-from core import aggregators, applicant_countries, cycles, jobmeta, lifecycle, logos, roles, serving_quality
+from core import aggregators, applicant_countries, cycles, fact_quotes, jobmeta, lifecycle, logos, roles, serving_quality
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -370,9 +370,8 @@ def map_job(row: dict) -> Dict[str, Any]:
 def map_programme(row: dict) -> Dict[str, Any]:
     """Fellowships, scholarships, grants, research, startup, community, open-source programmes."""
     url = pick_url(row.get("official_url"), row.get("url"), row.get("application_url"))
-    amount = _number(_first(row.get("funding_amount"), row.get("funding_amount_usd")))
-    currency = _currency(row.get("funding_currency")) or (
-        "USD" if amount is not None and row.get("funding_amount") is None else None)
+    funding = scrub(row.get("funding"), 120)
+    amount, currency = _programme_amount(row, funding)
     today = date.today()
     own_last = to_date(row.get("last_deadline"))
     if not own_last:
@@ -397,12 +396,32 @@ def map_programme(row: dict) -> Dict[str, Any]:
         "location": scrub(clean_location(row.get("location")), 120),
         "country": _country(clean_location(row.get("location")), row.get("region")),
         "workplace": _workplace(row.get("mode")),
-        "funding": scrub(row.get("funding"), 120),
+        "funding": funding,
         "funding_amount": amount, "currency": currency,
         "duration": scrub(row.get("duration"), 60),
         "cost_to_apply": row.get("application_cost") if row.get("application_cost") in ("free", "fee") else None,
         "proof": _prediction_proof(row, url) if predicted else _evidence_proof(row, url),
     }
+
+
+def _programme_amount(row: dict, funding: Optional[str]):
+    """(amount, currency) one recipient gets, or (None, None). The amount is served only
+    with the funding text that states it, never when its quote is a programme's total or
+    budget (``fact_quotes.is_org_total``), and never above a per-person cap for the type
+    (``fact_quotes.implausible_award``). Older lake rows can still carry an amount whose
+    text or quote a later read dropped; the text may stay, the number does not."""
+    amount = _number(_first(row.get("funding_amount"), row.get("funding_amount_usd")))
+    if amount is None or not funding:
+        return None, None
+    currency = _currency(row.get("funding_currency")) or ("USD" if row.get("funding_amount") is None else None)
+    ev = row.get("official_evidence")
+    stated = ev.get("funding") if isinstance(ev, dict) else None
+    quote = stated.get("quote") if isinstance(stated, dict) else None
+    if isinstance(quote, str) and fact_quotes.is_org_total(quote):
+        return None, None
+    if fact_quotes.implausible_award(amount, currency, _type_of(row)):
+        return None, None
+    return amount, currency
 
 
 def _prediction_proof(row: dict, url: Optional[str]) -> Dict[str, Any]:
@@ -422,12 +441,23 @@ def map_hackathon(row: dict) -> Dict[str, Any]:
         "skills": _list(row.get("skills")),
         "level": _level_of(row.get("levels")),  # only as an official quote names them (official_facts)
         "location": scrub(row.get("location"), 120),
-        "country": _country(row.get("location")),
+        "country": _hackathon_country(row),
         "workplace": _workplace(row.get("mode"), "remote" if row.get("is_online") is True else None),
         "funding": scrub(_first(row.get("funding"), row.get("top_prize")), 120),
         "funding_amount": pool, "currency": "USD" if pool is not None else None,
         "proof": _hackathon_proof(row, url),
     }
+
+
+def _hackathon_country(row: dict) -> Optional[str]:
+    """ISO-2 country of an in-person or hybrid event: the one its source states, else the one its
+    stated location names (``roles.country_of``). An online event has none (open to everyone)."""
+    if row.get("is_online") is True or row.get("mode") == "online":
+        return None
+    stated = row.get("country")
+    if isinstance(stated, str) and re.fullmatch(r"[A-Z]{2}", stated):
+        return stated
+    return roles.country_of(row.get("location"))
 
 
 def _hackathon_proof(row: dict, url: Optional[str]) -> Dict[str, Any]:
