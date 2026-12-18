@@ -390,6 +390,66 @@
    "state": "named",
    "url": "https://www.cisco.com/"
   },
+  "coefficientgiving.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://coefficientgiving.org/wp-content/themes/coefficient-giving/public/favicons/apple-touch-icon.png"
+   },
+   "name": "Coefficient Giving",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://coefficientgiving.org/"
+  },
+  "communityfund.stellar.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://communityfund.stellar.org/apple-touch-icon.png"
+   },
+   "name": "Stellar Community Fund",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://communityfund.stellar.org/"
+  },
+  "cop-pilot.eu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 696,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cop-pilot.eu/wp-content/uploads/2025/01/Organisation_logo.jpg"
+   },
+   "name": "COP-PILOT",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cop-pilot.eu/"
+  },
+  "darpa.mil": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.darpa.mil/themes/custom/darpa_uswds/favicon.ico": "small_24"
+    },
+    "state": "none"
+   },
+   "name": "DARPA",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.darpa.mil/"
+  },
   "datascience.nih.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -404,6 +464,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://datascience.nih.gov/"
+  },
+  "dfg.de": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.dfg.de/resource/blob/300774/34027f8dba532c94eb5d79bb1489e35c/apple-touch-icon-data.png"
+   },
+   "name": "DFG",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.dfg.de/"
   },
   "djangoproject.com": {
    "checked_at": "2026-12-18",
@@ -462,6 +537,64 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://eic.ec.europa.eu/select-language?destination=/node/1"
+  },
+  "eitfood.eu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1024,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.eitfood.eu/favicon/apple-touch-icon-1024x1024.png"
+   },
+   "name": "EIT Food",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.eitfood.eu/"
+  },
+  "ensgrants.xyz": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://ensgrants.xyz/assets/favicon.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://ensgrants.xyz/"
+  },
+  "ep2026.europython.eu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://ep2026.europython.eu/theme/eps-logo.svg"
+   },
+   "name": "EuroPython 2026",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ep2026.europython.eu/"
+  },
+  "epics.ieee.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://epics.ieee.org/wp-content/uploads/2020/10/epics-logo400x60.png"
+   },
+   "name": "EPICS in IEEE",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://epics.ieee.org/"
   },
   "erc.europa.eu": {
    "checked_at": "2026-12-18",
@@ -548,6 +681,21 @@
    "state": "named",
    "url": "https://www.fordfoundation.org/"
   },
+  "foresight.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 513,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://foresight.org/wp-content/uploads/2025/05/logo.png"
+   },
+   "name": "Foresight Institute",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://foresight.org/"
+  },
   "fossunited.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -577,6 +725,79 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.mozillafoundation.org/en/"
+  },
+  "foundation.rust-lang.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 2000,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://rustfoundation.org/wp-content/uploads/2024/07/rf-logo-primary-black-1.png"
+   },
+   "name": "The Rust Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://rustfoundation.org/"
+  },
+  "foundationforcontemporaryarts.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.foundationforcontemporaryarts.org/favicon.ico?v2": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Foundation for Contemporary Arts",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.foundationforcontemporaryarts.org/"
+  },
+  "frontiermodelforum.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.frontiermodelforum.org/uploads/2023/12/FMF-Logo-Dark.svg"
+   },
+   "name": "Frontier Model Forum",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.frontiermodelforum.org/"
+  },
+  "funding.nationalgeographic.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://funding.nationalgeographic.org/favicon.ico": "http_404"
+    },
+    "state": "failed"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://funding.nationalgeographic.org/s/"
+  },
+  "funds.effectivealtruism.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://funds.effectivealtruism.org/apple-touch-icon.png"
+   },
+   "name": "Effective Altruism Funds",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://funds.effectivealtruism.org/"
   },
   "futo.org": {
    "checked_at": "2026-12-18",
@@ -608,6 +829,49 @@
    "state": "named",
    "url": "https://futo.tech/"
   },
+  "futureoflife.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://futureoflife.org/wp-content/uploads/2026/10/cropped-favicon-180x180.png"
+   },
+   "name": "Future of Life Institute",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://futureoflife.org/"
+  },
+  "gatesfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.gatesfoundation.org/wp-content/uploads/2024/12/GF-PRIMARY-WEATHERED-SLATE-LOGO_4BY1-RATIO-FIXED.svg"
+   },
+   "name": "Gates Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.gatesfoundation.org/"
+  },
+  "gcgh.grandchallenges.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://gcgh.grandchallenges.org/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://gcgh.grandchallenges.org/"
+  },
   "gem.coop": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -622,6 +886,36 @@
    "state": "no_name",
    "url": "https://gem.coop/"
   },
+  "genetics.org.uk": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 821,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://genetics.org.uk/wp-content/uploads/2018/06/cropped-GS-brand-logo-mixed.png"
+   },
+   "name": "Genetics Society",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://genetics.org.uk/"
+  },
+  "gitcoin.co": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1001,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://gitcoin.co/gitcoin-logo.png"
+   },
+   "name": "Gitcoin",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://gitcoin.co/"
+  },
   "github.blog": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -634,6 +928,21 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://blog.github.com/"
+  },
+  "grail-robotics.ai": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 67,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://grail-robotics.ai/wp-content/uploads/2026/07/FAVICON-GRAIL.png"
+   },
+   "name": "GRAIL",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://grail-robotics.ai/"
   },
   "grants.nih.gov": {
    "checked_at": "2026-12-18",
@@ -651,6 +960,41 @@
    "state": "no_name",
    "url": "https://grants.nih.gov/"
   },
+  "grants.protocol.ai": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.plrd.org/images/pl_research_logo.svg"
+   },
+   "name": "Protocol Labs R&D",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.plrd.org/"
+  },
+  "gyti.techpedia.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://gyti.techpedia.in/images/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://gyti.techpedia.in/"
+  },
+  "hfsp.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://hfsp.org/"
+  },
   "hope-funds.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -666,6 +1010,21 @@
    "state": "named",
    "url": "https://www.hope-funds.org/"
   },
+  "hrf.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 116,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://hrf.org/wp-content/uploads/2024/09/HRF-logo-Recent-publications.png"
+   },
+   "name": "Human Rights Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hrf.org/"
+  },
   "huggingface.co": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -680,6 +1039,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://huggingface.co/"
+  },
+  "icmr.gov.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.icmr.gov.in/icmrobject/static/icmr/dist/images/logos/main_logo.svg"
+   },
+   "name": "Indian Council of Medical Research",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.icmr.gov.in/"
   },
   "interledger.org": {
    "checked_at": "2026-12-18",
@@ -709,6 +1083,41 @@
    "state": "no_name",
    "url": "https://www.isocfoundation.org/"
   },
+  "jsps.go.jp": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://jsps.go.jp/"
+  },
+  "kauffman.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.kauffman.org/wp-content/uploads/2025/03/cropped-favicon-2.png?fit=180%2C180"
+   },
+   "name": "Ewing Marion Kauffman Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.kauffman.org/"
+  },
+  "kscst.org.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 709,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://kscst.org.in/index_files/KSCST_WebLogo.jpg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://kscst.org.in/"
+  },
   "lambda.ai": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -731,6 +1140,67 @@
    "state": "robots_blocked",
    "url": "https://landing.hostkey.com/"
   },
+  "lms.ac.uk": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.lms.ac.uk/apple-touch-icon.png": "http_404",
+     "https://www.lms.ac.uk/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "The London Mathematical Society",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.lms.ac.uk/"
+  },
+  "macfound.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.macfound.org/img/favicon/apple-touch-icon-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.macfound.org/"
+  },
+  "mellon.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.mellon.org/apple-touch-icon.png": "http_404",
+     "https://www.mellon.org/favicon.ico": "small_48",
+     "https://www.mellon.org/icon?23fa0fe9161a902d": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Mellon Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.mellon.org/"
+  },
+  "mercatus.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.mercatus.org/themes/custom/mercatus/favicon/favicon.svg"
+   },
+   "name": "Mercatus Center",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mercatus.org/"
+  },
   "meta.wikimedia.org": {
    "fail_count": 1,
    "last_attempt": "2026-12-18",
@@ -752,6 +1222,13 @@
    "state": "no_name",
    "url": "https://metamaskgrants.org/"
   },
+  "moore.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://moore.org/"
+  },
   "mozilla.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -767,6 +1244,21 @@
    "state": "named",
    "url": "https://www.mozilla.org/en-US/"
   },
+  "nationalgeographic.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 906,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://images.nationalgeographic.org/image/upload/t_ngsmainsite_navbar/NGS%20Main%20Site/Education%20Resources%20for%20Museum%20of%20Exploration/LearningLaunchpad_2026-3-35web"
+   },
+   "name": "National Geographic Society",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nationalgeographic.org/"
+  },
   "nebius.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -781,6 +1273,24 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://nebius.com/"
+  },
+  "neh.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "rejected": {
+     "https://www.neh.gov/sites/default/files/favicons/favicon.svg": "too_large"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.neh.gov/sites/default/files/favicons/apple-touch-icon.png"
+   },
+   "name": "The National Endowment For The Humanities",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.neh.gov/"
   },
   "nidhi.dst.gov.in": {
    "checked_at": "2026-12-18",
@@ -809,6 +1319,35 @@
    "source": "home_title",
    "state": "named",
    "url": "https://nlnet.nl/"
+  },
+  "nrf.gov.sg": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.nrf.gov.sg/apple-touch-icon.png": "http_404",
+     "https://www.nrf.gov.sg/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "National Research Foundation, Singapore (NRF)",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nrf.gov.sg/"
+  },
+  "nserc-crsng.canada.ca": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nserc-crsng.canada.ca/libraries/theme-gcweb/assets/favicon-mobile.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://nserc-crsng.canada.ca/"
   },
   "nsf.gov": {
    "checked_at": "2026-12-18",
@@ -855,6 +1394,21 @@
    "state": "named",
    "url": "https://researchmethodscommunity.sagepub.com/"
   },
+  "opensocietyfoundations.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.opensocietyfoundations.org/dist/images/favicons/favicon-152.png"
+   },
+   "name": "Open Society Foundations",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.opensocietyfoundations.org/"
+  },
   "opentech.fund": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -867,6 +1421,21 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.opentech.fund/"
+  },
+  "paragraph.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://paragraph.com/assets/brand/favicon.svg"
+   },
+   "name": "Paragraph",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://paragraph.com/"
   },
   "research.google": {
    "checked_at": "2026-12-18",
