@@ -47,6 +47,12 @@ class SiteApply(unittest.TestCase):
         self.assertEqual(foreign("Apply to CSI", "https://www.csi.cuny.edu/admissions/applying-csi", reu,
                                  "REU Computer Science", "CUNY College of Staten Island"), "site_apply")
 
+    def test_study_section_apply_page_is_general(self):
+        self.assertTrue(site_apply("https://www.imperial.ac.uk/study/apply/",
+                                   "https://www.imperial.ac.uk/computing/prospective-students/deepmind-scholars/",
+                                   "Imperial Computing DeepMind Scholarships"))
+        self.assertFalse(site_apply("https://example.org/fellows/apply", "https://example.org/fellows/about", "Example Fellows"))
+
     def test_programme_own_apply_pages_kept(self):
         self.assertFalse(site_apply("https://fellowship.mlh.com/apply", "https://fellowship.mlh.com/", "MLH Fellowship"))
         self.assertFalse(site_apply("https://mathreu.uconn.edu/apply/", "https://mathreu.uconn.edu/", "REU Mathematics"))

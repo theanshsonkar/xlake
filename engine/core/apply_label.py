@@ -101,6 +101,8 @@ _TOP_APPLY = re.compile(r"^(?:apply|applying|application|applications|how-to-app
 _LINK_WORDS = frozenset(("apply", "applying", "application", "applications", "how", "now", "online", "process",
                          "requirement", "requirements", "procedure", "student", "future", "prospective",
                          "info", "information", "edu", "go", "here", "today"))
+# A university's "study" section: /study/apply is the general apply page, as /apply is.
+_STUDY_SECTIONS = frozenset(("study", "studying", "study-with-us"))
 _SKIP_SEGMENTS = frozenset(("", "en", "en-us", "en-gb", "us", "uk", "index.php", "index.html", "web", "www"))
 _GENERIC_HOST_LABELS = frozenset(("www", "web", "m"))
 
@@ -137,7 +139,8 @@ def site_apply(href: object, official_url: object, name: object) -> bool:
     sub_labels = [h for h in host[: -len(domain)].strip(".").split(".") if h and h not in _GENERIC_HOST_LABELS]
     stem = lambda seg: re.sub(r"\.(?:aspx?|php|html?)$", "", seg.lower())
     admissions = any(_ADMISSIONS.search(x) for x in segments + sub_labels)
-    top_apply = len(segments) == 1 and bool(_TOP_APPLY.match(stem(segments[0])))
+    top_apply = bool(segments) and bool(_TOP_APPLY.match(stem(segments[-1]))) and (
+        len(segments) == 1 or (len(segments) == 2 and segments[0].lower() in _STUDY_SECTIONS))
     if not (admissions or top_apply):
         return False
     words = [w for x in segments + sub_labels for w in name_match.tokens(stem(x).replace("-", " ").replace("_", " "))]
