@@ -1,0 +1,578 @@
+{
+ "hosts": {
+  "adivasilivesmatter.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/39c07b_430a78702f574c85a3b9c9944fe2f7dd%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/39c07b_430a78702f574c85a3b9c9944fe2f7dd%7Emv2.png"
+   },
+   "name": "Adivasi Lives Matter",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.adivasilivesmatter.com/"
+  },
+  "aif.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://aif.org/"
+  },
+  "aises.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 150,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://i0.wp.com/aises.org/wp-content/uploads/AISES-Advancing-Indigenous-Science-and-Engineering-Society.webp?fit=150%2C75&ssl=1"
+   },
+   "name": "AISES",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://aises.org/"
+  },
+  "anu.edu.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://anu.edu.in/"
+  },
+  "ashoka.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ashoka.org/themes/custom/blanco_ashoka_org/logo.svg"
+   },
+   "name": "Ashoka",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ashoka.org/en-us"
+  },
+  "asiafoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://asiafoundation.org/wp-content/uploads/2026/09/TAF-Favicon.png"
+   },
+   "name": "The Asia Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://asiafoundation.org/"
+  },
+  "aws.amazon.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png"
+   },
+   "name": "Amazon Web Services (AWS)",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://aws.amazon.com/"
+  },
+  "blackinai.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6616955b828f34542443aabf/663bfd3903d65592891a632c_Group%2048095812.png"
+   },
+   "name": "Home ┃ Black In AI",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.blackinai.org/"
+  },
+  "cmgga.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cmgga.in/images/apple-touch-icon.png"
+   },
+   "name": "CMGGA",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cmgga.in/"
+  },
+  "cncf.io": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1293,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.cncf.io/wp-content/uploads/2022/11/cncf-logo-stacked.png"
+   },
+   "name": "CNCF",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cncf.io/"
+  },
+  "cplindia.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cplindia.org/wp-content/uploads/2023/06/cropped-cropped-cropped-CPL-Logo-1-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://cplindia.org/"
+  },
+  "cypress.io": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.cypress.io/android-chrome-512x512.png"
+   },
+   "name": "Cypress",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://www.cypress.io"
+  },
+  "dalbergdesign.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/543bf912e4b067de38e4b116/1531691549743-QJWGM2443USVIPW0NJ6O/favicon.ico?format=100w"
+   },
+   "name": "Dalberg Design",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.dalbergdesign.com/"
+  },
+  "deca.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/635c3c9aaccd75594c3f6c08/635c6e3d98d20b138d3e4e7c_61776c4fff4246db1efe786c_6042f83cbc84e703dea9431f_deca-large.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.deca.org/"
+  },
+  "digitalswarajfellowship.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 225,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://digitalswarajfellowship.org/wp-content/uploads/2022/12/DigitalSwaraj_Logo_RGB-02.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://digitalswarajfellowship.org/"
+  },
+  "djangogirls.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 250,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://djangogirls.org/static/img/global/logo.png"
+   },
+   "name": "Django Girls",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://djangogirls.org/en/"
+  },
+  "docker.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.docker.com/app/uploads/brand/logo/docker-mark-ether.svg"
+   },
+   "name": "Docker",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.docker.com/"
+  },
+  "elastic.co": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.elastic.co/favicon.svg"
+   },
+   "name": "Elastic",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.elastic.co/"
+  },
+  "fbla.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.fbla.org/wp-content/uploads/2022/08/FBLA_VerticalLogo-600x464-1-1.png"
+   },
+   "name": "Future Business Leaders of America (FBLA)",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.fbla.org/"
+  },
+  "fellowship.bhumi.ngo": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1080,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://fellowship.bhumi.ngo/bhumi-fellowship-5-year-anniversary.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://fellowship.bhumi.ngo/"
+  },
+  "fellowship.mlh.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://fellowship.mlh.com/img/logo-light.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://fellowship.mlh.com/"
+  },
+  "figma.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://static.figma.com/app/icon/2/icon-256.png"
+   },
+   "name": "Figma",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.figma.com/"
+  },
+  "fossunited.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://fossunited.org/files/FOSS Club.svg"
+   },
+   "name": "FOSS United Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://fossunited.org/"
+  },
+  "girlswhocode.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1200,
+    "rejected": {
+     "https://girlswhocode.com/favicon/apple-touch-icon.png": "http_404"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://assets.girlswhocode.com/craft-prod/images/5-4/_1200x798_crop_center-center_82_line/campus2019-6651.jpg.webp?v=1762184809%2C0.5%2C0.5"
+   },
+   "name": "Girls Who Code",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://girlswhocode.com/"
+  },
+  "github.community": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://github.com/fluidicon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://github.com/orgs/community/discussions/"
+  },
+  "grafana.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://grafana.com/mw/icons/icon.svg"
+   },
+   "name": "Grafana Labs",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://grafana.com/"
+  },
+  "habitat.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.habitat.org/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Habitat for Humanity",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.habitat.org/"
+  },
+  "hackclub.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 526,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://assets.hackclub.com/flag-standalone.png"
+   },
+   "name": "Hack Club",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hackclub.com/"
+  },
+  "kiro.dev": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 192,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://kiro.dev/apple-icon.png"
+   },
+   "name": "Kiro",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://kiro.dev/"
+  },
+  "mongodb.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://webimages.mongodb.com/_com_assets/cms/kuyjf3vea2hg34taa-horizontal_default_slate_blue.svg?auto=format%252Ccompress"
+   },
+   "name": "MongoDB",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mongodb.com/"
+  },
+  "ncwit.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://wpassets.ncwit.org/wp-content/uploads/2021/01/23201934/cropped-favicon-180x180.png"
+   },
+   "name": "NCWIT",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ncwit.org/"
+  },
+  "notion.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.notion.com/front-static/logo-ios.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.notion.com/"
+  },
+  "nptel.ac.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://nptel.ac.in/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "NPTEL",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://nptel.ac.in/"
+  },
+  "openmainframeproject.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://openmainframeproject.org/wp-content/uploads/sites/14/2022/10/logo.svg"
+   },
+   "name": "Open Mainframe Project",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://openmainframeproject.org/"
+  },
+  "populareducation.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 321,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://populareducation.in/wp-content/uploads/2025/03/PEACE_LOGO_WEB.png"
+   },
+   "name": "Popular Education and Action Centre",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://populareducation.in/"
+  },
+  "postman.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://voyager.postman.com/logo/postman-logo-orange-stacked.svg"
+   },
+   "name": "Postman",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.postman.com/"
+  },
+  "pyladies.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1499,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://pyladies.com/assets/images/pyladies_logo.png"
+   },
+   "name": "PyLadies",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://pyladies.com/"
+  },
+  "sif.org.sg": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1394,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.sif.org.sg/themes/custom/sifbase/images/SIF-35-logo-horizontal-colour.webp"
+   },
+   "name": "Singapore International Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.sif.org.sg/"
+  },
+  "swe.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://swe.org/wp-content/uploads/2019/04/cropped-swe-favicon-180x180.png"
+   },
+   "name": "Society of Women Engineers",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://swe.org/"
+  },
+  "travellersuniversity.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/8b35b5_cc6c863115484f8a85609a73e0548964%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8b35b5_cc6c863115484f8a85609a73e0548964%7Emv2.png"
+   },
+   "name": "TravellersUniversity",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.travellersuniversity.org/"
+  }
+ },
+ "version": 1
+}
