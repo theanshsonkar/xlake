@@ -1,11 +1,88 @@
 {
  "hosts": {
+  "ai.sony": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ai.sony/hubfs/SonyAI_2026/Logos/logo-sony-ai-pink.svg"
+   },
+   "name": "Sony AI",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://ai.sony/"
+  },
+  "aia.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "rejected": {
+     "https://www.aia.org/themes/custom/aia_theme/Aia-red-logo-rgb.png": "small_54"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.aia.org/themes/custom/aia_theme/images/favicon/apple-touch-icon.png"
+   },
+   "name": "The American Institute of Architects",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.aia.org/"
+  },
+  "aisingapore.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 937,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://aisingapore.org/wp-content/uploads/2022/08/AISG-Vertical-Logo-wo-tagline-RGB-Full-Colour.png"
+   },
+   "name": "AI Singapore",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://aisingapore.org/"
+  },
+  "akunacapital.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://akunacapital.com/wp-content/themes/akuna/apple-touch-icon.png"
+   },
+   "name": "Akuna Capital",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://akunacapital.com/"
+  },
   "ameslab.gov": {
    "fail_count": 1,
    "last_attempt": "2026-12-18",
    "retry_after": "2026-12-19",
    "state": "fetch_failed",
    "url": "https://ameslab.gov/"
+  },
+  "amstat.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.amstat.org/assets/images/icons/favicon.png?v=0125": "small_32",
+     "https://www.amstat.org/assets/images/icons/favicon.png?v=0225": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.amstat.org/"
   },
   "anitab.org": {
    "checked_at": "2026-12-18",
@@ -19,6 +96,32 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://anitab.org/"
+  },
+  "apm.shopify.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1035,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://apm.shopify.com/cdn/shop/t/33/assets/shopify-glyph-black.png?v=75356240970264201011792003790"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://apm.shopify.com/"
+  },
+  "asc-csa.gc.ca": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.asc-csa.gc.ca/dist/gcweb/v19.6.0/gcweb/assets/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.asc-csa.gc.ca/"
   },
   "asme.org": {
    "checked_at": "2026-12-18",
@@ -51,6 +154,50 @@
    "state": "named",
    "url": "https://www.asml.com/en"
   },
+  "atoz.amazon": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 64,
+    "rejected": {
+     "https://atoz.amazon/neverland-assets/c070841c3ab311350e59.png": "too_large"
+    },
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://atoz.amazon/neverland-assets/c072b9453b6cc2e8ad56.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://atoz.amazon/"
+  },
+  "bamfunds.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 64,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.bamfunds.com/favicon.ico"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.bamfunds.com:443/"
+  },
+  "bnl.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.bnl.gov/apple-touch-icon.png"
+   },
+   "name": "Brookhaven National Laboratory",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.bnl.gov/world/"
+  },
   "bosch.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -65,6 +212,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.bosch.in/"
+  },
+  "breakthroughtech.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.breakthroughtech.org/wp-content/uploads/2026/04/Break_Through_Tech_Primary_Logo.svg"
+   },
+   "name": "Break Through Tech",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.breakthroughtech.org/"
   },
   "capitalonecareers.com": {
    "checked_at": "2026-12-18",
@@ -111,6 +273,48 @@
    "state": "named",
    "url": "https://careers.arm.com/"
   },
+  "careers.blackrock.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://careers.blackrock.com/apple-touch-icon.png": "type",
+     "https://careers.blackrock.com/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Working at BlackRock",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://careers.blackrock.com/"
+  },
+  "careers.cern": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://careers.cern/wp-content/uploads/2025/08/cropped-logo-menu-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://careers.cern/"
+  },
+  "careers.db.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://prod2.master.dwebcms.db.com/application/themes/default/favicon/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://careers.db.com/"
+  },
   "careers.jpmorgan.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -129,6 +333,48 @@
    "state": "named",
    "url": "https://www.jpmorganchase.com/careers?redirect=careers_jpm"
   },
+  "careers.l3harris.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://careers.l3harris.com/apple-touch-icon.png": "type",
+     "https://careers.l3harris.com/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Working at L3Harris Technologies",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://careers.l3harris.com/en"
+  },
+  "careers.pypl.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://careers.pypl.com/apple-touch-icon.png": "http_404",
+     "https://careers.pypl.com/favicon.ico": "unreadable"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://careers.pypl.com/home/default.aspx"
+  },
+  "careers.rolls-royce.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "state": "failed"
+   },
+   "name": "Rolls-Royce",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://careers.rolls-royce.com/en"
+  },
   "careers.slac.stanford.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -143,6 +389,37 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://careersearch.stanford.edu/hcmUI/CandidateExperience/en/sites/SLAC"
+  },
+  "careers.snap.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 737,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.ctfassets.net/jwenq9l5fmib/I3dPgxzy4N4R0LC6oTB8s/09f34841cf7c93cc58b4f5de38adcdee/Snap_Inc_Favicon.png?fm=png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://careers.snap.com/"
+  },
+  "cia.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 384,
+    "rejected": {
+     "https://www.cia.gov/icons/icon-512x512.png?v=12edb9d66324be08b1c8b4459e6e6058": "too_large"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cia.gov/icons/icon-384x384.png?v=12edb9d66324be08b1c8b4459e6e6058"
+   },
+   "name": "CIA",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cia.gov/"
   },
   "cisa.gov": {
    "checked_at": "2026-12-18",
@@ -159,6 +436,81 @@
    "state": "named",
    "url": "https://www.cisa.gov/"
   },
+  "coinbase.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "rejected": {
+     "https://www.coinbase.com/images/logo.png": "http_404"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.coinbase.com/assets/sw-cache/a_BIaaMV9S.png"
+   },
+   "name": "Coinbase",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.coinbase.com/"
+  },
+  "computing.llnl.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://computing.llnl.gov/themes/contrib/lwds-drupal/images/favicon.ico": "small_16",
+     "https://computing.llnl.gov/themes/contrib/lwds-drupal/images/llnl-logo.png": "small_41"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://computing.llnl.gov/"
+  },
+  "cprindia.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 263,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cprindia.org/wp-content/uploads/2022/02/logo.png"
+   },
+   "name": "CPR India",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://cprindia.org/"
+  },
+  "crowdstrike.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 121,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.crowdstrike.com/etc.clientlibs/crowdstrike/clientlibs/crowdstrike-common/resources/favicon.ico"
+   },
+   "name": "CrowdStrike",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.crowdstrike.com/en-us/"
+  },
+  "cs.lbl.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 634,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cs.lbl.gov/wp-content/uploads/2024/09/CSA-2024-Wordmark.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://cs.lbl.gov/"
+  },
   "cshl.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -173,6 +525,140 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.cshl.edu/"
+  },
+  "ctspacegrant.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 277,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ctspacegrant.org/wp-content/uploads/2026/08/Connecticut_NSG-logos_NSG-logo-circle-white-stateoutline.png"
+   },
+   "name": "Connecticut Space Grant Consortium",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ctspacegrant.org/"
+  },
+  "cwi.nl": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.cwi.nl/static/images/favicon.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.cwi.nl/en/"
+  },
+  "cyber.uq.edu.au": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.uq.net.au/v4/logos/corporate/uq-apple-touch-icon.png"
+   },
+   "name": "UQ Cyber Research Centre",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cyber.uq.edu.au/"
+  },
+  "databricks.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.databricks.com/en-website-assets/icons/icon-512x512.png?v=c9b9916c3b27dc51866c46b79a6e9b88"
+   },
+   "name": "Databricks",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.databricks.com/"
+  },
+  "dcspacegrant.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://dcspacegrant.org/apple-touch-icon.png": "http_404",
+     "https://dcspacegrant.org/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "District of Columbia Space Grant Consortium",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dcspacegrant.org/"
+  },
+  "deloitte.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.deloitte.com/content/dam/assets-shared/icons/us/apple-icon-144x144.png"
+   },
+   "name": "Deloitte",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.deloitte.com/us/en.html"
+  },
+  "dlr.de": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://WWW.DLR.DE/icon.svg"
+   },
+   "name": "Deutsches Zentrum für Luft- und Raumfahrt (DLR)",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://WWW.DLR.DE/de"
+  },
+  "draper.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://d1io3yog0oux5.cloudfront.net/_74f993237fe842520eb579c65cf7d5a8/draper/logo.png"
+   },
+   "name": "Draper",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.draper.com/"
+  },
+  "drw.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.drw.com/img/favicon/apple-touch-icon.png?v=3"
+   },
+   "name": "DRW",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.drw.com/"
   },
   "ebrd.com": {
    "checked_at": "2026-12-18",
@@ -191,6 +677,34 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.ebrd.com/"
+  },
+  "ecb.europa.eu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ecb.europa.eu/favicon-180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.ecb.europa.eu/home/html/index.en.html"
+  },
+  "epa.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 196,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.epa.gov/themes/epa_theme/images/favicon-196.png"
+   },
+   "name": "US EPA",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.epa.gov/"
   },
   "floridaspacegrant.org": {
    "checked_at": "2026-12-18",
@@ -562,6 +1076,81 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://spacegrant.alaska.edu/"
+  },
+  "spacegrant.arizona.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 820,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://spacegrant.arizona.edu/sites/default/files/spacegrantlogo.png"
+   },
+   "name": "Arizona Space Grant Consortium",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://spacegrant.arizona.edu/"
+  },
+  "spacegrant.carthage.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1194,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://spacegrant.carthage.edu/live/image/gid/147/width/1260/height/630/crop/1/42530_KiviBio_Logo.png"
+   },
+   "name": "Carthage College",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://spacegrant.carthage.edu/"
+  },
+  "spacegrant.montana.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 192,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://spacegrant.montana.edu/_resources/msu/2/images/structure/logos/msu-icon.png"
+   },
+   "name": "Montana Space Grant Consortium",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://spacegrant.montana.edu/"
+  },
+  "twosigma.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.twosigma.com/wp-content/themes/tsmb/assets/public/img/logo.svg"
+   },
+   "name": "Two Sigma",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.twosigma.com/"
+  },
+  "wellsfargojobs.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.wellsfargojobs.com/images/logo.svg"
+   },
+   "name": "Wells Fargo",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.wellsfargojobs.com/en/"
   }
  },
  "version": 1
