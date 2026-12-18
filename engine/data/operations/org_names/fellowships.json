@@ -741,6 +741,166 @@
    "state": "no_name",
    "url": "https://www.education.ky.gov/"
   },
+  "eecs.berkeley.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://eecs.berkeley.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "EECS at Berkeley",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://eecs.berkeley.edu/"
+  },
+  "elevenlabs.io": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "rejected": {
+     "https://elevenlabs.io/favicon.ico": "small_48"
+    },
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://elevenlabs.io/icon.svg?c23f5371fdd26632"
+   },
+   "name": "ElevenLabs",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://elevenlabs.io/"
+  },
+  "engineering.stanford.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www-media.stanford.edu/assets/favicon/apple-touch-icon-180x180.png"
+   },
+   "name": "Stanford University School of Engineering",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://engineering.stanford.edu/"
+  },
+  "engineering.wustl.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://engineering.washu.edu/_files/images/shield_favicon_512.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://engineering.washu.edu/"
+  },
+  "esrf.fr": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.esrf.fr/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "European Synchrotron Radiation Facility (ESRF)",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.esrf.fr/"
+  },
+  "famemaine.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.famemaine.com/wp-content/uploads/2023/05/FAME_Logo_2023_FB.png"
+   },
+   "name": "FAME Maine",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.famemaine.com/"
+  },
+  "fastlane.nsf.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "state": "failed"
+   },
+   "name": "National Science Foundation, NSF",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.research.gov/research-web/"
+  },
+  "fellowship.perplexity.ai": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2027-01-17",
+   "state": "robots_blocked",
+   "url": "https://fellowship.perplexity.ai/login?returnTo=%2F"
+  },
+  "forms.nfmc-music.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://forms.nfmc-music.org/"
+  },
+  "goldwaterinternship.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 76,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/69a5c4e0ca3be5695bee62c9/40f4cef4-29b7-4d7d-971b-bd2df3c9eb53/favicon.ico"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.goldwaterinternship.gov/"
+  },
+  "gsfc.georgia.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://gsfc.georgia.gov/themes/custom/ga_bloom/assets/images/icons/logo/ga-logo--gold.svg"
+   },
+   "name": "Georgia Student Finance Commission",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://gsfc.georgia.gov/"
+  },
+  "haganscholarships.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 117,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://haganscholarships.org/wp-content/uploads/2015/11/HSF_Transparent.png"
+   },
+   "name": "Hagan Scholarship Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://haganscholarships.org/"
+  },
   "hai.stanford.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -756,6 +916,49 @@
    "state": "named",
    "url": "https://hai.stanford.edu/"
   },
+  "hathawayscholarship.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://hathawayscholarship.org/wp-content/uploads/2026/09/cropped-HS-Favicon-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://hathawayscholarship.org/"
+  },
+  "heab.state.wi.us": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 163,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://heab.state.wi.us/images/heablogo30red.png"
+   },
+   "name": "WI Higher Educational Aids Board",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://heab.state.wi.us/"
+  },
+  "hed.nm.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1800,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://hed.nm.gov/uploads/images/logos/NM_Higher_Education_Dept_FINAL_-_Horizontal_Long.png"
+   },
+   "name": "NM Higher Education Department",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://hed.nm.gov/"
+  },
   "hertzfoundation.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -770,6 +973,16 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.hertzfoundation.org/"
+  },
+  "hesc.ny.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "state": "failed"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://hesc.ny.gov/"
   },
   "horizonpublicservice.org": {
    "checked_at": "2026-12-18",
@@ -789,6 +1002,67 @@
    "state": "named",
    "url": "https://horizonpublicservice.org/"
   },
+  "hunterresearchscholars.rockefeller.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://hunterresearchscholars.rockefeller.edu/apple-touch-icon.png": "http_404",
+     "https://hunterresearchscholars.rockefeller.edu/favicon.ico": "small_1"
+    },
+    "state": "none"
+   },
+   "name": "Rockefeller University",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://hunterresearchscholars.rockefeller.edu/"
+  },
+  "hzdr.de": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.hzdr.de/apple-touch-icon.png"
+   },
+   "name": "HZDR",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hzdr.de/db/Cms?pNid=0"
+  },
+  "ict.usc.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ict.usc.edu/wp-content/uploads/2021/12/ICT-Logo-Full.svg"
+   },
+   "name": "USC Institute for Creative Technologies",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ict.usc.edu/"
+  },
+  "iie.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 583,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.iie.org/wp-content/uploads/2022/12/iie-logo.png"
+   },
+   "name": "IIE",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.iie.org/"
+  },
   "iiitd.ac.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -803,6 +1077,81 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://iiitd.ac.in/"
+  },
+  "iisc.ac.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.iisc.ac.in/wp-content/themes/iisc/images/favicon/apple-icon-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.iisc.ac.in/"
+  },
+  "iiserb.ac.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.iiserb.ac.in/apple-touch-icon.png"
+   },
+   "name": "IISER Bhopal",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.iiserb.ac.in/"
+  },
+  "iisermohali.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://iisermohali.ac.in/"
+  },
+  "iiserpune.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://www.iiserpune.ac.in/"
+  },
+  "iisertirupati.ac.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 298,
+    "rejected": {
+     "https://www.iisertirupati.ac.in/wp-content/uploads/2022/11/favicon-1.ico": "too_large"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.iisertirupati.ac.in/wp-content/uploads/2023/01/tirupati-logo-icon.png"
+   },
+   "name": "IISER Tirupati",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.iisertirupati.ac.in/"
+  },
+  "iisertvm.ac.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 600,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.iisertvm.ac.in/assets/images/iiser_logo.png"
+   },
+   "name": "IISER Thiruvananthapuram, MoE, Govt. of India",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.iisertvm.ac.in/"
   },
   "imperial.ac.uk": {
    "checked_at": "2026-12-18",
@@ -819,6 +1168,28 @@
    "state": "named",
    "url": "https://www.imperial.ac.uk/"
   },
+  "imprs-ls.opencampus.net": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://imprs-ls.opencampus.net/"
+  },
+  "inde.campusfrance.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.inde.campusfrance.org/modules/custom/campus_common/img/logo-republique-francaise.svg"
+   },
+   "name": "Campus France India",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.inde.campusfrance.org/"
+  },
   "inf.ethz.ch": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -831,6 +1202,13 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://inf.ethz.ch/"
+  },
+  "itri.org.tw": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://itri.org.tw/"
   },
   "iusstf.org": {
    "checked_at": "2026-12-18",
@@ -862,6 +1240,33 @@
    "state": "named",
    "url": "https://www.janestreet.com:443/"
   },
+  "k12northstar.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://www.k12northstar.org/"
+  },
+  "kasf.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://kasf.org/"
+  },
+  "kdd.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 72,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://kdd.org/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://kdd.org/"
+  },
   "krellinst.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -892,6 +1297,55 @@
    "state": "named",
    "url": "https://www.lastmile-ed.org/"
   },
+  "leslie.dartmouth.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://leslie.dartmouth.edu/"
+  },
+  "limeconnect.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://limeconnect.com/"
+  },
+  "lpi.usra.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 88,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.lpi.usra.edu/components/img/footer-logo-usra.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.lpi.usra.edu/"
+  },
+  "luddy.indiana.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://assets.iu.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Indiana University Bloomington",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://luddy.iu.edu/"
+  },
+  "lwtsquad.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://lwtsquad.com/"
+  },
   "matsprogram.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -906,6 +1360,34 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.matsprogram.org/"
+  },
+  "metp.olemiss.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://metp.olemiss.edu/"
+  },
+  "michigan.gov": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://michigan.gov/"
+  },
+  "mtsu.scholarships.ngwebsolutions.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://mtsu.scholarships.ngwebsolutions.com/apple-touch-icon.png": "http_404",
+     "https://mtsu.scholarships.ngwebsolutions.com/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://mtsu.scholarships.ngwebsolutions.com/CMXAdmin/Cmx_Content.aspx?cpId=1276"
   },
   "naeducation.org": {
    "checked_at": "2026-12-18",
