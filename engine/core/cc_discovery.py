@@ -200,13 +200,19 @@ def _tokens(text: str) -> List[str]:
     return [t for t in re.split(r"[^a-z0-9]+", (text or "").lower()) if t]
 
 
-def route(url: str) -> Optional[str]:
-    """The category a URL's path names, or None."""
-    path = urllib.parse.urlsplit(url or "").path
+def route_words(text: str) -> Optional[str]:
+    """The category a hyphenated text names (a URL path, or a programme name slugged as one: "Google PhD
+    Fellowship" -> "google-phd-fellowship"), or None. The one programme-word -> category rule, shared with the
+    programme hubs' per-programme routing (``core.programme_hubs.category_of``)."""
     for name, rx in ROUTES:
-        if rx.search(path):
+        if rx.search(text or ""):
             return name
     return None
+
+
+def route(url: str) -> Optional[str]:
+    """The category a URL's path names, or None."""
+    return route_words(urllib.parse.urlsplit(url or "").path)
 
 
 def has_tech_word(url: str) -> bool:

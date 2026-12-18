@@ -2,8 +2,9 @@ name: list-leads
 
 # Weekly: official structured lists (DAAD scholarship database, Erasmus Mundus catalogue, Campus France
 # CampusBourses directory, university award databases in data/operations/award_databases.json, official programme hubs, EU cascade-funding calls) -> each programme's own
-# official page -> generated scholarship and fellowship seeds. Commits data/operations/list_leads.json and
-# generated_seeds/list_scholarships.json, list_fellowships.json; the category workflows read the seeds.
+# official page -> generated programme seeds. Commits data/operations/list_leads.json and
+# generated_seeds/list_<category>.json for every category in pipeline.list_leads.STEMS; the category workflows
+# read the seeds.
 on:
   schedule:
     - cron: "17 5 * * 5"     # Friday 10:47 IST
@@ -60,7 +61,9 @@ jobs:
           git config user.name  "opportunity-lake-bot"
           git config user.email "bot@users.noreply.github.com"
           TMP=$(mktemp -d)
-          FILES="list_leads.json generated_seeds/list_scholarships.json generated_seeds/list_fellowships.json generated_seeds/list_startup_founder.json generated_seeds/list_grants.json"
+          # every seed file the run can write (pipeline.list_leads.STEMS), so a new category is never left uncommitted
+          STEM_FILES=$(python3 -c 'from pipeline import list_leads as l; print(" ".join("generated_seeds/list_%s.json" % s for s in l.STEMS))')
+          FILES="list_leads.json $STEM_FILES"
           for f in $FILES; do mkdir -p "$TMP/$(dirname $f)"; [ -f "data/operations/$f" ] && cp "data/operations/$f" "$TMP/$f" || true; done
           for attempt in 1 2 3 4 5; do
             git fetch origin main

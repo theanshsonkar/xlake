@@ -14,7 +14,8 @@ Sources (rules in ``core/list_leads``, no per-site code in the collectors):
         cached per page, pages read round-robin across databases within the request budget)
   hubs  official programme hubs of tech organisers listed in ``data/operations/programme_hubs.json``
         (``core/programme_hubs``): each hub page or sitemap, then each programme's own page (programmes one applies
-        to, tech only) -> startup/founder and grant seeds; read like the award databases
+        to, tech only) -> seeds of the hub's category or, for a hub routed by name, of the kind each programme's
+        name names (every programme category but hackathons); read like the award databases
   eu_cascade  open calls for third parties (cascade funding) of EU projects, from the Funding & Tenders portal's
         public search service (``core/eu_cascade``): calls open now with a deadline ahead, for startups, SMEs,
         companies, developers or individuals, tech only; the seed link is the organiser's or consortium's own call
@@ -56,8 +57,9 @@ STATE_PATH = os.path.join(ENGINE_ROOT, "data", "operations", "list_leads.json")
 AWARD_REGISTRY_PATH = os.path.join(ENGINE_ROOT, "data", "operations", "award_databases.json")
 HUB_REGISTRY_PATH = os.path.join(ENGINE_ROOT, "data", "operations", "programme_hubs.json")
 SEEDS_DIR = os.path.join(ENGINE_ROOT, "data", "operations", "generated_seeds")
-# categories this pipeline writes seeds for
-STEMS = ("scholarships", "fellowships", "startup_founder", "grants")
+# categories this pipeline writes seeds for: the list readers' scholarships and fellowships, and every programme hub
+# category (``core.programme_hubs.CATEGORIES``); the commit step of .github/workflows/list-leads.yml reads this list.
+STEMS = tuple(dict.fromkeys(("scholarships", "fellowships") + ph.CATEGORIES))
 # eu_cascade first: it needs two requests, and the page readers spend whatever budget is left.
 ORIGINS = {"eu_cascade": ec.SEED_ORIGIN, "daad": ll.SEED_ORIGIN_DAAD, "emjm": ll.SEED_ORIGIN_EMJM, "campusbourses": ll.SEED_ORIGIN_CAMPUSBOURSES,
            "award_db": ad.SEED_ORIGIN, "hubs": ph.SEED_ORIGIN}
@@ -315,7 +317,7 @@ def read_award_db(req: Requests, state: Dict[str, Any], today: date,
 def read_hubs(req: Requests, state: Dict[str, Any], today: date,
               registry: Optional[List[Dict[str, Any]]] = None) -> Read:
     """Official programme hubs of tech organisers (``core/programme_hubs``, configured by ``programme_hubs.json``):
-    startup/founder programmes and grants."""
+    seeds of every programme category (``core.programme_hubs.CATEGORIES``)."""
     registry = load_hub_registry() if registry is None else registry
     return read_page_registry(req, state, today, "hubs", registry, HUB_SOURCE)
 
@@ -353,7 +355,8 @@ def known_seeds(seeds_dir: str) -> List[Dict[str, Any]]:
     """Seeds that already read a page: the hand seeds of every programme category and the other generated files."""
     from pipeline import benchmark_seeds
     seeds: List[Dict[str, Any]] = []
-    for category in ("scholarships", "fellowships", "research", "grants", "startup"):
+    for category in ("scholarships", "fellowships", "research", "grants", "startup", "internships", "open_source",
+                     "community"):
         seeds += list(benchmark_seeds.existing_seeds(category))
     for path in glob.glob(os.path.join(seeds_dir, "*.json")):
         if os.path.basename(path).startswith("list_"):

@@ -50,7 +50,6 @@ SEEDS_DIR = os.path.join(ENGINE_ROOT, "data", "operations", "generated_seeds")
 CLUSTER_DIR = os.path.join(ENGINE_ROOT, "data", "raw", "cc_cluster")
 INDEX_DELAY = 1.5
 MAX_DOMAIN_BLOCKS = 40  # a seed domain bigger than this (~120k pages) is not scanned whole
-AUDIENCE_CATEGORIES = ("scholarships", "fellowships")  # university pages here are mostly for their own students
 ACADEMIC_HOST = ("edu", "ac", "edu.au", "ac.uk", "ac.in", "ac.nz", "res.in")
 GetRange = Callable[[str, int, int], bytes]
 
@@ -227,12 +226,6 @@ def scan(cache: Dict[str, Any], crawl: str, blocks: List[Tuple[str, str, int, in
 
 
 # --------------------------------------------------------------------------- page verdict
-def is_academic(url: str) -> bool:
-    host = cc.host_of(url)
-    labels = host.split(".")
-    return labels[-1] == "edu" or (len(labels) >= 3 and labels[-2] in ("ac", "edu", "res"))
-
-
 def judge(html: str, url: str, final_url: str, category: str,
           today: Optional[date] = None) -> Tuple[bool, str, str, str]:
     """(admitted, reason, name, organiser) for one fetched page. Every gate is a shared one: the hub admission gate
@@ -259,11 +252,11 @@ def judge(html: str, url: str, final_url: str, category: str,
     why = cc.tech_reason(name, fields.title, url, page["main"])
     if why:
         return False, why, "", ""
-    if is_academic(url):
+    if up.is_academic(url):
         # On a university site an internal cue (current students only, nomination) always vetoes; scholarships and
         # fellowships there must also name an external audience (most are awards for the university's own students).
         kind, _quote = up.audience(page["main"], organiser)
-        if kind == "internal" or (kind != "external" and category in AUDIENCE_CATEGORIES):
+        if up.audience_vetoes(kind, category):
             return False, "audience_" + kind, "", ""
     return True, "admitted", name, organiser
 

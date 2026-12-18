@@ -1,12 +1,16 @@
-"""Official programme hubs as startup and grant leads: pure logic (no I/O).
+"""Official programme hubs as programme leads of every kind: pure logic (no I/O).
 
-Tech organisers publish their own founder and funding programmes on one hub: a programmes page or a sitemap that
-links one official page per programme (Google for Startups: every regional accelerator, academy and fund; a
-research lab's academic programmes; an open-source fund's open calls). One reader covers them all, configured by a
-small registry (``data/operations/programme_hubs.json``), never a crawler per site. Per hub the registry gives the
-organiser, the category the programmes belong to (``startup_founder`` or ``grants``), the listing (a page or a
-sitemap, read with the award-database listing rules: ``core.award_db.listing_pages`` / ``parse_listing``) and the
-regex of programme links on it (field reference in ``validate_registry``).
+Organisers publish their own programmes on one hub: a programmes page or a sitemap that links one official page
+per programme (Google for Startups: every regional accelerator, academy and fund; a research lab's academic
+programmes; an open-source fund's open calls; a company's student-programmes page; a funding office's list of
+scholarships and fellowships). One reader covers them all, configured by a small registry
+(``data/operations/programme_hubs.json``), never a crawler per site. Per hub the registry gives the organiser, the
+category its programmes belong to (one of ``CATEGORIES``: the stems of the programme collectors, which read
+``generated_seeds/list_<category>.json``), the listing (a page or a sitemap, read with the award-database listing
+rules: ``core.award_db.listing_pages`` / ``parse_listing``) and the regex of programme links on it (field reference
+in ``validate_registry``). A hub that lists several kinds sets ``"route": "by_name"``: each programme then goes to
+the category its own name or URL names (``category_of``, the Common Crawl discovery's programme-word rule), else
+to the hub's category.
 
 Per programme page this module takes the programme's name from the page (its title or h1, as the registry orders
 them; with ``brand`` set, a name that does not name the organiser is shown as "<brand>: <name>") and keeps only
@@ -14,7 +18,14 @@ pages that
   (a) are a programme one applies to (``programme_verdict``: the page speaks of applying, registering interest,
       eligibility or a call for proposals; a report, a recipients or winners list, a news or blog page is not), and
   (b) are tech (``core.tech_field.tech_evidence`` on the name, the organiser and the page's own text: the same rule
-      the serving order uses, so a seed admitted here counts as tech when served).
+      the serving order uses, so a seed admitted here counts as tech when served; an organiser whose every
+      programme is tech belongs in ``tech_field.TECH_ORGS``, which serving reads too),
+  (c) on a university host, are not for the university's own students (``university_programmes.audience`` /
+      ``audience_vetoes``, as in the Common Crawl discovery), and
+  (d) pass the collectors' title gate (``programme_core.programme_title_ok``: no advice page, job board, past-year
+      or malformed name); a name without a programme noun is left out only where the category's name must say
+      its kind (``NAME_MUST_SAY_KIND``: open source and community, owner decision 2026-12-17), since elsewhere
+      the page's apply signal already shows it is a programme.
 Every kept page becomes a seed (``seed_origin`` ``programme_hub``) through the shared ``list_leads.build_seeds``
 gate; the category collector reads the page and decides open / closed / unverified from its own words.
 
@@ -31,12 +42,21 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urlsplit
 
 from core import award_db as ad
+from core import cc_discovery as cc
 from core import list_leads as ll
 from core import tech_field
+from core import university_programmes as up
 
 SEED_ORIGIN = "programme_hub"
-CATEGORIES = ("startup_founder", "grants")
-# Bump when a classifier rule changes: cached verdicts of an older version are read again.
+# The programme collectors' generated-seed stems (``programme_core.load_generated_seeds``). Hackathons are not
+# here: their collector reads its own hub lists, not generated programme seeds.
+CATEGORIES = ("startup_founder", "grants", "scholarships", "fellowships", "research", "internship_programmes",
+              "open_source", "community")
+# Categories whose seed name must name the kind of programme (the collectors' open-source and community noun rules).
+NAME_MUST_SAY_KIND = ("open_source", "community")
+ROUTES = ("by_name",)
+# Bump when a classifier rule changes: cached verdicts of an older version are read again. (The ``audience`` kept
+# since 2026-12-18 needed no bump: it is applied only on university hosts, and no verdict cached before it was.)
 RULES_VERSION = 1
 
 # --------------------------------------------------------------------------- registry
@@ -47,7 +67,9 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
     """The hubs of a registry document, each checked; raises ValueError on a bad entry.
 
     Entry fields: ``id`` (slug), ``organiser`` (the organisation that runs every programme on the hub),
-    ``category`` (``startup_founder`` or ``grants``), ``region`` (default seed ``region_hint``), ``listing`` =
+    ``category`` (one of ``CATEGORIES``), optional ``route`` (``"by_name"``: a programme whose own name or URL
+    names a kind (research, internship programme, community, fellowship, scholarship) goes to that category,
+    the rest to ``category``; without it every programme takes ``category``), ``region`` (default seed ``region_hint``), ``listing`` =
     ``{"urls": [...], "first_page": 0, "max_pages": N}`` (as in ``core.award_db``: a page or a sitemap, ``{page}``
     for paging), ``link`` (regex with a named group ``url`` and optionally ``name``), optional ``url_must`` (regex
     every programme URL must match), ``url_skip`` (regex of URLs that are not programmes: reports, directories,
@@ -67,6 +89,8 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
         seen.add(entry["id"])
         if entry["category"] not in CATEGORIES:
             raise ValueError("hub {}: category must be one of {}".format(entry["id"], CATEGORIES))
+        if entry.get("route") is not None and entry["route"] not in ROUTES:
+            raise ValueError("hub {}: route must be one of {}".format(entry["id"], ROUTES))
         urls = entry["listing"].get("urls")
         if not urls or not all(isinstance(u, str) and u.startswith("https://") for u in urls):
             raise ValueError("hub {}: listing.urls must be https URLs".format(entry["id"]))
@@ -169,9 +193,22 @@ def region_of(name: str, url: str, default: str) -> str:
     return default
 
 
+def category_of(entry: Dict[str, Any], name: str, url: str) -> str:
+    """The category of one programme of a hub: with ``route`` ``by_name``, the kind its own name names, else the
+    kind its URL path names (``core.cc_discovery.route_words``: research, internship programme, community,
+    fellowship, scholarship, in that order); else the hub's ``category``."""
+    if entry.get("route") == "by_name":
+        routed = cc.route_words(ll.slug(name or "", 400)) or cc.route(url)
+        if routed:
+            return routed
+    return entry["category"]
+
+
 def judge(html: str, entry: Dict[str, Any], listing_name: str) -> Dict[str, Any]:
-    """The cached verdict of one programme page: ``{name, tech, tech_why, programme, rule, rules}``. Only the name
-    and the verdict are kept, never the page's text. A soft 404 has no name and the rule ``page_missing``."""
+    """The cached verdict of one programme page: ``{name, tech, tech_why, programme, rule, audience, rules}``. Only
+    the name and the verdict are kept, never the page's text. ``audience`` is ``university_programmes.audience``'s
+    kind (applied by ``route_for`` only on a university host). A soft 404 has no name and the rule
+    ``page_missing``."""
     if ad.is_missing_page(html):
         return {"name": "", "tech": False, "tech_why": "", "programme": False, "rule": "page_missing",
                 "rules": RULES_VERSION}
@@ -180,8 +217,9 @@ def judge(html: str, entry: Dict[str, Any], listing_name: str) -> Dict[str, Any]
     text = ad.award_text(html, page_entry, name)
     tech, why = tech_field.tech_evidence(name, entry["organiser"], text, entry["category"])
     programme, rule = programme_verdict(name, text)
+    audience, _quote = up.audience(text, entry["organiser"])
     return {"name": name, "tech": tech, "tech_why": why, "programme": programme, "rule": rule,
-            "rules": RULES_VERSION}
+            "audience": audience, "rules": RULES_VERSION}
 
 
 def stored_verdict(verdict: Dict[str, Any]) -> Dict[str, Any]:
@@ -192,6 +230,16 @@ def stored_verdict(verdict: Dict[str, Any]) -> Dict[str, Any]:
 
 
 # --------------------------------------------------------------------------- seeds
+def title_problem(name: str, url: str, category: str) -> str:
+    """Why the collectors' title gate (``programme_core.programme_title_ok``) refuses a seed name, or "". A missing
+    programme noun counts only for ``NAME_MUST_SAY_KIND``."""
+    from categories.programme_core import programme_title_ok  # the collectors' own gate (no I/O)
+    ok, why = programme_title_ok(name, url, category)
+    if ok or (why == "missing_programme_noun" and category not in NAME_MUST_SAY_KIND):
+        return ""
+    return why
+
+
 def route_for(entries: Dict[str, Dict[str, Any]]):
     """The ``build_seeds`` route of hub leads ``{id, db, url, verdict}``: (category, reason)."""
     def route(lead: Dict[str, Any]) -> Tuple[Optional[str], str]:
@@ -202,17 +250,29 @@ def route_for(entries: Dict[str, Dict[str, Any]]):
             return None, "page_missing"
         if not verdict.get("programme"):
             return None, verdict.get("rule") or "not_a_programme"
-        if not verdict.get("tech"):
+        entry = entries[lead["db"]]
+        name = verdict.get("name") or ""
+        category = category_of(entry, name, lead["url"])
+        # The hub's category was the evidence ("category": open source is tech by nature): it holds only when the
+        # programme stays in that category.
+        if not verdict.get("tech") or (verdict.get("tech_why") == "category" and category != entry["category"]):
             return None, "not_tech"
-        if not verdict.get("name"):
+        if not name:
             return None, "no_name"
-        return entries[lead["db"]]["category"], "ok"
+        if up.is_academic(lead["url"]) and up.audience_vetoes(verdict.get("audience") or "unknown", category):
+            return None, "audience_" + (verdict.get("audience") or "unknown")
+        why = title_problem(name, lead["url"], category)
+        if why:
+            return None, why
+        return category, "ok"
     return route
 
 
-def hub_seed(entry: Dict[str, Any], url: str, name: str) -> Dict[str, Any]:
+def hub_seed(entry: Dict[str, Any], url: str, name: str, category: Optional[str] = None) -> Dict[str, Any]:
+    """The seed of one kept programme page. ``category`` is the programme's own (``category_of``); it leads the
+    seed id, so a hub without ``route`` keeps the ids it always had."""
     key = hashlib.sha1(ll.url_key(url).encode("utf-8")).hexdigest()[:8]
-    sid = "{}-list-hub-{}-{}-{}".format(entry["category"], entry["id"], ll.slug(name, 40), key)
+    sid = "{}-list-hub-{}-{}-{}".format(category or entry["category"], entry["id"], ll.slug(name, 40), key)
     return {
         "source_id": sid, "programme_id": sid, "programme_name": name[:ll.MAX_NAME],
         "organizer": entry["organiser"][:ll.MAX_NAME], "official_url": url,
@@ -233,5 +293,5 @@ def seeds_for(leads: Iterable[Dict[str, Any]], entries: Dict[str, Dict[str, Any]
         if key in names:
             return None, "same_name"
         names.add(key)
-        return hub_seed(entries[lead["db"]], lead["url"], lead["verdict"]["name"]), "ok"
+        return hub_seed(entries[lead["db"]], lead["url"], lead["verdict"]["name"], category), "ok"
     return ll.build_seeds(leads, route_for(entries), resolve)

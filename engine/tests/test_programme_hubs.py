@@ -237,5 +237,150 @@ class ReaderTests(unittest.TestCase):
             self.assertIn("https://startups.example.com/programs/cloud/", calls)
 
 
+class AllCategoryTests(unittest.TestCase):
+    """Hubs of every programme category, routing by name, the audience rule and seed-id stability."""
+    STUDENTS = {
+        "id": "example-students", "organiser": "Example Labs", "category": "scholarships", "route": "by_name",
+        "region": "US", "listing": {"urls": ["https://example.com/students/"]},
+        "link": r'href="(?P<url>https://example\.com/students/[a-z0-9-]+/)"', "name": ["h1", "title"],
+    }
+
+    def _lead(self, i, url, name, db="example-students", **verdict):
+        return {"id": str(i), "db": db, "url": url,
+                "verdict": dict({"name": name, "tech": True, "tech_why": "name:software", "programme": True,
+                                 "rule": "apply"}, **verdict)}
+
+    def test_every_programme_category_and_the_route_flag_are_accepted(self):
+        for category in ph.CATEGORIES:
+            self.assertEqual(ph.validate_registry({"hubs": [dict(ENTRY, category=category)]})[0]["category"],
+                             category)
+        self.assertEqual(ph.validate_registry({"hubs": [self.STUDENTS]})[0]["route"], "by_name")
+        with self.assertRaises(ValueError):
+            ph.validate_registry({"hubs": [dict(self.STUDENTS, route="by_url")]})
+        with self.assertRaises(ValueError):
+            ph.validate_registry({"hubs": [dict(ENTRY, category="hackathons")]})
+
+    def test_the_list_pipeline_writes_every_hub_category(self):
+        self.assertTrue(set(ph.CATEGORIES) <= set(run_mod.STEMS))
+        path = os.path.join(os.path.dirname(run_mod.ENGINE_ROOT), ".github", "workflows", "list-leads.yml")
+        with open(path, encoding="utf-8") as handle:
+            self.assertIn("l.STEMS", handle.read())  # the commit step lists the seed files from STEMS
+
+    def test_a_routed_hub_takes_the_kind_the_programme_name_or_url_names(self):
+        base = "https://example.com/students/"
+        cases = (("Example PhD Fellowship", base + "phd/", "fellowships"),
+                 ("Example Summer Research Program", base + "a/", "research"),
+                 ("Example Internship Program", base + "b/", "internship_programmes"),
+                 ("Example Student Ambassadors", base + "c/", "community"),
+                 ("Example Women in Computing Scholarship", base + "d/", "scholarships"),
+                 ("Example STEP", base + "summer-research/", "research"),
+                 ("Example Builders Day", base + "e/", "scholarships"))
+        for name, url, category in cases:
+            self.assertEqual(ph.category_of(self.STUDENTS, name, url), category, name)
+        unrouted = dict(self.STUDENTS, category="grants", route=None)
+        self.assertEqual(ph.category_of(unrouted, "Example PhD Fellowship", base + "phd/"), "grants")
+
+    def test_routed_seeds_land_in_their_own_category_with_their_category_in_the_id(self):
+        base = "https://example.com/students/"
+        seeds, skipped = ph.seeds_for([
+            self._lead(0, base + "phd/", "Example PhD Fellowship"),
+            self._lead(1, base + "sr/", "Example Summer Research Program"),
+            self._lead(2, base + "gen/", "Generation Example Scholarship"),
+        ], {"example-students": self.STUDENTS})
+        self.assertEqual(skipped, {})
+        self.assertEqual({k: [s["programme_name"] for s in v] for k, v in seeds.items()},
+                         {"fellowships": ["Example PhD Fellowship"], "research": ["Example Summer Research Program"],
+                          "scholarships": ["Generation Example Scholarship"]})
+        self.assertTrue(seeds["fellowships"][0]["source_id"].startswith("fellowships-list-hub-example-students-"))
+
+    def test_a_hub_without_route_keeps_its_seed_ids(self):
+        url = "https://startups.example.com/programs/accelerator/india/"
+        self.assertEqual(ph.hub_seed(ENTRY, url, "Accelerator: India")["source_id"],
+                         ph.hub_seed(ENTRY, url, "Accelerator: India", "startup_founder")["source_id"])
+        seeds, _skipped = ph.seeds_for([self._lead(0, url, "Example Fellowship Accelerator", db="example-startups")],
+                                       {"example-startups": ENTRY})
+        self.assertEqual(list(seeds), ["startup_founder"])  # no route: a fellowship word does not move it
+
+    def test_open_source_and_community_names_must_say_their_kind(self):
+        oss = dict(ENTRY, id="example-oss", category="open_source")
+        community = dict(ENTRY, id="example-community", category="community")
+        base = "https://startups.example.com/programs/"
+        seeds, skipped = ph.seeds_for([
+            self._lead(0, base + "a/", "Example Summer of Code", db="example-oss", tech_why="category"),
+            self._lead(1, base + "b/", "Example Grants Round", db="example-oss", tech_why="category"),
+            self._lead(2, base + "c/", "Example Student Ambassadors", db="example-community"),
+            self._lead(3, base + "d/", "Example Programme", db="example-community"),
+        ], {"example-oss": oss, "example-community": community})
+        self.assertEqual([s["programme_name"] for s in seeds["open_source"]], ["Example Summer of Code"])
+        self.assertEqual([s["programme_name"] for s in seeds["community"]], ["Example Student Ambassadors"])
+        self.assertEqual(skipped, {"missing_programme_noun": 2})
+
+    def test_other_categories_keep_a_name_without_a_programme_noun(self):
+        entry = dict(ENTRY, id="example-interns", category="internship_programmes")
+        seeds, _skipped = ph.seeds_for([self._lead(0, "https://example.com/step/", "Example STEP",
+                                                   db="example-interns")], {"example-interns": entry})
+        self.assertEqual([s["programme_name"] for s in seeds["internship_programmes"]], ["Example STEP"])
+
+    def test_tech_by_category_does_not_follow_a_programme_routed_out_of_it(self):
+        entry = dict(self.STUDENTS, category="open_source")
+        _seeds, skipped = ph.seeds_for([self._lead(0, "https://example.com/students/f/", "Example Fellowship",
+                                                   tech_why="category")], {"example-students": entry})
+        self.assertEqual(skipped, {"not_tech": 1})
+
+    def test_on_a_university_host_current_student_awards_are_left_out(self):
+        entry = dict(self.STUDENTS, organiser="Example University", route=None)
+        base = "https://funding.example.edu/awards/"
+        seeds, skipped = ph.seeds_for([
+            self._lead(0, base + "a/", "Example Robotics Scholarship", audience="internal"),
+            self._lead(1, base + "b/", "Example Computing Scholarship", audience="unknown"),
+            self._lead(2, base + "c/", "Example Software Scholarship", audience="external"),
+        ], {"example-students": entry})
+        self.assertEqual([s["programme_name"] for s in seeds["scholarships"]], ["Example Software Scholarship"])
+        self.assertEqual(skipped, {"audience_internal": 1, "audience_unknown": 1})
+        research = dict(entry, category="research")
+        seeds, _skipped = ph.seeds_for([self._lead(0, base + "r/", "Example Summer Research Program",
+                                                   audience="unknown")], {"example-students": research})
+        self.assertEqual(len(seeds["research"]), 1)  # only scholarships and fellowships need an external cue
+
+    def test_off_a_university_host_the_audience_is_not_applied(self):
+        _seeds, skipped = ph.seeds_for([self._lead(0, "https://example.com/students/phd/", "Example PhD Fellowship",
+                                                   audience="internal")], {"example-students": self.STUDENTS})
+        self.assertEqual(skipped, {})  # "nominated by their university" is how company fellowships work
+
+    def test_judge_keeps_the_page_audience(self):
+        verdict = ph.judge(_page("Example Software Scholarship", "<p>Apply now. Only open to current students of "
+                                 "the university.</p>", h1="Example Software Scholarship"), self.STUDENTS, "")
+        self.assertEqual(verdict["audience"], "internal")
+
+    def test_each_category_collector_loads_its_hub_seeds(self):
+        from categories import programme_core
+        base = "https://example.com/students/"
+        names = {"startup_founder": "Example Accelerator", "grants": "Example Research Grant",
+                 "scholarships": "Example Scholarship", "fellowships": "Example Fellowship",
+                 "research": "Example Summer Research Program", "internship_programmes": "Example Internship Program",
+                 "open_source": "Example Summer of Code", "community": "Example Student Ambassadors"}
+        self.assertEqual(set(names), set(ph.CATEGORIES))
+        with tempfile.TemporaryDirectory() as tmp:
+            for category, name in names.items():
+                entry = dict(ENTRY, id="example-" + category.replace("_", "-"), category=category)
+                seeds, skipped = ph.seeds_for([self._lead(0, base + category + "/", name, db=entry["id"])],
+                                              {entry["id"]: entry})
+                self.assertEqual(skipped, {}, category)
+                with open(os.path.join(tmp, "list_{}.json".format(category)), "w", encoding="utf-8") as handle:
+                    json.dump(seeds[category], handle)
+            old = os.environ.get(programme_core.GENERATED_SEEDS_ENV)
+            os.environ[programme_core.GENERATED_SEEDS_ENV] = tmp
+            try:
+                for category, name in names.items():
+                    loaded = programme_core.load_generated_seeds(category)
+                    self.assertEqual([s["programme_name"] for s in loaded], [name], category)
+                    self.assertEqual(loaded[0]["seed_origin"], ph.SEED_ORIGIN)
+            finally:
+                if old is None:
+                    del os.environ[programme_core.GENERATED_SEEDS_ENV]
+                else:
+                    os.environ[programme_core.GENERATED_SEEDS_ENV] = old
+
+
 if __name__ == "__main__":
     unittest.main()

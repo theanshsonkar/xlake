@@ -439,6 +439,24 @@ def audience(main: str, org: str = "") -> Tuple[str, str]:
     return "unknown", ""
 
 
+# Categories whose pages on a university site must name an external audience: most scholarships and fellowships
+# there are awards for the university's own students.
+AUDIENCE_CATEGORIES = ("scholarships", "fellowships")
+
+
+def is_academic(url: str) -> bool:
+    """A page on a university or research-institute host (``*.edu``, ``*.ac.<cc>``, ``*.edu.<cc>``, ``*.res.in``)."""
+    labels = (urllib.parse.urlsplit(url or "").hostname or "").lower().rstrip(".").split(".")
+    return labels[-1] == "edu" or (len(labels) >= 3 and labels[-2] in ("ac", "edu", "res"))
+
+
+def audience_vetoes(kind: str, category: str) -> bool:
+    """On a university site (``is_academic``): an internal cue (current students only, nomination by the
+    department) always vetoes; for ``AUDIENCE_CATEGORIES`` the page must also name an external audience. ``kind``
+    is ``audience``'s verdict. Shared by the Common Crawl discovery and the programme hubs."""
+    return kind == "internal" or (kind != "external" and category in AUDIENCE_CATEGORIES)
+
+
 # ----------------------------------------------------------------------------------------------- routing
 RESEARCH_NAME = re.compile(r"summer research|research internship|summer internship|research experience|"
                            r"undergraduate research|visiting (?:student|research)|\bSURF\b|\bSRFP?\b|"
