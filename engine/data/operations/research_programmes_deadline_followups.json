@@ -78,6 +78,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-bench-www-hhmi-org-8e331d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
  "research-bench-www-ictp-it-aaf1f2": {
   "outcome": "blocked",
   "checked_on": "2026-12-10",
@@ -1746,6 +1752,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-reu-2244024-phys-ufl-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
  "research-reu-2348984-www-cpp-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1833,8 +1845,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-18",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
@@ -1938,8 +1950,8 @@
  },
  "research-reu-stanford-mse": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
   "method": 2,
   "url": "https://mse.stanford.edu/academics-admissions/timelines-and-decisions"
  },
