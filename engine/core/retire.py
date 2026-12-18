@@ -7,7 +7,9 @@ Rules (the "never retire on a failed fetch" invariant is the first one):
   refused us (``core.read_state``: HTTP 401/403/429, robots, a bot challenge) the row
   is labelled ``read_blocked`` (a label only, as on programme rows), so its
   confirmation lapses as ``blocked`` rather than ``not_confirmed_recently``;
-* a row absent from a board that WAS read cleanly is retired at once;
+* a row absent from a board that WAS read cleanly is retired at once; a read that
+  covered only part of a board (``core.read_scope``: a country-filtered career site)
+  judges only the rows inside the scopes it read completely;
 * a row whose board is no longer in the registry (and is not a self-managed
   source) and that has not been confirmed for ``days`` days is retired.
 
@@ -25,7 +27,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Dict, Iterable, Optional, Set, Tuple
 
-from core import lifecycle, read_state
+from core import lifecycle, read_scope, read_state
 
 RETIRE_DAYS = 21
 # Platforms whose rows are refreshed by their own collector, not by board sweeps.
@@ -69,7 +71,10 @@ def blocked_label(reason) -> Optional[str]:
     text = str(reason or "").lower()
     if "exhausted_" in text:
         return _PACER_REFUSALS.get(text.rsplit("exhausted_", 1)[1].strip())
-    if read_state.classify_reason(reason) != read_state.BLOCKED:
+    # An adapter prefix ("phenom_search_http_403") hides the status code from the
+    # classifier's word boundaries, so it reads the text with "_" as spaces too.
+    if read_state.BLOCKED not in (read_state.classify_reason(reason),
+                                  read_state.classify_reason(text.replace("_", " "))):
         return None
     for bucket in read_state.BLOCKED_REASONS:
         if bucket in text or bucket.replace("_", " ") in text:
@@ -81,16 +86,19 @@ def blocked_label(reason) -> Optional[str]:
     return "blocked"
 
 
-def apply(rows: Iterable[Dict], found_keys_of: Set[int], boards_read: Set[Tuple[str, str]],
+def apply(rows: Iterable[Dict], found_keys_of: Set[int], boards_read,
           attempted: Optional[Set[Tuple[str, str]]], registry_boards: Optional[Set[Tuple[str, str]]],
           now: str, days: int = RETIRE_DAYS,
           failures: Optional[Dict[Tuple[str, str], str]] = None) -> Dict[str, int]:
     """``found_keys_of`` holds id(row) of rows confirmed this run. ``failures``: board ->
-    the failure text of a board attempted but not read cleanly (labels ``read_blocked``)."""
+    the failure text of a board attempted but not read cleanly (labels ``read_blocked``).
+    ``boards_read``: ``{board: coverage}`` (``core.read_scope``), or a set of boards read
+    whole and clean."""
+    covered_by = read_scope.normalise(boards_read)
     attempted = attempted or set()
     failures = failures or {}
     stats = {"absent_from_board": 0, "board_gone_unconfirmed": 0,
-             "blocked_failed_board": 0, "read_blocked": 0}
+             "blocked_failed_board": 0, "read_blocked": 0, "outside_read_scope": 0}
     now_dt = _parse(now) or datetime.now(timezone.utc)
     cutoff = now_dt - timedelta(days=days)
     for r in rows:
@@ -100,9 +108,11 @@ def apply(rows: Iterable[Dict], found_keys_of: Set[int], boards_read: Set[Tuple[
         if not _guarded(r):
             continue
         board = (r.get("platform"), r.get("token"))
-        if board in boards_read:
+        if board in covered_by and read_scope.judged(r, covered_by[board]):
             _retire(r, now, "absent_from_board")
             stats["absent_from_board"] += 1
+        elif board in covered_by and board not in failures:
+            stats["outside_read_scope"] += 1  # read clean, but not the part this row is in
         elif board in attempted:
             stats["blocked_failed_board"] += 1  # failed read never retires
             label = blocked_label(failures.get(board))

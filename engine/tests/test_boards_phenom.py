@@ -51,6 +51,7 @@ def ok(name):
 
 
 def run(site, token=TOKEN, sitemaps=(), **overrides):
+    overrides.setdefault("PHENOM_COUNTRIES", ("IN",))
     patches = [mock.patch.object(boards, "_request", site),
                mock.patch.object(boards, "_phenom_sitemaps", lambda host: list(sitemaps))]
     patches += [mock.patch.object(boards, k, v) for k, v in overrides.items()]
@@ -125,7 +126,8 @@ class SearchListingTest(unittest.TestCase):
         r = run(site)
         self.assertIsNone(r.error)
         self.assertFalse(r.truncated)
-        self.assertEqual((r.count, r.reported_total), (3, 3))
+        self.assertEqual((r.count, r.extra["scope_reads"]["IN"]["site_total"]), (3, 3))
+        self.assertEqual(r.scopes, {"IN": "complete"})
         self.assertEqual(r.extra["listing"], "search")
         q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(site.calls[0]).query))
         self.assertEqual(q, {"qcountry": "India", "sortBy": "Most recent", "size": "100"})

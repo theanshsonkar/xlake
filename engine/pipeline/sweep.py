@@ -30,10 +30,10 @@ import time
 from datetime import datetime, timezone
 from typing import Dict, List, Set, Tuple
 
-from core import (dedupe, filters, jobmeta, lifecycle, pacing, quality, retire, shards,
-                  tiering)
+from core import (dedupe, filters, jobmeta, lifecycle, pacing, quality, read_scope, retire,
+                  shards, tiering)
 from core.paths import (
-    DATA_ROOT, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH,
+    DATA_ROOT, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH, TWINS_DIR,
 )
 from adapters.boards import (DETAIL_PLATFORMS, board_lane, is_deferred, list_board,
                              posting_detail, refinish_meta, wants_detail)
@@ -68,7 +68,7 @@ META_KEYS = (
     "company_display_name", "company_domain", "logo_url",
     "skills", "gender", "eligibility", "openings", "funding", "source_kind",
     "listed_on", "official_url", "description", "views", "participants",
-    "registration_start", "festival",
+    "registration_start", "festival", "requisition",
 )
 # Workable boards come from discovery (unclassified): a posting needs real
 # content to be admitted. Thin postings go to the hidden store, not the feed.
@@ -236,6 +236,12 @@ def _row_meta(p, entry: Dict, board_extra: Dict, bucket: str,
     return m
 
 
+def _scope_fields(p) -> Dict:
+    """``read_scopes`` of a posting listed by a scoped read (core.read_scope), else {}."""
+    scopes = read_scope.merge((getattr(p, "meta", None) or {}).get("read_scopes"), None)
+    return {"read_scopes": scopes} if scopes else {}
+
+
 def _gate_reason(p, entry: Dict, m: Dict) -> str:
     """Admission gate for discovery-sourced platforms (Workable): require a
     company identity and a real description. Returns a hidden_reason or ''."""
@@ -249,11 +255,13 @@ def _gate_reason(p, entry: Dict, m: Dict) -> str:
 
 
 def _merge_store(path: str, rows: List[Dict],
-                 boards_read: Set[Tuple[str, str]],
+                 boards_read,
                  attempted: Set[Tuple[str, str]] = None,
                  registry_boards: Set[Tuple[str, str]] = None,
                  mark_dups: bool = False,
-                 failures: Dict[Tuple[str, str], str] = None) -> List[Dict]:
+                 failures: Dict[Tuple[str, str], str] = None,
+                 peers: List[Dict] = (),
+                 registry_domains: Dict[Tuple[str, str], str] = None) -> List[Dict]:
     """Merge one canonical store with board-scoped liveness.
 
     A row seen again updates last_seen. A row that has disappeared from a
@@ -323,12 +331,25 @@ def _merge_store(path: str, rows: List[Dict],
             for mk in META_KEYS + ("region",):
                 if r.get(mk) not in (None, "", [], {}):
                     existing[mk] = r[mk]
+            if r.get("read_scopes"):
+                # Every scope a read ever listed it under (core.read_scope): absence is
+                # judged only once all of them were read completely.
+                existing["read_scopes"] = read_scope.merge(existing.get("read_scopes"),
+                                                           r["read_scopes"])
         else:
             r = dict(r)
             r["first_seen"] = now
             r["last_seen"] = now
             lifecycle.initial(r, lifecycle.OPEN, now)
             lake[k] = r
+
+    # The registry's company domain is the employer identity of every row of its board,
+    # also rows of boards not read this run (a blocked Workday board), so a twin on the
+    # employer's own career site can be matched (core.dedupe).
+    for r in lake.values():
+        dom = (registry_domains or {}).get((r.get("platform"), r.get("token")))
+        if dom and not r.get("company_domain"):
+            r["company_domain"] = dom
 
     # Liveness: board-scoped, per the fix above. Only a row whose OWN
     # (platform, token) pair was actually read this run is eligible to be
@@ -353,8 +374,9 @@ def _merge_store(path: str, rows: List[Dict],
     # never receive job annotations or participate in job liveness.
     quality.annotate(job_rows, cap=COMPANY_CAP)
     if mark_dups:
-        dstats = dedupe.mark_duplicates(job_rows)
-        print("   duplicates marked: {}".format(dstats["total"]))
+        dstats = dedupe.mark_duplicates(job_rows, peers=peers)
+        print("   duplicates marked: {} (twins on other shards' boards: {} of {} peer rows)".format(
+            dstats["total"], dstats.get("by_peer", 0), len(peers)))
     out = job_rows + passthrough
 
     os.makedirs(DATA, exist_ok=True)
@@ -367,13 +389,16 @@ def _merge_store(path: str, rows: List[Dict],
     return out
 
 
-def _write_jobs(rows: List[Dict], boards_read: Set[Tuple[str, str]],
+def _write_jobs(rows: List[Dict], boards_read,
                 attempted: Set[Tuple[str, str]] = None,
                 registry_boards: Set[Tuple[str, str]] = None,
-                failures: Dict[Tuple[str, str], str] = None) -> List[Dict]:
+                failures: Dict[Tuple[str, str], str] = None,
+                peers: List[Dict] = (),
+                registry_domains: Dict[Tuple[str, str], str] = None) -> List[Dict]:
     """Merge this run's public finds into jobs.json."""
     return _merge_store(OUT_JOBS, rows, boards_read, attempted,
-                        registry_boards, mark_dups=True, failures=failures)
+                        registry_boards, mark_dups=True, failures=failures,
+                        peers=peers, registry_domains=registry_domains)
 
 
 def _described_keys() -> Set[str]:
@@ -400,14 +425,15 @@ def coverage(rows: List[Dict]) -> Dict:
 
 
 def sweep(entries: List[Dict], workers: int = WORKERS,
-          budget_seconds: float = None) -> Dict:
+          budget_seconds: float = None, shard: str = None) -> Dict:
     started = time.time()
     if budget_seconds is None:
         budget_seconds = SWEEP_BUDGET_MIN * 60
     pacer = pacing.configure(budget_seconds, wait_enabled=True)
     rows: List[Dict] = []
     hidden_rows: List[Dict] = []
-    boards_read: Set[Tuple[str, str]] = set()
+    # board -> what its read covered (core.read_scope); only covered rows can close.
+    boards_read: Dict[Tuple[str, str], frozenset] = {}
     # board -> why its read failed (retire.apply labels rows of a board that refused us).
     board_failures: Dict[Tuple[str, str], str] = {}
     tier_state = tiering.load_tier_state()
@@ -431,8 +457,12 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
 
     print("sweeping {} registry entries...".format(len(entries)))
     attempted = {(e["platform"], e["token"]) for e in entries}
-    registry_boards = {(e.get("platform"), e.get("token"))
-                       for e in load_registry()} or None
+    full_registry = load_registry()
+    registry_boards = {(e.get("platform"), e.get("token")) for e in full_registry} or None
+    registry_domains = {(e.get("platform"), e.get("token")): e["company_domain"]
+                        for e in full_registry if e.get("company_domain")}
+    # Served rows of the other job shards that carry a requisition (core.dedupe twins).
+    peers = dedupe.load_peers(TWINS_DIR, shard) if shard else []
     described = _described_keys() if any(
         e["platform"] in DETAIL_PLATFORMS for e in entries) else set()
     detail_spent: Dict[Tuple[str, str], int] = collections.defaultdict(int)
@@ -461,24 +491,25 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
             continue
         board = (entry["platform"], entry["token"])
         s["boards"] += 1
+        # What the read covered (core.read_scope): the whole board for a clean read,
+        # the completely read scopes (countries) of a scoped read, else nothing. A
+        # failed, partial or truncated read covers nothing, so it never closes a row;
+        # a scoped read closes only rows inside the scopes it read completely.
+        covered = r.coverage()
+        if covered:
+            boards_read[board] = covered
 
         if r.error:
             s["failed"] += 1
             fails[r.error[:40]] += 1
             board_failures[board] = str(r.error)
-            # A failed or partial read does NOT enter boards_read — this is
-            # the whole point of board-scoped liveness. Observed postings
-            # can still be retained and classified; only absence/closure
-            # requires a complete successful read.
+            # Observed postings of a failed or partial read are still retained and
+            # classified; only absence/closure requires a complete read.
             if not r.postings:
                 continue
 
         if r.truncated:
             s["truncated"] += 1
-        elif not r.error and not (r.count == 0 and r.extra.get("no_jobs_input")):
-            # The trust contract excludes truncated and failed reads from
-            # liveness.
-            boards_read.add(board)
         if r.count == 0:
             s["empty"] += 1
             tiering.record_sweep(tier_state, entry["platform"], entry["token"],
@@ -546,6 +577,7 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
                     "eligibility_status": filters.ELIG_HIDDEN,
                     "hidden_reason": reason,
                     "source_mechanism": "board",
+                    **_scope_fields(p),
                     **({"company_domain": entry.get("company_domain")}
                        if entry.get("company_domain") else {}),
                 })
@@ -566,6 +598,7 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
                     "location_bucket": v.bucket,
                     "eligibility_status": filters.ELIG_HIDDEN,
                     "hidden_reason": gate, "source_mechanism": "board",
+                    **_scope_fields(p),
                 })
                 continue
             row_hidden_reason = filters.hidden_reason(
@@ -615,6 +648,7 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
                                       or rm.get("employment_type") == "internship"),
                 "location_bucket": v.bucket,
                 "source_mechanism": "board",
+                **_scope_fields(p),
                 **rm,
             })
         board_qualifying[board] += kept_this_board
@@ -625,9 +659,11 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
             print("   {}/{}  postings={}  kept={}".format(
                 done, len(entries), s["postings"], s["kept"]))
 
-    unique = _write_jobs(rows, boards_read, attempted, registry_boards, failures=board_failures)
+    unique = _write_jobs(rows, boards_read, attempted, registry_boards, failures=board_failures,
+                         peers=peers, registry_domains=registry_domains)
     unique_hidden = _merge_store(OUT_HIDDEN, hidden_rows, boards_read,
-                                 attempted, registry_boards, failures=board_failures)
+                                 attempted, registry_boards, failures=board_failures,
+                                 registry_domains=registry_domains)
     store_reconciled = _reconcile_jobs_with_hidden(
         hidden_rows, jobs_path=OUT_JOBS, jobs_rows=unique)
     tiering.save_tier_state(tier_state)
@@ -749,7 +785,7 @@ def main() -> None:
                   " for segment={}".format(segment) if segment else ""))
         sys.exit(1)
 
-    rep = sweep(entries)
+    rep = sweep(entries, shard=shard)
 
     print("\n" + "=" * 72)
     print("SWEEP REPORT   {}   ({}s)".format(rep["ts"], rep["seconds"]))

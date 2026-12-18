@@ -136,6 +136,9 @@ jobs:
           else
             cat head.err; exit 1
           fi
+          # Twin indexes of the other job shards (engine core/dedupe.twin_index): a stale copy of
+          # a requisition served live on another platform is hidden. Missing = no twins known.
+          aws s3 cp "s3://$AWS_S3_BUCKET/lake/twins/" data/lake/twins/ --recursive --exclude "*" --include "jobs-*.json" || echo "no twin indexes yet"
 
       - name: Refresh community internship lists (zshah101)
         if: ${{ matrix.platform == 'internships' }}
@@ -161,6 +164,10 @@ jobs:
           # ~1 min + D1/Turso sync (usually 2-3 min, 21 min seen on a first load) < 60.
           LAKE_MAX_BOARDS: ${{ matrix.platform == 'workable' && '400' || '0' }}
           LAKE_SWEEP_BUDGET_MIN: ${{ matrix.platform == 'workday' && '30' || '0' }}
+          # Phenom career sites (other leg) are read once per country, in this order; each
+          # country is its own read scope (engine core/read_scope.py), so a country that
+          # was not read completely never closes its jobs.
+          LAKE_PHENOM_COUNTRIES: "US,IN"
         run: python3 -u -m pipeline.sweep --shard "$SHARD"
 
       - name: Show report
@@ -186,6 +193,7 @@ jobs:
           aws s3 cp "data/lake/shards/$SHARD.json" "s3://$AWS_S3_BUCKET/lake/shards/$SHARD.json"
           [ -f "data/lake/shards/$SHARD.hidden.json" ] && aws s3 cp "data/lake/shards/$SHARD.hidden.json" "s3://$AWS_S3_BUCKET/lake/shards/$SHARD.hidden.json"
           aws s3 cp "data/lake/shards/$SHARD.json" "s3://$AWS_S3_BUCKET/archive/shards/$SHARD-$(date -u +%Y%m%dT%H%M%SZ).json"
+          if [ -f "data/lake/twins/$SHARD.json" ]; then aws s3 cp "data/lake/twins/$SHARD.json" "s3://$AWS_S3_BUCKET/lake/twins/$SHARD.json"; fi
 
       # Jobs reach the plugin via Cloudflare D1. The Supabase free plan ran out of
       # disk IO, so the jobs shards no longer write to it unless the repo variable

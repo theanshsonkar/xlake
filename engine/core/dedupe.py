@@ -11,15 +11,33 @@ tenant: a Workday token ``host|tenant|site`` and an Oracle token ``host|site``
 name one career site of one employer, so the site part is dropped
 (``EMPLOYER_TOKEN_PARTS``) and Salesforce's two Workday sites are one employer.
 
-The winner keeps serving: a company board before an aggregator listing, then the
-freshest. The others get ``is_duplicate=True`` and ``duplicate_of=<winner url>``
-and are not published. Marking is recomputed from scratch every run, so a
-duplicate whose twin disappears is un-marked automatically.
+The requisition is the row's own ``requisition`` (set by adapters whose data names
+the employer's requisition: Eightfold ``atsJobId``, Phenom ``reqId``), else the job id
+on a platform whose job id is one. With the employer's company_domain on both rows,
+the same requisition on two platforms (a Workday board and the employer's own
+Eightfold or Phenom career site) is one posting.
+
+The winner keeps serving: a company board before an aggregator listing, then a live
+row before a pending (listed / recheck_due) one, then the freshest. The others get
+``is_duplicate=True`` and ``duplicate_of=<winner url>`` and are not published.
+Marking is recomputed from scratch every run, so a duplicate whose twin disappears is
+un-marked automatically.
+
+Job shards are swept by separate legs, so twins on two platforms sit in two shards.
+Each shard publishes a small twin index (``twin_index``: the requisition key and the
+ranking facts of its served rows; ``data/lake/twins/<shard>.json``) and the sweep of
+another shard passes those records as ``peers``: a peer never changes, but a local
+row loses to a peer that ranks higher (the live Eightfold row hides its stale Workday
+twin in the workday shard, and the Eightfold row is kept in its own shard). An index
+older than ``PEER_MAX_AGE_DAYS`` is not used.
 """
 from __future__ import annotations
 
+import json
+import os
 import re
-from typing import Dict, Iterable, List
+from datetime import datetime, timedelta, timezone
+from typing import Dict, Iterable, List, Optional, Sequence
 
 from core import aggregators, jobmeta, lifecycle, quality, roles
 
@@ -29,6 +47,8 @@ EMPLOYER_TOKEN_PARTS = {"workday": 2, "oracle": 1}
 # Platforms whose job id is the employer's requisition number, the same on every
 # career site of the tenant (Workday "JR366655", Oracle requisition Id).
 REQUISITION_PLATFORMS = frozenset(EMPLOYER_TOKEN_PARTS)
+# A peer shard's twin index older than this is stale evidence and is not used.
+PEER_MAX_AGE_DAYS = 3
 
 
 def _loc_key(r: Dict) -> str:
@@ -53,9 +73,13 @@ def _company_key(r: Dict) -> str:
 
 
 def _requisition(r: Dict) -> str:
-    """The employer's requisition number, on platforms where the job id is one, and only
+    """The employer's requisition number: the row's own ``requisition`` (named by the
+    career site's data), else the job id on platforms where the job id is one, and only
     when the posting's own URL carries it (a Workday job id read from a label such as
     "Spotlight Job" is not a requisition)."""
+    explicit = str(r.get("requisition") or "").strip().lower()
+    if explicit:
+        return explicit
     if r.get("platform") not in REQUISITION_PLATFORMS:
         return ""
     req = str(r.get("job_id") or "").strip().lower()
@@ -63,11 +87,26 @@ def _requisition(r: Dict) -> str:
     return req if req and re.search(r"(?<![a-z0-9])" + re.escape(req) + r"(?![a-z0-9])", url) else ""
 
 
+def requisition_key(r: Dict) -> Optional[tuple]:
+    """(employer, requisition) of a row, None without a requisition."""
+    req = _requisition(r)
+    return (_company_key(r), req) if req else None
+
+
+def _rank(r: Dict) -> tuple:
+    """Ranking facts of a row (a peer record stores them as ``rank``)."""
+    return (not aggregators.is_aggregator_url(r.get("url") or ""), lifecycle.is_live_state(r),
+            r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
+            r.get("first_seen") or "", r.get("url") or "")
+
+
 def _freshness(r: Dict):
     # A company board beats an aggregator listing; a live row beats a pending (listed /
-    # recheck_due) twin (not confirmed in time); then the freshest.
-    return (not aggregators.is_aggregator_url(r.get("url") or ""), lifecycle.is_live_state(r), r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
-            r.get("first_seen") or "")
+    # recheck_due) twin (not confirmed in time); then the freshest; the URL last, so two
+    # shards ranking the same twins always agree on the winner.
+    if r.get("_peer"):
+        return tuple(r["rank"])
+    return _rank(r)
 
 
 def _eligible(r: Dict) -> bool:
@@ -75,16 +114,22 @@ def _eligible(r: Dict) -> bool:
     return not r.get("record_type") and lifecycle.is_active(r)
 
 
-def mark_duplicates(rows: Iterable[Dict]) -> Dict[str, int]:
+def mark_duplicates(rows: Iterable[Dict], peers: Sequence[Dict] = ()) -> Dict[str, int]:
+    """Mark duplicates among ``rows``. ``peers``: twin-index records of other shards
+    (``twin_index``), compared by requisition only and never marked."""
     rows = [r for r in rows if not r.get("record_type")]
     for r in rows:
         r["is_duplicate"] = False
         r["duplicate_of"] = None
     live = [r for r in rows if _eligible(r)]
+    peer_rows = [dict(p, _peer=True, is_duplicate=False) for p in peers
+                 if isinstance(p, dict) and p.get("key") and p.get("rank")]
 
-    def collapse(keyfn) -> int:
+    by_peer = [0]
+
+    def collapse(keyfn, with_peers=False) -> int:
         groups: Dict[object, List[Dict]] = {}
-        for r in live:
+        for r in live + (peer_rows if with_peers else []):
             if r["is_duplicate"]:
                 continue
             k = keyfn(r)
@@ -97,16 +142,60 @@ def mark_duplicates(rows: Iterable[Dict]) -> Dict[str, int]:
             g.sort(key=_freshness, reverse=True)
             win = g[0]
             for loser in g[1:]:
+                if loser.get("_peer"):
+                    continue  # another shard's row: that shard marks it
                 loser["is_duplicate"] = True
                 loser["duplicate_of"] = win.get("url") or win.get("job_id")
                 n += 1
+                if win.get("_peer"):
+                    by_peer[0] += 1
         return n
 
     by_url = collapse(lambda r: jobmeta.canonical_url(r.get("url")) or None)
-    by_req = collapse(lambda r: (_company_key(r), r.get("platform"), _requisition(r)) if _requisition(r) else None)
+    by_req = collapse(lambda r: tuple(r["key"]) if r.get("_peer") else requisition_key(r),
+                      with_peers=True)
     by_text = collapse(lambda r: (
         _company_key(r),
         r.get("title_norm") or quality.normalise_title(r.get("title", "")),
         _loc_key(r)) if (r.get("title") or "").strip() else None)
     return {"by_url": by_url, "by_requisition": by_req, "by_company_title_location": by_text,
-            "total": by_url + by_req + by_text}
+            "by_peer": by_peer[0], "total": by_url + by_req + by_text}
+
+
+def twin_index(rows: Iterable[Dict], now: Optional[str] = None) -> Dict:
+    """This shard's twin index: the requisition key and ranking facts of every served
+    candidate with a requisition (rows already marked duplicate are left out)."""
+    out = []
+    for r in rows:
+        if not isinstance(r, dict) or not _eligible(r) or r.get("is_duplicate") is True:
+            continue
+        key = requisition_key(r)
+        if key and key[0].startswith("d:"):  # only an employer domain links two platforms
+            out.append({"key": list(key), "url": r.get("url"), "platform": r.get("platform"),
+                        "rank": list(_rank(r))})
+    return {"generated_at": now or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "rows": out}
+
+
+def load_peers(twins_dir: str, own: Optional[str], now: Optional[datetime] = None) -> List[Dict]:
+    """Twin-index records of every other shard in ``twins_dir`` (``<shard>.json``), fresh
+    ones only (``PEER_MAX_AGE_DAYS``). A missing directory or unreadable file adds none."""
+    now = now or datetime.now(timezone.utc)
+    out: List[Dict] = []
+    if not os.path.isdir(twins_dir):
+        return out
+    for name in sorted(os.listdir(twins_dir)):
+        if not name.endswith(".json") or name[:-5] == own:
+            continue
+        try:
+            with open(os.path.join(twins_dir, name), encoding="utf-8") as fh:
+                idx = json.load(fh)
+            made = datetime.fromisoformat(str(idx.get("generated_at")).replace("Z", "+00:00"))
+        except (OSError, ValueError, AttributeError, TypeError):
+            continue
+        if made.tzinfo is None:
+            made = made.replace(tzinfo=timezone.utc)
+        if now - made > timedelta(days=PEER_MAX_AGE_DAYS):
+            continue
+        out.extend(r for r in idx.get("rows") or [] if isinstance(r, dict))
+    return out

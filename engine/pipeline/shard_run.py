@@ -15,7 +15,10 @@ aggregator-listed rows (pipeline/official_links, capped by
 XLAKE_OFFICIAL_LINK_FETCHES), adds past cycles from archived official pages
 (pipeline/archive_cycles, capped by XLAKE_ARCHIVE_LOOKUPS), names organisers known only by a host
 (pipeline/org_names, capped by XLAKE_ORG_NAME_READS), writes data/lake/shards/<cat>.json
-and a markdown quality summary to stdout (and $GITHUB_STEP_SUMMARY).
+and a markdown quality summary to stdout (and $GITHUB_STEP_SUMMARY). A job shard also
+writes its twin index (core/dedupe.twin_index) to data/lake/twins/<cat>.json, which
+the other job shards' sweeps read to hide a stale copy of a requisition served live
+on another platform.
 """
 from __future__ import annotations
 
@@ -25,8 +28,8 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from core import cycles, date_rejudge, linkcheck, lifecycle, shards
-from core.paths import HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH
+from core import cycles, date_rejudge, dedupe, linkcheck, lifecycle, shards
+from core.paths import HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH, TWINS_DIR
 from pipeline import archive_cycles, official_facts, official_links, org_names
 
 PREV_COUNT = os.path.join(LAKE_DIR, "shards", ".prev_count")
@@ -76,6 +79,18 @@ def _served_predicted(rows) -> int:
     """Predicted next-cycle rows that pass the serving rule and quality gate (as D1 does)."""
     from pipeline import publish_supabase as ps
     return sum(1 for r in rows if lifecycle.is_predicted(r) and ps.is_serving(r) and not ps.quality_reason(r))
+
+
+def write_twin_index(cat: str, rows, now: str, twins_dir: str = TWINS_DIR) -> int:
+    """Write this job shard's twin index; returns the number of records."""
+    idx = dedupe.twin_index(rows, now)
+    os.makedirs(twins_dir, exist_ok=True)
+    path = os.path.join(twins_dir, cat + ".json")
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(idx, fh, ensure_ascii=False)
+    os.replace(path + ".tmp", path)
+    print("twin index %s: %d rows with an employer requisition" % (cat, len(idx["rows"])))
+    return len(idx["rows"])
 
 
 def main(argv=None) -> int:
@@ -175,6 +190,8 @@ def main(argv=None) -> int:
         print("ERROR: " + err, file=sys.stderr)
         return 3
     shards.save_shard(cat, mine)
+    if shards.is_job_shard(cat):
+        write_twin_index(cat, mine, now.isoformat(timespec="seconds"))
     if shards.is_job_shard(cat) and os.path.exists(HIDDEN_PATH):
         hid = [r for r in shards.read_rows(HIDDEN_PATH)
                if shards.shard_of(r) == cat]
