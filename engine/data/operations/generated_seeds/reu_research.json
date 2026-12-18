@@ -31,6 +31,21 @@
  },
  {
   "allowed_path_hints": [
+   "chemistry/research/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447431",
+  "official_url": "https://artsandsciences.syracuse.edu/chemistry/research/reu/",
+  "organizer": "Syracuse University",
+  "programme_id": "research-reu-2447431-artsandsciences-syracuse-edu",
+  "programme_name": "REU Site: Undergraduate Research in Chemistry at Syracuse University",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447431",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "reu"
   ],
   "check_cadence": "monthly",
@@ -76,11 +91,26 @@
  },
  {
   "allowed_path_hints": [
-   "research-training"
+   "plant-and-microbial-bioscience-sustainable-future-nsf-reu-washu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2445014",
+  "official_url": "https://biology.washu.edu/plant-and-microbial-bioscience-sustainable-future-nsf-reu-washu",
+  "organizer": "Washington University",
+  "programme_id": "research-reu-2445014-biology-washu-edu",
+  "programme_name": "REU Site: Plant and Microbial Bioscience for a Sustainable Future",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2445014",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "modeling-the-dynamics-of-biological-systems"
   ],
   "check_cadence": "monthly",
   "discovered_from": "nsf_award:2243955",
-  "official_url": "https://biotech.ncsu.edu/research-training/",
+  "official_url": "https://biotech.ncsu.edu/modeling-the-dynamics-of-biological-systems/",
   "organizer": "North Carolina State University",
   "programme_id": "research-reu-2243955-biotech-ncsu-edu",
   "programme_name": "REU Site: Modeling the Dynamics of Biological Systems",
@@ -121,6 +151,21 @@
  },
  {
   "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349748",
+  "official_url": "https://chemistry.montana.edu/reu/",
+  "organizer": "Montana State University",
+  "programme_id": "research-reu-2349748-chemistry-montana-edu",
+  "programme_name": "REU Site: Elevating Culturally Relevant Chemistry",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349748",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "academics/undergraduate/nsf-reu"
   ],
   "check_cadence": "monthly",
@@ -132,6 +177,36 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2349177",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349439",
+  "official_url": "https://creol.ucf.edu/reu/",
+  "organizer": "The University of Central Florida Board of Trustees",
+  "programme_id": "research-reu-2349439-creol-ucf-edu",
+  "programme_name": "REU Site: Unleashing the Light: Building the Future of Laser Technologies",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349439",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447342",
+  "official_url": "https://dimacs.rutgers.edu/reu/",
+  "organizer": "Rutgers University New Brunswick",
+  "programme_id": "research-reu-2447342-dimacs-rutgers-edu",
+  "programme_name": "REU Site: DIMACS REU in Algorithms from Foundations to Applications",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447342",
   "source_kind": "official"
  },
  {
@@ -196,6 +271,51 @@
  },
  {
   "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349543",
+  "official_url": "https://explore.umbc.edu/",
+  "organizer": "University of Maryland Baltimore County",
+  "programme_id": "research-reu-2349543-explore-umbc-edu",
+  "programme_name": "REU Site: EXPeriments in Earth and Atmospheric Science: Learning Opportunities and Research Experience (EXPLORE)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349543",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "optics/undergraduate/reu.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2446653",
+  "official_url": "https://hajim.rochester.edu/optics/undergraduate/reu.html",
+  "organizer": "University of Rochester",
+  "programme_id": "research-reu-2446653-hajim-rochester-edu",
+  "programme_name": "REU Site: in Physics, Astrophysics, and Optics at Rochester",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2446653",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "about-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349386",
+  "official_url": "https://iotreu.cs.ucf.edu/about-reu/",
+  "organizer": "The University of Central Florida Board of Trustees",
+  "programme_id": "research-reu-2349386-iotreu-cs-ucf-edu",
+  "programme_name": "REU Site: Research Experience for Undergraduates in Computer Vision",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349386",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "research/reu"
   ],
   "check_cadence": "monthly",
@@ -241,17 +361,17 @@
  },
  {
   "allowed_path_hints": [
-   "undergraduate-education/research-opportunities/summer-undergraduate-research"
+   "reu-program-student-application"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2548170",
-  "official_url": "https://microbiology.medicine.uiowa.edu/undergraduate-education/research-opportunities/summer-undergraduate-research",
-  "organizer": "University of Iowa",
-  "programme_id": "research-reu-2548170-microbiology-medicine-uiowa-edu",
-  "programme_name": "REU Site: Microbiology at the host-pathogen interface",
+  "discovered_from": "nsf_award:2349462",
+  "official_url": "https://mlbs.virginia.edu/reu-program-student-application",
+  "organizer": "University of Virginia Main Campus",
+  "programme_id": "research-reu-2349462-mlbs-virginia-edu",
+  "programme_name": "REU Site: Ecology, Evolution, and Behavior Field Research at Mountain Lake Biological Station",
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2548170",
+  "source_id": "reu-2349462",
   "source_kind": "official"
  },
  {
@@ -267,6 +387,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2244024",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349397",
+  "official_url": "https://physics.georgetown.edu/reu/",
+  "organizer": "Georgetown University",
+  "programme_id": "research-reu-2349397-physics-georgetown-edu",
+  "programme_name": "REU Site: Georgetown University REU for Materials Physics",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349397",
   "source_kind": "official"
  },
  {
@@ -361,17 +496,32 @@
  },
  {
   "allowed_path_hints": [
-   "academic-programs/undergraduates/spur"
+   "behavior-science-reu"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2243400",
-  "official_url": "https://research.sanfordhealth.org/academic-programs/undergraduates/spur",
-  "organizer": "Sanford Research/USD",
-  "programme_id": "research-reu-2243400-research-sanfordhealth-org",
-  "programme_name": "REU Site: in Cellular and Molecular Biology at Sanford Research",
+  "discovered_from": "nsf_award:2447228",
+  "official_url": "https://psychology.wvu.edu/behavior-science-reu",
+  "organizer": "West Virginia University Research Corporation",
+  "programme_id": "research-reu-2447228-psychology-wvu-edu",
+  "programme_name": "REU Site: Translational Research in Behavior Science",
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2243400",
+  "source_id": "reu-2447228",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "engmed"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349731",
+  "official_url": "https://reu.rice.edu/engmed",
+  "organizer": "William Marsh Rice University",
+  "programme_id": "research-reu-2349731-reu-rice-edu",
+  "programme_name": "REU Site: Research at the interface between engineering and medicine (ENGMED)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349731",
   "source_kind": "official"
  },
  {
@@ -481,6 +631,21 @@
  },
  {
   "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447323",
+  "official_url": "https://wisp.physics.wisc.edu/reu/",
+  "organizer": "University of Wisconsin-Madison",
+  "programme_id": "research-reu-2447323-wisp-physics-wisc-edu",
+  "programme_name": "REU Site: Astronomy and Astrophysics at the University of Wisconsin-Madison",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447323",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "university-resources/research/reu.html"
   ],
   "check_cadence": "monthly",
@@ -492,6 +657,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2447788",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "physics/undergraduate/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349546",
+  "official_url": "https://www.binghamton.edu/physics/undergraduate/reu/",
+  "organizer": "SUNY at Binghamton",
+  "programme_id": "research-reu-2349546-www-binghamton-edu",
+  "programme_name": "REU Site: Renewable Energy Generation and Storage",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349546",
   "source_kind": "official"
  },
  {
@@ -556,21 +736,6 @@
  },
  {
   "allowed_path_hints": [
-   "academics/research/research-experience-undergraduate-students"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2349238",
-  "official_url": "https://www.clarkson.edu/academics/research/research-experience-undergraduate-students",
-  "organizer": "Clarkson University",
-  "programme_id": "research-reu-2349238-www-clarkson-edu",
-  "programme_name": "REU Site: Undergraduate Research in Sensor Development (Design, Manufacture, Analysis) and Implementation Pipeline",
-  "region_hint": "US",
-  "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2349238",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "index%2ephp/academics/research/research-experience-undergraduate-students/aset-research-experience-undergrads-reu"
   ],
   "check_cadence": "monthly",
@@ -582,6 +747,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2244180",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "index%2ephp/academics/research/research-experience-undergraduate-students/sdip-research-experiences-undergraduates-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349238",
+  "official_url": "https://www.clarkson.edu/index%2ephp/academics/research/research-experience-undergraduate-students/sdip-research-experiences-undergraduates-reu",
+  "organizer": "Clarkson University",
+  "programme_id": "research-reu-2349238-www-clarkson-edu",
+  "programme_name": "REU Site: Undergraduate Research in Sensor Development (Design, Manufacture, Analysis) and Implementation Pipeline",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349238",
   "source_kind": "official"
  },
  {
@@ -601,17 +781,17 @@
  },
  {
   "allowed_path_hints": [
-   "education/undergraduate-research-program/reu-program-alumni"
+   "reu"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2447694",
-  "official_url": "https://www.cshl.edu/education/undergraduate-research-program/reu-program-alumni/",
-  "organizer": "Cold Spring Harbor Laboratory",
-  "programme_id": "research-reu-2447694-www-cshl-edu",
-  "programme_name": "REU Site: CSHL NSF-REU Bioinformatics and Computational Neuroscience Summer Undergraduate Program",
+  "discovered_from": "nsf_award:2447397",
+  "official_url": "https://www.cs.usc.edu/reu/",
+  "organizer": "University of Southern California",
+  "programme_id": "research-reu-2447397-www-cs-usc-edu",
+  "programme_name": "REU Site: Robotics and Autonomous Systems",
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2447694",
+  "source_id": "reu-2447397",
   "source_kind": "official"
  },
  {
@@ -631,6 +811,21 @@
  },
  {
   "allowed_path_hints": [
+   "reu-program-information"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349522",
+  "official_url": "https://www.etamu.edu/reu-program-information/",
+  "organizer": "East Texas A&m University",
+  "programme_id": "research-reu-2349522-www-etamu-edu",
+  "programme_name": "REU Site: Research Experiences for Community College Students in Chemistry and Biochemistry at Texas A&M University-Commerce",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349522",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "research/smart/reu"
   ],
   "check_cadence": "monthly",
@@ -642,6 +837,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2447437",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academics/microplastic-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349407",
+  "official_url": "https://www.hws.edu/academics/microplastic-reu/",
+  "organizer": "Hobart and William Smith Colleges",
+  "programme_id": "research-reu-2349407-www-hws-edu",
+  "programme_name": "REU Site: Microplastic Sources, Sinks, Transport and Environmental Impact across the Finger Lakes Watershed",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349407",
   "source_kind": "official"
  },
  {
@@ -691,6 +901,21 @@
  },
  {
   "allowed_path_hints": [
+   "~soprunova/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2439984",
+  "official_url": "https://www.math.kent.edu/~soprunova/reu/",
+  "organizer": "Kent State University",
+  "programme_id": "research-reu-2439984-www-math-kent-edu",
+  "programme_name": "REU Site: Math REU at Kent State",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2439984",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "dber/reu-program"
   ],
   "check_cadence": "monthly",
@@ -702,6 +927,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2348883",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349438",
+  "official_url": "https://www.nevis.columbia.edu/reu/",
+  "organizer": "Columbia University",
+  "programme_id": "research-reu-2349438-www-nevis-columbia-edu",
+  "programme_name": "REU Site: Nevis Laboratories Columbia University for Summers 2024-2026",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349438",
   "source_kind": "official"
  },
  {
@@ -736,17 +976,17 @@
  },
  {
   "allowed_path_hints": [
-   "academic-offices/science-and-technology/computer-science/undergraduate-research.aspx"
+   "computing/reu"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2447041",
-  "official_url": "https://www.salisbury.edu/academic-offices/science-and-technology/computer-science/undergraduate-research.aspx",
-  "organizer": "Salisbury University",
-  "programme_id": "research-reu-2447041-www-salisbury-edu",
-  "programme_name": "REU Site: EXERCISE - Explore Emerging Computing in Science and Engineering",
+  "discovered_from": "nsf_award:2445028",
+  "official_url": "https://www.rit.edu/computing/reu/",
+  "organizer": "Rochester Institute of Tech",
+  "programme_id": "research-reu-2445028-www-rit-edu",
+  "programme_name": "REU Site: Computational Sensing for Human-centered AI",
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2447041",
+  "source_id": "reu-2445028",
   "source_kind": "official"
  },
  {
@@ -826,17 +1066,17 @@
  },
  {
   "allowed_path_hints": [
-   "science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities"
+   "research/research-awards/reu-site-advanced-interdisciplinary-materials-research-for-maritime-applications.html"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2349228",
-  "official_url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities/",
-  "organizer": "University of Massachusetts Boston",
-  "programme_id": "research-reu-2349228-www-umb-edu",
-  "programme_name": "REU Site: Research Experiences in Integrative and Evolutionary Biology",
+  "discovered_from": "nsf_award:2447188",
+  "official_url": "https://www.umassd.edu/research/research-awards/reu-site-advanced-interdisciplinary-materials-research-for-maritime-applications.html",
+  "organizer": "University of Massachusetts, Dartmouth",
+  "programme_id": "research-reu-2447188-www-umassd-edu",
+  "programme_name": "REU Site: Advanced Interdisciplinary Materials Research for Maritime Applications",
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2349228",
+  "source_id": "reu-2447188",
   "source_kind": "official"
  },
  {
@@ -852,6 +1092,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2348934",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "me/engineering-reu-site"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447368",
+  "official_url": "https://www.union.edu/me/engineering-reu-site",
+  "organizer": "Union College",
+  "programme_id": "research-reu-2447368-www-union-edu",
+  "programme_name": "REU Site: Engineering research in a liberal arts and entrepreneurship context",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447368",
   "source_kind": "official"
  },
  {
@@ -897,6 +1152,81 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2149956",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "nsm/physast/programs/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349585",
+  "official_url": "https://www.utoledo.edu/nsm/physast/programs/reu/",
+  "organizer": "University of Toledo",
+  "programme_id": "research-reu-2349585-www-utoledo-edu",
+  "programme_name": "REU Site: Research Experiences for Undergraduates in Physics and Astronomy at the University of Toledo",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349585",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "railwaysafety/education/summer-exp/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349722",
+  "official_url": "https://www.utrgv.edu/railwaysafety/education/summer-exp/reu/",
+  "organizer": "The University of Texas Rio Grande Valley",
+  "programme_id": "research-reu-2349722-www-utrgv-edu",
+  "programme_name": "REU Site: Interdisciplinary Research Experience for Undergraduates in Materials Science and Engineering at UTRGV",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349722",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/si/centers/cea"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349765",
+  "official_url": "https://www.uwyo.edu/research/si/centers/cea/",
+  "organizer": "University of Wyoming",
+  "programme_id": "research-reu-2349765-www-uwyo-edu",
+  "programme_name": "REU Site: Controlled Environment Agriculture (CEAfREU)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349765",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu/index.php"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349507",
+  "official_url": "https://www.vanderbilt.edu/reu/index.php",
+  "organizer": "Vanderbilt University",
+  "programme_id": "research-reu-2349507-www-vanderbilt-edu",
+  "programme_name": "REU Site: Program in Chemical Biology",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349507",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academics/departments/chemistry-biochemistry/undergraduate/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447096",
+  "official_url": "https://www.wpi.edu/academics/departments/chemistry-biochemistry/undergraduate/reu",
+  "organizer": "Worcester Polytechnic Institute",
+  "programme_id": "research-reu-2447096-www-wpi-edu",
+  "programme_name": "REU Site: Center for Early Research Experiences in Functional Materials",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447096",
   "source_kind": "official"
  },
  {
