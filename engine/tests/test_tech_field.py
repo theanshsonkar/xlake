@@ -24,6 +24,14 @@ class KeywordHomeTest(unittest.TestCase):
             self.assertNotIn(word, tech_field.TECH_TERMS)
 
 
+class NotTechFieldTest(unittest.TestCase):
+    def test_the_study_of_technology_is_not_tech(self):
+        for name in ("Science, Technology, and Society Scholarships", "Technology and Society Award",
+                     "Science and Technology Studies Fellowship"):
+            self.assertFalse(tech_field.tech_evidence(name)[0], name)
+        self.assertTrue(tech_field.tech_evidence("Science and Technology Scholarship")[0])
+
+
 class NameTest(unittest.TestCase):
     def test_tech_names(self):
         for name in ("Google PhD Fellowship in Machine Learning", "Women in Engineering Scholarship",

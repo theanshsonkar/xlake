@@ -406,16 +406,21 @@ _TITLE_SPLIT = re.compile(r"\s+(?:\||-|–|—|::|·|»)\s+")
 
 
 def institution_in_text(text: str, url: str) -> str:
-    """The institution's full name as the page writes it with the site's own short name (``up.own_name``):
-    "Cranfield University", "University of Strathclyde", "Georgia Institute of Technology" is not found from
-    ``gatech`` (an abbreviation): '' then."""
+    """The institution's name as the page writes it with the site's own short name (``up.own_name``): "Cranfield
+    University", "University of Strathclyde", or the label in capitals when the page writes it so ("IEEE" on
+    ieee.org); "Georgia Institute of Technology" is not found from ``gatech``: '' then."""
     own = up.own_name(url)
     if len(own) < 3:
         return ""
     label = "(?i:{})".format(re.escape(own))
     m = re.search(r"\b(?:(?:The )?University of {0}\b|{0}(?: State)? (?:University|College|Polytechnic|"
                   r"Institute(?: of Technology)?)\b)".format(label), text or "")
-    return re.sub(r"^The ", "", m.group(0)) if m else ""
+    if m:
+        return re.sub(r"^The ", "", m.group(0))
+    # An organisation known by its acronym writes it in capitals ("IEEE", "NASA"): that is its name.
+    if len(own) <= 6 and re.search(r"\b{}\b".format(re.escape(own.upper())), text or ""):
+        return own.upper()
+    return ""
 
 
 def organiser_name(title: str, site_name: str, url: str, text: str = "") -> str:

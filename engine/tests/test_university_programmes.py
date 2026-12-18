@@ -283,6 +283,20 @@ class ReviewRuleTests(unittest.TestCase):
             self.assertEqual(up.name_reason(name, "Example University"), "", name)
         self.assertEqual(up.name_reason("MS in Data Science Scholarships and Financial Aid", "X"), "bad_name")
 
+    def test_guides_assistantships_and_people_pages(self):
+        self.assertEqual(up.name_reason("Scholarship Help Guides", "Example University"), "guide_name")
+        self.assertEqual(up.name_reason("Research Assistantships and Fellowships", "Example University"), "bad_name")
+        people = ("Meet our student ambassadors, who can tell you about the degree and how to apply. "
+                  "A (a1@x.edu), B (b2@x.edu) and C (c3@x.edu).")
+        self.assertEqual(up.content_verdict(people, date(2026, 12, 18))["reason"], "people_page")
+        one = "Students may apply by the deadline. Questions: office@x.edu"
+        self.assertEqual(up.content_verdict(one, date(2026, 12, 18))["reason"], "")
+
+    def test_old_dates_are_history_not_a_cycle(self):
+        main = "Established in memory of a professor who died in January 1995. Incoming students may apply."
+        self.assertEqual(up.cycle_over(main, date(2026, 12, 18)), "")
+        self.assertTrue(up.cycle_over("Deadline: June 1, 2024.", date(2026, 12, 18)))
+
     def test_ai_residency_is_not_a_medical_residency(self):
         self.assertEqual(up.name_reason("AI Residency Program", "Example Labs"), "")
         self.assertEqual(up.name_reason("Surgery Residency", "Example University"), "bad_name")

@@ -278,6 +278,7 @@ BAD_NAME = re.compile(
     r"\b(?:winners?|recipients?|awardees?|announce[ds]?|announcing|congratulat\w*|news|story|stories|alumni|"
     r"donors?|donate|donating|giving|give|endow\w*|establish(?:ed|ing)?|gift|stewardship|thank\w*|"
     r"faculty|staff|employees?|post-?doc\w*|post-doctoral|clinical|" + RESIDENCY + r"|residents?|teaching fellow\w*|"
+    r"assistantships?|"
     r"polic(?:y|ies)|reports?|minutes|committee|handbook|faqs?|frequently asked|terms and conditions|"
     r"forms?|search|directory|database|list of|lists|a-z|external|outside|other scholarships|"
     r"opportunities|current|continuing|returning|existing|enrolled|meet (?:our|the)|profiles?|"
@@ -337,7 +338,7 @@ CLINICAL_NAME = re.compile(
     r"endocrinolog\w*|rheumatolog\w*|neurolog\w*|haematolog\w*|hematolog\w*|obstetric\w*|gyn(?:a)?ecolog\w*|"
     r"paediatric\w*|pediatric\w*|geriatric\w*|palliative|clinical|" + RESIDENCY + r"|endoscop\w*|laparoscop\w*)\b",
     re.I)
-GUIDE_NAME = re.compile(r"\b(?:tips?|how to|guide|guidance|writing|references?|referees?|preparing|steps?|"
+GUIDE_NAME = re.compile(r"\b(?:tips?|how to|guides?|guidance|writing|references?|referees?|preparing|steps?|"
                         r"checklist|eligibility|instructions|templates?|sample|essay|interview|calculator|"
                         r"finder|explorer|overview|introduction|welcome|contacts?|enquir\w*|apply now|applying|understanding|"
                         r"glossary|terms|taxation|tax|nonresident alien|other|all|more|various|types of|deadlines?|key dates|"
@@ -436,6 +437,9 @@ _MONTHS = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*"
 DATED = re.compile(r"\b(?:\d{1,2} " + _MONTHS + r",? ((?:19|20)\d\d)|" + _MONTHS + r" \d{1,2},? ((?:19|20)\d\d))\b", re.I)
 STALE = re.compile(r"\b(?:discontinued|previously (?:partnered|offered|ran|run)|ran from (?:19|20)\d\d|no longer (?:offered|available|accepting|awarded|running)|"
                    r"will not be (?:offered|awarded|run)|has been (?:suspended|cancelled|canceled|withdrawn))\b", re.I)
+# A page that lists people (profiles with their e-mail addresses), not a programme's own page.
+EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")
+PEOPLE_EMAILS = 3
 APPLICANT_CUE = re.compile(r"\bappl(?:y|ication|icants?)\b|\bdeadline|\beligib", re.I)
 STUDENT_CUE = re.compile(r"\b(?:students?|undergraduates?|graduates?|ph\.?d|doctoral|master'?s|bachelor'?s|"
                          r"degree|b\.?tech|m\.?tech|m\.?sc|b\.?sc|interns?)\b", re.I)
@@ -548,6 +552,8 @@ def cycle_over(main: str, today: Optional[date] = None) -> str:
         season, year = (m.group(1) or m.group(4)).lower(), int(m.group(2) or m.group(3))
         end_month, add = seed_filters._SEASON_END[season]
         ends.append((_month_end(year + add, end_month), m.group(0)))
+    # A date more than two years back is history ("established in memory of ... January 1995"), not a cycle.
+    ends = [(end, q) for end, q in ends if end.year >= today.year - 2]
     if not ends or any(end >= today for end, _q in ends):
         return ""
     return max(ends)[1]
@@ -555,7 +561,8 @@ def cycle_over(main: str, today: Optional[date] = None) -> str:
 
 def content_verdict(main: str, today: Optional[date] = None) -> Dict[str, str]:
     """{reason[, quote]} of a programme page's main text: an applicant cue and a student cue, and not a discontinued
-    programme, a news story, a dated story or a finished cycle (``cycle_over``). reason '' when the text passes.
+    programme, a news story, a dated story, a list of people (``PEOPLE_EMAILS`` or more e-mail addresses) or a
+    finished cycle (``cycle_over``). reason '' when the text passes.
     Shared with ``core.cc_discovery``."""
     if not APPLICANT_CUE.search(main):
         return {"reason": "no_applicant_cue"}
@@ -570,6 +577,8 @@ def content_verdict(main: str, today: Optional[date] = None) -> Dict[str, str]:
     m = DATED.search(main[:400])
     if m and int(m.group(1) or m.group(2)) < (today or date.today()).year - 1:
         return {"reason": "dated_story", "quote": m.group(0)}
+    if len(set(EMAIL.findall(main))) >= PEOPLE_EMAILS:
+        return {"reason": "people_page"}
     over = cycle_over(main, today)
     if over:
         return {"reason": "past_cycle", "quote": over}

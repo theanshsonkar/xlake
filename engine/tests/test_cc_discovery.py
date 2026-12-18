@@ -316,6 +316,8 @@ class ReviewRuleTests(unittest.TestCase):
         self.assertEqual(cc.institution_in_text("The University of Strathclyde offers", "https://strathclyde.ac.uk/a"),
                          "University of Strathclyde")
         self.assertEqual(cc.institution_in_text("GTRI offers", "https://gtri.gatech.edu/a"), "")
+        self.assertEqual(cc.institution_in_text("The IEEE fellowship supports", "https://history.ieee.org/a"), "IEEE")
+        self.assertEqual(cc.institution_in_text("the ieee site", "https://history.ieee.org/a"), "")
         self.assertEqual(cc.organiser_name("Scholarships", "", "https://www.example.ac.uk/x", text),
                          "Example University")
 

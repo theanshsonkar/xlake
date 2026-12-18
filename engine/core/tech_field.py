@@ -24,6 +24,10 @@ Evidence, strongest first (``tech_evidence`` returns the verdict and the word th
    tech word in the name (data, digital, cloud, ...): alone it is not evidence, since that gate also accepts
    generic words such as "research".
 
+The humanities' study of technology ("Science, Technology, and Society", "Science and Technology Studies",
+"history of technology") is removed from name, organiser and text before any word is looked for
+(``NOT_TECH_PHRASES``).
+
 Plain "science" is never evidence alone ("Faculty of Science", "Science Fellowship"); it counts only through a
 technical word next to it ("Computer Science", "Data Science", "Science and Engineering").
 """
@@ -102,6 +106,12 @@ _ANY_FIELD = re.compile(
     re.I)
 
 
+# Fields named with tech words that are not tech: the humanities' study of technology.
+NOT_TECH_PHRASES = re.compile(r"\b(?:science,?\s+technology,?\s+(?:and|&)\s+society|technology\s+(?:and|&)\s+society|"
+                              r"science\s+(?:and|&)\s+technology\s+studies|history\s+of\s+(?:science|technology))\b",
+                              re.I)
+
+
 def _found(rx: "re.Pattern[str]", text: str) -> str:
     m = rx.search(text or "")
     return m.group(0).lower() if m else ""
@@ -112,7 +122,7 @@ def tech_evidence(name: str, org: str = "", text: str = "", category: str = "",
     """(is tech, why): the rule in the module docstring. ``why`` is ``category``, ``name:<word>``,
     ``org:<word>``, ``text:<word>``, ``tech_ok:<word>``, or the reason it is not (``none``,
     ``text_any_field``, ``text_general``)."""
-    name, org, text = name or "", org or "", text or ""
+    name, org, text = (NOT_TECH_PHRASES.sub(" ", v or "") for v in (name, org, text))
     if (category or "").strip().lower() in TECH_CATEGORIES:
         return True, "category"
     word = _found(_TECH, name) or _found(_NAME, name) or _found(_UPPER_NAME, name) or _found(_ORG, name)
