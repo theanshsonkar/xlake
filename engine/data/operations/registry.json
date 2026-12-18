@@ -14180,7 +14180,10 @@
   "company": "Micron",
   "segment": "big_tech",
   "source": "resolver",
-  "evidence": "micron.eightfold.ai"
+  "evidence": "micron.eightfold.ai",
+  "fronts": [
+   "workday:micron.wd1.myworkdayjobs.com|micron|External"
+  ]
  },
  {
   "platform": "lever",
@@ -14322,7 +14325,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (14 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "micron.com",
+  "domain_evidence": "employer career site eightfold:micron|micron.com links workday:micron.wd1.myworkdayjobs.com|micron|External"
  },
  {
   "platform": "workday",
@@ -32092,7 +32097,10 @@
   "source": "india-company-discovery",
   "evidence": "(official careers board linked from the company's own careers page https://careers.statestreet.com/global/en; India company discovery; verified 2026-12-14 via admit_boards: 176 live jobs, 45 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
   "added_at": "2026-12-14",
-  "company_domain": "statestreet.com"
+  "company_domain": "statestreet.com",
+  "fronts": [
+   "workday:statestreet.wd1.myworkdayjobs.com|statestreet|Global"
+  ]
  },
  {
   "platform": "phenom",
@@ -32102,7 +32110,10 @@
   "source": "india-company-discovery",
   "evidence": "(official careers board linked from the company's own careers page https://jobs.gsk.com/gb/en; India company discovery; verified 2026-12-14 via admit_boards: 65 live jobs, 42 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
   "added_at": "2026-12-14",
-  "company_domain": "gsk.com"
+  "company_domain": "gsk.com",
+  "fronts": [
+   "workday:gsk.wd5.myworkdayjobs.com|gsk|GSKCareers"
+  ]
  },
  {
   "platform": "phenom",
@@ -32112,7 +32123,10 @@
   "source": "india-company-discovery",
   "evidence": "(official careers board linked from the company's own careers page https://careers.tranetechnologies.com/global/en/home; India company discovery; verified 2026-12-14 via admit_boards: 95 live jobs, 36 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
   "added_at": "2026-12-14",
-  "company_domain": "tranetechnologies.com"
+  "company_domain": "tranetechnologies.com",
+  "fronts": [
+   "workday:tranetechnologies.wd12.myworkdayjobs.com|tranetechnologies|Trane_Technologies_Careers"
+  ]
  },
  {
   "platform": "phenom",
@@ -32122,7 +32136,10 @@
   "source": "india-company-discovery",
   "evidence": "(official careers board linked from the company's own careers page https://careers.blackbaud.com/us/en; India company discovery; verified 2026-12-14 via admit_boards: 47 live jobs, 17 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
   "added_at": "2026-12-14",
-  "company_domain": "blackbaud.com"
+  "company_domain": "blackbaud.com",
+  "fronts": [
+   "workday:blackbaud.wd1.myworkdayjobs.com|blackbaud|ExternalCareers"
+  ]
  },
  {
   "platform": "phenom",
@@ -32132,7 +32149,10 @@
   "source": "india-company-discovery",
   "evidence": "(official careers board linked from the company's own careers page https://careers.roche.com/global/en; India company discovery; verified 2026-12-14 via admit_boards: 61 live jobs, 25 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
   "added_at": "2026-12-14",
-  "company_domain": "roche.com"
+  "company_domain": "roche.com",
+  "fronts": [
+   "workday:roche.wd3.myworkdayjobs.com|roche|roche-ext"
+  ]
  },
  {
   "platform": "phenom",
@@ -32142,7 +32162,10 @@
   "source": "india-company-discovery",
   "evidence": "(official careers board linked from the company's own careers page https://www.careers.signify.com/global/en; India company discovery; verified 2026-12-14 via admit_boards: 50 live jobs, 26 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
   "added_at": "2026-12-14",
-  "company_domain": "signify.com"
+  "company_domain": "signify.com",
+  "fronts": [
+   "workday:lighting.wd3.myworkdayjobs.com|lighting|jobs-and-careers"
+  ]
  },
  {
   "platform": "phenom",
@@ -32152,7 +32175,10 @@
   "source": "india-company-discovery",
   "evidence": "(official careers board linked from the company's own careers page https://careers.athenahealth.com/us/en/; India company discovery; verified 2026-12-14 via admit_boards: 27 live jobs, 17 India tech, 0 tech early-career; admitted for India tech volume, owner decision 2026-12-14)",
   "added_at": "2026-12-14",
-  "company_domain": "athenahealth.com"
+  "company_domain": "athenahealth.com",
+  "fronts": [
+   "workday:athenahealth.wd1.myworkdayjobs.com|athenahealth|External"
+  ]
  },
  {
   "platform": "workday",
