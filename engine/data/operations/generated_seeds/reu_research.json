@@ -31,6 +31,21 @@
  },
  {
   "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2348547",
+  "official_url": "https://astro.ufl.edu/reu/",
+  "organizer": "University of Florida",
+  "programme_id": "research-reu-2348547-astro-ufl-edu",
+  "programme_name": "REU Site: Computational and Data Intensive Astrophysics at the University of Florida",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2348547",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "academics/undergraduate/eco-reu"
   ],
   "check_cadence": "monthly",
@@ -102,6 +117,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2050828",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academics/undergraduate/nsf-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349177",
+  "official_url": "https://chemistry.uark.edu/academics/undergraduate/nsf-reu/",
+  "organizer": "University of Arkansas",
+  "programme_id": "research-reu-2349177-chemistry-uark-edu",
+  "programme_name": "REU Site: Sustainable Chemistry for Integrative Synthesis and Measurements (SCISM)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349177",
   "source_kind": "official"
  },
  {
@@ -241,6 +271,21 @@
  },
  {
   "allowed_path_hints": [
+   "reu-2014"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349300",
+  "official_url": "https://physics.howard.edu/reu-2014",
+  "organizer": "Howard University",
+  "programme_id": "research-reu-2349300-physics-howard-edu",
+  "programme_name": "REU Site: in Physics at Howard University",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349300",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "summer-2025-physics-reu-program"
   ],
   "check_cadence": "monthly",
@@ -282,6 +327,36 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2547979",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2348889",
+  "official_url": "https://physics.wooster.edu/reu/",
+  "organizer": "College of Wooster",
+  "programme_id": "research-reu-2348889-physics-wooster-edu",
+  "programme_name": "REU Site: Physics and Chemistry Research at The College of Wooster",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2348889",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "climate-diversity/nsf-reu-site-psychology-research-experience-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2348950",
+  "official_url": "https://psych.wisc.edu/climate-diversity/nsf-reu-site-psychology-research-experience-program/",
+  "organizer": "University of Wisconsin-Madison",
+  "programme_id": "research-reu-2348950-psych-wisc-edu",
+  "programme_name": "REU Site: Psychology Research Experience Program",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2348950",
   "source_kind": "official"
  },
  {
@@ -556,21 +631,6 @@
  },
  {
   "allowed_path_hints": [
-   "physics-and-autonomy/reu"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2243991",
-  "official_url": "https://www.etamu.edu/physics-and-autonomy/reu/",
-  "organizer": "East Texas A&m University",
-  "programme_id": "research-reu-2243991-www-etamu-edu",
-  "programme_name": "REU Site: Theoretical and Application-Driven Mathematics",
-  "region_hint": "US",
-  "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2243991",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "research/smart/reu"
   ],
   "check_cadence": "monthly",
@@ -597,6 +657,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2349593",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu-internship-in-astronomy"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349202",
+  "official_url": "https://www.mariamitchell.org/reu-internship-in-astronomy",
+  "organizer": "Nantucket Maria Mitchell Association",
+  "programme_id": "research-reu-2349202-www-mariamitchell-org",
+  "programme_name": "REU Site: Research Experiences in Astronomy for Undergraduate Students at the Maria Mitchell Observatory",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349202",
   "source_kind": "official"
  },
  {
@@ -646,6 +721,21 @@
  },
  {
   "allowed_path_hints": [
+   "reu-opportunities"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349237",
+  "official_url": "https://www.physics.utah.edu/reu-opportunities/",
+  "organizer": "University of Utah",
+  "programme_id": "research-reu-2349237-www-physics-utah-edu",
+  "programme_name": "REU Site: An Inclusive Summer Research Program in Physics and Astronomy at the University of Utah",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349237",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "academic-offices/science-and-technology/computer-science/undergraduate-research.aspx"
   ],
   "check_cadence": "monthly",
@@ -657,6 +747,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2447041",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "chemistry-biochemistry-physics/willand-charnley-lab/collaboration-combat-crime-c3-reu-summer"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349296",
+  "official_url": "https://www.sdstate.edu/chemistry-biochemistry-physics/willand-charnley-lab/collaboration-combat-crime-c3-reu-summer",
+  "organizer": "South Dakota State University",
+  "programme_id": "research-reu-2349296-www-sdstate-edu",
+  "programme_name": "REU Site: C3: Collaboration to Combat Crime - An Interdisciplinary Approach",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349296",
   "source_kind": "official"
  },
  {
@@ -706,6 +811,21 @@
  },
  {
   "allowed_path_hints": [
+   "research/office-undergraduate-research/elements-sustainability-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2348001",
+  "official_url": "https://www.uidaho.edu/research/office-undergraduate-research/elements-sustainability-reu",
+  "organizer": "Regents of the University of Idaho",
+  "programme_id": "research-reu-2348001-www-uidaho-edu",
+  "programme_name": "REU Site: Elements of Sustainability",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2348001",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "science-mathematics/academic-departments/biology/student-resources/undergraduate-research-opportunities"
   ],
   "check_cadence": "monthly",
@@ -717,6 +837,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2349228",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2348934",
+  "official_url": "https://www.umes.edu/reu/",
+  "organizer": "University of Maryland Eastern Shore",
+  "programme_id": "research-reu-2348934-www-umes-edu",
+  "programme_name": "REU Site: University of Maryland Eastern Shore Research Experience for Undergraduates in Marine and Estuarine Science",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2348934",
   "source_kind": "official"
  },
  {
@@ -762,21 +897,6 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2149956",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "academics/departments/data-science/students/reu-program"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2244306",
-  "official_url": "https://www.wpi.edu/academics/departments/data-science/students/reu-program",
-  "organizer": "Worcester Polytechnic Institute",
-  "programme_id": "research-reu-2244306-www-wpi-edu",
-  "programme_name": "REU Site: Research Experiences for Undergraduates in Industrial Mathematics and Statistics",
-  "region_hint": "US",
-  "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2244306",
   "source_kind": "official"
  },
  {
