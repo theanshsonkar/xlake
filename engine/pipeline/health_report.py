@@ -34,6 +34,12 @@ backed by their own evidence quote, per category, with misparse classes and exam
 ``deadline_audit`` ({category: [ok, checked]}). A missing/unreadable shard is a FAILED check (a
 problem), never 100%; a low % is reported only.
 
+Discovery (same ``--shards-dir``, see ``pipeline/discovery_stats.py``): per programme category, served,
+tech, confirmed-with-deadline, new in 7 days and served by seed origin. Snapshot key ``discovery``
+({"cats": {category: [served, tech, confirmed, new_7d, new_7d_tech]}, "origin": {origin: served},
+"unread": [category]}). An unreadable shard is "unread", not 0, and not a problem; low numbers never fail the
+job. ``--discovery-trend`` prints today vs 7 days ago from the committed history (no S3, no secrets).
+
 History compatibility: entries are ``{"ts":..., "live": {category: count}}``.
 Keys are now the D1 database names. Older entries used Supabase groups; they
 are mapped by ``LEGACY_KEYS`` (contribution and open-source-programmes both
@@ -60,11 +66,13 @@ from core.aggregators import AGGREGATOR_HOSTS
 from core.paths import OPERATIONS_DIR
 from pipeline import benchmark_seeds, coverage
 from pipeline import deadline_audit
+from pipeline import discovery_stats
 from pipeline import export_d1
 from pipeline import store, sync_d1
 
 HISTORY_PATH = os.path.join(OPERATIONS_DIR, "health_history.json")
 HISTORY_KEEP = 60
+GENERATED_SEEDS_DIR = os.path.join(OPERATIONS_DIR, "generated_seeds")
 DROP_THRESHOLD = 0.30
 DROP_MIN_PREVIOUS = 10  # ignore noise on tiny categories
 CLOSING_DAYS = 7
@@ -372,7 +380,8 @@ def evaluate(metrics, previous_live, workflow_runs, now=None, failures=None):
     return problems
 
 
-def render_markdown(metrics, problems, generated_at, failures=None, coverage_md=None, deadline_md=None):
+def render_markdown(metrics, problems, generated_at, failures=None, coverage_md=None, deadline_md=None,
+                    discovery_md=None):
     def pct(v):
         return "n/a" if v is None else "{:.0f}%".format(v)
     lines = ["# Data health (D1)", "", "Generated {}".format(generated_at), ""]
@@ -395,6 +404,8 @@ def render_markdown(metrics, problems, generated_at, failures=None, coverage_md=
         lines += ["", coverage_md.replace("# Coverage benchmark", "## Coverage benchmark", 1)]
     if deadline_md:
         lines += ["", deadline_md.replace("# Deadline audit", "## Deadline audit", 1).replace("\n### ", "\n#### ")]
+    if discovery_md:
+        lines += ["", discovery_md.replace("# Programme discovery", "## Programme discovery", 1)]
     return "\n".join(lines) + "\n"
 
 
@@ -473,9 +484,14 @@ def main(argv=None, client=None):
     ap.add_argument("--no-history-write", action="store_true")
     ap.add_argument("--shards-dir", help="directory with the programme shards: adds the benchmark coverage check")
     ap.add_argument("--bench-dir", default=coverage.BENCH_DIR)
+    ap.add_argument("--discovery-trend", action="store_true",
+                    help="print the programme discovery trend from the committed history and exit")
     ap.add_argument("--skip-workflows", action="store_true",
                     help="skip the GitHub Actions freshness check (local runs)")
     args = ap.parse_args(argv)
+    if args.discovery_trend:
+        print(discovery_stats.render_trend(load_history(args.history)), end="")
+        return 0
 
     if client is None:
         # The serving store per DB (pipeline.store): D1, or Turso for XLAKE_TURSO_DBS.
@@ -520,6 +536,12 @@ def main(argv=None, client=None):
         for why in audit_failed.values():
             problems.append("deadline audit FAILED: {}".format(why))
 
+    disc = disc_unread = discovery_md = None
+    if args.shards_dir:
+        origins = discovery_stats.load_seed_origins(GENERATED_SEEDS_DIR)
+        disc, disc_unread = discovery_stats.run(args.shards_dir, now.date(), origins, _read_shard)
+        discovery_md = discovery_stats.render_markdown(disc, disc_unread)
+
     generated = now.isoformat(timespec="seconds")
     report = {"generated_at": generated, "problems": problems, "metrics": metrics,
               "failed_reads": failures, "workflow_last_success": runs}
@@ -527,9 +549,11 @@ def main(argv=None, client=None):
         report["coverage"] = {"percentages": cov_pcts, "results": cov_results}
     if audit is not None:
         report["deadline_audit"] = deadline_audit.summary(audit, audit_failed)
+    if disc is not None:
+        report["discovery"] = discovery_stats.summary(disc, disc_unread)
     with open(args.json_out, "w") as handle:
         json.dump(report, handle, indent=1)
-    markdown = render_markdown(metrics, problems, generated, failures, cov_md, deadline_md)
+    markdown = render_markdown(metrics, problems, generated, failures, cov_md, deadline_md, discovery_md)
     print(markdown)
     if args.summary_out:
         with open(args.summary_out, "a") as handle:
@@ -541,6 +565,8 @@ def main(argv=None, client=None):
             snapshot["coverage"] = coverage.compact(cov_pcts)
         if audit:
             snapshot["deadline_audit"] = deadline_audit.compact(audit)
+        if disc:
+            snapshot["discovery"] = discovery_stats.compact(disc, disc_unread)
         save_history(history, snapshot, args.history)
     return 1 if problems else 0
 
