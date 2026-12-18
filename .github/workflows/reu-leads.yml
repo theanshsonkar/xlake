@@ -19,6 +19,11 @@ on:
         required: false
         type: number
         default: 1500
+      cc_reads:
+        description: "Common Crawl index range reads for this run (0: do not use the index)"
+        required: false
+        type: number
+        default: 200
 
 concurrency:
   group: xlake-reu-leads
@@ -42,7 +47,7 @@ jobs:
       - name: Refresh REU leads and confirm official pages
         run: |
           set -euo pipefail
-          ARGS="--max-requests ${{ inputs.max_requests || 1500 }} --max-confirm 300"
+          ARGS="--max-requests ${{ inputs.max_requests || 1500 }} --max-confirm 300 --cc-reads ${{ inputs.cc_reads || 200 }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python3 -u -m pipeline.reu_leads $ARGS | tee "$RUNNER_TEMP/reu.log"
           if grep -q "api_error=" "$RUNNER_TEMP/reu.log" && ! grep -q "api_error=none" "$RUNNER_TEMP/reu.log"; then

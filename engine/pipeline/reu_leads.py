@@ -43,6 +43,8 @@ from core import deep_links as dl  # noqa: E402
 from core import official_link as ol  # noqa: E402
 from core import reu_leads as rl  # noqa: E402
 from core import robots  # noqa: E402
+from core import cc_discovery as cc  # noqa: E402
+from pipeline import cc_discovery as pcc  # noqa: E402
 from pipeline import find_programmes as fp  # noqa: E402
 from pipeline.polite_reader import PoliteReader  # noqa: E402
 
@@ -56,6 +58,11 @@ SITEMAP_FILES = 25          # a university sitemap index often has 10-30 batches
 SITEMAP_KEEP_DAYS = 30      # the REU-named URLs of a host's sitemap are kept this long in the state
 MAX_KEPT_URLS = 200
 REU_PATH = "/reu"
+CC_ROOTS_PER_LEAD = 4
+CC_KEEP_DAYS = 45           # an institution's site roots from the Common Crawl index are kept this long
+CC_MAX_BLOCKS = 80          # an institution bigger than this (~240k pages) is not scanned
+CC_MAX_READS = 200          # byte-range reads of the index per run
+MAX_KEPT_ROOTS = 300
 Fetch = Callable[[str], Tuple[Optional[int], str, str, Optional[str]]]
 GetJson = Callable[[str], Tuple[Optional[int], str]]
 
@@ -155,13 +162,71 @@ def merge_leads(state: Dict[str, Any], fresh: Optional[List[Dict]], today: date)
     return {"added": added, "active": len(state["leads"]), "refresh_used": int(fresh is not None)}
 
 
+# --------------------------------------------------------------------------- Common Crawl URL index
+class CCIndex:
+    """The pages Common Crawl's latest crawl holds for one institution domain and all its subdomains
+    (``*.clemson.edu``): an index of URLs, read with byte ranges of its files (``core.cc_discovery``), never a
+    source of facts. It finds the department and centre hosts (``cecas.clemson.edu/hcore/``) a sitemap of the main
+    host does not list. The block list (``cluster.idx``, ~100 MB) is loaded on first use; at most ``max_reads``
+    range reads per run, at least ``pcc.INDEX_DELAY`` apart. ``urls`` returns None when the index cannot be read."""
+
+    def __init__(self, get_range: Optional[Callable[[str, int, int], bytes]] = None, max_reads: int = CC_MAX_READS,
+                 sleep: Callable[[float], None] = time.sleep, crawl: Optional[str] = None):
+        self.get_range = get_range or (lambda url, offset, length: pcc.http_range(url, offset, length, sleep=sleep))
+        self.max_reads, self.sleep, self.crawl = max_reads, sleep, crawl
+        self.reads, self.failed, self.exhausted = 0, False, False
+        self.blocks: Optional[List[Tuple[str, str, int, int]]] = None
+
+    def _ready(self) -> bool:
+        if self.blocks is None and not self.failed:
+            try:
+                self.crawl = self.crawl or pcc.latest_crawl({})
+                self.blocks = pcc.load_cluster(self.crawl, self.get_range) if self.crawl else None
+            except Exception:  # noqa: BLE001
+                self.blocks = None
+            self.failed = not self.blocks
+        return bool(self.blocks)
+
+    def urls(self, domain: str) -> Optional[List[str]]:
+        if not domain or not self._ready():
+            return None
+        blocks = self.blocks or []
+        start, end = cc.surt_range(domain)
+        lo, hi = cc.blocks_for([b[0] for b in blocks], start, end)
+        if hi - lo > CC_MAX_BLOCKS:
+            return []  # too big to scan: the index is not used for it (other sources still are)
+        reads = cc.range_requests(blocks, lo, hi)
+        if self.reads + len(reads) > self.max_reads:
+            self.exhausted = True
+            return None
+        out: List[str] = []
+        for name, offset, length, _a, _b in reads:
+            if self.reads:
+                self.sleep(pcc.INDEX_DELAY)
+            self.reads += 1
+            try:
+                data = self.get_range(cc.INDEX_DIR.format(crawl=self.crawl) + name, offset, length)
+            except Exception:  # noqa: BLE001
+                return None  # a partial index read is no read
+            out += cc.parse_cdx_lines(cc.gunzip_members(data), start, end)
+        return out
+
+
 # --------------------------------------------------------------------------- finding official pages
 class Finder(PoliteReader):
     def __init__(self, fetch: Fetch, budget: "fp.Budget", state: Dict[str, Any], today: date,
-                 get: Callable[[str], bytes] = fp.http_get, allowed: Optional[Callable[[str], bool]] = None):
-        super().__init__(fetch, budget, get, allowed, sitemap_files=SITEMAP_FILES, sitemap_keep=rl.is_reu_path)
-        self.state, self.today = state, today
+                 get: Callable[[str], bytes] = fp.http_get, allowed: Optional[Callable[[str], bool]] = None,
+                 cc_index: Optional[CCIndex] = None):
+        def recorded(url: str) -> Tuple[Optional[int], str, str, Optional[str]]:
+            result = fetch(url)
+            self.last_status = result[0]
+            return result
+        super().__init__(recorded, budget, get, allowed, sitemap_files=SITEMAP_FILES, sitemap_keep=rl.is_reu_path)
+        self.state, self.today, self.cc_index = state, today, cc_index
+        self.last_status: Optional[int] = None
+        self.unread = ""  # why the institution's site or index could not be read for the current lead
         self.state.setdefault("sitemaps", {})
+        self.state.setdefault("cc", {})
         self.stats: Dict[str, int] = {}
         self.probes: set = set()  # guessed REU paths: a missing one is no candidate, not a failed read
 
@@ -190,6 +255,7 @@ class Finder(PoliteReader):
                     return rec
         # The award's own institution host (from the PI address host), verified on the domain's homepage;
         # then guesses, whose homepage must carry the name in its own title.
+        unread: List[str] = []
         for dom in list(dict.fromkeys(hosted + rl.domain_guesses(inst))):
             kind, html, final = self.read("https://www.%s/" % dom)
             if kind == "skipped":
@@ -199,6 +265,13 @@ class Finder(PoliteReader):
                        "basis": "org_host_verified" if dom in hosted else "guess_verified", "v": rl.FINDER_VERSION}
                 self.state["domains"][key] = rec
                 return rec
+            if kind != "ok" and dom in hosted:
+                unread.append(kind)
+        if unread:
+            # The award's own institution host could not be read (blocked or down): its domain is unknown, never
+            # "not found". It is used for this run only (the site's own pages must still confirm) and verified later.
+            return {"domain": hosted[0], "host": "www." + hosted[0], "basis": "org_host_unread",
+                    "unread": "robots" if set(unread) == {"robots"} else "failed"}
         retry, _ = rl.next_retry("not_found", self.today)
         rec = {"domain": "", "retry_after": retry, "v": rl.FINDER_VERSION}
         self.state["domains"][key] = rec
@@ -217,14 +290,40 @@ class Finder(PoliteReader):
             self.state["sitemaps"][host] = {"checked": self.today.isoformat(), "urls": urls}
         return urls
 
+    def cc_roots(self, lead: Dict, dom: str) -> Optional[List[str]]:
+        """The REU site roots (``core.reu_leads.site_root``) of the institution's pages in the Common Crawl index,
+        for the markers of every lead of the institution. Kept in the state for ``CC_KEEP_DAYS`` (one index read
+        serves all of an institution's leads); None when the index could not be read (unknown, not empty)."""
+        markers = sorted({m for o in self.state["leads"] if o["institution"] == lead["institution"]
+                          for m in rl.site_markers(o["title"])})
+        held = self.state["cc"].get(dom)
+        if held and (date.fromisoformat(held["checked"]) - self.today).days > -CC_KEEP_DAYS \
+                and set(markers) <= set(held.get("markers") or []):
+            return list(held["roots"])
+        if self.cc_index is None:
+            return []  # the index is not used in this run
+        urls = self.cc_index.urls(dom)
+        if urls is None:
+            return None
+        roots = sorted({r for r in (rl.site_root(u, markers) for u in urls) if r})[:MAX_KEPT_ROOTS]
+        self.state["cc"][dom] = {"checked": self.today.isoformat(), "crawl": self.cc_index.crawl or "",
+                                 "markers": markers, "roots": roots}
+        return roots
+
     def candidates(self, lead: Dict) -> Tuple[List[str], Optional[str]]:
-        """(URLs to read, best first, the institution's domain): hints, the ranked sitemap URLs of each site host
-        (``core.reu_leads.site_hosts``), then the guesses (``self.probes``)."""
+        """(URLs to read, best first, the institution's domain): hints, the institution's REU site roots from the
+        Common Crawl index ranked for this lead (``core.reu_leads.rank_roots``), the ranked sitemap URLs of each
+        site host (``core.reu_leads.site_hosts``), then the guesses (``self.probes``)."""
         urls = list(lead.get("hints") or [])[:rl.MAX_HINTS]
         rec = self.domain(lead)
         dom = (rec or {}).get("domain") or None
+        self.unread = (rec or {}).get("unread", "")
         probes: List[str] = []
         if dom:
+            roots = self.cc_roots(lead, dom)
+            if roots is None:
+                self.unread = self.unread or ("cc_budget" if self.cc_index and self.cc_index.exhausted else "cc")
+            urls += rl.rank_roots(roots or [], lead, dom, CC_ROOTS_PER_LEAD)
             # a host named for the site's acronym, then each site host's /reu path
             probes += ["https://%s.%s/" % (acronym, dom) for acronym in rl.title_acronyms(lead["title"])]
             for host in rl.site_hosts(lead, dom, rec.get("host")):
@@ -233,13 +332,31 @@ class Finder(PoliteReader):
         self.probes.update(probes)
         return list(dict.fromkeys(urls + probes)), dom
 
+    def recheck(self, lead: Dict) -> Optional[bool]:
+        """Judge a confirmed lead's own page under the current rules: True (still confirmed; the record is marked
+        with the current version), False (read and refused), None (not read: failed, blocked or out of budget)."""
+        official = lead["official"]
+        kind, html, final = self.read(official["url"])
+        if kind != "ok":
+            return None
+        dom = (self.domain(lead) or {}).get("domain") or ol.registrable(final)
+        if not rl.confirm_site(html, lead, final, dom, self.today):
+            return False
+        official.update({"checked_at": self.today.isoformat(), "v": rl.FINDER_VERSION})
+        return True
+
+    def _unknown_or(self, outcome: str) -> str:
+        """``outcome`` ("no page") only when the institution's site and index were read; a blocked or failed read
+        of either is unknown: robots_blocked or fetch_failed (retried with backoff), never no_candidate."""
+        return {"robots": "robots_blocked", "failed": "fetch_failed", "cc": "fetch_failed"}.get(self.unread, outcome)
+
     def resolve(self, lead: Dict) -> Optional[Dict]:
         """The lead's new ``official`` record, or None to leave it unchanged (budget or host refusals)."""
         urls, dom = self.candidates(lead)
         if not urls:
-            if self.budget.left <= 0:
-                return None  # the budget ran out while finding the domain or sitemap: nothing was judged
-            outcome, detail = "no_candidate", {}
+            if self.budget.left <= 0 or self.unread == "cc_budget":
+                return None  # a budget ran out while finding the domain, index or sitemap: nothing was judged
+            outcome = self._unknown_or("no_candidate")
         else:
             kinds: List[str] = []
             outcome, detail = "", {}
@@ -251,7 +368,8 @@ class Finder(PoliteReader):
                 read.add(fp.url_key(url))
                 kind, html, final = self.read(url)
                 read.add(fp.url_key(final))
-                if url in self.probes and (kind == "failed" or not rl.probe_landed(url, final)):
+                refused = kind == "failed" and self.last_status is not None and self.last_status not in (404, 410)
+                if url in self.probes and not refused and (kind == "failed" or not rl.probe_landed(url, final)):
                     kinds.append("missing")  # a guessed path that does not exist, or redirects elsewhere
                     continue
                 kinds.append(kind)
@@ -279,7 +397,9 @@ class Finder(PoliteReader):
             if set(kinds) == {"skipped"}:
                 return None
             if set(kinds) <= {"missing"}:
-                outcome = "no_candidate"  # only guessed paths, and none exists
+                if self.unread == "cc_budget":
+                    return None
+                outcome = self._unknown_or("no_candidate")  # only guessed paths, and none exists
             elif "ok" in kinds:
                 outcome = "not_confirmed"
             elif "robots" in kinds and "failed" not in kinds:
@@ -296,16 +416,24 @@ class Finder(PoliteReader):
 
 
 def resolve_due(state: Dict[str, Any], finder: Finder, max_confirm: int) -> Dict[str, int]:
-    order = sorted((l for l in state["leads"] if rl.due(l.get("official"), finder.today, rl.FINDER_VERSION)),
+    v = rl.FINDER_VERSION
+    order = sorted((l for l in state["leads"] if rl.due(l.get("official"), finder.today, v)
+                    or rl.needs_recheck(l.get("official"), v)),
                    key=lambda l: (bool(l.get("official")), (l.get("official") or {}).get("checked_at", ""),
                                   not l.get("hints"), l["award_id"]))
     confirmed = 0
     out = {"due": len(order), "confirmed": 0, "not_confirmed": 0, "no_candidate": 0, "fetch_failed": 0,
-           "robots_blocked": 0, "deferred": 0}
+           "robots_blocked": 0, "deferred": 0, "rechecked_kept": 0, "rechecked_refused": 0}
     for lead in order:
         if confirmed >= max_confirm or finder.budget.left <= 0:
             out["deferred"] += 1
             continue
+        if rl.needs_recheck(lead.get("official"), v):
+            kept = finder.recheck(lead)
+            if kept is not False:
+                out["rechecked_kept" if kept else "deferred"] += 1
+                continue  # still confirmed, or its page could not be read (a failed read changes nothing)
+            out["rechecked_refused"] += 1  # read and refused by the current rules: look for the site's page again
         rec = finder.resolve(lead)
         if rec is None:
             out["deferred"] += 1
@@ -321,7 +449,7 @@ def run(state_path: str = STATE_PATH, seeds_dir: str = SEEDS_DIR, today: Optiona
         get_json: GetJson = http_get_json, fetch: Optional[Fetch] = None, refresh: bool = True,
         max_requests: int = 600, max_confirm: int = 150, dry_run: bool = False,
         sleep: Callable[[float], None] = time.sleep, get: Callable[[str], bytes] = fp.http_get,
-        allowed: Optional[Callable[[str], bool]] = None) -> Dict[str, Any]:
+        allowed: Optional[Callable[[str], bool]] = None, cc_index: Optional[CCIndex] = None) -> Dict[str, Any]:
     today = today or date.today()
     if fetch is None:
         from core import webfetch
@@ -330,18 +458,20 @@ def run(state_path: str = STATE_PATH, seeds_dir: str = SEEDS_DIR, today: Optiona
     fresh, api = (fetch_leads(today, get_json, sleep) if refresh else (None, {"pages": 0, "total": 0, "error": "skipped"}))
     merged = merge_leads(state, fresh, today)
     budget = fp.Budget(max_requests, sleep=sleep)
-    finder = Finder(fetch, budget, state, today, get, allowed)
+    finder = Finder(fetch, budget, state, today, get, allowed, cc_index)
     resolved = resolve_due(state, finder, max_confirm)
     seeds = rl.build_seeds(state["leads"], today)
     if not dry_run:
         _write_json(state_path, state)
         _write_json(os.path.join(seeds_dir, SEEDS_FILE), seeds)
     summary = {"api": api, "merge": merged, "resolve": resolved, "seeds": len(seeds),
-               "requests_used": max_requests - budget.left}
+               "requests_used": max_requests - budget.left,
+               "cc_reads": cc_index.reads if cc_index else 0, "cc_failed": bool(cc_index and cc_index.failed)}
     print("reu_leads api_pages=%s api_total=%s api_error=%s active_leads=%s added=%s refresh_used=%s" % (
         api["pages"], api["total"], api["error"] or "none", merged["active"], merged["added"], merged["refresh_used"]))
     print("reu_leads " + " ".join("%s=%s" % kv for kv in resolved.items()) +
-          " seeds=%d requests=%d" % (len(seeds), summary["requests_used"]))
+          " seeds=%d requests=%d cc_reads=%d cc_failed=%d" % (len(seeds), summary["requests_used"],
+                                                              summary["cc_reads"], summary["cc_failed"]))
     return summary
 
 
@@ -352,10 +482,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--max-requests", type=int, default=1500)
     ap.add_argument("--max-confirm", type=int, default=300)
     ap.add_argument("--no-api", action="store_true", help="skip the NSF refresh; work on stored leads")
+    ap.add_argument("--cc-reads", type=int, default=CC_MAX_READS,
+                    help="Common Crawl index range reads per run (0: do not use the index)")
     ap.add_argument("--dry-run", action="store_true", help="read and report, write nothing")
     a = ap.parse_args(argv)
     run(a.state, a.seeds_dir, refresh=not a.no_api, max_requests=a.max_requests, max_confirm=a.max_confirm,
-        dry_run=a.dry_run)
+        dry_run=a.dry_run, cc_index=CCIndex(max_reads=a.cc_reads) if a.cc_reads > 0 else None)
     return 0
 
 

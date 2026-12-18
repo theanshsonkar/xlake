@@ -2,6 +2,7 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 from datetime import date
 
 from categories import programme_core as core
@@ -278,6 +279,128 @@ class RankAndConfirmTests(unittest.TestCase):
         self.assertFalse(rl.is_bad_path("https://x.edu/reu-2027/"))
 
 
+class SiteRootTests(unittest.TestCase):
+    HCORE = {"award_id": "2348774", "title": "REU Site: Human-Centered Operations Research and Engineering (H-CORE)",
+             "institution": "Clemson University", "org_host": "clemson.edu", "division": "EEC"}
+    ASET = {"award_id": "2548196", "title": "REU Site: Aquatic Sciences, Engineering, and Technology Research "
+            "Experiences for Undergraduates", "institution": "Clarkson University", "org_host": "clarkson.edu"}
+
+    def test_site_markers(self):
+        self.assertEqual(rl.site_markers(self.HCORE["title"]), ["hcore", "hcoe"])  # words in brackets are not initials
+        self.assertEqual(rl.site_markers(self.ASET["title"]), ["aset"])
+        self.assertEqual(rl.site_markers("REU Site: Robotics"), [])  # too short for initials
+
+    def test_site_root_is_the_shortest_ancestor_that_names_the_site(self):
+        m = rl.site_markers(self.HCORE["title"])
+        self.assertEqual(rl.site_root("https://cecas.clemson.edu/hcore/what-is-h-core/", m),
+                         "https://cecas.clemson.edu/hcore/")
+        self.assertEqual(rl.site_root("https://www.pas.x.edu/undergraduate/reu/schedule.html"),
+                         "https://www.pas.x.edu/undergraduate/reu/")
+        self.assertEqual(rl.site_root("https://x.edu/physics/reu-program"), "https://x.edu/physics/reu-program")
+        self.assertEqual(rl.site_root("https://www.x.edu/cnse/research-experiences-undergraduates"),
+                         "https://www.x.edu/cnse/research-experiences-undergraduates")
+        self.assertEqual(rl.site_root("https://x.edu/chem/moereu/apply"), "https://x.edu/chem/moereu/")
+
+    def test_site_root_refuses_past_cohorts_stories_queries_and_other_words(self):
+        self.assertIsNone(rl.site_root("https://ceoas.x.edu/reu-2025-projects"))
+        self.assertIsNone(rl.site_root("https://x.edu/news/reu-students-arrive"))
+        self.assertIsNone(rl.site_root("https://x.edu/reu?page=2"))
+        self.assertIsNone(rl.site_root("https://x.edu/alumni/reunion-weekend"))
+        self.assertIsNone(rl.site_root("https://x.edu/about/reuse-program"))
+        self.assertIsNone(rl.site_root("https://cyclotron.x.edu/reu-archive/reu2024.php"))  # past cohorts
+        self.assertIsNone(rl.site_root("https://x.edu/provost/undergraduate-research/"))  # an office, not an REU
+        self.assertIsNone(rl.site_root("https://x.edu/research/staphylococcus-aureus-study/"))  # "...reus" is a word
+
+    def test_few_bare_roots_are_all_read(self):
+        lead = {"title": "REU Site: Summer Engineering Research in Power and Energy Systems for Smart Cities",
+                "institution": "University of Denver", "org_host": "du.edu", "division": "XYZ"}
+        one = ["https://ritchieschool.du.edu/research-innovation/reu"]
+        self.assertEqual(rl.rank_roots(one, lead, "du.edu"), one)
+        many = one + ["https://a.du.edu/reu", "https://b.du.edu/reu"]
+        self.assertEqual(rl.rank_roots(many, lead, "du.edu"), [])  # three other sites' pages are as likely
+
+    def test_rank_roots_markers_title_words_and_department(self):
+        roots = ["https://cecas.clemson.edu/hcore/", "https://blogs.clemson.edu/peer-wise/engaged-reu-application-open/",
+                 "https://news.clemson.edu/hcore/", "https://hcore.other.edu/", "https://www.clemson.edu/eng/reu/"]
+        self.assertEqual(rl.rank_roots(roots, self.HCORE, "clemson.edu"),
+                         ["https://cecas.clemson.edu/hcore/", "https://www.clemson.edu/eng/reu/"])
+        aset = ["https://www.clarkson.edu/academics/research/aset-research-experience-undergrads-reu",
+                "https://www.clarkson.edu/academics/research/reu-power-engineering-research-experience"]
+        self.assertEqual(rl.rank_roots(aset, self.ASET, "clarkson.edu")[0], aset[0])
+
+    def test_a_bare_reu_root_needs_the_department(self):
+        physics = {"title": "REU Site: Physics and Astronomy at the University of Minnesota",
+                   "institution": "University of Minnesota-Twin Cities", "org_host": "physics.umn.edu", "division": "PHY"}
+        roots = ["https://cse.umn.edu/physics/reu-program", "https://cse.umn.edu/chem/reu", "https://physics.umn.edu/reu/",
+                 "https://cse.umn.edu/math/reu", "https://bio.umn.edu/reu"]
+        got = rl.rank_roots(roots, physics, "umn.edu")
+        # a title word in the path or host; the award's department host first among equals
+        self.assertEqual(got[:2], ["https://physics.umn.edu/reu/", "https://cse.umn.edu/physics/reu-program"])
+        self.assertNotIn("https://cse.umn.edu/chem/reu", got)
+        self.assertNotIn("https://bio.umn.edu/reu", got)
+
+    def test_bare_reu_names_with_a_file_name_rank(self):
+        lead = RankAndConfirmTests.lead
+        urls = ["https://chem.x.edu/undergraduate/reu.html", "https://x.edu/pa/reu-program.aspx",
+                "https://x.edu/a/research-experiences-for-undergraduates"]
+        self.assertEqual(sorted(rl.rank_urls(urls, lead["title"], lead["institution"], limit=5)), sorted(urls))
+
+    def test_a_marker_segment_is_a_site_page(self):
+        general = page("Clemson Engineering", "Human-centered operations and engineering summer program, REU.")
+        self.assertTrue(rl.is_site_page(general, self.HCORE, "https://cecas.clemson.edu/hcore/"))
+        self.assertTrue(rl.is_site_page(general, self.ASET, "https://www.clarkson.edu/aset"))
+        self.assertFalse(rl.is_site_page(general, self.HCORE, "https://cecas.clemson.edu/industrial/"))
+        self.assertTrue(rl.is_site_page(general, self.HCORE, "https://x.edu/cnse/research-experiences-undergraduates"))
+        self.assertFalse(rl.is_site_page(general, self.HCORE, "https://x.edu/cnse/undergraduate-research"))
+
+    def test_a_short_topic_must_be_in_the_page_heading_or_url(self):
+        lead = {"award_id": "2243731", "title": "REU Site: REU/RET Physics Site at the University of Oklahoma",
+                "institution": "University of Oklahoma Norman Campus"}
+        other = page("Alumni of the NWC REU Program", "Research Experiences for Undergraduates at the University of "
+                     "Oklahoma. Our alumni teach AP Physics and work in medical physics.")
+        self.assertIsNone(rl.confirm_site(other, lead, "https://caps.ou.edu/reu/", "ou.edu", TODAY))
+        own = page("REU/RET Program | Homer L. Dodge Department of Physics", "Research Experiences for "
+                   "Undergraduates in physics at the University of Oklahoma.")
+        self.assertTrue(rl.confirm_site(own, lead, "https://www.ou.edu/physics/reu", "ou.edu", TODAY))
+        self.assertTrue(rl.is_bad_path("https://caps.ou.edu/reu/alumni.html"))
+        self.assertTrue(rl.is_bad_path("https://www.x.edu/education/reu-program-alumni/"))
+
+    def test_another_reu_of_the_institution_sharing_broad_or_place_words_is_not_this_site(self):
+        lead = {"award_id": "2348925", "title": "REU Site: Environmental Science and Ecology on the Colorado Plateau",
+                "institution": "Northern Arizona University"}
+        astro = page("NAU Astronomy and Planetary Science REU", "Research Experiences for Undergraduates at Northern "
+                     "Arizona University: planetary science on the Colorado Plateau, environmental conditions for "
+                     "telescopes, ecology of dark skies.")
+        self.assertIsNone(rl.confirm_site(astro, lead, "https://in.nau.edu/astro-reu/", "nau.edu", TODAY))
+        own = astro.replace("NAU Astronomy and Planetary Science REU", "Colorado Plateau Ecology REU")
+        self.assertTrue(rl.confirm_site(own, lead, "https://in.nau.edu/astro-reu/", "nau.edu", TODAY))
+
+    def test_lists_libraries_career_and_news_hosts_are_never_the_site(self):
+        for url in ("https://careercenter.x.edu/resources/national-science-foundation-reu-database/",
+                    "https://pdxscholar.library.x.edu/reu_reports/", "https://news.engr.x.edu/reu/",
+                    "https://x.edu/blogs/engineering/2023/23-11-22-nsf_reu_engineering.php",
+                    "https://cyclotron.x.edu/reu-archive/"):
+            self.assertTrue(rl.is_other_site(url) or rl.is_bad_path(url), url)
+        self.assertFalse(rl.is_other_site("https://buee.blog.brooklyn.edu/"))
+        self.assertFalse(rl.is_other_site("https://reu.eng.ua.edu/programs/fm-ace/"))
+
+    def test_a_heading_naming_another_subject(self):
+        math = {"award_id": "2243991", "title": "REU Site: Theoretical and Application-Driven Mathematics",
+                "institution": "East Texas A&M University"}
+        self.assertTrue(rl.heading_names_other_subject(page("Physics and Autonomy REU | East Texas A&M University",
+                                                            "x"), math))
+        for plain in ("REU Program | East Texas A&M University", "Research Experiences for Undergraduates",
+                      "Mathematics REU - Department of Mathematics", "Summer 2027 Math REU"):
+            self.assertFalse(rl.heading_names_other_subject(page(plain, "x"), math), plain)
+        dept_h1 = "<html><head><title>Theoretical Mathematics REU | X</title></head><body><h1>Physics</h1></body></html>"
+        self.assertFalse(rl.heading_names_other_subject(dept_h1, math))  # one heading names the site
+        astro = {"title": "REU Site: Computational and Data Intensive Astrophysics", "institution": "University of Florida"}
+        self.assertFalse(rl.heading_names_other_subject(page("Undergraduate Research in Astronomy (REU)", "x"), astro))
+
+    def test_state_system_names_are_not_needed_on_the_homepage(self):
+        self.assertTrue(rl.homepage_matches("SUNY at Albany", page("University at Albany", "Albany, New York")))
+
+
 class SeedTests(unittest.TestCase):
     def leads(self):
         return [{"award_id": "2548137", "title": "REU Site: Brooklyn Urban Ecology (BUEE)", "institution": "CUNY Brooklyn College",
@@ -520,6 +643,108 @@ class PipelineTests(unittest.TestCase):
         f, state = self.finder({"https://www.wwu.edu/": self.HOME}, max_requests=1)
         state["leads"].append(dict(self.LEAD))
         self.assertIsNone(f.resolve(state["leads"][0]))
+
+    class FakeIndex:
+        def __init__(self, urls):
+            self.urls_by_domain, self.calls, self.crawl, self.reads, self.failed = urls, [], "CC-TEST", 0, False
+            self.exhausted = False
+
+        def urls(self, domain):
+            self.calls.append(domain)
+            return self.urls_by_domain.get(domain)
+
+    def test_common_crawl_index_finds_a_centre_host_and_is_shared(self):
+        hcore = page("H-CORE | Clemson University", "Human-Centered Operations Research and Engineering (H-CORE) is a "
+                     "Research Experiences for Undergraduates site at Clemson University.")
+        index = self.FakeIndex({"clemson.edu": ["https://cecas.clemson.edu/hcore/what-is-h-core/",
+                                                "https://www.clemson.edu/about", "https://ces.clemson.edu/reu-2024-photos"]})
+        f, state = self.finder({"https://www.clemson.edu/": page("Clemson University", "Clemson, SC"),
+                                "https://cecas.clemson.edu/hcore/": hcore})
+        f.cc_index = index
+        lead = dict(SiteRootTests.HCORE, exp_date="2029-01-01", hints=[])
+        other = dict(lead, award_id="2349368", title="REU Site: Nature's machinery through the prism of Physics")
+        state["leads"] += [lead, other]
+        rec = f.resolve(lead)
+        self.assertEqual((rec["outcome"], rec["url"]), ("confirmed", "https://cecas.clemson.edu/hcore/"))
+        self.assertEqual(state["cc"]["clemson.edu"]["roots"], ["https://cecas.clemson.edu/hcore/"])
+        f.resolve(other)
+        self.assertEqual(index.calls, ["clemson.edu"])  # one index read serves every lead of the institution
+
+    def test_an_unreadable_index_is_unknown_not_no_candidate(self):
+        f, state = self.finder({"https://www.wwu.edu/": self.HOME})
+        f.cc_index = self.FakeIndex({})  # urls() -> None: the index could not be read
+        state["leads"].append(dict(self.LEAD))
+        rec = f.resolve(state["leads"][0])
+        self.assertEqual(rec["outcome"], "fetch_failed")
+        self.assertNotIn("wwu.edu", state["cc"])
+
+    def test_an_index_budget_running_out_judges_nothing(self):
+        f, state = self.finder({"https://www.wwu.edu/": self.HOME})
+        f.cc_index = self.FakeIndex({})
+        f.cc_index.exhausted = True
+        state["leads"].append(dict(self.LEAD))
+        self.assertIsNone(f.resolve(state["leads"][0]))
+
+    def test_the_index_reader_scans_one_domain_with_range_reads(self):
+        cluster = "edu,aaa)/ 1\tcdx-00000.gz\t0\t10\t1\nedu,wwu)/ 1\tcdx-00000.gz\t10\t10\t2\n" \
+                  "edu,zzz)/ 1\tcdx-00000.gz\t20\t10\t3\n"
+        import gzip
+        block = gzip.compress(b'edu,wwu,spmc)/reu 1 {"url": "https://spmc.wwu.edu/reu", "status": "200", '
+                              b'"mime": "text/html"}\n')
+        reads = []
+
+        def get_range(url, offset, length):
+            reads.append((url.rsplit("/", 1)[-1], offset, length))
+            return cluster.encode() if url.endswith("cluster.idx") else block
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(pl.pcc, "CLUSTER_DIR", tmp):
+            orig = pl.pcc.load_cluster
+            with mock.patch.object(pl.pcc, "load_cluster", lambda crawl, get: orig(crawl, get, tmp)):
+                index = pl.CCIndex(get_range=get_range, sleep=lambda s: None, crawl="CC-TEST", max_reads=5)
+                self.assertEqual(index.urls("wwu.edu"), ["https://spmc.wwu.edu/reu"])
+                self.assertEqual(index.reads, 1)
+                index.max_reads = 1
+                self.assertIsNone(index.urls("wwu.edu"))  # over the run's cap: not read, not empty
+                self.assertTrue(index.exhausted)
+
+    def test_a_blocked_institution_homepage_is_unknown_not_no_candidate(self):
+        def fetch(url):
+            self.requests.append(url)
+            return 403, url, "", "http_403"
+        f, state = self.finder({})
+        f.fetch = fetch
+        state["leads"].append(dict(self.LEAD))
+        rec = f.resolve(state["leads"][0])
+        self.assertIn(rec["outcome"], ("fetch_failed", "robots_blocked"))
+        self.assertNotIn("western washington university", state["domains"])  # never stored as "no domain"
+
+    def test_a_refused_guess_is_a_failed_read_not_a_missing_page(self):
+        f, state = self.finder({"https://www.wwu.edu/": self.HOME})
+        base = f.fetch
+        f.fetch = lambda url: (403, url, "", "http_403") if url.endswith("/reu") else base(url)
+        state["leads"].append(dict(self.LEAD))
+        self.assertEqual(f.resolve(state["leads"][0])["outcome"], "fetch_failed")
+
+    def test_a_confirmed_page_is_judged_again_under_new_rules(self):
+        lead = dict(self.LEAD, title="REU Site: Theoretical and Application-Driven Mathematics",
+                    official={"outcome": "confirmed", "url": "https://www.wwu.edu/physics-reu/", "v": 2,
+                              "quote": "q", "basis": "organiser_domain", "checked_at": "2026-12-01"})
+        other = page("Physics and Autonomy REU", "Research Experiences for Undergraduates in theoretical and "
+                     "application-driven mathematics and physics at Western Washington University.")
+        f, state = self.finder({"https://www.wwu.edu/": self.HOME})
+        state["leads"].append(lead)
+        out = pl.resolve_due(state, f, 10)  # the page cannot be read: the record stays as it was
+        self.assertEqual((out["deferred"], lead["official"]["outcome"], lead["official"]["v"]), (1, "confirmed", 2))
+        f, state = self.finder({"https://www.wwu.edu/": self.HOME, "https://www.wwu.edu/physics-reu/": other})
+        state["leads"].append(lead)
+        out = pl.resolve_due(state, f, 10)  # read and refused (it names another subject): found again or not
+        self.assertEqual(out["rechecked_refused"], 1)
+        self.assertNotEqual(lead["official"]["outcome"], "confirmed")
+        good = other.replace("Physics and Autonomy REU", "Mathematics REU")
+        lead["official"] = {"outcome": "confirmed", "url": "https://www.wwu.edu/physics-reu/", "v": 2}
+        f, state = self.finder({"https://www.wwu.edu/": self.HOME, "https://www.wwu.edu/physics-reu/": good})
+        state["leads"].append(lead)
+        self.assertEqual(pl.resolve_due(state, f, 10)["rechecked_kept"], 1)
+        self.assertEqual((lead["official"]["outcome"], lead["official"]["v"]), ("confirmed", rl.FINDER_VERSION))
 
     def test_api_pagination_stops_and_page_cap_is_a_failure(self):
         calls = []
