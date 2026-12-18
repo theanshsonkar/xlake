@@ -92,13 +92,6 @@
  },
  {
   "platform": "ashby",
-  "token": "formenergy",
-  "company": "formenergy",
-  "count": 210,
-  "reason": "outlier_count>=200"
- },
- {
-  "platform": "ashby",
   "token": "halter",
   "company": "halter",
   "count": 269,
@@ -218,20 +211,6 @@
  },
  {
   "platform": "greenhouse",
-  "token": "brex",
-  "company": "brex",
-  "count": 285,
-  "reason": "outlier_count>=200"
- },
- {
-  "platform": "greenhouse",
-  "token": "canonical",
-  "company": "canonical",
-  "count": 320,
-  "reason": "outlier_count>=200"
- },
- {
-  "platform": "greenhouse",
   "token": "capco",
   "company": "capco",
   "count": 698,
@@ -298,27 +277,6 @@
   "token": "feverup",
   "company": "feverup",
   "count": 585,
-  "reason": "outlier_count>=200"
- },
- {
-  "platform": "greenhouse",
-  "token": "flexport",
-  "company": "flexport",
-  "count": 227,
-  "reason": "outlier_count>=200"
- },
- {
-  "platform": "greenhouse",
-  "token": "flyzipline",
-  "company": "flyzipline",
-  "count": 286,
-  "reason": "outlier_count>=200"
- },
- {
-  "platform": "greenhouse",
-  "token": "formlabs",
-  "company": "formlabs",
-  "count": 280,
   "reason": "outlier_count>=200"
  },
  {
@@ -494,6 +452,41 @@
   "token": "plexus|plexus.com",
   "company": "plexus|plexus.com",
   "count": 366,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "dhpace",
+  "company": "dhpace",
+  "count": 413,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "hellofresh",
+  "company": "hellofresh",
+  "count": 344,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "luminishealth",
+  "company": "luminishealth",
+  "count": 422,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "monks",
+  "company": "monks",
+  "count": 322,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "unitedmedia",
+  "company": "unitedmedia",
+  "count": 561,
   "reason": "outlier_count>=200"
  }
 ]
