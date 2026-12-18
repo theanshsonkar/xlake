@@ -15,6 +15,13 @@
    "state": "named",
    "url": "https://8vc.com/"
   },
+  "a-star.edu.sg": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://www.a-star.edu.sg:443/"
+  },
   "aalto.fi": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -61,6 +68,21 @@
    "state": "named",
    "url": "https://aises.org/"
   },
+  "albany.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1155,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.albany.edu/sites/default/files/UAlbanymark-wordsonly.png"
+   },
+   "name": "University at Albany",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.albany.edu/"
+  },
   "amazon.jobs": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -79,12 +101,56 @@
    "state": "named",
    "url": "https://atoz.amazon/en-us/jobs/"
   },
+  "amgenscholars.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://amgenscholars.com/wp-content/uploads/2024/10/cropped-atom_icon-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://amgenscholars.com/"
+  },
+  "animalbehavior.indiana.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://assets.iu.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Indiana University Bloomington",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://animalbehavior.indiana.edu/"
+  },
   "apply.mpi-sws.org": {
    "fail_count": 1,
    "last_attempt": "2026-12-18",
    "retry_after": "2027-01-17",
    "state": "robots_blocked",
    "url": "https://apply.mpi-sws.org/"
+  },
+  "aries.res.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1416,
+    "rejected": {
+     "https://aries.res.in/sites/default/files/aries_logo_auto_6_3_1.png": "too_large"
+    },
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://aries.res.in/sites/default/files/aries_favicon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://aries.res.in/"
   },
   "auth0.com": {
    "checked_at": "2026-12-18",
@@ -101,6 +167,19 @@
    "state": "named",
    "url": "https://auth0.com/"
   },
+  "birac.nic.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 118,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://birac.nic.in/images/hi-en-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://birac.nic.in/"
+  },
   "blog.google": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -113,6 +192,32 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://blog.google/"
+  },
+  "bose.res.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 600,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.bose.res.in/web-assets/images/Logo-64X90.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.bose.res.in/"
+  },
+  "careers.cern": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://careers.cern/wp-content/uploads/2025/08/cropped-logo-menu-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://careers.cern/"
   },
   "cis.mpg.de": {
    "checked_at": "2026-12-18",
@@ -173,6 +278,21 @@
    "state": "named",
    "url": "https://cohere.com/"
   },
+  "colorado.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.colorado.edu/themes/custom/boulder_base/favicon.png"
+   },
+   "name": "University of Colorado Boulder",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.colorado.edu/"
+  },
   "crg.eu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -229,6 +349,36 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://ece.duke.edu/"
+  },
+  "education.esa.int": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://education.esa.int/wp-content/uploads/2026/07/cropped-cropped-cropped-esa-icon-.png?w=180"
+   },
+   "name": "ESA Education",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://education.esa.int/"
+  },
+  "embl.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.embl.org/assets/embl-logo/assets/logo.svg"
+   },
+   "name": "European Molecular Biology Laboratory",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.embl.org/"
   },
   "emmabowenfoundation.org": {
    "checked_at": "2026-12-18",
@@ -306,6 +456,21 @@
    "state": "named",
    "url": "https://www.unsw.edu.au/engineering"
   },
+  "eso.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.eso.org/public/archives/favicon.ico"
+   },
+   "name": "ESO",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.eso.org/public/"
+  },
   "fellowship.mlh.io": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -318,6 +483,65 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://fellowship.mlh.com/"
+  },
+  "fellowships.deshaw.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://campus.deshaw.com/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "The D. E. Shaw Group",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://campus.deshaw.com/"
+  },
+  "hackny.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/5e29ed545609757c6fde2e12/1593475579057-0L45KLIFXACA5YMJE7E7/favicon.ico?format=100w"
+   },
+   "name": "hackNY",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hackny.org/"
+  },
+  "icts.res.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 235,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://icts.res.in/sites/default/files/tifr-logo.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://icts.res.in/"
+  },
+  "iiap.res.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 64,
+    "rejected": {
+     "https://iiap.res.in/skins/elastic/images/logo.svg?s=1761413370": "too_large"
+    },
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://iiap.res.in/skins/elastic/images/favicon.ico?s=1748763912"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://iiap.res.in/"
   },
   "iiitb.ac.in": {
    "checked_at": "2026-12-18",
@@ -349,6 +573,63 @@
    "state": "named",
    "url": "https://iiitd.ac.in/"
   },
+  "iiserkol.ac.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 90,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://iiserkol.ac.in/assets/brand/iiser-kolkata-logo.png"
+   },
+   "name": "IISER Kolkata",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iiserkol.ac.in/"
+  },
+  "iitbbs.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://new.iitbbs.ac.in/"
+  },
+  "iith.ac.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 96,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://iith.ac.in/assets/images/favicon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://iith.ac.in/"
+  },
+  "impactlabs.io": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1750,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://impactlabs.io/assets/images/impact_labs.jpg"
+   },
+   "name": "Impact Labs",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.impactlabs.io/"
+  },
+  "imsc.res.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://imsc.res.in/"
+  },
   "inf.ethz.ch": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -361,6 +642,13 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://inf.ethz.ch/"
+  },
+  "inria.fr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://inria.fr/"
   },
   "ipam.ucla.edu": {
    "checked_at": "2026-12-18",
@@ -382,6 +670,26 @@
    "state": "fetch_failed",
    "url": "https://isical.ac.in/"
   },
+  "japan-internships.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1265,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://japan-internships.com/wp-content/uploads/2019/06/cropped-Asset-1.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://japan-internships.com/"
+  },
+  "jncasr.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://jncasr.ac.in/"
+  },
   "jpl.nasa.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -397,6 +705,34 @@
    "state": "named",
    "url": "https://www.jpl.nasa.gov/"
   },
+  "mathreu.uconn.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://mathreu.uconn.edu/wp-content/themes/cornerstone/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://mathreu.uconn.edu/"
+  },
+  "mdanderson.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1527,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.mdanderson.org/etc.clientlibs/mda/clientlibs/mda-web/clientlib-site/resources/images/xmda-logo.png.pagespeed.ic.N11qaULSMU.png"
+   },
+   "name": "UT MD Anderson",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mdanderson.org/"
+  },
   "mitacs.ca": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -411,6 +747,19 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.mitacs.ca/"
+  },
+  "nigintern.nig.ac.jp": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://nigintern.nig.ac.jp//favicon.png": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://nigintern.nig.ac.jp/"
   },
   "ntu.edu.sg": {
    "checked_at": "2026-12-18",
@@ -446,6 +795,19 @@
    "state": "named",
    "url": "https://www.oist.jp/"
   },
+  "postgraduate.study.cam.ac.uk": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.postgraduate.study.cam.ac.uk/themes/upstream/cambridge_theme/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.postgraduate.study.cam.ac.uk/"
+  },
   "research.google": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -460,6 +822,63 @@
    "source": "home_title",
    "state": "named",
    "url": "https://research.google/"
+  },
+  "research.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 244,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://resources.research.gov/common/images/logo.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.research.gov/research-web/"
+  },
+  "research.nvidia.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://research.nvidia.com/themes/custom/nvidia/favicon.ico": "small_48",
+     "https://www.nvidia.com/apple-touch-icon.png": "too_large",
+     "https://www.nvidia.com/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "NVIDIA",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nvidia.com/en-us/research/"
+  },
+  "researcher.watson.ibm.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://research.ibm.com/404?referrer=https%3A%2F%2Fresearcher.watson.ibm.com%2F"
+  },
+  "rig-internships.de": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://rig-internships.de/favicon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://rig-internships.de/"
+  },
+  "riken.jp": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://riken.jp/"
   },
   "rockefeller.edu": {
    "checked_at": "2026-12-18",
@@ -476,6 +895,13 @@
    "state": "named",
    "url": "https://www.rockefeller.edu/"
   },
+  "rri.res.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://rri.res.in/"
+  },
   "santafe.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -491,6 +917,19 @@
    "state": "named",
    "url": "https://santafe.edu/"
   },
+  "science.osti.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://science.osti.gov/assets/favicons/apple-touch-icon-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://science.osti.gov/"
+  },
   "sfp.caltech.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -503,6 +942,21 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://sfp.caltech.edu/"
+  },
+  "simonsfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.simonsfoundation.org/wp-content/themes/simons-foundation/frontend/img/favicon/favicon.svg"
+   },
+   "name": "Simons Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.simonsfoundation.org/"
   },
   "sure.gatech.edu": {
    "checked_at": "2026-12-18",
@@ -530,6 +984,34 @@
    "state": "no_name",
    "url": "https://swiss.sspp.program.phys.ethz.ch/"
   },
+  "tech.cornell.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 495,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://tech.cornell.edu/wp-content/uploads/2019/09/T_Filled_Cornell-Red-favicon.png"
+   },
+   "name": "Cornell Tech",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://tech.cornell.edu/"
+  },
+  "tusur.ru": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://tusur.ru/assets/favicon-9928b2836487ac91e7fc56dccb29cfce5804d491ec6958eb5f793d8e855eb74a.ico": "small_50"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://tusur.ru/ru"
+  },
   "ualberta.ca": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -552,12 +1034,42 @@
    "state": "fetch_failed",
    "url": "https://ugc.ac.in/"
   },
+  "uwaterloo.ca": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://uwaterloo.ca/profiles/uw_base_profile/themes/uw_fdsu_theme_resp/icon.svg"
+   },
+   "name": "University of Waterloo",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://uwaterloo.ca/"
+  },
   "warwick.ac.uk": {
    "fail_count": 1,
    "last_attempt": "2026-12-18",
    "retry_after": "2026-12-19",
    "state": "fetch_failed",
    "url": "https://warwick.ac.uk/"
+  },
+  "websim.worldquantchallenge.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://worldquantbrain.com/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "WorldQuant BRAIN",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://worldquantbrain.com:443/consultant"
   }
  },
  "version": 1
