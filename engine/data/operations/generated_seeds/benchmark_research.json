@@ -13,6 +13,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-research-cra-org-fc4a57",
+  "programme_id": "research-bench-cra-org-fc4a57",
+  "programme_name": "CRA-WP Distributed Research Experiences for Undergraduates (DREU)",
+  "organizer": "CRA-WP",
+  "official_url": "https://cra.org/cra-wp/dreu/",
+  "allowed_path_hints": [
+   "cra-wp/dreu"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-research-hour-jhu-edu-93f8cb",
   "programme_id": "research-bench-hour-jhu-edu-93f8cb",
   "programme_name": "Johns Hopkins PURA",

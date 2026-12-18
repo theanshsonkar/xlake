@@ -794,7 +794,7 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
                       resolved_apply: Optional[str], apply_link, window: Optional[Dict]) -> None:
     """Copy extracted facts into a record, with quotes as evidence where we have them."""
     url = seed["official_url"]
-    for key in ("description", "region", "logo_url", "organizer_domain", "levels",
+    for key in ("description", "region", "logo_url", "site_name", "organizer_domain", "levels",
                 "funding_amount_usd", "start_date", "end_date", "requirements", "duration",
                 "covers", "gender", "age_limit", "underrepresented", "funding_currency",
                 "funding_amount", "funding_period", "source_kind"):

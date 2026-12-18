@@ -60,6 +60,13 @@ class SkipReasonTests(unittest.TestCase):
         other = {"official_url": "https://a.org/different", "programme_name": "A Award programme"}
         self.assertEqual(self.reason(item("A Award", "https://a.org/x"), [other]), "covered")
 
+    def test_same_domain_seed_for_another_programme_does_not_cover(self):
+        seed = {"official_url": "https://cra.org/about/awards/outstanding-undergraduate-researcher-award/",
+                "programme_name": "CRA Outstanding Undergraduate Researcher Award"}
+        dreu = item("CRA-WP Distributed Research Experiences for Undergraduates (DREU)", "https://cra.org/cra-wp/dreu/",
+                    cat="research", aliases=["DREU"])
+        self.assertEqual(self.reason(dreu, [seed]), "")
+
     def test_not_covered_by_unrelated_seed(self):
         seed = {"official_url": "https://b.org/x", "programme_name": "B Award"}
         self.assertEqual(self.reason(item("A Award", "https://a.org/x"), [seed]), "")

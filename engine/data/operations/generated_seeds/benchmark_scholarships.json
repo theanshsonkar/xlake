@@ -65,6 +65,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-dcescholarship-kerala-gov-in-0d82e2",
+  "programme_id": "scholarships-bench-dcescholarship-kerala-gov-in-0d82e2",
+  "programme_name": "Kerala Higher Education Scholarships Portal",
+  "organizer": "Directorate of Collegiate Education Kerala",
+  "official_url": "https://dcescholarship.kerala.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-escholarship-uk-gov-in-2dc19b",
   "programme_id": "scholarships-bench-escholarship-uk-gov-in-2dc19b",
   "programme_name": "Uttarakhand Scholarship Portal",
@@ -403,6 +416,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-warwick-ac-uk-08648d",
+  "programme_id": "scholarships-bench-warwick-ac-uk-08648d",
+  "programme_name": "Warwick Chancellor's International Scholarship",
+  "organizer": "University of Warwick",
+  "official_url": "https://warwick.ac.uk/fac/sci/med/study/researchdegrees/fundingopportunities/chancellors/",
+  "allowed_path_hints": [
+   "fac/sci/med/study/researchdegrees/fundingopportunities/chancellors"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-wbkanyashree-gov-in-e3a3dc",
   "programme_id": "scholarships-bench-wbkanyashree-gov-in-e3a3dc",
   "programme_name": "Kanyashree Prakalpa",
@@ -556,6 +582,19 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-www-elks-org-ff69d8",
+  "programme_id": "scholarships-bench-www-elks-org-ff69d8",
+  "programme_name": "Elks National Foundation Most Valuable Student",
+  "organizer": "Elks National Foundation",
+  "official_url": "https://www.elks.org/scholars/scholarships/MVS.cfm",
+  "allowed_path_hints": [
+   "scholars/scholarships/MVS.cfm"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
@@ -845,6 +884,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-www-uva-nl-6458f7",
+  "programme_id": "scholarships-bench-www-uva-nl-6458f7",
+  "programme_name": "Amsterdam Merit Scholarship",
+  "organizer": "University of Amsterdam",
+  "official_url": "https://www.uva.nl/en/education/fees-and-funding/masters-scholarships-and-loans/amsterdam-merit-scholarship",
+  "allowed_path_hints": [
+   "en/education/fees-and-funding/masters-scholarships-and-loans/amsterdam-merit-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-www-viaa-gov-lv-69b16e",
   "programme_id": "scholarships-bench-www-viaa-gov-lv-69b16e",
   "programme_name": "Latvian State Scholarships",
@@ -852,6 +904,19 @@
   "official_url": "https://www.viaa.gov.lv/en/studies",
   "allowed_path_hints": [
    "en/studies"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "benchmark"
+ },
+ {
+  "source_id": "bench-scholarships-you-ubc-ca-a41787",
+  "programme_id": "scholarships-bench-you-ubc-ca-a41787",
+  "programme_name": "UBC International Major Entrance Scholarship",
+  "organizer": "University of British Columbia",
+  "official_url": "https://you.ubc.ca/financial-planning/",
+  "allowed_path_hints": [
+   "financial-planning"
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
