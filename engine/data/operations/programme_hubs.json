@@ -530,6 +530,119 @@
    ],
    "route": "by_name",
    "url_skip": "talent/aisdc|national-ai-student-challenge|research/ai-amp"
+  },
+  {
+    "id": "jpl-internships",
+    "organiser": "NASA Jet Propulsion Laboratory",
+    "category": "internship_programmes",
+    "region": "US",
+    "brand": "JPL",
+    "listing": {
+      "urls": [
+        "https://www.jpl.nasa.gov/edu/internships/apply/"
+      ]
+    },
+    "link": "<a[^>]+href=\"(?P<url>https://www\\.jpl\\.nasa\\.gov/edu/internships/apply/[a-z0-9-]+)\"[^>]*>",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "route": "by_name",
+    "url_skip": "teacher-archive"
+  },
+  {
+    "id": "lpi-internships",
+    "organiser": "Lunar and Planetary Institute (USRA)",
+    "category": "internship_programmes",
+    "region": "US",
+    "brand": "LPI",
+    "listing": {
+      "urls": [
+        "https://www.lpi.usra.edu/science/internships/"
+      ]
+    },
+    "link": "<a[^>]+href=\"(?P<url>/(?:lpiintern|exploration_intern)/)\"[^>]*>",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "noaa-student-programmes",
+    "organiser": "NOAA Office of Education",
+    "category": "scholarships",
+    "region": "US",
+    "brand": "NOAA",
+    "listing": {
+      "urls": [
+        "https://www.noaa.gov/office-education"
+      ]
+    },
+    "link": "<a[^>]+href=\"(?P<url>/office-education/(?:hollings-scholarship|epp-msi/undergraduate-scholarship|epp-msi/csc/epp-graduate-fellowship-program))\"[^>]*>\\s*(?P<name>[^<]{4,100})</a>",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "route": "by_name",
+    "enabled": false
+  },
+  {
+    "id": "janelia-training",
+    "organiser": "HHMI Janelia Research Campus",
+    "category": "research",
+    "region": "US",
+    "brand": "Janelia",
+    "listing": {
+      "urls": [
+        "https://www.janelia.org/you-janelia/students-and-postdocs"
+      ]
+    },
+    "link": "<a[^>]+href=\"(?P<url>https://www\\.janelia\\.org/you-janelia/students-and-postdocs/(?:janelia-undergraduate-summer-training-summer-program|janelia-meyerhoff-undergraduate-summer-program|scientific-computing-associates|joint-graduate-programs))\"[^>]*>",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "route": "by_name",
+    "enabled": false
+  },
+  {
+    "id": "jncasr-short-term",
+    "organiser": "Jawaharlal Nehru Centre for Advanced Scientific Research",
+    "category": "research",
+    "region": "India",
+    "brand": "JNCASR",
+    "university": false,
+    "listing": {
+      "urls": [
+        "https://www.jncasr.ac.in/fandeprogrammes"
+      ]
+    },
+    "link": "<a[^>]+href=\"(?P<url>(?:https://www\\.jncasr\\.ac\\.in)?/?academics?/fandeprogrammes/[a-z0-9/_-]+)\"[^>]*>\\s*(?P<name>[^<]{4,100})</a>",
+    "url_skip": "/iv$",
+    "name": [
+      "h1",
+      "link"
+    ],
+    "enabled": false
+  },
+  {
+    "id": "nrao-student-programmes",
+    "organiser": "National Radio Astronomy Observatory",
+    "category": "internship_programmes",
+    "region": "US",
+    "brand": "NRAO",
+    "listing": {
+      "urls": [
+        "https://www.nrao.edu/students/"
+      ]
+    },
+    "link": "<a[^>]+href=\"(?P<url>(?:https://www\\.nrao\\.edu/students/)?(?:summer-students|co-op|grad-prog-in-id|pre-docs-research)\\.shtml)\"[^>]*>\\s*(?P<name>[^<]{4,100})</a>",
+    "name": [
+      "h1",
+      "link"
+    ],
+    "route": "by_name",
+    "enabled": false
   }
  ]
 }
