@@ -91,36 +91,6 @@
  },
  {
   "allowed_path_hints": [
-   "student-funding/undergraduate/uk-eu/access-awards"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:edinburgh",
-  "official_url": "https://registryservices.ed.ac.uk/student-funding/undergraduate/uk-eu/access-awards",
-  "organizer": "The University of Edinburgh",
-  "programme_id": "scholarships-list-award-edinburgh-access-awards-a656260b",
-  "programme_name": "Access Awards",
-  "region_hint": "UK",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-edinburgh-access-awards-a656260b",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "student-funding/postgraduate/uk-eu/university-scholarships/college-studentships"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:edinburgh",
-  "official_url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/university-scholarships/college-studentships",
-  "organizer": "The University of Edinburgh",
-  "programme_id": "scholarships-list-award-edinburgh-college-postgraduate-studentships-1062eb67",
-  "programme_name": "College Postgraduate Studentships",
-  "region_hint": "UK",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-edinburgh-college-postgraduate-studentships-1062eb67",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-2"
   ],
   "check_cadence": "monthly",
@@ -226,6 +196,21 @@
  },
  {
   "allowed_path_hints": [
+   "scholarships/d/amsi-vacation-research-scholarships.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/d/amsi-vacation-research-scholarships.html",
+  "organizer": "The University of Sydney",
+  "programme_id": "scholarships-list-award-sydney-amsi-vacation-research-scholarships-3387d0d1",
+  "programme_name": "AMSI Vacation Research Scholarships",
+  "region_hint": "Australia",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-sydney-amsi-vacation-research-scholarships-3387d0d1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "scholarships/b/appen-inclusive-ai-scholarship-in-linguistics.html"
   ],
   "check_cadence": "monthly",
@@ -256,6 +241,21 @@
  },
  {
   "allowed_path_hints": [
+   "scholarships/d/csiro-meat-livestock.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/d/csiro-meat-livestock.html",
+  "organizer": "The University of Sydney",
+  "programme_id": "scholarships-list-award-sydney-csiro-industry-phd-scholarship-meat-live-07920b5c",
+  "programme_name": "CSIRO Industry PhD Scholarship – Meat & Livestock Australia",
+  "region_hint": "Australia",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-sydney-csiro-industry-phd-scholarship-meat-live-07920b5c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "scholarships/b/defence-innovation-network-postgraduate-research-supplementary-s.html"
   ],
   "check_cadence": "monthly",
@@ -271,6 +271,21 @@
  },
  {
   "allowed_path_hints": [
+   "scholarships/d/dr-peter-domachuk-scholarship.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/d/dr-peter-domachuk-scholarship.html",
+  "organizer": "The University of Sydney",
+  "programme_id": "scholarships-list-award-sydney-dr-peter-domachuk-scholarship-3a6dd65d",
+  "programme_name": "Dr Peter Domachuk Scholarship",
+  "region_hint": "Australia",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-sydney-dr-peter-domachuk-scholarship-3a6dd65d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "scholarships/b/engineering-undergraduate-merit-scholarships.html"
   ],
   "check_cadence": "monthly",
@@ -282,6 +297,21 @@
   "region_hint": "Australia",
   "seed_origin": "award_database",
   "source_id": "scholarships-list-award-sydney-engineering-undergraduate-merit-scholars-db45588e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "scholarships/d/epoch-capital-top-up-phd-scholarship.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/d/epoch-capital-top-up-phd-scholarship.html",
+  "organizer": "The University of Sydney",
+  "programme_id": "scholarships-list-award-sydney-epoch-capital-top-up-phd-scholarship-0cdcb878",
+  "programme_name": "Epoch Capital Top-up PhD Scholarship",
+  "region_hint": "Australia",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-sydney-epoch-capital-top-up-phd-scholarship-0cdcb878",
   "source_kind": "official"
  },
  {
@@ -331,6 +361,21 @@
  },
  {
   "allowed_path_hints": [
+   "scholarships/d/-george-allen-scholarship-in-mathematics-honours.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/d/-george-allen-scholarship-in-mathematics-honours.html",
+  "organizer": "The University of Sydney",
+  "programme_id": "scholarships-list-award-sydney-george-allen-scholarship-in-mathematics-fc771f6c",
+  "programme_name": "George Allen Scholarship in Mathematics Honours",
+  "region_hint": "Australia",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-sydney-george-allen-scholarship-in-mathematics-fc771f6c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "scholarships/b/postgraduate-research-scholarship-in-additive-manufacturing.html"
   ],
   "check_cadence": "monthly",
@@ -361,6 +406,21 @@
  },
  {
   "allowed_path_hints": [
+   "scholarships/d/postgraduate-research-scholarship-in-astronomy--space-physics-an.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/d/postgraduate-research-scholarship-in-astronomy--space-physics-an.html",
+  "organizer": "The University of Sydney",
+  "programme_id": "scholarships-list-award-sydney-postgraduate-research-scholarship-in-ast-882b9fa1",
+  "programme_name": "Postgraduate Research Scholarship in astronomy, space physics and detection",
+  "region_hint": "Australia",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-sydney-postgraduate-research-scholarship-in-ast-882b9fa1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "scholarships/a/postgraduate-research-scholarship-in-collaborative-ai-for-scienc.html"
   ],
   "check_cadence": "monthly",
@@ -372,6 +432,21 @@
   "region_hint": "Australia",
   "seed_origin": "award_database",
   "source_id": "scholarships-list-award-sydney-postgraduate-research-scholarship-in-col-3531858c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "scholarships/d/groundwater-microbial-ecology0.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/d/groundwater-microbial-ecology0.html",
+  "organizer": "The University of Sydney",
+  "programme_id": "scholarships-list-award-sydney-postgraduate-research-scholarship-in-gro-0c62b562",
+  "programme_name": "Postgraduate Research Scholarship in Groundwater Microbial Ecology",
+  "region_hint": "Australia",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-sydney-postgraduate-research-scholarship-in-gro-0c62b562",
   "source_kind": "official"
  },
  {
@@ -436,17 +511,47 @@
  },
  {
   "allowed_path_hints": [
-   "scholarships/d/malcolm-turki-memorial-scholarship.html"
+   "scholarships/d/the-alan-lyall-walker-scholarship-for-research-in-plasma-physics.html"
   ],
   "check_cadence": "monthly",
   "discovered_from": "award_database:sydney",
-  "official_url": "https://www.sydney.edu.au/scholarships/d/malcolm-turki-memorial-scholarship.html",
+  "official_url": "https://www.sydney.edu.au/scholarships/d/the-alan-lyall-walker-scholarship-for-research-in-plasma-physics.html",
   "organizer": "The University of Sydney",
-  "programme_id": "scholarships-list-award-sydney-the-malcolm-turki-memorial-scholarship-2772ed6f",
-  "programme_name": "The Malcolm Turki Memorial Scholarship",
+  "programme_id": "scholarships-list-award-sydney-the-alan-lyall-walker-scholarship-for-re-ff4a0a00",
+  "programme_name": "The Alan Lyall Walker Scholarship for Research in Plasma Physics",
   "region_hint": "Australia",
   "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-sydney-the-malcolm-turki-memorial-scholarship-2772ed6f",
+  "source_id": "scholarships-list-award-sydney-the-alan-lyall-walker-scholarship-for-re-ff4a0a00",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "scholarships/d/the-gabrielle-gouch-scholarship.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/d/the-gabrielle-gouch-scholarship.html",
+  "organizer": "The University of Sydney",
+  "programme_id": "scholarships-list-award-sydney-the-gabrielle-gouch-scholarship-14b441cd",
+  "programme_name": "The Gabrielle Gouch Scholarship",
+  "region_hint": "Australia",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-sydney-the-gabrielle-gouch-scholarship-14b441cd",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "scholarships/d/the-usyd-vingroup-scholarships.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:sydney",
+  "official_url": "https://www.sydney.edu.au/scholarships/d/the-usyd-vingroup-scholarships.html",
+  "organizer": "The University of Sydney",
+  "programme_id": "scholarships-list-award-sydney-the-usyd-vingroup-scholarships-ed439f80",
+  "programme_name": "The USYD Vingroup scholarships",
+  "region_hint": "Australia",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-sydney-the-usyd-vingroup-scholarships-ed439f80",
   "source_kind": "official"
  },
  {
@@ -2532,21 +2637,6 @@
   "region_hint": "Global",
   "seed_origin": "campusbourses",
   "source_id": "scholarships-list-cb-1511",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "tech-fellow"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1512",
-  "official_url": "https://materiais.estudarfora.org.br/tech-fellow/",
-  "organizer": "Estudar Foundation",
-  "programme_id": "scholarships-list-cb-1512",
-  "programme_name": "Tech Fellow",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "scholarships-list-cb-1512",
   "source_kind": "official"
  },
  {
