@@ -410,9 +410,60 @@ _SENIOR_TEXT = re.compile(
 _STUDENT_POSITIVE = re.compile(
     r"\b(?:undergraduates?|graduate\s+students?|phd\s+students?|doctoral\s+students?|"
     r"master'?s\s+students?|masters?\s+students?|college\s+students?|students?)\b", re.I)
+_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+                 "nine": 9, "ten": 10, "twelve": 12, "fifteen": 15}
+# "at least five years of professional experience", "3+ years experience", "five years' relevant
+# experience", "5 years of journalism experience" (up to three words name the kind of experience).
 _YEARS_EXPERIENCE = re.compile(
-    r"\b(?:at\s+least|minimum(?:\s+of)?|min\.?|over|more\s+than)?\s*(\d{1,2})\s*\+?\s*(?:or\s+more\s+)?years?"
-    r"['’]?\s+(?:of\s+)?(?:relevant\s+|professional\s+|work(?:ing)?\s+|industry\s+|research\s+|full-time\s+)?experience", re.I)
+    r"\b(?P<n>\d{1,2}|" + "|".join(_NUMBER_WORDS) + r")\s*\+?\s*(?:\(\d{1,2}\)\s*)?(?:or\s+more\s+)?"
+    r"(?:full[- ]time\s+)?years?['’]?\s+(?:of\s+)?(?P<kind>(?:[\w-]+\s+){0,3}?)experience\b", re.I)
+# Bounds and ranges that are not a minimum: "no more than five years", "maximum of 2", "1-3 years".
+_NOT_A_MINIMUM = re.compile(r"(?:\b(?:no|not)\s+more\s+than|\bmaximum(?:\s+of)?|\bmax\.?|\b(?:less|fewer)\s+than|"
+                            r"\bup\s+to|\bwithin|\bunder|\d\s*(?:-|–|—|to)\s*)\s*$", re.I)
+# Experience that is not professional work (a student's coding, postdoc years since the PhD).
+_NOT_WORK_EXPERIENCE = re.compile(r"\b(?:programming|coding|post-?\s?doc\w*|post-?\s?phd|teaching|volunteer\w*|"
+                                  r"language)\b", re.I)
+# A wish or one of several paths, not a requirement on every applicant.
+_NOT_REQUIRED = re.compile(r"\b(?:preferred|preferably|ideally|desirable|desired|encouraged|recommended|a\s+plus)\b", re.I)
+_ALTERNATIVE = re.compile(r"\bor\b[^.;]{0,60}$", re.I)
+EXPERIENCE_YEARS_MIN = 3  # owner threshold: 3+ years of professional or work experience is past early-career
+_EVIDENCE_KEYS = ("eligibility", "requirements", "eligibility_qualifier")
+
+
+def _sentences(text: str) -> List[str]:
+    return [x.strip() for x in re.split(r"(?<=[.;!?])\s+|\n+|\s+•\s+", text) if x.strip()]
+
+
+def experience_requirement(texts: Iterable[object]) -> Optional[str]:
+    """The sentence that requires at least ``EXPERIENCE_YEARS_MIN`` years of professional or work
+    experience of every applicant, else None. Never a bound ("no more than five years"), a range
+    whose low end is below it ("1-3 years"), a wish ("preferred"), one of several paths ("a PhD,
+    or an MS plus three years"), or experience that is not work (coding, postdoc years)."""
+    for text in texts:
+        for sentence in _sentences(_norm_ws(text)):
+            if _NOT_REQUIRED.search(sentence):
+                continue
+            for m in _YEARS_EXPERIENCE.finditer(sentence):
+                n = m.group("n").lower()
+                years = int(n) if n.isdigit() else _NUMBER_WORDS[n]
+                before = sentence[:m.start()]
+                if (years < EXPERIENCE_YEARS_MIN or _NOT_A_MINIMUM.search(before)
+                        or _NOT_WORK_EXPERIENCE.search(m.group("kind")) or _ALTERNATIVE.search(before)):
+                    continue
+                return sentence[:300]
+    return None
+
+
+def experience_quote(row: Dict) -> Optional[str]:
+    """The official sentence behind ``requires_3plus_years`` for a programme row: its eligibility and
+    requirements, then its official eligibility quotes. Never the description: a page's first
+    paragraph can be about another programme on it (a journalism fellowship on an REU page)."""
+    texts: List[object] = [row.get("eligibility")]
+    req = row.get("requirements")
+    texts += req if isinstance(req, list) else [req]
+    ev = row.get("official_evidence") if isinstance(row.get("official_evidence"), dict) else {}
+    texts += [ev[k].get("quote") for k in _EVIDENCE_KEYS if isinstance(ev.get(k), dict)]
+    return experience_requirement(t for t in texts if isinstance(t, str) and t)
 
 
 # School-level schemes (e.g. India's "Pre Matric" scholarships for classes 1-10): audience is college students.
@@ -431,10 +482,8 @@ def senior_gate(row: Dict, title: object, eligibility: object, description: obje
     if _SCHOOL_TITLE.search(_norm_ws(title)):
         return "school_level"
     own = " ".join(_norm_ws(x) for x in (eligibility, description) if x)
-    req = " ".join(_norm_ws(x) for x in (row.get("requirements") if isinstance(row.get("requirements"), str) else "", own))
-    for m in _YEARS_EXPERIENCE.finditer(req):
-        if int(m.group(1)) >= 3 and not re.search(r"\b0\s*-\s*$", req[max(0, m.start() - 3):m.start()]):
-            return "requires_3plus_years"
+    if experience_quote({**row, "eligibility": eligibility}):
+        return "requires_3plus_years"
     if _SENIOR_TEXT.search(own) and not _STUDENT_POSITIVE.search(own):
         return "senior_only"
     return None

@@ -63,9 +63,37 @@ class SeniorGateTests(unittest.TestCase):
     def test_years_of_experience(self):
         self.assertEqual(self.gate("Leaders Program", "Applicants need at least 5 years of professional experience"),
                          "requires_3plus_years")
-        self.assertEqual(self.gate("Fellows", None, "3+ years experience required"), "requires_3plus_years")
+        self.assertEqual(self.gate("Fellows", "3+ years experience required"), "requires_3plus_years")
         self.assertIsNone(self.gate("Junior Fellows", "0-2 years of experience"))
         self.assertIsNone(self.gate("Apprentice", "1 year of experience preferred"))
+
+    def test_years_of_experience_in_words_and_kinds(self):
+        for quote in ("You need to have at least five years of professional experience.",
+                      "Journalists with at least five years' experience, or equivalent expertise.",
+                      "Eligibility: A minimum of three years of professional experience in the social sector.",
+                      "Applicants must have 5 years of journalism experience."):
+            self.assertEqual(self.gate("Journalism Fellowship", quote), "requires_3plus_years", quote)
+            self.assertEqual(Q.experience_requirement([quote]), quote)
+
+    def test_not_a_minimum_of_work_experience(self):
+        for quote in ("have no more than five years' active full-time postdoctoral experience post-PhD",
+                      "a maximum of 1-2 years of postdoctoral or residency experience",
+                      "Early-career professionals with 1-3 years of post-college experience",
+                      "Five years of professional experience is preferred.",
+                      "A PhD in a qualifying field, or an MS in engineering plus three years of engineering experience",
+                      "Students with at least three years of programming experience",
+                      "Recent graduates (less than 1 year of full-time experience)"):
+            self.assertIsNone(Q.experience_requirement([quote]), quote)
+            self.assertIsNone(self.gate("Fellowship", quote), quote)
+
+    def test_experience_is_read_from_official_quotes_not_the_description(self):
+        row = {"eligibility": "Open to journalists…",
+               "official_evidence": {"eligibility": {"quote": "You need at least five years of professional experience.",
+                                                     "url": "https://jsk.stanford.edu/eligibility"}}}
+        self.assertEqual(Q.experience_quote(row), "You need at least five years of professional experience.")
+        other = {"description": "Professional journalists with at least five (5) years of experience are invited "
+                                "to apply for a fellowship in the Logan Science Journalism Program."}
+        self.assertIsNone(Q.experience_quote(other))
 
 
 class HackathonGateTests(unittest.TestCase):
