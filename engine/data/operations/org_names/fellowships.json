@@ -1,0 +1,566 @@
+{
+ "hosts": {
+  "8vc.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/622f20536085ed0c3c604069/62503a64f26d50803f4aedce_8VC-Webclip.png"
+   },
+   "name": "8VC",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://8vc.com/"
+  },
+  "aaai.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1051,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://aaai.org/wp-content/uploads/2023/02/aaai-logo-RGB.jpg"
+   },
+   "name": "AAAI",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://aaai.org/"
+  },
+  "acls.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "state": "failed"
+   },
+   "name": "ACLS",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.acls.org/"
+  },
+  "aei.mpg.de": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.aei.mpg.de/assets/institutes/aei2/favicon-1c065a9a3da536db6cd2ff5c1731e8753298859a4fb3957199a9e065c96d2e3b.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.aei.mpg.de/"
+  },
+  "alignment.anthropic.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://alignment.anthropic.com/anthropic-serve/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://alignment.anthropic.com/"
+  },
+  "amazon.science": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.amazon.science/apple-touch-icon.png"
+   },
+   "name": "Amazon Science",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.amazon.science/"
+  },
+  "barc.gov.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 385,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://barc.gov.in/images/logo_goi_barc.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://barc.gov.in/"
+  },
+  "build.a16z.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://build.a16z.com/icons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://build.a16z.com/"
+  },
+  "clscholarship.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://clscholarship.org/favicon/favicon.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://clscholarship.org/"
+  },
+  "constellation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://constellation.org/hubfs/assets-for-2025-website/Constellation%20Logo%20Final-cropped.svg"
+   },
+   "name": "Constellation Institute",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://constellation.org/"
+  },
+  "cra.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cra.org/wp-content/uploads/2015/12/CRA-Fallback.png"
+   },
+   "name": "The Computing Research Association",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://cra.org/"
+  },
+  "cs.cmu.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.cs.cmu.edu/site-images/wordmarks/scs-2026-skinny-cmu.svg"
+   },
+   "name": "CMU School of Computer Science",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cs.cmu.edu/"
+  },
+  "daad.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://daad.de/"
+  },
+  "deepmind.google": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://lh3.googleusercontent.com/KUdUtUTMEl1MnTidSobfNoculOnfEywWYldyCXHMbt8NHcRkXw_lSQ7f9c-SdChVhhuroYkWgnaC9Kv-byzYWNtwAwSqBRfeLMTBPlhetF34jlVS=s0"
+   },
+   "name": "Google DeepMind",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://deepmind.google/"
+  },
+  "hai.stanford.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 64,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://hai.stanford.edu/favicon.ico"
+   },
+   "name": "Stanford HAI",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://hai.stanford.edu/"
+  },
+  "hertzfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 210,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.hertzfoundation.org/wp-content/uploads/2025/07/image-holder.png"
+   },
+   "name": "Hertz Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hertzfoundation.org/"
+  },
+  "horizonpublicservice.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 300,
+    "rejected": {
+     "https://horizonpublicservice.org/assets/img/favicon-152.png": "http_404"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://horizonpublicservice.org/wp-content/uploads/2024/04/Square-logo-300x300.png"
+   },
+   "name": "Horizon Institute for Public Service",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://horizonpublicservice.org/"
+  },
+  "iiitd.ac.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://iiitd.ac.in/sites/default/files/style1coloricon_0.png"
+   },
+   "name": "Indraprastha Institute of Information Technology Delhi",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://iiitd.ac.in/"
+  },
+  "imperial.ac.uk": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.imperial.ac.uk/assets/website/images/favicon/favicon.svg"
+   },
+   "name": "Imperial College London",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.imperial.ac.uk/"
+  },
+  "inf.ethz.ch": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 192,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://ethz.ch/etc/designs/ethz/img/icons/ETH-APP-Icons-Theme-white/192-xxxhpdi.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://inf.ethz.ch/"
+  },
+  "iusstf.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 796,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://iusstf.org/o/iusstfv3-theme/images/logo.png"
+   },
+   "name": "Indo-U.S. Science and Technology Forum (IUSSTF)",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iusstf.org/"
+  },
+  "janestreet.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.janestreet.com/assets/logo-icon-b8a206838d61e9232dd7d2ae67f12b4f35a494ac9ad0a7e4b1456b482849c977.svg"
+   },
+   "name": "Jane Street",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.janestreet.com:443/"
+  },
+  "krellinst.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 128,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.krellinst.org/local/images/favicon.png"
+   },
+   "name": "Krell Institute",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.krellinst.org/"
+  },
+  "lastmile-ed.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/68b21401d402885c1a9bbc33/0a7ba83c-bc42-4f0d-80f5-034669ac3fe1/favicon.ico?format=100w"
+   },
+   "name": "Last Mile Education Fund",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.lastmile-ed.org/"
+  },
+  "matsprogram.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6909901117f6b8d83783ca29/690f9d5d84c6852815a8b073_mats%20logo%20mark%20256.png"
+   },
+   "name": "MATS Research",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.matsprogram.org/"
+  },
+  "naeducation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 300,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://naeducation.org/wp-content/uploads/2016/09/NAE_Logo_RGB_1.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://naeducation.org/"
+  },
+  "new.nsf.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 192,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.nsf.gov/themes/custom/nsf_theme/favicons/android-icon-192x192.png"
+   },
+   "name": "NSF",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nsf.gov/"
+  },
+  "nserc-crsng.gc.ca": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nserc-crsng.canada.ca/libraries/theme-gcweb/assets/favicon-mobile.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://nserc-crsng.canada.ca"
+  },
+  "ntu.edu.sg": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.ntu.edu.sg/ResourcePackages/NTU/assets/images/NTU_Logo.png": "too_large",
+     "https://www.ntu.edu.sg/ResourcePackages/NTU/assets/images/favicon.png": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Nanyang Technological University",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ntu.edu.sg/"
+  },
+  "nvidia.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/about-nvidia/nvidia-brochure/images/nvidia-logo-black.svg"
+   },
+   "name": "NVIDIA",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nvidia.com/en-us/"
+  },
+  "openphilanthropy.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://coefficientgiving.org/wp-content/themes/coefficient-giving/public/favicons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://coefficientgiving.org/"
+  },
+  "optiver.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 192,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.optiver.com/favicon/favicon.png"
+   },
+   "name": "Optiver",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.optiver.com/"
+  },
+  "programmes.polytechnique.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://programmes.polytechnique.edu/sites/default/files/favicons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://programmes.polytechnique.edu/"
+  },
+  "research.google": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.gstatic.com/images/branding/googleg_gradient/1x/googleg_gradient_standard_20dp.png": "small_20"
+    },
+    "state": "none"
+   },
+   "name": "Google Research",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://research.google/"
+  },
+  "research.ibm.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.ibm.com/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "IBM Research",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://research.ibm.com/"
+  },
+  "sandia.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "rejected": {
+     "https://www.sandia.gov/app/themes/thunderberg/favicon.png": "small_32"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.sandia.gov/app/uploads/2020/11/cropped-SNL_thunderbird-180x180.png"
+   },
+   "name": "Sandia National Laboratories",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.sandia.gov/"
+  },
+  "santafe.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://santafe.edu/assets/88d5a9989e46366ede61.ico"
+   },
+   "name": "Santa Fe Institute",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://santafe.edu/"
+  },
+  "shastriinstitute.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://shastriinstitute.org/apple-touch-icon.png": "http_404",
+     "https://shastriinstitute.org/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Shastri India Canada Institute",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://shastriinstitute.org/"
+  },
+  "sites.nationalacademies.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://sites.nationalacademies.org/"
+  },
+  "ugc.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://ugc.ac.in/"
+  }
+ },
+ "version": 1
+}
