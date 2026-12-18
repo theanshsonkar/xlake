@@ -507,6 +507,47 @@
    "state": "fetch_failed",
    "url": "https://sktime.net/"
   },
+  "summer-ospp.ac.cn": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://summer.ospp.ac.cn/vite.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://summer.ospp.ac.cn/"
+  },
+  "summer.nixos.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://github.com/fluidicon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://github.com/ngi-nix/summer-of-nix"
+  },
+  "summerofbitcoin.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 500,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://assets.softr-files.com/applications/5abf9a13-d06f-44d6-b50c-187328a34a81/assets/7bb32994-3855-4123-82c9-4e48cc0a746e.png?rnd=1633327566656"
+   },
+   "name": "Summer of Bitcoin",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.summerofbitcoin.org/"
+  },
   "summerofcode.withgoogle.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -540,6 +581,22 @@
    "state": "named",
    "url": "https://www.swift.org/"
   },
+  "swoc.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.swoc.in/apple-touch-icon.png": "http_404",
+     "https://www.swoc.in/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Social Winter of Code",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.swoc.in"
+  },
   "taione.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -567,6 +624,19 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://lf-hyperledger.atlassian.net/wiki"
+  },
+  "x.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 120,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.x.org/icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.x.org/"
   },
   "yashisrani.github.io": {
    "fail_count": 1,

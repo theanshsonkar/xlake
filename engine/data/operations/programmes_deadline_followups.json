@@ -222,6 +222,25 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "open_source-list-hub-fossunited-grants-foss-united-grants-thesis-a04945a1": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
+  "method": 2,
+  "fail_count": 1
+ },
+ "open_source-list-hub-fossunited-grants-foss-united-project-grants-0cea531a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "open_source-list-hub-numfocus-programs-google-summer-of-code-with-numfocus-d1ccd076": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
  "ospp": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
