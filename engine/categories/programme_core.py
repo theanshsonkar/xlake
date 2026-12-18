@@ -2314,10 +2314,30 @@ def _same_page_family(path_a: str, path_b: str) -> bool:
     return all(p in _GENERIC_PATH_PARTS for p in long_[len(short):])
 
 
+def release_hub_homepage_twins(lake_rows: List[Dict]) -> int:
+    """Un-hide a hand-listed row that an earlier homepage-twin rule hid as the copy of a
+    hub-discovered row (``duplicate_of`` a ``-hub-`` id), so the same-category dedupe below
+    judges it again. Only rows whose lifecycle the hide did not change (their
+    ``lifecycle_reason`` is not the duplicate reason): the row keeps its own state, and
+    no lifecycle field is written here. Returns the number released."""
+    released = 0
+    for row in lake_rows:
+        if (row.get("record_type") == "programme" and row.get("hidden_reason") == "duplicate_same_category"
+                and not is_hub_discovered(row) and is_hub_discovered({"programme_id": row.get("duplicate_of")})
+                and lifecycle.reason(row) != "duplicate_same_category"):
+            row["hidden_reason"] = None
+            row.pop("duplicate_of", None)
+            released += 1
+    if released:
+        print("dedupe_within_category: released={}".format(released), flush=True)
+    return released
+
+
 def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
     """Hide the same programme listed twice in one category: same registrable host and name
     similarity >= 0.85, or the same non-bare official URL with loosely agreeing names."""
     import difflib
+    release_hub_homepage_twins(lake_rows)
     by_cat: Dict[str, List[Dict]] = {}
     for row in lake_rows:
         if (row.get("record_type") == "programme" and row.get("category") in PROGRAMME_CATEGORIES
@@ -2326,12 +2346,15 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
     hidden = 0
     for rows in by_cat.values():
         # Homepage twin: official link is only the site homepage and another row applies at the same
-        # (normalised) page: the homepage row is the weaker copy, no name similarity needed.
+        # (normalised) page: the homepage row is the weaker copy, no name similarity needed. A
+        # hand-listed row is never the copy of a hub-discovered row (a hub page such as an
+        # applicant guide shares the apply link of the programme it describes).
         for a in rows:
             ka, aa = _normalise_programme_url(a.get("official_url")), _normalise_programme_url(a.get("application_url"))
             if not ka.endswith("/") or ka.count("/") != 1 or aa.count("/") < 1 or aa.endswith("/") and aa.count("/") == 1:
                 continue
             twin = next((b for b in rows if b is not a and not b.get("hidden_reason") and aa
+                         and not (is_hub_discovered(b) and not is_hub_discovered(a))
                          and _normalise_programme_url(b.get("application_url") or b.get("official_url")) == aa), None)
             if twin is not None:
                 lifecycle.transition(a, lifecycle.HIDDEN, now, reason="duplicate_same_category")
@@ -2499,6 +2522,11 @@ OWNER_CATEGORY_PRIORITY = ("scholarship", "fellowship", "grant", "research", "in
 # The programme's own name decides first: "Knight-Hennessy Scholars" is a scholarship,
 # "GEM Fellowship" a fellowship, wherever else it was also found.
 _OWNER_NAME_WORDS = (
+    # A name that says it is an open-source programme (Outreachy, GSoC, Season of Docs) is an
+    # open-source programme, whatever else it calls itself ("Outreachy Internships").
+    ("open-source-programmes", re.compile(
+        r"(?<![a-z0-9])(?:open[\s-]?source|foss|floss|outreachy|gsoc|hacktoberfest|"
+        r"(?:summer|winter|season)\s+of\s+(?:code|docs|kde))(?![a-z0-9])", re.I)),
     ("scholarship", re.compile(r"\bscholars(?:hips?)?\b", re.I)),
     ("fellowship", re.compile(r"\bfellow(?:s|ships?)\b", re.I)),
     ("grant", re.compile(r"\bgrants?\b", re.I)),

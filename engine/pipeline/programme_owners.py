@@ -12,6 +12,7 @@ import difflib
 import glob
 import json
 import os
+import re
 import sys
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -37,6 +38,23 @@ def load_serving(shards_dir: str) -> list:
     return rows
 
 
+_CATEGORY_NOUN = re.compile(r"\b(?:internships?|fellowships?|fellows|scholarships?|scholars|grants?|awards?|"
+                            r"programs?|programmes?|schemes?)\b")
+
+
+def same_name_core(a: dict, b: dict) -> bool:
+    """Two names of one programme: equal once category nouns are dropped, and the category
+    nouns they carry do not disagree (one carries none, or both carry the same)."""
+    na, nb = core.programme_similarity_name(a), core.programme_similarity_name(b)
+    core_a = " ".join(_CATEGORY_NOUN.sub(" ", na).split())
+    core_b = " ".join(_CATEGORY_NOUN.sub(" ", nb).split())
+    if not core_a or core_a != core_b:
+        return False
+    nouns_a = {w.rstrip("s") for w in _CATEGORY_NOUN.findall(na)}
+    nouns_b = {w.rstrip("s") for w in _CATEGORY_NOUN.findall(nb)}
+    return not nouns_a or not nouns_b or nouns_a == nouns_b
+
+
 def find_groups(rows: list) -> list:
     """Groups (lists of rows) of the same programme spanning at least two categories."""
     parent = list(range(len(rows)))
@@ -60,6 +78,17 @@ def find_groups(rows: list) -> list:
         if key.split("/", 1)[1].strip("/"):  # a bare host is not a programme identity
             by_url[key].append(i)
         by_host[host].append(i)
+    # A bare host is one programme's identity only when the names agree once their category
+    # nouns are dropped and they carry no two different ones ("Outreachy" / "Outreachy
+    # Internships"; never "Google Scholarship" / "Google Fellowship").
+    by_bare = defaultdict(list)
+    for i, key in enumerate(keys):
+        if key and not key.split("/", 1)[1].strip("/"):
+            by_bare[key].append(i)
+    for members in by_bare.values():
+        for i, j in combinations(members, 2):
+            if rows[i].get("category") != rows[j].get("category") and same_name_core(rows[i], rows[j]):
+                union(i, j)
     for members in by_url.values():  # one URL can host several schemes: names must still agree loosely
         for i, j in combinations(members, 2):
             if names[i] and names[j] and difflib.SequenceMatcher(None, names[i], names[j]).ratio() >= URL_NAME_SIMILARITY:

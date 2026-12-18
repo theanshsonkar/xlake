@@ -70,6 +70,30 @@ class OwnerTests(unittest.TestCase):
         self.assertEqual(core.dedupe_across_categories(group, NOW), 1)
         self.assertEqual([r["category"] for r in group if not r.get("duplicate_of")], ["research"])
 
+    def test_open_source_programme_name_owned_by_open_source(self):
+        group = [row("fellowship", "fellowship-outreachy", "https://www.outreachy.org/", "Outreachy Internships"),
+                 row("open-source-programmes", "outreachy", "https://www.outreachy.org/", "Outreachy")]
+        self.assertEqual(core.choose_owner(group), "open-source-programmes")
+        self.assertEqual(core.choose_owner(list(reversed(group))), "open-source-programmes")
+        # Only categories the programme was found in can own it.
+        self.assertEqual(core.choose_owner([row("fellowship", "f-1", name="Google Summer of Code"),
+                                            row("grant", "g-1", name="Google Summer of Code")]), "fellowship")
+
+    def test_bare_host_rows_group_when_the_names_agree(self):
+        group = [row("fellowship", "fellowship-outreachy", "https://www.outreachy.org/", "Outreachy Internships"),
+                 row("open-source-programmes", "outreachy", "https://www.outreachy.org/", "Outreachy")]
+        groups = owners_mod.find_groups(group)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(owners_mod.build_owners(groups), {"outreachy.org/": "open-source-programmes"})
+
+    def test_bare_host_rows_with_different_names_or_nouns_stay_apart(self):
+        self.assertEqual(owners_mod.find_groups(
+            [row("scholarship", "s-1", "https://google.org/", "Google Scholarship"),
+             row("fellowship", "f-1", "https://google.org/", "Google Fellowship")]), [])
+        self.assertEqual(owners_mod.find_groups(
+            [row("scholarship", "s-1", "https://x.org/", "Alpha Scholarship"),
+             row("fellowship", "f-1", "https://x.org/", "Beta Fellowship")]), [])
+
     def test_ambiguous_name_prefers_scholarship(self):
         n = "Fulbright Foreign Student Program"
         self.assertEqual(core.choose_owner([row("fellowship", "f-1", name=n), row("scholarship", "s-1", name=n)]), "scholarship")
@@ -105,6 +129,38 @@ class SameCategoryAndCrossHostTests(unittest.TestCase):
         core.dedupe_within_category([hub, seed], NOW)
         self.assertEqual(hub["hidden_reason"], "duplicate_same_category")
         self.assertFalse(seed.get("hidden_reason"))
+
+    def test_hand_listed_homepage_row_is_not_the_copy_of_a_hub_page(self):
+        seed = row("open-source-programmes", "outreachy", "https://www.outreachy.org/", "Outreachy")
+        seed["application_url"] = "https://www.outreachy.org/apply/"
+        guide = row("open-source-programmes", "open_source-hub-www-outreachy-org-docs-applicant-f2c9e3",
+                    "https://www.outreachy.org/docs/applicant", "Read the Outreachy Applicant Guide")
+        guide["application_url"] = "https://www.outreachy.org/apply/"
+        self.assertEqual(core.dedupe_within_category([seed, guide], NOW), 0)
+        self.assertFalse(seed.get("hidden_reason"))
+
+    def test_hub_homepage_row_is_still_the_copy_of_a_page_row(self):
+        hub = row("fellowship", "fellowships-hub-x-1", "https://x.org/", "X Fellowship")
+        hub["application_url"] = "https://x.org/apply"
+        page = row("fellowship", "fellowships-hub-x-2", "https://x.org/apply", "Apply")
+        self.assertEqual(core.dedupe_within_category([hub, page], NOW), 1)
+        self.assertEqual(hub["hidden_reason"], "duplicate_same_category")
+
+    def test_release_hand_listed_row_hidden_as_copy_of_a_hub_row(self):
+        seed = {**row("open-source-programmes", "outreachy", "https://www.outreachy.org/", "Outreachy"),
+                "lifecycle": "closed", "lifecycle_reason": "deadline_passed",
+                "hidden_reason": "duplicate_same_category", "duplicate_of": "open_source-hub-guide-1"}
+        state_hid = {**row("fellowship", "fellowship-mats", "https://www.matsprogram.org/", "MATS Fellowship"),
+                     "lifecycle": "closed", "lifecycle_reason": "duplicate_same_category",
+                     "hidden_reason": "duplicate_same_category", "duplicate_of": "fellowship-hub-mats-1"}
+        hub_hid = {**row("fellowship", "fellowship-hub-y-1", "https://y.org/", "Y"),
+                   "hidden_reason": "duplicate_same_category", "duplicate_of": "fellowship-y"}
+        self.assertEqual(core.release_hub_homepage_twins([seed, state_hid, hub_hid]), 1)
+        self.assertIsNone(seed["hidden_reason"])
+        self.assertNotIn("duplicate_of", seed)
+        self.assertEqual(seed["lifecycle_reason"], "deadline_passed")  # its own state is untouched
+        self.assertEqual(state_hid["hidden_reason"], "duplicate_same_category")  # the hide changed its state
+        self.assertEqual(hub_hid["hidden_reason"], "duplicate_same_category")
 
     def test_near_name_same_host_not_merged(self):
         a = row("fellowship", "f-1", "https://research.google/phd-fellowship", "Google PhD Fellowship")
