@@ -12,6 +12,7 @@ from core import lifecycle as L  # noqa: E402
 
 NOW = "2026-11-12T10:00:00+00:00"
 OLD = "2026-10-01T00:00:00+00:00"
+FRESH = "2026-11-10T10:00:00+00:00"  # a successful read 2 days before NOW (inside every window)
 LEGACY = set(L.LEGACY_KEYS)
 
 
@@ -22,8 +23,10 @@ def row_in(state):
         base.update(programme_status="open")
     elif state == L.UPCOMING:
         base.update(programme_status="upcoming", deadline=None)
-    elif state == L.UNVERIFIED:
-        base.update(programme_status="needs_confirmation", lifecycle_reason="old")
+    elif state == L.LISTED:
+        base.update(programme_status=None, last_checked_at=FRESH)
+    elif state == L.RECHECK_DUE:
+        base.update(programme_status="needs_confirmation", lifecycle_reason="old", last_checked_at=OLD)
     else:
         base.update(programme_status="closed", lifecycle_reason="old")
     assert L.infer(base) == state
@@ -63,15 +66,24 @@ def expect(t, src, event, r, state):
         t.assertEqual(r["programme_status"], "closed")
         t.assertEqual(r["hidden_reason"], "closed_deadline_passed")
     elif event == L.NEEDS_CONFIRMATION:
-        check(t, r, state, L.UNVERIFIED, moved(L.UNVERIFIED), "not_reconfirmed")
+        # With a reason the facts are in doubt: recheck_due with it, from every state.
+        check(t, r, state, L.RECHECK_DUE, moved(L.RECHECK_DUE), "not_reconfirmed")
+    elif event == L.CONFIRMATION_EXPIRED:
+        if src in (L.OPEN, L.LISTED):
+            check(t, r, state, L.RECHECK_DUE, NOW, L.NOT_CONFIRMED_RECENTLY)
+        else:  # upcoming, recheck_due and closed rows are left as they are
+            t.assertEqual(state, src)
+            t.assertEqual(r, row_in(src))
     elif event == L.HIDDEN:
         # A closed row keeps its first reason; a row it closes takes the hidden_reason.
         check(t, r, state, L.CLOSED, moved(L.CLOSED), "old" if src == L.CLOSED else "duplicate_same_category")
         t.assertEqual(r["hidden_reason"], "duplicate_same_category")
     elif event == L.WITHDRAWN:
         t.assertEqual(r["hidden_reason"], "source_removed")
-        if src == L.UNVERIFIED:
-            check(t, r, state, L.UNVERIFIED, OLD, "old")  # a pending confirmation stays pending
+        if src == L.RECHECK_DUE:
+            check(t, r, state, L.RECHECK_DUE, OLD, "old")  # a pending confirmation stays pending
+        elif src == L.LISTED:
+            check(t, r, state, L.LISTED, OLD, None)
         elif src == L.CLOSED:
             check(t, r, state, L.CLOSED, OLD, "old")
         else:
@@ -152,8 +164,8 @@ class PredictionTransitionTest(unittest.TestCase):
         self.assertEqual(r, row_in(L.UPCOMING))
         self.assertFalse(L.is_predicted(r))  # an observed upcoming row is not a prediction
 
-    def test_open_and_unverified__cycle_predicted_raise(self):
-        for src in (L.OPEN, L.UNVERIFIED):
+    def test_open_and_pending__cycle_predicted_raise(self):
+        for src in (L.OPEN, L.LISTED, L.RECHECK_DUE):
             r = row_in(src)
             r["cycle_prediction"] = {"status": "predicted"}
             with self.assertRaises(L.InvalidTransition, msg=src):
@@ -181,8 +193,8 @@ class PredictionTransitionTest(unittest.TestCase):
         self.assertEqual(L.transition(r, L.PREDICTION_EXPIRED, NOW), L.CLOSED)
         self.assertEqual(r, row_in(L.CLOSED))
 
-    def test_open_and_unverified__prediction_expired_raise(self):
-        for src in (L.OPEN, L.UNVERIFIED):
+    def test_open_and_pending__prediction_expired_raise(self):
+        for src in (L.OPEN, L.LISTED, L.RECHECK_DUE):
             with self.assertRaises(L.InvalidTransition, msg=src):
                 L.transition(row_in(src), L.PREDICTION_EXPIRED, NOW)
 
@@ -233,7 +245,7 @@ class PredictionTransitionTest(unittest.TestCase):
 
     def test_predicted__needs_confirmation_drops_basis(self):
         r = predicted_row()
-        self.assertEqual(L.transition(r, L.NEEDS_CONFIRMATION, NOW, reason="x"), L.UNVERIFIED)
+        self.assertEqual(L.transition(r, L.NEEDS_CONFIRMATION, NOW, reason="x"), L.RECHECK_DUE)
         self.assertNotIn("lifecycle_basis", r)
 
     def test_predicted__deadline_passed_raises(self):
@@ -267,7 +279,7 @@ class NoVerdictTest(unittest.TestCase):
 
     def test_first_transition_records_a_verdict(self):
         for event, want in ((L.SEEN_OPEN, L.OPEN), (L.SEEN_CLOSED, L.CLOSED),
-                            (L.NEEDS_CONFIRMATION, L.UNVERIFIED), (L.WITHDRAWN, L.CLOSED)):
+                            (L.NEEDS_CONFIRMATION, L.RECHECK_DUE), (L.WITHDRAWN, L.CLOSED)):
             r = {"record_type": "programme"}
             self.assertEqual(L.transition(r, event, NOW), want, event)
             self.assertEqual((r["lifecycle"], r["lifecycle_at"]), (want, NOW), event)
@@ -330,11 +342,33 @@ class TransitionDetailTest(unittest.TestCase):
              "opens_quote_dated": True}
         self.assertEqual(L.transition(r, L.SEEN_OPEN, today=date(2026, 12, 1)), L.UPCOMING)
 
-    def test_needs_confirmation_without_reason_drops_reason(self):
-        r = row_in(L.UNVERIFIED)
-        L.transition(r, L.NEEDS_CONFIRMATION)
+    def test_needs_confirmation_without_reason_recently_confirmed_is_listed(self):
+        r = row_in(L.RECHECK_DUE)
+        r["last_checked_at"] = FRESH
+        self.assertEqual(L.transition(r, L.NEEDS_CONFIRMATION, NOW), L.LISTED)
         self.assertNotIn("lifecycle_reason", r)
-        self.assertEqual(r["lifecycle_at"], OLD)
+        self.assertEqual(r["lifecycle_at"], NOW)
+
+    def test_needs_confirmation_without_reason_not_recently_confirmed_is_recheck_due(self):
+        r = row_in(L.OPEN)
+        r["last_checked_at"] = OLD
+        self.assertEqual(L.transition(r, L.NEEDS_CONFIRMATION, NOW), L.RECHECK_DUE)
+        self.assertEqual(r["lifecycle_reason"], L.NOT_CONFIRMED_RECENTLY)
+
+    def test_needs_confirmation_without_reason_and_no_confirmation_is_recheck_due(self):
+        r = {"record_type": "programme"}
+        self.assertEqual(L.transition(r, L.NEEDS_CONFIRMATION, NOW), L.RECHECK_DUE)
+        self.assertEqual(r["lifecycle_reason"], L.NOT_CONFIRMED_RECENTLY)
+
+    def test_needs_confirmation_carries_the_read_failure(self):
+        r = row_in(L.LISTED)
+        r.update(last_checked_at=OLD, read_blocked="http_403")
+        self.assertEqual(L.transition(r, L.NEEDS_CONFIRMATION, NOW), L.RECHECK_DUE)
+        self.assertEqual(r["lifecycle_reason"], L.BLOCKED)
+        r = row_in(L.LISTED)
+        r.update(last_checked_at=OLD, link_fail_count=1)
+        L.transition(r, L.NEEDS_CONFIRMATION, NOW)
+        self.assertEqual(r["lifecycle_reason"], L.SITE_UNREACHABLE)
 
     def test_reopened_row_drops_reason(self):
         r = row_in(L.CLOSED)
@@ -393,8 +427,10 @@ LEGACY_SHAPES = (
     ({"is_live": True, "needs_confirmation": True}, {"lifecycle": "open", "lifecycle_at": None}),
     ({"is_live": True, "went_dead_at": DEAD, "liveness_reason": "x"}, {"lifecycle": "open", "lifecycle_at": None}),
     ({"is_live": False, "needs_confirmation": True, "liveness_reason": "not_reconfirmed"},
-     {"lifecycle": "unverified", "lifecycle_at": None, "lifecycle_reason": "not_reconfirmed"}),
-    ({"needs_confirmation": True}, {"lifecycle": "unverified", "lifecycle_at": None}),
+     {"lifecycle": "recheck_due", "lifecycle_at": None, "lifecycle_reason": "not_reconfirmed"}),
+    # Pending with no confirmation on record: nothing shows a recent read, so recheck_due.
+    ({"needs_confirmation": True}, {"lifecycle": "recheck_due", "lifecycle_at": None,
+                                    "lifecycle_reason": "not_confirmed_recently"}),
     ({"is_live": False, "needs_confirmation": False, "went_dead_at": DEAD, "liveness_reason": "a",
       "closed_reason": "b", "closed_at": "2026-10-02"},
      {"lifecycle": "closed", "lifecycle_at": DEAD, "lifecycle_reason": "b"}),
@@ -405,7 +441,8 @@ LEGACY_SHAPES = (
     # The flags win over a contradicting stored lifecycle (as state() did).
     ({"is_live": True, "lifecycle": "closed"}, {"lifecycle": "open", "lifecycle_at": None}),
     ({"is_live": False, "lifecycle": "open"}, {"lifecycle": "closed", "lifecycle_at": None}),
-    ({"needs_confirmation": True, "lifecycle": "open"}, {"lifecycle": "unverified", "lifecycle_at": None}),
+    ({"needs_confirmation": True, "lifecycle": "open"}, {"lifecycle": "recheck_due", "lifecycle_at": None,
+                                                         "lifecycle_reason": "not_confirmed_recently"}),
     # No flag verdict: no verdict, whatever was stamped.
     ({"needs_confirmation": False}, None),
     ({"needs_confirmation": False, "lifecycle": "open"}, None),

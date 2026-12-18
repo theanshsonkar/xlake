@@ -8,7 +8,7 @@ the merge logic (AGENTS.md guardrail): it only reads
 Serving set
 -----------
 A row is *serving* when ``lifecycle.servable`` (live on a recorded verdict, or
-unverified) and no serving rule withholds it (``is_serving``).
+listed / recheck_due) and no serving rule withholds it (``is_serving``).
 Dead/hidden rows are retained in the lake only for the collector's internal
 dedup and are never published.
 

@@ -142,8 +142,13 @@ class LiveOnlyAndRotationTest(unittest.TestCase):
         reg = {(e["platform"], e["token"]) for e in entries}
         stats = retire.apply([row], set(), {("workable", "t000")}, {("workable", "t000")},
                              reg, "2026-10-19T00:00:00+00:00")
-        # Never closed; unconfirmed for years, so "check the source" (core.retire.UNCONFIRMED_DAYS).
-        self.assertTrue(pending(row))
-        self.assertEqual(row["lifecycle_reason"], retire.UNCONFIRMED_REASON)
+        # Never closed by retire; unconfirmed for years, so finalize makes it recheck_due
+        # (core.lifecycle: the posting window).
         self.assertEqual(stats["absent_from_board"] + stats["board_gone_unconfirmed"], 0)
-        self.assertEqual(stats["unconfirmed"], 1)
+        self.assertEqual(row["lifecycle"], "open")
+        from datetime import date
+        from core import lifecycle
+        lc = lifecycle.reconcile([row], date(2026, 10, 19), "2026-10-19T00:00:00+00:00")
+        self.assertTrue(pending(row))
+        self.assertEqual(row["lifecycle_reason"], lifecycle.NOT_CONFIRMED_RECENTLY)
+        self.assertEqual(lc["expired"], 1)

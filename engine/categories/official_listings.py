@@ -150,9 +150,10 @@ def row_record(spec: Dict, row: Dict, programme_id: str, checked_at: datetime, c
         window = {"basis": "applicant_deadline"}
         state = lifecycle.OPEN
     else:
-        # The row states no application deadline: kept, never live, until a read shows one.
+        # The row states no application deadline: listed (the listing read found it), never
+        # live, until a read shows one.
         record["programme_status"] = None
-        state = lifecycle.UNVERIFIED
+        state = lifecycle.LISTED
     lifecycle.initial(record, state)
     core._apply_enrichment(record, evidence, {}, seed, None, None, window)
     return record

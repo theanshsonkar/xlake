@@ -14,7 +14,7 @@ NOW = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
 
 
 def agg(served=100, **kw):
-    base = {"served": served, "open_n": served, "unverified_n": 0, "upcoming_n": 0, "with_deadline": served,
+    base = {"served": served, "open_n": served, "listed_n": 0, "recheck_due_n": 0, "upcoming_n": 0, "with_deadline": served,
             "with_logo": served, "closing_7d": 0, "past_deadline_pending": 0, "stale": 0}
     base.update(kw)
     return base
@@ -44,12 +44,13 @@ def all_ok(**overrides):
 
 class TestReads(unittest.TestCase):
     def test_counts_parsed(self):
-        client = FakeD1(all_ok(**{"xlake-grants": agg(20, open_n=15, unverified_n=3, upcoming_n=2,
+        client = FakeD1(all_ok(**{"xlake-grants": agg(20, open_n=15, listed_n=2, recheck_due_n=1, upcoming_n=2,
                                                       closing_7d=4, with_deadline=10, stale=1)}))
         metrics, failures = hr.collect(client, TODAY, NOW)
         self.assertEqual(failures, {})
         g = metrics["grants"]
-        self.assertEqual((g["served"], g["live"], g["open"], g["unverified"], g["upcoming"]), (20, 20, 15, 3, 2))
+        self.assertEqual((g["served"], g["live"], g["open"], g["listed"], g["recheck_due"], g["upcoming"]),
+                         (20, 20, 15, 2, 1, 2))
         self.assertEqual((g["closing_7d"], g["stale_last_checked"], g["pct"]["deadline"]), (4, 1, 50.0))
         self.assertIsNone(metrics["jobs"]["pct"]["deadline"])
 
@@ -68,7 +69,7 @@ class TestReads(unittest.TestCase):
 
     def test_sql_is_aggregate_and_uses_served_filter(self):
         sql = hr.metrics_sql(TODAY, NOW)
-        self.assertIn("status IN ('open','unverified','upcoming')", sql)
+        self.assertIn("status IN ('open','upcoming','listed','recheck_due','unverified')", sql)
         self.assertIn("deadline >= '2026-12-06'", sql)
         self.assertNotIn("SELECT *", sql)
 

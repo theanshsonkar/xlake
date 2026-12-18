@@ -4,8 +4,8 @@ A daily run used to re-fetch every seed. Now each seed is fetched only when it
 is "due", judged from its existing lake row:
 
 * no row, or no readable ``last_checked_at``      -> due now ("new")
-* open/unverified, deadline within 14 days or none -> check every day
-* open/unverified, deadline more than 14 days away -> check every 7 days
+* open/listed/recheck_due, deadline within 14 days or none -> check every day
+* open/listed/recheck_due, deadline more than 14 days away -> check every 7 days
 * upcoming (next cycle)                            -> check every 7 days
 * closed                                           -> check every 30 days
 

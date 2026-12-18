@@ -39,7 +39,7 @@ class RowShapeTest(unittest.TestCase):
                 {"record_type": "contribution", "contribution_id": "c"}, {}]
         for r in rows:
             self.assertEqual(tuple(to_standard(r)), FIELDS)
-        self.assertEqual(len(FIELDS), 28)
+        self.assertEqual(len(FIELDS), 30)
 
     def test_job(self):
         s = to_standard(job())
@@ -113,7 +113,7 @@ class RowShapeTest(unittest.TestCase):
         self.assertEqual(to_standard(prog())["status"], "open")
         self.assertEqual(to_standard(prog(programme_status="upcoming"))["status"], "upcoming")
         self.assertEqual(to_standard(prog(is_live=False))["status"], "closed")
-        self.assertEqual(to_standard(prog(is_live=False, needs_confirmation=True))["status"], "unverified")
+        self.assertEqual(to_standard(prog(is_live=False, needs_confirmation=True))["status"], "recheck_due")
         self.assertEqual(to_standard(prog(is_live=False, lifecycle="closed"))["status"], "closed")
         # The stored lifecycle wins when the flags agree (open vs upcoming never disagree) ...
         self.assertEqual(to_standard(prog(lifecycle="upcoming"))["status"], "upcoming")

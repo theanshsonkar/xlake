@@ -202,7 +202,7 @@ class Runs(unittest.TestCase):
         rec = record("2027-01-15", "2026-12-08T06:00:00Z", "15-01-2027", recheck_after="2026-12-08")
         row = self.run_with(self.failed, DAY(9), [rec])[LISTING_PID]
         self.assertEqual((L.infer(row), row[DS.FIELD], row["verification_flag"]),
-                         (L.UNVERIFIED, DS.HAND_RECORD, "verification_expired"))
+                         (L.RECHECK_DUE, DS.HAND_RECORD, "verification_expired"))
 
     def test_listing_row_without_record_says_listing(self):
         rows = self.run_with(page, DAY(7), [])

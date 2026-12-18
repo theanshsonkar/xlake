@@ -431,7 +431,7 @@ def classify(item, rows, today=None, serving=is_served, check_wrong=True, read=N
                 record of its seed, ``core.read_state``); the reason names the failure and the date
       served    a matching row is served and has no ``wrong`` finding; reason says
                 "upcoming" when the served row is the next cycle
-      stale     every served row is "unverified" with expired/old checks (nothing current served)
+      stale     every served row is listed / recheck_due with expired/old checks (nothing current served)
       wrong     served rows exist but all fail: wrong:link, wrong:no_deadline, wrong:dates
       hidden    nothing served; a matched row is withheld only as aggregator_only / platform_only
       blocked   nothing served; a matched row's last official read was 403/429/robots
@@ -463,7 +463,7 @@ def classify(item, rows, today=None, serving=is_served, check_wrong=True, read=N
         problems, stale = [], []
         for r in served:
             w = wrong_reason(item, r) if check_wrong else ""
-            s = stale_reason(r, today) if lifecycle.is_unverified(r) else ""
+            s = stale_reason(r, today) if lifecycle.is_pending(r) else ""
             if s:
                 stale.append(s)
             elif w:
@@ -473,7 +473,7 @@ def classify(item, rows, today=None, serving=is_served, check_wrong=True, read=N
                 return done("served", "served upcoming (next cycle)" if upcoming else "served")
         if problems:
             return done("wrong", problems[0])
-        return done("stale", "served only as unverified: " + stale[0])
+        return done("stale", "served only as recheck due: " + stale[0])
     rest = [r for r in matched if not serving(r)]
     for r in rest:
         why = ps.quality_reason(r) if ps.is_serving(r) else None

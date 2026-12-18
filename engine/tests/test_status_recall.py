@@ -357,12 +357,12 @@ class StatedNextOpening(unittest.TestCase):
         record, _obs = pc.parse_programme(self.SEED, html, NOW, config=config(self.SEED, "scholarship"))
         self.assertEqual(lifecycle.infer(record, TODAY), lifecycle.UPCOMING)
 
-    def test_past_or_other_programme_opening_stays_unverified(self):
+    def test_past_or_other_programme_opening_stays_listed(self):
         for sentence in ("Applications for Example Scholars opened in March 2026.",
                          "Applications for the Summer School will open in March 2027."):
             html = fixture("scholars_home.html").replace("</body>", "<p>{}</p></body>".format(sentence))
             record, _obs = pc.parse_programme(self.SEED, html, NOW, config=config(self.SEED, "scholarship"))
-            self.assertEqual(record.get("lifecycle"), lifecycle.UNVERIFIED, sentence)
+            self.assertEqual(record.get("lifecycle"), lifecycle.LISTED, sentence)
             self.assertNotIn(record.get("programme_status"), ("upcoming", "opening_soon", "open"), sentence)
 
     def test_closed_page_with_next_opening_is_upcoming(self):

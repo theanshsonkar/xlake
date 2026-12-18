@@ -255,7 +255,7 @@ class IndexEntryTest(unittest.TestCase):
         self.assertTrue(e["level"])
         self.assertEqual(sorted(e), sorted(["slug", "id", "title", "org", "state", "predicted", "deadline",
                                             "opens", "country", "level", "indexable", "lastmod", "logo", "tech",
-                                            "withheld"]))
+                                            "withheld", "last_confirmed"]))
         self.assertFalse(e["withheld"])
 
     def test_withheld_doc_is_marked_in_the_index(self):
@@ -319,7 +319,7 @@ class GateTest(unittest.TestCase):
         for k in ("lifecycle", "lifecycle_at"):
             r.pop(k, None)
         d = rd.reference_doc(r, TODAY)
-        self.assertEqual((d["noindex_reason"], d["state"]), ("no_verdict", "unverified"))
+        self.assertEqual((d["noindex_reason"], d["state"]), ("no_verdict", "recheck_due"))
 
     def test_official_url_on_an_aggregator(self):
         self.assertEqual(self.reason(prog(official_url="https://unstop.com/o/example")), "no_official_url")

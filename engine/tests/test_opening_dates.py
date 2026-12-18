@@ -73,9 +73,9 @@ class LastDeadlineRejudgeTest(unittest.TestCase):
     def test_lone_opening_is_not_a_deadline_and_needs_confirmation(self):
         r = next_cycle_row(quote="ROTC scholarship applications open on June 14, 2026.", last="2026-06-14")
         stats = self.run_one(r)
-        self.assertEqual((stats["not_deadline"], stats["unverified"]), (1, 1))
+        self.assertEqual((stats["not_deadline"], stats["recheck_due"]), (1, 1))
         self.assertIsNone(r["last_deadline"])
-        self.assertEqual((L.state(r), r["lifecycle_reason"]), (L.UNVERIFIED, date_rejudge.UNBACKED_REASON))
+        self.assertEqual((L.state(r), r["lifecycle_reason"]), (L.RECHECK_DUE, date_rejudge.UNBACKED_REASON))
         self.assertEqual(r["cycles"], [])
 
     def test_closed_row_with_a_lone_opening_stays_closed(self):

@@ -48,7 +48,8 @@ def summary(cat, rows, prev):
             "| rows (prev -> now) | %s -> %d |" % (prev if prev is not None else "new", len(rows)),
             "| live | %d |" % len(live),
             "| live duplicates (not served) | %d |" % (len(live) - len(jobs)),
-            "| unverified (served as check the source) | %d |" % sum(1 for r in ended if lifecycle.is_unverified(r)),
+            "| recheck due (served as check the official page) | %d |" % sum(1 for r in ended if lifecycle.is_recheck_due(r)),
+            "| listed (no deadline stated) | %d |" % sum(1 for r in ended if lifecycle.is_listed(r)),
             "| closed | %d |" % sum(1 for r in ended if lifecycle.is_closed(r)),
         ]
         for label, keys in (("description", ("description",)), ("employment_type", ("employment_type",)),
@@ -144,9 +145,10 @@ def main(argv=None) -> int:
     lq = linkcheck.annotate(mine, now.isoformat(timespec="seconds"))
     nc = dict(cy["next_cycle"], served_upcoming=_served_predicted(mine))
     text = summary(cat, mine, prev) + "\n" + date_rejudge.summary_line(cat, rj) + "\n" + date_rejudge.last_summary_line(cat, rl) + "\n" + date_rejudge.stated_summary_line(cat, so) + (
-        "\nlifecycle: open=%(open)d upcoming=%(upcoming)d unverified=%(unverified)d "
+        "\nlifecycle: open=%(open)d upcoming=%(upcoming)d listed=%(listed)d recheck_due=%(recheck_due)d "
         "closed=%(closed)d no_verdict=%(no_verdict)d "
-        "deadline_closed=%(deadline_closed)d deadline_unparsed=%(deadline_unparsed)d" % lc) + (
+        "deadline_closed=%(deadline_closed)d deadline_unparsed=%(deadline_unparsed)d "
+        "confirmation_expired=%(expired)d relisted=%(relisted)d no_confirmation=%(no_confirmation)d" % lc) + (
         "\ncycles: rows_with_history=%(rows_with_history)d changed=%(changed)d "
         "predicted=%(predicted)d overdue=%(overdue)d" % cy) + (
         "\nnext_cycle: predicted=%(predicted)d served_upcoming=%(served_upcoming)d "

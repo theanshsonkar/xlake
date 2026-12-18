@@ -33,7 +33,8 @@ TABLE_SCHEMA = """CREATE TABLE IF NOT EXISTS opportunities (
   first_seen TEXT, last_checked TEXT,
   family TEXT, city TEXT,
   topics TEXT,
-  tech INTEGER
+  tech INTEGER,
+  last_confirmed TEXT, recheck_reason TEXT
 );
 CREATE INDEX IF NOT EXISTS ix_deadline_checked ON opportunities(deadline, last_checked DESC);
 CREATE INDEX IF NOT EXISTS ix_opens_coalesce ON opportunities(COALESCE(expected_opens, opens));
@@ -101,6 +102,7 @@ COLUMNS = (
     "location", "country", "workplace", "funding", "funding_amount", "currency",
     "duration", "cost_to_apply", "proof_quote", "proof_url", "proof_kind",
     "first_seen", "last_checked", "family", "city", "topics", "tech",
+    "last_confirmed", "recheck_reason",
 )
 # Columns added after the first D1 schema (role facts of jobs and internships,
 # core.roles; ``topics`` of programme rows): sync_d1 adds them to an existing table, and
@@ -109,7 +111,13 @@ COLUMNS = (
 # (core.tech_field, 1/0) is set on programme and hackathon rows only: job and internship
 # postings are tech by serving scope (owner decision 2026-12-13) and open-source
 # contributions by nature, so their column stays NULL and adding it rewrote none of them.
-ADDED_COLUMNS = ("family", "city", "topics", "tech")
+# ``last_confirmed`` (lifecycle.last_confirmed, ISO) and ``recheck_reason`` (set on
+# recheck_due rows only) came with the listed / recheck_due split (2026-12-18).
+# recheck_reason counts in the row hash only when set, so it rewrites only rows whose
+# status changes anyway; last_confirmed is left out of the hash like last_checked
+# (sync_d1.HASH_EXCLUDED: it moves with every read) and is written with inserts, updates
+# and touches, never by a write of its own.
+ADDED_COLUMNS = ("family", "city", "topics", "tech", "last_confirmed", "recheck_reason")
 # SQL type of an added column (sync_d1.add_columns); TEXT when not named.
 ADDED_COLUMN_TYPES = {"tech": "INTEGER"}
 # Record types whose rows carry ``tech`` (publish_supabase.record_type).

@@ -41,6 +41,9 @@ TOUCH_AFTER = timedelta(hours=12)  # owner: freshness reaches D1 when last_check
 # Jobs are re-seen every day, so a 12h refresh would cost ~1 write per job per day;
 # the owner approved 72h for the jobs/internships DBs to stay inside 100k writes/day.
 TOUCH_AFTER_JOBS = timedelta(hours=72)
+# What a touch writes: last_checked and the last confirmation (unindexed, so free in the
+# same UPDATE; core.d1_write_cost).
+TOUCH_COLUMNS = ("last_checked", "last_confirmed")
 NULL_SRC_MAX_AGE = timedelta(days=7)
 # Static per-op estimate, kept for syncs without a cost model (sync_pages_d1). This sync
 # costs every op from the target table's real indexes instead (core.d1_write_cost).
@@ -87,11 +90,16 @@ def db_title(name: str) -> str:
     return "xlake-" + name.replace("_", "-")
 
 
+# Freshness columns left out of the row hash: they move with every read, so they reach the
+# DB by touch (touch_due) or with an insert or update, never by a rewrite of their own.
+HASH_EXCLUDED = ("last_checked", "last_confirmed")
+
+
 def rec_hash(rec: Dict[str, Any]) -> str:
-    """Hash of the served values (not last_checked). An added column (export_d1.ADDED_COLUMNS)
+    """Hash of the served values (not HASH_EXCLUDED). An added column (export_d1.ADDED_COLUMNS)
     counts only when set, so a row without it keeps its old hash and is not rewritten."""
-    vals = [rec.get(c) for c in ex.COLUMNS if c != "last_checked" and c not in ex.ADDED_COLUMNS]
-    vals += [[c, rec[c]] for c in ex.ADDED_COLUMNS if rec.get(c) is not None]
+    vals = [rec.get(c) for c in ex.COLUMNS if c not in HASH_EXCLUDED and c not in ex.ADDED_COLUMNS]
+    vals += [[c, rec[c]] for c in ex.ADDED_COLUMNS if c not in HASH_EXCLUDED and rec.get(c) is not None]
     return hashlib.sha1(json.dumps(vals, ensure_ascii=False, separators=(",", ":"),
                                    default=str).encode("utf-8")).hexdigest()
 
@@ -399,7 +407,7 @@ def op_cost(kind: str, ctx: dict, cost: d1_write_cost.TableCost, fts_rows: int =
     if kind == "delete":
         return cost.delete() + fts * fts_rows
     if kind == "touch":
-        return cost.update(["last_checked"])
+        return cost.update(TOUCH_COLUMNS)
     n = cost.update(ctx["cols"]) if "cols" in ctx else cost.insert() - 1
     return n + (fts * (fts_rows + 1) if needs_fts_delete(kind, ctx) else 0)
 
@@ -666,7 +674,8 @@ def _sql_for(kind: str, shard: str, item: dict, ctx: dict,
         return (["DELETE FROM opportunities WHERE id = %s AND %s;" % (i, owner)]
                 + fts_rowids.delete_sql(FTS_TABLE, i, fts_map.get(item["id"], [])))
     if kind == "touch":
-        return ["UPDATE opportunities SET last_checked = %s WHERE id = %s%s;" % (lit(item["last_checked"]), i, guest)]
+        sets = ", ".join("%s = %s" % (c, lit(item.get(c))) for c in TOUCH_COLUMNS)
+        return ["UPDATE opportunities SET %s WHERE id = %s%s;" % (sets, i, guest)]
     if kind in ("update", "claim"):
         # ctx["cols"] (set_columns): only what costs nothing or changed; default every column.
         cols = ctx.get("cols") or [c for c in ex.COLUMNS if c != "id"] + ["src", "h"]
@@ -813,6 +822,12 @@ def refresh_stats(client, st: Stats, db: str, title: str, now: datetime, dry_run
     counts = None
     try:
         client.query(title, serving_stats.SCHEMA)  # idempotent
+        for alter in serving_stats.ADD_COLUMNS:  # columns added after the first schema
+            try:
+                client.query(title, alter)
+            except D1Error as e:
+                if "duplicate column" not in str(e).lower():
+                    raise
         counts = serving_stats.count(q, db, now)
         st.rows_read_stats += getattr(client, "rows_read", 0) - before
         key = write_ledger.key_for(serving_stats.ledger_key(db), backends.of(client, title))

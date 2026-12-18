@@ -137,7 +137,8 @@ class ApplyReconfirmedTest(unittest.TestCase):
 
     def test_expired_without_reconfirmation_needs_confirmation(self):
         row = self.apply([], record(), core.NO_RECHECK)
-        self.assertEqual(L.infer(row), L.UNVERIFIED)
+        self.assertEqual(L.infer(row), L.RECHECK_DUE)
+        self.assertEqual(L.recheck_reason(row), L.DETAILS_UNCONFIRMED)
         self.assertEqual(row["verification_flag"], "verification_expired")
         self.assertNotIn("verification_basis", row)
         self.assertNotIn("reconfirmed_at", row)
@@ -151,7 +152,8 @@ class ApplyReconfirmedTest(unittest.TestCase):
     def test_flag_beats_reconfirmation(self):
         recheck = core.RecheckResult(flags={"rc-1": "official_url_http_404"}, reconfirmed={"rc-1": CHECK})
         row = self.apply([], record(), recheck)
-        self.assertEqual(L.infer(row), L.UNVERIFIED)
+        self.assertEqual(L.infer(row), L.RECHECK_DUE)
+        self.assertEqual(L.recheck_reason(row), L.DETAILS_UNCONFIRMED)
         self.assertEqual(row["verification_flag"], "official_url_http_404")
 
     def test_reconfirmed_with_past_deadline_is_not_open(self):
@@ -167,7 +169,8 @@ class ApplyReconfirmedTest(unittest.TestCase):
         first = self.apply([], record(), reconfirmed("rc-1"))
         self.assertEqual(L.infer(first), L.OPEN)
         second = self.apply([first], record(), core.NO_RECHECK, now="2026-12-07T10:00:00+00:00")
-        self.assertEqual(L.infer(second), L.UNVERIFIED)
+        self.assertEqual(L.infer(second), L.RECHECK_DUE)
+        self.assertEqual(L.recheck_reason(second), L.DETAILS_UNCONFIRMED)
         self.assertEqual(second["verification_flag"], "verification_expired")
         self.assertNotIn("reconfirmed_at", second)
         self.assertNotIn("verification_basis", second)
@@ -177,7 +180,8 @@ class ApplyReconfirmedTest(unittest.TestCase):
         self.assertEqual(L.infer(self.apply([], record(), result)), L.OPEN)
         missing = with_page(DATES, (200, DATES, "<li>closed</li>", None))
         result = core.recheck_official_urls([record()], fetch=fetcher(missing), checked_at=CHECK)
-        self.assertEqual(L.infer(self.apply([], record(), result)), L.UNVERIFIED)
+        self.assertEqual(L.infer(self.apply([], record(), result)), L.RECHECK_DUE)
+        self.assertEqual(L.recheck_reason(self.apply([], record(), result)), L.DETAILS_UNCONFIRMED)
 
 
 class VerifiedStatusMappingTest(unittest.TestCase):
@@ -208,11 +212,14 @@ class VerifiedStatusMappingTest(unittest.TestCase):
                 self.assertEqual(L.infer(row), L.UPCOMING)
                 self.assertTrue(live(row))
 
-    def test_needs_confirmation_is_unverified(self):
-        for recheck, kw in ((None, {"recheck_after": "2027-01-01"}), (reconfirmed("rc-1"), {})):
+    def test_needs_confirmation_is_listed_or_recheck_due(self):
+        # Re-read this run (reconfirmed): listed. Not re-read since the hand check months ago
+        # (still within recheck_after): recheck_due, not confirmed recently.
+        for recheck, kw, want in ((None, {"recheck_after": "2027-01-01"}, L.RECHECK_DUE),
+                                  (reconfirmed("rc-1"), {}, L.LISTED)):
             with self.subTest(reconfirmed=bool(recheck)):
                 row = self.apply(self.live_row(), "needs_confirmation", recheck, **kw)
-                self.assertEqual(L.infer(row), L.UNVERIFIED)
+                self.assertEqual(L.infer(row), want)
                 self.assertNotIn("verification_flag", row)
 
     def test_rolling_with_past_deadline_is_closed(self):
@@ -306,7 +313,8 @@ class DefaultExpiryTest(unittest.TestCase):
 
     def test_undated_old_record_needs_confirmation_without_reconfirmation(self):
         row = self.apply(record(recheck_after=None), core.NO_RECHECK)  # verified 2026-09-01, run 2026-12-06
-        self.assertEqual(L.infer(row), L.UNVERIFIED)
+        self.assertEqual(L.infer(row), L.RECHECK_DUE)
+        self.assertEqual(L.recheck_reason(row), L.DETAILS_UNCONFIRMED)
         self.assertEqual(row["verification_flag"], "verification_expired")
         self.assertNotIn("verification_basis", row)
 

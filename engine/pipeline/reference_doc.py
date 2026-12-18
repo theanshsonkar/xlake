@@ -12,7 +12,7 @@ Which shards get pages, and the D1 DB each lives in: ``CATEGORY_DB``.
 
 Who gets a doc: a programme or hackathon row (``DOC_FACTS``) with at least one
 official link (``aggregators.official_first``). An aggregator-only or
-platform-only row (``aggregators.withheld_reason``) gets no doc (None). Closed and unverified programmes get a doc; whether search engines
+platform-only row (``aggregators.withheld_reason``) gets no doc (None). Closed, listed and recheck_due programmes get a doc; whether search engines
 may index it is ``indexable``.
 
 Document shape::
@@ -21,7 +21,8 @@ Document shape::
   logo         the organiser's http(s) logo (``rowshape.programme_logo``: never an
                aggregator or job-board host; the host's crisp logo from ``core.org_logo``
                first), else None (the site then shows the organiser's name)
-  state        open | upcoming | closed | unverified (see ``doc_state``)
+  state        open | upcoming | listed | recheck_due | closed (see ``doc_state``;
+               the lifecycle states, the same words as the API's status)
   predicted    True when the page is upcoming from a predicted next cycle
   facts        {name: {value, quote, url}} for deadline, opens, eligibility,
                funding, location, level (a hackathon: deadline = registration or
@@ -39,6 +40,11 @@ Document shape::
                {expected_opens, expected_deadline, basis, cycles_seen, evidence,
                archive_evidence, expires_after}
   last_checked last official read (``last_checked_at``)
+  last_confirmed  day of the last successful read that found it on its official page
+               (``lifecycle.last_confirmed``), else None
+  recheck_reason  on a recheck_due page, why (``lifecycle.recheck_reason``:
+               not_confirmed_recently | blocked | site_unreachable | details_unconfirmed),
+               else None
   summary      the row's stored summary, at most 300 characters
   indexable, noindex_reason
 
@@ -460,11 +466,11 @@ def _prediction(row: dict) -> Optional[dict]:
 # State and gate
 # --------------------------------------------------------------------------- #
 def doc_state(row: dict, today: date) -> str:
-    """open / upcoming / closed / unverified, as the page states it: the lifecycle
-    state (``core.lifecycle``), closed once the row's own deadline has passed
-    (as serving treats it); a row with no verdict yet is unverified."""
+    """open / upcoming / listed / recheck_due / closed, as the page states it: the
+    lifecycle state (``core.lifecycle``), closed once the row's own deadline has passed
+    (as serving treats it); a row with no verdict yet is recheck_due (nothing confirmed it)."""
     if not lifecycle.has_verdict(row):
-        return lifecycle.UNVERIFIED
+        return lifecycle.RECHECK_DUE
     st = lifecycle.state(row, today)
     if st != lifecycle.CLOSED and lifecycle.deadline_passed(row, today):
         return lifecycle.CLOSED
@@ -550,6 +556,9 @@ def reference_doc(row: dict, today: date, slug: Optional[str] = None) -> Optiona
         "cycles": _cycles(row, today),
         "prediction": prediction,
         "last_checked": _checked_day(std["last_checked"]),
+        "last_confirmed": _checked_day(std["last_confirmed"]),
+        "recheck_reason": (std["recheck_reason"] or lifecycle.NOT_CONFIRMED_RECENTLY)
+        if state == lifecycle.RECHECK_DUE else None,
         "summary": rowshape.scrub(row.get("summary")),
     }
     why = noindex_reason(row, doc, today)
@@ -593,6 +602,7 @@ def index_entry(doc: dict, row: dict, lastmod: Optional[str]) -> dict:
         "slug": doc["slug"], "id": doc["id"], "title": doc.get("title"), "org": doc.get("organizer"),
         "logo": doc.get("logo"),
         "state": doc["state"], "predicted": bool(doc.get("predicted")),
+        "last_confirmed": doc.get("last_confirmed"),
         "deadline": deadline, "opens": opens,
         "country": std.get("country"),
         "level": (facts.get("level") or {}).get("value") or [],

@@ -27,6 +27,12 @@ class RetireGuardTest(unittest.TestCase):
     def go(self, rows, read=(), attempted=(), registry=None):
         return retire.apply(rows, set(), set(read), set(attempted), registry, NOW)
 
+    @staticmethod
+    def finalize(rows):
+        """shard_run finalize: the confirmation window (lifecycle.reconcile)."""
+        from datetime import datetime
+        return lifecycle.reconcile(rows, datetime.fromisoformat(NOW).date(), NOW)
+
     def test_absent_from_clean_board_retires_and_clears_needs_confirmation(self):
         r = row("https://a/1", needs_confirmation=True)
         st = self.go([r], read=[("greenhouse", "acme")])
@@ -38,7 +44,9 @@ class RetireGuardTest(unittest.TestCase):
         r = row("https://a/1", last_seen="2025-01-01T00:00:00+00:00")
         st = self.go([r], attempted=[("greenhouse", "acme")], registry={("greenhouse", "acme")})
         self.assertFalse(lifecycle.is_closed(r))
-        self.assertTrue(pending(r))  # not confirmed for 14+ days: check the source, never closed
+        self.finalize([r])
+        self.assertTrue(pending(r))  # not confirmed within 7 days: recheck_due, never closed
+        self.assertEqual(lifecycle.state(r), lifecycle.RECHECK_DUE)
         self.assertEqual(st["blocked_failed_board"], 1)
 
     def test_orphan_board_retires_only_after_21_days(self):
@@ -56,7 +64,8 @@ class RetireGuardTest(unittest.TestCase):
         r = row("https://a/1", token="gone", last_seen="2025-01-01T00:00:00+00:00")
         self.go([r], registry=None)
         self.assertFalse(lifecycle.is_closed(r))
-        self.assertTrue(pending(r))  # not orphaned, but unconfirmed: check the source
+        self.finalize([r])
+        self.assertTrue(pending(r))  # not orphaned, but unconfirmed: recheck_due
         z = row("https://a/2", platform="zshah101-list", token="us-tech-internships",
                 last_seen="2025-01-01T00:00:00+00:00")
         self.go([z], registry={("greenhouse", "acme")})

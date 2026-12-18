@@ -171,24 +171,29 @@ class WorkdayRereadTest(unittest.TestCase):
 
 
 class UnconfirmedPostingTest(unittest.TestCase):
-    """A posting turned unverified by core.retire (not confirmed for 14+ days) is a status-only
-    D1 update: the row stays served, its FTS rows are not rewritten, and the update SETs no
-    indexed column (status is not indexed; last_checked has not moved): 1 row written."""
+    """A posting whose board refused reads for 7+ days becomes recheck_due (core.lifecycle's
+    confirmation window, reason ``blocked``): a status-only D1 update. The row stays served,
+    its FTS rows are not rewritten, last_confirmed does not move (the failed read confirmed
+    nothing) and the update SETs no indexed column: 1 row written."""
 
     def test_status_only_update_without_fts(self):
         from core import lifecycle, retire
         c = FakeClient(ratio=D1)
         row = lifecycle.migrate(workday_read(T0))
         sync_d1.sync("jobs-workday", c, rows=[row], now=T0, log=lambda *_: None)
-        later = T0 + timedelta(days=15)
+        later = T0 + timedelta(days=8)
         board = (row["platform"], row["token"])
-        retire.apply([row], set(), set(), {board}, {board}, later.isoformat())  # board answers 429
-        self.assertEqual(lifecycle.reason(row), retire.UNCONFIRMED_REASON)
+        retire.apply([row], set(), set(), {board}, {board}, later.isoformat(),
+                     failures={board: "HTTP 429"})  # board answers 429
+        lifecycle.reconcile([row], later.date(), later.isoformat())
+        self.assertEqual((lifecycle.state(row), lifecycle.reason(row)),
+                         (lifecycle.RECHECK_DUE, lifecycle.BLOCKED))
         c.chunks = []
         s = sync_d1.sync("jobs-workday", c, rows=[row], now=later, log=lambda *_: None)
         self.assertEqual((s.c["updated"], s.c["touched"], s.c["inserted"]), (1, 0, 0))
-        self.assertEqual(c.q("xlake-internships", "SELECT status, last_checked FROM opportunities"),
-                         [("unverified", T0.isoformat())])
+        self.assertEqual(c.q("xlake-internships",
+                             "SELECT status, last_checked, last_confirmed, recheck_reason FROM opportunities"),
+                         [("recheck_due", T0.isoformat(), T0.isoformat(), "blocked")])
         sql = "\n".join(q for _, q in c.chunks)
         self.assertNotIn("opportunities_fts", sql)
         self.assertEqual(d1_written(c.con("xlake-internships"), sql), 1)

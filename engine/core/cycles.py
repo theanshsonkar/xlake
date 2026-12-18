@@ -736,7 +736,7 @@ def settle_prediction(row: dict, today, now: Optional[str] = None) -> tuple:
         return "kept", None
     if not lifecycle.has_verdict(row) or lifecycle.state(row) != lifecycle.CLOSED:
         if pred and pred.get("status") == lifecycle.PREDICTED:
-            row.pop("cycle_prediction")  # a read showed it live (or unverified): moot
+            row.pop("cycle_prediction")  # a read showed it live (or listed / recheck_due): moot
         return None, None
     if pred and pred.get("status") == lifecycle.PREDICTED:
         # A read closed the predicted row (SEEN_CLOSED, WITHDRAWN, HIDDEN ...). Still

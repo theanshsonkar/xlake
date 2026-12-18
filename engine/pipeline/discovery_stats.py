@@ -8,7 +8,7 @@ are left out):
 
   served      ``coverage.is_served`` (``publish_supabase.is_serving`` plus the quality gate export_d1 applies)
   tech        served rows that ``core.tech_field.row_tech`` calls tech (share = tech / served)
-  confirmed   served rows whose lifecycle is ``open`` (not unverified, not upcoming) AND whose deadline
+  confirmed   served rows whose lifecycle is ``open`` (not listed, recheck_due or upcoming) AND whose deadline
               (``deadline_audit.served_deadline``) is today or later
   new_7d      served rows whose ``first_seen`` date is within the last 7 days (today included); new_7d_tech
   origin      served count per seed origin. A row does not carry its origin, so it is joined by

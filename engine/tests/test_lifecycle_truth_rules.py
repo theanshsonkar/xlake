@@ -49,12 +49,12 @@ class NotReconfirmedTest(unittest.TestCase):
 
     def test_live_row_needs_confirmation(self):
         r = lake({"is_live": True})
-        self.assertEqual(L.not_reconfirmed(r, NOW), L.UNVERIFIED)
+        self.assertEqual(L.not_reconfirmed(r, NOW), L.RECHECK_DUE)
         self.assertEqual(r.get("lifecycle_reason"), "not_reconfirmed")
 
     def test_unverified_row_stays_unverified(self):
         r = lake({"is_live": False, "needs_confirmation": True})
-        self.assertEqual(L.not_reconfirmed(r, NOW), L.UNVERIFIED)
+        self.assertEqual(L.not_reconfirmed(r, NOW), L.RECHECK_DUE)
 
 
 class FailedReadKeepsClosedTest(unittest.TestCase):
@@ -74,7 +74,7 @@ class FailedReadKeepsClosedTest(unittest.TestCase):
         self.assertEqual(merged["closed"]["lifecycle_at"], DEAD)
         self.assertFalse(PS.is_serving(merged["closed"]))
         # Existing policy for live rows: unverified once past the reconfirm window.
-        self.assertEqual(L.infer(merged["live"]), L.UNVERIFIED)
+        self.assertEqual(L.infer(merged["live"]), L.RECHECK_DUE)
         self.assertEqual(merged["live"].get("lifecycle_reason"), "not_reconfirmed")
 
     def test_hackathon_removed_row_keeps_first_death_time(self):
@@ -169,7 +169,7 @@ class HandVerificationIsAuthoritativeTest(unittest.TestCase):
     def test_expired_verification_needs_confirmation(self):
         row = P.apply_verifications([_unverified_row(is_live=True, needs_confirmation=None)],
                                     [_verification("open", recheck_after="2026-11-01")], NOW, config=RESEARCH)[0]
-        self.assertEqual(L.infer(row), L.UNVERIFIED)
+        self.assertEqual(L.infer(row), L.RECHECK_DUE)
         self.assertEqual(row["verification_flag"], "verification_expired")
 
     def test_hackathon_verified_open_clears_stale_flag(self):
@@ -190,7 +190,7 @@ class ExpiredVerificationInPostprocessTest(unittest.TestCase):
                "official_evidence": {"status": {"quote": "Applications open", "url": seed["official_url"]}},
                "verified_at": "2026-01-01T00:00:00+00:00", "recheck_after": "2026-06-01"}
         out = [r for r in module.apply_verifications([row], [ver], NOW) if r.get("programme_id") == pid][0]
-        self.assertEqual(L.infer(out), L.UNVERIFIED, module.__name__)
+        self.assertEqual(L.infer(out), L.RECHECK_DUE, module.__name__)
         self.assertEqual(out["verification_flag"], "verification_expired")
 
     def test_startup_founder(self):
@@ -280,7 +280,7 @@ class SeenOpenClearsStaleFlagTest(unittest.TestCase):
     def test_revive_keeps_unverified_row_unverified(self):
         row = self._orphan(needs_confirmation=True)
         P.retire_orphans("grant", ["https://r.test/"], [row], NOW)
-        self.assertEqual(L.infer(row), L.UNVERIFIED)  # was is_live=True with needs_confirmation=True
+        self.assertEqual(L.infer(row), L.RECHECK_DUE)  # was is_live=True with needs_confirmation=True
         self.assertIsNone(row["hidden_reason"])
 
     def test_revive_keeps_row_a_read_closed(self):

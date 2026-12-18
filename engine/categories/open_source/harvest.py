@@ -414,7 +414,7 @@ class AIReader:
                 self.cache_hits += 1
                 if not lifecycle.has_verdict(accepted):
                     lifecycle.initial(accepted, lifecycle.OPEN if accepted.get("programme_status") in VALID_STATUSES
-                                      else lifecycle.UNVERIFIED)
+                                      else lifecycle.LISTED)
                 return accepted, "cache_hit", "accepted"
         if isinstance(cached, dict) and cached.get("outcome") == "rejected" and isinstance(cached.get("rejected"), str):
             self.cache_hits += 1
@@ -508,7 +508,7 @@ class AIReader:
             return None, "status_not_supported_by_evidence", "rejected"
         else:
             record["programme_status"] = None
-            lifecycle.initial(record, lifecycle.UNVERIFIED)
+            lifecycle.initial(record, lifecycle.LISTED)
         for field in ("opening_date", "deadline", "eligibility", "funding"):
             value = data.get(field)
             record[field] = value.strip() if isinstance(value, str) and value.strip() and _contains_exact(value, quote) else None

@@ -5,14 +5,20 @@ right now. Counting the ``opportunities`` table on every request is too expensiv
 scan per count, per edge colo), so the sync that changes a DB counts it once, after its
 writes, and stores the result in that same DB:
 
-    serving_stats(category PK, total, open, upcoming, unverified, india, us, as_of)
+    serving_stats(category PK, total, open, upcoming, unverified, india, us, as_of,
+                  listed, recheck_due)
 
 ``category`` is the serving DB's name (``export_d1.DB_NAMES``: ``jobs``, ``internships``,
 ``open_source``, ...). The counts use the API's own serving rule (mcp/src/query.ts), so
-the total is exactly what a reader can be served on that UTC day: status open, upcoming
-or unverified, no deadline before today, and in the jobs and internships DBs only the
+the total is exactly what a reader can be served on that UTC day: status open, upcoming,
+listed or recheck_due (or the pre-split ``unverified`` a row not rewritten yet still
+holds), no deadline before today, and in the jobs and internships DBs only the
 tech families (``roles.TECH_FAMILIES``, ``other`` and no family yet; servedFamilyTerm).
-``india`` / ``us`` count served rows whose ``country`` is ``IN`` / ``US``.
+``india`` / ``us`` count served rows whose ``country`` is ``IN`` / ``US``. ``listed`` /
+``recheck_due`` count those statuses (a legacy ``unverified`` row counts as recheck_due, as
+the API reads it); ``unverified`` stays their sum for readers of the old column. The two
+columns came after the first schema (2026-12-18): ``ADD_COLUMNS`` adds them to an older
+table (one idempotent ALTER each, before the count).
 
 When it runs (``pipeline.sync_d1``): after a live sync of a DB finished without error.
 A dry run, a shard that served 0 rows (a failed read) or a sync that raised never writes
@@ -37,9 +43,16 @@ from core import roles  # noqa: E402
 TABLE = "serving_stats"
 SCHEMA = ("CREATE TABLE IF NOT EXISTS serving_stats (category TEXT PRIMARY KEY, total INTEGER NOT NULL, "
           "open INTEGER NOT NULL, upcoming INTEGER NOT NULL, unverified INTEGER NOT NULL, "
-          "india INTEGER NOT NULL, us INTEGER NOT NULL, as_of TEXT NOT NULL) WITHOUT ROWID;")
-FIELDS = ("total", "open", "upcoming", "unverified", "india", "us")
-SERVED_STATUSES = ("open", "upcoming", "unverified")
+          "india INTEGER NOT NULL, us INTEGER NOT NULL, as_of TEXT NOT NULL, "
+          "listed INTEGER NOT NULL DEFAULT 0, recheck_due INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID;")
+ADDED_FIELDS = ("listed", "recheck_due")
+# One ALTER per column added after the first schema; "duplicate column" means it is there.
+ADD_COLUMNS = tuple("ALTER TABLE serving_stats ADD COLUMN %s INTEGER NOT NULL DEFAULT 0;" % c
+                    for c in ADDED_FIELDS)
+FIELDS = ("total", "open", "upcoming", "unverified", "india", "us") + ADDED_FIELDS
+# The stored statuses served: the five lifecycle states but closed, plus the pre-split
+# ``unverified`` (rows the sync has not rewritten yet; served as recheck_due).
+SERVED_STATUSES = ("open", "upcoming", "listed", "recheck_due", "unverified")
 ROLE_DBS = ("jobs", "internships")  # DBs whose rows carry a job family (API: ROLE_CATEGORIES)
 SERVED_FAMILIES = tuple(sorted(roles.TECH_FAMILIES)) + ("other",)
 WRITE_COST = 1  # rows one UPSERT writes (WITHOUT ROWID: the row is the key)
@@ -70,7 +83,9 @@ def count_sql(db: str) -> str:
     return ("SELECT COUNT(*) AS total, "
             "COALESCE(SUM(status = 'open'), 0) AS open, "
             "COALESCE(SUM(status = 'upcoming'), 0) AS upcoming, "
-            "COALESCE(SUM(status = 'unverified'), 0) AS unverified, "
+            "COALESCE(SUM(status IN ('listed', 'recheck_due', 'unverified')), 0) AS unverified, "
+            "COALESCE(SUM(status = 'listed'), 0) AS listed, "
+            "COALESCE(SUM(status IN ('recheck_due', 'unverified')), 0) AS recheck_due, "
             "COALESCE(SUM(country = 'IN'), 0) AS india, "
             "COALESCE(SUM(country = 'US'), 0) AS us "
             "FROM opportunities WHERE " + " AND ".join(where))

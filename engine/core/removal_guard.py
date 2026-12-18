@@ -28,10 +28,12 @@ RULE, LIVENESS = "rule", "liveness"
 NOT_SERVING = "not_serving"  # fallback reason: unknown, so treated as liveness (guarded)
 # Every liveness reason comes from core/lifecycle: its states, the hidden_reason values
 # its retire/withdraw steps write, and the deadline event. Any other reason is a rule.
-LIVENESS_REASONS = (frozenset(lifecycle.STATES) | lifecycle.NOT_SERVED_HIDDEN | lifecycle.LIVENESS_HIDDEN
+LIVENESS_REASONS = (frozenset(lifecycle.STATES) | {lifecycle.UNVERIFIED} | lifecycle.NOT_SERVED_HIDDEN
+                    | lifecycle.LIVENESS_HIDDEN
                     | {lifecycle.DEADLINE_PASSED, NOT_SERVING})
-# D1 ``status`` values the API serves (as pipeline/health_report.SERVED_STATUSES).
-D1_SERVED_STATUSES = ("open", "unverified", "upcoming")
+# D1 ``status`` values the API serves (as pipeline/health_report.SERVED_STATUSES): the live
+# and pending states, and the pre-split ``unverified`` a row not rewritten yet still holds.
+D1_SERVED_STATUSES = ("open", "upcoming", "listed", "recheck_due", "unverified")
 
 
 def reason_key(why: str) -> str:

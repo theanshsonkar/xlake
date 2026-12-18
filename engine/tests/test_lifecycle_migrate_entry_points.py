@@ -35,7 +35,7 @@ FLAGS = [
     {"needs_confirmation": False, "lifecycle": "upcoming"},  # no flag verdict, old finalize stamp
 ]
 # The state each FLAGS entry migrates to (None: no verdict, never served).
-EXPECTED = ["open", "open", "unverified", "closed", None]
+EXPECTED = ["open", "open", "recheck_due", "closed", None]  # not_reconfirmed: a doubt reason
 
 
 def legacy_lake():

@@ -32,7 +32,10 @@ class InferTest(unittest.TestCase):
         self.assertEqual(lifecycle.infer({"lifecycle": "open", "programme_status": "upcoming"}), "upcoming")
         self.assertEqual(lifecycle.infer({"lifecycle": "upcoming", "status": "open"}), "open")
         self.assertEqual(lifecycle.infer({"status": "upcoming"}), "upcoming")
-        self.assertEqual(lifecycle.infer({"lifecycle": "unverified"}), "unverified")
+        # The pre-split stored value reads as recheck_due (never live), migrated or not.
+        self.assertEqual(lifecycle.infer({"lifecycle": "unverified"}), "recheck_due")
+        self.assertEqual(lifecycle.infer({"lifecycle": "listed"}), "listed")
+        self.assertEqual(lifecycle.infer({"lifecycle": "recheck_due", "programme_status": "open"}), "recheck_due")
         self.assertEqual(lifecycle.infer({"lifecycle": "closed", "programme_status": "open"}), "closed")
 
 

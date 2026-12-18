@@ -13,7 +13,7 @@ benchmark) would count as a failure:
   (``core.apply_label.site_apply``), not the programme's own page;
 - ``suspect_link`` (reported, not counted wrong): the link's path shares no word with the title,
   org or host, for a person to look at;
-- ``past_deadline_open``: a past deadline served as open / unverified;
+- ``past_deadline_open``: a past deadline served as open, listed or recheck_due (or the old unverified);
 - ``junk_title``: the engine's own title gate (``serving_quality.title_gate``) refuses the title;
 - ``duplicate``: the same title + org twice in the top results;
 - ``no_deadline``: a closing-soon question answered with a row without a deadline.
@@ -28,6 +28,11 @@ from typing import Dict, Iterable, List, Optional
 from urllib.parse import unquote, urlsplit
 
 from core import aggregators, apply_label, jobmeta, name_match, serving_quality
+
+# Served statuses that are not a closed or next-cycle verdict: a past deadline on one is wrong.
+# ``unverified`` is the pre-split name (an API or DB not rewritten yet).
+_CURRENT_STATUSES = ("open", "listed", "recheck_due", "unverified")
+_PENDING_STATUSES = ("listed", "recheck_due", "unverified")
 
 TOP = 5
 PASS_RELEVANT_SHARE = 0.6
@@ -122,7 +127,7 @@ def row_faults(row: Dict, need: Dict, today: str) -> List[str]:
     out = link_faults(row)
     status = str(row.get("status") or "")
     dl = str(row.get("deadline") or "")[:10]
-    if dl and dl < today and status in ("open", "unverified"):
+    if dl and dl < today and status in _CURRENT_STATUSES:
         out.append("past_deadline_open")
     if serving_quality.title_gate(row.get("title")):
         out.append("junk_title")
@@ -168,7 +173,10 @@ def score_answer(query: Dict, answer: Optional[Dict], today: str) -> Dict:
         "official_link": sum(1 for r in rows if "no_official_link" not in r["faults"]
                              and "aggregator_link" not in r["faults"]),
         "with_deadline": sum(1 for r in rows if r["deadline"]),
-        "unverified": sum(1 for r in rows if r["status"] == "unverified"),
+        # ``unverified``: listed + recheck_due (the old key, kept so trends stay comparable).
+        "unverified": sum(1 for r in rows if r["status"] in _PENDING_STATUSES),
+        "listed": sum(1 for r in rows if r["status"] == "listed"),
+        "recheck_due": sum(1 for r in rows if r["status"] in ("recheck_due", "unverified")),
         "degraded": bool(answer.get("degraded") or answer.get("incomplete")),
         "pass": n > 0 and rel_share >= PASS_RELEVANT_SHARE and wrong == 0,
         "rows": rows,
@@ -190,6 +198,8 @@ def summarise(queries: List[Dict], verdicts: List[Dict]) -> Dict:
             "official_link": round(sum(v.get("official_link", 0) for v in vs) / rows, 3) if rows else None,
             "deadline": round(sum(v.get("with_deadline", 0) for v in vs) / rows, 3) if rows else None,
             "unverified": round(sum(v.get("unverified", 0) for v in vs) / rows, 3) if rows else None,
+            "listed": round(sum(v.get("listed", 0) for v in vs) / rows, 3) if rows else None,
+            "recheck_due": round(sum(v.get("recheck_due", 0) for v in vs) / rows, 3) if rows else None,
             "wrong_rows": sum(v.get("wrong", 0) for v in vs),
         }
 

@@ -17,7 +17,7 @@ Scope and guards (never invent):
   * only ``record_type`` programme rows from an official page parse (``source_mechanism``
     official_html), not an official listing row (labelled fields) and not a hand
     verification (its record sets the dates);
-  * only live or unverified rows (a closed or predicted row is left alone);
+  * only live, listed or recheck_due rows (a closed or predicted row is left alone);
   * the quote must give exactly one window whose month/day (and opening month/day)
     are the stored ones; else the row is left as it is (``unparsed``);
   * a year the page stated near the quote wins: a row whose year was not inferred
@@ -35,7 +35,7 @@ deadline: February 19, 2027: Acceptance decision."), the row takes that date ins
 (``changed``, as above). A page re-read
 whose parse is uncertain keeps the prior row (``programme_core.merge_programmes``), so
 without this the stale date stayed served. The row loses its deadline (and the opening
-of that window), its status is no longer backed: it needs confirmation (unverified,
+of that window), its status is no longer backed: it needs confirmation (recheck_due,
 ``lifecycle_reason`` deadline_unbacked). An unlabelled date or a quote that does not
 state the day is never cleared. A parsed deadline with no evidence quote at all
 (deadline, status or window) is cleared the same way (why ``no_evidence``): every
@@ -233,7 +233,7 @@ def rejudge_dates(rows: Iterable[Dict], today: date, now: str) -> Dict:
 #                  date is the cycle's deadline and the stored date, when it opens that same
 #                  window, its opening;
 #   not_deadline   no deadline backs it: the date is dropped (with its ``cycles`` entry); an
-#                  upcoming next-cycle row rested on it, so it needs confirmation (unverified,
+#                  upcoming next-cycle row rested on it, so it needs confirmation (recheck_due,
 #                  ``deadline_unbacked``); a closed row stays closed;
 #   unparsed       anything else (left as it is).
 LAST_OUTCOMES = ("unchanged", "opening_added", "changed", "not_deadline", "unparsed")
@@ -349,9 +349,9 @@ def _apply_last(row: Dict, outcome: str, new: Optional[Tuple[Optional[date], dat
 
 def rejudge_last_deadlines(rows: Iterable[Dict], today: date, now: str) -> Dict:
     """Re-judge every in-scope row's ``last_deadline`` (see above). Returns counts: ``checked``,
-    one per ``LAST_OUTCOMES``, ``unverified`` (upcoming rows that now need confirmation),
+    one per ``LAST_OUTCOMES``, ``recheck_due`` (upcoming rows that now need confirmation),
     ``skipped`` {reason: n} and ``examples`` (at most ``EXAMPLES`` lines)."""
-    out: Dict = {"checked": 0, "unverified": 0, **{k: 0 for k in LAST_OUTCOMES}, "skipped": {}, "examples": []}
+    out: Dict = {"checked": 0, "recheck_due": 0, **{k: 0 for k in LAST_OUTCOMES}, "skipped": {}, "examples": []}
     for row in rows:
         why = last_skip_reason(row)
         if why:
@@ -365,7 +365,7 @@ def rejudge_last_deadlines(rows: Iterable[Dict], today: date, now: str) -> Dict:
         upcoming = lifecycle.state(row) == lifecycle.UPCOMING
         was = _apply_last(row, outcome, new, read_date(row), now)
         if outcome == "not_deadline" and upcoming:
-            out["unverified"] += 1
+            out["recheck_due"] += 1
         if outcome != "opening_added" and len(out["examples"]) < EXAMPLES:
             out["examples"].append("  {} | last {} -> {} (opens {}) | {}".format(
                 str(row.get("programme_name") or row.get("title") or "")[:60], was["last_deadline"],
@@ -374,8 +374,8 @@ def rejudge_last_deadlines(rows: Iterable[Dict], today: date, now: str) -> Dict:
 
 
 def last_summary_line(category: str, stats: Dict) -> str:
-    head = "rejudge_last_deadlines category={} checked={} {} unverified={}".format(
-        category, stats["checked"], " ".join("{}={}".format(k, stats[k]) for k in LAST_OUTCOMES), stats["unverified"])
+    head = "rejudge_last_deadlines category={} checked={} {} recheck_due={}".format(
+        category, stats["checked"], " ".join("{}={}".format(k, stats[k]) for k in LAST_OUTCOMES), stats["recheck_due"])
     skipped = " ".join("{}={}".format(k, stats["skipped"][k]) for k in _LAST_SKIPS if stats["skipped"].get(k))
     return "\n".join([head + (" skipped: " + skipped if skipped else "")] + stats["examples"])
 
@@ -399,7 +399,7 @@ def summary_line(category: str, stats: Dict) -> str:
 # ``opens_pattern`` (a year-bound statement wins over a recurring one, as at read time).
 # The consequences are the normal ones: ``lifecycle`` serves the row as upcoming until that
 # month and ``core.cycles`` gives it expected_opens. Live and closed programme rows only (an
-# unverified row's quote is not confirmed; a predicted row keeps its stored prediction);
+# pending (listed / recheck_due) row's quote is not confirmed; a predicted row keeps its stored prediction);
 # never an aggregator quote. Nothing is removed: a statement whose month has passed stays as
 # history and no longer counts (``lifecycle.stated_opening`` is then in the past).
 STATED_QUOTE_KEYS = ("programme_status", "status")
@@ -423,7 +423,7 @@ def rejudge_stated_openings(rows: Iterable[Dict], today: date) -> Dict:
     out: Dict = {**{k: 0 for k in STATED_OUTCOMES}, "skipped": 0, "examples": []}
     for row in rows:
         if (row.get("record_type") != "programme" or lifecycle.is_predicted(row)
-                or lifecycle.is_unverified(row)):
+                or lifecycle.is_pending(row)):
             out["skipped"] += 1
             continue
         quote, url = _status_quote(row)

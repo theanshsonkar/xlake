@@ -28,13 +28,13 @@ def _company_key(r: Dict) -> str:
 
 
 def _freshness(r: Dict):
-    # A live row beats an unverified twin (core.retire: not confirmed in time).
+    # A live row beats a pending (listed / recheck_due) twin (not confirmed in time).
     return (lifecycle.is_live_state(r), r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
             r.get("first_seen") or "")
 
 
 def _eligible(r: Dict) -> bool:
-    """Served candidates: live or unverified (both are served, so both are deduped)."""
+    """Served candidates: live, listed or recheck_due (all are served, so all are deduped)."""
     return not r.get("record_type") and lifecycle.is_active(r)
 
 

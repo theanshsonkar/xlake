@@ -30,7 +30,7 @@ FIELDS = (
     "eligibility", "level", "skills",
     "location", "country", "workplace", "family", "city",
     "funding", "funding_amount", "currency", "duration", "cost_to_apply",
-    "proof", "last_checked",
+    "proof", "last_checked", "last_confirmed", "recheck_reason",
 )
 REQUIRED = ("id", "type", "title", "org", "url", "proof", "last_checked")
 
@@ -568,4 +568,8 @@ def to_standard(row: dict) -> Dict[str, Any]:
                 out["deadline"] = None
     out["eligibility"] = _eligibility(row, out["level"], t)
     out["last_checked"] = _first(row.get("last_checked_at"), row.get("last_seen"), row.get("checked_at"))
+    # The last successful read that found the row (core.lifecycle.last_confirmed) and, on a
+    # recheck_due row only, why a recheck is due (lifecycle.RECHECK_REASONS).
+    out["last_confirmed"] = lifecycle.last_confirmed(row)
+    out["recheck_reason"] = lifecycle.recheck_reason(row)
     return {k: out[k] for k in FIELDS}

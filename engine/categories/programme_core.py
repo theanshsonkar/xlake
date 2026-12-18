@@ -970,7 +970,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
             record["programme_status"] = None
             record["opening_date"] = None
             record["deadline"] = None
-            lifecycle.initial(record, lifecycle.UNVERIFIED)
+            lifecycle.initial(record, lifecycle.LISTED)
             _apply_enrichment(record, evidence, enriched, seed, resolved_apply, apply_link, None)
             _set_cycle_patterns(record, text, seed["official_url"], today)
             stated = stated_next_opening(text, seed, today) if config.next_cycle else None
@@ -1363,6 +1363,8 @@ def clock_date(now) -> Optional[date]:
 # A record without recheck_after expires this long after verified_at: the gap almost every
 # record states (175 of 200 dated records on 2026-12-09 use verified_at + 45 days).
 DEFAULT_RECHECK_DAYS = 45
+# lifecycle_reason of a hand-verified row whose record expired unconfirmed (recheck_due).
+VERIFICATION_EXPIRED = "verification_expired"
 _UNDATED = datetime(1970, 1, 1, tzinfo=timezone.utc)
 
 
@@ -1741,7 +1743,7 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
             if record_dates:
                 # Stale or unconfirmable hand-verified facts are never presented as open.
                 row["programme_status"] = "needs_confirmation"
-                lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION, now_value)
+                lifecycle.transition(row, lifecycle.NEEDS_CONFIRMATION, now_value, reason=VERIFICATION_EXPIRED)
             # A newer good listing read keeps its own dates and state.
             row["verification_flag"] = expiry_reason
         elif not record_dates:
@@ -2051,9 +2053,9 @@ def _already_closed(row: Dict) -> bool:
 
 def _undo_withdrawal(row: Dict, now: str) -> None:
     """The seed of a row withdrawn as source_removed is back. WITHDRAWN closed a
-    live row and left an unverified one unverified, so: a row closed only by the
-    withdrawal is live again (its last read said open); an unverified row stays
-    unverified; a row a read or its deadline closed since stays closed."""
+    live row and left a listed or recheck_due one as it was, so: a row closed only by
+    the withdrawal is live again (its last read said open); a listed or recheck_due
+    row stays so; a row a read or its deadline closed since stays closed."""
     if not lifecycle.is_closed(row) or row.get("programme_status") == "closed":
         return
     if lifecycle.reason(row) not in (None, "source_removed"):
@@ -2447,10 +2449,10 @@ def hub_curated_twin(hub: Dict, curated_rows: Iterable[Dict]) -> Optional[Dict]:
 
 def hub_curated_duplicates(lake_rows: List[Dict]) -> List[Tuple[Dict, Dict]]:
     """(hub row, curated row) pairs within one category (``hub_curated_twin``). Hub rows already
-    hidden are skipped. A curated row counts while it is servable (live or unverified) and not
+    hidden are skipped. A curated row counts while it is servable (live, listed or recheck_due) and not
     hidden, or when it is only hidden as a duplicate (another row serves the programme): a closed
     curated row never hides a live hub row, so the programme is never left unserved. The one
-    exception is a hand-verified row (closed included) against an ``unverified`` hub copy: the
+    exception is a hand-verified row (closed included) against a listed or recheck_due hub copy: the
     checked status is the truth and a dateless copy would contradict it. A hub copy with its own
     open/upcoming evidence is still never hidden by a closed row."""
     by_cat: Dict[str, Tuple[List[Dict], List[Dict]]] = {}
@@ -2470,7 +2472,7 @@ def hub_curated_duplicates(lake_rows: List[Dict]) -> List[Tuple[Dict, Dict]]:
     pairs = []
     for cat, (hubs, curated) in by_cat.items():
         for hub in hubs:
-            pool = curated + (verified_only.get(cat, []) if lifecycle.state(hub) == lifecycle.UNVERIFIED else [])
+            pool = curated + (verified_only.get(cat, []) if lifecycle.is_pending(hub) else [])
             twin = hub_curated_twin(hub, pool)
             if twin is not None:
                 pairs.append((hub, twin))
@@ -2555,7 +2557,7 @@ def hide_non_owned(rows: List[Dict], category: str, owners: Dict[str, str], now:
 
 
 def uncertain_record(record: Dict) -> bool:
-    """A parse record that does not confirm the programme's state: it is unverified,
+    """A parse record that does not confirm the programme's state: it is listed or recheck_due,
     or its open status is not backed by a date (``status_dated`` False). Parse
     confidence, not lifecycle: merge_programmes never lets such a record overturn
     a confirmed lake row."""

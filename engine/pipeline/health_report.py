@@ -6,7 +6,7 @@ one query per database plus one narrow aggregator-link probe) to keep D1 rows
 read low.
 
 Per category (the D1 database name: jobs, internships, ... open_source) it
-reports served count (status open/unverified/upcoming and not past deadline),
+reports served count (status open/upcoming/listed/recheck_due and not past deadline),
 status split, deadline/logo coverage, rows closing within 7 days, past-deadline
 rows still stored open (hidden by the API, closed on the next sync; reported
 only), served rows linking to an aggregator host, and stale
@@ -80,7 +80,9 @@ STALE_CHECK_DAYS = 14
 RUN_MAX_AGE_HOURS = 48
 AGG_SAMPLE_LIMIT = 5000
 UA = "Mozilla/5.0 (xlake-health-report)"
-SERVED_STATUSES = ("open", "unverified", "upcoming")
+# Stored D1 statuses the API serves: the live and pending states, plus the pre-split
+# ``unverified`` a row not rewritten yet still holds (counted as recheck_due).
+SERVED_STATUSES = ("open", "upcoming", "listed", "recheck_due", "unverified")
 
 # D1 database name -> workflow files whose success is expected within 48h (the internships
 # DB is written by the board sweep and by the internship programmes category).
@@ -146,12 +148,14 @@ def metrics_sql(today, now):
         "SELECT "
         "SUM(CASE WHEN {s} THEN 1 ELSE 0 END) AS served, "
         "SUM(CASE WHEN {s} AND status='open' THEN 1 ELSE 0 END) AS open_n, "
-        "SUM(CASE WHEN {s} AND status='unverified' THEN 1 ELSE 0 END) AS unverified_n, "
+        "SUM(CASE WHEN {s} AND status='listed' THEN 1 ELSE 0 END) AS listed_n, "
+        "SUM(CASE WHEN {s} AND status IN ('recheck_due','unverified') THEN 1 ELSE 0 END) AS recheck_due_n, "
         "SUM(CASE WHEN {s} AND status='upcoming' THEN 1 ELSE 0 END) AS upcoming_n, "
         "SUM(CASE WHEN {s} AND deadline IS NOT NULL THEN 1 ELSE 0 END) AS with_deadline, "
         "SUM(CASE WHEN {s} AND logo IS NOT NULL AND logo != '' THEN 1 ELSE 0 END) AS with_logo, "
         "SUM(CASE WHEN {s} AND deadline IS NOT NULL AND deadline <= '{e}' THEN 1 ELSE 0 END) AS closing_7d, "
-        "SUM(CASE WHEN status IN ('open','unverified') AND deadline IS NOT NULL AND deadline < '{t}' "
+        "SUM(CASE WHEN status IN ('open','listed','recheck_due','unverified') AND deadline IS NOT NULL "
+        "AND deadline < '{t}' "
         "THEN 1 ELSE 0 END) AS past_deadline_pending, "
         "SUM(CASE WHEN {s} AND (last_checked IS NULL OR last_checked < '{c}') THEN 1 ELSE 0 END) AS stale "
         "FROM opportunities"
@@ -203,7 +207,8 @@ def category_metrics(name, row, aggregator_rows):
         "served": served,
         "live": served,  # history/drop key: served count
         "open": _n(row.get("open_n")),
-        "unverified": _n(row.get("unverified_n")),
+        "listed": _n(row.get("listed_n")),
+        "recheck_due": _n(row.get("recheck_due_n")),
         "upcoming": _n(row.get("upcoming_n")),
         "pct": {"deadline": None if "deadline" in na else _pct(_n(row.get("with_deadline")), served),
                 "logo": _pct(_n(row.get("with_logo")), served)},
@@ -365,7 +370,7 @@ def evaluate(metrics, previous_live, workflow_runs, now=None, failures=None):
     for drop in detect_drops(metrics, previous_live, skip=failures):
         problems.append("live count drop {category}: {previous} -> {current} (-{drop_pct}%)".format(**drop))
     for name, m in sorted(metrics.items()):
-        # Rows still stored open/unverified after their deadline are NOT served: every API read
+        # Rows still stored open/listed/recheck_due after their deadline are NOT served: every API read
         # path hides deadline < today. They close on the category's next sync, so this count is
         # reported (markdown + JSON) but is not a problem.
         if m.get("aggregator_links", 0) > 0:
@@ -388,18 +393,18 @@ def render_markdown(metrics, problems, generated_at, failures=None, coverage_md=
     lines.append("**Status: {}**".format("FAIL" if problems else "OK"))
     for p in problems:
         lines.append("- {}".format(p))
-    lines += ["", "| category | served | open | unverified | upcoming | deadline | logo "
+    lines += ["", "| category | served | open | listed | recheck due | upcoming | deadline | logo "
               "| closing 7d | past-deadline | aggregator links | stale >14d |",
-              "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
+              "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
     for name in sorted(metrics):
         m = metrics[name]
         p = m["pct"]
-        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
-            name, m["served"], m["open"], m["unverified"], m["upcoming"], pct(p["deadline"]),
+        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+            name, m["served"], m["open"], m["listed"], m["recheck_due"], m["upcoming"], pct(p["deadline"]),
             pct(p["logo"]), m["closing_7d"], m["past_deadline_pending"], m["aggregator_links"],
             m["stale_last_checked"]))
     for name in sorted(failures or {}):
-        lines.append("| {} | READ FAILED | | | | | | | | | |".format(name))
+        lines.append("| {} | READ FAILED | | | | | | | | | | |".format(name))
     if coverage_md:
         lines += ["", coverage_md.replace("# Coverage benchmark", "## Coverage benchmark", 1)]
     if deadline_md:

@@ -107,7 +107,7 @@ class RowRecords(unittest.TestCase):
 
     def test_states_and_evidence(self):
         recs, run = self.records()
-        self.assertEqual(run.reads[0].counts, {"open": 10, "closed": 2, "unverified": 1})
+        self.assertEqual(run.reads[0].counts, {"open": 10, "closed": 2, "listed": 1})
         nmms = recs["National Means Cum Merit Scholarship"]
         self.assertEqual((nmms["lifecycle"], nmms["programme_status"], nmms["deadline"], nmms["last_deadline"]),
                          ("closed", "closed", None, "2026-11-15"))
@@ -121,7 +121,7 @@ class RowRecords(unittest.TestCase):
                          "scholarship-nsp-aicte-pragati-scholarship-scheme-for-girl-students-technical-degree")
         self.assertEqual(pragati["listing_id"], "nsp-central-sector")
         nec = next(r for n, r in recs.items() if n.startswith("Financial Support To The Students Of NER"))
-        self.assertEqual(nec["lifecycle"], "unverified")
+        self.assertEqual(nec["lifecycle"], "listed")  # the listing read found it; no deadline stated
         for rec in recs.values():
             self.assertNotIn("#", rec["programme_id"] + rec["official_url"])
             self.assertTrue(all(e["url"] == rec["listing_url"] and len(e["quote"]) <= 300

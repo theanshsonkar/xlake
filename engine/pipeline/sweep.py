@@ -252,15 +252,17 @@ def _merge_store(path: str, rows: List[Dict],
                  boards_read: Set[Tuple[str, str]],
                  attempted: Set[Tuple[str, str]] = None,
                  registry_boards: Set[Tuple[str, str]] = None,
-                 mark_dups: bool = False) -> List[Dict]:
+                 mark_dups: bool = False,
+                 failures: Dict[Tuple[str, str], str] = None) -> List[Dict]:
     """Merge one canonical store with board-scoped liveness.
 
     A row seen again updates last_seen. A row that has disappeared from a
     board we actually READ WITHOUT ERROR this run is closed (lifecycle) but
     KEPT, so a dead posting never resurfaces later as new, and history
-    survives. A row no read has confirmed for retire.UNCONFIRMED_DAYS becomes
-    unverified (never closed) until a read lists it again. The same merge is
-    used for public rows and private rejects.
+    survives. A row no read has confirmed within its window becomes recheck_due
+    at finalize (``lifecycle.reconcile``; never closed) until a read lists it again;
+    ``failures`` (board -> failure text) labels the rows of a board that refused us
+    (``retire.apply``). The same merge is used for public rows and private rejects.
     """
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -333,14 +335,15 @@ def _merge_store(path: str, rows: List[Dict],
     # marked dead if it did not reappear.
     found_ids = {id(lake[k]) for k in found_now if k in lake}
     rstats = retire.apply(lake.values(), found_ids, boards_read, attempted,
-                          registry_boards, now)
+                          registry_boards, now, failures=failures)
     disappeared = rstats["absent_from_board"] + rstats["board_gone_unconfirmed"]
     if rstats["blocked_failed_board"]:
         print("   retire guard: {} unconfirmed rows kept (board fetch failed)".format(
             rstats["blocked_failed_board"]))
-    if rstats["unconfirmed"]:
-        print("   retire guard: {} rows not confirmed for {}+ days -> unverified (kept, served as check the source)".format(
-            rstats["unconfirmed"], retire.UNCONFIRMED_DAYS))
+    if rstats["read_blocked"]:
+        print("   retire guard: {} rows on boards that refused the read labelled read_blocked "
+              "(recheck_due as blocked once unconfirmed for {} days)".format(
+                  rstats["read_blocked"], lifecycle.POSTING_CONFIRM_DAYS))
 
     job_rows = list(lake.values())
 
@@ -366,10 +369,11 @@ def _merge_store(path: str, rows: List[Dict],
 
 def _write_jobs(rows: List[Dict], boards_read: Set[Tuple[str, str]],
                 attempted: Set[Tuple[str, str]] = None,
-                registry_boards: Set[Tuple[str, str]] = None) -> List[Dict]:
+                registry_boards: Set[Tuple[str, str]] = None,
+                failures: Dict[Tuple[str, str], str] = None) -> List[Dict]:
     """Merge this run's public finds into jobs.json."""
     return _merge_store(OUT_JOBS, rows, boards_read, attempted,
-                        registry_boards, mark_dups=True)
+                        registry_boards, mark_dups=True, failures=failures)
 
 
 def _described_keys() -> Set[str]:
@@ -404,6 +408,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
     rows: List[Dict] = []
     hidden_rows: List[Dict] = []
     boards_read: Set[Tuple[str, str]] = set()
+    # board -> why its read failed (retire.apply labels rows of a board that refused us).
+    board_failures: Dict[Tuple[str, str], str] = {}
     tier_state = tiering.load_tier_state()
     entries, skipped_entries = tier_filter(entries, tier_state)
     skipped_tiers = collections.Counter(
@@ -450,6 +456,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
             # never touches tier history; read on a later run.
             s["deferred"] += 1
             deferred[str(why)[:48]] += 1
+            # A pacer that gave up on the cluster (bot challenge, 429s) labels the board's rows.
+            board_failures[(entry["platform"], entry["token"])] = str(why)
             continue
         board = (entry["platform"], entry["token"])
         s["boards"] += 1
@@ -457,6 +465,7 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
         if r.error:
             s["failed"] += 1
             fails[r.error[:40]] += 1
+            board_failures[board] = str(r.error)
             # A failed or partial read does NOT enter boards_read — this is
             # the whole point of board-scoped liveness. Observed postings
             # can still be retained and classified; only absence/closure
@@ -616,9 +625,9 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
             print("   {}/{}  postings={}  kept={}".format(
                 done, len(entries), s["postings"], s["kept"]))
 
-    unique = _write_jobs(rows, boards_read, attempted, registry_boards)
+    unique = _write_jobs(rows, boards_read, attempted, registry_boards, failures=board_failures)
     unique_hidden = _merge_store(OUT_HIDDEN, hidden_rows, boards_read,
-                                 attempted, registry_boards)
+                                 attempted, registry_boards, failures=board_failures)
     store_reconciled = _reconcile_jobs_with_hidden(
         hidden_rows, jobs_path=OUT_JOBS, jobs_rows=unique)
     tiering.save_tier_state(tier_state)

@@ -148,7 +148,7 @@ class UnbackedStoredDeadline(unittest.TestCase):
         stats = date_rejudge.rejudge_dates([r], TODAY, NOW)
         self.assertEqual(stats["not_deadline"], 1)
         self.assertEqual((r["deadline"], r["opening_date"], r["programme_status"]), (None, None, None))
-        self.assertEqual((lifecycle.state(r), lifecycle.reason(r)), (lifecycle.UNVERIFIED, "deadline_unbacked"))
+        self.assertEqual((lifecycle.state(r), lifecycle.reason(r)), (lifecycle.RECHECK_DUE, "deadline_unbacked"))
         self.assertEqual(r["cycles"], [])
         self.assertEqual(r["date_rejudged"]["was"]["deadline"], "2027-01-25")
         self.assertIn("no deadline (label:Starts)", stats["examples"][0])

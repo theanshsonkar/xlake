@@ -277,23 +277,43 @@ def _fixture_tech(rec: Dict) -> Optional[int]:
     return 1 if rec["type"] in ("hackathon", "open_source") else 0
 
 
+def _split_unverified(rec: Dict, row: Dict) -> Dict:
+    """The listed / recheck_due split (2026-12-18): a stored ``unverified`` status becomes the
+    migrated row's state, and the two served columns follow the row (``last_confirmed``,
+    ``recheck_reason``; core.lifecycle). These fixture rows were last confirmed on CHECKED,
+    long before the clock, so every pending one is recheck_due, not_confirmed_recently."""
+    if rec.get("status") == lifecycle.UNVERIFIED:
+        rec["status"] = lifecycle.state(row)
+        assert rec["status"] == lifecycle.RECHECK_DUE, rec["status"]
+    rec["last_confirmed"] = lifecycle.last_confirmed(row)
+    rec["recheck_reason"] = lifecycle.recheck_reason(row)
+    return rec
+
+
 def upgrade_golden(golden: Dict) -> Dict:
     """The stored golden with the additive eligibility keys of row shape v2, site-icon logos,
     the role facts of jobs and internships, the D1 ``topics`` column (none of these
-    fixture rows holds eligibility text, a description or themes, so it is null) and ``tech``."""
+    fixture rows holds eligibility text, a description or themes, so it is null), ``tech``
+    and the listed / recheck_due split (``_split_unverified``)."""
     g = copy.deepcopy(golden)
-    for out in g["rows"].values():
+    migrated = lifecycle.migrate_rows(copy.deepcopy(projection_rows()))
+    by_case = {r["_case"]: r for r in migrated}
+    by_id: Dict = {}
+    for r in migrated:
+        by_id.setdefault(ps.stable_id(r), r)
+    for case, out in g["rows"].items():
         std = json.loads(out["to_standard"])
         std["eligibility"] = _with_applicants(std["eligibility"])
         _with_site_icon(std)
-        std = _with_role_facts(std)
+        std = _split_unverified(_with_role_facts(std), by_case[case])
         out["to_standard"] = json.dumps(std, sort_keys=False, default=str)
     routed = json.loads(g["d1_route"])
     for name, records in routed.items():
         for i, rec in enumerate(records):
             rec["eligibility"] = export_d1._json(_with_applicants(json.loads(rec["eligibility"])))
             _with_site_icon(rec)
-            records[i] = dict(_with_role_facts(rec, as_json=True), topics=None, tech=_fixture_tech(rec))
+            records[i] = _split_unverified(dict(_with_role_facts(rec, as_json=True), topics=None,
+                                                tech=_fixture_tech(rec)), by_id[rec["id"]])
     g["d1_route"] = json.dumps(routed, sort_keys=True, default=str)
     report = json.loads(g["d1_report"])
     for name, records in routed.items():

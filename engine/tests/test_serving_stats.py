@@ -43,10 +43,13 @@ class CountTest(unittest.TestCase):
         add(con, 3, "open", "2026-11-11")  # past deadline: not served, whatever the status
         add(con, 4, "upcoming", "2026-11-01")  # past deadline upcoming: the API hides it too
         add(con, 5, "upcoming", "2027-01-01", country="IN")
-        add(con, 6, "unverified")
+        add(con, 6, "unverified")  # legacy status, not yet rewritten: counted as recheck_due
         add(con, 7, "closed")
+        add(con, 8, "listed")
+        add(con, 9, "recheck_due", "2027-02-01")
         self.assertEqual(ss.count(q(con), "fellowships", T0),
-                         {"total": 4, "open": 2, "upcoming": 1, "unverified": 1, "india": 2, "us": 1})
+                         {"total": 6, "open": 2, "upcoming": 1, "unverified": 3, "listed": 1,
+                          "recheck_due": 2, "india": 2, "us": 1})
 
     def test_role_dbs_count_only_served_families(self):
         con = db()
