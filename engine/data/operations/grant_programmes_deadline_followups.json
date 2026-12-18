@@ -217,8 +217,8 @@
  },
  "grant-eit": {
   "outcome": "found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
   "method": 2,
   "url": "https://www.eit.europa.eu/our-activities/call-for-eit-communities/2021/faq"
  },
@@ -533,6 +533,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "grant-prototype-fund": {
+  "outcome": "found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
+  "method": 2,
+  "url": "https://www.prototypefund.de/en/application"
  },
  "grant-rockefeller": {
   "outcome": "not_found",
@@ -919,6 +926,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grants-list-eu-cascade-cop-pilot-open-call-2-2caecc64": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
   "method": 2
  },
  "grants-list-eu-cascade-grail-open-call-genesis-1st-open-call-2b6b17b4": {
