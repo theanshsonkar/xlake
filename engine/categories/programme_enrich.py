@@ -16,7 +16,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
-from core import aggregators, fact_quotes, logos, page_facts, page_sections
+from core import aggregators, apply_label, fact_quotes, logos, page_facts, page_sections
 from core import levels as levels_rule
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
@@ -919,8 +919,11 @@ _APPLY_PORTAL_HOSTS = (
 
 
 def find_application_link(links: Iterable[Tuple[str, str]], seed_url: str,
-                          final_url: Optional[str] = None) -> Optional[Tuple[str, str]]:
-    """Return ``(label, absolute_url)`` of the best Apply link on the page."""
+                          final_url: Optional[str] = None, name: Optional[str] = None,
+                          org: Optional[str] = None) -> Optional[Tuple[str, str]]:
+    """Return ``(label, absolute_url)`` of the best Apply link on the page. With the programme's
+    ``name`` (and ``org``), a link whose label names another programme or that is the site's
+    general admissions page (``core.apply_label.foreign``) is not this programme's application."""
     base = final_url or seed_url
     page_domain = registrable_domain(base) or registrable_domain(seed_url)
     seed_domain = registrable_domain(seed_url)
@@ -939,6 +942,8 @@ def find_application_link(links: Iterable[Tuple[str, str]], seed_url: str,
         resolved = urljoin(base, href)
         parsed = urlparse(resolved)
         if parsed.scheme not in ("http", "https") or not parsed.netloc:
+            continue
+        if name and apply_label.foreign(label, resolved, base, name, org):
             continue
         domain = registrable_domain(resolved)
         host = parsed.netloc.lower()
@@ -1350,7 +1355,7 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     out.update(normalise_funding(out.get("funding")))
     out["source_kind"] = source_kind(url)
     if links:
-        apply_link = find_application_link(links, url, final_url)
+        apply_link = find_application_link(links, url, final_url, name=name)
         # No Apply link: the official page stays the action link. A PDF found by its label
         # (holiday notices, director appointments, passport guides) is never the application.
         if apply_link:
