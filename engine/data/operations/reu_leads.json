@@ -8,6 +8,17 @@
    ],
    "roots": []
   },
+  "arizona.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "aise",
+    "eesb"
+   ],
+   "roots": [
+    "https://outreach.ltrr.arizona.edu/newsletters/fall-2026/undergrads-gain-research-experience-ltrr-labs"
+   ]
+  },
   "asu.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -43,6 +54,25 @@
     "https://www.eng.auburn.edu/csse/research/reu-smart-uav/"
    ]
   },
+  "baylor.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "seias"
+   ],
+   "roots": []
+  },
+  "berkeley.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "ass",
+    "asst",
+    "assure",
+    "bsc"
+   ],
+   "roots": []
+  },
   "binghamton.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -66,6 +96,12 @@
     "https://experts.boisestate.edu/en/projects/reu-site-complexity-in-algebra-geometry-and-applications-3/",
     "https://www.boisestate.edu/raptorresearchcenter/student-research-experiences/reu/"
    ]
+  },
+  "bowiestate.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [],
+   "roots": []
   },
   "brown.edu": {
    "checked": "2026-12-18",
@@ -102,6 +138,16 @@
     "https://communication.nursing.byu.edu/inside-the-research-undergraduates-amber-lawrence-and-kambrie-rankin-share-their-experience-with-clinical-communication-research",
     "https://robotics.byu.edu/reu/",
     "https://universe.byu.edu/manoel-abreu"
+   ]
+  },
+  "caltech.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "gwslp"
+   ],
+   "roots": [
+    "https://www.ligo.caltech.edu/LA/page/reu-undergraduate-internships"
    ]
   },
   "chop.edu": {
@@ -162,6 +208,24 @@
     "https://www.sei.cmu.edu/library/software-product-lines-reuse-that-makes-business-sense-boeing-software-conference/"
    ]
   },
+  "colorado.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "cbpj",
+    "ccg",
+    "emhw",
+    "gcc",
+    "reccs",
+    "sspwbsa",
+    "ucesb"
+   ],
+   "roots": [
+    "https://ciresblogs.colorado.edu/reccs/",
+    "https://lasp.colorado.edu/reu/",
+    "https://www.colorado.edu/physics-jila-reu"
+   ]
+  },
   "colostate.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -196,6 +260,14 @@
    ],
    "roots": []
   },
+  "cshl.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "cbcn"
+   ],
+   "roots": []
+  },
   "csuohio.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -226,8 +298,7 @@
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
    "markers": [
-    "buee",
-    "impn"
+    "ccpa"
    ],
    "roots": [
     "https://openlab.bmcc.cuny.edu/groups/jaysonabreu/",
@@ -236,11 +307,55 @@
     "https://www.york.cuny.edu/mathematics-computer-science/resources/research-experiences-for-undergraduates-reus"
    ]
   },
+  "disl.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "medegc"
+   ],
+   "roots": [
+    "https://www.disl.edu/university-programs/nsf-reu/"
+   ]
+  },
   "du.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
    "markers": [
     "epessc"
+   ],
+   "roots": []
+  },
+  "duke.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "ndesdhps",
+    "npptdu"
+   ],
+   "roots": [
+    "https://bergin.pratt.duke.edu/research/hands-research-experiences-undergraduate-students",
+    "https://ceint.duke.edu/education-outreach/reu/",
+    "https://experiences.duke.edu/opportunities/tunl-reu-program/",
+    "https://tunl.duke.edu/education/reu/"
+   ]
+  },
+  "ecu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "crac"
+   ],
+   "roots": [
+    "https://chemistry.ecu.edu/chemistry-and-biochemistry-reu/",
+    "https://coastal.ecu.edu/reu/"
+   ]
+  },
+  "erau.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "aascs",
+    "cuav"
    ],
    "roots": []
   },
@@ -330,6 +445,14 @@
    ],
    "roots": []
   },
+  "gmri.org": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "igm"
+   ],
+   "roots": []
+  },
   "gsu.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -337,6 +460,17 @@
     "mgda"
    ],
    "roots": []
+  },
+  "gvsu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "ice"
+   ],
+   "roots": [
+    "https://www.gvsu.edu/gvnext/2025/climbing-out-of-comfort-zones-gvsu-students-take-on-ice-fest.htm",
+    "https://www.gvsu.edu/mathreu/"
+   ]
   },
   "hawaii.edu": {
    "checked": "2026-12-18",
@@ -384,6 +518,83 @@
     "https://www.vrac.iastate.edu/reu/"
    ]
   },
+  "illinois.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "dmlaip",
+    "ibcesi",
+    "maps",
+    "mcmiccc"
+   ],
+   "roots": [
+    "http://digitalag.illinois.edu/education/reu-program/",
+    "https://arboretum.illinois.edu/maps-direction/",
+    "https://arboretum.illinois.edu/maps-directions/",
+    "https://bike.illinois.edu/maps/",
+    "https://ccs-play.isgs.illinois.edu/play-elements/composite-maps/",
+    "https://climate.isws.illinois.edu/statecli/maps/",
+    "https://ctan.math.illinois.edu/digests/maps/",
+    "https://digitalag.illinois.edu/education/reu-program/",
+    "https://ece.illinois.edu/research/reu",
+    "https://extension.illinois.edu/ilcensus/maps/",
+    "https://grad.illinois.edu/faculty-staff/toolkits-guides/funding-business-operations/research-experience-undergrads-reu",
+    "https://grainger.illinois.edu/research/undergraduate/reu-program",
+    "https://icap.sustainability.illinois.edu/objectives/102-undergraduate-research-and-practical-experiences",
+    "https://iecamproduction.web.illinois.edu/browse/data/race-ethnicity-maps",
+    "https://isgsdev2.web.illinois.edu/maps/",
+    "https://isws.illinois.edu/resources/data-maps/",
+    "https://mrsec.illinois.edu/reu-program/",
+    "https://nano.illinois.edu/education/nanoreu.html",
+    "https://news.illinois.edu/new-mri-approach-maps-metabolism-in-the-brain-revealing-disease-signatures/",
+    "https://postharvestinstitute.illinois.edu/map_maps/",
+    "https://publish.illinois.edu/acesundergradresearch/how-to-leverage-your-undergraduate-research-experience-to-advance-your-career/",
+    "https://publish.illinois.edu/amazonandean47/program-and-maps/",
+    "https://research.prairie.illinois.edu/maps/",
+    "https://resources.isgs.illinois.edu/maps/",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/",
+    "https://sstl.cee.illinois.edu/moreu_fernando/",
+    "https://studentlegal.illinois.edu/resources/maps",
+    "https://www.iecam.illinois.edu/browse/data/race-ethnicity-maps",
+    "https://www.igb.illinois.edu/article/maps-miscanthus-genome-offer-insight-grass-evolution",
+    "https://www.library.illinois.edu/libinfo/library-spaces/library-maps/",
+    "https://www.library.illinois.edu/max/collections/maps-new/",
+    "https://www.library.illinois.edu/max/collections/sanborn-fire-insurance-maps-new/",
+    "https://www.library.illinois.edu/mtx/about/mathematics-library-maps/",
+    "https://zjui.illinois.edu/about/maps"
+   ]
+  },
+  "iu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "abc",
+    "isiu",
+    "miu"
+   ],
+   "roots": [
+    "https://ncrad.iu.edu/coordinate-studies/abc-ds/"
+   ]
+  },
+  "jax.org": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [],
+   "roots": []
+  },
+  "jhu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "aibspd",
+    "aicare",
+    "asrh",
+    "nbb",
+    "osets",
+    "rosetas"
+   ],
+   "roots": []
+  },
   "k-state.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -426,11 +637,29 @@
     "https://nsfepscor.ku.edu/reu"
    ]
   },
+  "lc.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "wmw"
+   ],
+   "roots": []
+  },
   "lehigh.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
    "markers": [
     "plu"
+   ],
+   "roots": []
+  },
+  "louisville.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "amsc",
+    "ecwtsm",
+    "impactgen3"
    ],
    "roots": []
   },
@@ -448,6 +677,18 @@
     "https://www.math.lsu.edu/reu"
    ]
   },
+  "lsuneworleans.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [],
+   "roots": []
+  },
+  "macalester.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [],
+   "roots": []
+  },
   "marist.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -455,6 +696,37 @@
     "smart"
    ],
    "roots": []
+  },
+  "marquette.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "dsad"
+   ],
+   "roots": []
+  },
+  "mdibl.org": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "camatra"
+   ],
+   "roots": [
+    "https://mdibl.org/education/fellowships-training/reu-summer-fellowship-faqs/",
+    "https://mdibl.org/heres-why-zoe-pursued-an-reu-at-mdibl/"
+   ]
+  },
+  "memphis.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "aimege",
+    "aimerge"
+   ],
+   "roots": [
+    "https://www.memphis.edu/chem/research/reu/",
+    "https://www.memphis.edu/physics-reu/"
+   ]
   },
   "miamioh.edu": {
    "checked": "2026-12-18",
@@ -467,6 +739,28 @@
    "roots": [
     "https://programs.miamioh.edu/programs/environmental-science-m-en/k0220-ecology-reu-students-with-michelle-boone-lab-shaker-trace-wetlands-3/"
    ]
+  },
+  "missouri.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "cnt",
+    "frsaw",
+    "iopp",
+    "opaaeoe"
+   ],
+   "roots": [
+    "https://engineering.missouri.edu/2024/mizzou-engineering-hosts-four-nsf-reu-sites-in-critical-research-areas/",
+    "https://showme.missouri.edu/2020/undergraduates-conduct-research-through-reu/"
+   ]
+  },
+  "missouristate.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "adl"
+   ],
+   "roots": []
   },
   "montana.edu": {
    "checked": "2026-12-18",
@@ -487,6 +781,12 @@
     "https://physics.montana.edu/reu_facultyrecommendation.html",
     "https://www.gsoc.montana.edu/REU/"
    ]
+  },
+  "morgan.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [],
+   "roots": []
   },
   "msstate.edu": {
    "checked": "2026-12-18",
@@ -535,6 +835,14 @@
     "https://chemistry.mtsu.edu/reu/"
    ]
   },
+  "mtu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [],
+   "roots": [
+    "https://www.mtu.edu/honors/research/reu/"
+   ]
+  },
   "nau.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -558,6 +866,17 @@
    ],
    "roots": []
   },
+  "nd.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "icmb"
+   ],
+   "roots": [
+    "https://academicweb.nd.edu/~biosreu/",
+    "https://wireless.nd.edu/research-platforms/aware-reu-information/"
+   ]
+  },
   "newhaven.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -578,6 +897,16 @@
     "https://jclc.law.northwestern.edu/issues/connecting-mens-rea-and-actus-reus-toward-a-new-theory-of-correspondence/"
    ]
   },
+  "nyu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [],
+   "roots": [
+    "https://engineering.nyu.edu/student/mia-andreu",
+    "https://steinhardt.nyu.edu/marl/join-us/research-experiences-undergraduates-nyus-marl",
+    "https://vlab.stern.nyu.edu/lrrisk/LTR.LECPTREU%3AIND-R.LRGJRF"
+   ]
+  },
   "oakland.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -592,6 +921,17 @@
     "https://our.oakland.edu/items/acf11fc3-545e-49d2-aece-05c6f3763071/"
    ]
   },
+  "odu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "anp",
+    "glnaffta",
+    "gralna",
+    "haiewis"
+   ],
+   "roots": []
+  },
   "okstate.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -604,6 +944,19 @@
    ],
    "roots": []
   },
+  "olemiss.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "ispp",
+    "omn",
+    "ompc"
+   ],
+   "roots": [
+    "https://engineering.olemiss.edu/research-and-impact/undergraduate-research/nanoengineering-summer-reu/",
+    "https://olemiss.edu/bms/stems-reu/"
+   ]
+  },
   "oregonstate.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -614,6 +967,43 @@
     "https://cascadia.engineering.oregonstate.edu/clip-resources/reu-site-engineering-for-bouncing-back/"
    ]
   },
+  "osu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "orsissc",
+    "posu",
+    "rsissc",
+    "slls"
+   ],
+   "roots": [
+    "https://biomerg.osu.edu/opportunities/reu",
+    "https://mbi.osu.edu/education/summer-reu-program",
+    "https://molgen.osu.edu/research-experience-undergraduates",
+    "https://nsf-nexus.osu.edu/education-and-outreach/nexus-reu",
+    "https://ufo.osu.edu/fellowships/major-fellowships/nsf-research-experience-undergraduate-scholarship",
+    "https://ugresearch.osu.edu/mentor-resources/course-based-undergraduate-research-experiences-cures"
+   ]
+  },
+  "ou.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "rrpuo",
+    "uaswrwao"
+   ],
+   "roots": [
+    "https://www-symbiotic.cs.ou.edu/reu/"
+   ]
+  },
+  "pepperdine.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "batsmce"
+   ],
+   "roots": []
+  },
   "pitt.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -623,6 +1013,19 @@
     "tecbio"
    ],
    "roots": []
+  },
+  "princeton.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "pnisi"
+   ],
+   "roots": [
+    "https://lists.cs.princeton.edu/hyperkitty/list/chuck-users@lists.cs.princeton.edu/message/TWP2H3PR7MVUXVHP6TNNM5X5Y6RVAREU/",
+    "https://shakespeareandco.princeton.edu/members/abreu-rosalia/",
+    "https://shakespeareandco.princeton.edu/members/de-pomereu-magdeleine/",
+    "https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students"
+   ]
   },
   "psu.edu": {
    "checked": "2026-12-18",
@@ -731,26 +1134,17 @@
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
    "markers": [
-    "cbfbtsc",
-    "daffta",
-    "ios",
-    "paru",
-    "rios"
+    "eidus"
    ],
    "roots": [
     "https://cabm.rutgers.edu/research/cabm-summer-undergraduate-research-experience-sure",
-    "https://cawp.rutgers.edu/individual/rebecca-rios-192944k",
-    "https://chem.rutgers.edu/research/faculty-research/1738-rivera-rios-jean",
     "https://dimacs.rutgers.edu/current-program/current-dimacs-reu-participants",
     "https://dimacs.rutgers.edu/reu-history",
     "https://dimacs.rutgers.edu/reu/",
-    "https://gsa.rutgers.edu/gsa-executive-committee-takes-graduate-student-advocacy-to-washington-dc/20260330_174040259_ios/",
-    "https://marine.rutgers.edu/rios/",
     "https://math.rutgers.edu/academics/undergraduate/courses/research-opportunities/reu/",
     "https://math.sas.rutgers.edu/academics/undergraduate/courses/research-opportunities/reu/",
     "https://ruccs.rutgers.edu/reu-prog-ann",
     "https://sites.rutgers.edu/celleng/reu-in-cellular-bioengineering-renewed-by-nsf/",
-    "https://sites.rutgers.edu/precision-medicine/debutant-ios-app-and-gene-disease-complexities-in-clinical-genomics-and-precision-medicine/",
     "https://www.math.rutgers.edu/academics/undergraduate/courses/research-opportunities/reu",
     "https://www.math.rutgers.edu/academics/undergraduate/courses/research-opportunities/reu/"
    ]
@@ -768,6 +1162,32 @@
    "crawl": "CC-MAIN-2026-51",
    "markers": [
     "cmbs"
+   ],
+   "roots": []
+  },
+  "sc.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "eces",
+    "pusc",
+    "qcwdnec"
+   ],
+   "roots": [
+    "https://sc.edu/study/colleges_schools/artsandsciences/physics_and_astronomy/research/reu/",
+    "https://www.cse.sc.edu/job/reu-university-alabama",
+    "https://www.sc.edu/study/colleges_schools/engineering_and_computing/departments/chemical_engineering/our_research/reu/"
+   ]
+  },
+  "sdsmt.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "bhace",
+    "btfmme",
+    "cctccia",
+    "lismart",
+    "lsmrt"
    ],
    "roots": []
   },
@@ -793,6 +1213,35 @@
     "https://artsandsciences.syracuse.edu/chemistry/research/reu/"
    ]
   },
+  "tamu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "ccgc",
+    "gnstmci",
+    "msta",
+    "sscde"
+   ],
+   "roots": [
+    "https://agrilifeextension.tamu.edu/asset-local/reuse-water-quality-research-and-extension-experience-for-undergraduate-rwq-reeu/",
+    "https://artsci.tamu.edu/mathematics/academics/undergraduate/research/reu/",
+    "https://artsci.tamu.edu/oceanography/academics/undergraduate/reu/",
+    "https://biochemistry.tamu.edu/academics/summer-undergraduate-research-in-biochemistry/reu-application/",
+    "https://oreu.engr.tamu.edu/current-o-reu-students/",
+    "https://reslife.tamu.edu/research-experience-for-undergraduates/",
+    "https://sukhishvililab.tamu.edu/sebastian-presents-poster-at-reu-usrg-symposium/"
+   ]
+  },
+  "tamucc.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "acuas",
+    "faiocms",
+    "surf"
+   ],
+   "roots": []
+  },
   "tamusa.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -801,6 +1250,39 @@
    ],
    "roots": []
   },
+  "ttu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "wubsta"
+   ],
+   "roots": []
+  },
+  "tufts.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "ddimds",
+    "sals",
+    "verseimreu",
+    "vesm"
+   ],
+   "roots": [
+    "https://as.tufts.edu/biology/research/undergraduate-research-opportunities/nsf-research-experience-undergraduates-reu-program",
+    "https://elist.tufts.edu/sympa/signoff/reu_faculty",
+    "https://elist.tufts.edu/sympa/signoff/reu_inquiries"
+   ]
+  },
+  "tulane.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "uiehee"
+   ],
+   "roots": [
+    "https://innovation.tulane.edu/new-nsf-reu-program-tulane-connects-undergraduate-research-and-entrepreneurship"
+   ]
+  },
   "tuskegee.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -808,6 +1290,43 @@
     "tunbmse"
    ],
    "roots": []
+  },
+  "txst.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "acs",
+    "hdfsf"
+   ],
+   "roots": [
+    "https://www.txst.edu/chemistry/research/chemie-reu.html",
+    "https://www.txst.edu/chemistry/research/chemie-reu/"
+   ]
+  },
+  "ua.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "fmace",
+    "fmwauce",
+    "ibe",
+    "mpes",
+    "tasivts"
+   ],
+   "roots": [
+    "https://reu.eng.ua.edu/programs/fm-ace/",
+    "https://reu.eng.ua.edu/programs/portugal-undergraduate-research-experience-in-biotechnology-and-life-sciences-pure-bliss/"
+   ]
+  },
+  "uakron.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "pim"
+   ],
+   "roots": [
+    "https://www.uakron.edu/polymer/outreach/reu/"
+   ]
   },
   "uc.edu": {
    "checked": "2026-12-18",
@@ -1188,6 +1707,14 @@
     "https://robotics.ucmerced.edu/content/research-experiences-undergrads-0"
    ]
   },
+  "uco.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "ibsppdie"
+   ],
+   "roots": []
+  },
   "ucr.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -1210,11 +1737,20 @@
     "https://msi.ucsb.edu/opportunities/reu"
    ]
   },
+  "ucsc.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "lohpca",
+    "mdsta"
+   ],
+   "roots": []
+  },
   "ucsd.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
    "markers": [
-    "jtsf"
+    "tcdd"
    ],
    "roots": [
     "https://bioengineering.ucsd.edu/reu",
@@ -1226,6 +1762,14 @@
     "https://scripps.ucsd.edu/community/collective-impact/scripps-oceanography-undergraduate-research-community-experience-source",
     "https://www.be.ucsd.edu/reu"
    ]
+  },
+  "udel.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "msud"
+   ],
+   "roots": []
   },
   "ufl.edu": {
    "checked": "2026-12-18",
@@ -1241,6 +1785,20 @@
     "https://ask.ifas.ufl.edu/es/experts/mandreu",
     "https://careerhub.ufl.edu/resources/nsf-reu-site-finder/",
     "https://mae.ufl.edu/research/research-opportunities/reu-program-information/"
+   ]
+  },
+  "uga.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "gcb",
+    "inb",
+    "pbid"
+   ],
+   "roots": [
+    "https://ctegd.uga.edu/undergraduate-research-experience-sparked-interest-in-parasitology-for-graduate-student/",
+    "https://instruction.uga.edu/air-force-rotc/det-160/professional-development/abreu-cadet-cadre/",
+    "https://iob.uga.edu/reu-program/"
    ]
   },
   "uh.edu": {
@@ -1270,6 +1828,25 @@
     "mhpi"
    ],
    "roots": []
+  },
+  "uky.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "mebid",
+    "suk"
+   ],
+   "roots": [
+    "http://uknow.uky.edu/research/call-proposals-commonwealth-undergraduate-research-experience-fellowship",
+    "https://scholars.uky.edu/en/persons/luis-perez-abreu-velazquez/",
+    "https://scholars.uky.edu/en/projects/reu-adsorption-of-treponema-pallidum-protein-to-functionalized-al/",
+    "https://scholars.uky.edu/en/projects/reu-center-for-arthropod-management-technologies/",
+    "https://scholars.uky.edu/en/projects/reu-closing-the-gap-between-the-genotype-and-phenotype-by-elucida/",
+    "https://scholars.uky.edu/en/projects/reu-supplement-career-quantitative-understanding-of-the-effects-o/",
+    "https://scholars.uky.edu/es/projects/arra-reu-exon-splice-pattern-characterization-of-the-whole-mrna-t/",
+    "https://scholars.uky.edu/es/projects/scope-a-large-scale-phylogeny-of-hymenoptera-reu-supplement/",
+    "https://uknow.uky.edu/research/summer-research-experience-uk-inspires-undergraduates"
+   ]
   },
   "umass.edu": {
    "checked": "2026-12-18",
@@ -1315,13 +1892,64 @@
     "https://premed.umbc.edu/home/explore/"
    ]
   },
+  "umd.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "caaatrp",
+    "caar"
+   ],
+   "roots": [
+    "http://www.ensp.umd.edu/research/nsf-summer-research-experiences-reus",
+    "https://robotics.umd.edu/REU/",
+    "https://www-math.umd.edu/maps-reu.html",
+    "https://www-math.umd.edu/outreach/summer-reu.html",
+    "https://www.info.umd.edu/projects/reu-supplement-scc-irb-track-1-inclusive-public-transit-toolkit-to-assess-quality-of-service-across-socioeconomic-status-in-baltimore-city/",
+    "https://www.info.umd.edu/projects/reu-supplement-scc-irg-track-1-inclusive-public-transit-toolkit-to-assess-quality-of-service-across-socioeconomic-status-in-baltimore-city/",
+    "https://www.mdsg.umd.edu/reu",
+    "https://www.mdsg.umd.edu/reu/"
+   ]
+  },
   "umich.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
-   "markers": [],
+   "markers": [
+    "cib",
+    "cssoum",
+    "mced",
+    "msho",
+    "mshore",
+    "mspiced",
+    "ocl",
+    "picasso",
+    "siren"
+   ],
    "roots": [
     "https://cern-reu.physics.lsa.umich.edu/cern-reu-frequently-asked-questions",
-    "https://java.engin.umich.edu/ParisREU/"
+    "https://java.engin.umich.edu/ParisREU/",
+    "https://press.umich.edu/Books/S/Siren-Songs"
+   ]
+  },
+  "umn.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "agc",
+    "hccsg",
+    "paum",
+    "slwrcb"
+   ],
+   "roots": [
+    "https://cse.umn.edu/college/collegiate-life/undergraduate-research-experiences",
+    "https://cse.umn.edu/college/research/umn-research-experiences-undergraduates-reu-opportunities",
+    "https://environment.umn.edu/research/projects/sustainable-land-and-water-resources-research-experience-undergraduates-slawr-reu",
+    "https://experts.umn.edu/en/projects/reu-site-human-centered-computing-for-social-good/",
+    "https://experts.umn.edu/en/projects/reu-site-in-the-behavioral-and-cognitive-sciences-2/",
+    "https://experts.umn.edu/en/projects/reu-site-university-of-minnesota-mrsec-reu/",
+    "https://experts.umn.edu/en/projects/reu-studies-of-viscous-and-viscoelastic-potential-flows/",
+    "https://mrsec.umn.edu/ehr/REU/",
+    "https://mspurbanlter.umn.edu/education/research-experience-undergraduates",
+    "https://slawr.umn.edu/about-slawr-reu/"
    ]
   },
   "unc.edu": {
@@ -1334,6 +1962,29 @@
     "suroc"
    ],
    "roots": []
+  },
+  "und.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "ire",
+    "irec"
+   ],
+   "roots": [
+    "https://arts-sciences.und.edu/academics/chemistry/und-reu-irec/",
+    "https://med.und.edu/education-training/biomedical-sciences/reu/"
+   ]
+  },
+  "unf.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "cbofsfc"
+   ],
+   "roots": [
+    "https://scholars.unf.edu/en/projects/research-experiences-in-estuarine-science-for-undergraduates-at-m-6/",
+    "https://scholars.unf.edu/es/projects/reu-site-research-experiences-for-undergraduates-in-coastal-biolo-7/"
+   ]
   },
   "union.edu": {
    "checked": "2026-12-18",
@@ -1367,11 +2018,33 @@
    ],
    "roots": []
   },
+  "unm.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "debncd",
+    "paunm"
+   ],
+   "roots": []
+  },
   "unomaha.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
    "markers": [],
    "roots": []
+  },
+  "unt.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "cesthp",
+    "kblwve",
+    "mgair"
+   ],
+   "roots": [
+    "https://caiaa.unt.edu/reu/",
+    "https://cos.unt.edu/chemistry/nsf-reu-program/"
+   ]
   },
   "upenn.edu": {
    "checked": "2026-12-18",
@@ -1413,6 +2086,31 @@
     "https://www.usf.edu/marine-science/education/usf-making-waves-reu/"
    ]
   },
+  "usm.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "dldsbps",
+    "gcpe",
+    "pisf",
+    "sabonci"
+   ],
+   "roots": [
+    "https://www.usm.edu/biological-environmental-earth-sciences/reu-gulf-coastal-plain/"
+   ]
+  },
+  "usu.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "plantstem",
+    "sph"
+   ],
+   "roots": [
+    "https://aspire.usu.edu/aspire-reu-program-expanding-the-call-for-undergraduate-researchers/",
+    "https://aspire.usu.edu/dissemination_effort/research-experience-for-undergraduates-3/"
+   ]
+  },
   "uta.edu": {
    "checked": "2026-12-18",
    "crawl": "CC-MAIN-2026-51",
@@ -1433,6 +2131,21 @@
    "roots": [
     "https://cahsi.utep.edu/local-reu/",
     "https://cahsi.utep.edu/virtual-reu/"
+   ]
+  },
+  "utk.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "iaam",
+    "ireaamu",
+    "qao"
+   ],
+   "roots": [
+    "https://budget.utk.edu/research-experiences-for-undergraduates-reus/",
+    "https://camm.utk.edu/education-outreach/reu/",
+    "https://eeb.utk.edu/reu-fellowship-for-nora-dunkirk/",
+    "https://tickle.utk.edu/ise/research/research-experience-for-undergraduates/"
    ]
   },
   "utoledo.edu": {
@@ -1457,6 +2170,33 @@
     "https://www.utrgv.edu/railwaysafety/education/summer-exp/reu/",
     "https://www.utrgv.edu/smss-nsf-reu/"
    ]
+  },
+  "utsa.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "sfwairsm"
+   ],
+   "roots": [
+    "https://ceid.utsa.edu/kcastillo/fellows-reu/",
+    "https://ceid.utsa.edu/kcastillo/research-reu/",
+    "https://ceid.utsa.edu/kcastillo/reu_internships/",
+    "https://ceid.utsa.edu/reu/"
+   ]
+  },
+  "utulsa.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "met"
+   ],
+   "roots": []
+  },
+  "uwec.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [],
+   "roots": []
   },
   "uwstout.edu": {
    "checked": "2026-12-18",
@@ -1508,6 +2248,20 @@
    "roots": [
     "https://egr.vcu.edu/departments/biomedical-engineering/mechanobiology-reu/",
     "https://scholarscompass.vcu.edu/reu/"
+   ]
+  },
+  "vims.edu": {
+   "checked": "2026-12-18",
+   "crawl": "CC-MAIN-2026-51",
+   "markers": [
+    "cms",
+    "cmsvims",
+    "vims"
+   ],
+   "roots": [
+    "https://www.vims.edu/about/working_here/vims_ppds/",
+    "https://www.vims.edu/newsandevents/topstories/2022/new-students-arrive-at-vims.php",
+    "https://www.vims.edu/newsandevents/topstories/2026/vims-batten-launch-new-brand-identity.php"
    ]
   },
   "virginia.edu": {
@@ -2152,8 +2906,10 @@
    "v": 3
   },
   "marine environmental sciences consortium": {
-   "domain": "",
-   "retry_after": "2027-01-08"
+   "basis": "org_host_verified",
+   "domain": "disl.edu",
+   "host": "disl.edu",
+   "v": 3
   },
   "marist college": {
    "basis": "guess_verified",
@@ -2853,8 +3609,10 @@
    "host": "umbc.edu"
   },
   "university maryland college park": {
-   "domain": "",
-   "retry_after": "2027-01-08"
+   "basis": "org_host_verified",
+   "domain": "umd.edu",
+   "host": "umd.edu",
+   "v": 3
   },
   "university maryland eastern shore": {
    "basis": "org_host_verified",
@@ -10484,9 +11242,12 @@
    "hints": [],
    "institution": "Cleveland State University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "outcome": "confirmed",
+    "quote": "We\u2019re Funded! Introducing RE@CSU: A New NSF REU Site in Rehabilitation Engineering | Cleveland State University",
+    "url": "https://engineering.csuohio.edu/nrt/were-funded-introducing-recsu-new-nsf-reu-site-in-rehabilitation-engineering",
+    "v": 3
    },
    "org_host": "csuohio.edu",
    "state": "OH",
@@ -10499,9 +11260,10 @@
    "hints": [],
    "institution": "Virginia Commonwealth University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "vcu.edu",
    "state": "VA",
@@ -10514,9 +11276,10 @@
    "hints": [],
    "institution": "Iowa State University",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "iastate.edu",
    "state": "IA",
@@ -10529,9 +11292,10 @@
    "hints": [],
    "institution": "University of Maryland, College Park",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "umd.edu",
    "state": "MD",
@@ -10544,9 +11308,10 @@
    "hints": [],
    "institution": "Iowa State University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "iastate.edu",
    "state": "IA",
@@ -10559,9 +11324,10 @@
    "hints": [],
    "institution": "Texas A&M University",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "comp.tamu.edu",
    "state": "TX",
@@ -10574,9 +11340,10 @@
    "hints": [],
    "institution": "University of Alabama Tuscaloosa",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "eng.ua.edu",
    "state": "AL",
@@ -10607,9 +11374,10 @@
    "hints": [],
    "institution": "Carnegie Mellon University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "cs.cmu.edu",
    "state": "PA",
@@ -10623,10 +11391,11 @@
    "institution": "James Madison University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "confirmed",
     "quote": "The Department of Chemistry and Biochemistry at JMU hosts an REU site that integrates Deaf, hearing and sign language interpreting students in chemical research. This program is funded by the National Science Foundation Division of Chemistry ( CHE-2447503 ). Participants include Deaf and hard-of-hea",
-    "url": "https://www.jmu.edu/chemistry/research/reu/index.shtml"
+    "url": "https://www.jmu.edu/chemistry/research/reu/index.shtml",
+    "v": 3
    },
    "org_host": "jmu.edu",
    "state": "VA",
@@ -10639,9 +11408,10 @@
    "hints": [],
    "institution": "University of Florida",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ece.ufl.edu",
    "state": "FL",
@@ -10654,9 +11424,10 @@
    "hints": [],
    "institution": "West Virginia University Research Corporation",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "wvu.edu",
    "state": "WV",
@@ -10669,9 +11440,11 @@
    "hints": [],
    "institution": "University of Wisconsin-Madison",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "wisc.edu",
    "state": "WI",
@@ -10684,9 +11457,10 @@
    "hints": [],
    "institution": "Purdue University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "not_confirmed",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "purdue.edu",
    "state": "IN",
@@ -10699,9 +11473,10 @@
    "hints": [],
    "institution": "University of Tulsa",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "utulsa.edu",
    "state": "OK",
@@ -10714,9 +11489,10 @@
    "hints": [],
    "institution": "University of California-San Diego",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ucsd.edu",
    "state": "CA",
@@ -10729,9 +11505,16 @@
    "hints": [],
    "institution": "University of Colorado at Boulder",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "deadline": {
+     "date": "2027-01-24",
+     "quote": "All applications must be submitted by Sunday, January 24th, 2027 at 11:59 PM ET (9:59 PM MT) to be considered."
+    },
+    "outcome": "confirmed",
+    "quote": "Boulder Solar Alliance REU Program The University of Colorado Boulder invites undergraduates to apply for a paid summer research experience for highly motivated students interested in solar and space physics. Students will come to Boulder, Colorado for 10 weeks to work on a research project with a m",
+    "url": "https://lasp.colorado.edu/reu/",
+    "v": 3
    },
    "org_host": "colorado.edu",
    "state": "CO",
@@ -10744,9 +11527,10 @@
    "hints": [],
    "institution": "Indiana University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "iu.edu",
    "state": "IN",
@@ -10759,9 +11543,10 @@
    "hints": [],
    "institution": "Texas A&M University",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -10775,14 +11560,15 @@
    "institution": "New York Institute of Technology",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "deadline": {
      "date": "2026-02-24",
      "quote": "Application deadline : February 24, 2026"
     },
     "outcome": "confirmed",
     "quote": "Research on Computing and Engineering for Safe and Healthy Digital Environment",
-    "url": "https://www.nyit.edu/academics/engineering-and-computing-sciences/research/research-experiences-for-undergraduates-reu/"
+    "url": "https://www.nyit.edu/academics/engineering-and-computing-sciences/research/research-experiences-for-undergraduates-reu/",
+    "v": 3
    },
    "org_host": "nyit.edu",
    "state": "NY",
@@ -10795,9 +11581,10 @@
    "hints": [],
    "institution": "Auburn University",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "auburn.edu",
    "state": "AL",
@@ -10810,9 +11597,10 @@
    "hints": [],
    "institution": "University of Kansas Center for Research Inc",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ku.edu",
    "state": "KS",
@@ -10825,9 +11613,10 @@
    "hints": [],
    "institution": "Syracuse University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "syr.edu",
    "state": "NY",
@@ -10840,9 +11629,10 @@
    "hints": [],
    "institution": "Indiana University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "iu.edu",
    "state": "IN",
@@ -10855,9 +11645,10 @@
    "hints": [],
    "institution": "Texas A&M University Corpus Christi",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "robots_blocked",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "tamucc.edu",
    "state": "TX",
@@ -10870,9 +11661,10 @@
    "hints": [],
    "institution": "North Carolina State University",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ncsu.edu",
    "state": "NC",
@@ -10885,9 +11677,10 @@
    "hints": [],
    "institution": "CUNY New York City College of Technology",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "robots_blocked",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "citytech.cuny.edu",
    "state": "NY",
@@ -10900,9 +11693,11 @@
    "hints": [],
    "institution": "University of California-Santa Cruz",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "ucolick.org",
    "state": "CA",
@@ -10915,9 +11710,10 @@
    "hints": [],
    "institution": "University of Rochester",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "rochester.edu",
    "state": "NY",
@@ -10930,9 +11726,11 @@
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "engr.psu.edu",
    "state": "PA",
@@ -10945,9 +11743,10 @@
    "hints": [],
    "institution": "University of Mississippi",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "olemiss.edu",
    "state": "MS",
@@ -10960,9 +11759,10 @@
    "hints": [],
    "institution": "Rochester Institute of Tech",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "rit.edu",
    "state": "NY",
@@ -10975,9 +11775,10 @@
    "hints": [],
    "institution": "North Carolina State University",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ncsu.edu",
    "state": "NC",
@@ -10990,9 +11791,10 @@
    "hints": [],
    "institution": "Washington University",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "wustl.edu",
    "state": "MO",
@@ -11005,9 +11807,10 @@
    "hints": [],
    "institution": "University of California-Santa Cruz",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ucsc.edu",
    "state": "CA",
@@ -11020,9 +11823,10 @@
    "hints": [],
    "institution": "University of Minnesota-Twin Cities",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "umn.edu",
    "state": "MN",
@@ -11035,9 +11839,10 @@
    "hints": [],
    "institution": "University of Pittsburgh",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "pitt.edu",
    "state": "PA",
@@ -11050,9 +11855,10 @@
    "hints": [],
    "institution": "University of Delaware",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "udel.edu",
    "state": "DE",
@@ -11065,9 +11871,10 @@
    "hints": [],
    "institution": "Clemson University",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "clemson.edu",
    "state": "SC",
@@ -11080,9 +11887,10 @@
    "hints": [],
    "institution": "South Dakota School of Mines and Technology",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "sdsmt.edu",
    "state": "SD",
@@ -11095,9 +11903,10 @@
    "hints": [],
    "institution": "West Virginia University Research Corporation",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "vanderbilt.edu",
    "state": "WV",
@@ -11111,11 +11920,11 @@
    "institution": "Marshall University Research Corporation",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "confirmed",
     "quote": "REU: Undergraduate Research in Data Analytics (URDA)",
     "url": "https://www.marshall.edu/reu/",
-    "v": 2
+    "v": 3
    },
    "org_host": "marshall.edu",
    "state": "WV",
@@ -11128,9 +11937,10 @@
    "hints": [],
    "institution": "Auburn University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "auburn.edu",
    "state": "AL",
@@ -11143,9 +11953,12 @@
    "hints": [],
    "institution": "University of North Dakota Main Campus",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "outcome": "confirmed",
+    "quote": "Focus: Genes and the Environment",
+    "url": "https://med.und.edu/education-training/biomedical-sciences/reu/index.html",
+    "v": 3
    },
    "org_host": "med.und.edu",
    "state": "ND",
@@ -11159,10 +11972,11 @@
    "institution": "Southern Methodist University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "confirmed",
     "quote": "Advancing Data Science in the Public Interest",
-    "url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu"
+    "url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu",
+    "v": 3
    },
    "org_host": "smu.edu",
    "state": "TX",
@@ -11175,9 +11989,10 @@
    "hints": [],
    "institution": "Marine Environmental Sciences Consortium",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "disl.org",
    "state": "AL",
@@ -11190,9 +12005,10 @@
    "hints": [],
    "institution": "University of Southern Mississippi",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "usm.edu",
    "state": "MS",
@@ -11205,9 +12021,16 @@
    "hints": [],
    "institution": "The University of Texas Rio Grande Valley",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "deadline": {
+     "date": "2026-05-01",
+     "quote": "edu by the deadline MAY 1, 2026 (It has been extended)."
+    },
+    "outcome": "confirmed",
+    "quote": "AMCADS 2026-2028: Applied Mathematics and Computational and Data Science REU Program at UTRGV",
+    "url": "https://www.utrgv.edu/smss-nsf-reu/",
+    "v": 3
    },
    "org_host": "utrgv.edu",
    "state": "TX",
@@ -11220,9 +12043,12 @@
    "hints": [],
    "institution": "Gulf of Maine Research Institute",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "outcome": "confirmed",
+    "quote": "social science, science-of-learning, cognitive science, and interdisciplinary studies. Students then have the chance to work with their mentors to design and conduct an intensive 10-week independent research project. Projects often involve field sampling, laboratory experiments, data compilation and",
+    "url": "https://gmri.org/projects/research-experience-undergraduates/",
+    "v": 3
    },
    "org_host": "gmri.org",
    "state": "ME",
@@ -11235,11 +12061,10 @@
    "hints": [],
    "institution": "Cold Spring Harbor Laboratory",
    "official": {
-    "basis": "organiser_domain",
-    "checked_at": "2026-12-09",
-    "outcome": "confirmed",
-    "quote": "NSF funds a large number of research opportunities for undergraduate students through its REU Sites program. An REU Site consists of a group of ten or so undergraduates who work in the research programs of the host institution. Each student is associated with a specific research project, where he/sh",
-    "url": "https://www.cshl.edu/education/undergraduate-research-program/reu-program-alumni/"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "cshl.edu",
    "state": "NY",
@@ -11252,9 +12077,10 @@
    "hints": [],
    "institution": "Georgia Tech Research Corporation",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "gatech.edu",
    "state": "GA",
@@ -11267,9 +12093,11 @@
    "hints": [],
    "institution": "Gallaudet University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "gallaudet.edu",
    "state": "DC",
@@ -11282,9 +12110,11 @@
    "hints": [],
    "institution": "New York University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "nyu.edu",
    "state": "NY",
@@ -11297,9 +12127,10 @@
    "hints": [],
    "institution": "Regents of the University of Idaho",
    "official": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "uidaho.edu",
    "state": "ID",
@@ -11312,9 +12143,10 @@
    "hints": [],
    "institution": "University of Southern California",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "isi.edu",
    "state": "CA",
@@ -11327,9 +12159,16 @@
    "hints": [],
    "institution": "Mississippi State University",
    "official": {
-    "checked_at": "2026-12-09",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-08"
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "deadline": {
+     "date": "2027-02-15",
+     "quote": "Applications due: February 15, 2027, at 5:00 p."
+    },
+    "outcome": "confirmed",
+    "quote": "NSF-REU: Food, Energy, and Water Security \u2013 Summer 2027 | Department of Chemistry",
+    "url": "https://www.chemistry.msstate.edu/academics/undergraduate/reu",
+    "v": 3
    },
    "org_host": "chemistry.msstate.edu",
    "state": "MS",
@@ -11343,11 +12182,11 @@
    "institution": "The Ohio State University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "confirmed",
     "quote": "Summer 2025 \u2013 Physics REU Program | Department of Physics",
     "url": "https://physics.osu.edu/summer-2025-physics-reu-program",
-    "v": 2
+    "v": 3
    },
    "state": "OH",
    "title": "REU Site: Summer Research Experience in Physics at the Ohio State University"
@@ -11379,10 +12218,10 @@
    "hints": [],
    "institution": "University of Colorado at Boulder",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "colorado.edu",
    "state": "CO",
@@ -11395,10 +12234,16 @@
    "hints": [],
    "institution": "Tulane University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "deadline": {
+     "date": "2026-03-01",
+     "quote": "The application deadline is March 1, 2026."
+    },
+    "outcome": "confirmed",
+    "quote": "The Tulane Use-Inspired Research and Entrepreneurship Program (TURE) , based in the School of Science and Engineering and offered in partnership with the Tulane Innovation Institute, will provide a paid, 10-week summer experience that connects rigorous research with practical outcomes. Selected stud",
+    "url": "https://innovation.tulane.edu/new-nsf-reu-program-tulane-connects-undergraduate-research-and-entrepreneurship",
+    "v": 3
    },
    "org_host": "tulane.edu",
    "state": "LA",
@@ -11411,10 +12256,10 @@
    "hints": [],
    "institution": "University of California-Berkeley",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "berkeley.edu",
    "state": "CA",
@@ -11427,10 +12272,10 @@
    "hints": [],
    "institution": "University of Texas at San Antonio",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "utsa.edu",
    "state": "TX",
@@ -11443,10 +12288,10 @@
    "hints": [],
    "institution": "University of Wisconsin-Eau Claire",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "uwec.edu",
    "state": "WI",
@@ -11459,10 +12304,10 @@
    "hints": [],
    "institution": "Louisiana State University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "phys.lsu.edu",
    "state": "LA",
@@ -11476,11 +12321,11 @@
    "institution": "Black Hills State University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "confirmed",
     "quote": "Multidisciplinary Research at the Sanford Underground Research Facility",
     "url": "https://www.bhsu.edu/university-resources/research/reu.html",
-    "v": 2
+    "v": 3
    },
    "org_host": "bhsu.edu",
    "state": "SD",
@@ -11493,10 +12338,10 @@
    "hints": [],
    "institution": "University of Pittsburgh",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "pitt.edu",
    "state": "PA",
@@ -11509,10 +12354,10 @@
    "hints": [],
    "institution": "University of Virginia Main Campus",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "virginia.edu",
    "state": "VA",
@@ -11525,10 +12370,10 @@
    "hints": [],
    "institution": "Michigan Technological University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "mtu.edu",
    "state": "MI",
@@ -11541,10 +12386,16 @@
    "hints": [],
    "institution": "Louisiana State University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "deadline": {
+     "date": "2026-03-31",
+     "quote": "March 31, 2026 \u2013 Complete applications are due by this date (late applications will be accepted"
+    },
+    "outcome": "confirmed",
+    "quote": "Interdisciplinary Minors",
+    "url": "https://www.lsu.edu/eng/che/research/reu-program.php",
+    "v": 3
    },
    "org_host": "lsu.edu",
    "state": "LA",
@@ -11557,10 +12408,10 @@
    "hints": [],
    "institution": "University of Nebraska-Lincoln",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "unl.edu",
    "state": "NE",
@@ -11573,10 +12424,10 @@
    "hints": [],
    "institution": "University of South Carolina at Columbia",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "cse.sc.edu",
    "state": "SC",
@@ -11589,10 +12440,10 @@
    "hints": [],
    "institution": "North Carolina State University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "state": "NC",
    "title": "Collaborative Research: REU SITE: Nanoscale Detectives -- Elucidating the Structure and Dynamics of Hybrid Perovskite Systems"
@@ -11604,10 +12455,11 @@
    "hints": [],
    "institution": "University of North Carolina at Chapel Hill",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "unc.edu",
    "state": "NC",
@@ -11620,10 +12472,10 @@
    "hints": [],
    "institution": "Duke University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "duke.edu",
    "state": "NC",
@@ -11636,10 +12488,10 @@
    "hints": [],
    "institution": "University of North Texas",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "unt.edu",
    "state": "TX",
@@ -11652,10 +12504,10 @@
    "hints": [],
    "institution": "Syracuse University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "syr.edu",
    "state": "NY",
@@ -11668,10 +12520,10 @@
    "hints": [],
    "institution": "University of Kansas Center for Research Inc",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ku.edu",
    "state": "KS",
@@ -11684,10 +12536,11 @@
    "hints": [],
    "institution": "University of Illinois at Urbana-Champaign",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "illinois.edu",
    "state": "IL",
@@ -11700,10 +12553,10 @@
    "hints": [],
    "institution": "Texas A&M Engineering Experiment Station",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -11716,10 +12569,11 @@
    "hints": [],
    "institution": "Oklahoma State University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "okstate.edu",
    "state": "OK",
@@ -11732,10 +12586,10 @@
    "hints": [],
    "institution": "Texas State University - San Marcos",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "txstate.edu",
    "state": "TX",
@@ -11749,7 +12603,7 @@
    "institution": "University of Utah",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "deadline": {
      "date": "2027-02-15",
      "quote": "The application deadline for non-University of Utah students is February 15, 2027."
@@ -11757,7 +12611,7 @@
     "outcome": "confirmed",
     "quote": "Experimental and Computational Modeling of Materials and Bio-Molecular Systems",
     "url": "https://www.chemistry.utah.edu/research/reu/",
-    "v": 2
+    "v": 3
    },
    "org_host": "utah.edu",
    "state": "UT",
@@ -11770,10 +12624,10 @@
    "hints": [],
    "institution": "University of North Texas",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "unt.edu",
    "state": "TX",
@@ -11786,10 +12640,10 @@
    "hints": [],
    "institution": "Arizona State University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "asu.edu",
    "state": "AZ",
@@ -11802,10 +12656,10 @@
    "hints": [],
    "institution": "Oklahoma State University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "okstate.edu",
    "state": "OK",
@@ -11818,10 +12672,10 @@
    "hints": [],
    "institution": "Texas Tech University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ttu.edu",
    "state": "TX",
@@ -11834,10 +12688,10 @@
    "hints": [],
    "institution": "South Dakota School of Mines and Technology",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "sdsmt.edu",
    "state": "SD",
@@ -11850,10 +12704,10 @@
    "hints": [],
    "institution": "Texas A&M Engineering Experiment Station",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -11866,10 +12720,10 @@
    "hints": [],
    "institution": "University of California-Irvine",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "uci.edu",
    "state": "CA",
@@ -11883,7 +12737,7 @@
    "institution": "University of Texas at Austin",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "deadline": {
      "date": "2027-04-01",
      "quote": "gov, search for the Cyberinfrastructure (CI) Research for Societal Advancement REU opportunity, and apply before April 1, 2027 at 11:59 pm Eastern ."
@@ -11891,7 +12745,7 @@
     "outcome": "confirmed",
     "quote": "Cyberinfrastructure Research for Societal Advancement | June 1st - August 3rd, 2027",
     "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
-    "v": 2
+    "v": 3
    },
    "org_host": "tacc.utexas.edu",
    "state": "TX",
@@ -11904,10 +12758,16 @@
    "hints": [],
    "institution": "Auburn University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "deadline": {
+     "date": "2027-02-05",
+     "quote": "Application Deadline: February 5, 2027"
+    },
+    "outcome": "confirmed",
+    "quote": "REU: Bioprocessing for Conversion of Waste into Products of Value",
+    "url": "https://www.eng.auburn.edu/bsen/academics/undergrad/reu.html",
+    "v": 3
    },
    "org_host": "auburn.edu",
    "state": "AL",
@@ -11921,11 +12781,11 @@
    "institution": "SETI Institute",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "confirmed",
     "quote": "Life in the Universe \u2013Astronomy, Astrobiology, and Planetary Science at the SETI Institute",
     "url": "https://www.seti.org/education/reu/",
-    "v": 2
+    "v": 3
    },
    "org_host": "seti.org",
    "state": "CA",
@@ -11938,10 +12798,10 @@
    "hints": [],
    "institution": "University of Hawaii",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "hawaii.edu",
    "state": "HI",
@@ -11954,10 +12814,10 @@
    "hints": [],
    "institution": "Texas A&M AgriLife Research",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -11970,10 +12830,10 @@
    "hints": [],
    "institution": "Colorado State University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "engr.colostate.edu",
    "state": "CO",
@@ -11986,10 +12846,10 @@
    "hints": [],
    "institution": "North Carolina State University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ncsu.edu",
    "state": "NC",
@@ -12002,10 +12862,11 @@
    "hints": [],
    "institution": "University of North Florida",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "unf.edu",
    "state": "FL",
@@ -12018,10 +12879,11 @@
    "hints": [],
    "institution": "Johns Hopkins University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "jhu.edu",
    "state": "MD",
@@ -12034,10 +12896,10 @@
    "hints": [],
    "institution": "Rutgers University Newark",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "rutgers.edu",
    "state": "NJ",
@@ -12050,10 +12912,10 @@
    "hints": [],
    "institution": "University of Washington",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "uw.edu",
    "state": "WA",
@@ -12085,10 +12947,10 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Ann Arbor",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -12101,10 +12963,10 @@
    "hints": [],
    "institution": "University of Kentucky Research Foundation",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "engr.uky.edu",
    "state": "KY",
@@ -12117,10 +12979,11 @@
    "hints": [],
    "institution": "Mount Desert Island Biological Laboratory",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "mdibl.org",
    "state": "ME",
@@ -12133,10 +12996,10 @@
    "hints": [],
    "institution": "University of Memphis",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "memphis.edu",
    "state": "TN",
@@ -12149,10 +13012,10 @@
    "hints": [],
    "institution": "College of William & Mary Virginia Institute of Marine Science",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "vims.edu",
    "state": "VA",
@@ -12165,10 +13028,10 @@
    "hints": [],
    "institution": "University of California-Berkeley",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "astro.berkeley.edu",
    "state": "CA",
@@ -12181,10 +13044,12 @@
    "hints": [],
    "institution": "California Institute of Technology",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "outcome": "confirmed",
+    "quote": "The U.S. National Science Foundation Laser Interferometer Gravitational-wave Observatory (NSF LIGO) Laboratory offers two student research/internship programs: Caltech's SURF program, open to students from any university; and MIT's UROP program, for students from MIT and Wellesley College.",
+    "url": "https://www.ligo.caltech.edu/LA/page/reu-undergraduate-internships",
+    "v": 3
    },
    "org_host": "caltech.edu",
    "state": "CA",
@@ -12197,10 +13062,10 @@
    "hints": [],
    "institution": "Trustees of Boston University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "bu.edu",
    "state": "MA",
@@ -12213,10 +13078,10 @@
    "hints": [],
    "institution": "LSU New Orleans",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "uno.edu",
    "state": "LA",
@@ -12229,10 +13094,11 @@
    "hints": [],
    "institution": "Princeton University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "princeton.edu",
    "state": "NJ",
@@ -12246,11 +13112,11 @@
    "institution": "Duke University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "confirmed",
     "quote": "Research Experience for Undergraduates in Nuclear and Particle Physics at TUNL and Duke University | Triangle Universities Nuclear Laboratory",
     "url": "https://tunl.duke.edu/education/reu",
-    "v": 2
+    "v": 3
    },
    "org_host": "tunl.duke.edu",
    "state": "NC",
@@ -12263,10 +13129,10 @@
    "hints": [],
    "institution": "University of Washington",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "uw.edu",
    "state": "WA",
@@ -12279,10 +13145,10 @@
    "hints": [],
    "institution": "University of Washington",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "uw.edu",
    "state": "WA",
@@ -12296,7 +13162,7 @@
    "institution": "University of Arkansas",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "deadline": {
      "date": "2027-02-15",
      "quote": "Application Deadline: February 15, 2027"
@@ -12304,7 +13170,7 @@
     "outcome": "confirmed",
     "quote": "REU Program | Physics | University of Arkansas",
     "url": "https://physics.uark.edu/undergraduate/reu-program/",
-    "v": 2
+    "v": 3
    },
    "org_host": "uark.edu",
    "state": "AR",
@@ -12317,10 +13183,10 @@
    "hints": [],
    "institution": "Macalester College",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "macalester.edu",
    "state": "MN",
@@ -12333,10 +13199,10 @@
    "hints": [],
    "institution": "Tufts University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "tufts.edu",
    "state": "MA",
@@ -12349,10 +13215,10 @@
    "hints": [],
    "institution": "Tufts University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "tufts.edu",
    "state": "MA",
@@ -12365,10 +13231,11 @@
    "hints": [],
    "institution": "University of North Carolina at Chapel Hill",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "unc.edu",
    "state": "NC",
@@ -12381,10 +13248,10 @@
    "hints": [],
    "institution": "University of Mississippi",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "olemiss.edu",
    "state": "MS",
@@ -12397,10 +13264,11 @@
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "psu.edu",
    "state": "PA",
@@ -12413,10 +13281,10 @@
    "hints": [],
    "institution": "Rochester Institute of Tech",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "rit.edu",
    "state": "NY",
@@ -12429,10 +13297,10 @@
    "hints": [],
    "institution": "Baylor University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "baylor.edu",
    "state": "TX",
@@ -12445,10 +13313,11 @@
    "hints": [],
    "institution": "University of Oklahoma Norman Campus",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "ou.edu",
    "state": "OK",
@@ -12461,10 +13330,10 @@
    "hints": [],
    "institution": "Michigan State University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "msu.edu",
    "state": "MI",
@@ -12477,10 +13346,10 @@
    "hints": [],
    "institution": "Iowa State University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "iastate.edu",
    "state": "IA",
@@ -12493,10 +13362,10 @@
    "hints": [],
    "institution": "Grand Valley State University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "gvsu.edu",
    "state": "MI",
@@ -12509,10 +13378,10 @@
    "hints": [],
    "institution": "Bowie State University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "bowiestate.edu",
    "state": "MD",
@@ -12525,10 +13394,10 @@
    "hints": [],
    "institution": "Rochester Institute of Tech",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "rit.edu",
    "state": "NY",
@@ -12541,10 +13410,10 @@
    "hints": [],
    "institution": "University of South Carolina at Columbia",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "engr.sc.edu",
    "state": "SC",
@@ -12557,10 +13426,10 @@
    "hints": [],
    "institution": "University of Nebraska-Lincoln",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "unl.edu",
    "state": "NE",
@@ -12573,10 +13442,10 @@
    "hints": [],
    "institution": "University of Texas at El Paso",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "utep.edu",
    "state": "TX",
@@ -12590,7 +13459,7 @@
    "institution": "Washington University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "deadline": {
      "date": "2026-02-28",
      "quote": "Application deadline: February 28th, 2026"
@@ -12598,7 +13467,7 @@
     "outcome": "confirmed",
     "quote": "Artificial Intelligence in Modern Physics Research",
     "url": "https://physics.washu.edu/reu",
-    "v": 2
+    "v": 3
    },
    "org_host": "wustl.edu",
    "state": "MO",
@@ -12611,10 +13480,12 @@
    "hints": [],
    "institution": "East Carolina University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "outcome": "confirmed",
+    "quote": "Coastal Resilience Across Communities (C2C) Communities and coastlines are under threat from diverse hazards, such as extreme weather, shoreline change, and population growth. This is your chance to join an interdisciplinary team addressing these challenges through unique multi-institution Research",
+    "url": "https://coastal.ecu.edu/reu/",
+    "v": 3
    },
    "org_host": "ecu.edu",
    "state": "NC",
@@ -12627,10 +13498,10 @@
    "hints": [],
    "institution": "University of Central Oklahoma",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "uco.edu",
    "state": "OK",
@@ -12643,10 +13514,10 @@
    "hints": [],
    "institution": "Pepperdine University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "pepperdine.edu",
    "state": "CA",
@@ -12660,11 +13531,11 @@
    "institution": "University of Tennessee Chattanooga",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "confirmed",
     "quote": "ICompBio is a 10-week, paid research experience for UTC undergraduates in interdisciplinary computational biology. Learn more now!",
     "url": "https://www.utc.edu/engineering-and-computer-science/programs/undergraduate-programs/computer-science-and-engineering/research/icompbio-reu",
-    "v": 2
+    "v": 3
    },
    "org_host": "utc.edu",
    "state": "TN",
@@ -12677,10 +13548,10 @@
    "hints": [],
    "institution": "University of Hawaii",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "hawaii.edu",
    "state": "HI",
@@ -12693,10 +13564,10 @@
    "hints": [],
    "institution": "Texas A&M University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -12709,10 +13580,10 @@
    "hints": [],
    "institution": "Marquette University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "marquette.edu",
    "state": "WI",
@@ -12725,10 +13596,10 @@
    "hints": [],
    "institution": "Kansas State University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "robots_blocked",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ksu.edu",
    "state": "KS",
@@ -12741,10 +13612,11 @@
    "hints": [],
    "institution": "University of Illinois at Urbana-Champaign",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "illinois.edu",
    "state": "IL",
@@ -12757,10 +13629,10 @@
    "hints": [],
    "institution": "University of Nevada Las Vegas",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "unlv.edu",
    "state": "NV",
@@ -12773,10 +13645,10 @@
    "hints": [],
    "institution": "University of Arizona",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "arizona.edu",
    "state": "AZ",
@@ -12789,10 +13661,10 @@
    "hints": [],
    "institution": "University of New Mexico",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "unm.edu",
    "state": "NM",
@@ -12805,10 +13677,10 @@
    "hints": [],
    "institution": "University of California-Berkeley",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "berkeley.edu",
    "state": "CA",
@@ -12821,10 +13693,10 @@
    "hints": [],
    "institution": "CUNY Queensborough Community College",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "robots_blocked",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "qcc.cuny.edu",
    "state": "NY",
@@ -12837,10 +13709,10 @@
    "hints": [],
    "institution": "University of Tennessee Knoxville",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "utk.edu",
    "state": "TN",
@@ -12871,10 +13743,10 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Dearborn",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -12888,11 +13760,11 @@
    "institution": "University of Georgia Research Foundation Inc",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "confirmed",
     "quote": "The University of Georgia\u2019s Nanotechnology and Biomedicine Research Experiences for Undergraduates proggram offers students from across the U.S. an interdisciplinary research experience at the interface of these two exciting fields. The ten-week [\u2026]",
     "url": "https://engineering.uga.edu/research/undergraduate-research-opportunities/nanotechnology-biomedicine-reu/",
-    "v": 2
+    "v": 3
    },
    "org_host": "uga.edu",
    "state": "GA",
@@ -12905,10 +13777,10 @@
    "hints": [],
    "institution": "Miami University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "miamioh.edu",
    "state": "OH",
@@ -12921,10 +13793,10 @@
    "hints": [],
    "institution": "University of Missouri-Columbia",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "umsystem.edu",
    "state": "MO",
@@ -12937,10 +13809,10 @@
    "hints": [],
    "institution": "Rochester Institute of Tech",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "rit.edu",
    "state": "NY",
@@ -12953,10 +13825,10 @@
    "hints": [],
    "institution": "University of Louisville Research Foundation Inc",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "louisville.edu",
    "state": "KY",
@@ -12969,10 +13841,10 @@
    "hints": [],
    "institution": "University of Nebraska-Lincoln",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "unl.edu",
    "state": "NE",
@@ -13003,10 +13875,10 @@
    "hints": [],
    "institution": "University of Missouri-Columbia",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "missouri.edu",
    "state": "MO",
@@ -13039,10 +13911,10 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Ann Arbor",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -13055,10 +13927,10 @@
    "hints": [],
    "institution": "The University of Central Florida Board of Trustees",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "ucf.edu",
    "state": "FL",
@@ -13071,10 +13943,10 @@
    "hints": [],
    "institution": "The Ohio State University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "chemistry.ohio-state.edu",
    "state": "OH",
@@ -13087,10 +13959,10 @@
    "hints": [],
    "institution": "Old Dominion University Research Foundation",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "cs.odu.edu",
    "state": "VA",
@@ -13123,10 +13995,10 @@
    "hints": [],
    "institution": "University of Missouri-Columbia",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "missouri.edu",
    "state": "MO",
@@ -13139,10 +14011,10 @@
    "hints": [],
    "institution": "The Ohio State University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "robots_blocked",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "osu.edu",
    "state": "OH",
@@ -13155,10 +14027,10 @@
    "hints": [],
    "institution": "William Marsh Rice University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "rice.edu",
    "state": "TX",
@@ -13171,10 +14043,10 @@
    "hints": [],
    "institution": "University of South Florida",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "usf.edu",
    "state": "FL",
@@ -13187,10 +14059,10 @@
    "hints": [],
    "institution": "Missouri State University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "missouristate.edu",
    "state": "MO",
@@ -13203,10 +14075,16 @@
    "hints": [],
    "institution": "Embry-Riddle Aeronautical University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "deadline": {
+     "date": "2027-01-24",
+     "quote": "Application Deadline: January 24, 2027"
+    },
+    "outcome": "confirmed",
+    "quote": "Apply for the Agile AI Research for Safety-Critical Systems",
+    "url": "https://erau.edu/research-and-innovation/undergraduate-research/research-experiences-for-undergraduates",
+    "v": 3
    },
    "org_host": "erau.edu",
    "state": "FL",
@@ -13219,10 +14097,10 @@
    "hints": [],
    "institution": "Morgan State University",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "morgan.edu",
    "state": "MD",
@@ -13253,10 +14131,10 @@
    "hints": [],
    "institution": "Jackson Laboratory",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "jax.org",
    "state": "ME",
@@ -13289,10 +14167,10 @@
    "hints": [],
    "institution": "University of California-Los Angeles",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "math.ucla.edu",
    "state": "CA",
@@ -13305,10 +14183,10 @@
    "hints": [],
    "institution": "University of Notre Dame",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "nd.edu",
    "state": "IN",
@@ -13321,10 +14199,10 @@
    "hints": [],
    "institution": "University of Arizona",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "arizona.edu",
    "state": "AZ",
@@ -13337,10 +14215,10 @@
    "hints": [],
    "institution": "University of Georgia Research Foundation Inc",
    "official": {
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "uga.edu",
    "state": "GA",
@@ -13353,10 +14231,16 @@
    "hints": [],
    "institution": "University of North Texas",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "deadline": {
+     "date": "2025-03-21",
+     "quote": "Deadline: Please submit the application form by March 21st, 2025."
+    },
+    "outcome": "confirmed",
+    "quote": "from May 19 to July 25, 2025 titled \" Beyond Language: Training to Create and Share Vector Embeddings across Applications \". The goal of this REU is to teach students how to build modern Artificial Intelligence",
+    "url": "https://caiaa.unt.edu/reu/",
+    "v": 3
    },
    "org_host": "unt.edu",
    "state": "TX",
@@ -13369,10 +14253,12 @@
    "hints": [],
    "institution": "Clarkson University",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-18",
+    "outcome": "confirmed",
+    "quote": "The Aquatic Science, Engineering, and Technology (ASET) Research Experiences for Undergraduates (REU) program (ASET-REU) is a 10-week program and immersive research experience exposing ten (10) undergraduates per year to authentic aquatic research.",
+    "url": "https://www.clarkson.edu/index%2ephp/academics/research/research-experience-undergraduate-students/aset-research-experience-undergrads-reu",
+    "v": 3
    },
    "org_host": "clarkson.edu",
    "state": "NY",
@@ -13385,10 +14271,10 @@
    "hints": [],
    "institution": "University of Pennsylvania",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "sas.upenn.edu",
    "state": "PA",
@@ -13401,10 +14287,11 @@
    "hints": [],
    "institution": "University of Oklahoma Norman Campus",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-19",
+    "v": 3
    },
    "org_host": "ou.edu",
    "state": "OK",
@@ -13417,10 +14304,10 @@
    "hints": [],
    "institution": "University of Akron",
    "official": {
-    "checked_at": "2026-12-16",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-15",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "uakron.edu",
    "state": "OH",
@@ -13434,11 +14321,11 @@
    "institution": "Xavier University of Louisiana",
    "official": {
     "basis": "award_on_page",
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-18",
     "outcome": "confirmed",
     "quote": "This program is supported by the National Science Foundation under Grant No. 2548244.",
     "url": "https://www.xula.edu/reu/",
-    "v": 2
+    "v": 3
    },
    "org_host": "xula.edu",
    "state": "LA",
@@ -14021,11 +14908,10 @@
    ],
    "institution": "Utah State University",
    "official": {
-    "checked_at": "2026-12-16",
-    "fail_count": 1,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-17",
-    "v": 2
+    "checked_at": "2026-12-18",
+    "outcome": "not_confirmed",
+    "retry_after": "2027-01-17",
+    "v": 3
    },
    "org_host": "usu.edu",
    "state": "UT",
@@ -14284,6 +15170,13 @@
     "https://biology.brown.edu/research/undergraduate-research/undergraduate-research-and-teaching-awards"
    ]
   },
+  "biology.ku.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://kubiology.ku.edu/reu-guide",
+    "https://kubiology.ku.edu/undergraduate-research"
+   ]
+  },
   "biology.missouri.edu": {
    "checked": "2026-12-17",
    "urls": [
@@ -14429,6 +15322,13 @@
     "https://www.furman.edu/academics/chemistry/research/nsf-reu-program/"
    ]
   },
+  "chemistry.msstate.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://www.chemistry.msstate.edu/academics/undergraduate/research",
+    "https://www.chemistry.msstate.edu/academics/undergraduate/reu"
+   ]
+  },
   "chemistry.osu.edu": {
    "checked": "2026-12-16",
    "urls": [
@@ -14536,11 +15436,222 @@
     "https://www.cs.iastate.edu/undergraduate-program/past-research-projects"
    ]
   },
+  "cs.illinois.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://siebelschool.illinois.edu/Undergraduate-Research-Opportunities-Open-House",
+    "https://siebelschool.illinois.edu/about/awards/undergraduate-scholarships-awards/snap-research-scholarship",
+    "https://siebelschool.illinois.edu/research/undergraduate-research",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/DRP",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/csargs",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/srp",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/srp/SRP-Lunch-Learn",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/srp/participants",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/64180",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86814",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86815",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86816",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86827",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86829",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86830",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86831",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86833",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86834",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86835",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86836",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86837",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86839",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86841",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86842",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86843",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86844",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86845",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86846",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86847",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/86850",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/87021",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/87023",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/87024",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/87026",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/87028",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/87029",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/87030",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/87032",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Aja-Phan",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Arthur-Barreto",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Bess-Hagan",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Daniel-Feng",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Eben-Lee",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Emma-Kassem",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Erie-Berri",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Huiyao-Liang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Jennifer-Xia",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Jiaqi",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Jo\u00e3o",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Keisha-Kaba",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Keshav-Gandhi",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Lorran-Caetano",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Michelle-Ru",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Mrigank-Pawagi",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Nandika-Vuyyuri",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Qingzhi-Chen",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Reginald-Chen",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Richard-Fang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Sarah-Dowden",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Shiv-Trivedi",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Soham-Joshi",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Tanvika-Boyineni",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Victor-Assis",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/XinyuWu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/Yoshee-Jain",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/abdurrahman-gurbuz",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/aganze-mihigo",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ahmad-dinkins",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ajay-tatachar",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/alice-fang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/alice-wang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ana-elissa-cabrera",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ananth-koppol",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/anna-ding",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/arnaldo-rios-roman",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ayush-sarkar",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ayush-varma",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/becky-blake",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ben-clarage",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/benjamin-chang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/benjamin-nguyen",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/beth-fineberg",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/bhumika-chopra",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/blair-wang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/carmen-araujo",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/cayla-risinger",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/chuxuan-hu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/cody-wang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/daim-armaghan",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/daniel-gu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/danyu-sun",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/dayo-lawal",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/dhruv-sirsikar",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/dipro-ray",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/drshika-asher",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/elaina-wittmer",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/emirhan-bayar",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/eren-polat",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/firmiana-wang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/furkan-genc",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/garima-sharma",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/gauransh-tandon",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/guanhua-li",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/haihley-connors",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/hanyin-shao",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/harsh-deep",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/hector-cruz-santiago",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/heesoo-yang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/hend-abdelfattah",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/henry-che",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ho-chung-en",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/howie-liu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/jae-lee",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/jay-huang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/jeeva-selvam",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/jeffrey-liu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/jerry-yang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/jesse-zhong",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/jessica-mack",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/jiaqi-cheng",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/jose-carrillo",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/joseph-sieger",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/josh-ascher",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/junfeng-lin",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/kaiyao-ke",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ke-xu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/kunle-li",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/laxaviera-elphage",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/liam-ocarroll",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/lucas-flygare",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/manami-mondal",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/manasi-abhyankar",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/mary-cook",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/matt-brunton",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/matthew-rizen",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/maya-gupta",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/mayank-hirani",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/medha-patil",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/mia-erdenebileg",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/mihir-bafna",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/mike-qin",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/mohammed-mahbub",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/muhammet-cihangeri",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/mustafa-kose",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/nikhil-agarwal",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/nikhil-richard",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/nitish-poddar",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/noufele-emmanuel",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/nupoor-gandhi",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/olivia-figueira",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/palak-kotwani",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/peilin-rao",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/pradyumna-shome",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/qikai-yang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ramya-ramalingam",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/reed-oei",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/revan-ji",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/richard-bi",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/riki-terada",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/rizhao-qiu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ruikang-zhao",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ruoyi-feng",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ryan-rong",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/sanjay-kale",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/selim-kuzucu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/shanduojiao-jiang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/sherry-li",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/sicong-zhang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/smarak-pattnaik",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/sneh-pandya",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/stephen-fang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/sukrit-patwardhan",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/suleyman-ates",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/sushmita-azad",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/tavie-kittredge",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/taylor-levinson",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/tianfan-xu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/tianhao-yu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/tingrui-guan",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/trusha-talati",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/wei-shen",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/weon-na",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/wesley-ecoiffier",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/will-foster",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/xianghe-xu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/xiaoying-zhu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/xinhe-xu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/xinyu-liu",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/xinyue-li",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/xuehao-wang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/yash-nair",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/yifan-lin",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/yifan-ye",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/yihan-zhang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/yitao-meng",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/yiwei-yang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/yixiao-sun",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/yueyi-shen",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/yung-wen-huang",
+    "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/yuxin-wang"
+   ]
+  },
   "cs.purdue.edu": {
    "checked": "2026-12-18",
    "urls": [
     "https://www.cs.purdue.edu/student-experience/undergraduate-research.html",
     "https://www.cs.purdue.edu/undergraduate/undergraduate-research.html"
+   ]
+  },
+  "cs.rochester.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://www.cs.rochester.edu/undergraduate/academic_resources/undergrad_research.html"
    ]
   },
   "cs.ua.edu": {
@@ -14688,6 +15799,12 @@
     "https://cse.washu.edu/academics/undergraduate/undergraduate-research.html"
    ]
   },
+  "ece.ufl.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://ece.ufl.edu/academics/undergraduate/experiential-learning/undergraduate-research/"
+   ]
+  },
   "eng.auburn.edu": {
    "checked": "2026-12-18",
    "urls": [
@@ -14822,6 +15939,19 @@
     "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world/projects"
    ]
   },
+  "engineering.pitt.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://www.engineering.pitt.edu/departments/bioengineering/programs/undergraduate/research/",
+    "https://www.engineering.pitt.edu/departments/chemical-petroleum/undergraduate/Students/research/",
+    "https://www.engineering.pitt.edu/departments/electrical-computer/undergraduate/research/",
+    "https://www.engineering.pitt.edu/departments/mems/undergraduate/projects--research/",
+    "https://www.engineering.pitt.edu/research/office-of-research/undergraduate-research-opportunities/",
+    "https://www.engineering.pitt.edu/subsites/Labs/epsg/epsg/research-team/student-profiles/undergraduate-student-researchers/emma-raszmann/",
+    "https://www.engineering.pitt.edu/subsites/Labs/epsg/epsg/research-team/student-profiles/undergraduate-student-researchers/sara-pike/",
+    "https://www.engineering.pitt.edu/subsites/Labs/epsg/epsg/research-team/student-profiles/undergraduate-student-researchers/stephanie-cortes/"
+   ]
+  },
   "engineering.rice.edu": {
    "checked": "2026-12-16",
    "urls": [
@@ -14945,6 +16075,21 @@
    "checked": "2026-12-18",
    "urls": [
     "https://ict.usc.edu/reu/"
+   ]
+  },
+  "med.und.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://med.und.edu/education-training/biomedical-sciences/reu/aspet-application.html",
+    "https://med.und.edu/education-training/biomedical-sciences/reu/aspet-research.html",
+    "https://med.und.edu/education-training/biomedical-sciences/reu/aspet.html",
+    "https://med.und.edu/education-training/biomedical-sciences/reu/biorets.html",
+    "https://med.und.edu/education-training/biomedical-sciences/reu/index.html",
+    "https://med.und.edu/education-training/biomedical-sciences/reu/researchers.html",
+    "https://med.und.edu/education-training/biomedical-sciences/reu/reu-application.html",
+    "https://med.und.edu/education-training/biomedical-sciences/reu/reu-resources.html",
+    "https://med.und.edu/education-training/biomedical-sciences/undergraduate-research-opportunities.html",
+    "https://med.und.edu/education-training/pathology/inbre/undergraduate-research.html"
    ]
   },
   "mse.ucf.edu": {
@@ -15128,6 +16273,13 @@
     "undergraduate/research-experience.html"
    ]
   },
+  "psychology.gatech.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "http://default/undergraduate-research-presentations",
+    "http://default/undergraduate/research-assistantship"
+   ]
+  },
   "psychology.osu.edu": {
    "checked": "2026-12-17",
    "urls": [
@@ -15287,6 +16439,16 @@
     "https://collegeofidaho.edu/academics/undergrad/high-impact-practices/research/"
    ]
   },
+  "www.cshl.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://www.cshl.edu/archives/institutional-collections/undergraduate-research-program-urps/",
+    "https://www.cshl.edu/education/undergraduate-research-program/",
+    "https://www.cshl.edu/education/undergraduate-research-program/urp-student-perspectives/",
+    "https://www.cshl.edu/labdish/realizing-a-dream-how-a-program-for-undergraduates-placed-me-at-the-center-of-crispr-research/",
+    "https://www.cshl.edu/national-science-foundation-sponsored-curenet-and-cshl-team-to-improve-undergrad-research-in-biology/"
+   ]
+  },
   "www.csumb.edu": {
    "checked": "2026-12-17",
    "urls": [
@@ -15306,6 +16468,14 @@
     "https://www.csusb.edu/student-research/sccur-southern-california-conference-undergraduate-research",
     "https://www.csusb.edu/student-research/students/mellon-mays-undergraduate-fellowship",
     "https://www.csusb.edu/student-research/students/undergraduate-research-training-initiative-student-enhancement-u-rise"
+   ]
+  },
+  "www.disl.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://www.disl.edu/university-programs/nsf-reu/",
+    "https://www.disl.edu/university-programs/nsf-reu/former-reus/",
+    "https://www.disl.edu/university-programs/nsf-reu/mentors/"
    ]
   },
   "www.emory.edu": {
@@ -15346,6 +16516,12 @@
     "https://www.gatech.edu/offices-and-departments/root-academic-engagement-programs-undergraduate-research",
     "https://www.gatech.edu/offices-and-departments/root-undergraduate-education-office-undergraduate-research",
     "https://www.gatech.edu/offices-and-departments/root-undergraduate-research"
+   ]
+  },
+  "www.gmri.org": {
+   "checked": "2026-12-18",
+   "urls": [
+    "http://gmri.org/projects/research-experience-undergraduates/"
    ]
   },
   "www.hws.edu": {
@@ -15600,6 +16776,16 @@
     "https://www.marquette.edu/psychology/annual-undergraduate-psychology-research-symposium.php",
     "https://www.marquette.edu/social-cultural-sciences/research-undergraduate.php",
     "https://www.marquette.edu/urban-research-teaching-outreach/undergraduate-research.php"
+   ]
+  },
+  "www.mdibl.org": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://mdibl.org/education/fellowships-training/reu-summer-fellowship-faqs/",
+    "https://mdibl.org/education/fellowships-training/reu-summer-fellowships/",
+    "https://mdibl.org/heres-why-zoe-pursued-an-reu-at-mdibl/",
+    "https://mdibl.org/media-tags/reu/",
+    "https://mdibl.org/zoe-reflects-on-her-reu/"
    ]
   },
   "www.memphis.edu": {
@@ -16593,6 +17779,12 @@
     "https://www.utpb.edu/university-offices/research-and-sponsored-programs/undergraduate-research/index",
     "https://www.utpb.edu/university-offices/research-and-sponsored-programs/undergraduate-research/past-ug-student-research",
     "https://www.utpb.edu/university-offices/research-and-sponsored-programs/undergraduate-research/recipients"
+   ]
+  },
+  "www.utulsa.edu": {
+   "checked": "2026-12-18",
+   "urls": [
+    "https://utulsa.edu/academics/health-natural-sciences/opportunities/ochns-research/chemistry-biochemistry/chemistry-summer-undergraduate-research-program/"
    ]
   },
   "www.uwstout.edu": {
