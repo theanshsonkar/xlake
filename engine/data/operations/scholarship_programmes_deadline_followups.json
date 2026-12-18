@@ -3882,10 +3882,10 @@
  },
  "scholarship-unc-schol": {
   "outcome": "blocked",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-18",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "scholarship-undergraduate-engineering-merit-scholarship": {
   "outcome": "not_found",
@@ -4472,6 +4472,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "scholarships-bench-www-amii-ca-3a78e3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
  "scholarships-bench-www-apiascholars-org-518b9f": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -4576,6 +4582,12 @@
   "retry_after": "2026-12-10",
   "method": 2,
   "url": "https://www.lse.ac.uk/study-at-lse/Graduate/fees-and-funding/pgt-application-overview"
+ },
+ "scholarships-bench-www-myscheme-gov-in-6d9121": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
  },
  "scholarships-bench-www-nasa-gov-a6d71a": {
   "outcome": "not_found",

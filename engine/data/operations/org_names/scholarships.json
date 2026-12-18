@@ -322,6 +322,41 @@
    "state": "named",
    "url": "https://www.finneganfoundation.org/"
   },
+  "frontera-portal.tacc.utexas.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://cdn.jsdelivr.net/gh/TACC/Core-CMS-Custom@v1/frontera_assets/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://frontera-portal.tacc.utexas.edu/"
+  },
+  "fsf.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://www.fsf.org/"
+  },
+  "fulbright.ca": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.fulbright.ca/apple-touch-icon.png"
+   },
+   "name": "Fulbright Canada",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.fulbright.ca/"
+  },
   "fulbright.org.au": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -352,6 +387,75 @@
    "state": "named",
    "url": "https://www.gatescambridge.org/"
   },
+  "geeksforgeeks.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 556,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20200817185016/gfg_complete_logo_2x-min.png"
+   },
+   "name": "GeeksforGeeks",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.geeksforgeeks.org/"
+  },
+  "gemfellowship.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1250,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.gemfellowship.org/wp-content/themes/gemfellowship/images/gem-logo-color-01.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.gemfellowship.org/"
+  },
+  "gfsd.onlineapplications.net": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 2400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://gfsd.onlineapplications.net/imglib/20200828141039_computerbackground.jpg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://gfsd.onlineapplications.net/applications/"
+  },
+  "govforamerica.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/6528636dd5f9c21bfc352483/34344cfe-a7bf-4389-b1c4-86e79e5196e7/favicon.ico?format=100w"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.govforamerica.org/"
+  },
+  "hluce.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 885,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://hluce.org/wp-content/uploads/2024/09/luce-logo-full-color-l-marginless.png"
+   },
+   "name": "Henry Luce Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hluce.org/"
+  },
   "humboldt-foundation.de": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -369,6 +473,34 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.humboldt-foundation.de/"
+  },
+  "ieee-itss.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ieee-itss.org/wp-content/uploads/IEEE-ITSS-logo-x2.png"
+   },
+   "name": "IEEE ITSS",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ieee-itss.org/"
+  },
+  "irmiapp.unistra.fr": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://irmiapp.unistra.fr/_assets/1b47b1ad96d663f269d574647f8b07ff/Icons/favicon-unistra-32px.png": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://irmiapp.unistra.fr/"
   },
   "janestreet.com": {
    "checked_at": "2026-12-18",
@@ -400,6 +532,41 @@
    "state": "named",
    "url": "https://knight-hennessy.stanford.edu/"
   },
+  "linksim.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://linksim.org/"
+  },
+  "lucescholars.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://lucescholars.org/wp-content/uploads/2024/03/cropped-favicon-180x180.png"
+   },
+   "name": "Henry Luce",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://lucescholars.org/"
+  },
+  "madisontrust.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 263,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.madisontrust.com/wp-content/uploads/2022/10/madison-trust-logo-sm.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://madisontrust.com/"
+  },
   "nsf.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -414,6 +581,65 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.nsf.gov/"
+  },
+  "nsfgrfp.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://nsfgrfp.org/apple-touch-icon.png": "type",
+     "https://nsfgrfp.org/favicon.ico": "type"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://nsfgrfp.org/"
+  },
+  "nutanix.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 310,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.nutanix.com/etc.clientlibs/ntx-dotcom/clientlibs/clientlib-site/resources/icon-310x310.png"
+   },
+   "name": "Nutanix",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.nutanix.com/"
+  },
+  "nywici.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nywici.org/wp-content/uploads/cropped-nywici-logo-1-180x180.png"
+   },
+   "name": "NYWICI",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://nywici.org/"
+  },
+  "obama.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 120,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://obama.org/apple-touch-icon.png"
+   },
+   "name": "Obama Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://obama.org/"
   },
   "pattillmanfoundation.org": {
    "checked_at": "2026-12-18",
@@ -474,6 +700,19 @@
    "state": "named",
    "url": "https://phikappaphi.org/"
   },
+  "pickeringfellowship.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://pickeringfellowship.org/wp-content/uploads/vector-pickering-logo.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://pickeringfellowship.org/"
+  },
   "pointfoundation.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -489,12 +728,66 @@
    "state": "named",
    "url": "https://pointfoundation.org/"
   },
+  "quadfellowship.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 70,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/61c00373c32df5239119c117/9328eb0a-b4e7-4be4-a57b-c8d53a95c86e/favicon.ico"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.quadfellowship.org/"
+  },
+  "rangelprogram.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://i0.wp.com/rangelprogram.org/wp-content/uploads/2020/08/cropped-Rangel-sitcon.png?fit=180%2C180&ssl=1"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://rangelprogram.org/"
+  },
+  "rfkhumanrights.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 768,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://kennedyhumanrights.org/wp-content/uploads/2025/12/logo-encapsulated.png"
+   },
+   "name": "Robert & Ethel Kennedy Human Rights Center",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://kennedyhumanrights.org/"
+  },
   "rhodeshouse.ox.ac.uk": {
    "fail_count": 1,
    "last_attempt": "2026-12-18",
    "retry_after": "2026-12-19",
    "state": "fetch_failed",
    "url": "https://rhodeshouse.ox.ac.uk/"
+  },
+  "scholarships.gov.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://scholarships.gov.in/public/assets2425/images/nsp-logo.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://scholarships.gov.in/"
   },
   "schwarzmanscholars.org": {
    "checked_at": "2026-12-18",
@@ -509,6 +802,22 @@
    "state": "no_name",
    "url": "https://www.schwarzmanscholars.org/"
   },
+  "science.energy.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.energy.gov/sites/default/files/2025-07/JAMES_DANLY_SQ.jpg": "too_large",
+     "https://www.energy.gov/themes/custom/energy_gov/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Department of Energy",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.energy.gov/science/office-science"
+  },
   "sciencespo.fr": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -521,6 +830,148 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.sciencespo.fr/"
+  },
+  "scoville.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 250,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://scoville.org/wp-content/uploads/cropped-favi-250x250.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://scoville.org/"
+  },
+  "sigplan.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://sigplan.org/apple-touch-icon.png": "http_415",
+     "https://sigplan.org/favicon.ico": "http_415"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://sigplan.org/"
+  },
+  "snapresearchfs.splashthat.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://snapresearchfs.splashthat.com/"
+  },
+  "stipendium.at": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 72,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.stipendium.at/_assets/b0a4520eb029d7431013912ca22fd66d/Images/Icons/favicon.ico"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.stipendium.at/"
+  },
+  "studentum.fi": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://studentum.fi/"
+  },
+  "studyadelaide.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://studyadelaide.com/favicon.png"
+   },
+   "name": "StudyAdelaide",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://studyadelaide.com/"
+  },
+  "studynt.nt.gov.au": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://studynt.nt.gov.au/themes/custom/studynt/favicons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://studynt.nt.gov.au/"
+  },
+  "studyperth.com.au": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.studyperth.com.au/assets/static/images/logo-studyperth-blue.svg"
+   },
+   "name": "StudyPerth",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.studyperth.com.au/"
+  },
+  "su.dk": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn1.gopublic.dk/suufs/Media/639225654718776374/favicon.png?width=180&height=180"
+   },
+   "name": "SU",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.su.dk/"
+  },
+  "sydney.edu.au": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://sydney.edu.au/content/dam/icons/logos/logo-usyd-dark.svg"
+   },
+   "name": "The University of Sydney",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.sydney.edu.au/"
+  },
+  "toptal.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 928,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.toptal.com/toptal-logo.png"
+   },
+   "name": "Toptal",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.toptal.com/"
   },
   "training.nih.gov": {
    "checked_at": "2026-12-18",
@@ -537,6 +988,39 @@
    "state": "named",
    "url": "https://www.training.nih.gov/"
   },
+  "udacity.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 240,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.udacity.com/images/udacity-accenture-logo.png"
+   },
+   "name": "Udacity",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.udacity.com/"
+  },
+  "us-irelandalliance.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "rejected": {
+     "https://us-irelandalliance.org/apple-touch-icon.png": "http_404"
+    },
+    "source": "favicon_default",
+    "state": "crisp",
+    "url": "https://us-irelandalliance.org/favicon.ico"
+   },
+   "name": "US-Ireland Alliance",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://us-irelandalliance.org/"
+  },
   "us.fulbrightonline.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -549,6 +1033,62 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://us.fulbrightonline.org/"
+  },
+  "wagsonline.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 87,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://wagsonline.org/wp-content/uploads/2024/07/favicon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://wagsonline.org/"
+  },
+  "wit.university": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/685332c0ba3488afa224fd8e/69cc2432d3f4fe491236ae86_Webclip.png"
+   },
+   "name": "Wade Institute of Technology",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://wit.university/"
+  },
+  "womentechmakers.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6a81e7955aa1892d5f67e381/6a91cce5dcfff004a5e53c4a_NEW%20LOGO-07.png"
+   },
+   "name": "Women Techmakers",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.technovation.org/women-techmakers"
+  },
+  "wtp.mit.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/b/1445/files/2025/03/cropped-WTP-Dome-L-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://wtp.mit.edu/"
   }
  },
  "version": 1
