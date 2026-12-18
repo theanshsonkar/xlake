@@ -488,5 +488,12 @@
   "company": "itcportal.zohorecruit.in",
   "count": 48,
   "reason": "agency_pattern"
+ },
+ {
+  "platform": "eightfold",
+  "token": "plexus|plexus.com",
+  "company": "plexus|plexus.com",
+  "count": 366,
+  "reason": "outlier_count>=200"
  }
 ]
