@@ -796,10 +796,22 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "scholarship-daad-alecosta-alemania-costa-rica": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
  "scholarship-daad-country-related-cooperation-programme-with-argentina-alearg": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-daad-daad-nstc-sandwich-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
   "method": 2
  },
  "scholarship-daad-epos": {
@@ -808,10 +820,34 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "scholarship-daad-german-studies-research-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
  "scholarship-daad-government-scholarships-programme-oman": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-daad-government-scholarships-programme-tunisia": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "scholarship-daad-iaeste-incoming": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "scholarship-daad-kospie-mexico": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
   "method": 2
  },
  "scholarship-daad-scholarships-art-music-design-architecture": {
@@ -1141,6 +1177,13 @@
   "method": 2,
   "url": "https://www.master-egei.eu/how-to-apply/"
  },
+ "scholarship-emjm-emabg": {
+  "outcome": "found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
+  "method": 2,
+  "url": "https://www.emabg.eu/application/"
+ },
  "scholarship-emjm-emmir": {
   "outcome": "not_found",
   "checked_on": "2026-12-17",
@@ -1174,15 +1217,27 @@
  },
  "scholarship-emjm-ibisa": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-17",
+  "retry_after": "2026-12-18",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 1
  },
  "scholarship-emjm-idoh-next": {
   "outcome": "not_found",
   "checked_on": "2026-12-17",
   "retry_after": "2026-12-31",
+  "method": 2
+ },
+ "scholarship-emjm-imsoglo": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "scholarship-emjm-islands": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
   "method": 2
  },
  "scholarship-emjm-jmpmb-community": {
@@ -1235,6 +1290,13 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-emjm-resco": {
+  "outcome": "found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
+  "method": 2,
+  "url": "https://resco-master.eu/admission/deadlines/"
+ },
  "scholarship-emjm-sdsi": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -1245,6 +1307,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-sus2bioeng": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
   "method": 2
  },
  "scholarship-emjm-tpti": {
@@ -1523,8 +1591,8 @@
  },
  "scholarship-gates-cambridge": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
   "method": 2,
   "url": "https://www.gatescambridge.org/apply/timeline/"
  },
@@ -1727,8 +1795,8 @@
  },
  "scholarship-hkpfs": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-10",
+  "retry_after": "2026-12-11",
   "method": 2,
   "url": "https://cerg1.ugc.edu.hk/hkpfs/apply.html"
  },
@@ -2019,12 +2087,6 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
-  "method": 2
- },
- "scholarship-in-ugc-pg-indira-gandhi-scholarship-for-single-girl-child": {
-  "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
   "method": 2
  },
  "scholarship-in-ugc-pg-scholarship-for-gate-gpat-qualified-students": {
@@ -3606,8 +3668,8 @@
  },
  "scholarship-swiss-excellence": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-15",
+  "retry_after": "2026-12-16",
   "method": 2,
   "url": "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
  },
@@ -4392,12 +4454,6 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
- "scholarships-bench-scholarshipamerica-org-bdb317": {
-  "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
-  "method": 2
- },
  "scholarships-bench-studyinindia-gov-in-e470d8": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -4651,8 +4707,8 @@
  },
  "scholarships-hub-pattillmanfoundation-org-apply-eligibility-and-compensation-9d3ba1": {
   "outcome": "found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
   "method": 2,
   "url": "https://pattillmanfoundation.org/apply/"
  },
