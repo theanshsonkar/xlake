@@ -1174,10 +1174,10 @@
  },
  "scholarship-emjm-ibisa": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-18",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-20",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-emjm-idoh-next": {
   "outcome": "not_found",
@@ -1523,8 +1523,8 @@
  },
  "scholarship-gates-cambridge": {
   "outcome": "found",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-16",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
   "method": 2,
   "url": "https://www.gatescambridge.org/apply/timeline/"
  },
@@ -1727,8 +1727,8 @@
  },
  "scholarship-hkpfs": {
   "outcome": "found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-11",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
   "method": 2,
   "url": "https://cerg1.ugc.edu.hk/hkpfs/apply.html"
  },
@@ -2019,6 +2019,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-ugc-pg-indira-gandhi-scholarship-for-single-girl-child": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
   "method": 2
  },
  "scholarship-in-ugc-pg-scholarship-for-gate-gpat-qualified-students": {
@@ -3600,8 +3606,8 @@
  },
  "scholarship-swiss-excellence": {
   "outcome": "found",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-16",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
   "method": 2,
   "url": "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
  },
@@ -4384,6 +4390,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "scholarships-bench-scholarshipamerica-org-bdb317": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
   "method": 2
  },
  "scholarships-bench-studyinindia-gov-in-e470d8": {
