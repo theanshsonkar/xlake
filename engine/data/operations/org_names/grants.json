@@ -1,0 +1,574 @@
+{
+ "hosts": {
+  "a16z.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://d1lamhf6l6yk6d.cloudfront.net/uploads/2025/01/AndreessenHorowitzLogo.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://a16z.com/"
+  },
+  "acls.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "state": "failed"
+   },
+   "name": "ACLS",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.acls.org/"
+  },
+  "aigrant.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://aigrant.org/apple-touch-icon.png": "http_404",
+     "https://aigrant.org/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://aigrant.org/"
+  },
+  "amazon.science": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.amazon.science/apple-touch-icon.png"
+   },
+   "name": "Amazon Science",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.amazon.science/"
+  },
+  "bssw.io": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bssw.io/assets/apple-touch-icon-152x152.png"
+   },
+   "name": "Better Scientific Software (BSSw)",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://bssw.io/"
+  },
+  "chanzuckerberg.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 700,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://chanzuckerberg.com/wp-content/uploads/2026/12/czi-logo.png"
+   },
+   "name": "Chan Zuckerberg Initiative",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://chanzuckerberg.com/"
+  },
+  "cisco.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.cisco.com/apple-touch-icon.png": "http_404",
+     "https://www.cisco.com/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Cisco",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cisco.com/"
+  },
+  "datascience.nih.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://datascience.nih.gov/themes/custom/nih/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Data Science at NIH",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://datascience.nih.gov/"
+  },
+  "djangoproject.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 192,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.djangoproject.com/img/icon-touch.e4872c4da341.png"
+   },
+   "name": "Django Project",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.djangoproject.com/"
+  },
+  "ebpf.foundation": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 4167,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ebpf.foundation/wp-content/uploads/sites/9/2023/02/eBPF_Foundation_onwhite-alt.png"
+   },
+   "name": "eBPF",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ebpf.foundation/"
+  },
+  "ecrcentral.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://ecrcentral.org/favicon/favicon.svg"
+   },
+   "name": "ECRcentral",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ecrcentral.org/"
+  },
+  "ethereum.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 800,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ethereum.org/images/ef-logo.png"
+   },
+   "name": "Ethereum Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://ethereum.org/"
+  },
+  "fal.ai": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://fal.ai/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://fal.ai/"
+  },
+  "fellowship.mlh.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://fellowship.mlh.com/img/logo-light.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://fellowship.mlh.com/"
+  },
+  "fossunited.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://fossunited.org/files/FOSS Club.svg"
+   },
+   "name": "FOSS United Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://fossunited.org/"
+  },
+  "foundation.mozilla.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1495,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://assets.mofoprod.net/static/foundation_cms/_images/favicon.bb5d7d637881.png"
+   },
+   "name": "Mozilla Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mozillafoundation.org/en/"
+  },
+  "futo.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://futo.tech/favicon.webp": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "FUTO",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://futo.tech/"
+  },
+  "futo.tech": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://futo.tech/favicon.webp": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "FUTO",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://futo.tech/"
+  },
+  "gem.coop": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://gem.coop/apple-touch-icon.png": "http_404",
+     "https://gem.coop/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://gem.coop/"
+  },
+  "github.blog": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://blog.github.com/wp-content/uploads/2024/08/d34e9c19123898a8a886147f37a1d167130d1c15be6d399a9c4b30ee6f2a7395-1200x630-1.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://blog.github.com/"
+  },
+  "grants.nih.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 207,
+    "rejected": {
+     "https://grants.nih.gov/sites/default/files/grants-funding--logo-default.svg": "too_large"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://grants.nih.gov/sites/default/files/grants-funding--logo-default-@1X.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://grants.nih.gov/"
+  },
+  "hope-funds.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 750,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.hope-funds.org/wp-content/themes/hope-funds/images/banner6.jpg"
+   },
+   "name": "The Hope Funds for Cancer Research",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hope-funds.org/"
+  },
+  "huggingface.co": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://huggingface.co/front/assets/huggingface_logo-noborder.svg"
+   },
+   "name": "Hugging Face",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://huggingface.co/"
+  },
+  "interledger.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://interledger.org/img/logo-interledger.svg"
+   },
+   "name": "Interledger Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://interledger.org/"
+  },
+  "isocfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.isocfoundation.org/wp-content/uploads/2019/02/internet-society-foundation.jpg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.isocfoundation.org/"
+  },
+  "lambda.ai": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://lambda.com/hubfs/favicon-48x48-1.svg"
+   },
+   "name": "Lambda",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://lambda.com/"
+  },
+  "landing.hostkey.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2027-01-17",
+   "state": "robots_blocked",
+   "url": "https://landing.hostkey.com/"
+  },
+  "meta.wikimedia.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2027-01-17",
+   "state": "robots_blocked",
+   "url": "https://meta.wikimedia.org/wiki/Special:MyLanguage/Main_Page"
+  },
+  "metamaskgrants.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://metamaskgrants.org/favicon.ico": "small_48",
+     "https://metamaskgrants.org/favicon.png": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://metamaskgrants.org/"
+  },
+  "mozilla.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.mozilla.org/media/img/favicons/mozilla/apple-touch-icon.05aa000f6748.png"
+   },
+   "name": "Mozilla",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mozilla.org/en-US/"
+  },
+  "nebius.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://nebius.com/logo.svg"
+   },
+   "name": "Nebius",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://nebius.com/"
+  },
+  "nsf.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 192,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.nsf.gov/themes/custom/nsf_theme/favicons/android-icon-192x192.png"
+   },
+   "name": "NSF",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nsf.gov/"
+  },
+  "numfocus.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 812,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://numfocus.org/wp-content/uploads/2017/07/NumFocus_LRG.png"
+   },
+   "name": "NumFOCUS",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://numfocus.org/"
+  },
+  "ocean.sagepub.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/606f09be9fd45e6380f33b68/60139e15-d2e5-4a3e-bfc1-49effcec48e3/favicon.ico?format=100w"
+   },
+   "name": "Sage Research Methods Community",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://researchmethodscommunity.sagepub.com/"
+  },
+  "research.google": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.gstatic.com/images/branding/googleg_gradient/1x/googleg_gradient_standard_20dp.png": "small_20"
+    },
+    "state": "none"
+   },
+   "name": "Google Research",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://research.google/"
+  },
+  "sfari.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.simonsfoundation.org/wp-content/themes/simons-foundation/frontend/img/favicon/favicon.svg"
+   },
+   "name": "Simons Foundation Autism Research Initiative",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.simonsfoundation.org/sfari/"
+  },
+  "sloan.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://sloan.org/themes/sloan/assets/images/favicons/favicon.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://sloan.org/"
+  },
+  "solana.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://solana.org/pages/branding/logotype/logo-light.svg"
+   },
+   "name": "The Solana Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://solana.org/"
+  },
+  "sovereign.tech": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.sovereign.tech/static/images/favicons/apple-touch-icon.png"
+   },
+   "name": "Sovereign Tech Agency",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.sovereign.tech/"
+  },
+  "thielfellowship.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 100,
+    "rejected": {
+     "https://thielfellowship.org/apple-touch-icon.png": "http_404"
+    },
+    "source": "favicon_default",
+    "state": "crisp",
+    "url": "https://thielfellowship.org/favicon.ico"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://thielfellowship.org/"
+  }
+ },
+ "version": 1
+}
