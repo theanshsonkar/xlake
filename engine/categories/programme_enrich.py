@@ -343,6 +343,55 @@ class _Paragraphs(HTMLParser):
             self._buf.append(data)
 
 
+class _ContentText(HTMLParser):
+    """The page's text outside site chrome (nav, header, footer, menus, sidebars, banners)."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts: List[str] = []
+        self._stack: List[Tuple[str, bool]] = []
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        if tag in ("br", "img", "meta", "link", "input", "hr", "wbr", "source", "area", "col", "base"):
+            return
+        a = dict(attrs)
+        marker = "{} {}".format(a.get("class") or "", a.get("id") or "")
+        skip = tag in _SKIP_CONTAINERS or bool(_SKIP_ATTR.search(marker)) or a.get("aria-hidden") == "true" \
+            or "hidden" in a or a.get("role") in ("navigation", "banner", "contentinfo")
+        self._stack.append((tag, skip))
+        self._skip += skip
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        for i in range(len(self._stack) - 1, -1, -1):
+            if self._stack[i][0] == tag:
+                self._skip -= sum(skip for _, skip in self._stack[i:])
+                del self._stack[i:]
+                break
+
+    def handle_data(self, data):
+        if not self._skip and data.strip():
+            self.parts.append(data.strip())
+
+
+# Below this much content text the page is not read for its region without its chrome (a script-built page).
+_CONTENT_MIN = 200
+
+
+def content_text(html: str) -> str:
+    """Page text without site chrome, or "" when too little is left to judge by."""
+    parser = _ContentText()
+    try:
+        parser.feed(html or "")
+        parser.close()
+    except (ValueError, TypeError, AssertionError):
+        return ""
+    text = clean_text(" ".join(parser.parts))
+    return text if len(text) >= _CONTENT_MIN else ""
+
+
 def _good_description(text: str, title: str = "") -> bool:
     text = clean_text(text)
     words = text.split()
@@ -1353,7 +1402,10 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         out["levels"], out["_level_quote"] = levels, level_quote
     remote_match = re.search(r"\b(?:fully remote|remote program|virtual program|online program|100% (?:remote|online))", text, re.I)
     remote = bool(remote_match)
-    region, basis = infer_region_basis(base, " ".join(cues) or text[:4000], structured, intl, remote)
+    # The region is never read from site chrome: a menu listing "SWE Around the World: Africa, Europe,
+    # India" says where the organiser has affiliates, not where this programme is.
+    region, basis = infer_region_basis(base, " ".join(cues) or (content_text(html) or text)[:4000],
+                                       structured, intl, remote)
     if region:
         out["region"] = region
         out["_region_basis"] = basis

@@ -201,6 +201,26 @@ class TestRegionLocationLogo(unittest.TestCase):
                          ("Global", "global"))
         self.assertEqual(enrich.infer_region_basis("https://example.com/x", "A programme."), (None, ""))
 
+    def test_region_is_not_read_from_site_chrome(self):
+        menu = ("<nav><ul><li>SWE Around the World</li><li>Africa</li><li>Brasil</li><li>Europe</li>"
+                "<li>India</li><li>Member Resources</li></ul></nav>")
+        body = ("<main><h1>Connecticut Section Scholarship</h1><p>" + "This scholarship supports women studying "
+                "engineering at an accredited college in the section area. " * 4 + "</p></main>")
+        html = "<html><body>" + menu + body + "<footer>India | Europe | around the world</footer></body></html>"
+        text = "SWE Around the World Africa Brasil Europe India Member Resources " + body
+        out = enrich.enrich_fields(html, text, "https://swe.org/scholarships/connecticut/")
+        self.assertNotIn("region", out)
+        self.assertNotIn("India", enrich.content_text(html))
+
+    def test_region_still_read_from_the_page_content(self):
+        body = "<main><p>" + "Applicants must be residents of India. " * 8 + "</p></main>"
+        html = "<html><body><nav>Home</nav>" + body + "</body></html>"
+        out = enrich.enrich_fields(html, enrich.content_text(html), "https://example.org/x")
+        self.assertEqual(out.get("region"), "India")
+
+    def test_a_script_built_page_falls_back_to_its_text(self):
+        self.assertEqual(enrich.content_text("<html><body><div id=app></div></body></html>"), "")
+
     def _applied(self, enriched, hint):
         seed = {"official_url": "https://www.isb.edu/x", "region_hint": hint} if hint else {"official_url": "https://www.isb.edu/x"}
         record = {}
