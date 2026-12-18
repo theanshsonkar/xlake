@@ -2348,9 +2348,11 @@
    "name": "IAS-INSA-NASI Summer Research Fellowship",
    "organiser": "Indian Academy of Sciences",
    "category": "research",
-   "official_url": "https://www.ias.ac.in/",
+   "official_url": "https://webjapps.ias.ac.in/fellowship2027/application_instructions.jsp",
    "domain": "ias.ac.in",
-   "extra_domains": [],
+   "extra_domains": [
+    "ias.ac.in"
+   ],
    "aliases": [
     "IAS SRFP",
     "SRFP",
@@ -2360,9 +2362,9 @@
    "opens_month": 11,
    "closes_month": 1,
    "cycle_basis": "approx",
-   "checked": "2026-12-06",
+   "checked": "2026-12-18",
    "http_status": 200,
-   "note": "applications ~Nov-Jan"
+   "note": "applications ~Nov-Jan; cycle page linked from ias.ac.in, year in URL changes each cycle"
   },
   {
    "name": "IISc Summer Research Fellowship",
@@ -3956,6 +3958,25 @@
    "checked": "2026-12-06",
    "http_status": 200,
    "note": "rolling"
+  },
+  {
+   "extra_domains": [],
+   "aliases": [
+    "AICTE Internship Portal"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-18",
+   "http_status": 200,
+   "note": "government portal of employer internship postings",
+   "name": "AICTE National Internship Portal",
+   "organiser": "AICTE, Ministry of Education",
+   "category": "internships",
+   "official_url": "https://internship.aicte-india.org/",
+   "domain": "internship.aicte-india.org",
+   "seed": false,
+   "seed_note": "official URL is a postings portal; single postings are not programme pages"
   }
  ]
 }

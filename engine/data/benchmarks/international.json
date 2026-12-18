@@ -2250,7 +2250,7 @@
    "name": "IBM PhD Fellowship",
    "organiser": "IBM",
    "category": "fellowships",
-   "official_url": "https://research.ibm.com/",
+   "official_url": "https://research.ibm.com/university/awards/fellowships.html",
    "domain": "research.ibm.com",
    "extra_domains": [],
    "aliases": [
@@ -2259,9 +2259,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-18",
    "http_status": 200,
-   "note": ""
+   "note": "page redirects to the IBM Academic Awards Program page"
   },
   {
    "name": "CERN Summer Student Programme",
@@ -4246,6 +4246,41 @@
    "checked": "2026-12-06",
    "http_status": 200,
    "note": ""
+  },
+  {
+   "extra_domains": [],
+   "aliases": [
+    "IEEEXtreme Programming Competition",
+    "IEEE Xtreme"
+   ],
+   "opens_month": null,
+   "closes_month": 10,
+   "cycle_basis": "official_page",
+   "checked": "2026-12-18",
+   "http_status": 200,
+   "note": "annual 24-hour programming competition; IEEE student membership required",
+   "name": "IEEEXtreme",
+   "organiser": "IEEE",
+   "category": "hackathons",
+   "official_url": "https://ieeextreme.org/",
+   "domain": "ieeextreme.org"
+  },
+  {
+   "extra_domains": [],
+   "aliases": [
+    "AI for Earth Scholarship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-18",
+   "http_status": 200,
+   "note": "Canada; AI skills scholarship for environmental science and meteorology students",
+   "name": "Amii AI for Earth Scholarship",
+   "organiser": "Alberta Machine Intelligence Institute",
+   "category": "scholarships",
+   "official_url": "https://www.amii.ca/courses-literacy/ai-for-earth",
+   "domain": "amii.ca"
   }
  ]
 }
