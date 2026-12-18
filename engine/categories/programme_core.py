@@ -25,7 +25,7 @@ from core import cycles, date_source, fact_quotes, lifecycle, name_match, page_s
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
-from core import read_state
+from core import apply_label, read_state
 from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
     APPLICANT_ACTION_TOKENS,
@@ -891,9 +891,12 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         return None, _observation(seed, checked, "failed", "empty or unparsable official response")
     today = checked_at.date()
     structured = enrich.parse_structured(html, final_url or seed["official_url"])
-    best_apply = enrich.find_application_link(links, seed["official_url"], final_url)
-    apply_link = best_apply or next(((label, href) for label, href in links if any(token in (label or "").lower() for token in APPLY_LINK_TOKENS)
-                                     and not is_vacancy_text(label) and not is_vacancy_text(urlparse(href or "").path)), None)
+    name, org = seed.get("programme_name"), seed.get("organizer")
+    best_apply = enrich.find_application_link(links, seed["official_url"], final_url, name=name, org=org)
+    apply_link = best_apply or next(((label, href) for label, href in links if apply_label.is_apply_label(label)
+                                     and not is_vacancy_text(label) and not is_vacancy_text(urlparse(href or "").path)
+                                     and not apply_label.foreign(label, urljoin(final_url or seed["official_url"], href or ""),
+                                                                 final_url or seed["official_url"], name, org)), None)
     resolved_apply = best_apply[1] if best_apply else (_application_url(seed["official_url"], apply_link[1], final_url) if apply_link else None)
     formal = any(token in text.lower() for token in FORMAL_PROGRAMME_TOKENS)
     # A date whose quote is neither evidence nor names an applicant action ("received by
@@ -954,7 +957,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         if status == "non_actionable" and config.needs_confirmation_floor and formal and all(w.get("opening_only") for w in windows):
             evidence = {
                 "official_page": _evidence(
-                    _quote_with(text, FORMAL_PROGRAMME_TOKENS, prefer_relevant=True),
+                    _quote_with(text, FORMAL_PROGRAMME_TOKENS, prefer_relevant=True, name=seed.get("programme_name")),
                     seed["official_url"],
                 ),
                 "programme_name": {"quote": seed["programme_name"], "url": seed["official_url"]},
