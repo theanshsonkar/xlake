@@ -617,8 +617,18 @@ def _fetch_greenhouse_name(token, request_fn):
     )
     status, body, _error = request_fn(url)
     if status == 200 and isinstance(body, dict) and body.get("name"):
-        return body["name"].strip(), "greenhouse-api"
+        return _board_word_dropped(body["name"].strip()), "greenhouse-api"
     return None, "unresolved"
+
+
+_BOARD_WORD_RE = re.compile(r"\s*[-|–]?\s*(?:job board|jobs board|careers? board)\s*$", re.I)
+
+
+def _board_word_dropped(name):
+    """A board's own title names the company plus the word "Job Board" ("Rubrik Job
+    Board"): the company is the name without it (kept when nothing else is left)."""
+    rest = _BOARD_WORD_RE.sub("", name or "").strip()
+    return rest or name
 
 
 def _fetch_keka_name(token, request_fn):

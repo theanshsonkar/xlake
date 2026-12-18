@@ -509,6 +509,14 @@ class BlockedAndStreakTest(unittest.TestCase):
                          "blocked")
 
 
+class BoardWordTest(unittest.TestCase):
+    def test_job_board_suffix_is_not_the_company(self):
+        self.assertEqual(admit_boards._board_word_dropped("Rubrik Job Board"), "Rubrik")
+        self.assertEqual(admit_boards._board_word_dropped("Acme - Careers Board"), "Acme")
+        self.assertEqual(admit_boards._board_word_dropped("Stripe"), "Stripe")
+        self.assertEqual(admit_boards._board_word_dropped("Job Board"), "Job Board")
+
+
 class OnlyPlatformsTest(unittest.TestCase):
     CACHES = {"greenhouse": ["a"], "ashby": ["b"], "workday": ["c"]}
 
