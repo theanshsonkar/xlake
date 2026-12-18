@@ -72,7 +72,10 @@ jobs:
             for f in $FILES; do
               mkdir -p "data/operations/$(dirname $f)"
               if [ -f "$TMP/$f" ]; then cp "$TMP/$f" "data/operations/$f"; else rm -f "data/operations/$f"; fi
-              git add -A -- "data/operations/$f"
+              # A category with no seeds yet has no file to add (git add would fail on the unknown path).
+              if [ -e "data/operations/$f" ] || git ls-files --error-unmatch "data/operations/$f" >/dev/null 2>&1; then
+                git add -A -- "data/operations/$f"
+              fi
             done
             if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
             git commit -m "list-leads: weekly $(date -u +%Y-%m-%dT%H:%MZ)"
