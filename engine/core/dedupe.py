@@ -93,20 +93,23 @@ def requisition_key(r: Dict) -> Optional[tuple]:
     return (_company_key(r), req) if req else None
 
 
-def _rank(r: Dict) -> tuple:
-    """Ranking facts of a row (a peer record stores them as ``rank``)."""
+def _rank(r: Dict, incumbent: bool) -> tuple:
+    """Ranking facts of a row (a peer record stores them as ``rank``). A company board
+    beats an aggregator listing; a live row beats a pending (listed / recheck_due) twin;
+    then the row already serving (``incumbent``: marked not-duplicate by the last run)
+    keeps serving, so a recount never swaps served rows for equal twins; then the
+    freshest; the URL last, so two shards ranking new twins always agree."""
     return (not aggregators.is_aggregator_url(r.get("url") or ""), lifecycle.is_live_state(r),
-            r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
+            bool(incumbent), r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
             r.get("first_seen") or "", r.get("url") or "")
 
 
-def _freshness(r: Dict):
-    # A company board beats an aggregator listing; a live row beats a pending (listed /
-    # recheck_due) twin (not confirmed in time); then the freshest; the URL last, so two
-    # shards ranking the same twins always agree on the winner.
-    if r.get("_peer"):
-        return tuple(r["rank"])
-    return _rank(r)
+def _peer_rank(p: Dict) -> tuple:
+    """A peer's stored rank; an index written before incumbency (6 facts) is a served row."""
+    rank = list(p["rank"])
+    if len(rank) == 6:
+        rank.insert(2, True)
+    return tuple(rank)
 
 
 def _eligible(r: Dict) -> bool:
@@ -118,10 +121,16 @@ def mark_duplicates(rows: Iterable[Dict], peers: Sequence[Dict] = ()) -> Dict[st
     """Mark duplicates among ``rows``. ``peers``: twin-index records of other shards
     (``twin_index``), compared by requisition only and never marked."""
     rows = [r for r in rows if not r.get("record_type")]
+    # Serving now: marked not-duplicate by the last run (a row never marked is new).
+    incumbent = {id(r) for r in rows if r.get("is_duplicate") is False}
     for r in rows:
         r["is_duplicate"] = False
         r["duplicate_of"] = None
     live = [r for r in rows if _eligible(r)]
+
+    def _freshness(r: Dict) -> tuple:
+        return _peer_rank(r) if r.get("_peer") else _rank(r, id(r) in incumbent)
+
     peer_rows = [dict(p, _peer=True, is_duplicate=False) for p in peers
                  if isinstance(p, dict) and p.get("key") and p.get("rank")]
 
@@ -172,7 +181,7 @@ def twin_index(rows: Iterable[Dict], now: Optional[str] = None) -> Dict:
         key = requisition_key(r)
         if key and key[0].startswith("d:"):  # only an employer domain links two platforms
             out.append({"key": list(key), "url": r.get("url"), "platform": r.get("platform"),
-                        "rank": list(_rank(r))})
+                        "rank": list(_rank(r, True))})
     return {"generated_at": now or datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "rows": out}
 

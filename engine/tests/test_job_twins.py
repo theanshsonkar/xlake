@@ -85,8 +85,11 @@ class PeerIndexTest(unittest.TestCase):
         self.assertFalse(ef["is_duplicate"])
 
     def test_both_shards_agree_on_the_winner(self):
-        a = wd_row("JR1", company_domain="micron.com", lifecycle="open", last_seen="2026-12-18T00:00:00+00:00")
-        b = ef_row("JR1")  # same liveness and last_seen: the URL decides, the same way twice
+        # Both serving in their own shard: same liveness, incumbency and last_seen, so the
+        # URL decides, the same way in both shards.
+        a = wd_row("JR1", company_domain="micron.com", lifecycle="open",
+                   last_seen="2026-12-18T00:00:00+00:00", is_duplicate=False)
+        b = ef_row("JR1", is_duplicate=False)
         dedupe.mark_duplicates([a], peers=self.index_of([b])["rows"])
         dedupe.mark_duplicates([b], peers=self.index_of([wd_row("JR1", company_domain="micron.com",
                                                                 lifecycle="open",
@@ -162,3 +165,53 @@ class SweepTwinTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RealMicronRowsTest(unittest.TestCase):
+    """Real lake rows (tests/fixtures/twins/micron_rows.json): a stale Micron Workday
+    posting and the Micron Eightfold row of the same requisition."""
+
+    def setUp(self):
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "twins", "micron_rows.json")
+        with open(path, encoding="utf-8") as fh:
+            fx = json.load(fh)
+        self.wd, self.ef = lake(fx["workday"]), lake(fx["eightfold"])
+
+    def test_a_row_read_before_the_requisition_field_gives_no_peer(self):
+        # The CI dry run of 2026-12-18 matched 0 twins: both Micron Eightfold boards answer
+        # runners with HTTP 403 since 2026-12-13, so no Micron row carries a requisition.
+        self.assertNotIn("requisition", self.ef)
+        self.assertEqual(dedupe.twin_index([self.ef])["rows"], [])
+
+    def test_once_read_with_its_requisition_the_live_row_hides_the_stale_twin(self):
+        ef = dict(self.ef, requisition=self.wd["job_id"], is_duplicate=False)  # adapter: atsJobId
+        peers = dedupe.twin_index([ef], "2026-12-18T00:00:00+00:00")["rows"]
+        self.assertEqual(peers[0]["key"], ["d:micron.com", self.wd["job_id"].lower()])
+        wd = dict(self.wd, company_domain="micron.com")  # stamped from the registry by the sweep
+        st = dedupe.mark_duplicates([wd], peers=peers)
+        self.assertEqual(st["by_peer"], 1)
+        self.assertEqual(wd["duplicate_of"], ef["url"])
+
+
+class StableWinnerTest(unittest.TestCase):
+    def test_the_serving_row_keeps_serving_against_an_equal_twin(self):
+        a = wd_row("JR1", url="https://micron.wd1.myworkdayjobs.com/External/job/Boise/X_JR1", is_duplicate=False)
+        b = wd_row("JR1", url="https://micron.wd1.myworkdayjobs.com/Campus/job/Boise/X_JR1", is_duplicate=True)
+        dedupe.mark_duplicates([b, a])
+        self.assertFalse(a["is_duplicate"])  # the URL alone would pick b
+        self.assertTrue(b["is_duplicate"])
+
+    def test_a_live_twin_still_beats_the_serving_stale_row(self):
+        a = wd_row("JR1", url="https://micron.wd1.myworkdayjobs.com/External/job/Boise/X_JR1", is_duplicate=False)
+        b = wd_row("JR1", url="https://micron.wd1.myworkdayjobs.com/Campus/job/Boise/X_JR1", is_duplicate=True,
+                   lifecycle="open", last_seen="2026-12-18T00:00:00+00:00")
+        dedupe.mark_duplicates([a, b])
+        self.assertTrue(a["is_duplicate"])
+        self.assertFalse(b["is_duplicate"])
+
+    def test_an_old_index_rank_counts_as_a_serving_row(self):
+        old = {"key": ["d:micron.com", "jr1"], "url": "https://micron.eightfold.ai/careers/job/1",
+               "rank": [True, False, "2026-11-28T00:00:00+00:00", "", "", "https://micron.eightfold.ai/careers/job/1"]}
+        wd = wd_row("JR1", company_domain="micron.com", is_duplicate=False)
+        dedupe.mark_duplicates([wd], peers=[old])
+        self.assertFalse(wd["is_duplicate"])  # equal liveness, both serving: last_seen then URL
