@@ -117,6 +117,67 @@ class DedupeTest(unittest.TestCase):
         self.assertFalse(b["is_duplicate"])
 
 
+class CrossBoardDedupeTest(unittest.TestCase):
+    """One employer on two career sites of one Workday tenant serves a posting once."""
+    WD = "https://salesforce.wd12.myworkdayjobs.com/{}/job/California---Palo-Alto/{}"
+
+    def wd(self, site, slug, job_id, title="Summer 2027 Intern - AI Research", loc="California - Palo Alto",
+           last_seen="2026-10-17"):
+        return row(self.WD.format(site, slug), title=title, loc=loc, platform="workday",
+                   token="salesforce.wd12.myworkdayjobs.com|salesforce|" + site, job_id=job_id,
+                   company="salesforce" + site.lower(), last_seen=last_seen)
+
+    def test_same_requisition_on_two_sites_is_one_row(self):
+        a = self.wd("External_Career_Site", "Summer-2027-Intern---AI-Research_JR365111-1", "JR365111",
+                    loc="2 Locations", last_seen="2026-10-16")
+        b = self.wd("Futureforce_Internships", "Summer-2027-Intern---AI-Research_JR365111", "JR365111",
+                    title="Summer 2027 Intern, AI Research")
+        st = dedupe.mark_duplicates([a, b])
+        self.assertEqual(st["by_requisition"], 1)
+        self.assertTrue(a["is_duplicate"])
+        self.assertEqual(a["duplicate_of"], b["url"])
+        self.assertFalse(b["is_duplicate"])
+
+    def test_same_title_and_location_on_two_sites_is_one_row(self):
+        a = self.wd("External_Career_Site", "AI-Research_JR1-1", "Spotlight Job", last_seen="2026-10-16")
+        b = self.wd("Futureforce_Internships", "AI-Research_JR1", "JR1")
+        dedupe.mark_duplicates([a, b])
+        self.assertTrue(a["is_duplicate"])
+
+    def test_different_requisitions_in_different_cities_stay_two_rows(self):
+        a = self.wd("External_Career_Site", "Firmware-Engineer_JR102987", "JR102987", title="Firmware Engineer",
+                    loc="2 Locations")
+        b = row("https://salesforce.wd12.myworkdayjobs.com/Futureforce_Internships/job/Texas-Austin/Firmware-Engineer_JR103101",
+                title="Firmware Engineer", loc="2 Locations", platform="workday",
+                token="salesforce.wd12.myworkdayjobs.com|salesforce|Futureforce_Internships", job_id="JR103101")
+        dedupe.mark_duplicates([a, b])
+        self.assertFalse(a["is_duplicate"])
+        self.assertFalse(b["is_duplicate"])
+
+    def test_a_label_job_id_is_not_a_requisition(self):
+        a = self.wd("External_Career_Site", "Data-Analyst_JR5", "Spotlight Job", title="Data Analyst")
+        b = self.wd("External_Career_Site", "Firmware-Engineer_JR6", "Spotlight Job", title="Firmware Engineer")
+        st = dedupe.mark_duplicates([a, b])
+        self.assertEqual(st["total"], 0)
+
+    def test_two_tenants_are_two_employers(self):
+        a = self.wd("External", "AI-Research_JR7", "JR7")
+        b = row("https://other.wd1.myworkdayjobs.com/External/job/California---Palo-Alto/AI-Research_JR7",
+                title=a["title"], loc=a["location"], platform="workday",
+                token="other.wd1.myworkdayjobs.com|other|External", job_id="JR7")
+        dedupe.mark_duplicates([a, b])
+        self.assertFalse(a["is_duplicate"] or b["is_duplicate"])
+
+    def test_company_board_beats_a_fresher_aggregator_listing(self):
+        board = row("https://jobs.lever.co/acme/1", platform="lever", token="acme", company="acme",
+                    last_seen="2026-10-01")
+        listing = row("https://unstop.com/internships/acme-1", platform="unstop", token="", company="acme",
+                      last_seen="2026-10-17")
+        dedupe.mark_duplicates([board, listing])
+        self.assertTrue(listing["is_duplicate"])
+        self.assertFalse(board["is_duplicate"])
+
+
 class ShardRoutingTest(unittest.TestCase):
     def test_job_rows_route_by_platform(self):
         self.assertEqual(shards.shard_of({"platform": "workable"}), "jobs-workable")

@@ -1,35 +1,72 @@
 """Duplicate marking for job rows. Never changes ids and never deletes rows.
 
-Two postings are the same opportunity when they share a canonical URL, or the
-same employer (company_domain, else the board-derived company key), normalised
-title and normalised location. The freshest row keeps serving; the others get
-``is_duplicate=True`` and ``duplicate_of=<winner url>`` and are not published.
-Marking is recomputed from scratch every run, so a duplicate whose twin
-disappears is un-marked automatically.
+Two postings are the same opportunity when they share a canonical URL; or the
+same employer and the same requisition (on a platform whose job id is the
+employer's requisition number, shared by all of its career sites, and the posting
+URL carries it); or the same employer, normalised title and normalised location.
+Distinct requisitions with different titles or locations are never merged.
+
+The employer is the company_domain, else the board-derived key of the employer's
+tenant: a Workday token ``host|tenant|site`` and an Oracle token ``host|site``
+name one career site of one employer, so the site part is dropped
+(``EMPLOYER_TOKEN_PARTS``) and Salesforce's two Workday sites are one employer.
+
+The winner keeps serving: a company board before an aggregator listing, then the
+freshest. The others get ``is_duplicate=True`` and ``duplicate_of=<winner url>``
+and are not published. Marking is recomputed from scratch every run, so a
+duplicate whose twin disappears is un-marked automatically.
 """
 from __future__ import annotations
 
 import re
 from typing import Dict, Iterable, List
 
-from core import jobmeta, lifecycle, quality
+from core import aggregators, jobmeta, lifecycle, quality, roles
+
+# Leading ``|`` parts of a board token that name the employer's tenant; the parts
+# after them name one of its career sites (adapters.boards token shapes).
+EMPLOYER_TOKEN_PARTS = {"workday": 2, "oracle": 1}
+# Platforms whose job id is the employer's requisition number, the same on every
+# career site of the tenant (Workday "JR366655", Oracle requisition Id).
+REQUISITION_PLATFORMS = frozenset(EMPLOYER_TOKEN_PARTS)
 
 
 def _loc_key(r: Dict) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", str(r.get("location") or "").lower()).strip()
+    # A Workday "2 Locations" posting is keyed by the primary location its own URL names
+    # too, so two multi-location postings in different cities stay two rows.
+    loc = str(r.get("location") or "")
+    primary = roles.listed_location(loc, r.get("url"))
+    if primary != loc:
+        loc = loc + " " + primary
+    return re.sub(r"[^a-z0-9]+", " ", loc.lower()).strip()
 
 
 def _company_key(r: Dict) -> str:
     dom = (r.get("company_domain") or "").lower()
     if dom:
         return "d:" + dom
-    return "c:" + str(r.get("company") or quality.company_key(
-        r.get("platform", ""), r.get("token", "")))
+    platform, token = str(r.get("platform") or ""), str(r.get("token") or "")
+    parts = EMPLOYER_TOKEN_PARTS.get(platform)
+    if parts and token.count("|") >= parts:
+        return "t:{}:{}".format(platform, "|".join(token.lower().split("|")[:parts]))
+    return "c:" + str(r.get("company") or quality.company_key(platform, token))
+
+
+def _requisition(r: Dict) -> str:
+    """The employer's requisition number, on platforms where the job id is one, and only
+    when the posting's own URL carries it (a Workday job id read from a label such as
+    "Spotlight Job" is not a requisition)."""
+    if r.get("platform") not in REQUISITION_PLATFORMS:
+        return ""
+    req = str(r.get("job_id") or "").strip().lower()
+    url = str(r.get("url") or "").lower()
+    return req if req and re.search(r"(?<![a-z0-9])" + re.escape(req) + r"(?![a-z0-9])", url) else ""
 
 
 def _freshness(r: Dict):
-    # A live row beats a pending (listed / recheck_due) twin (not confirmed in time).
-    return (lifecycle.is_live_state(r), r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
+    # A company board beats an aggregator listing; a live row beats a pending (listed /
+    # recheck_due) twin (not confirmed in time); then the freshest.
+    return (not aggregators.is_aggregator_url(r.get("url") or ""), lifecycle.is_live_state(r), r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
             r.get("first_seen") or "")
 
 
@@ -66,9 +103,10 @@ def mark_duplicates(rows: Iterable[Dict]) -> Dict[str, int]:
         return n
 
     by_url = collapse(lambda r: jobmeta.canonical_url(r.get("url")) or None)
+    by_req = collapse(lambda r: (_company_key(r), r.get("platform"), _requisition(r)) if _requisition(r) else None)
     by_text = collapse(lambda r: (
         _company_key(r),
         r.get("title_norm") or quality.normalise_title(r.get("title", "")),
         _loc_key(r)) if (r.get("title") or "").strip() else None)
-    return {"by_url": by_url, "by_company_title_location": by_text,
-            "total": by_url + by_text}
+    return {"by_url": by_url, "by_requisition": by_req, "by_company_title_location": by_text,
+            "total": by_url + by_req + by_text}
