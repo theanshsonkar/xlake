@@ -1,0 +1,587 @@
+{
+ "hosts": {
+  "100x.vc": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.100x.vc/apple-touch-icon.png": "http_404",
+     "https://www.100x.vc/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.100x.vc/"
+  },
+  "aalto.fi": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "rejected": {
+     "https://www.aalto.fi/fi/themes/custom/aalto_base/logo.svg": "http_404"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.aalto.fi/sites/default/files/favicons/apple-touch-icon.png"
+   },
+   "name": "Aalto-yliopisto",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.aalto.fi/fi"
+  },
+  "aim.gov.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://aim.gov.in/images/AIM-website-version.jpg": "too_large",
+     "https://aim.gov.in/images/Results-Out_AIM-Creative-desktop.jpg": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "Atal Innovation Mission (AIM)",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://aim.gov.in/"
+  },
+  "alchemistaccelerator.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "rejected": {
+     "https://www.alchemist.vc/apple-touch-icon.png": "http_404"
+    },
+    "source": "favicon_default",
+    "state": "crisp",
+    "url": "https://www.alchemist.vc/favicon.ico"
+   },
+   "name": "Alchemist",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.alchemist.vc/"
+  },
+  "ati.utexas.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ati.utexas.edu/wp-content/uploads/cropped-ATI-logo-2019-delta-orange-padded-1000x1000-180x180.jpg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://ati.utexas.edu/"
+  },
+  "auth0.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.auth0.com/website/home-page/evolution_logo_Auth0_black.svg"
+   },
+   "name": "Auth0 by Okta",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://auth0.com/"
+  },
+  "bethnalgreenventures.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/625a6a50e620b457b31b660f/626bd12629598b41c8ddb67d_Favicon%20L.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://bethnalgreenventures.com/"
+  },
+  "canadasmusicincubator.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 144,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://canadasmusicincubator.com/wp-content/uploads/2018/07/canadas-music-incubator-logo1.png"
+   },
+   "name": "Canada's Music Incubator",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://canadasmusicincubator.com/"
+  },
+  "creagenincubator.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/5887df_862fd27ccb8f43f8b16e9042e4b94b84%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/5887df_862fd27ccb8f43f8b16e9042e4b94b84%7Emv2.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.c2ixcel.com/"
+  },
+  "dbx4startups.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://dbx4startups.com/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://dbx4startups.com/"
+  },
+  "digitalhealthaccelerator.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://bavida.com/favicon.svg"
+   },
+   "name": "Digital Health Accelerator",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://bavida.com/t/y1pdqsbp2rk8sspwbn94/"
+  },
+  "egbi.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://egbi.org/wp-content/uploads/2026/01/cropped-EGBI-BA-LOGO-2025-180x180.png"
+   },
+   "name": "EGBI Business Accelerator",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://egbi.org/"
+  },
+  "eit.europa.eu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.eit.europa.eu/sites/default/files/favicon.ico"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.eit.europa.eu/"
+  },
+  "elmspringaccelerator.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://elmspringaccelerator.com/wp-content/uploads/2023/01/logo-buyers1.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://elmspringaccelerator.com/"
+  },
+  "eranyc.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.eranyc.com/wp-content/themes/era/assets/img/favicons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.eranyc.com/"
+  },
+  "fi.co": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://fi.co/icon.svg"
+   },
+   "name": "The Founder Institute",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://fi.co/"
+  },
+  "founderfuel.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 96,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://realventures.com/favicon.png?v=real-r"
+   },
+   "name": "FounderFuel by Real Ventures",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://realventures.com/founderfuel"
+  },
+  "founderlabs.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://founderlabs.org/apple-touch-icon.png": "type",
+     "https://founderlabs.org/favicon.ico": "type",
+     "https://www.founderlabs.org/images/favicon.ico": "type"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://founderlabs.org/"
+  },
+  "founderspad.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 150,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://founderspad.com/storage/2026/05/founderspad.com_.png"
+   },
+   "name": "Founders Pad",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://founderspad.com/"
+  },
+  "gdhcc.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 193,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.gdhcc.com/uploads/1/5/3/0/153047655/published/gdhcc.png?1786475094"
+   },
+   "name": "GREATER DALLAS HISPANIC CHAMBER OF COMMERCE",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.gdhcc.com/"
+  },
+  "hubventures.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 267,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://hubventures.org/assets/logo"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://hubventures.org/"
+  },
+  "illumina.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://illumina.com/"
+  },
+  "joinffl.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/56cba2ff2eeb810b9bf9e7de/1531409849363-3DSEN5L23D8FDDOUAR5E/favicon.ico?format=100w"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.joinffl.com/"
+  },
+  "kiro.dev": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 192,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://kiro.dev/apple-icon.png"
+   },
+   "name": "Kiro",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://kiro.dev/"
+  },
+  "microsoftaccelerator.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 128,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.microsoft.com/favicon.ico?v2"
+   },
+   "name": "Microsoft",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.microsoft.com/en-us/startups"
+  },
+  "newventuresbc.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 491,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.newventuresbc.com/wp-content/uploads/2025/01/NVBC_logo_horizontal_colour_72ppi.png"
+   },
+   "name": "New Ventures BC",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.newventuresbc.com/"
+  },
+  "nsrcel.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 74,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nsrcel.org/wp-content/uploads/2026/04/fevicon.webp"
+   },
+   "name": "NSRCEL",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://nsrcel.org/"
+  },
+  "nventures.ai": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.nventures.ai/apple-touch-icon.png": "http_404",
+     "https://www.nventures.ai/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "NVentures",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.nventures.ai/"
+  },
+  "oregonrain.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://raincatalysts.org/wp-content/uploads/2025/07/cropped-rain-favicon-180x180.jpg"
+   },
+   "name": "RAIN",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://raincatalysts.org/"
+  },
+  "otradi.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.otradi.org/wp-content/uploads/2020/02/cropped-BLUE_OBI-Logo-withoutText_Final_small-1-180x180.jpg"
+   },
+   "name": "OTRADI",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.otradi.org/"
+  },
+  "oxygenaccelerator.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.oxygenaccelerator.com/wp-content/uploads/2018/05/cropped-favicon-180x180.png"
+   },
+   "name": "Oxygen Accelerator",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.oxygenaccelerator.com/"
+  },
+  "paulgraham.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://paulgraham.com/apple-touch-icon.png": "http_404",
+     "https://paulgraham.com/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Paul Graham",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://paulgraham.com/"
+  },
+  "salesforceventures.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 2979,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://salesforceventures.com/wp-content/uploads/2022/05/Salesforce-Ventures-Logo-1.png"
+   },
+   "name": "Salesforce Ventures",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://salesforceventures.com/"
+  },
+  "sfu.ca": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.sfu.ca/apple-touch-icon.png"
+   },
+   "name": "Simon Fraser University",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.sfu.ca/"
+  },
+  "starburst.aero": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://starburst.aero/wp-content/uploads/2021/04/cropped-Fav-180x180.png"
+   },
+   "name": "Starburst",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://starburst.aero/"
+  },
+  "startupchile.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://startupchile.org/content/themes/meat-theme/dist/images/favicons/apple-icon-180x180.png"
+   },
+   "name": "Start-Up Chile",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://startupchile.org/"
+  },
+  "startupschool.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://bookface-static.ycombinator.com/assets/favicon-c8a914eeeba9fe6f7a863b35608b55aeedd7c1ff409c97b9ecb96b7a6c278d70.ico"
+   },
+   "name": "Startup School",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.startupschool.org/"
+  },
+  "surfincubator.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.surfincubator.com/apple-icon.png?apple-icon.20iqc3wxwdsvu.png"
+   },
+   "name": "SURF Incubator",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.surfincubator.com/"
+  },
+  "techstars.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 895,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.bfldr.com/70W92OEX/as/6wprrjqn5745c5kcfc4wtm86/Techstars_Logo_Primary_Black"
+   },
+   "name": "Techstars",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.techstars.com/"
+  },
+  "yedinstitute.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 150,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://yedi.ca/wp-content/uploads/2022/08/YEDI-Primary-Logo-FullColour-e1659657006870.png"
+   },
+   "name": "YEDI",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://yedi.ca/"
+  }
+ },
+ "version": 1
+}
