@@ -877,6 +877,36 @@ def _icon_size(sizes: str, href: str) -> int:
     return best
 
 
+_GENERIC_SITE_NAMES = frozenset((
+    "home", "homepage", "welcome", "news", "blog", "index", "main", "website", "site", "official website",
+    "apply", "application", "login", "sign in", "page", "untitled",
+))
+_HOSTLIKE = re.compile(r"^[\w.-]+\.[a-z]{2,}$", re.I)
+# Hosting services: their og:site_name is the service's name ("Google Docs", "Medium"), not the organiser's.
+_HOSTING_HOSTS = (
+    "google.com", "forms.gle", "notion.site", "notion.so", "medium.com", "substack.com", "github.io",
+    "github.com", "gitlab.io", "wordpress.com", "wixsite.com", "linktr.ee", "eventbrite.com", "typeform.com",
+    "airtable.com", "youtube.com", "forms.office.com", "hackmd.io", "canva.site",
+    "carrd.co", "webflow.io", "netlify.app", "vercel.app", "pages.dev", "blogspot.com", "tumblr.com",
+    "x.com", "twitter.com", "facebook.com", "instagram.com", "luma.com", "lu.ma", "meetup.com",
+)
+
+
+def page_site_name(structured: Dict, base_url: str) -> Optional[str]:
+    """The site's own name as its page states it (``og:site_name``), for an organiser stored only as
+    a hostname ("amazon.science"). Never from an aggregator or application-platform page (their
+    name is not the organiser's), never a hostname or a generic word."""
+    host = aggregators.host_of(base_url)
+    if not aggregators.is_official_url(base_url) or any(host == h or host.endswith("." + h) for h in _HOSTING_HOSTS):
+        return None
+    name = clean_text((structured.get("meta") or {}).get("og:site_name") or "")
+    if not (2 <= len(name) <= 80) or _HOSTLIKE.match(name) or name.casefold() in _GENERIC_SITE_NAMES:
+        return None
+    if aggregators.is_unofficial_org(name):
+        return None
+    return name
+
+
 def pick_logo(structured: Dict, base_url: str) -> Optional[str]:
     """Prefer square logos/icons; absolute https only; never a share banner (og/twitter/JSON-LD
     images are not last-resort logos: the host favicon is the fallback downstream)."""
@@ -1338,6 +1368,9 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     if location_quote:
         # The page writes the place out: the quote for the location fact.
         out["_location_quote"] = location_quote
+    site_name = page_site_name(structured, base)
+    if site_name:
+        out["site_name"] = site_name
     logo = pick_logo(structured, base)
     if logo:
         out["logo_url"] = logo

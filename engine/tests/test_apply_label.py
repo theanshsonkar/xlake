@@ -121,3 +121,24 @@ class Serving(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SiteName(unittest.TestCase):
+    """An organiser stored as a hostname takes the site's own og:site_name."""
+
+    def test_site_name_from_official_page(self):
+        meta = {"meta": {"og:site_name": "Amazon Science"}}
+        self.assertEqual(enrich.page_site_name(meta, "https://www.amazon.science/x"), "Amazon Science")
+
+    def test_never_from_platform_or_generic(self):
+        self.assertIsNone(enrich.page_site_name({"meta": {"og:site_name": "Google Docs"}}, "https://docs.google.com/x"))
+        self.assertIsNone(enrich.page_site_name({"meta": {"og:site_name": "Home"}}, "https://x.org/"))
+        self.assertIsNone(enrich.page_site_name({"meta": {"og:site_name": "x.org"}}, "https://x.org/"))
+        self.assertIsNone(enrich.page_site_name({"meta": {"og:site_name": "Unstop"}}, "https://x.org/"))
+
+    def test_served_org_prefers_site_name_over_hostname(self):
+        row = lake({"record_type": "programme", "category": "fellowship", "programme_id": "a",
+                    "programme_name": "Amazon AI PhD Fellowship", "organizer": "amazon.science",
+                    "site_name": "Amazon Science", "official_url": "https://www.amazon.science/x",
+                    "is_live": True, "programme_status": "open", "last_checked_at": "2026-12-16T09:11:21+00:00"})
+        self.assertEqual(rowshape.to_standard(row)["org"], "Amazon Science")
