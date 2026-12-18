@@ -1764,6 +1764,26 @@
   "retry_after": "2027-01-01",
   "method": 2
  },
+ "research-reu-2348889-physics-wooster-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
+  "method": 2,
+  "url": "https://physics.wooster.edu/reu/application/"
+ },
+ "research-reu-2348934-www-umes-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "research-reu-2348950-psych-wisc-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-19",
+  "method": 2,
+  "url": "https://psych.wisc.edu/climate-diversity/nsf-reu-site-psychology-research-experience-program/application-selection/"
+ },
  "research-reu-2348984-www-cpp-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1780,6 +1800,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-10",
   "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "research-reu-2349296-www-sdstate-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "research-reu-2349300-physics-howard-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
   "method": 2
  },
  "research-reu-2349433-mathreu-uconn-edu": {
