@@ -1,0 +1,580 @@
+{
+ "hosts": {
+  "24pullrequests.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 144,
+    "rejected": {
+     "https://24pullrequests.com/assets/apple-touch-icon-precomposed-0b7612b003ceef24a59a40ea84a11d042c58aefef52acb559b939e14801b13c5.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://24pullrequests.com/assets/apple-touch-icon-144x144-precomposed-0e748d39ab6171625ffaba26583ebc2a57b1b1e483cd769586f39309e73ff892.png"
+   },
+   "name": "24 Pull Requests",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://24pullrequests.com/"
+  },
+  "app.codeforgovtech.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 246,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://app.codeforgovtech.in/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FunstopLogo.0e0d7062.webp&w=640&q=75"
+   },
+   "name": "Code for GovTech",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://app.codeforgovtech.in/"
+  },
+  "blog.ethereum.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://blog.ethereum.org/images/favicon.png"
+   },
+   "name": "Ethereum Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://blog.ethereum.org/"
+  },
+  "codeforgovtech.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://static.parastorage.com/client/pfavico.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.codeforgovtech.in/"
+  },
+  "codeheat.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://i0.wp.com/codeheat.org/wp-content/uploads/2025/06/cropped-code-logo.png?fit=180%2C180&ssl=1"
+   },
+   "name": "Codeheat",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://codeheat.org/"
+  },
+  "community.apache.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://apache.org/img/asf_logo.png"
+   },
+   "name": "Apache Community Development",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://community.apache.org/"
+  },
+  "djangonaut.space": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://djangonaut.space/static/img/favicon.5a89a913f516.png"
+   },
+   "name": "Djangonaut Space",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://djangonaut.space/"
+  },
+  "docs.linuxfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://docs.linuxfoundation.org/lfx/~gitbook/image?url=https%3A%2F%2F3411187760-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F-M2DCN9UgoRgMEkgnLyP-887967055%252Ficon%252FL8TPYmFQHXo1BN9fOkul%252Fthe-linux-foundation.webp%3Falt%3Dmedia%26token%3Df67fc581-38b3-4365-94dc-65f98225bd28&width=180&height=180&sign=565691babb0357985ad97e56898a8962&sv=3"
+   },
+   "name": "Linux Foundation Documentation",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://docs.linuxfoundation.org/lfx"
+  },
+  "esoc.dev": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 190,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.esoc.dev/esoc-icon.webp"
+   },
+   "name": "European Summer of Code",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.esoc.dev"
+  },
+  "ethereum.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 800,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ethereum.org/images/ef-logo.png"
+   },
+   "name": "Ethereum Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://ethereum.org/"
+  },
+  "fellowship.mlh.io": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://fellowship.mlh.com/favicon.ico": "too_large"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://fellowship.mlh.com/"
+  },
+  "fossee.in": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 199,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://fossee.in/sites/all/themes/software_responsive_theme/img/logo.png"
+   },
+   "name": "FOSSEE",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://fossee.in/"
+  },
+  "fossunited.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://fossunited.org/files/FOSS Club.svg"
+   },
+   "name": "FOSS United Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://fossunited.org/"
+  },
+  "gssoc.girlscript.tech": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 192,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://gssoc.girlscript.org/logo.png"
+   },
+   "name": "GirlScript Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://gssoc.girlscript.org/"
+  },
+  "hacktoberfest.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://hacktoberfest.com/favicon.svg"
+   },
+   "name": "Hacktoberfest",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hacktoberfest.com/"
+  },
+  "igalia.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.igalia.com/assets/i/icons/apple-touch-icon.png"
+   },
+   "name": "Igalia",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.igalia.com/"
+  },
+  "julialang.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://julialang.org/assets/infra/logo.svg"
+   },
+   "name": "The Julia Programming Language",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://julialang.org/"
+  },
+  "kwoc.kossiitkgp.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://kwoc.kossiitkgp.org/kwoc_logo.png": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://kwoc.kossiitkgp.org/"
+  },
+  "lf-decentralized-trust-mentorships.github.io": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://lf-decentralized-trust-mentorships.github.io/"
+  },
+  "lfx.linuxfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://lfx.linuxfoundation.org/icon.svg?3164c9984cf981c8"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://lfx.linuxfoundation.org/"
+  },
+  "mediawiki.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.mediawiki.org/static/apple-touch/mediawiki.png"
+   },
+   "name": "MediaWiki",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mediawiki.org/wiki/MediaWiki"
+  },
+  "mentorship.lfx.linuxfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 500,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://cdn.platform.linuxfoundation.org/assets/lf-favicon.png"
+   },
+   "name": "The Linux Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://mentorship.linuxfoundation.org"
+  },
+  "millenniumfellows.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/2def06_e6d9d97af5fb47faad2dfd0c4a29e4ce%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/2def06_e6d9d97af5fb47faad2dfd0c4a29e4ce%7Emv2.png"
+   },
+   "name": "MillenniumFellowship",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.millenniumfellows.org/"
+  },
+  "numfocus.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 812,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://numfocus.org/wp-content/uploads/2017/07/NumFocus_LRG.png"
+   },
+   "name": "NumFOCUS",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://numfocus.org/"
+  },
+  "openmainframeproject.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://openmainframeproject.org/wp-content/uploads/sites/14/2022/10/logo.svg"
+   },
+   "name": "Open Mainframe Project",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://openmainframeproject.org/"
+  },
+  "outreachy.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 200,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.outreachy.org/media/images/outreachy-logo-500x100.max-200x200.png"
+   },
+   "name": "Outreachy",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.outreachy.org/"
+  },
+  "processingfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 64,
+    "rejected": {
+     "https://processingfoundation.org/favicon.svg": "http_404"
+    },
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://processingfoundation.org/favicon.ico"
+   },
+   "name": "Processing Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://processingfoundation.org/"
+  },
+  "ps.ethereum.foundation": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://ps.ethereum.foundation/favicon.ico?favicon.0w3c6a8ld.-mr.ico": "small_16",
+     "https://ps.ethereum.foundation/octopus_blue.png": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "Ethereum Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ps.ethereum.foundation/"
+  },
+  "python.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 144,
+    "rejected": {
+     "https://www.python.org/static/apple-touch-icon-precomposed.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.python.org/static/apple-touch-icon-144x144-precomposed.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.python.org/"
+  },
+  "railsgirlssummerofcode.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://railsgirlssummerofcode.org/favicon.ico": "small_16",
+     "https://railsgirlssummerofcode.org/favicon.png": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Rails Girls Summer of Code",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://railsgirlssummerofcode.org/"
+  },
+  "riscv.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://riscv.org/wp-content/uploads/2024/08/riscv-color.svg"
+   },
+   "name": "RISC-V International",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://riscv.org/"
+  },
+  "season.kde.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch_default",
+    "state": "crisp",
+    "url": "https://mentorship.kde.org/apple-touch-icon.png"
+   },
+   "name": "KDE Mentorship",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://mentorship.kde.org/sok/"
+  },
+  "sequoiacap.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://framerusercontent.com/images/BjlCZkZ0WlX5JcURORpeyljjCmM.png"
+   },
+   "name": "Sequoia Capital",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://sequoiacap.com/"
+  },
+  "sigmm.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "state": "failed"
+   },
+   "name": "ACM SIGMM",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://sigmm.org/"
+  },
+  "sktime.net": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://sktime.net/"
+  },
+  "summerofcode.withgoogle.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://summerofcode.withgoogle.com/assets/favicons/apple-touch-icon.png"
+   },
+   "name": "Google Summer of Code",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://summerofcode.withgoogle.com/"
+  },
+  "swift.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "rejected": {
+     "https://www.swift.org/apple-touch-icon.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.swift.org/apple-touch-icon-180x180.png"
+   },
+   "name": "Swift Programming Language",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.swift.org/"
+  },
+  "taione.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://taione.org/apple-touch-icon.png"
+   },
+   "name": "開源基金會｜Taione Open Source Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://taione.org/"
+  },
+  "wiki.hyperledger.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://lf-hyperledger.atlassian.net/wiki/s/1117418485/6452/77a1173fd37590bcc47146781ad9f99ad1a60d42/1/_/favicon-update.ico": "type"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://lf-hyperledger.atlassian.net/wiki"
+  },
+  "yashisrani.github.io": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://yashisrani.github.io/"
+  }
+ },
+ "version": 1
+}
