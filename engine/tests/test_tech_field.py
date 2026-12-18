@@ -65,6 +65,7 @@ class OrganiserTest(unittest.TestCase):
         self.assertEqual(tech_evidence("Generation Scholarship", "Google"), (True, "org:google"))
         self.assertTrue(tech("Graduate Fellowship", "IEEE Computer Society"))
         self.assertTrue(tech("Scholars Programme", "Society of Women Engineers"))
+        self.assertEqual(tech_evidence("Graduate Research Fellowship", "Jane Street"), (True, "org:jane street"))
 
     def test_institution_names_are_not_evidence(self):
         for org in ("Indian Institute of Technology Bombay", "Indian Institute of Science", "Nanyang Technological University",

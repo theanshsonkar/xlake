@@ -73,7 +73,9 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
     ``{"urls": [...], "first_page": 0, "max_pages": N}`` (as in ``core.award_db``: a page or a sitemap, ``{page}``
     for paging), ``link`` (regex with a named group ``url`` and optionally ``name``), optional ``url_must`` (regex
     every programme URL must match), ``url_skip`` (regex of URLs that are not programmes: reports, directories,
-    past programmes), ``name`` (preference order of ``h1`` / ``title`` / ``link``), ``brand`` (the organiser's
+    past programmes), ``university`` (``false`` for a hub on an academic-looking host whose organiser is not a university, such as a
+    research agency on ``.edu.sg``: the audience rule for a university's own students is then not applied),
+    ``name`` (preference order of ``h1`` / ``title`` / ``link``), ``brand`` (the organiser's
     short name, put before a page name that does not carry it), ``content`` (where the programme text starts and
     ends, as in ``core.award_db``) and ``enabled``."""
     if not isinstance(data, dict) or not isinstance(data.get("hubs"), list):
@@ -96,6 +98,8 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
             raise ValueError("hub {}: listing.urls must be https URLs".format(entry["id"]))
         if "url" not in re.compile(entry["link"], re.S | re.I).groupindex:
             raise ValueError("hub {}: link regex needs a (?P<url>...) group".format(entry["id"]))
+        if not isinstance(entry.get("university", True), bool):
+            raise ValueError("hub {}: university must be true or false".format(entry["id"]))
         for key in ("url_must", "url_skip"):
             if entry.get(key):
                 re.compile(entry[key])
@@ -259,7 +263,7 @@ def route_for(entries: Dict[str, Dict[str, Any]]):
             return None, "not_tech"
         if not name:
             return None, "no_name"
-        if up.is_academic(lead["url"]) and up.audience_vetoes(verdict.get("audience") or "unknown", category):
+        if entry.get("university", True) and up.is_academic(lead["url"]) and up.audience_vetoes(verdict.get("audience") or "unknown", category):
             return None, "audience_" + (verdict.get("audience") or "unknown")
         why = title_problem(name, lead["url"], category)
         if why:

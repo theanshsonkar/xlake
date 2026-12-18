@@ -68,6 +68,9 @@ TECH_ORGS = (
     "major league hacking", "mlh", "openai", "anthropic", "adobe", "cisco", "salesforce", "atlassian",
     "python software foundation", "apache software foundation", "ieee", "acm", "association for computing machinery",
     "numfocus",
+    # A quantitative-trading firm whose every programme (internship, research fellowship, visiting researcher) is
+    # software, ML or quantitative research.
+    "jane street",
 )
 # Fields outside tech (core.award_db.NON_TECH_FIELDS): text naming several of them describes a general award.
 NON_TECH_FIELDS = (

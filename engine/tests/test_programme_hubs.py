@@ -44,6 +44,11 @@ class RegistryTests(unittest.TestCase):
             hubs = ph.validate_registry(json.load(handle))
         self.assertTrue(hubs)
         self.assertTrue(all(h["category"] in ph.CATEGORIES for h in hubs))
+        # Existing hubs keep their ids and keep their place: a page listed twice belongs to the earlier hub.
+        self.assertEqual([h["id"] for h in hubs[:5]], ["google-for-startups", "microsoft-research-academic",
+                                                         "google-research-faculty", "nlnet", "sovereign-tech-agency"])
+        self.assertTrue(all(not h.get("route") for h in hubs[:5]))
+        self.assertEqual(len({h["id"] for h in hubs}), len(hubs))
 
     def test_a_bad_category_a_missing_url_group_or_a_duplicate_id_is_refused(self):
         with self.assertRaises(ValueError):
@@ -67,6 +72,10 @@ class NameTests(unittest.TestCase):
     def test_a_title_naming_the_programme_family_reads_family_then_part(self):
         html = _page("Japan - Example for Startups Accelerator", "", h1="Japan")
         self.assertEqual(ph.programme_name(html, ENTRY, ""), "Example for Startups Accelerator: Japan")
+
+    def test_a_double_colon_site_suffix_is_not_part_of_the_name(self):
+        html = _page("Software Residency :: Example for Startups", "")
+        self.assertEqual(ph.programme_name(html, dict(ENTRY, name=["h1", "title"]), ""), "Example for Startups: Software Residency")
 
     def test_a_title_tail_that_is_only_the_organiser_is_dropped_and_the_brand_put_first(self):
         html = _page("Founders Academy - Example for Startups", "")
@@ -237,6 +246,25 @@ class ReaderTests(unittest.TestCase):
             self.assertIn("https://startups.example.com/programs/cloud/", calls)
 
 
+    def test_a_page_listed_by_two_hubs_belongs_to_the_earlier_hub_only(self):
+        """Adding a hub never moves a page (and so never changes a seed id) of an earlier hub."""
+        sitemap2 = "https://startups.example.com/sitemap2.xml"
+        later = dict(ENTRY, id="example-later", category="grants", route="by_name", listing={"urls": [sitemap2]})
+        pages = self._pages()
+        pages[sitemap2] = _sitemap("cloud/", "accelerator/india/")
+        with tempfile.TemporaryDirectory() as tmp:
+            state, seeds_dir = os.path.join(tmp, "state.json"), os.path.join(tmp, "seeds")
+            reader = lambda req, st, td: run_mod.read_hubs(req, st, td, registry=[ENTRY, later])  # noqa: E731
+            result = run_mod.run("hubs", state, seeds_dir, TODAY, self._fetch(pages), 50, sleep=lambda s: None,
+                                 known=[], known_names=[], readers={"hubs": reader})
+            seeds = result["seeds"]["startup_founder"]
+            self.assertEqual(len(seeds), 2)
+            self.assertTrue(all(s["discovered_from"] == "programme_hub:example-startups" for s in seeds))
+            self.assertEqual(result["seeds"]["grants"], [])
+            with open(state) as handle:
+                self.assertEqual(json.load(handle)["sources"]["hubs"]["dbs"]["example-later"], 2)
+
+
 class AllCategoryTests(unittest.TestCase):
     """Hubs of every programme category, routing by name, the audience rule and seed-id stability."""
     STUDENTS = {
@@ -341,6 +369,16 @@ class AllCategoryTests(unittest.TestCase):
         seeds, _skipped = ph.seeds_for([self._lead(0, base + "r/", "Example Summer Research Program",
                                                    audience="unknown")], {"example-students": research})
         self.assertEqual(len(seeds["research"]), 1)  # only scholarships and fellowships need an external cue
+
+    def test_a_hub_that_is_not_a_university_skips_the_audience_rule_on_an_academic_host(self):
+        entry = dict(self.STUDENTS, organiser="Example Research Agency", route=None, university=False)
+        seeds, skipped = ph.seeds_for([self._lead(0, "https://agency.example.edu/awards/a/",
+                                                  "Example Computing Scholarship", audience="unknown")],
+                                      {"example-students": entry})
+        self.assertEqual(len(seeds["scholarships"]), 1)
+        self.assertEqual(skipped, {})
+        with self.assertRaises(ValueError):
+            ph.validate_registry({"hubs": [dict(self.STUDENTS, university="no")]})
 
     def test_off_a_university_host_the_audience_is_not_applied(self):
         _seeds, skipped = ph.seeds_for([self._lead(0, "https://example.com/students/phd/", "Example PhD Fellowship",

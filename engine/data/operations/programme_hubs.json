@@ -83,6 +83,453 @@
     "h1",
     "title"
    ]
+  },
+  {
+   "id": "google-research-programs-sitemap",
+   "organiser": "Google Research",
+   "category": "grants",
+   "region": "Global",
+   "brand": "Google Research",
+   "listing": {
+    "urls": [
+     "https://research.google/sitemap_main.xml"
+    ]
+   },
+   "link": "<loc>(?P<url>https://research\\.google/programs-and-events/[a-z0-9-]+/)</loc>",
+   "url_skip": "/(?:past-programs|frequently-asked-questions|featured-research-collaborations|faculty-engagement|student-engagement|programs-and-events|visiting-researcher-program)/$|early-fault-tolerant-quantum-algorithms-applications",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "msr-academic-programs-sitemap",
+   "organiser": "Microsoft Research",
+   "category": "grants",
+   "region": "Global",
+   "brand": "Microsoft Research",
+   "listing": {
+    "urls": [
+     "https://www.microsoft.com/en-us/research/msr-academic-program-sitemap.xml"
+    ]
+   },
+   "link": "<loc>(?P<url>https://www\\.microsoft\\.com/en-us/research/academic-program/[a-z0-9-]+/)</loc>",
+   "url_skip": "-zh-cn/$|challenge|ntire|workshop|ace-talk|write-great-research-paper|-rfi-|sustainability-rfi",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name"
+  },
+  {
+   "id": "open-technology-fund",
+   "organiser": "Open Technology Fund",
+   "category": "grants",
+   "region": "Global",
+   "brand": "Open Technology Fund",
+   "listing": {
+    "urls": [
+     "https://www.opentech.fund/funds/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.opentech\\.fund)?/(?:funds/[a-z0-9-]+|fellowships/[a-z0-9-]+)/)\"",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name"
+  },
+  {
+   "id": "adobe-research-programs",
+   "organiser": "Adobe Research",
+   "category": "fellowships",
+   "region": "Global",
+   "brand": "Adobe Research",
+   "listing": {
+    "urls": [
+     "https://research.adobe.com/careers/internships"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://research\\.adobe\\.com)?/(?:gem-fellowship|india-ai-research-fellowship|careers/internships|[a-z-]*fellowship[a-z-]*|[a-z-]*scholarship[a-z-]*))\"",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name"
+  },
+  {
+   "id": "cra-wp-programs",
+   "organiser": "Computing Research Association (CRA-WP)",
+   "category": "research",
+   "region": "US",
+   "brand": "CRA-WP",
+   "listing": {
+    "urls": [
+     "https://cra.org/cra-wp/for-undergraduates/"
+    ]
+   },
+   "link": "<a[^>]+href=\"(?P<url>(?:https://cra\\.org)?/(?:cra-wp/(?:dreu|ascend-grad-cohort|dream-distributed-research-apprenticeships-for-masters-top|grad-cohort-workshops|mentoring-workshop)|ur2phd|csgrad4us)/)\"[^>]*>(?:\\s*<[^>]+>)*\\s*(?P<name>[^<\\s][^<]{2,80})",
+   "name": [
+    "link",
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "simons-foundation-sitemap",
+   "organiser": "Simons Foundation",
+   "category": "grants",
+   "region": "US",
+   "brand": "Simons Foundation",
+   "listing": {
+    "urls": [
+     "https://www.simonsfoundation.org/sitemap.xml"
+    ]
+   },
+   "link": "<loc>(?P<url>https://www\\.simonsfoundation\\.org/funding/[a-z0-9-]+/)</loc>",
+   "url_skip": "/faqs/|/how-to-apply/",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name",
+   "url_must": "dissertation|graduate-student|student"
+  },
+  {
+   "id": "fossunited-grants",
+   "organiser": "FOSS United",
+   "category": "open_source",
+   "region": "India",
+   "brand": "FOSS United",
+   "listing": {
+    "urls": [
+     "https://www.fossunited.org/grants"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.fossunited\\.org)?/grants/(?:projects|events|fellowships|thesis)/?)\"",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "usenix-student-grants",
+   "organiser": "USENIX",
+   "category": "grants",
+   "region": "Global",
+   "brand": "USENIX",
+   "listing": {
+    "urls": [
+     "https://www.usenix.org/conferences/grants"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.usenix\\.org)?/conference/[a-z0-9]+/student-grant-application)\"",
+   "name": [
+    "title",
+    "h1"
+   ]
+  },
+  {
+   "id": "jane-street-programs",
+   "organiser": "Jane Street",
+   "category": "internship_programmes",
+   "region": "Global",
+   "brand": "Jane Street",
+   "listing": {
+    "urls": [
+     "https://www.janestreet.com/join-jane-street/programs-and-events/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.janestreet\\.com)?/join-jane-street/programs-and-events/[a-z0-9-]+/)\"",
+   "url_skip": "/amp/$|/events/$|visiting-researcher",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name"
+  },
+  {
+   "id": "numfocus-programs",
+   "organiser": "NumFOCUS",
+   "category": "open_source",
+   "region": "Global",
+   "brand": "NumFOCUS",
+   "listing": {
+    "urls": [
+     "https://numfocus.org/programs"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://numfocus\\.org)?/programs/[a-z0-9-]+/?)\"",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "ieee-cs-scholarships",
+   "organiser": "IEEE Computer Society",
+   "category": "scholarships",
+   "region": "Global",
+   "brand": "IEEE Computer Society",
+   "listing": {
+    "urls": [
+     "https://www.computer.org/volunteering/awards/scholarships"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.computer\\.org)?/volunteering/awards/scholarships/[a-z0-9-]+)\"",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "doe-wdts",
+   "organiser": "U.S. Department of Energy Office of Science",
+   "category": "internship_programmes",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://science.osti.gov/wdts"
+    ]
+   },
+   "link": "<a[^>]*href=\"(?P<url>(?:https://science\\.osti\\.gov)?/wdts/(?:suli|cci|scgsr))\"[^>]*>\\s*(?P<name>[^<]+)</a>",
+   "brand": "DOE WDTS",
+   "name": [
+    "link",
+    "h1"
+   ]
+  },
+  {
+   "id": "orise-programs",
+   "organiser": "Oak Ridge Institute for Science and Education (ORISE)",
+   "category": "research",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://orise.orau.gov/internships-fellowships/research-programs.html",
+     "https://orise.orau.gov/internships-fellowships/undergraduates.html",
+     "https://orise.orau.gov/internships-fellowships/graduates.html"
+    ]
+   },
+   "link": "href=\"(?P<url>https://orise\\.orau\\.gov/(?:dodprograms|afrl|nga|HPCMP|fda|nih|dhseducation|tsl|epa|dot|ncses|internships-fellowships/scholarships\\.html)[^\"]*)\"",
+   "brand": "ORISE",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name",
+   "url_skip": "/HPCMP"
+  },
+  {
+   "id": "nist-student-programmes",
+   "organiser": "National Institute of Standards and Technology (NIST)",
+   "category": "internship_programmes",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.nist.gov/careers/student-opportunities"
+    ]
+   },
+   "link": "<a[^>]*href=\"(?P<url>(?:https://www\\.nist\\.gov)?/(?:surf|careers/student-opportunities/internship-program|careers/student-opportunities/recent-graduates-program|iaao/nist-graduate-student-measurement-science-and-engineering-gmse-fellowship-program|international-and-academic-affairs-office/nist-postdoctoral-research-associateships-program))\"[^>]*>\\s*(?P<name>[^<]{4,100})</a>",
+   "brand": "NIST",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "url_skip": "postdoctoral"
+  },
+  {
+   "id": "pnnl-internships",
+   "organiser": "Pacific Northwest National Laboratory (PNNL)",
+   "category": "internship_programmes",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.pnnl.gov/internships"
+    ]
+   },
+   "link": "<a[^>]*href=\"(?P<url>(?:https?://www\\.pnnl\\.gov)?/(?:wdts-internships|national-security-internship|project-interns|projects/safeguards-internship-program|radiation-detection-nuclear-security|energy-and-environment-diversity-internship-program|office-science-graduate-student-research-program))\"[^>]*>\\s*(?P<name>[^<]{4,120})</a>",
+   "brand": "PNNL",
+   "name": [
+    "link",
+    "h1"
+   ],
+   "url_skip": "radiation-detection|energy-and-environment"
+  },
+  {
+   "id": "nsf-initiatives",
+   "organiser": "U.S. National Science Foundation",
+   "category": "grants",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.nsf.gov/funding/initiatives"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.nsf\\.gov)?/funding/initiatives/(?:grfp|reu|ige|nrt|i-corps|pathways-enable-open-source-ecosystems|tech-accelerators|ai-ready|nsf-x-labs|frontier|project-triad|epscor)/?)\"",
+   "url_skip": "/(?:epscor|frontier|project-triad|nsf-x-labs|ai-ready)/?$|/(?:ige|nrt)/?$",
+   "brand": "NSF",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name"
+  },
+  {
+   "id": "caltech-sfp",
+   "organiser": "Caltech Student-Faculty Programs",
+   "category": "research",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://sfp.caltech.edu/undergraduate-research/programs"
+    ]
+   },
+   "link": "<a[^>]*href=\"(?P<url>(?:https://sfp\\.caltech\\.edu)?/undergraduate-research/programs/(?:surf|surfjpl|amgen_scholars|wavefellows|ligo_surf|jpl_nasa_program|vurp|exchange_programs))\"[^>]*>\\s*(?P<name>[^<]{3,80})</a>",
+   "brand": "Caltech",
+   "name": [
+    "link",
+    "h1"
+   ],
+   "route": "by_name"
+  },
+  {
+   "id": "cern-careers-programmes",
+   "organiser": "CERN",
+   "category": "internship_programmes",
+   "region": "Global",
+   "listing": {
+    "urls": [
+     "https://careers.cern/programmes/"
+    ]
+   },
+   "link": "href=\"(?P<url>https://careers\\.cern/programmes/(?:administrative-studentship|doctoral-studentship|marie-curie-fellowship|project-graduates|research-fellowship|short-term-internship|summer-studentship|technical-studentship|entry-level-university-graduates|associate-programmes|post-career-break-fellowship)/)\"",
+   "brand": "CERN",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name",
+   "url_skip": "associate-programmes"
+  },
+  {
+   "id": "esa-academy",
+   "organiser": "European Space Agency (ESA Academy)",
+   "category": "research",
+   "region": "Europe",
+   "listing": {
+    "urls": [
+     "https://education.esa.int/esa_academy_opportunities/"
+    ]
+   },
+   "link": "href=\"(?P<url>https://education\\.esa\\.int/(?:apply-for-[a-z0-9-]+|about_rexus_bexus|about_fly_your_satellite|about_the_esa_academy_experiments_programme|announcement_of_opportunity_for_[a-z0-9_-]+)/)\"",
+   "brand": "ESA Academy",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name",
+   "enabled": false
+  },
+  {
+   "id": "raeng-programmes",
+   "organiser": "Royal Academy of Engineering",
+   "category": "fellowships",
+   "region": "Global",
+   "listing": {
+    "urls": [
+     "https://raeng.org.uk/programmes-and-prizes"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://raeng\\.org\\.uk)?/programmes-and-prizes/programmes/(?:uk-grants-and-prizes|international-programmes)/(?:support-for-(?:research|education)/)?[a-z0-9-]+/)\"",
+   "url_skip": "/(?:support-for-research|support-for-education|uk-grants-and-prizes|international-programmes)/$|/visiting-professors/|/global-talent-visa/|/meet-the-researchers/|/access-mentoring/|/review-of-opportunities|/covid-19|/ingenious-public|/africa-catalyst/|/higher-education-partnerships|/distinguished-international",
+   "brand": "Royal Academy of Engineering",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name",
+   "enabled": false
+  },
+  {
+   "id": "royal-society-grants",
+   "organiser": "The Royal Society",
+   "category": "fellowships",
+   "region": "Global",
+   "listing": {
+    "urls": [
+     "https://royalsociety.org/grants/search/grant-listings/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://royalsociety\\.org)?/grants/[a-z0-9-]+/)\"",
+   "url_skip": "/grants/(?:applications|search|application-dates|training-networking-opportunities|global-talent-visa-overview|about-grants|contact-details-grants-programmes)/",
+   "brand": "Royal Society",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name",
+   "enabled": false
+  },
+  {
+   "id": "astar-scholarships",
+   "organiser": "A*STAR (Agency for Science, Technology and Research)",
+   "category": "scholarships",
+   "region": "Singapore",
+   "listing": {
+    "urls": [
+     "https://www.a-star.edu.sg/scholarships/scholarships",
+     "https://www.a-star.edu.sg/scholarships/student-awards",
+     "https://www.a-star.edu.sg/scholarships/international-awards"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.a-star\\.edu\\.sg)?/scholarships/(?:scholarships|student-awards|international-awards)/[a-z0-9()_-]+)\"",
+   "url_skip": "youth-researcher|moe-attachment|h3-research-attachment",
+   "brand": "A*STAR",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "route": "by_name",
+   "university": false
+  },
+  {
+   "id": "mitacs-programs",
+   "organiser": "Mitacs",
+   "category": "internship_programmes",
+   "region": "Canada",
+   "listing": {
+    "urls": [
+     "https://www.mitacs.ca/programs-resources/programs/"
+    ]
+   },
+   "link": "<a[^>]*href=\"(?P<url>https://www\\.mitacs\\.ca/our-programs/[a-z0-9-]+/)\"[^>]*>\\s*(?P<name>[^<]{4,80})</a>",
+   "url_skip": "/our-programs/(?:training|elevate|accelerate|accelerate-entrepreneur|business-strategy-internship|globalink-research-internship-professors)/",
+   "brand": "Mitacs",
+   "name": [
+    "link",
+    "h1"
+   ],
+   "route": "by_name"
+  },
+  {
+   "id": "ai-singapore",
+   "organiser": "AI Singapore",
+   "category": "internship_programmes",
+   "region": "Singapore",
+   "listing": {
+    "urls": [
+     "https://aisingapore.org/talent/"
+    ]
+   },
+   "link": "<a[^>]*href=\"(?P<url>https://aisingapore\\.org/(?:internship|research/phd-fellowship-programme|research/ai-amp|talent/aisdc|talent/national-ai-student-challenge|talent/[a-z0-9-]*(?:apprentice|aiap)[a-z0-9-]*|aiap)/?)\"[^>]*>\\s*(?P<name>[^<]{3,100})</a>",
+   "brand": "AI Singapore",
+   "name": [
+    "link",
+    "h1"
+   ],
+   "route": "by_name",
+   "url_skip": "talent/aisdc|national-ai-student-challenge|research/ai-amp"
   }
  ]
 }

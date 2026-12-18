@@ -266,6 +266,7 @@ def read_page_registry(req: Requests, state: Dict[str, Any], today: date, name: 
     counts = state["sources"].setdefault(name, {}).setdefault("dbs", {})
     entries = {e["id"]: e for e in registry}
     per_db: Dict[str, List[Dict[str, Any]]] = {}
+    claimed = set()  # pages an earlier entry lists: one page, one entry (its verdict is cached under the page)
     for entry in registry:
         listing = read_award_listing(req, entry, source)
         before = counts.get(entry["id"], 0)
@@ -281,6 +282,9 @@ def read_page_registry(req: Requests, state: Dict[str, Any], today: date, name: 
             del cache[gone]
         per_db[entry["id"]] = [{"key": ll.url_key(lead["url"]), "url": lead["url"], "listing_name": lead["name"]}
                                for lead in listing]
+    for entry in registry:  # registry order: an earlier entry keeps a page, so its seeds never change when one is added
+        per_db[entry["id"]] = [lead for lead in per_db[entry["id"]] if lead["key"] not in claimed]
+        claimed.update(lead["key"] for lead in per_db[entry["id"]])
     # Round robin: one unread page per entry in turn, so no entry waits behind another's backlog.
     queues = {db: [lead for lead in leads if not _verdict_fresh(cache.get(lead["key"]), today, source.rules)]
               for db, leads in per_db.items()}

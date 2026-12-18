@@ -152,7 +152,7 @@ def is_usable_name(name: str, institution: str = "") -> bool:
 def _title_name(html: str, institution: str) -> str:
     match = re.search(r"<title[^>]*>(.*?)</title>", html or "", re.S | re.I)
     title = _text(match.group(1)) if match else ""
-    title = title.split(" | ")[0].strip()
+    title = re.split(r"\s(?:\||::)\s", title)[0].strip()  # "Name | Site" and "Name :: Site"
     # "Award name – University of X": the last dash segment is dropped only when it names the institution.
     split = re.match(r"(.*)\s[–—-]\s(.*)$", title)
     if split and institution and institution.casefold().split(" ")[-1] in split.group(2).casefold():
