@@ -545,6 +545,17 @@ def load_extra_candidates(path, caches, hints=None):
     return n
 
 
+def only_platforms(caches, platforms):
+    """The candidate lists of the named platforms only (comma-separated text or a list);
+    every platform when none are named."""
+    if isinstance(platforms, str):
+        platforms = [p.strip() for p in platforms.split(",")]
+    wanted = {p for p in (platforms or ()) if p}
+    if not wanted:
+        return caches
+    return {p: toks for p, toks in caches.items() if p in wanted}
+
+
 def _write_json(path, data):
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=1, ensure_ascii=False)
@@ -853,6 +864,9 @@ def main(argv=None):
     ap.add_argument("--extra-candidates", metavar="JSONL", action="append", default=[],
                     help="jsonl of {platform, token} rows (crawler boards.jsonl) added to "
                          "the cached candidates; same verification applies")
+    ap.add_argument("--platforms", default="",
+                    help="comma-separated platforms to check (default: every cached platform), "
+                         "e.g. greenhouse,lever,ashby,workable for an open-API catch-up run")
     ap.add_argument("--admit", action="append", default=[])
     ap.add_argument("--reject", action="append", default=[])
     args = ap.parse_args(argv)
@@ -948,6 +962,7 @@ def main(argv=None):
     for extra in args.extra_candidates:
         print("extra candidates from {}: {}".format(
             extra, load_extra_candidates(extra, caches, hints)))
+    caches = only_platforms(caches, args.platforms)
     registry = _load_json(REGISTRY_PATH, [])
     rejected_rows = _load_json(REJECTED_PATH, [])
     rejected_keys = {(r["platform"], r["token"]) for r in rejected_rows}

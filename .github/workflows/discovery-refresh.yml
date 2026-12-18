@@ -33,6 +33,14 @@ on:
         description: "Start of the verification window in the candidate list (blank = day of year x max_checks)"
         required: false
         default: ""
+      platforms:
+        description: "Admission: only these platforms (comma-separated, e.g. greenhouse,lever,ashby,workable; blank = all)"
+        required: false
+        default: ""
+      seconds_per_platform:
+        description: "Admission: wall-clock seconds per platform (blank = 270); the rest are deferred to the next run"
+        required: false
+        default: ""
 
 concurrency:
   group: discovery-refresh-${{ github.ref }}
@@ -150,6 +158,8 @@ jobs:
           MAX_ADMIT: ${{ github.event.inputs.max_admit || '150' }}
           MAX_CHECKS: ${{ github.event.inputs.max_checks || '400' }}
           CHECK_OFFSET: ${{ github.event.inputs.check_offset }}
+          PLATFORMS: ${{ github.event.inputs.platforms }}
+          SECONDS_PER_PLATFORM: ${{ github.event.inputs.seconds_per_platform || '270' }}
         run: |
           mkdir -p out/crawler-boards
           CUTOFF=$(date -u -d '14 days ago' +%Y-%m-%d)
@@ -175,7 +185,7 @@ jobs:
             --extra-candidates out/company-boards-india.jsonl \
             --extra-candidates out/company-boards-large_employers.jsonl \
             --max-admit "$MAX_ADMIT" --max-checks "$MAX_CHECKS" --check-offset "$OFFSET" \
-            --max-seconds-per-platform 270 $FLAG
+            --max-seconds-per-platform "$SECONDS_PER_PLATFORM" --platforms "$PLATFORMS" $FLAG
 
       - name: Commit and push registry changes
         working-directory: ${{ github.workspace }}

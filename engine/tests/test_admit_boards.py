@@ -509,5 +509,17 @@ class BlockedAndStreakTest(unittest.TestCase):
                          "blocked")
 
 
+class OnlyPlatformsTest(unittest.TestCase):
+    CACHES = {"greenhouse": ["a"], "ashby": ["b"], "workday": ["c"]}
+
+    def test_named_platforms_only(self):
+        self.assertEqual(admit_boards.only_platforms(self.CACHES, "greenhouse, ashby,lever"),
+                         {"greenhouse": ["a"], "ashby": ["b"]})
+
+    def test_none_named_keeps_every_platform(self):
+        self.assertEqual(admit_boards.only_platforms(self.CACHES, ""), self.CACHES)
+        self.assertEqual(admit_boards.only_platforms(self.CACHES, None), self.CACHES)
+
+
 if __name__ == "__main__":
     unittest.main()
