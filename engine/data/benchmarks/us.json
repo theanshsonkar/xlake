@@ -2544,9 +2544,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-18",
    "http_status": 200,
-   "note": ""
+   "note": "buildyourfuture.withgoogle.com/programs/step now redirects to google.com/about/careers/applications/ (rendered 2026-12-18); Google's students, internships, early-career and engineering-internships pages do not mention STEP; no official STEP page found, status unknown (no official statement on its future)"
   },
   {
    "name": "Microsoft Explore Program",
@@ -3063,18 +3063,20 @@
    "official_url": "https://studentambassadors.microsoft.com/",
    "domain": "studentambassadors.microsoft.com",
    "extra_domains": [
-    "mvp.microsoft.com"
+    "mvp.microsoft.com",
+    "learn.microsoft.com"
    ],
    "aliases": [
     "Student Ambassadors",
-    "MLSA"
+    "MLSA",
+    "Microsoft Student Ambassadors"
    ],
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
    "checked": "2026-12-06",
    "http_status": 200,
-   "note": "redirects to mvp.microsoft.com"
+   "note": "redirects to mvp.microsoft.com; programme page on learn.microsoft.com (student-hub/become-a-student-ambassador)"
   },
   {
    "name": "Google Developer Groups on Campus",

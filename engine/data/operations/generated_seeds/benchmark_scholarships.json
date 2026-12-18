@@ -951,6 +951,20 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-www-myscheme-gov-in-6d9121",
+  "programme_id": "scholarships-bench-www-myscheme-gov-in-6d9121",
+  "programme_name": "AICTE PG (GATE/GPAT) Scholarship",
+  "organizer": "AICTE",
+  "official_url": "https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte",
+  "allowed_path_hints": [
+   "schemes/pgssgategpatqsaicte"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "benchmark",
+  "alternate_for": "https://www.aicte-india.org/schemes/students-development-schemes"
+ },
+ {
   "source_id": "bench-scholarships-www-nasa-gov-a6d71a",
   "programme_id": "scholarships-bench-www-nasa-gov-a6d71a",
   "programme_name": "NASA Space Grant Scholarships",

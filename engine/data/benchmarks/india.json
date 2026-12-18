@@ -372,7 +372,10 @@
    "category": "scholarships",
    "official_url": "https://www.aicte-india.org/schemes/students-development-schemes",
    "domain": "aicte-india.org",
-   "extra_domains": [],
+   "extra_domains": [
+    "aicte.gov.in",
+    "myscheme.gov.in"
+   ],
    "aliases": [
     "PG GATE Scholarship",
     "AICTE PG Scholarship"
@@ -380,9 +383,32 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-18",
    "http_status": null,
-   "note": "monthly stipend for M.Tech/M.Pharm; unreachable from bot"
+   "note": "monthly stipend for M.Tech/M.Pharm; aicte-india.org refuses connections and aicte.gov.in answers 403 \"GeoLocation mismatch\" to GitHub runners (fetch-pages 2026-12-18); alternate is the Government of India myScheme page (robots allow; JS page, read through rendered-pages)",
+   "alternate_urls": [
+    "https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte"
+   ]
+  },
+  {
+   "name": "AICTE Doctoral Fellowship (ADF)",
+   "organiser": "AICTE",
+   "category": "fellowships",
+   "official_url": "https://www.aicte.gov.in/schemes/students-development-schemes/ADF-Scheme",
+   "domain": "aicte.gov.in",
+   "extra_domains": [
+    "aicte-india.org"
+   ],
+   "aliases": [
+    "AICTE ADF",
+    "AICTE PhD Fellowship"
+   ],
+   "opens_month": null,
+   "closes_month": null,
+   "cycle_basis": "unknown",
+   "checked": "2026-12-18",
+   "http_status": 403,
+   "note": "PhD fellowship at AICTE-approved institutions; aicte.gov.in and fellowship.aicte.gov.in answer 403 \"GeoLocation mismatch\" to GitHub runners (fetch-pages 2026-12-18); needs an India-based read"
   },
   {
    "name": "DST INSPIRE Scholarship for Higher Education (SHE)",
@@ -3592,9 +3618,9 @@
    "opens_month": null,
    "closes_month": null,
    "cycle_basis": "unknown",
-   "checked": "2026-12-06",
+   "checked": "2026-12-18",
    "http_status": 200,
-   "note": "check page"
+   "note": "no standing official programme page: amazon.science/academic-engagements/amazon-ml-summer-school-india is 404; Amazon announces each edition by press release (press.aboutamazon.com/in, 2026-07) and takes applications on Unstop (aggregator, never the apply link); next edition not announced (2026-12-18)"
   },
   {
    "name": "Smart India Hackathon",
@@ -3611,7 +3637,7 @@
    "cycle_basis": "unknown",
    "checked": "2026-12-06",
    "http_status": 403,
-   "note": "annual; registration ~Aug; page 403 to bots"
+   "note": "annual; 2026 nominations closed 9 Oct 2026 (hand record); sih.gov.in and mic.gov.in answer 403/404 (Azure gateway) to GitHub runners and this sandbox (fetch-pages 2026-12-18)"
   },
   {
    "name": "Toycathon",
@@ -3864,7 +3890,8 @@
    "extra_domains": [],
    "aliases": [
     "MLSA",
-    "Student Ambassadors"
+    "Student Ambassadors",
+    "Microsoft Student Ambassadors"
    ],
    "opens_month": null,
    "closes_month": null,
