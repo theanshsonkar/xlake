@@ -104,6 +104,15 @@ class NeitherTests(unittest.TestCase):
     def test_second_door_is_not_the_rule(self):
         self.assertIsNone(classify_quote("Non-NYU students who are U.S. citizens or permanent residents are also eligible to apply."))
 
+    def test_an_invitation_is_not_a_restriction(self):
+        self.assertIsNone(classify_quote(
+            "We also expressly invite applications from residents and nationals of the United States of any "
+            "gender who are Black/African American, Hispanic/Latinx, Native American/American Indian, Alaska "
+            "Native, Native Hawaiian, or Pacific Islander."))
+        self.assertIsNone(classify_quote("Students who are Indian nationals are encouraged to apply."))
+        # ... unless the sentence also restricts.
+        self.assertEqual(classify_quote("We welcome applications from U.S. citizens only.")["countries"], ["US"])
+
     def test_questions_and_vague_world_words(self):
         self.assertIsNone(classify_quote("Are international students eligible for funding?"))
         self.assertIsNone(classify_quote("We've earned a worldwide reputation for innovation."))

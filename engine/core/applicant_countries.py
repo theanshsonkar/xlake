@@ -194,6 +194,12 @@ _MUST_BE_NON = re.compile(r"\bmust\s+be\s+(?:an?\s+)?non-?\s*(?P<list>" + _LIST 
 _PARTIAL = re.compile(r"\b(?:at\s+some|some\s+of|certain|selected|select)\b", _I)
 # "Non-NYU students who are U.S. citizens are also eligible": a second door, not the rule.
 _ALSO = re.compile(r"\balso\s+(?:be\s+)?eligible\b", _I)
+# "We also expressly invite applications from residents of the United States who are ...":
+# an invitation or encouragement names people who are welcome, not the only people who
+# may apply (a restriction says must / only / restricted / limited to).
+_INVITE = re.compile(r"\b(?:invit(?:e|es|ed|ing)|encourag(?:e|es|ed|ing)|welcom(?:e|es|ed|ing))\s+"
+                     r"(?:\w+\s+){0,2}(?:applications?|applicants?|candidates?|nominations?|students?|people|"
+                     r"individuals|those|you|to\s+apply)\b", _I)
 
 # A requirement list item that starts with the status: "U.S. citizen or permanent resident."
 _LEADING_STATUS = re.compile(r"\W*(?:(?:" + _LIST + r")\s+" + _STATUS + r"|(?:an?\s+)?(?:citizens?|nationals?))\b", _I)
@@ -249,6 +255,8 @@ def classify_quote(quote: Any) -> Optional[Dict[str, Any]]:
         return None if _PARTIAL.search(text) else _verdict("open")
     framed = _FRAME.search(text) or _LEADING_STATUS.match(text)
     if _NON_APPLICANT.search(text) or _ALSO.search(text) or not framed:
+        return None
+    if _INVITE.search(text) and not _STRONG.search(text):
         return None
     refused = _REFUSED.search(text)
     if refused:
