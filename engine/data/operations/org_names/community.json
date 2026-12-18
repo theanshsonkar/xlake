@@ -528,6 +528,21 @@
    "state": "named",
    "url": "https://pyladies.com/"
   },
+  "queerinai.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/628d3c30b420d16dfbab5863/de5d483e-4682-487b-8805-7c3f861b191f/favicon.ico?format=100w"
+   },
+   "name": "Queer in AI",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.queerinai.com/"
+  },
   "sif.org.sg": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -542,6 +557,57 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.sif.org.sg/"
+  },
+  "sigmaxi.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 64,
+    "rejected": {
+     "https://www.sigmaxi.org/apple-touch-icon.png": "type"
+    },
+    "source": "favicon_default",
+    "state": "crisp",
+    "url": "https://www.sigmaxi.org/favicon.ico"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.sigmaxi.org/"
+  },
+  "snowflake.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://www.snowflake.com/en/"
+  },
+  "students.aip.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://students.aip.org/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://students.aip.org/"
+  },
+  "students.ieee.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 201,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://students.ieee.org/wp-content/uploads/2022/02/logo.png"
+   },
+   "name": "IEEE Students",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://students.ieee.org/"
   },
   "swe.org": {
    "checked_at": "2026-12-18",
@@ -572,6 +638,65 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.travellersuniversity.org/"
+  },
+  "twilio.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.twilio.com/content/dam/twilio-com/core-assets/customer-logos/t-z/twilio.svg"
+   },
+   "name": "Twilio",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.twilio.com/en-us"
+  },
+  "unausa.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "rejected": {
+     "https://unausa.org/wp-content/uploads/2018/10/UNA-UNA-GP_logo.png": "too_large"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://unausa.org/wp-content/uploads/2018/12/cropped-UNAFavicon-180x180.jpg"
+   },
+   "name": "UNA-USA",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://unausa.org/"
+  },
+  "vexpert.vmware.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://vexpert.vmware.com/images/vmware-broadcom-logo-grey.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://vexpert.vmware.com/"
+  },
+  "women.acm.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://women.acm.org/wp-content/uploads/2020/04/cropped-circle-2020-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://women.acm.org/"
   }
  },
  "version": 1
