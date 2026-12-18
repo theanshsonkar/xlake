@@ -94,7 +94,7 @@ jobs:
         timeout-minutes: 45
         run: |
           # One platform at a time; a throttled platform is skipped, never cached empty.
-          for P in greenhouse workable smartrecruiters ashby recruitee keka zohorecruit darwinbox workday eightfold kula; do
+          for P in greenhouse lever workable smartrecruiters ashby recruitee keka zohorecruit darwinbox workday eightfold kula; do
             python3 -u -m pipeline.enumerate_boards "$P" || echo "::warning::common crawl enumeration failed for $P"
           done
 

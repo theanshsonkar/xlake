@@ -63,6 +63,9 @@ SOURCES: Dict[str, List[tuple]] = {
     "workable": [("apply.workable.com/*", "path", "apply.workable.com")],
     "smartrecruiters": [("jobs.smartrecruiters.com/*", "path", "jobs.smartrecruiters.com")],
     "ashby": [("jobs.ashbyhq.com/*", "path", "jobs.ashbyhq.com")],
+    # Lever (many US tech companies): the board is the first path segment
+    # (jobs.lever.co/<company>/<posting id>), read through api.lever.co.
+    "lever": [("jobs.lever.co/*", "path", "jobs.lever.co")],
     "recruitee": [("recruitee.com", "domain", "recruitee.com")],
     "keka": [("keka.com", "domain", "keka.com")],
     # zohorecruit.in is Zoho's India data centre; its token keeps the full host
@@ -85,6 +88,10 @@ SOURCES: Dict[str, List[tuple]] = {
 
 # Domain-mode hosts whose token is the full board host, not the subdomain.
 KEEP_HOST = {"zohorecruit.in"}
+
+# Platforms whose board token is case-sensitive in their API (api.lever.co/v0/postings/Flex
+# answers, .../flex is 404): the token keeps the case the URL gives it.
+CASE_SENSITIVE = {"lever"}
 
 # Subdomain-per-company platforms are crawled thinly (one link to a careers
 # subdomain is enough to know the board exists), so one crawl misses most of
@@ -215,10 +222,12 @@ def _collect(crawl: str, query: str, mode: str, host: str, platform: str,
                     tok = u.split(host, 1)[1].lstrip("/").split("/")[0].split("?")[0]
             else:
                 tok = domain_token(u, host)
-            tok = tok.strip().lower()
-            if not tok or tok in NOT_TOKENS:
+            tok = tok.strip()
+            if platform not in CASE_SENSITIVE:
+                tok = tok.lower()
+            if not tok or tok.lower() in NOT_TOKENS:
                 continue
-            if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{1,60}", tok):
+            if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{1,60}", tok, re.I):
                 continue
             # Pure numbers are almost always ids, not company slugs.
             if tok.isdigit() and len(tok) > 4:

@@ -15,6 +15,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from pipeline import enumerate_boards  # noqa: E402
 from pipeline.enumerate_boards import _workday_token_from_url  # noqa: E402
 
 
@@ -62,6 +63,37 @@ class TestWorkdayTokenFromUrl(unittest.TestCase):
         self.assertEqual(
             _workday_token_from_url("https://myworkdayjobs.com/jobs"), ""
         )
+
+
+
+class TestLeverTokens(unittest.TestCase):
+    def test_other_path_platforms_still_lowercase(self):
+        tokens = set()
+        orig_pages, orig_page = enumerate_boards._index_pages, enumerate_boards._index_page
+        enumerate_boards._index_pages = lambda crawl, q, m: 1
+        enumerate_boards._index_page = lambda crawl, q, m, p: ["https://jobs.ashbyhq.com/OpenAI/123"]
+        try:
+            enumerate_boards._collect("CC-TEST", "jobs.ashbyhq.com/*", "path", "jobs.ashbyhq.com",
+                                      "ashby", 1, tokens)
+        finally:
+            enumerate_boards._index_pages, enumerate_boards._index_page = orig_pages, orig_page
+        self.assertEqual(tokens, {"openai"})
+
+    def test_lever_board_is_the_first_path_segment(self):
+        query, mode, host = enumerate_boards.SOURCES["lever"][0]
+        urls = ["https://jobs.lever.co/palantir/0a1b2c3d-1111-2222-3333-444455556666",
+                "https://jobs.lever.co/palantir/0a1b2c3d-1111-2222-3333-444455556666/apply",
+                "https://jobs.lever.co/Spotify?team=Engineering",
+                "https://jobs.lever.co/robots.txt"]
+        orig_pages, orig_page = enumerate_boards._index_pages, enumerate_boards._index_page
+        enumerate_boards._index_pages = lambda crawl, q, m: 1
+        enumerate_boards._index_page = lambda crawl, q, m, p: urls
+        try:
+            tokens = set()
+            enumerate_boards._collect("CC-TEST", query, mode, host, "lever", 1, tokens)
+        finally:
+            enumerate_boards._index_pages, enumerate_boards._index_page = orig_pages, orig_page
+        self.assertEqual(tokens, {"palantir", "Spotify"})  # Lever tokens are case-sensitive
 
 
 if __name__ == "__main__":
