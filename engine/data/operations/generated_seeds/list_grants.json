@@ -136,6 +136,201 @@
  },
  {
   "allowed_path_hints": [
+   "programs-and-events/artists-machine-intelligence-ami-research-awards"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/artists-machine-intelligence-ami-research-awards/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-artists-machine-intellig-2c7c2f6f",
+  "programme_name": "Google Research: Artists + machine intelligence (AMI) research awards",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-artists-machine-intellig-2c7c2f6f",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/award-for-inclusion-research-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/award-for-inclusion-research-program/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-award-for-inclusion-rese-bc269810",
+  "programme_name": "Google Research: Award for inclusion research program",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-award-for-inclusion-rese-bc269810",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/creating-ml-benchmarks-for-climate-problems"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/creating-ml-benchmarks-for-climate-problems/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-creating-ml-benchmarks-f-a6fac2d2",
+  "programme_name": "Google Research: Creating ML benchmarks for climate problems",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-creating-ml-benchmarks-f-a6fac2d2",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/early-fault-tolerant-quantum-algorithms"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/early-fault-tolerant-quantum-algorithms/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-early-fault-tolerant-qua-c1e2380c",
+  "programme_name": "Google Research: Early Fault-Tolerant Quantum Algorithms",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-early-fault-tolerant-qua-c1e2380c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/google-india-research-awards"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/google-india-research-awards/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-google-india-research-aw-7101fe07",
+  "programme_name": "Google Research: Google India research awards",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-google-india-research-aw-7101fe07",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/google-south-asia-southeast-asia-research-awards"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/google-south-asia-southeast-asia-research-awards/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-google-south-asia-southe-e4b11c2f",
+  "programme_name": "Google Research: Google South Asia & Southeast Asia research awards",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-google-south-asia-southe-e4b11c2f",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/making-education-equitable-accessible-and-effective-using-ai"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/making-education-equitable-accessible-and-effective-using-ai/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-making-education-equitab-585f41df",
+  "programme_name": "Google Research: Making education equitable, accessible and effective using AI",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-making-education-equitab-585f41df",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/quantum-computing-security"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/quantum-computing-security/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-quantum-computing-securi-ae439bc1",
+  "programme_name": "Google Research: Quantum Computing Security",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-quantum-computing-securi-ae439bc1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/quantum-neuroscience"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/quantum-neuroscience/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-quantum-neuroscience-4311441a",
+  "programme_name": "Google Research: Quantum Neuroscience",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-quantum-neuroscience-4311441a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/quantum-transduction-and-networking-for-scalable-computing-applications"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/quantum-transduction-and-networking-for-scalable-computing-applications/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-quantum-transduction-and-76ee6b6e",
+  "programme_name": "Google Research: Quantum transduction and networking for scalable computing applications",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-quantum-transduction-and-76ee6b6e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/society-centered-ai"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/society-centered-ai/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-society-centered-ai-89105e71",
+  "programme_name": "Google Research: Society-Centered AI",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-society-centered-ai-89105e71",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/trust-safety-research"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/trust-safety-research/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-trust-safety-5ed9d2b2",
+  "programme_name": "Google Research: Trust & safety",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-trust-safety-5ed9d2b2",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-events/gemini-systems-and-infrastructure-problems"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/gemini-systems-and-infrastructure-problems/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-using-gemini-and-google-db3ebdc8",
+  "programme_name": "Google Research: Using Gemini and Google's open model family to solve systems and infrastructure problems",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-using-gemini-and-google-db3ebdc8",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "en-us/research/collaboration/accelerating-foundation-models-research"
   ],
   "check_cadence": "monthly",
@@ -147,6 +342,111 @@
   "region_hint": "Global",
   "seed_origin": "programme_hub",
   "source_id": "grants-list-hub-microsoft-research-academic-accelerating-foundation-models-research-6c00c8b4",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/agentic-ai-research-and-innovation"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/agentic-ai-research-and-innovation/",
+  "organizer": "Microsoft Research",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-agentic-ai-research-a-62f13ee5",
+  "programme_name": "Microsoft Research: Agentic AI Research and Innovation (AARI)",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-agentic-ai-research-a-62f13ee5",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/ai-and-the-new-future-of-work"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/ai-and-the-new-future-of-work/",
+  "organizer": "Microsoft Research",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-ai-and-the-new-future-e7b4e8c7",
+  "programme_name": "Microsoft Research: AI and the New Future of Work",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-ai-and-the-new-future-e7b4e8c7",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/ai-for-good-lab-open-call"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/ai-for-good-lab-open-call/",
+  "organizer": "Microsoft Research",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-ai-for-good-open-call-070a229b",
+  "programme_name": "Microsoft Research: AI for Good Open Call",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-ai-for-good-open-call-070a229b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/cambridge-residency"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/cambridge-residency/",
+  "organizer": "Microsoft Research",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-cambridge-residency-7b006fd9",
+  "programme_name": "Microsoft Research: Cambridge Residency",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-cambridge-residency-7b006fd9",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/lingua-africa-open-call-for-inclusive-ai-language-projects"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/lingua-africa-open-call-for-inclusive-ai-language-projects/",
+  "organizer": "Microsoft Research",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-lingua-africa-open-ca-1c1f80ee",
+  "programme_name": "Microsoft Research: LINGUA Africa Open Call",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-lingua-africa-open-ca-1c1f80ee",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/lingua-expanding-europes-voices-in-ai"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/lingua-expanding-europes-voices-in-ai/",
+  "organizer": "Microsoft Research",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-lingua-expanding-euro-4589ba2e",
+  "programme_name": "Microsoft Research: LINGUA: Expanding Europe’s Voices in AI",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-lingua-expanding-euro-4589ba2e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/microsoft-security-ai-rfp"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-security-ai-rfp/",
+  "organizer": "Microsoft Research",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-security-ai-ae96c6f5",
+  "programme_name": "Microsoft Research: Microsoft Security AI RFP",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-security-ai-ae96c6f5",
   "source_kind": "official"
  },
  {
@@ -181,6 +481,51 @@
  },
  {
   "allowed_path_hints": [
+   "funding/initiatives/pathways-enable-open-source-ecosystems"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nsf-initiatives",
+  "official_url": "https://www.nsf.gov/funding/initiatives/pathways-enable-open-source-ecosystems",
+  "organizer": "U.S. National Science Foundation",
+  "programme_id": "grants-list-hub-nsf-initiatives-nsf-pathways-to-enable-open-source-ecosy-853ee692",
+  "programme_name": "NSF: Pathways to Enable Open-Source Ecosystems (POSE)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-nsf-initiatives-nsf-pathways-to-enable-open-source-ecosy-853ee692",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funds/free-and-open-source-software-sustainability-fund"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:open-technology-fund",
+  "official_url": "https://www.opentech.fund/funds/free-and-open-source-software-sustainability-fund/",
+  "organizer": "Open Technology Fund",
+  "programme_id": "grants-list-hub-open-technology-fund-open-technology-fund-free-and-open-sourc-06383e66",
+  "programme_name": "Open Technology Fund: Free and Open Source Software Sustainability Fund",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-open-technology-fund-open-technology-fund-free-and-open-sourc-06383e66",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funds/surge-and-sustain-fund"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:open-technology-fund",
+  "official_url": "https://www.opentech.fund/funds/surge-and-sustain-fund/",
+  "organizer": "Open Technology Fund",
+  "programme_id": "grants-list-hub-open-technology-fund-open-technology-fund-surge-and-sustain-f-795bfad4",
+  "programme_name": "Open Technology Fund: Surge and Sustain Fund",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-open-technology-fund-open-technology-fund-surge-and-sustain-f-795bfad4",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "programs/challenges"
   ],
   "check_cadence": "monthly",
@@ -207,6 +552,36 @@
   "region_hint": "Europe",
   "seed_origin": "programme_hub",
   "source_id": "grants-list-hub-sovereign-tech-agency-sovereign-tech-standards-6b93a71c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "conference/fast27/student-grant-application"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:usenix-student-grants",
+  "official_url": "https://www.usenix.org/conference/fast27/student-grant-application",
+  "organizer": "USENIX",
+  "programme_id": "grants-list-hub-usenix-student-grants-usenix-fast-27-student-grant-application-42e81bbd",
+  "programme_name": "USENIX: FAST '27 Student Grant Application",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-usenix-student-grants-usenix-fast-27-student-grant-application-42e81bbd",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "conference/srecon27americas/student-grant-application"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:usenix-student-grants",
+  "official_url": "https://www.usenix.org/conference/srecon27americas/student-grant-application",
+  "organizer": "USENIX",
+  "programme_id": "grants-list-hub-usenix-student-grants-usenix-srecon27-americas-student-grant-a-35962a96",
+  "programme_name": "USENIX: SREcon27 Americas Student Grant Application",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-usenix-student-grants-usenix-srecon27-americas-student-grant-a-35962a96",
   "source_kind": "official"
  }
 ]

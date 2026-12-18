@@ -1,0 +1,62 @@
+[
+ {
+  "allowed_path_hints": [
+   "cra-wp/ascend-grad-cohort"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cra-wp-programs",
+  "official_url": "https://cra.org/cra-wp/ascend-grad-cohort/",
+  "organizer": "Computing Research Association (CRA-WP)",
+  "programme_id": "research-list-hub-cra-wp-programs-cra-wp-ascend-grad-cohort-134b7723",
+  "programme_name": "CRA-WP: ASCEND Grad Cohort",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-cra-wp-programs-cra-wp-ascend-grad-cohort-134b7723",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "cra-wp/dream-distributed-research-apprenticeships-for-masters-top"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cra-wp-programs",
+  "official_url": "https://cra.org/cra-wp/dream-distributed-research-apprenticeships-for-masters-top/",
+  "organizer": "Computing Research Association (CRA-WP)",
+  "programme_id": "research-list-hub-cra-wp-programs-cra-wp-dream-d58b2879",
+  "programme_name": "CRA-WP: DREAM",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-cra-wp-programs-cra-wp-dream-d58b2879",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "cra-wp/grad-cohort-workshops"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cra-wp-programs",
+  "official_url": "https://cra.org/cra-wp/grad-cohort-workshops/",
+  "organizer": "Computing Research Association (CRA-WP)",
+  "programme_id": "research-list-hub-cra-wp-programs-cra-wp-grad-cohort-workshop-4b961812",
+  "programme_name": "CRA-WP: Grad Cohort Workshop",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-cra-wp-programs-cra-wp-grad-cohort-workshop-4b961812",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/data-science-summer-school"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/",
+  "organizer": "Microsoft Research",
+  "programme_id": "research-list-hub-msr-academic-programs-sitemap-microsoft-research-data-science-summer-s-14ab303d",
+  "programme_name": "Microsoft Research Data Science Summer School",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-msr-academic-programs-sitemap-microsoft-research-data-science-summer-s-14ab303d",
+  "source_kind": "official"
+ }
+]

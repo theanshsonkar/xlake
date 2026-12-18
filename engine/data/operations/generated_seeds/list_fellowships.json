@@ -673,5 +673,65 @@
   "seed_origin": "daad_database",
   "source_id": "fellowships-list-daad-57883183",
   "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/2026-microsoft-research-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/2026-microsoft-research-fellowship/",
+  "organizer": "Microsoft Research",
+  "programme_id": "fellowships-list-hub-msr-academic-programs-sitemap-2026-microsoft-research-fellowship-7bcecb5a",
+  "programme_name": "2026 Microsoft Research Fellowship",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-msr-academic-programs-sitemap-2026-microsoft-research-fellowship-7bcecb5a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/microsoft-research-asia-startrack-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-asia-startrack-program/",
+  "organizer": "Microsoft Research",
+  "programme_id": "fellowships-list-hub-msr-academic-programs-sitemap-microsoft-research-asia-startrack-schola-605a4a06",
+  "programme_name": "Microsoft Research Asia StarTrack Scholars",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-msr-academic-programs-sitemap-microsoft-research-asia-startrack-schola-605a4a06",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en-us/research/academic-program/microsoft-productivity-scholars"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-productivity-scholars/",
+  "organizer": "Microsoft Research",
+  "programme_id": "fellowships-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-productivit-03070266",
+  "programme_name": "Microsoft Research: Microsoft Productivity Scholars",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-productivit-03070266",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/simons-dissertation-fellowship-in-mathematics-request-for-applications-2027"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:simons-foundation-sitemap",
+  "official_url": "https://www.simonsfoundation.org/funding/simons-dissertation-fellowship-in-mathematics-request-for-applications-2027/",
+  "organizer": "Simons Foundation",
+  "programme_id": "fellowships-list-hub-simons-foundation-sitemap-simons-foundation-simons-dissertation-fe-66ec3400",
+  "programme_name": "Simons Foundation: Simons Dissertation Fellowship in Mathematics – 2027 Request for Applications",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-simons-foundation-sitemap-simons-foundation-simons-dissertation-fe-66ec3400",
+  "source_kind": "official"
  }
 ]
