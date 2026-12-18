@@ -367,6 +367,13 @@ class TestHackathonQuality(unittest.TestCase):
         digital = rows["Digital Jam"]
         self.assertEqual((digital["mode"], digital["region"], digital["is_online"]), ("online", "Global/Online", True))
 
+    def test_stated_country_kept_for_in_person_events_only(self):
+        rows = {r["title"]: r for r in normalize_mlh(_read("mlh_rich.html"), CHECKED_AT)}
+        self.assertEqual(rows["HackPrix Season 3"]["country"], "IN")  # MLH addressCountry
+        self.assertNotIn("country", rows["Digital Jam"])
+        unstop = {r["title"]: r for r in normalize_unstop(_fixture_json("unstop_rich.json"), CHECKED_AT)}
+        self.assertEqual(unstop["Smart India Build"].get("country"), "IN")  # Unstop country name
+
     def test_unstop_dates_funding_logo_eligibility_description(self):
         rows = {r["title"]: r for r in normalize_unstop(_fixture_json("unstop_rich.json"), CHECKED_AT)}
         self.assertNotIn("Fully Ended", rows)

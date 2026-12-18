@@ -235,12 +235,19 @@ def _region_from_text(location):
     return None
 
 
+def country_code(country):
+    """ISO-2 code of a country the source states (an ISO-2 code or a known name), else None."""
+    if not isinstance(country, str) or not country.strip():
+        return None
+    value = country.strip()
+    if len(value) == 2:
+        return value.upper() if value.isalpha() else None
+    return _COUNTRY_NAMES.get(value.casefold())
+
+
 def region_for(country=None, location=None, online=False):
     """Coarse region from an ISO country code/name, else the trailing token of a location string."""
-    code = None
-    if isinstance(country, str) and country.strip():
-        value = country.strip()
-        code = value.upper() if len(value) == 2 else _COUNTRY_NAMES.get(value.casefold())
+    code = country_code(country)
     if code is None and isinstance(location, str) and location.strip() and not _is_online(location):
         parts = [part.strip() for part in location.split(",") if part.strip()]
         tail = parts[-1] if parts else ""
@@ -412,6 +419,8 @@ def build_row(
         "timezone": timezone_name,
         "prize_pool_usd": pool,
         "top_prize": prize if prize and re.search(r"[1-9]", prize) else None,
+        # The country the source states for an in-person event; an online event has none.
+        "country": None if is_online else country_code(country),
     }
     row = {
         "record_type": "hackathon",
@@ -688,6 +697,7 @@ def normalize_mlh(html, checked_at, source_url="https://mlh.io/seasons/events"):
             row["is_online"] = True
             row["mode"] = "online"
             row["region"] = "Global/Online"
+            row.pop("country", None)
         rows.append(row)
     return rows
 
