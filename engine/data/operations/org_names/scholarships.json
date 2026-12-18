@@ -1,0 +1,555 @@
+{
+ "hosts": {
+  "aalto.fi": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "rejected": {
+     "https://www.aalto.fi/fi/themes/custom/aalto_base/logo.svg": "http_404"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.aalto.fi/sites/default/files/favicons/apple-touch-icon.png"
+   },
+   "name": "Aalto-yliopisto",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.aalto.fi/fi"
+  },
+  "agence.erasmusplus.fr": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://agence.erasmusplus.fr/wp-content/themes/ERASMUS2021/assets/ui/logo_erasmusplus.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://agence.erasmusplus.fr/"
+  },
+  "ai.google": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://ai.google/apple-touch-icon.png": "http_404",
+     "https://ai.google/favicon.ico": "small_32",
+     "https://www.gstatic.com/images/branding/googleg_gradient/1x/googleg_gradient_standard_20dp.png": "small_20"
+    },
+    "state": "none"
+   },
+   "name": "Google AI",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ai.google/"
+  },
+  "aises.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 150,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://i0.wp.com/aises.org/wp-content/uploads/AISES-Advancing-Indigenous-Science-and-Engineering-Society.webp?fit=150%2C75&ssl=1"
+   },
+   "name": "AISES",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://aises.org/"
+  },
+  "apps.grad.illinois.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://cdn.brand.illinois.edu/favicon.ico": "small_48",
+     "https://grad.illinois.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://apps.grad.illinois.edu/"
+  },
+  "beineckescholarship.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 700,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://i0.wp.com/beineckescholarship.org/wp-content/uploads/2026/01/site-logo.png?fit=700%2C700&ssl=1"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://beineckescholarship.org/"
+  },
+  "britain-australia.org.uk": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/791fbb_0d18a14f10e4418d949901c517f28f22%7Emv2_d_1500_1500_s_2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/791fbb_0d18a14f10e4418d949901c517f28f22%7Emv2_d_1500_1500_s_2.png"
+   },
+   "name": "Britain-Australia Society",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.britain-australia.org.uk/"
+  },
+  "canberra.com.au": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1024,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://cms.canberra.com.au/wp-content/uploads/2020/07/Scholarships_2_resized-1024x543.jpg"
+   },
+   "name": "Canberra",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://canberra.com.au/"
+  },
+  "cmu.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.cmu.edu/themes/custom/cmu_base/images/wordmarksquare-red-600x600.png"
+   },
+   "name": "Carnegie Mellon University",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cmu.edu/"
+  },
+  "codechef.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.codechef.com/sites/all/themes/abessive/cc-logo.svg"
+   },
+   "name": "CodeChef",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.codechef.com/"
+  },
+  "cra.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cra.org/wp-content/uploads/2015/12/CRA-Fallback.png"
+   },
+   "name": "The Computing Research Association",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://cra.org/"
+  },
+  "cranfield.ac.uk": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cranfield.ac.uk/~/media/brand/appleicon180x180.png"
+   },
+   "name": "Cranfield University",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cranfield.ac.uk/"
+  },
+  "crous-montpellier.fr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://crous-montpellier.fr/"
+  },
+  "csail.mit.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.csail.mit.edu/themes/custom/csail/images/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "MIT CSAIL",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.csail.mit.edu/"
+  },
+  "daad.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://daad.de/"
+  },
+  "daad.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://daad.org/"
+  },
+  "eacsl.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://www.eacsl.org/apple-touch-icon.png": "http_404",
+     "https://www.eacsl.org/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "EACSL",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.eacsl.org/"
+  },
+  "eatcs.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "state": "failed"
+   },
+   "name": "EATCS",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://eatcs.org/"
+  },
+  "eit.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 256,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/67c5464282aba6829dd59a2d/685a1e689451e344471bc920_eit-webclip-circle.png"
+   },
+   "name": "Ellison Institute of Technology",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://eit.org/"
+  },
+  "eurecom.fr": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 250,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.eurecom.fr/themes/custom/eurecom/images/EURECOM_logo_250x118.png"
+   },
+   "name": "EURECOM",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.eurecom.fr/en"
+  },
+  "faitfellowship.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.faitfellowship.org/wp-content/uploads/2019/11/FAITmobile-retina-144x144.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.faitfellowship.org/"
+  },
+  "faoschwarzfellowship.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.faoschwarzfellowship.org/wp-content/uploads/2022/11/cropped-Logo-Blue-01-smaller-180x180.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.faoschwarzfellowship.org/"
+  },
+  "fftf.slb.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://fftf.slb.com/"
+  },
+  "finneganfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://static.parastorage.com/client/pfavico.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "The James A. Finnegan Fellowship Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.finneganfoundation.org/"
+  },
+  "fulbright.org.au": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.fulbright.org.au/wp-content/uploads/2025/06/cropped-favicon.png"
+   },
+   "name": "Fulbright",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.fulbright.org.au/"
+  },
+  "gatescambridge.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.gatescambridge.org/wp-content/themes/gatescambridge/static/min/img/university-of-cambridge.svg"
+   },
+   "name": "Gates Cambridge",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.gatescambridge.org/"
+  },
+  "humboldt-foundation.de": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "rejected": {
+     "https://www.humboldt-foundation.de/typo3temp/assets/images/Copyright_____Copyright_____csm_AvH_Logo_Bildmarke_rgb_b000ae2c17_17405395c4e62cb33095635ed8a19ab5.jpg": "http_404"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://assets.humboldt-foundation.de/2/images/favicons/apple-touch-icon.png"
+   },
+   "name": "Alexander von Humboldt Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.humboldt-foundation.de/"
+  },
+  "janestreet.com": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.janestreet.com/assets/logo-icon-b8a206838d61e9232dd7d2ae67f12b4f35a494ac9ad0a7e4b1456b482849c977.svg"
+   },
+   "name": "Jane Street",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.janestreet.com:443/"
+  },
+  "knight-hennessy.stanford.edu": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www-media.stanford.edu/assets/favicon/apple-touch-icon-180x180.png"
+   },
+   "name": "Knight-Hennessy Scholars at Stanford University",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://knight-hennessy.stanford.edu/"
+  },
+  "nsf.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 192,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.nsf.gov/themes/custom/nsf_theme/favicons/android-icon-192x192.png"
+   },
+   "name": "NSF",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nsf.gov/"
+  },
+  "pattillmanfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 1436,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://pattillmanfoundation.org/wp-content/uploads/2026/04/PTF-HeritageBadge-FINAL-2.webp"
+   },
+   "name": "Pat Tillman Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://pattillmanfoundation.org/"
+  },
+  "pdsoros.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://pdsoros.org/wp-content/uploads/2024/05/Rank-Logo.svg"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://pdsoros.org/"
+  },
+  "peointernational.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.peointernational.org/wp-content/uploads/2023/08/cropped-peo-favicon-180x180.png"
+   },
+   "name": "P.E.O. International",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.peointernational.org/"
+  },
+  "phikappaphi.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://phikappaphi.org/apple-touch-icon.png": "http_404",
+     "https://phikappaphi.org/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Phi Kappa Phi",
+   "retry_after": "2027-06-16",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://phikappaphi.org/"
+  },
+  "pointfoundation.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://pointfoundation.org/hubfs/point-foundation-favicon-updated.svg"
+   },
+   "name": "Point Foundation",
+   "retry_after": "2027-06-16",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://pointfoundation.org/"
+  },
+  "rhodeshouse.ox.ac.uk": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-18",
+   "retry_after": "2026-12-19",
+   "state": "fetch_failed",
+   "url": "https://rhodeshouse.ox.ac.uk/"
+  },
+  "schwarzmanscholars.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 196,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.schwarzmanscholars.org/wp-content/uploads/2020/03/favicon-196.png"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.schwarzmanscholars.org/"
+  },
+  "sciencespo.fr": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 512,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.sciencespo.fr/students/en/icons/icon-512x512.png?v=8ed289013da1e087023b4502658079f5"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://www.sciencespo.fr/"
+  },
+  "training.nih.gov": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 351,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.training.nih.gov/static/images/logo.476239829f35.png"
+   },
+   "name": "NIH Office of Intramural Training & Education (OITE)",
+   "retry_after": "2027-06-16",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.training.nih.gov/"
+  },
+  "us.fulbrightonline.org": {
+   "checked_at": "2026-12-18",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://us.fulbrightonline.org/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-16",
+   "state": "no_name",
+   "url": "https://us.fulbrightonline.org/"
+  }
+ },
+ "version": 1
+}
