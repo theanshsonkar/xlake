@@ -1187,10 +1187,10 @@
  },
  "research-international-computer-vision-summer-school-icvss": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-18",
+  "retry_after": "2026-12-20",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-international-hpc-summer-school": {
   "outcome": "not_found",
@@ -1744,6 +1744,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-reu-2150301-www-chem-fsu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-18",
+  "retry_after": "2027-01-01",
   "method": 2
  },
  "research-reu-2243657-www-cipass-cuny-edu": {
