@@ -14660,7 +14660,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (6 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "philips.com",
+  "domain_evidence": "employer career site phenom:www.careers.philips.com|na/en links workday:philips.wd3.myworkdayjobs.com|philips|jobs-and-careers"
  },
  {
   "platform": "workday",
@@ -14696,7 +14698,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (6 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "cencora.com",
+  "domain_evidence": "employer career site phenom:careers.cencora.com|us/en links workday:myhrabc.wd5.myworkdayjobs.com|myhrabc|Global"
  },
  {
   "platform": "workday",
@@ -14930,7 +14934,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (4 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "miami.edu",
+  "domain_evidence": "employer career site phenom:careers.miami.edu|us/en links workday:umiami.wd1.myworkdayjobs.com|umiami|UMCareerStaff"
  },
  {
   "platform": "workday",
@@ -15020,7 +15026,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (4 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "cisco.com",
+  "domain_evidence": "employer career site phenom:careers.cisco.com|global/en links workday:cisco.wd5.myworkdayjobs.com|cisco|Cisco_Careers"
  },
  {
   "platform": "workday",
@@ -15389,7 +15397,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (3 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "thecignagroup.com",
+  "domain_evidence": "employer career site phenom:jobs.thecignagroup.com|us/en links workday:cigna.wd5.myworkdayjobs.com|cigna|cignacareers"
  },
  {
   "platform": "workday",
@@ -16352,7 +16362,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (2 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "freddiemac.com",
+  "domain_evidence": "employer career site phenom:careers.freddiemac.com|us/en links workday:freddiemac.wd5.myworkdayjobs.com|freddiemac|External"
  },
  {
   "platform": "lever",
@@ -16415,7 +16427,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (1 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "hubinternational.com",
+  "domain_evidence": "employer career site phenom:careers.hubinternational.com|us/en links workday:hubinternational.wd1.myworkdayjobs.com|hubinternational|HUBInternational"
  },
  {
   "platform": "workday",
@@ -16964,7 +16978,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (1 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "whataburger.com",
+  "domain_evidence": "employer career site phenom:careers.whataburger.com|us/en links workday:whataburger.wd5.myworkdayjobs.com|whataburger|WAB_CAREERS"
  },
  {
   "platform": "ashby",
@@ -17567,7 +17583,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (1 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "usbank.com",
+  "domain_evidence": "employer career site phenom:careers.usbank.com|global/en links workday:usbank.wd1.myworkdayjobs.com|usbank|US_Bank_Careers"
  },
  {
   "platform": "workday",
@@ -17756,7 +17774,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (1 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "pentair.com",
+  "domain_evidence": "employer career site phenom:careers.pentair.com|us/en links workday:pentair.wd5.myworkdayjobs.com|pentair|Pentair_Careers"
  },
  {
   "platform": "greenhouse",
@@ -34212,5 +34232,168 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "job-boards.greenhouse.io/brex (discovery-cache boards_greenhouse.json, verified 274 live jobs) (approved from review)"
+ },
+ {
+  "platform": "phenom",
+  "token": "www.careers.philips.com|na/en",
+  "company": "Philips",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://www.careers.philips.com/na/en (blocked-board-employer via https://www.careers.philips.com/na/en/, verified 233 live jobs) (employer careers site standing for blocked board(s) workday:philips.wd3.myworkdayjobs.com|philips|jobs-and-careers)",
+  "company_domain": "philips.com",
+  "fronts": [
+   "workday:philips.wd3.myworkdayjobs.com|philips|jobs-and-careers"
+  ],
+  "replaces_blocked": [
+   "workday:philips.wd3.myworkdayjobs.com|philips|jobs-and-careers"
+  ],
+  "added_at": "2026-12-19"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.cencora.com|us/en",
+  "company": "Cencora",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.cencora.com/us/en (blocked-board-employer via https://careers.cencora.com/us/en, verified 505 live jobs) (employer careers site standing for blocked board(s) workday:myhrabc.wd5.myworkdayjobs.com|myhrabc|Global)",
+  "company_domain": "cencora.com",
+  "fronts": [
+   "workday:myhrabc.wd5.myworkdayjobs.com|myhrabc|Global"
+  ],
+  "replaces_blocked": [
+   "workday:myhrabc.wd5.myworkdayjobs.com|myhrabc|Global"
+  ],
+  "added_at": "2026-12-19"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.miami.edu|us/en",
+  "company": "University of Miami",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.miami.edu/us/en (blocked-board-employer via https://careers.miami.edu/us/en, verified 2211 live jobs) (employer careers site standing for blocked board(s) workday:umiami.wd1.myworkdayjobs.com|umiami|UMCareerStaff)",
+  "company_domain": "miami.edu",
+  "fronts": [
+   "workday:umiami.wd1.myworkdayjobs.com|umiami|UMCareerStaff"
+  ],
+  "replaces_blocked": [
+   "workday:umiami.wd1.myworkdayjobs.com|umiami|UMCareerStaff"
+  ],
+  "added_at": "2026-12-19"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.cisco.com|global/en",
+  "company": "Cisco",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.cisco.com/global/en (blocked-board-employer via https://careers.cisco.com/global/en/home, verified 815 live jobs) (employer careers site standing for blocked board(s) workday:cisco.wd5.myworkdayjobs.com|cisco|cisco_careers)",
+  "company_domain": "cisco.com",
+  "fronts": [
+   "workday:cisco.wd5.myworkdayjobs.com|cisco|Cisco_Careers",
+   "workday:cisco.wd5.myworkdayjobs.com|cisco|cisco_careers"
+  ],
+  "replaces_blocked": [
+   "workday:cisco.wd5.myworkdayjobs.com|cisco|cisco_careers"
+  ],
+  "added_at": "2026-12-19"
+ },
+ {
+  "platform": "phenom",
+  "token": "jobs.thecignagroup.com|us/en",
+  "company": "Cigna Group",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://jobs.thecignagroup.com/us/en (blocked-board-employer via https://jobs.thecignagroup.com/us/en, verified 369 live jobs) (employer careers site standing for blocked board(s) workday:cigna.wd5.myworkdayjobs.com|cigna|cignacareers)",
+  "company_domain": "thecignagroup.com",
+  "fronts": [
+   "workday:cigna.wd5.myworkdayjobs.com|cigna|cignacareers"
+  ],
+  "replaces_blocked": [
+   "workday:cigna.wd5.myworkdayjobs.com|cigna|cignacareers"
+  ],
+  "added_at": "2026-12-19"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.freddiemac.com|us/en",
+  "company": "Freddie Mac",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.freddiemac.com/us/en (blocked-board-employer via https://careers.freddiemac.com/us/en, verified 67 live jobs) (employer careers site standing for blocked board(s) workday:freddiemac.wd5.myworkdayjobs.com|freddiemac|External)",
+  "company_domain": "freddiemac.com",
+  "fronts": [
+   "workday:freddiemac.wd5.myworkdayjobs.com|freddiemac|External"
+  ],
+  "replaces_blocked": [
+   "workday:freddiemac.wd5.myworkdayjobs.com|freddiemac|External"
+  ],
+  "added_at": "2026-12-19"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.hubinternational.com|us/en",
+  "company": "HUB International",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.hubinternational.com/us/en (blocked-board-employer via https://careers.hubinternational.com/us/en, verified 398 live jobs) (employer careers site standing for blocked board(s) workday:hubinternational.wd1.myworkdayjobs.com|hubinternational|hubinternational)",
+  "company_domain": "hubinternational.com",
+  "fronts": [
+   "workday:hubinternational.wd1.myworkdayjobs.com|hubinternational|HUBInternational",
+   "workday:hubinternational.wd1.myworkdayjobs.com|hubinternational|hubinternational"
+  ],
+  "replaces_blocked": [
+   "workday:hubinternational.wd1.myworkdayjobs.com|hubinternational|hubinternational"
+  ],
+  "added_at": "2026-12-19"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.whataburger.com|us/en",
+  "company": "Whataburger",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.whataburger.com/us/en (blocked-board-employer via https://careers.whataburger.com/us/en, verified 2972 live jobs) (employer careers site standing for blocked board(s) workday:whataburger.wd5.myworkdayjobs.com|whataburger|WAB_CAREERS)",
+  "company_domain": "whataburger.com",
+  "fronts": [
+   "workday:whataburger.wd5.myworkdayjobs.com|whataburger|WAB_CAREERS"
+  ],
+  "replaces_blocked": [
+   "workday:whataburger.wd5.myworkdayjobs.com|whataburger|WAB_CAREERS"
+  ],
+  "added_at": "2026-12-19"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.usbank.com|global/en",
+  "company": "U.S. Bank",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.usbank.com/global/en (blocked-board-employer via https://careers.usbank.com/global/en, verified 1262 live jobs) (employer careers site standing for blocked board(s) workday:usbank.wd1.myworkdayjobs.com|usbank|US_Bank_Careers)",
+  "company_domain": "usbank.com",
+  "fronts": [
+   "workday:usbank.wd1.myworkdayjobs.com|usbank|US_Bank_Careers"
+  ],
+  "replaces_blocked": [
+   "workday:usbank.wd1.myworkdayjobs.com|usbank|US_Bank_Careers"
+  ],
+  "added_at": "2026-12-19"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.pentair.com|us/en",
+  "company": "Pentair",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.pentair.com/us/en (blocked-board-employer via https://careers.pentair.com/us/en, verified 112 live jobs) (employer careers site standing for blocked board(s) workday:pentair.wd5.myworkdayjobs.com|pentair|pentair_careers)",
+  "company_domain": "pentair.com",
+  "fronts": [
+   "workday:pentair.wd5.myworkdayjobs.com|pentair|Pentair_Careers",
+   "workday:pentair.wd5.myworkdayjobs.com|pentair|pentair_careers"
+  ],
+  "replaces_blocked": [
+   "workday:pentair.wd5.myworkdayjobs.com|pentair|pentair_careers"
+  ],
+  "added_at": "2026-12-19"
  }
 ]
