@@ -414,14 +414,77 @@ def is_board_key(name) -> bool:
     return "." in host and is_ats_host(host)
 
 
-def real_company(name, host: str = "") -> str:
+def real_company(name, host: str = "", labels=()) -> str:
     """The employer name, or '' when empty, a job board/aggregator, just an application-platform host, or a
-    board key / ATS host (``is_board_key``). ``host``: the row's official page host or URL (an aggregator's own
-    name stands on its organiser-run hosts, ``aggregators.is_unofficial_org``)."""
+    board key / ATS host (``is_board_key``). A board's own page title standing as the name ("Rubrik Job
+    Board", "Careers at Tide") gives the name inside it (``board_title_name``; ``labels``: the board's tenant
+    and the employer's domain label, which keep a name that is itself the label, "Ace IT Careers" on
+    aceitcareers). ``host``: the row's official page host or URL (an aggregator's own name stands on its
+    organiser-run hosts, ``aggregators.is_unofficial_org``)."""
     name = str(name or "").strip()
+    if not name or is_board_key(name):
+        return ""
+    name = board_title_name(name, labels)
     if not name or aggregators.is_unofficial_org(name, host) or is_board_key(name):
         return ""
     return name
+
+
+# A board's own page title used as the employer's name. One word list: the generic words a board puts around
+# the employer's name ("Careers at X", "X Careers", "X Job Board", "X Careers Page", "X Early Careers",
+# "X - University Jobs", "X - Invitation Only Job Board").
+_BOARD_NOUN = r"(?:jobs?|careers?)(?:\s+(?:board|page|site|portal))?"
+_BOARD_PREFIX = re.compile(r"^(?:careers?|jobs?)\s+(?:at|with)\s+(\S.*)$", re.I)
+_BOARD_SUFFIX = re.compile(r"^(\S.*?)\s+(?:(?:early|campus|student|graduate)\s+)?" + _BOARD_NOUN + r"$", re.I)
+_BOARD_SEPARATOR = re.compile(r"\s+[-|–—:]\s+")
+# Words a separated board segment may carry besides the board noun ("DRW - University Jobs").
+_BOARD_SEGMENT_WORDS = frozenset({"university", "early", "campus", "student", "students", "graduate", "graduates",
+                                  "invitation", "only", "external", "internal", "global", "open", "current"})
+_BOARD_SEGMENT = re.compile(r"^((?:[\w-]+\s+){0,3})" + _BOARD_NOUN + r"$", re.I)
+# A name left with only these words names no employer ("Student Program Job Board").
+_NO_EMPLOYER_WORDS = frozenset({"student", "students", "program", "programs", "programme", "programmes",
+                                "university", "early", "campus", "graduate", "graduates", "intern", "interns",
+                                "internship", "internships", "the", "our", "team", "global", "external",
+                                "internal", "invitation", "only", "open", "current"})
+_BOARD_ONLY = re.compile(r"^(?:(?:early|campus|student|graduate|university)\s+)?" + _BOARD_NOUN + r"$", re.I)
+_BOARD_JOINER_END = re.compile(r"(?:\b(?:of|and|for|the|at|in)|&)$", re.I)
+
+
+def _label_key(value) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+
+
+def board_title_name(name, labels=()) -> str:
+    """The employer name inside a board's own page title ("Rubrik Job Board" -> "Rubrik", "Careers at
+    Eucalyptus" -> "Eucalyptus", "Five Rings LLC - Careers" -> "Five Rings LLC", "Businessolver - Invitation
+    Only Job Board" -> "Businessolver"); any other name unchanged. '' when only generic words are left
+    ("Student Program Job Board"). A name that run together is the board's tenant or the employer's domain
+    label (``labels``) is the employer's own name and is kept ("Ace IT Careers" on aceitcareers)."""
+    text = " ".join(str(name or "").split())
+    if not text:
+        return ""
+    if _label_key(text) in {_label_key(label) for label in labels if label}:
+        return text
+    if _BOARD_ONLY.match(text):
+        return ""  # "Careers", "Job Board": a board's page title with no name in it
+    parts = _BOARD_SEPARATOR.split(text)
+    segment = _BOARD_SEGMENT.match(parts[-1]) if len(parts) > 1 else None
+    if segment and all(w.casefold() in _BOARD_SEGMENT_WORDS for w in segment.group(1).split()):
+        rest = " - ".join(parts[:-1])
+    else:
+        m = _BOARD_PREFIX.match(text) or _BOARD_SUFFIX.match(text)
+        if not m:
+            return text
+        rest = m.group(1)
+    rest = rest.strip(" -|–—:")
+    if rest == text:
+        return text
+    words = [w.casefold() for w in _NAME_WORD.findall(rest)]
+    if words and all(w in _NO_EMPLOYER_WORDS for w in words):
+        return ""
+    if not words or _BOARD_JOINER_END.search(rest):
+        return text  # "Ministry of Jobs": the board word is part of the name
+    return rest
 
 
 _ENTITY_CODE = re.compile(r"^(?=\S*\d)[A-Za-z0-9_.-]{1,10}$")  # "01", "0911", "WM001": a legal-entity code

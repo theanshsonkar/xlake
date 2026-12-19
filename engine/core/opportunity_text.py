@@ -1223,7 +1223,9 @@ def quote_has_date(quote: Optional[str], iso_date: Optional[str]) -> bool:
 
 _NOT_OPENING = re.compile(r"\b(?:clos(?:e|es|ed|ing)|deadlines?|due|notif\w*|decisions?|announce\w*|results?|interviews?|programme?s?\s+(?:dates?|starts?|begins?)|start\s+dates?|orientation|arrival)\b", re.I)
 
-_OPENING_CUE = re.compile(r"\bopen(?:s|ing)?\b|\bbegin(?:s)?\b|\bstarts?\s+accepting|\blaunch\w*|\baccepted\s+between|\bapplication\s+(?:period|window)|\bonline\s+application|\bfrom\s*$", re.I)
+# "open source" / "Open-Source" names software, never an opening ("By Google Open Source, Mar 16, 2026").
+_OPEN_SOURCE_AFTER = r"(?![\s-]+source\b)"
+_OPENING_CUE = re.compile(r"\bopen(?:s|ing)?\b" + _OPEN_SOURCE_AFTER + r"|\bbegin(?:s)?\b|\bstarts?\s+accepting|\blaunch\w*|\baccepted\s+between|\bapplication\s+(?:period|window)|\bonline\s+application|\bfrom\s*$", re.I)
 
 OPENING_QUOTE_MAX = 220
 
@@ -1316,6 +1318,10 @@ def _evidence(quote: Optional[str], url: str) -> Dict:
 # Cue word lists are data. Each date takes the role of the cue nearest to it on its
 # label side (see ``date_roles``). "window" is an application/registration period
 # label: its range end is the close, a single date under it is not a deadline.
+# A byline names its author; "By Friday, 1 March" / "By March 1" is a deadline.
+_WEEKDAY_OR_MONTH = (r"(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?|jan(?:uary)?|feb(?:ruary)?|"
+                     r"mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|"
+                     r"dec(?:ember)?|today|tomorrow|midnight|noon|the\s+end|end)\b")
 DATE_ROLE_CUES = {
     "deadline": re.compile(
         r"\bdeadlines?\b|\blast\s+(?:date|day)\b|\bclos(?:e|es|ed|ing)\b|\bdue\b|\bcut-?\s?off\b"
@@ -1327,7 +1333,7 @@ DATE_ROLE_CUES = {
         r"\b(?:applications?|registrations?|submissions?|nominations?|enrol?lments?)"
         r"(?:\s+(?:period|window|dates?)|\s*\.?\s*:)", re.I),
     "opening": re.compile(
-        r"\bopen(?:s|ed|ing)?\b(?!\s+in\s+(?:a\s+)?new\s+(?:tab|window))|\blaunch(?:es|ed)?\b|\bstarts?\s+accepting\b|\baccepting\s+applications\s+from\b"
+        r"\bopen(?:s|ed|ing)?\b(?!\s+in\s+(?:a\s+)?new\s+(?:tab|window))(?![\s-]+source\b)|\blaunch(?:es|ed)?\b|\bstarts?\s+accepting\b|\baccepting\s+applications\s+from\b"
         r"|\bbegin(?:s|ning)?\b|\bstart(?:s)?\b|\bcommenc\w*"
         # "from <date>" opens a period; "Applicants from all regions: <date>" is not a label.
         r"|\bfrom(?=\s*:?\s*$)", re.I),
@@ -1340,6 +1346,10 @@ DATE_ROLE_CUES = {
         r"|\borientation\b|\bconferences?\b|\bworkshops?\b|\bwebinars?\b|\bscreening\b|\bexam(?:s|ination)?\b"
         r"|\btests?\b|\bselection\b|\bshortlist\w*|\bacceptance\b|\barrival\b|\bkick-?off\b|\bdemo\s+day\b"
         r"|\bstart\s+dates?\b|\bstarting\b|\bwork\s*:"
+        # A publication date is not an applicant date: "Posted on", "Published", "Last updated",
+        # and a news-card byline that starts a sentence ("By Google Open Source, Mar 16, 2026").
+        r"|\b(?:posted|published)(?:\s+on)?\b|\b(?:updated|modified)\s+on\b|\blast\s+(?:updated|modified|reviewed)\b"
+        r"|(?:^|(?<=[.!?\n]\s)|(?<=[.!?]))\s*(?-i:By)\s+(?!" + _WEEKDAY_OR_MONTH + r")(?-i:[A-Z][\w&'.-]*)(?:\s+(?-i:[A-Z][\w&'.-]*)){0,5}\s*,\s*$"
         # A clock-time range is a session on that day ("Thursday, December 17, from
         # 7:00-8:00 PM ET"); a deadline has one time ("by 5:00 p.m.").
         r"|\b\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?\s*)?[-\u2013\u2014]\s*\d{1,2}(?::\d{2})?\s*[ap]\.?m\b", re.I),

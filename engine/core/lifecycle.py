@@ -163,9 +163,9 @@ def _opening(row: Dict) -> Optional[date]:
     if row.get("programme_id") in opening_date_holds():
         return None
     dated = row.get("opens_quote_dated")
-    if dated is None:
-        q = ((row.get("official_evidence") or {}).get("opening_date") or {}).get("quote")
-        dated = bool(official_opening_quote(q, d.isoformat()))
+    q = ((row.get("official_evidence") or {}).get("opening_date") or {}).get("quote")
+    if dated is None or (dated and q):
+        dated = bool(official_opening_quote(q, d.isoformat()))  # today's rule, not the flag's
     return d if dated else None
 
 

@@ -202,7 +202,8 @@ def row(org="krellinst.org", **kw):
 
 class ServedOrgTest(unittest.TestCase):
     def test_stated_name_beats_host(self):
-        self.assertEqual(rowshape.programme_org(row()), "krellinst.org")
+        self.assertIsNone(rowshape.programme_org(row()))  # a bare host is never served as the organiser
+        self.assertEqual(rowshape.programme_org_or_host(row()), "krellinst.org")  # the host org_names reads
         r = row(organizer_name={"name": "Krell Institute", "source": "home_title", "url": "https://k/"})
         self.assertEqual(rowshape.programme_org(r), "Krell Institute")
         self.assertEqual(rowshape.map_programme(r)["org"], "Krell Institute")
@@ -237,7 +238,7 @@ class ParentAndSiteNameTest(unittest.TestCase):
         self.assertEqual(on.site_name("Amazon Science", "amazon.science"), "Amazon Science")
         r = row(org="graduate.dartmouth.edu", official_url="https://graduate.dartmouth.edu/diversity/asure",
                 site_name="GuariniGRAD | Guarini School of Graduate and Advanced Studies")
-        self.assertEqual(rowshape.programme_org(r), "graduate.dartmouth.edu")
+        self.assertIsNone(rowshape.programme_org(r))
 
 
 class EnrichTest(unittest.TestCase):

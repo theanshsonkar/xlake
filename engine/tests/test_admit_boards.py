@@ -428,8 +428,10 @@ class WorkdayNameResolutionTest(unittest.TestCase):
     def fake(self, names):
         calls = []
 
-        def request(url, body=None, **kw):
+        def request(url, body=None, want_json=True, **kw):
             calls.append(url)
+            if not want_json:  # the careers site page: a generic title naming no employer
+                return 200, '<meta property="og:title" content="Careers"/>', None
             if url.endswith("/jobs"):
                 self.assertIsNotNone(body)
                 return 200, {"jobPostings": [{"externalPath": "/job/x/%d" % i} for i in range(len(names) + 2)]}, None
@@ -458,6 +460,25 @@ class WorkdayNameResolutionTest(unittest.TestCase):
                                                                                  "Burkert USA Corporation",
                                                                                  "Bürkert GmbH & Co. KG"]))[0],
                          "Burkert USA Corporation")
+
+    def test_site_title_naming_the_tenant_when_no_hiring_organisation(self):
+        token = "arlingtontx.wd503.myworkdayjobs.com|arlingtontx|cityofarlingtoncareers"
+
+        def request(url, body=None, want_json=True, **kw):
+            if not want_json:
+                self.assertEqual(url, "https://arlingtontx.wd503.myworkdayjobs.com/cityofarlingtoncareers/")
+                return 200, '<meta property="og:title" content="City of Arlington"/>', None
+            if url.endswith("/jobs"):
+                return 200, {"jobPostings": [{"externalPath": "/job/x/0"}]}, None
+            return 200, {"hiringOrganization": {"name": ""}}, None
+        self.assertEqual(admit_boards.resolve_display_name("workday", token, request_fn=request),
+                         ("City of Arlington", "workday-site-title"))
+
+        def other(url, body=None, want_json=True, **kw):
+            if not want_json:  # a title naming no part of the tenant is not taken
+                return 200, '<meta property="og:title" content="Global Travel Group"/>', None
+            return request(url, body, want_json)
+        self.assertEqual(admit_boards.resolve_display_name("workday", token, request_fn=other), (None, "unresolved"))
 
     def test_listing_failure_is_unresolved(self):
         def fail(url, body=None, **kw):
@@ -562,11 +583,57 @@ class BlockedAndStreakTest(unittest.TestCase):
 
 
 class BoardWordTest(unittest.TestCase):
+    def greenhouse(self, name):
+        return admit_boards.resolve_display_name(
+            "greenhouse", "rubrik", request_fn=lambda url, **kw: (200, {"name": name}, None))
+
     def test_job_board_suffix_is_not_the_company(self):
-        self.assertEqual(admit_boards._board_word_dropped("Rubrik Job Board"), "Rubrik")
-        self.assertEqual(admit_boards._board_word_dropped("Acme - Careers Board"), "Acme")
-        self.assertEqual(admit_boards._board_word_dropped("Stripe"), "Stripe")
-        self.assertEqual(admit_boards._board_word_dropped("Job Board"), "Job Board")
+        self.assertEqual(self.greenhouse("Rubrik Job Board"), ("Rubrik", "greenhouse-api"))
+        self.assertEqual(self.greenhouse("Acme - Careers Board"), ("Acme", "greenhouse-api"))
+        self.assertEqual(self.greenhouse("Stripe"), ("Stripe", "greenhouse-api"))
+        self.assertEqual(self.greenhouse("Job Board"), (None, "unresolved"))  # a page title with no name
+        self.assertEqual(self.greenhouse("Student Program Job Board"), (None, "unresolved"))
+
+
+class OracleEightfoldNameTest(unittest.TestCase):
+    ORACLE = "fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001"
+
+    def oracle(self, site_name, number="CX_1001"):
+        calls = []
+
+        def request(url, **kw):
+            calls.append(url)
+            return 200, {"items": [{"SiteName": site_name, "SiteNumber": number}]}, None
+        return admit_boards.resolve_display_name("oracle", self.ORACLE, request_fn=request), calls
+
+    def test_oracle_site_name_is_the_name(self):
+        # ~49 rows served with org "fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001": the site states "IOM"
+        (name, calls) = self.oracle("IOM")
+        self.assertEqual(name, ("IOM", "oracle-site-name"))
+        self.assertTrue(calls[0].startswith("https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/"))
+        self.assertIn("SiteNumber=CX_1001", calls[0])
+
+    def test_oracle_generic_or_key_site_name_is_unresolved(self):
+        for raw in ("External Career Site", "Careers", "CX_1001", "fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com", ""):
+            self.assertEqual(self.oracle(raw)[0], (None, "unresolved"), raw)
+        self.assertEqual(self.oracle("IOM", number="CX_1")[0], (None, "unresolved"))  # another site's name
+
+    def test_eightfold_careers_page_names_the_employer(self):
+        page = "<html><head><title> Careers at Albemarle </title></head></html>"
+        got = admit_boards.resolve_display_name("eightfold", "albemarle|albemarle.com",
+                                                request_fn=lambda url, **kw: (200, page, None))
+        self.assertEqual(got, ("Albemarle", "eightfold-title"))
+        page = '<meta property="og:site_name" content="Amdocs"><title>Jobs</title>'
+        got = admit_boards.resolve_display_name("eightfold", "amdocs|amdocs.com",
+                                                request_fn=lambda url, **kw: (200, page, None))
+        self.assertEqual(got, ("Amdocs", "eightfold-site-name"))
+        got = admit_boards.resolve_display_name("eightfold", "amdocs|amdocs.com",
+                                                request_fn=lambda url, **kw: (200, "<title>Careers</title>", None))
+        self.assertEqual(got, (None, "unresolved"))
+
+    def test_platforms_refreshed(self):
+        self.assertIn("oracle", admit_boards.NAME_PLATFORMS)
+        self.assertIn("eightfold", admit_boards.NAME_PLATFORMS)
 
 
 class OnlyPlatformsTest(unittest.TestCase):

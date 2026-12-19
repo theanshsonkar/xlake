@@ -321,7 +321,7 @@ class OrgAndUrlShapeTest(unittest.TestCase):
     def test_hostname_org_prefers_page_site_name(self):
         r = prog(organizer="soroptimist.org", organiser="Soroptimist International")
         self.assertEqual(to_standard(r)["org"], "Soroptimist International")
-        self.assertEqual(to_standard(prog(organizer="nccu.edu"))["org"], "nccu.edu")  # nothing better: keep domain
+        self.assertIsNone(to_standard(prog(organizer="nccu.edu"))["org"])  # nothing better: no organiser, never a host
 
     def test_login_url_not_picked_when_other_evidence_exists(self):
         r = prog(official_url="https://www.fastlane.nsf.gov/grfp/Login.do", application_url=None)

@@ -16,7 +16,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
-from core import aggregators, apply_label, fact_quotes, logos, org_names, page_facts, page_sections
+from core import aggregators, applicant_countries, apply_label, fact_quotes, logos, org_names, page_facts, page_sections
 from core import levels as levels_rule
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
@@ -779,6 +779,10 @@ _COUNTRY_REGION = (
 _ELIGIBILITY_CUE = re.compile(r"eligib\w*|open to|must be|applicants?\s+(?:must|should|from)|residents?|citizens?", re.I)
 
 
+# Region labels that name one country (ISO 3166-1 alpha-2); the others are continents or "Global".
+REGION_COUNTRY = {"US": "US", "UK": "GB", "India": "IN", "Canada": "CA", "Australia": "AU", "New Zealand": "NZ"}
+
+
 def region_from_host(url: str) -> Optional[str]:
     try:
         host = (urlparse(str(url)).hostname or "").casefold().rstrip(".")
@@ -791,6 +795,33 @@ def region_from_host(url: str) -> Optional[str]:
         if any(host.endswith(s) for s in suffixes):
             return region
     return None
+
+
+# National country-code domains (ISO 3166-1 alpha-2, "uk" is GB). Left out on purpose: generic-use ccTLDs
+# (.co, .io, .ai, .me, .tv ...: startups anywhere use them), .eu (no country) and .edu/.gov/.mil (a .edu
+# site is usually but not always American: isb.edu is in India).
+_CCTLD_COUNTRY = frozenset((
+    "uk", "in", "ca", "au", "nz", "de", "fr", "ch", "nl", "es", "it", "se", "dk", "no", "fi", "be", "at", "ie",
+    "pl", "pt", "cz", "lu", "gr", "hu", "ee", "lt", "lv", "si", "sk", "hr", "ro", "bg", "sg", "jp", "kr", "cn",
+    "tw", "hk", "il", "sa", "ae", "my", "th", "vn", "id", "ph", "pk", "bd", "lk", "za", "ke", "ng", "gh", "rw",
+    "ug", "tz", "et", "eg", "ma", "br", "mx", "ar", "cl", "pe",
+))
+
+
+def country_from_host(url: str) -> Optional[str]:
+    """ISO-2 country of an official site's national country-code domain (``daad.de`` -> DE, ``ox.ac.uk`` ->
+    GB), else None: a generic or organisation domain (.org, .com, .co, .eu, .edu) says nothing, nor does an
+    organisation known to run its programmes everywhere (``_KNOWN_ORG_REGION``)."""
+    try:
+        host = (urlparse(str(url)).hostname or "").casefold().rstrip(".")
+    except (TypeError, ValueError):
+        return None
+    if not host or any(host == d or host.endswith("." + d) for domains, _ in _KNOWN_ORG_REGION for d in domains):
+        return None
+    tld = host.rsplit(".", 1)[-1]
+    if tld not in _CCTLD_COUNTRY:
+        return None
+    return "GB" if tld == "uk" else tld.upper()
 
 
 def infer_region(url: str, text: str, structured: Optional[Dict] = None,
@@ -1347,6 +1378,38 @@ def quoted_facts(out: Dict, text: str) -> None:
                 out["funding_amount_usd"] = usd
 
 
+APPLICANTS_QUOTE_MAX = applicant_countries.QUOTE_MAX
+
+
+def applicants_quote(text: str, html: str = "") -> Optional[str]:
+    """The page's own sentence on who may apply by citizenship or residence ("open to applicants of any
+    nationality", "Applicants must be U.S. citizens or permanent residents"), judged by the one rule
+    ``core.applicant_countries.classify_quote``, from the page's main content (never site chrome). Sentences
+    in one partner country's section of a multi-country page are not the programme's rule. When the page's
+    sentences disagree (one says open, another restricts) there is none: a wrong verdict hides real
+    opportunities, so the row keeps no statement."""
+    first: Optional[str] = None
+    modes = set()
+    for sentence in fact_quotes.sentences(fact_quotes.normalise(text)):
+        if len(sentence) > APPLICANTS_QUOTE_MAX:
+            continue
+        verdict = applicant_countries.classify_quote(sentence)
+        if not verdict or (html and page_sections.section_country(html, sentence)):
+            continue
+        modes.add(verdict["mode"])
+        first = first or sentence
+    return first if len(modes) == 1 else None
+
+
+# Delivery the page states: the whole programme runs online (open to any location).
+_REMOTE_PROGRAMME = re.compile(
+    # The programme itself, never an info session or a step ("The webinar will be held online").
+    r"\b(?:fully\s+remote|remote\s+program|virtual\s+program|online\s+program|100%\s+(?:remote|online)|"
+    r"(?:program(?:me)?|fellowship|internship|course|school|camp|cohort|mentorship|bootcamp|accelerator)\s+"
+    r"(?:is|are|will\s+be)\s+(?:(?:held|run|conducted|delivered|hosted|offered)\s+)?"
+    r"(?:entirely\s+|fully\s+|completely\s+|exclusively\s+)?(?:online|virtual(?:ly)?|remote)\b)", re.I)
+
+
 ENRICH_KEYS = ("description", "funding", "eligibility", "location", "region", "logo_url",
                "organizer_domain", "application_url", "funding_amount_usd", "intl_eligible",
                "levels", "deadline_basis", "start_date", "end_date") + (
@@ -1384,6 +1447,9 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         out["eligibility"] = eligibility
         out["_eligibility_quote"] = eligibility
     quoted_facts(out, text)
+    applicants = applicants_quote(content_text(html) or text, html)
+    if applicants:
+        out["_applicants_quote"] = applicants
     if out.get("_eligibility_quote") and page_sections.section_country(html, out["_eligibility_quote"]):
         # One partner country's rule on a multi-country page is not the programme's eligibility.
         out.pop("eligibility", None)
@@ -1400,7 +1466,7 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     levels, level_quote = levels_rule.page_levels(text, name)
     if levels:
         out["levels"], out["_level_quote"] = levels, level_quote
-    remote_match = re.search(r"\b(?:fully remote|remote program|virtual program|online program|100% (?:remote|online))", text, re.I)
+    remote_match = _REMOTE_PROGRAMME.search(text)
     remote = bool(remote_match)
     # The region is never read from site chrome: a menu listing "SWE Around the World: Africa, Europe,
     # India" says where the organiser has affiliates, not where this programme is.

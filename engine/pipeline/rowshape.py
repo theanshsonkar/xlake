@@ -20,7 +20,9 @@ from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
+from categories import programme_enrich
 from categories.programme_enrich import clean_location, is_placeholder
+from core.opportunity_text import quote_has_date
 from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality
 from pipeline import publish_supabase as ps
 
@@ -101,8 +103,10 @@ def _dated_opens(row: dict):
     if row.get("programme_id") in opening_date_holds():
         return None
     dated = row.get("opens_quote_dated")
-    if dated is None:
-        q = ((row.get("official_evidence") or {}).get("opening_date") or {}).get("quote")
+    q = ((row.get("official_evidence") or {}).get("opening_date") or {}).get("quote")
+    if dated is None or (dated and q):
+        # The stored quote is judged with today's rule: a flag set under an older rule
+        # ("By Google Open Source, Mar 16, 2026" read as an opening) does not outlive it.
         dated = bool(official_opening_quote(q, opens))
     return opens if dated else None
 
@@ -152,30 +156,45 @@ def _currency(value: Any) -> Optional[str]:
     return v if _CURRENCY_RE.match(v) else None
 
 
-def real_org(name: Any, host: str = "") -> Optional[str]:
-    """Organisation name, or None when empty/placeholder/aggregator/application-platform host. ``host``: the
-    row's official page host (an aggregator's own name stands on its organiser-run hosts)."""
+def real_org(name: Any, host: str = "", labels=()) -> Optional[str]:
+    """Organisation name, or None when empty/placeholder/aggregator/application-platform host, a board key, or
+    a board's page title with no name in it (``jobmeta.real_company``; "Rubrik Job Board" gives "Rubrik").
+    ``host``: the row's official page host (an aggregator's own name stands on its organiser-run hosts);
+    ``labels``: the board tenant / employer domain label of a job row."""
     text = scrub(name, 120)
-    if not text or not jobmeta.real_company(text, host):
-        return None
-    return text
+    return (jobmeta.real_company(text, host, labels) or None) if text else None
+
+
+def named_org(name: Any, host: str = "") -> Optional[str]:
+    """``real_org``, never a bare host name ("hearstfellowships.com"): an organiser named only by a host is
+    served with no organiser (the site shows none rather than a hostname)."""
+    text = real_org(name, host)
+    return None if text and org_names.is_hostname(text) else text
 
 
 def real_org_name(*candidates: Any, host: str = "") -> Optional[str]:
-    """First candidate that is an organisation name; a bare hostname is used only when nothing better exists."""
+    """First candidate that is an organisation name; a bare hostname only when nothing better exists (the
+    host ``pipeline.org_names`` asks for a name; never served: ``programme_org``)."""
     names = [n for n in (real_org(c, host) for c in candidates) if n]
     return next((n for n in names if not ps._looks_like_hostname(n)), names[0] if names else None)
 
 
-def programme_org(row: dict) -> Optional[str]:
-    """A programme's organiser as served: its stored name, else the name its own site states
-    (``organizer_name``, set by ``pipeline.org_names`` from ``core.org_names``), never a bare host
-    when a name exists."""
+def programme_org_or_host(row: dict) -> Optional[str]:
+    """A programme's organiser from its stored fields, else the bare host it is known by
+    (``pipeline.org_names`` reads that host's homepage for its name)."""
     stated = row.get("organizer_name") if isinstance(row.get("organizer_name"), dict) else {}
     host = aggregators.host_of(page_url(row) or "")
     return real_org_name(ps._display_company(row), row.get("organiser"), stated.get("name"),
                          org_names.site_name(row.get("site_name"), host),
                          org_names.site_name(row.get("og_site_name"), host), host=host)
+
+
+def programme_org(row: dict) -> Optional[str]:
+    """A programme's organiser as served: its stored name, else the name its own site states
+    (``organizer_name``, set by ``pipeline.org_names`` from ``core.org_names``), never a bare host: a
+    programme known only by a host is served with no organiser until its site states a name."""
+    org = programme_org_or_host(row)
+    return None if org and org_names.is_hostname(org) else org
 
 
 def pick_url(*urls: Any) -> Optional[str]:
@@ -248,6 +267,33 @@ def _country(*texts: Any) -> Optional[str]:
     return None
 
 
+# Region bases (``programme_enrich.infer_region_basis`` / ``programme_core``) that are guesses from words on
+# the page or the last-resort fallback, never a statement.
+_GUESSED_REGION_BASES = ("text", "eligibility", "fallback")
+
+
+def programme_country(row: dict) -> Optional[str]:
+    """ISO-2 country a programme takes place in, from the row's stored evidence only (no new read):
+      1. the place its official page states (``location``);
+      2. the country its ``region`` names; a region guessed from page words (``_GUESSED_REGION_BASES``) gives
+         way to the national domain of the programme's own official site (``programme_enrich.country_from_host``);
+      3. a continent region ("Europe", "Asia" ...) that the official site's national domain gave or agrees
+         with: that domain's country (``daad.de`` -> DE). A .org, .com, .eu or .edu site gives none.
+    None otherwise (open to all, online, or not known: ``eligibility.countries_mode`` and ``workplace`` say which)."""
+    located = _country(clean_location(row.get("location")))
+    if located:
+        return located
+    region = row.get("region")
+    official = row.get("official_url") or ""
+    host = programme_enrich.country_from_host(official)
+    named = _country(region)
+    if named:
+        return host if host and row.get("region_basis") in _GUESSED_REGION_BASES else named
+    if host and region and region == programme_enrich.region_from_host(official):
+        return host
+    return None
+
+
 def _workplace(*values: Any) -> Optional[str]:
     for v in values:
         if v in (None, "", False):
@@ -315,15 +361,24 @@ def audience_fields(row: dict, record_type: Optional[str], title: Optional[str] 
 _APPLY_EVIDENCE = ("application", "application_url")
 
 
-def _evidence_proof(row: dict, url: Optional[str], apply_url: Optional[str] = None) -> Dict[str, Any]:
+def _evidence_proof(row: dict, url: Optional[str], apply_url: Optional[str] = None,
+                    dates: tuple = ()) -> Dict[str, Any]:
     """Stored evidence quote+url (status/deadline first), else only the url. With the served
     ``apply_url``, an application quote for a link that is no longer served (``programme_apply_url``
-    refused it) is not proof."""
+    refused it) is not proof. With served ``dates`` (deadline, opening), the first quote that writes
+    one of them out (in that order) is the proof: a status sentence with no date ("The timeline can
+    shift a bit each year") never stands as the proof of a served date while one that states it exists."""
     ev = row.get("official_evidence")
     if isinstance(ev, dict):
         keys = ["status", "programme_status", "deadline", "application", "official_page"]
         ordered = [(k, ev[k]) for k in keys if k in ev] + [(k, v) for k, v in ev.items() if k not in keys]
         served = {u for u in (url, apply_url) if u}
+        usable = [(k, item) for k, item in ordered if isinstance(item, dict) and scrub(item.get("quote"))
+                  and not (apply_url and k in _APPLY_EVIDENCE and item.get("url") not in served)]
+        for day in (d for d in dates if d):
+            for key, item in usable:
+                if quote_has_date(item["quote"], day):
+                    return {"quote": scrub(item["quote"]), "url": item.get("url") or url}
         for key, item in ordered:
             if apply_url and key in _APPLY_EVIDENCE and isinstance(item, dict) and item.get("url") not in served:
                 continue
@@ -419,11 +474,18 @@ def _job_level(row: dict, seniority: Optional[str]) -> List[str]:
     return out
 
 
+def _board_labels(row: dict) -> tuple:
+    """A job row's board tenant and employer domain label: a name that is one of them is the employer's own."""
+    token = str(row.get("token") or "").split("|")[0]
+    return (token.split(".")[0] if "." in token else token, org_names.host_label(row.get("company_domain") or ""))
+
+
 def map_job(row: dict) -> Dict[str, Any]:
     """Jobs and internships (ATS boards, Unstop/internship lists)."""
     url = row.get("url")
     title = scrub(row.get("title"), 200)
-    org = real_org(row.get("company_display_name")) or real_org(row.get("company_name"))
+    org = real_org(row.get("company_display_name"), labels=_board_labels(row)) or real_org(
+        row.get("company_name"), labels=_board_labels(row))
     logo = clean_logo(_first(row.get("logo_url"), jobmeta.favicon_logo(row.get("company_domain"))))
     amount = _number(_first(row.get("salary_min"), row.get("salary_max")))
     country = roles.job_country(row)
@@ -452,17 +514,15 @@ def map_programme(row: dict) -> Dict[str, Any]:
     funding = scrub(row.get("funding"), 120)
     amount, currency = _programme_amount(row, funding)
     today = date.today()
-    own_last = to_date(row.get("last_deadline"))
-    if not own_last:
-        past = [c["deadline"] for c in (row.get("cycles") or [])
-                if isinstance(c, dict) and to_date(c.get("deadline")) and c["deadline"] < today.isoformat()]
-        own_last = max(past) if past else None
+    own_last, dropped_last = last_cycle_deadline(row, today)
     predicted = lifecycle.is_predicted(row)  # served from a predicted next cycle (core.cycles)
     if predicted:
         next_cycle = scrub(cycles.prediction_text(row), 120)
     else:
         next_cycle = scrub(row.get("next_cycle_hint"), 120) or scrub(
             cycles.next_cycle_text(cycles.predict_next(row, today)), 120)
+        if dropped_last and next_cycle and dropped_last in next_cycle:
+            next_cycle = None  # "Last deadline <date>; next cycle expected ..." built on that date
     return {
         "org": programme_org(row),
         "logo": programme_logo(row, url),
@@ -472,14 +532,44 @@ def map_programme(row: dict) -> Dict[str, Any]:
         "next_cycle": next_cycle,
         "level": _level_of(row.get("levels")),
         "location": scrub(clean_location(row.get("location")), 120),
-        "country": _country(clean_location(row.get("location")), row.get("region")),
-        "workplace": _workplace(row.get("mode")),
+        "country": programme_country(row),
+        "workplace": _workplace(row.get("mode"), "remote" if row.get("remote") is True else None),
         "funding": funding,
         "funding_amount": amount, "currency": currency,
         "duration": scrub(row.get("duration"), 60),
         "cost_to_apply": row.get("application_cost") if row.get("application_cost") in ("free", "fee") else None,
-        "proof": _prediction_proof(row, url) if predicted else _evidence_proof(row, url, apply_url),
+        "proof": _prediction_proof(row, url) if predicted else _evidence_proof(
+            row, url, apply_url, dates=(to_date(_first(row.get("deadline"), row.get("registration_deadline"))),
+                                       _dated_opens(row))),
     }
+
+
+def last_cycle_deadline(row: dict, today: date):
+    """(served ``last_deadline``, the stored date refused or None). The closed cycle's deadline: the
+    row's ``last_deadline``, else the latest past ``cycles`` deadline. A date is not a past cycle's
+    deadline when:
+      * it is the row's opening date, or a cycle's own opening (one parsed date written to both
+        fields: "By Google Open Source, Mar 16, 2026" stored as opening and deadline);
+      * the row is open and the date falls on or after its current window's opening (an earlier
+        round or an extended deadline of this cycle, not the last cycle's);
+      * the row has a current deadline less than ``cycles.MIN_CYCLE_DAYS`` after it (one cycle a year).
+    """
+    iso = today.isoformat()
+    own = to_date(row.get("last_deadline"))
+    if not own:
+        past = [c["deadline"] for c in (row.get("cycles") or [])
+                if isinstance(c, dict) and to_date(c.get("deadline")) and c["deadline"] < iso
+                and to_date(c.get("opens")) != c["deadline"][:10]]
+        own = max(past)[:10] if past else None
+    if not own:
+        return None, None
+    opening = to_date(row.get("opening_date"))
+    current = to_date(_first(row.get("deadline"), row.get("registration_deadline")))
+    if opening and (own == opening or (own > opening and lifecycle.state(row, today) == lifecycle.OPEN)):
+        return None, own
+    if current and current > own and (date.fromisoformat(current) - date.fromisoformat(own)).days < cycles.MIN_CYCLE_DAYS:
+        return None, own
+    return own, None
 
 
 def _programme_amount(row: dict, funding: Optional[str]):
@@ -600,6 +690,10 @@ def to_standard(row: dict) -> Dict[str, Any]:
     out["title"] = title
     out["status"] = lifecycle.state(row, date.today())
     out["deadline"] = to_date(_first(row.get("deadline"), row.get("registration_deadline")))
+    if t == "programme" and out["opens"] and out["opens"] < date.today().isoformat() and out["status"] != "open":
+        # A passed opening on a row that is not open is the last cycle's, history: never served
+        # as an opening (the next one is ``expected_opens``, from core.cycles, when known).
+        out["opens"] = None
     if t == "hackathon" and out["status"] in ("open", "upcoming"):
         # A dated registration opening still ahead (UTC) makes the row upcoming; otherwise the
         # status is left as it was. A deadline not after that opening is stale.

@@ -112,6 +112,18 @@ def find_groups(rows: list) -> list:
         same_org = orgs[i] and orgs[i] == orgs[j] and orgs[i] != "not stated" and "." not in orgs[i]
         if siblings or same_org:
             union(i, j)
+    # One programme of one organiser in two categories, on any site: the same stated organiser and programme
+    # words (``programme_core.same_organiser_programme``: never an empty or host organiser).
+    buckets = defaultdict(list)
+    for i, row in enumerate(rows):
+        org, words = core.organiser_key(row), core._programme_words(row)
+        if keys[i] and org and words:
+            buckets[(org, words)].append(i)
+    for members in buckets.values():
+        for i, j in combinations(members, 2):
+            if rows[i].get("category") != rows[j].get("category") and find(i) != find(j) and \
+                    core.same_organiser_programme(rows[i], rows[j]):
+                union(i, j)
     groups = defaultdict(list)
     for i in range(len(rows)):
         groups[find(i)].append(rows[i])

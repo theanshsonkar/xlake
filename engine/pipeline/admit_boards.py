@@ -689,18 +689,9 @@ def _fetch_greenhouse_name(token, request_fn):
     )
     status, body, _error = request_fn(url)
     if status == 200 and isinstance(body, dict) and body.get("name"):
-        return _board_word_dropped(body["name"].strip()), "greenhouse-api"
+        name = jobmeta.real_company(body["name"].strip(), labels=(token,))
+        return (name, "greenhouse-api") if name else (None, "unresolved")
     return None, "unresolved"
-
-
-_BOARD_WORD_RE = re.compile(r"\s*[-|–]?\s*(?:job board|jobs board|careers? board)\s*$", re.I)
-
-
-def _board_word_dropped(name):
-    """A board's own title names the company plus the word "Job Board" ("Rubrik Job
-    Board"): the company is the name without it (kept when nothing else is left)."""
-    rest = _BOARD_WORD_RE.sub("", name or "").strip()
-    return rest or name
 
 
 def _fetch_keka_name(token, request_fn):
@@ -763,7 +754,99 @@ def _fetch_workday_name(token, request_fn):
         name, n = collections.Counter(names).most_common(1)[0]
         if n * 2 > len(names):
             return name, "workday-hiring-org"
-    return None, "unresolved"
+        return None, "unresolved"  # several legal entities and no majority: no single employer
+    name = _workday_site_name(host, tenant, site, request_fn)
+    return (name, "workday-site-title") if name else (None, "unresolved")
+
+
+def _stated_board_name(raw, *keys):
+    """A name a board states about itself, cleaned by the one employer-name rule (``jobmeta.real_company``:
+    no board key, no board page title such as "Careers" or "External Career Site"), never the board's own
+    key, site number or host (``keys``), never a bare host or a sentence. '' when none."""
+    import html as html_module
+    text = " ".join(html_module.unescape(str(raw or "")).split())
+    if not text or len(text) > 80 or text.endswith((".", "!", "?")):
+        return ""
+    name = jobmeta.real_company(text)
+    if not name or name.casefold() in _GENERIC_SITE_NAMES or "." in name.split()[-1] and " " not in name:
+        return ""
+    key = re.sub(r"[^a-z0-9]", "", name.casefold())
+    if any(key == re.sub(r"[^a-z0-9]", "", str(k or "").casefold()) for k in keys):
+        return ""
+    return name
+
+
+# Site names a candidate site may carry that name no employer.
+_GENERIC_SITE_NAMES = frozenset({"careers", "career site", "external career site", "external careers",
+                                 "candidate experience", "job openings", "jobs", "job search", "search jobs",
+                                 "home", "external", "internal", "internal career site", "join us", "work with us"})
+
+
+def _fetch_oracle_name(token, request_fn):
+    """An Oracle Recruiting Cloud board's name: the ``SiteName`` its own candidate site states in the public
+    ``recruitingCESites`` resource on the same pod host the adapter reads (``IOM`` for CX_1001 on
+    fa-evlj-saasfaprod1). Never the host or the site number."""
+    host, _, site = str(token or "").partition("|")
+    host, site = host.strip().lower(), site.strip()
+    if not host or not site:
+        return None, "unresolved"
+    url = ("https://{}/hcmRestApi/resources/latest/recruitingCESites?onlyData=true&q=SiteNumber={}"
+           "&fields=SiteName,SiteNumber".format(host, urllib.parse.quote(site)))
+    status, body, _error = request_fn(url)
+    items = body.get("items") if status == 200 and isinstance(body, dict) else None
+    names = [_stated_board_name(i.get("SiteName"), host, site, host.split(".")[0])
+             for i in items or [] if isinstance(i, dict) and str(i.get("SiteNumber") or "") == site]
+    names = [n for n in names if n]
+    return (names[0], "oracle-site-name") if len(names) == 1 else (None, "unresolved")
+
+
+def _page_meta(html, prop):
+    import html as html_module
+    for tag in re.findall(r"<meta\b[^>]*>", html or "", flags=re.IGNORECASE):
+        attrs = {k.lower(): v for k, v in re.findall(r'([\w:-]+)\s*=\s*["\']([^"\']*)["\']', tag)}
+        if (attrs.get("property") or attrs.get("name") or "").lower() == prop and attrs.get("content"):
+            return html_module.unescape(attrs["content"])
+    return ""
+
+
+def _page_title(html):
+    import html as html_module
+    m = re.search(r"<title\b[^>]*>(.*?)</title\s*>", html or "", flags=re.IGNORECASE | re.DOTALL)
+    return " ".join(html_module.unescape(m.group(1)).split()) if m else ""
+
+
+def _fetch_eightfold_name(token, request_fn):
+    """An Eightfold board's employer: the name its own careers page states (``og:site_name``, else a
+    "Careers at X" / "X Careers" title), on the tenant host the adapter reads."""
+    tenant, _, domain = str(token or "").partition("|")
+    tenant = tenant.strip().lower()
+    if not tenant:
+        return None, "unresolved"
+    url = "https://{}.eightfold.ai/careers".format(urllib.parse.quote(tenant))
+    if domain:
+        url += "?domain=" + urllib.parse.quote(domain.strip())
+    status, body, _error = request_fn(url, want_json=False)
+    if status != 200 or not isinstance(body, str):
+        return None, "unresolved"
+    keys = (token, domain)
+    name = _stated_board_name(_page_meta(body, "og:site_name"), *keys)
+    if name:
+        return name, "eightfold-site-name"
+    title = _page_title(body)
+    name = _stated_board_name(_company_from_title_text(title), *keys) if _company_from_title_text(title) else ""
+    return (name, "eightfold-title") if name else (None, "unresolved")
+
+
+def _workday_site_name(host, tenant, site, request_fn):
+    """The name a Workday careers site states as its ``og:title`` when it names the board's tenant ("City of
+    Arlington" on arlingtontx); a generic title ("Careers", "Job Openings") or one naming another employer
+    gives ''."""
+    status, body, _error = request_fn("https://{}/{}/".format(host, site), want_json=False)
+    if status != 200 or not isinstance(body, str):
+        return ""
+    name = _stated_board_name(_page_meta(body, "og:title"), host, site)
+    words = [w.casefold() for w in re.findall(r"[^\W_]+", name)]
+    return name if name and jobmeta._names_label(words, re.sub(r"[^a-z0-9]", "", tenant.lower())) else ""
 
 
 def resolve_display_name(platform, token, request_fn=None):
@@ -778,12 +861,18 @@ def resolve_display_name(platform, token, request_fn=None):
         return _fetch_workable_name(token, request_fn)
     if platform == "workday":
         return _fetch_workday_name(token, request_fn)
+    if platform == "oracle":
+        return _fetch_oracle_name(token, request_fn)
+    if platform == "eightfold":
+        return _fetch_eightfold_name(token, request_fn)
     return None, "unresolved"
 
 
-NAME_PLATFORMS = ("greenhouse", "keka", "workable", "workday")
+NAME_PLATFORMS = ("greenhouse", "keka", "workable", "workday", "oracle", "eightfold")
 AUTHORITATIVE_NAME_KINDS = frozenset({"greenhouse-api", "keka-title", "keka-og-title",
-                                      "workable-widget", "workable-accounts", "workday-hiring-org"})
+                                      "workable-widget", "workable-accounts", "workday-hiring-org",
+                                      "workday-site-title", "oracle-site-name", "eightfold-site-name",
+                                      "eightfold-title"})
 # A confirmed name is re-read monthly; a token-derived fallback weekly.
 NAME_RECHECK_DAYS = 30
 FALLBACK_RECHECK_DAYS = 7

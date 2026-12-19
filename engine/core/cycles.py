@@ -98,6 +98,8 @@ def is_programme_like(row: dict) -> bool:
 
 def merge_cycle(cycles: List[dict], deadline: str, opens: Optional[str], today: str,
                 opens_quote: Optional[str] = None, opens_url: Optional[str] = None) -> None:
+    if opens and str(opens)[:10] == str(deadline)[:10]:
+        opens = None  # one parsed date written to both fields is no opening of that cycle
     extra = {}
     if opens and opens_quote:
         extra = {"opens_quote": opens_quote[:200], "opens_url": opens_url}

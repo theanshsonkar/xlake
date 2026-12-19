@@ -25,7 +25,7 @@ from core import cycles, date_source, fact_quotes, lifecycle, name_match, org_na
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
-from core import apply_label, listed_page, read_state, seed_health
+from core import applicant_countries, apply_label, listed_page, read_state, seed_health
 from core import audience as audience_rules
 from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
@@ -864,6 +864,9 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
         quote = enriched.get("_eligibility_quote") or enriched["eligibility"]
         if _evidence(quote, url):
             evidence["eligibility"] = _evidence(quote, url)
+    if enriched.get("_applicants_quote") and _evidence(enriched["_applicants_quote"], url):
+        # Who may apply by citizenship or residence, as the page states it (read by core.applicant_countries).
+        evidence["applicants"] = _evidence(enriched["_applicants_quote"], url)
     if enriched.get("location"):
         record["location"] = enriched["location"]
         if enriched.get("remote"):
@@ -879,18 +882,15 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
             evidence["application_url"] = _evidence(label, record["application_url"])
     if enriched.get("_organizer_name") and org_names.is_hostname(seed.get("organizer")):
         record["organizer_name"] = enriched["_organizer_name"]  # served instead of the seed's bare host
-    hint = seed.get("region_hint")
-    # A seed's own region (set by a person or by its generator from the organiser's country) beats a region guessed
-    # from the page (its domain, country words counted in its text or near an eligibility word: "India" named on
-    # an organiser's page is not by itself this programme's country); only the page's own statement
-    # (``enrich.STATED_REGION_BASES``) beats it. "Global" is no country, so it never replaces one.
-    if hint and (not record.get("region") or (
-            enriched.get("_region_basis") not in enrich.STATED_REGION_BASES and hint not in ("Global", "Global/Remote"))):
-        record["region"] = hint
+    if record.get("region") and enriched.get("_region_basis"):
+        record["region_basis"] = enriched["_region_basis"]
+    region, basis = seed_region(record.get("region"), record.get("region_basis"), seed.get("region_hint"))
+    if region != record.get("region"):
+        record["region"], record["region_basis"] = region, basis
     if not record.get("region"):
         fallback = enrich.fallback_region(record)
         if fallback:
-            record["region"] = fallback
+            record["region"], record["region_basis"] = fallback, REGION_FALLBACK
     if seed.get("source_kind"):
         record["source_kind"] = seed["source_kind"]
     if seed.get("tech_ok") is True:
@@ -905,6 +905,57 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
     if summary:
         record["summary"] = summary
     record["technical"] = is_stem_programme(record)
+
+
+# ``region_basis`` of a row's region besides the page's own (``enrich.infer_region_basis``): the seed's
+# declared region (``region_hint``) and the last-resort guess (``enrich.fallback_region``).
+REGION_SEED = "seed"
+REGION_FALLBACK = "fallback"
+_NO_COUNTRY_HINTS = ("Global", "Global/Remote")
+
+
+def seed_region(region: Optional[str], basis: Optional[str], hint: Optional[str]) -> Tuple[Optional[str], Optional[str]]:
+    """(region, region_basis) of a programme row whose seed declares ``hint``.
+
+    A seed's own region (set by a person, or by its generator from the organiser's country) beats a region
+    guessed from the page (its domain, country words counted in its text or near an eligibility word: "India"
+    named on an organiser's page is not by itself this programme's country); only the page's own statement
+    (``enrich.STATED_REGION_BASES``) beats it. "Global" is no country, so it never replaces one. A region with
+    no recorded basis (a row read before bases were stored) is a guess like any other."""
+    if not hint or region == hint:
+        return region, basis
+    if not region or (basis not in enrich.STATED_REGION_BASES and hint not in _NO_COUNTRY_HINTS):
+        return hint, REGION_SEED
+    return region, basis
+
+
+def _stated_restriction(row: Dict) -> bool:
+    """The row's own official quote limits applicants to its region's country (``core.applicant_countries``):
+    the "restricted" basis ``infer_region_basis`` gives a page that says so ("for Indian citizens")."""
+    code = enrich.REGION_COUNTRY.get(row.get("region") or "")
+    verdict = applicant_countries.applicant_countries(row)
+    return bool(code) and verdict["mode"] == "only" and code in verdict["countries"]
+
+
+def settle_seed_regions(rows: Iterable[Dict], seeds: Iterable[Dict]) -> int:
+    """Apply ``seed_region`` to every stored programme row of a seed (by ``programme_id``), not only to the
+    rows read this run: a region guessed under an older rule (site chrome: "SWE Around the World ... India")
+    is not served until the page's monthly re-read. A row whose region the page stated is left as it is; a
+    hand-verified record's own region is laid over afterwards (``apply_verifications``). Returns the number
+    of rows changed."""
+    hints = {s.get("programme_id"): s.get("region_hint") for s in seeds if s.get("region_hint")}
+    changed = 0
+    for row in rows:
+        hint = hints.get(row.get("programme_id"))
+        if not hint or row.get("record_type") != "programme":
+            continue
+        if not row.get("region_basis") and _stated_restriction(row):
+            row["region_basis"] = "restricted"  # read before bases were stored: its quote says so
+        region, basis = seed_region(row.get("region"), row.get("region_basis"), hint)
+        if region != row.get("region"):
+            row["region"], row["region_basis"] = region, basis
+            changed += 1
+    return changed
 
 
 def _last_opening(window: Dict) -> Optional[str]:
@@ -2368,7 +2419,9 @@ _AWARD_NOUNS = frozenset(("scholarship", "scholar", "fellowship", "fellow", "pro
 
 
 def _core_words(row: Dict) -> frozenset:
-    return frozenset(w for w in name_match.tokens(row.get("programme_name") or row.get("title"))
+    """Name words that say which programme (``name_match.name_words``: "K C" and "K.C." agree, a bracketed
+    acronym stands for its spelled-out words, years dropped), without award nouns."""
+    return frozenset(w for w in name_match.name_words(row.get("programme_name") or row.get("title"))
                      if w not in _AWARD_NOUNS)
 
 
@@ -2380,11 +2433,92 @@ def same_programme_name(a: Dict, b: Dict) -> bool:
     return len(ca) >= MIN_CORE_WORDS and ca == cb
 
 
+def organiser_key(row: Dict) -> str:
+    """The stated organiser as one key (``name_match.name_words``: case, spacing, punctuation and initials
+    ignored, "K. C. Mahindra Education Trust" = "K.C. Mahindra Education Trust"); '' when none is stated or it
+    is only a host ("hearstfellowships.com"), whose name its own site may state (``organizer_name``)."""
+    for value in (row.get("organizer"), (row.get("organizer_name") or {}).get("name")
+                  if isinstance(row.get("organizer_name"), dict) else None):
+        text = str(value or "").strip()
+        if text and not org_names.is_hostname(text) and text.casefold() not in ("not stated", "not_stated"):
+            return " ".join(name_match.name_words(text))
+    return ""
+
+
 def same_organiser(a: Dict, b: Dict) -> bool:
-    """Both rows state the same organiser (case and spacing ignored); a missing one is not the same."""
-    oa = " ".join(str(a.get("organizer") or "").casefold().split())
-    ob = " ".join(str(b.get("organizer") or "").casefold().split())
-    return bool(oa) and oa == ob
+    """Both rows state the same organiser (``organiser_key``); a missing one is not the same."""
+    oa = organiser_key(a)
+    return bool(oa) and oa == organiser_key(b)
+
+
+# Award kinds a name may state; two names stating different kinds are two programmes ("Georgia HOPE Grant"
+# and "HOPE Scholarship (Georgia)"). Award, prize and programme name no kind.
+_AWARD_KINDS = {"scholarship": "scholarship", "scholar": "scholarship", "fellowship": "fellowship",
+                "fellow": "fellowship", "grant": "grant"}
+
+
+def _award_kinds(row: Dict) -> frozenset:
+    return frozenset(_AWARD_KINDS[w] for w in name_match.name_words(row.get("programme_name") or row.get("title"))
+                     if w in _AWARD_KINDS)
+
+
+def _programme_words(row: Dict) -> Tuple[str, ...]:
+    """The words that say which programme of its organiser a row is: ``_core_words`` in name order, without
+    the organiser's own name when the name starts with it ("PRS Legislative Research LAMP Fellowship" by PRS
+    Legislative Research -> "lamp")."""
+    words = [w for w in name_match.name_words(row.get("programme_name") or row.get("title")) if w not in _AWARD_NOUNS]
+    org = organiser_key(row).split()
+    if org and words[:len(org)] == org and len(words) > len(org):
+        words = words[len(org):]
+    return tuple(sorted(set(words)))
+
+
+def same_organiser_programme(a: Dict, b: Dict) -> bool:
+    """Two rows on different sites name one programme of one organiser: the same stated organiser
+    (``organiser_key``, never empty or a host), the same programme words (``_programme_words``), no
+    disagreeing award kinds (``_award_kinds``) or level/variant words, and no two different stated
+    deadlines (two cycles or two intakes stay apart). Same-site pairs are judged by the page rules."""
+    words = _programme_words(a)
+    if not words or words != _programme_words(b) or not same_organiser(a, b):
+        return False
+    kinds_a, kinds_b = _award_kinds(a), _award_kinds(b)
+    if kinds_a and kinds_b and kinds_a != kinds_b:
+        return False
+    if variant_conflict(programme_similarity_name(a), programme_similarity_name(b)):
+        return False
+    da, db = a.get("deadline"), b.get("deadline")
+    return not (da and db and da != db)
+
+
+def is_generated(row: Dict) -> bool:
+    """A row a generator found (hub, benchmark or list lead ids), not a hand-listed seed."""
+    pid = str(row.get("programme_id") or "")
+    return any(part in pid for part in ("-hub-", "-bench-", "-list-"))
+
+
+def on_programme_site(row: Dict) -> bool:
+    """The row's official page is on a site named after the programme: a programme word (4+ letters, not the
+    organiser's) is in its registrable domain's label (amazonfutureengineer.in for "Amazon Future Engineer
+    India"; not aboutamazon.in, a news page about it)."""
+    label = host_label(_normalise_programme_url(row.get("official_url")))
+    return any(len(w) >= 4 and w in label for w in _programme_words(row))
+
+
+def twin_winner(group: List[Dict]) -> Dict:
+    """The row that keeps serving among twins of one programme: a hand-listed row before a generated one
+    (``is_generated``), a hand-verified one first; then one on the programme's own site
+    (``on_programme_site``, which only tells twins on two sites apart); then the most recently confirmed on its official page
+    (``lifecycle.last_confirmed``); then one that states a deadline; then the most evidence quotes; then a
+    link without a query string; then the oldest first_seen; then the id."""
+    ranked = sorted(group, key=lambda r: str(r.get("programme_id") or ""))
+    ranked.sort(key=lambda r: str(r.get("first_seen") or "9999"))
+    ranked.sort(key=lambda r: "?" in str(r.get("official_url") or ""))
+    ranked.sort(key=_evidence_count, reverse=True)
+    ranked.sort(key=lambda r: bool(r.get("deadline")), reverse=True)
+    ranked.sort(key=lambda r: lifecycle.last_confirmed(r) or "", reverse=True)
+    ranked.sort(key=on_programme_site, reverse=True)
+    ranked.sort(key=lambda r: (int(is_generated(r)), -int(bool(r.get("manually_verified")))))
+    return ranked[0]
 
 
 PAGES_MIN_CORE_WORDS = 3
@@ -2419,7 +2553,8 @@ _GENERIC_PATH_PARTS = frozenset((
     "", "apply", "application", "applications", "about", "overview", "program", "programme",
     "programs", "programmes", "fellowship", "fellowships", "scholarship", "scholarships", "grant",
     "grants", "eligibility", "faq", "faqs", "how-to-apply", "index.html", "index.php", "en",
-    "home", "join", "details", "info"))
+    "home", "join", "details", "info", "index.htm", "index.aspx", "index.asp", "index.jsp", "default.aspx",
+    "default.asp", "default.htm", "default.html"))
 
 
 def _same_page_family(path_a: str, path_b: str) -> bool:
@@ -2526,16 +2661,27 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
                     # One programme on two pages of its site (Narotam Sekhsaria Foundation Postgraduate
                     # Scholarship at /final-call/ and /application-process/).
                     parent[find(i)] = find(j)
+        # One programme of one organiser on two sites (PRS LAMP Fellowship at prsindia.org and
+        # lampfellowship.org): same organiser and programme words, judged without name similarity.
+        buckets: Dict[tuple, List[int]] = {}
+        for i, row in enumerate(rows):
+            org, words = organiser_key(row), _programme_words(row)
+            if keys[i] and org and words:
+                buckets.setdefault((org, words), []).append(i)
+        for members in buckets.values():
+            for x, i in enumerate(members):
+                for j in members[x + 1:]:
+                    if (find(i) != find(j) and registrable_host(keys[i]) != registrable_host(keys[j])
+                            and not (rows[i].get("listing_id") and rows[i].get("listing_id") == rows[j].get("listing_id"))
+                            and same_organiser_programme(rows[i], rows[j])):
+                        parent[find(i)] = find(j)
         groups: Dict[int, List[Dict]] = {}
         for i, row in enumerate(rows):
             groups.setdefault(find(i), []).append(row)
         for group in groups.values():
             if len(group) < 2:
                 continue
-            winner = min(group, key=lambda r: (
-                int(is_hub_discovered(r)), -int(bool(r.get("manually_verified"))),
-                -int(bool(r.get("deadline"))), int("?" in str(r.get("official_url") or "")),
-                -_evidence_count(r), str(r.get("programme_id") or "")))
+            winner = twin_winner(group)
             for row in group:
                 if row is winner:
                     continue
@@ -2555,13 +2701,31 @@ _HUB_WORD_FORMS = {"scholarship": "scholar", "fellowship": "fellow"}
 
 
 def _hub_name_words(row: Dict) -> List[str]:
-    words = name_match.tokens(row.get("programme_name") or row.get("title"))
+    words = name_match.name_words(row.get("programme_name") or row.get("title"))
     return [_HUB_WORD_FORMS.get(w, w) for w in words if w not in _HUB_GENERIC_WORDS]
 
 
 def _url_words(url_key: str) -> List[str]:
     words = name_match.tokens(url_key.split("/", 1)[1] if "/" in url_key else "")
     return [_HUB_WORD_FORMS.get(w, w) for w in words]
+
+
+def _organiser_named_page(hub: Dict, row: Dict, hub_words: List[str], words: List[str], path_words: List[str]) -> bool:
+    """The hub page and the curated row state the same organiser (``organiser_key``), the curated name adds only
+    that organiser's own words to the hub name, and the hub URL path names the rest without award nouns
+    ("Legislative Assistants to Members of Parliament (LAMP) Fellowship" at prsindia.org/lamp/role-of-a-lamp and
+    "PRS Legislative Research LAMP Fellowship", both by PRS Legislative Research). A word of the curated name
+    that is not the organiser's ("India" in "Microsoft Research India PhD Fellowship" by Microsoft Research)
+    keeps the pages apart."""
+    org = organiser_key(row)
+    if not org or org != organiser_key(hub):
+        return False
+    org_words = set(org.split())
+    extra = [w for w in words if not any(name_match.same_word(w, h) for h in hub_words)]
+    if not extra or any(w not in org_words for w in extra):
+        return False
+    named = [w for w in words if w not in org_words and w not in ("scholar", "fellow")]
+    return name_match.covers(named, path_words)
 
 
 def hub_curated_twin(hub: Dict, curated_rows: Iterable[Dict]) -> Optional[Dict]:
@@ -2571,7 +2735,9 @@ def hub_curated_twin(hub: Dict, curated_rows: Iterable[Dict]) -> Optional[Dict]:
     word) of the curated name ("MITACS Gloablink" -> "Mitacs Globalink Research
     Internship"), and the pages agree: the same official URL, the same name both ways,
     or the hub URL path names the curated programme (its name words other than the
-    host label; "program"/"programme"/"scheme" are ignored throughout). A level or
+    host label; or, for one stated organiser, its words other than the organiser's and award
+    nouns, ``_organiser_named_page``; "program"/"programme"/"scheme" are ignored throughout). Names are compared as ``name_match.name_words`` (a bracketed acronym stands
+    for its spelled-out words). A level or
     variant word only the curated name has (Graduate, Post Matric) must also be on the
     hub name or URL path. Two or more candidates is ambiguous: no twin (a missed
     duplicate stays served; a wrong merge would hide a real programme)."""
@@ -2595,7 +2761,8 @@ def hub_curated_twin(hub: Dict, curated_rows: Iterable[Dict]) -> Optional[Dict]:
                for w in words):
             continue
         distinctive = [w for w in words if not name_match.same_word(w, label)]
-        if key == hub_key or name_match.covers(words, hub_words) or name_match.covers(distinctive, path_words):
+        if (key == hub_key or name_match.covers(words, hub_words) or name_match.covers(distinctive, path_words)
+                or _organiser_named_page(hub, row, hub_words, words, path_words)):
             found.append(row)
     return found[0] if len(found) == 1 else None
 
@@ -3317,6 +3484,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     )
     now = checked_at.isoformat(timespec="seconds")
     merged = merge_programmes(records, observations, lake_path, observations_path or config.observations_path, now)
+    print("seed_regions {}: changed={}".format(config.category, settle_seed_regions(merged, config.source_registry)), flush=True)
     if audit_reads or audit_plan["hand_verified"] or audit_plan.get("no_seed"):
         from pipeline import audit_reread
         read_ok = {out["seed"].get("official_url") for out in results

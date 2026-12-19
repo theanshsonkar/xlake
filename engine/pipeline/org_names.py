@@ -125,7 +125,7 @@ def needs_name(row: Any) -> str:
         host = host[4:] if host.startswith("www.") else host
     else:
         without = {k: v for k, v in row.items() if k != KEY}
-        host = org_names.host_of_name(rowshape.programme_org(without))
+        host = org_names.host_of_name(rowshape.programme_org_or_host(without))
     if not host or ol.is_excluded_host(host) or aggregators.is_platform_host(host) or jobmeta.is_ats_host(host):
         return ""
     return host

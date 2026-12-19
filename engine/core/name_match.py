@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from functools import lru_cache
 from typing import Iterable, List
 
 STOPWORDS = frozenset((
@@ -41,6 +42,58 @@ def tokens(text: object) -> List[str]:
     s = re.sub(r"['’]s\b", "", s)
     s = re.sub(r"(?<=\w)\.(?=\w)", "", s)  # "Ph.D." -> "phd"
     return [_fold(w) for w in _WORD.findall(s) if w not in STOPWORDS]
+
+
+_ACRONYM = re.compile(r"\(\s*([^\W\d_]{2,12})\s*\)")
+_YEAR = re.compile(r"^(?:19|20)\d\d$")
+
+
+def _collapse_acronyms(text: str) -> str:
+    """A spelled-out name followed by its acronym in brackets is the acronym: "Legislative Assistants to
+    Members of Parliament (LAMP) Fellowship" -> "LAMP Fellowship". Only when the acronym's letters are the
+    initials of the words right before it (with or without stopwords); any other bracket is left alone."""
+    out, last = [], 0
+    for m in _ACRONYM.finditer(text):
+        before = text[last:m.start()]
+        words = list(re.finditer(r"[^\W\d_][\w'’-]*", before))
+        acronym = m.group(1).casefold()
+        cut = None
+        for k in range(len(acronym), min(len(words), 3 * len(acronym)) + 1):
+            tail = [w.group(0).casefold() for w in words[-k:]]
+            if tail[0] in STOPWORDS:
+                continue
+            if acronym in ("".join(w[0] for w in tail), "".join(w[0] for w in tail if w not in STOPWORDS)):
+                cut = words[-k].start()
+                break
+        out.append(before[:cut] + m.group(1) if cut is not None else text[last:m.end()])
+        last = m.end()
+    out.append(text[last:])
+    return "".join(out)
+
+
+def name_words(text: object) -> List[str]:
+    """``tokens`` of a programme or organiser name, as one name may be written several ways: a bracketed
+    acronym replaces its spelled-out words, a run of single letters is one initialism ("K C", "K. C." and
+    "K.C." are "kc"), and year numbers are dropped."""
+    return list(_name_words(unicodedata.normalize("NFKC", str(text or ""))))
+
+
+@lru_cache(maxsize=65536)
+def _name_words(text: str) -> tuple:
+    out: List[str] = []
+    run = ""
+    for word in tokens(_collapse_acronyms(text)):
+        if len(word) == 1 and word.isalpha():
+            run += word
+            continue
+        if run:
+            out.append(run)
+            run = ""
+        if not _YEAR.match(word):
+            out.append(word)
+    if run:
+        out.append(run)
+    return tuple(out)
 
 
 def _one_edit(a: str, b: str) -> bool:

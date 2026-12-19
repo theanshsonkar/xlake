@@ -177,10 +177,26 @@ def names_host(name: str, host: Any) -> bool:
         return True
     if len(label) >= 2 and label in ("".join(w[0] for w in words), "".join(w[0] for w in main)):
         return True
+    if _initials_then_words(main, label):
+        return True
+    joined = re.sub(r"[^a-z0-9]", "", ol.registrable(str(host or "")))
+    if len(joined) > len(label) and joined in ("".join(words), "".join(main)):
+        return True  # "Bitcamp" on bit.camp: the whole registrable domain run together
     for w in main:
         if w == label:
             return True
         if w not in _SHARED_WORDS and ((len(w) >= MIN_WORD and w in label) or (len(label) >= MIN_WORD and label in w)):
+            return True
+    return False
+
+
+def _initials_then_words(main: List[str], label: str) -> bool:
+    """The label is the initials of the name's leading words followed by its remaining words run together
+    ("The Garden Club of America" on gcamerica.org: g + c + america), with at least two initials and a
+    remaining part of 4+ letters."""
+    for k in range(2, len(main)):
+        rest = "".join(main[k:])
+        if len(rest) >= MIN_WORD and label == "".join(w[0] for w in main[:k]) + rest:
             return True
     return False
 
@@ -337,6 +353,10 @@ def home_name(page: Any, host: Any) -> Optional[Tuple[str, str]]:
 # ``org_logo.next_logo`` record the caller passes); a failed or blocked read keeps the earlier ``logo`` untouched.
 # A record read before logos were judged (no ``logo``) is due again, on the same backoff as any other read.
 STATES = ("named", "no_name", "fetch_failed", "robots_blocked")
+# Version of the name rules (``accept``/``names_host``). A ``no_name`` record judged by an older version is due
+# again, so a rule that now accepts a name reaches the hosts it would name. 2: leading initials then words
+# ("The Garden Club of America" on gcamerica.org), the whole registrable domain run together (bit.camp).
+NAME_RULES = 2
 NAMED_DAYS = 180
 NO_NAME_DAYS = 60
 BLOCKED_DAYS = 30
@@ -359,7 +379,7 @@ def next_record(prev: Optional[dict], outcome: str, today: "date", url: str = ""
             rec = {"state": "named", "name": named[0], "source": "home_" + named[1], "url": url, "checked_at": day,
                    "retry_after": (today + timedelta(days=NAMED_DAYS)).isoformat()}
         else:
-            rec = {"state": "no_name", "url": url, "checked_at": day,
+            rec = {"state": "no_name", "url": url, "checked_at": day, "rules": NAME_RULES,
                    "retry_after": (today + timedelta(days=NO_NAME_DAYS)).isoformat()}
         logo = logo if logo is not None else prev.get("logo")
         if isinstance(logo, dict):
@@ -380,6 +400,8 @@ def due(rec: Optional[dict], today: "date") -> bool:
         return True
     if rec.get("state") in ("named", "no_name") and not isinstance(rec.get("logo"), dict):
         return True  # read before logos were judged
+    if rec.get("state") == "no_name" and int(rec.get("rules") or 1) < NAME_RULES:
+        return True  # judged "no name" by older name rules: read again with the current ones
     return str(rec.get("retry_after") or "") <= today.isoformat()
 
 
