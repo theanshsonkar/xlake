@@ -3,6 +3,7 @@ name: fellowships
 on:
   schedule:
     - cron: "11 3 * * *"
+    - cron: "11 15 * * *"    # second daily run while programmes grow (owner 2026-12-19); the write ledger keeps the daily cap
   workflow_dispatch:
     inputs:
       retire_force:
