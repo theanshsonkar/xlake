@@ -1797,6 +1797,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "research-reu-1757711-lar-wsu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "research-reu-2050828-buee-blog-brooklyn-edu": {
   "outcome": "found",
   "checked_on": "2026-12-16",
@@ -1810,11 +1816,24 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-reu-2150172-pages-charlotte-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "research-reu-2150301-www-chem-fsu-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
   "method": 2
+ },
+ "research-reu-2150515-london-ucdavis-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://london.ucdavis.edu/~reu/application.html"
  },
  "research-reu-2243657-www-cipass-cuny-edu": {
   "outcome": "not_found",
@@ -1828,6 +1847,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-reu-2243957-www-vims-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "research-reu-2244024-phys-ufl-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
@@ -1835,6 +1860,12 @@
   "method": 2
  },
  "research-reu-2244253-engineering-uga-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-reu-2244427-math-gatech-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
@@ -2094,6 +2125,26 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://rlead.blogs.rice.edu/how-to-apply/"
+ },
+ "research-reu-2548349-weissman-baruch-cuny-edu": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
+ "research-reu-2548403-www-phys-k-state-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-reu-2548510-www-colorado-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.colorado.edu/physics-jila-reu/application"
  },
  "research-reu-asu-onsa": {
   "outcome": "not_found",

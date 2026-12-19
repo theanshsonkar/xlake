@@ -418,6 +418,34 @@
    "state": "no_name",
    "url": "https://aries.res.in/"
   },
+  "arts-sciences.und.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://und.edu/_files/images/flame-logo.jpg"
+   },
+   "name": "University of North Dakota",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://arts-sciences.und.edu/"
+  },
+  "artsandsciences.csuohio.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://artsandsciences.csuohio.edu/themes/custom/csuohio_theme/logo.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://artsandsciences.csuohio.edu/"
+  },
   "artsandsciences.syracuse.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -901,6 +929,32 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://careers.cern/"
+  },
+  "cas.hamptonu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 135,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cas.hamptonu.edu/wp-content/uploads/2023/11/SWRC_Logo_small.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cas.hamptonu.edu/"
+  },
+  "cater.cecs.ucf.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cater.cecs.ucf.edu/wp-content/uploads/2015/11/cropped-CATER_LOGO-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cater.cecs.ucf.edu/"
   },
   "cbri.res.in": {
    "checked_at": "2026-12-19",
@@ -2967,6 +3021,47 @@
    "state": "no_name",
    "url": "https://iitdh.ac.in/"
   },
+  "iitg.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://iitg.ac.in/favicon/apple-icon-180x180.png"
+   },
+   "name": "Indian Institute of Technology Guwahati",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iitg.ac.in/"
+  },
+  "iitgn.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1883,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://iitgn.ac.in/assets/img/IITGN-5.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://iitgn.ac.in/"
+  },
+  "iitgoa.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 500,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://iitgoa.ac.in/wp-content/uploads/IIT-Goa-Logo1-497x500.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://iitgoa.ac.in/"
+  },
   "iith.ac.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2979,6 +3074,79 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://iith.ac.in/"
+  },
+  "iiti.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.iiti.ac.in/images/iitindore.ico": "small_16",
+     "https://www.iiti.ac.in/images/logo.png": "too_large"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.iiti.ac.in/"
+  },
+  "iitk.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1032,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://iitk.ac.in/data/IITK.png"
+   },
+   "name": "Indian Institute of Technology Kanpur",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iitk.ac.in/"
+  },
+  "iitm.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://iitm.ac.in/"
+  },
+  "iitmandi.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "name": "Indian Institute of Technology Mandi",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iitmandi.ac.in/"
+  },
+  "ils.res.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.ils.res.in/wp-content/uploads/2023/07/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.ils.res.in/"
+  },
+  "impa.br": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "name": "IMPA",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://impa.br/"
   },
   "impactlabs.io": {
    "checked_at": "2026-12-18",
@@ -3028,6 +3196,13 @@
    "state": "no_name",
    "url": "https://inf.ethz.ch/"
   },
+  "info.weizmann.ac.il": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://info.weizmann.ac.il/"
+  },
   "informatics.ed.ac.uk": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3041,12 +3216,57 @@
    "state": "no_name",
    "url": "https://informatics.ed.ac.uk/"
   },
+  "innovation.tulane.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 256,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://innovation.tulane.edu/themes/custom/tulane_tailwindcss/favicon.ico"
+   },
+   "name": "Tulane Innovation Institute",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://innovation.tulane.edu/"
+  },
+  "inria.cl": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://inria.cl/themes/custom/inria/images/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Inria",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://inria.cl/es"
+  },
   "inria.fr": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://inria.fr/"
+  },
+  "insait.ai": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://insait.ai/wp-content/uploads/2025/10/cropped-apple-touch-icon-180x180.png"
+   },
+   "name": "INSAIT",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://insait.ai/"
   },
   "inst.ac.in": {
    "checked_at": "2026-12-18",
@@ -3062,6 +3282,90 @@
    "source": "home_title",
    "state": "named",
    "url": "https://inst.ac.in/"
+  },
+  "instem.res.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://instem.res.in/wp-content/themes/instem/favicon/apple-icon-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://instem.res.in/"
+  },
+  "int.technion.ac.il": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 188,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://int.technion.ac.il/wp-content/uploads/2019/12/Group-2325.png?ver=1796025634"
+   },
+   "name": "Technion International",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://int.technion.ac.il/"
+  },
+  "intern.nasa.gov": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.nasa.gov/wp-content/plugins/nasa-hds-core-setup/assets/favicons/apple-touch-icon-180x180.png"
+   },
+   "name": "NASA",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nasa.gov/learning-resources/internship-programs/"
+  },
+  "international.iitd.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://international.iitd.ac.in/favicon.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://international.iitd.ac.in/"
+  },
+  "international.tau.ac.il": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://international.tau.ac.il/sites/all/themes/tau_v2/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "TAU International",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://international.tau.ac.il/"
+  },
+  "internship.iitm.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://internship.iitm.ac.in/assets-internship/images/logo.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://internship.iitm.ac.in/"
   },
   "ipam.ucla.edu": {
    "checked_at": "2026-12-18",
@@ -3747,6 +4051,22 @@
    "source": "home_ld_website",
    "state": "named",
    "url": "https://www.uhd.edu/"
+  },
+  "usf.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.usf.edu/apple-touch-icon.png": "http_404",
+     "https://www.usf.edu/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "University of South Florida",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.usf.edu/"
   },
   "usm.edu": {
    "checked_at": "2026-12-18",
