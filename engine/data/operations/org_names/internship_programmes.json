@@ -1,5 +1,36 @@
 {
  "hosts": {
+  "360.lehigh.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://360.lehigh.edu/libraries/wms-style-guide/public/img/favicon180.png"
+   },
+   "name": "Lehigh360",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://360.lehigh.edu/"
+  },
+  "aaas.stanford.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "rejected": {
+     "https://aaas.stanford.edu/themes/humsci/humsci_basic/images/touch-icons/apple-touch-icon-60x60.png": "small_60"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://aaas.stanford.edu/themes/humsci/humsci_basic/images/touch-icons/apple-touch-icon-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://aaas.stanford.edu/"
+  },
   "ai.sony": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -183,6 +214,21 @@
    "state": "no_name",
    "url": "https://www.bamfunds.com:443/"
   },
+  "berkeley.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.berkeley.edu/favicon.svg?v=2"
+   },
+   "name": "University of California, Berkeley",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.berkeley.edu/"
+  },
   "bnl.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -228,6 +274,18 @@
    "state": "named",
    "url": "https://www.breakthroughtech.org/"
   },
+  "calteach.berkeley.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "name": "CalTeach Berkeley",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://calteach.berkeley.edu/"
+  },
   "capitalonecareers.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -241,6 +299,19 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.capitalonecareers.com/"
+  },
+  "career.engineering.asu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://career.engineering.asu.edu/wp-content/themes/pitchfork/src/unity-bootstrap-theme/img/favicon/apple-touch-icon-152x152.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://career.engineering.asu.edu/"
   },
   "careers.airbnb.com": {
    "checked_at": "2026-12-18",
@@ -584,6 +655,19 @@
    "state": "named",
    "url": "https://www.databricks.com/"
   },
+  "datascience.unm.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 313,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://datascience.unm.edu/wp-content/uploads/2024/09/health-sciences-logo-horizontal.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://datascience.unm.edu/"
+  },
   "dcspacegrant.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -690,6 +774,16 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.ecb.europa.eu/home/html/index.en.html"
+  },
+  "ece.hkust.edu.hk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://ece.hkust.edu.hk/"
   },
   "epa.gov": {
    "checked_at": "2026-12-18",
@@ -2000,6 +2094,21 @@
    "state": "named",
    "url": "https://www.unesco.org/en"
   },
+  "unm.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1600,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.unm.edu/features/2026/microsoft-1.jpg"
+   },
+   "name": "The University of New Mexico",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.unm.edu/"
+  },
   "ursc.gov.in": {
    "fail_count": 1,
    "last_attempt": "2026-12-19",
@@ -2034,6 +2143,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://vidhilegalpolicy.in/"
+  },
+  "vinu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.vinu.edu/_resources/images/logos/HorizontalBlueGold.png": "too_large",
+     "https://www.vinu.edu/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.vinu.edu/"
   },
   "wellsfargojobs.com": {
    "checked_at": "2026-12-18",
