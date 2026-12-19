@@ -2,9 +2,9 @@ name: hub-seeds
 
 # Daily (was weekly; owner 2026-12-19) generation of hub-derived programme seeds. Needs no lake. Commits only
 # the hub seed files it owns (generated_seeds/<category>.json, core/file_owners), which the category runs read.
-# SCHEDULE PAUSED 2026-12-19: hand dispatch only until a run after the one-writer-per-file change
-# (pipeline.commit_owned) is verified. Was: cron "27 0 * * *".
 on:
+  schedule:
+    - cron: "27 0 * * *"     # daily, ahead of the 03:11+ category runs; safe beside them (one writer per file)
   workflow_dispatch:
 
 concurrency:
