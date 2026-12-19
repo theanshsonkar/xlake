@@ -228,12 +228,12 @@ class SyncBudgetTest(unittest.TestCase):
 
     def test_log_line_reports_parts(self):
         st = self.run_sync(rows(3))
-        self.assertIn("index_entries=3 index_parts=1 parts_written=1 parts_deleted=0 legacy_index=written",
-                      st.line("fellowships"))
+        self.assertIn("index_entries=3 index_parts=1 parts_written=1 parts_deleted=0 legacy_index=written"
+                      " summary=written", st.line("fellowships"))
         keys = [r[0] for r in self.d1.q("SELECT category FROM ref_index ORDER BY category")]
         self.assertEqual(keys[:2], ["fellowships", "fellowships/manifest"])
         self.assertTrue(keys[2].startswith("fellowships/part/"))
-        self.assertEqual(len(keys), 3)
+        self.assertEqual(keys[3:], ["fellowships/summary"])
 
 
 if __name__ == "__main__":

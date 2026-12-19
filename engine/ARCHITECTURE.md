@@ -163,11 +163,21 @@ the standard fields, `core/lifecycle` for the state, `core/cycles` for history a
   deletes of parts neither the new nor the replaced manifest names (the replaced generation stays readable until the
   next switch). Readers (`ref_index.read`, mcp `reference.ts`) take the newer of manifest and legacy row by
   `updated_at` (a tie goes to the manifest) and accept a manifest only when every part it names is present with its
-  hash. The index writes are planned first and reserved in the budget (each row written or deleted costs 2); when they
-  do not fit, none is written and the stored generation stays. Slugs D1 already serves win over the registry (a lost
+  hash. Next to them, `<cat>/summary` (`pipeline/ref_summary`, 2026-12-19): one small row of facts built from the
+  same entries for readers that must not parse a whole index (the site's counts, sitemaps, homepage links and deadlines
+  grid): linkable counts (open, upcoming, closed), confirmed open deadlines per day for ~3 months, newest lastmod, every
+  non-empty hub grouping with its size and newest lastmod (open, opening within 90 days, closing per month for 7
+  months, per country code; the reader names countries and applies its own minimum), and candidate entries (the 20
+  closing soonest, also the 20 soonest with an organiser; the 12 most recently confirmed and the 12 most recently
+  updated) of which the reader shows fewer, sorted its own way. It names the manifest generation it was built from
+  (`generation`); the API uses it only when that is the generation it serves, else builds the same summary from the
+  index (its mirror `mcp/src/refSummary.ts`; shared fixture `tests/fixtures/ref_summary.json`). Written after the
+  manifest and legacy row, only when its content changed (about one row a day per category: it carries the build
+  day). The index writes, summary included, are planned first and reserved in the budget (each row written or
+  deleted costs 2); when they do not fit, none is written and the stored generation and summary stay. Slugs D1 already serves win over the registry (a lost
   registry upload never moves a URL). A live run saves the registry before writing D1; the workflow uploads it after.
   Writes stay within `--max-writes` (estimated rows written with indexes; also a daily cap in the write ledger, key `ref:<category>`; the index rows first, then withdrawals,
-  indexable docs, updates before inserts). Prints `ref sync <cat>: docs= changed= written= rows_read= ... index= index_bytes= ... index_entries= index_parts= parts_written= parts_deleted= legacy_index=`.
+  indexable docs, updates before inserts). Prints `ref sync <cat>: docs= changed= written= rows_read= ... index= index_bytes= ... index_entries= index_parts= parts_written= parts_deleted= legacy_index= summary=` (`written`, `same` or `skipped_budget`).
 
 ## Liveness and trust components
 | Module | Role |

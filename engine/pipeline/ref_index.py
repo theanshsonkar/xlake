@@ -14,11 +14,14 @@ The index (``reference_doc.index_entry`` for every slug, sorted by slug) outgrew
 - ``<cat>``: the legacy single row (the whole list), still written while it fits
   (``LEGACY_MAX_BYTES``), so a reader that predates parts keeps working; once the index is
   larger it is no longer written and goes stale with an older ``updated_at``.
+- derived rows (``plan(derive=...)``, e.g. ``<cat>/summary``, ``pipeline.ref_summary``): small
+  rows built from the same entries for readers that must not parse the whole index. Each names
+  the generation it was built from and is rewritten only when its content changed.
 
 Write order (``IndexPlan.order``): new parts, then the manifest (the switch), then the legacy
-row, then deletes. A reader takes the newer of manifest and legacy row by ``updated_at`` (a
-tie goes to the manifest) and accepts a generation only when every part the manifest names is
-present with that hash; else it keeps what it had. Deletes spare the parts of the generation
+row, then the derived rows, then deletes. A reader takes the newer of manifest and legacy row
+by ``updated_at`` (a tie goes to the manifest) and accepts a generation only when every part
+the manifest names is present with that hash; else it keeps what it had. Deletes spare the parts of the generation
 being replaced as well as the new one, so a reader holding the previous manifest still finds
 its parts until the next switch; parts no manifest names (a run that stopped before its
 switch, generations older than the previous one) go.
@@ -35,7 +38,7 @@ from __future__ import annotations
 import bisect
 import hashlib
 import json
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 MANIFEST_VERSION = 1
 # Per part: well under D1's 2 MB row and 100-bound-parameter limits and the engine's 1 MB
@@ -49,6 +52,10 @@ LEGACY_MAX_BYTES = 800_000
 
 def manifest_key(cat: str) -> str:
     return cat + "/manifest"
+
+
+def summary_key(cat: str) -> str:
+    return cat + "/summary"
 
 
 def part_key(cat: str, h: str) -> str:
@@ -131,34 +138,41 @@ class IndexPlan:
         self.manifest: Optional[Tuple[str, str]] = None  # (json, generation id) when the generation changed
         self.legacy: Optional[Tuple[str, str]] = None    # (json, hash) when changed and it fits
         self.legacy_state = "same"                       # same | written | too_big
+        self.derived: List[Tuple[str, str, str]] = []    # (key, json, hash) of changed derived rows
         self.deletes: List[str] = []                     # stale part keys, after the switch
+        self.generation = ""
         self.total = 0
         self.bytes = 0
 
     @property
     def changed(self) -> bool:
-        return bool(self.part_writes or self.manifest or self.legacy or self.deletes)
+        return bool(self.part_writes or self.manifest or self.legacy or self.derived or self.deletes)
 
     def rows(self) -> Dict[str, int]:
-        return {"inserts": len(self.part_writes), "upserts": int(bool(self.manifest)) + int(bool(self.legacy)),
+        return {"inserts": len(self.part_writes),
+                "upserts": int(bool(self.manifest)) + int(bool(self.legacy)) + len(self.derived),
                 "deletes": len(self.deletes)}
 
     def order(self, cat: str) -> List[Tuple[str, str, Optional[str], Optional[str]]]:
-        """[(op, key, doc, hash)]: op ``put`` or ``delete``. Parts, manifest, legacy, deletes."""
+        """[(op, key, doc, hash)]: op ``put`` or ``delete``. Parts, manifest, legacy, derived rows, deletes."""
         out = [("put", k, j, h) for k, j, h in self.part_writes]
         if self.manifest:
             out.append(("put", manifest_key(cat), self.manifest[0], self.manifest[1]))
         if self.legacy:
             out.append(("put", cat, self.legacy[0], self.legacy[1]))
+        out += [("put", k, j, h) for k, j, h in self.derived]
         out += [("delete", k, None, None) for k in self.deletes]
         return out
 
 
 def plan(cat: str, entries: Sequence[dict], stored: Dict[str, dict], now_iso: str,
          max_bytes: int = MAX_PART_BYTES, max_entries: int = MAX_PART_ENTRIES,
-         legacy_max: int = LEGACY_MAX_BYTES) -> IndexPlan:
+         legacy_max: int = LEGACY_MAX_BYTES,
+         derive: Optional[Callable[[List[dict], str], Dict[str, Any]]] = None) -> IndexPlan:
     """The index writes for ``entries`` (sorted by slug) against ``stored``: {key: {doc_hash,
-    doc?}} for the legacy key, the manifest (with its doc) and every stored part key."""
+    doc?}} for the legacy key, the manifest (with its doc), every stored part key and every
+    derived key. ``derive(entries, generation)`` gives the derived rows {key under ``<cat>/``
+    (never ``<cat>/part/``): value}; each is written when its hash differs from the stored one."""
     p = IndexPlan()
     entries = sorted(entries, key=lambda e: e["slug"])
     p.total = len(entries)
@@ -174,7 +188,7 @@ def plan(cat: str, entries: Sequence[dict], stored: Dict[str, dict], now_iso: st
         p.parts.append({"key": key, "hash": h, "first": first, "n": len(es), "bytes": len(j.encode("utf-8"))})
         if (stored.get(key) or {}).get("doc_hash") != h:
             p.part_writes.append((key, j, h))
-    gen = generation_id(p.parts)
+    gen = p.generation = generation_id(p.parts)
     if (stored.get(mkey) or {}).get("doc_hash") != gen or p.part_writes:
         p.manifest = (_json({"v": MANIFEST_VERSION, "total": p.total, "updated_at": now_iso, "parts": p.parts}), gen)
     lh = sha1(whole)
@@ -183,6 +197,13 @@ def plan(cat: str, entries: Sequence[dict], stored: Dict[str, dict], now_iso: st
             p.legacy, p.legacy_state = (whole, lh), "written"
         else:
             p.legacy_state = "too_big"
+    for key, value in sorted((derive(list(entries), gen) if derive else {}).items()):
+        if not key.startswith(cat + "/") or key.startswith(cat + "/part/") or key == mkey:
+            raise ValueError("derived key %r is not a derived row of %s" % (key, cat))
+        j = _json(value)
+        h = sha1(j)
+        if (stored.get(key) or {}).get("doc_hash") != h:
+            p.derived.append((key, j, h))
     keep = {x["key"] for x in p.parts}
     if current:
         keep |= {str(x.get("key")) for x in current["parts"] if isinstance(x, dict)}

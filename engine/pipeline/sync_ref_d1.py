@@ -15,7 +15,9 @@ the category's existing D1 database (``ref_db``: ``reference_doc.CATEGORY_DB``, 
 - ``ref_index``: the category's index, the JSON list of ``reference_doc.index_entry`` for
   every slug in ``programme_ref`` (hubs, sitemap, old-id redirects), as content-keyed part
   rows plus a manifest written after them (``pipeline.ref_index``: keys, write order, stale
-  parts), and the legacy single row while it fits.
+  parts), the legacy single row while it fits, and the category summary ``<cat>/summary``
+  (``pipeline.ref_summary``: counts, hubs, closing-soon and recently-confirmed candidates, for
+  readers that must not parse the whole index), written after the manifest it names.
 
 Slugs come from the category's slug registry (``core.shards.load_slugs``, S3
 ``lake/slugs/<category>.json``): an assigned slug never changes or moves to another
@@ -46,6 +48,7 @@ from core import backends, lifecycle, shards, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from pipeline import ref_index as ri  # noqa: E402
+from pipeline import ref_summary  # noqa: E402
 from pipeline import reference_doc as rd  # noqa: E402
 from pipeline import store, sync_d1  # noqa: E402
 
@@ -85,6 +88,7 @@ class Stats:
         self.parts_written = 0
         self.parts_deleted = 0
         self.legacy = "same"  # same | written | too_big
+        self.summary = "same"  # same | written | skipped_budget
         self.est = 0
         self.reported = 0
         self.rows_read = 0
@@ -96,11 +100,12 @@ class Stats:
         return ("ref sync %s: docs=%d changed=%d written=%d rows_read=%d indexable=%d new=%d updated=%d "
                 "withdrawn=%d guarded=%d skipped_budget=%d index=%s index_bytes=%d est_writes=%d "
                 "reported_writes=%d d1=%s index_entries=%d index_parts=%d parts_written=%d parts_deleted=%d "
-                "legacy_index=%s" % (
+                "legacy_index=%s summary=%s" % (
                     shard, self.c["docs"], self.changed, self.written, self.rows_read, self.c["indexable"],
                     self.c["new"], self.c["updated"], self.c["withdrawn"], self.c["guarded"],
                     self.c["skipped_budget"], self.index, self.index_bytes, self.est, self.reported, self.d1,
-                    self.index_entries, self.index_parts, self.parts_written, self.parts_deleted, self.legacy)
+                    self.index_entries, self.index_parts, self.parts_written, self.parts_deleted, self.legacy,
+                    self.summary)
                 + " ledger=%s" % self.ledger + (" " + self.meter.fields() if self.meter else ""))
 
 
@@ -152,6 +157,11 @@ def index_cost(ip: ri.IndexPlan) -> int:
     return COST["index"] * sum(ip.rows().values())
 
 
+def summary_of(shard: str, today: date):
+    """``ref_index.plan``'s ``derive``: the category summary (``pipeline.ref_summary``) of the planned entries."""
+    return lambda entries, generation: {ri.summary_key(shard): ref_summary.build(entries, today.isoformat(), generation)}
+
+
 def plan(shard: str, rows: List[dict], registry: Any, existing: Dict[str, dict], today: date,
          now_iso: str, max_writes: int = DEFAULT_MAX_WRITES, force: bool = False,
          index_rows: Optional[Dict[str, dict]] = None, st: Optional[Stats] = None, log=print) -> Dict[str, Any]:
@@ -201,8 +211,9 @@ def plan(shard: str, rows: List[dict], registry: Any, existing: Dict[str, dict],
     # Budget (estimated rows written): the index first (planned as if every change is written),
     # then withdrawals, then indexable docs, then the rest; updates before inserts so existing
     # pages stay current.
+    derive = summary_of(shard, today)
     full = ri.plan(shard, _entries(docs, by_id, existing, {d["slug"] for _, d, _ in changes}, set(),
-                                   set(withdraws), now_iso), index_rows, now_iso)
+                                   set(withdraws), now_iso), index_rows, now_iso, derive=derive)
     budget = max_writes - index_cost(full)
     kept_withdraws, writes = [], []
     for slug in withdraws:
@@ -227,17 +238,19 @@ def plan(shard: str, rows: List[dict], registry: Any, existing: Dict[str, dict],
     ip = full
     if st.c["skipped_budget"]:  # what D1 will hold differs from the full plan: plan the index again
         ip = ri.plan(shard, _entries(docs, by_id, existing, {d["slug"] for _, d, _ in writes}, skipped_new,
-                                     set(kept_withdraws), now_iso), index_rows, now_iso)
+                                     set(kept_withdraws), now_iso), index_rows, now_iso, derive=derive)
     st.index_bytes, st.index_entries, st.index_parts = ip.bytes, ip.total, len(ip.parts)
     index = None
     if ip.changed:
         if st.est + index_cost(ip) > max_writes:
             st.index = "skipped_budget"
+            st.summary = "skipped_budget" if ip.derived else "same"
             log("::warning::ref sync %s: index needs %d writes, over the budget; the stored index is kept"
                 % (shard, index_cost(ip)))
         else:
             index = ip
             st.index = "changed" if (ip.manifest or ip.legacy) else "same"
+            st.summary = "written" if ip.derived else "same"
             st.parts_written, st.parts_deleted, st.legacy = len(ip.part_writes), len(ip.deletes), ip.legacy_state
             st.est += index_cost(ip)
     elif ip.legacy_state == "too_big":
@@ -272,7 +285,7 @@ INDEX_SQL = ("INSERT INTO ref_index (category, doc, doc_hash, updated_at) VALUES
              "ON CONFLICT(category) DO UPDATE SET doc = excluded.doc, doc_hash = excluded.doc_hash, "
              "updated_at = excluded.updated_at")
 INDEX_DELETE_SQL = "DELETE FROM ref_index WHERE category = ?"
-# Every index row of a category (legacy row, manifest with its doc, parts without theirs).
+# Every index row of a category (legacy row, manifest with its doc, parts and summary without theirs).
 INDEX_READ_SQL = ("SELECT category, doc_hash, updated_at, CASE WHEN category = ? THEN doc END AS doc "
                   "FROM ref_index WHERE category = ? OR (category >= ? AND category < ?)")
 
