@@ -1573,6 +1573,112 @@
    "state": "no_name",
    "url": "https://csio.res.in/"
   },
+  "csun.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.csun.edu/apple-touch-icon.png": "http_404",
+     "https://www.csun.edu/favicon.ico": "http_404",
+     "https://www.csun.edu/sites/default/themes/csun/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "California State University, Northridge",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.csun.edu/"
+  },
+  "cts.iitkgp.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://cts.iitkgp.ac.in/"
+  },
+  "d.umn.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 333,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://d.umn.edu/sites/d.umn.edu/files/2026-11/Works-Profile-Default.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://d.umn.edu/"
+  },
+  "data-science.llnl.gov": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://data-science.llnl.gov/themes/custom/sierra/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://data-science.llnl.gov/"
+  },
+  "datascience.harvard.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bpb-us-e1.wpmucdn.com/websites.harvard.edu/dist/9/133/files/2023/07/cropped-hdsi_icon-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://datascience.harvard.edu/"
+  },
+  "datascienceafrica.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 300,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://datascienceafrica.org/images/logos/logo.png"
+   },
+   "name": "Data Science Africa (DSA)",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://datascienceafrica.org/"
+  },
+  "dbbs.wustl.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1101,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://dbbs.wustl.edu/app/uploads/2023/05/2linehrzposRGB1000-01.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://dbbs.wustl.edu/"
+  },
+  "deeplearningindaba.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://deeplearningindaba.com/wp-content/uploads/2025/08/cropped-indaba-icon-grey-180x180.png"
+   },
+   "name": "Deep Learning Indaba",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://deeplearningindaba.com/"
+  },
   "deepmind.google": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1589,6 +1695,77 @@
    "state": "named",
    "url": "https://deepmind.google/"
   },
+  "digitalag.illinois.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://digitalag.illinois.edu/wp-content/uploads/2019/08/cropped-Illinois_Favicon-01-2-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://digitalag.illinois.edu/"
+  },
+  "dimacs.rutgers.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://dimacs.rutgers.edu/media/templates/site/cassiopeia/images/logo.svg"
+   },
+   "name": "Rutgers, The State University of New Jersey",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dimacs.rutgers.edu/"
+  },
+  "diploma.ictp.it": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 720,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://diploma.ictp.it/img/ictp_head_logo.png?v=1"
+   },
+   "name": "ICTP",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://diploma.ictp.it/"
+  },
+  "dlrl.ca": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://dlrl.ca/wp-content/uploads/2020/07/cropped-dlrl-ico-180x180.jpg"
+   },
+   "name": "CIFAR DLRL Summer School",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dlrl.ca/"
+  },
+  "drums.wordpress.ncsu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 540,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://drums.wordpress.ncsu.edu/wp-content/themes/hillsborough/dist/img/ncstate-brick-2x2-red.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://drums.wordpress.ncsu.edu/"
+  },
   "dssgfellowship.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1601,6 +1778,44 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://dssgfellowship.org/"
+  },
+  "eapplication.nitrkl.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://eapplication.nitrkl.ac.in/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://eapplication.nitrkl.ac.in/"
+  },
+  "easreu.eas.gatech.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://easreu.eas.gatech.edu/sites/all/themes/gt/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://easreu.eas.gatech.edu/"
+  },
+  "ebi.ac.uk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "name": "European Bioinformatics Institute",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.ebi.ac.uk/"
   },
   "ece.duke.edu": {
    "checked_at": "2026-12-18",
@@ -1617,6 +1832,35 @@
    "state": "named",
    "url": "https://ece.duke.edu/"
   },
+  "ece.utah.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 299,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ece.utah.edu/wp-content/uploads/2023/10/Block-U.png"
+   },
+   "name": "University of Utah",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ece.utah.edu/"
+  },
+  "ed.iitm.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://ed.iitm.ac.in/apple-touch-icon.png": "http_404",
+     "https://ed.iitm.ac.in/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://ed.iitm.ac.in/"
+  },
   "education.esa.int": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1631,6 +1875,35 @@
    "source": "home_title",
    "state": "named",
    "url": "https://education.esa.int/"
+  },
+  "education.lbl.gov": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://education.lbl.gov/wp-content/themes/education/images/favicon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://education.lbl.gov/"
+  },
+  "education.scripps.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://education.scripps.edu/apple-touch-icon.png": "http_404",
+     "https://education.scripps.edu/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Scripps Research Education & Training",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://education.scripps.edu/"
   },
   "eecs.berkeley.edu": {
    "checked_at": "2026-12-18",
@@ -1692,6 +1965,36 @@
    "state": "named",
    "url": "https://employability.uq.edu.au/"
   },
+  "en.aph.huji.ac.il": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 278,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://new.huji.ac.il/profiles/openscholar/themes/os_bootstrap/images/logo.png"
+   },
+   "name": "HUJI OpenScholar",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://en.aph.huji.ac.il/"
+  },
+  "en.snu.ac.kr": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 114,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://en.snu.ac.kr/_skin/eng/layout/image/mobileicon.png"
+   },
+   "name": "Seoul National University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://en.snu.ac.kr/index.html"
+  },
   "eng-en.site.nthu.edu.tw": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1707,6 +2010,35 @@
    "state": "named",
    "url": "https://eng-en.site.nthu.edu.tw/"
   },
+  "eng.auburn.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 3713,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://eng.auburn.edu/images/branding/sgcoe-formal-h-fullcolor.png"
+   },
+   "name": "Auburn University Samuel Ginn College of Engineering",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://eng.auburn.edu/"
+  },
+  "engineering-computer-science.wright.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://engineering-computer-science.wright.edu/apple-touch-icon.png": "http_404",
+     "https://engineering-computer-science.wright.edu/favicon.ico": "small_36"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://engineering-computer-science.wright.edu/"
+  },
   "engineering.csuohio.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1719,6 +2051,19 @@
    "retry_after": "2027-02-17",
    "state": "no_name",
    "url": "https://engineering.csuohio.edu/"
+  },
+  "engineering.missouri.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://engineering.missouri.edu/wp-content/themes/miz-hybrid-base/assets/images/favicons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://engineering.missouri.edu/"
   },
   "engineering.nyu.edu": {
    "checked_at": "2026-12-18",
@@ -1734,6 +2079,36 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://engineering.nyu.edu/"
+  },
+  "engineering.oregonstate.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://engineering.oregonstate.edu/themes/custom/madrone/logo.svg"
+   },
+   "name": "Oregon State University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://engineering.oregonstate.edu/"
+  },
+  "engineering.purdue.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.purdue.edu/purdue/images/icon-ipad-retina.png"
+   },
+   "name": "Purdue University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://engineering.purdue.edu/Engr"
   },
   "engineering.uga.edu": {
    "checked_at": "2026-12-18",
@@ -1764,6 +2139,34 @@
    "state": "named",
    "url": "https://www.unsw.edu.au/engineering"
   },
+  "environment.fiu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://digicdn.fiu.edu/core/_assets/images/logo-top.svg"
+   },
+   "name": "Florida International University",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://environment.fiu.edu/"
+  },
+  "epcc.ed.ac.uk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.epcc.ed.ac.uk/themes/custom/epcc/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.epcc.ed.ac.uk/"
+  },
   "epfl.ch": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1778,6 +2181,75 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.epfl.ch/en/"
+  },
+  "erafellowship.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/6391cc282a4d75785884a7d1/09be742c-e562-4fc9-b881-7dae66489f68/favicon.ico?format=100w"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://erafellowship.org/"
+  },
+  "erau.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://erau.edu/-/media/feature/navigation/logo.svg?la=en&hash=5D77461E532FF0AC9229BD7A3B29E730"
+   },
+   "name": "Embry-Riddle Aeronautical University",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://erau.edu/"
+  },
+  "erdosinstitute.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/55f531_1a160ca9baef49189bf7ceeab4a619d6%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/55f531_1a160ca9baef49189bf7ceeab4a619d6%7Emv2.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.erdosinstitute.org/"
+  },
+  "escience.washington.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://escience.washington.edu/wp-content/uploads/2022/12/cropped-escience-favico-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://escience.washington.edu/"
+  },
+  "esi.utexas.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.jsg.utexas.edu/wp-content/themes/jsg-f6/img/apple-touch-icon-152x152.png"
+   },
+   "name": "The University of Texas at Austin",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.jsg.utexas.edu/"
   },
   "eso.org": {
    "checked_at": "2026-12-18",
