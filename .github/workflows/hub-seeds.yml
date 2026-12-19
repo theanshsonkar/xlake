@@ -2,9 +2,10 @@ name: hub-seeds
 
 # Daily (was weekly; owner 2026-12-19) generation of hub-derived programme seeds. Needs no lake. Commits only
 # data/operations/generated_seeds/*.json, which the per-category workflows read.
+# SCHEDULE PAUSED 2026-12-19: this job and the category runs still write the same seed files (a late
+# scheduled start can overlap a category run and one overwrites the other). Hand dispatch only, with no
+# programme category or discovery run going, until each file has one writer. Was: cron "27 0 * * *".
 on:
-  schedule:
-    - cron: "27 0 * * *"     # daily, ahead of the 03:11+ category runs
   workflow_dispatch:
 
 concurrency:
