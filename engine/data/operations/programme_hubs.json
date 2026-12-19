@@ -645,6 +645,23 @@
     "note": "Kept disabled 2026-12-19: none of the 4 programme pages carries an apply signal."
   },
   {
+    "id": "nasem-programs",
+    "organiser": "National Academies of Sciences, Engineering, and Medicine",
+    "category": "fellowships",
+    "route": "by_name",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://www.nationalacademies.org/programs"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.nationalacademies\\.org)?/programs/[A-Z][A-Za-z]*-[^\"?#]+)\"[^>]*>(?:(?!</a>).){0,600}?\\bFellowships?\\b",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
     "id": "nih-training",
     "organiser": "National Institutes of Health (NIH) Office of Intramural Training & Education",
     "category": "research",
@@ -1165,6 +1182,43 @@
     },
     "link": "href=\"(?P<url>(?:https://kansasregents\\.gov)?/students/student_financial_aid/[a-z0-9_-]+)\"",
     "url_skip": "general_info|faq|forms|contact|scholarships_and_grants$|financial-aid-policies|financial_aid_offices|curriculum",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "acls-programs",
+    "organiser": "American Council of Learned Societies (ACLS)",
+    "category": "fellowships",
+    "route": "by_name",
+    "region": "US",
+    "brand": "ACLS",
+    "listing": {
+      "urls": [
+        "https://www.acls.org/fellowship-grant-programs/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.acls\\.org)?/(?:programs/[a-z0-9-]+|what-we-do/mellon-mays-undergraduate-fellowship-program)/)\"",
+    "url_skip": "book-prize|graves-awards|digital-justice|civic-education",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "ssrc-fellowships",
+    "organiser": "Social Science Research Council (SSRC)",
+    "category": "fellowships",
+    "route": "by_name",
+    "region": "US",
+    "brand": "SSRC",
+    "listing": {
+      "urls": [
+        "https://www.ssrc.org/fellowships-and-grants/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.ssrc\\.org)?/programs/[a-z0-9-]+/(?:[a-z0-9-]+/)?)\"",
     "name": [
       "h1",
       "title"
