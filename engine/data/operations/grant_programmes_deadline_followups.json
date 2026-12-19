@@ -772,10 +772,47 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grants-hub-alpha-omega-dev-grants-how-to-apply-ef9d97": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-anrfonline-in-anrf-ecrg-anrf-ad6e8e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-apsanet-org-programs-doctoral-dissertation-research-improvem-a3ddcc": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://apsanet.org/programs/doctoral-dissertation-research-improvement-grants/faqs/"
+ },
  "grants-hub-bssw-io-pages-bssw-fellowship-program-037614": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grants-hub-cohere-com-research-grants-48add1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-docs-api-nvidia-com-nim-docs-db5f75": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-docs-opentech-fund-otf-application-guidebook-our-funds-and-f-39622d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "grants-hub-ebpf-foundation-ebpf-foundation-announces-inaugural-communit-6b02eb": {
@@ -789,6 +826,19 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "grants-hub-fapesp-br-en-yig-5f6142": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-fapesp-br-sprint-chamada2026-b96e27": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
  },
  "grants-hub-fellowship-mlh-com-f5df6d": {
   "outcome": "not_found",
@@ -814,10 +864,22 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grants-hub-futo-tech-grants-f1fa7b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "grants-hub-gem-coop-fellowship-008a42": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grants-hub-grants-openai-com-prog-openai-researcher-access-program-9c75e6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "grants-hub-handshake-org-9006fd": {
@@ -832,11 +894,24 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grants-hub-inlaksfoundation-org-opportunities-grants-0d7b11": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "grants-hub-lambda-ai-research-666b3c": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "grants-hub-lanterngrants-com-6f3dee": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://lanterngrants.com/deadlines"
  },
  "grants-hub-meta-wikimedia-org-wiki-grants-programs-c369c9": {
   "outcome": "not_found",
@@ -862,6 +937,12 @@
   "retry_after": "2026-12-27",
   "method": 2
  },
+ "grants-hub-openai-com-form-cybersecurity-grant-program-65d1bd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "grants-hub-research-cisco-com-open-rfps-af03de": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -880,6 +961,24 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grants-hub-simpler-grants-gov-opportunity-17223aaa-4ddf-44ef-a26e-d9955-0d647e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-simpler-grants-gov-opportunity-71f5944d-49d5-42ec-b3fb-d35a9-6eb1ef": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-simpler-grants-gov-opportunity-e2105ef4-a8d8-4849-97ec-7d075-80da90": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "grants-hub-sloan-org-grants-apply-005a70": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -892,10 +991,22 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grants-hub-vast-ai-startup-5a7131": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "grants-hub-web3-foundation-4fccff": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grants-hub-www-africanbirdclub-org-apply-for-an-award-9dc5d8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "grants-hub-www-amazon-science-research-awards-32ca5b": {
@@ -904,10 +1015,28 @@
   "retry_after": "2026-12-26",
   "method": 2
  },
+ "grants-hub-www-anthropic-com-news-expanding-support-for-scientists-d575f1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "grants-hub-www-cisco-com-c-en-9d3093": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grants-hub-www-clacso-org-que-cambio-estructural-28675a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-dfg-de-en-research-funding-0b4c6c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "grants-hub-www-djangoproject-com-fundraising-a31e85": {
@@ -916,7 +1045,73 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grants-hub-www-embo-org-funding-fellowships-grants-and-career-support-0ea962": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-fwf-ac-at-en-funding-256e29": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-iarcs-org-in-activities-grants-php-2bce0c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-jsps-go-jp-english-e-grants-bb4447": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-nsfc-gov-cn-english-site-1-07b404": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-nwo-nl-en-researchprogrammes-1ea059": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-rsc-org-funding-and-support-funding-3bd0a3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-rsc-org-funding-and-support-funding-b84273": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "grants-hub-www-scaleway-com-en-startup-program-1d7dd5": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-sigplan-org-pac-d42126": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-www-templeton-org-grants-apply-for-grant-8562c3": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
@@ -928,10 +1123,34 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grants-hub-www-together-ai-research-credits-program-request-7b53b5": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "grants-hub-www-top10vpn-com-research-grant-d51033": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "grants-hub-yueyuel-github-io-awesome-grants-docs-95f0c7": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-yueyuel-github-io-awesome-grants-docs-d07c0f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "grants-hub-yueyuel-github-io-awesome-grants-docs-f24f8c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "grants-hub-zcashcommunitygrants-org-e2d75a": {
