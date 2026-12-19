@@ -2660,10 +2660,16 @@
    "url": "https://www.imperial.ac.uk/"
   },
   "imprs-aps.mpg.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://imprs-aps.mpg.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
    "url": "https://imprs-aps.mpg.de/"
   },
   "imprs-astro.mpg.de": {
@@ -2687,18 +2693,30 @@
    "url": "https://imprs-cms.mpg.de/"
   },
   "imprs-cpqm.mpg.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://imprs-cpqm.mpg.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
    "url": "https://imprs-cpqm.mpg.de/"
   },
   "imprs-hd.mpg.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
-   "url": "https://imprs-hd.mpg.de/"
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.imprs-hd.mpg.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.imprs-hd.mpg.de/"
   },
   "imprs-ls.opencampus.net": {
    "fail_count": 2,
@@ -2722,18 +2740,30 @@
    "url": "https://imprs-pks.mpg.de/"
   },
   "imprs-quantum.mpg.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
-   "url": "https://imprs-quantum.mpg.de/"
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.imprs-quantum.mpg.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.imprs-quantum.mpg.de/"
   },
   "imprs-stns.mpg.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
-   "url": "https://imprs-stns.mpg.de/"
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.imprs-stns.mpg.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.imprs-stns.mpg.de/"
   },
   "imprs-trust.mpg.de": {
    "checked_at": "2026-12-19",
@@ -2763,10 +2793,16 @@
    "url": "https://imprs.is.mpg.de/"
   },
   "imprs.mpi-cbg.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://imprs.mpi-cbg.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
    "url": "https://imprs.mpi-cbg.de/"
   },
   "impulsengonetwork.org": {
@@ -2822,10 +2858,18 @@
    "url": "https://indiafellow.org/"
   },
   "indicorps.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 278,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://indicorps.org/UserFiles/Image/blocks/interactive_map%281%29.jpg"
+   },
+   "name": "Indicorps",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
    "url": "https://indicorps.org/"
   },
   "inf.ethz.ch": {
@@ -2900,6 +2944,51 @@
    "state": "named",
    "url": "https://www.ire.org/"
   },
+  "isb.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.isb.edu/favicon.svg"
+   },
+   "name": "Indian School of Business",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.isb.edu/"
+  },
+  "ista.ac.at": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ista.ac.at/wp-content/uploads/2025/07/cropped-ISTA_favicon_green3-180x180.png"
+   },
+   "name": "Institute of Science and Technology Austria (ISTA)",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ista.ac.at/en/home/"
+  },
+  "iswn.grainger.illinois.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cdn.brand.illinois.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Illinois Semiconductor Workforce Network",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iswn.grainger.illinois.edu/"
+  },
   "itri.org.tw": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
@@ -2937,6 +3026,21 @@
    "state": "named",
    "url": "https://iusstf.org/"
   },
+  "jamesmadison.gov": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.jamesmadison.gov/apple-icon-180x180.png"
+   },
+   "name": "James Madison Foundation",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.jamesmadison.gov/"
+  },
   "janestreet.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2951,6 +3055,37 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.janestreet.com:443/"
+  },
+  "jgu.edu.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 250,
+    "rejected": {
+     "https://jgu.edu.in/front/assets/img/blue-logo.webp": "type"
+    },
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://jgu.edu.in/front/assets/img/favicon.ico"
+   },
+   "name": "O.P. Jindal Global University (JGU)",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://jgu.edu.in/"
+  },
+  "jsk.stanford.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www-media.stanford.edu/assets/favicon/apple-touch-icon-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://jsk.stanford.edu/"
   },
   "jsps.go.jp": {
    "fail_count": 2,
@@ -2979,12 +3114,38 @@
    "state": "fetch_failed",
    "url": "https://www.k12northstar.org/"
   },
+  "kanthari.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 134,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.kanthari.org/wp-content/uploads/2022/08/kanthari_logo_2D-2.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.kanthari.org/"
+  },
   "kasf.org": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://kasf.org/"
+  },
+  "kauffmanfellows.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/64274c1f7e0d9848a30e2475/6470d8e955379a10a032049a_favicon-256.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.kauffmanfellows.org/"
   },
   "kdd.org": {
    "checked_at": "2026-12-18",
@@ -2998,6 +3159,52 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://kdd.org/"
+  },
+  "kfp.indiafoundation.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://kfp.indiafoundation.in/wp-content/uploads/2019/07/cropped-India_f_512-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://kfp.indiafoundation.in/"
+  },
+  "klassik-stiftung.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 310,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.klassik-stiftung.de/_assets/1c01592d7b1822465cc93be11c3a52d9/Frontend/Build/Assets/icons/favicons/favicon.png"
+   },
+   "name": "Moderne, Bauhaus und Weimarer Klassik",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.klassik-stiftung.de/"
+  },
+  "kleinerperkins.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "rejected": {
+     "https://www.kleinerperkins.com/wp-content/themes/kp-handstand-theme/favicon.svg": "http_404"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.kleinerperkins.com/wp-content/themes/kp-handstand-theme/apple-touch-icon.png"
+   },
+   "name": "Kleiner Perkins",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.kleinerperkins.com/"
   },
   "krellinst.org": {
    "checked_at": "2026-12-18",
@@ -3014,6 +3221,75 @@
    "state": "named",
    "url": "https://www.krellinst.org/"
   },
+  "kscste.kerala.gov.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 276,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://kscste.kerala.gov.in/storage/2025/09/logo.png"
+   },
+   "name": "KERALA STATE COUNCIL FOR SCIENCE, TECHNOLOGY AND ENVIRONMENT",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://kscste.kerala.gov.in/"
+  },
+  "ksj.mit.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 586,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ksj.mit.edu/wp-content/uploads/sites/3/2015/09/ksj_2015_logo_COLOR.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://ksj.mit.edu/"
+  },
+  "lamop.pantheonsorbonne.fr": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://lamop.pantheonsorbonne.fr/favicon.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://lamop.pantheonsorbonne.fr/"
+  },
+  "lampfellowship.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 260,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://lampfellowship.org/wp-content/uploads/2026/01/LFI-Fav-1-260x260.png"
+   },
+   "name": "Lamp Followership International",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://lampfellowship.org/"
+  },
+  "laseagrant.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.laseagrant.org/wp-content/uploads/cropped-LSG-site-icon-1-180x180.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.laseagrant.org/"
+  },
   "lastmile-ed.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3028,6 +3304,36 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.lastmile-ed.org/"
+  },
+  "leadforamerica.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/e24abc_ee1ca4214d114f01aa37fa45cadb330a%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/e24abc_ee1ca4214d114f01aa37fa45cadb330a%7Emv2.png"
+   },
+   "name": "Lead for America",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.leadforamerica.org/"
+  },
+  "leadlikegandhi.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://leadlikegandhi.org/wp-content/uploads/2019/09/LLG-WebLogo-02-e1569836460713.png"
+   },
+   "name": "Lead Like Gandhi",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://leadlikegandhi.org/"
   },
   "leslie.dartmouth.edu": {
    "fail_count": 2,
@@ -3056,6 +3362,19 @@
    "state": "no_name",
    "url": "https://linksim.org/"
   },
+  "loebfellowship.gsd.harvard.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://loebfellowship.gsd.harvard.edu/loeb-fellows/wp-content/uploads/2024/01/cropped-favicon-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://loebfellowship.gsd.harvard.edu/"
+  },
   "lpi.usra.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3068,6 +3387,21 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.lpi.usra.edu/"
+  },
+  "lsrf.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 696,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://lsrf.org/wp-content/uploads/2023/01/logo-sq-696x696-1.png"
+   },
+   "name": "Life Sciences Research Foundation",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://lsrf.org/"
   },
   "luddy.indiana.edu": {
    "checked_at": "2026-12-18",
@@ -3090,6 +3424,19 @@
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://lwtsquad.com/"
+  },
+  "mahaces.maharashtra.gov.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 152,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://mahaces.maharashtra.gov.in/static/images/DES_Logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://mahaces.maharashtra.gov.in/home.do?lang=mr"
   },
   "marie-sklodowska-curie-actions.ec.europa.eu": {
    "checked_at": "2026-12-19",
