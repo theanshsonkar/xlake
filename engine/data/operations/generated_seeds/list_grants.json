@@ -271,6 +271,21 @@
  },
  {
   "allowed_path_hints": [
+   "programs-and-events/phd-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:google-research-programs-sitemap",
+  "official_url": "https://research.google/programs-and-events/phd-fellowship/",
+  "organizer": "Google Research",
+  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-google-phd-fellowship-pr-11d07e56",
+  "programme_name": "Google Research: Google PhD fellowship program",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-google-phd-fellowship-pr-11d07e56",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "programs-and-events/making-education-equitable-accessible-and-effective-using-ai"
   ],
   "check_cadence": "monthly",

@@ -541,21 +541,6 @@
  },
  {
   "allowed_path_hints": [
-   "fellowships-grants/travel-grants.html"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "daad_database:10000148",
-  "official_url": "https://www.bifonds.de/fellowships-grants/travel-grants.html",
-  "organizer": "Boehringer Ingelheim Fonds",
-  "programme_id": "fellowships-list-daad-10000148",
-  "programme_name": "Boehringer Ingelheim Fonds: Travel Grants",
-  "region_hint": "Global",
-  "seed_origin": "daad_database",
-  "source_id": "fellowships-list-daad-10000148",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "fellowships-grants/phd-fellowships.html"
   ],
   "check_cadence": "monthly",
@@ -867,21 +852,6 @@
   "region_hint": "Global",
   "seed_origin": "programme_hub",
   "source_id": "fellowships-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-productivit-03070266",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "funding/simons-dissertation-fellowship-in-mathematics-request-for-applications-2027"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:simons-foundation-sitemap",
-  "official_url": "https://www.simonsfoundation.org/funding/simons-dissertation-fellowship-in-mathematics-request-for-applications-2027/",
-  "organizer": "Simons Foundation",
-  "programme_id": "fellowships-list-hub-simons-foundation-sitemap-simons-foundation-simons-dissertation-fe-66ec3400",
-  "programme_name": "Simons Foundation: Simons Dissertation Fellowship in Mathematics – 2027 Request for Applications",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "fellowships-list-hub-simons-foundation-sitemap-simons-foundation-simons-dissertation-fe-66ec3400",
   "source_kind": "official"
  }
 ]
