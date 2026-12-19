@@ -26,7 +26,7 @@ from core import cycles, date_source, fact_quotes, lifecycle, name_match, org_na
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
-from core import apply_label, read_state
+from core import apply_label, listed_page, read_state
 from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
     APPLICANT_ACTION_TOKENS,
@@ -931,6 +931,28 @@ def _vacancy_window(text: str, window: Dict) -> bool:
     return is_vacancy_text(quote) or (at > 0 and is_vacancy_text(text[max(0, at - 160):at]))
 
 
+def _listed_evidence(seed: Dict, html: str, text: str, formal: bool, resolved_apply: Optional[str]) -> Optional[Dict]:
+    """Evidence that a successful read with no actionable window lists the seed's programme
+    (served ``listed``: on the official page, no deadline stated), else None. A page with a
+    formal programme word keeps the long-standing rule; any other page needs its own headline
+    to name the programme and an application signal (an apply link or an English sentence
+    inviting applications): ``core.listed_page``."""
+    url = seed["official_url"]
+    if formal:
+        return {"official_page": _evidence(
+            _quote_with(text, FORMAL_PROGRAMME_TOKENS, prefer_relevant=True, name=seed.get("programme_name")), url)}
+    headline = listed_page.programme_page(seed.get("programme_name"), *page_subject.headings(html))
+    if not headline:
+        return None
+    signal = listed_page.application_signal(text)
+    if not (signal or resolved_apply):
+        return None
+    evidence = {"official_page": {"quote": headline, "url": url}}
+    if signal and _evidence(signal, url):
+        evidence["application_signal"] = _evidence(signal, url)
+    return evidence
+
+
 def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None, final_url: Optional[str] = None, *, config: ProgrammeConfig) -> Tuple[Optional[Dict], Dict]:
     """Run the same extraction and actionability pipeline for every seed."""
     checked_at = checked_at or datetime.now(timezone.utc)
@@ -1003,16 +1025,19 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         # A successful formal programme page is useful even when its current
         # application state is not machine-readable. Keep it explicitly
         # uncertain: never invent a status/date and never treat it as live.
-        if status == "non_actionable" and config.needs_confirmation_floor and formal and all(w.get("opening_only") for w in windows):
-            evidence = {
-                "official_page": _evidence(
-                    _quote_with(text, FORMAL_PROGRAMME_TOKENS, prefer_relevant=True, name=seed.get("programme_name")),
-                    seed["official_url"],
-                ),
+        # A window that states no year ("Applications are accepted from 20 January - 30 April") is
+        # not actionable: the row is listed, the window kept as evidence text only (core.listed_page).
+        listed_evidence = _listed_evidence(seed, html, text, formal, resolved_apply) \
+            if status == "non_actionable" and config.needs_confirmation_floor else None
+        if listed_evidence is not None:
+            evidence = dict(listed_evidence, **{
                 "programme_name": {"quote": seed["programme_name"], "url": seed["official_url"]},
                 "organizer": {"quote": seed["organizer"], "url": seed["official_url"]},
                 "official_url": {"quote": seed["official_url"], "url": seed["official_url"]},
-            }
+            })
+            undated = listed_page.undated_windows(windows)
+            if undated and _evidence(undated[0]["quote"], seed["official_url"]):
+                evidence["application_window_no_year"] = _evidence(undated[0]["quote"], seed["official_url"])
             record = _base(seed, checked, evidence, config)
             record["programme_status"] = None
             record["opening_date"] = None
@@ -3142,6 +3167,12 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                         # read of the seed page writes it; the serving gate compares it to the name.
                         # None (no title or h1) replaces an older record on merge.
                         record[page_subject.FIELD] = page_subject.capture(html, final_url, seed.get("official_url"))
+                    if record is None and observation.get("state") == "non_actionable" \
+                            and listed_page.thin_page(_text(html or "")[0]):
+                        # Too little text to judge, even after its links (a page that loads by
+                        # script): a failed read, never a successful one that withdraws a live row.
+                        observation = _observation(seed, observation.get("checked_at") or checked_at.isoformat(timespec="seconds"),
+                                                   "failed", "empty or unparsable official response: too little page text")
                 if observation.get("state") == "failed":
                     outcome = "empty"
                 else:

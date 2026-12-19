@@ -480,7 +480,9 @@ class TestGenericProgrammePipeline(unittest.TestCase):
                 raise RuntimeError("HTTP Error 403")
             if url == seeds[2]["official_url"]:
                 return ""
-            return "<html><body><p>Programme information.</p></body></html>", "https://final.example/page"
+            # Enough text to judge (a thinner page is an unreadable read: core.listed_page.thin_page).
+            return ("<html><body><p>Programme information.</p><p>{}</p></body></html>".format(
+                "General information about the organisation and its work. " * 8), "https://final.example/page")
 
         with tempfile.TemporaryDirectory() as td:
             captured = io.StringIO()
