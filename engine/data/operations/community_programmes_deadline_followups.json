@@ -5,6 +5,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "community-anitab-org-communities": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "community-aws-cloud-clubs": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -102,6 +108,18 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "community-code2040": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "community-colorstack": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "community-cypress-ambassadors": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -112,6 +130,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "community-dev-color-community": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "community-django-girls": {
@@ -354,10 +378,22 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "community-ieee-women-in-engineering": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "community-jetbrains-student-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "community-mlh-coaches": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "community-mlh-event-membership": {
@@ -377,6 +413,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "community-mozilla-reps": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
  },
  "community-nptel-local": {
   "outcome": "not_found",
@@ -402,6 +445,18 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://www.queerinai.com/grad-app-aid"
+ },
+ "community-rewriting-the-code-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "community-shpe-membership-and-chapters": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "community-sigma-xi-chapters": {
   "outcome": "not_found",

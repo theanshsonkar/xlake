@@ -230,6 +230,54 @@
    "state": "named",
    "url": "https://www.cncf.io/"
   },
+  "code2040.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 101,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/549eea22e4b0d99a53dff15b/1469734989016-ET8I2KLB14XSSFWLZO5A/favicon.ico?format=100w"
+   },
+   "name": "Code2040",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.code2040.org/"
+  },
+  "colorstack.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/61ae4846c32bb55b23085ccd/621e0a553af02f5ccbea24e3_webclip.jpg"
+   },
+   "name": "ColorStack",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.colorstack.org/"
+  },
+  "community.mozilla.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "rejected": {
+     "https://community.mozilla.org/wp-content/uploads/2019/12/img_8325cr2_24009148094_o-1.jpg": "too_large"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://community.mozilla.org/wp-content/themes/mozilla/images/logo.svg"
+   },
+   "name": "Mozilla",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://community.mozilla.org/en/"
+  },
   "cplindia.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -326,6 +374,21 @@
    "retry_after": "2027-02-17",
    "state": "no_name",
    "url": "https://www.deeplearning.ai/"
+  },
+  "devcolor.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://devcolor.org/wp-content/uploads/2021/05/cropped-devcolor-fav1-180x180.png"
+   },
+   "name": "DevColor",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://devcolor.org/"
   },
   "developers.openai.com": {
    "checked_at": "2026-12-19",
@@ -831,6 +894,21 @@
    "state": "named",
    "url": "https://www.queerinai.com/"
   },
+  "rewritingthecode.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 165,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://rewritingthecode.org/app/uploads/2024/10/RTC-square-logo.png"
+   },
+   "name": "Rewriting the Code",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://rewritingthecode.org/"
+  },
   "sif.org.sg": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -883,6 +961,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://soe.vcu.edu/"
+  },
+  "streamlit.io": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://streamlit.io/favicon.svg"
+   },
+   "name": "Streamlit",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://streamlit.io/"
   },
   "students.aip.org": {
    "checked_at": "2026-12-18",
