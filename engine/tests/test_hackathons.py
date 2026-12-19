@@ -67,6 +67,49 @@ class TestHackathonsCollector(unittest.TestCase):
         patcher = patch.object(module, "_devfolio_fetch_default", lambda: [])
         patcher.start()
         self.addCleanup(patcher.stop)
+        hackclub = patch.object(module, "_hackclub_fetch_default", lambda: None)
+        hackclub.start()
+        self.addCleanup(hackclub.stop)
+
+    def test_hackclub_rows_are_official_event_sites(self):
+        from categories.hackathons.hackathons import normalize_hackclub
+        items = [
+            {"name": "Earth Hacks 2027", "website": "https://earthhacks.dev/?utm_source=hc", "start": "2027-01-23T15:00:00.000Z",
+             "end": "2027-01-24T01:00:00.000Z", "city": "Philadelphia", "state": "PA", "country": "United States",
+             "countryCode": "US", "virtual": False, "hybrid": False},
+            {"name": "Online Jam", "website": "https://jam.example.org", "start": "2027-02-01T00:00:00Z",
+             "end": "2027-02-02T00:00:00Z", "countryCode": "US", "virtual": True, "hybrid": False},
+            {"name": "Devpost Hosted", "website": "https://x-hack.devpost.com/", "start": "2027-02-01T00:00:00Z",
+             "end": "2027-02-02T00:00:00Z", "virtual": True},
+            {"name": "Past Hacks", "website": "https://past.example.org", "start": "2026-01-01T00:00:00Z",
+             "end": "2026-01-02T00:00:00Z", "virtual": True},
+            {"name": "", "website": "https://noname.example.org"},
+        ]
+        rows = normalize_hackclub(items, "2026-12-19T00:00:00+00:00")
+        self.assertEqual([r["title"] for r in rows], ["Earth Hacks 2027", "Online Jam"])
+        earth, jam = rows
+        self.assertEqual(earth["official_url"], "https://earthhacks.dev/")
+        self.assertEqual(earth["source"], "hackclub")
+        self.assertEqual(earth["source_kind"], "official")
+        self.assertEqual(earth["country"], "US")
+        self.assertEqual((earth["start_date"], earth["end_date"]), ("2027-01-23", "2027-01-24"))
+        self.assertIsNone(earth["registration_deadline"])  # event dates are never a deadline
+        self.assertEqual(earth["location"], "Philadelphia, PA, United States")
+        self.assertTrue(jam["is_online"])
+        self.assertNotIn("country", jam)
+
+    def test_hackclub_failed_or_empty_read_is_not_a_clean_source(self):
+        from categories.hackathons import hackathons as module
+        with tempfile.TemporaryDirectory() as tmp:
+            lake = os.path.join(tmp, "hackathons.json")
+            with open(lake, "w") as handle:
+                json.dump([], handle)
+            result = module.collect(devpost_fetch=lambda: None, mlh_fetch=lambda _c=None: None,
+                                    unstop_fetch=lambda: None, devfolio_fetch=lambda: None,
+                                    hackclub_fetch=lambda: [], checked_at="2026-12-19T00:00:00+00:00",
+                                    lake_path=lake, page_fetch=lambda url: None, recheck_fetch=OFFLINE_RECHECK)
+        self.assertEqual(result["hackclub"], 0)
+        self.assertNotIn("hackclub", result["sources_ok"])
 
     def test_devfolio_official_site_listed_on_and_dedupe(self):
         from categories.hackathons.hackathons import normalize_devfolio, dedupe_rows, build_row, region_for
@@ -298,6 +341,12 @@ def _read(name):
 
 
 class TestHackathonQuality(unittest.TestCase):
+    def setUp(self):
+        from categories.hackathons import hackathons as module
+        hackclub = patch.object(module, "_hackclub_fetch_default", lambda: None)  # no network in tests
+        hackclub.start()
+        self.addCleanup(hackclub.stop)
+
     def test_devpost_dates_status_prize_logo_participants(self):
         rows = {r["title"]: r for r in normalize_devpost(_fixture_json("devpost_rich.json"), CHECKED_AT)}
         row = rows["Build, Ship, Shape"]

@@ -38,6 +38,11 @@ DEVFOLIO_PAGE_SIZE = 100
 HOST_DELAY = 1.5
 DEVPOST_API_URL = "https://devpost.com/api/hackathons"
 UNSTOP_API_URL = "https://unstop.com/api/public/opportunity/search-result?opportunity=hackathons&per_page=15&oppstatus=open"
+# Hack Club's public list of upcoming hackathons (mostly high-school events, worldwide). Like MLH's season pages it
+# is a list, not the organiser: every entry links the event's own website, which is the row's official page.
+HACKCLUB_API_URL = "https://hackathons.hackclub.com/api/events/upcoming"
+# Sources whose entries link each event's own website (the organiser's page), so their rows are official.
+OFFICIAL_LIST_SOURCES = ("mlh", "hackclub")
 
 _MONTHS = {
     "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
@@ -400,7 +405,7 @@ def build_row(
     site = official_site if official_site and _usable_url(official_site) \
         and official_site.rstrip("/") != listing_url.rstrip("/") else None
     if source_kind is None:
-        source_kind = "official" if source == "mlh" else "aggregator"
+        source_kind = "official" if source in OFFICIAL_LIST_SOURCES else "aggregator"
     primary_url = listing_url
     pool = None
     if prize and prize.strip().startswith("$"):
@@ -700,6 +705,53 @@ def normalize_mlh(html, checked_at, source_url="https://mlh.io/seasons/events"):
             row.pop("country", None)
         rows.append(row)
     return rows
+
+
+def normalize_hackclub(raw_list, checked_at):
+    """Rows of Hack Club's upcoming-hackathons list: one per event whose own website is a usable official page
+    (never an aggregator listing such as a Devpost page: those events come from their own collector). The list
+    states the event dates only; they stay start/end dates and are never a deadline (as for MLH)."""
+    from core import aggregators
+    today = _checked_date(checked_at)
+    rows = []
+    for item in raw_list if isinstance(raw_list, list) else []:
+        if not isinstance(item, dict):
+            continue
+        official_url = _strip_utm(item.get("website"))
+        title = re.sub(r"\s+", " ", str(item.get("name") or "")).strip()
+        if not title or not _usable_url(official_url) or aggregators.is_aggregator_url(official_url):
+            continue
+        start, end = _iso_date(item.get("start")), _iso_date(item.get("end"))
+        if end and date.fromisoformat(end) < today:
+            continue
+        online = item.get("virtual") is True
+        place = ", ".join(str(item[k]).strip() for k in ("city", "state", "country") if item.get(k))
+        row = build_row(
+            "hackclub",
+            title=title,
+            official_url=official_url,
+            location="Online" if online else (place or None),
+            start_date=start,
+            end_date=end,
+            organizer_domain=_domain(official_url),
+            country=None if online else item.get("countryCode"),
+            mode="hybrid" if item.get("hybrid") is True else None,
+            tags=[],
+            source_mechanism="hackclub_api",
+            evidence={"source": "hackclub", "source_url": HACKCLUB_API_URL, "start": item.get("start"),
+                      "end": item.get("end")},
+            checked_at=checked_at,
+        )
+        rows.append(row)
+    return rows
+
+
+def hackclub_fetch():
+    payload = _http_json(HACKCLUB_API_URL)
+    return payload if isinstance(payload, list) else None
+
+
+_hackclub_fetch_default = hackclub_fetch
 
 
 def _unstop_items(raw_list):
@@ -1060,7 +1112,7 @@ def _dedupe_key(row):
     return (" ".join(title.split()), row.get("start_date") or row.get("end_date") or "")
 
 
-_SOURCE_PRIORITY = {"devpost": 0, "mlh": 1, "devfolio": 2, "unstop": 3}
+_SOURCE_PRIORITY = {"devpost": 0, "mlh": 1, "devfolio": 2, "unstop": 3, "hackclub": 4}
 
 
 def dedupe_rows(rows_by_id):
@@ -1484,6 +1536,7 @@ def collect(
     mlh_fetch=mlh_fetch,
     unstop_fetch=unstop_fetch,
     devfolio_fetch=None,
+    hackclub_fetch=None,
     checked_at=None,
     lake_path=OPPORTUNITIES_PATH,
     page_fetch=None,
@@ -1496,7 +1549,7 @@ def collect(
     checked_at = checked_datetime.isoformat(timespec="seconds") if isinstance(checked_datetime, datetime) else str(checked_datetime)
     rows_by_id = {}
     successful_sources = set()
-    counts = {"devpost": 0, "mlh": 0, "unstop": 0, "devfolio": 0}
+    counts = {"devpost": 0, "mlh": 0, "unstop": 0, "devfolio": 0, "hackclub": 0}
     previous = {}
     for old_row in shards.read_rows(lake_path):
         if old_row.get("record_type") == "hackathon" and lifecycle.is_live_state(old_row):
@@ -1571,6 +1624,18 @@ def collect(
         for row in rows:
             rows_by_id.setdefault(row["official_url"], row)
 
+    try:
+        raw = (hackclub_fetch or _hackclub_fetch_default)()
+    except Exception:
+        raw = None
+    if raw is not None:
+        rows = normalize_hackclub(raw, checked_at)
+        counts["hackclub"] = len(rows)
+        if _healthy("hackclub", len(rows)):
+            successful_sources.add("hackclub")
+        for row in rows:
+            rows_by_id.setdefault(row["official_url"], row)
+
     before = len(rows_by_id)
     rows_by_id = dedupe_rows(rows_by_id)
     duplicates_removed = before - len(rows_by_id)
@@ -1604,6 +1669,7 @@ def collect(
         "mlh": counts["mlh"],
         "unstop": counts["unstop"],
         "devfolio": counts["devfolio"],
+        "hackclub": counts["hackclub"],
         "duplicates_removed": duplicates_removed,
         "total_surfaced": len(rows_by_id),
         "sources_ok": sorted(successful_sources),
