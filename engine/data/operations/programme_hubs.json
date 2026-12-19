@@ -777,6 +777,23 @@
     ]
   },
   {
+    "id": "techstars-accelerators",
+    "organiser": "Techstars",
+    "category": "startup_founder",
+    "region": "Global",
+    "brand": "Techstars",
+    "listing": {
+      "urls": [
+        "https://www.techstars.com/accelerators"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.techstars\\.com)?/accelerators/[a-z0-9-]+)\"",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
     "id": "onr-education",
     "organiser": "Office of Naval Research (ONR)",
     "category": "research",
@@ -965,6 +982,43 @@
     },
     "link": "href=\"(?P<url>(?:https://acpe\\.alaska\\.gov)?/Funding-Solutions/[A-Za-z0-9-]+)\"",
     "url_skip": "Loan",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "500-global-programs",
+    "organiser": "500 Global",
+    "category": "startup_founder",
+    "region": "Global",
+    "brand": "500 Global",
+    "listing": {
+      "urls": [
+        "https://500.co/founders"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https?://500\\.co)?/founders/[a-z0-9-]+(?:/[a-z0-9-]+)?)\"",
+    "url_skip": "/quiz",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "enabled": false,
+    "note": "Disabled 2026-12-19: programme pages render client-side and show no apply signal; 0 seeds."
+  },
+  {
+    "id": "vilcap-programs",
+    "organiser": "Village Capital",
+    "category": "startup_founder",
+    "region": "Global",
+    "brand": "Village Capital",
+    "listing": {
+      "urls": [
+        "https://vilcap.com/programs"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://vilcap\\.com)?/programs/[a-z0-9-]+)\"",
     "name": [
       "h1",
       "title"
