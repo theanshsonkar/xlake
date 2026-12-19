@@ -3367,6 +3367,22 @@
    "state": "no_name",
    "url": "https://internship.iitm.ac.in/"
   },
+  "iotreu.cs.ucf.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 80,
+    "rejected": {
+     "https://iotreu.cs.ucf.edu/apple-touch-icon.png": "http_404"
+    },
+    "source": "favicon_default",
+    "state": "crisp",
+    "url": "https://iotreu.cs.ucf.edu/favicon.ico"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://iotreu.cs.ucf.edu/"
+  },
   "ipam.ucla.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3379,6 +3395,38 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.ipam.ucla.edu/"
+  },
+  "ipc.iisc.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 720,
+    "rejected": {
+     "https://ipc.iisc.ac.in/includes/images/IISc_Master_Seal_Black_Transparent_small.png": "http_404"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ipc.iisc.ac.in/includes/images/ipc-logo-1.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://ipc.iisc.ac.in/"
+  },
+  "ir.postech.ac.kr": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://ir.postech.ac.kr/apple-touch-icon.png": "http_404",
+     "https://ir.postech.ac.kr/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "POSTECH International Relations",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ir.postech.ac.kr/ir/index.do"
   },
   "ircc.iitb.ac.in": {
    "checked_at": "2026-12-18",
@@ -3394,12 +3442,101 @@
    "state": "no_name",
    "url": "https://www.ircc.iitb.ac.in/IRCC-Webpage/IITBInternship/"
   },
+  "iscrm.uw.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://iscrm.uw.edu/apple-touch-icon.png": "unreadable",
+     "https://iscrm.uw.edu/favicon.ico": "unreadable"
+    },
+    "state": "none"
+   },
+   "name": "University of Washington",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iscrm.uw.edu/"
+  },
   "isical.ac.in": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://isical.ac.in/"
+  },
+  "isichennai.res.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://isichennai.res.in/"
+  },
+  "isnap.nd.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 144,
+    "rejected": {
+     "https://isnap.nd.edu/images/webclips/nd-webclip-57.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://isnap.nd.edu/images/webclips/nd-webclip-144.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://isnap.nd.edu/"
+  },
+  "isro.gov.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://isro.gov.in/"
+  },
+  "ist.ac.at": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ist.ac.at/wp-content/uploads/2025/07/cropped-ISTA_favicon_green3-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://ist.ac.at/home"
+  },
+  "ista.ac.at": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ista.ac.at/wp-content/uploads/2025/07/cropped-ISTA_favicon_green3-180x180.png"
+   },
+   "name": "Institute of Science and Technology Austria (ISTA)",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ista.ac.at/en/home/"
+  },
+  "janelia.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.hhmi.org/themes/custom/hhmi/assets/favicon/apple-touch-icon.png"
+   },
+   "name": "Janelia Research Campus",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hhmi.org/research/janelia"
   },
   "japan-internships.com": {
    "checked_at": "2026-12-18",
@@ -3420,6 +3557,21 @@
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://jax.org/"
+  },
+  "jhuapl.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.jhuapl.edu/themes/custom/jhu_apl/favicon.png": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Johns Hopkins University Applied Physics Laboratory",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.jhuapl.edu/"
   },
   "jmu.edu": {
    "checked_at": "2026-12-18",
@@ -3465,6 +3617,98 @@
    "state": "fetch_failed",
    "url": "https://jsps.go.jp/"
   },
+  "kai-x.kaist.ac.kr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://kai-x.kaist.ac.kr/"
+  },
+  "keio.ac.jp": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://keio.ac.jp/"
+  },
+  "kent.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://kent.edu/"
+  },
+  "khipu.ai": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://i0.wp.com/khipu.ai/wp-content/uploads/2025/03/cropped-khipu-favicon.png?fit=512%2C512&ssl=1"
+   },
+   "name": "KHIPU",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://khipu.ai/"
+  },
+  "kodewithklossy.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/364fb5_a9ede74f7b874e1196032028b9b8f22c%7Emv2.jpg/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/364fb5_a9ede74f7b874e1196032028b9b8f22c%7Emv2.jpg"
+   },
+   "name": "Kode With Klossy",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.kodewithklossy.com/"
+  },
+  "kriti.iitkgp.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1600,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://kriti.iitkgp.ac.in/assets/img/header_logo.jpeg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://kriti.iitkgp.ac.in/"
+  },
+  "kth.se": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.kth.se/polopoly_fs/1.1273722.1692876353!/image/apple-touch-icon-KTH-logo-180x180.png"
+   },
+   "name": "KTH",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.kth.se/"
+  },
+  "kyb.tuebingen.mpg.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.kyb.tuebingen.mpg.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.kyb.tuebingen.mpg.de/de"
+  },
   "lancaster.ac.uk": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3480,6 +3724,65 @@
    "state": "named",
    "url": "https://www.lancaster.ac.uk/"
   },
+  "lanl.gov": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 100,
+    "rejected": {
+     "https://www.lanl.gov/assets/images/lanl-logo.png": "http_404"
+    },
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.lanl.gov/icon.png?icon.2i5t7edqxrafa.png"
+   },
+   "name": "Los Alamos National Laboratory",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.lanl.gov:443/"
+  },
+  "lar.wsu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://repo.wsu.edu/favicon/icon.svg"
+   },
+   "name": "Washington State University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://lar.wsu.edu/"
+  },
+  "laseagrant.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.laseagrant.org/wp-content/uploads/cropped-LSG-site-icon-1-180x180.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.laseagrant.org/"
+  },
+  "lasp.colorado.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://lasp.colorado.edu/wp-content/uploads/2021/02/lasp-2025-favicon-square-300x300.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://lasp.colorado.edu/"
+  },
   "laspace.lsu.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3492,6 +3795,47 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://laspace.lsu.edu/"
+  },
+  "lau.ucsd.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://lau.ucsd.edu/sam_lau_headshot_test.JPG": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://lau.ucsd.edu/"
+  },
+  "lbc.msu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://lbc.msu.edu/sites/default/files/favicon.ico"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://lbc.msu.edu/"
+  },
+  "ligo.caltech.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ligo.caltech.edu/assets/favicon/apple-icon-180x180-568cddf25b1a49a216aa605077b21080.png"
+   },
+   "name": "Caltech",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ligo.caltech.edu/"
   },
   "ll.mit.edu": {
    "fail_count": 2,
@@ -3515,6 +3859,62 @@
    "state": "named",
    "url": "https://www.llnl.gov/"
   },
+  "london.ucdavis.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 115,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://london.ucdavis.edu/images/ucdavis_logo_hdr_blue.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://london.ucdavis.edu/"
+  },
+  "lspace.asu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://static.wixstatic.com/ficons/39ff4a_8d5d55b43ee741ff9ec95cd87502211e%7Emv2.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.lspace.asu.edu/"
+  },
+  "lsu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 650,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://lsu.edu/images/coates1-sq.jpg"
+   },
+   "name": "LSU, a top research university",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://lsu.edu/"
+  },
+  "lternet.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 500,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://lternet.edu/wp-content/uploads/2018/02/LTER-network-logo-square-trans.png"
+   },
+   "name": "LTER",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://lternet.edu/"
+  },
   "lumcon.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3529,6 +3929,124 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://lumcon.edu/"
+  },
+  "mariamitchell.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 477,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://irp.cdn-website.com/f225c1ca/dms3rep/multi/MMA+Logo+2022+png+blue+background+crop.png"
+   },
+   "name": "Maria Mitchell Association",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.mariamitchell.org/"
+  },
+  "marshall.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "name": "Marshall University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.marshall.edu/"
+  },
+  "materials.ucsc.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://materials.ucsc.edu/wp-content/themes/ucsc-2022/images/favicons/ucsc-favicon.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://materials.ucsc.edu/"
+  },
+  "math.emory.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://www.math.emory.edu/"
+  },
+  "math.gatech.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 345,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://math.gatech.edu/sites/all/themes/gt/images/logos/logo-gt-cos.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://math.gatech.edu/"
+  },
+  "math.indiana.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://assets.iu.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Indiana University Bloomington",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://math.indiana.edu/"
+  },
+  "math.kent.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://math.kent.edu/"
+  },
+  "math.mit.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://math.mit.edu/"
+  },
+  "mathanddata.wvu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://mathanddata.wvu.edu/apple-touch-icon.png": "http_404",
+     "https://mathanddata.wvu.edu/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://mathanddata.wvu.edu/"
+  },
+  "mathcamp.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://mathcamp.org/files/images/favicons/apple-touch-icon-180x180.png?v=A003NL6K85"
+   },
+   "name": "Canada/USA Mathcamp",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://mathcamp.org/"
   },
   "mathreu.uconn.edu": {
    "checked_at": "2026-12-18",
