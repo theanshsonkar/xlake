@@ -49,14 +49,14 @@
    "academics/chemistry/und-reu-irec/index.html"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2548377",
+  "discovered_from": "nsf_award:2244530",
   "official_url": "https://arts-sciences.und.edu/academics/chemistry/und-reu-irec/index.html",
   "organizer": "University of North Dakota Main Campus",
-  "programme_id": "research-reu-2548377-arts-sciences-und-edu",
+  "programme_id": "research-reu-2244530-arts-sciences-und-edu",
   "programme_name": "REU Site: Interdisciplinary Renewable and Environmental Collaborative (IREC)",
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2548377",
+  "source_id": "reu-2244530",
   "source_kind": "official"
  },
  {
@@ -286,6 +286,21 @@
  },
  {
   "allowed_path_hints": [
+   "college/research/umn-research-experiences-undergraduates-reu-opportunities"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349070",
+  "official_url": "https://cse.umn.edu/college/research/umn-research-experiences-undergraduates-reu-opportunities",
+  "organizer": "University of Minnesota-Twin Cities",
+  "programme_id": "research-reu-2349070-cse-umn-edu",
+  "programme_name": "REU Site: Human-Centered Computing for Social Good",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349070",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "reu"
   ],
   "check_cadence": "monthly",
@@ -312,6 +327,36 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2349611",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/ece_reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349091",
+  "official_url": "https://ece.montana.edu/research/ece_reu/",
+  "organizer": "Montana State University",
+  "programme_id": "research-reu-2349091-ece-montana-edu",
+  "programme_name": "REU Site: Our sustainable future: Remote sensing, smart systems, and innovative devices",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349091",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "departments/biomedical-engineering/mechanobiology-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349211",
+  "official_url": "https://egr.vcu.edu/departments/biomedical-engineering/mechanobiology-reu/",
+  "organizer": "Virginia Commonwealth University",
+  "programme_id": "research-reu-2349211-egr-vcu-edu",
+  "programme_name": "REU Site: Mechanobiology at VCU",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349211",
   "source_kind": "official"
  },
  {
@@ -372,6 +417,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2149700",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/projects/sustainable-land-and-water-resources-research-experience-undergraduates-slawr-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349269",
+  "official_url": "https://environment.umn.edu/research/projects/sustainable-land-and-water-resources-research-experience-undergraduates-slawr-reu",
+  "organizer": "University of Minnesota-Twin Cities",
+  "programme_id": "research-reu-2349269-environment-umn-edu",
+  "programme_name": "REU Site: Sustainable Land and Water Resources - A Community Based Research Experience for Undergraduates",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349269",
   "source_kind": "official"
  },
  {
@@ -736,6 +796,36 @@
  },
  {
   "allowed_path_hints": [
+   "study/colleges_schools/artsandsciences/physics_and_astronomy/research/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349326",
+  "official_url": "https://sc.edu/study/colleges_schools/artsandsciences/physics_and_astronomy/research/reu/",
+  "organizer": "University of South Carolina at Columbia",
+  "programme_id": "research-reu-2349326-sc-edu",
+  "programme_name": "REU Site: Undergraduate Research in Physics at the University of South Carolina",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349326",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "physics-resources/physics-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244795",
+  "official_url": "https://sites.bu.edu/physics-resources/physics-reu/",
+  "organizer": "Trustees of Boston University",
+  "programme_id": "research-reu-2244795-sites-bu-edu",
+  "programme_name": "REU Site: BU-PRO: Boston University Physics Research Opportunities",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244795",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "ecologyreu"
   ],
   "check_cadence": "monthly",
@@ -747,6 +837,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2447410",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "celleng"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349225",
+  "official_url": "https://sites.rutgers.edu/celleng/",
+  "organizer": "Rutgers University New Brunswick",
+  "programme_id": "research-reu-2349225-sites-rutgers-edu",
+  "programme_name": "REU Site: Cellular Bioengineering: From Biomaterials to Stem Cells",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349225",
   "source_kind": "official"
  },
  {
@@ -1017,21 +1122,6 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2349238",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "physics-jila-reu"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2548510",
-  "official_url": "https://www.colorado.edu/physics-jila-reu",
-  "organizer": "University of Colorado at Boulder",
-  "programme_id": "research-reu-2548510-www-colorado-edu",
-  "programme_name": "REU Site: CU Boulder Physics/JILA",
-  "region_hint": "US",
-  "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2548510",
   "source_kind": "official"
  },
  {
@@ -1309,14 +1399,14 @@
    "reu"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2548403",
+  "discovered_from": "nsf_award:2244539",
   "official_url": "https://www.phys.k-state.edu/reu/",
   "organizer": "Kansas State University",
-  "programme_id": "research-reu-2548403-www-phys-k-state-edu",
-  "programme_name": "REU Site: Physics at Kansas State University, Interactions of Matter, Light, and Learning",
+  "programme_id": "research-reu-2244539-www-phys-k-state-edu",
+  "programme_name": "REU Site: Physics at Kansas State University, Interactions of Matter, Light and Learning",
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2548403",
+  "source_id": "reu-2244539",
   "source_kind": "official"
  },
  {
@@ -1347,6 +1437,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2349237",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "sustainability-institute-for-machine-learning-and-collaborative-open-source-development-of-enzymatic-simulations-simcodes-research-experience-for-undergraduates"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2348724",
+  "official_url": "https://www.rise.hs.iastate.edu/sustainability-institute-for-machine-learning-and-collaborative-open-source-development-of-enzymatic-simulations-simcodes-research-experience-for-undergraduates/",
+  "organizer": "Iowa State University",
+  "programme_id": "research-reu-2348724-www-rise-hs-iastate-edu",
+  "programme_name": "REU Site: Sustainability Institute for Machine learning and Collaborative Open-source Development of Enzymatic Simulations (SIMCODES)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2348724",
   "source_kind": "official"
  },
  {
@@ -1662,6 +1767,21 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2548244",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "mathematics-computer-science/resources/qed"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2349366",
+  "official_url": "https://www.york.cuny.edu/mathematics-computer-science/resources/qed",
+  "organizer": "CUNY Baruch College",
+  "programme_id": "research-reu-2349366-www-york-cuny-edu",
+  "programme_name": "REU Site: New York City Discrete Mathematics REU",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2349366",
   "source_kind": "official"
  }
 ]
