@@ -531,12 +531,12 @@
   },
   "internships|pm internship scheme|pminternship.mca.gov.in": {
    "category": "internships",
-   "checked_at": "2026-12-17",
-   "fail_count": 1,
+   "checked_at": "2026-12-19",
+   "fail_count": 2,
    "from_url": "https://pminternship.mca.gov.in/",
    "name": "PM Internship Scheme",
    "outcome": "fetch_failed",
-   "retry_after": "2026-12-18"
+   "retry_after": "2026-12-21"
   },
   "internships|rbi summer placement programme|rbi.org.in": {
    "category": "internships",
@@ -1690,11 +1690,11 @@
   },
   "scholarships|kc mahindra scholarship for post graduate studies abroad|kcmet.org": {
    "category": "scholarships",
-   "checked_at": "2026-12-17",
-   "from_url": "https://www.kcmet.org/",
+   "checked_at": "2026-12-19",
+   "from_url": "https://kcmet.org/",
    "name": "KC Mahindra Scholarship for Post Graduate Studies Abroad",
    "outcome": "not_found",
-   "retry_after": "2027-01-16"
+   "retry_after": "2027-01-18"
   },
   "scholarships|khelo india athlete scholarship|kheloindia.gov.in": {
    "category": "scholarships",
