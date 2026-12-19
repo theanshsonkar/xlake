@@ -49,7 +49,8 @@ PLATFORM_POLICY = {
     "eightfold": "admit",
     # Employer-run Phenom careers sites (careers.statestreet.com), found by the
     # resolver; read country-filtered by the sweep "other" leg. A site that fronts
-    # an already-registered board is not admitted (see fronted_boards).
+    # an already-registered board is not admitted while that board is readable, and is
+    # admitted in its place when the board blocks us (see run_admission).
     "phenom": "admit",
     # Kula boards on careers.kula.ai (many India tech employers), read from the
     # server-rendered board page by the sweep "other" leg.
@@ -249,7 +250,8 @@ def is_agency(token, company):
     return any(p in hay for p in AGENCY_PATTERNS)
 
 
-def build_entry(platform, token, company, count, note=None, hint=None, fronts=None):
+def build_entry(platform, token, company, count, note=None, hint=None, fronts=None,
+                replaces=None):
     """Registry entry for an admitted board. `hint` comes from a company-list
     candidate (pipeline.discover_companies): the company's listed name, its own
     domain and the careers page the board was found on."""
@@ -274,9 +276,35 @@ def build_entry(platform, token, company, count, note=None, hint=None, fronts=No
     }
     if hint.get("company_domain"):
         entry["company_domain"] = hint["company_domain"]
-    if fronts:
-        entry["fronts"] = list(fronts)
+    if fronts or replaces:
+        entry["fronts"] = list(dict.fromkeys(list(fronts or []) + list(replaces or [])))
+    if replaces:
+        entry["replaces_blocked"] = list(replaces)
     return entry
+
+
+def fronted_registered(fronts, hint, registry_by_key, platform, token):
+    """Registered boards (case-folded keys) this career site stands for, on official
+    evidence: boards the site itself names (``fronts``), or the board a company-list hint
+    came from (``hint['replaces']``) when that board's recorded employer domain is the
+    domain the site sits on (the company's own domain links both)."""
+    from pipeline.link_fronts import own_domain
+    out = [f.lower() for f in fronts if f.lower() in registry_by_key]
+    dom = own_domain(platform, token)
+    for b in (hint or {}).get("replaces") or []:
+        e = registry_by_key.get(str(b).lower())
+        if e and dom and (e.get("company_domain") or "").lower() == dom and b.lower() not in out:
+            out.append(b.lower())
+    return out
+
+
+def _read_clean(res):
+    """The career site read cleanly: no error and some scope (or the whole board) read
+    completely (core.read_scope)."""
+    if getattr(res, "error", None):
+        return False
+    cov = getattr(res, "coverage", None)
+    return bool(cov()) if callable(cov) else True
 
 
 def run_admission(caches, registry, list_board_fn=list_board,
@@ -284,10 +312,25 @@ def run_admission(caches, registry, list_board_fn=list_board,
                   rejected=None, max_admit=None, require_early_career=False,
                   max_checks=None, check_offset=0, refused_fn=platform_refusal,
                   max_consecutive_failures=MAX_CONSECUTIVE_FAILURES, hints=None,
-                  max_seconds_per_platform=None, clock=time.monotonic):
+                  max_seconds_per_platform=None, clock=time.monotonic,
+                  access=None, fronts_fn=None):
     """`hints` maps (platform, token) to company-list facts. Hinted candidates
     were found on the company's own careers page, so they are checked first,
-    before the rotating window over the bulk Common Crawl leads."""
+    before the rotating window over the bulk Common Crawl leads.
+
+    A career site ("front") standing for registered boards (``fronted_registered``):
+    while any of them is readable it is "covered" (the same jobs are never admitted
+    twice, rule of 2026-12-13); when every one of them is blocked
+    (``access``: case-folded board key -> core.board_access state) and the site read
+    cleanly, it is admitted in their place (``replaces_blocked``), without the
+    tech-early-career and outlier checks: the employer was admitted already through the
+    blocked board (owner rule 2026-12-19). ``fronts_fn(platform, token, res)``: boards a
+    verified read names (default: a Phenom site's apply links)."""
+    from core import board_access
+    access = access or {}
+    fronts_fn = fronts_fn or (lambda _p, _t, res: fronted_boards(res))
+    registry_by_key = {board_access.board_key(e.get("platform"), e.get("token")): e
+                       for e in registry}
     hints = hints or {}
     rejected = set(rejected or ())
     existing = {_key(e) for e in registry}
@@ -331,6 +374,7 @@ def run_admission(caches, registry, list_board_fn=list_board,
             "blocked": 0, "failed": 0, "deferred": 0,
             "admit": 0, "flagged": 0, "pending": 0,
             "no_tech_early_career": 0, "covered": 0,
+            "replaces_blocked": 0, "front_not_clean": 0,
         }
 
         if pol == "page_reader":
@@ -409,9 +453,36 @@ def run_admission(caches, registry, list_board_fn=list_board,
                 count = getattr(res, "count", 0)
                 r["verified"] += 1
                 postings = getattr(res, "postings", None) or []
-                fronts = fronted_boards(res)
-                if any(f.lower() in existing_ci for f in fronts):
-                    r["covered"] += 1
+                fronts = fronts_fn(platform, t, res)
+                stands_for = fronted_registered(fronts, hints.get((platform, t)),
+                                                registry_by_key, platform, t)
+                if stands_for:
+                    if any(access.get(b, board_access.UNKNOWN) != board_access.BLOCKED
+                           for b in stands_for):
+                        r["covered"] += 1
+                        continue
+                    if not _read_clean(res):
+                        r["front_not_clean"] += 1
+                        continue
+                    replaced = [registry_by_key[b]["platform"] + ":" + registry_by_key[b]["token"]
+                                for b in stands_for]
+                    entry = build_entry(
+                        platform, t, getattr(res, "token", None) or t, count,
+                        hint=hints.get((platform, t)), fronts=fronts, replaces=replaced,
+                        note="employer careers site standing for blocked board(s) {}".format(
+                            ", ".join(replaced)))
+                    if not entry.get("company_domain"):
+                        from pipeline.link_fronts import own_domain
+                        if own_domain(platform, t):
+                            entry["company_domain"] = own_domain(platform, t)
+                    if not hints.get((platform, t), {}).get("company"):
+                        entry["company"] = registry_by_key[stands_for[0]].get("company") or entry["company"]
+                    r["admit"] += 1
+                    r["replaces_blocked"] += 1
+                    admit_entries.append(entry)
+                    admit_rows.append({"platform": platform, "token": t, "company": entry["company"],
+                                       "count": count, "location": "",
+                                       "replaces": replaced})
                     continue
                 if require_early_career and not any(
                         is_tech_early_career_posting(p) for p in postings):
@@ -541,7 +612,8 @@ def load_extra_candidates(path, caches, hints=None):
                 n += 1
                 if hints is not None and row.get("source"):
                     hints[(plat, tok)] = {k: row[k] for k in (
-                        "company", "company_domain", "source", "careers_url") if row.get(k)}
+                        "company", "company_domain", "source", "careers_url", "replaces")
+                        if row.get(k)}
     return n
 
 
@@ -976,7 +1048,11 @@ def main(argv=None):
     registry = _load_json(REGISTRY_PATH, [])
     rejected_rows = _load_json(REJECTED_PATH, [])
     rejected_keys = {(r["platform"], r["token"]) for r in rejected_rows}
+    from core import board_access
+    from pipeline import link_fronts
+    access = board_access.by_board(board_access.load())
     result = run_admission(caches, registry, list_board_fn=list_board,
+                           access=access, fronts_fn=link_fronts.front_evidence,
                            rejected=rejected_keys, max_admit=args.max_admit,
                            require_early_career=True,
                            max_checks=args.max_checks, check_offset=args.check_offset,
@@ -1001,13 +1077,15 @@ def main(argv=None):
 
     tot = {k: sum(r[k] for r in rep.values())
            for k in ("verified", "empty", "dead", "blocked", "failed", "deferred",
-                     "no_tech_early_career", "flagged", "covered")}
+                     "no_tech_early_career", "flagged", "covered", "replaces_blocked",
+                     "front_not_clean")}
     print("admission: admitted={} verified={} empty={} dead={} blocked={} failed={} "
           "deferred={} no_tech_early_career={} flagged={} covered_by_registered_board={} "
-          "per_platform={}".format(
+          "replaces_blocked_board={} front_not_clean={} per_platform={}".format(
               len(result["admit_entries"]), tot["verified"], tot["empty"],
               tot["dead"], tot["blocked"], tot["failed"], tot["deferred"],
               tot["no_tech_early_career"], tot["flagged"], tot["covered"],
+              tot["replaces_blocked"], tot["front_not_clean"],
               {p: r["admit"] for p, r in rep.items()}))
     print()
 
@@ -1016,6 +1094,11 @@ def main(argv=None):
         print("  {platform:<11} {token:<30} count={count:<5} company={company!r} reason={reason}".format(**row))
     print()
 
+    for row in result["admit_rows"]:
+        if row.get("replaces"):
+            print("  REPLACES BLOCKED {} <- {}:{} ({}, {} live jobs read)".format(
+                ", ".join(row["replaces"]), row["platform"], row["token"], row["company"],
+                row["count"]))
     print("ADMIT-SET SAMPLE (up to 10 of {}):".format(len(result["admit_rows"])))
     for row in result["admit_rows"][:10]:
         print("  {platform:<11} {token:<30} company={company!r} count={count:<5} loc={location!r}".format(**row))
@@ -1033,6 +1116,12 @@ def main(argv=None):
               "or discovery_pending_enrichment.json.")
     else:
         new_registry = merge_registry(registry, result["admit_entries"])
+        # A career site admitted for blocked boards gives them its employer domain, so
+        # their requisitions meet its live rows as twins (pipeline.link_fronts).
+        plan = link_fronts.plan_links(new_registry, {
+            "{}:{}".format(e["platform"], e["token"]): e["fronts"]
+            for e in result["admit_entries"] if e.get("replaces_blocked")})
+        print("employer domains linked: {}".format(link_fronts.apply_links(new_registry, plan)))
         _write_json(REGISTRY_PATH, new_registry)
         review = merge_review(_load_json(REVIEW_PATH, []), result["review_rows"])
         _write_json(REVIEW_PATH, review)

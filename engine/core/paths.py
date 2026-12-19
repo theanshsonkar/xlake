@@ -28,6 +28,9 @@ OPPORTUNITIES_PATH = os.path.join(LAKE_DIR, "opportunities.json")
 HIDDEN_PATH = os.path.join(LAKE_DIR, "hidden.json")
 # Twin index of each job shard (core.dedupe.twin_index), read by the other shards' sweeps.
 TWINS_DIR = os.path.join(LAKE_DIR, "twins")
+# Reads of this run's employer career-site fronts (core.front_replace), written by the sweep
+# and folded into the shard's twin index at finalize.
+FRONT_READS_PATH = os.path.join(LAKE_DIR, "front_reads.json")
 OPPORTUNITIES_HISTORY_PATH = os.path.join(LAKE_DIR, "opportunities_history.json")
 REGISTRY_PATH = os.path.join(OPERATIONS_DIR, "registry.json")
 RUNS_PATH = os.path.join(OPERATIONS_DIR, "runs.jsonl")

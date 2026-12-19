@@ -29,7 +29,8 @@ import sys
 from datetime import datetime, timezone
 
 from core import cycles, date_rejudge, dedupe, linkcheck, lifecycle, shards
-from core.paths import HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH, TWINS_DIR
+from core import front_replace
+from core.paths import FRONT_READS_PATH, HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH, TWINS_DIR
 from pipeline import archive_cycles, official_facts, official_links, org_names
 
 PREV_COUNT = os.path.join(LAKE_DIR, "shards", ".prev_count")
@@ -81,15 +82,32 @@ def _served_predicted(rows) -> int:
     return sum(1 for r in rows if lifecycle.is_predicted(r) and ps.is_serving(r) and not ps.quality_reason(r))
 
 
-def write_twin_index(cat: str, rows, now: str, twins_dir: str = TWINS_DIR) -> int:
-    """Write this job shard's twin index; returns the number of records."""
+def _load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return default
+
+
+def write_twin_index(cat: str, rows, now: str, twins_dir: str = TWINS_DIR,
+                     front_reads_path: str = FRONT_READS_PATH) -> int:
+    """Write this job shard's twin index; returns the number of records. The index also
+    carries the shard's fresh employer career-site reads (core.front_replace): this run's
+    (the sweep's ``front_reads_path``) over the previous index's."""
     idx = dedupe.twin_index(rows, now)
     os.makedirs(twins_dir, exist_ok=True)
     path = os.path.join(twins_dir, cat + ".json")
+    previous = _load_json(path, {})
+    idx["front_reads"] = front_replace.merged(
+        previous.get("front_reads") if isinstance(previous, dict) else [],
+        _load_json(front_reads_path, []),
+        datetime.fromisoformat(now.replace("Z", "+00:00")))
     with open(path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump(idx, fh, ensure_ascii=False)
     os.replace(path + ".tmp", path)
-    print("twin index %s: %d rows with an employer requisition" % (cat, len(idx["rows"])))
+    print("twin index %s: %d rows with an employer requisition, %d employer career-site reads"
+          % (cat, len(idx["rows"]), len(idx["front_reads"])))
     return len(idx["rows"])
 
 

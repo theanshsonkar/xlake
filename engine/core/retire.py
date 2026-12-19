@@ -10,6 +10,10 @@ Rules (the "never retire on a failed fetch" invariant is the first one):
 * a row absent from a board that WAS read cleanly is retired at once; a read that
   covered only part of a board (``core.read_scope``: a country-filtered career site)
   judges only the rows inside the scopes it read completely;
+* a row of a BLOCKED board (``core.board_access``) that the employer's own careers site,
+  read completely for the row's country, no longer lists is closed as
+  ``not_on_employer_site`` (``core.front_replace``: the careers site's live rows replace
+  the board's old rows);
 * a row whose board is no longer in the registry (and is not a self-managed
   source) and that has not been confirmed for ``days`` days is retired.
 
@@ -27,7 +31,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Dict, Iterable, Optional, Set, Tuple
 
-from core import lifecycle, read_scope, read_state
+from core import front_replace, lifecycle, read_scope, read_state
 
 RETIRE_DAYS = 21
 # Platforms whose rows are refreshed by their own collector, not by board sweeps.
@@ -89,16 +93,27 @@ def blocked_label(reason) -> Optional[str]:
 def apply(rows: Iterable[Dict], found_keys_of: Set[int], boards_read,
           attempted: Optional[Set[Tuple[str, str]]], registry_boards: Optional[Set[Tuple[str, str]]],
           now: str, days: int = RETIRE_DAYS,
-          failures: Optional[Dict[Tuple[str, str], str]] = None) -> Dict[str, int]:
+          failures: Optional[Dict[Tuple[str, str], str]] = None,
+          front_reads=None, blocked: Optional[Set[Tuple[str, str]]] = None,
+          requisition_of=None) -> Dict[str, int]:
     """``found_keys_of`` holds id(row) of rows confirmed this run. ``failures``: board ->
     the failure text of a board attempted but not read cleanly (labels ``read_blocked``).
     ``boards_read``: ``{board: coverage}`` (``core.read_scope``), or a set of boards read
-    whole and clean."""
+    whole and clean. ``front_reads``: ``{board key: [FrontRead]}`` of the employer career
+    sites that front a board (``core.front_replace.by_board``); ``blocked``: the boards in
+    the blocked access state; ``requisition_of``: row -> requisition."""
+    rows = list(rows)
+    gone_elsewhere = {}
+    if front_reads and blocked and requisition_of:
+        gone_elsewhere = front_replace.absent(
+            [r for r in rows if id(r) not in found_keys_of and _guarded(r)],
+            front_reads, blocked, requisition_of)
     covered_by = read_scope.normalise(boards_read)
     attempted = attempted or set()
     failures = failures or {}
     stats = {"absent_from_board": 0, "board_gone_unconfirmed": 0,
-             "blocked_failed_board": 0, "read_blocked": 0, "outside_read_scope": 0}
+             "blocked_failed_board": 0, "read_blocked": 0, "outside_read_scope": 0,
+             front_replace.NOT_ON_EMPLOYER_SITE: 0}
     now_dt = _parse(now) or datetime.now(timezone.utc)
     cutoff = now_dt - timedelta(days=days)
     for r in rows:
@@ -111,6 +126,11 @@ def apply(rows: Iterable[Dict], found_keys_of: Set[int], boards_read,
         if board in covered_by and read_scope.judged(r, covered_by[board]):
             _retire(r, now, "absent_from_board")
             stats["absent_from_board"] += 1
+        elif id(r) in gone_elsewhere:
+            _retire(r, now, front_replace.NOT_ON_EMPLOYER_SITE)
+            r.pop("read_blocked", None)
+            r["closed_by_front"] = gone_elsewhere[id(r)].front
+            stats[front_replace.NOT_ON_EMPLOYER_SITE] += 1
         elif board in covered_by and board not in failures:
             stats["outside_read_scope"] += 1  # read clean, but not the part this row is in
         elif board in attempted:

@@ -87,6 +87,9 @@ def _requisition(r: Dict) -> str:
     return req if req and re.search(r"(?<![a-z0-9])" + re.escape(req) + r"(?![a-z0-9])", url) else ""
 
 
+requisition_of = _requisition
+
+
 def requisition_key(r: Dict) -> Optional[tuple]:
     """(employer, requisition) of a row, None without a requisition."""
     req = _requisition(r)

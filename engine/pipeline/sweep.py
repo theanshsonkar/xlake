@@ -30,10 +30,11 @@ import time
 from datetime import datetime, timezone
 from typing import Dict, List, Set, Tuple
 
-from core import (dedupe, filters, jobmeta, lifecycle, pacing, quality, read_scope, retire,
-                  shards, tiering)
+from core import (board_access, dedupe, filters, front_replace, jobmeta, lifecycle, pacing,
+                  quality, read_scope, retire, shards, tiering)
 from core.paths import (
-    DATA_ROOT, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH, TWINS_DIR,
+    DATA_ROOT, FRONT_READS_PATH, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH,
+    TWINS_DIR,
 )
 from adapters.boards import (DETAIL_PLATFORMS, board_lane, is_deferred, list_board,
                              posting_detail, refinish_meta, wants_detail)
@@ -261,7 +262,9 @@ def _merge_store(path: str, rows: List[Dict],
                  mark_dups: bool = False,
                  failures: Dict[Tuple[str, str], str] = None,
                  peers: List[Dict] = (),
-                 registry_domains: Dict[Tuple[str, str], str] = None) -> List[Dict]:
+                 registry_domains: Dict[Tuple[str, str], str] = None,
+                 front_reads: Dict = None,
+                 blocked: Set[Tuple[str, str]] = None) -> List[Dict]:
     """Merge one canonical store with board-scoped liveness.
 
     A row seen again updates last_seen. A row that has disappeared from a
@@ -270,7 +273,9 @@ def _merge_store(path: str, rows: List[Dict],
     survives. A row no read has confirmed within its window becomes recheck_due
     at finalize (``lifecycle.reconcile``; never closed) until a read lists it again;
     ``failures`` (board -> failure text) labels the rows of a board that refused us
-    (``retire.apply``). The same merge is used for public rows and private rejects.
+    (``retire.apply``). A row of a ``blocked`` board that the employer's own careers site
+    (``front_reads``, core.front_replace) read completely no longer lists is closed as
+    not_on_employer_site. The same merge is used for public rows and private rejects.
     """
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -318,6 +323,7 @@ def _merge_store(path: str, rows: List[Dict],
                 "last_seen": now,
             })
             lifecycle.transition(existing, lifecycle.SEEN_OPEN, now)  # revived: drops stale dead stamps
+            existing.pop("closed_by_front", None)
             if r.get("company_name"):
                 existing["company_name"] = r["company_name"]
             # Promote only: this run's read says internship (the title rule in
@@ -356,11 +362,16 @@ def _merge_store(path: str, rows: List[Dict],
     # marked dead if it did not reappear.
     found_ids = {id(lake[k]) for k in found_now if k in lake}
     rstats = retire.apply(lake.values(), found_ids, boards_read, attempted,
-                          registry_boards, now, failures=failures)
+                          registry_boards, now, failures=failures, front_reads=front_reads,
+                          blocked=blocked, requisition_of=dedupe.requisition_of)
     disappeared = rstats["absent_from_board"] + rstats["board_gone_unconfirmed"]
     if rstats["blocked_failed_board"]:
         print("   retire guard: {} unconfirmed rows kept (board fetch failed)".format(
             rstats["blocked_failed_board"]))
+    if rstats[front_replace.NOT_ON_EMPLOYER_SITE]:
+        print("   employer careers site: {} rows of blocked boards closed as {} (read completely "
+              "for their country, requisition not listed)".format(
+                  rstats[front_replace.NOT_ON_EMPLOYER_SITE], front_replace.NOT_ON_EMPLOYER_SITE))
     if rstats["read_blocked"]:
         print("   retire guard: {} rows on boards that refused the read labelled read_blocked "
               "(recheck_due as blocked once unconfirmed for {} days)".format(
@@ -394,11 +405,14 @@ def _write_jobs(rows: List[Dict], boards_read,
                 registry_boards: Set[Tuple[str, str]] = None,
                 failures: Dict[Tuple[str, str], str] = None,
                 peers: List[Dict] = (),
-                registry_domains: Dict[Tuple[str, str], str] = None) -> List[Dict]:
+                registry_domains: Dict[Tuple[str, str], str] = None,
+                front_reads: Dict = None,
+                blocked: Set[Tuple[str, str]] = None) -> List[Dict]:
     """Merge this run's public finds into jobs.json."""
     return _merge_store(OUT_JOBS, rows, boards_read, attempted,
                         registry_boards, mark_dups=True, failures=failures,
-                        peers=peers, registry_domains=registry_domains)
+                        peers=peers, registry_domains=registry_domains,
+                        front_reads=front_reads, blocked=blocked)
 
 
 def _described_keys() -> Set[str]:
@@ -424,6 +438,13 @@ def coverage(rows: List[Dict]) -> Dict:
             "duplicates": sum(1 for r in live if r.get("is_duplicate"))}
 
 
+def _note_refusal(tier_state: Dict, entry: Dict, why) -> None:
+    """Record a refused read (core.board_access) when the failure says the site refused us."""
+    label = retire.blocked_label(why)
+    if label:
+        tiering.record_refusal(tier_state, entry["platform"], entry["token"], label)
+
+
 def sweep(entries: List[Dict], workers: int = WORKERS,
           budget_seconds: float = None, shard: str = None) -> Dict:
     started = time.time()
@@ -436,7 +457,9 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
     boards_read: Dict[Tuple[str, str], frozenset] = {}
     # board -> why its read failed (retire.apply labels rows of a board that refused us).
     board_failures: Dict[Tuple[str, str], str] = {}
-    tier_state = tiering.load_tier_state()
+    # Tier history plus read access per board (core.board_access; seeded from the run log
+    # for records saved before access was recorded).
+    tier_state = board_access.load()
     entries, skipped_entries = tier_filter(entries, tier_state)
     skipped_tiers = collections.Counter(
         tiering.tier_for(tier_state["{}|{}".format(e.get("platform"), e.get("token"))])
@@ -463,6 +486,10 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
                         for e in full_registry if e.get("company_domain")}
     # Served rows of the other job shards that carry a requisition (core.dedupe twins).
     peers = dedupe.load_peers(TWINS_DIR, shard) if shard else []
+    # Reads of employer career sites published by the other shards (core.front_replace).
+    front_reads = front_replace.by_board(front_replace.load(TWINS_DIR, shard)) if shard else {}
+    # Reads of this shard's own career-site fronts, published for the other shards.
+    own_front_reads: List[Dict] = []
     described = _described_keys() if any(
         e["platform"] in DETAIL_PLATFORMS for e in entries) else set()
     detail_spent: Dict[Tuple[str, str], int] = collections.defaultdict(int)
@@ -488,6 +515,7 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
             deferred[str(why)[:48]] += 1
             # A pacer that gave up on the cluster (bot challenge, 429s) labels the board's rows.
             board_failures[(entry["platform"], entry["token"])] = str(why)
+            _note_refusal(tier_state, entry, why)
             continue
         board = (entry["platform"], entry["token"])
         s["boards"] += 1
@@ -498,11 +526,19 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
         covered = r.coverage()
         if covered:
             boards_read[board] = covered
+        if entry.get("fronts"):
+            rec = front_replace.record("{}:{}".format(*board), entry["fronts"],
+                                       datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                       covered, r.postings)
+            if rec:
+                own_front_reads.append(rec)
 
         if r.error:
             s["failed"] += 1
             fails[r.error[:40]] += 1
             board_failures[board] = str(r.error)
+            if not r.postings:
+                _note_refusal(tier_state, entry, r.error)
             # Observed postings of a failed or partial read are still retained and
             # classified; only absence/closure requires a complete read.
             if not r.postings:
@@ -659,11 +695,17 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
             print("   {}/{}  postings={}  kept={}".format(
                 done, len(entries), s["postings"], s["kept"]))
 
+    blocked = board_access.blocked_boards(tier_state)
     unique = _write_jobs(rows, boards_read, attempted, registry_boards, failures=board_failures,
-                         peers=peers, registry_domains=registry_domains)
+                         peers=peers, registry_domains=registry_domains,
+                         front_reads=front_reads, blocked=blocked)
     unique_hidden = _merge_store(OUT_HIDDEN, hidden_rows, boards_read,
                                  attempted, registry_boards, failures=board_failures,
-                                 registry_domains=registry_domains)
+                                 registry_domains=registry_domains,
+                                 front_reads=front_reads, blocked=blocked)
+    # FRONT_READS_PATH under this sweep's data root (tests point DATA elsewhere).
+    front_replace.save_pending(os.path.join(DATA, os.path.relpath(FRONT_READS_PATH, DATA_ROOT)),
+                               own_front_reads)
     store_reconciled = _reconcile_jobs_with_hidden(
         hidden_rows, jobs_path=OUT_JOBS, jobs_rows=unique)
     tiering.save_tier_state(tier_state)
@@ -674,6 +716,13 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
         "seconds": round(time.time() - started, 1),
         "entries_swept": len(entries),
         "tier_skipped": len(skipped_entries),
+        "board_access": dict(collections.Counter(
+            board_access.state(tier_state["{}|{}".format(e["platform"], e["token"])])
+            if "{}|{}".format(e["platform"], e["token"]) in tier_state else board_access.UNKNOWN
+            for e in entries + skipped_entries)),
+        "front_reads": len(own_front_reads),
+        front_replace.NOT_ON_EMPLOYER_SITE: sum(
+            1 for r in unique if lifecycle.reason(r) == front_replace.NOT_ON_EMPLOYER_SITE),
         "boards_read_ok": len(boards_read),
         "totals": stats["_total"],
         "failure_modes": dict(fails.most_common(10)),

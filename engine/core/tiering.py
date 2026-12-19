@@ -92,6 +92,16 @@ class BoardHistory:
     clean_sweeps: int = 0
     # Token is wrong (404/422). Set by resolve.py, never by this file. Sticky.
     dead: bool = False
+    # Read access (core.board_access): the last read the board answered, and the reads
+    # refused since then. Refusals do not count as sweeps (a refused board is not read).
+    last_served_at: Optional[str] = None
+    refused_streak: int = 0
+    refused_since: Optional[str] = None
+    last_refused_at: Optional[str] = None
+    last_refusal: Optional[str] = None
+    # False for a record loaded from a file saved before access was recorded
+    # (core.board_access.seed_from_runs replays the run log into it). Not stored.
+    access_recorded: bool = True
 
 
 def per_board_yield(history: BoardHistory) -> Optional[float]:
@@ -183,8 +193,20 @@ def load_tier_state(path: str = TIER_STATE) -> Dict[str, BoardHistory]:
             # never recorded, so sweeps_run is the best available count.
             clean_sweeps=v.get("clean_sweeps", v.get("sweeps_run", 0)),
             dead=bool(v.get("dead", False)),
+            last_served_at=v.get("last_served_at"),
+            refused_streak=int(v.get("refused_streak") or 0),
+            refused_since=v.get("refused_since"),
+            last_refused_at=v.get("last_refused_at"),
+            last_refusal=v.get("last_refusal"),
+            access_recorded="refused_streak" in v,
         )
     return out
+
+
+def record_stamp(raw: Dict) -> str:
+    """When a stored board record last changed (a sweep or a refusal): the merge of the
+    sweep legs' copies keeps the newest record per board."""
+    return max(raw.get("last_swept_at") or "", raw.get("last_refused_at") or "")
 
 
 def save_tier_state(state: Dict[str, BoardHistory], path: str = TIER_STATE) -> None:
@@ -198,6 +220,11 @@ def save_tier_state(state: Dict[str, BoardHistory], path: str = TIER_STATE) -> N
             "last_qualifying_at": h.last_qualifying_at,
             "clean_sweeps": h.clean_sweeps,
             "dead": h.dead,
+            "last_served_at": h.last_served_at,
+            "refused_streak": h.refused_streak,
+            "refused_since": h.refused_since,
+            "last_refused_at": h.last_refused_at,
+            "last_refusal": h.last_refusal,
         }
         for key, h in state.items()
     }
@@ -224,8 +251,21 @@ def record_sweep(state: Dict[str, BoardHistory], platform: str, token: str,
     if clean:
         h.clean_sweeps += 1
     h.last_swept_at = swept_at.isoformat(timespec="seconds")
+    from core import board_access  # a recorded sweep is a read the board answered
+    board_access.served(h, h.last_swept_at)
     if qualifying_count > 0:
         h.last_qualifying_at = h.last_swept_at
+    state[key] = h
+
+
+def record_refusal(state: Dict[str, BoardHistory], platform: str, token: str, label: str,
+                   at: Optional[datetime] = None) -> None:
+    """A read of the board (or its cluster's pacer) was refused (core.board_access).
+    Not a sweep: the tier history is untouched."""
+    from core import board_access
+    key = "{}|{}".format(platform, token)
+    h = state.get(key) or BoardHistory(platform=platform, token=token)
+    board_access.refused(h, at or datetime.now(timezone.utc), label)
     state[key] = h
 
 

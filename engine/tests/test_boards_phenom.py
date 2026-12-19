@@ -331,6 +331,8 @@ class AdmissionTest(unittest.TestCase):
         self.assertEqual(e["fronts"], ["workday:a|b|c"])
 
     def test_front_of_a_registered_board_is_covered_not_admitted(self):
+        # Rule of 2026-12-13, kept while the registered board is not blocked (no access
+        # record: unknown).
         registry = [{"platform": "workday", "token": "acme.wd5.myworkdayjobs.com|acme|acme_careers"}]
         calls = []
 
@@ -341,6 +343,64 @@ class AdmissionTest(unittest.TestCase):
                                          require_early_career=True)
         self.assertEqual(res["admit_entries"], [])
         self.assertEqual(res["report"]["phenom"]["covered"], 1)
+
+    def test_front_of_a_blocked_board_is_admitted_in_its_place(self):
+        # Owner rule 2026-12-19 (replaces the 12-13 "covered" rule for blocked boards).
+        board = "acme.wd5.myworkdayjobs.com|acme|acme_careers"
+        registry = [{"platform": "workday", "token": board, "company": "Acme Corp"}]
+        res = admit_boards.run_admission(
+            {"phenom": [TOKEN]}, registry, require_early_career=True,
+            list_board_fn=lambda p, t: _phenom_result(t, [WD_APPLY], ["Senior Director"] * 300),
+            access={"workday:" + board: "blocked"})
+        [entry] = res["admit_entries"]
+        self.assertEqual(entry["replaces_blocked"], ["workday:" + board])
+        self.assertIn("workday:" + board, entry["fronts"])
+        self.assertEqual((entry["company"], entry["company_domain"]), ("Acme Corp", "acme.com"))
+        self.assertIn("blocked board", entry["evidence"])
+        self.assertEqual(res["report"]["phenom"]["replaces_blocked"], 1)
+
+    def test_front_of_a_readable_or_unknown_board_stays_covered(self):
+        board = "acme.wd5.myworkdayjobs.com|acme|acme_careers"
+        for state in ("readable", "unknown"):
+            res = admit_boards.run_admission(
+                {"phenom": [TOKEN]}, [{"platform": "workday", "token": board}],
+                list_board_fn=lambda p, t: _phenom_result(t, [WD_APPLY], ["Software Intern"]),
+                access={"workday:" + board: state})
+            self.assertEqual(res["admit_entries"], [])
+            self.assertEqual(res["report"]["phenom"]["covered"], 1)
+
+    def test_blocked_board_front_that_did_not_read_completely_is_not_admitted(self):
+        board = "acme.wd5.myworkdayjobs.com|acme|acme_careers"
+
+        def lb(p, t):
+            r = _phenom_result(t, [WD_APPLY], ["Software Intern"])
+            r.coverage = lambda: frozenset()  # every country partial
+            return r
+        res = admit_boards.run_admission(
+            {"phenom": [TOKEN]}, [{"platform": "workday", "token": board}], list_board_fn=lb,
+            access={"workday:" + board: "blocked"})
+        self.assertEqual(res["admit_entries"], [])
+        self.assertEqual(res["report"]["phenom"]["front_not_clean"], 1)
+
+    def test_company_domain_evidence_links_a_site_that_names_no_board(self):
+        # The company's own domain links both: the blocked board's recorded employer domain
+        # is the domain the careers site sits on.
+        board = "acme.wd5.myworkdayjobs.com|acme|acme_careers"
+        registry = [{"platform": "workday", "token": board, "company_domain": "acme.com"}]
+        hints = {("phenom", TOKEN): {"company": "Acme", "company_domain": "acme.com",
+                                     "source": "blocked-board-employer",
+                                     "replaces": ["workday:" + board]}}
+        res = admit_boards.run_admission(
+            {"phenom": [TOKEN]}, registry, hints=hints,
+            list_board_fn=lambda p, t: _phenom_result(t, [], ["Software Intern"]),
+            access={"workday:" + board: "blocked"})
+        self.assertEqual(res["admit_entries"][0]["replaces_blocked"], ["workday:" + board])
+        other = [{"platform": "workday", "token": board, "company_domain": "other.com"}]
+        res = admit_boards.run_admission(
+            {"phenom": [TOKEN]}, other, hints=hints,
+            list_board_fn=lambda p, t: _phenom_result(t, [], ["Software Intern"]),
+            access={"workday:" + board: "blocked"})
+        self.assertNotIn("replaces_blocked", res["admit_entries"][0])
 
     def test_unregistered_front_is_admitted_with_its_fronts(self):
         res = admit_boards.run_admission(

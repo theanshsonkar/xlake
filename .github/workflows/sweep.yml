@@ -330,12 +330,15 @@ jobs:
           pattern: ops-*
           path: ${{ runner.temp }}/ops
       # Each leg started from the same committed files and appended its own run
-      # line / board history; merge: tier_state = per board, newest last_swept_at
-      # wins), runs.jsonl = committed lines + one new line per leg.
+      # line / board history; merge: tier_state = per board, the newest record wins
+      # (engine core/tiering.record_stamp: its last sweep or last refused read, so a
+      # refusal recorded by one leg is not overwritten by another leg's unchanged copy),
+      # runs.jsonl = committed lines + one new line per leg.
       - name: Merge operational files
         run: |
           python3 - <<'PY'
           import glob, json, os
+          from core.tiering import record_stamp
           ops = os.path.join(os.environ["RUNNER_TEMP"], "ops")
           tier_p, runs_p = "data/operations/tier_state.json", "data/operations/runs.jsonl"
           tier = json.load(open(tier_p)) if os.path.exists(tier_p) else {}
@@ -348,7 +351,7 @@ jobs:
                   # boards; keep the newest record per board, so a later leg's
                   # stale copy never overwrites an earlier leg's fresh one.
                   for k, v in json.load(open(t)).items():
-                      if (v.get("last_swept_at") or "") >= (tier.get(k, {}).get("last_swept_at") or ""):
+                      if record_stamp(v) >= record_stamp(tier.get(k, {})):
                           tier[k] = v
               r = os.path.join(d, "runs.jsonl")
               if os.path.exists(r):

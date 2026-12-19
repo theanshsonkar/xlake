@@ -58,6 +58,17 @@ def front_domain(entry: Dict) -> Optional[str]:
     return None
 
 
+def own_domain(platform: str, token: str) -> Optional[str]:
+    """The employer domain a career-site board token itself names (a Phenom or
+    SuccessFactors site on the employer's host, an Eightfold token's domain), else None."""
+    token = token or ""
+    if platform == "eightfold" and "|" in token:
+        return jobmeta.registrable_domain(token.split("|", 1)[1]) or None
+    if platform in ("phenom", "successfactors"):
+        return jobmeta.domain_from_url("https://" + token.split("|", 1)[0])
+    return None
+
+
 def plan_links(registry: List[Dict], fronted: Dict[str, List[str]]) -> Dict[str, List]:
     """Pure. ``fronted``: front ``platform:token`` -> boards it names (``platform:token``).
     Returns {"fronts": [(front_key, [boards])], "domains": [(board_key, domain, evidence)],
@@ -153,6 +164,19 @@ def read_front(entry: Dict, list_board: Callable = None, get_page: Callable = No
             return None, err or "http_{}".format(status)
         return boards_on_page(html), None
     return None, "not_a_front_platform"
+
+
+def front_evidence(platform: str, token: str, res, get_page: Callable = None) -> List[str]:
+    """Boards a verified career-site read names (``platform:token``): a Phenom site's apply
+    links (from the read itself), an Eightfold site's own careers page. Others name none."""
+    if platform == "phenom":
+        from pipeline.admit_boards import fronted_boards
+        return fronted_boards(res)
+    if platform == "eightfold":
+        from pipeline.resolve import _get
+        status, _final, html, err = (get_page or _get)(eightfold_careers_url(token))
+        return boards_on_page(html) if html and not err else []
+    return []
 
 
 def main(argv=None) -> int:
