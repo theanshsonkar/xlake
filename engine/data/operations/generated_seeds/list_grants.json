@@ -16,6 +16,36 @@
  },
  {
   "allowed_path_hints": [
+   "open-call-2"
+  ],
+  "check_cadence": "weekly",
+  "discovered_from": "eu_cascade:funding-tenders-portal",
+  "official_url": "https://bioeconomygiants.com/open-call-2/",
+  "organizer": "FosterinG collaboratIon among primAry producers and beyoNd to promoTe Sustainable growth",
+  "programme_id": "grants-list-eu-cascade-bioeconomy-giants-open-call-for-scaling-80b36b79",
+  "programme_name": "BIOECONOMY GIANTS Open Call for Scaling-up & Piloting (OC2)",
+  "region_hint": "Europe",
+  "seed_origin": "eu_cascade",
+  "source_id": "grants-list-eu-cascade-bioeconomy-giants-open-call-for-scaling-80b36b79",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding-support/funding-opportunities/open-calls/call-for-proposals-2026"
+  ],
+  "check_cadence": "weekly",
+  "discovered_from": "eu_cascade:funding-tenders-portal",
+  "official_url": "https://eit-hei.eu/funding-support/funding-opportunities/open-calls/call-for-proposals-2026/",
+  "organizer": "EIT Higher Education Initiative - Scaling Europe’s Innovation Ecosystems",
+  "programme_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "programme_name": "Call for Proposals 2026",
+  "region_hint": "Europe",
+  "seed_origin": "eu_cascade",
+  "source_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "open-call-1"
   ],
   "check_cadence": "weekly",
@@ -61,6 +91,21 @@
  },
  {
   "allowed_path_hints": [
+   "opencalls"
+  ],
+  "check_cadence": "weekly",
+  "discovered_from": "eu_cascade:funding-tenders-portal",
+  "official_url": "https://ldt4ssc.eu/opencalls/",
+  "organizer": "Local Digital Twins for Smart and Sustainable Communities",
+  "programme_id": "grants-list-eu-cascade-fourth-call-for-pilots-work-strand-1-con-e74bac15",
+  "programme_name": "Fourth Call for Pilots Work Strand 1 - Connecting Existing Local Digital Twins",
+  "region_hint": "Europe",
+  "seed_origin": "eu_cascade",
+  "source_id": "grants-list-eu-cascade-fourth-call-for-pilots-work-strand-1-con-e74bac15",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "open-call/genesis"
   ],
   "check_cadence": "weekly",
@@ -76,6 +121,36 @@
  },
  {
   "allowed_path_hints": [
+   "opportunity/innovation-validation"
+  ],
+  "check_cadence": "weekly",
+  "discovered_from": "eu_cascade:funding-tenders-portal",
+  "official_url": "https://eithealth.eu/opportunity/innovation-validation/",
+  "organizer": "EIT Health Business Plan",
+  "programme_id": "grants-list-eu-cascade-innovation-validation-call-2027-e6a94e52",
+  "programme_name": "Innovation Validation Call 2027",
+  "region_hint": "Europe",
+  "seed_origin": "eu_cascade",
+  "source_id": "grants-list-eu-cascade-innovation-validation-call-2027-e6a94e52",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "news/edito-announces-call-for-funding-2-apply-soon"
+  ],
+  "check_cadence": "weekly",
+  "discovered_from": "eu_cascade:funding-tenders-portal",
+  "official_url": "https://www.edito.eu/news/edito-announces-call-for-funding-2-apply-soon/",
+  "organizer": "EUropean DIgital Twin Ocean phase 2",
+  "programme_id": "grants-list-eu-cascade-integration-of-innovative-ocean-solution-efb39830",
+  "programme_name": "INTEGRATION OF INNOVATIVE OCEAN SOLUTIONS INTO EDITO",
+  "region_hint": "Europe",
+  "seed_origin": "eu_cascade",
+  "source_id": "grants-list-eu-cascade-integration-of-innovative-ocean-solution-efb39830",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "open-call/open-call-4"
   ],
   "check_cadence": "weekly",
@@ -87,6 +162,21 @@
   "region_hint": "Europe",
   "seed_origin": "eu_cascade",
   "source_id": "grants-list-eu-cascade-open-call-4-short-term-and-long-term-fun-532737f2",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "open-calls/proof-of-concept-technology-validation-call"
+  ],
+  "check_cadence": "weekly",
+  "discovered_from": "eu_cascade:funding-tenders-portal",
+  "official_url": "https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call",
+  "organizer": "EIT Food Business Plan",
+  "programme_id": "grants-list-eu-cascade-proof-of-concept-technology-validation-c-d96d73a0",
+  "programme_name": "Proof of Concept & Technology Validation Call",
+  "region_hint": "Europe",
+  "seed_origin": "eu_cascade",
+  "source_id": "grants-list-eu-cascade-proof-of-concept-technology-validation-c-d96d73a0",
   "source_kind": "official"
  },
  {
@@ -121,32 +211,17 @@
  },
  {
   "allowed_path_hints": [
-   "programs-and-events/google-academic-research-awards"
+   "call-for-proposals/strategic-innovation-open-call"
   ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:google-research-faculty",
-  "official_url": "https://research.google/programs-and-events/google-academic-research-awards/",
-  "organizer": "Google Research",
-  "programme_id": "grants-list-hub-google-research-faculty-google-academic-research-awards-73dd436c",
-  "programme_name": "Google academic research awards",
-  "region_hint": "Global",
-  "seed_origin": "programme_hub",
-  "source_id": "grants-list-hub-google-research-faculty-google-academic-research-awards-73dd436c",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "programs-and-events/artists-machine-intelligence-ami-research-awards"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:google-research-programs-sitemap",
-  "official_url": "https://research.google/programs-and-events/artists-machine-intelligence-ami-research-awards/",
-  "organizer": "Google Research",
-  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-artists-machine-intellig-2c7c2f6f",
-  "programme_name": "Google Research: Artists + machine intelligence (AMI) research awards",
-  "region_hint": "Global",
-  "seed_origin": "programme_hub",
-  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-artists-machine-intellig-2c7c2f6f",
+  "check_cadence": "weekly",
+  "discovered_from": "eu_cascade:funding-tenders-portal",
+  "official_url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/",
+  "organizer": "EIT Urban Mobility Business Plan",
+  "programme_id": "grants-list-eu-cascade-strategic-innovation-open-call-1d26479d",
+  "programme_name": "Strategic Innovation Open Call",
+  "region_hint": "Europe",
+  "seed_origin": "eu_cascade",
+  "source_id": "grants-list-eu-cascade-strategic-innovation-open-call-1d26479d",
   "source_kind": "official"
  },
  {
@@ -192,36 +267,6 @@
   "region_hint": "Global",
   "seed_origin": "programme_hub",
   "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-early-fault-tolerant-qua-c1e2380c",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "programs-and-events/google-india-research-awards"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:google-research-programs-sitemap",
-  "official_url": "https://research.google/programs-and-events/google-india-research-awards/",
-  "organizer": "Google Research",
-  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-google-india-research-aw-7101fe07",
-  "programme_name": "Google Research: Google India research awards",
-  "region_hint": "India",
-  "seed_origin": "programme_hub",
-  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-google-india-research-aw-7101fe07",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "programs-and-events/google-south-asia-southeast-asia-research-awards"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:google-research-programs-sitemap",
-  "official_url": "https://research.google/programs-and-events/google-south-asia-southeast-asia-research-awards/",
-  "organizer": "Google Research",
-  "programme_id": "grants-list-hub-google-research-programs-sitemap-google-research-google-south-asia-southe-e4b11c2f",
-  "programme_name": "Google Research: Google South Asia & Southeast Asia research awards",
-  "region_hint": "Global",
-  "seed_origin": "programme_hub",
-  "source_id": "grants-list-hub-google-research-programs-sitemap-google-research-google-south-asia-southe-e4b11c2f",
   "source_kind": "official"
  },
  {
@@ -376,21 +421,6 @@
  },
  {
   "allowed_path_hints": [
-   "en-us/research/academic-program/ai-for-good-lab-open-call"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
-  "official_url": "https://www.microsoft.com/en-us/research/academic-program/ai-for-good-lab-open-call/",
-  "organizer": "Microsoft Research",
-  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-ai-for-good-open-call-070a229b",
-  "programme_name": "Microsoft Research: AI for Good Open Call",
-  "region_hint": "Global",
-  "seed_origin": "programme_hub",
-  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-ai-for-good-open-call-070a229b",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "en-us/research/academic-program/cambridge-residency"
   ],
   "check_cadence": "monthly",
@@ -402,21 +432,6 @@
   "region_hint": "Global",
   "seed_origin": "programme_hub",
   "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-cambridge-residency-7b006fd9",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "en-us/research/academic-program/lingua-africa-open-call-for-inclusive-ai-language-projects"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:msr-academic-programs-sitemap",
-  "official_url": "https://www.microsoft.com/en-us/research/academic-program/lingua-africa-open-call-for-inclusive-ai-language-projects/",
-  "organizer": "Microsoft Research",
-  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-lingua-africa-open-ca-1c1f80ee",
-  "programme_name": "Microsoft Research: LINGUA Africa Open Call",
-  "region_hint": "Global",
-  "seed_origin": "programme_hub",
-  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-lingua-africa-open-ca-1c1f80ee",
   "source_kind": "official"
  },
  {
