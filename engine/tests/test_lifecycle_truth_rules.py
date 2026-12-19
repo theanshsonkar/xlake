@@ -288,6 +288,35 @@ class SeenOpenClearsStaleFlagTest(unittest.TestCase):
         P.retire_orphans("grant", ["https://r.test/"], [row], NOW)
         self.assertEqual(L.infer(row), L.CLOSED)
 
+    def test_withdrawn_row_is_relisted_by_a_confirming_read_when_its_seed_is_back(self):
+        """retired (source_removed) -> listed: the seed is regenerated, its page is read and shows the programme."""
+        url = "https://fellowship.example.org/"
+        old = {"record_type": "programme", "category": "community", "programme_id": "c-f", "programme_name": "F Fellowship",
+               "official_url": url, "lifecycle": "recheck_due", "lifecycle_reason": "not_confirmed_recently",
+               "lifecycle_at": DEAD, "hidden_reason": "source_removed", "last_checked_at": DEAD}
+        record = {"record_type": "programme", "category": "community", "programme_id": "c-f", "programme_name": "F Fellowship",
+                  "official_url": url, "programme_status": None, "deadline": None, "last_checked_at": NOW,
+                  "official_evidence": {"official_page": {"quote": "The F Fellowship is a two-year programme.", "url": url}}}
+        L.initial(record, L.LISTED)
+        d = tempfile.mkdtemp()
+        merged = P.merge_programmes([record], [{"programme_id": "c-f", "official_url": url, "state": "needs_confirmation",
+                                                "result": "non_actionable", "checked_at": NOW}],
+                                    lake_path=_lake([old]), observations_path=os.path.join(d, "o.json"), now=NOW)
+        P.retire_orphans("community", [url], merged, NOW, ["c-f"])
+        row = [r for r in merged if r.get("programme_id") == "c-f"][0]
+        self.assertEqual(L.state(row), L.LISTED)
+        self.assertIsNone(row["hidden_reason"])
+        self.assertIsNone(PS.unserved_reason(row))
+
+    def test_withdrawn_row_stays_hidden_while_its_seed_is_gone(self):
+        url = "https://fellowship.example.org/"
+        row = self._orphan(official_url=url, lifecycle="recheck_due", lifecycle_reason="not_confirmed_recently",
+                           lifecycle_at=DEAD)
+        P.retire_orphans("grant", ["https://other.test/"], [row, self._orphan(programme_id="k", official_url="https://other.test/",
+                                                                               hidden_reason=None)], NOW)
+        self.assertEqual(row["hidden_reason"], "source_removed")
+        self.assertIsNotNone(PS.unserved_reason(row))
+
     def test_merge_programmes_reread_live_row_clears_stale_flag(self):
         old = {"record_type": "programme", "programme_id": "p1", "official_url": "https://p.test/",
                "is_live": True, "needs_confirmation": True, "programme_status": "open"}

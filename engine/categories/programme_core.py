@@ -183,7 +183,7 @@ def load_generated_seeds(stem: str) -> tuple:
         return ()
     seeds = heal_seed_urls(seeds)
     for index, seed in enumerate(seeds):
-        optional_fields = {"first_seen", "last_seen", "added_at", "generated_at", "needs_page_noun", "dead_strikes", "tech_ok",
+        optional_fields = {"first_seen", "last_seen", "last_confirmed", "added_at", "generated_at", "needs_page_noun", "dead_strikes", "tech_ok",
                            "source_kind", "discovered_from"} | set(PASSTHROUGH_SEED_FIELDS)
         if (not isinstance(seed, dict)
                 or set(seed) - set(REQUIRED_SEED_FIELDS) - optional_fields
@@ -2945,8 +2945,15 @@ def _fetch_with_404_retry(fetch: Callable[[str], str], url: str):
         return fetch(retry_url)
 
 
+# Read states in which the seed's own page showed the programme (a row was made from it). Such a read keeps the
+# generated seed alive in the hub registry (``last_confirmed``) even when its hub no longer lists it.
+CONFIRMING_STATES = frozenset({"actionable", "needs_confirmation", "closed"})
+
+
 def _update_generated_dead_strikes(config: ProgrammeConfig, observations: Iterable[Dict]) -> None:
-    """Persist consecutive generated-seed 404/DNS failures for hub generation."""
+    """Persist consecutive generated-seed 404/DNS failures for hub generation, and the last read of the
+    seed's own page that showed the programme (``last_confirmed``; ``hub_seeds.merge_generated_seeds``
+    keeps such a seed past its hub's expiry)."""
     generated_dir = generated_seeds_dir()
     if not generated_dir:
         return
@@ -2969,6 +2976,8 @@ def _update_generated_dead_strikes(config: ProgrammeConfig, observations: Iterab
             entry["dead_strikes"] = int(entry.get("dead_strikes") or 0) + 1
         elif observation.get("state") != "failed":
             entry.pop("dead_strikes", None)
+        if observation.get("state") in CONFIRMING_STATES and observation.get("checked_at"):
+            entry["last_confirmed"] = str(observation["checked_at"])
     _atomic_json(path, entries)
 
 

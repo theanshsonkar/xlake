@@ -1174,7 +1174,7 @@ def merge_generated_seeds(
                 current["last_seen"] = run_at
                 if old.get("dead_strikes"):
                     current["dead_strikes"] = int(old["dead_strikes"])
-                for field in ("added_at", "generated_at"):
+                for field in ("added_at", "generated_at", "last_confirmed"):
                     if field in old:
                         current[field] = old[field]
             else:
@@ -1203,6 +1203,11 @@ def merge_generated_seeds(
         if not current.get("last_seen"):
             current["last_seen"] = current.get("generated_at") or current.get("added_at") or run_at
         last_seen = _parse_timestamp(current.get("last_seen"))
+        confirmed = _parse_timestamp(current.get("last_confirmed"))
+        if confirmed is not None and (last_seen is None or confirmed > last_seen):
+            # The seed's own page still shows the programme: a hub that stopped listing it is no
+            # evidence the programme ended (programme_core writes last_confirmed after each read).
+            last_seen = confirmed
         if successful_fetches > 0 and last_seen is not None and last_seen < cutoff:
             expired_count += 1
             continue

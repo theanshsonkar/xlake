@@ -281,6 +281,22 @@ class HubSeedsTests(unittest.TestCase):
             self.assertEqual(merged, [])
             self.assertEqual(stats["expired"], 1)
 
+    def test_merge_keeps_a_seed_its_own_page_still_confirms(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fellowships.json"
+            now = datetime(2026, 10, 10, tzinfo=timezone.utc)
+            old = (now - timedelta(days=60)).isoformat().replace("+00:00", "Z")
+            recent = (now - timedelta(days=3)).isoformat()
+            path.write_text(json.dumps([
+                dict(self._seed("https://example.org/confirmed", last_seen=old, programme_name="Alpha Fellowship"),
+                     last_confirmed=recent),
+                dict(self._seed("https://example.org/stale", last_seen=old, programme_name="Beta Fellowship"),
+                     last_confirmed=(now - timedelta(days=70)).isoformat()),
+            ]), encoding="utf-8")
+            merged, stats = merge_generated_seeds("fellowships", [], path, now=now)
+            self.assertEqual([m["official_url"] for m in merged], ["https://example.org/confirmed"])
+            self.assertEqual(stats["expired"], 1)
+
     def test_merge_zero_successful_fetch_does_not_expire(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "fellowships.json"

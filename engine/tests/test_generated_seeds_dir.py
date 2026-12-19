@@ -35,6 +35,21 @@ class GeneratedSeedsDirTests(unittest.TestCase):
             with open(path) as fh:
                 self.assertEqual(json.load(fh)[0]["dead_strikes"], 1)
 
+    def test_a_read_that_shows_the_programme_stamps_last_confirmed(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, "fellowships.json")
+            with open(path, "w") as fh:
+                json.dump([{"source_id": "hub-a", "official_url": "https://x.example/"},
+                           {"source_id": "hub-b", "official_url": "https://y.example/"}], fh)
+            with patch.dict(os.environ, {core.GENERATED_SEEDS_ENV: td}):
+                core._update_generated_dead_strikes(self._config(), [
+                    {"official_url": "https://x.example/", "state": "needs_confirmation", "checked_at": "2026-12-19T08:00:00+00:00"},
+                    {"official_url": "https://y.example/", "state": "non_actionable", "checked_at": "2026-12-19T08:00:00+00:00"}])
+            with open(path) as fh:
+                entries = json.load(fh)
+            self.assertEqual(entries[0]["last_confirmed"], "2026-12-19T08:00:00+00:00")
+            self.assertNotIn("last_confirmed", entries[1])  # no programme shown: the hub alone keeps it
+
 
 if __name__ == "__main__":
     unittest.main()
