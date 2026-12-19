@@ -298,8 +298,26 @@ class HackathonTrustTests(unittest.TestCase):
             self.assertIsNone(to_standard(hack(organizer=junk))["org"], junk)
         self.assertEqual(to_standard(hack())["org"], "Some Univ")
 
+    def test_organiser_run_host_owner_is_the_organiser(self):
+        # MLH's own Global Hack Week page: MLH runs it
+        self.assertEqual(to_standard(hack(official_url="https://ghw.mlh.io/", organizer="Major League Hacking"))["org"],
+                         "Major League Hacking")
+        # a third party's hackathon discovered on MLH's list never shows MLH as organiser
+        self.assertIsNone(to_standard(hack(official_url="https://hackx.example.edu/", organizer="MLH"))["org"])
+        self.assertIsNone(to_standard(hack(official_url="https://mlh.io/events/x", organizer="MLH"))["org"])
+
 
 class OrgAndUrlShapeTest(unittest.TestCase):
+    def test_programme_on_organiser_run_host_names_its_owner(self):
+        r = prog(organizer="Major League Hacking", official_url="https://fellowship.mlh.com/programs/software-engineering",
+                 application_url=None)
+        self.assertEqual(to_standard(r)["org"], "Major League Hacking")
+        r = prog(organizer="Major League Hacking", official_url="https://fellowship.mlh.io/apply", application_url=None)
+        self.assertEqual(to_standard(r)["org"], "Major League Hacking")
+        # the same seed name on a page that is not MLH's own: no organiser rather than the aggregator
+        r = prog(organizer="Major League Hacking", official_url="https://test.org/f")
+        self.assertIsNone(to_standard(r)["org"])
+
     def test_hostname_org_prefers_page_site_name(self):
         r = prog(organizer="soroptimist.org", organiser="Soroptimist International")
         self.assertEqual(to_standard(r)["org"], "Soroptimist International")

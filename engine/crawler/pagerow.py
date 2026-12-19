@@ -38,7 +38,7 @@ def to_row(rec: Dict) -> Optional[Dict]:
     row = {
         "id": page_id(final_url), "url": final_url,
         "site": urls.registered_domain(final_url) or None,
-        "title": title, "org": rs.real_org(rec.get("organiser")),
+        "title": title, "org": rs.real_org(rec.get("organiser"), final_url),
         "kind": str(kind), "tags": sorted(str(t) for t in (rec.get("tags") or [])),
         "status": status, "status_quote": quote, "deadline": deadline,
         "summary": rs.scrub(rec.get("snippet")), "language": rs.scrub(rec.get("language"), 20),

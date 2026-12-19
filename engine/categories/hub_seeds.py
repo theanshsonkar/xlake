@@ -99,6 +99,47 @@ def split_by_kind(category: str, seeds: Iterable[Dict]) -> Dict[str, List[Dict]]
         target = kind_of(category, str(seed.get("programme_name") or ""))
         out.setdefault(target, []).append(seed if target == category else recategorised(seed, category, target))
     return out
+
+
+def carried_kind_of(category: str, name: str) -> str:
+    """``kind_of`` for a seed carried over in the category's file from an earlier run (one this run may not have
+    found again): it moves only when its own name names exactly one programme kind (``cc_discovery.named_routes``),
+    so "Presidential Scholarship" on a fellowship list moves to scholarships while "Summer Research Fellowship" or
+    "Fellowship and Scholarship Program" stays where it was found."""
+    target = kind_of(category, name)
+    if target == category or len(programme_words.named_routes(list_leads_core.slug(name or "", 400))) != 1:
+        return category
+    return target
+
+
+def carried_moves(category: str, carried: Iterable[Dict], keep_keys: Iterable[Optional[str]] = (),
+                  health: Optional[Dict[str, Dict]] = None) -> Dict[str, List[Dict]]:
+    """Seeds of the category's own file (earlier runs) that belong to another category (``carried_kind_of``),
+    recategorised, per target category. Skipped: seeds whose page is in ``keep_keys`` (this run's own seeds, which
+    ``split_by_kind`` already placed) and seeds the category's seed health suppresses (a dead page is dropped
+    where it is, never revived elsewhere)."""
+    keep = {key for key in keep_keys if key}
+    out: Dict[str, List[Dict]] = {}
+    for seed in carried:
+        if not isinstance(seed, dict) or _seed_key(seed) in keep:
+            continue
+        if health is not None and seed_health.facts(seed, health)[0] >= seed_health.SUPPRESS_AT:
+            continue
+        target = carried_kind_of(category, str(seed.get("programme_name") or ""))
+        if target != category:
+            out.setdefault(target, []).append(recategorised(seed, category, target))
+    return out
+
+
+def _read_seed_file(path: Path) -> List[Dict]:
+    """A generated seed file's entries (URLs healed as ``merge_generated_seeds`` heals them, so their keys match),
+    or [] when it is missing or unreadable (``merge_generated_seeds`` keeps the backup of a broken file)."""
+    try:
+        with Path(path).open("r", encoding="utf-8") as handle:
+            loaded = json.load(handle)
+    except (OSError, ValueError, TypeError):
+        return []
+    return heal_seed_urls([item for item in loaded if isinstance(item, dict)]) if isinstance(loaded, list) else []
 DIRECTORY_TERMS = re.compile(
     r"(?:research|reu|fellowship|internship|undergraduate[\\s_-]*research|"
     r"scholarship|grant|award|program(?:me)?s?)",
@@ -1228,10 +1269,13 @@ def merge_generated_seeds(
     successful_fetches: int = 1,
     now: Optional[object] = None,
     moved_out: Optional[Set[str]] = None,
+    carried: Iterable[Dict] = (),
 ) -> Tuple[List[Dict], Dict[str, object]]:
     """Merge this run's seeds into the category's durable generated registry. ``moved_out``: seed keys this run
-    found as another category's programme (``split_by_kind``); an older seed of this category on such a page is
-    dropped, so one page is never a seed of two categories.
+    found as another category's programme (``split_by_kind``, ``carried_moves``); an older seed of this category on
+    such a page is dropped, so one page is never a seed of two categories. ``carried``: earlier-run seeds of
+    another category's file that belong here (``carried_moves``): they join this file's own older seeds with their
+    own first/last seen (not seen by this run), and collapse with a seed already here for the same page or name.
 
     Read facts (``dead_strikes``, ``last_confirmed``) come from the category run's ``seed_health/<stem>.json``
     (read only; ``core.seed_health``), falling back to the legacy values inside the seed entry, which are
@@ -1251,6 +1295,9 @@ def merge_generated_seeds(
             backup = destination.with_name(destination.stem + ".bak" + destination.suffix)
             shutil.copyfile(destination, backup)
             existing = []
+    carried = list(carried)
+    if carried:
+        existing = existing + heal_seed_urls(carried)
 
     merge_drop_reasons: Dict[str, int] = {}
     existing_entries = _dedupe_seed_entries(
@@ -1457,6 +1504,14 @@ def generate(
         raise ValueError("out_path must not be under engine/data/lake")
     destination.parent.mkdir(parents=True, exist_ok=True)
     successful_pages = sum(1 for state in states.values() if state == "processed")
+    # Seeds kept from earlier runs follow the same kind rule (a seed found before ``split_by_kind`` existed, or on a
+    # list this run did not read, is otherwise never re-routed).
+    carried = carried_moves(
+        category, _read_seed_file(destination),
+        keep_keys=[_seed_key(seed) for seed in seeds] + [_seed_key(seed) for items in moved.values() for seed in items],
+        health=seed_health.load(seed_health.health_path(str(destination.parent), destination.stem)),
+    )
+    LAST_GENERATE_STATS["carried_moved"] = {kind: len(items) for kind, items in sorted(carried.items())}
     merged, merge_stats = merge_generated_seeds(
         category,
         seeds,
@@ -1464,13 +1519,14 @@ def generate(
         raw_links=len(discovered),
         admitted=len(seeds),
         successful_fetches=successful_pages,
-        moved_out={_seed_key(seed) for items in moved.values() for seed in items},
+        moved_out={_seed_key(seed) for items in list(moved.values()) + list(carried.values()) for seed in items},
     )
     LAST_GENERATE_STATS.update(merge_stats)
-    for kind, items in sorted(moved.items()):
+    for kind in sorted(set(moved) | set(carried)):
+        items = moved.get(kind, [])
         merge_generated_seeds(
             kind, items, destination.with_name(kind + ".json"),
-            raw_links=len(items), admitted=len(items), successful_fetches=0,
+            raw_links=len(items), admitted=len(items), successful_fetches=0, carried=carried.get(kind, ()),
         )
     if routed_research:
         merge_generated_seeds(

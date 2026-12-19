@@ -681,6 +681,79 @@ class HubSeedsTests(unittest.TestCase):
         self.assertEqual([seed["official_url"] for seed in moved], ["https://funder-b.example/scholarship"])
         self.assertTrue(moved[0]["programme_id"].startswith("scholarships-hub-"))
 
+    def _carried_run(self, own_seeds, other_files=None, found=()):
+        """One fellowships hub run whose list yields ``found`` (url, name) while the file holds ``own_seeds``."""
+        hubs = [{"hub_id": "office", "url": "https://fellowships.university.example/list",
+                 "category": "fellowships", "type": "hub", "added_at": "2026-12-19T00:00:00Z"}]
+        candidates = [Candidate(url, {"office": ("https://fellowships.university.example/list", name)})
+                      for url, name in found]
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / "hubs.json").write_text(json.dumps(hubs), encoding="utf-8")
+            own = folder / "fellowships.json"
+            own.write_text(json.dumps(own_seeds), encoding="utf-8")
+            for stem, seeds in (other_files or {}).items():
+                (folder / (stem + ".json")).write_text(json.dumps(seeds), encoding="utf-8")
+            with patch.object(research_harvest, "discover_candidates", return_value=(
+                    candidates, {"office": "processed"}, {"office": "ok"}, {"office": len(candidates)}, 0, 0)):
+                generate("fellowships", folder / "hubs.json", [], out_path=own)
+            return {path.stem: json.loads(path.read_text(encoding="utf-8"))
+                    for path in folder.glob("*.json") if path.stem != "hubs"}
+
+    def test_carried_over_seed_takes_the_kind_its_name_names(self):
+        # Wooster: filed as a fellowship by a run before routing existed; this run does not list it again.
+        wooster = self._seed("https://connect.wooster.edu/register", source_id="hub-fellowships-wooster-1",
+                             programme_id="fellowships-hub-wooster-1",
+                             programme_name="Presidential Scholarship - Incoming First-Year Students",
+                             first_seen="2026-10-18T11:17:33Z", last_seen="2026-12-06T15:46:03Z")
+        files = self._carried_run([wooster], found=[("https://funder-a.example/fellowship", "Funder A Fellowship")])
+        self.assertEqual([s["official_url"] for s in files["fellowships"]], ["https://funder-a.example/fellowship"])
+        moved = files["scholarships"]
+        self.assertEqual([s["official_url"] for s in moved], ["https://connect.wooster.edu/register"])
+        self.assertEqual((moved[0]["programme_id"], moved[0]["source_id"]),
+                         ("scholarships-hub-wooster-1", "hub-scholarships-wooster-1"))
+        # not seen by this run: it keeps its own dates (it ages out on its own schedule)
+        self.assertEqual((moved[0]["first_seen"], moved[0]["last_seen"]), ("2026-10-18T11:17:33Z", "2026-12-06T15:46:03Z"))
+
+    def test_carried_over_seed_with_an_ambiguous_or_own_kind_name_stays(self):
+        from categories import hub_seeds as module
+        keep = [self._seed("https://a.example/both", programme_name="Fellowship and Scholarship Program"),
+                self._seed("https://b.example/surf", programme_name="Summer Research Fellowship"),
+                self._seed("https://c.example/intern", programme_name="Summer Internship Scholarship"),
+                self._seed("https://d.example/hertz", programme_name="Hertz Fellowship"),
+                self._seed("https://e.example/boren", programme_name="Boren Awards")]
+        self.assertEqual(module.carried_moves("fellowships", keep), {})
+        # the run's own list categories only: research, startup, community ... files are never re-routed
+        self.assertEqual(module.carried_moves("research", [self._seed("https://f.example/s",
+                                                                      programme_name="Amgen Scholarship")]), {})
+        # a seed already in the right file stays where it is
+        self.assertEqual(module.carried_moves("scholarships", [self._seed("https://g.example/s",
+                                                                          programme_name="Goldwater Scholarship")]), {})
+        files = self._carried_run(keep)
+        self.assertEqual(sorted(s["official_url"] for s in files["fellowships"]),
+                         sorted(s["official_url"] for s in keep))
+        self.assertNotIn("scholarships", files)
+
+    def test_carried_move_never_duplicates_a_seed_of_the_target_file(self):
+        url = "https://funder-b.example/scholarship"
+        carried = self._seed(url, programme_name="Funder B Scholarship", programme_id="fellowships-hub-b",
+                             first_seen="2026-11-01T00:00:00Z", last_seen="2026-12-01T00:00:00Z")
+        there = self._seed(url, programme_name="Funder B Scholarship", programme_id="scholarships-hub-b",
+                           first_seen="2026-10-01T00:00:00Z", last_seen="2026-12-10T00:00:00Z")
+        files = self._carried_run([carried], other_files={"scholarships": [there]})
+        self.assertEqual(files["fellowships"], [])
+        self.assertEqual([(s["official_url"], s["programme_id"]) for s in files["scholarships"]],
+                         [(url, "scholarships-hub-b")])
+
+    def test_carried_move_skips_a_seed_the_category_health_suppresses(self):
+        from categories import hub_seeds as module
+        dead = self._seed("https://dead.example/scholarship", programme_name="Dead Scholarship", dead_strikes=5)
+        self.assertEqual(module.carried_moves("fellowships", [dead], health={}), {})
+        alive = self._seed("https://alive.example/scholarship", programme_name="Alive Scholarship")
+        self.assertEqual(list(module.carried_moves("fellowships", [alive], health={})), ["scholarships"])
+        # this run's own seeds are placed by split_by_kind, never twice
+        self.assertEqual(module.carried_moves("fellowships", [alive], keep_keys=[module._seed_key(alive)]), {})
+
     def test_github_hub_cap_is_150_and_other_hub_cap_is_25(self):
         def candidates(hub_id):
             return [Candidate(

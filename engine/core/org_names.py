@@ -221,7 +221,7 @@ def _one_ok(name: str, host: Any, label: str, programme: str, need_host: bool = 
     if name.endswith((".", "!", "?")) or _LINKISH.search(name) or is_hostname(name):
         return False
     key = _norm(name)
-    if key in _GENERIC or aggregators.is_unofficial_org(name) or not jobmeta.real_company(name):
+    if key in _GENERIC or aggregators.is_unofficial_org(name, host) or not jobmeta.real_company(name, host):
         return False
     if programme and key == _norm(programme):
         return False

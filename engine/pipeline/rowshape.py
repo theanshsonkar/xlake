@@ -152,17 +152,18 @@ def _currency(value: Any) -> Optional[str]:
     return v if _CURRENCY_RE.match(v) else None
 
 
-def real_org(name: Any) -> Optional[str]:
-    """Organisation name, or None when empty/placeholder/aggregator/application-platform host."""
+def real_org(name: Any, host: str = "") -> Optional[str]:
+    """Organisation name, or None when empty/placeholder/aggregator/application-platform host. ``host``: the
+    row's official page host (an aggregator's own name stands on its organiser-run hosts)."""
     text = scrub(name, 120)
-    if not text or not jobmeta.real_company(text):
+    if not text or not jobmeta.real_company(text, host):
         return None
     return text
 
 
-def real_org_name(*candidates: Any) -> Optional[str]:
+def real_org_name(*candidates: Any, host: str = "") -> Optional[str]:
     """First candidate that is an organisation name; a bare hostname is used only when nothing better exists."""
-    names = [n for n in (real_org(c) for c in candidates) if n]
+    names = [n for n in (real_org(c, host) for c in candidates) if n]
     return next((n for n in names if not ps._looks_like_hostname(n)), names[0] if names else None)
 
 
@@ -174,7 +175,7 @@ def programme_org(row: dict) -> Optional[str]:
     host = aggregators.host_of(page_url(row) or "")
     return real_org_name(ps._display_company(row), row.get("organiser"), stated.get("name"),
                          org_names.site_name(row.get("site_name"), host),
-                         org_names.site_name(row.get("og_site_name"), host))
+                         org_names.site_name(row.get("og_site_name"), host), host=host)
 
 
 def pick_url(*urls: Any) -> Optional[str]:
@@ -511,7 +512,8 @@ def hackathon_org(row: dict) -> Optional[str]:
     """A hackathon's organiser: the one its source states, else the name its own official site states
     (``organizer_name``, set by ``pipeline.org_names``); never an aggregator, never a bare host."""
     stated = row.get("organizer_name") if isinstance(row.get("organizer_name"), dict) else {}
-    names = [n for n in (real_org(row.get("organizer")), real_org(stated.get("name")))
+    host = aggregators.host_of(page_url(row) or "")
+    names = [n for n in (real_org(row.get("organizer"), host), real_org(stated.get("name"), host))
              if n and not ps._looks_like_hostname(n)]
     return names[0] if names else None
 

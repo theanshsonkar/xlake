@@ -21,7 +21,8 @@ the official page, the organisation name or the logo host:
   * ``platform_only``: every link is a platform (or aggregator) link and at least one is a
     platform: no official source, not served (reason ``platform_only``).
   * ``withheld_reason``: the one answer for both rules (``RULE_WITHHELD_REASONS``).
-  * ``is_unofficial_org``: an organisation name that is an aggregator or a platform host.
+  * ``is_unofficial_org``: an organisation name that is an aggregator or a platform host (an aggregator's own
+    name is an organiser only on its organiser-run hosts, ``ORGANISER_RUN_OWNERS``).
 
 ATS hosts (Greenhouse, Lever, Ashby, Workday, Keka, ...) are the employer's own application
 system and are never aggregators or platforms.
@@ -29,7 +30,7 @@ system and are never aggregators or platforms.
 from __future__ import annotations
 
 import re
-from typing import Any, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urlparse
 
 AGGREGATOR_HOSTS: Tuple[str, ...] = (
@@ -87,8 +88,15 @@ PLATFORM_HOSTS: Tuple[str, ...] = (
     "grantinterface.com",                       # Foundant GLM
 )
 
-# Programmes run by the listing site itself: its own page is the official one.
-ORGANISER_RUN_HOSTS: Tuple[str, ...] = ("fellowship.mlh.io", "ghw.mlh.io", "fellowship.mlh.com", "ghw.mlh.com")
+# Programmes run by the listing site itself: its own page is the official one, and the host's owner (by any of
+# its names here) is their organiser. Anywhere else the same name stays an aggregator name: a hackathon merely
+# listed on mlh.io is never MLH's (``is_unofficial_org(name, host)``).
+_MLH_NAMES: Tuple[str, ...] = ("mlh", "major league hacking")
+ORGANISER_RUN_OWNERS: Dict[str, Tuple[str, ...]] = {
+    "fellowship.mlh.io": _MLH_NAMES, "ghw.mlh.io": _MLH_NAMES,
+    "fellowship.mlh.com": _MLH_NAMES, "ghw.mlh.com": _MLH_NAMES,
+}
+ORGANISER_RUN_HOSTS: Tuple[str, ...] = tuple(ORGANISER_RUN_OWNERS)
 
 AGGREGATOR_NAMES = frozenset({
     "unstop", "internshala", "devpost", "linkedin", "naukri", "indeed", "glassdoor",
@@ -158,16 +166,32 @@ def is_aggregator_url(url: Any) -> bool:
     return is_aggregator_host(host_of(url))
 
 
+def _name_key(name: Any) -> str:
+    return re.sub(r"[^a-z0-9 ]+", "", str(name or "").lower()).strip()
+
+
 def is_aggregator_name(name: Any) -> bool:
     """True when an organisation name is an aggregator / job board (``Unstop``, ``Major League Hacking``)."""
-    key = re.sub(r"[^a-z0-9 ]+", "", str(name or "").lower()).strip()
+    key = _name_key(name)
     return bool(key) and key in AGGREGATOR_NAMES
 
 
-def is_unofficial_org(name: Any) -> bool:
+def owns_host(name: Any, host: Any) -> bool:
+    """``name`` is the owner of organiser-run ``host`` (or of the organiser-run host a URL is on):
+    "Major League Hacking" on ``fellowship.mlh.com``. False on every other host."""
+    host = host_of(host)
+    key = _name_key(name)
+    return bool(key and host) and any(
+        key in names for h, names in ORGANISER_RUN_OWNERS.items() if host == h or host.endswith("." + h))
+
+
+def is_unofficial_org(name: Any, host: Any = "") -> bool:
     """An organisation name that is an aggregator / job board, or just a platform host
-    (``montana.academicworks.com``): never shown as the organiser."""
-    return is_aggregator_name(name) or is_platform_host(name)
+    (``montana.academicworks.com``): never shown as the organiser. ``host`` is the official page's host (or
+    URL) of the row being named: on an organiser-run host its owner's name is the organiser (``owns_host``)."""
+    if is_platform_host(name):
+        return True
+    return is_aggregator_name(name) and not owns_host(name, host)
 
 
 def row_links(row: dict) -> List[str]:

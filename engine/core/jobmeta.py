@@ -414,11 +414,12 @@ def is_board_key(name) -> bool:
     return "." in host and is_ats_host(host)
 
 
-def real_company(name) -> str:
+def real_company(name, host: str = "") -> str:
     """The employer name, or '' when empty, a job board/aggregator, just an application-platform host, or a
-    board key / ATS host (``is_board_key``)."""
+    board key / ATS host (``is_board_key``). ``host``: the row's official page host or URL (an aggregator's own
+    name stands on its organiser-run hosts, ``aggregators.is_unofficial_org``)."""
     name = str(name or "").strip()
-    if not name or aggregators.is_unofficial_org(name) or is_board_key(name):
+    if not name or aggregators.is_unofficial_org(name, host) or is_board_key(name):
         return ""
     return name
 

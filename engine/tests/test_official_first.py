@@ -66,6 +66,22 @@ class HostRuleTests(unittest.TestCase):
         self.assertFalse(A.is_aggregator_name("Cogniza"))
         self.assertEqual(jobmeta.real_company("Devfolio"), "")
 
+    def test_owner_name_stands_only_on_its_organiser_run_hosts(self):
+        for host in A.ORGANISER_RUN_HOSTS:  # every organiser-run host behaves the same way
+            for name in A.ORGANISER_RUN_OWNERS[host]:
+                self.assertTrue(A.owns_host(name, host), (name, host))
+                self.assertFalse(A.is_unofficial_org(name, host), (name, host))
+                self.assertFalse(A.is_unofficial_org(name, "https://{}/programs/x".format(host)), (name, host))
+        self.assertEqual(jobmeta.real_company("Major League Hacking", "fellowship.mlh.com"), "Major League Hacking")
+        # the same name anywhere else is still an aggregator: its listing site, a third party's event page, none
+        for host in ("mlh.io", "mlh.com", "https://mlh.io/seasons/2027/events", "hackthenorth.com", ""):
+            self.assertTrue(A.is_unofficial_org("Major League Hacking", host), host)
+            self.assertEqual(jobmeta.real_company("MLH", host), "", host)
+        # an organiser-run host never lends its standing to another aggregator name or a platform host
+        self.assertTrue(A.is_unofficial_org("Devpost", "fellowship.mlh.io"))
+        self.assertTrue(A.is_unofficial_org("montana.academicworks.com", "fellowship.mlh.io"))
+        self.assertFalse(A.owns_host("Cogniza", "fellowship.mlh.io"))
+
 
 class OfficialFirstTests(unittest.TestCase):
     def test_official_links_kept(self):

@@ -65,6 +65,10 @@ class AcceptTest(unittest.TestCase):
     def test_aggregator_rejected(self):
         self.assertIsNone(on.accept("Unstop", "unstop.com"))
         self.assertIsNone(on.accept("Devpost", "devpost.com"))
+        self.assertIsNone(on.accept("Major League Hacking", "mlh.io"))  # MLH's listing site
+
+    def test_owner_named_on_its_organiser_run_host(self):
+        self.assertEqual(on.accept("Major League Hacking", "fellowship.mlh.com"), "Major League Hacking")
 
     def test_hostname_and_sentence_rejected(self):
         self.assertIsNone(on.accept("krellinst.org", "krellinst.org"))
