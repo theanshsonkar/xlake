@@ -1443,5 +1443,200 @@
   "check_cadence": "weekly",
   "source_kind": "official",
   "region_hint": "India"
+ },
+ {
+  "source_id": "startup-founders-inc-residency",
+  "programme_id": "startup-founders-inc-residency",
+  "programme_name": "Founders, Inc. Residency",
+  "organizer": "Founders, Inc.",
+  "official_url": "https://f.inc/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-plug-and-play-accelerator-programs",
+  "programme_id": "startup-plug-and-play-accelerator-programs",
+  "programme_name": "Plug and Play Accelerator Programs",
+  "organizer": "Plug and Play",
+  "official_url": "https://www.plugandplaytechcenter.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-capital-factory-accelerator",
+  "programme_id": "startup-capital-factory-accelerator",
+  "programme_name": "Capital Factory Accelerator",
+  "organizer": "Capital Factory",
+  "official_url": "https://www.capitalfactory.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-iventure-accelerator",
+  "programme_id": "startup-iventure-accelerator",
+  "programme_name": "iVenture Accelerator",
+  "organizer": "University of Illinois Gies College of Business",
+  "official_url": "https://iventure.illinois.edu/apply",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "startup-iima-ventures-incubation",
+  "programme_id": "startup-iima-ventures-incubation",
+  "programme_name": "IIMA Ventures Incubation",
+  "organizer": "IIM Ahmedabad",
+  "official_url": "https://iimaventures.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-icreate-startup-programmes",
+  "programme_id": "startup-icreate-startup-programmes",
+  "programme_name": "iCreate Startup Programmes",
+  "organizer": "iCreate",
+  "official_url": "https://www.icreate.org.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-villgro-incubation",
+  "programme_id": "startup-villgro-incubation",
+  "programme_name": "Villgro Incubation",
+  "organizer": "Villgro",
+  "official_url": "https://villgro.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-social-alpha-programmes",
+  "programme_id": "startup-social-alpha-programmes",
+  "programme_name": "Social Alpha Programmes",
+  "organizer": "Social Alpha",
+  "official_url": "https://www.socialalpha.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-venture-catalysts-accelerator",
+  "programme_id": "startup-venture-catalysts-accelerator",
+  "programme_name": "Venture Catalysts Accelerator",
+  "organizer": "Venture Catalysts",
+  "official_url": "https://www.venturecatalysts.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-zone-startups-india",
+  "programme_id": "startup-zone-startups-india",
+  "programme_name": "Zone Startups India",
+  "organizer": "Zone Startups",
+  "official_url": "https://zonestartups.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "startup-openai-startup-program",
+  "programme_id": "startup-openai-startup-program",
+  "programme_name": "OpenAI Startup Program",
+  "organizer": "OpenAI",
+  "official_url": "https://openai.com/startups/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-cloudflare-launchpad",
+  "programme_id": "startup-cloudflare-launchpad",
+  "programme_name": "Cloudflare Launchpad",
+  "organizer": "Cloudflare",
+  "official_url": "https://www.cloudflare.com/forstartups/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-seedstars-programmes",
+  "programme_id": "startup-seedstars-programmes",
+  "programme_name": "Seedstars Programmes",
+  "organizer": "Seedstars",
+  "official_url": "https://www.seedstars.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-hello-tomorrow-global-challenge",
+  "programme_id": "startup-hello-tomorrow-global-challenge",
+  "programme_name": "Hello Tomorrow Global Challenge",
+  "organizer": "Hello Tomorrow",
+  "official_url": "https://www.hello-tomorrow.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "startup-owlspark-accelerator",
+  "programme_id": "startup-owlspark-accelerator",
+  "programme_name": "OwlSpark Accelerator",
+  "organizer": "Rice Alliance for Technology and Entrepreneurship",
+  "official_url": "https://alliance.rice.edu/owlspark",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
  }
 ]

@@ -1543,6 +1543,168 @@
     "title"
    ],
    "brand": "ASA"
+  },
+  {
+   "id": "cmu-swartz",
+   "organiser": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+   "category": "startup_founder",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/index.html",
+     "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/index.html"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "swartz-center-for-entrepreneurship/(?:mentorship-and-programs|resources-funding-and-talent)/[a-z0-9-]+/index\\.html$",
+   "url_skip": "advisory|/news|/blog|/people|/team|/about|/contact|/events?/|/alumni|/portfolio|/past|/donate|/give|/faq|/jobs|/careers|/privacy|\\.pdf|/tag/|/category/|/author|/wp-content|/cat/|/feed|mentor/|entrepreneurs-in-residence|family-business|customer-discovery|/venture-builder|cohort|entrepreneurship-space|startup-job",
+   "name": [
+    "title",
+    "h1"
+   ],
+   "brand": "Swartz Center"
+  },
+  {
+   "id": "mit-trust-center",
+   "organiser": "MIT Martin Trust Center for Entrepreneurship",
+   "category": "startup_founder",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://entrepreneurship.mit.edu/accelerator/program/",
+     "https://entrepreneurship.mit.edu/"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "entrepreneurship\\.mit\\.edu/(?:accelerator/program/|mit-fuse/|startmit[a-z-]*/|pitch2match/|pozen-fellowship/)$",
+   "url_skip": "advisory|/news|/blog|/people|/team|/about|/contact|/events?/|/alumni|/portfolio|/past|/donate|/give|/faq|/jobs|/careers|/privacy|\\.pdf|/tag/|/category/|/author|/wp-content|/cat/|/feed",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "MIT"
+  },
+  {
+   "id": "berkeley-skydeck",
+   "organiser": "Berkeley SkyDeck",
+   "category": "startup_founder",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://skydeck.berkeley.edu/program/",
+     "https://skydeck.berkeley.edu/ace"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "skydeck\\.berkeley\\.edu/(?:biohealth-track|ace|intern-scholarship|apply)/?$",
+   "url_skip": "advisory|/news|/blog|/people|/team|/about|/contact|/events?/|/alumni|/portfolio|/past|/donate|/give|/faq|/jobs|/careers|/privacy|\\.pdf|/tag/|/category/|/author|/wp-content|/cat/|/feed",
+   "name": [
+    "title",
+    "h1"
+   ],
+   "brand": "Berkeley SkyDeck"
+  },
+  {
+   "id": "gatech-create-x",
+   "organiser": "Georgia Tech CREATE-X",
+   "category": "startup_founder",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://create-x.gatech.edu/programs-overview",
+     "https://create-x.gatech.edu/launch"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "create-x\\.gatech\\.edu/(?:launch|learn/startup-lab|[a-z-]*startup-launch)[a-z-/]*$",
+   "url_skip": "advisory|/news|/blog|/people|/team|/about|/contact|/events?/|/alumni|/portfolio|/past|/donate|/give|/faq|/jobs|/careers|/privacy|\\.pdf|/tag/|/category/|/author|/wp-content|/cat/|/feed|demo-day|mentorship",
+   "name": [
+    "title",
+    "h1"
+   ],
+   "brand": "CREATE-X"
+  },
+  {
+   "id": "t-hub-programmes",
+   "organiser": "T-Hub",
+   "category": "startup_founder",
+   "region": "India",
+   "listing": {
+    "urls": [
+     "https://www.t-hub.co/programs"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "t-hub\\.co/[a-z0-9-]*(?:program|challenge|hackathon|launchpad|accelerator|bizlabs|incubator|spacetech|fellowship|flashpoint)[a-z0-9-]*$",
+   "url_skip": "advisory|/news|/blog|/people|/team|/about|/contact|/events?/|/alumni|/portfolio|/past|/donate|/give|/faq|/jobs|/careers|/privacy|\\.pdf|/tag/|/category/|/author|/wp-content|/cat/|/feed|/programs$|/corporate|/students-visits|/privacy|/terms|/ecosystem|executive-leadership",
+   "name": [
+    "title",
+    "h1"
+   ],
+   "brand": "T-Hub",
+   "university": false
+  },
+  {
+   "id": "nsrcel-programmes",
+   "organiser": "NSRCEL, IIM Bangalore",
+   "category": "startup_founder",
+   "region": "India",
+   "listing": {
+    "urls": [
+     "https://nsrcel.org/programs/",
+     "https://nsrcel.org/"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "nsrcel\\.org/[a-z0-9-]+/$",
+   "url_skip": "/programs/$|/about|/blog|/news|/events|/contact|/careers|/privacy|/team|/for-incubators|/incubators|/mentor|/alumni|/startups|/gallery|/media|/faq|/feed|/why-|/from-|/what-|/how-|/best-|beyond-borders|industry-innovation|/podcast|/resources|/research|/case-|/publications|/investors",
+   "name": [
+    "title",
+    "h1"
+   ],
+   "brand": "NSRCEL",
+   "university": false
+  },
+  {
+   "id": "cornell-eship-competitions",
+   "organiser": "Cornell Entrepreneurship",
+   "category": "startup_founder",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://eship.cornell.edu/cat/accelerators-incubators/",
+     "https://eship.cornell.edu/cat/competitions/",
+     "https://eship.cornell.edu/cat/funding-fellowships/"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "eship\\.cornell\\.edu/item/[a-z0-9-]+/$",
+   "url_skip": "advisory|/news|/blog|/people|/team|/about|/contact|/events?/|/alumni|/portfolio|/past|/donate|/give|/faq|/jobs|/careers|/privacy|\\.pdf|/tag/|/category/|/author|/wp-content|/cat/|/feed",
+   "name": [
+    "title",
+    "h1"
+   ],
+   "brand": "Cornell"
+  },
+  {
+   "id": "hult-prize",
+   "organiser": "Hult Prize Foundation",
+   "category": "startup_founder",
+   "region": "Global",
+   "listing": {
+    "urls": [
+     "https://www.hultprize.org/"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "hultprize\\.org/(?:competition|register)/?$",
+   "url_skip": "advisory|/news|/blog|/people|/team|/about|/contact|/events?/|/alumni|/portfolio|/past|/donate|/give|/faq|/jobs|/careers|/privacy|\\.pdf|/tag/|/category/|/author|/wp-content|/cat/|/feed",
+   "name": [
+    "title",
+    "h1"
+   ],
+   "brand": "Hult Prize",
+   "university": false
   }
  ]
 }
