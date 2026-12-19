@@ -442,5 +442,115 @@
     "check_cadence": "monthly",
     "source_kind": "official",
     "region_hint": "Global"
+  },
+  {
+    "source_id": "community-mlh-coaches",
+    "programme_id": "community-mlh-coaches",
+    "programme_name": "MLH Coaches",
+    "organizer": "Major League Hacking",
+    "official_url": "https://www.mlh.com/coaches",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-colorstack",
+    "programme_id": "community-colorstack",
+    "programme_name": "ColorStack",
+    "organizer": "ColorStack",
+    "official_url": "https://www.colorstack.org/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-rewriting-the-code-fellowship",
+    "programme_id": "community-rewriting-the-code-fellowship",
+    "programme_name": "Rewriting the Code Fellowship",
+    "organizer": "Rewriting the Code",
+    "official_url": "https://rewritingthecode.org/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-shpe-membership-and-chapters",
+    "programme_id": "community-shpe-membership-and-chapters",
+    "programme_name": "SHPE Membership and Chapters",
+    "organizer": "SHPE",
+    "official_url": "https://shpe.org/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-anitab-org-communities",
+    "programme_id": "community-anitab-org-communities",
+    "programme_name": "AnitaB.org Communities",
+    "organizer": "AnitaB.org",
+    "official_url": "https://anitab.org/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-mozilla-reps",
+    "programme_id": "community-mozilla-reps",
+    "programme_name": "Mozilla Reps",
+    "organizer": "Mozilla",
+    "official_url": "https://community.mozilla.org/en/groups/mozilla-reps/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-streamlit-creators",
+    "programme_id": "community-streamlit-creators",
+    "programme_name": "Streamlit Creators",
+    "organizer": "Streamlit",
+    "official_url": "https://streamlit.io/community",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-ieee-women-in-engineering",
+    "programme_id": "community-ieee-women-in-engineering",
+    "programme_name": "IEEE Women in Engineering",
+    "organizer": "IEEE",
+    "official_url": "https://wie.ieee.org/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "community-code2040",
+    "programme_id": "community-code2040",
+    "programme_name": "Code2040",
+    "organizer": "Code2040",
+    "official_url": "https://www.code2040.org/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "community-dev-color-community",
+    "programme_id": "community-dev-color-community",
+    "programme_name": "/dev/color Community",
+    "organizer": "/dev/color",
+    "official_url": "https://www.devcolor.org/",
+    "allowed_path_hints": [""],
+    "check_cadence": "monthly",
+    "source_kind": "official",
+    "region_hint": "US"
   }
 ]
