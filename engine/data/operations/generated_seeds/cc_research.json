@@ -1,6 +1,55 @@
 [
  {
   "allowed_path_hints": [
+   "about/administrative-offices/registrar/visiting-student.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://www.aamu.edu/about/administrative-offices/registrar/visiting-student.html",
+  "organizer": "Alabama A&M University",
+  "programme_id": "research-cc-aamu-edu-2e450b06",
+  "programme_name": "Visiting Student Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-aamu-edu-2e450b06",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "scholarships/gene-susan-lucas-undergraduate-research-fund"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://academics.sa.ucsb.edu/scholarships/gene-susan-lucas-undergraduate-research-fund",
+  "organizer": "ucsb.edu",
+  "programme_id": "research-cc-academics-sa-ucsb-edu-d797cf28",
+  "programme_name": "Gene & Susan Lucas Undergraduate Research Fund",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-academics-sa-ucsb-edu-d797cf28",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "study/summer-and-winter-research-programs"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://acweb.uq.edu.au/study/summer-and-winter-research-programs",
+  "organizer": "University of Queensland",
+  "programme_id": "research-cc-acweb-uq-edu-au-f14b3b27",
+  "programme_name": "Summer and Winter Research Programs",
+  "region_hint": "Australia",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-acweb-uq-edu-au-f14b3b27",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "rna/bioinformatics-research-program"
   ],
   "check_cadence": "monthly",
@@ -18,6 +67,40 @@
  },
  {
   "allowed_path_hints": [
+   "program-review-development/institutional-research-program-review-data"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://assessment.d.umn.edu/program-review-development/institutional-research-program-review-data",
+  "organizer": "Assessment, Improvement, & Review",
+  "programme_id": "research-cc-assessment-d-umn-edu-f1d59738",
+  "programme_name": "Institutional Research Program Review Data",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-assessment-d-umn-edu-f1d59738",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "study/international/summer-research/engineering"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://www.birmingham.ac.uk/study/international/summer-research/engineering",
+  "organizer": "University of Birmingham",
+  "programme_id": "research-cc-birmingham-ac-uk-1c6446ae",
+  "programme_name": "Summer research in School of Engineering",
+  "region_hint": "UK",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-birmingham-ac-uk-1c6446ae",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
    "academics/undergraduate-research-opportunities/stem-scholars-program"
   ],
   "check_cadence": "monthly",
@@ -30,6 +113,40 @@
   "region_hint": "US",
   "seed_origin": "common_crawl",
   "source_id": "cc-research-bucknell-edu-fd0e7632",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "academics/departments/engineering-education/protege-undergraduate-research-program.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://www.ceas.uc.edu/academics/departments/engineering-education/protege-undergraduate-research-program.html",
+  "organizer": "University of Cincinnati",
+  "programme_id": "research-cc-ceas-uc-edu-098ffcf6",
+  "programme_name": "Protege Undergraduate Research Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-ceas-uc-edu-098ffcf6",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "research/edwards-summer-undergraduate-research-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://circ.eng.uci.edu/research/edwards-summer-undergraduate-research-program/",
+  "organizer": "Cardiovascular Innovation and Research Center",
+  "programme_id": "research-cc-circ-eng-uci-edu-d3452fd2",
+  "programme_name": "Edwards Summer Undergraduate Research Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-circ-eng-uci-edu-d3452fd2",
   "source_kind": "official",
   "tech_ok": true
  },
@@ -86,6 +203,159 @@
  },
  {
   "allowed_path_hints": [
+   "elwha-undergraduate-summer-research-award"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://cse.wwu.edu/elwha-undergraduate-summer-research-award",
+  "organizer": "Western Washington University",
+  "programme_id": "research-cc-cse-wwu-edu-c6c474f8",
+  "programme_name": "Elwha Undergraduate Summer Research Award",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-cse-wwu-edu-c6c474f8",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "pk-20-students/stem-research-experience-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://cstem.charlotte.edu/pk-20-students/stem-research-experience-program/",
+  "organizer": "Center for Science, Technology, Engineering and Mathematics (STEM) Education",
+  "programme_id": "research-cc-cstem-charlotte-edu-ac4eb764",
+  "programme_name": "High School STEM Research Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-cstem-charlotte-edu-ac4eb764",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "programs-and-degrees/areas-of-study/math-and-natural-sciences/biology/undergraduate-research"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://www.edmonds.edu/programs-and-degrees/areas-of-study/math-and-natural-sciences/biology/undergraduate-research/",
+  "organizer": "Edmonds College",
+  "programme_id": "research-cc-edmonds-edu-5b8e2a72",
+  "programme_name": "Biology Undergraduate Research",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-edmonds-edu-5b8e2a72",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "program/research/funded-summer-research-project-scientific-data-exploration"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://empac.rpi.edu/program/research/funded-summer-research-project-scientific-data-exploration",
+  "organizer": "Experimental Media and Performing Arts Center (EMPAC)",
+  "programme_id": "research-cc-empac-rpi-edu-844268a2",
+  "programme_name": "Funded Summer Research Project in Scientific Data Exploration",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-empac-rpi-edu-844268a2",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "undergraduate-research-immersion-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://eng.umd.edu/undergraduate-research-immersion-program",
+  "organizer": "A. James Clark School of Engineering, University of Maryland",
+  "programme_id": "research-cc-eng-umd-edu-340a0832",
+  "programme_name": "Undergraduate Research Immersion Program @ENGR",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-eng-umd-edu-340a0832",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "research/student-research/undergraduate-summer-research-program/thompson-bartlett-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://engineering.nyu.edu/research/student-research/undergraduate-summer-research-program/thompson-bartlett-fellowship",
+  "organizer": "NYU Tandon School of Engineering",
+  "programme_id": "research-cc-engineering-nyu-edu-474a1f4d",
+  "programme_name": "Thompson Bartlett Fellowship",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-engineering-nyu-edu-474a1f4d",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "research/prep-research-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://engineering.ucdenver.edu/research/prep-research-program",
+  "organizer": "ucdenver.edu",
+  "programme_id": "research-cc-engineering-ucdenver-edu-a91de833",
+  "programme_name": "PREP: Professional Research Experience Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-engineering-ucdenver-edu-a91de833",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "academics/undergraduate-research/WUSEF.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://engineering.washu.edu/academics/undergraduate-research/WUSEF.html",
+  "organizer": "WashU McKelvey School of Engineering",
+  "programme_id": "research-cc-engineering-washu-edu-787e2515",
+  "programme_name": "Summer Engineering Fellowship Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-engineering-washu-edu-787e2515",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "opportunities/cornell-engineering-undergraduate-international-summer-research-grant"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://experience.cornell.edu/opportunities/cornell-engineering-undergraduate-international-summer-research-grant",
+  "organizer": "cornell.edu",
+  "programme_id": "research-cc-experience-cornell-edu-58f16c52",
+  "programme_name": "Cornell Engineering Undergraduate International Summer Research Grant",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-experience-cornell-edu-58f16c52",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
    "study-with-us/our-degrees/postgraduate-research-and-cdts/undergraduate-research-experience-scheme"
   ],
   "check_cadence": "monthly",
@@ -103,6 +373,40 @@
  },
  {
   "allowed_path_hints": [
+   "colleges-schools-research/math-science/programs-and-opportunities/ires-summer-biology-research-program-japan"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://inside.montclair.edu/colleges-schools-research/math-science/programs-and-opportunities/ires-summer-biology-research-program-japan",
+  "organizer": "montclair.edu",
+  "programme_id": "research-cc-inside-montclair-edu-a8884c70",
+  "programme_name": "IRES: Summer Biology Research Program in Japan",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-inside-montclair-edu-a8884c70",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "undergraduate-research"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://math.cornell.edu/undergraduate-research",
+  "organizer": "Department of Mathematics",
+  "programme_id": "research-cc-math-cornell-edu-693f5641",
+  "programme_name": "Mathematics undergraduate research programs, REU and SPUR",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-math-cornell-edu-693f5641",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
    "eee/admissions/programmes/graduate-programmes/non-graduating-research-programme"
   ],
   "check_cadence": "monthly",
@@ -115,6 +419,74 @@
   "region_hint": "Asia",
   "seed_origin": "common_crawl",
   "source_id": "cc-research-ntu-edu-sg-b680fd9e",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "summer-research-in-physical-engineering-biology"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology",
+  "organizer": "yale.edu",
+  "programme_id": "research-cc-physics-engineering-biology-yale-edu-1a14eacd",
+  "programme_name": "Summer Research in Physical & Engineering Biology",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-physics-engineering-biology-yale-edu-1a14eacd",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "programs/innovative-macromolecular-polymer-research-experience-san-sebastian-impress/impress-projects"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://reu.eng.ua.edu/programs/innovative-macromolecular-polymer-research-experience-san-sebastian-impress/impress-projects/",
+  "organizer": "The University of Alabama",
+  "programme_id": "research-cc-reu-eng-ua-edu-7a30aabe",
+  "programme_name": "Research Experience for Undergraduates",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-reu-eng-ua-edu-7a30aabe",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "engineering/research/undergraduate-research-incentive-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://www.umassd.edu/engineering/research/undergraduate-research-incentive-program/",
+  "organizer": "College of Engineering",
+  "programme_id": "research-cc-umassd-edu-1aff2076",
+  "programme_name": "Undergraduate Research Incentive Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-umassd-edu-1aff2076",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "stem-outreach/smart-high-school-research-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://usm.maine.edu/stem-outreach/smart-high-school-research-program/",
+  "organizer": "maine.edu",
+  "programme_id": "research-cc-usm-maine-edu-98c2790e",
+  "programme_name": "Maine-SMART High School Research Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-research-usm-maine-edu-98c2790e",
   "source_kind": "official",
   "tech_ok": true
  }

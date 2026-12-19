@@ -1,6 +1,72 @@
 [
  {
   "allowed_path_hints": [
+   "programs/RTA-Summer-Internship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://360.lehigh.edu/programs/RTA-Summer-Internship",
+  "organizer": "Lehigh360",
+  "programme_id": "internship_programmes-cc-360-lehigh-edu-f9b1d865",
+  "programme_name": "Research Translation AcceLUrator Summer Internship",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-360-lehigh-edu-f9b1d865",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academics/summer-internship-supplementary-grants"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://aaas.stanford.edu/academics/summer-internship-supplementary-grants",
+  "organizer": "Department of African & African American Studies",
+  "programme_id": "internship_programmes-cc-aaas-stanford-edu-cc73c7b5",
+  "programme_name": "Summer Internship Supplementary Grants",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-aaas-stanford-edu-cc73c7b5",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "scholarships-opportunities/stem-beyond-summer-internship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://calteach.berkeley.edu/scholarships-opportunities/stem-beyond-summer-internship",
+  "organizer": "berkeley.edu",
+  "programme_id": "internship_programmes-cc-calteach-berkeley-edu-8fdbe42c",
+  "programme_name": "STEM Beyond Summer Internship",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-calteach-berkeley-edu-8fdbe42c",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "develop-a-quality-internship-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://career.engineering.asu.edu/develop-a-quality-internship-program/",
+  "organizer": "Career Center",
+  "programme_id": "internship_programmes-cc-career-engineering-asu-edu-b5b5205b",
+  "programme_name": "Develop A Quality Internship Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-career-engineering-asu-edu-b5b5205b",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
    "projects/computer-science-high-school-internship-program"
   ],
   "check_cadence": "monthly",
@@ -52,6 +118,40 @@
  },
  {
   "allowed_path_hints": [
+   "cfde-summer-internship-at-unm"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://datascience.unm.edu/cfde-summer-internship-at-unm/",
+  "organizer": "unm.edu",
+  "programme_id": "internship_programmes-cc-datascience-unm-edu-b55a4997",
+  "programme_name": "CFDE Summer Internship at UNM",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-datascience-unm-edu-b55a4997",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "programs/internshipprogramelec2991"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://ece.hkust.edu.hk/programs/internshipprogramelec2991",
+  "organizer": "DEPARTMENT OF ELECTRONIC & COMPUTER ENGINEERING",
+  "programme_id": "internship_programmes-cc-ece-hkust-edu-hk-b9509c69",
+  "programme_name": "Internship Program",
+  "region_hint": "Asia",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-ece-hkust-edu-hk-b9509c69",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
    "undergraduate/programs-and-partnerships/center-for-experiential-learning/internships-and-co-ops/internship-programs"
   ],
   "check_cadence": "monthly",
@@ -81,6 +181,23 @@
   "region_hint": "US",
   "seed_origin": "common_crawl",
   "source_id": "cc-internship_programmes-engineering-uic-edu-524be6fc",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "research/administration/technology-development/internship-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://www.fau.edu/research/administration/technology-development/internship-program/",
+  "organizer": "Florida Atlantic University",
+  "programme_id": "internship_programmes-cc-fau-edu-b9d75cb2",
+  "programme_name": "Office of Technology Development Internship Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-fau-edu-b9d75cb2",
   "source_kind": "official",
   "tech_ok": true
  },
@@ -132,6 +249,23 @@
   "region_hint": "Asia",
   "seed_origin": "common_crawl",
   "source_id": "cc-internship_programmes-tp-edu-sg-a6d84a2c",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "college-of-technology/machining-internship-program.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://www.vinu.edu/college-of-technology/machining-internship-program.html",
+  "organizer": "Vincennes University",
+  "programme_id": "internship_programmes-cc-vinu-edu-8b712ace",
+  "programme_name": "Machining Internship Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-internship_programmes-vinu-edu-8b712ace",
   "source_kind": "official",
   "tech_ok": true
  }

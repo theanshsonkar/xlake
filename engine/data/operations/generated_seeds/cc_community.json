@@ -1,0 +1,119 @@
+[
+ {
+  "allowed_path_hints": [
+   "campus-life/become-a-leader/student-ambassador"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://www.aacc.edu/campus-life/become-a-leader/student-ambassador/",
+  "organizer": "Anne Arundel Community College",
+  "programme_id": "community-cc-aacc-edu-c50070cb",
+  "programme_name": "Student Ambassador",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-community-aacc-edu-c50070cb",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "student-ambassador-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://ais.hkust.edu.hk/student-ambassador-program",
+  "organizer": "Academy of Interdisciplinary Studies",
+  "programme_id": "community-cc-ais-hkust-edu-hk-ea06003a",
+  "programme_name": "Student Ambassador Program",
+  "region_hint": "Asia",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-community-ais-hkust-edu-hk-ea06003a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "csme-other/stem-ambassador-program-opportunity"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://www.csme.utah.edu/csme-other/stem-ambassador-program-opportunity/",
+  "organizer": "Center for Science and Mathematics Education",
+  "programme_id": "community-cc-csme-utah-edu-0ff28829",
+  "programme_name": "STEM Ambassador Program opportunity",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-community-csme-utah-edu-0ff28829",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "student-services/coe-student-ambassadors/ambassador-protocol"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://education.ufl.edu/student-services/coe-student-ambassadors/ambassador-protocol/",
+  "organizer": "Student Services",
+  "programme_id": "community-cc-education-ufl-edu-2ccabb1c",
+  "programme_name": "Ambassador Protocol",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-community-education-ufl-edu-2ccabb1c",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "math-grad-student-ambassadors"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://mathdept.ucr.edu/math-grad-student-ambassadors",
+  "organizer": "Department of Mathematics",
+  "programme_id": "community-cc-mathdept-ucr-edu-892e46c5",
+  "programme_name": "Math Grad Student Ambassadors",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-community-mathdept-ucr-edu-892e46c5",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "graduate/specialized-masters/ms-business-technology-and-artificial-intelligence/student-experience/student-ambassadors"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-technology-and-artificial-intelligence/student-experience/student-ambassadors/",
+  "organizer": "McCombs School of Business",
+  "programme_id": "community-cc-mccombs-utexas-edu-97f4f62f",
+  "programme_name": "MS Business Technology and AI: Student Ambassadors",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-community-mccombs-utexas-edu-97f4f62f",
+  "source_kind": "official",
+  "tech_ok": true
+ },
+ {
+  "allowed_path_hints": [
+   "multilingual-ambassador-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "common_crawl:CC-MAIN-2026-51",
+  "first_seen": "2026-12-19",
+  "official_url": "https://soe.vcu.edu/multilingual-ambassador-program/",
+  "organizer": "Virginia Commonwealth University",
+  "programme_id": "community-cc-soe-vcu-edu-1764e88d",
+  "programme_name": "Multilingual Ambassador Program",
+  "region_hint": "US",
+  "seed_origin": "common_crawl",
+  "source_id": "cc-community-soe-vcu-edu-1764e88d",
+  "source_kind": "official",
+  "tech_ok": true
+ }
+]
