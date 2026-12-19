@@ -2632,6 +2632,18 @@
    "state": "no_name",
    "url": "https://imcbio.unistra.fr/"
   },
+  "impa.br": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "name": "IMPA",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://impa.br/"
+  },
   "imperial.ac.uk": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2647,12 +2659,115 @@
    "state": "named",
    "url": "https://www.imperial.ac.uk/"
   },
+  "imprs-aps.mpg.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://imprs-aps.mpg.de/"
+  },
+  "imprs-astro.mpg.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 171,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.imprs-astro.mpg.de/sites/default/files/imprs_logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.imprs-astro.mpg.de/"
+  },
+  "imprs-cms.mpg.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://imprs-cms.mpg.de/"
+  },
+  "imprs-cpqm.mpg.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://imprs-cpqm.mpg.de/"
+  },
+  "imprs-hd.mpg.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://imprs-hd.mpg.de/"
+  },
   "imprs-ls.opencampus.net": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://imprs-ls.opencampus.net/"
+  },
+  "imprs-phds.mpg.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://imprs-phds.mpg.de/"
+  },
+  "imprs-pks.mpg.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://imprs-pks.mpg.de/"
+  },
+  "imprs-quantum.mpg.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://imprs-quantum.mpg.de/"
+  },
+  "imprs-stns.mpg.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://imprs-stns.mpg.de/"
+  },
+  "imprs-trust.mpg.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.imprs-trust.mpg.de/files/2017/08/cropped-minerva-Converted-1-180x180.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.imprs-trust.mpg.de/"
+  },
+  "imprs.is.mpg.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://imprs.is.mpg.de/apple-touch-icon.png": "unreadable",
+     "https://imprs.is.mpg.de/favicon.ico": "unreadable"
+    },
+    "state": "failed"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://imprs.is.mpg.de/"
+  },
+  "imprs.mpi-cbg.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://imprs.mpi-cbg.de/"
   },
   "impulsengonetwork.org": {
    "checked_at": "2026-12-19",
@@ -2669,6 +2784,21 @@
    "state": "named",
    "url": "https://impulsengonetwork.org/"
   },
+  "in.nau.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://core.cdn.nau.edu/nauthemes/assets/favicons/external/favicon.svg"
+   },
+   "name": "NAU In-Site Network",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://in.nau.edu/"
+  },
   "inde.campusfrance.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2683,6 +2813,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.inde.campusfrance.org/"
+  },
+  "indiafellow.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://indiafellow.org/"
+  },
+  "indicorps.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://indicorps.org/"
   },
   "inf.ethz.ch": {
    "checked_at": "2026-12-18",
@@ -2711,6 +2855,50 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.institutfrancais.at/"
+  },
+  "institutfrancais.sk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 396,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://institutfrancais.sk/wp-content/themes/visibility/img/institutfrancais-logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://institutfrancais.sk/"
+  },
+  "intelligent-earth.ox.ac.uk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://intelligent-earth.ox.ac.uk/modules/custom/oxfcms/oxfcms_layouts/components/oxfcms_layout_header_basic/img/university_crest/oxlogo-sq-border.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://intelligent-earth.ox.ac.uk/"
+  },
+  "ire.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 368,
+    "rejected": {
+     "https://www.ire.org/apple-touch-icon.png": "http_404"
+    },
+    "source": "favicon_default",
+    "state": "crisp",
+    "url": "https://www.ire.org/favicon.ico"
+   },
+   "name": "Investigative Reporters and Editors",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ire.org/"
   },
   "itri.org.tw": {
    "fail_count": 2,
