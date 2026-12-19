@@ -1319,6 +1319,115 @@
     "h1",
     "title"
    ]
+  },
+  {
+   "id": "ukri-fellowships",
+   "organiser": "UK Research and Innovation",
+   "category": "fellowships",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.ukri.org/opportunity/page/{page}/?filter_funding_type%5B%5D=18&filter_status%5B%5D=open&filter_status%5B%5D=upcoming&filter_submitted=true"
+    ]
+   },
+   "link": "href=\"(?P<url>https://www\\.ukri\\.org/opportunity/[a-z0-9-]+/)\"[^>]*>(?P<name>[^<]+)<",
+   "name": [
+    "link",
+    "h1",
+    "title"
+   ],
+   "url_skip": "/opportunity/(?:page|feed)/",
+   "brand": "UKRI"
+  },
+  {
+   "id": "cfr-fellowships",
+   "organiser": "Council on Foreign Relations",
+   "category": "fellowships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.cfr.org/fellowships"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.cfr\\.org)?/fellowships/[a-z0-9-]+)\"",
+   "name": [
+    "h1",
+    "title",
+    "link"
+   ]
+  },
+  {
+   "id": "aas-fellowships",
+   "organiser": "American Antiquarian Society",
+   "category": "fellowships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.americanantiquarian.org/fellowships"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.americanantiquarian\\.org)?/(?:4-12-month-residential|1-2-month-residential|3-month-virtual|academic-research-fellowships|fellowships-creative-and-performing-artists-and-writers|center-historic-american-visual-culture-chavic)/[a-z0-9-]+)\"",
+   "name": [
+    "h1",
+    "title",
+    "link"
+   ],
+   "url_skip": "/fellowship-opportunities$"
+  },
+  {
+   "id": "newberry-fellowships",
+   "organiser": "Newberry Library",
+   "category": "fellowships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.newberry.org/research/fellowships"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.newberry\\.org)?/research/fellowships/[a-z0-9-]+)\"",
+   "name": [
+    "h1",
+    "title",
+    "link"
+   ],
+   "url_skip": "/(?:how-to-apply|faq|awarded-fellowships)$"
+  },
+  {
+   "id": "hagley-fellowships",
+   "organiser": "Hagley Museum and Library",
+   "category": "fellowships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.hagley.org/research/grants-fellowships"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.hagley\\.org)?/(?:research/grants-fellowships/[a-z0-9-]+|[a-z0-9-]*(?:fellowships?|grants)[a-z0-9-]*))\"",
+   "name": [
+    "h1",
+    "title",
+    "link"
+   ],
+   "url_skip": "application|past-grant|/research/grants-fellowships$"
+  },
+  {
+   "id": "amgen-scholars-hosts",
+   "organiser": "Amgen Scholars Program",
+   "category": "research",
+   "region": "Global",
+   "listing": {
+    "urls": [
+     "https://amgenscholars.com/"
+    ]
+   },
+   "link": "href=\"(?P<url>https://amgenscholars\\.com/university/[a-z0-9-]+/)\"",
+   "name": [
+    "h1",
+    "title",
+    "link"
+   ],
+   "university": false,
+   "brand": "Amgen Scholars"
   }
  ]
 }
