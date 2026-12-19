@@ -39,6 +39,15 @@ class TestNormalizeCompanyDomain(unittest.TestCase):
         ):
             self.assertIsNone(resolve.normalize_company_domain(value))
 
+    def test_eightfold_token_takes_the_domain_the_page_links(self):
+        link = '<a href="https://ngc.eightfold.ai/careers?domain=ngc.com&amp;x=1">Jobs</a>'
+        self.assertEqual(resolve._scan(link, "https://www.northropgrumman.com/careers",
+                                       "northropgrumman.com")[:2], ("eightfold", "ngc|ngc.com"))
+        # No domain on the link: the company's own domain, as before.
+        self.assertEqual(resolve._scan('<a href="https://acme.eightfold.ai/careers">Jobs</a>',
+                                       "https://acme.com/careers", "acme.com")[:2],
+                         ("eightfold", "acme|acme.com"))
+
     def test_real_domain_passes_without_stripping_jobs_or_careers(self):
         self.assertEqual(
             resolve.normalize_company_domain("https://careers.example.com/jobs"),

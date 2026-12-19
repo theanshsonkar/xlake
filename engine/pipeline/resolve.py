@@ -472,7 +472,13 @@ def _scan(text: str, final_url: str, eightfold_domain: str = "",
                 # the caller rather than guessed from the tenant name — Nvidia's
                 # tenant is "nvidia" and its domain is "nvidia.com", but that
                 # coincidence does not hold in general.
-                token = "{}|{}".format(token, eightfold_domain or (token + ".com"))
+                # A link on the page that names the board's own domain beats both
+                # (Northrop Grumman: tenant "ngc", site domain "ngc.com", company
+                # domain northropgrumman.com).
+                own = re.search(r"{}\.eightfold\.ai/[^\s\"'<>]*?[?&]domain=([a-zA-Z0-9.-]+)".format(
+                    re.escape(token)), haystack.replace("&amp;", "&"))
+                token = "{}|{}".format(token, own.group(1).lower() if own else
+                                       (eightfold_domain or (token + ".com")))
             return platform, token, m.group(0)[:160]
 
     # SuccessFactors last: its signal is an asset host rather than a board URL,
