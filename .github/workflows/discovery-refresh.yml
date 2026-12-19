@@ -3,6 +3,8 @@ name: discovery-refresh
 # Board discovery. Daily (03:43 UTC) and on demand.
 #   1. refresh board names;
 #   2. refresh Common Crawl leads (cached per month, polite delays in core.discovery);
+#   2b. blocked Workday boards: find each employer's own careers site (pipeline.blocked_fronts: a rotating
+#      window of employers a day; official evidence only, never around a block) and feed it to step 3;
 #   3. admit crawler-found boards (s3://$BUCKET/lake/crawler/runs/*/boards.jsonl.gz, last 14 days)
 #      plus Common Crawl candidates through the SAME pipeline.admit_boards checks:
 #      verified live, tech early-career role required (an intern/entry posting in a tech role family), agency/outlier review, capped per run.
@@ -41,6 +43,10 @@ on:
         description: "Admission: wall-clock seconds per platform (blank = 270); the rest are deferred to the next run"
         required: false
         default: ""
+      blocked_fronts_limit:
+        description: "Blocked Workday boards: employers whose careers site is looked for per run (blank = 40, 0 = skip). Reads only; the admission mode above (dry | write) decides whether anything is admitted"
+        required: false
+        default: ""
 
 concurrency:
   group: discovery-refresh-${{ github.ref }}
@@ -52,10 +58,10 @@ permissions:
 jobs:
   refresh-names:
     runs-on: ubuntu-latest
-    # Steps have their own limits (names 15 + leads 45 + company lists 60 + admit 60
+    # Steps have their own limits (names 15 + leads 45 + company lists 60 + blocked careers sites 40 + admit 60
     # minutes in the worst case), so the job limit sits above their sum: a cancelled
     # job loses every result, a step that ends on its budget keeps them.
-    timeout-minutes: 190
+    timeout-minutes: 235
     defaults:
       run:
         working-directory: engine
@@ -147,6 +153,33 @@ jobs:
               || { echo "::warning::company-list discovery failed for $R"; : > "out/company-boards-$R.jsonl"; }
           done
 
+      - name: Blocked Workday boards -> the employer's own careers site
+        if: ${{ github.event.inputs.admit_crawler_boards != 'off' && github.event.inputs.blocked_fronts_limit != '0' }}
+        timeout-minutes: 40
+        # Discovery only: reads each employer's own careers page (robots.txt, per-host delays, honest
+        # user agent) and writes candidates; admission below still needs the site itself to name the
+        # blocked board (or its recorded employer domain) and a clean read. Nothing is read around a block.
+        continue-on-error: true
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+          BF_LIMIT: ${{ github.event.inputs.blocked_fronts_limit || '40' }}
+        run: |
+          mkdir -p out data/lake/shards
+          : > out/blocked-fronts.jsonl
+          # Employer domains the Workday rows themselves carry (a shard read; the first source after the registry).
+          aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/jobs-workday.json" data/lake/shards/jobs-workday.json \
+            || echo "::warning::no jobs-workday shard to read employer domains from"
+          LAKE=""
+          [ -f data/lake/shards/jobs-workday.json ] && LAKE="--lake data/lake/shards/jobs-workday.json"
+          # A rotating window over the blocked employers: a different set each day, all of them in about a week.
+          python3 -u -m pipeline.blocked_fronts --out out/blocked-fronts.jsonl --report out/blocked-fronts-report.json \
+            --limit "$BF_LIMIT" --offset "$(( 10#$(date -u +%j) * BF_LIMIT ))" --max-seconds 1800 $LAKE \
+            || { echo "::warning::blocked-board careers-site discovery failed"; : > out/blocked-fronts.jsonl; }
+          wc -l out/blocked-fronts.jsonl
+
       - name: Admit crawler + Common Crawl boards (same admission checks)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
         env:
@@ -180,10 +213,12 @@ jobs:
           for R in yc india large_employers; do
             [ -f "out/company-boards-$R.jsonl" ] || : > "out/company-boards-$R.jsonl"
           done
+          [ -f out/blocked-fronts.jsonl ] || : > out/blocked-fronts.jsonl
           python3 -u -m pipeline.admit_boards --extra-candidates out/crawler-boards/all.jsonl \
             --extra-candidates out/company-boards-yc.jsonl \
             --extra-candidates out/company-boards-india.jsonl \
             --extra-candidates out/company-boards-large_employers.jsonl \
+            --extra-candidates out/blocked-fronts.jsonl \
             --max-admit "$MAX_ADMIT" --max-checks "$MAX_CHECKS" --check-offset "$OFFSET" \
             --max-seconds-per-platform "$SECONDS_PER_PLATFORM" --platforms "$PLATFORMS" $FLAG
 

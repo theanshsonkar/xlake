@@ -156,7 +156,7 @@ class SearchListingTest(unittest.TestCase):
 
     def test_page_cap_defers_the_rest_without_error(self):
         site = FakeSite(dict(SEARCH_OK))
-        r = run(site, PHENOM_MAX_PAGES=1)
+        r = run(site, PHENOM_MAX_PAGES=1, PHENOM_HARD_MAX_PAGES=1)
         self.assertIsNone(r.error)
         self.assertTrue(r.truncated)
         self.assertEqual(r.count, 2)

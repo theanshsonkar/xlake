@@ -2184,9 +2184,21 @@ PHENOM_SORT = "Most recent"
 # Jobs asked for per search page (about 1 MB of HTML at 100), and search pages
 # per board per run.
 PHENOM_PAGE_SIZE = 100
+# The cap is ours, not the site's: it starts at PHENOM_MAX_PAGES and grows to what a
+# read of the site's count needs (see _phenom_grow_budget), never past the hard ceiling.
 PHENOM_MAX_PAGES = int(os.environ.get("LAKE_PHENOM_MAX_PAGES", "30"))
-# Passes over the search pages when the first returns fewer jobs than totalHits.
+PHENOM_HARD_MAX_PAGES = int(os.environ.get("LAKE_PHENOM_HARD_MAX_PAGES", "200"))
+# Plain passes over the search pages when the first returns fewer jobs than totalHits
+# (a second only when the shortage is small), then the set is split by the site's facets.
 PHENOM_PASSES = 2
+PHENOM_SMALL_SHORTAGE = 3
+PHENOM_PARTITION_DEPTH = 2
+# (facet field, URL filter parameter) a set may be split by, in order of preference.
+PHENOM_PARTITION_FACETS = (("category", "category"), ("city", "qcity"), ("state", "qstate"))
+# Jobs added or removed while a read runs move the site's count; a read is still complete
+# when it moved by at most this (absolute, or fraction of the count, whichever is larger).
+PHENOM_MOVE_ABS = 2
+PHENOM_MOVE_FRACTION = 0.005
 # Sitemap fallback: job pages read per board per run, and child sitemaps followed.
 PHENOM_MAX_JOB_PAGES = int(os.environ.get("LAKE_PHENOM_MAX_JOB_PAGES", "30"))
 PHENOM_MAX_SITEMAPS = 6
@@ -2331,6 +2343,240 @@ def _country_facet(ers: dict) -> Optional[Dict[str, int]]:
     return None
 
 
+@dataclass
+class _PhenomRead:
+    """State of one country read of a Phenom site (all its labels, passes and cells)."""
+    r: BoardResult
+    base: str
+    origin: str
+    locale: str
+    country: str
+    budget: int
+    pages: int = 0
+    passes: int = 1
+    capped: bool = False
+    sized: bool = False
+    seen: set = field(default_factory=set)
+
+
+@dataclass
+class _SetRead:
+    """One filtered result set (the country label, or one facet cell of it)."""
+    status: str = "ok"            # ok | fallback (no server-rendered search) | final (refused) | capped | unfiltered
+    ids: set = field(default_factory=set)
+    first_ers: Optional[dict] = None
+    first_total: Optional[int] = None
+    last_total: Optional[int] = None
+    complete: bool = False
+    cells: int = 0
+
+
+def _phenom_total_steady(first: Optional[int], last: Optional[int]) -> bool:
+    """The site's count did not move during a read, or moved by no more than the
+    tolerance (jobs added or removed while the pages were read)."""
+    if first is None or last is None:
+        return False
+    return abs(last - first) <= max(PHENOM_MOVE_ABS, int(first * PHENOM_MOVE_FRACTION))
+
+
+def _phenom_reached(ids: set, pass_ids: set, first_total: Optional[int],
+                    pass_first: Optional[int], total: Optional[int]) -> bool:
+    """The site's count ``total`` is reached: by the jobs listed over the whole read when
+    the count held (within the tolerance) from the first page of the read to now, or by
+    the jobs of this one pass alone when the count held during the pass. A count that
+    moved in between is never matched against jobs listed under an earlier count."""
+    if total is None:
+        return False
+    return ((len(ids) >= total and _phenom_total_steady(first_total, total))
+            or (len(pass_ids) >= total and _phenom_total_steady(pass_first, total)))
+
+
+def _phenom_page(st: _PhenomRead, filt: List[Tuple[str, str]], offset: int):
+    """One search page of a filtered result set -> (status, search data). status: ok |
+    fallback (the caller may use the sitemap) | final (a refusal or a bad shape: recorded
+    in the result, no other route is tried)."""
+    r = st.r
+    params = list(filt)
+    if offset:
+        params.append(("from", str(offset)))
+    params += [("sortBy", PHENOM_SORT), ("size", str(PHENOM_PAGE_SIZE))]
+    url = "{}?{}".format(st.base, urllib.parse.urlencode(params, quote_via=urllib.parse.quote))
+    status, page, err = _request(url, want_json=False)
+    st.pages += 1
+    r.status = status
+    if err == "robots_disallow" and not r.postings:
+        r.extra["search_robots_disallowed"] = True
+        return "fallback", None
+    if not err and isinstance(page, str):
+        vendor = bot_challenge.detect(page)
+        if vendor:
+            err = "{}_{}".format(bot_challenge.REASON, vendor)
+    if err:
+        # A refusal is final: the site said no, so no other route is tried.
+        r.error = "phenom_search_{}{}".format(
+            err, "_partial_at_{}".format(r.count) if r.postings else "")
+        return "final", None
+    ers = (phenom_ddo(page) or {}).get("eagerLoadRefineSearch")
+    data = ers.get("data") if isinstance(ers, dict) else None
+    if not isinstance(data, dict) or not isinstance(data.get("jobs"), list):
+        if st.pages == 1:
+            r.extra["search_not_server_rendered"] = True
+            return "fallback", None
+        r.error = "phenom_unexpected_shape_partial_at_{}".format(r.count)
+        return "final", None
+    return "ok", ers
+
+
+def _phenom_grow_budget(st: _PhenomRead, total: int, page_len: int) -> None:
+    """The page cap is ours: once the site's count and page length are known, allow what
+    the read needs (a plain pass, a second pass, a partitioned re-read) up to the hard
+    ceiling. Per-request politeness (delays, robots) is unchanged."""
+    if st.sized or total <= 0 or page_len <= 0:
+        return
+    st.sized = True
+    need = -(-total // page_len)
+    st.budget = min(PHENOM_HARD_MAX_PAGES, max(st.budget, st.pages + need * 4 + 10))
+
+
+def _phenom_cells(ers: dict, filt: List[Tuple[str, str]]):
+    """Facets a result set can be partitioned by: [(url param, [(value, jobs)])], the
+    site's own facet counts, biggest cell first. Facets already filtered on are left out."""
+    used = {k for k, _ in filt}
+    data = ers.get("data") if isinstance(ers, dict) else None
+    aggs = {a.get("field"): a.get("value")
+            for a in (data.get("aggregations") if isinstance(data, dict) else None) or []
+            if isinstance(a, dict)}
+    out = []
+    for field_name, param in PHENOM_PARTITION_FACETS:
+        value = aggs.get(field_name)
+        if param in used or not isinstance(value, dict):
+            continue
+        cells = sorted(((str(k), n) for k, n in value.items() if isinstance(n, int) and n > 0),
+                       key=lambda kv: (-kv[1], kv[0]))
+        if len(cells) >= 2:
+            out.append((param, cells))
+    return out
+
+
+def _phenom_read_set(st: _PhenomRead, filt: List[Tuple[str, str]], depth: int = 0,
+                     below: Optional[int] = None) -> _SetRead:
+    """Read one filtered result set completely, or say honestly that it was not.
+
+    The set is COMPLETE when its distinct jobs number at least the site's count and the
+    count did not move during the read beyond the tolerance (jobs added or removed while
+    reading), or, on a site that states no count, when the pages ran to their end. Never
+    "close enough": a count that is not reached is partial.
+
+    Reads: a plain pass over the pages; a second pass when the shortage is small (jobs
+    posted at the same moment swap places across page boundaries, so a page repeats or
+    skips one); otherwise the set is split by the site's own facets (category, city,
+    state) into cells small enough to page without that drift, read the same way, and
+    their union is compared with the count. ``below``: a cell must be smaller than its
+    parent, else the site ignored the filter (status ``unfiltered``)."""
+    r = st.r
+    out = _SetRead()
+    ids = out.ids
+    for pass_no in range(1, PHENOM_PASSES + 1):
+        st.passes = max(st.passes, pass_no)
+        before = len(ids)
+        pass_first = pass_last = None
+        pass_ids = set()
+        off = 0
+        while True:
+            if st.pages >= st.budget:
+                st.capped = True
+                out.status = "capped"
+                return out
+            status, ers = _phenom_page(st, filt, off)
+            if status != "ok":
+                out.status = status
+                return out
+            jobs = ers["data"]["jobs"]
+            total = ers.get("totalHits") if isinstance(ers.get("totalHits"), int) else None
+            if out.first_ers is None:
+                out.first_ers = ers
+                out.first_total = total
+                if below is not None and total is not None and total >= below:
+                    out.status = "unfiltered"
+                    return out
+                if depth == 0 and total and jobs:
+                    _phenom_grow_budget(st, total, len(jobs))
+            if pass_first is None:
+                pass_first = total
+            if total is not None:
+                pass_last = out.last_total = total
+            for j in jobs:
+                if not isinstance(j, dict):
+                    continue
+                p = _phenom_search_posting(r.token, st.origin, st.locale, j, st.country)
+                if p is None:
+                    continue
+                ids.add(p.job_id)
+                pass_ids.add(p.job_id)
+                if p.job_id not in st.seen:
+                    st.seen.add(p.job_id)
+                    r.postings.append(p)
+                _phenom_note_apply(r, j.get("applyUrl"))
+            off += len(jobs)
+            if not jobs or total is None or off >= total:
+                break
+            if _phenom_reached(ids, pass_ids, out.first_total, pass_first, total):
+                break
+        if out.last_total is None:
+            out.complete = True          # no count stated: the pages ran to their end
+            return out
+        if _phenom_reached(ids, pass_ids, out.first_total, pass_first, pass_last):
+            out.complete = True
+            moved = (out.first_total, out.last_total) if out.first_total != out.last_total else None
+            if moved or pass_first != pass_last:
+                r.extra["search_total_moved"] = list(moved or (pass_first, pass_last))
+            return out
+        shortage = out.last_total - len(ids)
+        if (shortage > max(PHENOM_SMALL_SHORTAGE, out.last_total // 500)
+                or len(ids) == before):
+            break                        # a bigger gap, or nothing gained: no more plain passes
+    if depth < PHENOM_PARTITION_DEPTH and out.first_ers is not None and not st.capped:
+        _phenom_partition(st, filt, out, depth)
+    return out
+
+
+def _phenom_partition(st: _PhenomRead, filt, out: _SetRead, depth: int) -> None:
+    """Read the unfinished set ``out`` cell by cell (see ``_phenom_read_set``) and judge
+    it again by the site's count as it stands after the cells."""
+    for param, cells in _phenom_cells(out.first_ers, filt):
+        worked = False
+        for value, _n in cells:
+            sub = _phenom_read_set(st, filt + [(param, value)], depth + 1, below=out.first_total)
+            if sub.status == "unfiltered":
+                break                    # the site ignored this filter: try the next facet
+            worked = True
+            out.cells += 1
+            out.ids |= sub.ids
+            if sub.status in ("fallback", "final"):
+                out.status = sub.status
+                return
+            if st.capped:
+                return
+        if worked:
+            break
+    if not out.cells:
+        return
+    st.r.extra["partitioned_cells"] = st.r.extra.get("partitioned_cells", 0) + out.cells
+    # The count as it stands now (one more page): jobs added or removed during the read.
+    status, ers = _phenom_page(st, filt, 0)
+    if status != "ok":
+        out.status = status
+        return
+    now = ers.get("totalHits") if isinstance(ers.get("totalHits"), int) else None
+    if now is not None:
+        first = out.first_total
+        out.last_total = now
+        if len(out.ids) >= now and _phenom_total_steady(first, now):
+            out.complete = True
+            if first != now:
+                st.r.extra["search_total_moved"] = [first, now]
+
+
 def _phenom_search(r: BoardResult, origin: str, locale: str, country: str = "IN") -> bool:
     """Read the site's search pages for ISO-2 ``country`` into `r`.
 
@@ -2338,99 +2584,70 @@ def _phenom_search(r: BoardResult, origin: str, locale: str, country: str = "IN"
     robots.txt disallows it), so the caller may use the sitemap instead. Every
     other outcome, including a refusal, is final and recorded in `r`. An empty
     answer is confirmed (``r.extra["empty_confirmed"]``) only by the site's country
-    facet; a label the facet does not know is swapped for one it does.
+    facet; a label the facet does not know is swapped for one it does. A country may
+    be named by more than one label on one site ("United States of America" 2,216 jobs
+    and "United States" 15 on University of Miami): every label the facet shows with
+    jobs is read, and the country is complete only when each of them is.
     """
     base = "{}/{}/search-results".format(origin, locale) if locale else "{}/search-results".format(origin)
     labels = list(PHENOM_COUNTRY_LABELS.get(country, ())) or [country]
-    label = labels[0]
-    tried = {label}
-    seen = set()
-    offset = pages = 0
-    passes = 1
-    while True:
-        if (r.reported_total is not None and offset >= r.reported_total
-                and r.count < r.reported_total and passes < PHENOM_PASSES):
-            # Jobs posted at the same moment come back in a different order on
-            # each request, so one pass can miss a few. One more pass over the
-            # pages (same budget) usually collects them.
-            passes += 1
-            offset = 0
-        if pages >= PHENOM_MAX_PAGES:
-            r.truncated = True
-            r.extra["deferred"] = max(0, (r.reported_total or 0) - r.count)
-            r.extra["deferred_reason"] = "page_cap"
-            break
-        params = [("qcountry", label)]
-        if offset:
-            params.append(("from", str(offset)))
-        params += [("sortBy", PHENOM_SORT), ("size", str(PHENOM_PAGE_SIZE))]
-        url = "{}?{}".format(base, urllib.parse.urlencode(params, quote_via=urllib.parse.quote))
-        status, page, err = _request(url, want_json=False)
-        pages += 1
-        r.status = status
-        if err == "robots_disallow" and not r.postings:
-            r.extra["search_robots_disallowed"] = True
+    st = _PhenomRead(r, base, origin, locale, country, min(PHENOM_HARD_MAX_PAGES, PHENOM_MAX_PAGES))
+    queue, tried = [labels[0]], {labels[0].lower()}
+    totals: List[int] = []
+    label_with_jobs = None
+    first_label = True
+    all_complete = True
+    while queue:
+        label = queue.pop(0)
+        out = _phenom_read_set(st, [("qcountry", label)])
+        if out.status == "fallback":
             return False
-        if not err and isinstance(page, str):
-            vendor = bot_challenge.detect(page)
-            if vendor:
-                err = "{}_{}".format(bot_challenge.REASON, vendor)
-        if err:
-            # A refusal is final: the site said no, so no other route is tried.
-            r.error = "phenom_search_{}{}".format(
-                err, "_partial_at_{}".format(r.count) if r.postings else "")
-            return True
-        ers = (phenom_ddo(page) or {}).get("eagerLoadRefineSearch")
-        data = ers.get("data") if isinstance(ers, dict) else None
-        jobs = data.get("jobs") if isinstance(data, dict) else None
-        if not isinstance(jobs, list):
-            if pages == 1:
-                r.extra["search_not_server_rendered"] = True
-                return False
-            r.error = "phenom_unexpected_shape_partial_at_{}".format(r.count)
-            return True
-        if r.reported_total is None and isinstance(ers.get("totalHits"), int):
-            r.reported_total = ers["totalHits"]
-            if r.reported_total == 0:
-                facet = _country_facet(ers)
-                if facet is not None:
-                    # The facet keeps the asked label (with 0) beside the site's own one
-                    # ("United States": 175 on Conduent), so labels with jobs are what count.
-                    names = {k.lower(): k for k in facet}
-                    having = [names[l.lower()] for l in labels
-                              if isinstance(facet.get(names.get(l.lower(), "")), int)
-                              and facet[names[l.lower()]] > 0]
-                    if having and having[0] != label and having[0] not in tried:
-                        # The site names this country differently: ask again with its label.
-                        tried.add(having[0])
-                        label, r.reported_total, offset = having[0], None, 0
-                        continue
-                    r.extra["empty_confirmed"] = not having
-        for j in jobs:
-            if not isinstance(j, dict):
-                continue
-            p = _phenom_search_posting(r.token, origin, locale, j, country)
-            if p is None or p.job_id in seen:
-                continue
-            seen.add(p.job_id)
-            r.postings.append(p)
-            _phenom_note_apply(r, j.get("applyUrl"))
-        offset += len(jobs)
-        if not jobs:
+        if out.last_total is not None:
+            totals.append(out.last_total)
+        if out.status == "final":
             break
-        if r.reported_total is not None and r.count >= r.reported_total:
+        if out.last_total and label_with_jobs is None:
+            label_with_jobs = label
+        facet = _country_facet(out.first_ers) if out.first_ers is not None else None
+        if facet is not None:
+            names = {k.lower(): k for k in facet}
+            having = [names[l.lower()] for l in labels
+                      if isinstance(facet.get(names.get(l.lower(), "")), int)
+                      and facet[names[l.lower()]] > 0]
+            if out.first_total == 0 and first_label:
+                # The facet keeps the asked label (with 0) beside the site's own one
+                # ("United States": 175 on Conduent), so labels with jobs are what count.
+                r.extra["empty_confirmed"] = not having
+            for h in having:
+                if h.lower() not in tried:
+                    tried.add(h.lower())
+                    queue.append(h)
+        first_label = False
+        all_complete = all_complete and out.complete
+        if out.status == "capped":
             break
-        if (r.reported_total is not None and offset >= r.reported_total
-                and passes >= PHENOM_PASSES):
-            break
-    r.extra["search_pages_read"] = pages
-    r.extra["search_passes"] = passes
-    r.extra["country_label"] = label
-    if r.reported_total is not None and r.count < r.reported_total and "deferred" not in r.extra:
+    r.reported_total = sum(totals) if totals else r.reported_total
+    if st.capped:
+        r.truncated = True
+        r.extra["deferred"] = max(0, (r.reported_total or 0) - r.count)
+        r.extra["deferred_reason"] = "page_cap"
+    r.extra["search_pages_read"] = st.pages
+    r.extra["search_passes"] = st.passes
+    r.extra["country_label"] = label_with_jobs or labels[0]
+    if len(tried) > 1:
+        r.extra["country_labels_read"] = sorted(tried)
+    if (not r.error and r.reported_total is not None and r.count < r.reported_total
+            and "deferred" not in r.extra):
         # Paging returned fewer distinct jobs than the site counts: partial, so
         # the sweep never treats an unseen job as closed.
         r.extra["deferred"] = r.reported_total - r.count
         r.extra["deferred_reason"] = "paging_short"
+    elif not r.error and not all_complete and "deferred" not in r.extra:
+        # Every job the site counts was listed, but the count kept moving while the pages
+        # were read (more than the tolerance), so nothing is proven: partial.
+        r.truncated = True
+        r.extra["deferred"] = 0
+        r.extra["deferred_reason"] = "count_moved"
     return True
 
 

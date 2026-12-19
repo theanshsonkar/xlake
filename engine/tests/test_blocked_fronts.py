@@ -2,6 +2,7 @@
 import os
 import sys
 import unittest
+import urllib.parse
 from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -52,6 +53,43 @@ class BlockedFrontsTest(unittest.TestCase):
         self.assertEqual((out[1]["outcome"], out[1]["why"]), (bf.UNKNOWN, "no_official_domain"))
         s = bf.summary(out, 0)
         self.assertEqual(s["outcomes"][bf.CANDIDATE], 1)
+
+    def test_no_employer_is_started_after_the_time_budget(self):
+        entries = [{"platform": "workday", "token": A, "company": "Acme"},
+                   {"platform": "workday", "token": B, "company": "Beta"}]
+        doms = {("workday", A): ("acme.com", "registry"), ("workday", B): ("beta.com", "registry")}
+        ticks = iter([0, 1, 99])
+        out = bf.run(entries, doms, lambda n, d: res("phenom", "careers." + d + "|us/en"), workers=1,
+                     max_seconds=10, clock=lambda: next(ticks))
+        self.assertEqual([o["outcome"] for o in out], [bf.CANDIDATE, bf.UNKNOWN])
+        self.assertEqual(out[1]["why"], "out_of_time")
+
+    def test_name_keys_ignore_legal_suffixes_and_a_leading_the(self):
+        self.assertEqual(bf.name_key("The Acme Company, Inc."), bf.name_key("Acme"))
+        self.assertNotEqual(bf.name_key("Acme Health"), bf.name_key("Acme"))
+        self.assertEqual(bf.title_variants("Acme, Inc.")[:3], ["Acme, Inc.", "Acme", "Acme (company)"])
+
+    def test_registry_domain_of_the_same_company_is_used_when_unambiguous(self):
+        reg = [{"platform": "greenhouse", "token": "acme", "company": "Acme Inc.", "company_domain": "acme.com"},
+               {"platform": "lever", "token": "dup", "company": "Dup", "company_domain": "dup.com"},
+               {"platform": "ashby", "token": "dup2", "company": "Dup Corp", "company_domain": "dup.io"},
+               {"platform": "workday", "token": A, "company": "Acme"}]
+        by = bf.registry_domains(reg)
+        self.assertEqual(by[bf.name_key("Acme")][0], "acme.com")
+        self.assertNotIn(bf.name_key("Dup"), by)              # two domains: ambiguous
+        got = bf.find_domains([reg[3]], {}, by, lambda url: (None, "x"))
+        self.assertEqual(got[("workday", A)][0], "acme.com")
+
+    def test_wikipedia_titles_are_tried_in_turn(self):
+        page = '<table class="infobox vcard"><tr><th>Website</th><td><a href="https://www.acme.com/">acme.com</a></td></tr></table>'
+        asked = []
+
+        def fetch(url):
+            asked.append(url)
+            return (page, None) if urllib.parse.unquote(url).endswith("Acme_(company)") else (None, "http_404")
+        dom, ev = bf.wiki_domain("Acme", fetch)
+        self.assertEqual(dom, "acme.com")
+        self.assertEqual(len(asked), 2)
 
     def test_vendor_hints(self):
         self.assertEqual(resolve.vendor_hints('src="https://careers-acme.icims.com/jobs"'), ["icims"])

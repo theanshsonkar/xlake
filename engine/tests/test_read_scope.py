@@ -194,7 +194,7 @@ class PhenomCountriesTest(unittest.TestCase):
     def test_a_partial_country_covers_nothing_of_it(self):
         site = CountrySite({US: (200, page([job("1", US, "Austin, TX")], 5, FACET), None),
                             "India": (200, page([job("2", "India", "Pune, India")], 1, FACET), None)})
-        with mock.patch.object(boards, "PHENOM_MAX_PAGES", 1):
+        with mock.patch.object(boards, "PHENOM_MAX_PAGES", 1), mock.patch.object(boards, "PHENOM_HARD_MAX_PAGES", 1):
             r = read(site)
         self.assertEqual(r.scopes, {"US": "partial", "IN": "complete"})
         self.assertTrue(r.truncated)
