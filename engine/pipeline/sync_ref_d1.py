@@ -12,8 +12,10 @@ the category's existing D1 database (``ref_db``: ``reference_doc.CATEGORY_DB``, 
   changed are written. Nothing is deleted: closed programmes keep their page, and a
   doc whose id no longer gets a doc (the row left the lake, or lost its official
   link) is marked ``withdrawn`` (noindex) in place, so its URL still resolves.
-- ``ref_index``: one row per category, the JSON list of ``reference_doc.index_entry``
-  for every slug in ``programme_ref`` (hubs, sitemap and old-id redirects read 1 row).
+- ``ref_index``: the category's index, the JSON list of ``reference_doc.index_entry`` for
+  every slug in ``programme_ref`` (hubs, sitemap, old-id redirects), as content-keyed part
+  rows plus a manifest written after them (``pipeline.ref_index``: keys, write order, stale
+  parts), and the legacy single row while it fits.
 
 Slugs come from the category's slug registry (``core.shards.load_slugs``, S3
 ``lake/slugs/<category>.json``): an assigned slug never changes or moves to another
@@ -43,12 +45,14 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import backends, lifecycle, shards, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
+from pipeline import ref_index as ri  # noqa: E402
 from pipeline import reference_doc as rd  # noqa: E402
 from pipeline import store, sync_d1  # noqa: E402
 
 WITHDRAWN = "withdrawn"
 # Estimated D1 rows written per operation: the row plus its index entries
-# (programme_ref: slug primary key + unique id; ref_index: category primary key).
+# (programme_ref: slug primary key + unique id; ref_index: category primary key, so each
+# index row written or deleted, part, manifest or legacy row, costs "index").
 COST = {"insert": 3, "update": 2, "withdraw": 2, "index": 2}
 DEFAULT_MAX_WRITES = 5000
 PAGE = sync_d1.PAGE
@@ -74,8 +78,13 @@ class Stats:
         self.c = dict(docs=0, indexable=0, new=0, updated=0, withdrawn=0, skipped_budget=0, guarded=0)
         self.changed = 0  # docs whose hash differs from D1 (new + updated) plus withdrawals
         self.written = 0  # programme_ref rows written this run (0 in a plan)
-        self.index = "same"
+        self.index = "same"  # same | changed | skipped_budget
         self.index_bytes = 0
+        self.index_entries = 0
+        self.index_parts = 0
+        self.parts_written = 0
+        self.parts_deleted = 0
+        self.legacy = "same"  # same | written | too_big
         self.est = 0
         self.reported = 0
         self.rows_read = 0
@@ -86,10 +95,12 @@ class Stats:
     def line(self, shard: str) -> str:
         return ("ref sync %s: docs=%d changed=%d written=%d rows_read=%d indexable=%d new=%d updated=%d "
                 "withdrawn=%d guarded=%d skipped_budget=%d index=%s index_bytes=%d est_writes=%d "
-                "reported_writes=%d d1=%s" % (
+                "reported_writes=%d d1=%s index_entries=%d index_parts=%d parts_written=%d parts_deleted=%d "
+                "legacy_index=%s" % (
                     shard, self.c["docs"], self.changed, self.written, self.rows_read, self.c["indexable"],
                     self.c["new"], self.c["updated"], self.c["withdrawn"], self.c["guarded"],
-                    self.c["skipped_budget"], self.index, self.index_bytes, self.est, self.reported, self.d1)
+                    self.c["skipped_budget"], self.index, self.index_bytes, self.est, self.reported, self.d1,
+                    self.index_entries, self.index_parts, self.parts_written, self.parts_deleted, self.legacy)
                 + " ledger=%s" % self.ledger + (" " + self.meter.fields() if self.meter else ""))
 
 
@@ -113,17 +124,47 @@ def assigned_slugs(registry: Any, existing: Dict[str, dict]) -> Dict[str, str]:
     return out
 
 
+def _entries(docs: List[dict], by_id: Dict[str, dict], existing: Dict[str, dict], written: set,
+             skipped_new: set, gone: set, now_iso: str) -> List[dict]:
+    """The index entries after this run: every doc D1 holds (a new doc skipped by the budget
+    joins when a later run writes it), plus stub entries for slugs whose id has no doc."""
+    doc_ids = {d["id"] for d in docs}
+    entries = []
+    for d in docs:
+        if d["slug"] in skipped_new:
+            continue
+        old = existing.get(d["slug"]) or {}
+        stamp = now_iso if d["slug"] in written else (old.get("updated_at") or now_iso)
+        entries.append(rd.index_entry(d, by_id[d["id"]], str(stamp)[:10]))
+    for slug, row in existing.items():
+        if row.get("id") in doc_ids:
+            continue
+        stamp = now_iso if slug in gone else (row.get("updated_at") or now_iso)
+        state = WITHDRAWN if (slug in gone or row.get("state") == WITHDRAWN) else row.get("state")
+        entries.append({"slug": slug, "id": row.get("id"), "title": None, "org": None, "state": state,
+                        "predicted": False, "deadline": None, "opens": None, "country": None, "level": [],
+                        "indexable": False, "lastmod": str(stamp)[:10]})
+    entries.sort(key=lambda e: e["slug"])
+    return entries
+
+
+def index_cost(ip: ri.IndexPlan) -> int:
+    return COST["index"] * sum(ip.rows().values())
+
+
 def plan(shard: str, rows: List[dict], registry: Any, existing: Dict[str, dict], today: date,
          now_iso: str, max_writes: int = DEFAULT_MAX_WRITES, force: bool = False,
-         index_hash: Optional[str] = None, st: Optional[Stats] = None, log=print) -> Dict[str, Any]:
+         index_rows: Optional[Dict[str, dict]] = None, st: Optional[Stats] = None, log=print) -> Dict[str, Any]:
     """What one sync does, without I/O.
 
-    ``existing``: {slug: {slug, id, state, doc_hash, updated_at}} read from D1.
-    Returns {registry, writes: [(kind, doc, hash)], withdraws: [slug], index: (json, hash) or None,
-    docs}, or None when the shard gives no docs (a failed read). The index only names
-    docs D1 holds after the run (a new doc skipped by the budget joins it when a later
-    run writes it); the registry keeps every slug given out."""
+    ``existing``: {slug: {slug, id, state, doc_hash, updated_at}} read from D1; ``index_rows``:
+    the stored index rows (``read_index_rows``). Returns {registry, writes: [(kind, doc, hash)],
+    withdraws: [slug], index: ``ref_index.IndexPlan`` or None, docs}, or None when the shard gives
+    no docs (a failed read). The index only names docs D1 holds after the run; the registry keeps
+    every slug given out. The index is planned first and its writes reserved before any doc; when
+    the budget cannot hold them it is not written at all (the stored generation stays readable)."""
     st = st if st is not None else Stats()
+    index_rows = index_rows or {}
     rows = [r for r in lifecycle.migrate_rows(rows) if isinstance(r, dict)]
     assigned = assigned_slugs(registry, existing)
     docs = rd.docs_for(rows, today, assigned)
@@ -157,9 +198,12 @@ def plan(shard: str, rows: List[dict], registry: Any, existing: Dict[str, dict],
             st.c["guarded"] = len(withdraws)
             withdraws = []
 
-    # Budget (estimated rows written): the index row first, then withdrawals, then
-    # indexable docs, then the rest; updates before inserts so existing pages stay current.
-    budget = max_writes - COST["index"]
+    # Budget (estimated rows written): the index first (planned as if every change is written),
+    # then withdrawals, then indexable docs, then the rest; updates before inserts so existing
+    # pages stay current.
+    full = ri.plan(shard, _entries(docs, by_id, existing, {d["slug"] for _, d, _ in changes}, set(),
+                                   set(withdraws), now_iso), index_rows, now_iso)
+    budget = max_writes - index_cost(full)
     kept_withdraws, writes = [], []
     for slug in withdraws:
         if st.est + COST["withdraw"] > budget:
@@ -180,32 +224,24 @@ def plan(shard: str, rows: List[dict], registry: Any, existing: Dict[str, dict],
     st.c["withdrawn"] = len(kept_withdraws)
     st.changed = len(changes) + len(withdraws)
 
-    written = {d["slug"] for _, d, _ in writes}
-    entries = []
-    for d in docs:
-        if d["slug"] in skipped_new:
-            continue
-        old = existing.get(d["slug"]) or {}
-        stamp = now_iso if d["slug"] in written else (old.get("updated_at") or now_iso)
-        entries.append(rd.index_entry(d, by_id[d["id"]], str(stamp)[:10]))
-    gone = set(kept_withdraws)
-    for slug, row in existing.items():
-        if row.get("id") in doc_ids:
-            continue
-        stamp = now_iso if slug in gone else (row.get("updated_at") or now_iso)
-        state = WITHDRAWN if (slug in gone or row.get("state") == WITHDRAWN) else row.get("state")
-        entries.append({"slug": slug, "id": row.get("id"), "title": None, "org": None, "state": state,
-                        "predicted": False, "deadline": None, "opens": None, "country": None, "level": [],
-                        "indexable": False, "lastmod": str(stamp)[:10]})
-    entries.sort(key=lambda e: e["slug"])
-    index_json = _json(entries)
-    ih = doc_hash(entries)
-    st.index_bytes = len(index_json.encode("utf-8"))
+    ip = full
+    if st.c["skipped_budget"]:  # what D1 will hold differs from the full plan: plan the index again
+        ip = ri.plan(shard, _entries(docs, by_id, existing, {d["slug"] for _, d, _ in writes}, skipped_new,
+                                     set(kept_withdraws), now_iso), index_rows, now_iso)
+    st.index_bytes, st.index_entries, st.index_parts = ip.bytes, ip.total, len(ip.parts)
     index = None
-    if ih != index_hash:
-        index = (index_json, ih)
-        st.index = "changed"
-        st.est += COST["index"]
+    if ip.changed:
+        if st.est + index_cost(ip) > max_writes:
+            st.index = "skipped_budget"
+            log("::warning::ref sync %s: index needs %d writes, over the budget; the stored index is kept"
+                % (shard, index_cost(ip)))
+        else:
+            index = ip
+            st.index = "changed" if (ip.manifest or ip.legacy) else "same"
+            st.parts_written, st.parts_deleted, st.legacy = len(ip.part_writes), len(ip.deletes), ip.legacy_state
+            st.est += index_cost(ip)
+    elif ip.legacy_state == "too_big":
+        st.legacy = "too_big"
 
     return {"registry": rd.update_registry({"ids": assigned}, {d["id"]: d["slug"] for d in docs}), "writes": writes, "withdraws": kept_withdraws,
             "index": index, "docs": docs}
@@ -235,6 +271,10 @@ def withdraw_sql(slug: str, now_iso: str) -> str:
 INDEX_SQL = ("INSERT INTO ref_index (category, doc, doc_hash, updated_at) VALUES (?, ?, ?, ?) "
              "ON CONFLICT(category) DO UPDATE SET doc = excluded.doc, doc_hash = excluded.doc_hash, "
              "updated_at = excluded.updated_at")
+INDEX_DELETE_SQL = "DELETE FROM ref_index WHERE category = ?"
+# Every index row of a category (legacy row, manifest with its doc, parts without theirs).
+INDEX_READ_SQL = ("SELECT category, doc_hash, updated_at, CASE WHEN category = ? THEN doc END AS doc "
+                  "FROM ref_index WHERE category = ? OR (category >= ? AND category < ?)")
 
 
 # --------------------------------------------------------------------------- #
@@ -257,9 +297,11 @@ def read_existing(client, title: str, shard: str) -> Dict[str, dict]:
         last = rows[-1]["slug"]
 
 
-def read_index_hash(client, title: str, shard: str) -> Optional[str]:
-    rows, _ = client.query(title, "SELECT doc_hash FROM ref_index WHERE category = ?", [shard])
-    return rows[0]["doc_hash"] if rows else None
+def read_index_rows(client, title: str, shard: str) -> Dict[str, dict]:
+    """{key: {doc_hash, updated_at, doc}} of the category's index rows; ``doc`` only for the manifest."""
+    lo, hi = ri.key_range(shard)
+    rows, _ = client.query(title, INDEX_READ_SQL, [ri.manifest_key(shard), shard, lo, hi])
+    return {r["category"]: r for r in rows}
 
 
 # --------------------------------------------------------------------------- #
@@ -293,13 +335,13 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     title = ref_db(shard)
     read_before = getattr(client, "rows_read", 0)
     existing: Dict[str, dict] = {}
-    index_hash = None
+    index_rows: Dict[str, dict] = {}
     if client is not None:
         if not dry_run:
             client.query(title, ex.REF_SCHEMA)  # idempotent; a dry run never writes
         try:
             existing = read_existing(client, title, shard)
-            index_hash = read_index_hash(client, title, shard)
+            index_rows = read_index_rows(client, title, shard)
         except sync_d1.D1Error as e:
             if not (dry_run and _missing_table(e)):
                 raise
@@ -312,7 +354,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     st.meter = meter
     if ledger is not None:
         st.ledger = ledger.state
-    p = plan(shard, rows, registry, existing, today, now_iso, meter.budget, force, index_hash, st, log)
+    p = plan(shard, rows, registry, existing, today, now_iso, meter.budget, force, index_rows, st, log)
     if p is None or dry_run:
         return st
     # The registry is saved before any D1 write: a slug D1 serves is always in it
@@ -325,8 +367,13 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
         st.reported += w
         meter.written(w)  # the plan already fits the budget; recorded so other legs see it
     st.written = len(p["writes"]) + len(p["withdraws"])
-    if p["index"]:
-        _, w = client.query(title, INDEX_SQL, [shard, p["index"][0], p["index"][1], now_iso])
+    # Index rows one by one (each part is one bound parameter, too big for a literal chunk), in
+    # ref_index.IndexPlan order: parts, manifest (the switch), legacy row, stale parts.
+    for op, key, body, h in (p["index"].order(shard) if p["index"] else []):
+        if op == "put":
+            _, w = client.query(title, INDEX_SQL, [key, body, h, now_iso])
+        else:
+            _, w = client.query(title, INDEX_DELETE_SQL, [key])
         st.reported += w
         meter.written(w)
     if ledger is not None:

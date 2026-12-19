@@ -298,15 +298,16 @@ class RefLedgerTest(unittest.TestCase):
         d1 = tr.FakeD1()
         d1.con(wl.DB).execute(wl.SCHEMA)
         day = wl.utc_day(tr.T0)
-        d1.con(wl.DB).execute("INSERT INTO write_ledger VALUES (?, 'ref:fellowships', ?)", [day, 5000 - 8])
+        d1.con(wl.DB).execute("INSERT INTO write_ledger VALUES (?, 'ref:fellowships', ?)", [day, 5000 - 12])
         lg = sync_d1.open_ledger(d1, False, log=quiet)
         lg.day = day
         st = sr_sync(d1, tr.rows(5), ledger=lg)
-        # 8 left today: the index row (2) and two new docs (3 each)
-        self.assertEqual((st.meter.budget, st.c["new"], st.c["skipped_budget"]), (8, 2, 3))
+        # 12 left today: the index rows (one part, the manifest, the legacy row: 2 each) and two new docs (3 each)
+        self.assertEqual((st.meter.budget, st.c["new"], st.c["skipped_budget"]), (12, 2, 3))
         spent = dict(d1.con(wl.DB).execute("SELECT key, written FROM write_ledger WHERE day = ?", [day]).fetchall())
-        self.assertEqual(spent["ref:fellowships"], 5000 - 8 + st.reported + 2 * wl.SELF_COST)  # docs + index
-        self.assertIn("budget_effective=8", st.line("fellowships").split())
+        # one docs chunk + three index rows, each recorded
+        self.assertEqual(spent["ref:fellowships"], 5000 - 12 + st.reported + 4 * wl.SELF_COST)
+        self.assertIn("budget_effective=12", st.line("fellowships").split())
 
     def test_ref_dry_run_never_writes_the_ledger(self):
         d1 = tr.FakeD1()

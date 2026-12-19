@@ -150,13 +150,24 @@ the standard fields, `core/lifecycle` for the state, `core/cycles` for history a
   `programme_ref(slug PK, id UNIQUE, category, state, indexable, doc JSON, doc_hash, updated_at)`: only docs whose
   hash changed are written; nothing is deleted. A slug whose id no longer gets a doc is set `withdrawn` in place
   (doc state `withdrawn`, noindex), so the URL still resolves; a sharp rise (over the `sync_d1` guard ratio) is a bad
-  read and skipped unless `--force`; a shard with 0 docs syncs nothing. `ref_index(category PK, doc JSON list of
-  `index_entry`: slug, id, title, org, state, predicted, deadline, opens, country, level, indexable, lastmod, logo,
-  tech, withheld (the doc's noindex reason is `withheld`: listings leave it out, the page still resolves))`: one row,
-  written when its hash changes; it lists only slugs D1 holds. Slugs D1 already serves win over the registry (a lost
+  read and skipped unless `--force`; a shard with 0 docs syncs nothing. `ref_index(category PK, doc, doc_hash, updated_at)`
+  holds the category's index, the JSON list of `index_entry` (slug, id, title, org, state, predicted, deadline, opens,
+  country, level, indexable, lastmod, logo, tech, withheld (the doc's noindex reason is `withheld`: listings leave it
+  out, the page still resolves)), sorted by slug; it lists only slugs D1 holds. Stored as parts (`pipeline/ref_index`,
+  2026-12-19, after the scholarships index outgrew one row): `<cat>/part/<hash16>` rows (a slice of the list, keyed by
+  its content hash, so a part is never rewritten in place; at most 200 KB / 400 entries), a `<cat>/manifest` row
+  (`{v, total, updated_at, parts: [{key, hash, first, n, bytes}]}`, `doc_hash` = generation id) and the legacy single
+  `<cat>` row, written only while the list is at most 800 KB. Partitioning keeps the previous manifest's slug
+  boundaries (`first`): one programme added, changed or removed rewrites one part; a part over the bound splits at its
+  middle, neighbours that fit in half the bound merge. Write order: new parts, manifest (the switch), legacy row, then
+  deletes of parts neither the new nor the replaced manifest names (the replaced generation stays readable until the
+  next switch). Readers (`ref_index.read`, mcp `reference.ts`) take the newer of manifest and legacy row by
+  `updated_at` (a tie goes to the manifest) and accept a manifest only when every part it names is present with its
+  hash. The index writes are planned first and reserved in the budget (each row written or deleted costs 2); when they
+  do not fit, none is written and the stored generation stays. Slugs D1 already serves win over the registry (a lost
   registry upload never moves a URL). A live run saves the registry before writing D1; the workflow uploads it after.
-  Writes stay within `--max-writes` (estimated rows written with indexes; also a daily cap in the write ledger, key `ref:<category>`; the index row first, then withdrawals,
-  indexable docs, updates before inserts). Prints `ref sync <cat>: docs= changed= written= rows_read= ...`.
+  Writes stay within `--max-writes` (estimated rows written with indexes; also a daily cap in the write ledger, key `ref:<category>`; the index rows first, then withdrawals,
+  indexable docs, updates before inserts). Prints `ref sync <cat>: docs= changed= written= rows_read= ... index= index_bytes= ... index_entries= index_parts= parts_written= parts_deleted= legacy_index=`.
 
 ## Liveness and trust components
 | Module | Role |

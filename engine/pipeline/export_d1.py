@@ -101,8 +101,9 @@ DROP_UNUSED_INDEXES = "\n".join("DROP INDEX IF EXISTS %s;" % n for n in UNUSED_I
 # Reference-site programme documents (pipeline.sync_ref_d1), in the scholarships,
 # fellowships, research and grants DBs only. A separate projection: the
 # ``opportunities`` table above (row shape v2) is not touched. ``doc`` is the JSON
-# of ``reference_doc.reference_doc``; ``ref_index`` holds one row per category whose
-# ``doc`` is the JSON list of ``reference_doc.index_entry``.
+# of ``reference_doc.reference_doc``; ``ref_index`` holds each category's list of
+# ``reference_doc.index_entry`` as part rows plus a manifest (and the legacy single
+# row while it fits), keyed under the category (``pipeline.ref_index``).
 REF_SCHEMA = """CREATE TABLE IF NOT EXISTS programme_ref (
   slug TEXT PRIMARY KEY, id TEXT UNIQUE, category TEXT, state TEXT, indexable INTEGER,
   doc TEXT, doc_hash TEXT, updated_at TEXT

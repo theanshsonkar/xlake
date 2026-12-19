@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core import shards  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
+from pipeline import ref_index as ri  # noqa: E402
 from pipeline import sync_d1  # noqa: E402
 from pipeline import sync_ref_d1 as sr  # noqa: E402
 from tests.test_reference_doc import hack, prog  # noqa: E402
@@ -49,6 +50,12 @@ class FakeD1:
     def q(self, sql, args=()):
         return self.con(DB).execute(sql, args).fetchall()
 
+    def index(self, cat=CAT, db=DB):
+        """The index a reader serves (ref_index.read over every stored index row)."""
+        rows = {k: {"doc": d, "doc_hash": h, "updated_at": u} for k, d, h, u in
+                self.con(db).execute("SELECT category, doc, doc_hash, updated_at FROM ref_index")}
+        return ri.read(cat, rows)
+
 
 def rows(n=3, **kw):
     return [prog(programme_id="p%d" % i, programme_name="Programme Number %s Fellowship" % "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i % 26]
@@ -81,7 +88,7 @@ class SyncRefTest(unittest.TestCase):
         st = self.run_sync(rows())
         self.assertEqual((st.c["docs"], st.changed, st.written, st.c["new"]), (3, 3, 3, 3))
         self.assertEqual(len(self.refs()), 3)
-        idx = json.loads(self.d1.q("SELECT doc FROM ref_index WHERE category = ?", [CAT])[0][0])
+        idx = self.d1.index()
         self.assertEqual([e["slug"] for e in idx], sorted(self.refs()))
         st2 = self.run_sync(rows())
         self.assertEqual((st2.changed, st2.written, st2.est, st2.index), (0, 0, 0, "same"))
@@ -122,7 +129,7 @@ class SyncRefTest(unittest.TestCase):
         self.assertEqual((state, doc["state"], doc["indexable"], doc["noindex_reason"]),
                          ("withdrawn", "withdrawn", False, "withdrawn"))
         self.assertEqual(self.reg["retired"], {slug: "programme:p2"})
-        idx = {e["slug"]: e for e in json.loads(self.d1.q("SELECT doc FROM ref_index")[0][0])}
+        idx = {e["slug"]: e for e in self.d1.index()}
         self.assertEqual((idx[slug]["state"], idx[slug]["indexable"]), ("withdrawn", False))
         st = self.run_sync(rows()[:2])  # already withdrawn: no write
         self.assertEqual((st.changed, st.written), (0, 0))
@@ -147,9 +154,10 @@ class SyncRefTest(unittest.TestCase):
         self.assertEqual({v[1] for v in self.refs().values()}, {"open"})
 
     def test_budget_skips_and_index_only_names_written_docs(self):
-        st = self.run_sync(rows(5), max_writes=sr.COST["index"] + 2 * sr.COST["insert"])
+        # the index: one part, the manifest and the legacy row
+        st = self.run_sync(rows(5), max_writes=3 * sr.COST["index"] + 2 * sr.COST["insert"])
         self.assertEqual((st.c["new"], st.c["skipped_budget"]), (2, 3))
-        idx = json.loads(self.d1.q("SELECT doc FROM ref_index")[0][0])
+        idx = self.d1.index()
         self.assertEqual(sorted(e["slug"] for e in idx), sorted(self.refs()))
         self.assertEqual(len(self.reg["ids"]), 5)  # slugs given out are kept
         st = self.run_sync(rows(5))
@@ -241,7 +249,7 @@ class MoreCategoriesSyncTest(unittest.TestCase):
         self.assertEqual(set(self.d1.dbs), {db})  # no xlake-internship-programmes
         c = self.d1.con(db)
         self.assertEqual({r[0] for r in c.execute("SELECT category FROM programme_ref")}, {"internship_programmes"})
-        self.assertEqual([r[0] for r in c.execute("SELECT category FROM ref_index")], ["internship_programmes"])
+        self.assertEqual({r[0].split("/")[0] for r in c.execute("SELECT category FROM ref_index")}, {"internship_programmes"})
         self.assertEqual(c.execute("SELECT id, title FROM opportunities").fetchall(), [("job:1", "Intern")])
         self.assertFalse([sql for sql in self.d1.log if "opportunities" in sql])
 
@@ -264,7 +272,7 @@ class MoreCategoriesSyncTest(unittest.TestCase):
         c = self.d1.con(db)
         self.assertEqual({r[0] for r in c.execute("SELECT category FROM programme_ref")}, {"open_source"})
         self.assertEqual(c.execute("SELECT count(*) FROM programme_ref WHERE id LIKE 'contribution:%'").fetchone(), (0,))
-        self.assertEqual([r[0] for r in c.execute("SELECT category FROM ref_index")], ["open_source"])
+        self.assertEqual({r[0].split("/")[0] for r in c.execute("SELECT category FROM ref_index")}, {"open_source"})
         self.assertFalse([sql for sql in self.d1.log if "opportunities" in sql])
 
     def test_startup_and_community_sync_into_their_dbs(self):
@@ -290,7 +298,7 @@ class MoreCategoriesSyncTest(unittest.TestCase):
         self.assertEqual((len(p["writes"]), p["withdraws"], st.c["skipped_budget"]), (400, [], 0))
         self.assertTrue(all(kind == "insert" for kind, _, _ in p["writes"]))
         self.assertLessEqual(st.est, sr.DEFAULT_MAX_WRITES)
-        self.assertEqual(len(json.loads(p["index"][0])), 400)
+        self.assertEqual((p["index"].total, sum(x["n"] for x in p["index"].parts)), (400, 400))
         self.assertEqual(len(set(p["registry"]["ids"].values())), 400)
 
 
