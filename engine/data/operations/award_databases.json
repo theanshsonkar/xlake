@@ -378,6 +378,103 @@
    "url_must": "/(?!\\d{4}-)[a-z0-9-]+/$",
    "enabled": false,
    "note": "Disabled 2026-12-19: 23 award pages, 10 seeds; a related-awards block repeats another award's eligibility sentence on each page, so the quoted evidence can belong to a different award."
+  },
+  {
+   "id": "stirling",
+   "institution": "University of Stirling",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.stir.ac.uk/media/dist/php/sitemap/"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.stir\\.ac\\.uk/scholarships/[a-z0-9-]+/(?:[a-z0-9-]+/)?[a-z0-9-]+/)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "royalholloway",
+   "institution": "Royal Holloway, University of London",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.royalholloway.ac.uk/sitemapxml/"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.royalholloway\\.ac\\.uk/studying-here/fees-and-funding/scholarships/[a-z0-9-]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "napier",
+   "institution": "Edinburgh Napier University",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.napier.ac.uk/napier-courses-study.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.napier\\.ac\\.uk/study-with-us/bursaries/[a-z0-9-]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "heriotwatt",
+   "institution": "Heriot-Watt University",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.hw.ac.uk/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.hw\\.ac\\.uk/study/fees-and-funding/scholarships-and-(?:bursaries|discounts)/[a-z0-9-]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "vu",
+   "institution": "Victoria University",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://www.vu.edu.au/sitemap.xml?page=1",
+     "https://www.vu.edu.au/sitemap.xml?page=2",
+     "https://www.vu.edu.au/sitemap.xml?page=3"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.vu\\.edu\\.au/(?:apply-to-study|study-at-vu/fees-scholarships)/scholarships/[a-z0-9-]+/[a-z0-9-]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "ucc",
+   "institution": "University College Cork",
+   "country": "IE",
+   "region": "Ireland",
+   "listing": {
+    "urls": [
+     "https://www.ucc.ie/en/sitemap-en.xml"
+    ]
+   },
+   "link": "<loc>\\s*https?://www\\.ucc\\.ie(?P<url>/en/scholarships/(?:undergrad|postgraduate|all|pg|internationaltable)/[a-z0-9-]+/(?:[a-z0-9-]+/)?)\\s*</loc>",
+   "name": [
+    "title"
+   ]
   }
  ]
 }
