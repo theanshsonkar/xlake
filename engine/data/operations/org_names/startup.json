@@ -81,6 +81,21 @@
    "state": "named",
    "url": "https://www.alchemist.vc/"
   },
+  "alliance.rice.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://alliance.rice.edu/themes/custom/rice_business/images/favicon/apple-touch-icon.png"
+   },
+   "name": "Rice Alliance",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://alliance.rice.edu/"
+  },
   "amaltea-project.eu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -196,6 +211,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://canadasmusicincubator.com/"
+  },
+  "capitalfactory.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://capitalfactory.com/icon.svg?icon.35ywg3gpt306x.svg"
+   },
+   "name": "Capital Factory",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://capitalfactory.com/"
   },
   "cie.iiit.ac.in": {
    "checked_at": "2026-12-18",
@@ -413,6 +443,19 @@
    "state": "no_name",
    "url": "https://www.eranyc.com/"
   },
+  "f.inc": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://f.inc/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://f.inc/"
+  },
   "fi.co": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -602,6 +645,21 @@
    "state": "no_name",
    "url": "https://www.hultprize.org:443/"
   },
+  "icreate.org.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1350,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://icreate.org.in/wp-content/uploads/2025/08/2023-10-30-iCreate-Full-size-logo.png"
+   },
+   "name": "iCreate",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://icreate.org.in/"
+  },
   "idex.gov.in": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
@@ -623,6 +681,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://ihubgujarat.in/"
+  },
+  "iimaventures.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 505,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://iimaventures.com/wp-content/uploads/2025/12/IIMA-Logo.png"
+   },
+   "name": "IIMA VENTURES",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://iimaventures.com/"
   },
   "iimcip.org": {
    "checked_at": "2026-12-18",
@@ -682,6 +755,24 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.invent.org/"
+  },
+  "iventure.illinois.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "rejected": {
+     "https://cdn.brand.illinois.edu/touch-icon-40x40.png": "small_40"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.brand.illinois.edu/touch-icon-180x180.png"
+   },
+   "name": "Illinois",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iventure.illinois.edu/"
   },
   "joinef.com": {
    "checked_at": "2026-12-18",
@@ -990,6 +1081,21 @@
    "state": "no_name",
    "url": "https://seedfund.startupindia.gov.in/"
   },
+  "seedstars.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 500,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://seedstars-com.s3.amazonaws.com/original_images/seedstars2506logo500x500.png"
+   },
+   "name": "Seedstars",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://seedstars.com/"
+  },
   "sfu.ca": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1019,6 +1125,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://skydeck.berkeley.edu/"
+  },
+  "socialalpha.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 68,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://d3vrux30chabys.cloudfront.net/wp-content/uploads/2019/08/favicon.png"
+   },
+   "name": "SocialAlpha",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.socialalpha.org/"
   },
   "southparkcommons.com": {
    "checked_at": "2026-12-18",
@@ -1322,6 +1443,21 @@
    "state": "named",
    "url": "https://www.velocityincubator.com/"
   },
+  "venturecatalysts.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.venturecatalysts.in/logo-full.png": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "Venture Catalysts++",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.venturecatalysts.in/"
+  },
   "venturecenter.co.in": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1366,6 +1502,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.villageglobal.com/"
+  },
+  "villgro.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://villgro.org/storage/2023/11/cropped-favicon-180x180.png"
+   },
+   "name": "Villgro",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://villgro.org/"
   },
   "vit.ac.in": {
    "checked_at": "2026-12-19",
@@ -1426,6 +1577,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://yedi.ca/"
+  },
+  "zonestartups.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.zonestartups.com/wp-content/uploads/2019/05/cropped-Favicon-Zone2-180x180.png"
+   },
+   "name": "Zone Startups",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.zonestartups.com/"
   }
  },
  "version": 1
