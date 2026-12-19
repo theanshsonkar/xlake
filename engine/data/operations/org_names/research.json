@@ -16,10 +16,18 @@
    "url": "https://8vc.com/"
   },
   "a-star.edu.sg": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.a-star.edu.sg/api/media/867ab78f-c433-4489-9de0-51f3937f384c/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Agency for Science, Technology and Research (A*STAR)",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
    "url": "https://www.a-star.edu.sg:443/"
   },
   "aalto.fi": {
@@ -467,9 +475,9 @@
    "url": "https://astro.ufl.edu/"
   },
   "astro.wisc.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://astro.wisc.edu/"
   },
@@ -487,9 +495,9 @@
    "url": "https://astronomy.utexas.edu/"
   },
   "atnf.csiro.au": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://atnf.csiro.au/"
   },
@@ -573,6 +581,65 @@
    "state": "no_name",
    "url": "https://biology.uark.edu/"
   },
+  "biology.uiowa.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "rejected": {
+     "https://biology.uiowa.edu/profiles/custom/sitenow/assets/apple-touch-icon-60x60.png": "small_60"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://biology.uiowa.edu/profiles/custom/sitenow/assets/apple-touch-icon-180x180.png"
+   },
+   "name": "The University of Iowa",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://biology.uiowa.edu/"
+  },
+  "biology.washu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://biology.washu.edu/themes/custom/olympian9/favicon.ico"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://biology.washu.edu/"
+  },
+  "biosciences.stanford.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www-media.stanford.edu/assets/favicon/apple-touch-icon-180x180.png"
+   },
+   "name": "Stanford Biosciences",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://biosciences.stanford.edu/"
+  },
+  "biotech.ncsu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://cdn.ncsu.edu/brand-assets/favicons/favicon.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://biotech.ncsu.edu/"
+  },
   "birac.nic.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -585,6 +652,21 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://birac.nic.in/"
+  },
+  "birmingham.ac.uk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.birmingham.ac.uk/_s1t51Q_0fc9f59e-14dd-42b8-8c9f-763ca07e1552/static/img/icons/apple-touch-icon.png"
+   },
+   "name": "University of Birmingham",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.birmingham.ac.uk/"
   },
   "blog.google": {
    "checked_at": "2026-12-18",
@@ -611,6 +693,133 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.bose.res.in/"
+  },
+  "bowiestate.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://bowiestate.edu/apple-touch-icon.png": "http_404",
+     "https://www.bowiestate.edu/academics/special-programs/education-innovation-initiative/summer-undergraduate-research-institute/cybersecurity-initiative/apple-touch-icon.png": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Bowie State",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://bowiestate.edu/"
+  },
+  "brandeis.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.brandeis.edu/_files/favicons/apple-touch-icon-180x180.png"
+   },
+   "name": "Brandeis University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.brandeis.edu/"
+  },
+  "broadinstitute.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.broadinstitute.org/themes/custom/broad/logo.png"
+   },
+   "name": "Broad Institute",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.broadinstitute.org:443/"
+  },
+  "brooklyn.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 520,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.brooklyn.edu/wp-content/uploads/brooklyn-logo-maroon.png"
+   },
+   "name": "Brooklyn College",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.brooklyn.edu/"
+  },
+  "brunel.ac.uk": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://www.brunel.ac.uk/"
+  },
+  "bsc.ua.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bsc.ua.edu/wp-content/themes/as-wildcat/imgs/favicons/apple-touch-icon-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://bsc.ua.edu/"
+  },
+  "bsip.res.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://bsip.res.in/"
+  },
+  "bsos.umd.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://bsos.umd.edu/"
+  },
+  "btaa.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://btaa.org/apple-touch-icon.png": "type",
+     "https://btaa.org/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Big Ten Academic Alliance",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://btaa.org/"
+  },
+  "bu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.bu.edu/home/img/apple-touch-icon-precomposed.png": "small_57",
+     "https://www.bu.edu/urop/wp-content/themes/responsive-framework/icons/apple-touch-icon-precomposed.png": "small_57"
+    },
+    "state": "none"
+   },
+   "name": "Boston University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.bu.edu/"
   },
   "careers.cern": {
    "checked_at": "2026-12-18",
@@ -968,6 +1177,19 @@
    "state": "named",
    "url": "https://eng-en.site.nthu.edu.tw/"
   },
+  "engineering.csuohio.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://engineering.csuohio.edu/themes/custom/csuohio_theme/logo.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://engineering.csuohio.edu/"
+  },
   "engineering.nyu.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1144,9 +1366,9 @@
    "url": "https://hajim.rochester.edu/"
   },
   "ias.ac.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://www.ias.ac.in\\"
   },
@@ -1252,9 +1474,9 @@
    "url": "https://iiserkol.ac.in/"
   },
   "iitbbs.ac.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://new.iitbbs.ac.in/"
   },
@@ -1287,9 +1509,9 @@
    "url": "https://www.impactlabs.io/"
   },
   "imsc.res.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://imsc.res.in/"
   },
@@ -1333,9 +1555,9 @@
    "url": "https://informatics.ed.ac.uk/"
   },
   "inria.fr": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://inria.fr/"
   },
@@ -1382,9 +1604,9 @@
    "url": "https://www.ircc.iitb.ac.in/IRCC-Webpage/IITBInternship/"
   },
   "isical.ac.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://isical.ac.in/"
   },
@@ -1400,6 +1622,13 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://japan-internships.com/"
+  },
+  "jax.org": {
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://jax.org/"
   },
   "jmu.edu": {
    "checked_at": "2026-12-18",
@@ -1417,9 +1646,9 @@
    "url": "https://www.jmu.edu/index.shtml"
   },
   "jncasr.ac.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://jncasr.ac.in/"
   },
@@ -1474,9 +1703,9 @@
    "url": "https://laspace.lsu.edu/"
   },
   "ll.mit.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://ll.mit.edu/"
   },
@@ -1608,9 +1837,9 @@
    "url": "https://nigintern.nig.ac.jp/"
   },
   "nits.ac.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://nits.ac.in/"
   },
@@ -1757,9 +1986,9 @@
    "url": "https://rig-internships.de/"
   },
   "riken.jp": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://riken.jp/"
   },
@@ -1794,9 +2023,9 @@
    "url": "https://www.rockefeller.edu/"
   },
   "rri.res.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://rri.res.in/"
   },
@@ -2044,6 +2273,21 @@
    "state": "named",
    "url": "https://www.usm.edu/"
   },
+  "utrgv.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.utrgv.edu/_files/images-2022/utrgv-logo.svg"
+   },
+   "name": "University of Texas at Rio Grande Valley",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.utrgv.edu/"
+  },
   "uwaterloo.ca": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2075,9 +2319,9 @@
    "url": "https://www.vanderbilt.edu/"
   },
   "vsrp.ncra.tifr.res.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://vsrp.ncra.tifr.res.in/"
   },
