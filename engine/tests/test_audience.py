@@ -22,8 +22,12 @@ class KindTests(unittest.TestCase):
                          A.FACULTY)
 
     def test_faculty_near_misses(self):
-        for t in ("Career Prep Program", "Faculty for the Future", "Google PhD Fellowship", "Early Career Awards"):
+        for t in ("Career Prep Program", "Faculty for the Future", "Google PhD Fellowship", "Early Career Awards",
+                  "Ai2 Predoctoral Young Investigators Program"):
             self.assertNotEqual(kind(t), A.FACULTY, t)
+        # a professor named as a contact is not the audience
+        self.assertNotEqual(kind("CyberCorps Scholarship for Service",
+                                 "Contact: Assistant professor of Computer Science at Loyola University Chicago"), A.FACULTY)
         # faculty named next to students is not faculty-only
         self.assertNotEqual(kind("Z Fellowship", "Open to graduate students and assistant professors."), A.FACULTY)
 
@@ -137,6 +141,10 @@ class OrderTests(unittest.TestCase):
 
     def test_faculty_beats_organisation(self):
         self.assertEqual(kind("Faculty Research Award", "Principal investigators may apply", category="grant"), A.FACULTY)
+
+    def test_postdoc_title_beats_faculty_text(self):
+        self.assertEqual(kind("Fulbright-Nehru Postdoctoral Research Fellowships", None,
+                              "The fellowships are designed for early-career faculty and researchers in India."), A.POSTDOC)
 
     def test_organisation_beats_postdoc(self):
         self.assertEqual(kind("HFSP Research Grant", category="grant"), A.ORGANISATION)

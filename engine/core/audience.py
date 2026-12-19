@@ -12,14 +12,16 @@ are tried (the first that matches wins; each is a state a row can be in, never a
 
   ``faculty``       hidden. The title names a faculty-level scheme (tenure-track, assistant / associate professor,
                     faculty fellowships and awards, visiting faculty, investigator and career awards such as NSF
-                    CAREER, ERC Starting / Consolidator / Advanced Grants), or the page's own text does and names
-                    no student.
+                    CAREER, ERC Starting / Consolidator / Advanced Grants) and no student; or (after the
+                    organisation and postdoc-title rules) the page's own text names faculty as the applicants and
+                    names no student.
   ``organisation``  hidden; grants only (``GRANT_CATEGORIES``). The title names an institution-facing scheme, or the
                     text says the applicant is an organisation, institution, company, lab or PI and names no student
                     or individual, or the grant is a pool of ``GRANT_POOL_USD`` or more with no student or individual.
                     Startup programmes are for companies by nature and are never ``organisation``.
-  ``postdoc``       served. A postdoctoral scheme (title, or page text naming no student), or ``levels`` that hold
-                    only postdoc.
+  ``postdoc``       served. A postdoctoral scheme by its title (tried before the faculty text rule: "Postdoctoral
+                    Fellowships for early-career faculty and researchers"), or page text naming no student, or
+                    ``levels`` that hold only postdoc.
   ``school``        served. School pupils (Classes 1-10, Pre-Matric, high-school-only events), or ``levels`` that hold
                     only high school.
   ``experienced``   served, ranked after programmes open to students and freshers: the official eligibility
@@ -81,8 +83,11 @@ FACULTY_TITLE = re.compile(
     r"(?<!early\s)(?<!early-)\bcareer\s+awards?\b|\binvestigators?\b|"
     r"\b(?:starting|consolidator|advanced|synergy)\s+grants?\b", re.I)
 _CAREER_UPPER = re.compile(r"\bCAREER\b")  # NSF CAREER (case-sensitive: "Career Prep Program" is not it)
+# A title that names students is never a faculty scheme ("Ai2 Predoctoral Young Investigators Program").
+_STUDENT_IN_TITLE = re.compile(r"\bpre-?\s?doctoral\b|\bstudents?\b|\bundergrad\w*\b", re.I)
 FACULTY_TEXT = re.compile(
-    r"\bearly[- ]career\s+faculty\b|\btenure[- ]track\b|\b(?:assistant|associate)\s+professors?\b|"
+    r"\bearly[- ]career\s+faculty\b|\btenure[- ]track\b|"
+    r"\b(?:for|to)\s+(?:\w+\s+){0,3}?(?:assistant|associate)\s+professors\b|"
     r"\bindependent\s+investigators?\b|"
     r"\binvites\s+[^.]{0,80}\bfaculty\b[^.]{0,80}\bnominations?\b|"
     r"\b(?:start|establish|build|lead)\w*\s+(?:their|your|his\s+or\s+her)\s+own\s+(?:independent\s+)?research\s+"
@@ -264,16 +269,16 @@ def classify(title: object, eligibility: object = None, description: object = No
     def verdict(kind: str, rule: str) -> Verdict:
         return Verdict(kind, rule, experience if kind not in HIDDEN else None)
 
-    if FACULTY_TITLE.search(ttl) or _CAREER_UPPER.search(ttl):
+    if (FACULTY_TITLE.search(ttl) or _CAREER_UPPER.search(ttl)) and not _STUDENT_IN_TITLE.search(ttl):
         return verdict(FACULTY, "faculty_title")
-    if _named(FACULTY_TEXT, own) and not student_named:
-        return verdict(FACULTY, "faculty_text")
     if str(category or "").strip().lower() in GRANT_CATEGORIES:
         why = _organisation(ttl, " ".join(x for x in (ttl, own, reqs) if x), funding_usd, row_id)
         if why:
             return verdict(ORGANISATION, why)
     if POSTDOC_TITLE.search(ttl) and not STUDENT_TEXT.search(ttl):
         return verdict(POSTDOC, "postdoc_title")
+    if _named(FACULTY_TEXT, own) and not student_named:
+        return verdict(FACULTY, "faculty_text")
     if _named(POSTDOC_TEXT, own) and not student_named:
         return verdict(POSTDOC, "postdoc_text")
     if lv and lv <= {"postdoc"}:
