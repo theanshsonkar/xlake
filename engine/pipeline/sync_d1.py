@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, backends, d1_write_cost, fts_migrate, fts_rowids, lifecycle, removal_guard, roles, serving_stats, shards, write_budget, write_ledger  # noqa: E402
+from core import aggregators, backends, d1_write_cost, fts_migrate, index_migrate, fts_rowids, lifecycle, removal_guard, roles, serving_stats, shards, write_budget, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from core.store_errors import D1Error  # noqa: E402,F401  (re-exported: sync_d1.D1Error)
 
@@ -60,7 +60,7 @@ INDEXED_COLS = ("last_checked", "status", "deadline", "country", "expected_opens
 READ_COLS = ("id", "h", "src") + INDEXED_COLS + FTS_SRC  # status/deadline: also the removal guard
 # FTS source columns read only where the table has them (a dry run before the first live
 # run that adds ``topics`` reads without it).
-OPTIONAL_READ_COLS = ("topics",)
+OPTIONAL_READ_COLS = ("topics", "family")  # family: indexed by ix_family_country_deadline (jobs, internships)
 PAGE = 2000
 # Never trust a sharp drop in what is served: if one run would remove more than this share
 # of the owned rows D1 serves now (and more than DELETE_GUARD_MIN rows), skip the guarded
@@ -201,6 +201,7 @@ class Stats:
         self.rows_read_writes = 0  # rows D1 charged as read while running the write statements
         self.serving_stats: List[str] = []  # per DB: "<db>:<state>[/<total>]" (refresh_stats)
         self.rows_read_stats = 0  # rows scanned counting the served totals (core.serving_stats)
+        self.index_build: List[str] = []  # per index not current: "<db>.<index>:<state>[/<rows>]" (migrate_indexes)
         self.fts_rebuild: List[str] = []  # per DB not current: "<db>:<state>[/<rows>]" (migrate_fts)
 
     def written(self, pool: str) -> int:
@@ -237,6 +238,7 @@ class Stats:
         out += " serving_stats=%s rows_read_stats=%d" % (serving_stats.describe(self.serving_stats),
                                                          self.rows_read_stats)
         out += " fts_rebuild=%s" % (",".join(self.fts_rebuild) or "none")
+        out += " index_build=%s" % (",".join(self.index_build) or "none")
         out += " ledger=%s" % self.ledger
         for pool in sorted(self.meters, key=lambda p: (p not in ("main", INTERNSHIP_DB), p)):
             out += " " + self.meters[pool].fields(pool_suffix(pool))
@@ -806,6 +808,48 @@ def migrate_fts(client, st: Stats, db: str, title: str, live_cols: Tuple[str, ..
     return state
 
 
+def migrate_indexes(client, st: Stats, db: str, title: str, *, home: bool, frozen: bool, dry_run: bool,
+                    ledger: Optional[write_ledger.Ledger], runs_per_day: int = 1, log=print) -> List[str]:
+    """Build the read indexes ``export_d1.extra_indexes(db)`` a live DB lacks (one statement
+    each, core.index_migrate). Runs after this run's row ops (which were costed on the
+    indexes the DB had), only from the DB's home shard, and only when the whole build fits its
+    own ledger key (``ix:<db>:<name>``) under the day's account cap: a build writes one row per
+    table row, so it is charged like any write and never taken from a leg's row budget. A
+    refusal or failure only logs; the next run asks again. Never fails the leg. -> states."""
+    states = []
+    for name, create_sql in ex.extra_indexes(db):
+        rows = None
+        try:
+            present = bool(client.query(title, "SELECT name FROM sqlite_master WHERE type = 'index' AND name = ?",
+                                        [name])[0])
+            state = index_migrate.decide(present, table=True, home=home, frozen=frozen, dry=dry_run)
+            if state in (index_migrate.PLANNED, index_migrate.BUILD):
+                before = getattr(client, "rows_read", 0)
+                rows = int(client.query(title, "SELECT count(*) AS n FROM opportunities", [])[0][0]["n"])
+                st.rows_read += getattr(client, "rows_read", 0) - before
+            if state == index_migrate.BUILD:
+                key = write_ledger.key_for(index_migrate.ledger_key(db, name), backends.of(client, title))
+                per_run = index_migrate.BUILD_MAX
+                m = ledger.meter(key, per_run, runs_per_day) if ledger else write_ledger.unmetered(key, per_run)
+                pool = write_budget.Pool(m.budget, prior=MODEL_PRIOR, meter=m)
+                done = write_budget.run([(index_migrate.build_cost(rows), [create_sql])], pool,
+                                        lambda chunk: client.query(title, chunk)[1], ex.MAX_STMT_BYTES)
+                state = index_migrate.BUILT if done else index_migrate.SKIPPED_BUDGET
+                if done:
+                    log("d1 sync: built %s in %s over %d rows (%d rows written, ledger key %s)"
+                        % (name, title, rows, pool.written, key))
+                else:
+                    log("::warning::index %s in %s needs ~%d rows written but only %d fit today: not built, retried next run"
+                        % (name, title, index_migrate.build_cost(rows), m.budget))
+        except Exception as e:  # one statement: nothing half-built; retried next run
+            log("::warning::index build %s in %s failed: %s" % (name, title, str(e)[:160]))
+            state = index_migrate.FAILED
+        if state not in (index_migrate.CURRENT, index_migrate.NO_TABLE):
+            st.index_build.append("%s.%s:%s%s" % (db, name, state, "" if rows is None else "/%d" % rows))
+        states.append(state)
+    return states
+
+
 def refresh_stats(client, st: Stats, db: str, title: str, now: datetime, dry_run: bool,
                   ledger: Optional[write_ledger.Ledger], log=print) -> str:
     """Count what ``db`` serves now and UPSERT its one ``serving_stats`` row
@@ -973,6 +1017,9 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
         if client is not None:
             migrate_fts(client, st, db, title, live_fts, home=home, frozen=st.budget.get(pool, 0) <= 0,
                         backlog=len(plan) - done, dry_run=dry_run, ledger=ledger, log=log)
+        if client is not None and ex.extra_indexes(db):
+            migrate_indexes(client, st, db, title, home=home, frozen=st.budget.get(pool, 0) <= 0,
+                            dry_run=dry_run, ledger=ledger, runs_per_day=runs_per_day, log=log)
         if st.budget.get(pool, 0) > 0:  # a per-run budget of 0 freezes the DB: no stats write either
             refresh_stats(client, st, db, title, now, dry_run, ledger, log)
         else:

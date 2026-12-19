@@ -15,6 +15,19 @@ from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import sync_d1  # noqa: E402
 from core import jobmeta, write_budget  # noqa: E402
 
+
+# These tests are about row ops and their costs on the base indexes; the family index of the
+# jobs and internships DBs (export_d1.EXTRA_INDEXES) has its own tests in test_index_migrate.
+_NO_EXTRA = mock.patch.dict(ex.EXTRA_INDEXES, clear=True)
+
+
+def setUpModule():
+    _NO_EXTRA.start()
+
+
+def tearDownModule():
+    _NO_EXTRA.stop()
+
 JSHARD = "jobs-greenhouse"
 T0 = datetime(2026, 11, 12, 8, 0, tzinfo=timezone.utc)
 # What D1 reports: the cost model matches it (ratio 1, the sync's prior).

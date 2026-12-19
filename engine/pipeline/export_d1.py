@@ -68,10 +68,26 @@ def fts_create_sql(columns: Sequence[str], if_not_exists: bool = True) -> str:
 
 def schema_for(db: Optional[str]) -> str:
     """The full serving schema of one DB (table, read indexes, its FTS columns)."""
-    return TABLE_SCHEMA + fts_create_sql(fts_columns(db)) + "\n"
+    return TABLE_SCHEMA + "".join(sql + "\n" for _, sql in extra_indexes(db)) + fts_create_sql(fts_columns(db)) + "\n"
 
 
-# The schema of a DB without topic search (jobs, internships, open source).
+# Read indexes only some DBs carry: {db: ((name, CREATE INDEX IF NOT EXISTS ...), ...)}. A new DB
+# gets them from schema_for; a live DB gets them once from sync_d1.migrate_indexes (budgeted,
+# core.index_migrate), never from the API's deploy (xlake-frontend mcp/schema applies its
+# indexes to every DB). Owner 2026-12-19: role searches without a country need
+# (family, country, deadline, last_checked) in jobs and internships.
+FAMILY_INDEX = "ix_family_country_deadline"
+_FAMILY_INDEX_SQL = ("CREATE INDEX IF NOT EXISTS %s ON opportunities(family, country, deadline, last_checked DESC);"
+                     % FAMILY_INDEX)
+EXTRA_INDEXES = {"jobs": ((FAMILY_INDEX, _FAMILY_INDEX_SQL),),
+                 "internships": ((FAMILY_INDEX, _FAMILY_INDEX_SQL),)}
+
+
+def extra_indexes(db: Optional[str]) -> tuple:
+    return EXTRA_INDEXES.get(db or "", ())
+
+
+# The base schema: no topic search, no extra indexes (tests and DBs of no particular kind).
 SCHEMA = schema_for(None)
 
 # Indexes no reader uses (the API walks ix_deadline_checked, ix_opens_coalesce and its own

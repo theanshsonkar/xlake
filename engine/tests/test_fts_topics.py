@@ -16,6 +16,19 @@ from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import sync_d1  # noqa: E402
 from test_sync_d1 import FakeClient, T0, job, prog  # noqa: E402
 
+
+# These tests are about row ops and their costs on the base indexes; the family index of the
+# jobs and internships DBs (export_d1.EXTRA_INDEXES) has its own tests in test_index_migrate.
+_NO_EXTRA = mock.patch.dict(ex.EXTRA_INDEXES, clear=True)
+
+
+def setUpModule():
+    _NO_EXTRA.start()
+
+
+def tearDownModule():
+    _NO_EXTRA.stop()
+
 FDB = "xlake-fellowships"
 ELIG = "Open to undergraduate students in computer science and statistics."
 # The serving schema before the topics column: no ``topics`` in the table, base FTS.
@@ -87,7 +100,7 @@ class SchemaTest(unittest.TestCase):
     def test_jobs_internships_keep_the_base_index(self):
         for db in ("jobs", "internships", "open_source"):
             self.assertEqual(self.fts_cols(db), list(ex.FTS_BASE_COLUMNS))
-        self.assertEqual(ex.SCHEMA, ex.schema_for("jobs"))
+        self.assertEqual(ex.SCHEMA, ex.schema_for("open_source"))
 
     def test_table_has_topics_everywhere(self):
         con = sqlite3.connect(":memory:")
