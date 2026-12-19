@@ -3235,6 +3235,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-reu-2348724-www-rise-hs-iastate-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "research-reu-2348889-physics-wooster-edu": {
   "outcome": "found",
   "checked_on": "2026-12-18",
@@ -3261,6 +3267,25 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-reu-2349070-cse-umn-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-reu-2349211-egr-vcu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-reu-2349225-sites-rutgers-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://sites.rutgers.edu/celleng/applications/"
+ },
  "research-reu-2349228-www-umb-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -3273,6 +3298,12 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "research-reu-2349269-environment-umn-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "research-reu-2349296-www-sdstate-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
@@ -3283,6 +3314,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "research-reu-2349326-sc-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "research-reu-2349386-iotreu-cs-ucf-edu": {
