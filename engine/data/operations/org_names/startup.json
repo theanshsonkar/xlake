@@ -310,9 +310,9 @@
    "url": "https://dormroomfund.com/"
   },
   "dsir.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://www.dsir.gov.in/"
   },
@@ -603,9 +603,9 @@
    "url": "https://www.hultprize.org:443/"
   },
   "idex.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://idex.gov.in/"
   },
@@ -640,9 +640,9 @@
    "url": "https://iimcip.org/"
   },
   "illumina.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://illumina.com/"
   },
@@ -662,9 +662,9 @@
    "url": "https://india.antler.co/"
   },
   "inspace.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://inspace.gov.in/"
   },
@@ -1035,6 +1035,19 @@
    "state": "named",
    "url": "https://www.southparkcommons.com/"
   },
+  "speedrun.a16z.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://speedrun.a16z.com/_site/_next/static/media/apple-touch-icon.29beoj-x9882x.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://speedrun.a16z.com/"
+  },
   "starburst.aero": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1049,6 +1062,34 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://starburst.aero/"
+  },
+  "startinup.up.gov.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://startinup.up.gov.in/wp-content/uploads/2022/12/favicon.png": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://startinup.up.gov.in/"
+  },
+  "startmate.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 256,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/67a04d9737a8868afb7c6687/68bbd2ddd9282a20f3dbe452_Untitled%20(98%20x%2098%20px)%20(256%20x%20256%20px).png"
+   },
+   "name": "Startmate",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.startmate.com/"
   },
   "startupbootcamp.org": {
    "checked_at": "2026-12-18",
@@ -1080,6 +1121,49 @@
    "state": "named",
    "url": "https://startupchile.org/"
   },
+  "startupharyana.gov.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://startupharyana.gov.in/admin/dist/img/favicon/apple-touch-icon.png"
+   },
+   "name": "Startup Haryana",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://startupharyana.gov.in/"
+  },
+  "startupincubator.ee": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.tehnopol.ee/wp-content/themes/tehnopol/assets/favicons/apple-touch-icon-152x152.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.tehnopol.ee/iduettevottele/"
+  },
+  "startups.aws.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png"
+   },
+   "name": "AWS for Startups",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://aws.amazon.com/startups/"
+  },
   "startupschool.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1094,6 +1178,49 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.startupschool.org/"
+  },
+  "startupwiseguys.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://startupwiseguys.com/wp-content/uploads/2023/01/startupwiseguys-logo-red.svg"
+   },
+   "name": "Startup Wise Guys",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://startupwiseguys.com/"
+  },
+  "startx.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/682ec5179358c49410518b1c/682ec5179358c49410518b7f_startx_logo_white.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://web.startx.com"
+  },
+  "stationf.co": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 192,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://stationf.co/apple-icon.png?apple-icon.23skdebtzvocz.png"
+   },
+   "name": "STATION F",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://stationf.co/"
   },
   "surfincubator.com": {
    "checked_at": "2026-12-18",
@@ -1110,6 +1237,46 @@
    "state": "named",
    "url": "https://www.surfincubator.com/"
   },
+  "surge.peakxv.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 360,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/69df604ef6621ee4c73bad64/69dfcce32c05f177427cd6b8_surge%20logo.png"
+   },
+   "name": "Surge by Peak XV",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://surge.peakxv.com/"
+  },
+  "t-hub.co": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 256,
+    "rejected": {
+     "https://s3.amazonaws.com/webflow-prod-assets/69130479501764fda8a895c6/69c538845f880f4336de8172_Thub%20logo.png": "small_32"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/69130479501764fda8a895c6/69c378f1cf7622868a5628e6_Untitled%20design%20(9).png"
+   },
+   "name": "T-Hub",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.t-hub.co/"
+  },
+  "tdf.drdo.gov.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://tdf.drdo.gov.in/"
+  },
   "techstars.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1124,6 +1291,126 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.techstars.com/"
+  },
+  "tides.iitr.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 174,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://tides.iitr.ac.in/cdn/511demo10/Screenshot2023-10-14at1-49-52PM-1697272199055.png"
+   },
+   "name": "Tides IITR",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://tides.iitr.ac.in/"
+  },
+  "velocityincubator.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 483,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/66cf2b351f83db4be55cbc38/67daf138c637dbd416378020_UW_Velocity_footer_Logo.png"
+   },
+   "name": "Velocity",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.velocityincubator.com/"
+  },
+  "venturecenter.co.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 602,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.venturecenter.co.in/app-images/brand/venture-center-logo-colored.png"
+   },
+   "name": "Venture Center",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.venturecenter.co.in"
+  },
+  "venturewell.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 74,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://venturewell.org/wp-content/uploads/watermark-2-color.png"
+   },
+   "name": "VentureWell",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://venturewell.org/"
+  },
+  "villageglobal.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6a6b7b1087abec0f81984d82/6aab2a6c2c7b15026d21774f_village-logo.svg"
+   },
+   "name": "Village Global",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.villageglobal.com/"
+  },
+  "vit.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 210,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://vit.ac.in/wp-content/uploads/2023/06/images.webp"
+   },
+   "name": "Vellore Institute of Technology",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://vit.ac.in/"
+  },
+  "wayra.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/65d87f20543083831e7fb961/65f741ce4524b5eaca3f350a_logo%20wayra%201200x630.png"
+   },
+   "name": "Wayra",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://wayra.com/"
+  },
+  "ycombinator.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 256,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://bookface-static.ycombinator.com/assets/ycdc/favicon-c8a914eeeba9fe6f7a863b35608b55aeedd7c1ff409c97b9ecb96b7a6c278d70.ico"
+   },
+   "name": "Y Combinator",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ycombinator.com/"
   },
   "yedinstitute.org": {
    "checked_at": "2026-12-18",
