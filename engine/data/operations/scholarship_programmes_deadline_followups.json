@@ -13,10 +13,10 @@
  },
  "scholarship-academia-partnerships-africa-france-programme": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-academic-merit-scholarship-for-africa": {
   "outcome": "not_found",
@@ -128,6 +128,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-americas-and-europe-non-eu-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-amvets-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -212,6 +218,31 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-asia-hkust": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-asia-isdb": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-asia-jds": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://jds-scholarship.org/country/laos/index.html"
+ },
+ "scholarship-asia-taiwan-moe": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-asia-thailand-tica": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -226,10 +257,10 @@
  },
  "scholarship-asme-scholarships-4-year-baccalaureate-and-graduate-students": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-asme-the-asme-igti-student-scholarship-program": {
   "outcome": "not_found",
@@ -262,6 +293,12 @@
   "method": 2,
   "url": "https://tuition.asu.edu/billing-finances/deadlines"
  },
+ "scholarship-asylum-seeker-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-aub-awards-and-scholarships-international": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -273,6 +310,55 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "scholarship-auckland-auea-maori-engineering-pathway-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-auckland-auea-pacific-engineering-pathway-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-auckland-department-of-physics-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-auckland-edward-connolly-faculty-of-engineering-and-design-be-hons-kick-start-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-auckland-faculty-of-engineering-and-design-be-hons-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-auckland-faculty-of-science-high-achiever-undergraduate-entry-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-auckland-jim-greatbanks-mount-albert-grammar-school-engineering-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-aus-adelaide": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://adelaide.edu.au/study/online/how-to-apply/"
  },
  "scholarship-aus-sydney-intl": {
   "outcome": "not_found",
@@ -424,6 +510,18 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-ca-alberta-intl": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-ca-schulich": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-calboonya-legacy-information-technology-and-computer-science-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -444,10 +542,10 @@
  },
  "scholarship-campus-france-pre-doctorate-programmes": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-canadian-international-development-scholarships-2030": {
   "outcome": "not_found",
@@ -506,10 +604,10 @@
  },
  "scholarship-choose-ohio-first-scholarship-bgsu": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-choose-ohio-first-scholarship-program-cleveland-state-university": {
   "outcome": "not_found",
@@ -681,10 +779,10 @@
  },
  "scholarship-cybercorps-scholarship-for-service-at-georgia-state-university": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-cybercorps-scholarship-for-service-at-louisiana-state-university": {
   "outcome": "not_found",
@@ -954,10 +1052,23 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-de-copernicus-hamburg-copernicus-fellowship-programme": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarship-de-cusanuswerk-undergraduate-and-postgraduate-fellowships": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-ernst-ludwig-ehrlich-studienwerk-doctoral-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-de-european-union-erasmus-mobility-programme-for-higher-educati": {
@@ -972,16 +1083,40 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-de-evangelisches-studienwerk-scholarship-for-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-de-evangelisches-studienwerk-scholarship-for-students-with-refu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-de-foundation-of-german-business-sdw-academic-study-sponsorship": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-de-foundation-of-the-berlin-house-of-representatives-grant-prog": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-de-gerda-henkel-foundation-phd-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-german-academic-scholarship-foundation-doctoral-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-de-german-bundestag-international-parliamentary-scholarships": {
@@ -1002,10 +1137,28 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-de-german-federal-environmental-foundation-dbu-phd-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-de-hanns-seidel-foundation-phd-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-hessenfonds-for-refugees-and-researchers-at-risk": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-de-institutions-of-higher-education-in-hesse-doctoral-scholarsh": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-de-international-scholarship-programme-of-the-avicenna-studienw": {
@@ -1018,6 +1171,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-de-rosa-luxemburg-foundation-scholarship-programme-for-internat": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-de-sbw-berlin-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-de-state-of-bavaria-max-weber-programme": {
@@ -1152,6 +1317,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-elms-college-stem-program-and-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-emeritus-professor-john-chen-scholarship-in-chemical-and-materials-engineering": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1164,11 +1335,105 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-emjm-amir-em": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-biopham": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.master-biopham.eu/apply/apply"
+ },
+ "scholarship-emjm-bioverte": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-cde": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-cle": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-clide": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-cne": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://master-cne.eu/index.php/application-information"
+ },
+ "scholarship-emjm-codas": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-emjm-cyber": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
   "method": 2
+ },
+ "scholarship-emjm-deai": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-digicrea": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://master-digicrea.univ-st-etienne.fr/en/join-digicrea/how-to-apply.html"
+ },
+ "scholarship-emjm-dream": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-e-pico-plus": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-each": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-ectplus-one-health": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-eesic": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://eesic.eu/sites/eesic.eu/files/documenti/%5Bnid%5D/EESIC_Call%20for%20Applications_2027-29.pdf"
  },
  "scholarship-emjm-egei": {
   "outcome": "found",
@@ -1184,10 +1449,62 @@
   "method": 2,
   "url": "https://www.emabg.eu/application/"
  },
+ "scholarship-emjm-emerald": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-emgs": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://globalstudies-masters.eu/admission/application/application-documents/"
+ },
+ "scholarship-emjm-eminent": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://eminent-master.eu/apply-now/"
+ },
+ "scholarship-emjm-emjm-emlex": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "http://www.emlex.eu.usc.gal/web/application"
+ },
+ "scholarship-emjm-emle": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-emma": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://mundusjournalism.com/admissions/application-process"
+ },
+ "scholarship-emjm-emmbiome": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-emjm-emmir": {
   "outcome": "not_found",
   "checked_on": "2026-12-17",
   "retry_after": "2026-12-31",
+  "method": 2
+ },
+ "scholarship-emjm-emmnano": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-emjm-emsex": {
@@ -1197,10 +1514,41 @@
   "method": 2,
   "url": "https://www.emsex.eu/admissions-applications"
  },
+ "scholarship-emjm-emship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-emsse": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-eph-plus": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.europubhealth.org/application-procedure/"
+ },
  "scholarship-emjm-epog-jm": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-eps": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-eu-core": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-emjm-euroculture": {
@@ -1209,23 +1557,127 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-emjm-europhotonics": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-fameais": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-filmmemory": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-floodrisk": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-frp": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-gem": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.gem-msc.eu/apply-to-gem/"
+ },
+ "scholarship-emjm-gemma": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-emjm-geotech": {
   "outcome": "not_found",
   "checked_on": "2026-12-17",
   "retry_after": "2026-12-31",
   "method": 2
  },
+ "scholarship-emjm-global-minds": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-globed": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-greenano": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-humanresponse": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-hygieia": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-emjm-ibisa": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-18",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-emjm-idoh-next": {
   "outcome": "not_found",
   "checked_on": "2026-12-17",
   "retry_after": "2026-12-31",
+  "method": 2
+ },
+ "scholarship-emjm-imapp": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-imarc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-imfse": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-imlex": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.imlex.org/how-to-apply/"
+ },
+ "scholarship-emjm-imqp": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-emjm-imsoglo": {
@@ -1240,16 +1692,41 @@
   "retry_after": "2027-01-01",
   "method": 2
  },
+ "scholarship-emjm-issf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-jemaro": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-emjm-jmpmb-community": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-emjm-lawgid": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://lawgid.ius.bg.ac.rs/application/"
+ },
  "scholarship-emjm-maia": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-emjm-marihe": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-emjm-me3-4s": {
@@ -1259,11 +1736,62 @@
   "method": 2,
   "url": "https://www.imt-atlantique.fr/en/study/masters/emjmd/me3-4s/apply-me3-4s"
  },
+ "scholarship-emjm-medfor": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-mespom": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-emjm-minder": {
   "outcome": "not_found",
   "checked_on": "2026-12-17",
   "retry_after": "2026-12-31",
   "method": 2
+ },
+ "scholarship-emjm-misei": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://master-misei.com/?page_id=1036"
+ },
+ "scholarship-emjm-mitra": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.master-mitra.eu/en/candidature-et-admission/translate-to-english-admission-et-selection"
+ },
+ "scholarship-emjm-ms2": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-msc-ef": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-multidiverse": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-mundus-mapp": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.mundusmapp.org/call-for-applications-erasmus-mundus-visiting-scholarships-for-academics-policy-professionals/"
  },
  "scholarship-emjm-murcs-plus": {
   "outcome": "found",
@@ -1271,6 +1799,36 @@
   "retry_after": "2026-12-15",
   "method": 2,
   "url": "https://murcs.eu/how-to-apply/application/"
+ },
+ "scholarship-emjm-neurasmus": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-neurodata": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-pioneer": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-promise": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-qem2018": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "scholarship-emjm-quanteem-plus": {
   "outcome": "not_found",
@@ -1282,6 +1840,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-17",
   "retry_after": "2026-12-31",
+  "method": 2
+ },
+ "scholarship-emjm-rem-plus-plus": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-emjm-repic": {
@@ -1297,11 +1861,50 @@
   "method": 2,
   "url": "https://resco-master.eu/admission/deadlines/"
  },
+ "scholarship-emjm-responseablefutures": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.response-able-futures.eu/application"
+ },
+ "scholarship-emjm-s-disco": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://sustainabledrugdiscovery.eu/how-to-apply"
+ },
+ "scholarship-emjm-sarena": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-emjm-sdsi": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
   "method": 2
+ },
+ "scholarship-emjm-smaccs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-spot": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-strains": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.master-strains.eu/how-to-apply/apply-now"
  },
  "scholarship-emjm-sucat": {
   "outcome": "not_found",
@@ -1315,6 +1918,25 @@
   "retry_after": "2027-01-01",
   "method": 2
  },
+ "scholarship-emjm-terra": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://msc-terra.org/applications/"
+ },
+ "scholarship-emjm-tfmasa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-tngs-emjm": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-emjm-tpti": {
   "outcome": "found",
   "checked_on": "2026-12-14",
@@ -1324,10 +1946,16 @@
  },
  "scholarship-emjm-waves-plus": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
+ },
+ "scholarship-emjm-wintour": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "scholarship-emjm-wocc": {
   "outcome": "not_found",
@@ -1367,10 +1995,10 @@
  },
  "scholarship-engineering-visionary-scholarship-initiative-grainger-engineering": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-enhanced-tuition-awards-new-york": {
   "outcome": "not_found",
@@ -1421,16 +2049,59 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-eth-zurich-excellence-scholarship-and-opportunity-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-eu-deutschlandstipendium": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-eu-flanders-master-mind": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-eu-naumann": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.freiheit.org/faq"
+ },
+ "scholarship-eu-nawa-banach": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-eu-nawa-lukasiewicz": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-eu-norway-quota": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-eu-studienstiftung": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-eu-utrecht-excellence": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-european-cyber-security-challenge-ecsc-team-selection": {
@@ -1537,10 +2208,10 @@
  },
  "scholarship-french-summer-research-schools": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-fresno-state-lyles-college-of-engineering-scholarship-in-stem-e3": {
   "outcome": "not_found",
@@ -1648,6 +2319,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-ghent-university-master-mind-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-gilsig-family-scholarship-for-studies-in-mcgill-engineering": {
@@ -1779,6 +2456,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-henry-dewitt-smith-memorial-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-high-achiever-scholarship-postgraduate": {
@@ -1921,6 +2604,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-imomoh-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-imperial-bursary": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1953,10 +2642,22 @@
   "method": 2,
   "url": "https://www.imperial.ac.uk/study/fees-and-funding/imperial-inspires-scholarships/apply/"
  },
+ "scholarship-in-aditya-birla": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-in-alliance-university-merit-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-amazon-future-engineer-india": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-in-amrita-vishwa-vidyapeetham-scholarships": {
@@ -1967,10 +2668,16 @@
  },
  "scholarship-in-bennett-university-merit-based-scholarships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
+ },
+ "scholarship-in-ffe": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "scholarship-in-iccr": {
   "outcome": "not_found",
@@ -1984,19 +2691,26 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-in-jindal-ip": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.opjems.com/src/pdf/opjems-brochure.pdf?06082026"
+ },
  "scholarship-in-lpu-national-entrance-test-scholarships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-in-lpu-scholarships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-in-manipal-academy-of-higher-education-scholarships": {
   "outcome": "not_found",
@@ -2060,10 +2774,10 @@
  },
  "scholarship-in-srmist-engineering-scholarships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-in-thapar-institute-scholarships": {
   "outcome": "not_found",
@@ -2087,6 +2801,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-in-ugc-pg-indira-gandhi-scholarship-for-single-girl-child": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-in-ugc-pg-scholarship-for-gate-gpat-qualified-students": {
@@ -2115,10 +2835,10 @@
  },
  "scholarship-in-woxsen-university-scholarships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-in-xim-university-ug-scholarship": {
   "outcome": "not_found",
@@ -2219,8 +2939,8 @@
  },
  "scholarship-isb-pgp-fees-and-scholarships": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://www.isb.edu/programmes/isb-application-portal"
  },
@@ -2414,10 +3134,10 @@
  },
  "scholarship-kscste-prathibha-scholarship-programme": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-l-and-t-build-india-scholarship": {
   "outcome": "not_found",
@@ -2468,6 +3188,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-leverhulme-master-s-studentship-in-global-urbanism-and-heritage": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-lic-golden-jubilee": {
   "outcome": "found",
   "checked_on": "2026-12-16",
@@ -2491,6 +3217,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-loughborough-postgraduate-excellence-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-loughborough-undergraduate-computer-studies-award": {
@@ -2578,6 +3310,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-marshall-university-nsf-s-stem-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-mary-v-munger-memorial-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -2636,6 +3374,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-mastercard-foundation-scholars-program-at-the-american-university-of-beirut": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-mastercard-scholars": {
@@ -2964,10 +3708,22 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-northark-s-stem-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-northrop-grumman-swe-scholarship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-norwich-university-s-stem-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-ns-foundation-scholarships-and-fellowships": {
@@ -3048,6 +3804,12 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "scholarship-nz-canterbury-intl": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-nz-commonwealth": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -3076,6 +3838,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-ontario-tech-opg-entrance-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-optica-amplify-scholarship": {
@@ -3134,6 +3902,19 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-padua-international-excellence-scholarship-programme": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://wwwassets.unipd.it/sites/default/files/2026-12/Avviso-di-selezione_ENG_27-28.pdf"
+ },
+ "scholarship-partial-scholarships-for-international-students": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-pat-richardson-scholarship-for-women-in-engineering": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -3150,6 +3931,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-penn-state-harrisburg-nsf-s-stem-scholarship-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-peter-j-jones-scholarship-for-chemical-engineering": {
@@ -3249,6 +4036,13 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-president-s-international-scholarship-of-excellence": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides"
+ },
  "scholarship-puttick-scholarship-for-women-in-it-and-engineering": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -3340,10 +4134,22 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-sacred-heart-university-s-stem-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-sainsbury-engineering-management-fellowship": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-samford-university-stem-scholars": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-san-diego-section-scholarship": {
@@ -3436,6 +4242,13 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-seeley-international-scholarship": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarship-semi-foundation-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -3468,10 +4281,16 @@
  },
  "scholarship-shastri-pradeep-khare-memorial-scholarship": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
+ },
+ "scholarship-shepherd-university-nsf-s-stem-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "scholarship-shiv-nadar": {
   "outcome": "not_found",
@@ -3492,11 +4311,10 @@
   "method": 2
  },
  "scholarship-si-pioneering-women-in-stem-scholarship": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
-  "method": 2,
-  "fail_count": 1
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "scholarship-silk-road-scholarship": {
   "outcome": "not_found",
@@ -3586,6 +4404,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-spe-section-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-src-semiconductor-scholarships-and-fellowships": {
@@ -3862,6 +4686,32 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-uk-lancaster-global": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.lancaster.ac.uk/study/undergraduate/how-to-apply/"
+ },
+ "scholarship-uk-leeds-intl-excellence": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-uk-qub-intl": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.qub.ac.uk/about/Semester-dates/"
+ },
+ "scholarship-uk-saltire": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-uk-semiconductor-talent-award": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -3874,10 +4724,76 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-uk-york-intl": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-umass-dartmouth-engineering-s-stem-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-unb-alastair-and-jennifer-grant-scholarship-in-computer-science": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-unb-cbcl-women-in-engineering-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-unb-computer-science-alumni-entrance-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-unb-eldon-and-maxine-clair-faculty-of-computer-science-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-unb-george-cedric-ferguson-engineering-memorial-bursary": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-unb-ivan-f-ronalds-engineering-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-unb-n-myles-brown-natural-science-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-unb-quantiphi-analytics-canada-inc-entrance-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-unb-rodney-cooper-bursary-in-computer-science": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-unb-science-discovery-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-unc-schol": {
@@ -3969,6 +4885,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-university-of-bristol-india-excellence-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-university-of-bristol-sanctuary-scholarship": {
@@ -4151,6 +5073,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-uno-s-stem-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-unu-scholarships": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -4164,6 +5092,49 @@
   "method": 2,
   "url": "https://www.upes.ac.in/admissions/important-dates"
  },
+ "scholarship-us-act-six": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-us-coca-cola-ptk": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-us-davis-utc": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.davisputter.org/apply"
+ },
+ "scholarship-us-fl-bright-futures": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-us-freeman-asia": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-us-ga-hope": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-us-ga-zell-miller": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-us-hsf-scholar": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -4176,6 +5147,18 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "scholarship-us-la-tops": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-us-ma-massgrant-plus": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-us-mo-a-plus": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -4186,6 +5169,31 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "scholarship-us-noaa-epp-msi": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.noaa.gov/office-education/epp-msi/undergraduate-scholarship/prospective/faq"
+ },
+ "scholarship-us-or-opportunity": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-us-wa-college-bound": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-us-wa-college-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-utah-new-century-scholarship": {
@@ -4218,10 +5226,28 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-uvic-faculty-of-engineering-and-computer-science-undergraduate-entrance-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-uvic-women-in-engineering-and-computer-science-entrance-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarship-uwash": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-uwsp-s-stem-scholars-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarship-van-gogh-scholarship-programme": {
@@ -4391,6 +5417,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-yunqi-phd-scholarship-in-science-and-technology": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarships-bench-cobellscholar-org-e6df01": {
@@ -4564,17 +5596,17 @@
  },
  "scholarships-bench-www-law-ox-ac-uk-863d34": {
   "outcome": "blocked",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-10",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-bench-www-law-ox-ac-uk-ad9824": {
   "outcome": "blocked",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-bench-www-lse-ac-uk-8d5e69": {
   "outcome": "found",
@@ -4717,6 +5749,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines"
+ },
+ "scholarships-hub-mccallmacbainscholars-org-8b7bd2": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "scholarships-hub-pathwaystoscience-org-pdf-enhancingyourfellowshipapplication-e8c2a9": {
   "outcome": "not_found",
@@ -5021,10 +6059,10 @@
  },
  "scholarships-hub-www-udacity-com-scholarships-474763": {
   "outcome": "blocked",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-13",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-hub-www-wit-university-b19ba7": {
   "outcome": "not_found",
@@ -5876,10 +6914,10 @@
  },
  "scholarships-list-cb-1561": {
   "outcome": "blocked",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-list-cb-1570": {
   "outcome": "not_found",
@@ -6018,10 +7056,10 @@
  },
  "scholarships-list-cb-1685": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-cb-1687": {
   "outcome": "not_found",
@@ -6143,13 +7181,31 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarships-list-cb-342": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarships-list-cb-428": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarships-list-cb-701": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "scholarships-list-cb-729": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarships-list-cb-788": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
@@ -6177,6 +7233,19 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-cb-925": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarships-list-cb-946": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarships-list-cb-948": {
@@ -6250,6 +7319,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-emjm-101180446": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "scholarships-list-emjm-101238766": {
