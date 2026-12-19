@@ -14945,7 +14945,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (4 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "cvshealth.com",
+  "domain_evidence": "employer career site phenom:jobs.cvshealth.com|us/en links workday:cvshealth.wd1.myworkdayjobs.com|cvshealth|CVS_Health_Careers"
  },
  {
   "platform": "greenhouse",
@@ -15525,7 +15527,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (3 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "merck.com",
+  "domain_evidence": "employer career site phenom:jobs.merck.com|us/en links workday:msd.wd5.myworkdayjobs.com|msd|SearchJobs"
  },
  {
   "platform": "ashby",
@@ -33100,42 +33104,52 @@
  {
   "platform": "greenhouse",
   "token": "olipop",
-  "company": "olipop",
+  "company": "OLIPOP",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/olipop (discovery-cache boards_greenhouse.json, verified 29 live jobs)"
+  "evidence": "job-boards.greenhouse.io/olipop (discovery-cache boards_greenhouse.json, verified 29 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "appier",
-  "company": "appier",
+  "company": "Appier",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/appier (discovery-cache boards_greenhouse.json, verified 56 live jobs)"
+  "evidence": "job-boards.greenhouse.io/appier (discovery-cache boards_greenhouse.json, verified 56 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "arxroboticsgmbh",
-  "company": "arxroboticsgmbh",
+  "company": "ARX Robotics GmbH",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/arxroboticsgmbh (discovery-cache boards_greenhouse.json, verified 46 live jobs)"
+  "evidence": "job-boards.greenhouse.io/arxroboticsgmbh (discovery-cache boards_greenhouse.json, verified 46 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "asana",
-  "company": "asana",
+  "company": "Asana",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/asana (discovery-cache boards_greenhouse.json, verified 116 live jobs)"
+  "evidence": "job-boards.greenhouse.io/asana (discovery-cache boards_greenhouse.json, verified 116 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "aspectbiosystems",
-  "company": "aspectbiosystems",
+  "company": "Aspect Biosystems",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/aspectbiosystems (discovery-cache boards_greenhouse.json, verified 7 live jobs)"
+  "evidence": "job-boards.greenhouse.io/aspectbiosystems (discovery-cache boards_greenhouse.json, verified 7 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "kula",
@@ -33148,802 +33162,1002 @@
  {
   "platform": "greenhouse",
   "token": "atwellgroup",
-  "company": "atwellgroup",
+  "company": "Atwell, LLC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/atwellgroup (discovery-cache boards_greenhouse.json, verified 198 live jobs)"
+  "evidence": "job-boards.greenhouse.io/atwellgroup (discovery-cache boards_greenhouse.json, verified 198 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "aviationinstituteofmaintenance",
-  "company": "aviationinstituteofmaintenance",
+  "company": "Aviation Institute of Maintenance",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/aviationinstituteofmaintenance (discovery-cache boards_greenhouse.json, verified 88 live jobs)"
+  "evidence": "job-boards.greenhouse.io/aviationinstituteofmaintenance (discovery-cache boards_greenhouse.json, verified 88 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "backblaze",
-  "company": "backblaze",
+  "company": "Backblaze External Website",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/backblaze (discovery-cache boards_greenhouse.json, verified 35 live jobs)"
+  "evidence": "job-boards.greenhouse.io/backblaze (discovery-cache boards_greenhouse.json, verified 35 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "cobblestoneenergy",
-  "company": "cobblestoneenergy",
+  "company": "Cobblestone Energy`",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/cobblestoneenergy (discovery-cache boards_greenhouse.json, verified 2 live jobs)"
+  "evidence": "job-boards.greenhouse.io/cobblestoneenergy (discovery-cache boards_greenhouse.json, verified 2 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "cobblestoneenergy4",
-  "company": "cobblestoneenergy4",
+  "company": "Cobblestone Energy",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/cobblestoneenergy4 (discovery-cache boards_greenhouse.json, verified 2 live jobs)"
+  "evidence": "job-boards.greenhouse.io/cobblestoneenergy4 (discovery-cache boards_greenhouse.json, verified 2 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "complyadvantage",
-  "company": "complyadvantage",
+  "company": "ComplyAdvantage",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/complyadvantage (discovery-cache boards_greenhouse.json, verified 23 live jobs)"
+  "evidence": "job-boards.greenhouse.io/complyadvantage (discovery-cache boards_greenhouse.json, verified 23 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "conga",
-  "company": "conga",
+  "company": "Conga",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/conga (discovery-cache boards_greenhouse.json, verified 47 live jobs)"
+  "evidence": "job-boards.greenhouse.io/conga (discovery-cache boards_greenhouse.json, verified 47 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "connectwise",
-  "company": "connectwise",
+  "company": "‎ConnectWise",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/connectwise (discovery-cache boards_greenhouse.json, verified 59 live jobs)"
+  "evidence": "job-boards.greenhouse.io/connectwise (discovery-cache boards_greenhouse.json, verified 59 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "conviva",
-  "company": "conviva",
+  "company": "Conviva",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/conviva (discovery-cache boards_greenhouse.json, verified 19 live jobs)"
+  "evidence": "job-boards.greenhouse.io/conviva (discovery-cache boards_greenhouse.json, verified 19 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "cookunity",
-  "company": "cookunity",
+  "company": "CookUnity",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/cookunity (discovery-cache boards_greenhouse.json, verified 135 live jobs)"
+  "evidence": "job-boards.greenhouse.io/cookunity (discovery-cache boards_greenhouse.json, verified 135 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "corcepttherapeutics",
-  "company": "corcepttherapeutics",
+  "company": "Corcept Therapeutics",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/corcepttherapeutics (discovery-cache boards_greenhouse.json, verified 69 live jobs)"
+  "evidence": "job-boards.greenhouse.io/corcepttherapeutics (discovery-cache boards_greenhouse.json, verified 69 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "coreone",
-  "company": "coreone",
+  "company": "Core One",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/coreone (discovery-cache boards_greenhouse.json, verified 94 live jobs)"
+  "evidence": "job-boards.greenhouse.io/coreone (discovery-cache boards_greenhouse.json, verified 94 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "crfamilyofcompanies",
-  "company": "crfamilyofcompanies",
+  "company": "The Copper River Family of Companies",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/crfamilyofcompanies (discovery-cache boards_greenhouse.json, verified 53 live jobs)"
+  "evidence": "job-boards.greenhouse.io/crfamilyofcompanies (discovery-cache boards_greenhouse.json, verified 53 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "crunchyroll",
-  "company": "crunchyroll",
+  "company": "Crunchyroll, LLC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/crunchyroll (discovery-cache boards_greenhouse.json, verified 87 live jobs)"
+  "evidence": "job-boards.greenhouse.io/crunchyroll (discovery-cache boards_greenhouse.json, verified 87 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "csgconsultants",
-  "company": "csgconsultants",
+  "company": "CSG Consultants",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/csgconsultants (discovery-cache boards_greenhouse.json, verified 4 live jobs)"
+  "evidence": "job-boards.greenhouse.io/csgconsultants (discovery-cache boards_greenhouse.json, verified 4 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "cybersheath",
-  "company": "cybersheath",
+  "company": "CyberSheath",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/cybersheath (discovery-cache boards_greenhouse.json, verified 9 live jobs)"
+  "evidence": "job-boards.greenhouse.io/cybersheath (discovery-cache boards_greenhouse.json, verified 9 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "daiyafoodsinc",
-  "company": "daiyafoodsinc",
+  "company": "Daiya Foods Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/daiyafoodsinc (discovery-cache boards_greenhouse.json, verified 3 live jobs)"
+  "evidence": "job-boards.greenhouse.io/daiyafoodsinc (discovery-cache boards_greenhouse.json, verified 3 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "datavant2",
-  "company": "datavant2",
+  "company": "Datavant",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/datavant2 (discovery-cache boards_greenhouse.json, verified 164 live jobs)"
+  "evidence": "job-boards.greenhouse.io/datavant2 (discovery-cache boards_greenhouse.json, verified 164 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "debutbiotech25",
-  "company": "debutbiotech25",
+  "company": "Debut Biotech",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/debutbiotech25 (discovery-cache boards_greenhouse.json, verified 6 live jobs)"
+  "evidence": "job-boards.greenhouse.io/debutbiotech25 (discovery-cache boards_greenhouse.json, verified 6 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "dedicatedit",
-  "company": "dedicatedit",
+  "company": "Dedicated IT",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/dedicatedit (discovery-cache boards_greenhouse.json, verified 2 live jobs)"
+  "evidence": "job-boards.greenhouse.io/dedicatedit (discovery-cache boards_greenhouse.json, verified 2 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "designbridge",
-  "company": "designbridge",
+  "company": "Design Bridge and Partners",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/designbridge (discovery-cache boards_greenhouse.json, verified 23 live jobs)"
+  "evidence": "job-boards.greenhouse.io/designbridge (discovery-cache boards_greenhouse.json, verified 23 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "dyopath",
-  "company": "dyopath",
+  "company": "DYOPATH",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/dyopath (discovery-cache boards_greenhouse.json, verified 6 live jobs)"
+  "evidence": "job-boards.greenhouse.io/dyopath (discovery-cache boards_greenhouse.json, verified 6 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "elementbiosciences",
-  "company": "elementbiosciences",
+  "company": "Element Biosciences",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/elementbiosciences (discovery-cache boards_greenhouse.json, verified 11 live jobs)"
+  "evidence": "job-boards.greenhouse.io/elementbiosciences (discovery-cache boards_greenhouse.json, verified 11 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "energyimpactpartnerslp",
-  "company": "energyimpactpartnerslp",
+  "company": "Energy Impact Partners LP",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/energyimpactpartnerslp (discovery-cache boards_greenhouse.json, verified 3 live jobs)"
+  "evidence": "job-boards.greenhouse.io/energyimpactpartnerslp (discovery-cache boards_greenhouse.json, verified 3 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "evio",
-  "company": "evio",
+  "company": "Evio",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/evio (discovery-cache boards_greenhouse.json, verified 7 live jobs)"
+  "evidence": "job-boards.greenhouse.io/evio (discovery-cache boards_greenhouse.json, verified 7 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "gocardless",
-  "company": "gocardless",
+  "company": "GoCardless",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/gocardless (discovery-cache boards_greenhouse.json, verified 27 live jobs)"
+  "evidence": "job-boards.greenhouse.io/gocardless (discovery-cache boards_greenhouse.json, verified 27 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "greenpointtechnologies",
-  "company": "greenpointtechnologies",
+  "company": "Greenpoint Technologies",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/greenpointtechnologies (discovery-cache boards_greenhouse.json, verified 67 live jobs)"
+  "evidence": "job-boards.greenhouse.io/greenpointtechnologies (discovery-cache boards_greenhouse.json, verified 67 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "gridmaticinc",
-  "company": "gridmaticinc",
+  "company": "Gridmatic Inc",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/gridmaticinc (discovery-cache boards_greenhouse.json, verified 11 live jobs)"
+  "evidence": "job-boards.greenhouse.io/gridmaticinc (discovery-cache boards_greenhouse.json, verified 11 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "guidepoint",
-  "company": "guidepoint",
+  "company": "Guidepoint",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/guidepoint (discovery-cache boards_greenhouse.json, verified 110 live jobs)"
+  "evidence": "job-boards.greenhouse.io/guidepoint (discovery-cache boards_greenhouse.json, verified 110 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "guidepointsecurity",
-  "company": "guidepointsecurity",
+  "company": "GuidePoint Security",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/guidepointsecurity (discovery-cache boards_greenhouse.json, verified 99 live jobs)"
+  "evidence": "job-boards.greenhouse.io/guidepointsecurity (discovery-cache boards_greenhouse.json, verified 99 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "gwkinvestmentmanagementllc",
-  "company": "gwkinvestmentmanagementllc",
+  "company": "GW&K Investment Management, LLC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/gwkinvestmentmanagementllc (discovery-cache boards_greenhouse.json, verified 6 live jobs)"
+  "evidence": "job-boards.greenhouse.io/gwkinvestmentmanagementllc (discovery-cache boards_greenhouse.json, verified 6 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "haizelabs",
-  "company": "haizelabs",
+  "company": "Haize Labs",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/haizelabs (discovery-cache boards_greenhouse.json, verified 6 live jobs)"
+  "evidence": "job-boards.greenhouse.io/haizelabs (discovery-cache boards_greenhouse.json, verified 6 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "hc360",
-  "company": "hc360",
+  "company": "HealthCheck360",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/hc360 (discovery-cache boards_greenhouse.json, verified 12 live jobs)"
+  "evidence": "job-boards.greenhouse.io/hc360 (discovery-cache boards_greenhouse.json, verified 12 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "headlandsresearch",
-  "company": "headlandsresearch",
+  "company": "Headlands Research",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/headlandsresearch (discovery-cache boards_greenhouse.json, verified 65 live jobs)"
+  "evidence": "job-boards.greenhouse.io/headlandsresearch (discovery-cache boards_greenhouse.json, verified 65 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "helsing",
-  "company": "helsing",
+  "company": "Helsing",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/helsing (discovery-cache boards_greenhouse.json, verified 155 live jobs)"
+  "evidence": "job-boards.greenhouse.io/helsing (discovery-cache boards_greenhouse.json, verified 155 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "hut8",
-  "company": "hut8",
+  "company": "Hut 8",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/hut8 (discovery-cache boards_greenhouse.json, verified 40 live jobs)"
+  "evidence": "job-boards.greenhouse.io/hut8 (discovery-cache boards_greenhouse.json, verified 40 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "iconcareers",
-  "company": "iconcareers",
+  "company": "ICON",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/iconcareers (discovery-cache boards_greenhouse.json, verified 57 live jobs)"
+  "evidence": "job-boards.greenhouse.io/iconcareers (discovery-cache boards_greenhouse.json, verified 57 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "instacart",
-  "company": "instacart",
+  "company": "Instacart",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/instacart (discovery-cache boards_greenhouse.json, verified 87 live jobs)"
+  "evidence": "job-boards.greenhouse.io/instacart (discovery-cache boards_greenhouse.json, verified 87 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "instawork",
-  "company": "instawork",
+  "company": "Instawork",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/instawork (discovery-cache boards_greenhouse.json, verified 50 live jobs)"
+  "evidence": "job-boards.greenhouse.io/instawork (discovery-cache boards_greenhouse.json, verified 50 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "inter",
-  "company": "inter",
+  "company": "Inter Carreiras",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/inter (discovery-cache boards_greenhouse.json, verified 79 live jobs)"
+  "evidence": "job-boards.greenhouse.io/inter (discovery-cache boards_greenhouse.json, verified 79 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "iovancebiotherapeutics",
-  "company": "iovancebiotherapeutics",
+  "company": "Iovance Biotherapeutics",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/iovancebiotherapeutics (discovery-cache boards_greenhouse.json, verified 31 live jobs)"
+  "evidence": "job-boards.greenhouse.io/iovancebiotherapeutics (discovery-cache boards_greenhouse.json, verified 31 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "isaraerospace",
-  "company": "isaraerospace",
+  "company": "Isar Aerospace SE",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/isaraerospace (discovery-cache boards_greenhouse.json, verified 156 live jobs)"
+  "evidence": "job-boards.greenhouse.io/isaraerospace (discovery-cache boards_greenhouse.json, verified 156 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "iterativehealth",
-  "company": "iterativehealth",
+  "company": "Iterative Health",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/iterativehealth (discovery-cache boards_greenhouse.json, verified 63 live jobs)"
+  "evidence": "job-boards.greenhouse.io/iterativehealth (discovery-cache boards_greenhouse.json, verified 63 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "ixllearning",
-  "company": "ixllearning",
+  "company": "IXL Learning",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/ixllearning (discovery-cache boards_greenhouse.json, verified 109 live jobs)"
+  "evidence": "job-boards.greenhouse.io/ixllearning (discovery-cache boards_greenhouse.json, verified 109 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "jensenhughes",
-  "company": "jensenhughes",
+  "company": "Jensen Hughes",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/jensenhughes (discovery-cache boards_greenhouse.json, verified 172 live jobs)"
+  "evidence": "job-boards.greenhouse.io/jensenhughes (discovery-cache boards_greenhouse.json, verified 172 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "jumpcrypto",
-  "company": "jumpcrypto",
+  "company": "Jump Crypto",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/jumpcrypto (discovery-cache boards_greenhouse.json, verified 1 live jobs)"
+  "evidence": "job-boards.greenhouse.io/jumpcrypto (discovery-cache boards_greenhouse.json, verified 1 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "kaseya",
-  "company": "kaseya",
+  "company": "Kaseya Careers",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/kaseya (discovery-cache boards_greenhouse.json, verified 77 live jobs)"
+  "evidence": "job-boards.greenhouse.io/kaseya (discovery-cache boards_greenhouse.json, verified 77 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "lyft",
-  "company": "lyft",
+  "company": "Lyft",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/lyft (discovery-cache boards_greenhouse.json, verified 143 live jobs)"
+  "evidence": "job-boards.greenhouse.io/lyft (discovery-cache boards_greenhouse.json, verified 143 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "motional",
-  "company": "motional",
+  "company": "Motional",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/motional (discovery-cache boards_greenhouse.json, verified 67 live jobs)"
+  "evidence": "job-boards.greenhouse.io/motional (discovery-cache boards_greenhouse.json, verified 67 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "neteasegames",
-  "company": "neteasegames",
+  "company": "NetEase Games",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/neteasegames (discovery-cache boards_greenhouse.json, verified 29 live jobs)"
+  "evidence": "job-boards.greenhouse.io/neteasegames (discovery-cache boards_greenhouse.json, verified 29 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "neweratech",
-  "company": "neweratech",
+  "company": "New Era Technology",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/neweratech (discovery-cache boards_greenhouse.json, verified 58 live jobs)"
+  "evidence": "job-boards.greenhouse.io/neweratech (discovery-cache boards_greenhouse.json, verified 58 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "oklo",
-  "company": "oklo",
+  "company": "Oklo",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/oklo (discovery-cache boards_greenhouse.json, verified 63 live jobs)"
+  "evidence": "job-boards.greenhouse.io/oklo (discovery-cache boards_greenhouse.json, verified 63 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "omadahealth",
-  "company": "omadahealth",
+  "company": "Omada Health",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/omadahealth (discovery-cache boards_greenhouse.json, verified 29 live jobs)"
+  "evidence": "job-boards.greenhouse.io/omadahealth (discovery-cache boards_greenhouse.json, verified 29 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "prophet",
-  "company": "prophet",
+  "company": "Prophet",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/prophet (discovery-cache boards_greenhouse.json, verified 23 live jobs)"
+  "evidence": "job-boards.greenhouse.io/prophet (discovery-cache boards_greenhouse.json, verified 23 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "psiquantum",
-  "company": "psiquantum",
+  "company": "PsiQuantum",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/psiquantum (discovery-cache boards_greenhouse.json, verified 97 live jobs)"
+  "evidence": "job-boards.greenhouse.io/psiquantum (discovery-cache boards_greenhouse.json, verified 97 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "pulsebiosciences",
-  "company": "pulsebiosciences",
+  "company": "Pulse Biosciences",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/pulsebiosciences (discovery-cache boards_greenhouse.json, verified 13 live jobs)"
+  "evidence": "job-boards.greenhouse.io/pulsebiosciences (discovery-cache boards_greenhouse.json, verified 13 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "redventures",
-  "company": "redventures",
+  "company": "Red Ventures",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/redventures (discovery-cache boards_greenhouse.json, verified 42 live jobs)"
+  "evidence": "job-boards.greenhouse.io/redventures (discovery-cache boards_greenhouse.json, verified 42 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "reprofreedomforallinternships",
-  "company": "reprofreedomforallinternships",
+  "company": "Internship Program at Reproductive Freedom for All",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/reprofreedomforallinternships (discovery-cache boards_greenhouse.json, verified 4 live jobs)"
+  "evidence": "job-boards.greenhouse.io/reprofreedomforallinternships (discovery-cache boards_greenhouse.json, verified 4 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "res",
-  "company": "res",
+  "company": "Resource Environmental Solutions LLC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/res (discovery-cache boards_greenhouse.json, verified 33 live jobs)"
+  "evidence": "job-boards.greenhouse.io/res (discovery-cache boards_greenhouse.json, verified 33 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "revivn",
-  "company": "revivn",
+  "company": "Revivn",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/revivn (discovery-cache boards_greenhouse.json, verified 11 live jobs)"
+  "evidence": "job-boards.greenhouse.io/revivn (discovery-cache boards_greenhouse.json, verified 11 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "revloncorporate",
-  "company": "revloncorporate",
+  "company": "Revlon Corporate",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/revloncorporate (discovery-cache boards_greenhouse.json, verified 75 live jobs)"
+  "evidence": "job-boards.greenhouse.io/revloncorporate (discovery-cache boards_greenhouse.json, verified 75 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "riskified",
-  "company": "riskified",
+  "company": "Riskified",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/riskified (discovery-cache boards_greenhouse.json, verified 54 live jobs)"
+  "evidence": "job-boards.greenhouse.io/riskified (discovery-cache boards_greenhouse.json, verified 54 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "ritual",
-  "company": "ritual",
+  "company": "Ritual",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/ritual (discovery-cache boards_greenhouse.json, verified 15 live jobs)"
+  "evidence": "job-boards.greenhouse.io/ritual (discovery-cache boards_greenhouse.json, verified 15 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "rushdownstudios",
-  "company": "rushdownstudios",
+  "company": "Rushdown Studios",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/rushdownstudios (discovery-cache boards_greenhouse.json, verified 5 live jobs)"
+  "evidence": "job-boards.greenhouse.io/rushdownstudios (discovery-cache boards_greenhouse.json, verified 5 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "salientmotion",
-  "company": "salientmotion",
+  "company": "Salient Motion",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/salientmotion (discovery-cache boards_greenhouse.json, verified 14 live jobs)"
+  "evidence": "job-boards.greenhouse.io/salientmotion (discovery-cache boards_greenhouse.json, verified 14 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "samayaai",
-  "company": "samayaai",
+  "company": "Samaya AI",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/samayaai (discovery-cache boards_greenhouse.json, verified 3 live jobs)"
+  "evidence": "job-boards.greenhouse.io/samayaai (discovery-cache boards_greenhouse.json, verified 3 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "sbusa",
-  "company": "sbusa",
+  "company": "S&B USA",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/sbusa (discovery-cache boards_greenhouse.json, verified 51 live jobs)"
+  "evidence": "job-boards.greenhouse.io/sbusa (discovery-cache boards_greenhouse.json, verified 51 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "scandit",
-  "company": "scandit",
+  "company": "Scandit",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/scandit (discovery-cache boards_greenhouse.json, verified 11 live jobs)"
+  "evidence": "job-boards.greenhouse.io/scandit (discovery-cache boards_greenhouse.json, verified 11 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "seatgeek",
-  "company": "seatgeek",
+  "company": "SeatGeek",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/seatgeek (discovery-cache boards_greenhouse.json, verified 34 live jobs)"
+  "evidence": "job-boards.greenhouse.io/seatgeek (discovery-cache boards_greenhouse.json, verified 34 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "sendabiosciences",
-  "company": "sendabiosciences",
+  "company": "Sail Biomedicines",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/sendabiosciences (discovery-cache boards_greenhouse.json, verified 8 live jobs)"
+  "evidence": "job-boards.greenhouse.io/sendabiosciences (discovery-cache boards_greenhouse.json, verified 8 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "sendbird",
-  "company": "sendbird",
+  "company": "Sendbird",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/sendbird (discovery-cache boards_greenhouse.json, verified 5 live jobs)"
+  "evidence": "job-boards.greenhouse.io/sendbird (discovery-cache boards_greenhouse.json, verified 5 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "senrasystems",
-  "company": "senrasystems",
+  "company": "Senra Systems",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/senrasystems (discovery-cache boards_greenhouse.json, verified 29 live jobs)"
+  "evidence": "job-boards.greenhouse.io/senrasystems (discovery-cache boards_greenhouse.json, verified 29 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "septerna",
-  "company": "septerna",
+  "company": "Septerna",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/septerna (discovery-cache boards_greenhouse.json, verified 11 live jobs)"
+  "evidence": "job-boards.greenhouse.io/septerna (discovery-cache boards_greenhouse.json, verified 11 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "sertis",
-  "company": "sertis",
+  "company": "Sertis",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/sertis (discovery-cache boards_greenhouse.json, verified 7 live jobs)"
+  "evidence": "job-boards.greenhouse.io/sertis (discovery-cache boards_greenhouse.json, verified 7 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "sesai",
-  "company": "sesai",
+  "company": "SES",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/sesai (discovery-cache boards_greenhouse.json, verified 44 live jobs)"
+  "evidence": "job-boards.greenhouse.io/sesai (discovery-cache boards_greenhouse.json, verified 44 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "setsales",
-  "company": "setsales",
+  "company": "SetSales",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/setsales (discovery-cache boards_greenhouse.json, verified 186 live jobs)"
+  "evidence": "job-boards.greenhouse.io/setsales (discovery-cache boards_greenhouse.json, verified 186 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "shifttechnology",
-  "company": "shifttechnology",
+  "company": "Shift Technology",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/shifttechnology (discovery-cache boards_greenhouse.json, verified 16 live jobs)"
+  "evidence": "job-boards.greenhouse.io/shifttechnology (discovery-cache boards_greenhouse.json, verified 16 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "showpad",
-  "company": "showpad",
+  "company": "Showpad",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/showpad (discovery-cache boards_greenhouse.json, verified 21 live jobs)"
+  "evidence": "job-boards.greenhouse.io/showpad (discovery-cache boards_greenhouse.json, verified 21 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "simtrabps",
-  "company": "simtrabps",
+  "company": "Simtra BioPharma Solutions",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/simtrabps (discovery-cache boards_greenhouse.json, verified 85 live jobs)"
+  "evidence": "job-boards.greenhouse.io/simtrabps (discovery-cache boards_greenhouse.json, verified 85 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "sixgeninc",
-  "company": "sixgeninc",
+  "company": "SixGen, Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/sixgeninc (discovery-cache boards_greenhouse.json, verified 29 live jobs)"
+  "evidence": "job-boards.greenhouse.io/sixgeninc (discovery-cache boards_greenhouse.json, verified 29 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "sonicwall",
-  "company": "sonicwall",
+  "company": "SonicWall",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/sonicwall (discovery-cache boards_greenhouse.json, verified 42 live jobs)"
+  "evidence": "job-boards.greenhouse.io/sonicwall (discovery-cache boards_greenhouse.json, verified 42 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "spcareers",
-  "company": "spcareers",
+  "company": "Socialpoint",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/spcareers (discovery-cache boards_greenhouse.json, verified 7 live jobs)"
+  "evidence": "job-boards.greenhouse.io/spcareers (discovery-cache boards_greenhouse.json, verified 7 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "spektrum",
-  "company": "spektrum",
+  "company": "Spektrum",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/spektrum (discovery-cache boards_greenhouse.json, verified 89 live jobs)"
+  "evidence": "job-boards.greenhouse.io/spektrum (discovery-cache boards_greenhouse.json, verified 89 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "sprintersportses",
-  "company": "sprintersportses",
+  "company": "Sprinter",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/sprintersportses (discovery-cache boards_greenhouse.json, verified 50 live jobs)"
+  "evidence": "job-boards.greenhouse.io/sprintersportses (discovery-cache boards_greenhouse.json, verified 50 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "stylusmedicine",
-  "company": "stylusmedicine",
+  "company": "Stylus Medicine",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/stylusmedicine (discovery-cache boards_greenhouse.json, verified 5 live jobs)"
+  "evidence": "job-boards.greenhouse.io/stylusmedicine (discovery-cache boards_greenhouse.json, verified 5 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "temus",
-  "company": "temus",
+  "company": "Temus",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/temus (discovery-cache boards_greenhouse.json, verified 49 live jobs)"
+  "evidence": "job-boards.greenhouse.io/temus (discovery-cache boards_greenhouse.json, verified 49 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "tesseratherapeutics",
-  "company": "tesseratherapeutics",
+  "company": "Tessera Therapeutics",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/tesseratherapeutics (discovery-cache boards_greenhouse.json, verified 4 live jobs)"
+  "evidence": "job-boards.greenhouse.io/tesseratherapeutics (discovery-cache boards_greenhouse.json, verified 4 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "thefarmersdog",
-  "company": "thefarmersdog",
+  "company": "The Farmer's Dog",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/thefarmersdog (discovery-cache boards_greenhouse.json, verified 23 live jobs)"
+  "evidence": "job-boards.greenhouse.io/thefarmersdog (discovery-cache boards_greenhouse.json, verified 23 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "themaritimeaquarium",
-  "company": "themaritimeaquarium",
+  "company": "Maritime Aquarium",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/themaritimeaquarium (discovery-cache boards_greenhouse.json, verified 6 live jobs)"
+  "evidence": "job-boards.greenhouse.io/themaritimeaquarium (discovery-cache boards_greenhouse.json, verified 6 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "topsteptrader",
-  "company": "topsteptrader",
+  "company": "Topstep",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/topsteptrader (discovery-cache boards_greenhouse.json, verified 21 live jobs)"
+  "evidence": "job-boards.greenhouse.io/topsteptrader (discovery-cache boards_greenhouse.json, verified 21 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "tracelinkinc",
-  "company": "tracelinkinc",
+  "company": "TraceLink, Inc",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/tracelinkinc (discovery-cache boards_greenhouse.json, verified 26 live jobs)"
+  "evidence": "job-boards.greenhouse.io/tracelinkinc (discovery-cache boards_greenhouse.json, verified 26 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "tripledotstudios",
-  "company": "tripledotstudios",
+  "company": "Tripledot Studios",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/tripledotstudios (discovery-cache boards_greenhouse.json, verified 97 live jobs)"
+  "evidence": "job-boards.greenhouse.io/tripledotstudios (discovery-cache boards_greenhouse.json, verified 97 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "trustautomation",
-  "company": "trustautomation",
+  "company": "Trust Automation",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/trustautomation (discovery-cache boards_greenhouse.json, verified 12 live jobs)"
+  "evidence": "job-boards.greenhouse.io/trustautomation (discovery-cache boards_greenhouse.json, verified 12 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "trustbank",
-  "company": "trustbank",
+  "company": "Trust Bank",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/trustbank (discovery-cache boards_greenhouse.json, verified 16 live jobs)"
+  "evidence": "job-boards.greenhouse.io/trustbank (discovery-cache boards_greenhouse.json, verified 16 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "twistbioscience",
-  "company": "twistbioscience",
+  "company": "Twist Bioscience",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/twistbioscience (discovery-cache boards_greenhouse.json, verified 68 live jobs)"
+  "evidence": "job-boards.greenhouse.io/twistbioscience (discovery-cache boards_greenhouse.json, verified 68 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "ultragenyxpharmaceutical",
-  "company": "ultragenyxpharmaceutical",
+  "company": "Ultragenyx Pharmaceutical",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/ultragenyxpharmaceutical (discovery-cache boards_greenhouse.json, verified 7 live jobs)"
+  "evidence": "job-boards.greenhouse.io/ultragenyxpharmaceutical (discovery-cache boards_greenhouse.json, verified 7 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "unanet",
-  "company": "unanet",
+  "company": "Unanet",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/unanet (discovery-cache boards_greenhouse.json, verified 10 live jobs)"
+  "evidence": "job-boards.greenhouse.io/unanet (discovery-cache boards_greenhouse.json, verified 10 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "unconventionalinc",
-  "company": "unconventionalinc",
+  "company": "Unconventional, Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/unconventionalinc (discovery-cache boards_greenhouse.json, verified 27 live jobs)"
+  "evidence": "job-boards.greenhouse.io/unconventionalinc (discovery-cache boards_greenhouse.json, verified 27 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "upriteconstruction",
-  "company": "upriteconstruction",
+  "company": "Uprite Construction",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/upriteconstruction (discovery-cache boards_greenhouse.json, verified 28 live jobs)"
+  "evidence": "job-boards.greenhouse.io/upriteconstruction (discovery-cache boards_greenhouse.json, verified 28 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
   "token": "vulcanelements",
-  "company": "vulcanelements",
+  "company": "Vulcan Elements",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/vulcanelements (discovery-cache boards_greenhouse.json, verified 66 live jobs)"
+  "evidence": "job-boards.greenhouse.io/vulcanelements (discovery-cache boards_greenhouse.json, verified 66 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "ashby",
@@ -34143,7 +34357,9 @@
   "company": "Stripe",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/stripe (discovery-cache boards_greenhouse.json, verified 744 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/stripe (discovery-cache boards_greenhouse.json, verified 744 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34151,7 +34367,9 @@
   "company": "Databricks",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/databricks (discovery-cache boards_greenhouse.json, verified 749 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/databricks (discovery-cache boards_greenhouse.json, verified 749 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34159,7 +34377,9 @@
   "company": "Coinbase",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/coinbase (discovery-cache boards_greenhouse.json, verified 221 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/coinbase (discovery-cache boards_greenhouse.json, verified 221 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34167,7 +34387,9 @@
   "company": "Datadog",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/datadog (discovery-cache boards_greenhouse.json, verified 393 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/datadog (discovery-cache boards_greenhouse.json, verified 393 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34175,7 +34397,9 @@
   "company": "MongoDB",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/mongodb (discovery-cache boards_greenhouse.json, verified 455 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/mongodb (discovery-cache boards_greenhouse.json, verified 455 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34183,7 +34407,9 @@
   "company": "Samsara",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/samsara (discovery-cache boards_greenhouse.json, verified 309 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/samsara (discovery-cache boards_greenhouse.json, verified 309 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34191,7 +34417,9 @@
   "company": "Formlabs",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/formlabs (discovery-cache boards_greenhouse.json, verified 282 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/formlabs (discovery-cache boards_greenhouse.json, verified 282 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34199,7 +34427,9 @@
   "company": "Zipline",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/flyzipline (discovery-cache boards_greenhouse.json, verified 277 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/flyzipline (discovery-cache boards_greenhouse.json, verified 277 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34207,7 +34437,9 @@
   "company": "Rubrik",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/rubrik (discovery-cache boards_greenhouse.json, verified 238 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/rubrik (discovery-cache boards_greenhouse.json, verified 238 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34215,7 +34447,9 @@
   "company": "AvePoint",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/avepoint (discovery-cache boards_greenhouse.json, verified 282 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/avepoint (discovery-cache boards_greenhouse.json, verified 282 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34223,7 +34457,9 @@
   "company": "Qualtrics",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/qualtrics (discovery-cache boards_greenhouse.json, verified 212 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/qualtrics (discovery-cache boards_greenhouse.json, verified 212 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "greenhouse",
@@ -34231,7 +34467,9 @@
   "company": "Brex",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/brex (discovery-cache boards_greenhouse.json, verified 274 live jobs) (approved from review)"
+  "evidence": "job-boards.greenhouse.io/brex (discovery-cache boards_greenhouse.json, verified 274 live jobs) (approved from review)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-19"
  },
  {
   "platform": "phenom",
@@ -34395,5 +34633,94 @@
    "workday:pentair.wd5.myworkdayjobs.com|pentair|pentair_careers"
   ],
   "added_at": "2026-12-19"
+ },
+ {
+  "platform": "ashby",
+  "token": "hedge",
+  "company": "Hedge",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "jobs.ashbyhq.com/hedge (company-list:yc via https://www.hedgespecialty.com/careers, verified 19 live jobs)",
+  "company_domain": "hedgespecialty.com"
+ },
+ {
+  "platform": "ashby",
+  "token": "AfterQuery",
+  "company": "AfterQuery",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "jobs.ashbyhq.com/AfterQuery (company-list:yc via https://www.afterquery.com/careers, verified 41 live jobs)",
+  "company_domain": "afterquery.com"
+ },
+ {
+  "platform": "phenom",
+  "token": "jobs.cvshealth.com|us/en",
+  "company": "CVS Health",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://jobs.cvshealth.com/us/en (company-list:wikipedia via https://jobs.cvshealth.com/us/en/home, verified 564 live jobs) (employer careers site standing for blocked board(s) workday:cvshealth.wd1.myworkdayjobs.com|cvshealth|CVS_Health_Careers)",
+  "company_domain": "cvshealth.com",
+  "fronts": [
+   "workday:cvshealth.wd1.myworkdayjobs.com|cvshealth|CVS_Health_Careers"
+  ],
+  "replaces_blocked": [
+   "workday:cvshealth.wd1.myworkdayjobs.com|cvshealth|CVS_Health_Careers"
+  ]
+ },
+ {
+  "platform": "phenom",
+  "token": "jobs.merck.com|us/en",
+  "company": "Merck & Co.",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://jobs.merck.com/us/en (company-list:wikipedia via https://jobs.merck.com/us/en, verified 297 live jobs) (employer careers site standing for blocked board(s) workday:msd.wd5.myworkdayjobs.com|msd|searchjobs)",
+  "company_domain": "merck.com",
+  "fronts": [
+   "workday:msd.wd5.myworkdayjobs.com|msd|SearchJobs",
+   "workday:msd.wd5.myworkdayjobs.com|msd|searchjobs"
+  ],
+  "replaces_blocked": [
+   "workday:msd.wd5.myworkdayjobs.com|msd|searchjobs"
+  ]
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.landolakesinc.com|us/en",
+  "company": "Land O'Lakes",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.landolakesinc.com/us/en (company-list:wikipedia via https://careers.landolakesinc.com/us/en/, verified 147 live jobs)",
+  "company_domain": "landolakesinc.com",
+  "fronts": [
+   "workday:landolakes.wd1.myworkdayjobs.com|landolakes|LandOLakes"
+  ]
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.pacificlife.com|us/en",
+  "company": "Pacific Life",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.pacificlife.com/us/en (company-list:wikipedia via https://careers.pacificlife.com/us/en/pacific-life-jobs, verified 118 live jobs)",
+  "company_domain": "pacificlife.com",
+  "fronts": [
+   "workday:pacificlife.wd1.myworkdayjobs.com|pacificlife|PacificLifeCareers"
+  ]
+ },
+ {
+  "platform": "successfactors",
+  "token": "jobs.harley-davidson.com",
+  "company": "jobs.harley-davidson.com",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(company-list:wikipedia via https://jobs.harley-davidson.com/, verified 84 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "arlingtontx.wd503.myworkdayjobs.com|arlingtontx|cityofarlingtoncareers",
+  "company": "arlingtontx.wd503.myworkdayjobs.com|arlingtontx|cityofarlingtoncareers",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 82 live jobs)"
  }
 ]
