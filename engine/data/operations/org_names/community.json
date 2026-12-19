@@ -16,10 +16,17 @@
    "url": "https://www.adivasilivesmatter.com/"
   },
   "aif.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://aif.org/apple-touch-icon.png": "type",
+     "https://aif.org/favicon.ico": "type"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
    "url": "https://aif.org/"
   },
   "aises.org": {
@@ -38,9 +45,9 @@
    "url": "https://aises.org/"
   },
   "anu.edu.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://anu.edu.in/"
   },
