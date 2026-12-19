@@ -1,534 +1,1436 @@
 [
- {
-  "source_id": "hub-grants-www-amazon-science-research-awards-32ca5b",
-  "programme_id": "grants-hub-www-amazon-science-research-awards-32ca5b",
-  "programme_name": "Amazon Research Awards",
-  "organizer": "amazon.science",
-  "official_url": "https://www.amazon.science/research-awards",
-  "allowed_path_hints": [
-   "research-awards"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-13T21:52:14Z"
- },
- {
-  "source_id": "hub-grants-bssw-io-pages-bssw-fellowship-program-037614",
-  "programme_id": "grants-hub-bssw-io-pages-bssw-fellowship-program-037614",
-  "programme_name": "BBSw Fellowship Program",
-  "organizer": "bssw.io",
-  "official_url": "https://bssw.io/pages/bssw-fellowship-program",
-  "allowed_path_hints": [
-   "pages/bssw-fellowship-program"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T09:39:25+00:00"
- },
- {
-  "source_id": "hub-grants-chanzuckerberg-com-rfa-essential-open-source-software-for-sc-20a56f",
-  "programme_id": "grants-hub-chanzuckerberg-com-rfa-essential-open-source-software-for-sc-20a56f",
-  "programme_name": "Chan-Zuckerberg Initiative grant program for open source software in science",
-  "organizer": "chanzuckerberg.com",
-  "official_url": "https://chanzuckerberg.com/rfa/essential-open-source-software-for-science",
-  "allowed_path_hints": [
-   "rfa/essential-open-source-software-for-science"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T11:55:07Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-www-cisco-com-c-en-9d3093",
-  "programme_id": "grants-hub-www-cisco-com-c-en-9d3093",
-  "programme_name": "CISCO Grant Program",
-  "organizer": "cisco.com",
-  "official_url": "https://www.cisco.com/c/en/us/about/csr/community/nonprofits/product-grant-program.html",
-  "allowed_path_hints": [
-   "c/en/us/about/csr/community/nonprofits/product-grant-program.html"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-www-djangoproject-com-fundraising-a31e85",
-  "programme_id": "grants-hub-www-djangoproject-com-fundraising-a31e85",
-  "programme_name": "Django Fellowship Program",
-  "organizer": "djangoproject.com",
-  "official_url": "https://www.djangoproject.com/fundraising",
-  "allowed_path_hints": [
-   "fundraising"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-ebpf-foundation-ebpf-foundation-announces-inaugural-communit-6b02eb",
-  "programme_id": "grants-hub-ebpf-foundation-ebpf-foundation-announces-inaugural-communit-6b02eb",
-  "programme_name": "eBPF Fellowship",
-  "organizer": "ebpf.foundation",
-  "official_url": "https://ebpf.foundation/ebpf-foundation-announces-inaugural-community-advocacy-fellowship-recipients",
-  "allowed_path_hints": [
-   "ebpf-foundation-announces-inaugural-community-advocacy-fellowship-recipients"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-fal-ai-grants-4f4304",
-  "programme_id": "grants-hub-fal-ai-grants-4f4304",
-  "programme_name": "Fal ai - fal Research Grants",
-  "organizer": "fal.ai",
-  "official_url": "https://fal.ai/grants",
-  "allowed_path_hints": [
-   "grants"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T09:04:00Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-fellowship-mlh-com-f5df6d",
-  "programme_id": "grants-hub-fellowship-mlh-com-f5df6d",
-  "programme_name": "MLH Fellowship",
-  "organizer": "fellowship.mlh.com",
-  "official_url": "https://fellowship.mlh.com/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-fossunited-org-grants-fellowships-889299",
-  "programme_id": "grants-hub-fossunited-org-grants-fellowships-889299",
-  "programme_name": "FOSS United Fellowships",
-  "organizer": "fossunited.org",
-  "official_url": "https://fossunited.org/grants/fellowships",
-  "allowed_path_hints": [
-   "grants/fellowships"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-foundation-mozilla-org-en-what-we-fund-0f89fa",
-  "programme_id": "grants-hub-foundation-mozilla-org-en-what-we-fund-0f89fa",
-  "programme_name": "Mozilla Technology Fund",
-  "organizer": "foundation.mozilla.org",
-  "official_url": "https://foundation.mozilla.org/en/what-we-fund/awards/mozilla-technology-fund-mtf",
-  "allowed_path_hints": [
-   "en/what-we-fund/awards/mozilla-technology-fund-mtf"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T08:36:56Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-futo-org-grants-d574a8",
-  "programme_id": "grants-hub-futo-org-grants-d574a8",
-  "programme_name": "FUTO Grants",
-  "organizer": "futo.org",
-  "official_url": "https://futo.org/grants",
-  "allowed_path_hints": [
-   "grants"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-gem-coop-fellowship-008a42",
-  "programme_id": "grants-hub-gem-coop-fellowship-008a42",
-  "programme_name": "Gem Fellowship",
-  "organizer": "gem.coop",
-  "official_url": "https://gem.coop/fellowship",
-  "allowed_path_hints": [
-   "fellowship"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
-  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
-  "programme_name": "Gradient - Research Grant",
-  "organizer": "gradient.ai",
-  "official_url": "https://gradient.ai/research-grant",
-  "allowed_path_hints": [
-   "research-grant"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-handshake-org-9006fd",
-  "programme_id": "grants-hub-handshake-org-9006fd",
-  "programme_name": "Handshake community grant program",
-  "organizer": "handshake.org",
-  "official_url": "https://handshake.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-huggingface-co-docs-hub-89740a",
-  "programme_id": "grants-hub-huggingface-co-docs-hub-89740a",
-  "programme_name": "Hugging Face Community GPU Grants",
-  "organizer": "huggingface.co",
-  "official_url": "https://huggingface.co/docs/hub/spaces-gpus",
-  "allowed_path_hints": [
-   "docs/hub/spaces-gpus"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T09:04:00Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-www-isocfoundation-org-grant-programme-research-grant-progra-9dc2f6",
-  "programme_id": "grants-hub-www-isocfoundation-org-grant-programme-research-grant-progra-9dc2f6",
-  "programme_name": "Internet Society Foundation Research Grants",
-  "organizer": "isocfoundation.org",
-  "official_url": "https://www.isocfoundation.org/grant-programme/research-grant-programme",
-  "allowed_path_hints": [
-   "grant-programme/research-grant-programme"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T16:51:43Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-lambda-ai-research-666b3c",
-  "programme_id": "grants-hub-lambda-ai-research-666b3c",
-  "programme_name": "Lambda Research Grants",
-  "organizer": "lambda.ai",
-  "official_url": "https://lambda.ai/research",
-  "allowed_path_hints": [
-   "research"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
-  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
-  "programme_name": "HOSTKEY GPU Grant Program for Research Projects and Startups]",
-  "organizer": "landing.hostkey.com",
-  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
-  "allowed_path_hints": [
-   "grant_for_scientific_projects_formhtml"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T09:04:00Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-meta-wikimedia-org-wiki-grants-programs-c369c9",
-  "programme_id": "grants-hub-meta-wikimedia-org-wiki-grants-programs-c369c9",
-  "programme_name": "Research fund",
-  "organizer": "meta.wikimedia.org",
-  "official_url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_%26_Technology_Fund",
-  "allowed_path_hints": [
-   "wiki/Grants:Programs/Wikimedia_Research_%26_Technology_Fund"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-metamaskgrants-org-c19df3",
-  "programme_id": "grants-hub-metamaskgrants-org-c19df3",
-  "programme_name": "Metamask Grants",
-  "organizer": "metamaskgrants.org",
-  "official_url": "https://metamaskgrants.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-www-mozilla-org-en-us-moss-351f7e",
-  "programme_id": "grants-hub-www-mozilla-org-en-us-moss-351f7e",
-  "programme_name": "Mozilla Open Source Support Awards",
-  "organizer": "mozilla.org",
-  "official_url": "https://www.mozilla.org/en-US/moss",
-  "allowed_path_hints": [
-   "en-US/moss"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T11:55:07Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-nebius-com-nebius-research-credits-program-0e0c65",
-  "programme_id": "grants-hub-nebius-com-nebius-research-credits-program-0e0c65",
-  "programme_name": "Nebius research credits program",
-  "organizer": "nebius.com",
-  "official_url": "https://nebius.com/nebius-research-credits-program",
-  "allowed_path_hints": [
-   "nebius-research-credits-program"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T16:51:43Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-numfocus-org-programs-small-development-grants-edce9e",
-  "programme_id": "grants-hub-numfocus-org-programs-small-development-grants-edce9e",
-  "programme_name": "NumFOCUS Small Development Grants",
-  "organizer": "numfocus.org",
-  "official_url": "https://numfocus.org/programs/small-development-grants",
-  "allowed_path_hints": [
-   "programs/small-development-grants"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T09:04:00Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-ocean-sagepub-com-concept-grants-7556d8",
-  "programme_id": "grants-hub-ocean-sagepub-com-concept-grants-7556d8",
-  "programme_name": "Sage Concept Grants",
-  "organizer": "ocean.sagepub.com",
-  "official_url": "https://ocean.sagepub.com/concept-grants",
-  "allowed_path_hints": [
-   "concept-grants"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
-  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
-  "programme_name": "Cisco Research Grants",
-  "organizer": "research.cisco.com",
-  "official_url": "https://research.cisco.com/open-rfps",
-  "allowed_path_hints": [
-   "open-rfps"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-research-google-outreach-4be4f7",
-  "programme_id": "grants-hub-research-google-outreach-4be4f7",
-  "programme_name": "Google Research Outreach Program",
-  "organizer": "research.google",
-  "official_url": "https://research.google/outreach",
-  "allowed_path_hints": [
-   "outreach"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-research-google-programs-and-events-d69832",
-  "programme_id": "grants-hub-research-google-programs-and-events-d69832",
-  "programme_name": "Google Research Programs",
-  "organizer": "research.google",
-  "official_url": "https://research.google/programs-and-events",
-  "allowed_path_hints": [
-   "programs-and-events"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-research-google-programs-and-events-phd-fellowship-62693b",
-  "programme_id": "grants-hub-research-google-programs-and-events-phd-fellowship-62693b",
-  "programme_name": "Google PhD Fellowship",
-  "organizer": "research.google",
-  "official_url": "https://research.google/programs-and-events/phd-fellowship",
-  "allowed_path_hints": [
-   "programs-and-events/phd-fellowship"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-www-scaleway-com-en-startup-program-1d7dd5",
-  "programme_id": "grants-hub-www-scaleway-com-en-startup-program-1d7dd5",
-  "programme_name": "Scaleway Startup Program",
-  "organizer": "scaleway.com",
-  "official_url": "https://www.scaleway.com/en/startup-program",
-  "allowed_path_hints": [
-   "en/startup-program"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-www-sequoiacap-com-oss-ba455f",
-  "programme_id": "grants-hub-www-sequoiacap-com-oss-ba455f",
-  "programme_name": "Sequoia Open Source Fellowship",
-  "organizer": "sequoiacap.com",
-  "official_url": "https://www.sequoiacap.com/oss",
-  "allowed_path_hints": [
-   "oss"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T11:55:07Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-sloan-org-grants-apply-005a70",
-  "programme_id": "grants-hub-sloan-org-grants-apply-005a70",
-  "programme_name": "grant program",
-  "organizer": "sloan.org",
-  "official_url": "https://sloan.org/grants/apply",
-  "allowed_path_hints": [
-   "grants/apply"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-www-software-ac-uk-programmes-research-software-maintenance-b30ef4",
-  "programme_id": "grants-hub-www-software-ac-uk-programmes-research-software-maintenance-b30ef4",
-  "programme_name": "Research Software Maintenance Fund",
-  "organizer": "software.ac.uk",
-  "official_url": "https://www.software.ac.uk/programmes/research-software-maintenance-fund",
-  "allowed_path_hints": [
-   "programmes/research-software-maintenance-fund"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T11:55:07Z",
-  "last_seen": "2026-12-13T21:52:14Z"
- },
- {
-  "source_id": "hub-grants-www-sovereign-tech-programs-fellowship-abcb25",
-  "programme_id": "grants-hub-www-sovereign-tech-programs-fellowship-abcb25",
-  "programme_name": "Sovereign Tech Fellowship",
-  "organizer": "sovereign.tech",
-  "official_url": "https://www.sovereign.tech/programs/fellowship",
-  "allowed_path_hints": [
-   "programs/fellowship"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T11:55:07Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-sovereigntechfund-de-programs-fellowship-88c835",
-  "programme_id": "grants-hub-sovereigntechfund-de-programs-fellowship-88c835",
-  "programme_name": "Sovereign Tech Fund - Maintainer Fellowships",
-  "organizer": "sovereigntechfund.de",
-  "official_url": "https://sovereigntechfund.de/programs/fellowship",
-  "allowed_path_hints": [
-   "programs/fellowship"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T08:36:56Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-www-together-ai-forms-research-credits-program-request-26ae19",
-  "programme_id": "grants-hub-www-together-ai-forms-research-credits-program-request-26ae19",
-  "programme_name": "together.ai Research Credits Program Request",
-  "organizer": "together.ai",
-  "official_url": "https://www.together.ai/forms/research-credits-program-request",
-  "allowed_path_hints": [
-   "forms/research-credits-program-request"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T09:04:00Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
-  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
-  "programme_name": "Top10vpn Research Grant",
-  "organizer": "top10vpn.com",
-  "official_url": "https://www.top10vpn.com/research-grant",
-  "allowed_path_hints": [
-   "research-grant"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z"
- },
- {
-  "source_id": "hub-grants-trelis-com-trelis-ai-grants-f363b0",
-  "programme_id": "grants-hub-trelis-com-trelis-ai-grants-f363b0",
-  "programme_name": "Trelis Research - Trelis AI Grants",
-  "organizer": "trelis.com",
-  "official_url": "https://trelis.com/trelis-ai-grants",
-  "allowed_path_hints": [
-   "trelis-ai-grants"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T09:04:00Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-web3-foundation-4fccff",
-  "programme_id": "grants-hub-web3-foundation-4fccff",
-  "programme_name": "Web3 Foundation Grants",
-  "organizer": "web3.foundation",
-  "official_url": "https://web3.foundation/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T08:36:56Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- },
- {
-  "source_id": "hub-grants-zcashcommunitygrants-org-e2d75a",
-  "programme_id": "grants-hub-zcashcommunitygrants-org-e2d75a",
-  "programme_name": "Zcash Community Grants",
-  "organizer": "zcashcommunitygrants.org",
-  "official_url": "https://zcashcommunitygrants.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T17:05:06Z",
-  "last_seen": "2026-12-19T09:05:17Z",
-  "last_confirmed": "2026-12-19T08:19:02+00:00"
- }
+  {
+    "source_id": "hub-grants-www-aacr-org-grants-aacr-astrazeneca-stimulating-therapeutic-fcffd2",
+    "programme_id": "grants-hub-www-aacr-org-grants-aacr-astrazeneca-stimulating-therapeutic-fcffd2",
+    "programme_name": "AACR–AstraZeneca START Grants",
+    "organizer": "aacr.org",
+    "official_url": "https://www.aacr.org/grants/aacr-astrazeneca-stimulating-therapeutic-advances-through-research-training-start-grants",
+    "allowed_path_hints": [
+      "grants/aacr-astrazeneca-stimulating-therapeutic-advances-through-research-training-start-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-aacr-org-grants-aacr-male-breast-global-alliance-innovat-409782",
+    "programme_id": "grants-hub-www-aacr-org-grants-aacr-male-breast-global-alliance-innovat-409782",
+    "programme_name": "AACR Innovation and Discovery Grant for Male Breast Cancer Research",
+    "organizer": "aacr.org",
+    "official_url": "https://www.aacr.org/grants/aacr-male-breast-global-alliance-innovation-and-discovery-grant-for-male-breast-cancer-research",
+    "allowed_path_hints": [
+      "grants/aacr-male-breast-global-alliance-innovation-and-discovery-grant-for-male-breast-cancer-research"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-aacr-org-grants-breast-cancer-research-foundation-aacr-c-730dd2",
+    "programme_id": "grants-hub-www-aacr-org-grants-breast-cancer-research-foundation-aacr-c-730dd2",
+    "programme_name": "Breast Cancer Research Foundation–AACR Career Development Awards",
+    "organizer": "aacr.org",
+    "official_url": "https://www.aacr.org/grants/breast-cancer-research-foundation-aacr-career-development-awards",
+    "allowed_path_hints": [
+      "grants/breast-cancer-research-foundation-aacr-career-development-awards"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-aacr-org-grants-victorias-secret-rising-innovator-grants-ff62e9",
+    "programme_id": "grants-hub-www-aacr-org-grants-victorias-secret-rising-innovator-grants-ff62e9",
+    "programme_name": "Victoria’s Secret Global Fund for Women’s Cancers Rising Innovator Research Grants",
+    "organizer": "aacr.org",
+    "official_url": "https://www.aacr.org/grants/victorias-secret-rising-innovator-grants",
+    "allowed_path_hints": [
+      "grants/victorias-secret-rising-innovator-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-aacr-org-professionals-research-funding-759c91",
+    "programme_id": "grants-hub-www-aacr-org-professionals-research-funding-759c91",
+    "programme_name": "AACR Research Grants",
+    "organizer": "aacr.org",
+    "official_url": "https://www.aacr.org/professionals/research-funding/current-funding-opportunities",
+    "allowed_path_hints": [
+      "professionals/research-funding/current-funding-opportunities"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-africanbirdclub-org-apply-for-an-award-9dc5d8",
+    "programme_id": "grants-hub-www-africanbirdclub-org-apply-for-an-award-9dc5d8",
+    "programme_name": "African Bird Club Conservation and Expedition Awards",
+    "organizer": "africanbirdclub.org",
+    "official_url": "https://www.africanbirdclub.org/apply-for-an-award",
+    "allowed_path_hints": [
+      "apply-for-an-award"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-agu-org-honors-fmstg-e5744c",
+    "programme_id": "grants-hub-www-agu-org-honors-fmstg-e5744c",
+    "programme_name": "AGU Student Travel Grant",
+    "organizer": "agu.org",
+    "official_url": "https://www.agu.org/honors/fmstg",
+    "allowed_path_hints": [
+      "honors/fmstg"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-alpha-omega-dev-grants-how-to-apply-ef9d97",
+    "programme_id": "grants-hub-alpha-omega-dev-grants-how-to-apply-ef9d97",
+    "programme_name": "Alpha-Omega Grants",
+    "organizer": "alpha-omega.dev",
+    "official_url": "https://alpha-omega.dev/grants/how-to-apply",
+    "allowed_path_hints": [
+      "grants/how-to-apply"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-amazon-science-research-awards-32ca5b",
+    "programme_id": "grants-hub-www-amazon-science-research-awards-32ca5b",
+    "programme_name": "Amazon Research Awards",
+    "organizer": "amazon.science",
+    "official_url": "https://www.amazon.science/research-awards",
+    "allowed_path_hints": [
+      "research-awards"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-13T21:52:14Z"
+  },
+  {
+    "source_id": "hub-grants-anr-fr-en-call-for-proposals-details-46193d",
+    "programme_id": "grants-hub-anr-fr-en-call-for-proposals-details-46193d",
+    "programme_name": "ANR Young Researchers Programme",
+    "organizer": "anr.fr",
+    "official_url": "https://anr.fr/en/call-for-proposals-details/call/aapg-2027-generic-call-for-proposals",
+    "allowed_path_hints": [
+      "en/call-for-proposals-details/call/aapg-2027-generic-call-for-proposals"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-anrfonline-in-anrf-ecrg-anrf-ad6e8e",
+    "programme_id": "grants-hub-anrfonline-in-anrf-ecrg-anrf-ad6e8e",
+    "programme_name": "ANRF Prime Minister Early Career Research Grant",
+    "organizer": "anrfonline.in",
+    "official_url": "https://anrfonline.in/ANRF/ecrg_anrf?HomePage=New",
+    "allowed_path_hints": [
+      "ANRF/ecrg_anrf"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-anthropic-com-economic-futures-program-bbef30",
+    "programme_id": "grants-hub-www-anthropic-com-economic-futures-program-bbef30",
+    "programme_name": "Anthropic Economic Futures Research Awards",
+    "organizer": "anthropic.com",
+    "official_url": "https://www.anthropic.com/economic-futures/program",
+    "allowed_path_hints": [
+      "economic-futures/program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-anthropic-com-news-expanding-support-for-scientists-d575f1",
+    "programme_id": "grants-hub-www-anthropic-com-news-expanding-support-for-scientists-d575f1",
+    "programme_name": "Anthropic AI for Science Program",
+    "organizer": "anthropic.com",
+    "official_url": "https://www.anthropic.com/news/expanding-support-for-scientists",
+    "allowed_path_hints": [
+      "news/expanding-support-for-scientists"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-apply-ruffordsmallgrants-org-2edab0",
+    "programme_id": "grants-hub-apply-ruffordsmallgrants-org-2edab0",
+    "programme_name": "Rufford Small Grants for Nature Conservation",
+    "organizer": "apply.ruffordsmallgrants.org",
+    "official_url": "https://apply.ruffordsmallgrants.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-aps-org-funding-recognition-grant-45d0eb",
+    "programme_id": "grants-hub-www-aps-org-funding-recognition-grant-45d0eb",
+    "programme_name": "APS Innovation Fund Grants",
+    "organizer": "aps.org",
+    "official_url": "https://www.aps.org/funding-recognition/grant/innovation-fund",
+    "allowed_path_hints": [
+      "funding-recognition/grant/innovation-fund"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-apsanet-org-programs-doctoral-dissertation-research-improvem-a3ddcc",
+    "programme_id": "grants-hub-apsanet-org-programs-doctoral-dissertation-research-improvem-a3ddcc",
+    "programme_name": "APSA Doctoral Dissertation Research Improvement Grants",
+    "organizer": "apsanet.org",
+    "official_url": "https://apsanet.org/programs/doctoral-dissertation-research-improvement-grants",
+    "allowed_path_hints": [
+      "programs/doctoral-dissertation-research-improvement-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-aws-amazon-com-government-education-nonprofits-310c22",
+    "programme_id": "grants-hub-aws-amazon-com-government-education-nonprofits-310c22",
+    "programme_name": "AWS Imagine Grant",
+    "organizer": "aws.amazon.com",
+    "official_url": "https://aws.amazon.com/government-education/nonprofits/aws-imagine-grant-program",
+    "allowed_path_hints": [
+      "government-education/nonprofits/aws-imagine-grant-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-chanzuckerberg-com-rfa-essential-open-source-software-for-sc-20a56f",
+    "programme_id": "grants-hub-chanzuckerberg-com-rfa-essential-open-source-software-for-sc-20a56f",
+    "programme_name": "Chan-Zuckerberg Initiative grant program for open source software in science",
+    "organizer": "chanzuckerberg.com",
+    "official_url": "https://chanzuckerberg.com/rfa/essential-open-source-software-for-science",
+    "allowed_path_hints": [
+      "rfa/essential-open-source-software-for-science"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T11:55:07Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-cisco-com-c-en-9d3093",
+    "programme_id": "grants-hub-www-cisco-com-c-en-9d3093",
+    "programme_name": "CISCO Grant Program",
+    "organizer": "cisco.com",
+    "official_url": "https://www.cisco.com/c/en/us/about/csr/community/nonprofits/product-grant-program.html",
+    "allowed_path_hints": [
+      "c/en/us/about/csr/community/nonprofits/product-grant-program.html"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-clacso-org-que-cambio-estructural-28675a",
+    "programme_id": "grants-hub-www-clacso-org-que-cambio-estructural-28675a",
+    "programme_name": "CLACSO ¿Qué cambio estructural? Research Grants",
+    "organizer": "clacso.org",
+    "official_url": "https://www.clacso.org/que-cambio-estructural",
+    "allowed_path_hints": [
+      "que-cambio-estructural"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-cohere-com-research-grants-48add1",
+    "programme_id": "grants-hub-cohere-com-research-grants-48add1",
+    "programme_name": "Cohere Labs Catalyst Grants",
+    "organizer": "cohere.com",
+    "official_url": "https://cohere.com/research/grants",
+    "allowed_path_hints": [
+      "research/grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+    "programme_id": "grants-hub-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+    "programme_name": "Future Conservationist Awards",
+    "organizer": "conservationleadershipprogramme.org",
+    "official_url": "https://www.conservationleadershipprogramme.org/awards-opportunities/team-awards/future-conservationist-award",
+    "allowed_path_hints": [
+      "awards-opportunities/team-awards/future-conservationist-award"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-dfg-de-en-research-funding-0b4c6c",
+    "programme_id": "grants-hub-www-dfg-de-en-research-funding-0b4c6c",
+    "programme_name": "DFG Heisenberg Programme",
+    "organizer": "dfg.de",
+    "official_url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/heisenberg",
+    "allowed_path_hints": [
+      "en/research-funding/funding-opportunities/programmes/individual/heisenberg"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-docs-api-nvidia-com-nim-docs-db5f75",
+    "programme_id": "grants-hub-docs-api-nvidia-com-nim-docs-db5f75",
+    "programme_name": "NVIDIA Developer Program: NIM API Access",
+    "organizer": "docs.api.nvidia.com",
+    "official_url": "https://docs.api.nvidia.com/nim/docs/product",
+    "allowed_path_hints": [
+      "nim/docs/product"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-docs-opentech-fund-otf-application-guidebook-our-funds-and-f-39622d",
+    "programme_id": "grants-hub-docs-opentech-fund-otf-application-guidebook-our-funds-and-f-39622d",
+    "programme_name": "Internet Freedom Fund",
+    "organizer": "docs.opentech.fund",
+    "official_url": "https://docs.opentech.fund/otf-application-guidebook/our-funds-and-fellowships/internet-freedom-fund",
+    "allowed_path_hints": [
+      "otf-application-guidebook/our-funds-and-fellowships/internet-freedom-fund"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-embo-org-funding-fellowships-grants-and-career-support-0ea962",
+    "programme_id": "grants-hub-www-embo-org-funding-fellowships-grants-and-career-support-0ea962",
+    "programme_name": "EMBO Scientific Exchange Grants",
+    "organizer": "embo.org",
+    "official_url": "https://www.embo.org/funding/fellowships-grants-and-career-support/scientific-exchange-grants",
+    "allowed_path_hints": [
+      "funding/fellowships-grants-and-career-support/scientific-exchange-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-erc-europa-eu-apply-grant-consolidator-grant-1cd182",
+    "programme_id": "grants-hub-erc-europa-eu-apply-grant-consolidator-grant-1cd182",
+    "programme_name": "ERC Consolidator Grant",
+    "organizer": "erc.europa.eu",
+    "official_url": "https://erc.europa.eu/apply-grant/consolidator-grant",
+    "allowed_path_hints": [
+      "apply-grant/consolidator-grant"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-fal-ai-grants-4f4304",
+    "programme_id": "grants-hub-fal-ai-grants-4f4304",
+    "programme_name": "Fal ai - fal Research Grants",
+    "organizer": "fal.ai",
+    "official_url": "https://fal.ai/grants",
+    "allowed_path_hints": [
+      "grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T09:04:00Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-fapesp-br-en-yig-5f6142",
+    "programme_id": "grants-hub-fapesp-br-en-yig-5f6142",
+    "programme_name": "FAPESP Young Investigator Grant",
+    "organizer": "fapesp.br",
+    "official_url": "https://fapesp.br/en/yig",
+    "allowed_path_hints": [
+      "en/yig"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-fapesp-br-sprint-chamada2026-b96e27",
+    "programme_id": "grants-hub-fapesp-br-sprint-chamada2026-b96e27",
+    "programme_name": "FAPESP SPRINT International Collaboration Grants",
+    "organizer": "fapesp.br",
+    "official_url": "https://fapesp.br/sprint/chamada2026",
+    "allowed_path_hints": [
+      "sprint/chamada2026"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-fondationfyssen-fr-en-our-actions-641731",
+    "programme_id": "grants-hub-www-fondationfyssen-fr-en-our-actions-641731",
+    "programme_name": "Fyssen Foundation Postdoctoral Study Grants",
+    "organizer": "fondationfyssen.fr",
+    "official_url": "https://www.fondationfyssen.fr/en/our-actions/study-grants",
+    "allowed_path_hints": [
+      "en/our-actions/study-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+    "programme_id": "grants-hub-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+    "programme_name": "L’Oréal–UNESCO For Women in Science International Awards",
+    "organizer": "forwomeninscience.com",
+    "official_url": "https://www.forwomeninscience.com/authority/international-awards",
+    "allowed_path_hints": [
+      "authority/international-awards"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-foundation-mozilla-org-en-what-we-fund-0f89fa",
+    "programme_id": "grants-hub-foundation-mozilla-org-en-what-we-fund-0f89fa",
+    "programme_name": "Mozilla Technology Fund",
+    "organizer": "foundation.mozilla.org",
+    "official_url": "https://foundation.mozilla.org/en/what-we-fund/awards/mozilla-technology-fund-mtf",
+    "allowed_path_hints": [
+      "en/what-we-fund/awards/mozilla-technology-fund-mtf"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T08:36:56Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-futo-org-grants-d574a8",
+    "programme_id": "grants-hub-futo-org-grants-d574a8",
+    "programme_name": "FUTO Grants",
+    "organizer": "futo.org",
+    "official_url": "https://futo.org/grants",
+    "allowed_path_hints": [
+      "grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-futo-tech-grants-f1fa7b",
+    "programme_id": "grants-hub-futo-tech-grants-f1fa7b",
+    "programme_name": "FUTO Microgrants and Legendary Grants",
+    "organizer": "futo.tech",
+    "official_url": "https://futo.tech/grants",
+    "allowed_path_hints": [
+      "grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-fwf-ac-at-en-funding-256e29",
+    "programme_id": "grants-hub-www-fwf-ac-at-en-funding-256e29",
+    "programme_name": "FWF ESPRIT Programme",
+    "organizer": "fwf.ac.at",
+    "official_url": "https://www.fwf.ac.at/en/funding/portfolio/careers/esprit",
+    "allowed_path_hints": [
+      "en/funding/portfolio/careers/esprit"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+    "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+    "programme_name": "Gradient - Research Grant",
+    "organizer": "gradient.ai",
+    "official_url": "https://gradient.ai/research-grant",
+    "allowed_path_hints": [
+      "research-grant"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-grants-openai-com-prog-openai-researcher-access-program-9c75e6",
+    "programme_id": "grants-hub-grants-openai-com-prog-openai-researcher-access-program-9c75e6",
+    "programme_name": "OpenAI Researcher Access Program",
+    "organizer": "grants.openai.com",
+    "official_url": "https://grants.openai.com/prog/openai_researcher_access_program",
+    "allowed_path_hints": [
+      "prog/openai_researcher_access_program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-handshake-org-9006fd",
+    "programme_id": "grants-hub-handshake-org-9006fd",
+    "programme_name": "Handshake community grant program",
+    "organizer": "handshake.org",
+    "official_url": "https://handshake.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-hfg-org-african-fellows-2eb290",
+    "programme_id": "grants-hub-www-hfg-org-african-fellows-2eb290",
+    "programme_name": "Harry Frank Guggenheim African Fellow Awards",
+    "organizer": "hfg.org",
+    "official_url": "https://www.hfg.org/african-fellows",
+    "allowed_path_hints": [
+      "african-fellows"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-huggingface-co-docs-hub-89740a",
+    "programme_id": "grants-hub-huggingface-co-docs-hub-89740a",
+    "programme_name": "Hugging Face Community GPU Grants",
+    "organizer": "huggingface.co",
+    "official_url": "https://huggingface.co/docs/hub/spaces-gpus",
+    "allowed_path_hints": [
+      "docs/hub/spaces-gpus"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T09:04:00Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-www-iarcs-org-in-activities-grants-php-2bce0c",
+    "programme_id": "grants-hub-www-iarcs-org-in-activities-grants-php-2bce0c",
+    "programme_name": "ACM India–IARCS Travel Grants",
+    "organizer": "iarcs.org.in",
+    "official_url": "https://www.iarcs.org.in/activities/grants.php",
+    "allowed_path_hints": [
+      "activities/grants.php"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-inlaksfoundation-org-opportunities-grants-0d7b11",
+    "programme_id": "grants-hub-inlaksfoundation-org-opportunities-grants-0d7b11",
+    "programme_name": "Inlaks Research and Travel Grant",
+    "organizer": "inlaksfoundation.org",
+    "official_url": "https://inlaksfoundation.org/opportunities/grants/inlaks-research-and-travel-grant",
+    "allowed_path_hints": [
+      "opportunities/grants/inlaks-research-and-travel-grant"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+    "programme_id": "grants-hub-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+    "programme_name": "ISF Personal Research Grants",
+    "organizer": "isf.org.il",
+    "official_url": "https://www.isf.org.il/Files/GuidelinesPersonalGrant_En_3111_2.pdf",
+    "allowed_path_hints": [
+      "Files/GuidelinesPersonalGrant_En_3111_2.pdf"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-isocfoundation-org-grant-programme-research-grant-progra-9dc2f6",
+    "programme_id": "grants-hub-www-isocfoundation-org-grant-programme-research-grant-progra-9dc2f6",
+    "programme_name": "Internet Society Foundation Research Grants",
+    "organizer": "isocfoundation.org",
+    "official_url": "https://www.isocfoundation.org/grant-programme/research-grant-programme",
+    "allowed_path_hints": [
+      "grant-programme/research-grant-programme"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T16:51:43Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-www-jsps-go-jp-english-e-grants-bb4447",
+    "programme_id": "grants-hub-www-jsps-go-jp-english-e-grants-bb4447",
+    "programme_name": "JSPS KAKENHI Grant-in-Aid for Early-Career Scientists",
+    "organizer": "jsps.go.jp",
+    "official_url": "https://www.jsps.go.jp/english/e-grants/grants01.html",
+    "allowed_path_hints": [
+      "english/e-grants/grants01.html"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-lambda-ai-research-666b3c",
+    "programme_id": "grants-hub-lambda-ai-research-666b3c",
+    "programme_name": "Lambda Research Grants",
+    "organizer": "lambda.ai",
+    "official_url": "https://lambda.ai/research",
+    "allowed_path_hints": [
+      "research"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+    "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+    "programme_name": "HOSTKEY GPU Grant Program for Research Projects and Startups]",
+    "organizer": "landing.hostkey.com",
+    "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+    "allowed_path_hints": [
+      "grant_for_scientific_projects_formhtml"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T09:04:00Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-lanterngrants-com-6f3dee",
+    "programme_id": "grants-hub-lanterngrants-com-6f3dee",
+    "programme_name": "Lantern Grants",
+    "organizer": "lanterngrants.com",
+    "official_url": "https://lanterngrants.com/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-leakeyfoundation-org-grant-research-25e28f",
+    "programme_id": "grants-hub-leakeyfoundation-org-grant-research-25e28f",
+    "programme_name": "Leakey Foundation Research Grants",
+    "organizer": "leakeyfoundation.org",
+    "official_url": "https://leakeyfoundation.org/grant/research",
+    "allowed_path_hints": [
+      "grant/research"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-mathunion-org-cdc-grants-ed8e5f",
+    "programme_id": "grants-hub-www-mathunion-org-cdc-grants-ed8e5f",
+    "programme_name": "Abel Visiting Scholar Program for Graduate Students",
+    "organizer": "mathunion.org",
+    "official_url": "https://www.mathunion.org/cdc/grants/AVSPGS",
+    "allowed_path_hints": [
+      "cdc/grants/AVSPGS"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-meta-wikimedia-org-wiki-grants-programs-c369c9",
+    "programme_id": "grants-hub-meta-wikimedia-org-wiki-grants-programs-c369c9",
+    "programme_name": "Research fund",
+    "organizer": "meta.wikimedia.org",
+    "official_url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_%26_Technology_Fund",
+    "allowed_path_hints": [
+      "wiki/Grants:Programs/Wikimedia_Research_%26_Technology_Fund"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-metamaskgrants-org-c19df3",
+    "programme_id": "grants-hub-metamaskgrants-org-c19df3",
+    "programme_name": "Metamask Grants",
+    "organizer": "metamaskgrants.org",
+    "official_url": "https://metamaskgrants.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-www-mla-org-resources-career-a722fa",
+    "programme_id": "grants-hub-www-mla-org-resources-career-a722fa",
+    "programme_name": "MLA Humanities Innovation Grants for Workforce Equity",
+    "organizer": "mla.org",
+    "official_url": "https://www.mla.org/Resources/Career/MLA-Grants-and-Awards/Humanities-Innovation-Grants-Workforce-Equity",
+    "allowed_path_hints": [
+      "Resources/Career/MLA-Grants-and-Awards/Humanities-Innovation-Grants-Workforce-Equity"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-mozilla-org-en-us-moss-351f7e",
+    "programme_id": "grants-hub-www-mozilla-org-en-us-moss-351f7e",
+    "programme_name": "Mozilla Open Source Support Awards",
+    "organizer": "mozilla.org",
+    "official_url": "https://www.mozilla.org/en-US/moss",
+    "allowed_path_hints": [
+      "en-US/moss"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T11:55:07Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-nebius-com-nebius-research-credits-program-0e0c65",
+    "programme_id": "grants-hub-nebius-com-nebius-research-credits-program-0e0c65",
+    "programme_name": "Nebius research credits program",
+    "organizer": "nebius.com",
+    "official_url": "https://nebius.com/nebius-research-credits-program",
+    "allowed_path_hints": [
+      "nebius-research-credits-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T16:51:43Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+    "programme_id": "grants-hub-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+    "programme_name": "NHMRC Investigator Grants",
+    "organizer": "nhmrc.gov.au",
+    "official_url": "https://www.nhmrc.gov.au/funding/find-funding/investigator-grants",
+    "allowed_path_hints": [
+      "funding/find-funding/investigator-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-npp-orau-org-1291bb",
+    "programme_id": "grants-hub-npp-orau-org-1291bb",
+    "programme_name": "NASA Postdoctoral Program",
+    "organizer": "npp.orau.org",
+    "official_url": "https://npp.orau.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-nserc-crsng-canada-ca-en-funding-opportunity-9156c2",
+    "programme_id": "grants-hub-nserc-crsng-canada-ca-en-funding-opportunity-9156c2",
+    "programme_name": "Canada Postdoctoral Research Award",
+    "organizer": "nserc-crsng.canada.ca",
+    "official_url": "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-postdoctoral-research-award-program",
+    "allowed_path_hints": [
+      "en/funding-opportunity/canada-postdoctoral-research-award-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-nserc-crsng-canada-ca-en-funding-opportunity-296855",
+    "programme_id": "grants-hub-nserc-crsng-canada-ca-en-funding-opportunity-296855",
+    "programme_name": "Discovery Grants",
+    "organizer": "nserc-crsng.canada.ca",
+    "official_url": "https://nserc-crsng.canada.ca/en/funding-opportunity/discovery-grants-program-individual",
+    "allowed_path_hints": [
+      "en/funding-opportunity/discovery-grants-program-individual"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-nsf-gov-funding-opportunities-fc5905",
+    "programme_id": "grants-hub-www-nsf-gov-funding-opportunities-fc5905",
+    "programme_name": "NSF CAREER Award",
+    "organizer": "nsf.gov",
+    "official_url": "https://www.nsf.gov/funding/opportunities/career-faculty-early-career-development-program",
+    "allowed_path_hints": [
+      "funding/opportunities/career-faculty-early-career-development-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-nsfc-gov-cn-english-site-1-07b404",
+    "programme_id": "grants-hub-www-nsfc-gov-cn-english-site-1-07b404",
+    "programme_name": "NSFC Research Fund for International Scientists",
+    "organizer": "nsfc.gov.cn",
+    "official_url": "https://www.nsfc.gov.cn/english/site_1/international/D5/index.html",
+    "allowed_path_hints": [
+      "english/site_1/international/D5/index.html"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-numfocus-org-programs-small-development-grants-edce9e",
+    "programme_id": "grants-hub-numfocus-org-programs-small-development-grants-edce9e",
+    "programme_name": "NumFOCUS Small Development Grants",
+    "organizer": "numfocus.org",
+    "official_url": "https://numfocus.org/programs/small-development-grants",
+    "allowed_path_hints": [
+      "programs/small-development-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T09:04:00Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-nwo-nl-en-researchprogrammes-1ea059",
+    "programme_id": "grants-hub-www-nwo-nl-en-researchprogrammes-1ea059",
+    "programme_name": "NWO Talent Programme",
+    "organizer": "nwo.nl",
+    "official_url": "https://www.nwo.nl/en/researchprogrammes/nwo-talent-programme",
+    "allowed_path_hints": [
+      "en/researchprogrammes/nwo-talent-programme"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-ocean-sagepub-com-concept-grants-7556d8",
+    "programme_id": "grants-hub-ocean-sagepub-com-concept-grants-7556d8",
+    "programme_name": "Sage Concept Grants",
+    "organizer": "ocean.sagepub.com",
+    "official_url": "https://ocean.sagepub.com/concept-grants",
+    "allowed_path_hints": [
+      "concept-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-openai-com-form-cybersecurity-grant-program-65d1bd",
+    "programme_id": "grants-hub-openai-com-form-cybersecurity-grant-program-65d1bd",
+    "programme_name": "OpenAI Cybersecurity Grant Program",
+    "organizer": "openai.com",
+    "official_url": "https://openai.com/form/cybersecurity-grant-program",
+    "allowed_path_hints": [
+      "form/cybersecurity-grant-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-opensats-org-apply-297c26",
+    "programme_id": "grants-hub-opensats-org-apply-297c26",
+    "programme_name": "OpenSats Grants",
+    "organizer": "opensats.org",
+    "official_url": "https://opensats.org/apply",
+    "allowed_path_hints": [
+      "apply"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-outreachy-org-b532d0",
+    "programme_id": "grants-hub-www-outreachy-org-b532d0",
+    "programme_name": "Outreachy Internships",
+    "organizer": "outreachy.org",
+    "official_url": "https://www.outreachy.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-r-consortium-org-all-projects-callforproposals-html-e5fab7",
+    "programme_id": "grants-hub-r-consortium-org-all-projects-callforproposals-html-e5fab7",
+    "programme_name": "R Consortium ISC Grant Program",
+    "organizer": "r-consortium.org",
+    "official_url": "https://r-consortium.org/all-projects/callforproposals.html",
+    "allowed_path_hints": [
+      "all-projects/callforproposals.html"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-regionalstudies-org-funding-early-career-grant-scheme-1848bd",
+    "programme_id": "grants-hub-www-regionalstudies-org-funding-early-career-grant-scheme-1848bd",
+    "programme_name": "RSA Early Career Research Grant",
+    "organizer": "regionalstudies.org",
+    "official_url": "https://www.regionalstudies.org/funding/early-career-grant-scheme",
+    "allowed_path_hints": [
+      "funding/early-career-grant-scheme"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+    "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+    "programme_name": "Cisco Research Grants",
+    "organizer": "research.cisco.com",
+    "official_url": "https://research.cisco.com/open-rfps",
+    "allowed_path_hints": [
+      "open-rfps"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-research-google-outreach-4be4f7",
+    "programme_id": "grants-hub-research-google-outreach-4be4f7",
+    "programme_name": "Google Research Outreach Program",
+    "organizer": "research.google",
+    "official_url": "https://research.google/outreach",
+    "allowed_path_hints": [
+      "outreach"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-research-google-programs-and-events-google-academic-research-58ca40",
+    "programme_id": "grants-hub-research-google-programs-and-events-google-academic-research-58ca40",
+    "programme_name": "Google Academic Research Awards",
+    "organizer": "research.google",
+    "official_url": "https://research.google/programs-and-events/google-academic-research-awards",
+    "allowed_path_hints": [
+      "programs-and-events/google-academic-research-awards"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-rsc-org-funding-and-support-funding-3bd0a3",
+    "programme_id": "grants-hub-www-rsc-org-funding-and-support-funding-3bd0a3",
+    "programme_name": "RSC Accessibility Grants",
+    "organizer": "rsc.org",
+    "official_url": "https://www.rsc.org/funding-and-support/funding/accessibility-grants",
+    "allowed_path_hints": [
+      "funding-and-support/funding/accessibility-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-rsc-org-funding-and-support-funding-b84273",
+    "programme_id": "grants-hub-www-rsc-org-funding-and-support-funding-b84273",
+    "programme_name": "RSC Grants for Carers",
+    "organizer": "rsc.org",
+    "official_url": "https://www.rsc.org/funding-and-support/funding/grants-for-carers",
+    "allowed_path_hints": [
+      "funding-and-support/funding/grants-for-carers"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-rsc-org-funding-and-support-funding-8956d2",
+    "programme_id": "grants-hub-www-rsc-org-funding-and-support-funding-8956d2",
+    "programme_name": "RSC Researcher Development and Travel Grant",
+    "organizer": "rsc.org",
+    "official_url": "https://www.rsc.org/funding-and-support/funding/researcher-development-and-travel-grant",
+    "allowed_path_hints": [
+      "funding-and-support/funding/researcher-development-and-travel-grant"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-s2027-siggraph-org-program-student-volunteers-86f6fb",
+    "programme_id": "grants-hub-s2027-siggraph-org-program-student-volunteers-86f6fb",
+    "programme_name": "SIGGRAPH 2027 Student Volunteer Programme",
+    "organizer": "s2027.siggraph.org",
+    "official_url": "https://s2027.siggraph.org/program/student-volunteers",
+    "allowed_path_hints": [
+      "program/student-volunteers"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-scaleway-com-en-startup-program-1d7dd5",
+    "programme_id": "grants-hub-www-scaleway-com-en-startup-program-1d7dd5",
+    "programme_name": "Scaleway Startup Program",
+    "organizer": "scaleway.com",
+    "official_url": "https://www.scaleway.com/en/startup-program",
+    "allowed_path_hints": [
+      "en/startup-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-sigchi-org-resources-gary-marsden-travel-awards-9dc9dd",
+    "programme_id": "grants-hub-sigchi-org-resources-gary-marsden-travel-awards-9dc9dd",
+    "programme_name": "ACM SIGCHI Gary Marsden Travel Awards",
+    "organizer": "sigchi.org",
+    "official_url": "https://sigchi.org/resources/gary-marsden-travel-awards",
+    "allowed_path_hints": [
+      "resources/gary-marsden-travel-awards"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-sigplan-org-pac-d42126",
+    "programme_id": "grants-hub-www-sigplan-org-pac-d42126",
+    "programme_name": "ACM SIGPLAN PAC Student Travel Grants",
+    "organizer": "sigplan.org",
+    "official_url": "https://www.sigplan.org/PAC",
+    "allowed_path_hints": [
+      "PAC"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-simpler-grants-gov-opportunity-17223aaa-4ddf-44ef-a26e-d9955-0d647e",
+    "programme_id": "grants-hub-simpler-grants-gov-opportunity-17223aaa-4ddf-44ef-a26e-d9955-0d647e",
+    "programme_name": "NIH Research Project Grant",
+    "organizer": "simpler.grants.gov",
+    "official_url": "https://simpler.grants.gov/opportunity/17223aaa-4ddf-44ef-a26e-d995578c2cb9",
+    "allowed_path_hints": [
+      "opportunity/17223aaa-4ddf-44ef-a26e-d995578c2cb9"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-simpler-grants-gov-opportunity-71f5944d-49d5-42ec-b3fb-d35a9-6eb1ef",
+    "programme_id": "grants-hub-simpler-grants-gov-opportunity-71f5944d-49d5-42ec-b3fb-d35a9-6eb1ef",
+    "programme_name": "NIH Pathway to Independence Award",
+    "organizer": "simpler.grants.gov",
+    "official_url": "https://simpler.grants.gov/opportunity/71f5944d-49d5-42ec-b3fb-d35a9af3e7f6",
+    "allowed_path_hints": [
+      "opportunity/71f5944d-49d5-42ec-b3fb-d35a9af3e7f6"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-simpler-grants-gov-opportunity-e2105ef4-a8d8-4849-97ec-7d075-80da90",
+    "programme_id": "grants-hub-simpler-grants-gov-opportunity-e2105ef4-a8d8-4849-97ec-7d075-80da90",
+    "programme_name": "DARPA Young Faculty Award",
+    "organizer": "simpler.grants.gov",
+    "official_url": "https://simpler.grants.gov/opportunity/e2105ef4-a8d8-4849-97ec-7d075ed72a0e",
+    "allowed_path_hints": [
+      "opportunity/e2105ef4-a8d8-4849-97ec-7d075ed72a0e"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-sloan-org-grants-apply-005a70",
+    "programme_id": "grants-hub-sloan-org-grants-apply-005a70",
+    "programme_name": "grant program",
+    "organizer": "sloan.org",
+    "official_url": "https://sloan.org/grants/apply",
+    "allowed_path_hints": [
+      "grants/apply"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-www-snf-ch-en-w728uqt1yw256mz2-d19cb4",
+    "programme_id": "grants-hub-www-snf-ch-en-w728uqt1yw256mz2-d19cb4",
+    "programme_name": "SNSF Starting Grants",
+    "organizer": "snf.ch",
+    "official_url": "https://www.snf.ch/en/w728UqT1Yw256Mz2/funding/careers/snsf-starting-grants",
+    "allowed_path_hints": [
+      "en/w728UqT1Yw256Mz2/funding/careers/snsf-starting-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-software-ac-uk-programmes-research-software-maintenance-b30ef4",
+    "programme_id": "grants-hub-www-software-ac-uk-programmes-research-software-maintenance-b30ef4",
+    "programme_name": "Research Software Maintenance Fund",
+    "organizer": "software.ac.uk",
+    "official_url": "https://www.software.ac.uk/programmes/research-software-maintenance-fund",
+    "allowed_path_hints": [
+      "programmes/research-software-maintenance-fund"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T11:55:07Z",
+    "last_seen": "2026-12-13T21:52:14Z"
+  },
+  {
+    "source_id": "hub-grants-www-sony-com-en-sonyinfo-6e25ff",
+    "programme_id": "grants-hub-www-sony-com-en-sonyinfo-6e25ff",
+    "programme_name": "Sony Research Award Program",
+    "organizer": "sony.com",
+    "official_url": "https://www.sony.com/en/SonyInfo/research-award-program",
+    "allowed_path_hints": [
+      "en/SonyInfo/research-award-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-sshrc-crsh-canada-ca-en-funding-035aac",
+    "programme_id": "grants-hub-sshrc-crsh-canada-ca-en-funding-035aac",
+    "programme_name": "SSHRC Insight Development Grants",
+    "organizer": "sshrc-crsh.canada.ca",
+    "official_url": "https://sshrc-crsh.canada.ca/en/funding/opportunities/insight-development-grants.aspx",
+    "allowed_path_hints": [
+      "en/funding/opportunities/insight-development-grants.aspx"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-survivalandflourishing-fund-2026-application-8687af",
+    "programme_id": "grants-hub-survivalandflourishing-fund-2026-application-8687af",
+    "programme_name": "Survival and Flourishing Fund: S-Process Grants",
+    "organizer": "survivalandflourishing.fund",
+    "official_url": "https://survivalandflourishing.fund/2026/application",
+    "allowed_path_hints": [
+      "2026/application"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-tech-alibabagroup-com-6d423d",
+    "programme_id": "grants-hub-tech-alibabagroup-com-6d423d",
+    "programme_name": "Alibaba AI Research Fund",
+    "organizer": "tech.alibabagroup.com",
+    "official_url": "https://tech.alibabagroup.com/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-templeton-org-grants-apply-for-grant-8562c3",
+    "programme_id": "grants-hub-www-templeton-org-grants-apply-for-grant-8562c3",
+    "programme_name": "John Templeton Foundation Grants",
+    "organizer": "templeton.org",
+    "official_url": "https://www.templeton.org/grants/apply-for-grant",
+    "allowed_path_hints": [
+      "grants/apply-for-grant"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-together-ai-forms-research-credits-program-request-26ae19",
+    "programme_id": "grants-hub-www-together-ai-forms-research-credits-program-request-26ae19",
+    "programme_name": "together.ai Research Credits Program Request",
+    "organizer": "together.ai",
+    "official_url": "https://www.together.ai/forms/research-credits-program-request",
+    "allowed_path_hints": [
+      "forms/research-credits-program-request"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T09:04:00Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-www-together-ai-research-credits-program-request-7b53b5",
+    "programme_id": "grants-hub-www-together-ai-research-credits-program-request-7b53b5",
+    "programme_name": "Together AI Research Credits Program",
+    "organizer": "together.ai",
+    "official_url": "https://www.together.ai/research-credits-program-request",
+    "allowed_path_hints": [
+      "research-credits-program-request"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+    "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+    "programme_name": "Top10vpn Research Grant",
+    "organizer": "top10vpn.com",
+    "official_url": "https://www.top10vpn.com/research-grant",
+    "allowed_path_hints": [
+      "research-grant"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-trelis-com-trelis-ai-grants-f363b0",
+    "programme_id": "grants-hub-trelis-com-trelis-ai-grants-f363b0",
+    "programme_name": "Trelis Research - Trelis AI Grants",
+    "organizer": "trelis.com",
+    "official_url": "https://trelis.com/trelis-ai-grants",
+    "allowed_path_hints": [
+      "trelis-ai-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T09:04:00Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-twas-org-opportunity-twas-dfg-cooperation-visits-programme-s-785f07",
+    "programme_id": "grants-hub-twas-org-opportunity-twas-dfg-cooperation-visits-programme-s-785f07",
+    "programme_name": "TWAS-DFG Cooperation Visits Programme",
+    "organizer": "twas.org",
+    "official_url": "https://twas.org/opportunity/twas-dfg-cooperation-visits-programme-ssa",
+    "allowed_path_hints": [
+      "opportunity/twas-dfg-cooperation-visits-programme-ssa"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-ukri-org-opportunity-ahrc-responsive-mode-standard-resea-e3e8d1",
+    "programme_id": "grants-hub-www-ukri-org-opportunity-ahrc-responsive-mode-standard-resea-e3e8d1",
+    "programme_name": "AHRC Standard Research Grant",
+    "organizer": "ukri.org",
+    "official_url": "https://www.ukri.org/opportunity/ahrc-responsive-mode-standard-research-grant",
+    "allowed_path_hints": [
+      "opportunity/ahrc-responsive-mode-standard-research-grant"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-www-ukri-org-opportunity-epsrc-new-investigator-award-applic-354518",
+    "programme_id": "grants-hub-www-ukri-org-opportunity-epsrc-new-investigator-award-applic-354518",
+    "programme_name": "EPSRC New Investigator Award",
+    "organizer": "ukri.org",
+    "official_url": "https://www.ukri.org/opportunity/epsrc-new-investigator-award-applicant-led-mode",
+    "allowed_path_hints": [
+      "opportunity/epsrc-new-investigator-award-applicant-led-mode"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-us-fulbrightonline-org-fulbright-us-student-program-4ecf51",
+    "programme_id": "grants-hub-us-fulbrightonline-org-fulbright-us-student-program-4ecf51",
+    "programme_name": "Fulbright U.S. Student Program",
+    "organizer": "us.fulbrightonline.org",
+    "official_url": "https://us.fulbrightonline.org/fulbright-us-student-program",
+    "allowed_path_hints": [
+      "fulbright-us-student-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-vast-ai-startup-5a7131",
+    "programme_id": "grants-hub-vast-ai-startup-5a7131",
+    "programme_name": "Vast.ai Startup Program",
+    "organizer": "vast.ai",
+    "official_url": "https://vast.ai/startup",
+    "allowed_path_hints": [
+      "startup"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-web3-foundation-4fccff",
+    "programme_id": "grants-hub-web3-foundation-4fccff",
+    "programme_name": "Web3 Foundation Grants",
+    "organizer": "web3.foundation",
+    "official_url": "https://web3.foundation/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T08:36:56Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  },
+  {
+    "source_id": "hub-grants-wellcome-org-research-funding-schemes-4431ec",
+    "programme_id": "grants-hub-wellcome-org-research-funding-schemes-4431ec",
+    "programme_name": "Wellcome Career Development Awards",
+    "organizer": "wellcome.org",
+    "official_url": "https://wellcome.org/research-funding/schemes/wellcome-career-development-awards",
+    "allowed_path_hints": [
+      "research-funding/schemes/wellcome-career-development-awards"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-wennergren-org-program-post-phd-research-grant-3fca38",
+    "programme_id": "grants-hub-wennergren-org-program-post-phd-research-grant-3fca38",
+    "programme_name": "Wenner-Gren Post-Ph.D. Research Grant",
+    "organizer": "wennergren.org",
+    "official_url": "https://wennergren.org/program/post-phd-research-grant",
+    "allowed_path_hints": [
+      "program/post-phd-research-grant"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-wholemind-tech-x4-grants-9a3231",
+    "programme_id": "grants-hub-wholemind-tech-x4-grants-9a3231",
+    "programme_name": "Grants & Funding Briefing",
+    "organizer": "wholemind.tech",
+    "official_url": "https://wholemind.tech/x4/grants",
+    "allowed_path_hints": [
+      "x4/grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-wie-ieee-org-grants-scholarships-travel-grants-997a6b",
+    "programme_id": "grants-hub-wie-ieee-org-grants-scholarships-travel-grants-997a6b",
+    "programme_name": "IEEE WIE Travel Grants",
+    "organizer": "wie.ieee.org",
+    "official_url": "https://wie.ieee.org/grants-scholarships/travel-grants",
+    "allowed_path_hints": [
+      "grants-scholarships/travel-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-yueyuel-github-io-awesome-grants-docs-d07c0f",
+    "programme_id": "grants-hub-yueyuel-github-io-awesome-grants-docs-d07c0f",
+    "programme_name": "More small grants",
+    "organizer": "yueyuel.github.io",
+    "official_url": "https://yueyuel.github.io/awesome-grants/docs/types/microgrants",
+    "allowed_path_hints": [
+      "awesome-grants/docs/types/microgrants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-yueyuel-github-io-awesome-grants-docs-f24f8c",
+    "programme_id": "grants-hub-yueyuel-github-io-awesome-grants-docs-f24f8c",
+    "programme_name": "More research grants",
+    "organizer": "yueyuel.github.io",
+    "official_url": "https://yueyuel.github.io/awesome-grants/docs/types/research-project-grants",
+    "allowed_path_hints": [
+      "awesome-grants/docs/types/research-project-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-yueyuel-github-io-awesome-grants-docs-95f0c7",
+    "programme_id": "grants-hub-yueyuel-github-io-awesome-grants-docs-95f0c7",
+    "programme_name": "More travel grants",
+    "organizer": "yueyuel.github.io",
+    "official_url": "https://yueyuel.github.io/awesome-grants/docs/types/travel-conference-grants",
+    "allowed_path_hints": [
+      "awesome-grants/docs/types/travel-conference-grants"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T09:39:18Z",
+    "last_seen": "2026-12-19T09:39:18Z"
+  },
+  {
+    "source_id": "hub-grants-zcashcommunitygrants-org-e2d75a",
+    "programme_id": "grants-hub-zcashcommunitygrants-org-e2d75a",
+    "programme_name": "Zcash Community Grants",
+    "organizer": "zcashcommunitygrants.org",
+    "official_url": "https://zcashcommunitygrants.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T17:05:06Z",
+    "last_seen": "2026-12-19T09:39:18Z",
+    "last_confirmed": "2026-12-19T08:19:02+00:00"
+  }
 ]

@@ -61,21 +61,6 @@
  },
  {
   "allowed_path_hints": [
-   "fr/etudes-en-france/bourses/post-doctorat"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1405",
-  "official_url": "https://www.ifturquie.org/fr/etudes-en-france/bourses/post-doctorat/",
-  "organizer": "The French Embassy in Turkey",
-  "programme_id": "fellowships-list-cb-1405",
-  "programme_name": "Resarch Felloowships Porgram \"PRESTIJ\" - The French Embassy in Turkey",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-1405",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "lamop/bourse-robert-sorbon"
   ],
   "check_cadence": "monthly",
@@ -166,36 +151,6 @@
  },
  {
   "allowed_path_hints": [
-   "en/applicant/internationalisation-fellowships"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1621",
-  "official_url": "https://stage-carlsbergfondet.euwest01.umbraco.io/en/applicant/internationalisation-fellowships/",
-  "organizer": "Carlsberg Foundation",
-  "programme_id": "fellowships-list-cb-1621",
-  "programme_name": "Internationalisation fellowships - Carlsberg Foundation",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-1621",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "en/applicant/field-trips-research-stays"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1622",
-  "official_url": "https://stage-carlsbergfondet.euwest01.umbraco.io/en/applicant/field-trips-research-stays/",
-  "organizer": "Carlsberg Foundation",
-  "programme_id": "fellowships-list-cb-1622",
-  "programme_name": "Grants for field trips abroad/research stays - Carlsberg Foundation",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-1622",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "fr/procope"
   ],
   "check_cadence": "monthly",
@@ -207,21 +162,6 @@
   "region_hint": "Global",
   "seed_origin": "campusbourses",
   "source_id": "fellowships-list-cb-1643",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "bewerben/foerderprogramme/feodor-lynen-forschungsstipendium"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1644",
-  "official_url": "https://www.humboldt-foundation.de/bewerben/foerderprogramme/feodor-lynen-forschungsstipendium",
-  "organizer": "Alexander von Humboldt Foundation",
-  "programme_id": "fellowships-list-cb-1644",
-  "programme_name": "Feodor-Lynen research grant - Alexander von Humboldt Foundation",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-1644",
   "source_kind": "official"
  },
  {
@@ -256,62 +196,17 @@
  },
  {
   "allowed_path_hints": [
-   "en/funding/atlas-romania-france"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1718",
-  "official_url": "https://www.fmsh.fr/en/funding/atlas-romania-france",
-  "organizer": "fmsh.fr",
-  "programme_id": "fellowships-list-cb-1718",
-  "programme_name": "short-term fellowships Atlas",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-1718",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "en/our-programs/transversal-programs/postdoc-fellowships/hadamard-lecturers"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1722",
-  "official_url": "https://fondation-hadamard.fr/en/our-programs/transversal-programs/postdoc-fellowships/hadamard-lecturers/",
-  "organizer": "Fondation Mathématique Jacques Hadamard",
-  "programme_id": "fellowships-list-cb-1722",
-  "programme_name": "Excellence post-doc program Hadamard Lecturers FMJH 2026",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-1722",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "view/franciacubacooperacionuniv/apoyo-a-proyectos-cient%C3%ADficos"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1730",
-  "official_url": "https://sites.google.com/view/franciacubacooperacionuniv/apoyo-a-proyectos-cient%C3%ADficos?authuser=0",
-  "organizer": "Campus France Cuba",
-  "programme_id": "fellowships-list-cb-1730",
-  "programme_name": "Projets scientifiques franco-cubains 2026",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-1730",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "ciencias-y-universidades/investigadores/convocatorias-cientificas"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "campusbourses:1741",
+  "discovered_from": "campusbourses:1742",
   "official_url": "https://www.institutfrancais.es/ciencias-y-universidades/investigadores/convocatorias-cientificas/",
   "organizer": "Ambassade de France en Espagne",
-  "programme_id": "fellowships-list-cb-1741",
-  "programme_name": "Appel à projets scientifiques - Chercheurs confirmés",
+  "programme_id": "fellowships-list-cb-1742",
+  "programme_name": "Appel à projets scientifiques - Bourses doctorales et post-doctorales",
   "region_hint": "Global",
   "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-1741",
+  "source_id": "fellowships-list-cb-1742",
   "source_kind": "official"
  },
  {
@@ -327,21 +222,6 @@
   "region_hint": "Global",
   "seed_origin": "campusbourses",
   "source_id": "fellowships-list-cb-1746",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "foerdern/foerderportfolio/karrieren/erwin-schroedinger"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:269",
-  "official_url": "https://www.fwf.ac.at/foerdern/foerderportfolio/karrieren/erwin-schroedinger",
-  "organizer": "FWF (Austrian Science Fund)",
-  "programme_id": "fellowships-list-cb-269",
-  "programme_name": "Erwin-Schrödinger grants from the Austrian Fonds zur Förderung der wissenschaftlichen Forschung",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-269",
   "source_kind": "official"
  },
  {
@@ -391,21 +271,6 @@
  },
  {
   "allowed_path_hints": [
-   "junior-research-fellowship-program"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:743",
-  "official_url": "https://www.francothai-science.com/junior-research-fellowship-program",
-  "organizer": "Embassy of France in Thailand",
-  "programme_id": "fellowships-list-cb-743",
-  "programme_name": "Franco-Thai Young Talent Research Fellowship Program - Embassy of France in Thailand",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-743",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "fr/bourses-et-etudes"
   ],
   "check_cadence": "monthly",
@@ -417,21 +282,6 @@
   "region_hint": "Global",
   "seed_origin": "campusbourses",
   "source_id": "fellowships-list-cb-867",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "en/our-programs/transversal-programs/postdoc-fellowships/thematic-post-docs"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:932",
-  "official_url": "https://fondation-hadamard.fr/en/our-programs/transversal-programs/postdoc-fellowships/thematic-post-docs/",
-  "organizer": "Fondation Mathématique Jacques Hadamard",
-  "programme_id": "fellowships-list-cb-932",
-  "programme_name": "6 FMJH Post-doctoral fundings in Mathematics for 2026",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "fellowships-list-cb-932",
   "source_kind": "official"
  },
  {
