@@ -1324,6 +1324,51 @@
    "state": "named",
    "url": "https://www.cech.uc.edu/"
   },
+  "cerg1.ugc.edu.hk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cerg1.ugc.edu.hk/apple-touch-icon.png": "http_404",
+     "https://cerg1.ugc.edu.hk/favicon.ico": "unreadable",
+     "https://cerg1.ugc.edu.hk/hkpfs/graphics/ugc_logo.ico": "small_62"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cerg1.ugc.edu.hk/"
+  },
+  "ceu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.ceu.edu/themes/custom/nador/build/assets/images/CEU_Favicon_180px.svg"
+   },
+   "name": "CEU",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ceu.edu/"
+  },
+  "chartes.psl.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.chartes.psl.eu/themes/custom/arc_enc/logo.svg"
+   },
+   "name": "PSL",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.chartes.psl.eu/"
+  },
   "chevening.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1339,6 +1384,120 @@
    "state": "named",
    "url": "https://www.chevening.org/"
   },
+  "choreomundus.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://choreomundus.org/wp-content/uploads/2020/07/cropped-favicon-180x180.png"
+   },
+   "name": "Choreomundus",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://choreomundus.org/"
+  },
+  "cics.umass.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.cics.umass.edu/themes/custom/webeco_theme/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "UMass Amherst",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cics.umass.edu/"
+  },
+  "cimfoundation.ca": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cimfoundation.ca/sites/default/themes/acquia_marina/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "CIM Foundation",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cimfoundation.ca/"
+  },
+  "citadel.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 800,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.citadel.edu/wp-content/uploads/Citadel_Logo_Brandmark_Navy.png"
+   },
+   "name": "The Citadel",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.citadel.edu/"
+  },
+  "citytech.cuny.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 309,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://citytech.cuny.edu/images/logos/citytech_cuny_logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://citytech.cuny.edu/"
+  },
+  "cle.unibo.it": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cle.unibo.it/templates/default/img/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cle.unibo.it/"
+  },
+  "clermont-sb.fr": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.clermont-sb.fr/wp-content/uploads/2024/11/logo-reseau-linkedin.jpg"
+   },
+   "name": "Clermont School of Business",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.clermont-sb.fr/"
+  },
+  "clide.umk.pl": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://clide.umk.pl/wp-content/uploads/2026/12/CLIDE-logo-black.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://clide.umk.pl/"
+  },
   "cmu.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1353,6 +1512,43 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.cmu.edu/"
+  },
+  "coasthazar.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/1dddb9_b9cbafded984413096aa8cd1169642c2%7Emv2.jpg/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/1dddb9_b9cbafded984413096aa8cd1169642c2%7Emv2.jpg"
+   },
+   "name": "CoastHazar",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.coasthazar.eu/"
+  },
+  "cobellscholar.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://cobellscholar.org/"
+  },
+  "coca-colascholarsfoundation.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 360,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.coca-colascholarsfoundation.org/wp-content/uploads/2016/11/cropped-ccsf_favico-360x360.png"
+   },
+   "name": "Coca-Cola Scholars Foundation",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.coca-colascholarsfoundation.org/"
   },
   "codechef.com": {
    "checked_at": "2026-12-18",
@@ -1383,6 +1579,19 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.comp.nus.edu.sg/"
+  },
+  "copernicus-stipendium.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://copernicus-stipendium.de/wp-content/uploads/2022/07/cropped-Copernicus-Icon-small-1-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://copernicus-stipendium.de/"
   },
   "cra.org": {
    "checked_at": "2026-12-18",
@@ -1421,6 +1630,49 @@
    "state": "fetch_failed",
    "url": "https://crous-montpellier.fr/"
   },
+  "cs.appstate.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://api.appstate.edu/assets/appstate-new-1200.svg"
+   },
+   "name": "Appalachian State University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://compsci.appstate.edu/"
+  },
+  "cs.mak.ac.ug": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 192,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cs.mak.ac.ug/icon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cs.mak.ac.ug/"
+  },
+  "csagroup.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 2287,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.csagroup.org/wp-content/uploads/csa-grouplogo.png"
+   },
+   "name": "CSA Group",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.csagroup.org/"
+  },
   "csail.mit.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1448,6 +1700,206 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://cscuk.fcdo.gov.uk/"
+  },
+  "cspri.engineering.gwu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 924,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cspri.engineering.gwu.edu/themes/custom/gw-main-theme/logo.png"
+   },
+   "name": "The George Washington University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cspri.engineering.gwu.edu/"
+  },
+  "csuohio.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://csuohio.edu/themes/custom/csuohio_theme/logo.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://csuohio.edu/"
+  },
+  "ctr.lu.se": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.ctr.lu.se/_assets/57618afcb0789ce7164b711bb01f73a5/Images/logo__default--responsive.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.ctr.lu.se/"
+  },
+  "cusanuswerk.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.cusanuswerk.de/_assets/e50c64709737dfd805fe5a79932ac77d/Icons/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Cusanuswerk",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cusanuswerk.de/startseite"
+  },
+  "cyber-t.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://cyber-t.eu/wp-content/uploads/2022/01/cyber-t.svg"
+   },
+   "name": "Cyber-t",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cyber-t.eu/"
+  },
+  "cyber.cs.umass.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cyber.cs.umass.edu/sites/default/files/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "UMass Cybersecurity Institute",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cyber.cs.umass.edu/"
+  },
+  "cybercorps.usf.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 587,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://cybercorps.usf.edu/img/CREST Logo Horizontal.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cybercorps.usf.edu/"
+  },
+  "cyberfellows.georgetown.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 120,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cyberfellows.georgetown.edu/wp-content/themes/wp-theme-whnu/images/icons/apple-touch-icon.png"
+   },
+   "name": "Georgetown University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cyberfellows.georgetown.edu/"
+  },
+  "cybermacs.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cybermacs.eu/wp-content/uploads/2026/12/logo-1024x1024-1-e1796900929116-300x300.png"
+   },
+   "name": "CyberMACS",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cybermacs.eu/"
+  },
+  "cyberramblers.cs.luc.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cyberramblers.cs.luc.edu/assets/img/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cyberramblers.cs.luc.edu/"
+  },
+  "cybersecurity.umbc.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cybersecurity.umbc.edu/wp-content/themes/sights/images/apple-touch-icon.png"
+   },
+   "name": "UMBC Cybersecurity Institute",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cybersecurity.umbc.edu/"
+  },
+  "cybersure-master.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://cybersure-master.eu/logos/Color CyberSure.svg"
+   },
+   "name": "CYBERSURE",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cybersure-master.eu/"
+  },
+  "cyberus.univ-ubs.fr": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://master-cyberus.eu/apple-touch-icon.png?version=5772ea99"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://master-cyberus.eu/"
+  },
+  "cyser.wsu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://repo.wsu.edu/favicon/icon.svg"
+   },
+   "name": "Washington State University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cyser.wsu.edu/"
   },
   "daad.de": {
    "fail_count": 1,
@@ -1483,6 +1935,111 @@
    "state": "no_name",
    "url": "https://www.dal.ca/"
   },
+  "danielsfund.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://danielsfund.org/wp-content/uploads/2025/07/DF-Logo.svg"
+   },
+   "name": "Daniels Fund",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://danielsfund.org/"
+  },
+  "dar.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 329,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.dar.org/modules/custom/dar_common_2k24/images/logo.png"
+   },
+   "name": "Daughters of the American Revolution",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.dar.org/"
+  },
+  "dashboard.kheloindia.gov.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://dashboard.kheloindia.gov.in/front/assets/images/sai_logo.svg"
+   },
+   "name": "Khelo India Dashboard",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dashboard.kheloindia.gov.in/"
+  },
+  "davidsongifted.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 900,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.davidsongifted.org/wp-content/uploads/2021/03/DI-Logo_Horizontal-RGB.png"
+   },
+   "name": "Davidson Institute",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.davidsongifted.org/"
+  },
+  "davisputter.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/3c1517_09e1ab93067348fb84ba63016a39dd3c%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/3c1517_09e1ab93067348fb84ba63016a39dd3c%7Emv2.png"
+   },
+   "name": "Davis-Putter",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.davisputter.org/"
+  },
+  "db.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://prod2.master.dwebcms.db.com/application/themes/default/favicon/apple-touch-icon.png"
+   },
+   "name": "Deutsche Bank",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.db.com:443/"
+  },
+  "dcmaps.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.dcmaps.eu/favicon.svg"
+   },
+   "name": "DCMAPS",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.dcmaps.eu/"
+  },
   "dcu.ie": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1497,6 +2054,19 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.dcu.ie/"
+  },
+  "deai.ulb.be": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://deai.ulb.be/files/cropped-DEAI_logo-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://deai.ulb.be/"
   },
   "deutschlandstipendium.de": {
    "checked_at": "2026-12-19",
