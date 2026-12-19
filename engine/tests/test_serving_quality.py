@@ -107,6 +107,11 @@ class QaRoundTwoGateTests(unittest.TestCase):
         self.assertEqual(Q.title_gate("| a | b | Foo Scholarship"), "scrape_junk_title")
         self.assertIsNone(Q.title_gate("National Fellowship And Scholarship For Higher Education Of ST Students - Scholarship (Formally Top Class Education For Schedule Tribe Students)"))
         self.assertIsNone(Q.title_gate("Community | Fellowship"))  # a single pipe is not a table
+        # a run-on scraped sentence is junk; a company or name abbreviation is part of a name
+        self.assertEqual(Q.title_gate("Submit the online form. Students must apply"), "scrape_junk_title")
+        for t in ("UNB Quantiphi Analytics Canada Inc. Entrance Scholarship", "Acme Corp. Engineering Scholarship",
+                  "Tata Sons Pvt. Ltd. Merit Award"):
+            self.assertIsNone(Q.title_gate(t), t)
 
     def test_bold_wrapped_title_is_cleaned_not_dropped(self):
         self.assertEqual(Q.clean_title("**Ethereum Protocol Fellowship**"), "Ethereum Protocol Fellowship")
@@ -371,6 +376,8 @@ class AudienceGateTests(unittest.TestCase):
     def test_senior_job_titles_are_jobs(self):
         for t in ("Sr Research Scientist, Battery Algorithms", "Sr. Research Scientist , WW Sustainability"):
             self.assertEqual(Q.job_posting_gate({}, t), "senior_job_title", t)
-        for t in ("Srinivasa Ramanujan Fellowship", "SRI International Internship", "Summer Research Program"):
+        self.assertEqual(Q.job_posting_gate({}, "Amazon - Sr Data Scientist"), "senior_job_title")
+        for t in ("Srinivasa Ramanujan Fellowship", "SRI International Internship", "Summer Research Program",
+                  "Stanley Frank Trzop Sr. and Jr. Memorial Scholarship", "John Smith Sr. Memorial Award"):
             self.assertIsNone(Q.job_posting_gate({}, t), t)
 

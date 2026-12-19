@@ -75,7 +75,10 @@ _OPPORTUNITIES_SUFFIX = re.compile(r"\bopportunities\s*$", re.I)
 _SCHEME_WORDS = re.compile(
     r"\b(?:program|programme|fellowship|scholarship|award|grant|internship|"
     r"experience|initiative|challenge|competition)s?\b", re.I)
-_JUNK_TITLE = re.compile(r"\*\*|\]\(|[a-z]{3}\.\s+[A-Z][a-z]+\s+[a-z]+|not application listings", re.I)
+# A scraped sentence run-on: a lower-case word, a full stop, then a new sentence ("... the form. Students must
+# apply"). Case-sensitive: a company or name abbreviation ("Canada Inc. Entrance Scholarship", "Corp.", "Ltd.")
+# starts with a capital and is part of a programme's name.
+_JUNK_TITLE = re.compile(r"\*\*|\]\(|(?i:not application listings)|\b[a-z]{3,}\.\s+[A-Z][a-z]+\s+[a-z]+")
 # Markdown-table rows / scraped blobs that ended up as a title.
 _TITLE_MAX = 150
 _BLOB_TITLE = re.compile(r"---|##|\u2705|\*\*")
@@ -266,12 +269,14 @@ def is_job_posting_url(url: object) -> bool:
     return any((host == h or host.endswith("." + h)) and rx.search(path) for h, rx in _JOB_POSTING_URLS)
 
 
-_SENIOR_JOB_TITLE = re.compile(r"(?<![/\w])(?<!or )(?<!and )sr\.?(?=\s)", re.I)
+# "Sr." as a job's seniority opens the title or a part of it ("Sr. Research Scientist", "Amazon - Sr Data
+# Scientist"); after a person's name it is a name suffix ("Stanley Frank Trzop Sr. and Jr. Memorial Scholarship").
+_SENIOR_JOB_TITLE = re.compile(r"(?:^|[,(|:;–—-]\s*)sr\.?\s", re.I)
 
 
 def job_posting_gate(row: Dict, title: object = None) -> Optional[str]:
     """A programme-category row whose official page (``official_url`` / ``url``) is a single job posting, or
-    whose title is a senior job title ("Sr. Research Scientist"), is a vacancy, not a programme: jobs and
+    whose title is a senior job title ("Sr. Research Scientist"; not a name suffix), is a vacancy, not a programme: jobs and
     internships come from the board sweep. Not served."""
     for key in ("official_url", "url"):
         if is_job_posting_url(row.get(key)):

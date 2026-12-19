@@ -82,6 +82,13 @@ class ServingTest(unittest.TestCase):
         self.assertEqual(to_standard(r)["title"], "Horizon Fellowship")
         self.assertEqual(ps.quality_reason(prog("g2", programme_name="Careers")), "generic_title")
 
+    def test_url_title_named_from_stored_headings(self):
+        r = prog("u", programme_name="www.example.org/programs/ugsp",
+                 page_subject={"title": "", "h1": "Undergraduate Scholarship Program"})
+        self.assertIsNone(ps.quality_reason(r))
+        self.assertEqual(to_standard(r)["title"], "Undergraduate Scholarship Program")
+        self.assertEqual(ps.quality_reason(prog("u2", programme_name="www.example.org/programs/ugsp")), "title_is_url")
+
     def test_org_named_startup_programme_kept(self):
         r = prog("s", category="startup-founder", opportunity_type="programme", programme_name="Startl",
                  organizer="startl.org", official_url="https://startl.org/")
@@ -102,6 +109,15 @@ class ReadTimeNameTest(unittest.TestCase):
     def test_no_heading_name_keeps_the_seed_name(self):
         html = "<title>Cornell University</title><h1>Welcome</h1>"
         self.assertEqual(page_subject.name_for_generic_seed("Cornell", html, "cs.cornell.edu", HUB), "Cornell")
+
+    def test_url_link_text_replaced_from_the_page(self):
+        html = "<title>UGSP | NIH</title><h1>Undergraduate Scholarship Program (UGSP)</h1>"
+        self.assertEqual(page_subject.name_for_generic_seed("www.training.nih.gov/programs/ugsp", html, "nih.gov"),
+                         "Undergraduate Scholarship Program (UGSP)")
+        # a bare domain is a site's brand, not link text: left to the serving gate
+        self.assertEqual(page_subject.name_for_generic_seed("Research.gov", "<h1>Grants Management Program</h1>", "nsf"),
+                         "Research.gov")
+        self.assertFalse(page_subject.needs_name("100X.VC"))
 
     def test_named_seed_untouched(self):
         html = "<h1>Other Fellowship</h1>"

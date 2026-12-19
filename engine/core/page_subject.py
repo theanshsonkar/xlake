@@ -140,9 +140,16 @@ def name_from_headings(title: str, h1: str) -> Optional[str]:
 
 
 def needs_name(name: object, org: object = None, url: object = None) -> bool:
-    """Is ``name`` no programme name at all: generic link text ("Apply / details") or only the
+    """Is ``name`` no programme name at all: generic link text ("Apply / details"), a link's URL or only the
     organisation's name ("Cornell", a hub's link text for cs.cornell.edu)?"""
-    return title_gate(name) == "generic_title" or org_name_title(name, org, url)
+    return name_is_link_text(name) or org_name_title(name, org, url)
+
+
+def name_is_link_text(name: object) -> bool:
+    """Generic link text ("Apply / details") or a link's URL with a path ("www.training.nih.gov/programs/ugsp")
+    taken as the name. A bare domain ("Research.gov", "100X.VC") is a site's own brand, not link text."""
+    gate = title_gate(name)
+    return gate == "generic_title" or (gate == "title_is_url" and "/" in str(name or "").strip().rstrip("/"))
 
 
 def name_for_generic_seed(name: object, html: str, org: object = None, url: object = None) -> str:

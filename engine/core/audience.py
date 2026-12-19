@@ -18,7 +18,8 @@ are tried (the first that matches wins; each is a state a row can be in, never a
   ``organisation``  hidden; grants only (``GRANT_CATEGORIES``). The title names an institution-facing scheme, or the
                     text says the applicant is an organisation, institution, company, lab or PI and names no student
                     or individual, or the grant is a pool of ``GRANT_POOL_USD`` or more with no student or individual.
-                    Startup programmes are for companies by nature and are never ``organisation``.
+                    Startup programmes are for companies by nature and are never ``organisation``. A grant whose text
+                    names entrepreneurs (people) as its applicants is for individuals.
   ``postdoc``       served. A postdoctoral scheme by its title (tried before the faculty text rule: "Postdoctoral
                     Fellowships for early-career faculty and researchers"), or page text naming no student, or
                     ``levels`` that hold only postdoc.
@@ -205,7 +206,7 @@ ORGANISATION_TITLE = re.compile(
 INDIVIDUAL_TEXT = re.compile(
     r"\bstudents?\b|\bundergrad\w*\b|\bindividual\s+(?:founders?|applicants?|developers?|creators?)\b|"
     r"\bearly[- ]stage\s+founders?\b|\bsolo\s+founders?\b|\bindividuals?\b|\byoung\s+(?:people|founders|entrepreneurs)\b|"
-    r"\bfirst[- ]time\s+founders?\b|\bmaintainers?\b|\bopen[- ]source\s+(?:projects?|developers?|contributors?)\b|\bbuilders?\b", re.I)
+    r"\bfirst[- ]time\s+founders?\b|\bentrepreneurs\b|\bmaintainers?\b|\bopen[- ]source\s+(?:projects?|developers?|contributors?)\b|\bbuilders?\b", re.I)
 GRANT_POOL_USD = 1_000_000
 _FELLOW_TITLE = re.compile(r"\bfellow(?:s|ship|ships)?\b", re.I)
 # Curated grants for people that the organisation rule would wrongly hide.

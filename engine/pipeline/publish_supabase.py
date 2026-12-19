@@ -273,7 +273,7 @@ def recovered_title(r: dict):
     title = _first(r.get("title"), r.get("programme_name"), r.get("organizer"))
     if title and serving_quality.title_gate(title) == "scrape_junk_title":
         return serving_quality.recover_table_title(title)
-    if title and (serving_quality.title_gate(title) == "generic_title"
+    if title and (page_subject.name_is_link_text(title)
                   or (_org_title_kind(r) and serving_quality.org_name_title(title, r.get("organizer"), _org_url(r)))):
         return page_subject.stored_name(r)
     return None

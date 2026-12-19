@@ -59,6 +59,13 @@ class KindTests(unittest.TestCase):
                                        **g).kind, A.ORGANISATION)
         self.assertNotEqual(kind("Mitacs Globalink Research Award", None, "international research collaboration", **g),
                             A.ORGANISATION)
+        # a programme for entrepreneurs (people) is not a pool for organisations, even with a large total
+        self.assertNotEqual(kind("TEF Entrepreneurship Programme", "Applicants must be at least 18 years old.",
+                                 "empowering a new generation of African entrepreneurs", funding_usd=3_990_000, **g),
+                            A.ORGANISATION)
+        # an organisation pool stays hidden
+        self.assertEqual(kind("Skoll Awards", "To receive a Skoll Award, an organization must be a legally incorporated entity.",
+                              "selected organizations receive $2 million", funding_usd=2_000_000, **g), A.ORGANISATION)
 
     def test_postdoc(self):
         for t in ("EMBO Postdoctoral Fellowships", "Simons Society of Fellows", "Marie Sk\u0142odowska-Curie Postdoctoral Fellowships",
