@@ -813,6 +813,212 @@
       "h1",
       "title"
     ]
+  },
+  {
+    "id": "csac-programs",
+    "organiser": "California Student Aid Commission",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://www.csac.ca.gov/programs"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.csac\\.ca\\.gov)?/[a-z0-9-]+)\"[^>]*>(?:(?!</a>).){0,300}?\\b(?:Grants?|Scholarships?|Awards?|Fellowships?|Program)\\b",
+    "url_skip": "/awards$|/apply$|no-longer|inactive|/programs$|financial-aid-programs|dashboard|pialr|john-r-justice|calkids",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "osac-grants",
+    "organiser": "Oregon Office of Student Access and Completion (OSAC)",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://oregonstudentaid.gov/grants/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://oregonstudentaid\\.gov)?/grants/[a-z0-9-]+/)\"",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "gafutures-state-aid",
+    "organiser": "Georgia Student Finance Commission",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://www.gafutures.org/hope-state-aid-programs/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.gafutures\\.org)?/hope-state-aid-programs/[a-z0-9-]+/[a-z0-9-]+/)\"[^>]*>(?:(?!</a>).){0,300}?\\b(?:Grants?|Scholarships?|Awards?|Fellowships?|Program)\\b",
+    "url_skip": "applications-and-forms|how-to|high-school-seniors",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "losfa-state-aid",
+    "organiser": "Louisiana Office of Student Financial Assistance (LOSFA)",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://losfa.laregents.edu/paying-for-college/scholarships-grants/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://losfa\\.laregents\\.edu)?/(?:tops|paying-for-college/scholarships-grants)/[a-z0-9-]+/)\"",
+    "url_skip": "other-scholarships|applying-for-tops|processing-errors|maintaining-tops|tops-forms|q-and-a|john-r-justice",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "university": false
+  },
+  {
+    "id": "mass-osfa-programs",
+    "organiser": "Massachusetts Department of Higher Education, Office of Student Financial Assistance",
+    "category": "scholarships",
+    "route": "by_name",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://www.mass.edu/osfa/programs/programs.asp"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.mass\\.edu)?/osfa/programs/[a-z0-9]+\\.asp)\"",
+    "url_skip": "quickguide|studentstories|programs\\.asp|loan|nointerest|healthprofessionals|efalr|tmwteachers",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "university": false
+  },
+  {
+    "id": "mhec-state-aid",
+    "organiser": "Maryland Higher Education Commission",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://mhec.maryland.gov/preparing/Pages/FinancialAid/descriptions.aspx"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://mhec\\.maryland\\.gov)?/preparing/Pages/FinancialAid/ProgramDescriptions/prog_[A-Za-z0-9_]+\\.aspx)\"",
+    "url_skip": "_2[0-9]-2[0-9]\\.aspx",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "enabled": false,
+    "note": "Disabled 2026-12-19: every programme page is titled \"Maryland Higher Education Commission\", so names cannot be read."
+  },
+  {
+    "id": "wi-heab-programs",
+    "organiser": "Wisconsin Higher Educational Aids Board",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://heab.state.wi.us/programs.html"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://heab\\.state\\.wi\\.us)?/?features/[a-z0-9]+\\.html)\"",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "url_skip": "reciprocity"
+  },
+  {
+    "id": "mo-dhewd-aid",
+    "organiser": "Missouri Department of Higher Education and Workforce Development",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://dhewd.mo.gov/ppc/grants-scholarships"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://dhewd\\.mo\\.gov)?/ppc/grants(?:-scholarships)?/[a-z0-9-]+)\"",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "alaska-acpe-aid",
+    "organiser": "Alaska Commission on Postsecondary Education",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://acpe.alaska.gov/Funding-Solutions"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://acpe\\.alaska\\.gov)?/Funding-Solutions/[A-Za-z0-9-]+)\"",
+    "url_skip": "Loan",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "indiana-che-aid",
+    "organiser": "Indiana Commission for Higher Education",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.in\\.gov)?/che/state-financial-aid/state-financial-aid-by-program/[a-z0-9-]+)\"",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "ms-ofa-programs",
+    "organiser": "Mississippi Office of Student Financial Aid",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://www.msfinancialaid.org/programs/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.msfinancialaid\\.org)?/programs/[a-z0-9-]+/)\"",
+    "url_skip": "inactive-programs",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "kansas-regents-aid",
+    "organiser": "Kansas Board of Regents",
+    "category": "scholarships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://kansasregents.gov/students/student_financial_aid"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://kansasregents\\.gov)?/students/student_financial_aid/[a-z0-9_-]+)\"",
+    "url_skip": "general_info|faq|forms|contact|scholarships_and_grants$|financial-aid-policies|financial_aid_offices|curriculum",
+    "name": [
+      "h1",
+      "title"
+    ]
   }
  ]
 }
