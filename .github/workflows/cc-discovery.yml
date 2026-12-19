@@ -5,8 +5,8 @@ name: cc-discovery
 # the shared admission gate -> generated_seeds/cc_<category>.json. Commits the seeds and
 # data/operations/cc_discovery_cache.json (scan progress, queue and every verdict, so later runs judge only new URLs).
 on:
-  schedule:
-    - cron: "13 0 * * *"    # daily, before the 03:11-04:53 category runs read the seeds; no lake write, so no xlake-lake-writer
+  # HELD until the first dry run is reviewed: schedule:
+    # HELD until the first dry run is reviewed: - cron: "13 0 * * *"    # daily, before the 03:11-04:53 category runs read the seeds; no lake write, so no xlake-lake-writer
   workflow_dispatch:
     inputs:
       dry_run:
