@@ -356,6 +356,9 @@ class Resolution:
     verify_status: Optional[int] = None
     verify_jobs: Optional[int] = None
     verify_error: Optional[str] = None
+    # A bespoke careers page: hiring vendors its pages name that we have no adapter for
+    # (``vendor_hints``), for deciding which reader is worth writing next.
+    vendor_hint: List[str] = field(default_factory=list)
 
     def as_registry_entry(self) -> Optional[Dict[str, str]]:
         if not (self.platform and self.token and self.readable):
@@ -607,6 +610,33 @@ def _careers_scripts(html: str, base_url: str) -> List[str]:
     return out
 
 
+# Hiring vendors without an adapter, told apart by the hosts or assets their pages load.
+# Only a measure (which reader is worth writing next); nothing is read from them.
+VENDOR_HINTS: Tuple[Tuple[str, str], ...] = (
+    ("icims", r"\.icims\.com"),
+    ("taleo", r"\.taleo\.net"),
+    ("avature", r"\.avature\.net|avature\.com"),
+    ("jobvite", r"jobs\.jobvite\.com|\.jobvite\.com"),
+    ("brassring", r"brassring\.com|kenexa"),
+    ("ukg", r"ultipro\.com|ukg\.net|rec\.pro\.ukg"),
+    ("dayforce", r"dayforcehcm\.com"),
+    ("adp", r"workforcenow\.adp\.com|recruiting\.adp\.com"),
+    ("cornerstone", r"csod\.com"),
+    ("paylocity", r"recruiting\.paylocity\.com"),
+    ("radancy", r"radancy|talentbrew|tbcdn\.talentbrew"),
+    ("jibe", r"jibeapply\.com|\bjibe\b"),
+    ("smartrecruiters", r"smartrecruiters\.com"),
+    ("teamtailor", r"teamtailor"),
+    ("workday", r"myworkdayjobs\.com|myworkdaysite\.com"),
+    ("jsonld_jobposting", r'"@type"\s*:\s*"JobPosting"'),
+)
+
+
+def vendor_hints(html: str) -> List[str]:
+    """Hiring vendors (and schema.org JobPosting data) a page names."""
+    return [name for name, pat in VENDOR_HINTS if re.search(pat, html or "", re.I)]
+
+
 def _is_real_careers_page(status: Optional[int], final_url: str, html: str) -> bool:
     """Did we actually land on a careers page, or get bounced to the homepage?
 
@@ -742,6 +772,8 @@ def resolve(company: str, domain: str) -> Resolution:
                           else src, via_hop=True)
 
     if careers_pages:
+        for _u, page in landed:
+            res.vendor_hint.extend(v for v in vendor_hints(page) if v not in res.vendor_hint)
         # Reached a real careers page (by path or by following a careers link)
         # and still found no known ATS: genuinely bespoke or JS-only. A
         # page-reader target.
