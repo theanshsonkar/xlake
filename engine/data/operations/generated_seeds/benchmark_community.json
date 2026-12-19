@@ -1,18 +1,5 @@
 [
  {
-  "source_id": "bench-community-anitab-org-d52e62",
-  "programme_id": "community-bench-anitab-org-d52e62",
-  "programme_name": "Grace Hopper Celebration Scholarships",
-  "organizer": "AnitaB.org",
-  "official_url": "https://anitab.org/scholarships/",
-  "allowed_path_hints": [
-   "scholarships"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-community-developers-google-com-49fe2a",
   "programme_id": "community-bench-developers-google-com-49fe2a",
   "programme_name": "Google Developer Groups on Campus",
@@ -33,19 +20,6 @@
   "official_url": "https://developers.google.com/community/gdsc",
   "allowed_path_hints": [
    "community/gdsc"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-community-developers-google-com-f76031",
-  "programme_id": "community-bench-developers-google-com-f76031",
-  "programme_name": "Google Developer Groups on Campus",
-  "organizer": "Google",
-  "official_url": "https://developers.google.com/community/gdg/on-campus",
-  "allowed_path_hints": [
-   "community/gdg/on-campus"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
