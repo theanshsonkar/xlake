@@ -1705,6 +1705,148 @@
    ],
    "brand": "Hult Prize",
    "university": false
+  },
+  {
+   "id": "ne-ccpe-state-aid",
+   "organiser": "Nebraska Coordinating Commission for Postsecondary Education",
+   "category": "scholarships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://ccpe.nebraska.gov/financial-aid"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "ccpe\\.nebraska\\.gov/[a-z0-9-]*(?:scholarship|grant|program)[a-z0-9-]*$",
+   "url_skip": "proposals|academic-programs|early-ace",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "Nebraska",
+   "university": false
+  },
+  {
+   "id": "mn-ohe-state-aid",
+   "organiser": "Minnesota Office of Higher Education",
+   "category": "scholarships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://ohe.mn.gov/paying-college-grants-scholarships/grants-scholarships",
+     "https://ohe.mn.gov/"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "ohe\\.mn\\.gov/(?:indianscholarship|northstarpromise|grant-scholarship/[a-z0-9-]+|paying-college/grants-scholarships/[a-z-]+|competitive-grants/[a-z-]+|program/[a-z-]+)$",
+   "url_skip": "toolkit|example|work-study|dual-training|hunger|parent-support|competitive-grants",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "Minnesota",
+   "university": false
+  },
+  {
+   "id": "wa-wsac-state-aid",
+   "organiser": "Washington Student Achievement Council",
+   "category": "scholarships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://wsac.wa.gov/sfa-overview",
+     "https://wsac.wa.gov/financial-aid"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "wsac\\.wa\\.gov/(?:wcg|wcg-apprentices|wasfa|american-indian-endowed-scholarship|WAVE|bhcs|national-guard|[a-z-]*scholarship[a-z-]*|[a-z-]*grant[a-z-]*)$",
+   "url_skip": "challenge-grant|get-started|participation|resources|appeals|wasfa",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "Washington",
+   "university": false
+  },
+  {
+   "id": "wv-cfwv-state-aid",
+   "organiser": "College for West Virginia",
+   "category": "scholarships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.cfwv.com/financial-aid/"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "cfwv\\.com/financial-aid/[a-z0-9-]+/$",
+   "url_skip": "fafsa|contact|videos|savings|search-tools|fsaid|stand/|practice-program|loan|repayment|mslp|health-sciences",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "West Virginia",
+   "university": false
+  },
+  {
+   "id": "me-fame-state-aid",
+   "organiser": "Finance Authority of Maine",
+   "category": "scholarships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.famemaine.com/affording-education/pay-for-school/maine-grant-tuition-programs/"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "famemaine\\.com/affording-education/pay-for-school/maine-grant-tuition-programs/[a-z0-9-]+/$",
+   "url_skip": "out-of-state|waiver|tuition-programs/?$",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "Maine",
+   "university": false
+  },
+  {
+   "id": "ut-ushe-state-aid",
+   "organiser": "Utah System of Higher Education",
+   "category": "scholarships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://ushe.edu/state-scholarships-aid/"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "ushe\\.edu/[a-z0-9-/]*(?:scholarship|grant|promise|aid)[a-z0-9-/]*/?$",
+   "url_skip": "state-scholarships-aid/?$|application-week",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "Utah",
+   "university": false
+  },
+  {
+   "id": "tn-tsac-state-aid",
+   "organiser": "Tennessee Student Assistance Corporation",
+   "category": "scholarships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.collegefortn.org/tennessee-financial-aid/"
+    ]
+   },
+   "link": "href=\"(?P<url>[^\"#]+)\"",
+   "url_must": "collegefortn\\.org/[a-z0-9-]*(?:scholarship|grant)[a-z0-9-]*/?$",
+   "url_skip": "dualenrollment|middle-college|myths",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "Tennessee",
+   "university": false
   }
  ]
 }
