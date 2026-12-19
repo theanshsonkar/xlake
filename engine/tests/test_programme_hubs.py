@@ -142,6 +142,13 @@ class RegionTests(unittest.TestCase):
         self.assertEqual(ph.region_of("Accelerator: Japan", "https://x.com/a/japan/", "Global"), "Global")
 
 
+    def test_a_hub_whose_names_name_destinations_keeps_its_region(self):
+        url = "https://x.com/countries/europe-and-eurasia/germany/1"
+        self.assertEqual(ph.hub_seed(ENTRY, url, "Award: Europe - Germany")["region_hint"], "Europe")
+        self.assertEqual(ph.hub_seed(dict(ENTRY, region="US", region_from_name=False), url,
+                                     "Award: Europe - Germany")["region_hint"], "US")
+
+
 class SeedTests(unittest.TestCase):
     def _lead(self, i, url, name, tech=True, programme=True, rule="apply", db="example-startups"):
         return {"id": str(i), "db": db, "url": url,

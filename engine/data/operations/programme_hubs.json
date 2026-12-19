@@ -643,6 +643,102 @@
     ],
     "route": "by_name",
     "enabled": false
+  },
+  {
+    "id": "fulbright-us-student",
+    "organiser": "Fulbright U.S. Student Program",
+    "category": "fellowships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://us.fulbrightonline.org/countries/east-asia-pacific",
+        "https://us.fulbrightonline.org/countries/europe-and-eurasia",
+        "https://us.fulbrightonline.org/countries/middle-east-and-north-africa",
+        "https://us.fulbrightonline.org/countries/south-and-central-asia",
+        "https://us.fulbrightonline.org/countries/sub-saharan-africa",
+        "https://us.fulbrightonline.org/countries/western-hemisphere"
+      ],
+      "index": "href=\"(?P<url>(?:https://us\\.fulbrightonline\\.org)?/countries/[a-z-]+/[a-z-]+)\""
+    },
+    "link": "href=\"(?P<url>(?:https://us\\.fulbrightonline\\.org)?/countries/[a-z-]+/[a-z-]+/\\d+)\"",
+    "brand": "Fulbright U.S. Student Program",
+    "region_from_name": false,
+    "name": [
+      "title",
+      "h1"
+    ]
+  },
+  {
+    "id": "humboldt-programmes",
+    "organiser": "Alexander von Humboldt Foundation",
+    "category": "fellowships",
+    "region": "Europe",
+    "listing": {
+      "urls": [
+        "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/programmes-a-to-z"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.humboldt-foundation\\.de)?/en/apply/sponsorship-programmes/[a-z0-9-]+)\"",
+    "url_skip": "/(?:programmes-a-to-z|programme-search|[a-z0-9-]*-award|[a-z0-9-]*professorship|frontiers-of-research-symposia|henriette-herz-scouting-programme|philipp-schwartz-initiative)$",
+    "brand": "Humboldt",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "nih-individual-fellowships",
+    "organiser": "National Institutes of Health",
+    "category": "fellowships",
+    "region": "US",
+    "listing": {
+      "urls": [
+        "https://grants.nih.gov/funding/funding-categories/research-training-and-career-development/individual-fellowships"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://grants\\.nih\\.gov)?/funding/activity-codes/(?:F\\d\\d|FM1|R36|K99|K00))\"",
+    "url_skip": "/F33$",
+    "brand": "NIH",
+    "name": [
+      "h1",
+      "title",
+      "link"
+    ]
+  },
+  {
+    "id": "dfg-individual",
+    "organiser": "Deutsche Forschungsgemeinschaft (DFG)",
+    "category": "fellowships",
+    "region": "Europe",
+    "listing": {
+      "urls": [
+        "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual"
+      ]
+    },
+    "link": "href=\"(?P<url>/en/research-funding/funding-opportunities/programmes/individual/[a-z0-9-]+)\"",
+    "url_skip": "/(?:research-grants|scientific-networks|reinhart-koselleck-projects|clinical-trials|project-academy|heisenberg)$",
+    "brand": "DFG",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "snsf-careers",
+    "organiser": "Swiss National Science Foundation",
+    "category": "fellowships",
+    "region": "Europe",
+    "listing": {
+      "urls": [
+        "https://www.snf.ch/en/zlU8StueXhcnxfaQ/page/funding/early-career-researchers"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.snf\\.ch)?/en/[A-Za-z0-9]+/funding/careers/[a-z0-9-]+)\"",
+    "brand": "SNSF",
+    "name": [
+      "h1",
+      "title"
+    ]
   }
  ]
 }

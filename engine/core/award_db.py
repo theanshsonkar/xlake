@@ -39,9 +39,11 @@ from core.seed_filters import TECH_RELEVANCE_KEYWORDS
 SEED_ORIGIN = "award_database"
 CATEGORY = "scholarships"
 # Bump when a classifier rule changes: cached verdicts of an older version are read again.
-RULES_VERSION = 2  # 2: every field kept (2026-12-19); verdicts of non-tech awards held no name
+RULES_VERSION = 3  # 2: every field kept (2026-12-19); verdicts of non-tech awards held no name. 3: "entering Part V",
+# names ending "Honours"
 SNIPPET_MAX = 220
 DEFAULT_MAX_PAGES = 20
+MAX_INDEX_LISTINGS = 300  # listing pages one index may name (``index_links``)
 
 # --------------------------------------------------------------------------- registry
 _REQUIRED = ("id", "institution", "country", "region", "listing", "link")
@@ -53,7 +55,8 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
 
     Entry fields: ``id`` (slug), ``institution``, ``country`` (ISO-2), ``region`` (seed ``region_hint``),
     ``listing`` = ``{"urls": [...], "first_page": 0, "max_pages": N}`` (each URL may hold ``{page}``; without it
-    the URL is read once), ``link`` (regex with a named group ``url`` and optionally ``name`` and ``row``),
+    the URL is read once; with ``"index": regex`` the ``urls`` are index pages and the links the regex's ``url``
+    group matches on them are the listing pages, at most ``max_listings``: awards listed per country or faculty), ``link`` (regex with a named group ``url`` and optionally ``name`` and ``row``),
     optional ``row_skip`` (regex: a link whose ``row`` group matches is not read), ``url_must`` (regex every award
     URL must match), ``name`` (preference order of ``h1`` / ``title`` / ``link``), ``content`` =
     ``{"start": regex, "end": regex}`` (where the award text starts and ends on its page), ``ignore`` (regex of
@@ -72,6 +75,8 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
         urls = entry["listing"].get("urls")
         if not urls or not all(isinstance(u, str) and u.startswith("https://") for u in urls):
             raise ValueError("registry entry {}: listing.urls must be https URLs".format(entry["id"]))
+        if entry["listing"].get("index") and "url" not in re.compile(entry["listing"]["index"]).groupindex:
+            raise ValueError("registry entry {}: listing.index needs a (?P<url>...) group".format(entry["id"]))
         link = re.compile(entry["link"], re.S | re.I)
         if "url" not in link.groupindex:
             raise ValueError("registry entry {}: link regex needs a (?P<url>...) group".format(entry["id"]))
@@ -87,16 +92,31 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
     return out
 
 
-def listing_pages(entry: Dict[str, Any]) -> List[List[str]]:
+def listing_pages(entry: Dict[str, Any], urls: Optional[List[str]] = None) -> List[List[str]]:
     """Per listing URL, the page URLs to read in order (``{page}`` filled from ``first_page``); reading stops early
-    at the first page that adds no new award link (``parse_listing``)."""
+    at the first page that adds no new award link (``parse_listing``). ``urls`` replaces ``listing.urls`` (the
+    listing pages an index named, ``index_links``)."""
     listing = entry["listing"]
     first = int(listing.get("first_page", 0))
     count = int(listing.get("max_pages", DEFAULT_MAX_PAGES))
     pages = []
-    for url in listing["urls"]:
+    for url in listing["urls"] if urls is None else urls:
         pages.append([url.format(page=n) for n in range(first, first + count)] if "{page}" in url else [url])
     return pages
+
+
+def index_links(html: str, entry: Dict[str, Any], page_url: str) -> List[str]:
+    """The listing pages one index page names (``listing.index``: a site that lists its awards per country or
+    per faculty, under one index page): the links matching ``listing.index`` (a regex with a ``url`` group), on
+    the index page's own host, in page order, each once, at most ``listing.max_listings``."""
+    pattern = re.compile(entry["listing"]["index"], re.S | re.I)
+    host = ll._host(page_url)
+    out: List[str] = []
+    for match in pattern.finditer(html or ""):
+        url = ll.clean_link(urljoin(page_url, html_module.unescape(match.group("url").strip())))
+        if url and ll._host(url) == host and url not in out:
+            out.append(url)
+    return out[:int(entry["listing"].get("max_listings", MAX_INDEX_LISTINGS))]
 
 
 def _text(value: Any) -> str:
@@ -288,6 +308,7 @@ _NEUTRAL = _rx(
     r"\b(?:entering|beginning|commencing|starting)\s+(?:their\s+|an?\s+|the\s+)?(?:[\w-]+\s+)?honou?rs\s+"
     r"(?:year|studies|study|program|programme|degree)\b",
     r"\bcommencing\s+honou?rs\b",
+    r"\b(?:entering|beginning|commencing|starting)\s+(?:[\w-]+\s+){0,5}?part\s+(?:ii|iii|iv|v|vi)\b",
     r"\bsince\s+(?:beginning|starting|entering|commencing)\b",
     r"\brecipients?\s+commencing\b", r"\bunless\s+(?:\w+\s+)?commencing\b",
     r"\bcomplet\w*\s+(?:\w+\s+){0,8}?(?:first|1st)[- ]year\b", r"\brequirements\s+for\s+(?:the\s+)?(?:first|1st)[- ]year\b",
@@ -330,7 +351,7 @@ CONTINUING = (
     ("in_course", _rx(r"\bin[- ]course\b")),
     ("returning", _rx(r"\breturning\b")),
     ("later_year", _rx(r"\b(?:second|third|fourth|fifth|final|2nd|3rd|4th|5th)[- ]year\b", r"\byear\s+[2-5]\b",
-                       r"\bhonou?rs\s+(?:year|studies|study)\b", r"\bpart\s+(?:ii|iii|iv)\b",
+                       r"\bhonou?rs\s+(?:year|studies|study)\b", r"\bpart\s+(?:ii|iii|iv|v|vi)\b",
                        r"\byear\s+entering\s*:\s*(?:2nd|3rd|4th|5th|final|graduating)\b")),
     ("currently_enrolled", _rx(r"\bcurrently\s+(?:enrolled|registered|studying)\b")),
     ("graduating", _rx(r"\bgraduating\b(?!\s+from\s+(?:a\s+)?(?:high|secondary)\s+school)")),
@@ -339,7 +360,7 @@ CONTINUING = (
 )
 _PRIZE_NAME = _rx(r"\b(?:medal|medallion|prize)s?\b")
 # An honours-year award (the final undergraduate year in Australia and New Zealand), named so.
-_HONOURS_NAME = _rx(r"\bhonou?rs\s+(?:year\s+)?(?:awards?|scholarships?|year)\b")
+_HONOURS_NAME = _rx(r"\bhonou?rs\s+(?:year\s+)?(?:awards?|scholarships?|year)\b", r"\bhonou?rs\s*$")
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z])|\n")
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PHONE = re.compile(r"\+?\d[\d ()-]{7,}\d")
@@ -429,6 +450,18 @@ def award_key(url: str) -> str:
     return hashlib.sha1(ll.url_key(url).encode("utf-8")).hexdigest()[:8]
 
 
+def url_year(url: str) -> int:
+    """The latest year (2000-2099) the URL's path names ("...-20272028.php" -> 2028, "...-2027.html" -> 2027),
+    else 0. A run of 4 or 8 digits in a named path segment is read as one or two years; other numbers and
+    all-digit segments (database ids such as "/id/2010") are not years."""
+    years = []
+    named = " ".join(seg for seg in urlsplit(url or "").path.split("/") if not seg.isdigit())
+    for run in re.findall(r"\d+", named):
+        if len(run) in (4, 8):
+            years += [int(run[k:k + 4]) for k in range(0, len(run), 4) if run[k:k + 2] == "20"]
+    return max(years, default=0)
+
+
 def award_seed(entry: Dict[str, Any], url: str, name: str) -> Dict[str, Any]:
     sid = "{}-list-award-{}-{}-{}".format(CATEGORY, entry["id"], ll.slug(name, 40), award_key(url))
     return {
@@ -477,6 +510,10 @@ def seeds_for(leads: Iterable[Dict[str, Any]], entries: Dict[str, Dict[str, Any]
     """Seeds and skip reasons for award leads ``{id, db, url, verdict}`` through the shared gate (``build_seeds``).
     A name another kept award of the same institution already carries is left out (``same_name``)."""
     names = set()
+    # Of two pages with one name (a database that keeps last year's page next to this year's), the page of the
+    # latest academic year named in its URL is the seed.
+    leads = [dict(lead, id=str(n)) for n, lead in enumerate(sorted(
+        leads, key=lambda lead: (-url_year(lead.get("url", "")), int(lead["id"]))))]
 
     def resolve(lead: Dict[str, Any], category: str) -> Tuple[Optional[Dict[str, Any]], str]:
         entry = entries[lead["db"]]

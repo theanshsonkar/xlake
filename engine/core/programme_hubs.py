@@ -71,10 +71,12 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
     names a kind (research, internship programme, community, fellowship, scholarship) goes to that category,
     the rest to ``category``; without it every programme takes ``category``), ``region`` (default seed ``region_hint``), ``listing`` =
     ``{"urls": [...], "first_page": 0, "max_pages": N}`` (as in ``core.award_db``: a page or a sitemap, ``{page}``
-    for paging), ``link`` (regex with a named group ``url`` and optionally ``name``), optional ``url_must`` (regex
+    for paging, ``index`` for index pages that name the listing pages), ``link`` (regex with a named group ``url`` and optionally ``name``), optional ``url_must`` (regex
     every programme URL must match), ``url_skip`` (regex of URLs that are not programmes: reports, directories,
     past programmes), ``university`` (``false`` for a hub on an academic-looking host whose organiser is not a university, such as a
     research agency on ``.edu.sg``: the audience rule for a university's own students is then not applied),
+    ``region_from_name`` (``false`` when a programme's name names its destination, not its applicants: Fulbright's
+    awards for US students in Germany keep the hub's region),
     ``name`` (preference order of ``h1`` / ``title`` / ``link``), ``brand`` (the organiser's
     short name, put before a page name that does not carry it), ``content`` (where the programme text starts and
     ends, as in ``core.award_db``) and ``enabled``."""
@@ -98,8 +100,12 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
             raise ValueError("hub {}: listing.urls must be https URLs".format(entry["id"]))
         if "url" not in re.compile(entry["link"], re.S | re.I).groupindex:
             raise ValueError("hub {}: link regex needs a (?P<url>...) group".format(entry["id"]))
+        if entry["listing"].get("index") and "url" not in re.compile(entry["listing"]["index"]).groupindex:
+            raise ValueError("hub {}: listing.index needs a (?P<url>...) group".format(entry["id"]))
         if not isinstance(entry.get("university", True), bool):
             raise ValueError("hub {}: university must be true or false".format(entry["id"]))
+        if not isinstance(entry.get("region_from_name", True), bool):
+            raise ValueError("hub {}: region_from_name must be true or false".format(entry["id"]))
         for key in ("url_must", "url_skip"):
             if entry.get(key):
                 re.compile(entry[key])
@@ -115,8 +121,8 @@ def _page_entry(entry: Dict[str, Any]) -> Dict[str, Any]:
     return dict(entry, institution=entry["organiser"])
 
 
-def listing_pages(entry: Dict[str, Any]) -> List[List[str]]:
-    return ad.listing_pages(entry)
+def listing_pages(entry: Dict[str, Any], urls: Optional[List[str]] = None) -> List[List[str]]:
+    return ad.listing_pages(entry, urls)
 
 
 def parse_listing(html: str, entry: Dict[str, Any], page_url: str) -> List[Dict[str, str]]:
@@ -280,7 +286,8 @@ def hub_seed(entry: Dict[str, Any], url: str, name: str, category: Optional[str]
         "source_id": sid, "programme_id": sid, "programme_name": name[:ll.MAX_NAME],
         "organizer": entry["organiser"][:ll.MAX_NAME], "official_url": url,
         "allowed_path_hints": [urlsplit(url).path.strip("/")], "check_cadence": "monthly",
-        "region_hint": region_of(name, url, entry["region"]), "seed_origin": SEED_ORIGIN, "source_kind": "official",
+        "region_hint": region_of(name, url, entry["region"]) if entry.get("region_from_name", True) else entry["region"],
+        "seed_origin": SEED_ORIGIN, "source_kind": "official",
         "discovered_from": "programme_hub:{}".format(entry["id"]),
     }
 

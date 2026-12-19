@@ -114,6 +114,97 @@
     "link"
    ],
    "url_must": "^(?!.*/(?:scholarships|funding|funding-for-international-students|funding-for-uk-students|international|uk-eu|undergraduate|postgraduate|prospective-postgraduates|prospective-undergraduates|student-funding)/?$)"
+  },
+  {
+   "id": "imperial",
+   "institution": "Imperial College London",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.imperial.ac.uk/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.imperial\\.ac\\.uk/study/fees-and-funding/scholarships-search/[^<\\s]+\\.php)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "uq",
+   "institution": "The University of Queensland",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://scholarships.uq.edu.au/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*https?://scholarships\\.uq\\.edu\\.au(?P<url>/scholarships?/[^<\\s/]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "southampton",
+   "institution": "University of Southampton",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.southampton.ac.uk/study/fees-funding/scholarships/search?page={page}"
+    ],
+    "first_page": 0,
+    "max_pages": 25
+   },
+   "link": "href=\"(?P<url>/study/fees-funding/scholarships/[a-z0-9-]+)\"[^>]*>(?P<name>[^<]*)",
+   "url_must": "/scholarships/(?!(?:terms-conditions|eligibility|external-funding|search|partnerships-[a-z0-9-]+)$)",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "enabled": false
+  },
+  {
+   "id": "flinders",
+   "institution": "Flinders University",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://www.flinders.edu.au/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.flinders\\.edu\\.au/scholarships/[a-z0-9-]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "surrey",
+   "institution": "University of Surrey",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.surrey.ac.uk/sitemap.xml?page=1",
+     "https://www.surrey.ac.uk/sitemap.xml?page=2",
+     "https://www.surrey.ac.uk/sitemap.xml?page=3",
+     "https://www.surrey.ac.uk/sitemap.xml?page=4",
+     "https://www.surrey.ac.uk/sitemap.xml?page=5",
+     "https://www.surrey.ac.uk/sitemap.xml?page=6",
+     "https://www.surrey.ac.uk/sitemap.xml?page=7"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.surrey\\.ac\\.uk/fees-and-funding/(?:studentships|scholarships-and-bursaries)/[a-z0-9-]+)\\s*</loc>",
+   "url_must": "/(?!frequently-asked)[a-z0-9-]+$",
+   "name": [
+    "h1",
+    "title"
+   ]
   }
  ]
 }

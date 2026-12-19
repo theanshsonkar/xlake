@@ -217,7 +217,7 @@ class PageSource(NamedTuple):
     (``core.programme_hubs``). Both modules give the same functions, so one reader loop serves both."""
     cache: str  # the per-page verdict cache in the run state
     rules: int  # the module's RULES_VERSION: verdicts of an older version are read again
-    listing_pages: Callable[[Dict[str, Any]], List[List[str]]]
+    listing_pages: Callable[..., List[List[str]]]
     parse_listing: Callable[[str, Dict[str, Any], str], List[Dict[str, str]]]
     judge: Callable[[str, Dict[str, Any], str], Dict[str, Any]]
     stored: Callable[[Dict[str, Any]], Dict[str, Any]]
@@ -237,7 +237,16 @@ def read_award_listing(req: Requests, entry: Dict[str, Any], source: PageSource 
     short list."""
     leads: List[Dict[str, str]] = []
     seen = set()
-    for pages in source.listing_pages(entry):
+    urls = None
+    if entry["listing"].get("index"):  # index pages name the listing pages (``core.award_db.index_links``)
+        urls = []
+        for index in entry["listing"]["urls"]:
+            html = req.get(index)
+            found = ad.index_links(html or "", entry, index)
+            if not found:
+                return None  # an unread index (or one naming no listing) is a failed listing, never a short one
+            urls += [u for u in found if u not in urls]
+    for pages in source.listing_pages(entry, urls):
         for url in pages:
             html = req.get(url)
             if html is None or len(html.encode("utf-8", "ignore")) >= LISTING_MAX_BYTES:

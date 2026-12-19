@@ -56,6 +56,37 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(pages, [[LISTING.format(page=0), LISTING.format(page=1)], ["https://x.edu/all"]])
 
 
+class IndexTests(unittest.TestCase):
+    def test_index_links_keep_own_host_links_once_and_in_order(self):
+        entry = dict(ENTRY, listing={"urls": ["https://x.edu/i"], "index": r'href="(?P<url>/c/[a-z]+)"',
+                                     "max_listings": 2})
+        html = '<a href="/c/b">b</a><a href="/c/a">a</a><a href="/c/b">b</a><a href="/c/z">z</a>'
+        self.assertEqual(ad.index_links(html, entry, "https://x.edu/i"), ["https://x.edu/c/b", "https://x.edu/c/a"])
+
+    def test_an_index_without_a_url_group_is_refused(self):
+        with self.assertRaises(ValueError):
+            ad.validate_registry({"databases": [dict(ENTRY, listing={"urls": [LISTING], "index": "/c/"})]})
+
+
+class YearTests(unittest.TestCase):
+    def test_url_year_reads_academic_years_not_ids(self):
+        self.assertEqual(ad.url_year("https://x.ac.uk/s/a-scholarship-20272028.php"), 2028)
+        self.assertEqual(ad.url_year("https://x.ac.uk/s/a-scholarship-2027.html"), 2027)
+        self.assertEqual(ad.url_year("https://x.edu.au/scholarships/id/2010/7353"), 0)
+        self.assertEqual(ad.url_year("https://x.edu/awards/plain"), 0)
+
+    def test_of_two_pages_with_one_name_the_latest_year_is_the_seed(self):
+        entry = dict(ENTRY)
+        verdict = {"name": "Smith Scholarship", "incoming": True, "rule": "prospective", "snippet": "", "rules": 3}
+        leads = [{"id": "0", "db": "exampleu", "url": "https://awards.example.edu/s/smith-scholarship-20262027.php",
+                  "verdict": verdict},
+                 {"id": "1", "db": "exampleu", "url": "https://awards.example.edu/s/smith-scholarship-20272028.php",
+                  "verdict": verdict}]
+        seeds, skipped = ad.seeds_for(leads, {"exampleu": entry})
+        self.assertEqual([s["official_url"] for s in seeds["scholarships"]], [leads[1]["url"]])
+        self.assertEqual(skipped.get("same_name"), 1)
+
+
 class ListingTests(unittest.TestCase):
     def test_links_rows_hosts_and_duplicates(self):
         html = (_row("a-scholarship.html", "A Scholarship [E1088]") + _row("a-scholarship.html", "Again")
@@ -258,6 +289,15 @@ class IncomingTests(unittest.TestCase):
                          (False, "ranking"))
 
     # neutralised phrases
+    def test_entering_part_five_is_a_later_year(self):
+        self.assertEqual(verdict("An award to recognise the student entering Part V of the Bachelor of Optometry.")[:2],
+                         (False, "later_year"))
+
+    def test_a_name_ending_in_honours_is_an_honours_year_award(self):
+        self.assertEqual(verdict("For commencing students.", "Smith Scholarship in Geosciences Honours")[:2],
+                         (False, "honours_year"))
+        self.assertTrue(verdict("For commencing students.", "Smith Scholarship (Honours)")[0])
+
     def test_entering_a_later_year_is_not_incoming(self):
         self.assertEqual(verdict("For a student entering third year of Engineering.")[:2], (False, "later_year"))
 
@@ -432,6 +472,22 @@ class ReaderTests(unittest.TestCase):
             del pages[LISTING.format(page=1)]
             req = run_mod.Requests(self._fetch(pages), 10, sleep=lambda s: None)
             self.assertIsNone(run_mod.read_award_listing(req, ENTRY))
+
+    def test_an_index_names_the_listing_pages(self):
+        index = "https://awards.example.edu/regions/europe"
+        entry = dict(ENTRY, listing={"urls": [index], "index": r'href="(?P<url>/countries/[a-z]+)"'},
+                     link=r'href="(?P<url>/countries/[a-z]+/\d+)"')
+        pages = {index: '<a href="/countries/germany">G</a><a href="/countries/germany">again</a>'
+                        '<a href="https://elsewhere.example.com/countries/spain">off host</a>'
+                        '<a href="/countries/france">F</a>',
+                 "https://awards.example.edu/countries/germany": '<a href="/countries/germany/1">x</a>',
+                 "https://awards.example.edu/countries/france": '<a href="/countries/france/7">y</a>'}
+        req = run_mod.Requests(self._fetch(pages), 10, sleep=lambda s: None)
+        leads = run_mod.read_award_listing(req, entry)
+        self.assertEqual([l["url"] for l in leads], ["https://awards.example.edu/countries/germany/1",
+                                                     "https://awards.example.edu/countries/france/7"])
+        self.assertIsNone(run_mod.read_award_listing(run_mod.Requests(self._fetch({}), 10, sleep=lambda s: None),
+                                                     entry))  # an unread index is a failed listing
 
     def test_a_listing_at_the_size_cap_is_a_failed_read(self):
         pages = {LISTING.format(page=0): "x" * run_mod.LISTING_MAX_BYTES}
