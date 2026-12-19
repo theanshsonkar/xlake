@@ -10,7 +10,7 @@ phase in `ROADMAP.md`). Never copy plans, audits, strategy or known weaknesses i
 
 ### Build cleanly (rule 2)
 - Fit new work into the existing modules. If it does not fit naturally, stop before coding and propose the refactor.
-- Keep pure logic (in `core/`) apart from I/O (fetching, S3, D1, Supabase). Pure code gets offline unit tests.
+- Keep pure logic (in `core/`) apart from I/O (fetching, S3, Turso, D1, Supabase). Pure code gets offline unit tests.
 - Fix rules, never individual rows. No per-site code: a new source type is a rule or a word list.
 
 ### Explicit state machines (rule 3)
@@ -35,7 +35,7 @@ phase in `ROADMAP.md`). Never copy plans, audits, strategy or known weaknesses i
 
 ### Stop and ask the user first
 - Deleting data, or files that hold data.
-- Anything public-facing: directory listings, switching xlake.site, deploying `next/`.
+- Anything public-facing: directory listings, switching xlake.site to another site, deploying `next/`.
 - Sending any email or message to anyone (agents only draft).
 - Spending money or moving to a paid plan.
 - When the clean way needs a refactor you were not asked for (rule 2).
@@ -52,7 +52,7 @@ phase in `ROADMAP.md`). Never copy plans, audits, strategy or known weaknesses i
 - A source returning 0 rows, or a sharp drop, is treated as failed.
 - Never bypass bot protection or robots.txt. Be polite (delays, caps).
 - Never access or republish LinkedIn or Naukri. Never show a full description; link to the official source.
-- Never create a second database for a category. The canonical lake lives in S3; D1 (and legacy Supabase) are serving projections.
+- Never create a second database for a category. The canonical lake lives in S3; Turso (and legacy Supabase) are serving projections; D1 holds keys, usage and the write ledger.
 - On divergence use `git pull --rebase` to keep the daily bot's data commits. Never `merge -s ours`, never force-push.
 
 ## Layout

@@ -15,6 +15,7 @@ XLAKE CORE RULES (full text in CLAUDE.md; follow them every turn):
 8. Work on main; commit as Ansh Sonkar (no AI co-authors); tests pass before push (hook enforces); pull --rebase; never force-push or merge -s ours.
 9. Plans, strategy, audits, weaknesses only in private notes, never in the public repo.
 10. Talk to the user plainly and briefly.
+11. No dead ends: judge steps by what users get; three small gains in a row -> stop that line, write down why, move on.
 RULES
 for f in "${ROADMAP_CANDIDATES[@]}"; do
   if [ -f "$f" ]; then

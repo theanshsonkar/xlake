@@ -17,7 +17,7 @@ Read this whole file first. It is short on purpose. Then read `AGENTS.md`.
 
 ## This repo
 - The data engine behind xlake.site. Python 3.12, standard library only, no LLM or API keys (deterministic crawling and parsing).
-- S3 holds the canonical lake (one shard per category). Cloudflare D1 is the serving store. Supabase (`opportunities` table) is the legacy serving projection.
+- S3 holds the canonical lake (one shard per category). Turso serves the 9 opportunity databases (list: `engine/config/turso_dbs.txt`); the Cloudflare D1 database `xlake-community` holds API keys, usage, Offices and the write ledger. Supabase (`opportunities` table) is the legacy serving projection.
 - How it is built: `engine/ARCHITECTURE.md`.
 - Tests (offline): `cd engine && python3 -m unittest discover -s tests`
 - Category workflows: `hackathons` (every 6h), `fellowships`, `scholarships`, `grants`, `research`, `open-source`, `startup`, `community` (daily). Dispatch: `gh workflow run <name> -R theanshsonkar/xlake -f dry_run=true|false`
