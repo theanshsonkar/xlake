@@ -13,7 +13,13 @@ statement, summed; Turso counts rows written like D1 (core.d1_write_cost).
 Errors raise ``TursoError`` (a ``core.store_errors.D1Error``, as ``sync_d1.D1Error`` is, so every existing handler applies and
 SQLite messages such as "no such table" / "duplicate column" match the same way).
 Retries match D1: up to 3 attempts on HTTP 5xx and network errors (2s, 4s), none on 4xx
-or SQL errors. Standard library only; ``urlopen`` and ``sleep`` are injectable for tests.
+or SQL errors.
+
+Pacing: one Turso group serves the public API too, so the client leaves at least
+``TURSO_PACE_MS`` (default ``DEFAULT_PACE_MS``; 0 = off) between the end of one request and
+the start of the next. A sync's reads and write chunks then come as short bursts with gaps,
+and API queries on the same group are not queued behind a long run of engine requests.
+Standard library only; ``urlopen``, ``sleep`` and ``clock`` are injectable for tests.
 """
 from __future__ import annotations
 
@@ -37,10 +43,24 @@ DEFAULT_URL = "https://{db}-theanshsonkar.aws-ap-south-1.turso.io"
 MAX_BODY = 1_000_000  # bytes per HTTP body; engine chunks are ~90 KB (export_d1.MAX_STMT_BYTES)
 ATTEMPTS = 3
 TIMEOUT = 60
+PACE_ENV = "TURSO_PACE_MS"
+# A cold 500-row planning page (sync_d1.PAGE) takes roughly half a second on the free
+# group, so a 500 ms gap keeps an engine run at about half of the group's time or less.
+DEFAULT_PACE_MS = 500
 
 
 class TursoError(D1Error):
     pass
+
+
+def pace_from_env(env=None) -> int:
+    """``TURSO_PACE_MS`` in milliseconds when it is a non-negative integer, else the default."""
+    raw = ((os.environ if env is None else env).get(PACE_ENV) or "").strip()
+    try:
+        ms = int(raw)
+    except ValueError:
+        return DEFAULT_PACE_MS
+    return ms if ms >= 0 else DEFAULT_PACE_MS
 
 
 def clean_token(raw: str) -> str:
@@ -204,13 +224,25 @@ class TursoClient:
     """Turso HTTP client. query() -> (rows, rows_written); see the module doc."""
 
     def __init__(self, token: str, url_template: Optional[str] = None,
-                 urlopen: Callable = urllib.request.urlopen, sleep: Callable[[float], None] = time.sleep):
+                 urlopen: Callable = urllib.request.urlopen, sleep: Callable[[float], None] = time.sleep,
+                 pace_ms: Optional[int] = None, clock: Callable[[], float] = time.monotonic):
         if not token:
             raise TursoError("no Turso token")
         self.token = token
         self.url_template = url_template or os.environ.get(URL_ENV) or DEFAULT_URL
-        self._urlopen, self._sleep = urlopen, sleep
+        self._urlopen, self._sleep, self._clock = urlopen, sleep, clock
+        self.pace_ms = pace_from_env() if pace_ms is None else max(0, int(pace_ms))
+        self._last_end: Optional[float] = None  # clock() when the previous request ended
         self.rows_read = 0
+        self.paced_s = 0.0  # total time waited for the pace (not retry backoff)
+
+    def _wait_for_pace(self) -> None:
+        if self._last_end is None or not self.pace_ms:
+            return
+        wait = self.pace_ms / 1000.0 - (self._clock() - self._last_end)
+        if wait > 0:
+            self._sleep(wait)
+            self.paced_s += wait
 
     def url(self, db: str) -> str:
         return self.url_template.format(db=db).rstrip("/") + "/v2/pipeline"
@@ -241,7 +273,12 @@ class TursoClient:
         raise TursoError(last)
 
     def query(self, db: str, sql: str, params: Optional[list] = None) -> Tuple[List[dict], int]:
-        payload = self._post(self.url(db), {"requests": requests_for(sql, params)})
+        body = {"requests": requests_for(sql, params)}
+        self._wait_for_pace()
+        try:
+            payload = self._post(self.url(db), body)
+        finally:
+            self._last_end = self._clock()
         rows, written, read = parse_response(payload)
         self.rows_read += read
         return rows, written

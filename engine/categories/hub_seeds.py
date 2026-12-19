@@ -68,17 +68,25 @@ def run_limits(category: str, per_hub_cap: int = 25) -> Tuple[int, int]:
 # A fellowship office's list names scholarships and summer research programmes too, and a scholarship list names
 # fellowships: a seed of these lists takes the kind its own name names (``core.cc_discovery.route_words``, the one
 # programme-word rule the programme hubs use), else the list's category. Research lists keep their seeds ("Summer
-# Research Fellowship" is a research programme).
+# Research Fellowship" is a research programme). An internship programme ("Summer Internship Program") goes to
+# ``internship_programmes.json`` only when its name names no other programme kind ("Scholarship for study or
+# internship abroad" stays a scholarship).
 ROUTED_FROM = frozenset(("fellowships", "scholarships", "grants"))
-ROUTE_TARGETS = frozenset(("research", "fellowships", "scholarships"))
+ROUTE_TARGETS = frozenset(("research", "fellowships", "scholarships", "internship_programmes"))
+SOLE_KIND_TARGETS = frozenset(("internship_programmes",))
 
 
 def kind_of(category: str, name: str) -> str:
     """The category a directory seed named ``name`` belongs to when found on a ``category`` list."""
     if category not in ROUTED_FROM:
         return category
-    named = programme_words.route_words(list_leads_core.slug(name or "", 400))
-    return named if named in ROUTE_TARGETS else category
+    slug = list_leads_core.slug(name or "", 400)
+    named = programme_words.route_words(slug)
+    if named not in ROUTE_TARGETS:
+        return category
+    if named in SOLE_KIND_TARGETS and len(programme_words.named_routes(slug)) != 1:
+        return category
+    return named
 
 
 def recategorised(seed: Dict, source: str, target: str) -> Dict:

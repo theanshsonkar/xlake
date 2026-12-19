@@ -4,7 +4,8 @@ name: sweep
 # only its own shard (lake/shards/jobs-<platform>.json + .hidden.json), sweeps
 # only that platform's registry boards, writes the shard back and publishes
 # only that shard to Supabase (scoped soft-retire). Legs run in parallel with a
-# 30 minute cap each (the old single job took ~60 min of a 90 min cap).
+# 30 minute cap each (the old single job took ~60 min of a 90 min cap). The store
+# sync (D1/Turso) runs after the legs, in the sync job, one leg at a time.
 #
 # Manual "run all" = workflow_dispatch with platform=all (the default).
 # Schedule: the daily 06:47 IST run sweeps every leg; the page-reader pass is
@@ -167,7 +168,7 @@ jobs:
           # in 30 min, so every wd1 board within 3 days; lanes run in parallel, ~100-150
           # boards a run in all when no cluster pushes back. 7 days needs ~42 a run.
           # Job: ~1 min setup + 30 budget + <=5 grace (a board in flight) + finalize/S3
-          # ~1 min + D1/Turso sync (usually 2-3 min, 21 min seen on a first load) < 60.
+          # ~1 min < 60. The D1/Turso sync runs in the sync job (its own 30 min cap).
           LAKE_MAX_BOARDS: ${{ matrix.platform == 'workable' && '400' || '0' }}
           LAKE_SWEEP_BUDGET_MIN: ${{ matrix.platform == 'workday' && '30' || '0' }}
           # Phenom career sites (other leg) are read once per country, in this order; each
@@ -221,8 +222,98 @@ jobs:
           fi
 
 
+      # The finalized shard reaches the serving store in the sync job below, one leg at a
+      # time. This marker says the leg got this far (finalize, the S3 write on a live run);
+      # a leg that failed earlier has none, and its shard is not synced.
+      - name: Mark shard ready for sync
+        run: echo "$SHARD" > "$RUNNER_TEMP/sync-ready.txt"
+
+      - name: Upload sync marker
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-ready-${{ matrix.platform }}
+          path: ${{ runner.temp }}/sync-ready.txt
+          retention-days: 1
+
+      # Operational files are merged and committed once, by the commit_ops job.
+      - name: Upload operational outputs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ops-${{ matrix.platform }}
+          path: |
+            engine/data/operations/runs.jsonl
+            engine/data/operations/tier_state.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload shard artifact
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.platform }}
+          path: |
+            engine/data/lake/shards/jobs-${{ matrix.platform }}.json
+            engine/data/lake/shards/jobs-${{ matrix.platform }}.hidden.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # Store sync, ONE LEG AT A TIME (max-parallel 1). Every leg plans against and writes to the
+  # same jobs and internships DBs, on the one Turso group that also serves the public API;
+  # legs syncing in parallel stacked their reads there and slowed API queries. The crawl
+  # above stays parallel. Each leg's finalized shard comes from its shard artifact, and only
+  # when the leg left its sync marker.
+  sync:
+    needs: [plan, sweep]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      P: ${{ matrix.platform }}
+      SHARD: jobs-${{ matrix.platform }}
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+      XLAKE_RETIRE_FORCE: ${{ github.event.inputs.retire_force }}
+      D1_MAX_WRITES: ${{ github.event.inputs.d1_max_writes }}
+      D1_MAX_INTERNSHIP_WRITES: ${{ github.event.inputs.d1_max_internship_writes }}
+      # Gap between Turso requests in ms (engine pipeline/turso.py; blank = its default, 0 = off).
+      TURSO_PACE_MS: ${{ vars.TURSO_PACE_MS }}
+    defaults:
+      run:
+        working-directory: engine
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Did this leg finish its sweep?
+        id: ready
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sync-ready-${{ matrix.platform }}
+          path: ${{ runner.temp }}/ready
+
+      - name: Restore the finalized shard
+        if: ${{ steps.ready.outcome == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: shard-${{ matrix.platform }}
+          path: engine/data/lake/shards
+
+      - name: Leg not finished
+        if: ${{ steps.ready.outcome != 'success' }}
+        run: |
+          echo "::warning::sweep leg $P did not finish (no sync marker), so its shard is not synced this run"
+
       - name: Sync to Cloudflare D1
-        if: ${{ env.DRY_RUN != 'true' }}
+        if: ${{ steps.ready.outcome == 'success' && env.DRY_RUN != 'true' }}
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -267,7 +358,7 @@ jobs:
           fi
 
       - name: Sync to Cloudflare D1
-        if: ${{ env.DRY_RUN == 'true' }}
+        if: ${{ steps.ready.outcome == 'success' && env.DRY_RUN == 'true' }}
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -290,29 +381,6 @@ jobs:
             *",$P,"*|*",$SHARD,"*|*",all,"*) FORCE="--force" ;;
           esac
           python3 -u -m pipeline.sync_d1 --shard "$SHARD" --dry-run --max-writes "$B" --max-internship-writes "$BI" $FORCE
-
-      # Operational files are merged and committed once, by the commit_ops job.
-      - name: Upload operational outputs
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: ops-${{ matrix.platform }}
-          path: |
-            engine/data/operations/runs.jsonl
-            engine/data/operations/tier_state.json
-          retention-days: 7
-          if-no-files-found: ignore
-
-      - name: Upload shard artifact
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: shard-${{ matrix.platform }}
-          path: |
-            engine/data/lake/shards/jobs-${{ matrix.platform }}.json
-            engine/data/lake/shards/jobs-${{ matrix.platform }}.hidden.json
-          retention-days: 14
-          if-no-files-found: ignore
 
   commit_ops:
     needs: sweep

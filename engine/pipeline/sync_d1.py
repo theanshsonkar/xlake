@@ -61,7 +61,11 @@ READ_COLS = ("id", "h", "src") + INDEXED_COLS + FTS_SRC  # status/deadline: also
 # FTS source columns read only where the table has them (a dry run before the first live
 # run that adds ``topics`` reads without it).
 OPTIONAL_READ_COLS = ("topics", "family")  # family: indexed by ix_family_country_deadline (jobs, internships)
-PAGE = 2000
+# Planning reads come in short pages (and the Turso client paces its requests,
+# pipeline.turso): a cold page of rows is a burst of table-page reads on the serving group
+# the API also reads from. Id-only pages read just the primary-key index, so they stay larger.
+PAGE = 500
+ID_PAGE = 2000
 # Never trust a sharp drop in what is served: if one run would remove more than this share
 # of the owned rows D1 serves now (and more than DELETE_GUARD_MIN rows), skip the guarded
 # removals: rows missing from the shard and rows newly unserved for a liveness reason.
@@ -519,9 +523,9 @@ def _read_all_ids(client, db: str) -> set:
     last = ""
     while True:
         rows, _ = client.query(
-            db, "SELECT id FROM opportunities WHERE id > ? ORDER BY id LIMIT %d" % PAGE, [last])
+            db, "SELECT id FROM opportunities WHERE id > ? ORDER BY id LIMIT %d" % ID_PAGE, [last])
         out.update(r["id"] for r in rows)
-        if len(rows) < PAGE:
+        if len(rows) < ID_PAGE:
             return out
         last = rows[-1]["id"]
 
@@ -659,6 +663,25 @@ def guarded_sample(sp, explained: Dict[str, Tuple[str, str]], existing: Dict[str
 def needs_fts_delete(kind: str, ctx: dict) -> bool:
     """A removal, or an update that changes FTS text: its old FTS rows must go."""
     return kind == "delete" or (kind == "update" and bool(ctx.get("fts")))
+
+
+def fts_map_needed(plan: List[Tuple[str, dict, dict]], dry_run: bool, budget: int) -> bool:
+    """Read the DB's FTS id -> rowids map (one pass over its whole FTS content table,
+    core.fts_rowids) only when this run can send an op that deletes FTS rows: a live run
+    whose pool has budget left. A dry run, or a pool with nothing left today, sends nothing,
+    so it does not read the map and costs each FTS delete as ``FTS_ROWS_UNREAD`` rows."""
+    return not dry_run and budget > 0 and any(needs_fts_delete(kind, ctx) for kind, _, ctx in plan)
+
+
+# FTS rows assumed per id when the map was not read: one FTS row per opportunities row is
+# the invariant (duplicates are leftovers of past bugs, so a dry run's projection can be a
+# few writes low on a DB that still has some).
+FTS_ROWS_UNREAD = 1
+
+
+def fts_rows(id_: str, fts_map: Optional[Dict[str, List[int]]]) -> int:
+    """FTS rows an op on ``id_`` deletes: from the map, or ``FTS_ROWS_UNREAD`` without one."""
+    return FTS_ROWS_UNREAD if fts_map is None else len(set(fts_map.get(id_, [])))
 
 
 def _sql_for(kind: str, shard: str, item: dict, ctx: dict,
@@ -994,19 +1017,19 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
             for item in dels:
                 t, why = explained.get(item["id"], (item.get("title") or "", "missing_from_shard"))
                 log("d1 remove %s/%s: %s | %s | %s" % (shard, db, item["id"], str(t)[:60], why))
-        fts_map: Dict[str, List[int]] = {}
-        if client is not None and any(needs_fts_delete(kind, ctx) for kind, _, ctx in plan):
+        fts_map: Optional[Dict[str, List[int]]] = None  # None: not read (fts_map_needed)
+        if client is not None and fts_map_needed(plan, dry_run, st.pools[pool].budget):
             before = getattr(client, "rows_read", 0)
             fts_map = fts_rowids.read_map(lambda sql, params, title=title: client.query(title, sql, params)[0],
-                                          FTS_TABLE)  # a bounded read: in dry runs too, to report the real cost
+                                          FTS_TABLE)
             st.rows_read_fts_map += getattr(client, "rows_read", 0) - before
         home = is_home(db, shard)
         ops = []
         for kind, item, ctx in plan:
             if kind in ("update", "claim"):
                 ctx = dict(ctx, cols=set_columns(db, shard, item, existing.get(item["id"]), cost))
-            ops.append((op_cost(kind, ctx, cost, len(set(fts_map.get(item["id"], [])))),
-                        _sql_for(kind, shard, item, ctx, fts_map, home, fts_cols)))
+            ops.append((op_cost(kind, ctx, cost, fts_rows(item["id"], fts_map)),
+                        _sql_for(kind, shard, item, ctx, fts_map or {}, home, fts_cols)))
 
         def sent(i: int, j: int, plan=plan, ops=ops, pool=pool) -> None:
             for k in range(i, j):
@@ -1115,6 +1138,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     except Exception as e:  # never fail the leg
         print("::warning::d1 sync %s aborted: %s" % (a.shard, e))
     print(st.line(a.shard))
+    if getattr(client, "paced_s", 0):
+        print("d1 sync %s: waited %.0f s in all between Turso requests (pacing, pipeline.turso)"
+              % (a.shard, client.paced_s))
     return 0
 
 

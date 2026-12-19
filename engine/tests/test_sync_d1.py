@@ -631,13 +631,41 @@ class FtsDeleteByRowidTest(unittest.TestCase):
         self.assertNotIn("DELETE FROM opportunities_fts", sql)
         self.assertEqual(self.fts("SELECT title FROM opportunities_fts"), [("Platform Engineer",)])
 
-    def test_dry_run_reads_the_map_and_writes_nothing(self):
-        self.run_sync([job(1), job(2)])
+    def test_dry_run_does_not_read_the_map_and_projects_one_fts_row_per_id(self):
+        self.c = ReadCountingClient(ratio=D1)  # reports writes as D1 counts them
+        self.run_sync([job(1), job(2), job(3)])
         self.c.chunks = []
-        s = self.run_sync([job(1)], dry_run=True)
+        rows = [job(1, title="Platform Engineer"), job(2)]  # an FTS update and a removal
+        dry = self.run_sync(rows, dry_run=True)
         self.assertEqual(self.c.chunks, [])
-        self.assertEqual(len(self.map_reads()), 1)
-        self.assertEqual((s.rows_read_fts_map, s.rows_read_writes), (2, 0))
+        self.assertEqual(self.map_reads(), [])
+        self.assertEqual((dry.rows_read_fts_map, dry.rows_read_writes), (0, 0))
+        live = self.run_sync(rows)
+        self.assertEqual(len(self.map_reads()), 1)  # the live run reads it to delete by rowid
+        self.assertEqual(dry.plan, live.plan)
+        self.assertEqual((dry.c["updated"], dry.c["deleted"]), (live.c["updated"], live.c["deleted"]))
+        self.assertEqual(dry.written("main"), live.written("main"))  # projection = what was reported
+
+    def test_live_run_with_no_budget_left_does_not_read_the_map(self):
+        self.run_sync([job(1), job(2)])
+        s = self.run_sync([job(1, title="Platform Engineer")], max_writes=0)
+        self.assertEqual(self.map_reads(), [])
+        self.assertEqual((s.c["updated"], s.c["deleted"], s.rows_read_fts_map), (0, 0, 0))
+        jobs = [pl for pl in s.plan if pl["db"] == "jobs"][0]
+        self.assertEqual((jobs["update"], jobs["delete"]), (1, 1))  # still planned and reported
+
+    def test_fts_rows_from_the_map_or_one_without_it(self):
+        self.assertEqual(sync_d1.fts_rows("a", {"a": [4, 4, 9]}), 2)
+        self.assertEqual(sync_d1.fts_rows("b", {"a": [4]}), 0)
+        self.assertEqual(sync_d1.fts_rows("a", None), sync_d1.FTS_ROWS_UNREAD)
+
+    def test_fts_map_needed(self):
+        upd = [("update", {}, {"fts": True})]
+        self.assertTrue(sync_d1.fts_map_needed(upd, False, 10))
+        self.assertFalse(sync_d1.fts_map_needed(upd, True, 10))  # dry run
+        self.assertFalse(sync_d1.fts_map_needed(upd, False, 0))  # nothing can be sent
+        self.assertFalse(sync_d1.fts_map_needed([("update", {}, {"fts": False}), ("touch", {}, {})], False, 10))
+        self.assertTrue(sync_d1.fts_map_needed([("delete", {}, {})], False, 1))
 
     def test_log_line_splits_read_costs(self):
         self.run_sync([job(1), job(2)])
@@ -647,6 +675,38 @@ class FtsDeleteByRowidTest(unittest.TestCase):
         # index list (4 rows) of both DBs; map: 2 FTS rows; writes: the one chunk sent
         self.assertEqual((s.rows_read, s.rows_read_fts_map, s.rows_read_writes), (16, 2, 1))
         self.assertIn("rows_read=16 rows_read_fts_map=2 rows_read_writes=1", s.line(JSHARD))
+
+
+class PagedReadTest(unittest.TestCase):
+    """Planning reads come in short pages; the plan does not depend on the page size."""
+
+    def db(self, n=5):
+        c = ReadCountingClient()
+        sync_d1.sync(JSHARD, c, rows=[job(i) for i in range(n)], now=T0, log=lambda *_: None)
+        c.selects = []
+        return c
+
+    def plan(self, c, rows):
+        return sync_d1.sync(JSHARD, c, dry_run=True, rows=rows, now=T0, log=lambda *_: None).plan
+
+    def test_short_pages_read_every_owned_row_and_plan_the_same(self):
+        rows = [job(i, title="Changed %d" % i) if i % 2 else job(i) for i in range(1, 5)]  # job 0 gone
+        full = self.plan(self.db(), rows)
+        c = self.db()
+        with mock.patch.object(sync_d1, "PAGE", 2):
+            paged = self.plan(c, rows)
+        self.assertEqual(paged, full)
+        self.assertEqual(paged[-1]["existing"], 5)
+        owned = [s for s in c.selects if "WHERE src = ? AND id > ?" in s]
+        self.assertEqual(len(owned), 3 + 1)  # jobs: 2 + 2 + 1 rows; internships: one empty page
+        self.assertTrue(all(s.endswith("LIMIT 2") for s in owned))
+
+    def test_id_scan_pages_by_id_page(self):
+        c = self.db(n=5)
+        with mock.patch.object(sync_d1, "ID_PAGE", 2):
+            ids = sync_d1._read_all_ids(c, "xlake-jobs")
+        self.assertEqual(len(ids), 5)
+        self.assertEqual(len([s for s in c.selects if s.startswith("SELECT id FROM")]), 3)
 
 
 class RealWriteBudgetTest(unittest.TestCase):

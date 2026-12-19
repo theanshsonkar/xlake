@@ -243,6 +243,71 @@ class ClientTest(unittest.TestCase):
                          "https://xlake-open-source-theanshsonkar.aws-ap-south-1.turso.io/v2/pipeline")
 
 
+class PacingTest(unittest.TestCase):
+    """The client leaves TURSO_PACE_MS between one request's end and the next one's start."""
+
+    def setUp(self):
+        self.f, self.now, self.sleeps = FakeHrana(), [100.0], []
+
+    def client(self, pace_ms):
+        def sleep(s):
+            self.sleeps.append(round(s, 3))
+            self.now[0] += s
+        return turso.TursoClient("tok", url_template="https://{db}.test", urlopen=self.f, sleep=sleep,
+                                 pace_ms=pace_ms, clock=lambda: self.now[0])
+
+    def test_first_request_not_delayed_then_each_waits_the_rest_of_the_gap(self):
+        c = self.client(500)
+        c.query("xlake-jobs", "SELECT 1 AS one", [])
+        self.assertEqual(self.sleeps, [])
+        self.now[0] += 0.2  # engine work between requests counts toward the gap
+        c.query("xlake-jobs", "SELECT 1 AS one", [])
+        c.query("xlake-jobs", "SELECT 1 AS one", [])
+        self.assertEqual(self.sleeps, [0.3, 0.5])
+        self.assertAlmostEqual(c.paced_s, 0.8)
+        self.now[0] += 2  # a long pause already covers the gap
+        c.query("xlake-jobs", "SELECT 1 AS one", [])
+        self.assertEqual(len(self.sleeps), 2)
+
+    def test_write_chunks_are_paced_too(self):
+        c = self.client(250)
+        c.query("xlake-jobs", "CREATE TABLE t (a INTEGER)")
+        c.query("xlake-jobs", "INSERT INTO t VALUES (1);\nINSERT INTO t VALUES (2);")
+        self.assertEqual(self.sleeps, [0.25])
+
+    def test_failed_request_still_starts_the_gap_and_backoff_is_not_pace(self):
+        c = self.client(500)
+        self.f.fail = [http_error(401)]
+        with self.assertRaises(turso.TursoError):
+            c.query("xlake-jobs", "SELECT 1", [])
+        self.f.fail = [http_error(503)]
+        c.query("xlake-jobs", "SELECT 1 AS one", [])
+        self.assertEqual(self.sleeps, [0.5, 2])  # the pace, then the 5xx backoff
+        self.assertAlmostEqual(c.paced_s, 0.5)
+
+    def test_zero_turns_pacing_off(self):
+        c = self.client(0)
+        for _ in range(3):
+            c.query("xlake-jobs", "SELECT 1 AS one", [])
+        self.assertEqual((self.sleeps, c.paced_s), ([], 0.0))
+
+    def test_pace_from_env(self):
+        p = turso.pace_from_env
+        self.assertEqual(p({}), turso.DEFAULT_PACE_MS)
+        self.assertEqual(p({"TURSO_PACE_MS": " 200 "}), 200)
+        self.assertEqual(p({"TURSO_PACE_MS": "0"}), 0)
+        for bad in ("", "-5", "fast", "1.5"):
+            self.assertEqual(p({"TURSO_PACE_MS": bad}), turso.DEFAULT_PACE_MS)
+
+    def test_store_passes_the_env_pace_and_logs_it(self):
+        env = {"TURSO_TOKEN": JWT, "XLAKE_TURSO_DBS": "jobs", "TURSO_PACE_MS": "300"}
+        c = store.client_from_env(env)
+        self.assertEqual(c.turso.pace_ms, 300)
+        self.assertIn("turso_pace_ms=300", c.describe())
+        self.assertEqual(c.paced_s, 0.0)
+        self.assertNotIn("pace", store.RoutingClient(d1=SqliteD1()).describe())
+
+
 class BackendsTest(unittest.TestCase):
     def test_serving_dbs_match_export(self):
         self.assertEqual(backends.SERVING_DBS, tuple(sync_d1.db_title(n) for n in ex.DB_NAMES))

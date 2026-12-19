@@ -57,6 +57,7 @@ class OwnershipTableTests(unittest.TestCase):
             "internship_programmes_observations.json": "category:internship_programmes",
             "generated_seeds/fellowships.json": "hub-seeds",
             "generated_seeds/research.json": "hub-seeds",
+            "generated_seeds/internship_programmes.json": "hub-seeds",
             "generated_seeds/startup_founder.json": "hub-seeds",
             "generated_seeds/list_scholarships.json": "list-leads",
             "list_leads.json": "list-leads",
@@ -86,8 +87,15 @@ class OwnershipTableTests(unittest.TestCase):
     def test_every_hub_seed_stem_is_a_hub_seeds_choice(self):
         from categories import hub_seeds
         source = _read(hub_seeds.__file__)
-        for stem in fo.HUB_SEED_STEMS:
+        for stem in fo.HUB_LIST_STEMS:
             self.assertIn('"{}"'.format(stem), source)
+
+    def test_every_route_target_seed_file_is_owned_by_hub_seeds(self):
+        from categories import hub_seeds
+        for target in hub_seeds.ROUTE_TARGETS:
+            self.assertEqual(fo.owners_of(fo.OPS + "generated_seeds/{}.json".format(target)), ["hub-seeds"], target)
+        self.assertEqual(fo.owners_of(fo.OPS + "seed_health/internship_programmes.json"),
+                         ["category:internship_programmes"])
 
     def test_every_generator_category_file_has_its_generator_as_owner(self):
         from core import cc_discovery

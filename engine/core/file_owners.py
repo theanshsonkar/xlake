@@ -47,12 +47,15 @@ _CATEGORY_FILES: Dict[str, Tuple[Optional[str], Optional[str], Optional[str], Tu
     "open_source": ("programme", "open_source", "open_source", ()),
     "startup": ("startup_founder_programme", "startup", "startup_founder", ()),
     "community": ("community_programme", "community", "community", ()),
-    "internship_programmes": ("internship_programme", "internship_programmes", None, ()),
+    "internship_programmes": ("internship_programme", "internship_programmes", "internship_programmes", ()),
 }
 CATEGORIES = tuple(_CATEGORY_FILES)
 
-# hub-seeds writes these seed files (categories.hub_seeds.main --category choices).
-HUB_SEED_STEMS = ("fellowships", "scholarships", "grants", "startup_founder", "community", "research", "open_source")
+# hub-seeds writes these seed files (categories.hub_seeds.main --category choices), and the ones it only routes
+# seeds into (hub_seeds.ROUTE_TARGETS: an internship programme found on a fellowship/scholarship/grant list).
+HUB_LIST_STEMS = ("fellowships", "scholarships", "grants", "startup_founder", "community", "research", "open_source")
+HUB_ROUTED_ONLY_STEMS = ("internship_programmes",)
+HUB_SEED_STEMS = HUB_LIST_STEMS + HUB_ROUTED_ONLY_STEMS
 
 
 def _category_owner(category: str) -> Owner:

@@ -2,6 +2,8 @@ name: hub-seeds
 
 # Daily (was weekly; owner 2026-12-19) generation of hub-derived programme seeds. Needs no lake. Commits only
 # the hub seed files it owns (generated_seeds/<category>.json, core/file_owners), which the category runs read.
+# internship_programmes.json is written by the loop below only through routing (an internship programme found on a
+# fellowship/scholarship/grant list moves there); commit_owned commits it with the rest.
 on:
   schedule:
     - cron: "27 0 * * *"     # daily, ahead of the 03:11+ category runs; safe beside them (one writer per file)

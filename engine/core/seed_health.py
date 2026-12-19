@@ -29,7 +29,8 @@ STRIKE_REASONS = frozenset({"http_404", "dns"})
 SUPPRESS_AT = 2
 
 # Collector config category -> generated seed file stem. Categories not listed use their own name.
-_CATEGORY_STEMS = {"fellowship": "fellowships", "scholarship": "scholarships", "grant": "grants"}
+_CATEGORY_STEMS = {"fellowship": "fellowships", "scholarship": "scholarships", "grant": "grants",
+                   "internship": "internship_programmes"}
 
 
 def stem_for_category(category: str) -> str:

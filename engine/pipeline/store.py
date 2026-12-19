@@ -9,6 +9,7 @@ and ledger keys follow the store a DB is on.
 
     CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID   the D1 client (and the write ledger)
     TURSO_TOKEN                                   the Turso group token
+    TURSO_PACE_MS                                 gap between Turso requests (pipeline.turso)
     XLAKE_TURSO_DBS                               DBs on Turso (core.backends); blank = config/turso_dbs.txt
 
 A DB named in ``XLAKE_TURSO_DBS`` without ``TURSO_TOKEN`` is a ``backends.ConfigError``:
@@ -51,10 +52,18 @@ class RoutingClient:
     def rows_read(self) -> int:
         return sum(getattr(c, "rows_read", 0) for c in (self.d1, self.turso) if c is not None)
 
+    @property
+    def paced_s(self) -> float:
+        """Seconds the Turso client waited between requests (pipeline.turso pacing)."""
+        return getattr(self.turso, "paced_s", 0.0) if self.turso is not None else 0.0
+
     def describe(self) -> str:
         """One log line: which DBs go to Turso (never a token)."""
-        return "store: turso=%s d1=%s" % (",".join(sorted(self.turso_dbs)) or "none",
-                                          "yes" if self.d1 is not None else "no client")
+        out = "store: turso=%s d1=%s" % (",".join(sorted(self.turso_dbs)) or "none",
+                                         "yes" if self.d1 is not None else "no client")
+        if self.turso is not None:
+            out += " turso_pace_ms=%d" % self.turso.pace_ms
+        return out
 
 
 def client_from_env(env=None) -> Optional[RoutingClient]:
@@ -71,7 +80,7 @@ def client_from_env(env=None) -> Optional[RoutingClient]:
                                    % (backends.TURSO_DBS_ENV, ", ".join(sorted(turso_dbs)),
                                       backends.TURSO_TOKEN_ENV))
     d1 = sync_d1.Client(d1_token, env.get("CLOUDFLARE_ACCOUNT_ID", "")) if d1_token else None
-    tc = turso.TursoClient(turso_token) if turso_token else None
+    tc = turso.TursoClient(turso_token, pace_ms=turso.pace_from_env(env)) if turso_token else None
     if d1 is None and tc is None:
         return None
     return RoutingClient(d1, tc, turso_dbs)

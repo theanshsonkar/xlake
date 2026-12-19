@@ -106,6 +106,8 @@ jobs:
       XLAKE_RETIRE_FORCE: ${{ inputs.retire_force }}
       GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
       GH_PAT: ${{ secrets.GH_PAT }}
+      # Gap between Turso requests in ms (engine pipeline/turso.py; blank = its default, 0 = off).
+      TURSO_PACE_MS: ${{ vars.TURSO_PACE_MS }}
     defaults:
       run:
         working-directory: engine

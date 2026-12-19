@@ -651,10 +651,22 @@ class HubSeedsTests(unittest.TestCase):
         self.assertEqual(module.kind_of("scholarships", "Ford Foundation Dissertation Fellowship"), "fellowships")
         self.assertEqual(module.kind_of("grants", "Wenner-Gren Dissertation Fieldwork Grant"), "grants")
         self.assertEqual(module.kind_of("grants", "Newcombe Doctoral Dissertation Fellowship"), "fellowships")
-        # Research lists keep their seeds; community and internship words never move a seed.
+        # Research lists keep their seeds; community words never move a seed.
         self.assertEqual(module.kind_of("research", "Summer Research Fellowship"), "research")
         self.assertEqual(module.kind_of("research", "Amgen Scholarship"), "research")
         self.assertEqual(module.kind_of("fellowships", "Student Ambassador Program"), "fellowships")
+        # An internship programme (its name names no other kind) is routed to internship_programmes.
+        self.assertEqual(module.kind_of("fellowships", "Free Software Foundation Summer Internship Program"),
+                         "internship_programmes")
+        self.assertEqual(module.kind_of("scholarships", "Internship Program"), "internship_programmes")
+        self.assertEqual(module.kind_of("grants", "OECD Internship Programme"), "internship_programmes")
+        self.assertEqual(module.kind_of("scholarships", "Summer Internship Scholarship"), "scholarships")
+        self.assertEqual(module.kind_of("fellowships", "Scholarship for study or internship abroad"), "scholarships")
+        self.assertEqual(module.kind_of("fellowships", "Summer Research Internship"), "research")
+        self.assertEqual(module.kind_of("fellowships", "Research Internship Program"), "research")
+        self.assertEqual(module.kind_of("fellowships", "Internship Program Fellowship"), "fellowships")
+        self.assertEqual(module.kind_of("research", "Summer Internship Program"), "research")
+        self.assertEqual(module.kind_of("internship_programmes", "Summer Internship Program"), "internship_programmes")
         moved = module.recategorised({"source_id": "hub-fellowships-x-1", "programme_id": "fellowships-hub-x-1",
                                       "programme_name": "A Scholarship"}, "fellowships", "scholarships")
         self.assertEqual((moved["source_id"], moved["programme_id"]), ("hub-scholarships-x-1", "scholarships-hub-x-1"))
@@ -733,6 +745,28 @@ class HubSeedsTests(unittest.TestCase):
         self.assertEqual(sorted(s["official_url"] for s in files["fellowships"]),
                          sorted(s["official_url"] for s in keep))
         self.assertNotIn("scholarships", files)
+
+    def test_carried_internship_programme_moves_to_its_own_file(self):
+        from categories import hub_seeds as module
+        fsf = self._seed("https://www.fsf.org/volunteer/internships", source_id="hub-fellowships-fsf-1",
+                         programme_id="fellowships-hub-fsf-1",
+                         programme_name="Free Software Foundation Summer Internship Program")
+        abroad = self._seed("https://a.example/abroad", programme_name="Scholarship for study or internship abroad")
+        both = self._seed("https://c.example/both", programme_name="Research Internship Program")
+        moves = module.carried_moves("fellowships", [fsf, abroad, both])
+        # the scholarship that names internship moves by the existing scholarship rule, never as an internship
+        self.assertEqual(sorted(moves), ["internship_programmes", "scholarships"])
+        self.assertEqual([s["official_url"] for s in moves["scholarships"]], ["https://a.example/abroad"])
+        # a research-internship name is not an internship programme: it keeps the existing research/stay rule
+        self.assertNotIn("https://c.example/both", [s["official_url"] for s in moves["internship_programmes"]])
+        files = self._carried_run([fsf, both])
+        moved = files["internship_programmes"]
+        self.assertEqual([s["official_url"] for s in moved], ["https://www.fsf.org/volunteer/internships"])
+        self.assertEqual((moved[0]["programme_id"], moved[0]["source_id"]),
+                         ("internship_programmes-hub-fsf-1", "hub-internship_programmes-fsf-1"))
+        self.assertEqual([s["official_url"] for s in files["fellowships"]], ["https://c.example/both"])
+        # a seed already in internship_programmes.json is never moved again
+        self.assertEqual(module.carried_moves("internship_programmes", [fsf]), {})
 
     def test_carried_move_never_duplicates_a_seed_of_the_target_file(self):
         url = "https://funder-b.example/scholarship"
