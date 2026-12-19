@@ -1809,6 +1809,25 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-cc-access-illinois-edu-72d1c1b2": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
+ "fellowships-cc-heinz-cmu-edu-080a5b9d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "fellowships-cc-math-washington-edu-17862fc1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-find-8vc-com-a92511": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
