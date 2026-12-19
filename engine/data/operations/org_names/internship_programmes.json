@@ -64,9 +64,9 @@
    "url": "https://akunacapital.com/"
   },
   "ameslab.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://ameslab.gov/"
   },
@@ -973,9 +973,9 @@
    "url": "https://innovateindia.mygov.in/"
   },
   "intelligencecareers.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://intelligencecareers.gov/"
   },
@@ -1085,6 +1085,20 @@
    "state": "fetch_failed",
    "url": "https://jax.org/"
   },
+  "jobs.boeing.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://jobs.boeing.com/apple-touch-icon.png": "too_large",
+     "https://jobs.boeing.com/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://jobs.boeing.com/"
+  },
   "jobs.citi.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1167,9 +1181,9 @@
    "url": "https://lcls.slac.stanford.edu/"
   },
   "library.si.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://librariesarchives.si.edu/"
   },
@@ -1189,9 +1203,9 @@
    "url": "https://lifeatspotify.com/"
   },
   "lpsc.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://lpsc.gov.in/"
   },
@@ -1442,9 +1456,9 @@
    "url": "https://opportunities.rbi.org.in/"
   },
   "oracle.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 2,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://www.oracle.com/"
   },
@@ -1565,6 +1579,43 @@
    "state": "named",
    "url": "https://rbcborealis.com/"
   },
+  "research.adobe.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://research.adobe.com/wp-content/uploads/2016/03/cropped-favicon-180x180.png"
+   },
+   "name": "Adobe Research",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://research.adobe.com/"
+  },
+  "rocketlabcorp.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://rocketlabcorp.com/apple_touchicon.png"
+   },
+   "name": "Rocket Lab",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://rocketlabcorp.com/"
+  },
+  "sac.gov.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://sac.gov.in/"
+  },
   "salesforce.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1580,6 +1631,49 @@
    "state": "named",
    "url": "https://www.salesforce.com/?bc=DB"
   },
+  "samsung.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 628,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://images.samsung.com/is/image/samsung/assets/Samsung_Orig_Wordmark_BLUE_RGB.jpg"
+   },
+   "name": "Samsung",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.samsung.com/us/"
+  },
+  "science.si.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://science.si.edu/wp-content/uploads/2026/03/SIP-29149_LogoSuite_Logo_Smithsonian_Stacked_RGB_Color-Full_v1.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://science.si.edu/"
+  },
+  "scripps.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1024,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.scripps.edu/wp-content/uploads/2026/07/scripps-research-logo-square-1024x1024-1.jpg"
+   },
+   "name": "Scripps Research",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.scripps.edu/"
+  },
   "scspacegrant.charleston.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1592,6 +1686,49 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://scspacegrant.charleston.edu/"
+  },
+  "seagrant.oregonstate.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://seagrant.oregonstate.edu/themes/custom/madrone/logo.svg"
+   },
+   "name": "Oregon State University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://seagrant.oregonstate.edu/"
+  },
+  "seagrant.umn.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://seagrant.umn.edu/sites/seagrant.umn.edu/themes/custom/bohannon/favicon.ico"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://seagrant.umn.edu/"
+  },
+  "seagrant.uog.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 91,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn-seagrant.uog.edu/wp-content/uploads/2026/08/31233004/UOG-CIS-and-SG-Logo-Favicon.png"
+   },
+   "name": "University of Guam",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://seagrant.uog.edu/"
   },
   "search-careers.gm.com": {
    "checked_at": "2026-12-18",
@@ -1608,6 +1745,65 @@
    "state": "named",
    "url": "https://search-careers.gm.com/en/"
   },
+  "search.jobs.barclays": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://search.jobs.barclays/apple-touch-icon.png": "type",
+     "https://search.jobs.barclays/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://search.jobs.barclays/"
+  },
+  "sebi.gov.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 104,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.sebi.gov.in/images/icons/sebi-icon.png"
+   },
+   "name": "Securities and Exchange Board of India",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.sebi.gov.in/"
+  },
+  "sig.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 720,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://sig.com/media/0cxm3mrj/susquehanna.png"
+   },
+   "name": "Susquehanna International Group",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://sig.com/"
+  },
+  "simula.no": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.simula.no/favicons/simula/icon-512x512.png"
+   },
+   "name": "Simula Research Laboratory",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.simula.no/"
+  },
   "sites.psu.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1620,6 +1816,19 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://sites.psu.edu/"
+  },
+  "smenet.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 652,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.smenet.org/brand/logos/sme/sme_full-large-min.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.smenet.org/"
   },
   "spacegrant.alaska.edu": {
    "checked_at": "2026-12-18",
@@ -1679,6 +1888,58 @@
    "state": "named",
    "url": "https://spacegrant.montana.edu/"
   },
+  "stjude.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.stjude.org/etc/clientlibs/stjude/shared/images/favicons/sj-favicon.svg"
+   },
+   "name": "St. Jude Children’s Research Hospital",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.stjude.org/"
+  },
+  "stripe.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://images.stripeassets.com/fzn2n1nzq965/1hgcBNd12BfT9VLgbId7By/01d91920114b124fb4cf6d448f9f06eb/favicon.svg"
+   },
+   "name": "Stripe",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://stripe.com/"
+  },
+  "tower-research.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://tower-research.com/wp-content/uploads/2024/05/favicon-300x300.png"
+   },
+   "name": "Tower Research Capital",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://tower-research.com/"
+  },
+  "tri.global": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://www.tri.global/"
+  },
   "twosigma.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1694,6 +1955,86 @@
    "state": "named",
    "url": "https://www.twosigma.com/"
   },
+  "ubisoft.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 150,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.ubisoft.com/favicon.ico?favicon.2o5xx_22l-eve.ico"
+   },
+   "name": "Ubisoft",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ubisoft.com/en-us"
+  },
+  "ubs.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ubs.com/etc.clientlibs/ubs/fit/design/resources/img/logo/UBS_Logo_Semibold.svg"
+   },
+   "name": "UBS",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.ubs.com/us/en.html"
+  },
+  "unesco.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.unesco.org/themes/custom/bunesco8/icon-512.png"
+   },
+   "name": "United Nations Educational, Scientific and Cultural Organization",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.unesco.org/en"
+  },
+  "ursc.gov.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://ursc.gov.in/"
+  },
+  "uvm.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.uvm.edu/themes/custom/uvm_theme/images/icons/icon-512x512.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.uvm.edu/"
+  },
+  "vidhilegalpolicy.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 192,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://vidhilegalpolicy.in/wp-content/uploads/2025/08/cropped-favicon-192x192-1.png"
+   },
+   "name": "Vidhi Centre for Legal Policy",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://vidhilegalpolicy.in/"
+  },
   "wellsfargojobs.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1708,6 +2049,112 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.wellsfargojobs.com/en/"
+  },
+  "whitehouse.gov": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 918,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2025/01/favicon.png"
+   },
+   "name": "The White House",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.whitehouse.gov/"
+  },
+  "who.int": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.who.int/ResourcePackages/WHO/assets/dist/images/logos/en/h-logo-blue.svg"
+   },
+   "name": "World Health Organization (WHO)",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.who.int/"
+  },
+  "wii.gov.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://wii.gov.in/uploads/settings/17367571724704.ico": "small_16",
+     "https://wii.gov.in/uploads/settings/17859013487401.ico": "small_16",
+     "https://www.wii.gov.in/uploads/settings/17367571724704.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://wii.gov.in/"
+  },
+  "worldbank.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.worldbank.org/ext/en/media_1b9d836624bdfd028dfbe9f018f3f12e52326504c.svg"
+   },
+   "name": "World Bank Group",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.worldbank.org/ext/en/home"
+  },
+  "wto.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.wto.org/favicon.ico": "small_48",
+     "https://www.wto.org/images/img_vacan/buildingmotion.jpg": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "World Trade Organization",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.wto.org/"
+  },
+  "wyomingspacegrant.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 514,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "http://wyomingspacegrant.org/wp-content/uploads/2016/05/wyoming-nasa-space-grant-consortium.png"
+   },
+   "name": "Wyoming NASA Space Grant Consortium",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://wyomingspacegrant.org/"
+  },
+  "zohoschools.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1208,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.zohoschools.com/files/Zoho-Schools-of-Learning.png"
+   },
+   "name": "Zoho Schools of Learning",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.zohoschools.com/"
   }
  },
  "version": 1
