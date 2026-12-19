@@ -158,6 +158,13 @@ class RowShapeTest(unittest.TestCase):
         # a postdoc scheme named only by its title, with a grad level from another source, is not shown as grad
         t = to_standard(prog(programme_name="Postdoctoral Fellowships", levels=["graduate"]))
         self.assertEqual(t["level"], ["postdoc"])
+        u = to_standard(prog(programme_name="NSF Ocean Sciences Postdoctoral Research Fellowships",
+                             levels=["undergraduate", "postdoc"]))
+        self.assertEqual((u["audience"], u["level"]), ("postdoc", ["postdoc"]))
+        # a programme for students and postdocs keeps its student levels
+        v = to_standard(prog(programme_name="Q-FARM Postdoc and Student Fellowships", levels=["undergraduate", "postdoc"]))
+        self.assertEqual(v["audience"], "student")
+        self.assertIn("undergrad", v["level"])
         # job levels are untouched
         self.assertNotIn("postdoc", to_standard(job())["level"])
 

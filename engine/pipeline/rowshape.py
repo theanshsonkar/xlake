@@ -287,12 +287,13 @@ def _level_of(values: Any) -> List[str]:
 
 def _audience_level(level: List[str], kind: Optional[str]) -> List[str]:
     """``level`` made to agree with the programme's audience kind (``core.audience``): a school programme
-    carries ``high_school``; a postdoc programme carries ``postdoc`` instead of ``grad``."""
+    carries ``high_school``; a postdoc programme carries ``postdoc`` instead of ``grad`` or ``undergrad`` (a degree
+    word in its text, "a bachelor's and a PhD", names the applicants' past degrees, not their level)."""
     found = set(level)
     if kind == audience_rules.SCHOOL:
         found.add("high_school")
     elif kind == audience_rules.POSTDOC:
-        found.discard("grad")
+        found -= {"grad", "undergrad"}
         found.add("postdoc")
     return [lv for lv in _LEVEL_ORDER if lv in found]
 
