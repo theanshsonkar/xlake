@@ -115,6 +115,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-bench-www-nlr-gov-8c380d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "research-bench-www-rhodes-edu-51e96b": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -150,6 +156,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "research-bose-institute-summer-research-programme": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.bose.res.in/linked-objects/posters/SRP-2026_Advertisement.pdf"
  },
  "research-brunel-robotics-and-engineering-international-summer-school": {
   "outcome": "not_found",
@@ -616,8 +629,8 @@
  },
  "research-hcii-summer-undergraduate-research-program": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://hcii.cmu.edu/summer-research-program/application"
  },
@@ -629,10 +642,10 @@
  },
  "research-heidelberg-laureate-forum-young-researchers": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hkust-engineering-summer-camp": {
   "outcome": "found",
@@ -643,10 +656,10 @@
  },
  "research-hkust-postgraduate-visiting-and-internship-students": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hkust-undergraduate-research-opportunities-program": {
   "outcome": "not_found",
@@ -656,10 +669,10 @@
  },
  "research-hub-admissions-kaust-edu-sa-study-internships-70c7bd": {
   "outcome": "blocked",
-  "checked_on": "2026-12-13",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-27",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-hub-ai-google-research-800bdd": {
   "outcome": "not_found",
@@ -906,8 +919,8 @@
  },
  "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
  },
@@ -946,6 +959,20 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
  },
+ "research-ibab-internship": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
+ "research-ibab-research-training-programmes": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
  "research-icmr-nirt-internship-and-dissertation-programme": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -982,6 +1009,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-iiit-delhi-visiting-students-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "research-iisc-centre-for-networked-intelligence-summer-schools": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -997,17 +1030,23 @@
  },
  "research-iiser-thiruvananthapuram-summer-visiting-students-programme": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-iist-internship-and-student-visits": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
+ },
+ "research-iit-bhubaneswar-india-space-lab-winter-internship-and-technical-training-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "research-iit-gandhinagar-summer-research-internship-program-srip": {
   "outcome": "not_found",
@@ -1119,10 +1158,10 @@
  },
  "research-in-iisc-cense-summer-and-winter-school": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-in-iit-bombay-internship-programmes-academic-office": {
   "outcome": "not_found",
@@ -1134,6 +1173,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-in-iit-madras-ambe-internship-opportunities": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "research-in-inst-mohali-internship-programme": {
@@ -1395,10 +1440,10 @@
  },
  "research-michigan-robotics-sure": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-microsoft-research-academic-programs": {
   "outcome": "not_found",
@@ -1534,6 +1579,13 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-ncra-visiting-students-research-programme-vsrp": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
  "research-ncra-vsrp-site": {
   "outcome": "not_found",
   "checked_on": "2026-12-13",
@@ -1662,10 +1714,10 @@
  },
  "research-ntu-ccds-short-term-internship-for-overseas-undergraduates": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-ohio-supercomputer-center-ai-research-experience-for-undergraduates": {
   "outcome": "not_found",
@@ -1770,10 +1822,22 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-reu-2243955-biotech-ncsu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "research-reu-2244024-phys-ufl-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "research-reu-2244253-engineering-uga-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "research-reu-2348889-physics-wooster-edu": {
@@ -2007,8 +2071,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
@@ -2227,10 +2291,10 @@
  },
  "research-sicc-asean-internship-programme-sutd": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-simons-machine-learning-for-beginners-summer-school": {
   "outcome": "not_found",
@@ -2342,10 +2406,10 @@
  },
  "research-suny-buffalo-reu-frontier-technologies-in-biometrics-and-authentication": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-surf-rochester-scholars": {
   "outcome": "found",
@@ -2416,11 +2480,10 @@
   "method": 2
  },
  "research-umd-summer-research-opportunities-programs": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
-  "method": 2,
-  "fail_count": 1
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "research-un-women-internship": {
   "outcome": "not_found",
@@ -2430,10 +2493,10 @@
  },
  "research-unc-summer-undergraduate-research-fellowships-surf": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-university-of-southern-mississippi-mathematics-reu": {
   "outcome": "not_found",
@@ -2505,6 +2568,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-wihg-dissertation-work-and-internship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  }
 }

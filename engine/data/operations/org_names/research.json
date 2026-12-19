@@ -821,6 +821,74 @@
    "state": "named",
    "url": "https://www.bu.edu/"
   },
+  "bucknell.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.bucknell.edu/themes/custom/bucknell/assets/dist/favicon/apple-touch-icon-180x180.png"
+   },
+   "name": "Bucknell University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.bucknell.edu/"
+  },
+  "buee.blog.brooklyn.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://buee.blog.brooklyn.edu/files/2018/01/cropped-BUEELogo-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://buee.blog.brooklyn.edu/"
+  },
+  "caiaa.unt.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "name": "University of North Texas",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://caiaa.unt.edu/"
+  },
+  "calacademy.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.calacademy.org/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.calacademy.org/"
+  },
+  "cals.cornell.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://cals.cornell.edu/themes/custom/cals_default/images/wordmark.svg"
+   },
+   "name": "Cornell CALS",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cals.cornell.edu/"
+  },
   "careers.cern": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -834,6 +902,32 @@
    "state": "no_name",
    "url": "https://careers.cern/"
   },
+  "cbri.res.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cbri.res.in/wp-content/uploads/2021/01/cropped-cbri-favicon-180x180.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cbri.res.in/hi/"
+  },
+  "cbs.riken.jp": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cbs.riken.jp/common/img/apple_touch_icon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cbs.riken.jp/jp/index.html"
+  },
   "cc.nih.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -843,6 +937,21 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.cc.nih.gov/"
+  },
+  "ccam.uci.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/c/4230/files/2020/07/cropped-CCAM-Logo-Bottom-1-180x180.png"
+   },
+   "name": "An UCI MRSEC",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ccam.uci.edu/"
   },
   "ccmb.res.in": {
    "checked_at": "2026-12-18",
@@ -860,6 +969,21 @@
    "state": "no_name",
    "url": "https://www.ccmb.res.in/"
   },
+  "cdc.gov": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cdc.gov/TemplatePackage/5.0/img/favicon/apple-touch-icon.png"
+   },
+   "name": "CDC",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cdc.gov/index.html"
+  },
   "cdri.res.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -872,6 +996,119 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://cdri.res.in/"
+  },
+  "cee.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "rejected": {
+     "https://www.cee.org/themes/custom/cee_2k21/images/icons/apple-touch-icon.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cee.org/themes/custom/cee_2k21/images/icons/apple-touch-icon-180x180.png"
+   },
+   "name": "Center for Excellence in Education",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cee.org/"
+  },
+  "cemse.kaust.edu.sa": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cemse.kaust.edu.sa/themes/contrib/kaust_b5/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cemse.kaust.edu.sa/"
+  },
+  "cfaes.osu.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://cfaes.osu.edu/"
+  },
+  "cftri.res.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 219,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://cftri.res.in/themes/custom/cftri_bootstrap/images/cftri-logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cftri.res.in/"
+  },
+  "cgcri.res.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://cgcri.res.in/"
+  },
+  "chem.fsu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.chem.fsu.edu/wp-content/uploads/2020/03/favicon.png": "small_16",
+     "https://www.chem.fsu.edu/wp-content/uploads/2026/08/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.chem.fsu.edu/"
+  },
+  "chemeng.iisc.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 128,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://chemeng.iisc.ac.in/wp-content/uploads/2023/01/iisc-favicon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://chemeng.iisc.ac.in/"
+  },
+  "chemistry.montana.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 192,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://chemistry.montana.edu/_resources/msu/2/images/structure/logos/msu-icon.png"
+   },
+   "name": "Montana State University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://chemistry.montana.edu/"
+  },
+  "chemistry.msstate.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.chemistry.msstate.edu/themes/msstatedrupal_v2/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.chemistry.msstate.edu/"
   },
   "chemistry.uark.edu": {
    "checked_at": "2026-12-18",
@@ -896,6 +1133,33 @@
    "state": "no_name",
    "url": "https://www.chemistry.utah.edu/"
   },
+  "cimfr.res.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cimfr.res.in/assets/img/logo-english.png": "too_large",
+     "https://cimfr.res.in/ico/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cimfr.res.in/"
+  },
+  "cipass.cuny.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.cipass.cuny.edu/wp-content/uploads/2022/08/logo-cipass.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.cipass.cuny.edu/"
+  },
   "cis.mpg.de": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -909,6 +1173,19 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.cis.mpg.de/"
+  },
+  "cisl.ucar.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cisl.ucar.edu/profiles/composer/unity-profile/themes/unity/img/app-favicons/ncar/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.cisl.ucar.edu/"
   },
   "cispa.de": {
    "checked_at": "2026-12-18",
@@ -940,6 +1217,13 @@
    "state": "named",
    "url": "https://clarkson.edu/"
   },
+  "classe.cornell.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://classe.cornell.edu/"
+  },
   "cmi.ac.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -954,6 +1238,50 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.cmi.ac.in/"
+  },
+  "cnf.cornell.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cnf.cornell.edu/sites/default/files/favicon_0.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Cornell NanoScale Facility",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cnf.cornell.edu/"
+  },
+  "cns.utexas.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cns.utexas.edu/profiles/custom/boilerplate/theme/cns/favicon.png": "small_32",
+     "https://fri.cns.utexas.edu/profiles/custom/boilerplate/theme/cns/favicon.png": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cns.utexas.edu/"
+  },
+  "coastal.ecu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://coastal.ecu.edu/wp-content/themes/gangplank/images/apple-touch-icon.png"
+   },
+   "name": "Coastal Research at ECU",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://coastal.ecu.edu/"
   },
   "codingitforward.com": {
    "checked_at": "2026-12-18",
@@ -1015,6 +1343,22 @@
    "state": "named",
    "url": "https://www.colorado.edu/"
   },
+  "cosmos.esa.int": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "rejected": {
+     "https://www.cosmos.esa.int/o/esa-cosmos-theme/images/apple-touch-icon-precomposed.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cosmos.esa.int/o/esa-cosmos-theme/images/apple-touch-icon-180x180-precomposed.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.cosmos.esa.int/"
+  },
   "cpp.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1030,6 +1374,34 @@
    "state": "named",
    "url": "https://www.cpp.edu:443/"
   },
+  "cqiqc.physics.utoronto.ca": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cqiqc.physics.utoronto.ca/apple-touch-icon.png": "http_404",
+     "https://cqiqc.physics.utoronto.ca/favicon.ico": "http_404",
+     "https://cqiqc.physics.utoronto.ca/static/utphy_themes/favicon/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cqiqc.physics.utoronto.ca/"
+  },
+  "creol.ucf.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://creol.ucf.edu/wp-content/uploads/sites/2/2019/01/cropped-cropped-favicon-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://creol.ucf.edu/"
+  },
   "crg.eu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1042,6 +1414,164 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.crg.eu/"
+  },
+  "cropps.cornell.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cropps.cornell.edu/wp-content/uploads/2022/04/cropped-CROPPS_FAV_2-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cropps.cornell.edu/"
+  },
+  "cs.pku.edu.cn": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 81,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cs.pku.edu.cn/images/favicon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cs.pku.edu.cn/"
+  },
+  "cs.princeton.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.cs.princeton.edu/sites/default/files/favicon.ico"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.cs.princeton.edu/"
+  },
+  "cs.usc.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cs.usc.edu/wp-content/uploads/2021/11/cropped-Site-Icon-300x300.jpg"
+   },
+   "name": "USC Viterbi",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cs.usc.edu/"
+  },
+  "cs.washington.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 720,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.cs.washington.edu/wp-content/uploads/2024/01/allen-school-logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.cs.washington.edu:443/"
+  },
+  "csd.cmu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://csd.cmu.edu/sites/default/files/favicon_0.ico_0_0.gif": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://csd.cmu.edu/"
+  },
+  "cse.buffalo.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://engineering.buffalo.edu/computer-science-engineering.html"
+  },
+  "cse.iitgn.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://cse.iitgn.ac.in/favicon/favicon.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cse.iitgn.ac.in/"
+  },
+  "cse.iitkgp.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cse.iitkgp.ac.in/myicons/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cse.iitkgp.ac.in/"
+  },
+  "cse.msstate.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.cse.msstate.edu/apple-touch-icon.png": "http_404",
+     "https://www.cse.msstate.edu/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Mississippi State University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cse.msstate.edu/"
+  },
+  "csi.cuny.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.csi.cuny.edu/themes/custom/cuny_csi/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "College of Staten Island (CSI) CUNY",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.csi.cuny.edu/"
+  },
+  "csio.res.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://csio.res.in/upload/images/favicon.ico": "small_16",
+     "https://www.csio.res.in/upload/images/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://csio.res.in/"
   },
   "deepmind.google": {
    "checked_at": "2026-12-18",
