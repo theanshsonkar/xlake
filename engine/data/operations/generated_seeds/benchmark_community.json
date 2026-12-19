@@ -39,6 +39,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-community-developers-google-com-f76031",
+  "programme_id": "community-bench-developers-google-com-f76031",
+  "programme_name": "Google Developer Groups on Campus",
+  "organizer": "Google",
+  "official_url": "https://developers.google.com/community/gdg/on-campus",
+  "allowed_path_hints": [
+   "community/gdg/on-campus"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-community-ncwit-org-23f4ef",
   "programme_id": "community-bench-ncwit-org-23f4ef",
   "programme_name": "NCWIT Collegiate Award",

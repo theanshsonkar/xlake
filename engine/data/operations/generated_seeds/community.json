@@ -1,54 +1,548 @@
 [
- {
-  "source_id": "hub-community-app-advocu-com-gdg-join-8726e9",
-  "programme_id": "community-hub-app-advocu-com-gdg-join-8726e9",
-  "programme_name": "Lead a GDG",
-  "organizer": "app.advocu.com",
-  "official_url": "https://app.advocu.com/gdg/join",
-  "allowed_path_hints": [
-   "gdg/join"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T08:37:53Z",
-  "last_seen": "2026-12-13T21:53:02Z"
- },
- {
-  "source_id": "hub-community-discord-com-invite-google-dev-community-8a86f7",
-  "programme_id": "community-hub-discord-com-invite-google-dev-community-8a86f7",
-  "programme_name": "Join now",
-  "organizer": "discord.com",
-  "official_url": "https://discord.com/invite/google-dev-community",
-  "allowed_path_hints": [
-   "invite/google-dev-community"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T08:37:53Z",
-  "last_seen": "2026-12-13T21:53:02Z"
- },
- {
-  "source_id": "hub-community-github-community-ee8349",
-  "programme_id": "community-hub-github-community-ee8349",
-  "programme_name": "Community Forum",
-  "organizer": "github.community",
-  "official_url": "https://github.community/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-09T20:26:09Z",
-  "last_seen": "2026-12-13T21:53:02Z"
- },
- {
-  "source_id": "hub-community-www-mongodb-com-community-forums-445268",
-  "programme_id": "community-hub-www-mongodb-com-community-forums-445268",
-  "programme_name": "MongoDB support",
-  "organizer": "mongodb.com",
-  "official_url": "https://www.mongodb.com/community/forums/c/academia/students/42",
-  "allowed_path_hints": [
-   "community/forums/c/academia/students/42"
-  ],
-  "check_cadence": "monthly",
-  "first_seen": "2026-10-10T08:37:53Z",
-  "last_seen": "2026-12-13T21:53:02Z"
- }
+  {
+    "source_id": "hub-community-app-advocu-com-gdg-join-8726e9",
+    "programme_id": "community-hub-app-advocu-com-gdg-join-8726e9",
+    "programme_name": "Lead a GDG",
+    "organizer": "app.advocu.com",
+    "official_url": "https://app.advocu.com/gdg/join",
+    "allowed_path_hints": [
+      "gdg/join"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T08:37:53Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-appwrite-io-heroes-7fec91",
+    "programme_id": "community-hub-appwrite-io-heroes-7fec91",
+    "programme_name": "Appwrite Heroes",
+    "organizer": "appwrite.io",
+    "official_url": "https://appwrite.io/heroes",
+    "allowed_path_hints": [
+      "heroes"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-auth0-com-ambassador-program-49e6b2",
+    "programme_id": "community-hub-auth0-com-ambassador-program-49e6b2",
+    "programme_name": "Auth0 Ambassador",
+    "organizer": "auth0.com",
+    "official_url": "https://auth0.com/ambassador-program",
+    "allowed_path_hints": [
+      "ambassador-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-aws-amazon-com-developer-community-e36a9e",
+    "programme_id": "community-hub-aws-amazon-com-developer-community-e36a9e",
+    "programme_name": "AWS Heroes",
+    "organizer": "aws.amazon.com",
+    "official_url": "https://aws.amazon.com/developer/community/heroes",
+    "allowed_path_hints": [
+      "developer/community/heroes"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-browserstack-com-browserstack-champions-9b4bc7",
+    "programme_id": "community-hub-www-browserstack-com-browserstack-champions-9b4bc7",
+    "programme_name": "BrowserStack Champions",
+    "organizer": "browserstack.com",
+    "official_url": "https://www.browserstack.com/browserstack-champions",
+    "allowed_path_hints": [
+      "browserstack-champions"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-builder-aws-com-community-student-builder-groups-f4da4a",
+    "programme_id": "community-hub-builder-aws-com-community-student-builder-groups-f4da4a",
+    "programme_name": "AWS Student Builder Group Leader",
+    "organizer": "builder.aws.com",
+    "official_url": "https://builder.aws.com/community/student-builder-groups",
+    "allowed_path_hints": [
+      "community/student-builder-groups"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-builder-aws-com-content-3d2eetnwatyi3xuykx0t6flzrvq-0035e1",
+    "programme_id": "community-hub-builder-aws-com-content-3d2eetnwatyi3xuykx0t6flzrvq-0035e1",
+    "programme_name": "AWS Student Builder Campus Leader",
+    "organizer": "builder.aws.com",
+    "official_url": "https://builder.aws.com/content/3D2eETnWaTyI3XuyKX0T6flZrvq/aws-student-builder-campus-leaders",
+    "allowed_path_hints": [
+      "content/3D2eETnWaTyI3XuyKX0T6flZrvq/aws-student-builder-campus-leaders"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-careers-vmware-com-campus-ambassador-program-db6ad9",
+    "programme_id": "community-hub-careers-vmware-com-campus-ambassador-program-db6ad9",
+    "programme_name": "VMware Campus Ambassador Program",
+    "organizer": "careers.vmware.com",
+    "official_url": "https://careers.vmware.com/campus-ambassador-program",
+    "allowed_path_hints": [
+      "campus-ambassador-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-claude-com-community-ambassadors-d2d430",
+    "programme_id": "community-hub-claude-com-community-ambassadors-d2d430",
+    "programme_name": "Claude Community Ambassadors",
+    "organizer": "claude.com",
+    "official_url": "https://claude.com/community/ambassadors",
+    "allowed_path_hints": [
+      "community/ambassadors"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-cloudinary-com-ambassadors-e856ad",
+    "programme_id": "community-hub-cloudinary-com-ambassadors-e856ad",
+    "programme_name": "Cloudinary Ambassadors",
+    "organizer": "cloudinary.com",
+    "official_url": "https://cloudinary.com/ambassadors",
+    "allowed_path_hints": [
+      "ambassadors"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-codeforcause-org-campusleaders-318dc9",
+    "programme_id": "community-hub-codeforcause-org-campusleaders-318dc9",
+    "programme_name": "Code for Cause Campus Leaders",
+    "organizer": "codeforcause.org",
+    "official_url": "https://codeforcause.org/campusLeaders",
+    "allowed_path_hints": [
+      "campusLeaders"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-cursor-com-ambassadors-ec078b",
+    "programme_id": "community-hub-cursor-com-ambassadors-ec078b",
+    "programme_name": "Cursor Ambassador Program",
+    "organizer": "cursor.com",
+    "official_url": "https://cursor.com/ambassadors",
+    "allowed_path_hints": [
+      "ambassadors"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-deeplearning-ai-ambassador-a09e20",
+    "programme_id": "community-hub-www-deeplearning-ai-ambassador-a09e20",
+    "programme_name": "DeepLearning.ai event Ambassador",
+    "organizer": "deeplearning.ai",
+    "official_url": "https://www.deeplearning.ai/ambassador",
+    "allowed_path_hints": [
+      "ambassador"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-developers-openai-com-codex-ambassadors-c33822",
+    "programme_id": "community-hub-developers-openai-com-codex-ambassadors-c33822",
+    "programme_name": "Codex Ambassadors",
+    "organizer": "developers.openai.com",
+    "official_url": "https://developers.openai.com/codex/ambassadors",
+    "allowed_path_hints": [
+      "codex/ambassadors"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-devin-ai-community-f134d0",
+    "programme_id": "community-hub-devin-ai-community-f134d0",
+    "programme_name": "Devin.ai Ambassador",
+    "organizer": "devin.ai",
+    "official_url": "https://devin.ai/community",
+    "allowed_path_hints": [
+      "community"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-devmesh-intel-com-member-programs-intel-student-ambassador-p-f0dabd",
+    "programme_id": "community-hub-devmesh-intel-com-member-programs-intel-student-ambassador-p-f0dabd",
+    "programme_name": "Intel Student Ambassador Program",
+    "organizer": "devmesh.intel.com",
+    "official_url": "https://devmesh.intel.com/member-programs/intel-student-ambassador-program",
+    "allowed_path_hints": [
+      "member-programs/intel-student-ambassador-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-digitalocean-com-community-pages-08b940",
+    "programme_id": "community-hub-www-digitalocean-com-community-pages-08b940",
+    "programme_name": "DigitalOcean's Navigators",
+    "organizer": "digitalocean.com",
+    "official_url": "https://www.digitalocean.com/community/pages/digitalocean-navigators",
+    "allowed_path_hints": [
+      "community/pages/digitalocean-navigators"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-discord-com-invite-google-dev-community-8a86f7",
+    "programme_id": "community-hub-discord-com-invite-google-dev-community-8a86f7",
+    "programme_name": "Join now",
+    "organizer": "discord.com",
+    "official_url": "https://discord.com/invite/google-dev-community",
+    "allowed_path_hints": [
+      "invite/google-dev-community"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T08:37:53Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-drupalcap-org-514a73",
+    "programme_id": "community-hub-www-drupalcap-org-514a73",
+    "programme_name": "Drupal Campus Ambassador",
+    "organizer": "drupalcap.org",
+    "official_url": "http://www.drupalcap.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-elevenlabs-io-ambassador-cba223",
+    "programme_id": "community-hub-elevenlabs-io-ambassador-cba223",
+    "programme_name": "ElevenLabs Ambassador Program",
+    "organizer": "elevenlabs.io",
+    "official_url": "https://elevenlabs.io/ambassador",
+    "allowed_path_hints": [
+      "ambassador"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-en-opensuse-org-opensuse-campus-ambassador-7d7194",
+    "programme_id": "community-hub-en-opensuse-org-opensuse-campus-ambassador-7d7194",
+    "programme_name": "openSUSE Campus Ambassador",
+    "organizer": "en.opensuse.org",
+    "official_url": "https://en.opensuse.org/openSUSE:Campus_Ambassador",
+    "allowed_path_hints": [
+      "openSUSE:Campus_Ambassador"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-fedoraproject-org-wiki-campus-ambassadors-818da2",
+    "programme_id": "community-hub-fedoraproject-org-wiki-campus-ambassadors-818da2",
+    "programme_name": "Fedora Campus Ambassador",
+    "organizer": "fedoraproject.org",
+    "official_url": "https://fedoraproject.org/wiki/Campus_Ambassadors",
+    "allowed_path_hints": [
+      "wiki/Campus_Ambassadors"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-fellowship-mlh-io-3522d4",
+    "programme_id": "community-hub-fellowship-mlh-io-3522d4",
+    "programme_name": "MLH Fellowship",
+    "organizer": "fellowship.mlh.io",
+    "official_url": "https://fellowship.mlh.io/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-gdg-advocu-com-home-applications-97236c",
+    "programme_id": "community-hub-gdg-advocu-com-home-applications-97236c",
+    "programme_name": "Google Developer Groups (GDG) Advocu",
+    "organizer": "gdg.advocu.com",
+    "official_url": "https://gdg.advocu.com/home/applications/form?communityslug=gdg",
+    "allowed_path_hints": [
+      "home/applications/form"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-geeksforgeeks-org-campus-ambassador-program-by-geeksforg-facbb2",
+    "programme_id": "community-hub-www-geeksforgeeks-org-campus-ambassador-program-by-geeksforg-facbb2",
+    "programme_name": "GeeksforGeeks Campus Ambassador",
+    "organizer": "geeksforgeeks.org",
+    "official_url": "https://www.geeksforgeeks.org/campus-ambassador-program-by-geeksforgeeks",
+    "allowed_path_hints": [
+      "campus-ambassador-program-by-geeksforgeeks"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-github-community-ee8349",
+    "programme_id": "community-hub-github-community-ee8349",
+    "programme_name": "Community Forum",
+    "organizer": "github.community",
+    "official_url": "https://github.community/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-09T20:26:09Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-gitkraken-com-ambassador-918280",
+    "programme_id": "community-hub-www-gitkraken-com-ambassador-918280",
+    "programme_name": "GitKraken Ambassador Program",
+    "organizer": "gitkraken.com",
+    "official_url": "https://www.gitkraken.com/ambassador",
+    "allowed_path_hints": [
+      "ambassador"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-hackclub-com-team-36bbd5",
+    "programme_id": "community-hub-hackclub-com-team-36bbd5",
+    "programme_name": "Hack Club Team",
+    "organizer": "hackclub.com",
+    "official_url": "https://hackclub.com/team",
+    "allowed_path_hints": [
+      "team"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-hackerrank-com-campus-ambassador-program-c72310",
+    "programme_id": "community-hub-www-hackerrank-com-campus-ambassador-program-c72310",
+    "programme_name": "HackerRank Student Ambassador",
+    "organizer": "hackerrank.com",
+    "official_url": "https://www.hackerrank.com/campus-ambassador-program",
+    "allowed_path_hints": [
+      "campus-ambassador-program"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-hashicorp-com-ambassadors-87d7d3",
+    "programme_id": "community-hub-www-hashicorp-com-ambassadors-87d7d3",
+    "programme_name": "HashiCorp Ambassadors",
+    "organizer": "hashicorp.com",
+    "official_url": "https://www.hashicorp.com/ambassadors",
+    "allowed_path_hints": [
+      "ambassadors"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-intel-com-content-www-749b89",
+    "programme_id": "community-hub-www-intel-com-content-www-749b89",
+    "programme_name": "Intel® Student Ambassador Programs",
+    "organizer": "intel.com",
+    "official_url": "https://www.intel.com/content/www/us/en/developer/community/ambassadors.html",
+    "allowed_path_hints": [
+      "content/www/us/en/developer/community/ambassadors.html"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-interviewbit-com-pages-campus-ambassador-8474ef",
+    "programme_id": "community-hub-www-interviewbit-com-pages-campus-ambassador-8474ef",
+    "programme_name": "InterviewBit Campus Ambassador",
+    "organizer": "interviewbit.com",
+    "official_url": "https://www.interviewbit.com/pages/campus-ambassador",
+    "allowed_path_hints": [
+      "pages/campus-ambassador"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-ionic-io-developer-experts-38b8bd",
+    "programme_id": "community-hub-ionic-io-developer-experts-38b8bd",
+    "programme_name": "Ionic Developer Expert",
+    "organizer": "ionic.io",
+    "official_url": "https://ionic.io/developer-experts",
+    "allowed_path_hints": [
+      "developer-experts"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-jetbrains-com-education-programs-2eb9b3",
+    "programme_id": "community-hub-www-jetbrains-com-education-programs-2eb9b3",
+    "programme_name": "Jet Brains Campus Ambassador",
+    "organizer": "jetbrains.com",
+    "official_url": "https://www.jetbrains.com/education/programs",
+    "allowed_path_hints": [
+      "education/programs"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-kiro-dev-ambassadors-ea8f6f",
+    "programme_id": "community-hub-kiro-dev-ambassadors-ea8f6f",
+    "programme_name": "Kiro Ambassadors",
+    "organizer": "kiro.dev",
+    "official_url": "https://kiro.dev/ambassadors",
+    "allowed_path_hints": [
+      "ambassadors"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-konghq-com-community-kong-champions-744720",
+    "programme_id": "community-hub-konghq-com-community-kong-champions-744720",
+    "programme_name": "Kong Champions",
+    "organizer": "konghq.com",
+    "official_url": "https://konghq.com/community/kong-champions",
+    "allowed_path_hints": [
+      "community/kong-champions"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-mongodb-com-community-forums-445268",
+    "programme_id": "community-hub-www-mongodb-com-community-forums-445268",
+    "programme_name": "MongoDB support",
+    "organizer": "mongodb.com",
+    "official_url": "https://www.mongodb.com/community/forums/c/academia/students/42",
+    "allowed_path_hints": [
+      "community/forums/c/academia/students/42"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-10-10T08:37:53Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-mozilla-teachable-com-p-mozilla-club-training-2decb7",
+    "programme_id": "community-hub-mozilla-teachable-com-p-mozilla-club-training-2decb7",
+    "programme_name": "Mozilla Club Captain",
+    "organizer": "mozilla.teachable.com",
+    "official_url": "https://mozilla.teachable.com/p/mozilla-club-training",
+    "allowed_path_hints": [
+      "p/mozilla-club-training"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-producthunt-com-posts-awesome-campus-ambassadors-bfb38b",
+    "programme_id": "community-hub-www-producthunt-com-posts-awesome-campus-ambassadors-bfb38b",
+    "programme_name": "Product Hunt",
+    "organizer": "producthunt.com",
+    "official_url": "https://www.producthunt.com/posts/awesome-campus-ambassadors",
+    "allowed_path_hints": [
+      "posts/awesome-campus-ambassadors"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-www-sheplusplus-com-ambassadors-699d2f",
+    "programme_id": "community-hub-www-sheplusplus-com-ambassadors-699d2f",
+    "programme_name": "She++ Campus Ambassador",
+    "organizer": "sheplusplus.com",
+    "official_url": "http://www.sheplusplus.com/ambassadors",
+    "allowed_path_hints": [
+      "ambassadors"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-studentambassadors-microsoft-com-eb4aa6",
+    "programme_id": "community-hub-studentambassadors-microsoft-com-eb4aa6",
+    "programme_name": "Microsoft Learn Student Ambassador",
+    "organizer": "studentambassadors.microsoft.com",
+    "official_url": "https://studentambassadors.microsoft.com/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  },
+  {
+    "source_id": "hub-community-wiki-hyperledger-org-community-ambassador-543857",
+    "programme_id": "community-hub-wiki-hyperledger-org-community-ambassador-543857",
+    "programme_name": "Hyperledger Ambassador",
+    "organizer": "wiki.hyperledger.org",
+    "official_url": "https://wiki.hyperledger.org/community/ambassador",
+    "allowed_path_hints": [
+      "community/ambassador"
+    ],
+    "check_cadence": "monthly",
+    "first_seen": "2026-12-19T08:05:48Z",
+    "last_seen": "2026-12-19T08:05:48Z"
+  }
 ]
