@@ -1505,6 +1505,44 @@
    "brand": "IUCAA",
    "enabled": false,
    "note": "Disabled pending 2026-12-19: test from CI (probe-pages.yml with engine/data/operations/probe/round3_unreachable.json); unreachable from the sandbox (TLS failure)."
+  },
+  {
+   "id": "research-ireland-funding",
+   "organiser": "Research Ireland",
+   "category": "fellowships",
+   "route": "by_name",
+   "region": "Europe",
+   "listing": {
+    "urls": [
+     "https://research.ie/funding/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://research\\.ie)?/funding/[a-z0-9-]+/)(?:\\?f=)?\"",
+   "url_skip": "ppi-network|european-social-survey|dariah|hera/|chist-era|coalesce|ukrainian|sfi-irc-pathway|advanced-ircla|/ircla/|national-|infrastructure|eligible-higher|ulysses",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "Research Ireland",
+   "university": false
+  },
+  {
+   "id": "asa-grants-fellowships",
+   "organiser": "American Sociological Association",
+   "category": "grants",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.asanet.org/academic-professional-resources/asa-grants-and-fellowships/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.asanet\\.org)?/academic-professional-resources/asa-grants-and-fellowships/[a-z0-9-]+/)\"",
+   "url_skip": "recipients|current-fellows|former|teaching-enhancement|sorokin|community-action",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "ASA"
   }
  ]
 }
