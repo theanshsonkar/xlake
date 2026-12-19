@@ -398,6 +398,22 @@
    "state": "named",
    "url": "https://www.americorps.gov/"
   },
+  "ametsoc.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 2000,
+    "rejected": {
+     "https://www.ametsoc.org/sites/ams/images/favicon.ico": "small_16"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.ametsoc.org/themes/ametsoc-new/images/AMSlogoC-web.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.ametsoc.org/ams/"
+  },
   "amgenscholars.berkeley.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -763,6 +779,21 @@
    "state": "named",
    "url": "https://bharatdigital.org/"
   },
+  "bhumi.ngo": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 76,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://framerusercontent.com/images/iEWVrMlbeekRFXVM24hEvbJMk.png"
+   },
+   "name": "Bhumi",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.bhumi.ngo/"
+  },
   "bifonds.de": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -920,6 +951,19 @@
    "state": "no_name",
    "url": "https://www.bwfund.org/"
   },
+  "ca.gov": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 192,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ca.gov/images/ca-gov-organization-logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.ca.gov/"
+  },
   "cais-research.de": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -935,6 +979,32 @@
    "state": "named",
    "url": "https://cais-research.de/"
   },
+  "caltech.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 220,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.caltech.edu/static/core/img/apple-touch-icon.png?v=7.17.5"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.caltech.edu/"
+  },
+  "cam.ac.uk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.cam.ac.uk/themes/custom/fresh/images/interface/cambridge_university2.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.cam.ac.uk/"
+  },
   "cancer.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -949,6 +1019,16 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.cancer.org/"
+  },
+  "candidats.io": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://candidats.io/"
   },
   "canonfoundation.org": {
    "fail_count": 1,
@@ -2268,6 +2348,19 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://fulbright.org.nz/"
+  },
+  "fulbrightonline.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://us.fulbrightonline.org/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://us.fulbrightonline.org/"
   },
   "fytgs.hkust.edu.hk": {
    "checked_at": "2026-12-19",
@@ -3589,6 +3682,21 @@
    "state": "named",
    "url": "https://www.janestreet.com:443/"
   },
+  "jetprogramusa.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 3200,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://jetprogramusa.org/wp-content/uploads/2019/03/logo@2x.png"
+   },
+   "name": "JET Program USA",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://jetprogramusa.org/"
+  },
   "jgu.edu.in": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3606,6 +3714,24 @@
    "source": "home_title",
    "state": "named",
    "url": "https://jgu.edu.in/"
+  },
+  "jpmorgan.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 153,
+    "rejected": {
+     "https://www.jpmorgan.com/etc.clientlibs/cws/clientlibs/clientlib-base/resources/jpm/images/jpm-favicon-57.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.jpmorgan.com/etc.clientlibs/cws/clientlibs/clientlib-base/resources/jpm/images/jpm-favicon-152.png"
+   },
+   "name": "J.P. Morgan",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://www.jpmorgan.com/global"
   },
   "jsk.stanford.edu": {
    "checked_at": "2026-12-19",
@@ -3782,6 +3908,22 @@
    "state": "no_name",
    "url": "https://ksj.mit.edu/"
   },
+  "lalorfound.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://lalorfound.org/apple-touch-icon.png": "http_404",
+     "https://lalorfound.org/favicon.ico": "small_1"
+    },
+    "state": "none"
+   },
+   "name": "The Lalor Foundation",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://lalorfound.org/"
+  },
   "lamop.pantheonsorbonne.fr": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3882,6 +4024,19 @@
    "state": "fetch_failed",
    "url": "https://limeconnect.com/"
   },
+  "linkenergy.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 782,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://linkenergy.org/images/header.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://linkenergy.org/"
+  },
   "linksim.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3951,12 +4106,42 @@
    "state": "named",
    "url": "https://luddy.iu.edu/"
   },
+  "lung.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.lung.org/icons/custom/apple-touch-icon-152x152.png"
+   },
+   "name": "American Lung Association",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.lung.org/"
+  },
   "lwtsquad.com": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://lwtsquad.com/"
+  },
+  "lymphaticnetwork.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 279,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://lymphaticnetwork.org/assets/img/logo-responsive.png?v2"
+   },
+   "name": "Lymphedema & Lymphatic Disease Education, Research & Support",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://lymphaticnetwork.org/"
   },
   "mahaces.maharashtra.gov.in": {
    "checked_at": "2026-12-19",
@@ -4028,6 +4213,19 @@
    "state": "named",
    "url": "https://math.washington.edu/"
   },
+  "mathforamerica.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.mathforamerica.org/themes/custom/mfa2022/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.mathforamerica.org/"
+  },
   "matsprogram.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -4057,6 +4255,19 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.maxplanckschools.org/en/"
+  },
+  "members.shafr.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 113,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://members.shafr.org/assets/site/alt-logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://members.shafr.org/"
   },
   "mercator-kolleg.de": {
    "checked_at": "2026-12-19",
@@ -4128,6 +4339,13 @@
    "state": "no_name",
    "url": "https://www.mindscdt.southampton.ac.uk/"
   },
+  "minsocam.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://minsocam.org/"
+  },
   "mis.mpg.de": {
    "fail_count": 1,
    "last_attempt": "2026-12-19",
@@ -4187,6 +4405,21 @@
    "retry_after": "2026-12-20",
    "state": "fetch_failed",
    "url": "https://molgen.mpg.de/"
+  },
+  "morrisanimalfoundation.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1813,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.morrisanimalfoundation.org/sites/default/files/MAF-Vert-RGB_LB_0.png"
+   },
+   "name": "Morris Animal Foundation",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.morrisanimalfoundation.org/"
   },
   "mozillafoundation.org": {
    "checked_at": "2026-12-19",
@@ -4486,6 +4719,19 @@
    "state": "named",
    "url": "https://nextgen.team/"
   },
+  "ngwebsolutions.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nextgenwebsolutions.com/wp-content/uploads/Favicon-NextGen-300x300.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://nextgenwebsolutions.com/"
+  },
   "nias.knaw.nl": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -4654,6 +4900,21 @@
    "state": "named",
    "url": "https://www.ntu.edu.sg/"
   },
+  "nualumnae.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://nualumnae.org/logo.svg"
+   },
+   "name": "The Alumnae of Northwestern University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://nualumnae.org/"
+  },
   "nuffieldfoundation.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -4668,6 +4929,19 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.nuffieldfoundation.org/"
+  },
+  "nupip.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 239,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.nupip.org/wp-content/uploads/2016/11/cropped-Logos_PIP-logo_purple-lightnupurple.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.nupip.org/"
   },
   "nvidia.com": {
    "checked_at": "2026-12-18",
@@ -4690,6 +4964,19 @@
    "retry_after": "2026-12-20",
    "state": "fetch_failed",
    "url": "https://oge.mit.edu/"
+  },
+  "ogrants.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ogrants.org/public/apple-touch-icon-144-precomposed.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.ogrants.org/"
   },
   "okpromise.org": {
    "checked_at": "2026-12-18",
@@ -4793,6 +5080,19 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.optiver.com/"
+  },
+  "orau.gov": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://orise.orau.gov/assets/img/favicons/icon.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://orise.orau.gov/index.html"
   },
   "oregonstudentaid.gov": {
    "checked_at": "2026-12-18",
@@ -4973,6 +5273,21 @@
    "state": "named",
    "url": "https://www.pivotal-research.org/"
   },
+  "polytechnique.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.polytechnique.edu/themes/project/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "École polytechnique, école d'ingénieur",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.polytechnique.edu/"
+  },
   "ppiaprogram.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -4987,6 +5302,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.ppiaprogram.org/"
+  },
+  "praja.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 230,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://praja.org/client/images/logo.png"
+   },
+   "name": "PRAJA",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://praja.org/"
   },
   "presidentialinnovationfellows.gov": {
    "checked_at": "2026-12-19",
@@ -5114,6 +5444,21 @@
    "state": "fetch_failed",
    "url": "https://research.ibm.com/404?referrer=https%3A%2F%2Fresearcher.watson.ibm.com%2F"
   },
+  "robertorocca.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.robertorocca.org/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Roberto Rocca",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.robertorocca.org/es"
+  },
   "royalcommission1851.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -5181,6 +5526,19 @@
    "state": "fetch_failed",
    "url": "https://www.schev.edu/"
   },
+  "scholarship.moe.gov.tw": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.scholarship.moe.gov.tw/moe_front/images/apple-touch-icon-144-precomposed.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.scholarship.moe.gov.tw/"
+  },
   "science.anu.edu.au": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -5217,6 +5575,19 @@
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://servicenow.swoogo.com/"
+  },
+  "sfdhr.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 256,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.sf.gov/icon.ico"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.sf.gov/departments--human-resources"
   },
   "shastriinstitute.org": {
    "checked_at": "2026-12-18",
@@ -5277,6 +5648,13 @@
    "state": "no_name",
    "url": "https://simons.berkeley.edu/homepage"
   },
+  "siteprogram.wixsite.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://siteprogram.wixsite.com/"
+  },
   "sites.nationalacademies.org": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
@@ -5305,6 +5683,19 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.societyforscience.org/"
+  },
+  "soffenfund.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 345,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://soffenfund.org/themes/images/soffen.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://soffenfund.org/"
   },
   "sony.com": {
    "fail_count": 2,
@@ -5355,6 +5746,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.spencer.org/"
+  },
+  "srcd.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.srcd.org/themes/custom/srcd/images/favicons/apple-icon-180x180.png"
+   },
+   "name": "SRCD",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.srcd.org/"
   },
   "stemfellowships.org": {
    "checked_at": "2026-12-18",
@@ -5454,6 +5860,37 @@
    "state": "no_name",
    "url": "https://teep.studyintaiwan.org/"
   },
+  "thegenderlab.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://thegenderlab.org/apple-touch-icon.png": "http_404",
+     "https://thegenderlab.org/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "The Gender Lab",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://thegenderlab.org/"
+  },
+  "thrasherresearch.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 512,
+    "source": "manifest",
+    "state": "crisp",
+    "url": "https://www.thrasherresearch.org/static/images/logo-512.png"
+   },
+   "name": "Thrasher Research",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.thrasherresearch.org/"
+  },
   "treasury.nh.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -5502,6 +5939,21 @@
    "state": "no_name",
    "url": "https://uhcc.hawaii.edu/"
   },
+  "ummeed.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://ummeed.org/assets/images/logo.svg"
+   },
+   "name": "Ummeed",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ummeed.org/"
+  },
   "uramscholarship.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -5514,6 +5966,24 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.bcgame-online-betting.com/"
+  },
+  "urbanfellows.iihs.co.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "rejected": {
+     "https://urbanfellows.iihs.co.in/": "too_large"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://urbanfellows.iihs.co.in/wp-content/uploads/2025/04/cropped-cropped-IIHS_logo-1-180x180.png"
+   },
+   "name": "Indian Institute for Human Settlements",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://urbanfellows.iihs.co.in/"
   },
   "usief.org.in": {
    "checked_at": "2026-12-19",
@@ -5528,12 +5998,40 @@
    "state": "no_name",
    "url": "https://usief.org.in/"
   },
+  "usta-austria.at": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.fulbright.at/typo3conf/ext/siteconfig/Resources/Public/Images/favicon/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.fulbright.at/programs/in-austria/teaching-assistants/grant-details/us-teaching-assistant-program"
+  },
   "vpuesubmit.stanford.edu": {
    "fail_count": 1,
    "last_attempt": "2026-12-18",
    "retry_after": "2027-01-17",
    "state": "robots_blocked",
    "url": "https://vpuesubmit.stanford.edu/"
+  },
+  "vrg.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 517,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.vrg.org/img/VRG.png"
+   },
+   "name": "The Vegetarian Resource Group (VRG)",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.vrg.org/"
   },
   "warwick.ac.uk": {
    "checked_at": "2026-12-19",
@@ -5565,6 +6063,19 @@
    "state": "named",
    "url": "https://web.iitd.ac.in/"
   },
+  "welderwildlife.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://welderwildlife.org/wp-content/uploads/2023/01/cropped-brand-black.jpg?w=180"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://welderwildlife.org/"
+  },
   "wiki.gnome.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -5592,6 +6103,21 @@
    "state": "named",
    "url": "https://www.wku.edu/"
   },
+  "womendeliver.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 800,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://womendeliver.org/wp-content/uploads/2016/04/wd-logo.jpg"
+   },
+   "name": "Women Deliver",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://womendeliver.org/"
+  },
   "www2.daad.de": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
@@ -5611,6 +6137,34 @@
    "retry_after": "2027-02-17",
    "state": "no_name",
    "url": "https://yenchingacademy.pku.edu.cn/"
+  },
+  "yesfoundation.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1290,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.yesfoundation.in/images/celebrating-10-years-web.jpg"
+   },
+   "name": "Yes Foundation",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.yesfoundation.in/"
+  },
+  "zonta.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 260,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://zonta.org/images/online/home/emblem.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://zonta.org/"
   }
  },
  "version": 1
