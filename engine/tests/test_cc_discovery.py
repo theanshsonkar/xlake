@@ -274,3 +274,57 @@ class PipelineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _uni_page(title, body):
+    return ("<html><head><title>{} | Example University</title></head><body><main><h1>{}</h1><p>{}</p></main>"
+            "</body></html>").format(title, title, body)
+
+
+class QueueOrderTests(unittest.TestCase):
+    def test_internship_and_research_first_then_us_then_shape(self):
+        pending = [{"url": "https://a.edu/x/scholarship", "c": "scholarships"},
+                   {"url": "https://b.ac.uk/summer-research", "c": "research"},
+                   {"url": "https://c.edu/undergraduate-research", "c": "research"},
+                   {"url": "https://d.edu/summer-research", "c": "research"},
+                   {"url": "https://e.edu/internship-program", "c": "internship_programmes"},
+                   {"url": "https://f.edu/fellowship", "c": "fellowships"}]
+        order = [p["url"] for p in cc.take_pending({"pending": pending}, 6)]
+        self.assertEqual(order, ["https://e.edu/internship-program", "https://d.edu/summer-research",
+                                 "https://c.edu/undergraduate-research", "https://b.ac.uk/summer-research",
+                                 "https://a.edu/x/scholarship", "https://f.edu/fellowship"])
+
+    def test_paused_category_is_never_taken(self):
+        pending = [{"url": "https://a.edu/student-ambassadors", "c": "community"}]
+        self.assertEqual(cc.take_pending({"pending": pending}, 5), [])
+
+
+class ScopeSeedTests(unittest.TestCase):
+    def test_seed_carries_scope(self):
+        seed = cc.seed_for("https://x.edu/s", "Brenneman Math Scholarship", "scholarships", "X University", "US",
+                           "C", "2026-12-19", scope="institution_entrants")
+        self.assertEqual(seed["scope"], "institution_entrants")
+        seed = cc.seed_for("https://cs.x.edu/reu", "REU Site in Robotics", "research", "X University", "US",
+                           "C", "2026-12-19", scope="anything")
+        self.assertEqual(seed["scope"], "open")
+
+    def test_judge_on_university_pages(self):
+        from pipeline import cc_discovery as p
+        entrants = _uni_page("Brenneman Math Scholarship", "Prospective students with an interest in math are "
+                             "encouraged to apply. One incoming math major receives $1,500. Applications are due "
+                             "April 1, 2027. Apply for this scholarship now.")
+        ok, why, _name, _org, scope = p.judge(entrants, "https://www.x.edu/math/scholarship", "", "scholarships",
+                                              TODAY)
+        self.assertEqual((ok, why, scope), (True, "admitted", "institution_entrants"))
+        own = _uni_page("Summer Undergraduate Research Program", "The program provides summer research training "
+                        "for Example undergraduates. Students apply by the deadline of March 1, 2027.")
+        ok, why, *_ = p.judge(own, "https://www.example.edu/summer-research-program", "", "research", TODAY)
+        self.assertEqual((ok, why), (False, "audience_members"))
+        silent = _uni_page("Summer Undergraduate Research Program", "Undergraduate students work with faculty. "
+                           "The application deadline is March 1, 2027.")
+        ok, why, *_ = p.judge(silent, "https://www.x.edu/summer-research-program", "", "research", TODAY)
+        self.assertEqual((ok, why), (False, "audience_unknown"))
+        listing = _uni_page("Mathematics Department Scholarships", "Prospective students apply by March 1, 2027 "
+                            "for these scholarships. Eligibility applies.")
+        ok, why, *_ = p.judge(listing, "https://www.x.edu/math/scholarships", "", "scholarships", TODAY)
+        self.assertEqual((ok, why), (False, "list_page"))

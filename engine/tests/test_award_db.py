@@ -34,6 +34,12 @@ def verdict(body, name="Example Scholarship"):
     return ad.incoming_verdict(name, body)
 
 
+class ScopeTests(unittest.TestCase):
+    def test_award_seed_is_for_institution_entrants(self):
+        seed = ad.award_seed(ENTRY, "https://awards.example.edu/awards/entrance-award", "Entrance Award")
+        self.assertEqual(seed["scope"], "institution_entrants")
+
+
 class RegistryTests(unittest.TestCase):
     def test_the_shipped_registry_is_valid(self):
         with open(run_mod.AWARD_REGISTRY_PATH, encoding="utf-8") as handle:

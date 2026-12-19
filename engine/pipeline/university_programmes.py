@@ -41,6 +41,7 @@ ENGINE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ENGINE_ROOT not in sys.path:
     sys.path.insert(0, ENGINE_ROOT)
 
+from core import audience as programme_audience  # noqa: E402
 from core import robots  # noqa: E402
 from core import ror  # noqa: E402
 from core import university_programmes as up  # noqa: E402
@@ -145,7 +146,8 @@ def known_url_keys(seeds_dir: str) -> Set[str]:
     return keys
 
 
-def seed_for(org: Dict[str, Any], url: str, name: str, category: str, now: str) -> Optional[Dict[str, Any]]:
+def seed_for(org: Dict[str, Any], url: str, name: str, category: str, now: str,
+             scope: str = programme_audience.SCOPE_OPEN) -> Optional[Dict[str, Any]]:
     if _merge_seed_filter_reason(category, name, url):
         return None
     p = urllib.parse.urlsplit(url)
@@ -164,6 +166,7 @@ def seed_for(org: Dict[str, Any], url: str, name: str, category: str, now: str) 
         "source_kind": "official",
         "discovered_from": "ror:{}".format(org.get("ror", "")),
         "first_seen": now,
+        "scope": programme_audience.normalise_scope(scope),
     }
 
 
@@ -242,7 +245,7 @@ def scan_host(org: Dict[str, Any], reader: PoliteReader, known: Set[str], per_ho
         if name_key in names:
             rejects["same_name"] += 1
             continue
-        seed = seed_for(org, url, verdict["name"], verdict["category"], now)
+        seed = seed_for(org, url, verdict["name"], verdict["category"], now, verdict.get("scope", ""))
         if not seed:
             rejects["seed_filter"] += 1
             continue

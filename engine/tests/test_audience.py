@@ -181,5 +181,13 @@ class OrderTests(unittest.TestCase):
         self.assertEqual(A.HIDDEN, {A.FACULTY, A.ORGANISATION})
 
 
+class ScopeTests(unittest.TestCase):
+    def test_scope_defaults_to_open(self):
+        self.assertEqual(A.scope_of({}), A.SCOPE_OPEN)
+        self.assertEqual(A.scope_of({"scope": "institution_entrants"}), A.SCOPE_INSTITUTION_ENTRANTS)
+        self.assertEqual(A.normalise_scope("something else"), A.SCOPE_OPEN)
+        self.assertEqual(A.SCOPES, (A.SCOPE_OPEN, A.SCOPE_INSTITUTION_ENTRANTS))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -39,6 +39,7 @@ ENGINE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ENGINE_ROOT not in sys.path:
     sys.path.insert(0, ENGINE_ROOT)
 
+from core import audience as programme_audience  # noqa: E402
 from core import cc_discovery as cc  # noqa: E402
 from core import discovery, robots  # noqa: E402
 from core import university_programmes as up  # noqa: E402
@@ -227,36 +228,48 @@ def scan(cache: Dict[str, Any], crawl: str, blocks: List[Tuple[str, str, int, in
 
 # --------------------------------------------------------------------------- page verdict
 def judge(html: str, url: str, final_url: str, category: str,
-          today: Optional[date] = None) -> Tuple[bool, str, str, str]:
-    """(admitted, reason, name, organiser) for one fetched page. Every gate is a shared one: the hub admission gate
-    (``hub_seeds.admit_candidate``, which applies the audience rule ``core.audience``) and the university crawler's
-    redirect, name, content and audience rules (``core.university_programmes``). Programmes in every field are
-    admitted; the tech signal is ``tech_ok`` (``verify``)."""
+          today: Optional[date] = None) -> Tuple[bool, str, str, str, str]:
+    """(admitted, reason, name, organiser, scope) for one fetched page. Every gate is a shared one: the hub admission
+    gate (``hub_seeds.admit_candidate``, which applies the audience rule ``core.audience``) and the university
+    crawler's redirect, name, content, scope and list rules (``core.university_programmes``). Programmes in every
+    field are admitted; the tech signal is ``tech_ok`` (``verify``). ``scope`` is the seed's
+    (``core.audience.SCOPES``): ``institution_entrants`` for a university page open only to people joining that
+    university, else ``open``."""
     from categories import hub_seeds
     ok, reason, admit_name = hub_seeds.admit_candidate(html, url, category, effective_url=final_url)
     if not ok:
-        return False, reason, "", ""
+        return False, reason, "", "", ""
     host = cc.host_of(url)
     if final_url and cc.url_key(final_url) != cc.url_key(url):
         why = up.url_reason(final_url, host, "x scholarship")
         if why and why != "no_programme_word":
-            return False, "redirect_" + why, "", ""
+            return False, "redirect_" + why, "", "", ""
     fields = hub_seeds._admission_page_fields(html)
     page = up.parse_page(html)
     organiser = cc.organiser_name(fields.title, fields.og_site_name, final_url or url)
     name, why = cc.page_name(page["title"], page["h1"], organiser, admit_name, category)
     if why:
-        return False, why, "", ""
+        return False, why, "", "", ""
     content = up.content_verdict(page["main"], today)
     if content["reason"]:
-        return False, content["reason"], "", ""
+        return False, content["reason"], "", "", ""
+    if category == "research" and not cc.RESEARCH_WORD.search(name + " " + page["main"]):
+        return False, "no_research_word", "", "", ""  # a "visiting student" registrar page is not research
+    if category in cc.LIST_CATEGORIES:
+        why = up.list_reason(name, page["main"], organiser)
+        if why:
+            return False, why, "", "", ""
+    scope = programme_audience.SCOPE_OPEN
     if up.is_academic(url):
-        # On a university site an internal cue (current students only, nomination) always vetoes; scholarships and
-        # fellowships there must also name an external audience (most are awards for the university's own students).
-        kind, _quote = up.audience(page["main"], organiser)
-        if up.audience_vetoes(kind, category):
-            return False, "audience_" + kind, "", ""
-    return True, "admitted", name, organiser
+        # A university page with no curated list behind it must show who outside the university may apply: an
+        # internal or members cue vetoes; every category needs an open scope or (not community) the university's
+        # own entrants, kept as the seed's scope.
+        kind, _quote = up.scope(page["main"], organiser, host, name)
+        if up.audience_vetoes(kind, category, up.CC_AUDIENCE_CATEGORIES):
+            return False, "audience_" + kind, "", "", ""
+        if kind == programme_audience.SCOPE_INSTITUTION_ENTRANTS:
+            scope = kind
+    return True, "admitted", name, organiser, scope
 
 
 def page_is_tech(html: str, url: str, name: str) -> bool:
@@ -297,16 +310,16 @@ def verify(cache: Dict[str, Any], crawl: str, reader: PoliteReader, max_fetches:
             reasons["robots"] += 1
             cc.record(cache, url, "reject", "robots", cat, today)
             continue
-        ok, why, name, organiser = judge(html, url, final, cat, today)
+        ok, why, name, organiser, scope = judge(html, url, final, cat, today)
         if ok and cc.known_programme(name, known_names or ()):
             ok, why = False, "known_programme"
         seed = cc.seed_for(url, name, cat, organiser, region_for(url), crawl, today.isoformat(),
-                           tech_ok=page_is_tech(html, url, name)) if ok else None
+                           tech_ok=page_is_tech(html, url, name), scope=scope) if ok else None
         if ok and seed is None:
             ok, why = False, "seed_filter"
         reasons[why] += 1
         cc.record(cache, url, "admit" if ok else "reject", why, cat, today)
-        audit.append({"url": url, "category": cat, "verdict": why, "name": name})
+        audit.append({"url": url, "category": cat, "verdict": why, "name": name, "scope": scope if ok else ""})
         if seed:
             seeds.append(seed)
     cache["pending"] = [p for p in cache["pending"] if cc.url_key(p["url"]) not in picked_keys] + kept
@@ -332,7 +345,7 @@ def append_seeds(seeds_dir: str, seeds: List[Dict[str, Any]]) -> Dict[str, int]:
 
 # --------------------------------------------------------------------------- run
 def run(category: str = "all", max_fetches: int = 600, max_index_requests: int = 160, per_host: int = 4,
-        targets: Optional[List[str]] = None, dry_run: bool = False, samples: int = 15,
+        targets: Optional[List[str]] = None, dry_run: bool = False, samples: int = 100,
         cache_path: str = CACHE_PATH, seeds_dir: str = SEEDS_DIR, today: Optional[date] = None,
         get: GetRange = http_range, fetch: Optional[Callable] = None, sleep: Callable[[float], None] = time.sleep,
         out: Callable[[str], None] = print) -> Dict[str, Any]:
@@ -375,11 +388,16 @@ def run(category: str = "all", max_fetches: int = 600, max_index_requests: int =
     out("cc_discovery judged={} admitted={} admit_rate={:.1%} verdicts {}".format(
         judged, admitted, admitted / judged if judged else 0.0,
         " ".join("{}={}".format(k, v) for k, v in reasons.most_common())))
-    out("cc_discovery seeds " + " ".join("{}={}".format(k, v) for k, v in sorted(
-        Counter(s["programme_id"].split("-cc-", 1)[0] for s in seeds).items())))
+    by_cat = Counter(s["programme_id"].split("-cc-", 1)[0] for s in seeds)
+    entrants = Counter(s["programme_id"].split("-cc-", 1)[0] for s in seeds
+                       if s.get("scope") == programme_audience.SCOPE_INSTITUTION_ENTRANTS)
+    out("cc_discovery seeds " + " ".join("{}={}(institution_entrants={})".format(k, v, entrants.get(k, 0))
+                                         for k, v in sorted(by_cat.items())))
+    out("cc_discovery admitted (first {} of {}): [category/scope] name | url".format(min(len(seeds), samples),
+                                                                                    len(seeds)))
     for seed in seeds[:samples]:
-        out("  + [{}] {} | {}".format(seed["programme_id"].split("-cc-", 1)[0], seed["programme_name"],
-                                      seed["official_url"]))
+        out("  + [{}/{}] {} | {}".format(seed["programme_id"].split("-cc-", 1)[0], seed.get("scope", "open"),
+                                         seed["programme_name"], seed["official_url"]))
     added: Dict[str, int] = {}
     if not dry_run:
         added = append_seeds(seeds_dir, seeds)
@@ -395,7 +413,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--max-index-requests", type=int, default=160)
     ap.add_argument("--per-host", type=int, default=4)
     ap.add_argument("--targets", default="", help="comma-separated domains or suffixes (default: all)")
-    ap.add_argument("--samples", type=int, default=15)
+    ap.add_argument("--samples", type=int, default=100, help="admitted pages printed in the run log")
     ap.add_argument("--audit", default="", help="write every verdict to this JSON file")
     ap.add_argument("--dry-run", action="store_true", help="read and report, write nothing")
     a = ap.parse_args(argv)

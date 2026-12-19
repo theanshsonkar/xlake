@@ -34,7 +34,7 @@ import zlib
 from datetime import date, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from core import org_names, seed_filters
+from core import audience, org_names, seed_filters
 from core import university_programmes as up
 
 SEED_ORIGIN = "common_crawl"
@@ -170,6 +170,10 @@ ROUTES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
     ("scholarships", re.compile(r"scholarships?(?:$|[/_.-])", re.I)),
 )
 CATEGORIES = tuple(name for name, _rx in ROUTES)
+# Categories whose pages must be one programme, not a list of a unit's awards (``university_programmes.list_reason``).
+LIST_CATEGORIES = ("scholarships", "fellowships")
+# A research programme page says research (its route may come from "visiting-student" alone).
+RESEARCH_WORD = re.compile(r"\bresearch", re.I)
 # A tech word in the host labels or the path tokens (whole tokens, so "ai" never matches "aid"). Words common in
 # other slugs ("security" in food security, "it", "vision", "digital") are left out.
 TECH_TOKENS = frozenset("""
@@ -345,9 +349,10 @@ def organiser_name(title: str, site_name: str, url: str) -> str:
 
 
 def seed_for(url: str, name: str, category: str, organiser: str, region: str, crawl: str,
-             today: str, tech_ok: bool = False) -> Optional[Dict[str, Any]]:
+             today: str, tech_ok: bool = False, scope: str = audience.SCOPE_OPEN) -> Optional[Dict[str, Any]]:
     """The generated seed of an admitted page, or None when the durable seed filters reject its name or link.
-    ``tech_ok``: the page passed the tech signal (``tech_reason``), weak evidence for ``core.tech_field``."""
+    ``tech_ok``: the page passed the tech signal (``tech_reason``), weak evidence for ``core.tech_field``.
+    ``scope``: who may apply (``core.audience.SCOPES``; ``institution_entrants`` for a university's own entrants)."""
     name = seed_filters._clean_seed_name(name)[:140]
     if not name or seed_filters._merge_seed_filter_reason(category, name, url):
         return None
@@ -367,6 +372,7 @@ def seed_for(url: str, name: str, category: str, organiser: str, region: str, cr
         "source_kind": "official",
         "discovered_from": "common_crawl:" + crawl,
         "first_seen": today,
+        "scope": audience.normalise_scope(scope),
         **({"tech_ok": True} if tech_ok else {}),
     }
 
@@ -431,18 +437,39 @@ def add_pending(cache: Dict[str, Any], candidates: Iterable[Tuple[str, str]], kn
     return added
 
 
+# Queue order: categories whose university pages most often pass the scope rule first; within a category, pages
+# whose path names a programme shape (internship program, high school, summer, international, visiting) and US
+# hosts (*.edu) come first.
+QUEUE_CATEGORY_ORDER = ("internship_programmes", "research", "scholarships", "fellowships", "community")
+QUEUE_SHAPE = re.compile(r"internship-?program|high-?school|research-?program|summer|international|visiting", re.I)
+# Categories Common Crawl discovery does not judge (their pages stay queued): community pages on university sites
+# are campus roles (ambassadors, clubs) for the university's own students; they stay queued until a rule for them exists.
+PAUSED_CATEGORIES = frozenset({"community"})
+
+
+def queue_key(item: Dict[str, Any]) -> Tuple[int, int, int, int]:
+    """Sort key of a queued page: category (``QUEUE_CATEGORY_ORDER``), US host, URL shape (``QUEUE_SHAPE``), tech."""
+    url, category = item["url"], item.get("c", "")
+    rank = QUEUE_CATEGORY_ORDER.index(category) if category in QUEUE_CATEGORY_ORDER else len(QUEUE_CATEGORY_ORDER)
+    path = urllib.parse.urlsplit(url).path
+    return (rank, 0 if host_of(url).endswith(".edu") else 1, 0 if QUEUE_SHAPE.search(path) else 1,
+            0 if has_tech_word(url) else 1)
+
+
 def take_pending(cache: Dict[str, Any], limit: int) -> List[Dict[str, Any]]:
     """The next ``limit`` queued candidates, spread over hosts (one per host per round, so a run never spends its
-    fetch budget on one site). Tech pages first (tech is ranked first everywhere): within a host, and hosts with a
-    tech page before the others in each round."""
+    fetch budget on one site), best first by ``queue_key``: within a host, and hosts by their best page in each
+    round. Pages of ``PAUSED_CATEGORIES`` are never taken."""
     by_host: Dict[str, List[Dict[str, Any]]] = {}
     for item in cache["pending"]:
+        if item.get("c") in PAUSED_CATEGORIES:
+            continue
         by_host.setdefault(host_of(item["url"]), []).append(item)
     for items in by_host.values():
-        items.sort(key=lambda p: not has_tech_word(p["url"]))  # stable: queue order kept within each group
+        items.sort(key=queue_key)  # stable: queue order kept among equals
     picked: List[Dict[str, Any]] = []
     while len(picked) < limit and by_host:
-        for host in sorted(by_host, key=lambda h: (not has_tech_word(by_host[h][0]["url"]), h)):
+        for host in sorted(by_host, key=lambda h: (queue_key(by_host[h][0]), h)):
             if len(picked) >= limit:
                 break
             picked.append(by_host[host].pop(0))

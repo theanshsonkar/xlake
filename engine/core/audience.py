@@ -72,6 +72,30 @@ class Verdict(NamedTuple):
         return self.kind in RANKED_LAST or bool(self.experience)
 
 
+# --------------------------------------------------------------------------- scope (which institution's people)
+# A second axis next to ``kind``: who may apply in terms of institutions. One field on a seed and its lake row:
+#   ``open``                  not restricted to people joining one institution (the default when a seed or row
+#                             carries no ``scope``).
+#   ``institution_entrants``  only people joining the host institution: an entrance scholarship or fellowship for
+#                             that university's prospective / incoming / admitted students (university award
+#                             databases, and university pages whose only applicant cue is admission there).
+# Awards for an institution's current students are never seeds (``university_programmes.scope`` "members" /
+# "internal"). Readers that serve, rank or count by scope read it through ``scope_of``.
+SCOPE_OPEN = "open"
+SCOPE_INSTITUTION_ENTRANTS = "institution_entrants"
+SCOPES = (SCOPE_OPEN, SCOPE_INSTITUTION_ENTRANTS)
+
+
+def normalise_scope(value: object) -> str:
+    """A ``SCOPES`` value (anything else is ``open``)."""
+    return value if value in SCOPES else SCOPE_OPEN
+
+
+def scope_of(record: Dict[str, Any]) -> str:
+    """A seed's or row's scope (``open`` when it carries none)."""
+    return normalise_scope(record.get("scope"))
+
+
 def norm(value: object) -> str:
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", str(value or ""))).strip()
 

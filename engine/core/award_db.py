@@ -493,6 +493,8 @@ def award_seed(entry: Dict[str, Any], url: str, name: str) -> Dict[str, Any]:
         "allowed_path_hints": [urlsplit(url).path.strip("/")], "check_cadence": "monthly",
         "region_hint": entry["region"], "seed_origin": SEED_ORIGIN, "source_kind": "official",
         "discovered_from": "award_database:{}".format(entry["id"]),
+        # kept awards are open to incoming students of this one institution (``incoming_verdict``)
+        "scope": audience.SCOPE_INSTITUTION_ENTRANTS,
     }
 
 

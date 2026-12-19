@@ -641,22 +641,40 @@ def admit_candidate(
     return True, "admitted", return_name
 
 
-def university_audience_reason(html: str, url: str, category: str) -> str:
-    """Why a directory seed on a university host (``university.is_academic``) is not served, or "". A list of
-    external awards that links another university's page mostly links that university's own funding: the shared
-    university audience rule (the programme hubs' and the Common Crawl discovery's) reads the page, and for
-    scholarships and fellowships it must name an external audience with no internal cue."""
+def university_scope(html: str, url: str, category: str) -> Tuple[str, str]:
+    """(reason, scope) for a directory seed on a university host (``university.is_academic``). A list of external
+    awards that links another university's page mostly links that university's own funding: the shared university
+    scope rule (the programme hubs', the university crawler's and the Common Crawl discovery's) reads the page. For
+    ``university.AUDIENCE_CATEGORIES`` it must show who outside the university may apply (scholarships and
+    fellowships: open, or the university's own entrants; community: open), never an internal or members cue, and a
+    scholarship or fellowship page must be one award, not a list of the unit's awards. ``reason`` is "" when kept;
+    ``scope`` is the seed's (``core.audience.SCOPES``)."""
     if not university.is_academic(url) or category not in university.AUDIENCE_CATEGORIES:
-        return ""
+        return "", audience.SCOPE_OPEN
     host = (urlparse.urlsplit(url).hostname or "").lower()
-    kind, _quote = university.audience(university.parse_page(html or "")["main"], host)
-    return "audience_" + kind if university.audience_vetoes(kind, category) else ""
+    page = university.parse_page(html or "")
+    name = university.programme_name(page["title"], page["h1"], host) or page["h1"] or page["title"]
+    kind, _quote = university.scope(page["main"], host, host, name)
+    if university.audience_vetoes(kind, category):
+        return "audience_" + kind, ""
+    if category in ("scholarships", "fellowships"):
+        why = university.list_reason(name, page["main"], host)
+        if why:
+            return why, ""
+    return "", (audience.SCOPE_INSTITUTION_ENTRANTS if kind == audience.SCOPE_INSTITUTION_ENTRANTS
+                else audience.SCOPE_OPEN)
+
+
+def university_audience_reason(html: str, url: str, category: str) -> str:
+    """Why a directory seed on a university host is not served, or "" (``university_scope``)."""
+    return university_scope(html, url, category)[0]
 
 
 def university_audience_gate(category: str, seeds: List[Dict], fetcher) -> Tuple[List[Dict], Dict[str, int]]:
-    """The seeds a directory run keeps after ``university_audience_reason``: a seed on a university host is read
-    once (the hub fetcher: robots, caps, per-host pacing) and kept only when its page names an external audience.
-    A failed or blocked read keeps nothing this run and decides nothing (an earlier seed stays in the registry)."""
+    """The seeds a directory run keeps after ``university_scope``: a seed on a university host is read once (the
+    hub fetcher: robots, caps, per-host pacing) and kept only when its page shows who outside the university may
+    apply; a kept one carries ``scope: institution_entrants`` when only the university's own entrants may. A failed
+    or blocked read keeps nothing this run and decides nothing (an earlier seed stays in the registry)."""
     kept: List[Dict] = []
     reasons: Dict[str, int] = {}
     for seed in seeds:
@@ -666,12 +684,14 @@ def university_audience_gate(category: str, seeds: List[Dict], fetcher) -> Tuple
             continue
         result = fetcher.fetch(url, {"Accept": "text/html"})
         status, _final, body, _error = _fetch_parts(result)
-        why = "university_page_unread" if (getattr(result, "state", "live") != "live" or status != 200 or not body) \
-            else university_audience_reason(body, url, category)
+        if getattr(result, "state", "live") != "live" or status != 200 or not body:
+            why, scope = "university_page_unread", ""
+        else:
+            why, scope = university_scope(body, url, category)
         if why:
             reasons[why] = reasons.get(why, 0) + 1
             continue
-        kept.append(seed)
+        kept.append(dict(seed, scope=scope) if scope == audience.SCOPE_INSTITUTION_ENTRANTS else seed)
     return kept, reasons
 
 
@@ -1276,6 +1296,8 @@ def merge_generated_seeds(
                 current["last_seen"] = run_at
                 if entry.get("tech_ok") is True:
                     current["tech_ok"] = True
+                if entry.get("scope"):
+                    current["scope"] = entry["scope"]  # the page's latest scope reading
             refreshed_count += 1
         else:
             current = dict(entry)

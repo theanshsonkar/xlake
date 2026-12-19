@@ -138,6 +138,16 @@ class FormalTokenTests(unittest.TestCase):
         rec, _obs = core.parse_programme(seed, html, datetime(2026, 10, 20, tzinfo=timezone.utc), config=CFG)
         self.assertEqual(rec["programme_status"], "rolling")
 
+    def test_entrants_scope_reaches_the_row(self):
+        html = "<html><body><h1>Merit Scholarship</h1><p>Scholarship applications are accepted on a rolling basis.</p><a href='/apply'>Apply</a></body></html>"
+        seed = {"source_id": "s", "programme_id": "s", "programme_name": "Merit Scholarship", "organizer": "O",
+                "official_url": "https://o.example/s", "allowed_path_hints": [], "check_cadence": "daily"}
+        when = datetime(2026, 10, 20, tzinfo=timezone.utc)
+        rec, _obs = core.parse_programme(dict(seed, scope="institution_entrants"), html, when, config=CFG)
+        self.assertEqual(rec["scope"], "institution_entrants")
+        rec, _obs = core.parse_programme(dict(seed, scope="open"), html, when, config=CFG)
+        self.assertNotIn("scope", rec)
+
 
 class RetireDedupeTests(unittest.TestCase):
     def test_stale_needs_confirmation_retired(self):

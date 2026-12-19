@@ -27,6 +27,7 @@ from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
 from core import apply_label, listed_page, read_state
+from core import audience as audience_rules
 from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
     APPLICANT_ACTION_TOKENS,
@@ -104,8 +105,9 @@ REQUIRED_SEED_FIELDS = (
     "allowed_path_hints", "check_cadence",
 )
 # Optional generated-seed fields that reach the collector (region_hint fills a row's region;
-# seed_origin records which generator wrote the seed, alternate_for the benchmark primary URL an alternate replaces).
-PASSTHROUGH_SEED_FIELDS = ("region_hint", "seed_origin", "alternate_for")
+# seed_origin records which generator wrote the seed, alternate_for the benchmark primary URL an alternate replaces,
+# scope who may apply in terms of institutions: ``core.audience.SCOPES``, absent = open).
+PASSTHROUGH_SEED_FIELDS = ("region_hint", "seed_origin", "alternate_for", "scope")
 
 
 def _finder_seeds_kept(stem: str, seeds: list, taken_urls: set) -> list:
@@ -897,6 +899,8 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
         record["source_kind"] = seed["source_kind"]
     if seed.get("tech_ok") is True:
         record["tech_ok"] = True  # its page passed the seed tech gate (core.tech_field: weak evidence only)
+    if seed.get("scope") == audience_rules.SCOPE_INSTITUTION_ENTRANTS:
+        record["scope"] = seed["scope"]  # only the host institution's entrants may apply
     if window:
         record["deadline_basis"] = window.get("basis") or ("applicant_deadline" if window.get("deadline_cue") else "application_window")
     else:

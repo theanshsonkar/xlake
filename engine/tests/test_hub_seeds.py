@@ -613,6 +613,35 @@ class HubSeedsTests(unittest.TestCase):
         self.assertEqual(len(kept), 5)
         self.assertEqual(reasons, {})
 
+    def test_university_gate_marks_entrants_and_refuses_members_lists_and_ambassadors(self):
+        from categories import hub_seeds as module
+
+        class Reader:
+            def __init__(self, pages):
+                self.pages = pages
+
+            def fetch(self, url, headers=None):
+                return FetchResult("live", status=200, final_url=url, body=self.pages[url])
+
+        page = "<main><h1>{}</h1><p>{}</p></main>".format
+        entrants = "https://www.example.edu/math/brenneman-scholarship"
+        members = "https://www.example.edu/eng/stem-scholars"
+        listing = "https://www.example.edu/math/scholarships"
+        ambassadors = "https://www.example.edu/student-ambassadors"
+        reader = Reader({
+            entrants: page("Brenneman Math Scholarship", "Incoming freshmen majoring in math may apply by March 1."),
+            members: page("STEM Scholars Award", "Current and incoming students may apply by March 1."),
+            listing: page("Mathematics Department Scholarships", "Prospective students may apply by March 1 for "
+                          "these awards."),
+            ambassadors: page("Student Ambassadors", "Students lead campus tours. Apply by March 1."),
+        })
+        kept, reasons = module.university_audience_gate(
+            "scholarships", [{"official_url": url} for url in (entrants, members, listing)], reader)
+        self.assertEqual(kept, [{"official_url": entrants, "scope": "institution_entrants"}])
+        self.assertEqual(reasons, {"audience_members": 1, "list_page": 1})
+        kept, reasons = module.university_audience_gate("community", [{"official_url": ambassadors}], reader)
+        self.assertEqual((kept, reasons), ([], {"audience_unknown": 1}))
+
     def test_directory_seed_takes_the_kind_its_name_names(self):
         from categories import hub_seeds as module
         self.assertEqual(module.kind_of("fellowships", "Critical Language Scholarship"), "scholarships")

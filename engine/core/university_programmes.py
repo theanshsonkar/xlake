@@ -173,18 +173,23 @@ CAMPUS_SEGMENTS = frozenset({
     "fellows", "scholars-directory", "honors", "honours", "prizes", "medals", "tuition-waiver", "employment",
     "work-study", "loans", "loan", "external-scholarships", "outside-scholarships", "external-awards",
     "external-funding", "other-scholarships", "scholarship-search", "search", "database", "list", "a-z",
+    # funding for the institution's own students going abroad (outbound study abroad), never an open programme
+    "financing-study-abroad", "education-abroad", "study-abroad-funding", "study-abroad-scholarships", "outbound",
 })
 CAMPUS_WORDS = re.compile(r"(?:^|[-_])(?:current|continuing|returning|alumni|donor|donors|giving|endowed|endowment|"
                           r"faculty|staff|employees?|residency|clinical|recipients?|awardees?|"
                           r"winners?|announce[ds]?|named|memorial-fund|stewardship|thank|external|outside|"
                           r"teaching|digital-scholarship|scholarly|commons|internal|nominat\w*|news|press|pressroom|wire|blogs?|"
-                          r"tax|taxation|taxinformation|glossary|contact|contact-us|disclosure|consumer-disclosure)(?:$|[-_])", re.I)
+                          r"tax|taxation|taxinformation|glossary|contact|contact-us|disclosure|consumer-disclosure|articles?)(?:$|[-_])", re.I)
 REPO_HOST_LABELS = frozenset({"scholarship", "scholarlycommons", "digitalcommons", "scholarworks", "repository",
                               "ir", "eprints", "dspace", "commons", "catalog", "catalogue", "bulletin", "news",
                               "alumni", "giving", "give", "library", "lib", "my", "portal", "intranet", "events",
                               "calendar", "magazine", "today", "stories", "jobs", "careers", "hr", "sso", "login",
                               "idp", "cas", "shibboleth", "webmail", "mail", "lms", "moodle", "canvas", "blackboard",
                               "athletics", "sports", "shop", "store", "medicine", "med", "hospital", "health",
+                              # fundraising, outbound study-abroad offices and unreleased copies of the site
+                              "advancement", "development", "studyabroad", "educationabroad", "abroad",
+                              "acquiadev", "dev", "staging", "stage", "test", "preview",
                               "clinicaltrials", "gme"})
 
 
@@ -275,7 +280,7 @@ PROGRAMME_NAME = re.compile(
     r"visiting (?:student|research(?:er)?)s?(?: research)? program(?:me)?s?|SURF|SRFP?|"
     r"research (?:training )?program(?:me)?s?)\b", re.I)
 BAD_NAME = re.compile(
-    r"\b(?:winners?|recipients?|awardees?|announce[ds]?|announcing|congratulat\w*|news|story|stories|alumni|"
+    r"\b(?:winners?|recipients?|awardees?|announce[ds]?|announcing|congratulat\w*|news|story|stories|alumni|complet(?:es?|ed)|"
     r"donors?|donate|donating|giving|give|endow\w*|establish(?:ed|ing)?|gift|stewardship|thank\w*|"
     r"faculty|staff|employees?|clinical|residency|residents?|teaching fellow\w*|"
     r"polic(?:y|ies)|reports?|minutes|committee|handbook|faqs?|frequently asked|terms and conditions|"
@@ -332,10 +337,10 @@ CLINICAL_NAME = re.compile(
     r"intensive care|emergency medicine|dermatolog\w*|psychiatr\w*|urolog\w*|nephrolog\w*|gastroenterolog\w*|"
     r"endocrinolog\w*|rheumatolog\w*|neurolog\w*|haematolog\w*|hematolog\w*|obstetric\w*|gyn(?:a)?ecolog\w*|"
     r"paediatric\w*|pediatric\w*|geriatric\w*|palliative|clinical|residency|endoscop\w*|laparoscop\w*)\b", re.I)
-GUIDE_NAME = re.compile(r"\b(?:tips?|how to|guide|guidance|writing|references?|referees?|preparing|steps?|"
+GUIDE_NAME = re.compile(r"\b(?:tips?|how to|guides?|guidance|writing|references?|referees?|preparing|steps?|"
                         r"checklist|eligibility|instructions|templates?|sample|essay|interview|calculator|"
                         r"finder|explorer|overview|introduction|welcome|contacts?|enquir\w*|apply now|applying|understanding|"
-                        r"glossary|terms|taxation|tax|nonresident alien|other|all|more|various|types of|deadlines?|key dates|"
+                        r"glossary|terms|taxation|tax|nonresident alien|other|all|more|various|types of|deadlines?|key dates|process|"
                         r"dates|timelines?|guidelines|regulations|rules|apply for|application process|criteria|application|apply|"
                         r"find|search|costs?|visas?|fees|information|portal|database|universe|resources)\b", re.I)
 
@@ -370,21 +375,58 @@ FUTURE_CONTEXT = re.compile(
     r"offer (?:of (?:admission|a place)|holders?)|(?:conditional|unconditional) offer|offer of place|"
     r"apply(?:ing)? (?:to study|for admission)|admission application|not (?:currently )?enrolled|"
     r"before (?:you|they) (?:arrive|enrol)|starting (?:your|their) (?:studies|degree|course))\b", re.I)
-EXTERNAL_CUES = [re.compile(p, re.I) for p in (
+# Who outside the institution may apply. Two kinds of cue, kept apart so a page's scope is one explicit value
+# (``scope``): ENTRANT_CUES name people joining THIS institution (prospective, incoming, admitted, offer holders,
+# applicants for admission: an entrance award is for the institution's own entrants); OPEN_CUES name people who stay
+# outside it (students of any or other institutions, visiting students, REU participants, from across the country).
+ENTRANT_CUES = [re.compile(p, re.I) for p in (
     r"\b(?:prospective|incoming|entering|newly[- ]admitted) " + _LEVEL +
     r"(?:students?|applicants?|candidates?|freshm[ae]n|first[- ]years?)\b",
+    # "applicants to the program" alone may be the award's own programme ("Not all applicants to the program will
+    # be selected"): a degree, a course or a named programme is what one is admitted to.
     r"\b(?:applicants?|candidates?) (?:for|to|who (?:have )?appl(?:y|ied) (?:for|to)) (?:admission|"
-    r"(?:a|an|the|our) (?:\w+ ){0,3}(?:degree|programme|program|course))",
+    r"(?:a|an|the|our) (?:\w+ ){0,3}(?:degree|course)|(?:a|an|the|our) (?:\w+ ){1,3}(?:programme|program))",
+    r"\b(?:offer (?:of admission|holders?)|offer-holders|(?:conditional|unconditional) offer|"
+    r"apply(?:ing)? for admission|admission application|when you apply (?:to|for))\b",
+)]
+OPEN_CUES = [re.compile(p, re.I) for p in (
     r"\b(?:students?|undergraduates?|applicants?|candidates?) (?:from|at|of|enrolled (?:at|in)|studying at|"
     r"registered (?:at|in|with)) (?:any|other|all|participating|an? (?:accredited|recogni[sz]ed)|accredited|"
     r"recogni[sz]ed|reputed|different) (?:\w+ ){0,2}(?:universit|institut|college|school|IITs?|NITs?)",
-    r"\b(?:from|across) (?:all over |the )?(?:india|the country|the world|the globe|all states)\b",
-    r"\b(?:citizens|nationals) of\b",  # never "residents of": residency tables list a country's own residents
-    r"\b(?:offer (?:of admission|holders?)|(?:conditional|unconditional) offer|apply(?:ing)? for admission|"
-    r"admission application|when you apply (?:to|for))\b",
+    r"\b(?:students?|undergraduates?|applicants?|participants?|candidates?) (?:from )?(?:all over |across )?(?:the )?"
+    r"(?:india|country|nation|world|globe|all states)\b",
+    r"\b(?:students?|undergraduates?|applicants?) from (?:[\w-]+ ){0,2}(?:colleges|universities|institutions)\b",
+    # a reference from the applicant's own (home) institution, or "non-<this university>" students
+    r"\b(?:your|their|his or her|the student['’]s|the applicant['’]s|student['’]s|applicant['’]s) (?:current|home) "
+    r"(?:institution|university|college|school)\b",
+
     r"\bvisiting (?:students?|research (?:students?|interns?)|undergraduates?) (?:program(?:me)?|scheme|from)\b",
     r"\bopen to (?:all )?(?:undergraduate|graduate|postgraduate|ph\.?d\.?|master'?s|bachelor'?s|engineering|science) "
     r"students (?:from|of|in|at|across) (?:any|all|other|india|the|recogni)",
+    r"\b(?:external|non-?affiliated) (?:students|applicants|candidates)\b",
+    r"\bor (?:at )?(?:any )?other (?:\w+ )?(?:colleges?|universit(?:y|ies)|institutions?)\b",
+    r"\b(?:enrolled|studying|matriculated) (?:full[- ]time )?(?:at|in) (?:an?|any) (?:(?:accredited|U\.?S\.?|"
+    r"four[- ]year|4[- ]year|two[- ]year|2[- ]year|community|degree[- ]granting)\s+)*"
+    r"(?:colleges?|universit(?:y|ies)|institutions?)\b",
+    # an NSF REU site recruits from other institutions by definition
+    r"\bREU site\b|\b(?:an?|our|this) (?:NSF )?REU (?:program(?:me)?|site)\b",
+)]
+SCHOOL_PUPILS_WITHIN = 1500
+# "non-<this university> students" names the institution on purpose (no own-name filter).
+NON_MEMBERS = re.compile(r"\bnon-[A-Z][\w&]*(?: [A-Z][\w&]*){0,3}\s+(?:\w+ ){0,4}(?:students|undergraduates|applicants)\b")
+# School pupils are never the institution's students: open, unless the page is about entering it (admission). Read
+# in the first ``SCHOOL_PUPILS_WITHIN`` characters of the main text only.
+SCHOOL_PUPILS = re.compile(r"\bhigh[- ]school (?:rising )?(?:students|juniors|seniors|sophomores|freshmen|interns?)\b|"
+                           r"\brising high[- ]school (?:juniors|seniors|sophomores|freshmen)\b", re.I)
+# The institution's own students named as applicants next to its entrants ("current and incoming students",
+# "Current students: ...", an entering freshman "or current student"), or a programme that moves its admitted
+# students into the institution ("transition to the University"): an award or role for its members.
+MEMBER_CUES = [re.compile(p, re.I) for p in (
+    r"\b(?:current|continuing|returning) (?:and|or) (?:incoming|entering|new|prospective)\b|"
+    r"\b(?:incoming|entering|new|prospective) (?:\w+ ){0,2}(?:and|or) (?:current|continuing|returning)\b",
+    r"(?:^|\n)\s*current (?:\w+ )?students\s*:",
+    r"\b(?:undergraduate )?students \((?:current|continuing)\)",
+    r"\btransition(?:s|ing)? (?:in)?to (?:the )?universit(?:y|ies)\b|\btransition(?:s|ing)? (?:in)?to college life\b",
 )]
 INTERNAL_CUES = [re.compile(p, re.I) for p in (
     r"\b(?:only|exclusively) (?:open|available) to (?:current|continuing|enrolled|registered|existing)",
@@ -428,30 +470,135 @@ STUDENT_CUE = re.compile(r"\b(?:students?|undergraduates?|graduates?|ph\.?d|doct
                          r"degree|b\.?tech|m\.?tech|m\.?sc|b\.?sc|interns?)\b", re.I)
 
 
-def audience(main: str, org: str = "") -> Tuple[str, str]:
-    """('external' | 'internal' | 'unknown', the deciding phrase). Any internal cue vetoes. An external cue that
-    names the institution itself ("students from other Harvard schools") is about its own students: not external."""
+# Scope of a programme page on an institution's own site (one explicit value; ``core.audience`` names the two a seed
+# or row may carry):
+#   internal              an internal cue (current students only, nomination, staff, portal): never a programme.
+#   open                  the page names applicants from outside the institution (OPEN_CUES; school pupils).
+#   members               the page names the institution's own students as applicants (MEMBER_CUES, or "<own>
+#                         students": "UCI undergraduates", "UCSB students", "students enrolled at Cornell").
+#   institution_entrants  only people joining the institution (ENTRANT_CUES; international applicants on a page
+#                         about starting there): an entrance award. Served or not by the owner's rule
+#                         (``core.audience.SCOPE_INSTITUTION_ENTRANTS``), decided in one place.
+#   unknown               nothing above.
+SCOPES = ("internal", "open", "members", "institution_entrants", "unknown")
+_OWN_NOUN = r"(?:undergraduates|students|majors)"
+_OWN_MIDDLE = (r"(?:(?:[A-Z][\w&-]*|undergraduate|graduate|postgraduate|doctoral|ph\.?d\.?|master'?s|engineering|"
+               r"science|stem|first[- ]generation|full[- ]time|part[- ]time|current|enrolled|coursework|honours|"
+               r"degree[- ]seeking)[ \t]+){0,3}")
+# The sentence must make them the audience ("for UCI undergraduates", "NYU students are encouraged to apply"), not
+# deny it ("Existing VU students are not eligible", "Are interns required to be UNM students? No.").
+_OWN_AUDIENCE = re.compile(r"\b(?:for|to|open|available|eligible|encourag\w*|invit\w*|offer\w*|support\w*|allow\w*|"
+                           r"apply|applicants?|must be|only|participate)\b", re.I)
+_OWN_DENIED = re.compile(r"\b(?:not|no|never|ineligible|non)\b", re.I)
+
+
+def own_words(org: str, host: str = "") -> set:
+    """Words that name the institution itself: its name's distinctive words and acronym (``org_words``), and its
+    site's own label (``uci`` of circ.eng.uci.edu)."""
+    own = {w for w in org_words(org) if w not in GENERIC_NAME_WORDS and len(w) > 2}
+    label = site_domain(host).split(".")[0] if host else ""
+    if len(label) >= 2 and label not in GENERIC_NAME_WORDS:
+        own.add(label)
+    return own
+
+
+def own_students(main: str, host: str) -> str:
+    """The phrase that makes the institution's own students the audience ("for UCI undergraduates", "UCSB students",
+    "students across majors at NYU Tandon are encouraged"), or "". The institution is named by its site's label
+    only: an organiser's name holds subject words ("College of Engineering") that are not the institution."""
+    label = site_domain(host).split(".")[0] if host else ""
+    if len(label) < 2 or label in GENERIC_NAME_WORDS or not main:
+        return ""
+    name = "(?i:" + re.escape(label) + ")"
+    rx = re.compile(r"\b" + name + r"(?:['’]s)?[ \t]+" + _OWN_MIDDLE + r"(?i:" + _OWN_NOUN + r")\b|"
+                    r"\b(?i:students|undergraduates)[ \t]+(?i:(?:currently[ \t]+)?(?:enrolled|registered)|across[ \t]+"
+                    r"(?:all[ \t]+)?majors)[ \t]+(?i:at|in|with)[ \t]+(?i:the[ \t]+)?" + name + r"\b")
+    for m in rx.finditer(main):
+        start = max(main.rfind(".", 0, m.start()), main.rfind("\n", 0, m.start()), main.rfind("?", 0, m.start())) + 1
+        ends = [i for i in (main.find(".", m.end()), main.find("\n", m.end())) if i >= 0]
+        sentence = main[start:min(ends) if ends else len(main)]
+        after = main[m.end():m.end() + 12]
+        if _OWN_DENIED.search(sentence) or re.match(r"\s*\?\s*no\b", after, re.I):
+            continue
+        if _OWN_AUDIENCE.search(sentence):
+            return m.group(0)
+    return ""
+
+
+def _external_match(rx: "re.Pattern[str]", main: str, own: set) -> str:
+    """A cue that does not name the institution itself ("students from other Harvard schools" are its own)."""
+    for m in rx.finditer(main):
+        tail = (main[m.end():m.end() + 40] or "").lower()
+        words = set(re.findall(r"[a-z0-9]+", m.group(0).lower() + " " + tail.split(".")[0]))
+        if not own & words:
+            return m.group(0)
+    return ""
+
+
+VISITING_NAME = re.compile(r"\bvisiting\b", re.I)
+
+
+def scope(main: str, org: str = "", host: str = "", name: str = "") -> Tuple[str, str]:
+    """(one of ``SCOPES``, the deciding phrase) of a page's main text. Order: internal, open (a ``name`` that says
+    visiting is open too: a visiting programme is for people from elsewhere), members, entrants, school pupils
+    (open unless the page is about admission), unknown."""
+    main = main or ""
     for rx in INTERNAL_CUES:
-        m = rx.search(main or "")
+        m = rx.search(main)
         if m:
             return "internal", m.group(0)
-    own = {w for w in org_words(org) if w not in GENERIC_NAME_WORDS and len(w) > 2}
-    for rx in EXTERNAL_CUES:
-        for m in rx.finditer(main or ""):
-            tail = (main[m.end():m.end() + 40] or "").lower()
-            words = set(re.findall(r"[a-z0-9]+", m.group(0).lower() + " " + tail.split(".")[0]))
-            if own & words:
-                continue
-            return "external", m.group(0)
-    m = WEAK_EXTERNAL.search(main or "")
-    if m and FUTURE_CONTEXT.search(main or ""):
-        return "external", m.group(0)
+    own = own_words(org, host)
+    m = NON_MEMBERS.search(main)
+    if m:
+        return "open", m.group(0)
+    for rx in OPEN_CUES:
+        quote = _external_match(rx, main, own)
+        if quote:
+            return "open", quote
+    m = VISITING_NAME.search(name or "")
+    if m:
+        return "open", name
+    for rx in MEMBER_CUES:
+        m = rx.search(main)
+        if m:
+            return "members", m.group(0)
+    quote = own_students(main, host)
+    if quote:
+        return "members", quote
+    for rx in ENTRANT_CUES:  # joining this institution: a cue may name it ("admitted to Northeastern")
+        m = rx.search(main)
+        if m:
+            return "institution_entrants", m.group(0)
+    m = WEAK_EXTERNAL.search(main)
+    if m and FUTURE_CONTEXT.search(main):
+        return "institution_entrants", m.group(0)
+    m = SCHOOL_PUPILS.search(main[:SCHOOL_PUPILS_WITHIN])  # the page's own lead, not a mentoring week deep inside
+    if m:
+        return "open", m.group(0)
     return "unknown", ""
 
 
-# Categories whose pages on a university site must name an external audience: most scholarships and fellowships
-# there are awards for the university's own students.
-AUDIENCE_CATEGORIES = ("scholarships", "fellowships")
+def audience(main: str, org: str = "", host: str = "") -> Tuple[str, str]:
+    """('external' | 'internal' | 'unknown', the deciding phrase): ``scope`` read for callers that only need to know
+    whether anyone outside the institution's current students may apply (open or institution entrants: external;
+    internal or members: internal)."""
+    kind, quote = scope(main, org, host)
+    if kind in ("open", "institution_entrants"):
+        return "external", quote
+    if kind in ("internal", "members"):
+        return "internal", quote
+    return "unknown", ""
+
+
+# Categories whose pages on a university site must show who outside the institution may apply: most scholarships
+# and fellowships there are awards for its own students, and most "ambassador" or student-club pages are roles for
+# them. Common Crawl discovery, which has no curated list behind a URL, also gates research and internship
+# programmes (``CC_AUDIENCE_CATEGORIES``).
+AUDIENCE_CATEGORIES = ("scholarships", "fellowships", "community")
+CC_AUDIENCE_CATEGORIES = AUDIENCE_CATEGORIES + ("research", "internship_programmes")
+# Community roles for a college's entrants (ambassadors to prospective students) are still its members' roles.
+_ACCEPTED = {"community": frozenset({"open", "external"})}
+_ACCEPTED_DEFAULT = frozenset({"open", "institution_entrants", "external"})
 
 
 def is_academic(url: str) -> bool:
@@ -460,11 +607,58 @@ def is_academic(url: str) -> bool:
     return labels[-1] == "edu" or (len(labels) >= 3 and labels[-2] in ("ac", "edu", "res"))
 
 
-def audience_vetoes(kind: str, category: str) -> bool:
-    """On a university site (``is_academic``): an internal cue (current students only, nomination by the
-    department) always vetoes; for ``AUDIENCE_CATEGORIES`` the page must also name an external audience. ``kind``
-    is ``audience``'s verdict. Shared by the Common Crawl discovery and the programme hubs."""
-    return kind == "internal" or (kind != "external" and category in AUDIENCE_CATEGORIES)
+def audience_vetoes(kind: str, category: str, gated: Iterable[str] = AUDIENCE_CATEGORIES) -> bool:
+    """On a university site (``is_academic``): an internal or members verdict always vetoes; for the ``gated``
+    categories the page must show an accepted scope (community: open; others: open or institution entrants).
+    ``kind`` is a ``scope`` value or ``audience``'s legacy kind ("external" is accepted wherever a scope is).
+    Shared by the Common Crawl discovery, the hub directories, the programme hubs and the university crawler."""
+    if kind in ("internal", "members"):
+        return True
+    if category not in tuple(gated):
+        return False
+    return kind not in _ACCEPTED.get(category, _ACCEPTED_DEFAULT)
+
+
+# A page that lists a unit's awards (or several programmes), not one programme: its row could carry no single
+# deadline or eligibility. Read on the page's name and main text.
+LIST_NAME = re.compile(
+    r"\b(?:department|school|college|faculty|division|programs?|programmes?)\s+(?:of\s+[\w&, ]+?\s+)?"
+    r"(?:scholarships|fellowships|awards|funding)\b|"
+    r"\b(?:scholarships|fellowships|awards|funding)\s+(?:at|in)\s+(?:the\s+)?(?:department|school|college|faculty|"
+    r"[A-Z]{2,})\b|\bfinancial aid\b|\blist\b|"
+    r"\b(?:scholarships|fellowships)\s*(?:&|and)\s*(?:internships|awards|grants|assistantships|financial aid|prizes|"
+    r"bursaries)\b|\b(?:assistantships|awards|internships|prizes|bursaries)\s*(?:&|and)\s*(?:scholarships|fellowships)\b|"
+    r"^\s*our\s+(?:scholarships|fellowships)", re.I)
+LIST_TEXT = re.compile(
+    r"\b(?:scholarships|fellowships|awards|opportunities|programs|programmes) (?:are )?listed below\b|"
+    r"\bthe following (?:list of )?(?:\w+ )?(?:scholarships|fellowships|awards|funding opportunities|"
+    r"internship programs|programs)\b|\bexplore our (?:\w+ )?(?:scholarships|fellowships)\b|"
+    r"\bdepartmental scholarship programmes?\b", re.I)
+_AWARD_NOUN = r"(?:scholarships?|fellowships?|awards?|bursar(?:y|ies)|grants?|prizes?|studentships?|assistantships?|stipends?|funds?)"
+_AWARD_LINE = re.compile(r"^(?P<n>(?:[A-Z0-9][\w&.,'’()-]*\s+){0,10}?(?:[A-Z][\w'’.-]*\s+)?(?i:" + _AWARD_NOUN +
+                         r")(?:\s+(?:in|for|of)\s+[A-Z][\w&-]*(?:\s+[A-Z][\w&-]*){0,3})?)\s*(?:[:–—-]\s|\(|$)", re.M)
+LIST_MIN_OTHER_AWARDS = 3
+
+
+def other_awards(main: str, name: str, org: str = "") -> List[str]:
+    """Distinct award names on their own line (or before a colon) in the main text, other than the page's own."""
+    own_name = re.sub(r"\s+", " ", name or "").strip().lower()
+    out: List[str] = []
+    for m in _AWARD_LINE.finditer(main or ""):
+        n = re.sub(r"\s+", " ", m.group("n")).strip().lower()
+        if len(n.split()) < 2 or n in out or (own_name and (n in own_name or own_name in n)):
+            continue
+        if _distinctive(n, org):
+            out.append(n)
+    return out
+
+
+def list_reason(name: str, main: str, org: str = "") -> str:
+    """'list_page' when the page lists several awards or programmes (its name, a "listed below" phrase, or at least
+    ``LIST_MIN_OTHER_AWARDS`` other award names in its text), else ''."""
+    if LIST_NAME.search(name or "") or LIST_TEXT.search(main or ""):
+        return "list_page"
+    return "list_page" if len(other_awards(main, name, org)) >= LIST_MIN_OTHER_AWARDS else ""
 
 
 # ----------------------------------------------------------------------------------------------- routing
@@ -502,7 +696,9 @@ def content_verdict(main: str, today: Optional[date] = None) -> Dict[str, str]:
 
 def page_verdict(html: str, url: str, final_url: str, host: str, org: str,
                  today: Optional[date] = None) -> Dict[str, str]:
-    """{reason} on rejection, else {name, category, audience_quote}."""
+    """{reason} on rejection, else {name, category, audience_quote, scope}: the page must show who outside the
+    institution may apply (``scope`` open or institution_entrants) and, for scholarships and fellowships, be one
+    award (``list_reason``)."""
     if final_url and final_url != url:
         why = url_reason(final_url, host, "x scholarship")  # the redirect target must pass the path negatives too
         if why and why != "no_programme_word":
@@ -516,10 +712,14 @@ def page_verdict(html: str, url: str, final_url: str, host: str, org: str,
     content = content_verdict(main, today)
     if content["reason"]:
         return content
-    kind, quote = audience(main, org)
-    if kind != "external":
+    host_name = (urllib.parse.urlsplit(url).hostname or host or "").lower()
+    kind, quote = scope(main, org, host_name, name)
+    category = category_for(name)
+    if kind not in ("open", "institution_entrants") or audience_vetoes(kind, category):
         return {"reason": "audience_" + kind, "quote": quote}
-    return {"reason": "", "name": name, "category": category_for(name), "audience_quote": quote[:200]}
+    if category in ("scholarships", "fellowships") and list_reason(name, main, org):
+        return {"reason": "list_page"}
+    return {"reason": "", "name": name, "category": category, "audience_quote": quote[:200], "scope": kind}
 
 
 def link_candidates(links: Iterable[Tuple[str, str]], base: str, host: str) -> Dict[str, str]:

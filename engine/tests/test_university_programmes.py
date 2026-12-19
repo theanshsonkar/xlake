@@ -267,10 +267,11 @@ class AudienceTests(unittest.TestCase):
     def test_external_cues(self):
         for cue in ("Open to undergraduate students from any recognised university in India.",
                     "Students enrolled at other institutions may apply.",
-                    "The programme is open to citizens of developing countries.",
                     "Visiting students programme for undergraduates.",
                     "Incoming first-year students are considered."):
             self.assertEqual(up.audience(cue)[0], "external", cue)
+        # a nationality condition says nothing about which institution's people may apply (2026-12-19)
+        self.assertEqual(up.audience("The programme is open to citizens of developing countries.")[0], "unknown")
 
     def test_own_institution_is_not_external(self):
         self.assertEqual(up.audience("Open to students from other Harvard schools who apply.", "Harvard University")[0],
@@ -311,7 +312,7 @@ class AudienceTests(unittest.TestCase):
 
     def test_residency_tables_are_not_external(self):
         self.assertEqual(up.audience("Australian citizens, Permanent Residents of Australia.")[0], "unknown")
-        self.assertEqual(up.audience("Applicants must be citizens of the United States.")[0], "external")
+        self.assertEqual(up.audience("Applicants must be citizens of the United States.")[0], "unknown")
 
     def test_continuing_and_enrolled_students_veto(self):
         self.assertEqual(up.audience("Available to continuing undergraduate and postgraduate coursework students "
@@ -436,3 +437,118 @@ class ScanTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScopeTests(unittest.TestCase):
+    """``scope``: one explicit value per page (internal, open, members, institution_entrants, unknown)."""
+
+    def test_internal_cue_wins(self):
+        self.assertEqual(up.scope("Only open to current students. Students from other universities may apply.")[0],
+                         "internal")
+
+    def test_open_cues(self):
+        for text in ("Applicants may be from Harvard or any other college or university.",
+                     "Applicants must be enrolled at an accredited U.S. four-year college.",
+                     "The program brings undergraduates from colleges and universities across the United States.",
+                     "One reference must be from a faculty member at the student's current institution.",
+                     "Research Experiences: this NSF REU site hosts ten students.",
+                     "We recruit students from across the country."):
+            self.assertEqual(up.scope(text)[0], "open", text)
+
+    def test_non_members_name_the_institution_on_purpose(self):
+        text = "This fellowship is open to Montclair State University and non-Montclair State University students."
+        self.assertEqual(up.scope(text, "Montclair State University", "inside.montclair.edu")[0], "open")
+
+    def test_visiting_programme_name_is_open(self):
+        self.assertEqual(up.scope("Apply by March 1.", "", "x.edu", "Undergraduate Visiting Research Program")[0],
+                         "open")
+
+    def test_own_students_named_are_members(self):
+        self.assertEqual(up.scope("The program provides summer research training for UCI undergraduates.", "",
+                                  "circ.eng.uci.edu")[0], "members")
+        self.assertEqual(up.scope("Students across majors at NYU Tandon are encouraged to participate.", "",
+                                  "engineering.nyu.edu")[0], "members")
+        # denied or merely mentioned own students are not the audience
+        self.assertEqual(up.scope("Existing VU students are not eligible for the scholarship.", "",
+                                  "www.vu.edu.au")[0], "unknown")
+        self.assertEqual(up.scope("Are interns required to be UNM students? No.", "", "datascience.unm.edu")[0],
+                         "unknown")
+
+    def test_current_and_incoming_students_are_members(self):
+        for text in ("Scholarships for current and incoming students are listed below.",
+                     "Awarded to an entering freshman or current student majoring in accounting.",
+                     "Current students: you will receive an email when applications open.\nIncoming freshmen apply.",
+                     "Helps first-year students transition to the University of Illinois."):
+            self.assertEqual(up.scope(text)[0], "members", text)
+
+    def test_entrants(self):
+        for text in ("Prospective students with an interest in math are encouraged to apply.",
+                     "Applications are welcome from offer holders on eligible MSc courses.",
+                     "Applicants must apply for admission to a participating doctoral program."):
+            self.assertEqual(up.scope(text)[0], "institution_entrants", text)
+        # "applicants to the program" may be the award's own programme
+        self.assertEqual(up.scope("Not all applicants to the program will be selected as recipients.")[0], "unknown")
+
+    def test_school_pupils_open_only_in_the_lead(self):
+        self.assertEqual(up.scope("A summer internship for high school students in Atlanta. Apply now.")[0], "open")
+        late = "A summer research program for undergraduates. " * 60 + "Mentoring high school students in week 6."
+        self.assertEqual(up.scope(late)[0], "unknown")
+        self.assertEqual(up.scope("Rising seniors get priority for summer funding.")[0], "unknown")
+
+    def test_audience_legacy_kinds(self):
+        self.assertEqual(up.audience("Prospective students apply.")[0], "external")
+        self.assertEqual(up.audience("Current and incoming students apply.")[0], "internal")
+
+    def test_vetoes_per_category(self):
+        for category in ("scholarships", "fellowships"):
+            self.assertFalse(up.audience_vetoes("open", category))
+            self.assertFalse(up.audience_vetoes("institution_entrants", category))
+            self.assertTrue(up.audience_vetoes("unknown", category))
+            self.assertTrue(up.audience_vetoes("members", category))
+        self.assertFalse(up.audience_vetoes("open", "community"))
+        self.assertTrue(up.audience_vetoes("institution_entrants", "community"))  # ambassadors to applicants
+        # research: only internal or members veto, except in Common Crawl discovery (no curated list behind a URL)
+        self.assertFalse(up.audience_vetoes("unknown", "research"))
+        self.assertTrue(up.audience_vetoes("members", "research"))
+        self.assertTrue(up.audience_vetoes("unknown", "research", up.CC_AUDIENCE_CATEGORIES))
+        self.assertFalse(up.audience_vetoes("open", "internship_programmes", up.CC_AUDIENCE_CATEGORIES))
+
+    def test_page_verdict_carries_scope(self):
+        v = up.page_verdict(page("Global Excellence Scholarship", EXTERNAL), "https://x.edu/s", "", "x.edu", "X")
+        self.assertEqual((v["reason"], v["scope"]), ("", "institution_entrants"))
+        members = page("Global Excellence Scholarship", "Current and incoming students apply by 1 May. " * 3)
+        self.assertEqual(up.page_verdict(members, "https://x.edu/s", "", "x.edu", "X")["reason"], "audience_members")
+
+
+class ListPageTests(unittest.TestCase):
+    def test_list_names(self):
+        for name in ("Scholarship List", "Mathematics Department Scholarships", "School of Education Scholarships",
+                     "Mechanical Engineering Financial Aid & Scholarships", "Scholarships & Internships",
+                     "Research Assistantships and Fellowships", "Our scholarships"):
+            self.assertEqual(up.list_reason(name, "Apply by May 1."), "list_page", name)
+
+    def test_list_text(self):
+        self.assertEqual(up.list_reason("Physics Scholarships", "Scholarships are listed below."), "list_page")
+        main = ("Alpha Memorial Scholarship: for majors.\nBeta Family Scholarship: for juniors.\n"
+                "Gamma Endowed Scholarship in Physics\nApply by May 1.")
+        self.assertEqual(up.list_reason("Physics Scholarships", main), "list_page")
+
+    def test_one_award_is_not_a_list(self):
+        main = ("Brenneman-Longacher Math Scholarship\nOne incoming math major receives $1,500. "
+                "Also see the Knight Scholarship: for engineers.\nApply by April 1.")
+        self.assertEqual(up.list_reason("Brenneman-Longacher Math Scholarship", main), "")
+
+
+class CampusUrlTests(unittest.TestCase):
+    def test_fundraising_study_abroad_and_dev_hosts(self):
+        for url in ("https://advancement.washu.edu/x/scholarships-drive-distinction/",
+                    "https://studyabroad.temple.edu/scholarships/snc-women-stem-scholarship",
+                    "https://studyabroad.acquiadev.temple.edu/scholarships/x-scholarship"):
+            self.assertEqual(up.url_reason(url, "temple.edu" if "temple" in url else "washu.edu"), "campus_host", url)
+        self.assertEqual(up.url_reason("https://x.edu/financing-study-abroad/scholarships/a-scholarship", "x.edu"),
+                         "campus_segment")
+        self.assertEqual(up.url_reason("https://x.edu/spirit-articles/scholarships", "x.edu"), "campus_word")
+
+    def test_guides_and_process_pages_are_not_names(self):
+        self.assertEqual(up.name_reason("Scholarship Help Guides", "Virginia Tech"), "guide_name")
+        self.assertEqual(up.name_reason("International Student Internship Process", "BYU"), "guide_name")
