@@ -189,6 +189,20 @@ class NameGateTests(unittest.TestCase):
         self.assertEqual(up.name_reason("Summer Undergraduate Research Fellowships", org), "")
         self.assertEqual(up.name_reason("", org), "no_programme_name")
 
+    def test_audience_words_and_resource_pages_are_not_programme_names(self):
+        org = "Example University"
+        self.assertEqual(up.name_reason("Scholarships Transfer Students", org), "generic_name")
+        self.assertEqual(up.name_reason("Example University Restricted Scholarships", org), "generic_name")
+        self.assertEqual(up.name_reason("Summer Research Program Resources", org), "guide_name")
+
+    def test_h1_words_in_separate_elements_stay_separate(self):
+        page = up.parse_page("<html><body><h1><span>Academics</span><span>Undergraduate scholarships</span></h1>"
+                             "</body></html>")
+        self.assertEqual(page["h1"], "Academics Undergraduate scholarships")
+
+    def test_entering_freshmen_are_an_external_audience(self):
+        self.assertEqual(up.audience("Awarded to entering freshmen with an outstanding record.")[0], "external")
+
     def test_name_is_h1_or_first_title_part(self):
         self.assertEqual(up.programme_name("Medicine MBBS | UCL Scholarships and funding", "Medicine MBBS", "UCL"), "")
         self.assertEqual(up.programme_name("Medicine MBBS | UCL Scholarships and funding", "", "UCL"), "")

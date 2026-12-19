@@ -72,6 +72,8 @@ class _Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
+        if self._in_h1:  # "<h1><span>Academics</span><span>Scholarships</span>": two words, not "AcademicsScholarships"
+            self.h1 += " "
         if tag == "title":
             self._in_title = True
         if tag == "h1" and not self.h1:
@@ -291,7 +293,8 @@ university universities institute department centre center division faculty stud
 applications how support fees fee costs cost money finance finances financing scholars scholar opportunity
 prize prizes bursaries awards
 living tuition prospective future your
-international global incoming entering entrance freshmen freshman first year years merit academic general masters
+international global incoming entering entrance freshmen freshman first year years merit academic academics general masters
+transfer restricted
 master bachelor bachelors honours honors doctoral phd domestic new commencing current specific wide available types
 various range research coursework level
 """.split())
@@ -334,7 +337,7 @@ GUIDE_NAME = re.compile(r"\b(?:tips?|how to|guide|guidance|writing|references?|r
                         r"finder|explorer|overview|introduction|welcome|contacts?|enquir\w*|apply now|applying|understanding|"
                         r"glossary|terms|taxation|tax|nonresident alien|other|all|more|various|types of|deadlines?|key dates|"
                         r"dates|timelines?|guidelines|regulations|rules|apply for|application process|criteria|application|apply|"
-                        r"find|search|costs?|visas?|fees|information|portal|database|universe)\b", re.I)
+                        r"find|search|costs?|visas?|fees|information|portal|database|universe|resources)\b", re.I)
 
 
 def name_reason(name: str, org: str) -> str:
@@ -368,7 +371,8 @@ FUTURE_CONTEXT = re.compile(
     r"apply(?:ing)? (?:to study|for admission)|admission application|not (?:currently )?enrolled|"
     r"before (?:you|they) (?:arrive|enrol)|starting (?:your|their) (?:studies|degree|course))\b", re.I)
 EXTERNAL_CUES = [re.compile(p, re.I) for p in (
-    r"\b(?:prospective|incoming|entering|newly[- ]admitted) " + _LEVEL + r"(?:students?|applicants?|candidates?)\b",
+    r"\b(?:prospective|incoming|entering|newly[- ]admitted) " + _LEVEL +
+    r"(?:students?|applicants?|candidates?|freshm[ae]n|first[- ]years?)\b",
     r"\b(?:applicants?|candidates?) (?:for|to|who (?:have )?appl(?:y|ied) (?:for|to)) (?:admission|"
     r"(?:a|an|the|our) (?:\w+ ){0,3}(?:degree|programme|program|course))",
     r"\b(?:students?|undergraduates?|applicants?|candidates?) (?:from|at|of|enrolled (?:at|in)|studying at|"
