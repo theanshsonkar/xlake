@@ -8,6 +8,7 @@ import re
 import sys
 import tempfile
 import threading
+import time
 import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -426,6 +427,13 @@ MAX_HOP_FETCHES = 150
 HOP_LIMIT_ENV = "XLAKE_PROGRAMME_HOP_LIMIT"
 WORKERS_ENV = "XLAKE_PROGRAMME_WORKERS"
 DEFAULT_WORKERS = 8
+# Wall-clock budget (seconds) for starting seed reads in one run. A seed not started in time is
+# deferred: not read, so no observation, no record and no retirement (it stays a current seed and
+# is due again next run). It keeps a 5x jump in seeds from running the job into its timeout,
+# which would lose the whole run (the shard is written to S3 only after the collector ends).
+SEED_SECONDS_ENV = "XLAKE_PROGRAMME_SECONDS"
+DEFAULT_SEED_SECONDS = 1800
+DEFERRED = "deferred"
 _HOP_LOCK = threading.Lock()
 
 
@@ -435,6 +443,43 @@ def _programme_workers() -> int:
         return max(1, int(os.environ.get(WORKERS_ENV, DEFAULT_WORKERS)))
     except ValueError:
         return DEFAULT_WORKERS
+
+
+def _seed_seconds() -> float:
+    """Seed-read budget in seconds (env XLAKE_PROGRAMME_SECONDS; 0 or less = no budget)."""
+    try:
+        return float(os.environ.get(SEED_SECONDS_ENV, DEFAULT_SEED_SECONDS))
+    except ValueError:
+        return float(DEFAULT_SEED_SECONDS)
+
+
+def _seed_host(seed: Dict) -> str:
+    try:
+        return (urlparse(str(seed.get("official_url") or "")).hostname or "").casefold()
+    except ValueError:
+        return ""
+
+
+def host_interleaved(seeds: List[Dict]) -> List[int]:
+    """Read order (indexes into ``seeds``): round-robin over hosts, each host's seeds in their own order,
+    hosts in order of first appearance. Pure.
+
+    Every request to one host waits on that host's lock and delay (adapters.boards._throttle), so
+    300 award pages of one university queued together would hold every worker on one host while
+    pages on other hosts wait. Interleaved, the workers spread over hosts and one big host only
+    sets the tail; per-host politeness is unchanged."""
+    by_host: Dict[str, List[int]] = {}
+    for index, seed in enumerate(seeds):
+        by_host.setdefault(_seed_host(seed), []).append(index)
+    queues = list(by_host.values())
+    order: List[int] = []
+    depth = 0
+    while len(order) < len(seeds):
+        for queue in queues:
+            if depth < len(queue):
+                order.append(queue[depth])
+        depth += 1
+    return order
 
 
 def _hop_fetch_limit() -> int:
@@ -515,6 +560,8 @@ def _hop_links(html: str, base_url: str, limit: int = HOP_LINK_LIMIT) -> List[st
             port = parts.port
         except ValueError:
             return None
+        if not parts.hostname:
+            return None  # "https:///x" or "http:" on a page: no origin, never a hop (was a crash that lost the read)
         default_port = 443 if parts.scheme.lower() == "https" else 80
         return (parts.scheme.lower(), parts.hostname.lower(), port or default_port)
 
@@ -3011,6 +3058,9 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     followups = DeadlineFollowups(followups_path(observations_path or config.observations_path))
     rejected_seed_urls = set()
 
+    seed_seconds = _seed_seconds()
+    seed_deadline = time.monotonic() + seed_seconds if seed_seconds > 0 else None
+
     def process(seed: Dict) -> Dict:
         """Fetch/parse one seed. Pure w.r.t. shared run state except hop budget/cache (locked)."""
         out = {"seed": seed, "record": None, "observation": None, "outcome": "exception",
@@ -3018,6 +3068,11 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                "delta": Counter(), "title_reason": None, "routed": None, "rejected": False,
                "exception_name": None}
         delta = out["delta"]
+        if seed_deadline is not None and time.monotonic() >= seed_deadline:
+            # Out of this run's read budget: not read at all (no observation, nothing closed or
+            # retired; the seed stays current and is due again next run).
+            out["outcome"] = DEFERRED
+            return out
         final_url = None
         if _is_generated_seed(seed):
             title_ok, title_reason = programme_title_ok(
@@ -3119,13 +3174,22 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
 
     workers = _programme_workers()
     seeds, audit_reads, audit_plan = _due_seeds(config, lake_path, checked_at)
+    order = host_interleaved(seeds)
     if workers > 1 and len(seeds) > 1:
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            results = pool.map(process, seeds)  # ordered: output stays deterministic
-            results = list(results)
+            read = list(pool.map(process, [seeds[index] for index in order]))
     else:
-        results = [process(seed) for seed in seeds]
+        read = [process(seeds[index]) for index in order]
+    results = [None] * len(seeds)
+    for index, out in zip(order, read):
+        results[index] = out  # back in seed order: output stays deterministic
+    deferred = sum(1 for out in results if out["outcome"] == DEFERRED)
+    print("programme_read {}: due={} read={} deferred={} hosts={} workers={} budget_s={} hops={}/{}".format(
+        config.category, len(seeds), len(seeds) - deferred, deferred, len({_seed_host(s) for s in seeds}),
+        workers, int(seed_seconds), hop_budget[0], _hop_fetch_limit()), flush=True)
     for out in results:
+        if out["outcome"] == DEFERRED:
+            continue
         seed, outcome, record, observation = out["seed"], out["outcome"], out["record"], out["observation"]
         for key, value in out["delta"].items():
             stats[key] += value
