@@ -124,8 +124,9 @@ class VerdictTests(unittest.TestCase):
         self.assertEqual((verdict["rule"], verdict["name"]), ("page_missing", ""))
 
     def test_only_kept_verdicts_store_the_name(self):
-        self.assertNotIn("name", ph.stored_verdict({"name": "X", "tech": False, "programme": True, "rule": "apply"}))
+        self.assertNotIn("name", ph.stored_verdict({"name": "X", "tech": True, "programme": False, "rule": "news"}))
         self.assertEqual(ph.stored_verdict({"name": "X", "tech": True, "programme": True})["name"], "X")
+        self.assertEqual(ph.stored_verdict({"name": "X", "tech": False, "programme": True})["name"], "X")
 
 
 class RegionTests(unittest.TestCase):
@@ -146,7 +147,7 @@ class SeedTests(unittest.TestCase):
         return {"id": str(i), "db": db, "url": url,
                 "verdict": {"name": name, "tech": tech, "programme": programme, "rule": rule}}
 
-    def test_only_tech_programmes_become_seeds_through_the_shared_gate(self):
+    def test_programmes_in_every_field_become_seeds_through_the_shared_gate(self):
         base = "https://startups.example.com/programs/"
         leads = [
             self._lead(0, base + "accelerator/india/", "Example for Startups Accelerator: India"),
@@ -156,10 +157,11 @@ class SeedTests(unittest.TestCase):
             self._lead(4, base + "summer-2019/", "Example for Startups Summer 2019 Programme"),
             {"id": "5", "db": "example-startups", "url": base + "x/", "verdict": None},
             self._lead(6, base + "grant/", "CodeFund", db="example-fund"),
+            self._lead(7, base + "faculty/", "Example Faculty Fellowship Program"),
         ]
         seeds, skipped = ph.seeds_for(leads, {"example-startups": ENTRY, "example-fund": GRANT_ENTRY})
         self.assertEqual([s["programme_name"] for s in seeds["startup_founder"]],
-                         ["Example for Startups Accelerator: India"])
+                         ["Example for Startups Accelerator: India", "Bakery Club"])  # every field (2026-12-19)
         self.assertEqual([s["programme_name"] for s in seeds["grants"]], ["CodeFund"])
         seed = seeds["startup_founder"][0]
         self.assertEqual((seed["organizer"], seed["region_hint"], seed["seed_origin"], seed["source_kind"],
@@ -167,7 +169,7 @@ class SeedTests(unittest.TestCase):
                          ("Example for Startups", "India", "programme_hub", "official",
                           "programme_hub:example-startups"))
         self.assertTrue(seed["source_id"].startswith("startup_founder-list-hub-example-startups-example"))
-        self.assertEqual(skipped, {"not_tech": 1, "no_apply_signal": 1, "same_name": 1, "stale_year": 1,
+        self.assertEqual(skipped, {"audience_faculty": 1, "no_apply_signal": 1, "same_name": 1, "stale_year": 1,
                                    "page_unread": 1})
 
 
@@ -349,11 +351,12 @@ class AllCategoryTests(unittest.TestCase):
                                                    db="example-interns")], {"example-interns": entry})
         self.assertEqual([s["programme_name"] for s in seeds["internship_programmes"]], ["Example STEP"])
 
-    def test_tech_by_category_does_not_follow_a_programme_routed_out_of_it(self):
+    def test_a_programme_routed_out_of_a_tech_category_is_kept(self):
         entry = dict(self.STUDENTS, category="open_source")
-        _seeds, skipped = ph.seeds_for([self._lead(0, "https://example.com/students/f/", "Example Fellowship",
-                                                   tech_why="category")], {"example-students": entry})
-        self.assertEqual(skipped, {"not_tech": 1})
+        seeds, skipped = ph.seeds_for([self._lead(0, "https://example.com/students/f/", "Example Fellowship",
+                                                  tech_why="category")], {"example-students": entry})
+        self.assertEqual(skipped, {})  # every field is kept (2026-12-19); tech is a ranking signal only
+        self.assertEqual(len(seeds["fellowships"]), 1)
 
     def test_on_a_university_host_current_student_awards_are_left_out(self):
         entry = dict(self.STUDENTS, organiser="Example University", route=None)
@@ -393,7 +396,7 @@ class AllCategoryTests(unittest.TestCase):
     def test_each_category_collector_loads_its_hub_seeds(self):
         from categories import programme_core
         base = "https://example.com/students/"
-        names = {"startup_founder": "Example Accelerator", "grants": "Example Research Grant",
+        names = {"startup_founder": "Example Accelerator", "grants": "Example Student Grant",
                  "scholarships": "Example Scholarship", "fellowships": "Example Fellowship",
                  "research": "Example Summer Research Program", "internship_programmes": "Example Internship Program",
                  "open_source": "Example Summer of Code", "community": "Example Student Ambassadors"}

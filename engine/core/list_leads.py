@@ -26,7 +26,7 @@ import re
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urlsplit
 
-from core import aggregators, seed_filters
+from core import aggregators, audience, seed_filters
 from core.url_clean import clean_url as strip_trailing_junk
 
 SEED_ORIGIN_DAAD = "daad_database"
@@ -49,7 +49,10 @@ CAMPUSBOURSES_DETAIL_URL = CAMPUSBOURSES_API + "sgetgrant/{}/en"
 # DAAD database codes (persStatus / persIntentions).
 STATUS_UNDERGRAD, STATUS_POSTDOC, STATUS_GRADUATE, STATUS_PHD, STATUS_FACULTY = 1, 2, 3, 4, 5
 INTENT_STUDY, INTENT_RESEARCH = 1, 2
-STUDENT_STATUSES = (STATUS_UNDERGRAD, STATUS_GRADUATE, STATUS_PHD)
+# Each list's applicant codes as the shared audience kinds (core.audience): a programme is kept when one of its codes
+# is a kind serving shows (students and postdocs since 2026-12-19; faculty stay hidden).
+DAAD_STATUS_KINDS = {STATUS_UNDERGRAD: audience.STUDENT, STATUS_GRADUATE: audience.STUDENT,
+                     STATUS_PHD: audience.STUDENT, STATUS_POSTDOC: audience.POSTDOC, STATUS_FACULTY: audience.FACULTY}
 DAAD_ORGANISER = "DAAD (German Academic Exchange Service)"
 MAX_NAME = 150
 _TRACKING = re.compile(r"^(utm_|mtm_|pk_|fbclid$|gclid$|mc_|_gl$|_ga$)", re.I)
@@ -263,12 +266,13 @@ def parse_daad_detail(html: str) -> Dict[str, Optional[str]]:
 
 def daad_route(entry: Dict[str, Any]) -> Tuple[Optional[str], str]:
     """(category, reason). Programmes for students (undergraduate, graduate, PhD) that fund study or research:
-    study -> scholarships, research or doctorate -> fellowships. Postdoc- and faculty-only programmes, language
-    courses, internships and teaching are not this list's job here (reason says why)."""
+    study -> scholarships, research or doctorate -> fellowships. Postdoc programmes are kept (2026-12-19);
+    faculty-only programmes (``core.audience``), language courses, internships and teaching are not this list's job
+    here (reason says why)."""
     if re.search(r"important information", entry["name"], re.I):
         return None, "not_a_programme"
-    if not set(entry["status"]) & set(STUDENT_STATUSES):
-        return None, "not_for_students"
+    if not served_codes(entry["status"], DAAD_STATUS_KINDS):
+        return None, "audience_faculty"
     if INTENT_STUDY in entry["intentions"]:
         return "scholarships", "ok"
     if INTENT_RESEARCH in entry["intentions"]:
@@ -327,7 +331,13 @@ def daad_seeds(entries: Iterable[Dict[str, Any]], details: Dict[str, Dict[str, O
 # Directory codes (the app's own lists): grant types and study levels.
 CB_TYPE_STUDY, CB_TYPE_RESEARCH = 1, 2
 CB_LEVEL_BACHELOR, CB_LEVEL_MASTER, CB_LEVEL_PHD, CB_LEVEL_POSTDOC = 1, 2, 3, 4
-CB_STUDENT_LEVELS = (CB_LEVEL_BACHELOR, CB_LEVEL_MASTER, CB_LEVEL_PHD)
+CB_LEVEL_KINDS = {CB_LEVEL_BACHELOR: audience.STUDENT, CB_LEVEL_MASTER: audience.STUDENT,
+                  CB_LEVEL_PHD: audience.STUDENT, CB_LEVEL_POSTDOC: audience.POSTDOC}
+
+
+def served_codes(codes: Iterable[Any], kinds: Dict[int, str]) -> bool:
+    """One of a list entry's applicant codes is an audience kind serving shows (``core.audience.HIDDEN`` is not)."""
+    return any(kinds.get(code) not in (None, *audience.HIDDEN) for code in codes)
 _ORG_WORD = re.compile(
     r"universit|école|ecole|school|institut|embass|ambassad|foundation|fondation|fundaci|stiftung|ministr|minist[eè]re|"
     r"government|gouvernement|council|conseil|agency|agence|academ|college|collège|fonds|fund|campus france|daad|"
@@ -379,10 +389,10 @@ def parse_campusbourses_detail(text: str) -> Optional[Dict[str, Any]]:
 
 
 def campusbourses_route(entry: Dict[str, Any]) -> Tuple[Optional[str], str]:
-    """(category, reason). Programmes for students (bachelor, master, PhD): a study grant -> scholarships, a research
-    grant -> fellowships. Postdoc-only programmes, internships, travel grants and fee waivers are left out."""
-    if not set(entry["levels"]) & set(CB_STUDENT_LEVELS):
-        return None, "not_for_students"
+    """(category, reason). Programmes for students (bachelor, master, PhD) and postdocs (2026-12-19): a study grant ->
+    scholarships, a research grant -> fellowships. Internships, travel grants and fee waivers are left out."""
+    if not served_codes(entry["levels"], CB_LEVEL_KINDS):
+        return None, "no_served_level"
     if CB_TYPE_STUDY in entry["types"]:
         return "scholarships", "ok"
     if CB_TYPE_RESEARCH in entry["types"]:

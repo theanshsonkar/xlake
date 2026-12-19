@@ -172,13 +172,12 @@ class HubSeedsTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn(reason, {"no_programme_signal", "no_name"})
 
-    def test_grants_use_page_text_tech_relevance_and_reject_non_tech_lists(self):
+    def test_grants_in_every_field_and_non_programme_pages(self):
         tech_grants = (
             "FUTO Grants", "Solana Foundation Grants", "Metamask Grants",
-            "Zcash Community Grants", "Lambda Research Grants",
-            "Nebius research credits program", "Amazon Research Awards",
-            "Wikimedia Grants", "Internet Society Foundation Research Grants",
-            "FOSS United Fellowships", "Django Fellowship Program", "CISCO Grant Program",
+            "Zcash Community Grants", "Nebius research credits program",
+            "Wikimedia Grants", "FOSS United Fellowships", "Django Fellowship Program", "CISCO Grant Program",
+            "The Hope Funds for Cancer Research Fellowship",  # every field is admitted (owner decision 2026-12-19)
         )
         for name in tech_grants:
             html = (
@@ -193,9 +192,13 @@ class HubSeedsTests(unittest.TestCase):
                 self.assertTrue(ok, reason)
                 self.assertEqual(admitted_name, name)
 
+        # Research grants / awards for institutions and PIs: the shared audience rule (core.audience), as in serving.
+        for name in ("Lambda Research Grants", "Amazon Research Awards", "Internet Society Foundation Research Grants"):
+            html = "<title>{}</title><p>Applications are open for this grant supporting software development.</p>"
+            with self.subTest(name=name):
+                ok, reason, _ = admit_candidate(html.format(name), "https://example.org/rg", "grants")
+                self.assertEqual((ok, reason), (False, "audience_organisation"))
         rejected = (
-            ("The Hope Funds for Cancer Research", "<title>{}</title><p>Applications are open for software.</p>"),
-            ("SFARI Autism Research", "<title>{}</title><p>Applications are open for artificial intelligence.</p>"),
             ("A database of ~700 funding schemes", "<title>{}</title><p>Applications are open for software.</p>"),
             ("All About Grants Podcasts", "<title>{}</title><p>Applications are open for software.</p>"),
             ("eBPF announces grant recipients", "<title>{}</title><p>Applications are open for software.</p>"),
@@ -206,9 +209,9 @@ class HubSeedsTests(unittest.TestCase):
                     template.format(name), "https://example.org/grant", "grants",
                 )
                 self.assertFalse(ok)
-                self.assertIn(reason, {"directory_page", "news_page", "non_tech_signal"})
+                self.assertIn(reason, {"directory_page", "news_page"})
 
-    def test_page_verified_grant_survives_merge_but_biomedical_seed_drops(self):
+    def test_page_verified_grant_and_biomedical_seed_both_survive_merge(self):
         url = "https://futo.example/grants"
         html = (
             "<title>FUTO Grants</title>"
@@ -231,9 +234,9 @@ class HubSeedsTests(unittest.TestCase):
             merged, stats = merge_generated_seeds(
                 "grants", admitted, path, now="2026-10-10T00:00:00Z",
             )
-        self.assertEqual([seed["programme_name"] for seed in merged], ["FUTO Grants"])
-        self.assertEqual(stats["merge_dropped"], 1)
-        self.assertEqual(stats["merge_drop_reasons"], {"non_tech_signal": 1})
+        self.assertEqual(sorted(seed["programme_name"] for seed in merged),
+                         ["Autism Research Initiative", "FUTO Grants"])
+        self.assertEqual(stats["merge_dropped"], 0)
 
     def test_admitted_seed_takes_the_page_stated_organiser_over_its_host(self):
         url = "https://futo.org/grants"
@@ -246,10 +249,10 @@ class HubSeedsTests(unittest.TestCase):
                                           lambda _url, h=html: (200, url, h, ""), lambda _url: True)
                 self.assertEqual(admitted[0]["organizer"], organiser)
 
-    def test_grants_require_tech_named_programmes_and_reject_generic_lists(self):
+    def test_grants_in_every_field_admitted_and_generic_lists_rejected(self):
         cases = (
-            ("The Hope Funds for Cancer Research postdoctoral fellowship", False),
-            ("Autism Research Initiative", False),
+            ("The Hope Funds for Cancer Research postdoctoral fellowship", True),
+            ("Microsoft Research Faculty Fellowship Grant", False),
             ("Funding schemes and travel grant opportunities for postdocs", False),
             ("Sentry Open Source Grant", True),
             ("a16z Open Source AI Grant program", True),
@@ -264,9 +267,7 @@ class HubSeedsTests(unittest.TestCase):
                 if expected:
                     self.assertEqual(admitted_name, name)
                 else:
-                    self.assertIn(reason, {
-                        "directory_page", "no_tech_signal", "no_name", "non_tech_signal",
-                    })
+                    self.assertIn(reason, {"directory_page", "no_name", "audience_faculty"})
 
     def test_merge_expires_seed_older_than_56_days(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -723,21 +724,22 @@ class HubSeedsTests(unittest.TestCase):
         self.assertEqual(reason, "no_name")
         self.assertEqual(name, "")
 
-    def test_admission_tech_relevance_has_positive_and_negative_cases(self):
+    def test_admission_admits_every_field_and_tech_is_a_signal_only(self):
+        from categories.hub_seeds import page_tech_signal
         fixtures = [
-            ("<title>Software Engineering Fellowship</title><p>Apply now</p>", True),
-            ("<title>Arts Scholarship</title><p>Apply now</p>", False),
-            ("<title>TOPS Louisiana Scholarship</title><p>Apply now</p>", False),
-            ("<title>Oregon Student Aid</title><p>Apply now</p>", False),
-            ("<title>Community Fellowship</title><p>Apply now</p>", False),
-            ("<title>Community Grant</title><p>Apply now</p>", False),
+            ("<title>Software Engineering Fellowship</title><p>Apply now</p>", True, True),
+            ("<title>Arts Scholarship</title><p>Apply now</p>", True, False),
+            ("<title>TOPS Louisiana Scholarship</title><p>Apply now</p>", True, False),
+            ("<title>Assistant Professor Fellowship</title><p>Apply now</p>", False, False),
         ]
-        for html, expected in fixtures:
+        for html, expected, tech in fixtures:
             with self.subTest(html=html):
-                ok, reason, _ = admit_candidate(html, "https://official.example/program", "scholarships")
-                self.assertEqual(ok, expected)
-                if not expected and reason not in {"no_name", "no_tech_signal"}:
-                    self.fail("unexpected rejection reason: {}".format(reason))
+                ok, reason, name = admit_candidate(html, "https://official.example/program", "scholarships")
+                self.assertEqual(ok, expected, reason)
+                if ok:
+                    self.assertEqual(page_tech_signal(html, "scholarships", name), tech)
+                else:
+                    self.assertEqual(reason, "audience_faculty")
 
     def test_admission_form_hosts_have_positive_and_negative_cases(self):
         blocked = (

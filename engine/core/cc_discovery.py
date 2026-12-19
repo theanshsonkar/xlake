@@ -12,11 +12,12 @@ Steps kept here, all offline-testable:
   1. ``surt_range`` / ``blocks_for`` / ``range_requests``: which blocks of the index cover a SURT range, grouped
      into contiguous byte-range reads.
   2. ``parse_cdx_lines``: the HTML pages of status 200 in a block's lines.
-  3. ``prefilter``: the URL alone (no fetch): a programme word routes the page to a category; a tech word in the
-     host or path; no past year; not a news, blog, event, archive, file, login, people, campus-only or job page
-     (the shared ``seed_filters`` and ``university_programmes`` URL rules).
-  4. ``tech_reason``: the page-level tech check added to the shared admission gate (whose own keyword list counts
-     "research" or "data" anywhere on a page as tech).
+  3. ``prefilter``: the URL alone (no fetch): a programme word routes the page to a category; no past year; not a
+     news, blog, event, archive, file, login, people, campus-only or job page (the shared ``seed_filters`` and
+     ``university_programmes`` URL rules). Programmes in every field pass (owner decision 2026-12-19); a tech word
+     in the host or path (``has_tech_word``) only puts the page earlier in the queue (``best_per_host``,
+     ``take_pending``).
+  4. ``tech_reason``: the page-level tech signal (a ranking hint stored as the seed's ``tech_ok``, never a gate).
   5. Seeds and the judged-URL cache (``cache_*``).
 
 A URL is a lead, never a fact: only a page that the shared gate admits becomes a seed, and the category collector
@@ -37,6 +38,14 @@ from core import org_names, seed_filters
 from core import university_programmes as up
 
 SEED_ORIGIN = "common_crawl"
+# Bump when the URL pre-filter admits more pages: index ranges already scanned under an older version are read
+# again (2: programmes in every field, 2026-12-19).
+PREFILTER_VERSION = 2
+
+
+def progress_key(crawl: str) -> str:
+    """The scan-progress key of a crawl under the current pre-filter."""
+    return "{}#prefilter{}".format(crawl, PREFILTER_VERSION)
 SEED_PREFIX = "cc_"
 DATA_HOST = "https://data.commoncrawl.org"
 INDEX_DIR = DATA_HOST + "/cc-index/collections/{crawl}/indexes/"
@@ -224,7 +233,7 @@ def has_tech_word(url: str) -> bool:
 
 
 def prefilter(url: str) -> Tuple[Optional[str], str]:
-    """(category, "") when the URL alone may be a tech programme page worth one fetch, else (None, reason)."""
+    """(category, "") when the URL alone may be a programme page worth one fetch, else (None, reason)."""
     try:
         parts = urllib.parse.urlsplit(url or "")
     except ValueError:
@@ -247,13 +256,12 @@ def prefilter(url: str) -> Tuple[Optional[str], str]:
         return None, "past_year"
     if seed_filters.is_job_posting_url(url):
         return None, "job_posting"
-    if not has_tech_word(url):
-        return None, "no_tech_word"
     return category, ""
 
 
 def best_per_host(candidates: Iterable[Tuple[str, str]], per_host: int) -> List[Tuple[str, str]]:
-    """At most ``per_host`` candidates per host (shortest external-facing paths first, ``up.rank``); one per page."""
+    """At most ``per_host`` candidates per host (tech URLs first, then shortest external-facing paths, ``up.rank``);
+    one per page."""
     by_host: Dict[str, Dict[str, Tuple[str, str]]] = {}
     for url, category in candidates:
         key = url_key(url)
@@ -263,7 +271,7 @@ def best_per_host(candidates: Iterable[Tuple[str, str]], per_host: int) -> List[
             pages[key] = (url, category)
     out: List[Tuple[str, str]] = []
     for host in sorted(by_host):
-        ranked = sorted(by_host[host].values(), key=lambda c: up.rank(c[0]))
+        ranked = sorted(by_host[host].values(), key=lambda c: (not has_tech_word(c[0]), up.rank(c[0])))
         out.extend(ranked[:per_host])
     return out
 
@@ -337,8 +345,9 @@ def organiser_name(title: str, site_name: str, url: str) -> str:
 
 
 def seed_for(url: str, name: str, category: str, organiser: str, region: str, crawl: str,
-             today: str) -> Optional[Dict[str, Any]]:
-    """The generated seed of an admitted page, or None when the durable seed filters reject its name or link."""
+             today: str, tech_ok: bool = False) -> Optional[Dict[str, Any]]:
+    """The generated seed of an admitted page, or None when the durable seed filters reject its name or link.
+    ``tech_ok``: the page passed the tech signal (``tech_reason``), weak evidence for ``core.tech_field``."""
     name = seed_filters._clean_seed_name(name)[:140]
     if not name or seed_filters._merge_seed_filter_reason(category, name, url):
         return None
@@ -358,7 +367,7 @@ def seed_for(url: str, name: str, category: str, organiser: str, region: str, cr
         "source_kind": "official",
         "discovered_from": "common_crawl:" + crawl,
         "first_seen": today,
-        "tech_ok": True,
+        **({"tech_ok": True} if tech_ok else {}),
     }
 
 
@@ -424,13 +433,16 @@ def add_pending(cache: Dict[str, Any], candidates: Iterable[Tuple[str, str]], kn
 
 def take_pending(cache: Dict[str, Any], limit: int) -> List[Dict[str, Any]]:
     """The next ``limit`` queued candidates, spread over hosts (one per host per round, so a run never spends its
-    fetch budget on one site)."""
+    fetch budget on one site). Tech pages first (tech is ranked first everywhere): within a host, and hosts with a
+    tech page before the others in each round."""
     by_host: Dict[str, List[Dict[str, Any]]] = {}
     for item in cache["pending"]:
         by_host.setdefault(host_of(item["url"]), []).append(item)
+    for items in by_host.values():
+        items.sort(key=lambda p: not has_tech_word(p["url"]))  # stable: queue order kept within each group
     picked: List[Dict[str, Any]] = []
     while len(picked) < limit and by_host:
-        for host in sorted(list(by_host)):
+        for host in sorted(by_host, key=lambda h: (not has_tech_word(by_host[h][0]["url"]), h)):
             if len(picked) >= limit:
                 break
             picked.append(by_host[host].pop(0))

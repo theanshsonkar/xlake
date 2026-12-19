@@ -9,8 +9,10 @@ call text. This module reads those records and keeps only calls that
   (a) are open now (status open, opening date reached) with a deadline still ahead,
   (b) are meant for startups, SMEs, companies, developers or individuals (not students, universities, public
       bodies or civil-society groups; scholarships, internships and master's programmes are people programmes),
-  (c) are tech (``core.tech_field.tech_evidence`` on the call's name, the project and the call text: the same rule
-      the serving order uses), and
+  (c) any field: calls in every field are kept (owner decision 2026-12-19); ``tech_why``
+      (``core.tech_field.tech_evidence``, the serving order's rule) is recorded as a ranking hint only. Whether a
+      grant is for organisations is decided at serving (``core.audience``) from the organiser's own call page, not
+      from the portal's summary, and
   (d) name the organiser's own page for the call (``call_link``: never the EU portal, a platform or an aggregator,
       a sign-in, a form, a file or a bare site front page).
 Every kept call becomes a seed (``seed_origin`` ``eu_cascade``) through the shared ``list_leads.build_seeds`` gate;
@@ -39,7 +41,7 @@ from core import tech_field
 
 SEED_ORIGIN = "eu_cascade"
 CATEGORIES = ("startup_founder", "grants")
-RULES_VERSION = 1
+RULES_VERSION = 2  # 2: every field kept (2026-12-19)
 
 # The portal's public search service (robots.txt: none on the API host, i.e. allowed; one POST per page).
 SEARCH_URL = "https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text=***&pageSize={size}&pageNumber={page}"
@@ -313,11 +315,7 @@ def judge(call: Dict[str, Any], today: date) -> Dict[str, Any]:
     if not category:
         verdict["rule"] = rule
         return verdict
-    tech, why = tech_verdict(call, category)
-    verdict["tech_why"] = why
-    if not tech:
-        verdict["rule"] = "not_tech"
-        return verdict
+    verdict["tech_why"] = tech_verdict(call, category)[1]
     url, rule = call_link(call)
     if not url:
         verdict["rule"] = rule

@@ -348,7 +348,7 @@ class SeedTests(unittest.TestCase):
             "name": name, "tech": tech, "tech_word": "engineering" if tech else "not_tech", "incoming": incoming,
             "rule": rule}}
 
-    def test_only_tech_incoming_awards_become_seeds_through_the_shared_gate(self):
+    def test_incoming_awards_in_every_field_become_seeds_through_the_shared_gate(self):
         leads = [
             self._lead(0, "https://awards.example.edu/awards/a", "Smith Engineering Entrance Scholarship"),
             self._lead(1, "https://awards.example.edu/awards/b", "Arts Award", tech=False),
@@ -358,15 +358,16 @@ class SeedTests(unittest.TestCase):
             self._lead(4, "https://awards.example.edu/awards/e", "International and EU students"),
             self._lead(5, "https://awards.example.edu/awards/f", "Engineering Entrance Scholarship 2019-20"),
             {"id": "6", "db": "exampleu", "url": "https://awards.example.edu/awards/g", "verdict": None},
+            self._lead(7, "https://awards.example.edu/awards/h", "Assistant Professor Entrance Award"),
         ]
         seeds, skipped = ad.seeds_for(leads, {"exampleu": ENTRY})
         self.assertEqual([s["programme_name"] for s in seeds["scholarships"]],
-                         ["Smith Engineering Entrance Scholarship"])
+                         ["Smith Engineering Entrance Scholarship", "Arts Award"])  # every field (2026-12-19)
         seed = seeds["scholarships"][0]
         self.assertEqual((seed["organizer"], seed["region_hint"], seed["seed_origin"], seed["source_kind"]),
                          ("Example University", "Canada", "award_database", "official"))
         self.assertTrue(seed["source_id"].startswith("scholarships-list-award-exampleu-smith-engineering"))
-        self.assertEqual(skipped, {"not_tech": 1, "not_incoming:continuing": 1, "same_name": 1,
+        self.assertEqual(skipped, {"audience_faculty": 1, "not_incoming:continuing": 1, "same_name": 1,
                                    "not_an_award": 1, "stale_year": 1, "page_unread": 1})
 
 
@@ -404,7 +405,7 @@ class ReaderTests(unittest.TestCase):
             self.assertNotIn(LISTING.format(page=3), calls)
             self.assertNotIn("https://awards.example.edu/awards/c.html", calls)  # row_skip: a prize row
             names = [s["programme_name"] for s in result["seeds"]["scholarships"]]
-            self.assertEqual(names, ["Smith Engineering Entrance Scholarship"])
+            self.assertEqual(names, ["Arts Scholarship", "Smith Engineering Entrance Scholarship"])
             with open(state) as handle:
                 saved = json.load(handle)
             self.assertEqual(saved["sources"]["award_db"]["dbs"]["exampleu"], 3)
@@ -415,7 +416,7 @@ class ReaderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             result, _state, _dir = self._run(tmp, self._fetch(self._pages()),
                                              known_names=["Smith engineering entrance scholarship."])
-            self.assertEqual(result["seeds"]["scholarships"], [])
+            self.assertEqual([s["programme_name"] for s in result["seeds"]["scholarships"]], ["Arts Scholarship"])
             self.assertEqual(result["report"]["covered_scholarships"], 1)
 
     def test_a_failed_listing_keeps_the_cached_awards(self):
@@ -423,7 +424,7 @@ class ReaderTests(unittest.TestCase):
             self._run(tmp, self._fetch(self._pages()))
             result, _state, _dir = self._run(tmp, self._fetch({}))
             self.assertEqual(result["report"]["award_db"]["outcome"], "ok")
-            self.assertEqual(len(result["seeds"]["scholarships"]), 1)
+            self.assertEqual(len(result["seeds"]["scholarships"]), 2)
 
     def test_a_missing_later_listing_page_is_a_failed_read(self):
         with tempfile.TemporaryDirectory() as tmp:

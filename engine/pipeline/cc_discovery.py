@@ -165,7 +165,7 @@ def scan(cache: Dict[str, Any], crawl: str, blocks: List[Tuple[str, str, int, in
     """Read target ranges within the request budget, pre-filter, queue new candidates. Returns counts.
     ``max_domain_blocks``: a domain target (not an academic suffix) spanning more blocks is skipped (None: no cap)."""
     keys = [b[0] for b in blocks]
-    progress = cache["progress"].setdefault(crawl, {})
+    progress = cache["progress"].setdefault(cc.progress_key(crawl), {})
     stats: Dict[str, Any] = {"requests": 0, "urls": 0, "passed": 0, "queued": 0, "reasons": Counter(),
                              "per_target": {}}
     for target in targets:
@@ -229,8 +229,9 @@ def scan(cache: Dict[str, Any], crawl: str, blocks: List[Tuple[str, str, int, in
 def judge(html: str, url: str, final_url: str, category: str,
           today: Optional[date] = None) -> Tuple[bool, str, str, str]:
     """(admitted, reason, name, organiser) for one fetched page. Every gate is a shared one: the hub admission gate
-    (``hub_seeds.admit_candidate``), the university crawler's redirect, name, content and audience rules
-    (``core.university_programmes``) and the tech-subject check (``core.cc_discovery.tech_reason``)."""
+    (``hub_seeds.admit_candidate``, which applies the audience rule ``core.audience``) and the university crawler's
+    redirect, name, content and audience rules (``core.university_programmes``). Programmes in every field are
+    admitted; the tech signal is ``tech_ok`` (``verify``)."""
     from categories import hub_seeds
     ok, reason, admit_name = hub_seeds.admit_candidate(html, url, category, effective_url=final_url)
     if not ok:
@@ -249,9 +250,6 @@ def judge(html: str, url: str, final_url: str, category: str,
     content = up.content_verdict(page["main"], today)
     if content["reason"]:
         return False, content["reason"], "", ""
-    why = cc.tech_reason(name, fields.title, url, page["main"])
-    if why:
-        return False, why, "", ""
     if up.is_academic(url):
         # On a university site an internal cue (current students only, nomination) always vetoes; scholarships and
         # fellowships there must also name an external audience (most are awards for the university's own students).
@@ -259,6 +257,13 @@ def judge(html: str, url: str, final_url: str, category: str,
         if up.audience_vetoes(kind, category):
             return False, "audience_" + kind, "", ""
     return True, "admitted", name, organiser
+
+
+def page_is_tech(html: str, url: str, name: str) -> bool:
+    """The page's tech signal (``core.cc_discovery.tech_reason``): a ranking hint carried as the seed's ``tech_ok``."""
+    from categories import hub_seeds
+    title = hub_seeds._admission_page_fields(html).title
+    return not cc.tech_reason(name, title, url, up.parse_page(html)["main"])
 
 
 def region_for(url: str) -> str:
@@ -295,7 +300,8 @@ def verify(cache: Dict[str, Any], crawl: str, reader: PoliteReader, max_fetches:
         ok, why, name, organiser = judge(html, url, final, cat, today)
         if ok and cc.known_programme(name, known_names or ()):
             ok, why = False, "known_programme"
-        seed = cc.seed_for(url, name, cat, organiser, region_for(url), crawl, today.isoformat()) if ok else None
+        seed = cc.seed_for(url, name, cat, organiser, region_for(url), crawl, today.isoformat(),
+                           tech_ok=page_is_tech(html, url, name)) if ok else None
         if ok and seed is None:
             ok, why = False, "seed_filter"
         reasons[why] += 1
@@ -337,7 +343,8 @@ def run(category: str = "all", max_fetches: int = 600, max_index_requests: int =
         out("cc_discovery outcome=failed reason=no_crawl_id")
         return {"outcome": "failed"}
     if cache["crawl"] != crawl:
-        cache["progress"] = {crawl: cache["progress"].get(crawl, {})}  # a new crawl: scan every target again
+        # a new crawl or a new pre-filter: scan every target again
+        cache["progress"] = {cc.progress_key(crawl): cache["progress"].get(cc.progress_key(crawl), {})}
         cache["crawl"] = crawl
     seeds_known = known_seeds(seeds_dir)
     known = [u for u, _n in seeds_known]

@@ -25,7 +25,7 @@ if str(ENGINE_ROOT) not in sys.path:
 from categories.research import harvest as research_harvest
 from categories.open_source import harvest as open_source_harvest
 from categories.startup_founder import harvest as startup_harvest
-from core import org_names
+from core import audience, org_names
 
 try:
     from categories.fellowships import fellowships as fellowships_category
@@ -77,7 +77,6 @@ from core.seed_filters import (  # noqa: F401 - re-exported for existing callers
     _GRANT_GENERIC_NAME_PREFIXES,
     _GRANT_LIST_NAME_TERMS,
     _GRANT_NEWS_TITLE_KEYWORDS,
-    _GRANT_NON_TECH_NEGATIVE_KEYWORDS,
     _NEWS_STYLE_NAME_PREFIXES,
     _TABLE_DEADLINE_TAIL,
     _TABLE_STATUS,
@@ -132,11 +131,6 @@ def _grant_name_passes(name: str) -> bool:
         cleaned, _GRANT_NAME_TECH_KEYWORDS,
     )
 
-
-def _admission_name_passes_for_category(name: str, category: str) -> bool:
-    if category == "grants":
-        return _grant_name_passes(name)
-    return True
 
 _ADMISSION_FORM_HOSTS = frozenset({
     "tally.so", "forms.gle", "typeform.com", "airtable.com", "jotform.com",
@@ -342,8 +336,6 @@ def _seed_filter_reason(category: str, name: object, url: object) -> Optional[st
         return "list_page"
     if _is_news_style_name(cleaned):
         return "news_page"
-    if not _admission_name_passes_for_category(cleaned, category):
-        return "category_name"
     return None
 
 
@@ -567,11 +559,6 @@ def admit_candidate(
             return False, "directory_page", ""
         if _admission_contains_keywords(page.title, _GRANT_NEWS_TITLE_KEYWORDS):
             return False, "news_page", ""
-        if _admission_contains_keywords(
-                " ".join((return_name, page.title)), _GRANT_NON_TECH_NEGATIVE_KEYWORDS):
-            return False, "non_tech_signal", ""
-    elif not _admission_name_passes_for_category(return_name, category):
-        return False, "no_tech_signal", ""
 
     visible = pagetext.to_text(html or "")[:5000]
     header_text = " ".join((page.title, page.og_title, page.h1))
@@ -584,29 +571,31 @@ def admit_candidate(
             and not _has_admission_programme_signal_for_category(path_text, category)
             and not page_evidence):
         return False, "no_programme_signal", ""
-    page_text = " ".join(filter(None, (
-        page.title, page.meta_description, page.og_title, page.h1, visible,
-    )))
     if (category != "community"
             and _admission_is_ambassador(page.title, page.h1, " ".join((return_name, anchor)), *checked_urls)):
         return False, "ambassador", ""
     if _admission_is_stale_year(stale_title, page.h1, *checked_urls):
         return False, "stale_year", ""
-    # Body prose remains a useful technical signal; stale-year is deliberately
-    # checked above without it so navigation/footer years cannot rescue a page.
-    relevance_text = page_text
-    if category == "grants":
-        relevant = _grant_name_passes(return_name) or _admission_contains_keywords(
-            relevance_text, _GRANT_NAME_TECH_KEYWORDS,
-        )
-    else:
-        relevant = _admission_contains_keyword(relevance_text)
-    if (not relevant
-            and not (category == "community" and COMMUNITY_TERMS.search(relevance_text))):
-        return False, "no_tech_signal", ""
+    # Programmes in every field are admitted (owner decision 2026-12-19); tech is a ranking signal only
+    # (``page_tech_signal`` sets the seed's ``tech_ok``). Who the programme is for is the shared audience rule:
+    # faculty / professor schemes and grants for organisations are left out here as in serving.
+    verdict = audience.classify(return_name, None, visible, category)
+    if verdict.hidden:
+        return False, "audience_" + verdict.kind, ""
     if not any(signal in visible.casefold() for signal in _ADMISSION_APPLICATION_SIGNALS):
         return False, "no_application_signal", ""
     return True, "admitted", return_name
+
+
+def page_tech_signal(html: str, category: str, name: str) -> bool:
+    """The admission page's tech signal (a ranking hint, never a gate): a tech word in the page's title, headings,
+    meta description or visible text (grants: a technical programme name or grant tech word)."""
+    page = _admission_page_fields(html)
+    text = " ".join(filter(None, (page.title, page.meta_description, page.og_title, page.h1,
+                                  pagetext.to_text(html or "")[:5000])))
+    if category == "grants":
+        return _grant_name_passes(name) or _admission_contains_keywords(text, _GRANT_NAME_TECH_KEYWORDS)
+    return _admission_contains_keyword(text)
 
 
 def _fetch_parts(result: Any) -> Tuple[Optional[int], str, str, str]:
@@ -707,7 +696,8 @@ def admit_seeds(
             stated = org_names.page_name(html, final_url or url, name)
             if stated:
                 admitted_seed["organizer"] = stated[0]
-        admitted_seed["tech_ok"] = True
+        if page_tech_signal(html, category, name):
+            admitted_seed["tech_ok"] = True  # its page passed the tech signal (core.tech_field: weak evidence only)
         admitted.append(admitted_seed)
     LAST_ADMISSION_STATS = {
         key: sum(1 for item in rejected if item.get("reason") == reason)
@@ -731,8 +721,8 @@ LAST_ROUTED_RESEARCH_SEEDS: List[Dict] = []
 
 _FILTER_COUNTERS = {
     "blocked_form_host": "rejected_form_host",
-    "no_tech_signal": "rejected_tech",
-    "non_tech_signal": "rejected_non_tech",
+    "audience_faculty": "rejected_faculty",
+    "audience_organisation": "rejected_organisation",
     "stale_year": "rejected_stale_year",
     "ambassador": "rejected_ambassador",
     "directory_page": "rejected_directory",

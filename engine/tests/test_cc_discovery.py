@@ -82,13 +82,13 @@ class PrefilterTests(unittest.TestCase):
             "https://physics.ox.ac.uk/study/scholarships": "scholarships",
             "https://ai.example.org/fellowship": "fellowships",
             "https://engineering.example.edu/student-ambassadors": "community",
+            "https://www.example.edu/scholarships": "scholarships",  # every field (owner decision 2026-12-19)
         }
         for url, category in cases.items():
             self.assertEqual(cc.prefilter(url), (category, ""), url)
 
     def test_rejects(self):
         cases = {
-            "https://www.example.edu/scholarships": "no_tech_word",
             "https://cs.example.edu/news/2023/scholarship": "campus_segment",
             "https://cs.example.edu/fellowship-2024": "past_year",
             "https://cs.example.edu/about-us": "no_programme_word",
@@ -138,6 +138,19 @@ class DedupeAndCacheTests(unittest.TestCase):
         self.assertTrue(cc.is_judged(cache, "https://cs.x.edu/a", date(2026, 3, 1)))
         self.assertFalse(cc.is_judged(cache, "https://cs.x.edu/a", TODAY))
         self.assertTrue(cc.is_judged(cache, "https://cs.x.edu/b/", TODAY))
+
+    def test_tech_pages_queue_first(self):
+        picked = cc.best_per_host([("https://x.edu/history/scholarships", "scholarships"),
+                                   ("https://x.edu/cs/scholarships", "scholarships")], 1)
+        self.assertEqual(picked, [("https://x.edu/cs/scholarships", "scholarships")])
+        cache = {"pending": [{"url": "https://a.edu/art/fellowship", "c": "fellowships"},
+                             {"url": "https://b.edu/history/fellowship", "c": "fellowships"},
+                             {"url": "https://b.edu/computing/fellowship", "c": "fellowships"}]}
+        self.assertEqual([p["url"] for p in cc.take_pending(cache, 2)],
+                         ["https://b.edu/computing/fellowship", "https://a.edu/art/fellowship"])
+
+    def test_progress_key_carries_the_prefilter_version(self):
+        self.assertEqual(cc.progress_key("CC-MAIN-2026-47"), "CC-MAIN-2026-47#prefilter{}".format(cc.PREFILTER_VERSION))
 
     def test_take_pending_spreads_hosts(self):
         cache = {"pending": [{"url": "https://a.edu/{}".format(i), "c": "research"} for i in range(5)]
@@ -238,7 +251,7 @@ class PipelineTests(unittest.TestCase):
                 with open(cache_path) as fh:
                     cache = json.load(fh)
                 self.assertEqual(cache["pending"], [])
-                self.assertEqual(cache["progress"]["CC-TEST"]["example.edu"], "done")
+                self.assertEqual(cache["progress"][cc.progress_key("CC-TEST")]["example.edu"], "done")
                 # A second run judges nothing new and adds no seed.
                 again = p.run(targets=["example.edu"], cache_path=cache_path, seeds_dir=seeds_dir, today=TODAY,
                               get=get, fetch=fetch, sleep=lambda s: None, out=lambda s: None)

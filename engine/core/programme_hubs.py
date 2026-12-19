@@ -17,9 +17,9 @@ them; with ``brand`` set, a name that does not name the organiser is shown as "<
 pages that
   (a) are a programme one applies to (``programme_verdict``: the page speaks of applying, registering interest,
       eligibility or a call for proposals; a report, a recipients or winners list, a news or blog page is not), and
-  (b) are tech (``core.tech_field.tech_evidence`` on the name, the organiser and the page's own text: the same rule
-      the serving order uses, so a seed admitted here counts as tech when served; an organiser whose every
-      programme is tech belongs in ``tech_field.TECH_ORGS``, which serving reads too),
+  (b) are for someone the shared audience rule serves (``core.audience``: not a faculty / professor scheme, not a
+      grant for organisations). Programmes in every field are kept (owner decision 2026-12-19); the verdict still
+      records ``core.tech_field.tech_evidence`` (the serving order's rule) as a ranking hint,
   (c) on a university host, are not for the university's own students (``university_programmes.audience`` /
       ``audience_vetoes``, as in the Common Crawl discovery), and
   (d) pass the collectors' title gate (``programme_core.programme_title_ok``: no advice page, job board, past-year
@@ -44,7 +44,7 @@ from urllib.parse import urlsplit
 from core import award_db as ad
 from core import cc_discovery as cc
 from core import list_leads as ll
-from core import tech_field
+from core import audience, tech_field
 from core import university_programmes as up
 
 SEED_ORIGIN = "programme_hub"
@@ -57,7 +57,7 @@ NAME_MUST_SAY_KIND = ("open_source", "community")
 ROUTES = ("by_name",)
 # Bump when a classifier rule changes: cached verdicts of an older version are read again. (The ``audience`` kept
 # since 2026-12-18 needed no bump: it is applied only on university hosts, and no verdict cached before it was.)
-RULES_VERSION = 1
+RULES_VERSION = 2  # 2: every field kept (2026-12-19); verdicts of non-tech pages held no name
 
 # --------------------------------------------------------------------------- registry
 _REQUIRED = ("id", "organiser", "category", "region", "listing", "link")
@@ -221,14 +221,14 @@ def judge(html: str, entry: Dict[str, Any], listing_name: str) -> Dict[str, Any]
     text = ad.award_text(html, page_entry, name)
     tech, why = tech_field.tech_evidence(name, entry["organiser"], text, entry["category"])
     programme, rule = programme_verdict(name, text)
-    audience, _quote = up.audience(text, entry["organiser"])
+    kind, _quote = up.audience(text, entry["organiser"])
     return {"name": name, "tech": tech, "tech_why": why, "programme": programme, "rule": rule,
-            "audience": audience, "rules": RULES_VERSION}
+            "audience": kind, "rules": RULES_VERSION}
 
 
 def stored_verdict(verdict: Dict[str, Any]) -> Dict[str, Any]:
     """What the run state keeps: all of a kept page's verdict, only the decision for one left out."""
-    if verdict.get("tech") and verdict.get("programme"):
+    if verdict.get("programme"):
         return dict(verdict)
     return {k: verdict[k] for k in ("tech", "tech_why", "programme", "rule", "rules") if k in verdict}
 
@@ -257,12 +257,11 @@ def route_for(entries: Dict[str, Dict[str, Any]]):
         entry = entries[lead["db"]]
         name = verdict.get("name") or ""
         category = category_of(entry, name, lead["url"])
-        # The hub's category was the evidence ("category": open source is tech by nature): it holds only when the
-        # programme stays in that category.
-        if not verdict.get("tech") or (verdict.get("tech_why") == "category" and category != entry["category"]):
-            return None, "not_tech"
         if not name:
             return None, "no_name"
+        who = audience.classify(name, None, None, category)
+        if who.hidden:
+            return None, "audience_" + who.kind
         if entry.get("university", True) and up.is_academic(lead["url"]) and up.audience_vetoes(verdict.get("audience") or "unknown", category):
             return None, "audience_" + (verdict.get("audience") or "unknown")
         why = title_problem(name, lead["url"], category)

@@ -4,7 +4,7 @@ University sites are full of internal awards (current students only), news, alum
 catalogues and repositories. A URL becomes a seed only when every gate passes; one wrong row is worse than ten misses:
 
 1. ``url_reason``: path and host negatives (the finder's news/people/file/date rules plus campus-only areas:
-   current students, giving, alumni, faculty/staff, postdoc, clinical, catalogues, repositories) and a programme
+   current students, giving, alumni, faculty/staff, clinical, catalogues, repositories) and a programme
    word in the path or in the link text.
 2. ``page_verdict`` on the fetched page: the page is on the institution's own site, its name (title or h1, site
    suffix dropped) is a distinctive programme name (scholarship, fellowship, bursary, studentship, summer research,
@@ -27,6 +27,8 @@ import urllib.parse
 from datetime import date
 from html.parser import HTMLParser
 from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+from core import audience as programme_audience
 
 from categories.stem import is_vacancy_text
 from core.official_link import registrable
@@ -160,7 +162,7 @@ CAMPUS_SEGMENTS = frozenset({
     "current-students", "current-student", "currentstudents", "continuing-students", "returning-students",
     "enrolled-students", "existing-students", "alumni", "alumnae", "giving", "give", "donate", "donors", "donor",
     "endowment", "endowments", "endowed", "development", "advancement", "faculty", "staff", "employees", "employee",
-    "hr", "human-resources", "postdoc", "postdocs", "postdoctoral", "post-doctoral", "residency", "residents",
+    "hr", "human-resources", "residency", "residents",
     "gme", "clinical", "athletics", "sports", "policies", "policy", "governance", "senate", "council", "committee",
     "committees", "minutes", "reports", "report", "magazine", "catalog", "catalogue", "bulletin", "courses",
     "course", "syllabus", "thesis", "theses", "repository", "bitstream", "handle", "dspace", "eprints", "intranet",
@@ -171,7 +173,7 @@ CAMPUS_SEGMENTS = frozenset({
     "external-funding", "other-scholarships", "scholarship-search", "search", "database", "list", "a-z",
 })
 CAMPUS_WORDS = re.compile(r"(?:^|[-_])(?:current|continuing|returning|alumni|donor|donors|giving|endowed|endowment|"
-                          r"faculty|staff|employees?|postdocs?|postdoctoral|residency|clinical|recipients?|awardees?|"
+                          r"faculty|staff|employees?|residency|clinical|recipients?|awardees?|"
                           r"winners?|announce[ds]?|named|memorial-fund|stewardship|thank|external|outside|"
                           r"teaching|digital-scholarship|scholarly|commons|internal|nominat\w*|news|press|pressroom|wire|blogs?|"
                           r"tax|taxation|taxinformation|glossary|contact|contact-us|disclosure|consumer-disclosure)(?:$|[-_])", re.I)
@@ -273,7 +275,7 @@ PROGRAMME_NAME = re.compile(
 BAD_NAME = re.compile(
     r"\b(?:winners?|recipients?|awardees?|announce[ds]?|announcing|congratulat\w*|news|story|stories|alumni|"
     r"donors?|donate|donating|giving|give|endow\w*|establish(?:ed|ing)?|gift|stewardship|thank\w*|"
-    r"faculty|staff|employees?|post-?doc\w*|post-doctoral|clinical|residency|residents?|teaching fellow\w*|"
+    r"faculty|staff|employees?|clinical|residency|residents?|teaching fellow\w*|"
     r"polic(?:y|ies)|reports?|minutes|committee|handbook|faqs?|frequently asked|terms and conditions|"
     r"forms?|search|directory|database|list of|lists|a-z|external|outside|other scholarships|"
     r"opportunities|current|continuing|returning|existing|enrolled|meet (?:our|the)|profiles?|"
@@ -336,10 +338,14 @@ GUIDE_NAME = re.compile(r"\b(?:tips?|how to|guide|guidance|writing|references?|r
 
 
 def name_reason(name: str, org: str) -> str:
+    """Why a page name is not one programme's name, or "". Postdoc programmes are names like any other (owner
+    decision 2026-12-19); a faculty / professor scheme is left out by the shared audience rule (``core.audience``)."""
     if not name:
         return "no_programme_name"
     if BAD_NAME.search(name):
         return "bad_name"
+    if programme_audience.classify(name).kind == programme_audience.FACULTY:
+        return "audience_faculty"
     if GUIDE_NAME.search(name):
         return "guide_name"
     if CLINICAL_NAME.search(name):

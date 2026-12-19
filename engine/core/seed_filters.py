@@ -31,11 +31,7 @@ _GRANT_GENERIC_NAME_PREFIXES = re.compile(
 
 _GRANT_LIST_NAME_TERMS = re.compile(r"\b(?:database\s+of|funding\s+schemes)\b", re.IGNORECASE)
 
-_GRANT_NON_TECH_NEGATIVE_KEYWORDS = (
-    "cancer", "autism", "biomedical", "clinical", "disease", "patient", "podcast", "podcasts",
-)
-
-_GRANT_NEWS_TITLE_KEYWORDS = ("announces", "recipients")
+_GRANT_NEWS_TITLE_KEYWORDS = ("announces", "recipients", "podcast", "podcasts")
 
 def _admission_today() -> date:
     """The admission clock (current year, ended seasons and months); tests patch this."""
@@ -226,8 +222,6 @@ def _merge_seed_filter_reason(category: str, name: object, url: object) -> Optio
             return "list_page"
         if _admission_contains_keywords(cleaned, _GRANT_NEWS_TITLE_KEYWORDS):
             return "news_page"
-        if _admission_contains_keywords(cleaned, _GRANT_NON_TECH_NEGATIVE_KEYWORDS):
-            return "non_tech_signal"
     if _admission_is_stale_year(cleaned, "", str(url or "")):
         return "stale_year"
     return None

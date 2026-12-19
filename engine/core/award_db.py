@@ -8,9 +8,11 @@ URL pattern and its pagination, the regex of award links on a listing page, the 
 institution's name (field reference in ``validate_registry``).
 
 Per award page this module takes the award's name (from the page: its h1 or title, or the listing link's text when
-the page's own name is generic or inverted) and its eligibility text, and keeps only awards that are
-  (a) tech/STEM (``tech_evidence``: engineering, computing, IT, data, maths, physics, cyber, robotics, ...; plain
-      "science" only together with one of those), and
+the page's own name is generic or inverted) and its eligibility text. Awards in every field are kept (owner decision
+2026-12-19); ``tech_evidence`` (engineering, computing, IT, data, maths, physics, cyber, robotics, ...; plain
+"science" only together with one of those) is recorded on the verdict as a ranking hint, never a gate. An award is
+kept when it is
+  (a) for someone the shared audience rule serves (``core.audience``: not a faculty / professor award), and
   (b) open to incoming students (``incoming_verdict``: entering, entrance, commencing, beginning, prospective,
       school leavers, high-school students; continuing, in-course, returning, second/third/fourth year, currently
       enrolled, graduating and convocation awards, and medals or prizes, are left out).
@@ -30,13 +32,14 @@ import re
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlsplit
 
+from core import audience
 from core import list_leads as ll
 from core.seed_filters import TECH_RELEVANCE_KEYWORDS
 
 SEED_ORIGIN = "award_database"
 CATEGORY = "scholarships"
 # Bump when a classifier rule changes: cached verdicts of an older version are read again.
-RULES_VERSION = 1
+RULES_VERSION = 2  # 2: every field kept (2026-12-19); verdicts of non-tech awards held no name
 SNIPPET_MAX = 220
 DEFAULT_MAX_PAGES = 20
 
@@ -449,12 +452,13 @@ def route(lead: Dict[str, Any]) -> Tuple[Optional[str], str]:
         return None, "page_unread"
     if verdict.get("rule") == "page_missing":
         return None, "page_missing"
-    if not verdict.get("tech"):
-        return None, "not_tech" if verdict.get("tech_word") != "any_field" else "any_field"
     if not verdict.get("incoming"):
         return None, "not_incoming:" + verdict.get("rule", "")
     if not verdict.get("name"):
         return None, "no_name"
+    who = audience.classify(verdict["name"], verdict.get("snippet"), None, CATEGORY)
+    if who.hidden:
+        return None, "audience_" + who.kind
     if not AWARD_NOUN.search(verdict["name"]):
         return None, "not_an_award"
     return CATEGORY, "ok"
@@ -463,7 +467,7 @@ def route(lead: Dict[str, Any]) -> Tuple[Optional[str], str]:
 def stored_verdict(verdict: Dict[str, Any]) -> Dict[str, Any]:
     """What the run state keeps of a verdict: all of it for a kept award, only the decision for one left out (the
     state stays small; a left-out award needs no name or quote)."""
-    if verdict.get("tech") and verdict.get("incoming"):
+    if verdict.get("incoming"):
         return dict(verdict)
     return {k: verdict[k] for k in ("tech", "tech_word", "incoming", "rule", "rules") if k in verdict}
 

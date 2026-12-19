@@ -10,15 +10,15 @@ Sources (rules in ``core/list_leads``, no per-site code in the collectors):
   campusbourses  Campus France's scholarship directory (its public JSON API: one list + one record per programme
         for the organisers' web links)
   award_db  university award databases listed in ``data/operations/award_databases.json`` (``core/award_db``):
-        each listing, then each award's own page (tech/STEM awards open to incoming students only; verdicts
+        each listing, then each award's own page (awards in every field open to incoming students, never faculty awards; verdicts
         cached per page, pages read round-robin across databases within the request budget)
-  hubs  official programme hubs of tech organisers listed in ``data/operations/programme_hubs.json``
+  hubs  official programme hubs of organisers listed in ``data/operations/programme_hubs.json``
         (``core/programme_hubs``): each hub page or sitemap, then each programme's own page (programmes one applies
-        to, tech only) -> seeds of the hub's category or, for a hub routed by name, of the kind each programme's
+        to, every field, not faculty schemes or grants for organisations: ``core.audience``) -> seeds of the hub's category or, for a hub routed by name, of the kind each programme's
         name names (every programme category but hackathons); read like the award databases
   eu_cascade  open calls for third parties (cascade funding) of EU projects, from the Funding & Tenders portal's
         public search service (``core/eu_cascade``): calls open now with a deadline ahead, for startups, SMEs,
-        companies, developers or individuals, tech only; the seed link is the organiser's or consortium's own call
+        companies, developers or individuals, every field; the seed link is the organiser's or consortium's own call
         page named in the call (a call with only a platform link is left out) -> startup/founder and grant seeds
 
 A list entry is a lead, never a fact: each becomes a seed whose link is the organiser's own page, and the category
@@ -320,7 +320,7 @@ def read_award_db(req: Requests, state: Dict[str, Any], today: date,
 
 def read_hubs(req: Requests, state: Dict[str, Any], today: date,
               registry: Optional[List[Dict[str, Any]]] = None) -> Read:
-    """Official programme hubs of tech organisers (``core/programme_hubs``, configured by ``programme_hubs.json``):
+    """Official programme hubs of organisers (``core/programme_hubs``, configured by ``programme_hubs.json``):
     seeds of every programme category (``core.programme_hubs.CATEGORIES``)."""
     registry = load_hub_registry() if registry is None else registry
     return read_page_registry(req, state, today, "hubs", registry, HUB_SOURCE)
@@ -329,7 +329,7 @@ def read_hubs(req: Requests, state: Dict[str, Any], today: date,
 def read_eu_cascade(req: Requests, state: Dict[str, Any], today: date) -> Read:
     """Open cascade-funding calls of EU projects (``core/eu_cascade``) from the Funding & Tenders portal's public
     search service: every page of the list is read (a missing page or a total that does not add up is a failed
-    read, never a short list), each call judged from its own record (open, for companies, tech, with a page of
+    read, never a short list), each call judged from its own record (open, for companies, any field, with a page of
     its own) -> startup/founder and grant seeds. The portal page is only the list entry; the seed link is the
     organiser's call page named in the call."""
     calls: List[Dict[str, Any]] = []

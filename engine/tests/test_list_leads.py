@@ -128,7 +128,9 @@ class DaadTests(unittest.TestCase):
         self.assertEqual(ll.daad_route(by_id["10000092"]), ("fellowships", "ok"))
         self.assertEqual(ll.daad_route(by_id["50026200"]), ("scholarships", "ok"))
         self.assertEqual(ll.daad_route(by_id["10000381"]), (None, "not_a_programme"))
-        self.assertEqual(ll.daad_route(by_id["50015446"]), (None, "not_for_students"))
+        self.assertEqual(ll.daad_route(by_id["50015446"]), ("fellowships", "ok"))  # postdocs kept (2026-12-19)
+        faculty = dict(by_id["50015446"], status=[ll.STATUS_FACULTY])
+        self.assertEqual(ll.daad_route(faculty), (None, "audience_faculty"))
         self.assertEqual(ll.daad_route(by_id["57000004"]), (None, "other_purpose"))
 
     def test_seeds_link_the_funder_and_skip_what_is_not_a_page(self):
@@ -147,8 +149,8 @@ class DaadTests(unittest.TestCase):
         self.assertTrue(own["official_url"].endswith("?detail=50026200"))
         self.assertEqual(own["organizer"], ll.DAAD_ORGANISER)
         self.assertEqual(sum(1 for s in seeds["scholarships"] if "other.org" in s["official_url"]), 1)
-        self.assertEqual(skipped, {"not_a_programme": 1, "not_for_students": 1, "same_page": 1,
-                                   "bare_homepage": 1, "other_purpose": 1})
+        self.assertEqual(skipped, {"not_a_programme": 1, "same_page": 1, "bare_homepage": 1, "other_purpose": 1})
+        self.assertIn("fellowships-list-daad-50015446", [s["programme_id"] for s in seeds["fellowships"]])  # postdoc
         for seed in [s for v in seeds.values() for s in v]:
             self.assertEqual(seed["source_kind"], "official")
 
@@ -194,7 +196,8 @@ class CampusBoursesTests(unittest.TestCase):
         by_id = {e["id"]: e for e in ll.campusbourses_entries(CB_LIST)}
         self.assertEqual(ll.campusbourses_route(by_id["321"]), ("scholarships", "ok"))
         self.assertEqual(ll.campusbourses_route(by_id["400"]), ("fellowships", "ok"))
-        self.assertEqual(ll.campusbourses_route(by_id["401"]), (None, "not_for_students"))
+        self.assertEqual(ll.campusbourses_route(by_id["401"]), ("fellowships", "ok"))  # postdocs kept (2026-12-19)
+        self.assertEqual(ll.campusbourses_route(dict(by_id["401"], levels=[9])), (None, "no_served_level"))
         self.assertEqual(ll.campusbourses_route(by_id["402"]), (None, "other_purpose"))
 
     def test_link_is_the_organisers_programme_page(self):
@@ -228,7 +231,7 @@ class CampusBoursesTests(unittest.TestCase):
         self.assertEqual(fellow["organizer"], "uni.fr")  # no name on the record: the page's host, never the directory
         self.assertEqual(fellow["seed_origin"], ll.SEED_ORIGIN_CAMPUSBOURSES)
         self.assertEqual(fellow["discovered_from"], "campusbourses:400")
-        self.assertEqual(skipped, {"not_for_students": 1, "other_purpose": 1, "list_host": 1, "same_page": 1})
+        self.assertEqual(skipped, {"detail_unread": 1, "other_purpose": 1, "list_host": 1, "same_page": 1})
         seeds, skipped = ll.campusbourses_seeds(entries[:1], {})
         self.assertEqual((seeds, skipped), ({}, {"detail_unread": 1}))
         for seed in [s for v in seeds.values() for s in v]:
@@ -246,7 +249,7 @@ class CampusBoursesTests(unittest.TestCase):
         req = run_mod.Requests(fetch, 50, lambda s: None)
         leads, seeds, skipped = run_mod.read_campusbourses(req, state, TODAY)
         self.assertEqual(leads, 6)
-        self.assertEqual(len(calls), 1 + 4)  # the list and the four student study/research entries
+        self.assertEqual(len(calls), 1 + 5)  # the list and the five student or postdoc study/research entries
         self.assertEqual(state["campusbourses_pages"]["321"]["updated"], "2026-05-12")
         self.assertNotIn("@", json.dumps(state))
         calls.clear()
@@ -254,7 +257,9 @@ class CampusBoursesTests(unittest.TestCase):
         changed["programs"][0]["updatedAt"] = "2026-12-01"
         pages[ll.CAMPUSBOURSES_LIST_URL] = json.dumps(changed)
         run_mod.read_campusbourses(run_mod.Requests(fetch, 50, lambda s: None), state, TODAY)
-        self.assertEqual(calls, [ll.CAMPUSBOURSES_LIST_URL, ll.CAMPUSBOURSES_DETAIL_URL.format("321")])
+        # 401 (a postdoc entry, kept since 2026-12-19) has no detail record in the fixture: an unread detail is read again
+        self.assertEqual(calls, [ll.CAMPUSBOURSES_LIST_URL, ll.CAMPUSBOURSES_DETAIL_URL.format("321"),
+                                 ll.CAMPUSBOURSES_DETAIL_URL.format("401")])
 
     def test_an_empty_list_is_a_failed_read(self):
         req = run_mod.Requests(lambda u: (200, u, '{"programs": []}', None), 5, lambda s: None)
@@ -307,7 +312,7 @@ class RunTests(unittest.TestCase):
                 scholarships = json.load(handle)
             with open(os.path.join(seeds_dir, "list_fellowships.json")) as handle:
                 fellowships = json.load(handle)
-            self.assertEqual(len(fellowships), 1)
+            self.assertEqual(len(fellowships), 2)  # the DAAD postdoc fellowship too (2026-12-19)
             self.assertNotIn("https://maiamaster.org/", [s["official_url"] for s in scholarships])
             self.assertEqual(result["report"]["covered_scholarships"], 1)
             saved = json.load(open(state))

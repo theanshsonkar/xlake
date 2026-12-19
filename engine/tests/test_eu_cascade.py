@@ -159,8 +159,9 @@ class JudgeTests(unittest.TestCase):
     def test_the_first_failing_rule_is_named(self):
         self.assertEqual(ec.judge(call(deadline="2026-01-01", **GOOD), TODAY)["rule"], "deadline_passed")
         self.assertEqual(ec.judge(call(name="Master Scholarship", **GOOD), TODAY)["rule"], "people_programme")
-        self.assertEqual(ec.judge(call(name="Tailor Call", project="Tailors", description="SMEs may apply."), TODAY)["rule"],
-                         "not_tech")
+        # every field is kept (2026-12-19): a non-tech call is judged by the later rules (here: no page of its own)
+        tailor = ec.judge(call(name="Tailor Call", project="Tailors", description="SMEs may apply."), TODAY)
+        self.assertEqual((tailor["rule"], tailor["tech_why"]), ("no_call_page", "none"))
         self.assertEqual(ec.judge(call(description=GOOD["description"], further="https://www.f6s.com/acme/apply"),
                                   TODAY)["rule"], "platform_only")
 
