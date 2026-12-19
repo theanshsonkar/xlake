@@ -211,8 +211,8 @@
  },
  "research-caltech-surf-sfp": {
   "outcome": "found",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-13",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
  },
@@ -2442,6 +2442,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-iitd-summer": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "research-iitk-surge": {
   "outcome": "found",
   "checked_on": "2026-12-08",
@@ -3573,8 +3579,8 @@
  },
  "research-reu-cornell-astro": {
   "outcome": "found",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-13",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://astro.cornell.edu/graduate-how-to-apply"
  },
@@ -3865,8 +3871,8 @@
  },
  "research-surf-rochester-scholars": {
   "outcome": "found",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-13",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://www.urmc.rochester.edu/education/graduate/summer-scholars/how-to-apply"
  },
