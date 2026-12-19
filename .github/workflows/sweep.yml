@@ -91,7 +91,8 @@ jobs:
   sweep:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ (matrix.platform == 'workable' || matrix.platform == 'workday') && 60 || 30 }}
+    # 'other' reads the employers' Phenom/Eightfold career sites completely (up to 150 search pages a country each)
+    timeout-minutes: ${{ (matrix.platform == 'workable' || matrix.platform == 'workday') && 60 || (matrix.platform == 'other' && 45 || 30) }}
     strategy:
       fail-fast: false
       max-parallel: 4

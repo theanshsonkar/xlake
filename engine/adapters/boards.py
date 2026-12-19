@@ -2187,7 +2187,7 @@ PHENOM_PAGE_SIZE = 100
 # The cap is ours, not the site's: it starts at PHENOM_MAX_PAGES and grows to what a
 # read of the site's count needs (see _phenom_grow_budget), never past the hard ceiling.
 PHENOM_MAX_PAGES = int(os.environ.get("LAKE_PHENOM_MAX_PAGES", "30"))
-PHENOM_HARD_MAX_PAGES = int(os.environ.get("LAKE_PHENOM_HARD_MAX_PAGES", "200"))
+PHENOM_HARD_MAX_PAGES = int(os.environ.get("LAKE_PHENOM_HARD_MAX_PAGES", "150"))
 # Plain passes over the search pages when the first returns fewer jobs than totalHits
 # (a second only when the shortage is small), then the set is split by the site's facets.
 PHENOM_PASSES = 2
