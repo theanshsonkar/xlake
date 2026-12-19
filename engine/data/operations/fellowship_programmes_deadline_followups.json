@@ -682,10 +682,10 @@
  },
  "fellowship-in-google-women-engineers-programme": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowship-in-nlsiu-research-fellowships": {
   "outcome": "not_found",
@@ -942,10 +942,10 @@
  },
  "fellowship-naveen-jindal-young-global-research-fellowship": {
   "outcome": "blocked",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowship-netherlands-institute-for-advanced-study-fellowships": {
   "outcome": "not_found",
@@ -1176,8 +1176,8 @@
  },
  "fellowship-prs-lamp": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://prsindia.org/lamp/how-to-apply"
  },
@@ -1224,6 +1224,13 @@
   "retry_after": "2026-12-14",
   "method": 2,
   "url": "https://www.recurse.com/apply"
+ },
+ "fellowship-report-for-america": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://reportlocal.org/apply/"
  },
  "fellowship-riken-hakubi-fellows-program": {
   "outcome": "not_found",
@@ -1406,11 +1413,11 @@
   "method": 2
  },
  "fellowship-ssrc-dissertation-fellowships": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "outcome": "blocked",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowship-stanford-graduate-fellowship": {
   "outcome": "found",
@@ -1421,8 +1428,8 @@
  },
  "fellowship-tarbell-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://www.tarbellcenter.org/careers"
  },
@@ -1541,8 +1548,8 @@
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
  },
@@ -1572,10 +1579,10 @@
  },
  "fellowship-university-of-michigan-robotics-graduate-fellowships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-21",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowship-university-of-sydney-dr-john-yu-fellowship": {
   "outcome": "not_found",
@@ -1772,9 +1779,11 @@
   "method": 2
  },
  "fellowships-bench-www-schweitzerfellowship-org-34829a": {
-  "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://schweitzerfellowship.org/files/asf-arizona-chapter-brochure.pdf"
  },
  "fellowships-bench-www-siebelscholars-com-e8788e": {
   "outcome": "not_found",
@@ -1806,6 +1815,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-find-as-tufts-edu-68c382": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-find-btaa-org-9e075c": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1824,6 +1839,13 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "fellowships-find-chemistry-utah-edu-66fe22": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.chemistry.utah.edu/application-information/"
+ },
  "fellowships-hub-aaai-org-awards-dissertation-award-php-af2746": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -1831,11 +1853,16 @@
   "method": 2
  },
  "fellowships-hub-aaai-org-conferences-aaai-21-236147": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-16",
-  "method": 2,
-  "fail_count": 3
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "fellowships-hub-acumen-org-fellowships-india-22eb7a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "fellowships-hub-admissions-kaust-edu-sa-study-internships-70c7bd": {
   "outcome": "not_found",
@@ -1847,6 +1874,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-hub-apply-careers-hsbc-com-emergingtalent-job-072938": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-apply-commonapp-org-login-a733d6": {
@@ -1875,15 +1908,21 @@
  },
  "fellowships-hub-applymd-mssm-edu-f77dbd": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-16",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-27",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowships-hub-apps-grad-illinois-edu-fellowship-finder-7a2737": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-hub-asiafoundation-org-what-we-do-asia-foundation-development-fe-cde638": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-bgsu-academicworks-com-users-sign-in-b2347a": {
@@ -1922,11 +1961,30 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "fellowships-hub-coroindia-org-3892d0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "fellowships-hub-cplindia-org-382810": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-hub-cpp-scholarships-ngwebsolutions-com-c9fe6a": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
   "retry_after": "2026-12-24",
   "method": 2
+ },
+ "fellowships-hub-digitalswarajfellowship-org-5a09eb": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://digitalswarajfellowship.org/faqs/"
  },
  "fellowships-hub-dssg-uchicago-edu-b0d723": {
   "outcome": "not_found",
@@ -1988,6 +2046,12 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "fellowships-hub-head-held-high-org-6bebc5": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-hub-hunterresearchscholars-rockefeller-edu-294e2b": {
   "outcome": "not_found",
   "checked_on": "2026-12-10",
@@ -2012,6 +2076,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-hub-leadlikegandhi-org-fellowship-design-5d5a52": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-hub-luddy-indiana-edu-research-student-research-565ba1": {
   "outcome": "not_found",
   "checked_on": "2026-12-11",
@@ -2024,10 +2094,22 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-hub-mercy-mission-org-mmfp-php-4b3c43": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-hub-naeducation-org-naedspencer-dissertation-fellowship-program-16d19e": {
   "outcome": "not_found",
   "checked_on": "2026-12-11",
   "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "fellowships-hub-naropafellowship-org-cb304e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-nationaldayofthecowgirl-com-scholarship-application-7e001e": {
@@ -2040,6 +2122,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-11",
   "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "fellowships-hub-openlab-cern-education-ac57c6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-opportunities-uncf-org-s-program-landing-page-64820f": {
@@ -2072,6 +2160,19 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-hub-programmes-polytechnique-edu-en-exchange-programs-cb4776": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "fellowships-hub-prsindia-org-lamp-role-of-a-lamp-a2d154": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://prsindia.org/lamp/how-to-apply"
+ },
  "fellowships-hub-recruiting-paylocity-com-recruiting-jobs-8deae4": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
@@ -2096,11 +2197,24 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-hub-rig-internships-de-b856a1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-hub-science-energy-gov-wdts-scgsr-811b1d": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "fellowships-hub-sloan-org-fellowships-fc726f": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://sloan.org/fellowships/apply-2"
  },
  "fellowships-hub-swissnex-org-india-thinkswiss-4196ea": {
   "outcome": "not_found",
@@ -2144,6 +2258,12 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "fellowships-hub-www-adivasilivesmatter-com-aipp-1de5de": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-hub-www-aei-mpg-de-student-internships-0b16d8": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -2154,6 +2274,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-hub-www-ashoka-org-en-in-program-e10ece": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-www-barc-gov-in-student-1e9922": {
@@ -2172,6 +2298,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "fellowships-hub-www-cmgga-in-b443dc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-www-cnio-es-en-education-and-career-development-10ffb3": {
@@ -2210,6 +2342,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/application-portal/"
+ },
+ "fellowships-hub-www-dalbergdesign-com-jdf-b30876": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "fellowships-hub-www-dallasadex-org-education-scholarships-fellowships-c30e18": {
   "outcome": "not_found",
@@ -2261,6 +2399,12 @@
   "method": 2,
   "url": "https://www.hzdr.de/db/Cms?pNid=2538"
  },
+ "fellowships-hub-www-iic-uchicago-edu-our-model-7af224": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-hub-www-iie-org-programs-wetech-a642b3": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -2294,13 +2438,20 @@
  },
  "fellowships-hub-www-iisermohali-ac-in-02878b": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
  },
  "fellowships-hub-www-iiserpune-ac-in-540607": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-hub-www-impulsengonetwork-org-presslab-one-year-fellowship-12ae25": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-www-inde-campusfrance-org-charpak-lab-scholarship-f28994": {
@@ -2319,6 +2470,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-hub-www-itri-org-tw-english-liststyle-aspx-9c17fa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "fellowships-hub-www-iuif-in-93673e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-www-janestreet-com-apply-focus-nyc-e25c98": {
@@ -2345,10 +2508,29 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-hub-www-jotform-com-form-230494064756057-2b5c56": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-hub-www-jpl-nasa-gov-edu-intern-af57b7": {
   "outcome": "not_found",
   "checked_on": "2026-12-11",
   "retry_after": "2026-12-25",
+  "method": 2
+ },
+ "fellowships-hub-www-jswfoundationfellowship-org-fellowship-application-form-5fc948": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
+ "fellowships-hub-www-kanthari-org-admissions-14fc95": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-www-kasf-org-scholarships-5f4a92": {
@@ -2423,6 +2605,25 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-hub-www-nuffieldfoundation-org-students-teachers-research-placem-b35935": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "fellowships-hub-www-nvidia-com-en-us-industries-1c7142": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
+ "fellowships-hub-www-oist-jp-admissions-research-internship-132f2c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-hub-www-openmainframeproject-org-projects-internship-program-aff82f": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -2447,10 +2648,22 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "fellowships-hub-www-purdue-edu-gradschool-diversity-b21447": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
  "fellowships-hub-www-redwoodresearch-org-careers-5b529b": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "fellowships-hub-www-sandia-gov-careers-career-possibilities-a0e7df": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-www-siebelscholars-com-f0ac8c": {
@@ -2487,6 +2700,25 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "fellowships-hub-www-travellersuniversity-org-52-parindey-fellowship-fb78e4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "fellowships-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-d7a6ec": {
+  "outcome": "found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
+ },
+ "fellowships-hub-www-ugc-ac-in-ef-434256": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "fellowships-hub-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb": {
