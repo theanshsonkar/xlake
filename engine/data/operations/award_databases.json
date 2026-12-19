@@ -205,6 +205,179 @@
     "h1",
     "title"
    ]
+  },
+  {
+   "id": "birmingham",
+   "institution": "University of Birmingham",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.birmingham.ac.uk/study/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.birmingham\\.ac\\.uk/study/scholarships-funding/[a-z0-9-]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "durham",
+   "institution": "Durham University",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.durham.ac.uk/study/scholarships/undergraduate/",
+     "https://www.durham.ac.uk/study/scholarships/postgraduate/",
+     "https://www.durham.ac.uk/study/scholarships/international/",
+     "https://www.durham.ac.uk/study/scholarships/college-and-department/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.durham\\.ac\\.uk)?/study/scholarships/(?:undergraduate|postgraduate|international|college-and-department)/[a-z0-9-]+/)\"[^>]*>(?P<name>.*?)</a>",
+   "name": [
+    "h1",
+    "title",
+    "link"
+   ]
+  },
+  {
+   "id": "qmul",
+   "institution": "Queen Mary University of London",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.qmul.ac.uk/scholarships/database/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.qmul\\.ac\\.uk)?/scholarships/items/[^\"#?]+\\.html)\"[^>]*>(?P<name>.*?)</a>",
+   "name": [
+    "h1",
+    "title",
+    "link"
+   ]
+  },
+  {
+   "id": "adelaide",
+   "institution": "Adelaide University",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://adelaide.edu.au/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://adelaide\\.edu\\.au/study/scholarships/(?:[a-z]{3}/)?[a-z0-9-]+/)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "rmit",
+   "institution": "RMIT University",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://www.rmit.edu.au/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.rmit\\.edu\\.au/scholarships/(?:research|coursework|international-scholarships)/[a-z0-9-]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "content": {
+    "start": "<!-- Mobile Nav Starts -->",
+    "end": "<footer\\b"
+   }
+  },
+  {
+   "id": "massey",
+   "institution": "Massey University",
+   "country": "NZ",
+   "region": "New Zealand",
+   "listing": {
+    "urls": [
+     "https://www.massey.ac.nz/cms_sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.massey\\.ac\\.nz/study/scholarships-and-awards/[^<\\s/]+/)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "westernsydney",
+   "institution": "Western Sydney University",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://www.westernsydney.edu.au/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.westernsydney\\.edu\\.au/scholarships/all-scholarships/[a-z0-9_-]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "uts",
+   "institution": "University of Technology Sydney",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://www.uts.edu.au/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.uts\\.edu\\.au/for-students/admissions-entry/scholarships/scholarships-search/[a-z0-9-]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "uow",
+   "institution": "University of Wollongong",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://www.uow.edu.au/main-sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.uow\\.edu\\.au/(?:study/scholarships/(?:domestic|international)/[a-z0-9-]+/|research/graduate-research/scholarships/items/[^<\\s]+\\.php))\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "lancaster",
+   "institution": "Lancaster University",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.lancaster.ac.uk/study/fees-and-funding/scholarships-and-bursaries/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.lancaster\\.ac\\.uk)?/study/fees-and-funding/scholarships-and-bursaries/[a-z0-9-]+/)\"[^>]*>(?P<name>.*?)</a>",
+   "name": [
+    "h1",
+    "title",
+    "link"
+   ],
+   "url_must": "/(?!\\d{4}-)[a-z0-9-]+/$",
+   "enabled": false,
+   "note": "Disabled 2026-12-19: 23 award pages, 10 seeds; a related-awards block repeats another award's eligibility sentence on each page, so the quoted evidence can belong to a different award."
   }
  ]
 }

@@ -222,10 +222,12 @@ class PageSource(NamedTuple):
     judge: Callable[[str, Dict[str, Any], str], Dict[str, Any]]
     stored: Callable[[Dict[str, Any]], Dict[str, Any]]
     seeds_for: Callable[[List[Dict[str, Any]], Dict[str, Dict[str, Any]]], Tuple[Dict[str, List[Dict]], Dict[str, int]]]
+    # an older-version verdict the current rules cannot change (it is not read again before its age runs out)
+    still_fresh: Callable[[Dict[str, Any]], bool] = lambda record: False
 
 
 AWARD_SOURCE = PageSource("award_pages", ad.RULES_VERSION, ad.listing_pages, ad.parse_listing, ad.judge,
-                          ad.stored_verdict, ad.seeds_for)
+                          ad.stored_verdict, ad.seeds_for, ad.still_fresh)
 HUB_SOURCE = PageSource("hub_pages", ph.RULES_VERSION, ph.listing_pages, ph.parse_listing, ph.judge,
                         ph.stored_verdict, ph.seeds_for)
 
@@ -259,8 +261,9 @@ def read_award_listing(req: Requests, entry: Dict[str, Any], source: PageSource 
     return leads
 
 
-def _verdict_fresh(record: Optional[Dict[str, Any]], today: date, rules: int = ad.RULES_VERSION) -> bool:
-    return bool(record and record.get("rules") == rules and record.get("read_at")
+def _verdict_fresh(record: Optional[Dict[str, Any]], today: date, rules: int = ad.RULES_VERSION,
+                   still_fresh: Callable[[Dict[str, Any]], bool] = lambda record: False) -> bool:
+    return bool(record and (record.get("rules") == rules or still_fresh(record)) and record.get("read_at")
                 and (today - date.fromisoformat(record["read_at"])).days < DETAIL_MAX_AGE_DAYS)
 
 
@@ -269,7 +272,8 @@ def read_page_registry(req: Requests, state: Dict[str, Any], today: date, name: 
     """One registry-configured source (``PageSource``). Per entry the listing is read first; an entry whose listing
     fails, returns 0 links or loses more than half of its last good read keeps its cached pages. Programme pages
     are then read round-robin across entries within the request budget (cached verdicts are re-read after
-    ``DETAIL_MAX_AGE_DAYS`` or when the rules change; a failed page read keeps the cached verdict; a page never read
+    ``DETAIL_MAX_AGE_DAYS`` or when the rules change, unless the source says the change cannot touch them
+    (``PageSource.still_fresh``); a failed page read keeps the cached verdict; a page never read
     yet is ``page_unread`` and waits for a later run)."""
     cache = state.setdefault(source.cache, {})
     counts = state["sources"].setdefault(name, {}).setdefault("dbs", {})
@@ -295,7 +299,8 @@ def read_page_registry(req: Requests, state: Dict[str, Any], today: date, name: 
         per_db[entry["id"]] = [lead for lead in per_db[entry["id"]] if lead["key"] not in claimed]
         claimed.update(lead["key"] for lead in per_db[entry["id"]])
     # Round robin: one unread page per entry in turn, so no entry waits behind another's backlog.
-    queues = {db: [lead for lead in leads if not _verdict_fresh(cache.get(lead["key"]), today, source.rules)]
+    queues = {db: [lead for lead in leads
+                   if not _verdict_fresh(cache.get(lead["key"]), today, source.rules, source.still_fresh)]
               for db, leads in per_db.items()}
     while req.left > 0 and any(queues.values()):
         for db, queue in queues.items():

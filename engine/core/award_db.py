@@ -14,8 +14,10 @@ the page's own name is generic or inverted) and its eligibility text. Awards in 
 kept when it is
   (a) for someone the shared audience rule serves (``core.audience``: not a faculty / professor award), and
   (b) open to incoming students (``incoming_verdict``: entering, entrance, commencing, beginning, prospective,
-      school leavers, high-school students; continuing, in-course, returning, second/third/fourth year, currently
-      enrolled, graduating and convocation awards, and medals or prizes, are left out).
+      school leavers, high-school students; applicant cues -- a programme starting on a date, offer holders,
+      intending to enrol, having applied to a programme -- when no continuing phrase is named; continuing,
+      in-course, returning, second/third/fourth year, currently enrolled, graduating and convocation awards, and
+      medals or prizes, are left out).
 Every kept award becomes a seed (``seed_origin`` ``award_database``) through the shared ``list_leads.build_seeds``
 gate; the scholarship collector reads the page and decides open / closed / unverified from its own words.
 
@@ -39,8 +41,8 @@ from core.seed_filters import TECH_RELEVANCE_KEYWORDS
 SEED_ORIGIN = "award_database"
 CATEGORY = "scholarships"
 # Bump when a classifier rule changes: cached verdicts of an older version are read again.
-RULES_VERSION = 3  # 2: every field kept (2026-12-19); verdicts of non-tech awards held no name. 3: "entering Part V",
-# names ending "Honours"
+RULES_VERSION = 4  # 2: every field kept (2026-12-19); verdicts of non-tech awards held no name. 3: "entering Part V",
+# names ending "Honours". 4: applicant cues (``APPLICANT_CUES``), which can change only a ``no_incoming_signal`` verdict
 SNIPPET_MAX = 220
 DEFAULT_MAX_PAGES = 20
 MAX_INDEX_LISTINGS = 300  # listing pages one index may name (``index_links``)
@@ -339,12 +341,29 @@ STRONG_INCOMING = (
     ("final_school_year", _rx(r"\b(?:grade|year)\s+1[23]\b")),
     ("first_time", _rx(r"\bfirst[- ]time\s+(?:undergraduate|university|full[- ]time|post-?secondary)\b")),
     ("year_entering_first", _rx(r"\byear\s+entering\s*:\s*(?:1st|first)\b")),
-    ("first_year_enrolment", _rx(r"\b(?:enrol(?:l?ing|led|s)?|entry)\s+(?:in|into|to)\s+(?:the\s+)?(?:first|1st)[- ]year\s+of\b",
+    ("first_year_enrolment", _rx(r"\b(?:enrol(?:l?ing|led|s)?|entry)\s+(?:in|into|to)\s+(?:the\s+|their\s+)?(?:first|1st)[- ]year\s+of\b",
                                  r"\bentry[- ]level\s+(?:undergraduate|scholarships?|awards?|students?|degrees?)\b")),
 )
 WEAK_INCOMING = (
     ("first_year", _rx(r"\b(?:first|1st)[- ]year\s+(?:\w+\s+){0,2}?(?:students?|entrants?|entry)\b",
                        r"\b(?:first|1st)\s+year\s+of\s+(?:an?|the|their)\b")),
+)
+# Applicant cues (2026-12-19): neutral wording that names someone not yet enrolled without an incoming word -- a
+# programme starting on a date ("programmes commencing in October 2027"), an offer of a place ("offer holders",
+# "an unconditional offer of admission"), intending to enrol, having applied to a programme. Read on the page's own
+# words (the neutral list drops "commencing in September" for payments and tenure, so a study noun must name what
+# starts), and weak: an award whose page also names continuing, current, later-year or graduating students stays out.
+_WHEN = (r"(?:(?:the\s+)?(?:fall|winter|spring|summer|autumn)\s+(?:term\s+|semester\s+|session\s+)?(?:of\s+)?20\d\d|"
+         r"(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|sept?|"
+         r"oct|nov|dec)\.?,?\s+20\d\d|(?:the\s+)?20\d\d(?:\s*[/–-]\s*\d{2,4})?|(?:semester|trimester|term)\s+[1-3],?\s+20\d\d)")
+APPLICANT_CUES = (
+    ("programme_starting", _rx(r"\b(?:programmes?|programs?|courses?|degrees?|stud(?:y|ies)|entry|intake)\s+"
+                               r"(?:[\w'’]+\s+){0,2}?(?:commencing|starting|beginning)\s+(?:in\s+|on\s+|from\s+)?" + _WHEN)),
+    ("offer_holder", _rx(r"\boffer[- ]holders?\b", r"\b(?:conditional|unconditional|firm|confirmed)\s+offer\b",
+                         r"\boffer\s+of\s+(?:a\s+)?(?:place|admission|study)\b", r"\boffer\s+to\s+study\b")),
+    ("intending_to_enrol", _rx(r"\bintend(?:s|ing)?\s+to\s+(?:enrol|enroll|study|commence|start|begin|undertake)\b")),
+    ("applied_to_programme", _rx(r"\b(?:have|has|having)\s+applied\s+(?:to|for)\s+(?:study\b|admission\b|(?:an?|the)\s+"
+                                 r"(?:[\w'’:()-]+\s+){0,7}?(?:programmes?|programs?|courses?|degrees?)\b)")),
 )
 CONTINUING = (
     ("continuing", _rx(r"\bcontinuing\b")),
@@ -374,11 +393,12 @@ def _first(rules: Iterable[Tuple[str, "re.Pattern[str]"]], text: str) -> Optiona
     return None
 
 
-def snippet(text: str, needle: str) -> str:
+def snippet(text: str, needle: str, neutral: bool = True) -> str:
     """The first sentence of ``text`` that holds ``needle`` outside a neutralised phrase ("recipients commencing"),
-    at most ``SNIPPET_MAX`` characters, emails and phones removed."""
+    at most ``SNIPPET_MAX`` characters, emails and phones removed. ``neutral=False`` looks in the sentence as written
+    (an applicant cue is read on the page's own words)."""
     for sentence in _SENTENCE.split(text or ""):
-        if needle and needle.casefold() in _NEUTRAL.sub(" ", sentence).casefold():
+        if needle and needle.casefold() in (_NEUTRAL.sub(" ", sentence) if neutral else sentence).casefold():
             short = _PHONE.sub("", _EMAIL.sub("", sentence)).strip()
             if len(short) > SNIPPET_MAX:
                 at = max(0, short.casefold().find(needle.casefold()) - 60)
@@ -407,8 +427,11 @@ def incoming_verdict(name: str, text: str) -> Tuple[bool, str, str]:
         return True, strong[0], snippet(original, strong[1].group(0))
     continuing = _first(CONTINUING, original)
     weak = _first(WEAK_INCOMING, neutral)
+    cue = None if weak else _first(APPLICANT_CUES, original)
     if weak and not continuing:
         return True, weak[0], snippet(original, weak[1].group(0))
+    if cue and not continuing:
+        return True, cue[0], snippet(original, cue[1].group(0), neutral=False)
     if continuing:
         return False, continuing[0], snippet(original, continuing[1].group(0))
     return False, "no_incoming_signal", ""
@@ -495,6 +518,13 @@ def route(lead: Dict[str, Any]) -> Tuple[Optional[str], str]:
     if not AWARD_NOUN.search(verdict["name"]):
         return None, "not_an_award"
     return CATEGORY, "ok"
+
+
+def still_fresh(record: Dict[str, Any]) -> bool:
+    """A verdict cached under an older rules version that the current rules cannot change, so it is not read again
+    before its age runs out: version 4 only added applicant cues, which can turn only a version-3
+    ``no_incoming_signal`` verdict into a kept award."""
+    return record.get("rules") == 3 and record.get("rule") not in (None, "no_incoming_signal")
 
 
 def stored_verdict(verdict: Dict[str, Any]) -> Dict[str, Any]:

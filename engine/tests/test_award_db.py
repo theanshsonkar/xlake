@@ -382,6 +382,83 @@ class IncomingTests(unittest.TestCase):
         self.assertLessEqual(len(verdict("Awarded to an entering student " + "x " * 300)[2]), ad.SNIPPET_MAX)
 
 
+class ApplicantCueTests(unittest.TestCase):
+    """Neutral wording that names someone not yet enrolled (2026-12-19): weak, so a continuing phrase keeps the
+    award out."""
+
+    def test_a_programme_starting_on_a_date(self):
+        self.assertEqual(verdict("Entry: Applicants for programmes commencing in October 2027.")[:2],
+                         (True, "programme_starting"))
+        self.assertEqual(verdict("Apply for the MSc Economics program starting in September 2027.")[:2],
+                         (True, "programme_starting"))
+        self.assertEqual(verdict("For study starting in Semester 1, 2027.")[:2], (True, "programme_starting"))
+
+    def test_the_quote_is_the_sentence_as_written(self):
+        self.assertEqual(verdict("Applicants for programmes commencing in 2027.")[2],
+                         "Applicants for programmes commencing in 2027.")
+
+    def test_offer_holders(self):
+        self.assertEqual(verdict("For outstanding postgraduate taught offer holders joining us in 2027.")[:2],
+                         (True, "offer_holder"))
+        self.assertEqual(verdict("Firmly accepts an unconditional offer to join a Masters programme.")[:2],
+                         (True, "offer_holder"))
+        self.assertEqual(verdict("You must hold an offer of a place on an undergraduate programme.")[:2],
+                         (True, "offer_holder"))
+
+    def test_enrolling_in_their_first_year_of_study(self):
+        self.assertEqual(verdict("To support students enrolling in their first year of undergraduate study.")[:2],
+                         (True, "first_year_enrolment"))
+
+    def test_intending_to_enrol(self):
+        self.assertEqual(verdict("Be enrolled or intending to enrol in an undergraduate course.")[:2],
+                         (True, "intending_to_enrol"))
+
+    def test_having_applied_to_a_programme(self):
+        self.assertEqual(verdict("You must already have applied to study the LLM in Comparative Private Law.")[:2],
+                         (True, "applied_to_programme"))
+        self.assertEqual(verdict("Awarded to new applicants who have applied for admission to a Masters degree.")[:2],
+                         (True, "applied_to_programme"))
+        self.assertEqual(verdict("You must have applied for the MA Antiquity: Classics and Ancient History "
+                                 "programme.")[:2], (True, "applied_to_programme"))
+
+    # near misses
+    def test_tenure_or_payments_starting_on_a_date_is_no_cue(self):
+        self.assertEqual(verdict("Tenure commencing in September 2027.")[:2], (False, "no_incoming_signal"))
+        self.assertEqual(verdict("Payments starting in January 2027 each term.")[:2], (False, "no_incoming_signal"))
+
+    def test_intending_to_apply_learning_is_no_cue(self):
+        self.assertEqual(verdict("How applicants intend to apply their learning will be considered.")[:2],
+                         (False, "no_incoming_signal"))
+
+    def test_applied_for_asylum_is_no_cue(self):
+        self.assertEqual(verdict("You or your parent have applied for asylum in the UK.")[:2],
+                         (False, "no_incoming_signal"))
+
+    def test_an_offer_that_is_not_a_place_is_no_cue(self):
+        self.assertEqual(verdict("We offer ten scholarships. Students who hold a job offer may apply.")[:2],
+                         (False, "no_incoming_signal"))
+
+    def test_a_continuing_phrase_keeps_the_award_out(self):
+        self.assertEqual(verdict("Open to offer holders and currently enrolled students.")[:2],
+                         (False, "currently_enrolled"))
+        self.assertEqual(verdict("For students in the second year of study commencing in 2027.")[:2],
+                         (False, "later_year"))
+
+    def test_a_prize_stays_a_prize(self):
+        self.assertEqual(verdict("For offer holders.", "Smith Prize")[:2], (False, "prize"))
+
+    def test_only_an_older_no_incoming_verdict_is_read_again(self):
+        self.assertTrue(ad.still_fresh({"rules": 3, "rule": "later_year"}))
+        self.assertTrue(ad.still_fresh({"rules": 3, "rule": "commencing", "incoming": True}))
+        self.assertFalse(ad.still_fresh({"rules": 3, "rule": "no_incoming_signal"}))
+        self.assertFalse(ad.still_fresh({"rules": 2, "rule": "later_year"}))
+        record = {"rules": 3, "rule": "later_year", "read_at": "2026-12-10"}
+        self.assertTrue(run_mod._verdict_fresh(record, TODAY, ad.RULES_VERSION, ad.still_fresh))
+        self.assertFalse(run_mod._verdict_fresh(record, TODAY, ad.RULES_VERSION))
+        self.assertFalse(run_mod._verdict_fresh(dict(record, rule="no_incoming_signal"), TODAY, ad.RULES_VERSION,
+                                                ad.still_fresh))
+
+
 class SeedTests(unittest.TestCase):
     def _lead(self, i, url, name, tech=True, incoming=True, rule="entering", db="exampleu"):
         return {"id": str(i), "db": db, "url": url, "verdict": {
