@@ -1428,6 +1428,83 @@
    ],
    "university": false,
    "brand": "Amgen Scholars"
+  },
+  {
+   "id": "nm-hed-state-aid",
+   "organiser": "New Mexico Higher Education Department",
+   "category": "scholarships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://hed.nm.gov/financial-aid/scholarships"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://hed\\.nm\\.gov)?/financial-aid/scholarships/[a-z0-9-]+)\"",
+   "url_skip": "work-study",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "New Mexico",
+   "university": false
+  },
+  {
+   "id": "smithsonian-ofi-fellowships",
+   "organiser": "Smithsonian Institution",
+   "category": "fellowships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://smithsonianofi.com/fellowship-opportunities/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://smithsonianofi\\.com)?/fellowship-opportunities/[a-z0-9-]+/?)\"",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "Smithsonian",
+   "enabled": false,
+   "note": "Disabled pending 2026-12-19: test from CI (probe-pages.yml with engine/data/operations/probe/round3_unreachable.json); unreachable from the sandbox (connection reset)."
+  },
+  {
+   "id": "ndus-state-aid",
+   "organiser": "North Dakota University System",
+   "category": "scholarships",
+   "region": "US",
+   "listing": {
+    "urls": [
+     "https://www.ndus.edu/student-financial-aid/"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.ndus\\.edu)?/student-financial-aid/[a-z0-9-]+/?)\"",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "North Dakota",
+   "university": false,
+   "enabled": false,
+   "note": "Disabled pending 2026-12-19: test from CI (probe-pages.yml with engine/data/operations/probe/round3_unreachable.json); unreachable from the sandbox (TLS failure)."
+  },
+  {
+   "id": "iucaa-students",
+   "organiser": "Inter-University Centre for Astronomy and Astrophysics",
+   "category": "research",
+   "region": "India",
+   "listing": {
+    "urls": [
+     "https://www.iucaa.in/en/visitors/students"
+    ]
+   },
+   "link": "href=\"(?P<url>(?:https://www\\.iucaa\\.in)?/en/[a-z0-9/-]*(?:programme|program|school|students)[a-z0-9/-]*)\"",
+   "name": [
+    "h1",
+    "title"
+   ],
+   "brand": "IUCAA",
+   "enabled": false,
+   "note": "Disabled pending 2026-12-19: test from CI (probe-pages.yml with engine/data/operations/probe/round3_unreachable.json); unreachable from the sandbox (TLS failure)."
   }
  ]
 }
