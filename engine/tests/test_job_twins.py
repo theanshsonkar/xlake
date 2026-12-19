@@ -215,3 +215,57 @@ class StableWinnerTest(unittest.TestCase):
         wd = wd_row("JR1", company_domain="micron.com", is_duplicate=False)
         dedupe.mark_duplicates([wd], peers=[old])
         self.assertFalse(wd["is_duplicate"])  # equal liveness, both serving: last_seen then URL
+
+
+class GlobalPostingIdTest(unittest.TestCase):
+    """The same ATS posting under two URL forms (internships job:b895e5edad2fa84c23e4 and
+    job:08e286ea24c0126445ea: Bask Health on its Workable board and on an internship list) is one posting;
+    two requisitions in two cities (CACI 333046 Springfield / 334812 Sterling, Convegenius keka 168231 /
+    154131) stay two rows."""
+
+    def row(self, url, platform="workable", token="bask-health-1", **kw):
+        r = {"platform": platform, "token": token, "job_id": url.rstrip("/").rsplit("/", 1)[-1],
+             "title": "Machine Learning Engineering Intern", "location": "United States", "lifecycle": "open",
+             "url": url, "last_seen": "2026-12-17T00:00:00+00:00", "first_seen": "2026-11-13T00:00:00+00:00"}
+        r.update(kw)
+        return lake(r)
+
+    def test_posting_key(self):
+        self.assertEqual(dedupe.posting_key({"url": "https://apply.workable.com/j/71AEBBCADE"}),
+                         ("p:workable", "71aebbcade"))
+        self.assertEqual(dedupe.posting_key({"url": "https://apply.workable.com/bask-health-1/j/71AEBBCADE/"}),
+                         ("p:workable", "71aebbcade"))
+        self.assertEqual(dedupe.posting_key({"url": "https://boards.greenhouse.io/acme/jobs/4012345?gh_src=x"}),
+                         ("p:greenhouse", "4012345"))
+        for url in ("https://caci.wd1.myworkdayjobs.com/external/job/Sterling-VA-US/Cyber_334812",
+                    "https://convegenius.keka.com/careers/jobdetails/168231", "https://apply.workable.com/acme/", ""):
+            self.assertIsNone(dedupe.posting_key({"url": url}), url)
+
+    def test_same_posting_two_url_forms_one_row(self):
+        board = self.row("https://apply.workable.com/bask-health-1/j/71AEBBCADE/",
+                         location="United States; Spain; Brazil; Argentina; Egypt (Remote)")
+        listed = self.row("https://apply.workable.com/j/71AEBBCADE", platform="zshah101-list", token="list",
+                          last_seen="2026-12-19T00:00:00+00:00")
+        st = dedupe.mark_duplicates([board, listed])
+        self.assertEqual(st["by_requisition"], 1)
+        self.assertEqual([board["is_duplicate"], listed["is_duplicate"]], [True, False])  # the fresher one serves
+
+    def test_across_shards_by_twin_index(self):
+        board = self.row("https://apply.workable.com/bask-health-1/j/71AEBBCADE/")
+        listed = self.row("https://apply.workable.com/j/71AEBBCADE", platform="zshah101-list", token="list",
+                          last_seen="2026-12-19T00:00:00+00:00")
+        idx = dedupe.twin_index([listed], "2026-12-19T00:00:00+00:00")
+        self.assertEqual([r["key"] for r in idx["rows"]], [["p:workable", "71aebbcade"]])
+        st = dedupe.mark_duplicates([board], peers=idx["rows"])
+        self.assertTrue(board["is_duplicate"])
+        self.assertEqual(st["by_peer"], 1)
+
+    def test_two_requisitions_in_two_cities_stay_two_rows(self):
+        a = self.row("https://caci.wd1.myworkdayjobs.com/external/job/Springfield-VA-US/Cyber-Security-Intern---Summer-2027_333046",
+                     platform="workday", token="caci.wd1.myworkdayjobs.com|caci|external", job_id="333046",
+                     title="Cyber Security Intern - Summer 2027", location="Springfield, VA, US")
+        b = self.row("https://caci.wd1.myworkdayjobs.com/external/job/Sterling-VA-US/Cyber-Security-Intern---Summer-2027_334812",
+                     platform="workday", token="caci.wd1.myworkdayjobs.com|caci|external", job_id="334812",
+                     title="Cyber Security Intern - Summer 2027", location="Sterling, VA, US")
+        dedupe.mark_duplicates([a, b])
+        self.assertFalse(a["is_duplicate"] or b["is_duplicate"])

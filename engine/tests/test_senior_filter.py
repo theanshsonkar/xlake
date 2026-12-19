@@ -22,6 +22,16 @@ class SeniorFilterTest(unittest.TestCase):
         self.assertTrue(is_serving(job()))
         self.assertTrue(is_serving(job(level="entry", stage_resolved="early")))
 
+    def test_served_seniority_above_mid_not_served(self):
+        # job:ee65c35be07643b3e7ff, job:c7bea6f42f7efba4a4f7: served with no/lead_staff level before.
+        for title in ("Princ Engr-Technology Strategy", "Member of Technical Staff - AI Training Data",
+                      "Staff Software Engineer", "Engineering Manager", "Director of Engineering",
+                      "Sr Software Engineer"):
+            self.assertFalse(is_serving(job(title=title)), title)
+        for title in ("Member of Technical Staff - New Grad", "Software Engineer I", "Associate Software Engineer",
+                      "Software Engineer", "Product Manager", "Engineer II", "Data Analyst"):
+            self.assertTrue(is_serving(job(title=title)), title)
+
     def test_internships_and_programmes_never_filtered(self):
         self.assertTrue(is_serving(job(is_internship=True, level="senior")))
         self.assertTrue(is_serving(job(record_type="programme", level="senior")))

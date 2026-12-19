@@ -803,6 +803,12 @@ def infer_region(url: str, text: str, structured: Optional[Dict] = None,
 REGION_FROM_HOST = "host"
 
 
+# Region bases that are the page's own statement (``infer_region_basis``): eligibility limited to a country's
+# people, the page's structured region, open-to-all or remote wording. The others (the domain, country words
+# counted in the text or near an eligibility word) are guesses a seed's declared region beats.
+STATED_REGION_BASES = frozenset(("restricted", "structured", "global", "remote"))
+
+
 def infer_region_basis(url: str, text: str, structured: Optional[Dict] = None,
                        intl_eligible: Optional[bool] = None, remote: bool = False) -> Tuple[Optional[str], str]:
     """(region, basis): basis is "restricted" (eligibility limited to a country's people), "structured" (the
@@ -932,13 +938,7 @@ _GENERIC_SITE_NAMES = frozenset((
 ))
 _HOSTLIKE = re.compile(r"^[\w.-]+\.[a-z]{2,}$", re.I)
 # Hosting services: their og:site_name is the service's name ("Google Docs", "Medium"), not the organiser's.
-_HOSTING_HOSTS = (
-    "google.com", "forms.gle", "notion.site", "notion.so", "medium.com", "substack.com", "github.io",
-    "github.com", "gitlab.io", "wordpress.com", "wixsite.com", "linktr.ee", "eventbrite.com", "typeform.com",
-    "airtable.com", "youtube.com", "forms.office.com", "hackmd.io", "canva.site",
-    "carrd.co", "webflow.io", "netlify.app", "vercel.app", "pages.dev", "blogspot.com", "tumblr.com",
-    "x.com", "twitter.com", "facebook.com", "instagram.com", "luma.com", "lu.ma", "meetup.com",
-)
+_HOSTING_HOSTS = org_names.HOSTING_HOSTS  # one list (core.org_names)
 
 
 def page_site_name(structured: Dict, base_url: str) -> Optional[str]:

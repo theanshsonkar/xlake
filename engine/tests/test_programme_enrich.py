@@ -235,6 +235,14 @@ class TestRegionLocationLogo(unittest.TestCase):
         self.assertEqual(self._applied({"region": "US", "_region_basis": "restricted"}, "India"), "US")
         self.assertEqual(self._applied({"region": "Global", "_region_basis": "global"}, "India"), "Global")
 
+    def test_seed_region_hint_beats_a_page_text_guess(self):
+        # programme:scholarship-jabil-cares-foundation-women-in-engineering-scholarship (swe.org, seed US) was
+        # served IN: country words counted on a page are a guess, the seed declares the programme's country.
+        for basis in ("text", "eligibility"):
+            self.assertEqual(self._applied({"region": "India", "_region_basis": basis}, "US"), "US", basis)
+        for basis in enrich.STATED_REGION_BASES:
+            self.assertEqual(self._applied({"region": "India", "_region_basis": basis}, "US"), "India", basis)
+
     def test_global_hint_never_replaces_a_country(self):
         self.assertEqual(self._applied({"region": "US", "_region_basis": enrich.REGION_FROM_HOST}, "Global"), "US")
 

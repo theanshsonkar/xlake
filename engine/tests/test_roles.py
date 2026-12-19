@@ -474,3 +474,45 @@ class FactsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScopeRulesTest(unittest.TestCase):
+    """Served jobs are tech and early-career: titles from served rows that slipped through, and the
+    early-career titles that must keep passing."""
+
+    def test_senior_abbreviations_and_mts(self):
+        self.assertEqual(roles.level_of("Princ Engr-Technology Strategy"), "lead_staff")  # job:ee65c35be07643b3e7ff
+        self.assertEqual(roles.level_of("Princ Design Enablement Engineer PDK"), "lead_staff")
+        self.assertEqual(roles.level_of("Member of Technical Staff - AI Training Data"), "lead_staff")  # job:c7bea6f42f7efba4a4f7
+        self.assertEqual(roles.level_of("Sr Software Engineer"), "senior")
+        self.assertIsNone(roles.level_of("Princeton Research Analyst"))
+
+    def test_exec_office_is_a_team_not_a_title(self):
+        self.assertIsNone(roles.level_of("Cybersecurity Operations Engineer (CIO Office)"))
+        self.assertEqual(roles.level_of("CIO"), "director_plus")
+
+    def test_early_career_titles_still_early(self):
+        for title, level in (("Member of Technical Staff - New Grad", "entry"),
+                             ("Member of Technical Staff, University Graduate", "entry"),
+                             ("Software Engineer I", "entry"), ("Associate Software Engineer", "entry"),
+                             ("Graduate Software Engineer", "entry"), ("Junior Data Engineer", "entry"),
+                             ("Software Engineering Intern", "intern"), ("Data Analyst", None),
+                             ("Software Engineer", None), ("Engineer II", "mid")):
+            self.assertEqual(roles.level_of(title), level, title)
+
+    def test_non_tech_families(self):
+        self.assertEqual(roles.family_of("Assoc Analyst-Revenue Quality"), "finance")
+        self.assertEqual(roles.family_of("Revenue Cycle Analyst"), "finance")
+        self.assertEqual(roles.family_of("Donor Relations Specialist"), "marketing_growth")
+        self.assertEqual(roles.family_of("Fundraising Professional"), "marketing_growth")
+        self.assertEqual(roles.family_of("Health Information Specialist I - Temp"), "healthcare")
+        self.assertEqual(roles.family_of("Medical Records Clerk"), "healthcare")
+        for fam in ("finance", "marketing_growth", "healthcare"):
+            self.assertFalse(roles.served_family(fam))
+
+    def test_tech_families_unchanged(self):
+        for title, fam in (("Health Informatics Analyst", "it_support"), ("Revenue Data Engineer", "data_engineering"),
+                           ("Software Engineer, Revenue Platform", "sde_general"), ("Data Analyst", "data_analytics"),
+                           ("IT Support Specialist", "it_support")):
+            self.assertEqual(roles.family_of(title), fam, title)
+            self.assertTrue(roles.served_family(fam), title)

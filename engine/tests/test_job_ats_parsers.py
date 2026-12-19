@@ -163,6 +163,16 @@ class WorkdayTest(unittest.TestCase):
         with mock.patch.object(boards, "_request", return_value=(500, None, "http_500")):
             self.assertEqual(boards.workday_detail(self.TOKEN, "/job/x"), {})
 
+    def test_detail_names_the_hiring_organisation(self):
+        data = {"jobPostingInfo": {"jobDescription": "<p>x</p>"},
+                "hiringOrganization": {"name": "CLEMU Clemson University", "url": ""}}
+        token = "clemson.wd12.myworkdayjobs.com|clemson|Clemson_Careers"
+        with mock.patch.object(boards, "_request", return_value=(200, data, None)):
+            self.assertEqual(boards.workday_detail(token, "/job/x")["company_display_name"], "Clemson University")
+        data["hiringOrganization"] = {"name": "", "url": ""}
+        with mock.patch.object(boards, "_request", return_value=(200, data, None)):
+            self.assertNotIn("company_display_name", boards.workday_detail(token, "/job/x"))
+
 
 class SmartRecruitersTest(unittest.TestCase):
     def test_fields(self):

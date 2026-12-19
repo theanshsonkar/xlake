@@ -422,6 +422,58 @@ class WorkableNameResolutionTest(unittest.TestCase):
         self.assertEqual(rows[0]["kind"], "workable-widget")
 
 
+class WorkdayNameResolutionTest(unittest.TestCase):
+    TOKEN = "clemson.wd12.myworkdayjobs.com|clemson|Clemson_Careers"
+
+    def fake(self, names):
+        calls = []
+
+        def request(url, body=None, **kw):
+            calls.append(url)
+            if url.endswith("/jobs"):
+                self.assertIsNotNone(body)
+                return 200, {"jobPostings": [{"externalPath": "/job/x/%d" % i} for i in range(len(names) + 2)]}, None
+            i = int(url.rsplit("/", 1)[-1])
+            return 200, {"hiringOrganization": {"name": names[i] if i < len(names) else "", "url": ""}}, None
+        request.calls = calls
+        return request
+
+    def test_hiring_organisation_is_the_name(self):
+        # job:b99c495d0e4f6f5977bb was served with org "clemson.wd12.myworkdayjobs.com|clemson|Clemson_Car"
+        fake = self.fake(["CLEMU Clemson University"] * 3)
+        self.assertEqual(admit_boards.resolve_display_name("workday", self.TOKEN, request_fn=fake),
+                         ("Clemson University", "workday-hiring-org"))
+        self.assertEqual(len(fake.calls), 1 + admit_boards.WORKDAY_NAME_SAMPLE)
+        self.assertTrue(fake.calls[0].startswith("https://clemson.wd12.myworkdayjobs.com/wday/cxs/clemson/Clemson_Careers"))
+
+    def test_no_majority_or_no_name_stays_unresolved(self):
+        # amadeus.wd502...|amadeus|jobs states no hiring organisation: never a token-derived name.
+        self.assertEqual(admit_boards.resolve_display_name("workday", "amadeus.wd502.myworkdayjobs.com|amadeus|jobs",
+                                                           request_fn=self.fake(["", "", ""])), (None, "unresolved"))
+        self.assertEqual(admit_boards.resolve_display_name("workday", self.TOKEN,
+                                                           request_fn=self.fake(["A Corp", "B GmbH", "C Ltd"])),
+                         (None, "unresolved"))
+        self.assertEqual(admit_boards.resolve_display_name("workday", self.TOKEN,
+                                                           request_fn=self.fake(["Burkert USA Corporation",
+                                                                                 "Burkert USA Corporation",
+                                                                                 "Bürkert GmbH & Co. KG"]))[0],
+                         "Burkert USA Corporation")
+
+    def test_listing_failure_is_unresolved(self):
+        def fail(url, body=None, **kw):
+            return 503, None, "http_503"
+        self.assertEqual(admit_boards.resolve_display_name("workday", self.TOKEN, request_fn=fail),
+                         (None, "unresolved"))
+
+    def test_refresh_replaces_token_company(self):
+        registry = [{"platform": "workday", "token": self.TOKEN, "company": self.TOKEN, "segment": "unclassified",
+                     "source": "discovery", "evidence": "x"}]
+        admit_boards.refresh_display_names(registry, resolve_fn=lambda p, t: ("Clemson University",
+                                                                                "workday-hiring-org"))
+        self.assertEqual((registry[0]["company"], registry[0]["name_source"]),
+                         ("Clemson University", "workday-hiring-org"))
+
+
 class OutcomeClassTest(unittest.TestCase):
     def test_classes(self):
         c = admit_boards.classify_check

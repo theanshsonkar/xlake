@@ -144,12 +144,21 @@ def record_type(r: dict) -> str:
     return "job"
 
 
+# Served seniorities (core.roles.LEVELS) above mid: never an early-career job.
+SENIOR_LEVELS = ("senior", "lead_staff", "manager", "director_plus")
+
+
 def _senior_job(r: dict) -> bool:
     """A job (never an internship) whose title/experience marks it senior.
-    Owner decision 2026-11-12: senior jobs are not served; unknown level still is."""
+    Owner decision 2026-11-12: senior jobs are not served; unknown level still is.
+    Senior is the sweep's verdict (``level``/``stage_resolved``) or the seniority the row is served with
+    (``core.roles.level_of``: "Princ Engr", "Member of Technical Staff", "Staff Engineer", a people manager,
+    a director), so a row is never served with a level the scope excludes."""
     if record_type(r) != "job" or r.get("is_internship"):
         return False
-    return r.get("level") == "senior" or r.get("stage_resolved") == "senior"
+    if r.get("level") == "senior" or r.get("stage_resolved") == "senior":
+        return True
+    return roles.row_level(r, "job") in SENIOR_LEVELS
 
 
 NON_TECH = "non_tech"  # serving-rule reason (core.removal_guard: a rule removal, always applied)

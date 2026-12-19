@@ -731,6 +731,41 @@ def _fetch_workable_name(token, request_fn):
     return clean_token(token), "fallback-token"
 
 
+WORKDAY_NAME_SAMPLE = 3  # posting details read to learn a Workday board's employer
+
+
+def _fetch_workday_name(token, request_fn):
+    """A Workday board's employer: the ``hiringOrganization`` its own postings name (CXS detail, cleaned by
+    ``jobmeta.hiring_org_name``). Up to ``WORKDAY_NAME_SAMPLE`` postings are read; the name counts only when
+    a strict majority of the names read agree (a board of several legal entities with no majority stays
+    unresolved). Never a token-derived fallback: a Workday key is not a name."""
+    parts = token.split("|")
+    host = parts[0]
+    tenant = parts[1] if len(parts) > 1 else host.split(".")[0]
+    site = parts[2] if len(parts) > 2 else tenant
+    base = "https://{}/wday/cxs/{}/{}".format(host, tenant, site)
+    body = json.dumps({"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""}).encode()
+    status, data, error = request_fn(base + "/jobs", body=body)
+    posts = (data or {}).get("jobPostings") if isinstance(data, dict) and not error else None
+    if not posts:
+        return None, "unresolved"
+    names = []
+    for j in posts[:WORKDAY_NAME_SAMPLE]:
+        path = (j or {}).get("externalPath") or ""
+        if not path.startswith("/"):
+            continue
+        _s, detail, err = request_fn(base + path)
+        org = (detail or {}).get("hiringOrganization") if isinstance(detail, dict) and not err else None
+        name = jobmeta.hiring_org_name((org or {}).get("name") if isinstance(org, dict) else None, tenant)
+        if name:
+            names.append(name)
+    if names:
+        name, n = collections.Counter(names).most_common(1)[0]
+        if n * 2 > len(names):
+            return name, "workday-hiring-org"
+    return None, "unresolved"
+
+
 def resolve_display_name(platform, token, request_fn=None):
     if request_fn is None:
         from adapters.boards import _request
@@ -741,12 +776,14 @@ def resolve_display_name(platform, token, request_fn=None):
         return _fetch_keka_name(token, request_fn)
     if platform == "workable":
         return _fetch_workable_name(token, request_fn)
+    if platform == "workday":
+        return _fetch_workday_name(token, request_fn)
     return None, "unresolved"
 
 
-NAME_PLATFORMS = ("greenhouse", "keka", "workable")
+NAME_PLATFORMS = ("greenhouse", "keka", "workable", "workday")
 AUTHORITATIVE_NAME_KINDS = frozenset({"greenhouse-api", "keka-title", "keka-og-title",
-                                      "workable-widget", "workable-accounts"})
+                                      "workable-widget", "workable-accounts", "workday-hiring-org"})
 # A confirmed name is re-read monthly; a token-derived fallback weekly.
 NAME_RECHECK_DAYS = 30
 FALLBACK_RECHECK_DAYS = 7

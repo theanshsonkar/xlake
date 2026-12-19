@@ -124,7 +124,7 @@ class FakeClient:
 
 
 def job(i, last_seen=T0, **kw):
-    r = {"platform": "greenhouse", "token": "acme", "job_id": str(i), "title": "Software Engineer %d" % i,
+    r = {"platform": "greenhouse", "token": "acme", "job_id": str(i), "title": "Software Engineer #%d" % i,
          "company_name": "Acme", "url": "https://boards.greenhouse.io/acme/jobs/%d" % i,
          "is_live": True, "last_seen": last_seen.isoformat(), "location": "Bengaluru",
          "level": "intern" if kw.pop("intern", False) else "entry", "workplace": "hybrid"}
@@ -599,7 +599,7 @@ class FtsDeleteByRowidTest(unittest.TestCase):
     def test_delete_and_fts_update_use_every_rowid_of_the_id(self):
         self.run_sync([job(1), job(2)])
         ids = dict(self.fts("SELECT title, id FROM opportunities"))
-        gone, changed = ids["Software Engineer 2"], ids["Software Engineer 1"]
+        gone, changed = ids["Software Engineer #2"], ids["Software Engineer #1"]
         con = self.c.con("xlake-jobs")
         for i in (gone, changed):  # a duplicate FTS row, as past bugs left
             con.execute("INSERT INTO opportunities_fts (id, title) VALUES (?, 'dup')", [i])
@@ -1000,7 +1000,7 @@ class FairOrderTest(SyncD1Test):
 
     def test_budget_stop_splits_between_updates_and_inserts(self):
         self.run_sync([job(i) for i in range(4)], max_writes=10000)
-        changed = [job(i, title="Senior Software Engineer %d" % i) for i in range(4)]  # 4 updates
+        changed = [job(i, title="Software Engineer, Platform #%d" % i) for i in range(4)]  # 4 updates
         fresh = [job(i, company_name="Newco") for i in range(10, 14)]  # 4 inserts
         upd = 3  # an update of an unindexed column with an FTS refresh: row + FTS delete + FTS insert
         s = self.run_sync(changed + fresh, max_writes=2 * (upd + ONE_INSERT))

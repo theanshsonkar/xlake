@@ -881,9 +881,11 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
         record["organizer_name"] = enriched["_organizer_name"]  # served instead of the seed's bare host
     hint = seed.get("region_hint")
     # A seed's own region (set by a person or by its generator from the organiser's country) beats a region guessed
-    # only from the site's domain; "Global" is no country, so it never replaces one.
+    # from the page (its domain, country words counted in its text or near an eligibility word: "India" named on
+    # an organiser's page is not by itself this programme's country); only the page's own statement
+    # (``enrich.STATED_REGION_BASES``) beats it. "Global" is no country, so it never replaces one.
     if hint and (not record.get("region") or (
-            enriched.get("_region_basis") == enrich.REGION_FROM_HOST and hint not in ("Global", "Global/Remote"))):
+            enriched.get("_region_basis") not in enrich.STATED_REGION_BASES and hint not in ("Global", "Global/Remote"))):
         record["region"] = hint
     if not record.get("region"):
         fallback = enrich.fallback_region(record)
@@ -2358,6 +2360,56 @@ def names_differ(a: str, b: str) -> bool:
     return bool(words(a) ^ words(b))
 
 
+MIN_CORE_WORDS = 2  # a name must say WHICH programme with at least this many words to match on its words alone
+# The award nouns a category's names add or drop without naming another programme. Not internship, research,
+# summer, winter, student: those tell two programmes of one organiser apart.
+_AWARD_NOUNS = frozenset(("scholarship", "scholar", "fellowship", "fellow", "program", "programme", "scheme",
+                          "award", "grant", "prize"))
+
+
+def _core_words(row: Dict) -> frozenset:
+    return frozenset(w for w in name_match.tokens(row.get("programme_name") or row.get("title"))
+                     if w not in _AWARD_NOUNS)
+
+
+def same_programme_name(a: Dict, b: Dict) -> bool:
+    """Two rows name one programme: the same name words once award nouns are dropped ("Amazon Future Engineer
+    India" and "Amazon Future Engineer India Scholarship"), at least ``MIN_CORE_WORDS`` of them ("Global
+    Scholarship" and "Global Fellowship" never match this way)."""
+    ca, cb = _core_words(a), _core_words(b)
+    return len(ca) >= MIN_CORE_WORDS and ca == cb
+
+
+def same_organiser(a: Dict, b: Dict) -> bool:
+    """Both rows state the same organiser (case and spacing ignored); a missing one is not the same."""
+    oa = " ".join(str(a.get("organizer") or "").casefold().split())
+    ob = " ".join(str(b.get("organizer") or "").casefold().split())
+    return bool(oa) and oa == ob
+
+
+PAGES_MIN_CORE_WORDS = 3
+
+
+def same_programme_pages(a: Dict, b: Dict, path_a: str, path_b: str) -> bool:
+    """Two pages of one site that are not one page family are still one programme when everything that
+    identifies a programme and its cycle agrees: the same name words (``same_programme_name``, at least
+    ``PAGES_MIN_CORE_WORDS`` of them), the same stated organiser, the same stated deadline, and no different
+    year in their paths. City chapters or tracks under one generic name ("Founder Institute" at /s/seattle
+    and /s/denver) differ in name length or deadline and stay apart."""
+    deadline = a.get("deadline")
+    return (same_programme_name(a, b) and len(_core_words(a)) >= PAGES_MIN_CORE_WORDS
+            and same_organiser(a, b) and bool(deadline) and deadline == b.get("deadline")
+            and _same_cycle_path(path_a, path_b))
+
+
+_PATH_CYCLE = re.compile(r"(?<!\d)(?:19|20)\d\d(?!\d)")
+
+
+def _same_cycle_path(path_a: str, path_b: str) -> bool:
+    """Two pages of one site do not name different cycles: the years their paths carry agree."""
+    return set(_PATH_CYCLE.findall(path_a)) == set(_PATH_CYCLE.findall(path_b))
+
+
 def _evidence_count(row: Dict) -> int:
     evidence = row.get("official_evidence") or {}
     return sum(1 for v in evidence.values() if isinstance(v, dict) and v.get("quote")) if isinstance(evidence, dict) else 0
@@ -2405,7 +2457,10 @@ def release_hub_homepage_twins(lake_rows: List[Dict]) -> int:
 
 def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
     """Hide the same programme listed twice in one category: same registrable host and name
-    similarity >= 0.85, or the same non-bare official URL with loosely agreeing names."""
+    similarity >= 0.85, or the same non-bare official URL with loosely agreeing names. Names that
+    differ only by award nouns ("... India" vs "... India Scholarship") agree (``same_programme_name``);
+    two pages of one site with the same name, organiser and deadline are one programme
+    (``same_programme_pages``)."""
     import difflib
     release_hub_homepage_twins(lake_rows)
     by_cat: Dict[str, List[Dict]] = {}
@@ -2447,8 +2502,9 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
                     continue
                 if rows[i].get("listing_id") and rows[i].get("listing_id") == rows[j].get("listing_id"):
                     continue  # two rows of one official listing are two schemes by definition
+                same_core = same_programme_name(rows[i], rows[j])
                 ratio = difflib.SequenceMatcher(None, names[i], names[j]).ratio()
-                if ratio < 0.85 or variant_conflict(names[i], names[j]):
+                if (ratio < 0.85 and not same_core) or variant_conflict(names[i], names[j]):
                     continue
                 # Same site alone is not enough: only the same programme AND the same cycle may
                 # merge. Paths must be equal, or differ only by a generic tail such as /apply or
@@ -2465,6 +2521,10 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
                         parent[find(i)] = find(j)
                     continue
                 if same_site and paths_agree:
+                    parent[find(i)] = find(j)
+                elif same_site and same_programme_pages(rows[i], rows[j], path_i, path_j):
+                    # One programme on two pages of its site (Narotam Sekhsaria Foundation Postgraduate
+                    # Scholarship at /final-call/ and /application-process/).
                     parent[find(i)] = find(j)
         groups: Dict[int, List[Dict]] = {}
         for i, row in enumerate(rows):

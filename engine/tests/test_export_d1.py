@@ -11,7 +11,7 @@ from pipeline import export_d1  # noqa: E402
 
 
 def job(i, **kw):
-    r = {"platform": "greenhouse", "token": "acme", "job_id": str(i), "title": "Software Engineer %d" % i,
+    r = {"platform": "greenhouse", "token": "acme", "job_id": str(i), "title": "Software Engineer #%d" % i,
          "company_name": "Acme", "url": "https://boards.greenhouse.io/acme/jobs/%d" % i,
          "is_live": True, "last_seen": "2026-11-12T08:00:00+00:00", "location": "Bengaluru",
          "level": "intern", "workplace": "hybrid"}
@@ -60,7 +60,7 @@ class ExportD1Test(unittest.TestCase):
         rep = export_d1.export(self.shards, self.out, sqlite=True)
         self.assertEqual(rep["fellowships"]["rows"], 1)
         ids = [r[0] for r in self.query("jobs", "select title from opportunities")]
-        self.assertNotIn("Software Engineer 2", ids)  # not serving
+        self.assertNotIn("Software Engineer #2", ids)  # not serving
         self.assertTrue(os.path.exists(os.path.join(self.out, "fellowships.sql")))
         self.assertEqual(self.query("fellowships", "select type from opportunities"), [("fellowship",)])
 

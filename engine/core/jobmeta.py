@@ -401,12 +401,61 @@ _AGGREGATOR_LOGO_HOSTS = aggregators.AGGREGATOR_HOSTS
 AGGREGATOR_NAMES = aggregators.AGGREGATOR_NAMES
 
 
+def is_board_key(name) -> bool:
+    """A job board's registry key or host standing where a name should be: one token with no space that is a
+    multi-part board key (Workday ``host|tenant|site``, Oracle ``host|site``, Eightfold ``tenant|domain``) or
+    a bare ATS host (``acme.wd5.myworkdayjobs.com``). Never an employer name."""
+    text = str(name or "").strip()
+    if not text or any(c.isspace() for c in text):
+        return False
+    if "|" in text:
+        return True
+    host = text.lower().split("://", 1)[-1].split("/", 1)[0]
+    return "." in host and is_ats_host(host)
+
+
 def real_company(name) -> str:
-    """The employer name, or '' when empty, a job board/aggregator, or just an application-platform host."""
+    """The employer name, or '' when empty, a job board/aggregator, just an application-platform host, or a
+    board key / ATS host (``is_board_key``)."""
     name = str(name or "").strip()
-    if not name or aggregators.is_unofficial_org(name):
+    if not name or aggregators.is_unofficial_org(name) or is_board_key(name):
         return ""
     return name
+
+
+_ENTITY_CODE = re.compile(r"^(?=\S*\d)[A-Za-z0-9_.-]{1,10}$")  # "01", "0911", "WM001": a legal-entity code
+_CAPS_CODE = re.compile(r"^[A-Z]{2,6}$")
+_NAME_WORD = re.compile(r"[^\W_]+", re.UNICODE)
+_NAME_JOINERS = frozenset({"the", "of", "and", "for", "at", "in", "de", "la", "le", "du", "des", "und", "et"})
+
+
+def _names_label(words: List[str], label: str) -> bool:
+    """The words name ``label`` (a board tenant): run together, initials, or a 4+ letter word inside it."""
+    main = [w for w in words if w not in _NAME_JOINERS] or words
+    if not label or not main:
+        return False
+    if label in ("".join(words), "".join(main), "".join(w[0] for w in main), "".join(w[0] for w in words)):
+        return True
+    return any(len(w) >= 4 and (w in label or (len(label) >= 4 and label in w)) for w in main)
+
+
+def hiring_org_name(raw, tenant: str = "") -> str:
+    """The employer a board's own structured ``hiringOrganization`` names (Workday CXS detail), with a leading
+    legal-entity code dropped: a token holding a digit ("01 VITALANT", "WM001 William & Mary"), or a 2-6
+    capital-letter code when the rest of the name names the board's tenant ("CLEMU Clemson University" on
+    tenant clemson, "UBC The University of British Columbia" on ubc). "IBM Research" on tenant ibm keeps its
+    first word (the rest does not name the tenant). '' when nothing usable is left (``real_company``)."""
+    text = " ".join(str(raw or "").split())
+    parts = text.split(" ")
+    if len(parts) > 1:
+        first, rest = parts[0], " ".join(parts[1:])
+        label = re.sub(r"[^a-z0-9]", "", str(tenant or "").lower())
+        rest_words = [w.casefold() for w in _NAME_WORD.findall(rest)]
+        if any(c.isalpha() for c in rest) and (
+                _ENTITY_CODE.match(first)
+                or (_CAPS_CODE.match(first) and _names_label(rest_words, label))):
+            text = rest
+    return real_company(text)
 
 
 def favicon_logo(domain: Optional[str], size: int = 128) -> Optional[str]:

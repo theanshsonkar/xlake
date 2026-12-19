@@ -1359,6 +1359,10 @@ def workday_detail(token: str, external_path: str) -> Dict:
         workplace=jobmeta.norm_workplace(remote),
         posted_at=jobmeta.to_iso(info.get("startDate")),
         deadline=(str(info["endDate"])[:10] if info.get("endDate") else None),
+        # The employer the posting itself names (never the board key): core.jobmeta.hiring_org_name.
+        company_display_name=jobmeta.hiring_org_name(
+            ((data.get("hiringOrganization") or {}) if isinstance(data.get("hiringOrganization"), dict)
+             else {}).get("name"), tenant) or None,
     )
     if desc:
         for k, v in jobmeta.parse_salary_text(desc).items():

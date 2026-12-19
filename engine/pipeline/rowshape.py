@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from categories.programme_enrich import clean_location, is_placeholder
-from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, org_logo, roles, serving_quality
+from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -171,8 +171,10 @@ def programme_org(row: dict) -> Optional[str]:
     (``organizer_name``, set by ``pipeline.org_names`` from ``core.org_names``), never a bare host
     when a name exists."""
     stated = row.get("organizer_name") if isinstance(row.get("organizer_name"), dict) else {}
+    host = aggregators.host_of(page_url(row) or "")
     return real_org_name(ps._display_company(row), row.get("organiser"), stated.get("name"),
-                         row.get("site_name"), row.get("og_site_name"))
+                         org_names.site_name(row.get("site_name"), host),
+                         org_names.site_name(row.get("og_site_name"), host))
 
 
 def pick_url(*urls: Any) -> Optional[str]:
@@ -420,7 +422,7 @@ def map_job(row: dict) -> Dict[str, Any]:
     """Jobs and internships (ATS boards, Unstop/internship lists)."""
     url = row.get("url")
     title = scrub(row.get("title"), 200)
-    org = real_org(_first(row.get("company_display_name"), row.get("company_name")))
+    org = real_org(row.get("company_display_name")) or real_org(row.get("company_name"))
     logo = clean_logo(_first(row.get("logo_url"), jobmeta.favicon_logo(row.get("company_domain"))))
     amount = _number(_first(row.get("salary_min"), row.get("salary_max")))
     country = roles.job_country(row)
@@ -505,11 +507,20 @@ def _prediction_proof(row: dict, url: Optional[str]) -> Dict[str, Any]:
     return {"quote": scrub(ev.get("quote")), "url": ev.get("url") or url, "kind": "next_cycle_prediction"}
 
 
+def hackathon_org(row: dict) -> Optional[str]:
+    """A hackathon's organiser: the one its source states, else the name its own official site states
+    (``organizer_name``, set by ``pipeline.org_names``); never an aggregator, never a bare host."""
+    stated = row.get("organizer_name") if isinstance(row.get("organizer_name"), dict) else {}
+    names = [n for n in (real_org(row.get("organizer")), real_org(stated.get("name")))
+             if n and not ps._looks_like_hostname(n)]
+    return names[0] if names else None
+
+
 def map_hackathon(row: dict) -> Dict[str, Any]:
     url = page_url(row)
     pool = _number(row.get("prize_pool_usd"))
     return {
-        "org": real_org(row.get("organizer")),
+        "org": hackathon_org(row),
         "logo": programme_logo(row, url),
         "url": url, "apply_url": _first(row.get("application_url"), url),
         "opens": _hackathon_opens(row),

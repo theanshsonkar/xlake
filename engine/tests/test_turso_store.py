@@ -377,7 +377,7 @@ class LedgerBackendTest(unittest.TestCase):
 
 
 def job(i, intern=False):
-    return {"platform": "greenhouse", "token": "acme", "job_id": str(i), "title": "Software Engineer %d" % i,
+    return {"platform": "greenhouse", "token": "acme", "job_id": str(i), "title": "Software Engineer #%d" % i,
             "company_name": "Acme", "url": "https://boards.greenhouse.io/acme/jobs/%d" % i,
             "is_live": True, "last_seen": T0.isoformat(), "location": "Bengaluru",
             "level": "intern" if intern else "entry", "workplace": "hybrid", "is_internship": intern}

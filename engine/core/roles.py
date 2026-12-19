@@ -153,6 +153,8 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"patient|phlebotom\w*|veterinar\w*|vet\s+tech|emt|paramedic|midwife|optometr\w*|optician|"
         r"physiotherap\w*|chiropract\w*|audiolog\w*|dietitian|nutritionist|pediatric\w*|cardiac|oncolog\w*|"
         r"behavior\s+technician|behaviou?r\s+therapist|counsel(?:l)?or\s+\(?(?:lcsw|lpc|lmft)|lcsw|lmft|"
+        r"health\s+information\s+(?:specialist|technician|clerk|coordinator|associate|management|representative)|"
+        r"medical\s+records?|release\s+of\s+information|medical\s+coder|coding\s+specialist|"
         r"social\s+work\w*|msw|community\s+health|care\s+management|case\s+manager|dermatolog\w*|surgical|histotech\w*|clinical\s+provider|healthcare\s+assistant|pca|home\s+health|hospice|clinic\s+(?:assistant|manager)|medical\s+examiner|"
         r"bcba|behavio(?:u)?r\s+analyst|intensivist|internal\s+medicine|primary\s+care\s+(?:provider|physician|doctor)|pcp|endocrinologist|neurologist|urologist|cardiologist|nephrologist|"
         r"gastroenterologist|cytotech\w*|pharmacien\w*|dialys\w*|behavio(?:u)?ral\s+health|mflc|care\s+partner|"
@@ -188,7 +190,9 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"ejecutivo\s+de\s+cuentas|account\s+manager\s+sales|salesperson",
         r"(?<!非)営業|プリセールス|销售|銷售|医药代表")),
     ("marketing_growth", _rx(
-        r"marketing|marketer|growth|market\s+research|community\s+(?:relations|impact)|retail\s+media|media\s+relations|spokes\w+|events?\s+(?:specialist|manager|coordinator|associate|lead)|seo|sem|ppc|performance\s+marketing|brand\s+(?:manager|strategist|marketing|associate)|"
+        r"marketing|marketer|growth|market\s+research|community\s+(?:relations|impact)|"
+        r"donor\s+(?:relations|engagement|stewardship|services)|fundrais\w*|philanthrop\w*|major\s+gifts?|"
+        r"(?:annual|planned)\s+giving|retail\s+media|media\s+relations|spokes\w+|events?\s+(?:specialist|manager|coordinator|associate|lead)|seo|sem|ppc|performance\s+marketing|brand\s+(?:manager|strategist|marketing|associate)|"
         r"social\s+media|community\s+(?:manager|specialist|lead|associate)|(?:corporate|internal|external|marketing)\s+communications?|communications?\s+(?:manager|specialist|associate|intern|lead|director|officer|coordinator|executive|advisor)|public\s+relations|pr\s+(?:manager|specialist|executive)|"
         r"influencer|affiliate|demand\s+generation|lifecycle|crm\s+(?:manager|specialist|executive)|events?\s+(?:manager|coordinator|marketing)|"
         r"media\s+(?:buyer|planner)|advertising|campaign",
@@ -228,7 +232,8 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"(?:claims?|fraud|aml|kyc|credit|mortgage|loan|lending|escrow|collections?)\s+(?:[\w&]+\s+){0,2}?(?:analyst|specialist|officer|"
         r"representative|rep|associate|handler|adjuster|processor|examiner|checker|technician|agent|advisor|administrat\w*|"
         r"support|consultant|investigator|underwriter|estimator|coordinator|clerk|reviewer|servic\w*|operations)|"
-        r"\w*adjuster|apprais\w*|capital\s+markets\s+(?:analyst|specialist|associate)|teller|revenue\s+recognition|souscript\w*|cash\s+(?:application|control|management)|"
+        r"\w*adjuster|apprais\w*|capital\s+markets\s+(?:analyst|specialist|associate)|teller|revenue\s+recognition|"
+        r"revenue\s+(?:quality|assurance|integrity|cycle|accounting|audit|management|operations)|souscript\w*|cash\s+(?:application|control|management)|"
         r"buchhalt\w*|contabl\w*|contador\w*|comptab\w*|finanz\w*",
         r"経理|財務|会计|财务")),
     ("consulting", _rx(
@@ -458,7 +463,8 @@ _ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
 
 _DIRECTOR = re.compile(
     r"\b(?:director|directeur|directrice|directora?|direktor\w*|vp|svp|evp|avp|vice[\s-]+president|"
-    r"head\s+of|global\s+head|chief|cto|ceo|cfo|coo|ciso|cmo|cpo|cio|president|managing\s+partner|"
+    r"head\s+of|global\s+head|chief|(?:cto|ceo|cfo|coo|ciso|cmo|cpo|cio)(?!\s+(?:office|org\w*|team|staff)\b)|"
+    r"president|managing\s+partner|"
     r"general\s+manager|country\s+manager|managing\s+director|executive\s+director)\b"
     r"|部長|本部長|执行董事|总监")
 # Manager titles that name an individual-contributor role, not a people manager.
@@ -472,7 +478,7 @@ _MANAGER = re.compile(
     r"\b(?:manager|managers|mgr|management\s+lead|engineering\s+manager|supervisor|superintendent|foreman|"
     r"gerente|leiter\w*|teamleiter\w*|jefe|jefa|responsable|capo|kierownik\w*|vadov\w*|chef\s+d['e ]\w+)\b|(?<!プロダクト )(?<!プロダクト)マネージャー|经理|課長")
 _LEAD_STAFF = re.compile(
-    r"\b(?:lead|leader|lider|tech\s+lead|team\s+lead|principal|distinguished|architect|"
+    r"\b(?:lead|leader|lider|tech\s+lead|team\s+lead|principal|princ|prncpl|distinguished|architect|"
     r"staff\s+(?:[a-z0-9./&+-]+\s+){0,3}?(?:engineer|engineering|sde|swe|scientist|developer|programmer|"
     r"architect|researcher|analyst|designer|data)\w*|fellow(?!ship))\b|リード|主任")
 _NOT_LEAD = re.compile(r"\blead\s+(?:generation|gen|qualification)\b|\bpre-?sales\s+lead\b")
@@ -916,17 +922,22 @@ def job_country(row: dict) -> Optional[str]:
             or _BUCKET_COUNTRY.get(row.get("location_bucket")) or country_of(loc))
 
 
+def row_level(row: dict, record_type: Optional[str] = None) -> Optional[str]:
+    """The seniority one job or internship lake row is served with (``level_of`` on its stored fields)."""
+    internship = record_type == "internship" or row.get("is_internship") is True
+    return level_of(row.get("title") or "", internship=internship, employment_type=row.get("employment_type"),
+                    experience_min=row.get("experience_min"), stage=row.get("stage_resolved"),
+                    board_level=row.get("level"))
+
+
 def facts(row: dict, country: Optional[str] = None, record_type: Optional[str] = None) -> Dict[str, Optional[str]]:
     """{family, level, workplace, city} for one job or internship lake row.
     ``country``: the row's served ISO-2 country (guards the city).
     ``record_type``: ``internship`` when the row is served as an internship."""
     title = row.get("title") or ""
-    internship = record_type == "internship" or row.get("is_internship") is True
     return {
         "family": row_family(row),
-        "level": level_of(title, internship=internship, employment_type=row.get("employment_type"),
-                          experience_min=row.get("experience_min"), stage=row.get("stage_resolved"),
-                          board_level=row.get("level")),
+        "level": row_level(row, record_type),
         "workplace": workplace_of(row.get("location"), title, row.get("workplace")),
         "city": city_of(row.get("location"), country),
     }

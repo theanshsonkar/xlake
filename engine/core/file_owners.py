@@ -39,7 +39,7 @@ def _ops(*names: str) -> Tuple[str, ...]:
 # The file prefixes are the collectors' own (categories/<category>/*: observations_path, verifications_path);
 # the seed stem is core.seed_health.stem_for_category of the collector's config category.
 _CATEGORY_FILES: Dict[str, Tuple[Optional[str], Optional[str], Optional[str], Tuple[str, ...]]] = {
-    "hackathons": (None, None, None, ()),
+    "hackathons": (None, "hackathons", None, ()),
     "fellowships": ("fellowship_programme", "fellowships", "fellowships", ()),
     "scholarships": ("scholarship_programme", "scholarships", "scholarships", ("nsp_schemes.json",)),
     "grants": ("grant_programme", "grants", "grants", ()),

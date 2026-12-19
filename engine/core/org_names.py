@@ -46,6 +46,7 @@ MAX_WORDS = 8
 MIN_WORD = 4  # shortest name word that may match inside a host label
 
 _HOSTNAME = re.compile(r"^(?:https?://)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:/\S*)?$", re.I)
+_PIPE = re.compile(r"\s(?:\||::|·|»|•)\s")  # a title separator (dashes join real names: "Texas State University - San Marcos")
 _SEGMENTS = re.compile(r"\s+(?:\||-|–|—|::|:|·|»|•)\s+|(?<=\w):\s+")
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
 _WELCOME = re.compile(r"^(?:welcome\s+to\s+(?:the\s+)?)", re.I)
@@ -96,6 +97,48 @@ _ORG_NOUNS = frozenset({
 _ORG_TYPES = ("organization", "organisation", "collegeoruniversity", "corporation", "ngo", "governmentorganization",
               "educationalorganization", "researchorganization", "nonprofit", "fundingagency", "library",
               "museum", "school", "hospital", "consortium", "project")
+
+
+# Shared hosting: every subdomain is someone else's site, so the registrable domain's name is never theirs.
+HOSTING_HOSTS = (
+    "google.com", "forms.gle", "notion.site", "notion.so", "medium.com", "substack.com", "github.io",
+    "github.com", "gitlab.io", "wordpress.com", "wixsite.com", "linktr.ee", "eventbrite.com", "typeform.com",
+    "airtable.com", "youtube.com", "forms.office.com", "hackmd.io", "canva.site",
+    "carrd.co", "webflow.io", "netlify.app", "vercel.app", "pages.dev", "blogspot.com", "tumblr.com",
+    "x.com", "twitter.com", "facebook.com", "instagram.com", "luma.com", "lu.ma", "meetup.com",
+    "web.app", "firebaseapp.com", "herokuapp.com", "glitch.me", "replit.app", "repl.co", "framer.website",
+    "framer.app", "weebly.com", "squarespace.com", "godaddysites.com", "mystrikingly.com", "wixstudio.io",
+)
+
+
+def parent_host(host: Any) -> str:
+    """The registrable domain a subdomain host belongs to ("connect.wooster.edu" -> "wooster.edu",
+    "tigpsip.apps.sinica.edu.tw" -> "sinica.edu.tw"), whose homepage names the organisation that runs the
+    subdomain; '' when the host is its own registrable domain, or the domain is shared hosting
+    (``HOSTING_HOSTS``), an aggregator, platform, ATS or other excluded host (their name is never the
+    subdomain owner's)."""
+    host = str(host or "").lower().strip(".")
+    host = host[4:] if host.startswith("www.") else host
+    parent = ol.registrable(host) or ""
+    if not parent or parent == host:
+        return ""
+    if (any(parent == h or parent.endswith("." + h) for h in HOSTING_HOSTS) or ol.is_excluded_host(parent)
+            or aggregators.is_platform_host(parent) or jobmeta.is_ats_host(parent)):
+        return ""
+    return parent
+
+
+def site_name(raw: Any, host: Any) -> Optional[str]:
+    """A page's own ``og:site_name`` as an organiser name: an unsegmented name as stated (the legacy
+    ``site_name`` rule), a segmented one ("GuariniGRAD | Guarini School of ...", "SPTHB THESIS Program | Step
+    into a career that matters.") only through ``accept`` (a segment that names this host), else None. A site
+    title is not an organiser name just because it sits in og:site_name."""
+    text = " ".join(_html.unescape(str(raw or "")).split())
+    if not text:
+        return None
+    if not _PIPE.search(text):
+        return text
+    return accept(text, host)
 
 
 def is_hostname(value: Any) -> bool:

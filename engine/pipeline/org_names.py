@@ -2,12 +2,16 @@
 
 Runs in every ``shard_run finalize``. A programme row whose served organiser (``rowshape.programme_org``) is a
 bare host ("krellinst.org") and whose own page stated no name at read time (``organizer_name`` from
-``categories/programme_enrich``) gets the name its organiser's homepage states:
+``categories/programme_enrich``), or a hackathon row with no organiser (its official page's host), gets the name
+its organiser's homepage states:
 
   1. ``apply`` (every run, no fetch): each such row takes ``core.org_names.stated_name`` of its host's record as
      ``organizer_name`` ({name, source, url}); a homepage-derived name whose host no longer has one is removed.
-     A name read from the row's own page (source ``page_*``) is never touched here.
-  2. ``run``: hosts whose record is ``due`` (``core.org_names.due``) are read, most rows first, at most
+     A name read from the row's own page (source ``page_*``) is never touched here. A subdomain whose own homepage
+     states no name takes the name of the domain it belongs to (``host_name``, ``core.org_names.parent_host``;
+     source ``parent_home_*``), never of shared hosting.
+  2. ``run``: hosts whose record is ``due`` (``core.org_names.due``) are read (a nameless subdomain's parent domain
+     too, ``name_hosts``), most rows first, at most
      ``XLAKE_ORG_NAME_READS`` homepages per run (default 40) and within ``XLAKE_ORG_NAME_SECONDS`` (default 240).
      One read per host: ``PoliteReader.homepage`` (the reader ``pipeline/deep_links`` uses: robots through
      ``core.webfetch``, global and per-host delay, a host refusing twice is skipped; a bot-challenge page is a failed
@@ -106,15 +110,23 @@ def save(category: str, records: Dict[str, dict], state_dir: str = STATE_DIR) ->
 
 # --------------------------------------------------------------------------- rows
 def needs_name(row: Any) -> str:
-    """The host a programme row's served organiser is (it has no name yet), else ''."""
-    if not isinstance(row, dict) or row.get("record_type") != "programme":
+    """The host whose homepage names the row's organiser, else '': a programme row whose served organiser is
+    a bare host (that host), or a hackathon row with no organiser at all (the host of its official page: an
+    event on its own site is named by that site, e.g. almadenhacks.com -> "Almaden Hacks")."""
+    if not isinstance(row, dict) or row.get("record_type") not in ("programme", "hackathon"):
         return ""
     stated = row.get(KEY)
     if isinstance(stated, dict) and str(stated.get("source") or "").startswith("page_"):
         return ""
-    without = {k: v for k, v in row.items() if k != KEY}
-    host = org_names.host_of_name(rowshape.programme_org(without))
-    if not host or ol.is_excluded_host(host) or aggregators.is_platform_host(host):
+    if row["record_type"] == "hackathon":
+        if rowshape.hackathon_org({k: v for k, v in row.items() if k != KEY}):
+            return ""
+        host = aggregators.host_of(rowshape.page_url(row) or "")
+        host = host[4:] if host.startswith("www.") else host
+    else:
+        without = {k: v for k, v in row.items() if k != KEY}
+        host = org_names.host_of_name(rowshape.programme_org(without))
+    if not host or ol.is_excluded_host(host) or aggregators.is_platform_host(host) or jobmeta.is_ats_host(host):
         return ""
     return host
 
@@ -127,6 +139,32 @@ def logo_host(row: Any) -> str:
     if not host or ol.is_excluded_host(host) or aggregators.is_platform_host(host) or jobmeta.is_ats_host(host):
         return ""
     return host
+
+
+def host_name(host: str, records: Dict[str, dict]) -> Optional[dict]:
+    """The ``organizer_name`` for a row served from ``host``: the name its own homepage states, else the name
+    the homepage of the domain it is a subdomain of states (``core.org_names.parent_host``: "connect.wooster.edu"
+    -> wooster.edu's name; source ``parent_home_*``), else None."""
+    own = org_names.stated_name(records.get(host))
+    if own:
+        return own
+    parent = org_names.parent_host(host)
+    stated = org_names.stated_name(records.get(parent)) if parent else None
+    if stated:
+        return dict(stated, source="parent_" + stated["source"])
+    return None
+
+
+def name_hosts(rows: List[Dict], records: Dict[str, dict]) -> Counter:
+    """Hosts whose homepage may name rows' organisers, with the rows each serves: every row's ``needs_name``
+    host, plus the parent domain of each such subdomain whose own record states no name."""
+    need = Counter(h for h in (needs_name(r) for r in rows) if h)
+    parents: Counter = Counter()
+    for host, n in need.items():
+        parent = org_names.parent_host(host)
+        if parent and not org_names.stated_name(records.get(host)):
+            parents[parent] += n
+    return need + parents
 
 
 def _apply_logo(row: Dict, records: Dict[str, dict], counts: Counter) -> None:
@@ -152,7 +190,7 @@ def apply(rows: List[Dict], records: Dict[str, dict]) -> Dict[str, int]:
         if not host:
             continue
         counts["hostname_rows"] += 1
-        stated = org_names.stated_name(records.get(host))
+        stated = host_name(host, records)
         if stated:
             counts["named_rows"] += 1
             if row.get(KEY) != stated:
@@ -236,7 +274,7 @@ def run(rows: List[Dict], category: str, now: Optional[datetime] = None, fetch: 
     seconds = time_budget() if seconds is None else seconds
     records = load_all(state_dir)
     own = _load_file(os.path.join(state_dir, "%s.json" % category))
-    named_hosts = Counter(h for h in (needs_name(r) for r in rows) if h)
+    named_hosts = name_hosts(rows, records)
     wanted = named_hosts + Counter(h for h in (logo_host(r) for r in rows) if h)
     stored = _stored_logos(rows)
     # Hosts that still lack a name first, then by rows served.

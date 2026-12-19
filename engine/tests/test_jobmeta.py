@@ -143,3 +143,36 @@ class JsonLdTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BoardKeyNameTest(unittest.TestCase):
+    def test_board_keys_and_ats_hosts_are_never_a_company(self):
+        # Served as org on job:50fb4fd1003e2a6a0e33, job:8b4b64aa09f715e6bd10, job:b99c495d0e4f6f5977bb.
+        for key in ("fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+                    "amadeus.wd502.myworkdayjobs.com|amadeus|jobs",
+                    "clemson.wd12.myworkdayjobs.com|clemson|Clemson_Careers",
+                    "albemarle|albemarle.com", "clemson.wd12.myworkdayjobs.com",
+                    "https://acme.wd5.myworkdayjobs.com/External"):
+            self.assertTrue(jm.is_board_key(key), key)
+            self.assertEqual(jm.real_company(key), "", key)
+        for name in ("AB InBev | Growth Group", "Bayut | dubizzle", "Checkout.com", "L.L.Bean", "U.S. Bank",
+                     "Clemson University"):
+            self.assertFalse(jm.is_board_key(name), name)
+            self.assertEqual(jm.real_company(name), name)
+
+    def test_hiring_org_name_drops_entity_codes(self):
+        cases = {
+            ("CLEMU Clemson University", "clemson"): "Clemson University",
+            ("UBC The University of British Columbia", "ubc"): "The University of British Columbia",
+            ("01 VITALANT", "vitalant"): "VITALANT",
+            ("WM001 William & Mary", "williammary"): "William & Mary",
+            ("0911 Festival Fun Parks, LLC", "hfecorp"): "Festival Fun Parks, LLC",
+            ("City of Arlington", "arlingtontx"): "City of Arlington",
+            ("Bürkert GmbH & Co. KG", "burkert"): "Bürkert GmbH & Co. KG",
+            ("IBM Research", "ibm"): "IBM Research",  # the rest does not name the tenant: no code
+            ("3M", "3m"): "3M",
+            ("", "amadeus"): "",
+            (None, "amadeus"): "",
+        }
+        for (raw, tenant), want in cases.items():
+            self.assertEqual(jm.hiring_org_name(raw, tenant), want, raw)

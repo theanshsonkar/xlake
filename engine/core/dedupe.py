@@ -4,7 +4,9 @@ Two postings are the same opportunity when they share a canonical URL; or the
 same employer and the same requisition (on a platform whose job id is the
 employer's requisition number, shared by all of its career sites, and the posting
 URL carries it); or the same employer, normalised title and normalised location.
-Distinct requisitions with different titles or locations are never merged.
+Distinct requisitions with different titles or locations are never merged. A posting URL with a
+platform-wide posting id (``GLOBAL_POSTING_IDS``: Workable shortcode, Lever/Ashby UUID, Greenhouse job id) is
+one posting whichever account path or shard lists it (``posting_key``).
 
 The employer is the company_domain, else the board-derived key of the employer's
 tenant: a Workday token ``host|tenant|site`` and an Oracle token ``host|site``
@@ -89,6 +91,34 @@ def _requisition(r: Dict) -> str:
 
 requisition_of = _requisition
 
+# ATS posting URLs whose id names one posting on the whole platform, whichever account or URL form shows it
+# (``apply.workable.com/j/71AEBBCADE`` and ``apply.workable.com/bask-health-1/j/71AEBBCADE/``): the same id is
+# the same posting, with no employer needed. (platform, host pattern, path/query pattern with the id as group 1).
+GLOBAL_POSTING_IDS = (
+    ("workable", re.compile(r"^apply\.workable\.com$"), re.compile(r"^/(?:[^/]+/)?j/([0-9a-f]{8,12})(?:/|$)", re.I)),
+    ("lever", re.compile(r"^jobs\.(?:eu\.)?lever\.co$"),
+     re.compile(r"^/[^/]+/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:/|$)", re.I)),
+    ("ashby", re.compile(r"^jobs\.ashbyhq\.com$"),
+     re.compile(r"^/[^/]+/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:/|$)", re.I)),
+    ("greenhouse", re.compile(r"^(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io$"),
+     re.compile(r"^/[^/]+/jobs/(\d{5,})(?:/|$)")),
+)
+
+
+def posting_key(r: Dict) -> Optional[tuple]:
+    """("p:<platform>", id) when the row's URL is an ATS posting URL with a platform-wide posting id
+    (``GLOBAL_POSTING_IDS``), else None."""
+    url = str(r.get("url") or "").strip()
+    m = re.match(r"^https?://([^/?#]+)([^?#]*)", url, re.I)
+    if not m:
+        return None
+    host, path = m.group(1).lower(), m.group(2)
+    for platform, host_rx, path_rx in GLOBAL_POSTING_IDS:
+        found = host_rx.match(host) and path_rx.match(path)
+        if found:
+            return ("p:" + platform, found.group(1).lower())
+    return None
+
 
 def requisition_key(r: Dict) -> Optional[tuple]:
     """(employer, requisition) of a row, None without a requisition."""
@@ -166,6 +196,7 @@ def mark_duplicates(rows: Iterable[Dict], peers: Sequence[Dict] = ()) -> Dict[st
     by_url = collapse(lambda r: jobmeta.canonical_url(r.get("url")) or None)
     by_req = collapse(lambda r: tuple(r["key"]) if r.get("_peer") else requisition_key(r),
                       with_peers=True)
+    by_req += collapse(lambda r: tuple(r["key"]) if r.get("_peer") else posting_key(r), with_peers=True)
     by_text = collapse(lambda r: (
         _company_key(r),
         r.get("title_norm") or quality.normalise_title(r.get("title", "")),
@@ -182,8 +213,10 @@ def twin_index(rows: Iterable[Dict], now: Optional[str] = None) -> Dict:
         if not isinstance(r, dict) or not _eligible(r) or r.get("is_duplicate") is True:
             continue
         key = requisition_key(r)
-        if key and key[0].startswith("d:"):  # only an employer domain links two platforms
-            out.append({"key": list(key), "url": r.get("url"), "platform": r.get("platform"),
+        keys = [key] if key and key[0].startswith("d:") else []  # only an employer domain links two platforms
+        keys += [k for k in (posting_key(r),) if k]  # a platform-wide posting id links any two shards
+        for k in keys:
+            out.append({"key": list(k), "url": r.get("url"), "platform": r.get("platform"),
                         "rank": list(_rank(r, True))})
     return {"generated_at": now or datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "rows": out}

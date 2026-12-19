@@ -213,6 +213,29 @@ class ServedOrgTest(unittest.TestCase):
         self.assertIn("offered by krellinst.org", enrich.build_summary(row()))
 
 
+class ParentAndSiteNameTest(unittest.TestCase):
+    def test_parent_host(self):
+        self.assertEqual(on.parent_host("connect.wooster.edu"), "wooster.edu")
+        self.assertEqual(on.parent_host("tigpsip.apps.sinica.edu.tw"), "sinica.edu.tw")
+        self.assertEqual(on.parent_host("www.mcb.berkeley.edu"), "berkeley.edu")
+        for host in ("wooster.edu", "www.wooster.edu", "foo.github.io", "x.wixsite.com", "a.netlify.app",
+                     "sites.google.com", "fellowship.mlh.com", "acme.wd5.myworkdayjobs.com", ""):
+            self.assertEqual(on.parent_host(host), "", host)
+
+    def test_segmented_site_name_needs_a_segment_naming_the_host(self):
+        # research-hub-graduate-dartmouth-edu-diversity-asure: og:site_name "GuariniGRAD | Guarini School of ..."
+        self.assertIsNone(on.site_name("GuariniGRAD | Guarini School of Graduate and Advanced Studies",
+                                       "graduate.dartmouth.edu"))
+        self.assertIsNone(on.site_name("SPTHB THESIS Program | Step into a career that matters.", "spthb.org"))
+        self.assertEqual(on.site_name("Home | Krell Institute", "krellinst.org"), "Krell Institute")
+        self.assertEqual(on.site_name("Texas State University - San Marcos", "txst.edu"),
+                         "Texas State University - San Marcos")  # a dash joins a real name
+        self.assertEqual(on.site_name("Amazon Science", "amazon.science"), "Amazon Science")
+        r = row(org="graduate.dartmouth.edu", official_url="https://graduate.dartmouth.edu/diversity/asure",
+                site_name="GuariniGRAD | Guarini School of Graduate and Advanced Studies")
+        self.assertEqual(rowshape.programme_org(r), "graduate.dartmouth.edu")
+
+
 class EnrichTest(unittest.TestCase):
     def test_read_captures_page_name(self):
         page = html(og("Krell Institute"), "CSGF | Krell")
@@ -308,11 +331,55 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(fetch.calls, [])
 
     def test_non_programme_and_named_rows_skipped(self):
-        rows = [dict(row(), record_type="hackathon"), row(org="Krell Institute")]
+        rows = [dict(row(org="Krell Institute"), record_type="hackathon"), row(org="Krell Institute"),
+                dict(row(), record_type="job")]
         out, fetch = self.run_(rows, {"https://krellinst.org/": html(og("Krell Institute"))})
         self.assertEqual(fetch.calls, ["https://krellinst.org/"])  # read once, for the logo only
         self.assertEqual((out.get("named_rows", 0), out.get("hostname_rows", 0)), (0, 0))
         self.assertTrue(all("organizer_name" not in r for r in rows))
+
+    def test_hackathon_without_organiser_named_by_its_own_site(self):
+        # hackathon:https://almadenhacks.com, beaconhacks.com, earthhacks.dev, Devfolio events on their own
+        # domain (Innerve 11.0 on innerve.tech): no organiser from the source, the event's own site names it.
+        rows = [{"record_type": "hackathon", "title": "Almaden Hacks", "official_url": "https://almadenhacks.com"},
+                {"record_type": "hackathon", "title": "Innerve 11.0", "organizer": "innerve.tech",
+                 "official_url": "https://www.innerve.tech/"},
+                {"record_type": "hackathon", "title": "Some Hack", "official_url": "https://somehack.devpost.com/"}]
+        pages = {"https://almadenhacks.com/": html(title="Almaden Hacks | Silicon Valley's high school hackathon"),
+                 "https://innerve.tech/": html(og("Innerve"))}
+        out, fetch = self.run_(rows, pages, category="hackathons")
+        self.assertEqual([r.get("organizer_name", {}).get("name") for r in rows], ["Almaden Hacks", "Innerve", None])
+        self.assertEqual(pon.needs_name(rows[2]), "")  # an aggregator's host never names an organiser
+        self.assertEqual([rowshape.map_hackathon(r)["org"] for r in rows], ["Almaden Hacks", "Innerve", None])
+
+    def test_hackathon_stated_organiser_wins(self):
+        r = {"record_type": "hackathon", "organizer": "Purdue University student organisers",
+             "official_url": "https://boilermake.org/"}
+        self.assertEqual(pon.needs_name(r), "")
+        self.assertEqual(rowshape.hackathon_org(dict(r, organizer_name={"name": "BoilerMake"})),
+                         "Purdue University student organisers")
+        self.assertIsNone(rowshape.hackathon_org({"organizer": "innerve.tech"}))  # never a bare host
+
+    def test_subdomain_takes_parent_domain_name(self):
+        # connect.wooster.edu (homepage fails), summerprogram.unl.edu, tigpsip.apps.sinica.edu.tw: the subdomain's
+        # own homepage states no name; the domain it belongs to does.
+        rows = [row(org="connect.wooster.edu", official_url="https://connect.wooster.edu/register?id=1"),
+                row(org="tigpsip.apps.sinica.edu.tw", official_url="https://tigpsip.apps.sinica.edu.tw/index.php")]
+        pages = {"https://tigpsip.apps.sinica.edu.tw/": html(title="TIGP Summer Internship Program"),
+                 "https://wooster.edu/": html(title="Home | The College of Wooster"),
+                 "https://sinica.edu.tw/": html(og("Academia Sinica"))}
+        out, fetch = self.run_(rows, pages)
+        self.assertEqual(sorted(fetch.calls), ["https://connect.wooster.edu/", "https://sinica.edu.tw/",
+                                               "https://tigpsip.apps.sinica.edu.tw/", "https://wooster.edu/"])
+        self.assertEqual([r["organizer_name"]["name"] for r in rows], ["The College of Wooster", "Academia Sinica"])
+        self.assertEqual(rows[0]["organizer_name"]["source"], "parent_home_title")
+        self.assertEqual(rowshape.map_programme(rows[0])["org"], "The College of Wooster")
+
+    def test_subdomain_own_name_beats_parent(self):
+        records = {"datahacks.ds3ucsd.com": on.next_record(None, "ok", TODAY, "u", ("DS3 DataHacks", "title")),
+                   "ds3ucsd.com": on.next_record(None, "ok", TODAY, "u", ("DS3 UCSD", "title"))}
+        self.assertEqual(pon.host_name("datahacks.ds3ucsd.com", records)["name"], "DS3 DataHacks")
+        self.assertIsNone(pon.host_name("foo.github.io", {"github.io": records["ds3ucsd.com"]}))
 
     def test_dry_run_writes_nothing(self):
         self.run_([row()], {"https://krellinst.org/": html(og("Krell Institute"))}, dry_run=True)

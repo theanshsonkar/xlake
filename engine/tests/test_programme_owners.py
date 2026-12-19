@@ -261,3 +261,55 @@ class SamePageFamilyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SameProgrammeTwoRowsTest(unittest.TestCase):
+    """scholarships: programme:scholarship-in-amazon-future-engineer-india / scholarships-bench-www-amazonfutureengineer-in-5bbf2d
+    (same page, names an award noun apart) and programme:scholarship-narotam-sekhsaria-pg /
+    scholarship-in-narotam-sekhsaria-foundation-postgraduate-scholarship (same name, organiser and deadline, two
+    pages of the site)."""
+
+    def test_names_an_award_noun_apart_on_one_page_merge(self):
+        url = "https://www.amazonfutureengineer.in/"
+        a = row("scholarship", "scholarship-in-amazon-future-engineer-india", url, "Amazon Future Engineer India")
+        b = row("scholarship", "scholarships-bench-www-amazonfutureengineer-in-5bbf2d", url,
+                "Amazon Future Engineer India Scholarship")
+        a["application_url"] = b["application_url"] = url
+        self.assertEqual(core.dedupe_within_category([a, b], NOW), 1)
+        self.assertEqual(sum(1 for r in (a, b) if r.get("hidden_reason") == "duplicate_same_category"), 1)
+
+    def narotam(self, pid, path, **kw):
+        r = row("scholarship", pid, "https://pg.nsfoundation.co.in/" + path,
+                "Narotam Sekhsaria Foundation Postgraduate Scholarship")
+        r.update(organizer="Narotam Sekhsaria Foundation", deadline="2027-03-15",
+                 application_url="https://pg.nsfoundation.co.in/" + path)
+        r.update(kw)
+        return r
+
+    def test_same_programme_two_pages_merge(self):
+        a = self.narotam("scholarship-narotam-sekhsaria-pg", "final-call/")
+        b = self.narotam("scholarship-in-narotam-sekhsaria-foundation-postgraduate-scholarship", "application-process/")
+        self.assertEqual(core.dedupe_within_category([a, b], NOW), 1)
+        loser = a if a.get("hidden_reason") else b
+        self.assertEqual(loser["duplicate_of"], (b if loser is a else a)["programme_id"])
+
+    def test_two_pages_differing_in_deadline_organiser_or_year_stay_apart(self):
+        for kw_b, path_b in (({"deadline": "2026-03-15"}, "application-process/"),
+                             ({"deadline": None}, "application-process/"),
+                             ({"organizer": "nsfoundation.co.in"}, "application-process/"),
+                             ({}, "2026/application-process/")):
+            a = self.narotam("a", "2027/final-call/" if path_b.startswith("2026") else "final-call/")
+            b = self.narotam("b", path_b, **kw_b)
+            self.assertEqual(core.dedupe_within_category([a, b], NOW), 0, (kw_b, path_b))
+
+    def test_generic_names_on_two_pages_stay_apart(self):
+        a = row("startup-founder", "fi-seattle", "https://fi.co/s/seattle", "Founder Institute")
+        b = row("startup-founder", "fi-denver", "https://fi.co/s/denver", "Founder Institute")
+        for r in (a, b):
+            r.update(organizer="Founder Institute", deadline="2027-01-10")
+        self.assertEqual(core.dedupe_within_category([a, b], NOW), 0)
+        c = row("fellowship", "c", "https://x.org/summer", "X Foundation Summer Fellowship")
+        d = row("fellowship", "d", "https://x.org/winter", "X Foundation Winter Fellowship")
+        for r in (c, d):
+            r.update(organizer="X Foundation", deadline="2027-01-10")
+        self.assertEqual(core.dedupe_within_category([c, d], NOW), 0)
