@@ -475,6 +475,38 @@
    "name": [
     "title"
    ]
+  },
+  {
+   "id": "swinburne",
+   "institution": "Swinburne University of Technology",
+   "country": "AU",
+   "region": "Australia",
+   "listing": {
+    "urls": [
+     "https://www.swinburne.edu.au/courses/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.swinburne\\.edu\\.au/courses/scholarships/[a-z0-9-]+/)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
+  },
+  {
+   "id": "uea",
+   "institution": "University of East Anglia",
+   "country": "GB",
+   "region": "UK",
+   "listing": {
+    "urls": [
+     "https://www.uea.ac.uk/sitemap.xml"
+    ]
+   },
+   "link": "<loc>\\s*(?P<url>https://www\\.uea\\.ac\\.uk/study/fees-and-funding/scholarships/[a-z0-9-]+)\\s*</loc>",
+   "name": [
+    "h1",
+    "title"
+   ]
   }
  ]
 }
