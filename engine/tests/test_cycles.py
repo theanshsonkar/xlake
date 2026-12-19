@@ -169,7 +169,7 @@ class IntegrationTest(unittest.TestCase):
         out = rowshape.to_standard(r)
         self.assertEqual(out["last_deadline"], "2025-03-15")
         self.assertTrue(out["next_cycle"].startswith("Last cycle suggests it closes around 15 March"))
-        self.assertEqual(len(out), 30)  # + last_confirmed, recheck_reason
+        self.assertEqual(len(out), 32)  # + last_confirmed, recheck_reason, audience, experience_required
 
     def test_backfill(self):
         rows = [prog(programme_id="a", lifecycle="closed", deadline="2026-03-15"), prog(programme_id="b")]

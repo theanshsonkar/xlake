@@ -232,6 +232,22 @@ class RowHashTest(unittest.TestCase):
         self.assertNotEqual(sync_d1.rec_hash(rec), sync_d1.rec_hash(dict(rec, family=None, city="Pune")))
 
 
+    def test_audience_columns_are_added_columns_and_hash_only_when_set(self):
+        for col in ("audience", "experience_required"):
+            self.assertIn(col, ex.ADDED_COLUMNS)
+            self.assertIn(col, ex.COLUMNS)
+            self.assertIn(col, ex.TABLE_SCHEMA)
+        rec = {c: None for c in ex.COLUMNS}
+        a = sync_d1.rec_hash(rec)  # jobs and internships: NULL, no rewrite
+        self.assertNotEqual(sync_d1.rec_hash(dict(rec, audience="student")), a)
+        self.assertNotEqual(sync_d1.rec_hash(dict(rec, audience="experienced", experience_required="5 years")),
+                            sync_d1.rec_hash(dict(rec, audience="experienced")))
+
+    def test_audience_is_neither_touched_nor_searched(self):
+        self.assertNotIn("audience", sync_d1.TOUCH_COLUMNS)
+        self.assertNotIn("audience", ex.FTS_TOPIC_COLUMNS)
+
+
 class SyncD1Test(unittest.TestCase):
     def setUp(self):
         self.c = FakeClient(ratio=D1)

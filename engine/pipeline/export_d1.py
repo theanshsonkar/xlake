@@ -34,7 +34,8 @@ TABLE_SCHEMA = """CREATE TABLE IF NOT EXISTS opportunities (
   family TEXT, city TEXT,
   topics TEXT,
   tech INTEGER,
-  last_confirmed TEXT, recheck_reason TEXT
+  last_confirmed TEXT, recheck_reason TEXT,
+  audience TEXT, experience_required TEXT
 );
 CREATE INDEX IF NOT EXISTS ix_deadline_checked ON opportunities(deadline, last_checked DESC);
 CREATE INDEX IF NOT EXISTS ix_opens_coalesce ON opportunities(COALESCE(expected_opens, opens));
@@ -118,7 +119,7 @@ COLUMNS = (
     "location", "country", "workplace", "funding", "funding_amount", "currency",
     "duration", "cost_to_apply", "proof_quote", "proof_url", "proof_kind",
     "first_seen", "last_checked", "family", "city", "topics", "tech",
-    "last_confirmed", "recheck_reason",
+    "last_confirmed", "recheck_reason", "audience", "experience_required",
 )
 # Columns added after the first D1 schema (role facts of jobs and internships,
 # core.roles; ``topics`` of programme rows): sync_d1 adds them to an existing table, and
@@ -133,7 +134,13 @@ COLUMNS = (
 # status changes anyway; last_confirmed is left out of the hash like last_checked
 # (sync_d1.HASH_EXCLUDED: it moves with every read) and is written with inserts, updates
 # and touches, never by a write of its own.
-ADDED_COLUMNS = ("family", "city", "topics", "tech", "last_confirmed", "recheck_reason")
+# ``audience`` (core.audience kind: student, school, postdoc, experienced, unknown) and
+# ``experience_required`` (the quoted official sentence asking for 3+ years, else NULL) came
+# with the audience rules (2026-12-19). Both are set on programme and hackathon rows only
+# (like ``tech``); neither is indexed or searched, so a rewrite of a row for them costs one
+# row written, and only programme rows are rewritten (once; jobs and internships keep NULL).
+ADDED_COLUMNS = ("family", "city", "topics", "tech", "last_confirmed", "recheck_reason",
+                 "audience", "experience_required")
 # SQL type of an added column (sync_d1.add_columns); TEXT when not named.
 ADDED_COLUMN_TYPES = {"tech": "INTEGER"}
 # Record types whose rows carry ``tech`` (publish_supabase.record_type).

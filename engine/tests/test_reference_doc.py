@@ -255,7 +255,7 @@ class IndexEntryTest(unittest.TestCase):
         self.assertTrue(e["level"])
         self.assertEqual(sorted(e), sorted(["slug", "id", "title", "org", "state", "predicted", "deadline",
                                             "opens", "country", "level", "indexable", "lastmod", "logo", "tech",
-                                            "withheld", "last_confirmed"]))
+                                            "withheld", "last_confirmed", "audience", "experience_required"]))
         self.assertFalse(e["withheld"])
 
     def test_withheld_doc_is_marked_in_the_index(self):

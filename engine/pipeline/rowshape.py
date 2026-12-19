@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from categories.programme_enrich import clean_location, is_placeholder
-from core import aggregators, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, org_logo, roles, serving_quality
+from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, org_logo, roles, serving_quality
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -31,6 +31,7 @@ FIELDS = (
     "location", "country", "workplace", "family", "city",
     "funding", "funding_amount", "currency", "duration", "cost_to_apply",
     "proof", "last_checked", "last_confirmed", "recheck_reason",
+    "audience", "experience_required",
 )
 REQUIRED = ("id", "type", "title", "org", "url", "proof", "last_checked")
 
@@ -257,16 +258,20 @@ def _workplace(*values: Any) -> Optional[str]:
     return None
 
 
-_LEVEL_ORDER = ("high_school", "undergrad", "grad", "early_career")
+# The programme level vocabulary. ``high_school`` is what the API calls "school" (it accepts both words and
+# prints "School"); ``postdoc`` is its own level, so a postdoctoral scheme is never shown as ``grad``.
+_LEVEL_ORDER = ("high_school", "undergrad", "grad", "postdoc", "early_career")
 
 
 def _one_level(raw: Any) -> Optional[str]:
     s = str(raw or "").lower().replace("_", " ").replace("-", " ")
     if "high school" in s or s == "school":
         return "high_school"
+    if "postdoc" in s or "post doc" in s:
+        return "postdoc"
     if "undergrad" in s or "bachelor" in s or s == "student":
         return "undergrad"
-    if any(w in s for w in ("graduate", "master", "phd", "doctor", "postdoc")):
+    if any(w in s for w in ("graduate", "master", "phd", "doctor")):
         return "grad"
     if any(w in s for w in ("early career", "professional", "entry")):
         return "early_career"
@@ -278,6 +283,29 @@ def _level_of(values: Any) -> List[str]:
     accept several, e.g. undergrad + grad), in a fixed order."""
     found = {_one_level(v) for v in (values if isinstance(values, list) else [values])}
     return [lv for lv in _LEVEL_ORDER if lv in found]
+
+
+def _audience_level(level: List[str], kind: Optional[str]) -> List[str]:
+    """``level`` made to agree with the programme's audience kind (``core.audience``): a school programme
+    carries ``high_school``; a postdoc programme carries ``postdoc`` instead of ``grad``."""
+    found = set(level)
+    if kind == audience_rules.SCHOOL:
+        found.add("high_school")
+    elif kind == audience_rules.POSTDOC:
+        found.discard("grad")
+        found.add("postdoc")
+    return [lv for lv in _LEVEL_ORDER if lv in found]
+
+
+def audience_fields(row: dict, record_type: Optional[str], title: Optional[str] = None) -> Dict[str, Optional[str]]:
+    """``audience`` (the ``core.audience`` kind) and ``experience_required`` (the quoted official sentence asking
+    for 3+ years, at most TEXT_MAX characters) of a programme or hackathon row; None for jobs, internship postings
+    and open-source contributions (tech and early-career by serving scope, never classified)."""
+    if record_type not in ("programme", "hackathon"):
+        return {"audience": None, "experience_required": None}
+    verdict = audience_rules.classify_row(row, title)
+    return {"audience": verdict.kind,
+            "experience_required": scrub(verdict.experience, TEXT_MAX) if verdict.experience else None}
 
 
 _APPLY_EVIDENCE = ("application", "application_url")
@@ -566,6 +594,9 @@ def to_standard(row: dict) -> Dict[str, Any]:
             out["status"] = "upcoming"
             if out["deadline"] and out["deadline"] <= opens:
                 out["deadline"] = None
+    out.update(audience_fields(row, t, title))
+    if out["audience"]:
+        out["level"] = _audience_level(out["level"], out["audience"])
     out["eligibility"] = _eligibility(row, out["level"], t)
     out["last_checked"] = _first(row.get("last_checked_at"), row.get("last_seen"), row.get("checked_at"))
     # The last successful read that found the row (core.lifecycle.last_confirmed) and, on a

@@ -39,7 +39,7 @@ class RowShapeTest(unittest.TestCase):
                 {"record_type": "contribution", "contribution_id": "c"}, {}]
         for r in rows:
             self.assertEqual(tuple(to_standard(r)), FIELDS)
-        self.assertEqual(len(FIELDS), 30)
+        self.assertEqual(len(FIELDS), 32)
 
     def test_job(self):
         s = to_standard(job())
@@ -123,6 +123,43 @@ class RowShapeTest(unittest.TestCase):
     def test_programme_multiple_levels_kept(self):
         s = to_standard(prog(levels=["undergraduate", "graduate", "phd"]))
         self.assertEqual(s["level"], ["undergrad", "grad"])
+
+    def test_audience_and_experience_columns(self):
+        student = to_standard(prog(eligibility="Open to undergraduate students."))
+        self.assertEqual((student["audience"], student["experience_required"]), ("student", None))
+        quote = "Applicants must have at least five years of professional experience in journalism."
+        exp = to_standard(prog(programme_name="Journalism Fellowship", eligibility=quote, levels=[]))
+        self.assertEqual(exp["audience"], "experienced")
+        self.assertEqual(exp["experience_required"], quote)
+        self.assertLessEqual(len(exp["experience_required"]), 300)
+        # jobs and open-source contributions are not classified
+        for r in (job(), {"record_type": "contribution", "contribution_id": "c"}):
+            out = to_standard(r)
+            self.assertEqual((out["audience"], out["experience_required"]), (None, None))
+
+    def test_hackathon_is_classified(self):
+        h = to_standard({"record_type": "hackathon", "hackathon_id": "h", "title": "Teen Hack",
+                         "eligibility": "Open to high school students in grades 9-12."})
+        self.assertEqual(h["audience"], "school")
+        self.assertIn("high_school", h["level"])
+
+    def test_school_programme_level_is_the_api_school_level(self):
+        s = to_standard(prog(programme_name="Pre-Matric Scholarship for Classes 1-10", category="scholarship",
+                             levels=[], eligibility="Students of classes 1 to 10."))
+        self.assertEqual(s["audience"], "school")
+        self.assertEqual(s["level"], ["high_school"])
+        self.assertEqual(s["eligibility"]["level"], ["high_school"])
+
+    def test_postdoc_is_its_own_level_not_grad(self):
+        self.assertEqual(rowshape._one_level("postdoctoral"), "postdoc")
+        self.assertEqual(rowshape._one_level("phd"), "grad")
+        s = to_standard(prog(programme_name="Postdoctoral Research Fellowship", levels=["postdoctoral"]))
+        self.assertEqual((s["audience"], s["level"]), ("postdoc", ["postdoc"]))
+        # a postdoc scheme named only by its title, with a grad level from another source, is not shown as grad
+        t = to_standard(prog(programme_name="Postdoctoral Fellowships", levels=["graduate"]))
+        self.assertEqual(t["level"], ["postdoc"])
+        # job levels are untouched
+        self.assertNotIn("postdoc", to_standard(job())["level"])
 
     def test_programme_fields(self):
         s = to_standard(prog(last_deadline="2026-03-01", next_cycle_hint="Next cycle expected March"))

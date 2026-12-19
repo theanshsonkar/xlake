@@ -45,6 +45,9 @@ Document shape::
   recheck_reason  on a recheck_due page, why (``lifecycle.recheck_reason``:
                not_confirmed_recently | blocked | site_unreachable | details_unconfirmed),
                else None
+  audience     who it is for (``core.audience`` kind: student | school | postdoc | experienced | unknown)
+  experience_required  the official sentence asking for 3+ years of experience (at most 300 characters),
+               else None; such a programme is ranked after those open to students and freshers
   summary      the row's stored summary, at most 300 characters
   indexable, noindex_reason
 
@@ -559,6 +562,8 @@ def reference_doc(row: dict, today: date, slug: Optional[str] = None) -> Optiona
         "last_confirmed": _checked_day(std["last_confirmed"]),
         "recheck_reason": (std["recheck_reason"] or lifecycle.NOT_CONFIRMED_RECENTLY)
         if state == lifecycle.RECHECK_DUE else None,
+        "audience": std["audience"],
+        "experience_required": std["experience_required"],
         "summary": rowshape.scrub(row.get("summary")),
     }
     why = noindex_reason(row, doc, today)
@@ -612,4 +617,6 @@ def index_entry(doc: dict, row: dict, lastmod: Optional[str]) -> dict:
         "withheld": doc.get("noindex_reason") == "withheld",
         # Tech-first default order (core.tech_field, the same rule as opportunities.tech).
         "tech": tech_field.row_tech(row, std),
+        "audience": doc.get("audience"),
+        "experience_required": doc.get("experience_required"),
     }

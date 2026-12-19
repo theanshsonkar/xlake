@@ -290,6 +290,14 @@ def _split_unverified(rec: Dict, row: Dict) -> Dict:
     return rec
 
 
+def _with_audience(rec: Dict, row: Dict) -> Dict:
+    """The audience columns (2026-12-19) of a stored record: set on programme and hackathon rows, null otherwise.
+    Appended last, as ``to_standard`` and ``export_d1.COLUMNS`` list them."""
+    from pipeline import rowshape
+    rec.update(rowshape.audience_fields(row, ps.record_type(row), rec.get("title")))
+    return rec
+
+
 def upgrade_golden(golden: Dict) -> Dict:
     """The stored golden with the additive eligibility keys of row shape v2, site-icon logos,
     the role facts of jobs and internships, the D1 ``topics`` column (none of these
@@ -305,15 +313,16 @@ def upgrade_golden(golden: Dict) -> Dict:
         std = json.loads(out["to_standard"])
         std["eligibility"] = _with_applicants(std["eligibility"])
         _with_site_icon(std)
-        std = _split_unverified(_with_role_facts(std), by_case[case])
+        std = _with_audience(_split_unverified(_with_role_facts(std), by_case[case]), by_case[case])
         out["to_standard"] = json.dumps(std, sort_keys=False, default=str)
     routed = json.loads(g["d1_route"])
     for name, records in routed.items():
         for i, rec in enumerate(records):
             rec["eligibility"] = export_d1._json(_with_applicants(json.loads(rec["eligibility"])))
             _with_site_icon(rec)
-            records[i] = _split_unverified(dict(_with_role_facts(rec, as_json=True), topics=None,
-                                                tech=_fixture_tech(rec)), by_id[rec["id"]])
+            records[i] = _with_audience(_split_unverified(dict(_with_role_facts(rec, as_json=True), topics=None,
+                                                               tech=_fixture_tech(rec)), by_id[rec["id"]]),
+                                        by_id[rec["id"]])
     g["d1_route"] = json.dumps(routed, sort_keys=True, default=str)
     report = json.loads(g["d1_report"])
     for name, records in routed.items():
