@@ -111,6 +111,67 @@
    "state": "named",
    "url": "https://www.blackinai.org/"
   },
+  "browserstack.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.browserstack.com/apple-touch-icon.png": "http_404",
+     "https://www.browserstack.com/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "BrowserStack",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.browserstack.com:443/"
+  },
+  "builder.aws.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://builder.aws.com/assets/identifier-CabgJISW.svg"
+   },
+   "name": "AWS Builder Center",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://builder.aws.com/"
+  },
+  "claude.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 192,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://claude.com/icon.png"
+   },
+   "name": "Claude",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://claude.com/"
+  },
+  "cloudinary.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 192,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cloudinary-res.cloudinary.com/image/upload/website/cloudinary_web_favicon.png"
+   },
+   "name": "Cloudinary",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cloudinary.com/"
+  },
   "cmgga.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -154,6 +215,21 @@
    "state": "no_name",
    "url": "https://cplindia.org/"
   },
+  "cursor.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://cursor.com/marketing-static/favicon-light.svg"
+   },
+   "name": "Cursor",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cursor.com/"
+  },
   "cypress.io": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -196,6 +272,36 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.deca.org/"
+  },
+  "developers.openai.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://developers.openai.com/OpenAI_Developers.svg"
+   },
+   "name": "OpenAI Developers",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://developers.openai.com/"
+  },
+  "devin.ai": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 568,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://devin.ai/icon.png"
+   },
+   "name": "Devin",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://devin.ai/"
   },
   "digitalswarajfellowship.org": {
    "checked_at": "2026-12-18",
@@ -269,6 +375,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.fbla.org/"
+  },
+  "fedoraproject.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://fedoraproject.org/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Fedora Project",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://fedoraproject.org/"
   },
   "fellowship.bhumi.ngo": {
    "checked_at": "2026-12-18",
@@ -357,6 +478,21 @@
    "state": "no_name",
    "url": "https://github.com/orgs/community/discussions/"
   },
+  "gitkraken.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1043,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.gitkraken.com/wp-content/uploads/2021/03/gitkraken-logo-dark-sq.png"
+   },
+   "name": "GitKraken",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.gitkraken.com/"
+  },
   "grafana.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -402,6 +538,43 @@
    "state": "named",
    "url": "https://hackclub.com/"
   },
+  "intel.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 2500,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.intel.com/content/dam/logos/logo-energyblue-1x1.png"
+   },
+   "name": "Intel",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.intel.com/content/www/us/en/homepage.html"
+  },
+  "interviewbit.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://www.interviewbit.com/"
+  },
+  "ionic.io": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ionic.io/apple-icon-180x180.png"
+   },
+   "name": "Ionic",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ionic.io/"
+  },
   "kiro.dev": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -416,6 +589,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://kiro.dev/"
+  },
+  "konghq.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 900,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://assets.prd.mktg.konghq.com/images/2026/03/69c44d0c-kong-logo-headshot.png"
+   },
+   "name": "Kong",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://konghq.com/"
   },
   "mongodb.com": {
    "checked_at": "2026-12-18",
