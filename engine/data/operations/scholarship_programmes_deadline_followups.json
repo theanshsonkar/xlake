@@ -2852,6 +2852,13 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-indiana-national-guard-tuition-supplement-grant": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarship-indiana-tech-nsf-scholarship-in-computing": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",

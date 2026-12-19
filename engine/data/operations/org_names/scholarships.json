@@ -512,6 +512,75 @@
    "state": "named",
    "url": "https://www.amir-em-master.com/"
   },
+  "amity.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://amity.edu/faviconnew.ico": "http_404",
+     "https://www.amity.edu/faviconnew.ico": "http_404",
+     "https://www.amity.edu/mumbai/images/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Amity University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://amity.edu/"
+  },
+  "amrita.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://www.amrita.edu:443/"
+  },
+  "amvets.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/b2f715_e0cb3b7d07ad481f8fa2b0ef4a825f2c%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/b2f715_e0cb3b7d07ad481f8fa2b0ef4a825f2c%7Emv2.png"
+   },
+   "name": "AMVETS National Site",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.amvets.org/"
+  },
+  "analyticalchemistry.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://each.ut.ee/EACH/wp-content/uploads/2024/05/cropped-EACH-site-icon-180x180.png"
+   },
+   "name": "Excellence in Analytical Chemistry",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://each.ut.ee/EACH/"
+  },
+  "andersenslegater.dk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/eac826_5cc449f415b340fe9718b20c0cd50d74%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/eac826_5cc449f415b340fe9718b20c0cd50d74%7Emv2.png"
+   },
+   "name": "legat",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.andersenslegater.dk/"
+  },
   "ans.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -526,6 +595,19 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.ans.org/"
+  },
+  "apiascholars.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1181,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://apiascholars.org/wp-content/uploads/2023/10/apia-logo-tagline.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://apiascholars.org/"
   },
   "applymontana.mus.edu": {
    "checked_at": "2026-12-18",
@@ -554,6 +636,74 @@
    "state": "no_name",
    "url": "https://apps.grad.illinois.edu/"
   },
+  "architectsfoundation.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 236,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://architectsfoundation.org/wp-content/uploads/2022/09/ArchitectsFoundation_logo_RGB-Smaller.jpg"
+   },
+   "name": "Architects Foundation",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://architectsfoundation.org/"
+  },
+  "argentine.campusfrance.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.argentine.campusfrance.org/modules/custom/campus_common/img/logo-republique-francaise.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.argentine.campusfrance.org/"
+  },
+  "artandwriting.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.artandwriting.org/icons/icon-512x512.png?v=7ee99134ac2a3e4db2b7dda5c3525778"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.artandwriting.org/"
+  },
+  "arurcohe.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 128,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://duyn491kcolsw.cloudfront.net/files/2k/2kd/2kddf8.ico?ph=980b7ca7e6"
+   },
+   "name": "ARURCOHE",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.arurcohe.com/"
+  },
+  "asabe.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "name": "ASABE",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://asabe.org/"
+  },
   "asce.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -568,6 +718,62 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.asce.org/"
+  },
+  "ascent.uark.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1920,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://wordpressua.uark.edu/asrei/wp-content/uploads/sites/107/2016/09/Ascent-Balls-and-Name-25.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://ascent.uark.edu/"
+  },
+  "ashinaga.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ashinaga.org/apple-touch-icon-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.ashinaga.org:443/"
+  },
+  "asianpacificfund.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://asianpacificfund.org/wp-content/uploads/2024/04/apf-logo.svg"
+   },
+   "name": "Asian Pacific Fund",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://asianpacificfund.org/"
+  },
+  "aspirations.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.aspirations.org/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "NCWIT Aspirations in Computing",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.aspirations.org/"
   },
   "aub.edu.lb": {
    "checked_at": "2026-12-19",
@@ -599,6 +805,51 @@
    "state": "named",
    "url": "https://www.auckland.ac.nz/en.html"
   },
+  "aud.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 185,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.aud.edu/media/5gijkued/aud-30-logo.png"
+   },
+   "name": "American University in Dubai",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.aud.edu/"
+  },
+  "audencia.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.audencia.com/themes/custom/audencia/logo.svg"
+   },
+   "name": "Audencia",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.audencia.com/"
+  },
+  "augusta.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.augusta.edu/images/au-logo-hz-blue.svg"
+   },
+   "name": "Augusta University",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.augusta.edu/"
+  },
   "australiaawardsindia.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -608,6 +859,19 @@
    "retry_after": "2027-02-17",
    "state": "no_name",
    "url": "https://australiaawardsindia.org/"
+  },
+  "avicenna-studienwerk.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 192,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.avicenna-studienwerk.de/wp-content/uploads/2019/10/avicenna_logo_quadrat-350x350-192x192.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.avicenna-studienwerk.de/"
   },
   "avs.org": {
    "checked_at": "2026-12-19",
@@ -655,6 +919,36 @@
    "state": "named",
    "url": "https://azimpremjiuniversity.edu.in/"
   },
+  "bath.ac.uk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.bath.ac.uk/assembly/1/assets/university-of-bath/images/favicon/favicon.svg"
+   },
+   "name": "University of Bath",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.bath.ac.uk/"
+  },
+  "bayhost.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.uni-regensburg.de/_assets/2bf4e054e707ac7e8953a2c2c94c8432/Images/favicon.ico?1797607949": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "BAYHOST",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.uni-regensburg.de/bayhost"
+  },
   "beineckescholarship.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -668,6 +962,75 @@
    "state": "no_name",
    "url": "https://beineckescholarship.org/"
   },
+  "bennett.edu.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.bennett.edu.in/wp-content/themes/twentysixteen/images/bu-logo.jpg"
+   },
+   "name": "Bennett University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.bennett.edu.in/"
+  },
+  "bgsu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1618,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.bgsu.edu/content/dam/BGSU/marketing-and-communication/images/brand/bgsu-orange.png"
+   },
+   "name": "Bowling Green State University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.bgsu.edu/"
+  },
+  "bimaplus.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://bimaplus.org/wp-content/uploads/2018/07/bimaplus-logo.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://bimaplus.org/"
+  },
+  "bioverte.us.edu.pl": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://bioverte.us.edu.pl/wp-content/uploads/2026/09/bioverte-logo.png": "too_large"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://bioverte.us.edu.pl/"
+  },
+  "boeckler.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 112,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.boeckler.de/data/hans-boeckler-stiftung-logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.boeckler.de/de/index.htm"
+  },
   "boell.de": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -680,6 +1043,21 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.boell.de/de"
+  },
+  "boisestate.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 2560,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.boisestate.edu/wp-content/uploads/2025/12/boisestate-stackedlogo-2color-rgb-scaled.png"
+   },
+   "name": "Boise State University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.boisestate.edu/"
   },
   "bristol.ac.uk": {
    "checked_at": "2026-12-18",
@@ -733,6 +1111,19 @@
    "state": "named",
    "url": "https://btha.cz/de/"
   },
+  "builddakotascholarships.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 178,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.builddakotascholarships.com/wp-content/uploads/2021/03/BuildDakota_Logo_4C.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.builddakotascholarships.com/"
+  },
   "bundestag.de": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -747,6 +1138,69 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.bundestag.de/"
+  },
+  "burgerking.scholarsapply.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://scholarshipamerica.org/wp-content/uploads/2024/12/Scholarship-America-Favicon-300x300.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://scholarshipamerica.org:443/scholarship/burgerking/"
+  },
+  "burgerkingfoundation.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6398c2fc5d7f846efc27bc6c/681cee7e22333d7f2b26c999_New%20Project%20(1).png"
+   },
+   "name": "Burger King Foundation",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.burgerkingfoundation.org/"
+  },
+  "bw-stipendium.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.bw-stipendium.de/destv1/images/stip/favicons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.bw-stipendium.de/de/"
+  },
+  "caecommunity.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/fd9f4b_e78cdc2218b54fe7943efcc0a61eda2f%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/fd9f4b_e78cdc2218b54fe7943efcc0a61eda2f%7Emv2.png"
+   },
+   "name": "CAE Community",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.caecommunity.org/"
+  },
+  "cambridgetrust.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://cambridgetrust.org/"
   },
   "campusfrance.org": {
    "checked_at": "2026-12-18",
@@ -792,6 +1246,83 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.canterbury.ac.nz/"
+  },
+  "cartographymaster.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cartographymaster.eu/wp-content/uploads/2017/01/cartomaster-logo_400px.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://cartographymaster.eu/"
+  },
+  "ccd-stede.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 293,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ccd-stede.eu/wp-content/uploads/2023/10/Logo_STEDE_300x90.png"
+   },
+   "name": "CCD-STeDe",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ccd-stede.eu/"
+  },
+  "ccrtindia.gov.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 763,
+    "rejected": {
+     "https://ccrtindia.gov.in/wp-content/uploads/2026/06/favicon-32x32-1.png": "small_32"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ccrtindia.gov.in/wp-content/themes/ccrt/assets/html/images/ccrt-logo.png"
+   },
+   "name": "Centre for Cultural Resources and Training (CCRT)",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ccrtindia.gov.in/"
+  },
+  "cdac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://cdac.in/apple-touch-icon.png": "http_406",
+     "https://cdac.in/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "C-DAC",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cdac.in/"
+  },
+  "cech.uc.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.cech.uc.edu/content/dam/refresh/home/graphics/favicon.png": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "University of Cincinnati",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cech.uc.edu/"
   },
   "chevening.org": {
    "checked_at": "2026-12-18",
