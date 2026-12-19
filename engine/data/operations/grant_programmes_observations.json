@@ -270881,5 +270881,562 @@
   "result": "failed",
   "state": "failed",
   "reason": "http_403"
+ },
+ {
+  "source_id": "grant-youngarts",
+  "programme_id": "grant-youngarts",
+  "official_url": "https://youngarts.org/apply",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "application": {
+    "quote": "How to Apply",
+    "url": "https://youngarts.org/apply/"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://youngarts.org/apply/"
+   },
+   "opening_date": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "deadline": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "funding": {
+    "quote": "All YoungArts award winners receive cash prizes between $250 and $10,000.",
+    "url": "https://youngarts.org/apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Artists ages 15\u201318, or grades 10\u201312, are encouraged to apply to our national competition in the discipline of their choice.",
+    "url": "https://youngarts.org/competition/email-signup/?wpf3748_11=website_menu"
+   },
+   "level": {
+    "quote": "Artists ages 15\u201318, or grades 10\u201312, are encouraged to apply to our national competition in the discipline of their choice.",
+    "url": "https://youngarts.org/apply"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-bssw-io-pages-bssw-fellowship-program-037614",
+  "programme_id": "grants-hub-bssw-io-pages-bssw-fellowship-program-037614",
+  "official_url": "https://bssw.io/pages/bssw-fellowship-program",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Funding Sources and Programs.",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "programme_name": {
+    "quote": "BBSw Fellowship Program",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "organizer": {
+    "quote": "bssw.io",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "official_url": {
+    "quote": "https://bssw.io/pages/bssw-fellowship-program",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   },
+   "eligibility": {
+    "quote": "Applicants must be affiliated with a U.S.-based institution that is able to receive Federal funding.",
+    "url": "https://bssw.io/pages/bssw-fellowship-program"
+   }
+  }
+ },
+ {
+  "source_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "programme_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "official_url": "https://funding.nationalgeographic.org/s/fundingopportunity/119Hr000000byRrIAI/understanding-ecosystem-dynamics-ecology-of-the-okavango-river-basin",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-moore-foundation",
+  "programme_id": "grant-moore-foundation",
+  "official_url": "https://www.moore.org/grants/grant-opportunities",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-macarthur",
+  "programme_id": "grant-macarthur",
+  "official_url": "https://www.macfound.org/grants",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "grant-usaid-dev",
+  "programme_id": "grant-usaid-dev",
+  "official_url": "https://www.usaid.gov/div",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-csiro-kick",
+  "programme_id": "grant-csiro-kick",
+  "official_url": "https://www.csiro.au/en/work-with-us/funding-programs",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-aim-niti",
+  "programme_id": "grant-aim-niti",
+  "official_url": "https://aim.gov.in/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "grant-serb-grants",
+  "programme_id": "grant-serb-grants",
+  "official_url": "https://serb.gov.in/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "grant-isro-respond-programme",
+  "programme_id": "grant-isro-respond-programme",
+  "official_url": "https://www.isro.gov.in/RESPOND.html",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-floss-fund",
+  "programme_id": "grant-floss-fund",
+  "official_url": "https://floss.fund/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   },
+   "deadline": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wenner-gren-dissertation",
+  "programme_id": "grant-wenner-gren-dissertation",
+  "official_url": "https://wennergren.org/program/dissertation-fieldwork-grant/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-manifund",
+  "programme_id": "grant-manifund",
+  "official_url": "https://manifund.org/about",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "grant-aps-travel-grants",
+  "programme_id": "grant-aps-travel-grants",
+  "official_url": "https://www.aps.org/funding-recognition/travel-grants",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Resources to build and sustain healthy programs.",
+    "url": "https://www.aps.org/funding-recognition/travel-grants"
+   },
+   "programme_name": {
+    "quote": "APS Travel Grants",
+    "url": "https://www.aps.org/funding-recognition/travel-grants"
+   },
+   "organizer": {
+    "quote": "American Physical Society",
+    "url": "https://www.aps.org/funding-recognition/travel-grants"
+   },
+   "official_url": {
+    "quote": "https://www.aps.org/funding-recognition/travel-grants",
+    "url": "https://www.aps.org/funding-recognition/travel-grants"
+   },
+   "eligibility": {
+    "quote": "Explore plan options and eligibility information, including international pricing opportunities.",
+    "url": "https://www.aps.org/funding-recognition/travel-grants"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-www-cisco-com-c-en-9d3093",
+  "programme_id": "grants-hub-www-cisco-com-c-en-9d3093",
+  "official_url": "https://www.cisco.com/c/en/us/about/csr/community/nonprofits/product-grant-program.html",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: too_many_redirects"
+ },
+ {
+  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+  "official_url": "https://gradient.ai/research-grant",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-grants-handshake-org-9006fd",
+  "programme_id": "grants-hub-handshake-org-9006fd",
+  "official_url": "https://handshake.org/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+  "official_url": "https://research.cisco.com/open-rfps",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+  "official_url": "https://www.top10vpn.com/research-grant",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-grants-fil-org-06e011",
+  "programme_id": "grants-bench-fil-org-06e011",
+  "official_url": "https://fil.org/grants",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
+ },
+ {
+  "source_id": "bench-grants-www-surgeahead-com-9c566d",
+  "programme_id": "grants-bench-www-surgeahead-com-9c566d",
+  "official_url": "https://www.surgeahead.com/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "\u201cSurge was one of the best programs I\u2019ve ever been part of.",
+    "url": "https://www.surgeahead.com/"
+   },
+   "programme_name": {
+    "quote": "Sequoia Surge",
+    "url": "https://www.surgeahead.com/"
+   },
+   "organizer": {
+    "quote": "Peak XV Partners",
+    "url": "https://www.surgeahead.com/"
+   },
+   "official_url": {
+    "quote": "https://www.surgeahead.com/",
+    "url": "https://www.surgeahead.com/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-eu-cascade-bioeconomy-giants-open-call-for-scaling-80b36b79",
+  "programme_id": "grants-list-eu-cascade-bioeconomy-giants-open-call-for-scaling-80b36b79",
+  "official_url": "https://bioeconomygiants.com/open-call-2/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "While the submission portal remains open until 31 December 2026 at 17:00 CET, we cannot guarantee a response to inquiries received after 22 December 2026.",
+    "url": "https://bioeconomygiants.com/open-call-2/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "While the submission portal remains open until 31 December 2026 at 17:00 CET, we cannot guarantee a response to inquiries received after 22 December 2026.",
+    "url": "https://bioeconomygiants.com/open-call-2/"
+   },
+   "deadline": {
+    "quote": "While the submission portal remains open until 31 December 2026 at 17:00 CET, we cannot guarantee a response to inquiries received after 22 December 2026.",
+    "url": "https://bioeconomygiants.com/open-call-2/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "GRAPPA is an EU-funded project that provides direct funding, specialised training, and international market access to agri-food SMEs.",
+    "url": "https://bioeconomygiants.com/open-call-2/"
+   },
+   "eligibility": {
+    "quote": "No. Both national and transnational consortia are eligible, provided that all partners meet the geographical and other eligibility requirements.",
+    "url": "https://bioeconomygiants.com/open-call-2/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "programme_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "official_url": "https://eit-hei.eu/funding-support/funding-opportunities/open-calls/call-for-proposals-2026/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "programme_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "official_url": "https://cipher-eu.com/open-call-1/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-fourth-call-for-pilots-work-strand-1-con-e74bac15",
+  "programme_id": "grants-list-eu-cascade-fourth-call-for-pilots-work-strand-1-con-e74bac15",
+  "official_url": "https://ldt4ssc.eu/opencalls/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "LDT4SSC is a project funded by the Digital Europe Programme under grant agreement number 101226211.",
+    "url": "https://ldt4ssc.eu/opencalls/"
+   },
+   "programme_name": {
+    "quote": "Fourth Call for Pilots Work Strand 1 - Connecting Existing Local Digital Twins",
+    "url": "https://ldt4ssc.eu/opencalls/"
+   },
+   "organizer": {
+    "quote": "Local Digital Twins for Smart and Sustainable Communities",
+    "url": "https://ldt4ssc.eu/opencalls/"
+   },
+   "official_url": {
+    "quote": "https://ldt4ssc.eu/opencalls/",
+    "url": "https://ldt4ssc.eu/opencalls/"
+   },
+   "eligibility": {
+    "quote": "Organisations based in non-DEP countries are not eligible.",
+    "url": "https://ldt4ssc.eu/faq/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-eu-cascade-innovation-validation-call-2027-e6a94e52",
+  "programme_id": "grants-list-eu-cascade-innovation-validation-call-2027-e6a94e52",
+  "official_url": "https://eithealth.eu/opportunity/innovation-validation/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Deep Tech Venture Builder Programme Call 2025 FAQs.",
+    "url": "https://eithealth.eu/opportunity/innovation-validation/"
+   },
+   "programme_name": {
+    "quote": "Innovation Validation Call 2027",
+    "url": "https://eithealth.eu/opportunity/innovation-validation/"
+   },
+   "organizer": {
+    "quote": "EIT Health Business Plan",
+    "url": "https://eithealth.eu/opportunity/innovation-validation/"
+   },
+   "official_url": {
+    "quote": "https://eithealth.eu/opportunity/innovation-validation/",
+    "url": "https://eithealth.eu/opportunity/innovation-validation/"
+   },
+   "funding": {
+    "quote": "Solutions must have the potential to impact 150,000 EU patients/citizens and aim to be on the market and generating at least \u20ac10,000 in revenues within 3 years after the funding period.",
+    "url": "https://eithealth.eu/opportunity/innovation-validation/"
+   },
+   "eligibility": {
+    "quote": "Eligible solutions must be digital or AI-enabled medical devices (MDR/IVDR) at Innovation Maturity Level (IML) 6, aiming to reach IML 7 by project end.",
+    "url": "https://eithealth.eu/opportunity/innovation-validation/"
+   },
+   "application_url": {
+    "quote": "Apply For Funding",
+    "url": "https://eithealth.eu/get-involved/new-call-opportunities/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-eu-cascade-integration-of-innovative-ocean-solution-efb39830",
+  "programme_id": "grants-list-eu-cascade-integration-of-innovative-ocean-solution-efb39830",
+  "official_url": "https://www.edito.eu/news/edito-announces-call-for-funding-2-apply-soon/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply now. Subscribe. Need more information?. On Thursday, January 29, EDITO hosted an information session about the first Call in",
+    "url": "https://www.edito.eu/news/edito-announces-call-for-funding-2-apply-soon/"
+   },
+   "last_deadline": {
+    "quote": "Apply now. Subscribe. Need more information?. On Thursday, January 29, EDITO hosted an information session about the first Call in",
+    "url": "https://www.edito.eu/news/edito-announces-call-for-funding-2-apply-soon/"
+   },
+   "programme_name": {
+    "quote": "INTEGRATION OF INNOVATIVE OCEAN SOLUTIONS INTO EDITO",
+    "url": "https://www.edito.eu/news/edito-announces-call-for-funding-2-apply-soon/"
+   },
+   "organizer": {
+    "quote": "EUropean DIgital Twin Ocean phase 2",
+    "url": "https://www.edito.eu/news/edito-announces-call-for-funding-2-apply-soon/"
+   },
+   "official_url": {
+    "quote": "https://www.edito.eu/news/edito-announces-call-for-funding-2-apply-soon/",
+    "url": "https://www.edito.eu/news/edito-announces-call-for-funding-2-apply-soon/"
+   },
+   "eligibility": {
+    "quote": "Eligible solutions may include digital ocean applications, reusable models, workflows, APIs, dashboards, decision-support tools or high-value datasets addressing key ocean and coastal challenges.",
+    "url": "https://www.edito.eu/news/edito-announces-call-for-funding-2-apply-soon/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-eu-cascade-proof-of-concept-technology-validation-c-d96d73a0",
+  "programme_id": "grants-list-eu-cascade-proof-of-concept-technology-validation-c-d96d73a0",
+  "official_url": "https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline: 01 February 2027.",
+    "url": "https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call"
+   },
+   "opening_date": {
+    "quote": "Deadline: 01 February 2027.",
+    "url": "https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call"
+   },
+   "deadline": {
+    "quote": "Deadline: 01 February 2027.",
+    "url": "https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grants-list-eu-cascade-strategic-innovation-open-call-1d26479d",
+  "programme_id": "grants-list-eu-cascade-strategic-innovation-open-call-1d26479d",
+  "official_url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/",
+  "checked_at": "2026-12-19T09:39:25+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline for applications: 28 January 2027.",
+    "url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/"
+   },
+   "application": {
+    "quote": "Application form sample",
+    "url": "https://www.eiturbanmobility.eu/wp-content/uploads/2026/10/Strategic-Innovation-Open-Call-Application-form-sample_4th-cutoff-1.docx"
+   },
+   "application_url": {
+    "quote": "Application form sample",
+    "url": "https://www.eiturbanmobility.eu/wp-content/uploads/2026/10/Strategic-Innovation-Open-Call-Application-form-sample_4th-cutoff-1.docx"
+   },
+   "opening_date": {
+    "quote": "Deadline for applications: 28 January 2027.",
+    "url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/"
+   },
+   "deadline": {
+    "quote": "Deadline for applications: 28 January 2027.",
+    "url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "EIT Urban Mobility will reimburse up to 65% of the eligible project costs, while the minimum co-funding rate for all proposals is 35%.",
+    "url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/"
+   },
+   "level": {
+    "quote": "We offer several master\u2019s programmes, a Doctoral Training Network, tailored courses for students and professionals, and numerous incubator programmes to nurture entrepreneurship.",
+    "url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/"
+   }
+  }
  }
 ]

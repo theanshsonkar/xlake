@@ -267,6 +267,21 @@
    "state": "named",
    "url": "https://www.berlinale.de/en/home.html"
   },
+  "bioeconomygiants.com": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bioeconomygiants.com/wp-content/uploads/2025/07/cropped-cropped-logo_512x512-180x180.png"
+   },
+   "name": "Bioeconomy Giants",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://bioeconomygiants.com/"
+  },
   "biologists.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -547,6 +562,21 @@
    "state": "named",
    "url": "https://ecrcentral.org/"
   },
+  "edito.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.edito.eu/wp-content/uploads/2025/04/cropped-EDITO_Favicon-180x180.png"
+   },
+   "name": "EDITO",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.edito.eu/"
+  },
   "eic.ec.europa.eu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -574,6 +604,36 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.eitfood.eu/"
+  },
+  "eithealth.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://eithealth.eu/wp-content/uploads/2019/06/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "EIT Health",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://eithealth.eu/"
+  },
+  "eiturbanmobility.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1579,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.eiturbanmobility.eu/wp-content/uploads/2026/07/Combination-EU1-vertical_1.png"
+   },
+   "name": "EIT Urban Mobility",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.eiturbanmobility.eu/"
   },
   "ensgrants.xyz": {
    "checked_at": "2026-12-18",
@@ -1161,6 +1221,19 @@
    "retry_after": "2027-01-17",
    "state": "robots_blocked",
    "url": "https://landing.hostkey.com/"
+  },
+  "ldt4ssc.eu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://ldt4ssc.eu/images/favicon-32x32.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://ldt4ssc.eu/"
   },
   "lms.ac.uk": {
    "checked_at": "2026-12-18",
