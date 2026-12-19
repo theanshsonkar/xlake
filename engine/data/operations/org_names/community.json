@@ -1,5 +1,20 @@
 {
  "hosts": {
+  "aacc.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 170,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.aacc.edu/media/admin/style-assets/images/logo.png"
+   },
+   "name": "Anne Arundel Community College",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.aacc.edu/"
+  },
   "adivasilivesmatter.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -28,6 +43,19 @@
    "retry_after": "2027-02-17",
    "state": "no_name",
    "url": "https://aif.org/"
+  },
+  "ais.hkust.edu.hk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://ais.hkust.edu.hk/sites/default/files/HKUST_0.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://ais.hkust.edu.hk/"
   },
   "aises.org": {
    "checked_at": "2026-12-18",
@@ -215,6 +243,19 @@
    "state": "no_name",
    "url": "https://cplindia.org/"
   },
+  "csme.utah.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.csme.utah.edu/wp-content/themes/umctheme3/img/icons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.csme.utah.edu/"
+  },
   "cursor.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -272,6 +313,19 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.deca.org/"
+  },
+  "deeplearning.ai": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.deeplearning.ai/images/logo/deeplearning-ai-logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.deeplearning.ai/"
   },
   "developers.openai.com": {
    "checked_at": "2026-12-19",
@@ -345,6 +399,19 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.docker.com/"
+  },
+  "education.ufl.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 2098,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://education.ufl.edu/wp-content/uploads/2023/05/Horizontal_UF_COE_2020_Orange-Blue.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://education.ufl.edu/"
   },
   "elastic.co": {
    "checked_at": "2026-12-18",
@@ -605,6 +672,32 @@
    "state": "named",
    "url": "https://konghq.com/"
   },
+  "mathdept.ucr.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://mathdept.ucr.edu/themes/custom/ucr_cnas_1/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://mathdept.ucr.edu/"
+  },
+  "mccombs.utexas.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.mccombs.utexas.edu/wp-content/uploads/2024/10/mccombs_favicon-300x300.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.mccombs.utexas.edu/"
+  },
   "mongodb.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -775,6 +868,21 @@
    "retry_after": "2026-12-19",
    "state": "fetch_failed",
    "url": "https://www.snowflake.com/en/"
+  },
+  "soe.vcu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://soe.vcu.edu/media/compass/images/favicons/touch-icon-180.png"
+   },
+   "name": "Virginia Commonwealth University",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://soe.vcu.edu/"
   },
   "students.aip.org": {
    "checked_at": "2026-12-18",
