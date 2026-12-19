@@ -13,6 +13,19 @@
   "seed_origin": "benchmark"
  },
  {
+  "source_id": "bench-scholarships-buildyourfuture-withgoogle-com-7c127a",
+  "programme_id": "scholarships-bench-buildyourfuture-withgoogle-com-7c127a",
+  "programme_name": "Generation Google Scholarship",
+  "organizer": "Google",
+  "official_url": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship",
+  "allowed_path_hints": [
+   "scholarships/generation-google-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "benchmark"
+ },
+ {
   "source_id": "bench-scholarships-buildyourfuture-withgoogle-com-c81d21",
   "programme_id": "scholarships-bench-buildyourfuture-withgoogle-com-c81d21",
   "programme_name": "Google Lime Scholarship",
@@ -52,19 +65,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-cscuk-fcdo-gov-uk-586126",
-  "programme_id": "scholarships-bench-cscuk-fcdo-gov-uk-586126",
-  "programme_name": "Commonwealth PhD Scholarships",
-  "organizer": "Commonwealth Scholarship Commission",
-  "official_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships/",
-  "allowed_path_hints": [
-   "scholarships/commonwealth-phd-scholarships"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-dcescholarship-kerala-gov-in-0d82e2",
   "programme_id": "scholarships-bench-dcescholarship-kerala-gov-in-0d82e2",
   "programme_name": "Kerala Higher Education Scholarships Portal",
@@ -88,19 +88,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-ethz-ch-9b8370",
-  "programme_id": "scholarships-bench-ethz-ch-9b8370",
-  "programme_name": "ETH Excellence Scholarship and Opportunity Programme (ESOP)",
-  "organizer": "ETH Zurich",
-  "official_url": "https://ethz.ch/en/studies/financial/scholarships/excellencescholarship.html",
-  "allowed_path_hints": [
-   "en/studies/financial/scholarships/excellencescholarship.html"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
   "seed_origin": "benchmark"
  },
  {
@@ -182,19 +169,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-oead-at-c04375",
-  "programme_id": "scholarships-bench-oead-at-c04375",
-  "programme_name": "OeAD Scholarships Austria",
-  "organizer": "OeAD",
-  "official_url": "https://oead.at/en",
-  "allowed_path_hints": [
-   "en"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-ongcscholar-org-d6df4d",
   "programme_id": "scholarships-bench-ongcscholar-org-d6df4d",
   "programme_name": "ONGC Foundation Scholarship",
@@ -218,19 +192,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-pattillmanfoundation-org-bacaf8",
-  "programme_id": "scholarships-bench-pattillmanfoundation-org-bacaf8",
-  "programme_name": "Pat Tillman Foundation Tillman Scholars",
-  "organizer": "Pat Tillman Foundation",
-  "official_url": "https://pattillmanfoundation.org/apply/",
-  "allowed_path_hints": [
-   "apply"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
@@ -403,19 +364,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-shpe-org-0cfd4b",
-  "programme_id": "scholarships-bench-shpe-org-0cfd4b",
-  "programme_name": "SHPE Scholarships",
-  "organizer": "Society of Hispanic Professional Engineers",
-  "official_url": "https://shpe.org/engage/programs/scholarshpe/",
-  "allowed_path_hints": [
-   "engage/programs/scholarshpe"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-ssp-postmatric-karnataka-gov-in-f0a25e",
   "programme_id": "scholarships-bench-ssp-postmatric-karnataka-gov-in-f0a25e",
   "programme_name": "Karnataka State Scholarship Portal (SSP)",
@@ -465,19 +413,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-swe-org-c92bfa",
-  "programme_id": "scholarships-bench-swe-org-c92bfa",
-  "programme_name": "SWE Scholarships",
-  "organizer": "Society of Women Engineers",
-  "official_url": "https://swe.org/scholarships/",
-  "allowed_path_hints": [
-   "scholarships"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
@@ -546,19 +481,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-amazonfutureengineer-in-5bbf2d",
-  "programme_id": "scholarships-bench-www-amazonfutureengineer-in-5bbf2d",
-  "programme_name": "Amazon Future Engineer India Scholarship",
-  "organizer": "Amazon",
-  "official_url": "https://www.amazonfutureengineer.in/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-www-amii-ca-3a78e3",
   "programme_id": "scholarships-bench-www-amii-ca-3a78e3",
   "programme_name": "Amii AI for Earth Scholarship",
@@ -569,19 +491,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-apiascholars-org-518b9f",
-  "programme_id": "scholarships-bench-www-apiascholars-org-518b9f",
-  "programme_name": "APIA Scholars",
-  "organizer": "APIA Scholars",
-  "official_url": "https://www.apiascholars.org/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
   "seed_origin": "benchmark"
  },
  {
@@ -637,19 +546,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-daad-in-d74bec",
-  "programme_id": "scholarships-bench-www-daad-in-d74bec",
-  "programme_name": "DAAD Scholarships India",
-  "organizer": "DAAD",
-  "official_url": "https://www.daad.in/en/study-research-in-germany/studying-in-germany/daad-scholarships/",
-  "allowed_path_hints": [
-   "en/study-research-in-germany/studying-in-germany/daad-scholarships"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-www-daad-org-3ed98b",
   "programme_id": "scholarships-bench-www-daad-org-3ed98b",
   "programme_name": "DAAD Study Scholarships for US Applicants",
@@ -689,19 +585,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-educanada-ca-42aa9b",
-  "programme_id": "scholarships-bench-www-educanada-ca-42aa9b",
-  "programme_name": "Emerging Leaders in the Americas Program (ELAP)",
-  "organizer": "Government of Canada",
-  "official_url": "https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng",
-  "allowed_path_hints": [
-   "scholarships-bourses/non_can/index.aspx"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
   "source_id": "bench-scholarships-www-education-gov-au-cb93d5",
   "programme_id": "scholarships-bench-www-education-gov-au-cb93d5",
   "programme_name": "Destination Australia",
@@ -725,19 +608,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-epfl-ch-5f8a14",
-  "programme_id": "scholarships-bench-www-epfl-ch-5f8a14",
-  "programme_name": "EPFL Excellence Fellowships",
-  "organizer": "EPFL",
-  "official_url": "https://www.epfl.ch/education/master/master-excellence-fellowships/how-to-apply/",
-  "allowed_path_hints": [
-   "education/master/master-excellence-fellowships/how-to-apply"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
   "seed_origin": "benchmark"
  },
  {
@@ -791,20 +661,6 @@
   "check_cadence": "monthly",
   "region_hint": "Global",
   "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-iie-org-84c6e9",
-  "programme_id": "scholarships-bench-www-iie-org-84c6e9",
-  "programme_name": "Generation Google Scholarship",
-  "organizer": "Google",
-  "official_url": "https://www.iie.org/programs/generationgoogle/generation-google-scholarship-canada-united-states-north-america",
-  "allowed_path_hints": [
-   "programs/generationgoogle/generation-google-scholarship-canada-united-states-north-america"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "benchmark",
-  "alternate_for": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship"
  },
  {
   "source_id": "bench-scholarships-www-in-emb-japan-go-jp-e0b82f",
@@ -911,20 +767,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-law-ox-ac-uk-ad9824",
-  "programme_id": "scholarships-bench-www-law-ox-ac-uk-ad9824",
-  "programme_name": "Clarendon Scholarships",
-  "organizer": "University of Oxford",
-  "official_url": "https://www.law.ox.ac.uk/admissions/scholarships-index/other-sources-funding-index/clarendon-scholarships",
-  "allowed_path_hints": [
-   "admissions/scholarships-index/other-sources-funding-index/clarendon-scholarships"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark",
-  "alternate_for": "https://www.ox.ac.uk/clarendon/"
- },
- {
   "source_id": "bench-scholarships-www-lse-ac-uk-8d5e69",
   "programme_id": "scholarships-bench-www-lse-ac-uk-8d5e69",
   "programme_name": "LSE Graduate Support Scheme",
@@ -951,20 +793,6 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-myscheme-gov-in-6d9121",
-  "programme_id": "scholarships-bench-www-myscheme-gov-in-6d9121",
-  "programme_name": "AICTE PG (GATE/GPAT) Scholarship",
-  "organizer": "AICTE",
-  "official_url": "https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte",
-  "allowed_path_hints": [
-   "schemes/pgssgategpatqsaicte"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
-  "seed_origin": "benchmark",
-  "alternate_for": "https://www.aicte-india.org/schemes/students-development-schemes"
- },
- {
   "source_id": "bench-scholarships-www-nasa-gov-a6d71a",
   "programme_id": "scholarships-bench-www-nasa-gov-a6d71a",
   "programme_name": "NASA Space Grant Scholarships",
@@ -978,13 +806,13 @@
   "seed_origin": "benchmark"
  },
  {
-  "source_id": "bench-scholarships-www-nus-edu-sg-fb5a7c",
-  "programme_id": "scholarships-bench-www-nus-edu-sg-fb5a7c",
-  "programme_name": "NUS Research Scholarship",
-  "organizer": "National University of Singapore",
-  "official_url": "https://www.nus.edu.sg/nusgs/",
+  "source_id": "bench-scholarships-www-ox-ac-uk-495683",
+  "programme_id": "scholarships-bench-www-ox-ac-uk-495683",
+  "programme_name": "Clarendon Scholarships",
+  "organizer": "University of Oxford",
+  "official_url": "https://www.ox.ac.uk/clarendon/",
   "allowed_path_hints": [
-   "nusgs"
+   "clarendon"
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
@@ -1050,19 +878,6 @@
   "official_url": "https://www.studyinnl.org/finances/holland-scholarship",
   "allowed_path_hints": [
    "finances/holland-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "Global",
-  "seed_origin": "benchmark"
- },
- {
-  "source_id": "bench-scholarships-www-studyinnl-org-a2f297",
-  "programme_id": "scholarships-bench-www-studyinnl-org-a2f297",
-  "programme_name": "NL Scholarship",
-  "organizer": "Nuffic",
-  "official_url": "https://www.studyinnl.org/finances/nl-scholarship",
-  "allowed_path_hints": [
-   "finances/nl-scholarship"
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
