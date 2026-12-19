@@ -51,24 +51,5 @@ jobs:
       - name: Commit state and seeds
         if: ${{ inputs.dry_run != true }}
         run: |
-          set -euo pipefail
-          git config user.name  "opportunity-lake-bot"
-          git config user.email "bot@users.noreply.github.com"
-          TMP=$(mktemp -d)
-          mkdir -p "$TMP/seeds"
-          cp data/operations/deep_links.json "$TMP/deep_links.json"
-          cp data/operations/generated_seeds/benchmark_*.json "$TMP/seeds/" 2>/dev/null || true
-          for attempt in 1 2 3 4 5; do
-            git fetch origin main
-            git reset --hard HEAD
-            git checkout -B ci-save origin/main
-            cp "$TMP/deep_links.json" data/operations/deep_links.json
-            rm -f data/operations/generated_seeds/benchmark_*.json
-            cp "$TMP/seeds/"* data/operations/generated_seeds/ 2>/dev/null || true
-            git add -A -- data/operations/deep_links.json data/operations/generated_seeds
-            if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
-            git commit -m "deep-links: daily $(date -u +%Y-%m-%dT%H:%MZ)"
-            if git push origin HEAD:main; then exit 0; fi
-            sleep $((attempt*5 + RANDOM % 10))
-          done
-          exit 1
+          python3 -m pipeline.commit_owned --owner deep-links -m "deep-links: daily $(date -u +%Y-%m-%dT%H:%MZ)"
+

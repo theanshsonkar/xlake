@@ -25,7 +25,7 @@ if str(ENGINE_ROOT) not in sys.path:
 from categories.research import harvest as research_harvest
 from categories.open_source import harvest as open_source_harvest
 from categories.startup_founder import harvest as startup_harvest
-from core import audience, org_names
+from core import audience, org_names, seed_health
 from core import university_programmes as university
 from core import cc_discovery as programme_words
 from core import list_leads as list_leads_core
@@ -1231,9 +1231,14 @@ def merge_generated_seeds(
 ) -> Tuple[List[Dict], Dict[str, object]]:
     """Merge this run's seeds into the category's durable generated registry. ``moved_out``: seed keys this run
     found as another category's programme (``split_by_kind``); an older seed of this category on such a page is
-    dropped, so one page is never a seed of two categories."""
+    dropped, so one page is never a seed of two categories.
+
+    Read facts (``dead_strikes``, ``last_confirmed``) come from the category run's ``seed_health/<stem>.json``
+    (read only; ``core.seed_health``), falling back to the legacy values inside the seed entry, which are
+    carried through unchanged."""
     run_at = _run_timestamp(now)
     destination = Path(destination)
+    health = seed_health.load(seed_health.health_path(str(destination.parent), destination.stem))
     existing: List[Dict] = []
     if destination.exists():
         try:
@@ -1275,7 +1280,7 @@ def merge_generated_seeds(
         old = existing_by_url.get(old_key) if old_key is not None else None
         if old is not None:
             matched_existing.add(old_key)
-            if int(old.get("dead_strikes") or 0) >= 2:
+            if seed_health.facts(old, health)[0] >= seed_health.SUPPRESS_AT:
                 suppressed.add(old_key)
                 continue
             if old_key == url_key:
@@ -1312,17 +1317,17 @@ def merge_generated_seeds(
     for key, old in existing_by_url.items():
         if key in matched_existing:
             continue
-        if int(old.get("dead_strikes") or 0) >= 2:
+        if seed_health.facts(old, health)[0] >= seed_health.SUPPRESS_AT:
             suppressed.add(key)
             continue
         current = dict(old)
         if not current.get("last_seen"):
             current["last_seen"] = current.get("generated_at") or current.get("added_at") or run_at
         last_seen = _parse_timestamp(current.get("last_seen"))
-        confirmed = _parse_timestamp(current.get("last_confirmed"))
+        confirmed = _parse_timestamp(seed_health.facts(old, health)[1])
         if confirmed is not None and (last_seen is None or confirmed > last_seen):
             # The seed's own page still shows the programme: a hub that stopped listing it is no
-            # evidence the programme ended (programme_core writes last_confirmed after each read).
+            # evidence the programme ended (the category run records last_confirmed after each read).
             last_seen = confirmed
         if successful_fetches > 0 and last_seen is not None and last_seen < cutoff:
             expired_count += 1

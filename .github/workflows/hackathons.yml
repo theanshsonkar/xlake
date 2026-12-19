@@ -20,11 +20,6 @@ on:
         required: false
         type: string
         default: ''
-      generate_seeds:
-        description: "Regenerate hub seeds first"
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -38,7 +33,6 @@ jobs:
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
-      generate_seeds: ${{ inputs.generate_seeds || false }}
       d1_max_writes: 1000  # real D1 rows written per run; 4 runs/day = 4,000
       d1_runs_per_day: 4  # the write ledger caps hackathons at (per-run budget) x 4 per UTC day
       turso_max_writes: 3000  # Turso rows written per run; x 4 runs = 12,000 per UTC day

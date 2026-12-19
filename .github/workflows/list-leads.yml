@@ -57,29 +57,5 @@ jobs:
       - name: Commit state and seeds
         if: ${{ inputs.dry_run != true }}
         run: |
-          set -euo pipefail
-          git config user.name  "opportunity-lake-bot"
-          git config user.email "bot@users.noreply.github.com"
-          TMP=$(mktemp -d)
-          # every seed file the run can write (pipeline.list_leads.STEMS), so a new category is never left uncommitted
-          STEM_FILES=$(python3 -c 'from pipeline import list_leads as l; print(" ".join("generated_seeds/list_%s.json" % s for s in l.STEMS))')
-          FILES="list_leads.json $STEM_FILES"
-          for f in $FILES; do mkdir -p "$TMP/$(dirname $f)"; [ -f "data/operations/$f" ] && cp "data/operations/$f" "$TMP/$f" || true; done
-          for attempt in 1 2 3 4 5; do
-            git fetch origin main
-            git reset --hard HEAD
-            git checkout -B ci-save origin/main
-            for f in $FILES; do
-              mkdir -p "data/operations/$(dirname $f)"
-              if [ -f "$TMP/$f" ]; then cp "$TMP/$f" "data/operations/$f"; else rm -f "data/operations/$f"; fi
-              # A category with no seeds yet has no file to add (git add would fail on the unknown path).
-              if [ -e "data/operations/$f" ] || git ls-files --error-unmatch "data/operations/$f" >/dev/null 2>&1; then
-                git add -A -- "data/operations/$f"
-              fi
-            done
-            if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
-            git commit -m "list-leads: daily $(date -u +%Y-%m-%dT%H:%MZ)"
-            if git push origin HEAD:main; then exit 0; fi
-            sleep $((attempt*5 + RANDOM % 10))
-          done
-          exit 1
+          python3 -m pipeline.commit_owned --owner list-leads -m "list-leads: daily $(date -u +%Y-%m-%dT%H:%MZ)"
+

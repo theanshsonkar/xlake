@@ -30,11 +30,6 @@ on:
         required: false
         type: string
         default: ''
-      generate_seeds:
-        description: "Regenerate hub seeds first"
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -48,7 +43,6 @@ jobs:
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
-      generate_seeds: ${{ inputs.generate_seeds || false }}
       d1_max_writes: ${{ fromJSON(inputs.d1_max_writes || '12000') }}  # real rows written per run (daily: 12,000 unless a dispatch raises it)
       turso_max_writes: ${{ fromJSON(inputs.turso_max_writes || '36000') }}  # Turso rows written per run (daily 36,000 unless a dispatch raises it)
       turso_ref_max_writes: 5000  # reference docs (programme_ref) per UTC day, Turso rows written

@@ -1,7 +1,6 @@
 """Generic, data-driven collection of official open-source programmes."""
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import re
@@ -26,7 +25,7 @@ from core import cycles, date_source, fact_quotes, lifecycle, name_match, org_na
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
-from core import apply_label, listed_page, read_state
+from core import apply_label, listed_page, read_state, seed_health
 from core import audience as audience_rules
 from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
@@ -121,7 +120,7 @@ def generated_seeds_dir() -> Optional[str]:
     """The generated-seed registry directory (``XLAKE_GENERATED_SEEDS_DIR``), or None when unset.
 
     One rule for reading and writing: without the setting no generated seed is loaded and none is
-    persisted (dead strikes, routed research seeds), so a local run or a test never rewrites the
+    persisted (seed health, ``core.seed_health``), so a local run or a test never rewrites the
     committed registry. The CI workflows always set it."""
     return os.environ.get(GENERATED_SEEDS_ENV, "").strip() or None
 
@@ -184,6 +183,9 @@ def load_generated_seeds(stem: str) -> tuple:
     if not seeds:
         return ()
     seeds = heal_seed_urls(seeds)
+    # The category run's read facts (core.seed_health) win over the legacy values inside hub seed entries.
+    health = seed_health.load(seed_health.health_path(generated_dir, stem))
+    seeds = [seed_health.overlay(seed, health) for seed in seeds]
     for index, seed in enumerate(seeds):
         optional_fields = {"first_seen", "last_seen", "last_confirmed", "added_at", "generated_at", "needs_page_noun", "dead_strikes", "tech_ok",
                            "source_kind", "discovered_from"} | set(PASSTHROUGH_SEED_FIELDS)
@@ -320,14 +322,6 @@ def should_route_research_seed(seed: Dict, category: str, reason: str) -> bool:
     return bool(_RESEARCH_INTERNSHIP_TITLE.search(title)) and (
         _research_academic_host(url) and not _programme_host_is_job_board(url)
     )
-
-
-def _routed_research_seed(seed: Dict) -> Dict:
-    routed = dict(seed)
-    digest = hashlib.sha1(str(seed.get("official_url") or "").encode("utf-8")).hexdigest()[:12]
-    routed["source_id"] = "hub-research-routed-" + digest
-    routed["programme_id"] = "research-hub-routed-" + digest
-    return routed
 
 
 def _programme_host_is_job_board(url: str, careers_host_ok: bool = False) -> bool:
@@ -2949,19 +2943,14 @@ def _fetch_with_404_retry(fetch: Callable[[str], str], url: str):
         return fetch(retry_url)
 
 
-# Read states in which the seed's own page showed the programme (a row was made from it). Such a read keeps the
-# generated seed alive in the hub registry (``last_confirmed``) even when its hub no longer lists it.
-CONFIRMING_STATES = frozenset({"actionable", "needs_confirmation", "closed"})
-
-
-def _update_generated_dead_strikes(config: ProgrammeConfig, observations: Iterable[Dict]) -> None:
-    """Persist consecutive generated-seed 404/DNS failures for hub generation, and the last read of the
-    seed's own page that showed the programme (``last_confirmed``; ``hub_seeds.merge_generated_seeds``
-    keeps such a seed past its hub's expiry)."""
+def _update_seed_health(config: ProgrammeConfig, observations: Iterable[Dict]) -> None:
+    """Save this run's read facts about its hub seeds (consecutive 404/DNS strikes, last read that showed the
+    programme) to ``seed_health/<stem>.json``, the file this category run owns. The hub seed file itself is
+    only read here: hub-seeds is its one writer, and reads these facts back (``hub_seeds.merge_generated_seeds``)."""
     generated_dir = generated_seeds_dir()
     if not generated_dir:
         return
-    stem = {"fellowship": "fellowships", "scholarship": "scholarships", "grant": "grants"}.get(config.category, config.category)
+    stem = seed_health.stem_for_category(config.category)
     path = os.path.join(generated_dir, stem + ".json")
     if not os.path.isfile(path):
         return
@@ -2970,19 +2959,12 @@ def _update_generated_dead_strikes(config: ProgrammeConfig, observations: Iterab
             entries = json.load(handle)
     except (OSError, ValueError, TypeError, json.JSONDecodeError):
         return
-    by_url = {item.get("official_url"): item for item in entries if isinstance(item, dict)}
-    for observation in observations:
-        entry = by_url.get(observation.get("official_url"))
-        if entry is None or not _is_generated_seed(entry):
-            continue
-        reason = str(observation.get("reason") or "")
-        if observation.get("state") == "dead" and reason in {"http_404", "dns"}:
-            entry["dead_strikes"] = int(entry.get("dead_strikes") or 0) + 1
-        elif observation.get("state") != "failed":
-            entry.pop("dead_strikes", None)
-        if observation.get("state") in CONFIRMING_STATES and observation.get("checked_at"):
-            entry["last_confirmed"] = str(observation["checked_at"])
-    _atomic_json(path, entries)
+    if not isinstance(entries, list):
+        return
+    tracked = [entry for entry in heal_seed_urls([e for e in entries if isinstance(e, dict)])
+               if _is_generated_seed(entry)]
+    target = seed_health.health_path(generated_dir, stem)
+    _atomic_json(target, seed_health.update(seed_health.load(target), tracked, observations))
 
 
 def _log_fetch_outcome(seed: Dict, final_url: Optional[str], outcome: str, error: Optional[str] = None) -> None:
@@ -2997,23 +2979,6 @@ def _log_fetch_outcome(seed: Dict, final_url: Optional[str], outcome: str, error
 def _is_generated_seed(seed: Dict) -> bool:
     """Generated hub overlays use the stable ``hub-`` source-id prefix."""
     return str(seed.get("source_id") or "").startswith("hub-")
-
-
-def _merge_routed_research_seeds(seeds: Iterable[Dict]) -> None:
-    routed = list(seeds)
-    if not routed:
-        return
-    try:
-        from categories.hub_seeds import merge_generated_seeds
-    except ImportError:  # pragma: no cover - supports package-root imports
-        from engine.categories.hub_seeds import merge_generated_seeds
-    generated_dir = generated_seeds_dir()
-    if not generated_dir:
-        return
-    merge_generated_seeds(
-        "research", routed, os.path.join(generated_dir, "research.json"),
-        raw_links=len(routed), admitted=len(routed), successful_fetches=0,
-    )
 
 
 def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> Tuple[List[Dict], Dict, Dict]:
@@ -3071,7 +3036,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     # One clock for the whole run: parsing, merge, retirement, verification expiry and dedupe.
     checked_at = checked_at or datetime.now(timezone.utc)
     records, observations = [], []
-    routed_research = []
+    routed_research = 0
     successes = 0
     failure_counts = Counter()
     exception_counts = Counter()
@@ -3103,7 +3068,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         """Fetch/parse one seed. Pure w.r.t. shared run state except hop budget/cache (locked)."""
         out = {"seed": seed, "record": None, "observation": None, "outcome": "exception",
                "final_url": None, "exception_detail": None, "fetch_succeeded": False,
-               "delta": Counter(), "title_reason": None, "routed": None, "rejected": False,
+               "delta": Counter(), "title_reason": None, "routed": False, "rejected": False,
                "exception_name": None}
         delta = out["delta"]
         if seed_deadline is not None and time.monotonic() >= seed_deadline:
@@ -3131,7 +3096,9 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                     )
                     out["rejected"] = True
                     if should_route_research_seed(seed, config.category, title_reason):
-                        out["routed"] = _routed_research_seed(seed)
+                        # A research page: hub-seeds routes it to research.json itself (one writer per
+                        # seed file); this run only counts it.
+                        out["routed"] = True
                         out["outcome"] = "routed_research"
                     else:
                         out["outcome"] = "rejected_{}".format(title_reason)
@@ -3242,7 +3209,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         if out["rejected"]:
             rejected_seed_urls.add(seed.get("official_url"))
         if out["routed"]:
-            routed_research.append(out["routed"])
+            routed_research += 1
         if out["exception_name"]:
             exception_counts[out["exception_name"]] += 1
         if record:
@@ -3266,8 +3233,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         records.extend(listing_run.records)
         observations.extend(listing_run.observations)
     followups.save()
-    _update_generated_dead_strikes(config, observations)
-    _merge_routed_research_seeds(routed_research)
+    _update_seed_health(config, observations)
     status_counts = Counter()
     for record in records:
         if uncertain_record(record) or record.get("programme_status") in (None, ""):
@@ -3279,7 +3245,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         for status in ("open", "rolling", "opening_soon", "upcoming", "closed", "needs_confirmation")
     }
     stats["records_with_deadline"] = sum(1 for record in records if record.get("deadline"))
-    print("hub_seeds {}: routed_research={}".format(config.category, len(routed_research)), flush=True)
+    print("hub_seeds {}: routed_research={}".format(config.category, routed_research), flush=True)
     failure_items = ["{}={}".format(kind, failure_counts[kind]) for kind in sorted(failure_counts)]
     failure_items.extend("exception[{}]={}".format(kind, exception_counts[kind]) for kind in sorted(exception_counts))
     failure_summary = ",".join(failure_items) or "none"
@@ -3332,7 +3298,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     hide_non_owned(merged, config.category, load_owners(), now)
     _atomic_json(lake_path, merged)
     return {"records": records, "observations": observations, "merged_count": len(merged),
-            "routed_research": len(routed_research), "stats": stats, "recheck": rechecked}
+            "routed_research": routed_research, "stats": stats, "recheck": rechecked}
 
 
 def _apply_verifications_cli(config: ProgrammeConfig) -> None:

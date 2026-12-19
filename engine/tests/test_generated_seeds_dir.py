@@ -20,35 +20,39 @@ class GeneratedSeedsDirTests(unittest.TestCase):
             self.assertIsNone(core.generated_seeds_dir())
             self.assertEqual(core.load_generated_seeds("fellowships"), ())
             with patch.object(core, "_atomic_json") as write:
-                core._update_generated_dead_strikes(self._config(), [{"official_url": "https://x.example/",
+                core._update_seed_health(self._config(), [{"official_url": "https://x.example/",
                                                                       "state": "dead", "reason": "http_404"}])
                 write.assert_not_called()
 
+    def _health(self, td):
+        with open(os.path.join(td, "seed_health", "fellowships.json")) as fh:
+            return json.load(fh)
+
     def test_set_dir_gets_dead_strikes(self):
         with tempfile.TemporaryDirectory() as td:
-            path = os.path.join(td, "fellowships.json")
-            with open(path, "w") as fh:
+            seeds = os.path.join(td, "generated_seeds")
+            os.makedirs(seeds)
+            with open(os.path.join(seeds, "fellowships.json"), "w") as fh:
                 json.dump([{"source_id": "hub-a", "official_url": "https://x.example/"}], fh)
-            with patch.dict(os.environ, {core.GENERATED_SEEDS_ENV: td}):
-                core._update_generated_dead_strikes(self._config(), [{"official_url": "https://x.example/",
-                                                                      "state": "dead", "reason": "http_404"}])
-            with open(path) as fh:
-                self.assertEqual(json.load(fh)[0]["dead_strikes"], 1)
+            with patch.dict(os.environ, {core.GENERATED_SEEDS_ENV: seeds}):
+                core._update_seed_health(self._config(), [{"official_url": "https://x.example/",
+                                                           "state": "dead", "reason": "http_404"}])
+            self.assertEqual(self._health(td)["https://x.example/"]["dead_strikes"], 1)
 
     def test_a_read_that_shows_the_programme_stamps_last_confirmed(self):
         with tempfile.TemporaryDirectory() as td:
-            path = os.path.join(td, "fellowships.json")
-            with open(path, "w") as fh:
+            seeds = os.path.join(td, "generated_seeds")
+            os.makedirs(seeds)
+            with open(os.path.join(seeds, "fellowships.json"), "w") as fh:
                 json.dump([{"source_id": "hub-a", "official_url": "https://x.example/"},
                            {"source_id": "hub-b", "official_url": "https://y.example/"}], fh)
-            with patch.dict(os.environ, {core.GENERATED_SEEDS_ENV: td}):
-                core._update_generated_dead_strikes(self._config(), [
+            with patch.dict(os.environ, {core.GENERATED_SEEDS_ENV: seeds}):
+                core._update_seed_health(self._config(), [
                     {"official_url": "https://x.example/", "state": "needs_confirmation", "checked_at": "2026-12-19T08:00:00+00:00"},
                     {"official_url": "https://y.example/", "state": "non_actionable", "checked_at": "2026-12-19T08:00:00+00:00"}])
-            with open(path) as fh:
-                entries = json.load(fh)
-            self.assertEqual(entries[0]["last_confirmed"], "2026-12-19T08:00:00+00:00")
-            self.assertNotIn("last_confirmed", entries[1])  # no programme shown: the hub alone keeps it
+            health = self._health(td)
+            self.assertEqual(health["https://x.example/"]["last_confirmed"], "2026-12-19T08:00:00+00:00")
+            self.assertIsNone(health["https://y.example/"]["last_confirmed"])  # no programme shown: the hub alone keeps it
 
 
 if __name__ == "__main__":

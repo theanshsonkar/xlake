@@ -301,7 +301,11 @@ class AllCategoryTests(unittest.TestCase):
         self.assertTrue(set(ph.CATEGORIES) <= set(run_mod.STEMS))
         path = os.path.join(os.path.dirname(run_mod.ENGINE_ROOT), ".github", "workflows", "list-leads.yml")
         with open(path, encoding="utf-8") as handle:
-            self.assertIn("l.STEMS", handle.read())  # the commit step lists the seed files from STEMS
+            self.assertIn("pipeline.commit_owned --owner list-leads", handle.read())
+        from core import file_owners  # the commit step commits every list seed file the run writes
+        for stem in run_mod.STEMS:
+            self.assertEqual(file_owners.owners_of(file_owners.OPS + "generated_seeds/list_{}.json".format(stem)),
+                             ["list-leads"], stem)
 
     def test_a_routed_hub_takes_the_kind_the_programme_name_or_url_names(self):
         base = "https://example.com/students/"

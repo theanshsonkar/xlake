@@ -290,11 +290,9 @@ class TestGenericProgrammePipeline(unittest.TestCase):
                 lake_path=os.path.join(td, "lake.json"),
                 observations_path=os.path.join(td, "observations.json"),
             )
-            with open(os.path.join(td, "research.json"), encoding="utf-8") as handle:
-                routed = json.load(handle)
+            # Counted only: hub-seeds is the one writer of research.json (it routes such pages itself).
+            self.assertFalse(os.path.exists(os.path.join(td, "research.json")))
         self.assertEqual(result["routed_research"], 1)
-        self.assertEqual(len(routed), 1)
-        self.assertEqual(routed[0]["official_url"], seed["official_url"])
 
     def test_visible_text_closes_omitted_head_at_body(self):
         text, _ = _text(

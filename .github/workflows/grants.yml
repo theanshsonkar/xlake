@@ -20,11 +20,6 @@ on:
         required: false
         type: string
         default: ''
-      generate_seeds:
-        description: "Regenerate hub seeds first"
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -38,7 +33,6 @@ jobs:
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
-      generate_seeds: ${{ inputs.generate_seeds || false }}
       turso_max_writes: 15000  # Turso rows written per UTC day for this category's opportunities (the old D1 3,000 x multiplier 3 = 9,000)
       turso_ref_max_writes: 5000  # reference docs (programme_ref) per UTC day, Turso rows written
     secrets: inherit

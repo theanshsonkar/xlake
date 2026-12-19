@@ -29,6 +29,39 @@ Run everything from `engine/`: `python3 -m pipeline.<name>`.
    - **Daily programme report**: `python3 -m pipeline.daily_report` prints, from the committed health history (no S3), new programmes per category and country, tech share, lifecycle counts, per-source yield (`discovery_stats.source_gains`) and rows written per store (`core/ledger_report`); `data-health` appends it to its job summary.
 6. **Commit:** the bot commits operational files (`engine/data/operations/…`) back to git. Lake files are never committed.
 
+### Who writes which operational file
+One writer per file: a workflow commits only the files it owns (`core/file_owners.py`), and only those its run
+changed, re-applied on a fresh checkout of the branch (`python3 -m pipeline.commit_owned --owner <name> [--category <cat>] -m <message>`).
+A run that checked out before another writer pushed can then never put an older copy of that writer's file back.
+Changed files the owner does not own are left out (a warning names operational ones); deletions are committed only
+by owners that regenerate a whole family of files. `tests/test_file_owners.py` checks that no file has two owners and
+that every workflow commits through `commit_owned`. Paths under `engine/data/operations/`:
+
+| Owner (workflow) | Files |
+|---|---|
+| category run `<cat>` (`_category.yml`) | its `*_observations.json`, `*_deadline_followups.json`, `*_verifications.json`, `org_names/<cat>.json`, `seed_health/<stem>.json` (+ `nsp_schemes.json` for scholarships); never `generated_seeds/` |
+| `hub-seeds` | `generated_seeds/{fellowships,scholarships,grants,startup_founder,community,research,open_source}.json` |
+| `list-leads` | `list_leads.json`, `generated_seeds/list_*` |
+| `cc-discovery` | `cc_discovery_cache.json`, `generated_seeds/cc_*` |
+| `reu-leads` | `reu_leads.json`, `generated_seeds/reu_*` |
+| `university-programmes` | `university_scan.json`, `generated_seeds/uni_*` |
+| `deep-links` | `deep_links.json`, `generated_seeds/benchmark_*` |
+| `sweep` (`sweep.yml` board sweep) | `runs.jsonl`, `tier_state.json` |
+| `page-reader` (`sweep.yml` page reader) | `pagereader_rows.json`, `pagereader_state.json` |
+| `data-health` | `health_history.json` |
+| `discovery-refresh` | `registry.json`, `discovery_review.json`, `discovery_pending_enrichment.json`  (also edited by hand: a hand edit pushed during a run is merged line by line; a conflict fails the commit) |
+| `rendered-pages` | `rendered_cache/` |
+| nobody (hand edits) | `generated_seeds/finder_*`, `generated_seeds/review_rejected.json` |
+
+**Seed health** (`core/seed_health.py`): what a category run learns about its hub seeds lives in
+`seed_health/<stem>.json` (`{official_url: {dead_strikes, last_confirmed}}`), not in the hub seed file. `dead_strikes`
+counts consecutive 404/DNS dead reads (any other read that is not a failure resets it); `last_confirmed` is the last
+read whose page showed the programme. `programme_core.load_generated_seeds` overlays it on the seeds; `hub_seeds.merge_generated_seeds`
+reads it (drops a seed at 2 strikes; a recent `last_confirmed` spares a seed from the 56-day hub expiry). An entry
+wins over the older values stored inside a seed entry; a URL with no entry uses those, and the category run carries
+them into its file. Seeds hub-seeds no longer lists drop out of the file. Pages a fellowships/scholarships run finds
+to be research pages are only counted there; hub-seeds routes research pages into `research.json` itself.
+
 ## Row shape
 `pipeline/rowshape.py` maps any raw row to one fixed 28-field view:
 `id, type, title, org, logo, url, apply_url, status, deadline, opens, posted_at, last_deadline, next_cycle,

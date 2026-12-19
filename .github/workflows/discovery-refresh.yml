@@ -223,15 +223,6 @@ jobs:
             --max-seconds-per-platform "$SECONDS_PER_PLATFORM" --platforms "$PLATFORMS" $FLAG
 
       - name: Commit and push registry changes
-        working-directory: ${{ github.workspace }}
+        working-directory: engine
         run: |
-          git config user.name  "opportunity-lake-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add engine/data/operations/registry.json engine/data/operations/discovery_review.json engine/data/operations/discovery_pending_enrichment.json
-          if git diff --cached --quiet; then
-            echo "No registry changes to commit."
-            exit 0
-          fi
-          git commit -m "Board discovery: refresh names, admit verified tech early-career boards"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          python3 -m pipeline.commit_owned --owner discovery-refresh --ref "$GITHUB_REF_NAME" -m "Board discovery: refresh names, admit verified tech early-career boards"

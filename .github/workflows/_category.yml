@@ -3,7 +3,7 @@ name: _category
 # Reusable single-category pipeline. Restores ONLY this category's lake shard
 # from S3, runs the collector, writes the shard back, publishes only this
 # category to Supabase (not internship_programmes: D1 only) and commits only
-# this category's operational files.
+# this category's operational files (core/file_owners; never generated_seeds/).
 # Independent per category: concurrency group xlake-cat-<category>; it does NOT
 # share xlake-lake-writer with the jobs sweep (jobs/internships live in the
 # main lake, categories live in shards).
@@ -38,11 +38,6 @@ on:
         default: ''
       recheck_all:
         description: "Re-read every official page this run (not only the due ones)"
-        required: false
-        type: boolean
-        default: false
-      generate_seeds:
-        description: "Regenerate this category's hub seeds before collecting"
         required: false
         type: boolean
         default: false
@@ -170,19 +165,6 @@ jobs:
               cat slugs.err; echo "::warning::slug registry for $CAT not restored: reference sync will plan only"
               touch data/lake/slugs/.restore_failed
             fi
-          fi
-
-      - name: Generate hub seeds
-        if: ${{ inputs.generate_seeds }}
-        env:
-          XLAKE_HUB_MAX_PAGES: "1600"
-          XLAKE_HUB_MAX_PAGES_PER_HOST: "40"
-        run: |
-          mkdir -p data/operations/generated_seeds
-          HUB="$CAT"; [ "$CAT" = startup ] && HUB=startup_founder
-          # hackathons and internship_programmes have no hub lists.
-          if [ "$CAT" != hackathons ] && [ "$CAT" != internship_programmes ]; then
-            python3 -u -m categories.hub_seeds --category "$HUB" --out "data/operations/generated_seeds/$HUB.json"
           fi
 
       # Each collector applies the hand verifications itself, with this run's recheck
@@ -361,55 +343,13 @@ jobs:
           TURSO_ACCOUNT_DAILY_CAP: ${{ inputs.turso_daily_cap || vars.TURSO_ACCOUNT_DAILY_CAP }}
         run: python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" --turso-max-writes "${{ inputs.turso_ref_max_writes }}" --dry-run
 
+      # Commits only the files this category run owns (core/file_owners: observations, follow-ups,
+      # verifications, org names, seed health) and only those it changed, re-applied on a fresh origin/main.
+      # The hub seed files are hub-seeds' alone (one writer per file).
       - name: Commit operational files
         if: ${{ !cancelled() && !inputs.dry_run && steps.s3.outcome == 'success' }}
         run: |
-          set -euo pipefail
-          git config user.name  "opportunity-lake-bot"
-          git config user.email "bot@users.noreply.github.com"
-          shopt -s nullglob
-          case "$CAT" in
-            hackathons)  FILES=() ;;
-            open_source) FILES=(data/operations/programmes_observations.json data/operations/programmes_deadline_followups.json data/operations/programme_verifications.json data/operations/generated_seeds/open_source.json data/operations/org_names/open_source.json) ;;
-            fellowships) FILES=(data/operations/fellowship_programmes_observations.json data/operations/fellowship_programmes_deadline_followups.json data/operations/fellowship_programme_verifications.json data/operations/generated_seeds/fellowships.json data/operations/org_names/fellowships.json) ;;
-            scholarships) FILES=(data/operations/scholarship_programmes_observations.json data/operations/scholarship_programmes_deadline_followups.json data/operations/scholarship_programme_verifications.json data/operations/nsp_schemes.json data/operations/generated_seeds/scholarships.json data/operations/org_names/scholarships.json) ;;
-            grants)      FILES=(data/operations/grant_programmes_observations.json data/operations/grant_programmes_deadline_followups.json data/operations/grant_programme_verifications.json data/operations/generated_seeds/grants.json data/operations/org_names/grants.json) ;;
-            research)    FILES=(data/operations/research_programmes_observations.json data/operations/research_programmes_deadline_followups.json data/operations/research_programme_verifications.json data/operations/generated_seeds/research.json data/operations/org_names/research.json) ;;
-            startup)     FILES=(data/operations/startup_founder_programmes_observations.json data/operations/startup_founder_programmes_deadline_followups.json data/operations/startup_founder_programme_verifications.json data/operations/generated_seeds/startup_founder.json data/operations/org_names/startup.json) ;;
-            community)   FILES=(data/operations/community_programmes_observations.json data/operations/community_programmes_deadline_followups.json data/operations/community_programme_verifications.json data/operations/generated_seeds/community.json data/operations/org_names/community.json) ;;
-            internship_programmes) FILES=(data/operations/internship_programmes_observations.json data/operations/internship_programmes_deadline_followups.json data/operations/internship_programme_verifications.json data/operations/org_names/internship_programmes.json) ;;
-          esac
-          TMP=$(mktemp -d)
-          paths=()
-          for p in "${FILES[@]}"; do
-            if [ -e "$p" ]; then
-              mkdir -p "$TMP/$(dirname "$p")"
-              cp -a "$p" "$TMP/$p"
-              paths+=("$p")
-            fi
-          done
-          if [ "${#paths[@]}" -eq 0 ]; then echo 'no operational files for this category'; exit 0; fi
-          # Skip entirely when nothing differs from the checked-out tree.
-          if git diff --quiet -- "${paths[@]}" && [ -z "$(git ls-files --others --exclude-standard -- "${paths[@]}")" ]; then
-            echo 'nothing to commit'; exit 0
-          fi
-          for attempt in 1 2 3 4 5; do
-            git fetch origin main
-            git reset --hard HEAD
-            git clean -fd -- "${paths[@]}"
-            git checkout -B ci-save origin/main
-            while IFS= read -r p; do
-              p=${p#./}
-              mkdir -p "$(dirname "$p")"
-              cp -a "$TMP/$p" "$p"
-            done < <(cd "$TMP" && find . -type f)
-            git add -A -- "${paths[@]}"
-            if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
-            git commit -m "$CAT: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
-            if git push origin HEAD:main; then exit 0; fi
-            sleep $((attempt*5 + RANDOM % 10))
-          done
-          exit 1
+          python3 -m pipeline.commit_owned --owner category --category "$CAT" -m "$CAT: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
 
       - name: Upload artifact
         if: ${{ always() }}
