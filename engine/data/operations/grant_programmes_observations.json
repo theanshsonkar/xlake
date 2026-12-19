@@ -274345,5 +274345,681 @@
   "result": "failed",
   "state": "failed",
   "reason": "http_403"
+ },
+ {
+  "source_id": "grant-youngarts",
+  "programme_id": "grant-youngarts",
+  "official_url": "https://youngarts.org/apply",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "application": {
+    "quote": "How to Apply",
+    "url": "https://youngarts.org/apply/"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://youngarts.org/apply/"
+   },
+   "opening_date": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "deadline": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "funding": {
+    "quote": "All YoungArts award winners receive cash prizes between $250 and $10,000.",
+    "url": "https://youngarts.org/apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Artists ages 15\u201318, or grades 10\u201312, are encouraged to apply to our national competition in the discipline of their choice.",
+    "url": "https://youngarts.org/competition/email-signup/?wpf3748_11=website_menu"
+   },
+   "level": {
+    "quote": "Artists ages 15\u201318, or grades 10\u201312, are encouraged to apply to our national competition in the discipline of their choice.",
+    "url": "https://youngarts.org/apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "programme_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "official_url": "https://funding.nationalgeographic.org/s/fundingopportunity/119Hr000000byRrIAI/understanding-ecosystem-dynamics-ecology-of-the-okavango-river-basin",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-moore-foundation",
+  "programme_id": "grant-moore-foundation",
+  "official_url": "https://www.moore.org/grants/grant-opportunities",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-macarthur",
+  "programme_id": "grant-macarthur",
+  "official_url": "https://www.macfound.org/grants",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "grant-usaid-dev",
+  "programme_id": "grant-usaid-dev",
+  "official_url": "https://www.usaid.gov/div",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-unicef-ventures",
+  "programme_id": "grant-unicef-ventures",
+  "official_url": "https://www.unicefventurefund.org/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://www.unicefventurefund.org/apply-funding",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications due on November 11, 2026.",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "last_deadline": {
+    "quote": "Applications due on November 11, 2026.",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "programme_name": {
+    "quote": "UNICEF Venture Fund",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "organizer": {
+    "quote": "UNICEF",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "official_url": {
+    "quote": "https://www.unicefventurefund.org/apply-funding",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "funding": {
+    "quote": "Apply for up to $100K equity-free funding and one year of mentoring.",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "application_url": {
+    "quote": "Open Application",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   }
+  }
+ },
+ {
+  "source_id": "grant-unicef-innovation",
+  "programme_id": "grant-unicef-innovation",
+  "official_url": "https://www.unicef.org/innovation/venturefund",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://www.unicef.org/innovation/FemTechCall",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application deadline: 11 November 2026.",
+    "url": "https://www.unicef.org/innovation/FemTechCall"
+   },
+   "last_deadline": {
+    "quote": "Application deadline: 11 November 2026.",
+    "url": "https://www.unicef.org/innovation/FemTechCall"
+   },
+   "programme_name": {
+    "quote": "UNICEF Innovation Fund",
+    "url": "https://www.unicef.org/innovation/FemTechCall"
+   },
+   "organizer": {
+    "quote": "UNICEF",
+    "url": "https://www.unicef.org/innovation/FemTechCall"
+   },
+   "official_url": {
+    "quote": "https://www.unicef.org/innovation/FemTechCall",
+    "url": "https://www.unicef.org/innovation/FemTechCall"
+   },
+   "eligibility": {
+    "quote": "Eligibility criteria and selection: our guidelines.",
+    "url": "https://www.unicef.org/innovation/FemTechCall"
+   },
+   "funding": {
+    "quote": "We are offering up to US$100K in equity-free funding for early-stage, for-profit technology start-ups dedicated to improving the lives of children.",
+    "url": "https://www.unicef.org/innovation/open-call-applications"
+   }
+  }
+ },
+ {
+  "source_id": "grant-csiro-kick",
+  "programme_id": "grant-csiro-kick",
+  "official_url": "https://www.csiro.au/en/work-with-us/funding-programs",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-aim-niti",
+  "programme_id": "grant-aim-niti",
+  "official_url": "https://aim.gov.in/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "grant-serb-grants",
+  "programme_id": "grant-serb-grants",
+  "official_url": "https://serb.gov.in/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "grant-isro-respond-programme",
+  "programme_id": "grant-isro-respond-programme",
+  "official_url": "https://www.isro.gov.in/RESPOND.html",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-floss-fund",
+  "programme_id": "grant-floss-fund",
+  "official_url": "https://floss.fund/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   },
+   "deadline": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wenner-gren-dissertation",
+  "programme_id": "grant-wenner-gren-dissertation",
+  "official_url": "https://wennergren.org/program/dissertation-fieldwork-grant/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-manifund",
+  "programme_id": "grant-manifund",
+  "official_url": "https://manifund.org/about",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "hub-grants-www-agu-org-honors-fmstg-e5744c",
+  "programme_id": "grants-hub-www-agu-org-honors-fmstg-e5744c",
+  "official_url": "https://www.agu.org/honors/fmstg",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-aps-org-funding-recognition-grant-45d0eb",
+  "programme_id": "grants-hub-www-aps-org-funding-recognition-grant-45d0eb",
+  "official_url": "https://www.aps.org/funding-recognition/grant/innovation-fund",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-chanzuckerberg-com-rfa-essential-open-source-software-for-sc-20a56f",
+  "programme_id": "grants-hub-chanzuckerberg-com-rfa-essential-open-source-software-for-sc-20a56f",
+  "official_url": "https://chanzuckerberg.com/rfa/essential-open-source-software-for-science",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We support science through funding opportunities and open competitions in our areas of research.",
+    "url": "https://chanzuckerberg.com/rfa/essential-open-source-software-for-science"
+   },
+   "programme_name": {
+    "quote": "Chan-Zuckerberg Initiative grant program for open source software in science",
+    "url": "https://chanzuckerberg.com/rfa/essential-open-source-software-for-science"
+   },
+   "organizer": {
+    "quote": "chanzuckerberg.com",
+    "url": "https://chanzuckerberg.com/rfa/essential-open-source-software-for-science"
+   },
+   "official_url": {
+    "quote": "https://chanzuckerberg.com/rfa/essential-open-source-software-for-science",
+    "url": "https://chanzuckerberg.com/rfa/essential-open-source-software-for-science"
+   },
+   "eligibility": {
+    "quote": "Organizations that received only a one-time Cycle 2 award of $50,000 remain eligible to apply.",
+    "url": "https://biohub.org/funding/rfa-rare-as-one-cycle-4/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-www-cisco-com-c-en-9d3093",
+  "programme_id": "grants-hub-www-cisco-com-c-en-9d3093",
+  "official_url": "https://www.cisco.com/c/en/us/about/csr/community/nonprofits/product-grant-program.html",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: too_many_redirects"
+ },
+ {
+  "source_id": "hub-grants-cohere-com-research-grants-48add1",
+  "programme_id": "grants-hub-cohere-com-research-grants-48add1",
+  "official_url": "https://cohere.com/research/grants",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+  "programme_id": "grants-hub-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+  "official_url": "https://www.conservationleadershipprogramme.org/awards-opportunities/team-awards/future-conservationist-award",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-grants-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+  "programme_id": "grants-hub-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+  "official_url": "https://www.forwomeninscience.com/authority/international-awards",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+  "official_url": "https://gradient.ai/research-grant",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "source_id": "hub-grants-handshake-org-9006fd",
+  "programme_id": "grants-hub-handshake-org-9006fd",
+  "official_url": "https://handshake.org/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+  "programme_id": "grants-hub-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+  "official_url": "https://www.isf.org.il/Files/GuidelinesPersonalGrant_En_3111_2.pdf",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-mla-org-resources-career-a722fa",
+  "programme_id": "grants-hub-www-mla-org-resources-career-a722fa",
+  "official_url": "https://www.mla.org/Resources/Career/MLA-Grants-and-Awards/Humanities-Innovation-Grants-Workforce-Equity",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+  "programme_id": "grants-hub-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+  "official_url": "https://www.nhmrc.gov.au/funding/find-funding/investigator-grants",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+  "official_url": "https://research.cisco.com/open-rfps",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "hub-grants-www-sony-com-en-sonyinfo-6e25ff",
+  "programme_id": "grants-hub-www-sony-com-en-sonyinfo-6e25ff",
+  "official_url": "https://www.sony.com/en/SonyInfo/research-award-program",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-tech-alibabagroup-com-6d423d",
+  "programme_id": "grants-hub-tech-alibabagroup-com-6d423d",
+  "official_url": "https://tech.alibabagroup.com/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+  "official_url": "https://www.top10vpn.com/research-grant",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-wennergren-org-program-post-phd-research-grant-3fca38",
+  "programme_id": "grants-hub-wennergren-org-program-post-phd-research-grant-3fca38",
+  "official_url": "https://wennergren.org/program/post-phd-research-grant",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-grants-fil-org-06e011",
+  "programme_id": "grants-bench-fil-org-06e011",
+  "official_url": "https://fil.org/grants",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "programme_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "official_url": "https://eit-hei.eu/funding-support/funding-opportunities/open-calls/call-for-proposals-2026/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "programme_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "official_url": "https://cipher-eu.com/open-call-1/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-agentic-ai-research-a-62f13ee5",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-agentic-ai-research-a-62f13ee5",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/agentic-ai-research-and-innovation/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Academic programs Events & academic conferences Microsoft Research Forum.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/agentic-ai-research-and-innovation/"
+   },
+   "programme_name": {
+    "quote": "Microsoft Research: Agentic AI Research and Innovation (AARI)",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/agentic-ai-research-and-innovation/"
+   },
+   "organizer": {
+    "quote": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/agentic-ai-research-and-innovation/"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/research/academic-program/agentic-ai-research-and-innovation/",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/agentic-ai-research-and-innovation/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-ai-and-the-new-future-e7b4e8c7",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-ai-and-the-new-future-e7b4e8c7",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/ai-and-the-new-future-of-work/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "About Microsoft Research Careers & internships People News & awards.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/ai-and-the-new-future-of-work/"
+   },
+   "programme_name": {
+    "quote": "Microsoft Research: AI and the New Future of Work",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/ai-and-the-new-future-of-work/"
+   },
+   "organizer": {
+    "quote": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/ai-and-the-new-future-of-work/"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/research/academic-program/ai-and-the-new-future-of-work/",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/ai-and-the-new-future-of-work/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-cambridge-residency-7b006fd9",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-cambridge-residency-7b006fd9",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/cambridge-residency/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Microsoft Cambridge Residency program is a two-year position working as a team member on research projects tackling some of society\u2019s toughest challenges.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/cambridge-residency/"
+   },
+   "programme_name": {
+    "quote": "Microsoft Research: Cambridge Residency",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/cambridge-residency/"
+   },
+   "organizer": {
+    "quote": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/cambridge-residency/"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/research/academic-program/cambridge-residency/",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/cambridge-residency/"
+   },
+   "eligibility": {
+    "quote": "Non UK citizens are eligible to apply but you may require a work visa.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/cambridge-residency/faq/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-lingua-expanding-euro-4589ba2e",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-lingua-expanding-euro-4589ba2e",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/lingua-expanding-europes-voices-in-ai/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "LINGUA: Announcing the awardees from Microsoft\u2019s AI for Good Lab Open Call.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/lingua-expanding-europes-voices-in-ai/"
+   },
+   "programme_name": {
+    "quote": "Microsoft Research: LINGUA: Expanding Europe\u2019s Voices in AI",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/lingua-expanding-europes-voices-in-ai/"
+   },
+   "organizer": {
+    "quote": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/lingua-expanding-europes-voices-in-ai/"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/research/academic-program/lingua-expanding-europes-voices-in-ai/",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/lingua-expanding-europes-voices-in-ai/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-security-ai-ae96c6f5",
+  "programme_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-security-ai-ae96c6f5",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-security-ai-rfp/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Microsoft Security AI Academic Program is launching an academic grants program.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-security-ai-rfp/"
+   },
+   "programme_name": {
+    "quote": "Microsoft Research: Microsoft Security AI RFP",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-security-ai-rfp/"
+   },
+   "organizer": {
+    "quote": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-security-ai-rfp/"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/research/academic-program/microsoft-security-ai-rfp/",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-security-ai-rfp/"
+   },
+   "eligibility": {
+    "quote": "Universities are welcome to submit cross-disciplinary proposals if that contributes to answering the proposed research question(s).",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-security-ai-rfp/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-hub-open-technology-fund-open-technology-fund-free-and-open-sourc-06383e66",
+  "programme_id": "grants-list-hub-open-technology-fund-open-technology-fund-free-and-open-sourc-06383e66",
+  "official_url": "https://www.opentech.fund/funds/free-and-open-source-software-sustainability-fund/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "As OTF practices full and open competition, all questions, and the answers to those questions, will be consolidated into a section posted publicly on this web page.",
+    "url": "https://www.opentech.fund/funds/free-and-open-source-software-sustainability-fund/"
+   },
+   "programme_name": {
+    "quote": "Open Technology Fund: Free and Open Source Software Sustainability Fund",
+    "url": "https://www.opentech.fund/funds/free-and-open-source-software-sustainability-fund/"
+   },
+   "organizer": {
+    "quote": "Open Technology Fund",
+    "url": "https://www.opentech.fund/funds/free-and-open-source-software-sustainability-fund/"
+   },
+   "official_url": {
+    "quote": "https://www.opentech.fund/funds/free-and-open-source-software-sustainability-fund/",
+    "url": "https://www.opentech.fund/funds/free-and-open-source-software-sustainability-fund/"
+   },
+   "applicants": {
+    "quote": "Individuals or organizations* (for-profit or nonprofit) ages 18 or older \u2014 irrespective of nationality, creed, or sex \u2014 are encouraged to apply.",
+    "url": "https://www.opentech.fund/funds/free-and-open-source-software-sustainability-fund/"
+   },
+   "eligibility": {
+    "quote": "Given the cross-disciplinary nature of research supported by ICRP, applications are open to people from a variety of backgrounds and disciplines, including students at any level, and junior to mid-career practitioners who are unassociated with an academic institution.",
+    "url": "https://www.opentech.fund/research-2/icrp/"
+   },
+   "funding": {
+    "quote": "A: ICRP provides an equipment stipend up to $5,000 USD, depending on the project (in addition to the monthly stipend).",
+    "url": "https://www.opentech.fund/research-2/icrp/"
+   },
+   "level": {
+    "quote": "A: Postdoctoral candidates are eligible, as long as they are able to work full-time with a host organization for the duration of the ICRP program.",
+    "url": "https://www.opentech.fund/research-2/icrp/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-list-hub-open-technology-fund-open-technology-fund-surge-and-sustain-f-795bfad4",
+  "programme_id": "grants-list-hub-open-technology-fund-open-technology-fund-surge-and-sustain-f-795bfad4",
+  "official_url": "https://www.opentech.fund/funds/surge-and-sustain-fund/",
+  "checked_at": "2026-12-19T19:28:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Applicants that OTF selects for funding are paired with an OTF program manager who will oversee all project monitoring and evaluation for the duration of the contract.",
+    "url": "https://www.opentech.fund/funds/surge-and-sustain-fund/"
+   },
+   "programme_name": {
+    "quote": "Open Technology Fund: Surge and Sustain Fund",
+    "url": "https://www.opentech.fund/funds/surge-and-sustain-fund/"
+   },
+   "organizer": {
+    "quote": "Open Technology Fund",
+    "url": "https://www.opentech.fund/funds/surge-and-sustain-fund/"
+   },
+   "official_url": {
+    "quote": "https://www.opentech.fund/funds/surge-and-sustain-fund/",
+    "url": "https://www.opentech.fund/funds/surge-and-sustain-fund/"
+   },
+   "eligibility": {
+    "quote": "Individuals or organizations (for-profit or nonprofit) of all ages irrespective of nationality, creed, or sex are eligible to apply.",
+    "url": "https://www.opentech.fund/funds/surge-and-sustain-fund/"
+   },
+   "applicants": {
+    "quote": "Individuals or organizations (for-profit or nonprofit) of all ages irrespective of nationality, creed, or sex are eligible to apply.",
+    "url": "https://www.opentech.fund/funds/surge-and-sustain-fund/"
+   },
+   "funding": {
+    "quote": "A: ICRP provides an equipment stipend up to $5,000 USD, depending on the project (in addition to the monthly stipend).",
+    "url": "https://www.opentech.fund/research-2/icrp/"
+   },
+   "level": {
+    "quote": "A: Postdoctoral candidates are eligible, as long as they are able to work full-time with a host organization for the duration of the ICRP program.",
+    "url": "https://www.opentech.fund/research-2/icrp/"
+   }
+  }
  }
 ]

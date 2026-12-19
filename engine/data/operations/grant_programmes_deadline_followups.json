@@ -652,8 +652,8 @@
  },
  "grant-unicef-ventures": {
   "outcome": "found",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-13",
+  "checked_on": "2026-12-19",
+  "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://www.unicefventurefund.org/apply-funding"
  },
@@ -795,6 +795,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grants-hub-chanzuckerberg-com-rfa-essential-open-source-software-for-sc-20a56f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-19",
+  "retry_after": "2027-01-02",
   "method": 2
  },
  "grants-hub-cohere-com-research-grants-48add1": {
