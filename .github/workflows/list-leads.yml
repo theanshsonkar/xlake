@@ -1,13 +1,13 @@
 name: list-leads
 
-# Weekly: official structured lists (DAAD scholarship database, Erasmus Mundus catalogue, Campus France
+# Daily (was weekly; owner 2026-12-19): official structured lists (DAAD scholarship database, Erasmus Mundus catalogue, Campus France
 # CampusBourses directory, university award databases in data/operations/award_databases.json, official programme hubs, EU cascade-funding calls) -> each programme's own
 # official page -> generated programme seeds. Commits data/operations/list_leads.json and
 # generated_seeds/list_<category>.json for every category in pipeline.list_leads.STEMS; the category workflows
 # read the seeds.
 on:
   schedule:
-    - cron: "17 5 * * 5"     # Friday 10:47 IST
+    - cron: "47 0 * * *"     # daily, after cc-discovery starts (00:13) and before the category runs (03:11+); seeds only, no lake write
   workflow_dispatch:
     inputs:
       dry_run:
@@ -22,9 +22,9 @@ on:
         options: [all, daad, emjm, campusbourses, award_db, hubs, eu_cascade]
         default: all
       max_requests:
-        description: "Request cap for the run (polite 2 s gap: 600 is about 25 minutes; award pages use what the lists leave)"
+        description: "Request cap for the run (polite 2 s gap, unchanged: 1800 is about 45-55 minutes; award pages use what the lists leave; was 600, x3)"
         required: false
-        default: "600"
+        default: "1800"
 
 concurrency:
   group: xlake-list-leads
@@ -36,7 +36,7 @@ permissions:
 jobs:
   leads:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: engine
@@ -48,7 +48,7 @@ jobs:
       - name: Read the lists and write seeds
         run: |
           set -euo pipefail
-          ARGS="--source ${{ inputs.source || 'all' }} --max-requests ${{ inputs.max_requests || '600' }}"
+          ARGS="--source ${{ inputs.source || 'all' }} --max-requests ${{ inputs.max_requests || '1800' }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python3 -u -m pipeline.list_leads $ARGS | tee "$RUNNER_TEMP/list.log"
           if grep -q "outcome=failed" "$RUNNER_TEMP/list.log"; then
@@ -78,7 +78,7 @@ jobs:
               fi
             done
             if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
-            git commit -m "list-leads: weekly $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "list-leads: daily $(date -u +%Y-%m-%dT%H:%MZ)"
             if git push origin HEAD:main; then exit 0; fi
             sleep $((attempt*5 + RANDOM % 10))
           done

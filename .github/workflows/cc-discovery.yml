@@ -1,10 +1,12 @@
 name: cc-discovery
 
-# Manual for now (a schedule is added after the first review). Common Crawl's URL index (byte-range reads of the
+# Daily (owner 2026-12-19: every field allowed, grow programmes; replaces "stays manual"). Common Crawl's URL index (byte-range reads of the
 # latest crawl's index files on data.commoncrawl.org) -> URL pre-filter -> each page read politely and judged by
 # the shared admission gate -> generated_seeds/cc_<category>.json. Commits the seeds and
 # data/operations/cc_discovery_cache.json (scan progress, queue and every verdict, so later runs judge only new URLs).
 on:
+  schedule:
+    - cron: "13 0 * * *"    # daily, before the 03:11-04:53 category runs read the seeds; no lake write, so no xlake-lake-writer
   workflow_dispatch:
     inputs:
       dry_run:
@@ -13,19 +15,17 @@ on:
         type: boolean
         default: false
       category:
-        description: "Category whose queued pages are judged (the index scan always queues every category)"
+        description: "Category whose queued pages are judged (the index scan always queues every category): all or one of core.cc_discovery.CATEGORIES"
         required: false
-        type: choice
-        options: [all, research, internship_programmes, community, fellowships, scholarships]
         default: all
       max_fetches:
-        description: "Page reads this run (robots, >= 2 s per host)"
+        description: "Page reads this run (robots, >= 2 s per host; was 600, x3)"
         required: false
-        default: "600"
+        default: "1800"
       max_index_requests:
-        description: "Index byte-range reads this run (<= ~7 MB each, 1.5 s apart)"
+        description: "Index byte-range reads this run (<= ~7 MB each, 1.5 s apart; was 160, x3)"
         required: false
-        default: "160"
+        default: "480"
 
 concurrency:
   group: xlake-cc-discovery
@@ -55,8 +55,8 @@ jobs:
       - name: Scan the index, judge pages, write seeds
         run: |
           set -euo pipefail
-          ARGS="--category ${{ inputs.category || 'all' }} --max-fetches ${{ inputs.max_fetches || '600' }}"
-          ARGS="$ARGS --max-index-requests ${{ inputs.max_index_requests || '160' }}"
+          ARGS="--category ${{ inputs.category || 'all' }} --max-fetches ${{ inputs.max_fetches || '1800' }}"
+          ARGS="$ARGS --max-index-requests ${{ inputs.max_index_requests || '480' }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python3 -u -m pipeline.cc_discovery $ARGS | tee "$RUNNER_TEMP/cc.log"
           if grep -q "index_read_failed\|index_unreadable" "$RUNNER_TEMP/cc.log"; then
@@ -70,7 +70,8 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           TMP=$(mktemp -d)
           FILES="cc_discovery_cache.json"
-          for c in research internship_programmes community fellowships scholarships; do
+          # every category the engine routes (core.cc_discovery.CATEGORIES), so a new one is never left uncommitted
+          for c in $(python3 -c 'from core import cc_discovery as cc; print(" ".join(cc.CATEGORIES))'); do
             FILES="$FILES generated_seeds/cc_$c.json"
           done
           for f in $FILES; do mkdir -p "$TMP/$(dirname $f)"; [ -f "data/operations/$f" ] && cp "data/operations/$f" "$TMP/$f" || true; done

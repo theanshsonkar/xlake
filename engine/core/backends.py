@@ -105,9 +105,14 @@ def multiplier_from_env(default: float = DEFAULT_MULTIPLIER) -> float:
     return v if v > 0 else default
 
 
-def scale_budget(per_run: int, backend: str, multiplier: Optional[float] = None) -> int:
-    """A per-run write budget (set in D1 rows written) for a pool on ``backend``."""
+def scale_budget(per_run: int, backend: str, multiplier: Optional[float] = None,
+                 turso: int = 0) -> int:
+    """A per-run write budget (set in D1 rows written) for a pool on ``backend``. On Turso an
+    explicit ``turso`` budget (> 0, in Turso rows written) is used as given, never scaled and
+    independent of the multiplier; 0 means none given: ``per_run`` x the multiplier."""
     if backend != TURSO:
         return per_run
+    if turso and turso > 0 and per_run > 0:  # per_run 0 freezes the pool on either store
+        return int(turso)
     m = multiplier_from_env() if multiplier is None else multiplier
     return int(per_run * m)

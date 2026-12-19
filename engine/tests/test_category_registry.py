@@ -81,7 +81,7 @@ class WorkflowRegistryTest(unittest.TestCase):
         text = workflow("internships-programmes.yml")
         self.assertIn("category: internship_programmes", text)
         self.assertIn("d1_max_internship_writes: 1000", text)
-        self.assertIn("timeout: 25", text)
+        self.assertIn("timeout: 60", text)
         category = workflow("_category.yml")
         self.assertIn("if: ${{ inputs.category != 'internship_programmes' }}", category)  # no Supabase publish
         self.assertEqual(category.count('--max-internship-writes "${{ inputs.d1_max_internship_writes }}"'), 3)

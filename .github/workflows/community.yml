@@ -34,9 +34,10 @@ jobs:
     uses: ./.github/workflows/_category.yml
     with:
       category: community
-      timeout: 40
+      timeout: 60  # minutes
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
       generate_seeds: ${{ inputs.generate_seeds || false }}
+      d1_max_writes: 10000  # community stays on D1 (keys and offices live there): real D1 rows per UTC day, was 3,000
     secrets: inherit

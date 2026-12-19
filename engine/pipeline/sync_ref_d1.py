@@ -269,7 +269,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
          now: Optional[datetime] = None, today: Optional[date] = None, rows: Optional[List[dict]] = None,
          registry: Any = None, save_registry: Optional[Callable[[dict], Any]] = None,
          stats: Optional[Stats] = None, log=print, force: bool = False,
-         ledger: Optional[write_ledger.Ledger] = None, runs_per_day: int = 1) -> Stats:
+         ledger: Optional[write_ledger.Ledger] = None, runs_per_day: int = 1,
+         turso_max_writes: int = 0) -> Stats:
     """With a ``ledger``, ``max_writes`` is also a daily cap (x ``runs_per_day``) under the
     account cap (core.write_ledger); each sent chunk is recorded there."""
     st = stats or Stats()
@@ -306,7 +307,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     st.rows_read += getattr(client, "rows_read", 0) - read_before
     backend = backends.of(client, title)
     key = write_ledger.key_for("ref:%s" % shard, backend)
-    max_writes = backends.scale_budget(max_writes, backend)
+    max_writes = backends.scale_budget(max_writes, backend, turso=turso_max_writes)
     meter = ledger.meter(key, max_writes, runs_per_day) if ledger else write_ledger.unmetered(key, max_writes)
     st.meter = meter
     if ledger is not None:
@@ -339,6 +340,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--list-categories", action="store_true", help="print the reference categories and exit")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max-writes", type=int, default=DEFAULT_MAX_WRITES)
+    ap.add_argument("--turso-max-writes", type=int, default=0,
+                    help="per-run budget in Turso rows written when the DB is on Turso (0 = --max-writes x the multiplier)")
     ap.add_argument("--force", action="store_true",
                     help="apply withdrawals the guard holds back (one reviewed run; XLAKE_RETIRE_FORCE in CI)")
     sync_d1.add_ledger_args(ap)
@@ -363,7 +366,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         sync(a.shard, client, a.dry_run, a.max_writes, stats=st, force=a.force,
              today=date.fromisoformat(a.today) if a.today else None,
-             ledger=sync_d1.ledger_from_args(a, client), runs_per_day=a.runs_per_day)
+             ledger=sync_d1.ledger_from_args(a, client), runs_per_day=a.runs_per_day,
+             turso_max_writes=a.turso_max_writes)
     except Exception as e:  # never fail the leg
         print("::warning::ref sync %s aborted: %s" % (a.shard, e))
     print(st.line(a.shard))

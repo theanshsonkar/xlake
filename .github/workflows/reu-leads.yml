@@ -1,12 +1,14 @@
 name: reu-leads
 
-# Daily: NSF REU Site awards (discovery only) -> confirmed official pages -> generated research seeds.
+# Three times a day: NSF REU Site awards (discovery only) -> confirmed official pages -> generated research seeds.
 # Rolling: each run reads what its request budget allows and records per-lead outcomes with retry dates, so
 # every lead is tried within a few days and re-tried monthly. Commits data/operations/reu_leads.json and
 # generated_seeds/reu_research.json; the research workflow reads the seeds.
 on:
   schedule:
-    - cron: "41 5 * * *"     # daily 11:11 IST
+    # Three rolling runs a day (was one): the lead list is finite (~660 active leads), a run reads 1,500 pages
+    # (~55 min) and 326 leads were still deferred, so volume comes from more runs, not a longer one.
+    - cron: "41 5,13,21 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -71,7 +73,7 @@ jobs:
             cp "$TMP/reu_research.json" data/operations/generated_seeds/reu_research.json
             git add -- data/operations/reu_leads.json data/operations/generated_seeds/reu_research.json
             if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
-            git commit -m "reu-leads: daily $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "reu-leads: rolling $(date -u +%Y-%m-%dT%H:%MZ)"
             if git push origin HEAD:main; then exit 0; fi
             sleep $((attempt*5 + RANDOM % 10))
           done

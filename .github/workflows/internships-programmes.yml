@@ -2,7 +2,7 @@ name: internships-programmes
 
 # Internship programmes (category internship, shard internship_programmes): schemes with an
 # application window. Served as type internship in the internships D1 DB, beside the board
-# sweep's postings, from the internships write pool (1,000 real writes/day). No Supabase publish.
+# sweep's postings, from the internships write pool (1,000 real D1 writes/day, 15,000 Turso rows/day). No Supabase publish.
 on:
   schedule:
     - cron: "53 4 * * *"
@@ -42,7 +42,7 @@ jobs:
     uses: ./.github/workflows/_category.yml
     with:
       category: internship_programmes
-      timeout: 25
+      timeout: 60  # minutes
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
@@ -50,4 +50,6 @@ jobs:
       recheck_all: ${{ inputs.recheck_all || false }}
       d1_max_writes: 0
       d1_max_internship_writes: 1000
+      turso_max_internship_writes: 15000  # Turso rows written per UTC day in the internships DB (was 1,000 x 3 = 3,000)
+      turso_ref_max_writes: 5000  # reference docs (programme_ref) per UTC day, Turso rows written
     secrets: inherit

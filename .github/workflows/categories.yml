@@ -56,17 +56,23 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
-          # Programme shards get 35: finalize may spend up to XLAKE_ARCHIVE_SECONDS on archived pages.
-          t = {"hackathons": 20, "fellowships": 35, "scholarships": 35, "grants": 35,
-               "research": 35, "open_source": 25, "startup": 25, "community": 25,
-               "internship_programmes": 25}
-          # Real D1 rows written per run; same as the scheduled callers (default 3,000).
-          w = {"hackathons": 1000, "open_source": 12000, "internship_programmes": 0}
+          # Programme categories get 60 minutes (finalize may spend up to XLAKE_ARCHIVE_SECONDS on archived pages).
+          t = {c: 60 for c in ("hackathons", "fellowships", "scholarships", "grants", "research",
+                               "open_source", "startup", "community", "internship_programmes")}
+          # Real D1 rows written per run if the DB is on D1 (community is); the same as the scheduled callers.
+          w = {"hackathons": 1000, "open_source": 12000, "internship_programmes": 0, "community": 10000}
           # The internships DB pool (sync_d1 --max-internship-writes); default 2,000.
           wi = {"internship_programmes": 1000}
+          # Turso rows written per run (main pool) if the DB is on Turso: the scheduled callers' numbers.
+          # hackathons: 3,000 a run x 4 runs a day; the others one run a day.
+          tw = {"hackathons": 3000, "open_source": 36000, "fellowships": 15000, "scholarships": 15000,
+                "grants": 15000, "research": 15000, "startup": 15000}
+          twi = {"internship_programmes": 15000}
           sel = "${{ inputs.category }}"
           inc = [{"category": c, "timeout": m, "d1_max_writes": w.get(c, 3000),
-                  "d1_max_internship_writes": wi.get(c, 2000)}
+                  "d1_max_internship_writes": wi.get(c, 2000),
+                  "turso_max_writes": tw.get(c, 0), "turso_max_internship_writes": twi.get(c, 0),
+                  "turso_ref_max_writes": 0 if c == "community" else 5000}
                  for c, m in t.items() if sel in ("all", c)]
           print("matrix=" + json.dumps({"include": inc}))
           PY
@@ -87,4 +93,7 @@ jobs:
       generate_seeds: ${{ inputs.generate_seeds }}
       d1_max_writes: ${{ matrix.d1_max_writes }}
       d1_max_internship_writes: ${{ matrix.d1_max_internship_writes }}
+      turso_max_writes: ${{ matrix.turso_max_writes }}
+      turso_max_internship_writes: ${{ matrix.turso_max_internship_writes }}
+      turso_ref_max_writes: ${{ matrix.turso_ref_max_writes }}
     secrets: inherit

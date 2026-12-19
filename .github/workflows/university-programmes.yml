@@ -1,17 +1,21 @@
 name: university-programmes
 
-# Manual for now (a schedule is added after the first reviewed dry run): universities and research institutes (ROR, CC0) -> programme pages open to external applicants
+# Three runs a day (owner 2026-12-19, every field allowed): universities and research institutes (ROR, CC0) -> programme pages open to external applicants
 # (scholarships, fellowships, summer research) -> generated seeds. Commits data/operations/university_scan.json and
 # generated_seeds/uni_<category>.json (append-only); the category workflows read the seeds and decide status
 # and deadlines from each page. The ROR institution list is a cache (actions/cache), never committed.
 on:
+  schedule:
+    # 40 institutions a run take ~60 min (host politeness unchanged), so volume comes from three runs a day,
+    # round-robin over ROR; the three runs share one concurrency group and never overlap.
+    - cron: "51 6,14,22 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Read and report only: write and commit nothing"
         required: false
         type: boolean
-        default: true
+        default: true   # a manual dispatch stays a dry run unless unticked; the schedule (no input) runs live
       countries:
         description: "ROR country codes, scanned round-robin"
         required: false
@@ -39,7 +43,7 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: engine
@@ -86,8 +90,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           TMP=$(mktemp -d)
           cp data/operations/university_scan.json "$TMP/"
-          for c in scholarships fellowships research; do
-            f=data/operations/generated_seeds/uni_$c.json
+          for f in data/operations/generated_seeds/uni_*.json; do
             if [ -f "$f" ]; then cp "$f" "$TMP/"; fi
           done
           for attempt in 1 2 3 4 5; do

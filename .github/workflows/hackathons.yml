@@ -34,11 +34,13 @@ jobs:
     uses: ./.github/workflows/_category.yml
     with:
       category: hackathons
-      timeout: 20
+      timeout: 60  # minutes
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
       generate_seeds: ${{ inputs.generate_seeds || false }}
       d1_max_writes: 1000  # real D1 rows written per run; 4 runs/day = 4,000
-      d1_runs_per_day: 4  # the write ledger caps hackathons at 1,000 x 4 per UTC day
+      d1_runs_per_day: 4  # the write ledger caps hackathons at (per-run budget) x 4 per UTC day
+      turso_max_writes: 3000  # Turso rows written per run; x 4 runs = 12,000 per UTC day
+      turso_ref_max_writes: 5000  # reference docs (programme_ref) per UTC day, Turso rows written
     secrets: inherit

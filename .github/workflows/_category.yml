@@ -22,10 +22,10 @@ on:
         required: true
         type: string
       timeout:
-        description: "Job timeout in minutes"
+        description: "Job timeout in minutes (programme categories: 60)"
         required: false
         type: number
-        default: 25
+        default: 60
       dry_run:
         description: "Run the collector only: no S3 write, no publish, no commit"
         required: false
@@ -47,10 +47,25 @@ on:
         type: boolean
         default: false
       d1_max_writes:
-        description: "D1 write budget per run for this category's opportunities sync, in real rows written (indexes + FTS included). Daily total across all syncs must stay under the 100k free limit (see sweep.yml)."
+        description: "Write budget per run for this category's opportunities sync WHEN ITS DB IS ON D1, in real rows written (indexes + FTS included; only community is on D1). 0 freezes the DB on either store. Daily D1 total must stay under the 100k free limit (see sweep.yml)."
         required: false
         type: number
         default: 3000
+      turso_max_writes:
+        description: "Write budget per run for this category's opportunities sync WHEN ITS DB IS ON TURSO, in Turso rows written (not multiplied by TURSO_BUDGET_MULTIPLIER). The daily cap is this x d1_runs_per_day. 0 = d1_max_writes x TURSO_BUDGET_MULTIPLIER (the old way)."
+        required: false
+        type: number
+        default: 0
+      turso_max_internship_writes:
+        description: "The same for the internships pool (only internship_programmes writes there). 0 = d1_max_internship_writes x TURSO_BUDGET_MULTIPLIER."
+        required: false
+        type: number
+        default: 0
+      turso_ref_max_writes:
+        description: "Write budget per run for this category's reference docs (programme_ref) WHEN ITS DB IS ON TURSO, in Turso rows written, a daily cap per category. 0 = 5,000 x TURSO_BUDGET_MULTIPLIER (the old way)."
+        required: false
+        type: number
+        default: 0
       d1_max_internship_writes:
         description: "D1 write budget per run for the internships DB (its own pool, sync_d1 --max-internship-writes). Only internship_programmes writes there; its rows are a guest beside the board sweep's (sync_d1.home_dbs)."
         required: false
@@ -160,7 +175,7 @@ jobs:
       - name: Generate hub seeds
         if: ${{ inputs.generate_seeds }}
         env:
-          XLAKE_HUB_MAX_PAGES: "400"
+          XLAKE_HUB_MAX_PAGES: "1600"
           XLAKE_HUB_MAX_PAGES_PER_HOST: "40"
         run: |
           mkdir -p data/operations/generated_seeds
@@ -269,10 +284,10 @@ jobs:
           esac
           # Live D1 writes only after the owner turns on the repo variable D1_SYNC_LIVE=true.
           if [ "${{ vars.D1_SYNC_LIVE }}" = "true" ]; then
-            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" $FORCE
+            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --turso-max-writes "${{ inputs.turso_max_writes }}" --turso-max-internship-writes "${{ inputs.turso_max_internship_writes }}" $FORCE
           else
             echo "D1_SYNC_LIVE is not true: plan only"
-            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --dry-run $FORCE
+            python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --turso-max-writes "${{ inputs.turso_max_writes }}" --turso-max-internship-writes "${{ inputs.turso_max_internship_writes }}" --dry-run $FORCE
           fi
 
       # Reference-site programme docs (programme_ref + ref_index in the category's D1 DB:
@@ -295,13 +310,13 @@ jobs:
             *",$CAT,"*|*",all,"*) FORCE="--force" ;;
           esac
           if [ "${{ vars.D1_SYNC_LIVE }}" = "true" ] && [ ! -e data/lake/slugs/.restore_failed ]; then
-            python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" $FORCE
+            python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" --turso-max-writes "${{ inputs.turso_ref_max_writes }}" $FORCE
             if [ -f "data/lake/slugs/$CAT.json" ]; then
               aws s3 cp "data/lake/slugs/$CAT.json" "s3://$AWS_S3_BUCKET/lake/slugs/$CAT.json"
             fi
           else
             echo "D1_SYNC_LIVE is not true (or the slug registry was not restored): plan only"
-            python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" --dry-run $FORCE
+            python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" --turso-max-writes "${{ inputs.turso_ref_max_writes }}" --dry-run $FORCE
           fi
 
       - name: Sync to Cloudflare D1
@@ -319,7 +334,7 @@ jobs:
           case ",$(echo "$XLAKE_RETIRE_FORCE" | tr -d ' ')," in
             *",$CAT,"*|*",all,"*) FORCE="--force" ;;
           esac
-          python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --dry-run $FORCE
+          python3 -u -m pipeline.sync_d1 --shard "$CAT" --max-writes "${{ inputs.d1_max_writes }}" --max-internship-writes "${{ inputs.d1_max_internship_writes }}" --runs-per-day "${{ inputs.d1_runs_per_day }}" --turso-max-writes "${{ inputs.turso_max_writes }}" --turso-max-internship-writes "${{ inputs.turso_max_internship_writes }}" --dry-run $FORCE
 
       - name: Sync reference docs to Cloudflare D1
         if: ${{ !cancelled() && inputs.dry_run && steps.finalize.outcome == 'success' && steps.ref.outputs.is_ref == 'true' }}
@@ -331,7 +346,7 @@ jobs:
           XLAKE_TURSO_DBS: ${{ inputs.turso_dbs || vars.XLAKE_TURSO_DBS }}
           TURSO_BUDGET_MULTIPLIER: ${{ vars.TURSO_BUDGET_MULTIPLIER }}
           TURSO_ACCOUNT_DAILY_CAP: ${{ inputs.turso_daily_cap || vars.TURSO_ACCOUNT_DAILY_CAP }}
-        run: python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" --dry-run
+        run: python3 -u -m pipeline.sync_ref_d1 --shard "$CAT" --turso-max-writes "${{ inputs.turso_ref_max_writes }}" --dry-run
 
       - name: Commit operational files
         if: ${{ !cancelled() && !inputs.dry_run && steps.s3.outcome == 'success' }}

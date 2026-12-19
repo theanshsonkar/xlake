@@ -268,6 +268,23 @@ class BackendsTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {backends.MULTIPLIER_ENV: "-1"}):
             self.assertEqual(backends.scale_budget(1000, backends.TURSO), 3000)
 
+    def test_explicit_turso_budget_ignores_the_multiplier(self):
+        for m in ("3", "7"):
+            with mock.patch.dict(os.environ, {backends.MULTIPLIER_ENV: m}):
+                self.assertEqual(backends.scale_budget(3000, backends.TURSO, turso=15000), 15000)
+        self.assertEqual(backends.scale_budget(3000, backends.D1, turso=15000), 3000)  # D1 never uses it
+        self.assertEqual(backends.scale_budget(0, backends.TURSO, turso=15000), 0)  # 0 still freezes
+        self.assertEqual(backends.scale_budget(3000, backends.TURSO, 3, turso=0), 9000)  # none given
+
+    def test_open_pools_uses_the_explicit_turso_budgets(self):
+        from pipeline import sync_d1
+        st = sync_d1.Stats()
+        sync_d1.open_pools(st, "fellowships", ["main@turso", "internships@turso"], 3000, 2000, True, None, 1,
+                           turso_max_writes=15000, turso_max_internship_writes=0)
+        self.assertEqual(st.budget["main@turso"], 15000)
+        self.assertEqual(st.budget["internships@turso"], 2000 * backends.multiplier_from_env())
+        self.assertEqual(st.budget["main"], 3000)  # the D1 pool keeps the D1 number
+
 
 class RoutingTest(unittest.TestCase):
     ENV = {"CLOUDFLARE_API_TOKEN": "c" * 40, "CLOUDFLARE_ACCOUNT_ID": "a"}

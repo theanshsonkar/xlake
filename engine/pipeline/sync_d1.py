@@ -890,7 +890,8 @@ def refresh_stats(client, st: Stats, db: str, title: str, now: datetime, dry_run
 
 
 def open_pools(st: Stats, shard: str, needed: List[str], max_writes: int, max_internship_writes: int,
-               dry_run: bool, ledger: Optional[write_ledger.Ledger], runs_per_day: int) -> None:
+               dry_run: bool, ledger: Optional[write_ledger.Ledger], runs_per_day: int,
+               turso_max_writes: int = 0, turso_max_internship_writes: int = 0) -> None:
     """One budget pool (and ledger meter) per pool this run may spend: the two D1 pools
     always (the summary line reports them), plus each Turso pool a target DB needs, with
     its per-run budget scaled (core.backends.scale_budget)."""
@@ -898,7 +899,8 @@ def open_pools(st: Stats, shard: str, needed: List[str], max_writes: int, max_in
     for name in names:
         base, _, backend = name.partition("@")
         per_run = max_writes if base == "main" else max_internship_writes
-        st.budget[name] = backends.scale_budget(per_run, backend or backends.D1)
+        turso = turso_max_writes if base == "main" else turso_max_internship_writes
+        st.budget[name] = backends.scale_budget(per_run, backend or backends.D1, turso=turso)
         key = ledger_key(shard, name)
         m = (ledger.meter(key, st.budget[name], runs_per_day) if ledger
              else write_ledger.unmetered(key, st.budget[name]))
@@ -913,8 +915,11 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
          now: Optional[datetime] = None, rows: Optional[List[dict]] = None,
          stats: Optional[Stats] = None, log=print, force: bool = False,
          max_internship_writes: int = DEFAULT_MAX_INTERNSHIP_WRITES,
-         ledger: Optional[write_ledger.Ledger] = None, runs_per_day: int = 1) -> Stats:
-    """max_writes budgets every DB but internships; max_internship_writes budgets the
+         ledger: Optional[write_ledger.Ledger] = None, runs_per_day: int = 1,
+         turso_max_writes: int = 0, turso_max_internship_writes: int = 0) -> Stats:
+    """``turso_max_writes`` / ``turso_max_internship_writes``: explicit per-run budgets for the
+    main / internships pools of a DB on Turso, in Turso rows written (0: max_writes x the multiplier).
+    max_writes budgets every DB but internships; max_internship_writes budgets the
     internships DB alone (see budget_pool). With a ``ledger`` each pool's budget is also a
     daily cap (x ``runs_per_day``) under the account cap (core.write_ledger)."""
     st = stats or Stats()
@@ -946,7 +951,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     else:
         targets += [db for db in home_dbs(shard) if db not in targets]
     open_pools(st, shard, [budget_pool(db, backends.of(client, db_title(db))) for db in targets],
-               max_writes, max_internship_writes, dry_run, ledger, runs_per_day)
+               max_writes, max_internship_writes, dry_run, ledger, runs_per_day,
+               turso_max_writes, turso_max_internship_writes)
     if not any(routed[n] for n in targets):
         log("d1 sync %s: shard serves 0 rows, treating as failed read; nothing synced" % shard)
         return st
@@ -1068,6 +1074,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--max-internship-writes", type=int, default=None,
                     help="write budget for the internships DB (default: env D1_MAX_INTERNSHIP_WRITES, else %d)"
                     % DEFAULT_MAX_INTERNSHIP_WRITES)
+    ap.add_argument("--turso-max-writes", type=int, default=0,
+                    help="per-run budget, in Turso rows written, of a DB on Turso (main pool); 0 = --max-writes x "
+                    "TURSO_BUDGET_MULTIPLIER. D1 DBs always use --max-writes")
+    ap.add_argument("--turso-max-internship-writes", type=int, default=0,
+                    help="the same for the internships pool (0 = --max-internship-writes x the multiplier)")
     # Kept so old manual commands still parse: the removal guard decides per row now (no-op).
     ap.add_argument("--cleanup", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--force", action="store_true",
@@ -1099,7 +1110,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         sync(a.shard, client, a.dry_run, a.max_writes, stats=st, force=a.force,
              max_internship_writes=a.max_internship_writes, ledger=ledger_from_args(a, client),
-             runs_per_day=a.runs_per_day)
+             runs_per_day=a.runs_per_day, turso_max_writes=a.turso_max_writes,
+             turso_max_internship_writes=a.turso_max_internship_writes)
     except Exception as e:  # never fail the leg
         print("::warning::d1 sync %s aborted: %s" % (a.shard, e))
     print(st.line(a.shard))
