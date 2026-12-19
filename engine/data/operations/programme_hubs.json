@@ -622,8 +622,7 @@
     "name": [
       "h1",
       "link"
-    ],
-    "enabled": false
+    ]
   },
   {
     "id": "nrao-student-programmes",
@@ -986,6 +985,103 @@
       "h1",
       "title"
     ]
+  },
+  {
+    "id": "rri-careers",
+    "organiser": "Raman Research Institute",
+    "category": "research",
+    "route": "by_name",
+    "region": "India",
+    "brand": "RRI",
+    "listing": {
+      "urls": [
+        "https://www.rri.res.in/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.rri\\.res\\.in)?/careers/(?:visiting-students|post-doctoral-fellowships))\"",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "university": false
+  },
+  {
+    "id": "icts-academic",
+    "organiser": "International Centre for Theoretical Sciences (ICTS-TIFR)",
+    "category": "research",
+    "route": "by_name",
+    "region": "India",
+    "brand": "ICTS",
+    "listing": {
+      "urls": [
+        "https://www.icts.res.in/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.icts\\.res\\.in)?/(?:academic/[a-z0-9-]+|summer-courses))\"",
+    "name": [
+      "title",
+      "h1"
+    ],
+    "university": false
+  },
+  {
+    "id": "embo-funding",
+    "organiser": "EMBO",
+    "category": "fellowships",
+    "route": "by_name",
+    "region": "Europe",
+    "brand": "EMBO",
+    "listing": {
+      "urls": [
+        "https://www.embo.org/funding/fellowships-grants-and-career-support/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.embo\\.org)?/funding/(?:fellowships-grants-and-career-support/[a-z0-9-]+|lecture-travel-and-childcare-grants/travel-grants)/)\"",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "url_skip": "installation-grants"
+  },
+  {
+    "id": "riken-programs",
+    "organiser": "RIKEN",
+    "category": "fellowships",
+    "route": "by_name",
+    "region": "Global",
+    "brand": "RIKEN",
+    "listing": {
+      "urls": [
+        "https://www.riken.jp/en/careers/programs/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.riken\\.jp)?/en/careers/programs/[a-z_]+/index\\.html)\"",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "url_skip": "riken_ecl|hakubi|/ref/"
+  },
+  {
+    "id": "ista-education",
+    "organiser": "Institute of Science and Technology Austria (ISTA)",
+    "category": "research",
+    "route": "by_name",
+    "region": "Europe",
+    "brand": "ISTA",
+    "listing": {
+      "urls": [
+        "https://ist.ac.at/en/education/"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://ist\\.ac\\.at)?/en/education/(?:internship-and-scholarship|postdocs/[a-z0-9-]+)/)\"",
+    "name": [
+      "title",
+      "h1"
+    ],
+    "university": false,
+    "enabled": false,
+    "note": "Disabled 2026-12-19: pages are named \"ISTA\" rather than the programme name."
   },
   {
     "id": "500-global-programs",
