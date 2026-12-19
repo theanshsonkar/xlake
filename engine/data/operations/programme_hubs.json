@@ -583,8 +583,7 @@
       "h1",
       "title"
     ],
-    "route": "by_name",
-    "enabled": false
+    "route": "by_name"
   },
   {
     "id": "janelia-training",
@@ -603,7 +602,8 @@
       "title"
     ],
     "route": "by_name",
-    "enabled": false
+    "enabled": false,
+    "note": "Kept disabled 2026-12-19: the summer link now redirects to the HHMI Cech fellows page and joint graduate programmes are degrees; 1 useful seed."
   },
   {
     "id": "jncasr-short-term",
@@ -642,99 +642,173 @@
       "link"
     ],
     "route": "by_name",
-    "enabled": false
+    "enabled": false,
+    "note": "Kept disabled 2026-12-19: none of the 4 programme pages carries an apply signal."
   },
   {
-    "id": "fulbright-us-student",
-    "organiser": "Fulbright U.S. Student Program",
-    "category": "fellowships",
+    "id": "nih-training",
+    "organiser": "National Institutes of Health (NIH) Office of Intramural Training & Education",
+    "category": "research",
+    "route": "by_name",
     "region": "US",
-    "listing": {
-      "urls": [
-        "https://us.fulbrightonline.org/countries/east-asia-pacific",
-        "https://us.fulbrightonline.org/countries/europe-and-eurasia",
-        "https://us.fulbrightonline.org/countries/middle-east-and-north-africa",
-        "https://us.fulbrightonline.org/countries/south-and-central-asia",
-        "https://us.fulbrightonline.org/countries/sub-saharan-africa",
-        "https://us.fulbrightonline.org/countries/western-hemisphere"
-      ],
-      "index": "href=\"(?P<url>(?:https://us\\.fulbrightonline\\.org)?/countries/[a-z-]+/[a-z-]+)\""
-    },
-    "link": "href=\"(?P<url>(?:https://us\\.fulbrightonline\\.org)?/countries/[a-z-]+/[a-z-]+/\\d+)\"",
-    "brand": "Fulbright U.S. Student Program",
-    "region_from_name": false,
-    "name": [
-      "title",
-      "h1"
-    ]
-  },
-  {
-    "id": "humboldt-programmes",
-    "organiser": "Alexander von Humboldt Foundation",
-    "category": "fellowships",
-    "region": "Europe",
-    "listing": {
-      "urls": [
-        "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/programmes-a-to-z"
-      ]
-    },
-    "link": "href=\"(?P<url>(?:https://www\\.humboldt-foundation\\.de)?/en/apply/sponsorship-programmes/[a-z0-9-]+)\"",
-    "url_skip": "/(?:programmes-a-to-z|programme-search|[a-z0-9-]*-award|[a-z0-9-]*professorship|frontiers-of-research-symposia|henriette-herz-scouting-programme|philipp-schwartz-initiative)$",
-    "brand": "Humboldt",
-    "name": [
-      "h1",
-      "title"
-    ]
-  },
-  {
-    "id": "nih-individual-fellowships",
-    "organiser": "National Institutes of Health",
-    "category": "fellowships",
-    "region": "US",
-    "listing": {
-      "urls": [
-        "https://grants.nih.gov/funding/funding-categories/research-training-and-career-development/individual-fellowships"
-      ]
-    },
-    "link": "href=\"(?P<url>(?:https://grants\\.nih\\.gov)?/funding/activity-codes/(?:F\\d\\d|FM1|R36|K99|K00))\"",
-    "url_skip": "/F33$",
     "brand": "NIH",
-    "name": [
-      "h1",
-      "title",
-      "link"
-    ]
-  },
-  {
-    "id": "dfg-individual",
-    "organiser": "Deutsche Forschungsgemeinschaft (DFG)",
-    "category": "fellowships",
-    "region": "Europe",
     "listing": {
       "urls": [
-        "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual"
+        "https://www.training.nih.gov/research-training/pb/",
+        "https://www.training.nih.gov/research-training/"
       ]
     },
-    "link": "href=\"(?P<url>/en/research-funding/funding-opportunities/programmes/individual/[a-z0-9-]+)\"",
-    "url_skip": "/(?:research-grants|scientific-networks|reinhart-koselleck-projects|clinical-trials|project-academy|heisenberg)$",
-    "brand": "DFG",
+    "link": "href=\"(?P<url>(?:https://www\\.training\\.nih\\.gov)?/research-training/(?:pb|grads|pd)/[a-z0-9_-]+/)\"",
     "name": [
       "h1",
       "title"
     ]
   },
   {
-    "id": "snsf-careers",
-    "organiser": "Swiss National Science Foundation",
-    "category": "fellowships",
-    "region": "Europe",
+    "id": "broad-students",
+    "organiser": "Broad Institute of MIT and Harvard",
+    "category": "research",
+    "route": "by_name",
+    "region": "US",
+    "brand": "Broad",
     "listing": {
       "urls": [
-        "https://www.snf.ch/en/zlU8StueXhcnxfaQ/page/funding/early-career-researchers"
+        "https://www.broadinstitute.org/for-students"
       ]
     },
-    "link": "href=\"(?P<url>(?:https://www\\.snf\\.ch)?/en/[A-Za-z0-9]+/funding/careers/[a-z0-9-]+)\"",
-    "brand": "SNSF",
+    "link": "href=\"(?P<url>(?:https://www\\.broadinstitute\\.org)?/node/\\d+)\"",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "university": false
+  },
+  {
+    "id": "jkcf-scholarships",
+    "organiser": "Jack Kent Cooke Foundation",
+    "category": "scholarships",
+    "region": "US",
+    "brand": "Cooke",
+    "listing": {
+      "urls": [
+        "https://www.jkcf.org/our-scholarships/"
+      ]
+    },
+    "link": "href=\"(?P<url>https://www\\.jkcf\\.org/our-scholarships/[a-z0-9-]+/)\"",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "asme-scholarships",
+    "organiser": "ASME (American Society of Mechanical Engineers)",
+    "category": "scholarships",
+    "region": "US",
+    "brand": "ASME",
+    "listing": {
+      "urls": [
+        "https://www.asme.org/asme-programs/engineering-scholarships"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.asme\\.org)?/ASME-Programs/Students-and-Faculty/scholarships/[A-Za-z0-9-]+)\"",
+    "url_skip": "Awardees|Informational|Parent-Night|Volunteer|/scholarships/Scholarships$",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "cshl-education",
+    "organiser": "Cold Spring Harbor Laboratory",
+    "category": "research",
+    "route": "by_name",
+    "region": "US",
+    "brand": "CSHL",
+    "listing": {
+      "urls": [
+        "https://www.cshl.edu/education/"
+      ]
+    },
+    "link": "href=\"(?P<url>https://www\\.cshl\\.edu/education/(?:undergraduate-research-program|prep|science-technology-and-research-scholars-program|center-for-humanities/grants-fellowships/[a-z0-9-]+)/)\"",
+    "url_skip": "alumni|artist-in-residence|research-opportunity|research-travel-grants",
+    "name": [
+      "h1",
+      "title"
+    ],
+    "university": false
+  },
+  {
+    "id": "jax-students",
+    "organiser": "The Jackson Laboratory",
+    "category": "research",
+    "route": "by_name",
+    "region": "US",
+    "brand": "JAX",
+    "listing": {
+      "urls": [
+        "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.jax\\.org)?/education-and-learning/high-school-students-and-undergraduates/[a-z0-9-]+)\"",
+    "url_skip": "teaching-the-genome|virtual-open-house",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "stjude-training",
+    "organiser": "St. Jude Children's Research Hospital",
+    "category": "research",
+    "route": "by_name",
+    "region": "US",
+    "brand": "St. Jude",
+    "listing": {
+      "urls": [
+        "https://www.stjude.org/education-training.html"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.stjude\\.org)?/education-training/(?:research-training|pre-college|professional-development)/[a-z0-9/-]+\\.html)\"",
+    "url_skip": "k-8|postdoctoral|graduate\\.html|undergraduate\\.html",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "onr-education",
+    "organiser": "Office of Naval Research (ONR)",
+    "category": "research",
+    "route": "by_name",
+    "region": "US",
+    "brand": "ONR",
+    "listing": {
+      "urls": [
+        "https://www.onr.navy.mil/education-outreach/undergraduate-graduate",
+        "https://www.onr.navy.mil/education-outreach/k-12-programs"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.onr\\.navy\\.mil)?/education-outreach/(?:undergraduate-graduate|k-12-programs)/[a-z0-9-]+)\"",
+    "name": [
+      "h1",
+      "title"
+    ]
+  },
+  {
+    "id": "usgs-students",
+    "organiser": "U.S. Geological Survey (USGS)",
+    "category": "research",
+    "route": "by_name",
+    "region": "US",
+    "brand": "USGS",
+    "listing": {
+      "urls": [
+        "https://www.usgs.gov/youth-and-education-in-science/college-and-grad-students"
+      ]
+    },
+    "link": "href=\"(?P<url>(?:https://www\\.usgs\\.gov)?/youth-and-education-in-science/[a-z0-9-]+)\"",
+    "url_skip": "college-and-grad-students$|postdoc-opportunities|/about$|/connect$|/multimedia$|/news$|/partners$|/public-outreach$|/teachers-learners-and-kids$",
     "name": [
       "h1",
       "title"
