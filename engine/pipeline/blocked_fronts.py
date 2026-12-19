@@ -77,7 +77,8 @@ def row_domains(rows: List[Dict]) -> Dict[Tuple[str, str], str]:
 
 _SUFFIX = re.compile(r"[\s,]+(?:inc\.?|incorporated|corp\.?|corporation|co\.?|company|ltd\.?|limited|llc|"
                      r"plc|l\.?p\.?|n\.?v\.?|s\.?a\.?|ag|gmbh|holdings?|group)\.?$", re.I)
-MAX_TITLES = 4
+MAX_TITLES = 6
+_PAREN = re.compile(r"\s*\([^)]*\)\s*$")
 
 
 def name_key(company: str) -> str:
@@ -95,9 +96,10 @@ def title_variants(company: str) -> List[str]:
     name = re.sub(r"\s+", " ", (company or "").strip())
     if not name:
         return []
-    base = _SUFFIX.sub("", name).strip(" ,") or name
+    unparen = _PAREN.sub("", name).strip() or name           # "Jones Lang LaSalle (JLL)"
+    base = _SUFFIX.sub("", unparen).strip(" ,") or unparen
     out = [name]
-    for t in (base, base + " (company)", base + " Inc.", base + " Corporation"):
+    for t in (unparen, base, base + " (company)", base + " Inc.", base + " Corporation", base + " Group"):
         if t not in out:
             out.append(t)
     return out[:MAX_TITLES]
@@ -139,6 +141,7 @@ def find_domains(todo: List[Dict], from_rows: Dict[Tuple[str, str], str],
                  ) -> Dict[Tuple[str, str], Tuple[str, str]]:
     """Employer domain per board, from the first source that has one (module doc order)."""
     domains: Dict[Tuple[str, str], Tuple[str, str]] = {}
+    asked: Dict[str, Tuple[Optional[str], str]] = {}     # Wikipedia answers by name key
     for e in todo:
         board = (e["platform"], e["token"])
         key = name_key(e.get("company") or "")
@@ -149,7 +152,9 @@ def find_domains(todo: List[Dict], from_rows: Dict[Tuple[str, str], str],
         elif key in by_name:
             domains[board] = by_name[key]
         else:
-            dom, ev = wiki_domain(e.get("company") or "", fetch)
+            if key not in asked:        # one article read per company (two boards, one name)
+                asked[key] = wiki_domain(e.get("company") or "", fetch)
+            dom, ev = asked[key]
             if dom:
                 domains[board] = (dom, ev)
     return domains
