@@ -26,6 +26,7 @@ from categories.research import harvest as research_harvest
 from categories.open_source import harvest as open_source_harvest
 from categories.startup_founder import harvest as startup_harvest
 from core import audience, org_names
+from core import university_programmes as university
 
 try:
     from categories.fellowships import fellowships as fellowships_category
@@ -45,6 +46,21 @@ except ImportError:  # pragma: no cover - supports package-root imports
     from engine.categories.startup_founder import programmes as startup_founder_category
 
 DIRECTORY_CATEGORIES = frozenset(("fellowships", "scholarships", "grants"))
+# Categories fed by official multi-programme list pages: a university fellowship office's list of external awards,
+# a graduate school's fellowship database, an undergraduate research office's list of summer programmes. Such a page
+# names hundreds of programmes, each linked to its funder's own page, so these categories read every link of a hub
+# and keep every seed of a run (2026-12-19; before, 25 links per hub and 300 seeds per run made the first 25 links
+# of each list, the same every day, the whole yield). Each seed's own page still decides at read time.
+WIDE_LIST_CATEGORIES = frozenset(("fellowships", "scholarships", "grants", "research"))
+WIDE_LIST_LINKS_PER_HUB = 400
+WIDE_LIST_SEEDS_PER_RUN = 1500
+
+
+def run_limits(category: str, per_hub_cap: int = 25) -> Tuple[int, int]:
+    """(links read per hub, seeds kept per run) of one category's hub run."""
+    if category in WIDE_LIST_CATEGORIES:
+        return WIDE_LIST_LINKS_PER_HUB, WIDE_LIST_SEEDS_PER_RUN
+    return per_hub_cap, 200
 DIRECTORY_TERMS = re.compile(
     r"(?:research|reu|fellowship|internship|undergraduate[\\s_-]*research|"
     r"scholarship|grant|award|program(?:me)?s?)",
@@ -585,6 +601,40 @@ def admit_candidate(
     if not any(signal in visible.casefold() for signal in _ADMISSION_APPLICATION_SIGNALS):
         return False, "no_application_signal", ""
     return True, "admitted", return_name
+
+
+def university_audience_reason(html: str, url: str, category: str) -> str:
+    """Why a directory seed on a university host (``university.is_academic``) is not served, or "". A list of
+    external awards that links another university's page mostly links that university's own funding: the shared
+    university audience rule (the programme hubs' and the Common Crawl discovery's) reads the page, and for
+    scholarships and fellowships it must name an external audience with no internal cue."""
+    if not university.is_academic(url) or category not in university.AUDIENCE_CATEGORIES:
+        return ""
+    host = (urlparse.urlsplit(url).hostname or "").lower()
+    kind, _quote = university.audience(university.parse_page(html or "")["main"], host)
+    return "audience_" + kind if university.audience_vetoes(kind, category) else ""
+
+
+def university_audience_gate(category: str, seeds: List[Dict], fetcher) -> Tuple[List[Dict], Dict[str, int]]:
+    """The seeds a directory run keeps after ``university_audience_reason``: a seed on a university host is read
+    once (the hub fetcher: robots, caps, per-host pacing) and kept only when its page names an external audience.
+    A failed or blocked read keeps nothing this run and decides nothing (an earlier seed stays in the registry)."""
+    kept: List[Dict] = []
+    reasons: Dict[str, int] = {}
+    for seed in seeds:
+        url = str(seed.get("official_url") or "")
+        if not university.is_academic(url) or category not in university.AUDIENCE_CATEGORIES:
+            kept.append(seed)
+            continue
+        result = fetcher.fetch(url, {"Accept": "text/html"})
+        status, _final, body, _error = _fetch_parts(result)
+        why = "university_page_unread" if (getattr(result, "state", "live") != "live" or status != 200 or not body) \
+            else university_audience_reason(body, url, category)
+        if why:
+            reasons[why] = reasons.get(why, 0) + 1
+            continue
+        kept.append(seed)
+    return kept, reasons
 
 
 def page_tech_signal(html: str, category: str, name: str) -> bool:
@@ -1266,17 +1316,19 @@ def generate(
     discovered, states, reasons, counts, failures, blocks = research_harvest.discover_candidates(
         hubs, client, candidate_terms=terms, authoritative_same_origin=authoritative
     )
+    links_per_hub, max_total = run_limits(category, per_hub_cap)
     capped = _capped_candidates(
-        discovered, hubs,
-        400 if category == "fellowships" else per_hub_cap,
-        github_cap=400 if category == "fellowships" else None,
+        discovered, hubs, links_per_hub,
+        github_cap=links_per_hub if category in WIDE_LIST_CATEGORIES else None,
     )
-    max_total = 300 if category in DIRECTORY_CATEGORIES else 200
     candidate_dicts = _candidate_dicts(capped, hubs)
     seeds = candidates_to_seeds(
         category, candidate_dicts, existing_seeds,
         max_total=max_total,
     )
+    seeds, university_reasons = university_audience_gate(category, seeds, client)
+    for reason, count in university_reasons.items():
+        LAST_SEED_GATE_REJECTIONS[reason] = LAST_SEED_GATE_REJECTIONS.get(reason, 0) + count
     seed_urls = {seed.get("official_url") for seed in seeds}
     hub_seed_counts = {str(hub["hub_id"]): 0 for hub in hubs}
     for candidate in candidate_dicts:

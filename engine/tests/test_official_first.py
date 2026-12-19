@@ -38,6 +38,12 @@ class HostRuleTests(unittest.TestCase):
                   "https://in.indeed.com/viewjob?jk=1", "https://WWW.LinkedIn.com/jobs/1", "unstop.com/x"):
             self.assertTrue(A.is_aggregator_url(u), u)
 
+    def test_scholarship_search_directories_are_aggregators(self):
+        for u in ("https://www.petersons.com/scholarship/x-111_1.aspx", "https://www.collegescholarships.com/x",
+                  "https://www.grantforward.com/index", "https://oedb.org/ilibrarian/fellowships",
+                  "https://www.careeronestop.org/toolkit/training/find-scholarships.aspx"):
+            self.assertTrue(A.is_aggregator_url(u), u)
+
     def test_ats_and_official_hosts_are_not_aggregators(self):
         for u in ("https://boards.greenhouse.io/acme/jobs/1", "https://job-boards.greenhouse.io/acme/jobs/1",
                   "https://jobs.lever.co/acme/1", "https://jobs.ashbyhq.com/acme/1",

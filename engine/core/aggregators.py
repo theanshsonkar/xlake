@@ -49,6 +49,15 @@ AGGREGATOR_HOSTS: Tuple[str, ...] = (
     "fastweb.com", "scholarships.com", "studyportals.com", "scholarshipportal.com", "youthop.com",
     "opportunitiesforafricans.com", "afterschoolafrica.com", "chegg.com", "careers360.com",
     "shiksha.com", "collegedunia.com",
+    # US scholarship and grant search directories (linked from university fellowship offices' lists, 2026-12-19)
+    "petersons.com", "collegescholarships.com", "collegescholarships.org", "grantforward.com", "oedb.org",
+    "scholarship4study.com", "usascholarships.com", "careeronestop.org", "internationalscholarships.com",
+    "iefa.org", "scholarshipowl.com", "goingmerry.com", "cappex.com", "bestcolleges.com", "affordablecolleges.com",
+    "study.com", "supercollege.com", "collegexpress.com", "goodcall.com", "thebestcolleges.org", "onlinecolleges.net",
+    "onlinecolleges.me", "nursejournal.org", "socialworkdegreeguide.com", "teachingdegree.org", "free-4u.com",
+    "fatomei.com", "studentawardsearch.com", "collegeview.com", "college-scholarships.com", "princetonreview.com",
+    "collegeeducated.com", "globalscholarships.com", "accessscholarships.com", "scholarshipsandgrants.us",
+    "campusreel.org",
     # a third-party directory of Chinese Government Scholarship posts, not the China Scholarship Council (csc.edu.cn)
     "chinesescholarshipcouncil.com",
     # EU cascade-funding and open-call platforms (a call listed only here has no organiser page of its own)

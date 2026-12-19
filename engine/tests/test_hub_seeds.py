@@ -554,6 +554,65 @@ class HubSeedsTests(unittest.TestCase):
         self.assertIsNone(research_terms.search("grant award scholarship"))
         self.assertIsNotNone(directory_terms.search("grant award scholarship program"))
 
+    def test_wide_list_categories_read_every_link_of_a_hub_and_keep_every_seed(self):
+        from categories import hub_seeds as module
+        for category in ("fellowships", "scholarships", "grants", "research"):
+            with self.subTest(category=category):
+                self.assertEqual(module.run_limits(category), (400, 1500))
+        for category in ("startup_founder", "community", "open_source"):
+            with self.subTest(category=category):
+                self.assertEqual(module.run_limits(category), (25, 200))
+
+    def test_wide_list_hub_yields_more_than_25_seeds_in_one_run(self):
+        hubs = [{"hub_id": "office", "url": "https://fellowships.university.example/list",
+                 "category": "scholarships", "type": "hub", "added_at": "2026-12-19T00:00:00Z"}]
+        found = [Candidate(
+            "https://funder{}.example/scholarship".format(index),
+            {"office": ("https://fellowships.university.example/list", "Funder {} Scholarship".format(index))},
+        ) for index in range(60)]
+        with tempfile.TemporaryDirectory() as directory:
+            hubs_path = Path(directory) / "hubs.json"
+            hubs_path.write_text(json.dumps(hubs), encoding="utf-8")
+            with patch.object(research_harvest, "discover_candidates",
+                              return_value=(found, {"office": "processed"}, {"office": "ok"}, {"office": 60}, 0, 0)):
+                seeds = generate("scholarships", hubs_path, [], out_path=Path(directory) / "out.json")
+        self.assertEqual(len(seeds), 60)
+        self.assertTrue(all(seed["official_url"].startswith("https://funder") for seed in seeds))
+
+    def test_university_host_directory_seed_needs_an_external_audience(self):
+        from categories import hub_seeds as module
+
+        class Reader:
+            def __init__(self, pages):
+                self.pages, self.read = pages, []
+
+            def fetch(self, url, headers=None):
+                self.read.append(url)
+                body = self.pages.get(url)
+                if body is None:
+                    return FetchResult("failed", status=None, final_url=url, body="", reason="URLError")
+                return FetchResult("live", status=200, final_url=url, body=body)
+
+        external = "https://grad.other.edu/funding/visiting-fellowship"
+        internal = "https://grad.other.edu/funding/dean-fellowship"
+        silent = "https://research.other.edu/funding/summer-fellowship"
+        unread = "https://www.other.edu/funding/travel-fellowship"
+        funder = "https://www.funder.org/fellowship"
+        reader = Reader({
+            external: "<main><h1>Visiting Fellowship</h1><p>Open to applicants from any university. Apply by March 1.</p></main>",
+            internal: "<main><h1>Dean Fellowship</h1><p>Open to currently enrolled students only. Apply by March 1.</p></main>",
+            silent: "<main><h1>Summer Fellowship</h1><p>Apply by March 1.</p></main>",
+        })
+        seeds = [{"official_url": url} for url in (external, internal, silent, unread, funder)]
+        kept, reasons = module.university_audience_gate("fellowships", seeds, reader)
+        self.assertEqual([seed["official_url"] for seed in kept], [external, funder])
+        self.assertEqual(reasons, {"audience_internal": 1, "audience_unknown": 1, "university_page_unread": 1})
+        self.assertNotIn(funder, reader.read)
+        # Research programmes on university hosts are what research lists link: no page read, all kept.
+        kept, reasons = module.university_audience_gate("research", seeds, Reader({}))
+        self.assertEqual(len(kept), 5)
+        self.assertEqual(reasons, {})
+
     def test_github_hub_cap_is_150_and_other_hub_cap_is_25(self):
         def candidates(hub_id):
             return [Candidate(
