@@ -27,6 +27,8 @@ from categories.open_source import harvest as open_source_harvest
 from categories.startup_founder import harvest as startup_harvest
 from core import audience, org_names
 from core import university_programmes as university
+from core import cc_discovery as programme_words
+from core import list_leads as list_leads_core
 
 try:
     from categories.fellowships import fellowships as fellowships_category
@@ -61,6 +63,42 @@ def run_limits(category: str, per_hub_cap: int = 25) -> Tuple[int, int]:
     if category in WIDE_LIST_CATEGORIES:
         return WIDE_LIST_LINKS_PER_HUB, WIDE_LIST_SEEDS_PER_RUN
     return per_hub_cap, 200
+
+
+# A fellowship office's list names scholarships and summer research programmes too, and a scholarship list names
+# fellowships: a seed of these lists takes the kind its own name names (``core.cc_discovery.route_words``, the one
+# programme-word rule the programme hubs use), else the list's category. Research lists keep their seeds ("Summer
+# Research Fellowship" is a research programme).
+ROUTED_FROM = frozenset(("fellowships", "scholarships", "grants"))
+ROUTE_TARGETS = frozenset(("research", "fellowships", "scholarships"))
+
+
+def kind_of(category: str, name: str) -> str:
+    """The category a directory seed named ``name`` belongs to when found on a ``category`` list."""
+    if category not in ROUTED_FROM:
+        return category
+    named = programme_words.route_words(list_leads_core.slug(name or "", 400))
+    return named if named in ROUTE_TARGETS else category
+
+
+def recategorised(seed: Dict, source: str, target: str) -> Dict:
+    """The seed with ids of ``target`` (``hub-<category>-...`` / ``<category>-hub-...``)."""
+    moved = dict(seed)
+    for field, old, new in (("source_id", "hub-{}-".format(source), "hub-{}-".format(target)),
+                            ("programme_id", "{}-hub-".format(source), "{}-hub-".format(target))):
+        value = str(moved.get(field) or "")
+        if value.startswith(old):
+            moved[field] = new + value[len(old):]
+    return moved
+
+
+def split_by_kind(category: str, seeds: Iterable[Dict]) -> Dict[str, List[Dict]]:
+    """A run's seeds per category (``kind_of``), the run's own category first."""
+    out: Dict[str, List[Dict]] = {category: []}
+    for seed in seeds:
+        target = kind_of(category, str(seed.get("programme_name") or ""))
+        out.setdefault(target, []).append(seed if target == category else recategorised(seed, category, target))
+    return out
 DIRECTORY_TERMS = re.compile(
     r"(?:research|reu|fellowship|internship|undergraduate[\\s_-]*research|"
     r"scholarship|grant|award|program(?:me)?s?)",
@@ -1169,8 +1207,11 @@ def merge_generated_seeds(
     admitted: Optional[int] = None,
     successful_fetches: int = 1,
     now: Optional[object] = None,
+    moved_out: Optional[Set[str]] = None,
 ) -> Tuple[List[Dict], Dict[str, object]]:
-    """Merge this run's seeds into the category's durable generated registry."""
+    """Merge this run's seeds into the category's durable generated registry. ``moved_out``: seed keys this run
+    found as another category's programme (``split_by_kind``); an older seed of this category on such a page is
+    dropped, so one page is never a seed of two categories."""
     run_at = _run_timestamp(now)
     destination = Path(destination)
     existing: List[Dict] = []
@@ -1193,6 +1234,9 @@ def merge_generated_seeds(
     produced_entries = _dedupe_seed_entries(
         category, produced, merge_drop_reasons, merge_filter=True,
     )
+    moved_out = {key for key in (moved_out or ()) if key}
+    moved_count = sum(1 for entry in existing_entries if _seed_key(entry) in moved_out)
+    existing_entries = [entry for entry in existing_entries if _seed_key(entry) not in moved_out]
     existing_by_url = {_seed_key(entry): entry for entry in existing_entries}
     merged: Dict[str, Dict] = {}
     matched_existing: Set[str] = set()
@@ -1277,6 +1321,7 @@ def merge_generated_seeds(
         "kept": kept_count,
         "expired": expired_count,
         "dead_skipped": len(suppressed),
+        "moved_out": moved_count,
         "merge_dropped": sum(merge_drop_reasons.values()),
         "merge_drop_reasons": merge_drop_reasons,
         "total": len(ordered),
@@ -1326,10 +1371,17 @@ def generate(
         category, candidate_dicts, existing_seeds,
         max_total=max_total,
     )
-    seeds, university_reasons = university_audience_gate(category, seeds, client)
-    for reason, count in university_reasons.items():
-        LAST_SEED_GATE_REJECTIONS[reason] = LAST_SEED_GATE_REJECTIONS.get(reason, 0) + count
+    by_kind = split_by_kind(category, seeds)
+    for kind in list(by_kind):
+        by_kind[kind], university_reasons = university_audience_gate(kind, by_kind[kind], client)
+        for reason, count in university_reasons.items():
+            LAST_SEED_GATE_REJECTIONS[reason] = LAST_SEED_GATE_REJECTIONS.get(reason, 0) + count
+    seeds = by_kind.pop(category)
+    moved = {kind: items for kind, items in by_kind.items() if items}
+    for kind, items in moved.items():
+        LAST_SEED_GATE_REJECTIONS["routed_" + kind] = LAST_SEED_GATE_REJECTIONS.get("routed_" + kind, 0) + len(items)
     seed_urls = {seed.get("official_url") for seed in seeds}
+    seed_urls.update(seed.get("official_url") for items in moved.values() for seed in items)
     hub_seed_counts = {str(hub["hub_id"]): 0 for hub in hubs}
     for candidate in candidate_dicts:
         if candidate.get("official_url") not in seed_urls:
@@ -1385,8 +1437,14 @@ def generate(
         raw_links=len(discovered),
         admitted=len(seeds),
         successful_fetches=successful_pages,
+        moved_out={_seed_key(seed) for items in moved.values() for seed in items},
     )
     LAST_GENERATE_STATS.update(merge_stats)
+    for kind, items in sorted(moved.items()):
+        merge_generated_seeds(
+            kind, items, destination.with_name(kind + ".json"),
+            raw_links=len(items), admitted=len(items), successful_fetches=0,
+        )
     if routed_research:
         merge_generated_seeds(
             "research", routed_research, destination.with_name("research.json"),

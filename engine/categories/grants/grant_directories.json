@@ -158,5 +158,29 @@
     "type": "hub",
     "authoritative": false,
     "added_at": "2026-10-10T00:00:00Z"
+  },
+  {
+    "hub_id": "yueyuel-awesome-grants-directory",
+    "url": "https://raw.githubusercontent.com/yueyuel/awesome-grants/main/data/directory.md",
+    "category": "grants",
+    "type": "hub",
+    "authoritative": false,
+    "added_at": "2026-12-19T00:00:00Z"
+  },
+  {
+    "hub_id": "yueyuel-awesome-grants-readme",
+    "url": "https://raw.githubusercontent.com/yueyuel/awesome-grants/main/README.md",
+    "category": "grants",
+    "type": "hub",
+    "authoritative": false,
+    "added_at": "2026-12-19T00:00:00Z"
+  },
+  {
+    "hub_id": "sdnvx-open-funding-readme",
+    "url": "https://raw.githubusercontent.com/sdnvx/open-funding/main/README.md",
+    "category": "grants",
+    "type": "hub",
+    "authoritative": false,
+    "added_at": "2026-12-19T00:00:00Z"
   }
 ]

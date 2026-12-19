@@ -613,6 +613,45 @@ class HubSeedsTests(unittest.TestCase):
         self.assertEqual(len(kept), 5)
         self.assertEqual(reasons, {})
 
+    def test_directory_seed_takes_the_kind_its_name_names(self):
+        from categories import hub_seeds as module
+        self.assertEqual(module.kind_of("fellowships", "Critical Language Scholarship"), "scholarships")
+        self.assertEqual(module.kind_of("fellowships", "Mayo Clinic Summer Undergraduate Research Fellowship"), "research")
+        self.assertEqual(module.kind_of("fellowships", "Hertz Fellowship"), "fellowships")
+        self.assertEqual(module.kind_of("fellowships", "Boren Awards"), "fellowships")
+        self.assertEqual(module.kind_of("scholarships", "Ford Foundation Dissertation Fellowship"), "fellowships")
+        self.assertEqual(module.kind_of("grants", "Wenner-Gren Dissertation Fieldwork Grant"), "grants")
+        self.assertEqual(module.kind_of("grants", "Newcombe Doctoral Dissertation Fellowship"), "fellowships")
+        # Research lists keep their seeds; community and internship words never move a seed.
+        self.assertEqual(module.kind_of("research", "Summer Research Fellowship"), "research")
+        self.assertEqual(module.kind_of("research", "Amgen Scholarship"), "research")
+        self.assertEqual(module.kind_of("fellowships", "Student Ambassador Program"), "fellowships")
+        moved = module.recategorised({"source_id": "hub-fellowships-x-1", "programme_id": "fellowships-hub-x-1",
+                                      "programme_name": "A Scholarship"}, "fellowships", "scholarships")
+        self.assertEqual((moved["source_id"], moved["programme_id"]), ("hub-scholarships-x-1", "scholarships-hub-x-1"))
+
+    def test_routed_seed_moves_to_its_category_file_and_leaves_the_list_category(self):
+        hubs = [{"hub_id": "office", "url": "https://fellowships.university.example/list",
+                 "category": "fellowships", "type": "hub", "added_at": "2026-12-19T00:00:00Z"}]
+        found = [Candidate(url, {"office": ("https://fellowships.university.example/list", name)}) for url, name in (
+            ("https://funder-a.example/fellowship", "Funder A Fellowship"),
+            ("https://funder-b.example/scholarship", "Funder B Scholarship"),
+        )]
+        with tempfile.TemporaryDirectory() as directory:
+            hubs_path = Path(directory) / "hubs.json"
+            hubs_path.write_text(json.dumps(hubs), encoding="utf-8")
+            own = Path(directory) / "fellowships.json"
+            # An older run filed the scholarship as a fellowship.
+            own.write_text(json.dumps([self._seed("https://funder-b.example/scholarship",
+                                                  programme_name="Funder B Scholarship")]), encoding="utf-8")
+            with patch.object(research_harvest, "discover_candidates",
+                              return_value=(found, {"office": "processed"}, {"office": "ok"}, {"office": 2}, 0, 0)):
+                seeds = generate("fellowships", hubs_path, [], out_path=own)
+            moved = json.loads((Path(directory) / "scholarships.json").read_text(encoding="utf-8"))
+        self.assertEqual([seed["official_url"] for seed in seeds], ["https://funder-a.example/fellowship"])
+        self.assertEqual([seed["official_url"] for seed in moved], ["https://funder-b.example/scholarship"])
+        self.assertTrue(moved[0]["programme_id"].startswith("scholarships-hub-"))
+
     def test_github_hub_cap_is_150_and_other_hub_cap_is_25(self):
         def candidates(hub_id):
             return [Candidate(
