@@ -2281,6 +2281,49 @@
    "state": "named",
    "url": "https://www.etamu.edu/"
   },
+  "experiential.learning.gatech.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://experiential.learning.gatech.edu/wp-content/themes/gt_theme_wp/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://experiential.learning.gatech.edu/"
+  },
+  "explore.umbc.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://explore.umbc.edu/wp-content/themes/sights/images/apple-touch-icon.png"
+   },
+   "name": "UMBC",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://explore.umbc.edu/"
+  },
+  "fau.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.fau.edu/favicon.svg"
+   },
+   "name": "Florida Atlantic University",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.fau.edu/"
+  },
   "fellowship.mlh.io": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2309,6 +2352,115 @@
    "state": "named",
    "url": "https://campus.deshaw.com/"
   },
+  "fields.utoronto.ca": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "state": "failed"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.fields.utoronto.ca/"
+  },
+  "fredhutch.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.fredhutch.org/etc.clientlibs/common/clientlibs/resources/svg/logo-color-no-dots.svg"
+   },
+   "name": "Fred Hutch",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.fredhutch.org/en.html"
+  },
+  "fytgs.hkust.edu.hk": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 699,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://fytgs.hkust.edu.hk/sites/default/files/2026-03/SENG-logo_English_with35A_FullColor.png"
+   },
+   "name": "HKUST Fok Ying Tung Graduate School",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://fytgs.hkust.edu.hk/"
+  },
+  "fz-juelich.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.fz-juelich.de/icon.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.fz-juelich.de/de"
+  },
+  "geosc.psu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 91,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.geosc.psu.edu/themes/custom/geosc_department_theme/images/psuEMS_r1_c1.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.geosc.psu.edu/"
+  },
+  "global.sjtu.edu.cn": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 620,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://global.sjtu.edu.cn/public/images/logo_cn.png?v=20210719"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://global.sjtu.edu.cn/"
+  },
+  "gmri.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://d3esu6nj4wau0q.cloudfront.net/static/favicons/gmri-favicon-180x180.png"
+   },
+   "name": "Gulf Of Maine Research Institute",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://gmri.org/"
+  },
+  "goemmi-goettingen.de": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1442,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://goemmi-goettingen.de/resources/logos/Logo02_Blk.png"
+   },
+   "name": "GoEMMI 2027",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://goemmi-goettingen.de/"
+  },
   "grad.illinois.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2321,6 +2473,76 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://grad.illinois.edu/"
+  },
+  "grad.uci.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1470,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://grad.uci.edu/wp-content/uploads/2026/03/UCI25_Grad_Division_2L-blue.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://grad.uci.edu/"
+  },
+  "grad.uiowa.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "rejected": {
+     "https://grad.uiowa.edu/profiles/custom/sitenow/assets/apple-touch-icon-60x60.png": "small_60"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://grad.uiowa.edu/profiles/custom/sitenow/assets/apple-touch-icon-180x180.png"
+   },
+   "name": "The University of Iowa",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://grad.uiowa.edu/"
+  },
+  "gradsch.osu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://gradsch.osu.edu/modules/contrib/bux/dist/images/osu-logos/navbar/osu-navbar.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://gradsch.osu.edu/"
+  },
+  "gradschool.psu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://gradschool.psu.edu/assets/img/favicon/icon.svg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://gradschool.psu.edu/"
+  },
+  "gradschool.umd.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://gradschool.umd.edu/themes/contrib/umd_terp/favicon.ico"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://gradschool.umd.edu/"
   },
   "gradschool.weill.cornell.edu": {
    "checked_at": "2026-12-18",
@@ -2336,6 +2558,67 @@
    "source": "home_title",
    "state": "named",
    "url": "https://gradschool.weill.cornell.edu/"
+  },
+  "graduate.indiana.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://assets.iu.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Indiana University Bloomington",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://graduate.indiana.edu/"
+  },
+  "gsas.yale.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://gsas.yale.edu/themes/custom/gsas_yale/assets/favicons/apple-touch-icon.png"
+   },
+   "name": "Yale Graduate School of Arts and Sciences",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://gsas.yale.edu/"
+  },
+  "gsbs.utsouthwestern.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "rejected": {
+     "https://gsbs.utsouthwestern.edu/img/pinned/touch-icon-iphone.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://gsbs.utsouthwestern.edu/img/pinned/touch-icon-iphone-6-plus.png"
+   },
+   "name": "UT Southwestern, Dallas, Texas",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://gsbs.utsouthwestern.edu/"
+  },
+  "gw.iucaa.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.gw.iucaa.in/wp-content/uploads/2016/02/cropped-logo-1-180x180.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://www.gw.iucaa.in/"
   },
   "hackny.org": {
    "checked_at": "2026-12-18",
@@ -2367,6 +2650,98 @@
    "state": "named",
    "url": "https://hajim.rochester.edu/"
   },
+  "haystack.mit.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://haystack.mit.edu/"
+  },
+  "hcii.cmu.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 72,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://hcii.cmu.edu/sites/default/files/favicon.ico"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://hcii.cmu.edu/"
+  },
+  "heidelberg-laureate-forum.org": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://www.heidelberg-laureate-forum.org/_assets/debf05b51933fca5f1c347f2aabc0cf0/Media/heidelberg-laureate-forum.svg": "too_large",
+     "https://www.heidelberg-laureate-forum.org/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Heidelberg Laureate Forum",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.heidelberg-laureate-forum.org/"
+  },
+  "home.cern": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://home.cern/wp-content/uploads/2026/05/cropped-favicon-cern-180x180.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://home.cern/"
+  },
+  "hpc.uwec.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://hpc.uwec.edu/icon.svg"
+   },
+   "name": "University of Wisconsin-Eau Claire",
+   "retry_after": "2027-06-17",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hpc.uwec.edu/"
+  },
+  "hws.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 1280,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.hws.edu/_resources/images/hws-logo-dark.png"
+   },
+   "name": "Hobart and William Smith",
+   "retry_after": "2027-06-17",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.hws.edu/"
+  },
+  "iacs.res.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 665,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://iacs.res.in/images/logo-h.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://iacs.res.in/"
+  },
   "ias.ac.in": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
@@ -2386,6 +2761,19 @@
    "state": "named",
    "url": "https://www.ibab.ac.in/"
   },
+  "icahn.mssm.edu": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 300,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://icahn.mssm.edu/files/ISMMS/Assets/Media/MountSinai_IcahnSchool_Logo.jpg"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://icahn.mssm.edu/"
+  },
   "icts.res.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2398,6 +2786,28 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://icts.res.in/"
+  },
+  "ifk.ac.at": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ifk.ac.at/101/wp-content/uploads/2026/09/ifk-Logo.png"
+   },
+   "name": "Internationales Forschungszentrum Kulturwissenschaften",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ifk.ac.at/"
+  },
+  "igcar.gov.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://igcar.gov.in/"
   },
   "iiap.res.in": {
    "checked_at": "2026-12-18",
@@ -2414,6 +2824,19 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://iiap.res.in/"
+  },
+  "iiim.res.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 204,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://iiim.res.in/wp-content/uploads/2026/02/new_iiim_logo26-204x204.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://iiim.res.in/"
   },
   "iiitb.ac.in": {
    "checked_at": "2026-12-18",
@@ -2445,6 +2868,34 @@
    "state": "named",
    "url": "https://iiitd.ac.in/"
   },
+  "iiits.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 105,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://iiits.ac.in/iiits-content/uploads/2020/04/logo1.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://iiits.ac.in/"
+  },
+  "iiitvadodara.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 640,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://iiitvadodara.ac.in/assets/img/logo.png"
+   },
+   "name": "IIIT Vadodara",
+   "retry_after": "2027-06-17",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iiitvadodara.ac.in/"
+  },
   "iiserb.ac.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2475,12 +2926,46 @@
    "state": "named",
    "url": "https://iiserkol.ac.in/"
   },
+  "iist.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "px": 742,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://iist.ac.in/themes/custom/iist_bootstrap/assets/logo.png"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://iist.ac.in/"
+  },
+  "iit.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-19",
+   "retry_after": "2026-12-20",
+   "state": "fetch_failed",
+   "url": "https://iit.edu/"
+  },
   "iitbbs.ac.in": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://new.iitbbs.ac.in/"
+  },
+  "iitdh.ac.in": {
+   "checked_at": "2026-12-19",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://iitdh.ac.in/sites/default/files/favicon_0.ico": "small_32",
+     "https://www.iitdh.ac.in/sites/default/files/favicon_0.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-17",
+   "state": "no_name",
+   "url": "https://iitdh.ac.in/"
   },
   "iith.ac.in": {
    "checked_at": "2026-12-18",
