@@ -7115,5 +7115,18 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US"
+ },
+ {
+  "source_id": "research-summer-research-fellowship-programme",
+  "programme_id": "research-summer-research-fellowship-programme",
+  "programme_name": "Summer Research Fellowship Programme",
+  "organizer": "Indian Academy of Sciences",
+  "official_url": "https://www.ias.ac.in/Initiatives/Summer_Research_Fellowship_Programme/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
  }
 ]
