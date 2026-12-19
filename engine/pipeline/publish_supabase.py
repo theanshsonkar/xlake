@@ -421,23 +421,18 @@ def quality_reason(r: dict):
         return "event_not_programme"
     url = _first(r.get("url"), r.get("official_url"), r.get("application_url"))
     eligibility = _first(r.get("eligibility"))
-    usd = r.get("funding_amount_usd")
     if t == "programme":
         title = recovered_title(r) or title
     if t == "hackathon":
-        return serving_quality.hackathon_gate(
-            title, _first(r.get("organizer"), r.get("company")), eligibility)
+        return (serving_quality.hackathon_gate(title, _first(r.get("organizer"), r.get("company")), eligibility)
+                or serving_quality.audience_gate(r, title, eligibility, stable_id(r)))
     if t == "programme":
-        why = (serving_quality.job_posting_gate(r)
-               or serving_quality.title_gate(title, url)
-               or (serving_quality.ORG_NAME_TITLE if _org_title_kind(r) and serving_quality.org_name_title(
-                   title, r.get("organizer"), _org_url(r)) else None)
-               or page_subject.mismatch(r)
-               or serving_quality.senior_gate(r, serving_quality.clean_title(title), eligibility, r.get("description")))
-        if not why and r.get("category") == "grant":
-            why = serving_quality.grant_gate(title, eligibility, r.get("description"), usd, r.get("requirements"),
-                                           row_id=stable_id(r))
-        return why
+        return (serving_quality.job_posting_gate(r, serving_quality.clean_title(title))
+                or serving_quality.title_gate(title, url)
+                or (serving_quality.ORG_NAME_TITLE if _org_title_kind(r) and serving_quality.org_name_title(
+                    title, r.get("organizer"), _org_url(r)) else None)
+                or page_subject.mismatch(r)
+                or serving_quality.audience_gate(r, serving_quality.clean_title(title), eligibility, stable_id(r)))
     return None
 
 

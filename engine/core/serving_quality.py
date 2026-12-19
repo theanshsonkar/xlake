@@ -11,13 +11,14 @@ Rules (each returns a short reason string, or None to keep the row):
   * ``org_name_title``  a programme title that is only its organisation's name
                         ("Cornell" for a cs.cornell.edu hub link); callers first try
                         the page's own headings (core.page_subject).
-  * ``senior_gate``     postdoc / faculty / early-career-with-PhD-only programmes
-                        and ones demanding >=3 years of experience.
-  * ``job_posting_gate`` a single job posting (ATS/careers posting URL) typed as a programme.
+  * ``audience_gate``   who the programme is for (``core.audience``, one rule shared with discovery):
+                        faculty / professor schemes and grants for organisations, labs or
+                        institutions (or pools >= 1M USD) are hidden; postdoc, school-level and
+                        experienced-only programmes are served and labelled.
+  * ``job_posting_gate`` a single job posting (ATS/careers posting URL, or a "Sr." job title)
+                        typed as a programme.
   * ``hackathon_gate``  closed "X vs Y" national-team matches (World Hackathon
                         Federation) that students cannot join.
-  * ``grant_gate``      grants aimed at organisations / PIs / institutions or
-                        pools >= 1M USD (audience is students and 0-2 yrs).
   * ``dedupe``          same normalised title + same organiser (or official
                         host), or the same normalised official URL, within a
                         category (and across programme categories) keeps one
@@ -32,6 +33,7 @@ import unicodedata
 from typing import Dict, Iterable, List, Optional
 from urllib.parse import urlsplit
 
+from core import audience
 from core.url_clean import clean_url
 
 # --------------------------------------------------------------------------- #
@@ -264,12 +266,18 @@ def is_job_posting_url(url: object) -> bool:
     return any((host == h or host.endswith("." + h)) and rx.search(path) for h, rx in _JOB_POSTING_URLS)
 
 
-def job_posting_gate(row: Dict) -> Optional[str]:
-    """A programme-category row whose official page (``official_url`` / ``url``) is a single job posting
-    is a vacancy, not a programme: jobs and internships come from the board sweep. Not served."""
+_SENIOR_JOB_TITLE = re.compile(r"(?<![/\w])(?<!or )(?<!and )sr\.?(?=\s)", re.I)
+
+
+def job_posting_gate(row: Dict, title: object = None) -> Optional[str]:
+    """A programme-category row whose official page (``official_url`` / ``url``) is a single job posting, or
+    whose title is a senior job title ("Sr. Research Scientist"), is a vacancy, not a programme: jobs and
+    internships come from the board sweep. Not served."""
     for key in ("official_url", "url"):
         if is_job_posting_url(row.get(key)):
             return "job_posting"
+    if title is not None and _SENIOR_JOB_TITLE.search(_norm_ws(title)):
+        return "senior_job_title"
     return None
 
 
@@ -391,102 +399,21 @@ def recover_table_title(title: object) -> Optional[str]:
 
 
 # --------------------------------------------------------------------------- #
-# Too-senior programmes (audience: students, 0-2 years experience)
+# Who the programme is for (core.audience: one rule for serving and discovery)
 # --------------------------------------------------------------------------- #
-_SENIOR_TITLE = re.compile(
-    r"(?<![/\w])(?<!or )(?<!and )sr\.?(?=\s)|\bpost-?\s?doc(?:toral|s)?\b|\bsociety\s+of\s+fellows\b|\bjunior\s+(?:fellow|faculty)\b|"
-    r"\bearly[- ]career\s+(?:awards?|faculty|investigators?|fellows?)\b|\bstarting\s+grants?\b|"
-    r"\bconsolidator\s+grants?\b|\badvanced\s+grants?\b|\bfaculty\s+(?:fellow|award|early)|"
-    r"\bvisiting\s+faculty\b|\bfaculty\s+(?:research\s+)?(?:fellowships?|scholars?|programs?|programmes?)\b|"
-    r"\bcareer\s+awards?\b|\binvestigators?\b|\bhfsp\b|\bhuman\s+frontier\s+science\b", re.I)
-_SENIOR_TEXT = re.compile(
-    r"\bsupports?\s+post-?\s?doctoral\b|\bpost-?\s?doctoral\s+(?:and\s+senior\s+)?(?:scientists|researchers|scholars|fellows)\b|"
-    r"\bfor\s+post-?\s?doctoral\b|\bpostdoctoral\s+positions?\b|"
-    r"\bearly[- ]career\s+faculty\b|\btenure[- ]track\b|\bassistant\s+professors?\b|"
-    r"\bindependent\s+(?:research\s+)?(?:career|investigators?)\b|"
-    r"\binvites\s+[^.]{0,80}\bfaculty\b[^.]{0,80}\bnominations?\b|"
-    r"\b(?:phd|ph\.d\.?|doctorate)\s+(?:holders?|graduates?)\b|"
-    r"\bwithin\s+\w+\s+years\s+of\s+(?:\w+\s+)?(?:phd|ph\.d|doctora)", re.I)
-_STUDENT_POSITIVE = re.compile(
-    r"\b(?:undergraduates?|graduate\s+students?|phd\s+students?|doctoral\s+students?|"
-    r"master'?s\s+students?|masters?\s+students?|college\s+students?|students?)\b", re.I)
-_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
-                 "nine": 9, "ten": 10, "twelve": 12, "fifteen": 15}
-# "at least five years of professional experience", "3+ years experience", "five years' relevant
-# experience", "5 years of journalism experience" (up to three words name the kind of experience).
-_YEARS_EXPERIENCE = re.compile(
-    r"\b(?P<n>\d{1,2}|" + "|".join(_NUMBER_WORDS) + r")\s*\+?\s*(?:\(\d{1,2}\)\s*)?(?:or\s+more\s+)?"
-    r"(?:full[- ]time\s+)?years?['’]?\s+(?:of\s+)?(?P<kind>(?:[\w-]+\s+){0,3}?)experience\b", re.I)
-# Bounds and ranges that are not a minimum: "no more than five years", "maximum of 2", "1-3 years".
-_NOT_A_MINIMUM = re.compile(r"(?:\b(?:no|not)\s+more\s+than|\bmaximum(?:\s+of)?|\bmax\.?|\b(?:less|fewer)\s+than|"
-                            r"\bup\s+to|\bwithin|\bunder|\d\s*(?:-|–|—|to)\s*)\s*$", re.I)
-# Experience that is not professional work (a student's coding, postdoc years since the PhD).
-_NOT_WORK_EXPERIENCE = re.compile(r"\b(?:programming|coding|post-?\s?doc\w*|post-?\s?phd|teaching|volunteer\w*|"
-                                  r"language)\b", re.I)
-# A wish or one of several paths, not a requirement on every applicant.
-_NOT_REQUIRED = re.compile(r"\b(?:preferred|preferably|ideally|desirable|desired|encouraged|recommended|a\s+plus)\b", re.I)
-_ALTERNATIVE = re.compile(r"\bor\b[^.;]{0,60}$", re.I)
-EXPERIENCE_YEARS_MIN = 3  # owner threshold: 3+ years of professional or work experience is past early-career
-_EVIDENCE_KEYS = ("eligibility", "requirements", "eligibility_qualifier")
+FACULTY_ONLY = "faculty_only"
+_HIDDEN_REASON = {"organisation_title": "grant_for_organisations", "organisation_text": "grant_for_organisations",
+                  "organisation_pool": "grant_pool_too_large"}
 
 
-def _sentences(text: str) -> List[str]:
-    return [x.strip() for x in re.split(r"(?<=[.;!?])\s+|\n+|\s+•\s+", text) if x.strip()]
-
-
-def experience_requirement(texts: Iterable[object]) -> Optional[str]:
-    """The sentence that requires at least ``EXPERIENCE_YEARS_MIN`` years of professional or work
-    experience of every applicant, else None. Never a bound ("no more than five years"), a range
-    whose low end is below it ("1-3 years"), a wish ("preferred"), one of several paths ("a PhD,
-    or an MS plus three years"), or experience that is not work (coding, postdoc years)."""
-    for text in texts:
-        for sentence in _sentences(_norm_ws(text)):
-            if _NOT_REQUIRED.search(sentence):
-                continue
-            for m in _YEARS_EXPERIENCE.finditer(sentence):
-                n = m.group("n").lower()
-                years = int(n) if n.isdigit() else _NUMBER_WORDS[n]
-                before = sentence[:m.start()]
-                if (years < EXPERIENCE_YEARS_MIN or _NOT_A_MINIMUM.search(before)
-                        or _NOT_WORK_EXPERIENCE.search(m.group("kind")) or _ALTERNATIVE.search(before)):
-                    continue
-                return sentence[:300]
-    return None
-
-
-def experience_quote(row: Dict) -> Optional[str]:
-    """The official sentence behind ``requires_3plus_years`` for a programme row: its eligibility and
-    requirements, then its official eligibility quotes. Never the description: a page's first
-    paragraph can be about another programme on it (a journalism fellowship on an REU page)."""
-    texts: List[object] = [row.get("eligibility")]
-    req = row.get("requirements")
-    texts += req if isinstance(req, list) else [req]
-    ev = row.get("official_evidence") if isinstance(row.get("official_evidence"), dict) else {}
-    texts += [ev[k].get("quote") for k in _EVIDENCE_KEYS if isinstance(ev.get(k), dict)]
-    return experience_requirement(t for t in texts if isinstance(t, str) and t)
-
-
-# School-level schemes (e.g. India's "Pre Matric" scholarships for classes 1-10): audience is college students.
-_SCHOOL_TITLE = re.compile(r"\bgrades?\s+(?:[1-9]|1[0-2])\s*(?:[-–]|to)\s*(?:[1-9]|1[0-2])\b(?!.*\b(?:college|universit|undergrad))|\bpre[- ]?matric\b|\bclass(?:es)?\s+(?:[1-9]|10)(?:\s*(?:-|to|and)\s*(?:[1-9]|10))?\b(?!\s*\+)|\bschool\s+students?\b", re.I)
-
-
-def senior_gate(row: Dict, title: object, eligibility: object, description: object) -> Optional[str]:
-    """Reason when the programme is postdoc/faculty only or needs >=3 years' experience.
-
-    Looks at the title and the source's own eligibility/description text; the
-    derived ``levels``/``summary`` fields are NOT trusted (they list
-    "undergraduate" for postdoc schemes).
-    """
-    if _SENIOR_TITLE.search(_norm_ws(title)):
-        return "senior_only"
-    if _SCHOOL_TITLE.search(_norm_ws(title)):
-        return "school_level"
-    own = " ".join(_norm_ws(x) for x in (eligibility, description) if x)
-    if experience_quote({**row, "eligibility": eligibility}):
-        return "requires_3plus_years"
-    if _SENIOR_TEXT.search(own) and not _STUDENT_POSITIVE.search(own):
-        return "senior_only"
-    return None
+def audience_gate(row: Dict, title: object = None, eligibility: object = None, row_id: object = None) -> Optional[str]:
+    """Reason when ``core.audience`` hides the programme (faculty / professor schemes; grants for organisations,
+    labs or institutions), else None. Postdoc, school-level and experienced-only programmes are served (owner
+    decision 2026-12-19); their kind is a label and a ranking signal only."""
+    verdict = audience.classify_row(row, title, eligibility, row_id)
+    if not verdict.hidden:
+        return None
+    return FACULTY_ONLY if verdict.kind == audience.FACULTY else _HIDDEN_REASON[verdict.rule]
 
 
 # --------------------------------------------------------------------------- #
@@ -496,81 +423,12 @@ _VS_TITLE = re.compile(r"\S\s+vs\.?\s+\S", re.I)
 _CLOSED_MATCH = re.compile(r"national\s+team|invitation|invite[- ]only|team\s+only", re.I)
 
 
-_HIGH_SCHOOL = re.compile(
-    r"\bhigh[- ]?school(?:ers?|\s+students?)?\b|\bmiddle[- ]school(?:ers?)?\b|\bsecondary[- ]school\b|"
-    r"\bk-?12\b|\bteen(?:s|agers?)?\b|\bgrades?\s+(?:6|7|8|9|10|11|12)\b", re.I)
-_COLLEGE = re.compile(
-    r"\bcollege\b|\buniversit(?:y|ies)\b|\bundergrad\w*\b|\bgraduate\b|\bpost-?secondary\b|"
-    r"\bbachelor'?s?\b|\buni\s+students?\b", re.I)
-
-
 def hackathon_gate(title: object, organizer: object, eligibility: object) -> Optional[str]:
     org, elig, ttl = _norm_ws(organizer), _norm_ws(eligibility), _norm_ws(title)
     if _VS_TITLE.search(ttl):
         if "world hackathon federation" in org.casefold() or _CLOSED_MATCH.search(elig):
             return "closed_team_match"
-    # High-school / middle-school only events (audience is college students).
-    own = " ".join((ttl, org, elig))
-    if _HIGH_SCHOOL.search(own) and not _COLLEGE.search(own):
-        return "high_school_only"
-    return None
-
-
-# --------------------------------------------------------------------------- #
-# Grants aimed at organisations / PIs (audience: students, 0-2 years)
-# --------------------------------------------------------------------------- #
-_ORG_NOUN = (r"(?:institutions?|organi[sz]ations?|compan(?:y|ies)|smes?|universit(?:y|ies)|"
-             r"principal\s+investigators?|pis|faculty|research\s+(?:teams?|groups?|centres?|centers?)|"
-             r"consorti(?:um|a)|start-?ups?\s+compan(?:y|ies)|non-?profits?|ngos?|"
-             r"businesses|firms|enterprises|laborator(?:y|ies)|hospitals?|public\s+bodies)")
-_GRANT_ORG_TEXT = re.compile(
-    r"\b(?:open|available|eligible|restricted|limited|aimed|targeted|designed|intended)\s+(?:only\s+)?(?:to|for|at)\s+(?:\w+[\s-]+){0,3}" + _ORG_NOUN + r"\b|"
-    r"\bapplicants?\s+(?:must|should|need\s+to|have\s+to|are|can\s+be)\s+(?:be\s+)?(?:an?\s+|the\s+|registered\s+|legally\s+|eligible\s+)*(?:\w+[\s-]+){0,3}" + _ORG_NOUN + r"\b|"
-    r"\b(?:organi[sz]ations?|institutions?|compan(?:y|ies)|universit(?:y|ies)|smes?|consorti(?:um|a)|"
-    r"principal\s+investigators?|faculty(?:\s+members?)?)\s+(?:can|may|must|should)\s+(?:apply|submit)\b|"
-    r"\bsupports?\s+(?:\w+\s+){0,2}(?:universit(?:y|ies)|institutions|organi[sz]ations|researchers?\s+at\s+(?:universit|institut)|smes?)\b|"
-    r"\bprincipal\s+investigators?\b|\bsmall\s+and\s+medium(?:-sized)?\s+(?:enterprises|businesses)\b|\bsmes\b|"
-    r"\bfaculty\s+members?\b|\bconsorti(?:um|a)\b|\bsbir\b|\bsttr\b|\bcalls?\s+for\s+proposals\b|"
-    r"\bacademic\s+institutions?\b|\bbusiness-led\b|\bgrowth[- ]stage\s+startups?\b|"
-    r"\binvests?\s+in\s+(?:\w+[- ]){0,2}(?:startups|companies)\b|\bestablished\s+researchers\b|\bregistered\s+(?:legal\s+)?(?:entit|compan|organi)", re.I)
-# Titles that name an institution/PI-facing scheme even when the page text is thin.
-_GRANT_ORG_TITLE = re.compile(
-    r"\b(?:simons|kauffman|mellon|macarthur|rockefeller|ford|gates|moore|open\s+society)\s+foundations?\b|"
-    r"\bsmart\s+grants?\b|\bcalls?\s*$|(?<!transition\s)\bfunding(?:\s+opportunities)?\s*$|\bdiscovery\s+(?:grants?|awards?)\b|"
-    r"\bextramural\b|\bcore\s+research\b|(?<!globalink\s)\bresearch\s+(?:awards?|grants?)\b|"
-    r"\bpathfinder\b|\bresearch\s+scholar\b|\bsbir\b|\bsttr\b", re.I)
-_GRANT_STUDENT = re.compile(
-    r"\bstudents?\b|\bundergrad\w*\b|\bindividual\s+(?:founders?|applicants?|developers?|creators?)\b|"
-    r"\bearly[- ]stage\s+founders?\b|\bsolo\s+founders?\b|\bindividuals?\b|\byoung\s+(?:people|founders|entrepreneurs)\b|"
-    r"\bfirst[- ]time\s+founders?\b|\bmaintainers?\b|\bopen[- ]source\s+(?:projects?|developers?|contributors?)\b|\bbuilders?\b", re.I)
-_GRANT_POOL_USD = 1_000_000
-_FELLOW_TITLE = re.compile(r"\bfellow(?:s|ship|ships)?\b", re.I)
-# Curated exceptions that the grant gate would wrongly drop.
-KEEP_IDS = frozenset({"programme:grant-github-fund"})
-
-
-def grant_gate(title: object, eligibility: object, description: object,
-               funding_usd: object = None, requirements: object = None,
-               row_id: object = None) -> Optional[str]:
-    """Reason when a grant targets institutions/PIs/companies or is a >=1M pool,
-    unless the source text names students / individual or early-stage founders."""
-    if row_id in KEEP_IDS or _FELLOW_TITLE.search(_norm_ws(title)):
-        return None  # curated fund / individual fellowship (senior_gate handles postdoc ones)
-    reqs = " ".join(requirements) if isinstance(requirements, list) else _norm_ws(requirements)
-    own = " ".join(_norm_ws(x) for x in (title, eligibility, description, reqs) if x)
-    if _GRANT_ORG_TITLE.search(_norm_ws(title)):
-        return "grant_for_organisations"
-    if _GRANT_STUDENT.search(own):
-        return None
-    try:
-        usd = float(funding_usd) if funding_usd not in (None, "") else 0.0
-    except (TypeError, ValueError):
-        usd = 0.0
-    if usd >= _GRANT_POOL_USD:
-        return "grant_pool_too_large"
-    if _GRANT_ORG_TEXT.search(own):
-        return "grant_for_organisations"
-    return None
+    return None  # high-school events are served (core.audience labels them ``school``)
 
 
 # --------------------------------------------------------------------------- #

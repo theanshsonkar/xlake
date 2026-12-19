@@ -42,60 +42,6 @@ class TitleGateTests(unittest.TestCase):
         self.assertEqual(Q.title_gate("A Fellowship", "https://x.org/a-b/)**"), "malformed_url")
 
 
-class SeniorGateTests(unittest.TestCase):
-    def gate(self, title, elig=None, desc=None, **kw):
-        return Q.senior_gate(kw, title, elig, desc)
-
-    def test_postdoc_only_dropped(self):
-        self.assertEqual(self.gate("EMBO Postdoctoral Fellowships"), "senior_only")
-        self.assertEqual(self.gate("Simons Society of Fellows"), "senior_only")
-        self.assertEqual(self.gate("Royal Society Dorothy Hodgkin Fellowship", None,
-                                   "a first step for researchers to develop an independent research career"), "senior_only")
-        self.assertEqual(self.gate("Hanna Gray", None, "supports postdoctoral scientists as they launch careers"), "senior_only")
-
-    def test_open_to_students_kept(self):
-        self.assertIsNone(self.gate("Mitacs Globalink", "Open to undergraduates, graduate students and postdocs"))
-        self.assertIsNone(self.gate("PhD Fellowship", "Open to PhD students", "for doctoral students"))
-        self.assertIsNone(self.gate("Swiss Government Excellence Scholarships", "Early-career researchers who hold a master's degree"))
-        self.assertIsNone(self.gate("Build for Bharat Fellowship", None, "early-career design, AI and engineering talent"))
-        self.assertIsNone(self.gate("Google Summer of Code"))
-
-    def test_years_of_experience(self):
-        self.assertEqual(self.gate("Leaders Program", "Applicants need at least 5 years of professional experience"),
-                         "requires_3plus_years")
-        self.assertEqual(self.gate("Fellows", "3+ years experience required"), "requires_3plus_years")
-        self.assertIsNone(self.gate("Junior Fellows", "0-2 years of experience"))
-        self.assertIsNone(self.gate("Apprentice", "1 year of experience preferred"))
-
-    def test_years_of_experience_in_words_and_kinds(self):
-        for quote in ("You need to have at least five years of professional experience.",
-                      "Journalists with at least five years' experience, or equivalent expertise.",
-                      "Eligibility: A minimum of three years of professional experience in the social sector.",
-                      "Applicants must have 5 years of journalism experience."):
-            self.assertEqual(self.gate("Journalism Fellowship", quote), "requires_3plus_years", quote)
-            self.assertEqual(Q.experience_requirement([quote]), quote)
-
-    def test_not_a_minimum_of_work_experience(self):
-        for quote in ("have no more than five years' active full-time postdoctoral experience post-PhD",
-                      "a maximum of 1-2 years of postdoctoral or residency experience",
-                      "Early-career professionals with 1-3 years of post-college experience",
-                      "Five years of professional experience is preferred.",
-                      "A PhD in a qualifying field, or an MS in engineering plus three years of engineering experience",
-                      "Students with at least three years of programming experience",
-                      "Recent graduates (less than 1 year of full-time experience)"):
-            self.assertIsNone(Q.experience_requirement([quote]), quote)
-            self.assertIsNone(self.gate("Fellowship", quote), quote)
-
-    def test_experience_is_read_from_official_quotes_not_the_description(self):
-        row = {"eligibility": "Open to journalists…",
-               "official_evidence": {"eligibility": {"quote": "You need at least five years of professional experience.",
-                                                     "url": "https://jsk.stanford.edu/eligibility"}}}
-        self.assertEqual(Q.experience_quote(row), "You need at least five years of professional experience.")
-        other = {"description": "Professional journalists with at least five (5) years of experience are invited "
-                                "to apply for a fellowship in the Logan Science Journalism Program."}
-        self.assertIsNone(Q.experience_quote(other))
-
-
 class HackathonGateTests(unittest.TestCase):
     def test_world_hackathon_federation_matches_dropped(self):
         self.assertEqual(Q.hackathon_gate("United Arab Emirates vs Germany", "World Hackathon Federation",
@@ -176,54 +122,11 @@ class QaRoundTwoGateTests(unittest.TestCase):
         self.assertEqual(Q.title_gate("Some Fellowship", "https://github.community/t/x"), "index_host")
         self.assertIsNone(Q.title_gate("Some Fellowship", "https://example.org/x"))
 
-    def test_senior_titles(self):
-        for t in ("Burroughs Wellcome Fund Career Awards", "MIT METEOR Postdoctoral Fellowship Program",
-                  "DOE Visiting Faculty Program", "Microsoft Research Faculty Fellowship Program",
-                  "Helen Hay Whitney Foundation Postdoctoral Fellowship", "Marie Sk\u0142odowska-Curie Postdoctoral Fellowships",
-                  "HFSP Postdoctoral Fellowships", "Early Career Awards", "HHMI Investigator Program"):
-            self.assertEqual(Q.senior_gate({}, t, None, None), "senior_only", t)
-        for t in ("Mitacs Accelerate", "Google PhD Fellowship", "Career Prep Program", "NSF Graduate Research Fellowship"):
-            self.assertIsNone(Q.senior_gate({}, t, None, None), t)
-
-    def test_grant_gate_organisations_and_pools(self):
-        g = Q.grant_gate
-        self.assertEqual(g("Amazon Research Awards", None, None, 250000), "grant_for_organisations")
-        self.assertEqual(g("Simons Foundation Grants", None, "mathematical sciences", 600000), "grant_for_organisations")
-        self.assertEqual(g("Kauffman Foundation Grants", None, None), "grant_for_organisations")
-        self.assertEqual(g("BIRAC Calls", None, None), "grant_for_organisations")
-        self.assertEqual(g("Innovate UK Smart Grants", None, "business-led innovation"), "grant_for_organisations")
-        self.assertEqual(g("EIC Big Scheme", None, "ambitious companies", 30_000_000), "grant_pool_too_large")
-        self.assertEqual(g("DOE SBIR/STTR", None, "small business"), "grant_for_organisations")
-        self.assertEqual(g("X Grant", "Applicants must be a registered organisation.", None), "grant_for_organisations")
-        self.assertEqual(g("X Grant", "Open to universities and research institutions only", None), "grant_for_organisations")
-        self.assertEqual(g("X Grant", "Principal investigators may apply", None), "grant_for_organisations")
-        self.assertEqual(g("X Fund", None, None, 5_000_000), "grant_pool_too_large")
-
-    def test_grant_gate_keeps_individuals_and_students(self):
-        g = Q.grant_gate
-        self.assertIsNone(g("Z Fellows", "$10k for early-stage founders", None))
-        self.assertIsNone(g("Big Fund", "students and organisations may apply", None, 5_000_000))
-        self.assertIsNone(g("Thiel Fellowship", None, "young people who want to build new things", 250000))
-        self.assertIsNone(g("Mitacs Globalink Research Award", None, "international research collaboration", 6000))
-        self.assertIsNone(g("Open Philanthropy Career Development and Transition Funding", None, None))
-        self.assertIsNone(g("Wikimedia Rapid Fund", None, None, 5000))
-
     def test_grant_gate_only_applies_to_grants_in_publisher(self):
         row = prog("g1", "Amazon Research Awards", "grant", "https://amazon.science/x")
         self.assertEqual(quality_reason(row), "grant_for_organisations")
         row2 = prog("f1", "Amazon Research Awards", "fellowship", "https://amazon.science/x")
         self.assertIsNone(quality_reason(row2))
-
-    def test_high_school_hackathons(self):
-        g = Q.hackathon_gate
-        self.assertEqual(g("Redshifted Cortex - AI built by High Schoolers", "Redshifted", None), "high_school_only")
-        self.assertEqual(g("Haven Princeton Game Jam - High School", "Hack Club", None), "high_school_only")
-        self.assertEqual(g("ONHacks", "ONHack Organization", "High School Students who applied"), "high_school_only")
-        self.assertEqual(g("Teens Hack Houston", "HackClub", None), "high_school_only")
-        self.assertIsNone(g("GeauxHack 2026", "SASE-LSU", "USA Students (Highschool, Undergraduate, Graduate)"))
-        self.assertIsNone(g("Sierra Hacks 2026", "CodeCatalyst", None))  # no high-school signal in our data
-        self.assertIsNone(g("College Hackathon", "ACM", "High school and university students"))
-
 
 class UrlDedupeTests(unittest.TestCase):
     def cand(self, pid, title, cat, url, org="x", **kw):
@@ -283,7 +186,8 @@ class BuildServingGateTests(unittest.TestCase):
             prog("ov", "NSF REU Overview", "research", "https://new.nsf.gov/funding/initiatives/reu"),
             prog("gh", "yashisrani.github.io/List-of-OpenSource-Programs/", "open-source-programmes",
                  "https://yashisrani.github.io/List-of-OpenSource-Programs"),
-            prog("pd", "Royal Society Dorothy Hodgkin Fellowship", "fellowship", "https://royalsociety.org/x",
+            prog("pd", "Microsoft Research Faculty Fellowship", "fellowship", "https://microsoft.com/x"),
+            prog("po", "Royal Society Dorothy Hodgkin Fellowship", "fellowship", "https://royalsociety.org/x",
                  description="independent research career"),
             {"record_type": "hackathon", "hackathon_id": "https://aevsge.devpost.com/", "category": "hackathons",
              "title": "United Arab Emirates vs Germany", "organizer": "World Hackathon Federation",
@@ -291,7 +195,8 @@ class BuildServingGateTests(unittest.TestCase):
         ]
         report = {}
         served = {m["id"] for m in build_serving(rows, report=report)}
-        self.assertEqual(served, {"programme:ok"})
+        self.assertEqual(served, {"programme:ok", "programme:po"})  # postdoc schemes are served (2026-12-19)
+        self.assertEqual(report["programme:pd"], "faculty_only")
         self.assertEqual(set(report), {"programme:ov", "programme:gh", "programme:pd",
                                        "hackathon:https://aevsge.devpost.com/"})
         self.assertIsNone(quality_reason(rows[0]))
@@ -337,27 +242,6 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class SchoolLevelTitleTests(unittest.TestCase):
-    def test_pre_matric_dropped(self):
-        from core import serving_quality as sq
-        self.assertEqual(sq.senior_gate({}, "Financial Assistance For Education To The Wards Of Beedi Workers - Pre Matric", "", ""), "school_level")
-        self.assertEqual(sq.senior_gate({}, "Scholarship for Class 9 to 10 students", "", ""), "school_level")
-
-    def test_post_matric_and_college_kept(self):
-        from core import serving_quality as sq
-        self.assertIsNone(sq.senior_gate({}, "Post Matric Scholarship for SC Students", "", ""))
-        self.assertIsNone(sq.senior_gate({}, "Icar Post Graduate Scholarship(Pgs)", "", ""))
-        self.assertIsNone(sq.senior_gate({}, "Scholarship for Class 12 pass-outs entering college", "", ""))
-
-
-class GrantMaintainerTests(unittest.TestCase):
-    def test_oss_maintainer_fund_kept_despite_pool(self):
-        self.assertIsNone(Q.grant_gate("GitHub Secure Open Source Fund", "", "Funding for open source maintainers to improve security.", 1_250_000))
-
-    def test_big_pool_without_individuals_dropped(self):
-        self.assertEqual(Q.grant_gate("Big Science Pool", "", "Supports ambitious research.", 30_000_000), "grant_pool_too_large")
-
-
 class RecoverTableTitleTests(unittest.TestCase):
     def test_recovers_programme_names(self):
         cases = {
@@ -391,23 +275,6 @@ class RecoverTableTitleTests(unittest.TestCase):
         self.assertEqual(out[0]["id"], "programme:scraped-1")
         junk = prog("scraped-2", "> :warning: State aid rules change frequently ** x |", category="scholarship")
         self.assertEqual(quality_reason(junk), "scrape_junk_title")
-
-
-class GrantFellowKeepTests(unittest.TestCase):
-    def test_fellowships_and_keep_ids_not_dropped(self):
-        g = Q.grant_gate
-        self.assertIsNone(g("eBPF Fellowship", "", "grants for organisations and institutions"))
-        self.assertIsNone(g("Mozilla Foundation Fellowships and Awards", "", "supports universities"))
-        self.assertIsNone(g("GitHub Fund", "", "invests in startups companies", row_id="programme:grant-github-fund"))
-        for t in ("Ford Foundation Grants", "Wellcome Discovery Awards", "NSF Seed Fund (SBIR/STTR)"):
-            self.assertEqual(g(t, "", ""), "grant_for_organisations", t)
-
-
-class GradeRangeTitleTests(unittest.TestCase):
-    def test_grades_only_dropped_college_kept(self):
-        self.assertEqual(Q.senior_gate({}, "No Sweat Scholarship (Age 13+; Grades 8–12 or Homeschooled; No Essay)", "", ""), "school_level")
-        self.assertIsNone(Q.senior_gate({}, "$2,000 No-Essay Scholarship (Age 16+; HS Jr/Sr or College)", "", ""))
-        self.assertIsNone(Q.senior_gate({}, "Scholarship for grades 11-12 entering college", "", ""))
 
 
 class LinkAggregatorTests(unittest.TestCase):
@@ -476,12 +343,34 @@ class JobPostingGateTests(unittest.TestCase):
         self.assertEqual(report, {"programme:b": "job_posting"})
 
 
-class SrTitleTests(unittest.TestCase):
-    def test_sr_is_senior(self):
-        for t in ("Sr Research Scientist, Battery Algorithms", "Sr. Research Scientist , WW Sustainability",
-                  "sr. Communication Systems Research Scientist"):
-            self.assertEqual(Q.senior_gate({}, t, None, None), "senior_only", t)
+class AudienceGateTests(unittest.TestCase):
+    """The publisher's use of core.audience (the rules themselves: tests/test_audience.py)."""
 
-    def test_sr_not_matched_inside_words(self):
+    def test_faculty_and_organisation_hidden(self):
+        self.assertEqual(quality_reason(prog("f", "DOE Visiting Faculty Program", "research")), "faculty_only")
+        self.assertEqual(quality_reason(prog("g", "Kauffman Foundation Grants", "grant")), "grant_for_organisations")
+        self.assertEqual(quality_reason(prog("p", "X Fund", "grant", funding_amount_usd=5_000_000)),
+                         "grant_pool_too_large")
+
+    def test_postdoc_school_and_experienced_served(self):
+        for row in (prog("a", "EMBO Postdoctoral Fellowships"),
+                    prog("b", "Pre Matric Scholarship for SC Students", "scholarship"),
+                    prog("c", "Leaders Program", eligibility="Applicants need at least 5 years of professional experience.")):
+            self.assertIsNone(quality_reason(row), row["title"])
+
+    def test_high_school_hackathons_served(self):
+        row = {"record_type": "hackathon", "hackathon_id": "h", "category": "hackathons", "title": "Teens Hack Houston",
+               "organizer": "HackClub", "url": "https://teenshack.org/", "official_url": "https://teenshack.org/",
+               "lifecycle": "open", "source_kind": "official"}
+        self.assertIsNone(quality_reason(row))
+
+    def test_keep_ids_grant_served(self):
+        row = prog("grant-github-fund", "GitHub Fund", "grant", description="invests in startups companies")
+        self.assertIsNone(quality_reason(row))
+
+    def test_senior_job_titles_are_jobs(self):
+        for t in ("Sr Research Scientist, Battery Algorithms", "Sr. Research Scientist , WW Sustainability"):
+            self.assertEqual(Q.job_posting_gate({}, t), "senior_job_title", t)
         for t in ("Srinivasa Ramanujan Fellowship", "SRI International Internship", "Summer Research Program"):
-            self.assertIsNone(Q.senior_gate({}, t, None, None), t)
+            self.assertIsNone(Q.job_posting_gate({}, t), t)
+
