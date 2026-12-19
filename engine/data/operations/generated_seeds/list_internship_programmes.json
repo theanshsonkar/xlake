@@ -16,21 +16,6 @@
  },
  {
   "allowed_path_hints": [
-   "programmes/technical-studentship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:cern-careers-programmes",
-  "official_url": "https://careers.cern/programmes/technical-studentship/",
-  "organizer": "CERN",
-  "programme_id": "internship_programmes-list-hub-cern-careers-programmes-cern-technical-studentship-e69d0524",
-  "programme_name": "CERN: Technical Studentship",
-  "region_hint": "Global",
-  "seed_origin": "programme_hub",
-  "source_id": "internship_programmes-list-hub-cern-careers-programmes-cern-technical-studentship-e69d0524",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "our-programs/mitacs-ai-advantage"
   ],
   "check_cadence": "monthly",
