@@ -61,7 +61,7 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
-from core import aggregators, backends
+from core import aggregators, backends, ledger_report, write_ledger
 from core.aggregators import AGGREGATOR_HOSTS
 from core.paths import OPERATIONS_DIR
 from pipeline import benchmark_seeds, coverage
@@ -385,8 +385,29 @@ def evaluate(metrics, previous_live, workflow_runs, now=None, failures=None):
     return problems
 
 
+LEDGER_DAYS = 2  # today so far and yesterday (a full day)
+
+
+def collect_ledger(client, now, days=LEDGER_DAYS):
+    """-> ([(day, ledger_report.summarize)] oldest first, why). Reads the write ledger (one small read per
+    day, in xlake-community). Reported only: an unreadable ledger is a note, never a problem."""
+    out = []
+    try:
+        query = lambda sql, params: client.query(write_ledger.DB, sql, params)[0]  # noqa: E731
+        for back in range(days - 1, -1, -1):
+            day = write_ledger.utc_day(now - timedelta(days=back))
+            out.append((day, ledger_report.summarize(write_ledger.read_day(query, day),
+                                                     write_ledger.turso_cap_from_env())))
+    except Exception as error:  # a missing table is an empty ledger; anything else is only reported
+        if "no such table" in str(error).lower():
+            return [(write_ledger.utc_day(now - timedelta(days=back)), ledger_report.summarize({}))
+                    for back in range(days - 1, -1, -1)], None
+        return [], str(error)[:160]
+    return out, None
+
+
 def render_markdown(metrics, problems, generated_at, failures=None, coverage_md=None, deadline_md=None,
-                    discovery_md=None):
+                    discovery_md=None, ledger_md=None):
     def pct(v):
         return "n/a" if v is None else "{:.0f}%".format(v)
     lines = ["# Data health (D1)", "", "Generated {}".format(generated_at), ""]
@@ -411,6 +432,8 @@ def render_markdown(metrics, problems, generated_at, failures=None, coverage_md=
         lines += ["", deadline_md.replace("# Deadline audit", "## Deadline audit", 1).replace("\n### ", "\n#### ")]
     if discovery_md:
         lines += ["", discovery_md.replace("# Programme discovery", "## Programme discovery", 1)]
+    if ledger_md:
+        lines += ["", "## Write budget (rows written per UTC day, from the write ledger)", "", ledger_md]
     return "\n".join(lines) + "\n"
 
 
@@ -547,6 +570,10 @@ def main(argv=None, client=None):
         disc, disc_unread = discovery_stats.run(args.shards_dir, now.date(), origins, _read_shard)
         discovery_md = discovery_stats.render_markdown(disc, disc_unread)
 
+    ledger_days, ledger_why = collect_ledger(client, now)
+    ledger_md = ledger_report.render(ledger_days) if ledger_days else (
+        "write ledger unreadable: {}\n".format(ledger_why) if ledger_why else None)
+
     generated = now.isoformat(timespec="seconds")
     report = {"generated_at": generated, "problems": problems, "metrics": metrics,
               "failed_reads": failures, "workflow_last_success": runs}
@@ -556,9 +583,11 @@ def main(argv=None, client=None):
         report["deadline_audit"] = deadline_audit.summary(audit, audit_failed)
     if disc is not None:
         report["discovery"] = discovery_stats.summary(disc, disc_unread)
+    if ledger_days:
+        report["ledger"] = {day: ledger_report.compact(summary) for day, summary in ledger_days}
     with open(args.json_out, "w") as handle:
         json.dump(report, handle, indent=1)
-    markdown = render_markdown(metrics, problems, generated, failures, cov_md, deadline_md, discovery_md)
+    markdown = render_markdown(metrics, problems, generated, failures, cov_md, deadline_md, discovery_md, ledger_md)
     print(markdown)
     if args.summary_out:
         with open(args.summary_out, "a") as handle:
@@ -572,6 +601,8 @@ def main(argv=None, client=None):
             snapshot["deadline_audit"] = deadline_audit.compact(audit)
         if disc:
             snapshot["discovery"] = discovery_stats.compact(disc, disc_unread)
+        if ledger_days:
+            snapshot["ledger"] = {day: ledger_report.compact(summary) for day, summary in ledger_days}
         save_history(history, snapshot, args.history)
     return 1 if problems else 0
 

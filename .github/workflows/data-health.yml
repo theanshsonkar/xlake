@@ -66,6 +66,14 @@ jobs:
         continue-on-error: true
         run: python3 -u -m pipeline.health_report --json-out health_report.json --shards-dir coverage_shards
 
+      # The daily programme report (new per category and country, tech share, listed vs recheck_due, per-source
+      # yield, rows written from the write ledger), read back from the history the report just appended.
+      # Also readable any day without S3: python3 -m pipeline.daily_report (from engine/, after a git pull).
+      - name: Programme report
+        if: ${{ always() }}
+        continue-on-error: true
+        run: python3 -u -m pipeline.daily_report | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Upload report
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
