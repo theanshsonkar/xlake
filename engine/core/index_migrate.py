@@ -10,9 +10,7 @@ failure leaves the DB as it was.
 
 After the build every insert costs one more row and every update that SETs one of the
 index's columns (last_checked included: a freshness touch) costs one more; the sync reads
-the live indexes from ``sqlite_master`` (core.d1_write_cost), so its budgets follow. A
-partial index (``... WHERE scope IS NULL``: scholarships' open-walk indexes) is built over,
-charged for and kept up only for the rows its WHERE clause holds (``count_sql``).
+the live indexes from ``sqlite_master`` (core.d1_write_cost), so its budgets follow.
 
 ``decide`` is the explicit state of one (DB, index) for this run, one transition table, a
 test per state. Pure: no I/O.
@@ -20,8 +18,6 @@ test per state. Pure: no I/O.
 from __future__ import annotations
 
 import math
-import re
-from typing import Optional
 
 # States of one (DB, index) in one sync run (reported on the sync line).
 CURRENT = "current"                # the live DB has the index: nothing to do
@@ -61,23 +57,6 @@ def decide(live_present: bool, *, table: bool, home: bool, frozen: bool, dry: bo
 def build_cost(rows: int) -> int:
     """Rows written the budget is asked for: one index row per table row plus a margin."""
     return int(math.ceil(max(0, rows) * (1 + MARGIN))) + 2
-
-
-_PARTIAL_WHERE = re.compile(r"\)\s*WHERE\s+(.+?)\s*;?\s*$", re.IGNORECASE | re.DOTALL)
-
-
-def partial_where(create_sql: str) -> Optional[str]:
-    """The WHERE clause of a partial index's CREATE INDEX statement, or None (a full index)."""
-    m = _PARTIAL_WHERE.search(create_sql or "")
-    return m.group(1) if m else None
-
-
-def count_sql(create_sql: str) -> str:
-    """The count of the rows a build of ``create_sql`` writes: every table row, or for a
-    partial index only the rows its WHERE clause holds (an institution row of the open-walk
-    indexes writes nothing), so the budget is asked for what the build really costs."""
-    where = partial_where(create_sql)
-    return "SELECT count(*) AS n FROM opportunities" + (" WHERE %s" % where if where else "")
 
 
 def ledger_key(db: str, name: str) -> str:

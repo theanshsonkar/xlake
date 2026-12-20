@@ -60,10 +60,7 @@ INDEXED_COLS = ("last_checked", "status", "deadline", "country", "expected_opens
 READ_COLS = ("id", "h", "src") + INDEXED_COLS + FTS_SRC  # status/deadline: also the removal guard
 # FTS source columns read only where the table has them (a dry run before the first live
 # run that adds ``topics`` reads without it).
-# family: indexed by ix_family_country_deadline (jobs, internships); scope: the WHERE column of
-# the open-walk indexes (scholarships, export_d1.OPEN_INDEXES), so an update leaves an unchanged
-# scope out of its SET list (SETting it would re-insert all three entries).
-OPTIONAL_READ_COLS = ("topics", "family", "scope")
+OPTIONAL_READ_COLS = ("topics", "family")  # family: indexed by ix_family_country_deadline (jobs, internships)
 # Planning reads come in short pages (and the Turso client paces its requests,
 # pipeline.turso): a cold page of rows is a burst of table-page reads on the serving group
 # the API also reads from. Id-only pages read just the primary-key index, so they stay larger.
@@ -425,20 +422,17 @@ def set_columns(db: str, shard: str, item: dict, old: Optional[dict],
     return out + ["h"]
 
 
-def op_cost(kind: str, ctx: dict, cost: d1_write_cost.TableCost, fts_rows: int = 0,
-            row: Optional[dict] = None) -> int:
+def op_cost(kind: str, ctx: dict, cost: d1_write_cost.TableCost, fts_rows: int = 0) -> int:
     """Modeled real rows written for one planned op (core.d1_write_cost). ``fts_rows``: the
-    FTS rowids its id holds (deleted one statement each by a removal or an FTS refresh).
-    ``row``: the record the op writes (a partial index holds no entry for some rows; None:
-    counted as if it did)."""
+    FTS rowids its id holds (deleted one statement each by a removal or an FTS refresh)."""
     fts = d1_write_cost.FTS_STATEMENT
     if kind == "insert":
-        return cost.insert(row) + fts
+        return cost.insert() + fts
     if kind == "delete":
         return cost.delete() + fts * fts_rows
     if kind == "touch":
-        return cost.update(TOUCH_COLUMNS, row)
-    n = cost.update(ctx["cols"], row) if "cols" in ctx else cost.insert(row) - 1
+        return cost.update(TOUCH_COLUMNS)
+    n = cost.update(ctx["cols"]) if "cols" in ctx else cost.insert() - 1
     return n + (fts * (fts_rows + 1) if needs_fts_delete(kind, ctx) else 0)
 
 
@@ -872,7 +866,7 @@ def migrate_indexes(client, st: Stats, db: str, title: str, *, home: bool, froze
             state = index_migrate.decide(present, table=True, home=home, frozen=frozen, dry=dry_run)
             if state in (index_migrate.PLANNED, index_migrate.BUILD):
                 before = getattr(client, "rows_read", 0)
-                rows = int(client.query(title, index_migrate.count_sql(create_sql), [])[0][0]["n"])
+                rows = int(client.query(title, "SELECT count(*) AS n FROM opportunities", [])[0][0]["n"])
                 st.rows_read += getattr(client, "rows_read", 0) - before
             if state == index_migrate.BUILD:
                 key = write_ledger.key_for(index_migrate.ledger_key(db, name), backends.of(client, title))
@@ -1052,7 +1046,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
         for kind, item, ctx in plan:
             if kind in ("update", "claim"):
                 ctx = dict(ctx, cols=set_columns(db, shard, item, existing.get(item["id"]), cost))
-            ops.append((op_cost(kind, ctx, cost, fts_rows(item["id"], fts_map), item),
+            ops.append((op_cost(kind, ctx, cost, fts_rows(item["id"], fts_map)),
                         _sql_for(kind, shard, item, ctx, fts_map or {}, home, fts_cols)))
 
         def sent(i: int, j: int, plan=plan, ops=ops, pool=pool) -> None:

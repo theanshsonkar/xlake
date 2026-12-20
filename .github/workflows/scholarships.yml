@@ -40,8 +40,6 @@ jobs:
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
       recheck_all: ${{ inputs.recheck_all || false }}
-      # TEMPORARY until 2026-12-24 (owner 2026-12-20): 50,000 a day while about 13,000 university portal awards land
-      # (normally 15,000); the 300,000-a-day account cap in the ledger stays the hard stop. Put both numbers back after.
-      turso_max_writes: 50000  # Turso rows written per UTC day for this category's opportunities (normal: 15000)
-      turso_ref_max_writes: 15000  # reference docs and site rows per UTC day, Turso rows written (normal: 5000)
+      turso_max_writes: 15000  # Turso rows written per UTC day for this category's opportunities (the old D1 3,000 x multiplier 3 = 9,000)
+      turso_ref_max_writes: 5000  # reference docs (programme_ref) per UTC day, Turso rows written
     secrets: inherit

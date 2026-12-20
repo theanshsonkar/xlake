@@ -66,7 +66,7 @@ class DeclarationTest(unittest.TestCase):
         self.assertEqual(ex.extra_indexes("internships"), ex.extra_indexes("jobs"))
         for db in ex.DB_NAMES:
             if db not in ("jobs", "internships"):
-                self.assertNotIn(NAME, dict(ex.extra_indexes(db)), db)  # scholarships: test_open_indexes
+                self.assertEqual(ex.extra_indexes(db), (), db)
                 self.assertNotIn(NAME, ex.schema_for(db))
         self.assertIn(NAME, ex.schema_for("jobs"))
         self.assertNotIn(NAME, ex.SCHEMA)
