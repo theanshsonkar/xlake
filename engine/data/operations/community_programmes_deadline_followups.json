@@ -416,10 +416,10 @@
  },
  "community-mozilla-reps": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "community-nptel-local": {
   "outcome": "not_found",

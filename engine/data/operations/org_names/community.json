@@ -31,7 +31,8 @@
    "url": "https://www.adivasilivesmatter.com/"
   },
   "aif.org": {
-   "checked_at": "2026-12-19",
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-19",
     "rejected": {
@@ -40,21 +41,23 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
    "url": "https://aif.org/"
   },
   "ais.hkust.edu.hk": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://ais.hkust.edu.hk/sites/default/files/HKUST_0.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "The Hong Kong University of Science and Technology",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://ais.hkust.edu.hk/"
   },
   "aises.org": {
@@ -71,6 +74,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://aises.org/"
+  },
+  "anitab.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 512,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://anitab.org/favicon.ico"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://anitab.org/"
   },
   "anu.edu.in": {
    "fail_count": 2,
@@ -292,16 +309,18 @@
    "url": "https://cplindia.org/"
   },
   "csme.utah.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.csme.utah.edu/wp-content/themes/umctheme3/img/icons/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "THE UNIVERSITY OF UTAH",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.csme.utah.edu/"
   },
   "cursor.com": {
@@ -350,20 +369,23 @@
    "url": "https://www.dalbergdesign.com/"
   },
   "deca.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 256,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://cdn.prod.website-files.com/635c3c9aaccd75594c3f6c08/635c6e3d98d20b138d3e4e7c_61776c4fff4246db1efe786c_6042f83cbc84e703dea9431f_deca-large.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "DECA",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.deca.org/"
   },
   "deeplearning.ai": {
-   "checked_at": "2026-12-19",
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 400,
@@ -371,8 +393,8 @@
     "state": "crisp",
     "url": "https://www.deeplearning.ai/images/logo/deeplearning-ai-logo.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
    "url": "https://www.deeplearning.ai/"
   },
   "devcolor.org": {
@@ -464,16 +486,18 @@
    "url": "https://www.docker.com/"
   },
   "education.ufl.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 2098,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://education.ufl.edu/wp-content/uploads/2023/05/Horizontal_UF_COE_2020_Orange-Blue.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "UF College of Education",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://education.ufl.edu/"
   },
   "elastic.co": {
@@ -596,15 +620,16 @@
    "url": "https://girlswhocode.com/"
   },
   "github.community": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 512,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://github.com/fluidicon.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://github.com/orgs/community/discussions/"
   },
@@ -684,9 +709,9 @@
    "url": "https://www.intel.com/content/www/us/en/homepage.html"
   },
   "interviewbit.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://www.interviewbit.com/"
   },
@@ -736,29 +761,33 @@
    "url": "https://konghq.com/"
   },
   "mathdept.ucr.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://mathdept.ucr.edu/themes/custom/ucr_cnas_1/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Regents of the University of California",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://mathdept.ucr.edu/"
   },
   "mccombs.utexas.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 300,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.mccombs.utexas.edu/wp-content/uploads/2024/10/mccombs_favicon-300x300.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "McCombs School of Business",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://www.mccombs.utexas.edu/"
   },
   "mongodb.com": {
@@ -792,16 +821,18 @@
    "url": "https://ncwit.org/"
   },
   "notion.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 512,
     "source": "ld_logo",
     "state": "crisp",
-    "url": "https://www.notion.com/front-static/logo-ios.png"
+    "url": "https://www.notion.com/front-static/logo-ios-v2.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Notion Labs",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.notion.com/"
   },
   "nptel.ac.in": {
@@ -978,16 +1009,18 @@
    "url": "https://streamlit.io/"
   },
   "students.aip.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://students.aip.org/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "American Institute of Physics",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://students.aip.org/"
   },
   "students.ieee.org": {
@@ -1069,28 +1102,30 @@
    "url": "https://unausa.org/"
   },
   "vexpert.vmware.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://vexpert.vmware.com/images/vmware-broadcom-logo-grey.svg"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://vexpert.vmware.com/"
   },
   "women.acm.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://women.acm.org/wp-content/uploads/2020/04/cropped-circle-2020-180x180.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://women.acm.org/"
   }

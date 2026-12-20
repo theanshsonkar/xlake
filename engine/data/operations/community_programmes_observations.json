@@ -49690,5 +49690,2490 @@
   "result": "failed",
   "state": "failed",
   "reason": "http_403"
+ },
+ {
+  "source_id": "community-mlh-fellowship-swe",
+  "programme_id": "community-mlh-fellowship-swe",
+  "official_url": "https://fellowship.mlh.com/programs/software-engineering",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Fellowship applications are processed on a rolling basis and close a few weeks before the start of each batch.",
+    "url": "https://fellowship.mlh.com/programs/software-engineering"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://fellowship.mlh.com/apply"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://fellowship.mlh.com/apply"
+   },
+   "opening_date": {
+    "quote": "Spring 2027. Jan 25 \u2013 Apr 16, 2027. Monday, Wednesday, and Friday. 20 Hours per Week. Apply Now \u2192. What exactly is the Software Engineering Fellowship.",
+    "url": "https://fellowship.mlh.com/programs/software-engineering"
+   },
+   "deadline": {
+    "quote": "Spring 2027. Jan 25 \u2013 Apr 16, 2027. Monday, Wednesday, and Friday. 20 Hours per Week. Apply Now \u2192. What exactly is the Software Engineering Fellowship.",
+    "url": "https://fellowship.mlh.com/programs/software-engineering"
+   },
+   "funding": {
+    "quote": "Participants receive an educational stipend to offset costs during select programs.",
+    "url": "https://fellowship.mlh.com/programs/software-engineering"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "MLH is committed to building a more diverse and inclusive tech industry and providing learning opportunities to technologists who face under-representation, discrimination, or systemic bias worldwide.",
+    "url": "https://fellowship.mlh.com/programs/software-engineering"
+   },
+   "eligibility": {
+    "quote": "This program is open to both current and non-students with any educational background.",
+    "url": "https://fellowship.mlh.com/programs/software-engineering"
+   }
+  }
+ },
+ {
+  "source_id": "community-aws-community-builders",
+  "programme_id": "community-aws-community-builders",
+  "official_url": "https://aws.amazon.com/developer/community/community-builders/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The AWS Community Builders program offers technical resources, education, and networking opportunities to AWS technical enthusiasts and emerging thought leaders who are passionate about sharing knowledge and connecting with the technical community.",
+    "url": "https://aws.amazon.com/developer/community/community-builders/"
+   },
+   "programme_name": {
+    "quote": "AWS Community Builders",
+    "url": "https://aws.amazon.com/developer/community/community-builders/"
+   },
+   "organizer": {
+    "quote": "Amazon Web Services",
+    "url": "https://aws.amazon.com/developer/community/community-builders/"
+   },
+   "official_url": {
+    "quote": "https://aws.amazon.com/developer/community/community-builders/",
+    "url": "https://aws.amazon.com/developer/community/community-builders/"
+   },
+   "eligibility": {
+    "quote": "Who is eligible for the student referral reward?.",
+    "url": "https://builder.aws.com/faq"
+   }
+  }
+ },
+ {
+  "source_id": "community-aws-cloud-clubs",
+  "programme_id": "community-aws-cloud-clubs",
+  "official_url": "https://aws.amazon.com/developer/community/students/cloudclubs/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Check out our FAQs for more information on the program and leadership.",
+    "url": "https://aws.amazon.com/developer/community/students/cloudclubs/"
+   },
+   "programme_name": {
+    "quote": "AWS Cloud Clubs",
+    "url": "https://aws.amazon.com/developer/community/students/cloudclubs/"
+   },
+   "organizer": {
+    "quote": "Amazon Web Services",
+    "url": "https://aws.amazon.com/developer/community/students/cloudclubs/"
+   },
+   "official_url": {
+    "quote": "https://aws.amazon.com/developer/community/students/cloudclubs/",
+    "url": "https://aws.amazon.com/developer/community/students/cloudclubs/"
+   },
+   "eligibility": {
+    "quote": "Membership is open to any learner actively enrolled in a post-secondary institution aged 18+ who's ready to build their future.",
+    "url": "https://aws.amazon.com/developer/community/students/cloudclubs/"
+   }
+  }
+ },
+ {
+  "source_id": "community-google-developer-experts",
+  "programme_id": "community-google-developer-experts",
+  "official_url": "https://developers.google.com/community/experts",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Google Developer Experts (GDE) program is a global community of experienced developers who love to share their knowledge and passion with others.",
+    "url": "https://developers.google.com/community/experts"
+   },
+   "programme_name": {
+    "quote": "Google Developer Experts",
+    "url": "https://developers.google.com/community/experts"
+   },
+   "organizer": {
+    "quote": "Google",
+    "url": "https://developers.google.com/community/experts"
+   },
+   "official_url": {
+    "quote": "https://developers.google.com/community/experts",
+    "url": "https://developers.google.com/community/experts"
+   },
+   "eligibility": {
+    "quote": "Google Developer Expert candidates must be nominated by an active GDE or Google employee.",
+    "url": "https://developers.google.com/community/experts"
+   }
+  }
+ },
+ {
+  "source_id": "community-microsoft-learn-student-ambassadors",
+  "programme_id": "community-microsoft-learn-student-ambassadors",
+  "official_url": "https://mvp.microsoft.com/studentambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "community-microsoft-mvp",
+  "programme_id": "community-microsoft-mvp",
+  "official_url": "https://mvp.microsoft.com/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "community-github-stars",
+  "programme_id": "community-github-stars",
+  "official_url": "https://stars.github.com/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Recognize and lift up the people who inspire and educate your communities with the GitHub Stars program.",
+    "url": "https://stars.github.com/"
+   },
+   "programme_name": {
+    "quote": "GitHub Stars",
+    "url": "https://stars.github.com/"
+   },
+   "organizer": {
+    "quote": "GitHub",
+    "url": "https://stars.github.com/"
+   },
+   "official_url": {
+    "quote": "https://stars.github.com/",
+    "url": "https://stars.github.com/"
+   }
+  }
+ },
+ {
+  "source_id": "community-postman-student-program",
+  "programme_id": "community-postman-student-program",
+  "official_url": "https://www.postman.com/company/student-program/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Postman Student Program",
+    "url": "https://www.postman.com/company/student-program/"
+   },
+   "organizer": {
+    "quote": "Postman",
+    "url": "https://www.postman.com/company/student-program/"
+   },
+   "official_url": {
+    "quote": "https://www.postman.com/company/student-program/",
+    "url": "https://www.postman.com/company/student-program/"
+   }
+  }
+ },
+ {
+  "source_id": "community-docker-captains",
+  "programme_id": "community-docker-captains",
+  "official_url": "https://www.docker.com/community/captains/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Join the Docker Captains Program.",
+    "url": "https://www.docker.com/community/captains/"
+   },
+   "programme_name": {
+    "quote": "Docker Captains",
+    "url": "https://www.docker.com/community/captains/"
+   },
+   "organizer": {
+    "quote": "Docker",
+    "url": "https://www.docker.com/community/captains/"
+   },
+   "official_url": {
+    "quote": "https://www.docker.com/community/captains/",
+    "url": "https://www.docker.com/community/captains/"
+   }
+  }
+ },
+ {
+  "source_id": "community-cncf-ambassadors",
+  "programme_id": "community-cncf-ambassadors",
+  "official_url": "https://www.cncf.io/people/ambassadors/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Ambassadors are an extension of CNCF, furthering the mission of \u201cmaking cloud native ubiquitous\u201d through community leadership and mentorship.",
+    "url": "https://www.cncf.io/people/ambassadors/"
+   },
+   "programme_name": {
+    "quote": "CNCF Ambassadors",
+    "url": "https://www.cncf.io/people/ambassadors/"
+   },
+   "organizer": {
+    "quote": "Cloud Native Computing Foundation",
+    "url": "https://www.cncf.io/people/ambassadors/"
+   },
+   "official_url": {
+    "quote": "https://www.cncf.io/people/ambassadors/",
+    "url": "https://www.cncf.io/people/ambassadors/"
+   },
+   "eligibility": {
+    "quote": "Inside CNCF, projects are expected to maintain a number of requirements, and if these are not met, a proposal can be submitted to the TOC to archive a project.",
+    "url": "https://www.cncf.io/archived-projects/"
+   }
+  }
+ },
+ {
+  "source_id": "community-twilio-champions",
+  "programme_id": "community-twilio-champions",
+  "official_url": "https://www.twilio.com/en-us/champions",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Our team reviews applications on a rolling basis, considering your experience, previous work, and alignment with the program.",
+    "url": "https://www.twilio.com/en-us/champions"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://www.twilio.com/en-us/champions/application"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://www.twilio.com/en-us/champions/application"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "The program is not currently open to full-time students.",
+    "url": "https://www.twilio.com/en-us/champions"
+   }
+  }
+ },
+ {
+  "source_id": "community-mongodb-champions",
+  "programme_id": "community-mongodb-champions",
+  "official_url": "https://www.mongodb.com/community/champions",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The MongoDB Champions Program is a selective initiative that recognizes community leaders with advanced or expert knowledge of MongoDB.",
+    "url": "https://www.mongodb.com/community/champions"
+   },
+   "programme_name": {
+    "quote": "MongoDB Champions",
+    "url": "https://www.mongodb.com/community/champions"
+   },
+   "organizer": {
+    "quote": "MongoDB",
+    "url": "https://www.mongodb.com/community/champions"
+   },
+   "official_url": {
+    "quote": "https://www.mongodb.com/community/champions",
+    "url": "https://www.mongodb.com/community/champions"
+   }
+  }
+ },
+ {
+  "source_id": "community-gitlab-heroes",
+  "programme_id": "community-gitlab-heroes",
+  "official_url": "https://about.gitlab.com/community/heroes/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "community-grafana-champions",
+  "programme_id": "community-grafana-champions",
+  "official_url": "https://grafana.com/community/champions/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Grafana Champions Program celebrates community experts, amplifies their invaluable contributions and fosters a collaborative partnership with the Grafana team.",
+    "url": "https://grafana.com/community/champions/"
+   },
+   "programme_name": {
+    "quote": "Grafana Champions",
+    "url": "https://grafana.com/community/champions/"
+   },
+   "organizer": {
+    "quote": "Grafana Labs",
+    "url": "https://grafana.com/community/champions/"
+   },
+   "official_url": {
+    "quote": "https://grafana.com/community/champions/",
+    "url": "https://grafana.com/community/champions/"
+   }
+  }
+ },
+ {
+  "source_id": "community-snowflake-data-superheroes",
+  "programme_id": "community-snowflake-data-superheroes",
+  "official_url": "https://www.snowflake.com/en/data-superheroes/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "community-jetbrains-student-program",
+  "programme_id": "community-jetbrains-student-program",
+  "official_url": "https://www.jetbrains.com/academy/student-pack/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "community-vmware-vexpert",
+  "programme_id": "community-vmware-vexpert",
+  "official_url": "https://vexpert.vmware.com/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Closes January 22, 2027. Apply Now \u2192. 33 Days Remaining.",
+    "url": "https://vexpert.vmware.com/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Closes January 22, 2027. Apply Now \u2192. 33 Days Remaining.",
+    "url": "https://vexpert.vmware.com/"
+   },
+   "deadline": {
+    "quote": "Closes January 22, 2027. Apply Now \u2192. 33 Days Remaining.",
+    "url": "https://vexpert.vmware.com/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "The VMware vExpert program honors individuals worldwide for their notable contributions to the VMware community and ecosystem.",
+    "url": "https://vexpert.vmware.com/"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "community-cypress-ambassadors",
+  "programme_id": "community-cypress-ambassadors",
+  "official_url": "https://www.cypress.io/ambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "I love being in contact with the Cypress team, and all the other ambassadors!",
+    "url": "https://www.cypress.io/ambassadors"
+   },
+   "programme_name": {
+    "quote": "Cypress Ambassador Program",
+    "url": "https://www.cypress.io/ambassadors"
+   },
+   "organizer": {
+    "quote": "Cypress",
+    "url": "https://www.cypress.io/ambassadors"
+   },
+   "official_url": {
+    "quote": "https://www.cypress.io/ambassadors",
+    "url": "https://www.cypress.io/ambassadors"
+   },
+   "application_url": {
+    "quote": "Apply to become an Ambassador",
+    "url": "https://forms.gle/HqaM73mCFVH97dceA"
+   }
+  }
+ },
+ {
+  "source_id": "community-elastic-contributor-program",
+  "programme_id": "community-elastic-contributor-program",
+  "official_url": "https://www.elastic.co/community/contributor",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Elastic Contributor Program is an opportunity to recognize and reward outstanding members of the Elastic community.",
+    "url": "https://www.elastic.co/community/contributor"
+   },
+   "programme_name": {
+    "quote": "Elastic Contributor Program",
+    "url": "https://www.elastic.co/community/contributor"
+   },
+   "organizer": {
+    "quote": "Elastic",
+    "url": "https://www.elastic.co/community/contributor"
+   },
+   "official_url": {
+    "quote": "https://www.elastic.co/community/contributor",
+    "url": "https://www.elastic.co/community/contributor"
+   }
+  }
+ },
+ {
+  "source_id": "community-gwc-clubs",
+  "programme_id": "community-gwc-clubs",
+  "official_url": "https://girlswhocode.com/programs/clubs-program",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Girls Who Code is on a mission to close the gender gap in technology and to change the image of what a programmer looks like and does.",
+    "url": "https://girlswhocode.com/programs/clubs-program"
+   },
+   "programme_name": {
+    "quote": "Girls Who Code Clubs Program",
+    "url": "https://girlswhocode.com/programs/clubs-program"
+   },
+   "organizer": {
+    "quote": "Girls Who Code",
+    "url": "https://girlswhocode.com/programs/clubs-program"
+   },
+   "official_url": {
+    "quote": "https://girlswhocode.com/programs/clubs-program",
+    "url": "https://girlswhocode.com/programs/clubs-program"
+   },
+   "application_url": {
+    "quote": "Apply to Start a Club",
+    "url": "http://girlswhocode.com/clubsapply"
+   }
+  }
+ },
+ {
+  "source_id": "community-acm-w",
+  "programme_id": "community-acm-w",
+  "official_url": "https://women.acm.org/chapters/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "ACM-W Student Chapters offer unique opportunities for networking, mentoring, and bonding over shared interests.",
+    "url": "https://women.acm.org/chapters/"
+   },
+   "programme_name": {
+    "quote": "ACM-W Chapters",
+    "url": "https://women.acm.org/chapters/"
+   },
+   "organizer": {
+    "quote": "ACM-W",
+    "url": "https://women.acm.org/chapters/"
+   },
+   "official_url": {
+    "quote": "https://women.acm.org/chapters/",
+    "url": "https://women.acm.org/chapters/"
+   },
+   "eligibility": {
+    "quote": "Read the ACM-W Chapter Bylaws to understand officer roles, membership requirements, and governance structure.",
+    "url": "https://women.acm.org/chapter-faq-guides-tips-hints/"
+   }
+  }
+ },
+ {
+  "source_id": "community-deca-collegiate",
+  "programme_id": "community-deca-collegiate",
+  "official_url": "https://www.deca.org/collegiate",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Your membership in Collegiate DECA provides you the opportunity to participate in Collegiate DECA\u2019s programs at the local, chartered association and international levels.",
+    "url": "https://www.deca.org/collegiate"
+   },
+   "programme_name": {
+    "quote": "Collegiate DECA",
+    "url": "https://www.deca.org/collegiate"
+   },
+   "organizer": {
+    "quote": "DECA",
+    "url": "https://www.deca.org/collegiate"
+   },
+   "official_url": {
+    "quote": "https://www.deca.org/collegiate",
+    "url": "https://www.deca.org/collegiate"
+   }
+  }
+ },
+ {
+  "source_id": "community-mlh-fellowship-pe",
+  "programme_id": "community-mlh-fellowship-pe",
+  "official_url": "https://fellowship.mlh.com/programs/production-engineering-sre",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Fellowship applications are processed on a rolling basis and close a few weeks before the start of each batch.",
+    "url": "https://fellowship.mlh.com/programs/production-engineering-sre"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://fellowship.mlh.com/apply"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://fellowship.mlh.com/apply"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Participants receive an educational stipend to offset costs during select programs.",
+    "url": "https://fellowship.mlh.com/programs/production-engineering-sre"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "MLH is committed to building a more diverse and inclusive tech industry and providing learning opportunities to technologists who face under-representation, discrimination, or systemic bias worldwide.",
+    "url": "https://fellowship.mlh.com/programs/production-engineering-sre"
+   },
+   "eligibility": {
+    "quote": "This program is open to both current and non-students with any educational background.",
+    "url": "https://fellowship.mlh.com/programs/production-engineering-sre"
+   }
+  }
+ },
+ {
+  "source_id": "community-mlh-event-membership",
+  "programme_id": "community-mlh-event-membership",
+  "official_url": "https://www.mlh.com/event-membership",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "You can tap into the MLH team\u2019s expert advice and mentorship when you need it.",
+    "url": "https://www.mlh.com/event-membership"
+   },
+   "programme_name": {
+    "quote": "MLH Hackathon Membership",
+    "url": "https://www.mlh.com/event-membership"
+   },
+   "organizer": {
+    "quote": "Major League Hacking",
+    "url": "https://www.mlh.com/event-membership"
+   },
+   "official_url": {
+    "quote": "https://www.mlh.com/event-membership",
+    "url": "https://www.mlh.com/event-membership"
+   },
+   "eligibility": {
+    "quote": "See our Membership Guidelines from more details on eligibility.",
+    "url": "https://www.mlh.com/event-membership"
+   }
+  }
+ },
+ {
+  "source_id": "community-nptel-local",
+  "programme_id": "community-nptel-local",
+  "official_url": "https://nptel.ac.in/localchapter",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "NPTEL has started conducting the Soft Skills Training program for candidates from Active Local Chapters, specifically for those from the rural background.",
+    "url": "https://nptel.ac.in/localchapter"
+   },
+   "programme_name": {
+    "quote": "NPTEL Local Chapters",
+    "url": "https://nptel.ac.in/localchapter"
+   },
+   "organizer": {
+    "quote": "NPTEL",
+    "url": "https://nptel.ac.in/localchapter"
+   },
+   "official_url": {
+    "quote": "https://nptel.ac.in/localchapter",
+    "url": "https://nptel.ac.in/localchapter"
+   },
+   "eligibility": {
+    "quote": "The applicant must be a Local Chapter SPOC/faculty member or an NPTEL STAR.",
+    "url": "https://nptel.ac.in/localchapter"
+   },
+   "application_url": {
+    "quote": "Application Process",
+    "url": "https://nptel.ac.in/localchapter#s-conf-apply-steps"
+   }
+  }
+ },
+ {
+  "source_id": "community-habitat-campus",
+  "programme_id": "community-habitat-campus",
+  "official_url": "https://www.habitat.org/volunteer/near-you/youth-programs/campus-chapters",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Chapters may contribute through various fundraisers in partnership with their local Habitat or toward the tithe program.",
+    "url": "https://www.habitat.org/volunteer/near-you/youth-programs/campus-chapters"
+   },
+   "programme_name": {
+    "quote": "Habitat for Humanity Campus Chapters",
+    "url": "https://www.habitat.org/volunteer/near-you/youth-programs/campus-chapters"
+   },
+   "organizer": {
+    "quote": "Habitat for Humanity",
+    "url": "https://www.habitat.org/volunteer/near-you/youth-programs/campus-chapters"
+   },
+   "official_url": {
+    "quote": "https://www.habitat.org/volunteer/near-you/youth-programs/campus-chapters",
+    "url": "https://www.habitat.org/volunteer/near-you/youth-programs/campus-chapters"
+   },
+   "level": {
+    "quote": "You can stay in touch with all the latest Habitat news and volunteer opportunities for youth and young professionals.",
+    "url": "https://www.habitat.org/volunteer/near-you/youth-programs/campus-chapters"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://www.habitat.org/housing-help/apply"
+   }
+  }
+ },
+ {
+  "source_id": "community-hack-club-clubs",
+  "programme_id": "community-hack-club-clubs",
+  "official_url": "https://hackclub.com/clubs/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our YSWS programs reward clubs with coins for shipping projects.",
+    "url": "https://hackclub.com/clubs/"
+   },
+   "programme_name": {
+    "quote": "Hack Club Clubs",
+    "url": "https://hackclub.com/clubs/"
+   },
+   "organizer": {
+    "quote": "Hack Club",
+    "url": "https://hackclub.com/clubs/"
+   },
+   "official_url": {
+    "quote": "https://hackclub.com/clubs/",
+    "url": "https://hackclub.com/clubs/"
+   },
+   "funding": {
+    "quote": "Get up to $100 in funding!",
+    "url": "https://hackclub.com/clubs/"
+   }
+  }
+ },
+ {
+  "source_id": "community-society-physics-students",
+  "programme_id": "community-society-physics-students",
+  "official_url": "https://students.aip.org/sps",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We provide scholarships, research and travel grants, and outreach awards for individuals and chapters in physics and astronomy.",
+    "url": "https://students.aip.org/sps"
+   },
+   "programme_name": {
+    "quote": "Society of Physics Students Chapters",
+    "url": "https://students.aip.org/sps"
+   },
+   "organizer": {
+    "quote": "American Institute of Physics",
+    "url": "https://students.aip.org/sps"
+   },
+   "official_url": {
+    "quote": "https://students.aip.org/sps",
+    "url": "https://students.aip.org/sps"
+   },
+   "eligibility": {
+    "quote": "Membership, through collegiate chapters, is open to anyone interested in the physical sciences.",
+    "url": "https://students.aip.org/sps"
+   }
+  }
+ },
+ {
+  "source_id": "community-sigma-xi-chapters",
+  "programme_id": "community-sigma-xi-chapters",
+  "official_url": "https://www.sigmaxi.org/chapters",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Sigma Xi Chapters boast an array of activities that span a multitude of program areas and have noticeable impact at the national and international levels as well as at the local level.",
+    "url": "https://www.sigmaxi.org/chapters"
+   },
+   "programme_name": {
+    "quote": "Sigma Xi Student Chapters",
+    "url": "https://www.sigmaxi.org/chapters"
+   },
+   "organizer": {
+    "quote": "Sigma Xi",
+    "url": "https://www.sigmaxi.org/chapters"
+   },
+   "official_url": {
+    "quote": "https://www.sigmaxi.org/chapters",
+    "url": "https://www.sigmaxi.org/chapters"
+   },
+   "eligibility": {
+    "quote": "Sigma Xi Chapters nurture the next generation of researchers and citizen scientists.",
+    "url": "https://www.sigmaxi.org/chapters"
+   }
+  }
+ },
+ {
+  "source_id": "community-model-un",
+  "programme_id": "community-model-un",
+  "official_url": "https://unausa.org/programs/students/model-un/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our local chapters encourage students in their communities to participate in Model UN programming.",
+    "url": "https://unausa.org/programs/students/model-un/"
+   },
+   "programme_name": {
+    "quote": "Model UN",
+    "url": "https://unausa.org/programs/students/model-un/"
+   },
+   "organizer": {
+    "quote": "UNA-USA",
+    "url": "https://unausa.org/programs/students/model-un/"
+   },
+   "official_url": {
+    "quote": "https://unausa.org/programs/students/model-un/",
+    "url": "https://unausa.org/programs/students/model-un/"
+   },
+   "eligibility": {
+    "quote": "From day one you can count on Leadership Summit to be a full agenda across various tracks including citizen diplomats, chapter leadership, and UNderstanding the UN tracks.",
+    "url": "https://unausa.org/programs/students/model-un/"
+   }
+  }
+ },
+ {
+  "source_id": "community-pyladies",
+  "programme_id": "community-pyladies",
+  "official_url": "https://pyladies.com/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We are an international mentorship group with a focus on helping more women become active participants and leaders in the Python open-source community.",
+    "url": "https://pyladies.com/"
+   },
+   "programme_name": {
+    "quote": "PyLadies",
+    "url": "https://pyladies.com/"
+   },
+   "organizer": {
+    "quote": "PyLadies",
+    "url": "https://pyladies.com/"
+   },
+   "official_url": {
+    "quote": "https://pyladies.com/",
+    "url": "https://pyladies.com/"
+   }
+  }
+ },
+ {
+  "source_id": "community-django-girls",
+  "programme_id": "community-django-girls",
+  "official_url": "https://djangogirls.org/en/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Django Girls is a non-profit organization and a community that empowers and helps women to organize free, one-day programming workshops by providing tools, resources and support.",
+    "url": "https://djangogirls.org/en/"
+   },
+   "programme_name": {
+    "quote": "Django Girls",
+    "url": "https://djangogirls.org/en/"
+   },
+   "organizer": {
+    "quote": "Django Girls",
+    "url": "https://djangogirls.org/en/"
+   },
+   "official_url": {
+    "quote": "https://djangogirls.org/en/",
+    "url": "https://djangogirls.org/en/"
+   }
+  }
+ },
+ {
+  "source_id": "community-gdg-community",
+  "programme_id": "community-gdg-community",
+  "official_url": "https://gdg.community.dev/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "community-black-in-ai",
+  "programme_id": "community-black-in-ai",
+  "official_url": "https://www.blackinai.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "From conferences to community-building events, Black in AI is constantly developing a calendar of premier programming for AI practitioners, collaborators, and students.",
+    "url": "https://www.blackinai.org/"
+   },
+   "programme_name": {
+    "quote": "Black in AI",
+    "url": "https://www.blackinai.org/"
+   },
+   "organizer": {
+    "quote": "Black in AI",
+    "url": "https://www.blackinai.org/"
+   },
+   "official_url": {
+    "quote": "https://www.blackinai.org/",
+    "url": "https://www.blackinai.org/"
+   }
+  }
+ },
+ {
+  "source_id": "community-foss-united",
+  "programme_id": "community-foss-united",
+  "official_url": "https://fossunited.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Monthly digest of the latest news and updates about FOSS grants, events and mon school.",
+    "url": "https://fossunited.org/"
+   },
+   "programme_name": {
+    "quote": "FOSS United",
+    "url": "https://fossunited.org/"
+   },
+   "organizer": {
+    "quote": "FOSS United Foundation",
+    "url": "https://fossunited.org/"
+   },
+   "official_url": {
+    "quote": "https://fossunited.org/",
+    "url": "https://fossunited.org/"
+   }
+  }
+ },
+ {
+  "source_id": "community-owasp-chapters",
+  "programme_id": "community-owasp-chapters",
+  "official_url": "https://owasp.org/chapters",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "community-mlh-coaches",
+  "programme_id": "community-mlh-coaches",
+  "official_url": "https://www.mlh.com/coaches",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "MLH Coaches are at your events mentoring hackers and supporting organizers.",
+    "url": "https://www.mlh.com/coaches"
+   },
+   "programme_name": {
+    "quote": "MLH Coaches",
+    "url": "https://www.mlh.com/coaches"
+   },
+   "organizer": {
+    "quote": "Major League Hacking",
+    "url": "https://www.mlh.com/coaches"
+   },
+   "official_url": {
+    "quote": "https://www.mlh.com/coaches",
+    "url": "https://www.mlh.com/coaches"
+   },
+   "eligibility": {
+    "quote": "Typically, to be eligible, international students must have authorization that specifically allows them to work as an independent contractor.",
+    "url": "https://www.mlh.com/coaches"
+   }
+  }
+ },
+ {
+  "source_id": "community-colorstack",
+  "programme_id": "community-colorstack",
+  "official_url": "https://www.colorstack.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply to programs/events in collaboration with our partners.",
+    "url": "https://www.colorstack.org/"
+   },
+   "programme_name": {
+    "quote": "ColorStack",
+    "url": "https://www.colorstack.org/"
+   },
+   "organizer": {
+    "quote": "ColorStack",
+    "url": "https://www.colorstack.org/"
+   },
+   "official_url": {
+    "quote": "https://www.colorstack.org/",
+    "url": "https://www.colorstack.org/"
+   },
+   "level": {
+    "quote": "Be enrolled in a U.S. or Canadian undergraduate Computer Science or a closely related major.",
+    "url": "https://www.colorstack.org/member-application-requirements"
+   }
+  }
+ },
+ {
+  "source_id": "community-rewriting-the-code-fellowship",
+  "programme_id": "community-rewriting-the-code-fellowship",
+  "official_url": "https://rewritingthecode.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "From confidence to technical skills, the programming here meets university-age and early-career women at every stage and keeps them moving forward in the industry.",
+    "url": "https://rewritingthecode.org/"
+   },
+   "programme_name": {
+    "quote": "Rewriting the Code Fellowship",
+    "url": "https://rewritingthecode.org/"
+   },
+   "organizer": {
+    "quote": "Rewriting the Code",
+    "url": "https://rewritingthecode.org/"
+   },
+   "official_url": {
+    "quote": "https://rewritingthecode.org/",
+    "url": "https://rewritingthecode.org/"
+   },
+   "eligibility": {
+    "quote": "We center the experiences of women in tech, and membership is open to everyone.",
+    "url": "https://rewritingthecode.org/"
+   }
+  }
+ },
+ {
+  "source_id": "community-shpe-membership-and-chapters",
+  "programme_id": "community-shpe-membership-and-chapters",
+  "official_url": "https://shpe.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The InternSHPE program supports the internship experience for SHPE members at our corporate partners through intentional programming.",
+    "url": "https://shpe.org/"
+   },
+   "programme_name": {
+    "quote": "SHPE Membership and Chapters",
+    "url": "https://shpe.org/"
+   },
+   "organizer": {
+    "quote": "SHPE",
+    "url": "https://shpe.org/"
+   },
+   "official_url": {
+    "quote": "https://shpe.org/",
+    "url": "https://shpe.org/"
+   },
+   "eligibility": {
+    "quote": "Open to everyone, SHPE is the nation\u2019s largest association dedicated to fostering Hispanic leadership in the STEM field.",
+    "url": "https://shpe.org/"
+   }
+  }
+ },
+ {
+  "source_id": "community-anitab-org-communities",
+  "programme_id": "community-anitab-org-communities",
+  "official_url": "https://anitab.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Net lifetime earnings increase for Apprenticeship Pathway Program Alumni.",
+    "url": "https://anitab.org/"
+   },
+   "programme_name": {
+    "quote": "AnitaB.org Communities",
+    "url": "https://anitab.org/"
+   },
+   "organizer": {
+    "quote": "AnitaB.org",
+    "url": "https://anitab.org/"
+   },
+   "official_url": {
+    "quote": "https://anitab.org/",
+    "url": "https://anitab.org/"
+   }
+  }
+ },
+ {
+  "source_id": "community-mozilla-reps",
+  "programme_id": "community-mozilla-reps",
+  "official_url": "https://community.mozilla.org/en/groups/mozilla-reps/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "**The Reps program was decommissioned on late 2023**.",
+    "url": "https://community.mozilla.org/en/groups/mozilla-reps/"
+   },
+   "programme_name": {
+    "quote": "Mozilla Reps",
+    "url": "https://community.mozilla.org/en/groups/mozilla-reps/"
+   },
+   "organizer": {
+    "quote": "Mozilla",
+    "url": "https://community.mozilla.org/en/groups/mozilla-reps/"
+   },
+   "official_url": {
+    "quote": "https://community.mozilla.org/en/groups/mozilla-reps/",
+    "url": "https://community.mozilla.org/en/groups/mozilla-reps/"
+   }
+  }
+ },
+ {
+  "source_id": "community-ieee-women-in-engineering",
+  "programme_id": "community-ieee-women-in-engineering",
+  "official_url": "https://wie.ieee.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The IEEE Women in Engineering (WIE) awards program recognizes WIE members and WIE Affinity Groups who have made outstanding contributions to IEEE WIE, their community, and the engineering profession, through their dedication and involvement in projects or activities directed toward fulfilling the IEEE WIE goals and objectives.",
+    "url": "https://wie.ieee.org/"
+   },
+   "programme_name": {
+    "quote": "IEEE Women in Engineering",
+    "url": "https://wie.ieee.org/"
+   },
+   "organizer": {
+    "quote": "IEEE",
+    "url": "https://wie.ieee.org/"
+   },
+   "official_url": {
+    "quote": "https://wie.ieee.org/",
+    "url": "https://wie.ieee.org/"
+   },
+   "eligibility": {
+    "quote": "Please review eligibility rules to apply.",
+    "url": "https://wie.ieee.org/"
+   },
+   "funding": {
+    "quote": "The limit of each funding request is up to US$200.",
+    "url": "https://wie.ieee.org/affinity-groups/funding/"
+   }
+  }
+ },
+ {
+  "source_id": "community-code2040",
+  "programme_id": "community-code2040",
+  "official_url": "https://www.code2040.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "After 14 years, Code2040 has hosted our final program.",
+    "url": "https://www.code2040.org/"
+   },
+   "programme_name": {
+    "quote": "Code2040",
+    "url": "https://www.code2040.org/"
+   },
+   "organizer": {
+    "quote": "Code2040",
+    "url": "https://www.code2040.org/"
+   },
+   "official_url": {
+    "quote": "https://www.code2040.org/",
+    "url": "https://www.code2040.org/"
+   }
+  }
+ },
+ {
+  "source_id": "community-dev-color-community",
+  "programme_id": "community-dev-color-community",
+  "official_url": "https://www.devcolor.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "/dev/color Community",
+    "url": "https://www.devcolor.org/"
+   },
+   "organizer": {
+    "quote": "/dev/color",
+    "url": "https://www.devcolor.org/"
+   },
+   "official_url": {
+    "quote": "https://www.devcolor.org/",
+    "url": "https://www.devcolor.org/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-app-advocu-com-gdg-join-8726e9",
+  "programme_id": "community-hub-app-advocu-com-gdg-join-8726e9",
+  "official_url": "https://app.advocu.com/gdg/join",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-community-appwrite-io-heroes-7fec91",
+  "programme_id": "community-hub-appwrite-io-heroes-7fec91",
+  "official_url": "https://appwrite.io/heroes",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-community-auth0-com-ambassador-program-49e6b2",
+  "programme_id": "community-hub-auth0-com-ambassador-program-49e6b2",
+  "official_url": "https://auth0.com/ambassador-program",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Auth0 Ambassador",
+    "url": "https://auth0.com/ambassador-program"
+   },
+   "organizer": {
+    "quote": "auth0.com",
+    "url": "https://auth0.com/ambassador-program"
+   },
+   "official_url": {
+    "quote": "https://auth0.com/ambassador-program",
+    "url": "https://auth0.com/ambassador-program"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-aws-amazon-com-developer-community-e36a9e",
+  "programme_id": "community-hub-aws-amazon-com-developer-community-e36a9e",
+  "official_url": "https://aws.amazon.com/developer/community/heroes",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-community-www-browserstack-com-browserstack-champions-9b4bc7",
+  "programme_id": "community-hub-www-browserstack-com-browserstack-champions-9b4bc7",
+  "official_url": "https://www.browserstack.com/browserstack-champions",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The application is open to all BrowserStack customers & users globally.",
+    "url": "https://www.browserstack.com/browserstack-champions"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://docs.google.com/forms/d/19M_Hnohz5CKmbUM53iH10crGK-oKV7_CuC7w3b_jdFo/edit"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://docs.google.com/forms/d/19M_Hnohz5CKmbUM53iH10crGK-oKV7_CuC7w3b_jdFo/edit"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Convert any requirement artefact into comprehensive & actionable test cases.",
+    "url": "https://www.browserstack.com/test-platform/browserstack-ai"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-builder-aws-com-community-student-builder-groups-f4da4a",
+  "programme_id": "community-hub-builder-aws-com-community-student-builder-groups-f4da4a",
+  "official_url": "https://builder.aws.com/community/student-builder-groups",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-community-builder-aws-com-content-3d2eetnwatyi3xuykx0t6flzrvq-0035e1",
+  "programme_id": "community-hub-builder-aws-com-content-3d2eetnwatyi3xuykx0t6flzrvq-0035e1",
+  "official_url": "https://builder.aws.com/content/3D2eETnWaTyI3XuyKX0T6flZrvq/aws-student-builder-campus-leaders",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Everything you need to know about the AWS Student Builder Campus Leader program (where you get paid to build, connect, and lead on your campus!",
+    "url": "https://builder.aws.com/content/3D2eETnWaTyI3XuyKX0T6flZrvq/aws-student-builder-campus-leaders"
+   },
+   "programme_name": {
+    "quote": "AWS Student Builder Campus Leader",
+    "url": "https://builder.aws.com/content/3D2eETnWaTyI3XuyKX0T6flZrvq/aws-student-builder-campus-leaders"
+   },
+   "organizer": {
+    "quote": "builder.aws.com",
+    "url": "https://builder.aws.com/content/3D2eETnWaTyI3XuyKX0T6flZrvq/aws-student-builder-campus-leaders"
+   },
+   "official_url": {
+    "quote": "https://builder.aws.com/content/3D2eETnWaTyI3XuyKX0T6flZrvq/aws-student-builder-campus-leaders",
+    "url": "https://builder.aws.com/content/3D2eETnWaTyI3XuyKX0T6flZrvq/aws-student-builder-campus-leaders"
+   },
+   "applicants": {
+    "quote": "Apply if you live in the USA , India , or Brazil .",
+    "url": "https://builder.aws.com/content/3D2eETnWaTyI3XuyKX0T6flZrvq/aws-student-builder-campus-leaders"
+   },
+   "eligibility": {
+    "quote": "Who is eligible for the student referral reward?.",
+    "url": "https://builder.aws.com/faq"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-careers-vmware-com-campus-ambassador-program-db6ad9",
+  "programme_id": "community-hub-careers-vmware-com-campus-ambassador-program-db6ad9",
+  "official_url": "https://careers.vmware.com/campus-ambassador-program",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: job_board_host"
+ },
+ {
+  "source_id": "hub-community-claude-com-community-ambassadors-d2d430",
+  "programme_id": "community-hub-claude-com-community-ambassadors-d2d430",
+  "official_url": "https://claude.com/community/ambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Claude Community Events run worldwide: workshops, hackathons, and Build Days hosted by Ambassadors, where developers and builders show what they\u2019re shipping.",
+    "url": "https://claude.com/community/ambassadors"
+   },
+   "programme_name": {
+    "quote": "Claude Community Ambassadors",
+    "url": "https://claude.com/community/ambassadors"
+   },
+   "organizer": {
+    "quote": "claude.com",
+    "url": "https://claude.com/community/ambassadors"
+   },
+   "official_url": {
+    "quote": "https://claude.com/community/ambassadors",
+    "url": "https://claude.com/community/ambassadors"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-cloudinary-com-ambassadors-e856ad",
+  "programme_id": "community-hub-cloudinary-com-ambassadors-e856ad",
+  "official_url": "https://cloudinary.com/ambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "I\u2019ve used Cloudinary across personal projects, conference demos, enterprise composable stacks, and AI-driven video workflows because it turns media into programmable infrastructure.",
+    "url": "https://cloudinary.com/ambassadors"
+   },
+   "programme_name": {
+    "quote": "Cloudinary Ambassadors",
+    "url": "https://cloudinary.com/ambassadors"
+   },
+   "organizer": {
+    "quote": "cloudinary.com",
+    "url": "https://cloudinary.com/ambassadors"
+   },
+   "official_url": {
+    "quote": "https://cloudinary.com/ambassadors",
+    "url": "https://cloudinary.com/ambassadors"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-codeforcause-org-campusleaders-318dc9",
+  "programme_id": "community-hub-codeforcause-org-campusleaders-318dc9",
+  "official_url": "https://codeforcause.org/campusLeaders",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-community-cursor-com-ambassadors-ec078b",
+  "programme_id": "community-hub-cursor-com-ambassadors-ec078b",
+  "official_url": "https://cursor.com/ambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our preference is that you not participate in other advocacy programs while you're in Cursor's Ambassador program.",
+    "url": "https://cursor.com/ambassadors"
+   },
+   "programme_name": {
+    "quote": "Cursor Ambassador Program",
+    "url": "https://cursor.com/ambassadors"
+   },
+   "organizer": {
+    "quote": "cursor.com",
+    "url": "https://cursor.com/ambassadors"
+   },
+   "official_url": {
+    "quote": "https://cursor.com/ambassadors",
+    "url": "https://cursor.com/ambassadors"
+   },
+   "eligibility": {
+    "quote": "You must be at least 18 years of age.",
+    "url": "https://cursor.com/ambassadors"
+   },
+   "application_url": {
+    "quote": "Apply to be an Ambassador \u2197",
+    "url": "https://anysphere.typeform.com/to/YreXrWZd"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-www-deeplearning-ai-ambassador-a09e20",
+  "programme_id": "community-hub-www-deeplearning-ai-ambassador-a09e20",
+  "official_url": "https://www.deeplearning.ai/ambassador",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-community-devin-ai-community-f134d0",
+  "programme_id": "community-hub-devin-ai-community-f134d0",
+  "official_url": "https://devin.ai/community",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Programs and resources for builders, organizers, and educators who want to be part of the Devin community.",
+    "url": "https://devin.ai/community"
+   },
+   "programme_name": {
+    "quote": "Devin.ai Ambassador",
+    "url": "https://devin.ai/community"
+   },
+   "organizer": {
+    "quote": "devin.ai",
+    "url": "https://devin.ai/community"
+   },
+   "official_url": {
+    "quote": "https://devin.ai/community",
+    "url": "https://devin.ai/community"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-devmesh-intel-com-member-programs-intel-student-ambassador-p-f0dabd",
+  "programme_id": "community-hub-devmesh-intel-com-member-programs-intel-student-ambassador-p-f0dabd",
+  "official_url": "https://devmesh.intel.com/member-programs/intel-student-ambassador-program",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-community-www-digitalocean-com-community-pages-08b940",
+  "programme_id": "community-hub-www-digitalocean-com-community-pages-08b940",
+  "official_url": "https://www.digitalocean.com/community/pages/digitalocean-navigators",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-community-discord-com-invite-google-dev-community-8a86f7",
+  "programme_id": "community-hub-discord-com-invite-google-dev-community-8a86f7",
+  "official_url": "https://discord.com/invite/google-dev-community",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-community-www-drupalcap-org-514a73",
+  "programme_id": "community-hub-www-drupalcap-org-514a73",
+  "official_url": "http://www.drupalcap.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-community-elevenlabs-io-ambassador-cba223",
+  "programme_id": "community-hub-elevenlabs-io-ambassador-cba223",
+  "official_url": "https://elevenlabs.io/ambassador",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Help the world discover what is possible with ElevenLabs by joining the ElevenLabs Ambassador Program.",
+    "url": "https://elevenlabs.io/ambassador"
+   },
+   "programme_name": {
+    "quote": "ElevenLabs Ambassador Program",
+    "url": "https://elevenlabs.io/ambassador"
+   },
+   "organizer": {
+    "quote": "elevenlabs.io",
+    "url": "https://elevenlabs.io/ambassador"
+   },
+   "official_url": {
+    "quote": "https://elevenlabs.io/ambassador",
+    "url": "https://elevenlabs.io/ambassador"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLScVG_88IsM-IeQMQW_sfSWgFZ69QxQU7jleKg2k9uHYayQFkA/viewform?usp=sharing&ouid=109624367385043954769"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-en-opensuse-org-opensuse-campus-ambassador-7d7194",
+  "programme_id": "community-hub-en-opensuse-org-opensuse-campus-ambassador-7d7194",
+  "official_url": "https://en.opensuse.org/openSUSE:Campus_Ambassador",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-community-fedoraproject-org-wiki-campus-ambassadors-818da2",
+  "programme_id": "community-hub-fedoraproject-org-wiki-campus-ambassadors-818da2",
+  "official_url": "https://fedoraproject.org/wiki/Campus_Ambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Campus Ambassadors program is connected to the larger Fedora Ambassadors project.",
+    "url": "https://fedoraproject.org/wiki/Campus_Ambassadors"
+   },
+   "programme_name": {
+    "quote": "Fedora Campus Ambassador",
+    "url": "https://fedoraproject.org/wiki/Campus_Ambassadors"
+   },
+   "organizer": {
+    "quote": "fedoraproject.org",
+    "url": "https://fedoraproject.org/wiki/Campus_Ambassadors"
+   },
+   "official_url": {
+    "quote": "https://fedoraproject.org/wiki/Campus_Ambassadors",
+    "url": "https://fedoraproject.org/wiki/Campus_Ambassadors"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-fellowship-mlh-io-3522d4",
+  "programme_id": "community-hub-fellowship-mlh-io-3522d4",
+  "official_url": "https://fellowship.mlh.io/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "During the MLH Fellowship, you'll gain the type of applied experience that employers want to see.",
+    "url": "https://fellowship.mlh.io/"
+   },
+   "programme_name": {
+    "quote": "MLH Fellowship",
+    "url": "https://fellowship.mlh.io/"
+   },
+   "organizer": {
+    "quote": "fellowship.mlh.io",
+    "url": "https://fellowship.mlh.io/"
+   },
+   "official_url": {
+    "quote": "https://fellowship.mlh.io/",
+    "url": "https://fellowship.mlh.io/"
+   },
+   "funding": {
+    "quote": "A fully remote, 12-week internship alternative where participants earn a stipend and learn to collaborate on real open source projects with peers and engineers from top companies.",
+    "url": "https://fellowship.mlh.io/"
+   },
+   "eligibility": {
+    "quote": "Apply today to be considered for our upcoming start dates.",
+    "url": "https://fellowship.mlh.io/"
+   },
+   "location": {
+    "quote": "A fully remote, 12-week internship alternative where participants earn a stipend and learn to collaborate on real open source projects with peers and engineers from top companies.",
+    "url": "https://fellowship.mlh.io/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://fellowship.mlh.com/apply"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-gdg-advocu-com-home-applications-97236c",
+  "programme_id": "community-hub-gdg-advocu-com-home-applications-97236c",
+  "official_url": "https://gdg.advocu.com/home/applications/form?communityslug=gdg",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-community-www-geeksforgeeks-org-campus-ambassador-program-by-geeksforg-facbb2",
+  "programme_id": "community-hub-www-geeksforgeeks-org-campus-ambassador-program-by-geeksforg-facbb2",
+  "official_url": "https://www.geeksforgeeks.org/campus-ambassador-program-by-geeksforgeeks",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Have You Ever Been Selected for Campus Mantri Program Before?",
+    "url": "https://www.geeksforgeeks.org/campus-ambassador-program-by-geeksforgeeks"
+   },
+   "programme_name": {
+    "quote": "GeeksforGeeks Campus Ambassador",
+    "url": "https://www.geeksforgeeks.org/campus-ambassador-program-by-geeksforgeeks"
+   },
+   "organizer": {
+    "quote": "geeksforgeeks.org",
+    "url": "https://www.geeksforgeeks.org/campus-ambassador-program-by-geeksforgeeks"
+   },
+   "official_url": {
+    "quote": "https://www.geeksforgeeks.org/campus-ambassador-program-by-geeksforgeeks",
+    "url": "https://www.geeksforgeeks.org/campus-ambassador-program-by-geeksforgeeks"
+   },
+   "funding": {
+    "quote": "Internship opportunity at GfG with a stipend upto.",
+    "url": "https://www.geeksforgeeks.org/campus-ambassador-program-by-geeksforgeeks"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-github-community-ee8349",
+  "programme_id": "community-hub-github-community-ee8349",
+  "official_url": "https://github.community/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Discussions around programming languages, open source and software development.",
+    "url": "https://github.community/"
+   },
+   "programme_name": {
+    "quote": "Community Forum",
+    "url": "https://github.community/"
+   },
+   "organizer": {
+    "quote": "github.community",
+    "url": "https://github.community/"
+   },
+   "official_url": {
+    "quote": "https://github.community/",
+    "url": "https://github.community/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-www-gitkraken-com-ambassador-918280",
+  "programme_id": "community-hub-www-gitkraken-com-ambassador-918280",
+  "official_url": "https://www.gitkraken.com/ambassador",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply to be a gitKraken ambassador.",
+    "url": "https://www.gitkraken.com/ambassador"
+   },
+   "programme_name": {
+    "quote": "GitKraken Ambassador Program",
+    "url": "https://www.gitkraken.com/ambassador"
+   },
+   "organizer": {
+    "quote": "gitkraken.com",
+    "url": "https://www.gitkraken.com/ambassador"
+   },
+   "official_url": {
+    "quote": "https://www.gitkraken.com/ambassador",
+    "url": "https://www.gitkraken.com/ambassador"
+   },
+   "level": {
+    "quote": "Asharib is a practicing Muslim, working as a Data Scientist and currently pursuing bachelor\u2019s focused on computer science.",
+    "url": "https://www.gitkraken.com/ambassador"
+   },
+   "application_url": {
+    "quote": "Apply to be a gitKraken ambassador",
+    "url": "https://www.gitkraken.com/ambassador#apply-now"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-hackclub-com-team-36bbd5",
+  "programme_id": "community-hub-hackclub-com-team-36bbd5",
+  "official_url": "https://hackclub.com/team",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Hack Club runs on a mix of staff, gap years, and teen contributors building programs, infrastructure, community rituals, and helping with the day-to-day magic behind the scenes.",
+    "url": "https://hackclub.com/team"
+   },
+   "programme_name": {
+    "quote": "Hack Club Team",
+    "url": "https://hackclub.com/team"
+   },
+   "organizer": {
+    "quote": "hackclub.com",
+    "url": "https://hackclub.com/team"
+   },
+   "official_url": {
+    "quote": "https://hackclub.com/team",
+    "url": "https://hackclub.com/team"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-www-hackerrank-com-campus-ambassador-program-c72310",
+  "programme_id": "community-hub-www-hackerrank-com-campus-ambassador-program-c72310",
+  "official_url": "https://www.hackerrank.com/campus-ambassador-program",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-community-www-hashicorp-com-ambassadors-87d7d3",
+  "programme_id": "community-hub-www-hashicorp-com-ambassadors-87d7d3",
+  "official_url": "https://www.hashicorp.com/ambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
+ },
+ {
+  "source_id": "hub-community-www-intel-com-content-www-749b89",
+  "programme_id": "community-hub-www-intel-com-content-www-749b89",
+  "official_url": "https://www.intel.com/content/www/us/en/developer/community/ambassadors.html",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Heterogeneous architecture enables one programming model for all platforms.",
+    "url": "https://www.intel.com/content/www/us/en/developer/community/ambassadors.html"
+   },
+   "programme_name": {
+    "quote": "Intel\u00ae Student Ambassador Programs",
+    "url": "https://www.intel.com/content/www/us/en/developer/community/ambassadors.html"
+   },
+   "organizer": {
+    "quote": "intel.com",
+    "url": "https://www.intel.com/content/www/us/en/developer/community/ambassadors.html"
+   },
+   "official_url": {
+    "quote": "https://www.intel.com/content/www/us/en/developer/community/ambassadors.html",
+    "url": "https://www.intel.com/content/www/us/en/developer/community/ambassadors.html"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-www-interviewbit-com-pages-campus-ambassador-8474ef",
+  "programme_id": "community-hub-www-interviewbit-com-pages-campus-ambassador-8474ef",
+  "official_url": "https://www.interviewbit.com/pages/campus-ambassador",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "InterviewBit Campus Ambassador gives you an opportunity to be a key player at Campus Placements and Interview preparation at your university.",
+    "url": "https://www.interviewbit.com/pages/campus-ambassador"
+   },
+   "programme_name": {
+    "quote": "InterviewBit Campus Ambassador",
+    "url": "https://www.interviewbit.com/pages/campus-ambassador"
+   },
+   "organizer": {
+    "quote": "interviewbit.com",
+    "url": "https://www.interviewbit.com/pages/campus-ambassador"
+   },
+   "official_url": {
+    "quote": "https://www.interviewbit.com/pages/campus-ambassador",
+    "url": "https://www.interviewbit.com/pages/campus-ambassador"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-ionic-io-developer-experts-38b8bd",
+  "programme_id": "community-hub-ionic-io-developer-experts-38b8bd",
+  "official_url": "https://ionic.io/developer-experts",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Ionic Developer Experts program is a group of technology experts, influencers, and educators who knowledgeable in the Ionic ecosystem, are active leaders in the space, and contribute to the wider developer ecosystem.",
+    "url": "https://ionic.io/developer-experts"
+   },
+   "programme_name": {
+    "quote": "Ionic Developer Expert",
+    "url": "https://ionic.io/developer-experts"
+   },
+   "organizer": {
+    "quote": "ionic.io",
+    "url": "https://ionic.io/developer-experts"
+   },
+   "official_url": {
+    "quote": "https://ionic.io/developer-experts",
+    "url": "https://ionic.io/developer-experts"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-www-jetbrains-com-education-programs-2eb9b3",
+  "programme_id": "community-hub-www-jetbrains-com-education-programs-2eb9b3",
+  "official_url": "https://www.jetbrains.com/education/programs",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "hub-community-kiro-dev-ambassadors-ea8f6f",
+  "programme_id": "community-hub-kiro-dev-ambassadors-ea8f6f",
+  "official_url": "https://kiro.dev/ambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are reviewed on a rolling basis.",
+    "url": "https://kiro.dev/ambassadors"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://kiro.dev/ambassadors/apply/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://kiro.dev/ambassadors/apply/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "hub-community-konghq-com-community-kong-champions-744720",
+  "programme_id": "community-hub-konghq-com-community-kong-champions-744720",
+  "official_url": "https://konghq.com/community/kong-champions",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Kong Champions program is our way of acknowledging and celebrating customers for being our, well, champions!",
+    "url": "https://konghq.com/community/kong-champions"
+   },
+   "programme_name": {
+    "quote": "Kong Champions",
+    "url": "https://konghq.com/community/kong-champions"
+   },
+   "organizer": {
+    "quote": "konghq.com",
+    "url": "https://konghq.com/community/kong-champions"
+   },
+   "official_url": {
+    "quote": "https://konghq.com/community/kong-champions",
+    "url": "https://konghq.com/community/kong-champions"
+   },
+   "application_url": {
+    "quote": "NEW Kong for Startups Apply for $100k credits & 50% off AI Gateway",
+    "url": "https://konghq.com/solutions/startup-program"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-www-mongodb-com-community-forums-445268",
+  "programme_id": "community-hub-www-mongodb-com-community-forums-445268",
+  "official_url": "https://www.mongodb.com/community/forums/c/academia/students/42",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-community-mozilla-teachable-com-p-mozilla-club-training-2decb7",
+  "programme_id": "community-hub-mozilla-teachable-com-p-mozilla-club-training-2decb7",
+  "official_url": "https://mozilla.teachable.com/p/mozilla-club-training",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-community-www-producthunt-com-posts-awesome-campus-ambassadors-bfb38b",
+  "programme_id": "community-hub-www-producthunt-com-posts-awesome-campus-ambassadors-bfb38b",
+  "official_url": "https://www.producthunt.com/posts/awesome-campus-ambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-community-www-sheplusplus-com-ambassadors-699d2f",
+  "programme_id": "community-hub-www-sheplusplus-com-ambassadors-699d2f",
+  "official_url": "http://www.sheplusplus.com/ambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-community-studentambassadors-microsoft-com-eb4aa6",
+  "programme_id": "community-hub-studentambassadors-microsoft-com-eb4aa6",
+  "official_url": "https://studentambassadors.microsoft.com/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Inside the program, straight from students.",
+    "url": "https://studentambassadors.microsoft.com/"
+   },
+   "programme_name": {
+    "quote": "Microsoft Learn Student Ambassador",
+    "url": "https://studentambassadors.microsoft.com/"
+   },
+   "organizer": {
+    "quote": "studentambassadors.microsoft.com",
+    "url": "https://studentambassadors.microsoft.com/"
+   },
+   "official_url": {
+    "quote": "https://studentambassadors.microsoft.com/",
+    "url": "https://studentambassadors.microsoft.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-community-wiki-hyperledger-org-community-ambassador-543857",
+  "programme_id": "community-hub-wiki-hyperledger-org-community-ambassador-543857",
+  "official_url": "https://wiki.hyperledger.org/community/ambassador",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "find-community-openmainframeproject-org-c216c3",
+  "programme_id": "community-find-openmainframeproject-org-c216c3",
+  "official_url": "https://openmainframeproject.org/about/ambassadors/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Open Mainframe Project Ambassadors are individuals who are passionate about the mainframe technology, recognized for their expertise, and willing to help others learn about it and community.",
+    "url": "https://openmainframeproject.org/about/ambassadors/"
+   },
+   "programme_name": {
+    "quote": "Ambassadors - Open Mainframe Project",
+    "url": "https://openmainframeproject.org/about/ambassadors/"
+   },
+   "organizer": {
+    "quote": "openmainframeproject.org",
+    "url": "https://openmainframeproject.org/about/ambassadors/"
+   },
+   "official_url": {
+    "quote": "https://openmainframeproject.org/about/ambassadors/",
+    "url": "https://openmainframeproject.org/about/ambassadors/"
+   },
+   "application_url": {
+    "quote": "Submit your application",
+    "url": "https://forms.gle/MESfijPR2m7VouuG7"
+   }
+  }
+ },
+ {
+  "source_id": "find-community-openmainframeproject-org-c02459",
+  "programme_id": "community-find-openmainframeproject-org-c02459",
+  "official_url": "https://openmainframeproject.org/projects/mentorship/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Through the Open Mainframe Project Mentorship Program, mentees will be able to....",
+    "url": "https://openmainframeproject.org/projects/mentorship/"
+   },
+   "programme_name": {
+    "quote": "Mentorship - Open Mainframe Project",
+    "url": "https://openmainframeproject.org/projects/mentorship/"
+   },
+   "organizer": {
+    "quote": "openmainframeproject.org",
+    "url": "https://openmainframeproject.org/projects/mentorship/"
+   },
+   "official_url": {
+    "quote": "https://openmainframeproject.org/projects/mentorship/",
+    "url": "https://openmainframeproject.org/projects/mentorship/"
+   },
+   "funding": {
+    "quote": "The Open Mainframe Project provides a stipend for selected mentees.",
+    "url": "https://openmainframeproject.org/projects/mentorship/"
+   }
+  }
+ },
+ {
+  "source_id": "find-community-aises-org-eab9e1",
+  "programme_id": "community-find-aises-org-eab9e1",
+  "official_url": "https://aises.org/mentorship/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The AISES Full-Circle Mentorship program matches college students with a professional AISES member in traditional and peer-to-peer academic and career mentoring.",
+    "url": "https://aises.org/mentorship/"
+   },
+   "programme_name": {
+    "quote": "Mentorship - AISES",
+    "url": "https://aises.org/mentorship/"
+   },
+   "organizer": {
+    "quote": "aises.org",
+    "url": "https://aises.org/mentorship/"
+   },
+   "official_url": {
+    "quote": "https://aises.org/mentorship/",
+    "url": "https://aises.org/mentorship/"
+   }
+  }
+ },
+ {
+  "source_id": "find-community-aises-org-b32b80",
+  "programme_id": "community-find-aises-org-b32b80",
+  "official_url": "https://aises.org/full-circle-mentorship/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The AISES Full-Circle Mentorship program matches college student and professional AISES members in traditional and peer-to-peer academic and career mentoring.",
+    "url": "https://aises.org/full-circle-mentorship/"
+   },
+   "programme_name": {
+    "quote": "Full Circle Mentorship - AISES",
+    "url": "https://aises.org/full-circle-mentorship/"
+   },
+   "organizer": {
+    "quote": "aises.org",
+    "url": "https://aises.org/full-circle-mentorship/"
+   },
+   "official_url": {
+    "quote": "https://aises.org/full-circle-mentorship/",
+    "url": "https://aises.org/full-circle-mentorship/"
+   },
+   "eligibility": {
+    "quote": "The mentorship program is open to college students and professionals at all stages of their career.",
+    "url": "https://aises.org/full-circle-mentorship/"
+   },
+   "application_url": {
+    "quote": "Apply to be a Mentee",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSfD4GGsx8GZ7_RWRCVkoArxBusbQN7_tqrvwqoc6ZIjTMHA0Q/viewform?usp=dialog"
+   }
+  }
+ },
+ {
+  "source_id": "find-community-kiro-dev-357441",
+  "programme_id": "community-find-kiro-dev-357441",
+  "official_url": "https://kiro.dev/ambassadors/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are reviewed on a rolling basis.",
+    "url": "https://kiro.dev/ambassadors/"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://kiro.dev/ambassadors/apply/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://kiro.dev/ambassadors/apply/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "bench-community-developers-google-com-49fe2a",
+  "programme_id": "community-bench-developers-google-com-49fe2a",
+  "official_url": "https://developers.google.com/community/gdg",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Google Developer Groups on Campus",
+    "url": "https://developers.google.com/community/gdg"
+   },
+   "organizer": {
+    "quote": "Google",
+    "url": "https://developers.google.com/community/gdg"
+   },
+   "official_url": {
+    "quote": "https://developers.google.com/community/gdg",
+    "url": "https://developers.google.com/community/gdg"
+   }
+  }
+ },
+ {
+  "source_id": "bench-community-developers-google-com-cb2f6f",
+  "programme_id": "community-bench-developers-google-com-cb2f6f",
+  "official_url": "https://developers.google.com/community/gdsc",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Google Developer Student Clubs",
+    "url": "https://developers.google.com/community/gdsc"
+   },
+   "organizer": {
+    "quote": "Google",
+    "url": "https://developers.google.com/community/gdsc"
+   },
+   "official_url": {
+    "quote": "https://developers.google.com/community/gdsc",
+    "url": "https://developers.google.com/community/gdsc"
+   }
+  }
+ },
+ {
+  "source_id": "bench-community-ncwit-org-23f4ef",
+  "programme_id": "community-bench-ncwit-org-23f4ef",
+  "official_url": "https://ncwit.org/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Organizations who generously provide financial backing for NCWIT's resources, services and programs.",
+    "url": "https://ncwit.org/"
+   },
+   "programme_name": {
+    "quote": "NCWIT Collegiate Award",
+    "url": "https://ncwit.org/"
+   },
+   "organizer": {
+    "quote": "NCWIT",
+    "url": "https://ncwit.org/"
+   },
+   "official_url": {
+    "quote": "https://ncwit.org/",
+    "url": "https://ncwit.org/"
+   },
+   "level": {
+    "quote": "BridgeUP STEM brings together an innovative community of low-income, first generation Atlanta-area high school students who are interested in pursuing computing careers, with Georgia Tech College of Computing undergraduate mentors, research faculty, and graduate students.",
+    "url": "https://ncwit.org/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-community-www-acm-org-93fbf7",
+  "programme_id": "community-bench-www-acm-org-93fbf7",
+  "official_url": "https://www.acm.org/special-interest-groups",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-community-www-figma-com-efe02d",
+  "programme_id": "community-bench-www-figma-com-efe02d",
+  "official_url": "https://www.figma.com/education/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Figma for Education offers access for both higher ed programs and eligible K-12 schools.",
+    "url": "https://www.figma.com/education/"
+   },
+   "programme_name": {
+    "quote": "Figma Campus Leaders",
+    "url": "https://www.figma.com/education/"
+   },
+   "organizer": {
+    "quote": "Figma",
+    "url": "https://www.figma.com/education/"
+   },
+   "official_url": {
+    "quote": "https://www.figma.com/education/",
+    "url": "https://www.figma.com/education/"
+   },
+   "eligibility": {
+    "quote": "Eligible education users get full access to Figma\u2019s AI toolkit, including Figma Make and AI-powered tools on the canvas.",
+    "url": "https://www.figma.com/education/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-community-www-notion-com-ecf01c",
+  "programme_id": "community-bench-www-notion-com-ecf01c",
+  "official_url": "https://www.notion.com/product/notion-for-education",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Notion Campus Leaders Program enables students around the world to share and teach Notion at their universities, while building strong Notion communities on campus.",
+    "url": "https://www.notion.com/product/notion-for-education"
+   },
+   "programme_name": {
+    "quote": "Notion Campus Leaders",
+    "url": "https://www.notion.com/product/notion-for-education"
+   },
+   "organizer": {
+    "quote": "Notion",
+    "url": "https://www.notion.com/product/notion-for-education"
+   },
+   "official_url": {
+    "quote": "https://www.notion.com/product/notion-for-education",
+    "url": "https://www.notion.com/product/notion-for-education"
+   },
+   "eligibility": {
+    "quote": "Note: This discount is only eligible for workspaces for volunteer student organizations.",
+    "url": "https://www.notion.com/product/notion-for-education"
+   },
+   "application_url": {
+    "quote": "Apply now\u2192",
+    "url": "https://app.notion.com/notion-for-student-orgs-apply"
+   }
+  }
+ },
+ {
+  "source_id": "cc-community-aacc-edu-c50070cb",
+  "programme_id": "community-cc-aacc-edu-c50070cb",
+  "official_url": "https://www.aacc.edu/campus-life/become-a-leader/student-ambassador/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply to be an AACC ambassador today!",
+    "url": "https://www.aacc.edu/campus-life/become-a-leader/student-ambassador/"
+   },
+   "programme_name": {
+    "quote": "Student Ambassador",
+    "url": "https://www.aacc.edu/campus-life/become-a-leader/student-ambassador/"
+   },
+   "organizer": {
+    "quote": "Anne Arundel Community College",
+    "url": "https://www.aacc.edu/campus-life/become-a-leader/student-ambassador/"
+   },
+   "official_url": {
+    "quote": "https://www.aacc.edu/campus-life/become-a-leader/student-ambassador/",
+    "url": "https://www.aacc.edu/campus-life/become-a-leader/student-ambassador/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.aacc.edu/apply-and-register/credit-application/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "cc-community-ais-hkust-edu-hk-ea06003a",
+  "programme_id": "community-cc-ais-hkust-edu-hk-ea06003a",
+  "official_url": "https://ais.hkust.edu.hk/student-ambassador-program",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "AIS Student Ambassador (SA) Program aims to train up a pool of student ambassadors to best represent AIS and promote our programs.",
+    "url": "https://ais.hkust.edu.hk/student-ambassador-program"
+   },
+   "programme_name": {
+    "quote": "Student Ambassador Program",
+    "url": "https://ais.hkust.edu.hk/student-ambassador-program"
+   },
+   "organizer": {
+    "quote": "Academy of Interdisciplinary Studies",
+    "url": "https://ais.hkust.edu.hk/student-ambassador-program"
+   },
+   "official_url": {
+    "quote": "https://ais.hkust.edu.hk/student-ambassador-program",
+    "url": "https://ais.hkust.edu.hk/student-ambassador-program"
+   }
+  }
+ },
+ {
+  "source_id": "cc-community-education-ufl-edu-2ccabb1c",
+  "programme_id": "community-cc-education-ufl-edu-2ccabb1c",
+  "official_url": "https://education.ufl.edu/student-services/coe-student-ambassadors/ambassador-protocol/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Student Services College of Education Student Ambassadors Ambassador Protocol.",
+    "url": "https://education.ufl.edu/student-services/coe-student-ambassadors/ambassador-protocol/"
+   },
+   "programme_name": {
+    "quote": "Ambassador Protocol",
+    "url": "https://education.ufl.edu/student-services/coe-student-ambassadors/ambassador-protocol/"
+   },
+   "organizer": {
+    "quote": "Student Services",
+    "url": "https://education.ufl.edu/student-services/coe-student-ambassadors/ambassador-protocol/"
+   },
+   "official_url": {
+    "quote": "https://education.ufl.edu/student-services/coe-student-ambassadors/ambassador-protocol/",
+    "url": "https://education.ufl.edu/student-services/coe-student-ambassadors/ambassador-protocol/"
+   },
+   "eligibility": {
+    "quote": "Sign-up for and participate in at least 2 COE events per semester (summer semester excluded).",
+    "url": "https://education.ufl.edu/student-services/coe-student-ambassadors/ambassador-protocol/"
+   }
+  }
+ },
+ {
+  "source_id": "cc-community-mathdept-ucr-edu-892e46c5",
+  "programme_id": "community-cc-mathdept-ucr-edu-892e46c5",
+  "official_url": "https://mathdept.ucr.edu/math-grad-student-ambassadors",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Math Grad Student Ambassadors",
+    "url": "https://mathdept.ucr.edu/math-grad-student-ambassadors"
+   },
+   "organizer": {
+    "quote": "Department of Mathematics",
+    "url": "https://mathdept.ucr.edu/math-grad-student-ambassadors"
+   },
+   "official_url": {
+    "quote": "https://mathdept.ucr.edu/math-grad-student-ambassadors",
+    "url": "https://mathdept.ucr.edu/math-grad-student-ambassadors"
+   },
+   "level": {
+    "quote": "We invite you to learn more about our current Math Graduate Students!",
+    "url": "https://mathdept.ucr.edu/math-grad-student-ambassadors"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://grad.ucr.edu/apply/"
+   },
+   "eligibility": {
+    "quote": "Master's Domestic Application Deadlines (US Citizens & Permanent Residents).",
+    "url": "https://mathdept.ucr.edu/node/1271"
+   }
+  }
+ },
+ {
+  "source_id": "cc-community-soe-vcu-edu-1764e88d",
+  "programme_id": "community-cc-soe-vcu-edu-1764e88d",
+  "official_url": "https://soe.vcu.edu/multilingual-ambassador-program/",
+  "checked_at": "2026-12-20T10:23:56+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "About the Multilingual Ambassador Program (MAP).",
+    "url": "https://soe.vcu.edu/multilingual-ambassador-program/"
+   },
+   "programme_name": {
+    "quote": "Multilingual Ambassador Program",
+    "url": "https://soe.vcu.edu/multilingual-ambassador-program/"
+   },
+   "organizer": {
+    "quote": "Virginia Commonwealth University",
+    "url": "https://soe.vcu.edu/multilingual-ambassador-program/"
+   },
+   "official_url": {
+    "quote": "https://soe.vcu.edu/multilingual-ambassador-program/",
+    "url": "https://soe.vcu.edu/multilingual-ambassador-program/"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://soe.vcu.edu/prospective-students/undergraduate/how-to-apply/"
+   }
+  }
  }
 ]
