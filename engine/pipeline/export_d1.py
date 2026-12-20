@@ -144,10 +144,9 @@ COLUMNS = (
 # row written, and only programme rows are rewritten (once; jobs and internships keep NULL).
 # ``scope`` (owner decision 2026-12-20): ``core.audience.INSTITUTION_SCOPES`` on a programme
 # limited to one university's own current or incoming students (``core.university_portals``,
-# university award databases), NULL on every other row (``scope_of``). Such rows are served only
-# while ``core.audience.SERVE_INSTITUTION_SCOPES`` is on (off since 2026-12-20: rule
-# ``single_institution``); then readers label them and rank them after programmes open to
-# everyone. Unindexed and unsearched; only rows that carry an institution scope are rewritten (once).
+# university award databases), NULL on every other row (``scope_of``). Served are only the scopes
+# in ``core.audience.SERVED_INSTITUTION_SCOPES`` (entrance awards; the rest: rule
+# ``single_institution``); readers label them and rank them after programmes open to everyone. Unindexed and unsearched; only rows that carry an institution scope are rewritten (once).
 ADDED_COLUMNS = ("family", "city", "topics", "tech", "last_confirmed", "recheck_reason",
                  "audience", "experience_required", "scope")
 # SQL type of an added column (sync_d1.add_columns); TEXT when not named.

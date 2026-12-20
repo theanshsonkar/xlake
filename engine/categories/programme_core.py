@@ -901,8 +901,8 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
         record["source_kind"] = seed["source_kind"]
     if seed.get("tech_ok") is True:
         record["tech_ok"] = True  # its page passed the seed tech gate (core.tech_field: weak evidence only)
-    if seed.get("scope") == audience_rules.SCOPE_INSTITUTION_ENTRANTS:
-        record["scope"] = seed["scope"]  # only the host institution's entrants may apply
+    if seed.get("scope") in audience_rules.INSTITUTION_SCOPES:
+        record["scope"] = seed["scope"]  # only the host institution's entrants or students may apply
     if window:
         record["deadline_basis"] = window.get("basis") or ("applicant_deadline" if window.get("deadline_cue") else "application_window")
     else:
@@ -3444,7 +3444,7 @@ def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> Tuple[
     config.source_registry, so retire_orphans still sees them as current.
 
     A seed whose own scope the warehouse does not serve (``core.audience.served_scope``: one
-    institution's students or entrants, while ``SERVE_INSTITUTION_SCOPES`` is off) is never
+    institution's current students; entrance awards are served and scheduled) is never
     scheduled: its rows are not served, so no read is spent on it. Skipped by rule, not failed:
     it stays in the registry like a cadence skip, so its lake row is kept as it is."""
     seeds = [seed for seed in config.source_registry if audience.served_scope(seed)]

@@ -39,8 +39,8 @@ class ServedRecordsTest(unittest.TestCase):
         self.assertEqual(len(got), 2)
         self.assertTrue(got[0].startswith("hackathon:"))
         self.assertEqual(got[1:], ["programme:ok"])  # one university's own award: not served (owner 2026-12-20)
-        with mock.patch.object(audience, "SERVE_INSTITUTION_SCOPES", True):
-            self.assertIn("programme:portal", [r["id"] for r in rdir.served_records(rs)])
+        entrant = prog(programme_id="entry", programme_name="Entrance Scholarship", scope="institution_entrants")
+        self.assertIn("programme:entry", [r["id"] for r in rdir.served_records(rs + [entrant])])
 
     def test_entry_fields_only(self):
         rec = {"id": "programme:x", "title": " X Award ", "org": None, "country": "us", "url": "https://x.org/",
@@ -48,6 +48,13 @@ class ServedRecordsTest(unittest.TestCase):
         self.assertEqual(rdir.entry(rec, None), {"name": "X Award", "org": None, "country": "US",
                                                  "url": "https://x.org/", "slug": None})
         self.assertEqual(tuple(rdir.entry(rec, "x-award")), rdir.FIELDS)
+
+    def test_institution_scope_entries_are_marked_own(self):
+        rec = {"id": "programme:x", "title": "X Award", "url": "https://x.org/"}
+        self.assertNotIn("own", rdir.entry(rec, None))
+        self.assertNotIn("own", rdir.entry(dict(rec, scope=None), None))
+        for scope in audience.INSTITUTION_SCOPES:
+            self.assertIs(rdir.entry(dict(rec, scope=scope), "x-award")["own"], True)
 
     def test_entries_sorted_by_name_casefold_then_id_with_page_slugs(self):
         recs = [{"id": "b", "title": "beta", "url": "u"}, {"id": "a2", "title": "Alpha", "url": "u"},
@@ -143,16 +150,16 @@ class SyncDirectoryTest(unittest.TestCase):
         self.assertEqual(st.artifact_lines(CAT)[1], "directory fellowships: total=2 pages=1 written=2 state=changed")
         self.assertNotIn("programme:portal", {r[0] for r in self.d1.q("SELECT id FROM programme_ref")})
 
-    def test_switch_on_lists_it_in_the_directory_but_never_features_it(self):
-        rs = rows(2) + [prog(programme_id="portal", programme_name="Dean's Award",
-                             source_mechanism="university_portal", scope="institution_students")]
-        with mock.patch.object(audience, "SERVE_INSTITUTION_SCOPES", True):
-            self.run_sync(rs)
-        names = [e["name"] for e in self.stored(CAT + "/directory/1")["entries"]]
-        self.assertIn("Dean's Award", names)
+    def test_entrance_award_is_in_the_directory_with_a_page_but_never_featured(self):
+        rs = rows(2) + [prog(programme_id="entry", programme_name="Entrance Scholarship", scope="institution_entrants")]
+        self.run_sync(rs)
+        page = self.stored(CAT + "/directory/1")
+        entry = next(e for e in page["entries"] if e["name"] == "Entrance Scholarship")
+        self.assertEqual((entry["slug"], entry.get("own")), ("entrance-scholarship", True))
         feat = self.stored(CAT + "/featured")
         self.assertEqual([e["slug"] for e in feat["entries"]],
                          ["programme-number-a-fellowship", "programme-number-b-fellowship"])
+        self.assertIn("programme:entry", {r[0] for r in self.d1.q("SELECT id FROM programme_ref")})
 
     def test_second_run_same_day_writes_nothing_then_a_change_waits_a_day(self):
         self.run_sync(rows(3))

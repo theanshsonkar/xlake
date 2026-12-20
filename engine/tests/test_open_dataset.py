@@ -118,10 +118,14 @@ if __name__ == "__main__":
 
 class OpenProgrammesOnlyTest(unittest.TestCase):
     def test_single_university_awards_are_left_out(self):
-        # The serving rule drops them before the directory (owner 2026-12-20): no flag is needed downstream.
+        # Students-only awards are not served; entrance awards are served and in the directory with ``own``,
+        # and the open file leaves them out (owner 2026-12-20: open programmes only).
         rs = [prog(programme_id="open", programme_name="Open Award"),
               prog(programme_id="campus", programme_name="Campus Award", scope="institution_students"),
               prog(programme_id="entry", programme_name="Entrance Award", scope="institution_entrants")]
-        rows_, meta = od.build({"scholarships": rdir.entries(rdir.served_records(rs), {})}, "2026-12-20")
+        es = rdir.entries(rdir.served_records(rs), {})
+        self.assertEqual(sorted((e["name"], bool(e.get("own"))) for e in es),
+                         [("Entrance Award", True), ("Open Award", False)])
+        rows_, meta = od.build({"scholarships": es}, "2026-12-20")
         self.assertEqual([r["name"] for r in rows_], ["Open Award"])
         self.assertEqual(meta["rows_per_category"]["scholarships"], 1)

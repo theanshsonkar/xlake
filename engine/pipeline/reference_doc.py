@@ -12,8 +12,8 @@ Which shards get pages, and the D1 DB each lives in: ``CATEGORY_DB``.
 
 Who gets a doc: a programme or hackathon row (``DOC_FACTS``) with at least one
 official link (``aggregators.official_first``). An aggregator-only or
-platform-only row (``aggregators.withheld_reason``) or a row for one institution's own students
-(``core.audience.served_scope``) gets no doc (None). Closed, listed and recheck_due programmes get a doc; whether search engines
+platform-only row (``aggregators.withheld_reason``) or a row the single-institution rule leaves unserved
+(``publish_supabase.single_institution``) gets no doc (None). Closed, listed and recheck_due programmes get a doc; whether search engines
 may index it is ``indexable``.
 
 Document shape::
@@ -528,9 +528,9 @@ def noindex_reason(row: dict, doc: dict, today: date) -> Optional[str]:
 def _gets_doc(row: Any) -> bool:
     if not isinstance(row, dict) or ps.record_type(row) not in DOC_FACTS or aggregators.withheld_reason(row):
         return False
-    # An award only one institution's own students can apply to is not served (``publish_supabase.is_serving``,
-    # ``single_institution``): no page either (a page it already had is withdrawn, noindex, its URL still resolves).
-    if not audience.served_scope(row):
+    # A row the single-institution rule leaves unserved (``publish_supabase.single_institution``) gets no page
+    # either (a page it already had is withdrawn, noindex, its URL still resolves). Entrance awards get one.
+    if ps.single_institution(row):
         return False
     url, _ = aggregators.row_official_first(row, row.get("official_url"), row.get("application_url"))
     return bool(url and _name(row))

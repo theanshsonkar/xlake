@@ -99,11 +99,13 @@ SCOPE_INSTITUTION_STUDENTS = "institution_students"
 SCOPES = (SCOPE_OPEN, SCOPE_INSTITUTION_ENTRANTS, SCOPE_INSTITUTION_STUDENTS)
 INSTITUTION_SCOPES = (SCOPE_INSTITUTION_ENTRANTS, SCOPE_INSTITUTION_STUDENTS)  # ranked after open programmes
 
-# Owner decision 2026-12-20: a programme only one institution's own students or entrants can apply to is not part
-# of the warehouse. Such rows stay in the lake but are not served (``publish_supabase.is_serving``: reason
-# ``single_institution``), get no reference page, and the university portals that only list them are not read
-# (``university_portals.listing_specs``). Reversible: set True to serve them again (one line + its test).
-SERVE_INSTITUTION_SCOPES = False
+# Owner decision 2026-12-20 (final, after the dry run): of the institution scopes only entrance awards are served
+# (scholarships a university gives to the students it admits: labelled by their ``scope``, ranked after programmes
+# open to everyone, kept out of the featured selection and the open dataset). Awards only one institution's own
+# current students can apply to (``institution_students``) are not served: they stay in the lake (``publish_supabase``
+# reason ``single_institution``), get no reference page and their seeds are not read. Rows read from the university
+# portals are unserved by their source, whatever their scope (``university_portals.ENABLED``).
+SERVED_INSTITUTION_SCOPES = frozenset({SCOPE_INSTITUTION_ENTRANTS})
 
 
 def normalise_scope(value: object) -> str:
@@ -117,9 +119,10 @@ def scope_of(record: Dict[str, Any]) -> str:
 
 
 def served_scope(record: Dict[str, Any]) -> bool:
-    """The row's scope is one the warehouse serves: open to everyone, or any scope while
-    ``SERVE_INSTITUTION_SCOPES`` is on."""
-    return SERVE_INSTITUTION_SCOPES or scope_of(record) not in INSTITUTION_SCOPES
+    """The record's (row's or seed's) scope is one the warehouse serves: not an institution scope, or one in
+    ``SERVED_INSTITUTION_SCOPES``."""
+    scope = scope_of(record)
+    return scope not in INSTITUTION_SCOPES or scope in SERVED_INSTITUTION_SCOPES
 
 
 def norm(value: object) -> str:

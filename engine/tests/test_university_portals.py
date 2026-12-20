@@ -26,17 +26,20 @@ from categories.scholarships import scholarships  # noqa: E402
 from pipeline import publish_supabase as ps, reference_doc as rd, rowshape  # noqa: E402
 from tests.liveness import lake  # noqa: E402
 
-_SWITCH = mock.patch.object(audience, "SERVE_INSTITUTION_SCOPES", True)
+_SWITCHES = (mock.patch.object(U, "ENABLED", True),
+             mock.patch.object(audience, "SERVED_INSTITUTION_SCOPES", frozenset(audience.INSTITUTION_SCOPES)))
 
 
 def setUpModule():
-    # These tests describe the portals with institution scopes served (the switch on); with it off (the owner's
-    # decision 2026-12-20) the portals are not read and their rows are not served: test_single_institution.
-    _SWITCH.start()
+    # These tests describe the portals read and their rows served (both switches on); as the owner decided
+    # (2026-12-20) the portals are off and their rows are not served: test_single_institution.
+    for switch in _SWITCHES:
+        switch.start()
 
 
 def tearDownModule():
-    _SWITCH.stop()
+    for switch in reversed(_SWITCHES):
+        switch.stop()
 
 
 FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "listings")

@@ -8,9 +8,9 @@ directory pages (``/directory/<category>?page=N``) without a database read per v
 Who is in it (``served_records``): every row of the category the API serves (``export_d1.route``: the serving
 rule and the quality gate, one record per id) that is a programme or a hackathon. Never a single job posting
 (``serving_quality.job_posting_gate``), an open-source issue (record type contribution) or a hidden, duplicate or
-withheld row, or one only a single institution's own students can apply to (the serving rule drops those). Internship programmes are their own shard; postings never are.
+withheld row, or one the single-institution rule leaves unserved (the serving rule drops those); entrance awards are in it. Internship programmes are their own shard; postings never are.
 
-One entry (``entry``): ``{"name", "org", "country", "url", "slug"}``: the served name, organiser (or None),
+One entry (``entry``): ``{"name", "org", "country", "url", "slug"}`` (plus ``own`` for an institution-scope award): the served name, organiser (or None),
 country (ISO code, else None), official link, and the reference page slug (None when the row has no page). No
 deadlines, statuses, quotes or summaries. Entries sort by name (case folded), then id.
 
@@ -32,7 +32,7 @@ import math
 import re
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from core import serving_quality
+from core import audience, serving_quality
 from pipeline import export_d1 as ex
 from pipeline import publish_supabase as ps
 from pipeline import ref_index as ri
@@ -64,10 +64,15 @@ def _text(v: Any) -> Optional[str]:
 
 
 def entry(rec: Dict[str, Any], slug: Optional[str]) -> Dict[str, Any]:
-    """One directory entry."""
-    return {"name": _text(rec.get("title")), "org": _text(rec.get("org")),
-            "country": ref_summary.country_code(rec.get("country")), "url": _text(rec.get("url")),
-            "slug": slug or None}
+    """One directory entry. ``own`` (true, else absent) marks an award for one university's own entrants or
+    students (the served ``scope``, ``core.audience.INSTITUTION_SCOPES``): the site's directory lists it, the
+    open dataset leaves it out (owner decision 2026-12-20)."""
+    e = {"name": _text(rec.get("title")), "org": _text(rec.get("org")),
+         "country": ref_summary.country_code(rec.get("country")), "url": _text(rec.get("url")),
+         "slug": slug or None}
+    if rec.get("scope") in audience.INSTITUTION_SCOPES:
+        e["own"] = True
+    return e
 
 
 def entries(records: Iterable[Dict[str, Any]], slugs: Dict[str, str]) -> List[Dict[str, Any]]:

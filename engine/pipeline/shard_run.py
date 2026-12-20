@@ -14,8 +14,8 @@ the current date rules (core/date_rejudge, no fetch), recovers official links fo
 aggregator-listed rows (pipeline/official_links, capped by
 XLAKE_OFFICIAL_LINK_FETCHES), adds past cycles from archived official pages
 (pipeline/archive_cycles, capped by XLAKE_ARCHIVE_LOOKUPS), names organisers known only by a host
-(pipeline/org_names, capped by XLAKE_ORG_NAME_READS) - every fetching stage reads only for rows whose scope is
-served (``core.audience.served_scope``) - writes data/lake/shards/<cat>.json
+(pipeline/org_names, capped by XLAKE_ORG_NAME_READS) - every fetching stage reads only for rows the
+single-institution rule serves (``publish_supabase.single_institution``) - writes data/lake/shards/<cat>.json
 and a markdown quality summary to stdout (and $GITHUB_STEP_SUMMARY). A job shard also
 writes its twin index (core/dedupe.twin_index) to data/lake/twins/<cat>.json, which
 the other job shards' sweeps read to hide a stale copy of a requisition served live
@@ -31,7 +31,7 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from core import audience, cycles, date_rejudge, dedupe, linkcheck, lifecycle, shards
+from core import cycles, date_rejudge, dedupe, linkcheck, lifecycle, shards
 from core import front_replace
 from core.paths import (FRONT_READS_PATH, HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH, PROGRAMME_TWINS_DIR,
                         TWINS_DIR)
@@ -188,9 +188,10 @@ def main(argv=None) -> int:
     prev = int(open(PREV_COUNT).read()) if os.path.exists(PREV_COUNT) else None
     err = shards.drop_guard(prev if prev is not None else 0, len(mine), args.force)
     now = datetime.now(timezone.utc)
-    # The fetching stages read only for rows that can be served: a row for one institution's own students is
-    # not (core.audience.served_scope), so no read is spent on it. The offline stages still see every row.
-    fetchable = [r for r in mine if audience.served_scope(r)]
+    # The fetching stages read only for rows that can be served: a row the single-institution rule leaves
+    # unserved (publish_supabase.single_institution) is not, so no read is spent on it. Offline stages see every row.
+    from pipeline import publish_supabase as ps
+    fetchable = [r for r in mine if not ps.single_institution(r)]
     # Official links for aggregator-listed rows (find, confirm, record; capped and polite). The
     # restored shard (still on disk until save_shard) carries earlier outcomes forward.
     ol = official_links.recover(fetchable, cat, now=now, previous=shards.load_shard(cat) or [])

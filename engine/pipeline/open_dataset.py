@@ -59,7 +59,10 @@ def build(directories: Dict[str, List[Dict[str, Any]]], generated: str) -> Tuple
     rows: List[Dict[str, str]] = []
     counts: Dict[str, int] = {}
     for shard in SITE_PATH:
-        mine = [row(shard, e) for e in directories.get(shard) or () if e.get("name") and e.get("url")]
+        # Open programmes only: an award for one university's own entrants or students (``own``) stays in the API
+        # and the site's directory, not in the open file (owner decision 2026-12-20).
+        mine = [row(shard, e) for e in directories.get(shard) or ()
+                if e.get("name") and e.get("url") and not e.get("own")]
         counts[SITE_PATH[shard]] = len(mine)
         rows += mine
     meta = {"generated": generated, "rows": len(rows), "rows_per_category": counts, "columns": list(COLUMNS),

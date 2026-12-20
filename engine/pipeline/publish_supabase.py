@@ -55,6 +55,7 @@ import urllib.request
 from pathlib import Path
 
 from core import aggregators, audience, cycles, jobmeta, lifecycle, linkcheck, org_names, page_subject, removal_guard, roles, serving_quality, shards, webfetch
+from core import university_portals
 from categories.programme_enrich import clean_location
 
 LAKE_PATH = Path("data/lake/opportunities.json")
@@ -176,11 +177,12 @@ def _non_tech_job(r: dict) -> bool:
 SINGLE_INSTITUTION = "single_institution"  # serving-rule reason (core.removal_guard: a rule removal, always applied)
 
 
-def _single_institution(r: dict) -> bool:
-    """A programme only one institution's own students or entrants can apply to (``core.audience`` scope).
-    Owner decision 2026-12-20: not served while ``audience.SERVE_INSTITUTION_SCOPES`` is off; the row stays
-    in the lake."""
-    return not audience.served_scope(r)
+def single_institution(r: dict) -> bool:
+    """A row the single-institution rule leaves unserved (owner decision 2026-12-20; the row stays in the lake):
+    its scope is not served (``audience.served_scope``: one institution's own current students; entrance awards
+    are served), or it was read from a university portal while the portals are off
+    (``university_portals.served_source``), whatever scope its list text gave it."""
+    return not audience.served_scope(r) or not university_portals.served_source(r)
 
 
 def _closed_and_past(r: dict) -> bool:
@@ -218,7 +220,7 @@ def is_serving(r: dict) -> bool:
         return False
     if _non_tech_job(r):  # product scope: tech jobs and internships only
         return False
-    if _single_institution(r):  # product scope: programmes open beyond one institution
+    if single_institution(r):  # product scope: programmes open beyond one institution
         return False
     if lifecycle.withheld(r):  # orphaned seed, duplicate or other owner: never served, whatever its flags
         return False
@@ -513,7 +515,7 @@ def unserved_reason(r: dict):
         return "senior_job"
     if _non_tech_job(r):
         return NON_TECH
-    if _single_institution(r):
+    if single_institution(r):
         return SINGLE_INSTITUTION
     if r.get("is_duplicate") is True:
         return "duplicate"

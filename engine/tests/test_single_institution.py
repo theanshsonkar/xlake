@@ -1,9 +1,11 @@
-"""Programmes only one institution's own students can apply to are not served (owner decision 2026-12-20).
+"""The single-institution rule (owner decision 2026-12-20, final after the dry run).
 
-One switch (``core.audience.SERVE_INSTITUTION_SCOPES``, off): the serving rule (``publish_supabase.is_serving``,
-reason ``single_institution``, a rule removal the sync always applies), no reference page, not in the directory,
-featured list, open dataset or programme twin index, and the university portals that list only such awards are
-not read. Switched on, today's behaviour before the decision comes back."""
+Served: entrance awards (``institution_entrants``, ``core.audience.SERVED_INSTITUTION_SCOPES``): labelled, a
+reference page, in the site directory (marked ``own``), never featured, not in the open dataset (those last three:
+test_ref_directory, test_open_dataset). Not served (``publish_supabase.single_institution``, reason
+``single_institution``, a rule removal the sync always applies): awards only one institution's own current students
+can apply to, and every row read from a university portal while the portals are off (``university_portals.ENABLED``),
+whatever scope its list text gave it. Such rows get no reference page, no fetch in finalize and stay in the lake."""
 import os
 import sys
 import unittest
@@ -22,39 +24,64 @@ from pipeline import sync_d1 as sd  # noqa: E402
 from tests.test_reference_doc import prog  # noqa: E402
 
 
-def switched_on():
-    return mock.patch.object(audience, "SERVE_INSTITUTION_SCOPES", True)
+def students_served():
+    return mock.patch.object(audience, "SERVED_INSTITUTION_SCOPES", frozenset(audience.INSTITUTION_SCOPES))
+
+
+def portals_on():
+    return mock.patch.object(U, "ENABLED", True)
 
 
 def campus(scope="institution_students", **kw):
     return prog(**dict({"programme_id": "campus", "programme_name": "Campus Award", "scope": scope}, **kw))
 
 
+def entrance(**kw):
+    return prog(**dict({"programme_id": "entry", "programme_name": "Entrance Award",
+                        "scope": "institution_entrants"}, **kw))
+
+
+def portal_row(scope="institution_entrants", **kw):
+    return prog(**dict({"programme_id": "portal", "programme_name": "Incoming Student Award", "scope": scope,
+                        "source_mechanism": U.SOURCE_MECHANISM,
+                        "official_url": "https://montana.academicworks.com/opportunities/1"}, **kw))
+
+
 class SwitchTest(unittest.TestCase):
-    def test_off_by_owner_decision(self):
-        self.assertFalse(audience.SERVE_INSTITUTION_SCOPES)
+    def test_owner_decision(self):
+        self.assertEqual(audience.SERVED_INSTITUTION_SCOPES, frozenset({"institution_entrants"}))
+        self.assertFalse(U.ENABLED)
 
     def test_served_scope(self):
         self.assertTrue(audience.served_scope({}))
         self.assertTrue(audience.served_scope({"scope": "open"}))
-        for scope in audience.INSTITUTION_SCOPES:
-            self.assertFalse(audience.served_scope({"scope": scope}))
-            with switched_on():
-                self.assertTrue(audience.served_scope({"scope": scope}))
+        self.assertTrue(audience.served_scope({"scope": "institution_entrants"}))
+        self.assertFalse(audience.served_scope({"scope": "institution_students"}))
+        with students_served():
+            self.assertTrue(audience.served_scope({"scope": "institution_students"}))
 
 
 class ServingRuleTest(unittest.TestCase):
-    def test_not_served_with_the_switch_off(self):
-        for scope in audience.INSTITUTION_SCOPES:
-            row = campus(scope)
-            self.assertFalse(ps.is_serving(row))
-            self.assertEqual(ps.unserved_reason(row), ps.SINGLE_INSTITUTION)
-            self.assertEqual(ps.SINGLE_INSTITUTION, "single_institution")
+    def test_students_only_not_served(self):
+        row = campus()
+        self.assertTrue(ps.single_institution(row))
+        self.assertFalse(ps.is_serving(row))
+        self.assertEqual(ps.unserved_reason(row), ps.SINGLE_INSTITUTION)
+        self.assertEqual(ps.SINGLE_INSTITUTION, "single_institution")
 
-    def test_served_with_the_switch_on(self):
-        with switched_on():
-            self.assertTrue(ps.is_serving(campus()))
-            self.assertIsNone(ps.unserved_reason(campus()))
+    def test_entrance_awards_are_served(self):
+        self.assertFalse(ps.single_institution(entrance()))
+        self.assertTrue(ps.is_serving(entrance()))
+        self.assertIsNone(ps.unserved_reason(entrance()))
+
+    def test_portal_row_not_served_whatever_its_scope(self):
+        for scope in (None, "institution_entrants", "institution_students"):
+            row = portal_row(scope)
+            self.assertTrue(ps.single_institution(row), scope)
+            self.assertEqual(ps.unserved_reason(row), ps.SINGLE_INSTITUTION)
+        with portals_on():
+            self.assertTrue(ps.is_serving(portal_row()))
+            self.assertEqual(ps.unserved_reason(portal_row("institution_students")), ps.SINGLE_INSTITUTION)
 
     def test_open_rows_are_untouched(self):
         self.assertTrue(ps.is_serving(prog()))
@@ -67,16 +94,33 @@ class ServingRuleTest(unittest.TestCase):
     def test_a_rule_removal(self):
         self.assertEqual(removal_guard.classify(ps.SINGLE_INSTITUTION), removal_guard.RULE)
 
-    def test_route_leaves_it_out(self):
-        routed = ex.route([prog(), campus()])
-        self.assertEqual([r["id"] for recs in routed.values() for r in recs], ["programme:fellowship-example"])
-        with switched_on():
+    def test_route_leaves_out_students_only_and_portal_rows_keeps_entrance_awards(self):
+        routed = ex.route([prog(), campus(), entrance(), portal_row()])
+        recs = {r["id"]: r for recs in routed.values() for r in recs}
+        self.assertEqual(sorted(recs), ["programme:entry", "programme:fellowship-example"])
+        self.assertEqual(recs["programme:entry"]["scope"], "institution_entrants")  # the label readers rank by
+        with students_served():
             routed = ex.route([prog(), campus()])
         self.assertEqual(sorted(r["id"] for recs in routed.values() for r in recs),
                          ["programme:campus", "programme:fellowship-example"])
 
 
 class SyncPlanTest(unittest.TestCase):
+    def test_only_portal_and_students_only_rows_leave_entrance_awards_stay(self):
+        rows = ([entrance(programme_id="e%d" % i, programme_name="Entrance %d Award" % i) for i in range(5)]
+                + [portal_row(programme_id="pe%d" % i, programme_name="Portal %d Award" % i) for i in range(3)]
+                + [campus(programme_id="c%d" % i, programme_name="Campus %d Award" % i) for i in range(2)])
+        recs = [r for recs in ex.route(rows).values() for r in recs]
+        existing = {"programme:" + r["programme_id"]: {"id": "programme:" + r["programme_id"], "src": "scholarships",
+                                                         "h": "x", "status": "open"} for r in rows}
+        st = sd.Stats()
+        plan = sd._plan("scholarships", "scholarships", recs, existing, datetime(2026, 12, 20, tzinfo=timezone.utc),
+                        set(), st, sd.explain_excluded(rows, {r["id"] for r in recs}))
+        deleted = sorted(i["id"] for k, i, _ in plan if k == "delete")
+        self.assertEqual(deleted, sorted(["programme:pe0", "programme:pe1", "programme:pe2", "programme:c0",
+                                          "programme:c1"]))
+        self.assertIn("rule: single_institution=5", st.plan[0]["delete_split"])
+
     def test_served_rows_are_removed_by_the_rule_past_the_guard_ratio(self):
         # 60 of 100 served rows turn single-university: far past the delete guard, still all removed.
         rows = [prog(programme_id="p%d" % i, programme_name="Programme %d Fellowship" % i,
@@ -102,18 +146,19 @@ class SyncPlanTest(unittest.TestCase):
 
 
 class DerivedTest(unittest.TestCase):
-    def test_no_reference_doc(self):
+    def test_reference_doc(self):
         today = date(2026, 12, 20)
         self.assertIsNotNone(rd.reference_doc(prog(), today))
-        for scope in audience.INSTITUTION_SCOPES:
-            self.assertIsNone(rd.reference_doc(campus(scope), today))
-        self.assertEqual(list(rd.slugs_for([campus()])), [])
-        with switched_on():
+        self.assertIsNotNone(rd.reference_doc(entrance(), today))
+        self.assertIsNone(rd.reference_doc(campus(), today))
+        self.assertIsNone(rd.reference_doc(portal_row(), today))
+        self.assertEqual(list(rd.slugs_for([campus(), portal_row()])), [])
+        with students_served():
             self.assertIsNotNone(rd.reference_doc(campus(), today))
 
-    def test_not_in_the_programme_twin_index(self):
-        ids = [r["id"] for r in shard_run.programme_twin_records([prog(), campus()])]
-        self.assertEqual(ids, ["programme:fellowship-example"])
+    def test_programme_twin_index(self):
+        ids = [r["id"] for r in shard_run.programme_twin_records([prog(), campus(), entrance(), portal_row()])]
+        self.assertEqual(ids, ["programme:fellowship-example", "programme:entry"])
 
 
 class FinalizeReadsTest(unittest.TestCase):
@@ -122,7 +167,7 @@ class FinalizeReadsTest(unittest.TestCase):
         import json
         import tempfile
         from contextlib import redirect_stdout
-        rows = [prog(), campus(), campus("institution_entrants", programme_id="entry", programme_name="Entry Award")]
+        rows = [prog(), campus(), entrance(), portal_row()]
         seen = {}
 
         def stage(name, counts):
@@ -150,18 +195,19 @@ class FinalizeReadsTest(unittest.TestCase):
                     mock.patch.object(shard_run.org_names, "summary_line", stub), \
                     mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}), redirect_stdout(io.StringIO()):
                 self.assertEqual(shard_run.main(["finalize", "--category", "fellowships"]), 0)
-        self.assertEqual(seen, {k: ["fellowship-example"] for k in ("links", "facts", "archive", "org_names")})
-        self.assertEqual(len(save.call_args[0][1]), 3)  # every row stays in the lake
+        self.assertEqual(seen, {k: ["entry", "fellowship-example"] for k in ("links", "facts", "archive", "org_names")})
+        self.assertEqual(len(save.call_args[0][1]), 4)  # every row stays in the lake
 
 
 class PortalScheduleTest(unittest.TestCase):
     def test_portals_are_not_read_while_off(self):
+        # Off by their own switch, not by the scope set: entrance awards are served and the portals stay unread.
         self.assertTrue(U.portals())  # the registry and its rule stay
         self.assertEqual(U.listing_specs(), ())
         self.assertFalse([s for s in OL.load_specs("scholarship") if s.get("university_portal")])
 
     def test_switch_on_schedules_every_confirmed_portal(self):
-        with switched_on():
+        with portals_on():
             specs = U.listing_specs()
             self.assertEqual(len(specs), len(U.portals()))
             self.assertEqual(len([s for s in OL.load_specs("scholarship") if s.get("university_portal")]),

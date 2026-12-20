@@ -40,6 +40,10 @@ from core import audience
 REGISTRY_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                              "data", "university_portals.json")
 SOURCE_MECHANISM = "university_portal"
+# Owner decision 2026-12-20: the portals are not read and the awards read from them are not served (they are for the
+# university's current students). One switch: ``listing_specs`` is empty and ``served_source`` is false for their
+# rows (``publish_supabase.single_institution``) while it is off.
+ENABLED = False
 DEFAULT_MAX_PAGES = 40  # list pages read per portal per run (50 awards a page on AcademicWorks)
 DEFAULT_CADENCE = "weekly"  # a full list re-read per week keeps Turso touches small (see the module of the reader)
 
@@ -152,12 +156,16 @@ def listing_spec(entry: Dict[str, Any], category: str = "scholarship") -> Dict[s
 
 
 def listing_specs(category: str = "scholarship", path: Optional[str] = None) -> Tuple[Dict[str, Any], ...]:
-    """The confirmed portals as listing specs. None while awards for one institution's own students are not served
-    (``audience.SERVE_INSTITUTION_SCOPES``): a portal lists only such awards, so it is not read at all. Its rows
-    already in the lake keep their last state and are unserved by the serving rule."""
-    if not audience.SERVE_INSTITUTION_SCOPES:
+    """The confirmed portals as listing specs. None while the portals are off (``ENABLED``): not read at all. Their
+    rows already in the lake keep their last state and are unserved (``served_source``)."""
+    if not ENABLED:
         return ()
     return tuple(listing_spec(e, category) for e in portals(path))
+
+
+def served_source(row: Dict[str, Any]) -> bool:
+    """False for a row read from a university portal while the portals are off (``ENABLED``), whatever its scope."""
+    return ENABLED or row.get("source_mechanism") != SOURCE_MECHANISM
 
 
 def portal_of_host(host: Any, path: Optional[str] = None) -> Optional[Dict[str, Any]]:
