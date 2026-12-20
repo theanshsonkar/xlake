@@ -2718,7 +2718,10 @@ def _organiser_named_page(hub: Dict, row: Dict, hub_words: List[str], words: Lis
     that is not the organiser's ("India" in "Microsoft Research India PhD Fellowship" by Microsoft Research)
     keeps the pages apart."""
     org = organiser_key(row)
-    if not org or org != organiser_key(hub):
+    hub_org = organiser_key(hub)
+    # A hub seed often states no organiser but its host ("prsindia.org"): the page is on the curated row's own
+    # site (the caller compares rows of one registrable host only), so only a DIFFERENT stated organiser parts them.
+    if not org or (hub_org and hub_org != org):
         return False
     org_words = set(org.split())
     extra = [w for w in words if not any(name_match.same_word(w, h) for h in hub_words)]

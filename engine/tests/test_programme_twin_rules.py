@@ -109,6 +109,18 @@ class OrganiserTitleTwinTest(unittest.TestCase):
         core.hide_hub_duplicates(rows, NOW)
         self.assertEqual(hidden(rows), {"fellowships-hub-prsindia-org-lamp-role-of-a-lamp-a2d154": "fellowship-prs-lamp"})
 
+    def test_prs_lamp_hub_page_that_states_only_its_host(self):
+        # The hub seed as stored: organizer "prsindia.org" (a host, not a name). The page is on the curated row's site.
+        a = row("fellowship-prs-lamp", "PRS Legislative Research LAMP Fellowship", "https://prsindia.org/lamp",
+                "PRS Legislative Research", category="fellowship", deadline="2026-12-19")
+        hub = row("fellowships-hub-prsindia-org-lamp-role-of-a-lamp-a2d154",
+                  "Legislative Assistants to Members of Parliament (LAMP) Fellowship",
+                  "https://prsindia.org/lamp/role-of-a-lamp", "prsindia.org", category="fellowship",
+                  deadline="2026-12-19")
+        rows = [a, hub]
+        core.hide_hub_duplicates(rows, NOW)
+        self.assertEqual(hidden(rows), {"fellowships-hub-prsindia-org-lamp-role-of-a-lamp-a2d154": "fellowship-prs-lamp"})
+
     def test_hub_page_of_another_programme_of_the_organiser_stays(self):
         # fellowships-hub-www-microsoft-com-en-us-research-7d4d7a is the global PhD Fellowship, not the India one
         india = row("fellowships-bench-www-microsoft-com-320f9d", "Microsoft Research India PhD Fellowship",
