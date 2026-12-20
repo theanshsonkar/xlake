@@ -967,10 +967,10 @@
  },
  "research-hub-grad-arizona-edu-odi-uroc-bf6557": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hub-grad-arizona-edu-uroc-sri-a0be52": {
   "outcome": "not_found",
@@ -986,10 +986,10 @@
  },
  "research-hub-hennge-com-global-gip-html-94fd88": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hub-hfsctx-gov-internship-opportunities-dfcbae": {
   "outcome": "not_found",
@@ -1037,10 +1037,10 @@
  },
  "research-hub-iaeste-org-internships-1be801": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hub-ict-usc-edu-academics-internships-5d700e": {
   "outcome": "not_found",
@@ -1168,10 +1168,10 @@
  },
  "research-hub-medicine-utah-edu-pediatrics-research-df31c8": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hub-mmcri-org-dd7ccf": {
   "outcome": "not_found",
@@ -1193,8 +1193,8 @@
  },
  "research-hub-murap-unc-edu-8b298a": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -1358,8 +1358,8 @@
  },
  "research-hub-stonecenter-unc-edu-moore-undergraduate-research-apprentice-fc2f52": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -1425,10 +1425,10 @@
  },
  "research-hub-undergradresearch-missouri-edu-translational-biomedicine-sum-d5087e": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hub-ur-tencent-com-article-1523-368104": {
   "outcome": "not_found",
@@ -1649,10 +1649,10 @@
  },
  "research-hub-www-cei-washington-edu-training-cebr-b53507": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hub-www-cientificolatino-com-reu-0aa882": {
   "outcome": "not_found",
@@ -1845,10 +1845,10 @@
  },
  "research-hub-www-iiserb-ac-in-fb7b98": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hub-www-iiserkol-ac-in-07e7f1": {
   "outcome": "not_found",
@@ -2114,8 +2114,8 @@
  },
  "research-hub-www-s-u-tokyo-ac-jp-en-utrip-4f55c5": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/"
  },
