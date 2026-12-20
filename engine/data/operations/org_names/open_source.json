@@ -58,7 +58,7 @@
     "state": "none"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.codeforgovtech.in/"
   },
@@ -162,7 +162,7 @@
     "state": "none"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://fellowship.mlh.com/"
   },
@@ -235,9 +235,10 @@
     "state": "crisp",
     "url": "https://www.lfdecentralizedtrust.org/hubfs/LinuxFoundation_September2021/Images/cropped-favicon-80x80.png"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "The Linux Foundation®",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.lfdecentralizedtrust.org/"
   },
   "igalia.com": {
@@ -280,7 +281,7 @@
     "state": "none"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://kwoc.kossiitkgp.org/"
   },
@@ -300,9 +301,10 @@
     "state": "crisp",
     "url": "https://lfx.linuxfoundation.org/icon.svg?3164c9984cf981c8"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "LFX",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://lfx.linuxfoundation.org/"
   },
   "mediawiki.org": {
@@ -551,7 +553,7 @@
     "url": "https://summer.ospp.ac.cn/vite.svg"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://summer.ospp.ac.cn/"
   },
@@ -564,9 +566,10 @@
     "state": "crisp",
     "url": "https://github.com/fluidicon.png"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "ngi-nix/summer-of-nix",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://github.com/ngi-nix/summer-of-nix"
   },
   "summerofbitcoin.org": {
@@ -658,7 +661,7 @@
     "state": "none"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://lf-hyperledger.atlassian.net/wiki"
   },
