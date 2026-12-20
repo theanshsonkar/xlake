@@ -1,0 +1,41 @@
+name: open-dataset
+
+# Builds the open directory files (xlake-db.csv, xlake-db.json, metadata.json) from the stored directory rows and
+# keeps them as a run artifact. Read-only: it writes nothing to any store and publishes nothing.
+# Open programmes only: name, organiser, category, country, official link, xlake.site link.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xlake-open-dataset
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: "3dcdbb176253427b2e7e80c6189b12ca"
+      TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+      XLAKE_TURSO_DBS: ${{ vars.XLAKE_TURSO_DBS }}
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: python3 -m pipeline.open_dataset --out "$RUNNER_TEMP/xlake-db" --from-store
+      - name: Summary
+        run: cat "$RUNNER_TEMP/xlake-db/metadata.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xlake-db
+          path: ${{ runner.temp }}/xlake-db
+          retention-days: 14
