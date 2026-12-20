@@ -1,15 +1,16 @@
 {
  "hosts": {
   "4euplus.eu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://4euplus.eu/cuni_new_web/dist/images/4eu/fav/favicon-180.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://4euplus.eu/4EU-1.html"
   },
@@ -21,16 +22,18 @@
    "url": "https://www.a-star.edu.sg:443/"
   },
   "a2ascholarships.iccr.gov.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://a2ascholarships.iccr.gov.in/assets/site/main/images/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Content Owned by Indian Council for Cultural Relations",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://a2ascholarships.iccr.gov.in/"
   },
   "aaja.org": {
@@ -142,15 +145,16 @@
    "url": "https://www.acb.org/"
   },
   "aces.umd.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 64,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://aces.umd.edu/sites/aces.umd.edu/files/favicon_0.ico"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://aces.umd.edu/"
   },
@@ -299,29 +303,32 @@
    "url": "https://www.admin.ch/en"
   },
   "admissions.dukekunshan.edu.cn": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 7928,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://admissions.dukekunshan.edu.cn/_astro/logo.DOp51tFW_ZjB9HE.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://admissions.dukekunshan.edu.cn/"
   },
   "advancement.washu.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://advancement.washu.edu/app/themes/advancement-theme/_assets/img/favicon/apple-touch-icon.png?v=20160912"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "University Advancement",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://advancement.washu.edu/"
   },
   "aeaweb.org": {
@@ -347,20 +354,23 @@
    "url": "https://afcea.org/"
   },
   "afford.ua.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://afford.ua.edu/wp-content/themes/ua-theme/assets/images/icon.svg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Afford",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://afford.ua.edu/"
   },
   "africa.engineering.cmu.edu": {
-   "checked_at": "2026-12-19",
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 180,
@@ -368,8 +378,8 @@
     "state": "crisp",
     "url": "https://engineering.cmu.edu/_files/favicon/apple-touch-icon-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
    "url": "https://africa.engineering.cmu.edu/"
   },
   "africaglobalinitiative.northeastern.edu": {
@@ -418,9 +428,9 @@
    "url": "https://afsa.org/"
   },
   "afsascholarship.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 152,
     "rejected": {
      "https://www.afsascholarship.org/": "type"
@@ -429,7 +439,8 @@
     "state": "crisp",
     "url": "https://www.afsascholarship.org/wp-content/uploads/2025/06/android152.avif"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.afsascholarship.org/"
   },
@@ -464,15 +475,16 @@
    "url": "https://agbell.org/"
   },
   "agence.erasmusplus.fr": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://agence.erasmusplus.fr/wp-content/themes/ERASMUS2021/assets/ui/logo_erasmusplus.svg"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://agence.erasmusplus.fr/"
   },
@@ -492,13 +504,15 @@
    "url": "https://www.agrifoodmaster.eu/index.html"
   },
   "ahu.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "state": "failed"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "AdventHealth University",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.ahu.edu/"
   },
   "ai.google": {
@@ -534,15 +548,16 @@
    "url": "https://aims.edu.gh/"
   },
   "aims.jcu.edu.au": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 214,
     "source": "header_img",
     "state": "crisp",
     "url": "https://aims.jcu.edu.au/images/layout/australian-government-logo.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://aims.jcu.edu.au/"
   },
@@ -562,15 +577,16 @@
    "url": "https://aises.org/"
   },
   "aissprogram.eu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://aissprogram.eu/wp-content/uploads/2023/10/cropped-Untitled-design-180x180.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://aissprogram.eu/"
   },
@@ -590,15 +606,16 @@
    "url": "https://www.aist.org/"
   },
   "akaeaf.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://akaeaf.org/wp-content/uploads/2023/05/apple-touch.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://akaeaf.org/"
   },
@@ -618,15 +635,16 @@
    "url": "https://the.akdn/en/home"
   },
   "akerscholarship.no": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 100,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://images.squarespace-cdn.com/content/v1/600ecf832c69ea16574f29ee/1611831715288-U8SEB4MK7Q1YVRKL89Y4/favicon.ico?format=100w"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.akerscholarship.no/"
   },
@@ -730,10 +748,18 @@
    "url": "https://amity.edu/"
   },
   "amrita.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 112,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://webfiles.amrita.edu/2024/07/amrita-vishwa-vidyapeetham-university-favi-icon-logo-2024.jpg"
+   },
+   "name": "Amrita Vishwa Vidyapeetham",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://www.amrita.edu:443/"
   },
   "amvets.org": {
@@ -855,16 +881,18 @@
    "url": "https://architectsfoundation.org/"
   },
   "argentine.campusfrance.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://www.argentine.campusfrance.org/modules/custom/campus_common/img/logo-republique-francaise.svg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Campus France",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.argentine.campusfrance.org/"
   },
   "artandwriting.org": {
@@ -924,7 +952,8 @@
    "url": "https://www.asce.org/"
   },
   "ascent.uark.edu": {
-   "checked_at": "2026-12-19",
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 1920,
@@ -932,8 +961,8 @@
     "state": "crisp",
     "url": "https://wordpressua.uark.edu/asrei/wp-content/uploads/sites/107/2016/09/Ascent-Balls-and-Name-25.jpg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
    "url": "https://ascent.uark.edu/"
   },
   "ashinaga.org": {
@@ -5815,6 +5844,20 @@
    "state": "named",
    "url": "https://ushe.edu/"
   },
+  "usief.org.in": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 475,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://usief.org.in/wp-content/uploads/2026/04/USIEF-PNG-LOGO1.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://usief.org.in/"
+  },
   "utexas.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -5908,16 +5951,18 @@
    "url": "https://vfw.org/"
   },
   "vidyadhan.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 165,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.vidyadhan.org/web//assets/images/logo/favicon1.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Vidyadhan",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.vidyadhan.org/web/index.php"
   },
   "vsgc.odu.edu": {

@@ -12368,10 +12368,10 @@
  },
  "scholarships-list-award-uq-charles-m-lilley-scholarship-f2a73dfc": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-uq-conacyt-mexican-scholarship-program-08dbe211": {
   "outcome": "not_found",
@@ -13980,6 +13980,12 @@
   "retry_after": "2026-12-21",
   "method": 2,
   "fail_count": 1
+ },
+ "scholarships-list-hub-csac-programs-workforce-pell-grant-program-fc37b32d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
  },
  "scholarships-list-hub-indiana-che-aid-children-and-spouse-of-indiana-national-58b1ae24": {
   "outcome": "not_found",
