@@ -295,12 +295,20 @@ class SameProgrammeTwoRowsTest(unittest.TestCase):
 
     def test_two_pages_differing_in_deadline_organiser_or_year_stay_apart(self):
         for kw_b, path_b in (({"deadline": "2026-03-15"}, "application-process/"),
-                             ({"deadline": None}, "application-process/"),
                              ({"organizer": "nsfoundation.co.in"}, "application-process/"),
                              ({}, "2026/application-process/")):
             a = self.narotam("a", "2027/final-call/" if path_b.startswith("2026") else "final-call/")
             b = self.narotam("b", path_b, **kw_b)
             self.assertEqual(core.dedupe_within_category([a, b], NOW), 0, (kw_b, path_b))
+
+    def test_one_page_without_a_deadline_is_still_the_same_named_programme(self):
+        # Same organiser and the same name on two pages of the site, one stating no deadline: nothing tells
+        # them apart, so they are one programme (same_named_programme), not by the page rule.
+        a = self.narotam("a", "final-call/")
+        b = self.narotam("b", "application-process/", deadline=None)
+        self.assertTrue(core.same_named_programme(a, b))
+        self.assertEqual(core.dedupe_within_category([a, b], NOW), 1)
+        self.assertEqual(b["duplicate_of"], "a")  # the row that states a deadline keeps serving
 
     def test_generic_names_on_two_pages_stay_apart(self):
         a = row("startup-founder", "fi-seattle", "https://fi.co/s/seattle", "Founder Institute")

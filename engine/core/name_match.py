@@ -48,10 +48,12 @@ _ACRONYM = re.compile(r"\(\s*([^\W\d_]{2,12})\s*\)")
 _YEAR = re.compile(r"^(?:19|20)\d\d$")
 
 
-def _collapse_acronyms(text: str) -> str:
+def _collapse_acronyms(text: str, spell_out: bool = False) -> str:
     """A spelled-out name followed by its acronym in brackets is the acronym: "Legislative Assistants to
     Members of Parliament (LAMP) Fellowship" -> "LAMP Fellowship". Only when the acronym's letters are the
-    initials of the words right before it (with or without stopwords); any other bracket is left alone."""
+    initials of the words right before it (with or without stopwords); any other bracket is left alone.
+    ``spell_out``: keep the spelled-out words and drop the acronym instead ("Broad Summer Research
+    Program (BSRP)" -> "Broad Summer Research Program")."""
     out, last = [], 0
     for m in _ACRONYM.finditer(text):
         before = text[last:m.start()]
@@ -65,7 +67,10 @@ def _collapse_acronyms(text: str) -> str:
             if acronym in ("".join(w[0] for w in tail), "".join(w[0] for w in tail if w not in STOPWORDS)):
                 cut = words[-k].start()
                 break
-        out.append(before[:cut] + m.group(1) if cut is not None else text[last:m.end()])
+        if cut is None:
+            out.append(text[last:m.end()])
+        else:
+            out.append(before if spell_out else before[:cut] + m.group(1))
         last = m.end()
     out.append(text[last:])
     return "".join(out)
@@ -75,14 +80,20 @@ def name_words(text: object) -> List[str]:
     """``tokens`` of a programme or organiser name, as one name may be written several ways: a bracketed
     acronym replaces its spelled-out words, a run of single letters is one initialism ("K C", "K. C." and
     "K.C." are "kc"), and year numbers are dropped."""
-    return list(_name_words(unicodedata.normalize("NFKC", str(text or ""))))
+    return list(_name_words(unicodedata.normalize("NFKC", str(text or "")), False))
+
+
+def spelled_name_words(text: object) -> List[str]:
+    """``name_words`` with a bracketed acronym dropped where it stands for the words before it, so the
+    spelled-out words stay: "Broad Summer Research Program (BSRP)" -> broad summer research program."""
+    return list(_name_words(unicodedata.normalize("NFKC", str(text or "")), True))
 
 
 @lru_cache(maxsize=65536)
-def _name_words(text: str) -> tuple:
+def _name_words(text: str, spell_out: bool) -> tuple:
     out: List[str] = []
     run = ""
-    for word in tokens(_collapse_acronyms(text)):
+    for word in tokens(_collapse_acronyms(text, spell_out)):
         if len(word) == 1 and word.isalpha():
             run += word
             continue

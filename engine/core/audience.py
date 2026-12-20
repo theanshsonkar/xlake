@@ -69,7 +69,14 @@ class Verdict(NamedTuple):
     @property
     def ranked_last(self) -> bool:
         """Ranked after programmes open to students and freshers (the quoted 3+ year requirement)."""
-        return self.kind in RANKED_LAST or bool(self.experience)
+        return ranked_last(self.kind, self.experience)
+
+
+def ranked_last(kind: object, experience: object) -> bool:
+    """A served row is experienced-only, ranked after every programme open to students and freshers: its
+    ``audience`` kind is in ``RANKED_LAST`` or it carries an ``experience_required`` sentence. The API's rule
+    is the same ("audience = 'experienced' OR experience_required IS NOT NULL")."""
+    return kind in RANKED_LAST or bool(experience)
 
 
 # --------------------------------------------------------------------------- scope (which institution's people)

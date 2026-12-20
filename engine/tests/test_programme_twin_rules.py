@@ -219,5 +219,110 @@ class TwinWinnerTest(unittest.TestCase):
         self.assertIs(core.twin_winner([ev, confirmed]), confirmed)
 
 
+class SameNamedProgrammeTest(unittest.TestCase):
+    """One organiser's programme named two ways (research, open-source rows served on 2026-12-20)."""
+    SLIDEROOM = "https://broadinstitute.slideroom.com/#/permalink/program/91898"
+
+    def broad(self):
+        # programme:research-hub-www-broadinstitute-org-bsrp-broad-summer-research-program-bs-636c11,
+        # programme:research-list-hub-broad-students-broad-summer-research-program-bsrp-aeb2d52a and
+        # programme:research-bench-www-broadinstitute-org-49a692 (SRPG, another programme of the institute)
+        kw = dict(category="research", deadline="2027-01-10", application_url=self.SLIDEROOM)
+        bsrp = row("research-hub-broad-bsrp", "Broad Summer Research Program",
+                   "https://www.broadinstitute.org/bsrp/broad-summer-research-program-bsrp", "Broad Institute", **kw)
+        bsrp_acronym = row("research-list-hub-broad-bsrp", "Broad Summer Research Program (BSRP)",
+                           "https://www.broadinstitute.org/node/505", "Broad Institute of MIT and Harvard",
+                           listing_id="broad-students", **kw)
+        srpg = row("research-bench-broad", "Broad Institute Summer Research Program in Genomics (SRPG)",
+                   "https://www.broadinstitute.org/bsrp", "Broad Institute", **kw)
+        return bsrp, bsrp_acronym, srpg
+
+    def test_spelled_name_words_drop_the_acronym(self):
+        self.assertEqual(name_match.spelled_name_words("Broad Summer Research Program (BSRP)"),
+                         ["broad", "summer", "research", "program"])
+        self.assertEqual(name_match.name_words("Broad Summer Research Program (BSRP)"), ["bsrp"])
+
+    def test_broad_bsrp_pair_merges_and_srpg_stays(self):
+        bsrp, bsrp_acronym, srpg = self.broad()
+        self.assertTrue(core.same_named_programme(bsrp, bsrp_acronym))
+        self.assertFalse(core.same_named_programme(bsrp, srpg))  # "in Genomics" / SRPG is another programme
+        self.assertFalse(core.same_named_programme(bsrp_acronym, srpg))
+        rows = [srpg, bsrp, bsrp_acronym]
+        self.assertEqual(core.dedupe_within_category(rows, NOW), 1)
+        self.assertEqual(hidden(rows), {"research-list-hub-broad-bsrp": "research-hub-broad-bsrp"})
+        self.assertIsNone(srpg.get("hidden_reason"))
+
+    def test_leading_organiser_name_dropped(self):
+        a = row("research-a", "Broad Summer Research Program", "https://www.broadinstitute.org/a", "Broad Institute",
+                category="research")
+        b = row("research-b", "Summer Research Program", "https://other-host.org/b", "Broad Institute",
+                category="research")
+        self.assertTrue(core.same_named_programme(a, b))
+
+    def test_lfx_mentorship_on_two_hosts_of_one_site(self):
+        # programme:lfx-mentorship and programme:lfx-mentorship-programme
+        a = row("lfx-mentorship", "LFX Mentorship", "https://lfx.linuxfoundation.org/tools/mentorship",
+                "The Linux Foundation", category="open-source-programmes")
+        b = row("lfx-mentorship-programme", "LFX Mentorship", "https://mentorship.linuxfoundation.org/",
+                "Linux Foundation", category="open-source-programmes")
+        guide = row("open_source-hub-docs-linuxfoundation-org-lfx-mentorship-fd94c6", "LFX Mentorship Apply",
+                    "https://docs.linuxfoundation.org/lfx/mentorship/mentor-guide", "Linux Foundation Documentation",
+                    category="open-source-programmes", deadline="2027-05-31")
+        self.assertTrue(core.same_named_programme(a, b))
+        self.assertFalse(core.same_named_programme(a, guide))  # "apply" is a word of its own
+        rows = [a, b, guide]
+        self.assertEqual(core.dedupe_within_category(rows, NOW), 1)
+        self.assertEqual(set(hidden(rows)), {"lfx-mentorship-programme"})
+
+    def test_year_and_edition_words_do_not_count(self):
+        a = row("s-a", "Acme Robotics Fellowship 2027", "https://acme.org/f", "Acme Trust", category="fellowship")
+        b = row("s-b", "Acme Robotics Fellowship 5th Edition", "https://acme-fellows.org/", "Acme Trust",
+                category="fellowship")
+        self.assertTrue(core.same_named_programme(a, b))
+
+    def test_what_tells_two_programmes_apart(self):
+        base = row("s-a", "Acme Robotics Fellowship", "https://acme.org/f", "Acme Trust", category="fellowship",
+                   deadline="2027-02-01")
+        cases = {
+            "a word of its own": dict(programme_name="Acme Robotics Fellowship in Genomics"),
+            "a level word": dict(programme_name="Acme Robotics Postgraduate Fellowship"),
+            "a city": dict(programme_name="Acme Robotics Fellowship Seattle"),
+            "another award": dict(programme_name="Acme Robotics Prize"),
+            "an award against none": dict(programme_name="Acme Robotics"),
+            "another deadline": dict(deadline="2027-05-01"),
+            "another organiser": dict(organizer="Acme Foundation"),
+            "no organiser": dict(organizer=None),
+            "a host as organiser": dict(organizer="acme.org"),
+            "one listing": dict(listing_id="L"),
+            "another year in a path of one site": dict(official_url="https://acme.org/2026/f"),
+            "deadlines agree but a path of one site names another year": dict(official_url="https://acme.org/f-2026"),
+        }
+        for why, kw in cases.items():
+            other = dict(base, programme_id="s-b", **{"official_url": "https://acme-fellows.org/", **kw})
+            first = dict(base, listing_id="L") if why == "one listing" else base
+            self.assertFalse(core.same_named_programme(first, other), why)
+        self.assertTrue(core.same_named_programme(base, dict(base, programme_id="s-b",
+                                                             official_url="https://acme-fellows.org/")))
+
+    def test_organiser_extending_the_other_only_on_one_site_and_word_for_word(self):
+        # NIH Clinical Center's own internship is not the NIH-wide one: the leading organiser name counts here.
+        cc = row("r-cc", "NIH Clinical Center Summer Internship", "https://www.cc.nih.gov/training",
+                 "NIH Clinical Center", category="research")
+        sip = row("r-sip", "NIH Summer Internship Program (SIP)", "https://www.training.nih.gov/programs/sip", "NIH",
+                  category="research")
+        self.assertFalse(core.same_named_programme(cc, sip))
+        far = dict(sip, programme_id="r-far", programme_name="NIH Clinical Center Summer Internship",
+                   official_url="https://nih-cc-intern.org/")
+        self.assertFalse(core.same_named_programme(cc, far))  # extended organiser on another site
+        near = dict(far, official_url="https://www.nih.gov/cc-intern")
+        self.assertTrue(core.same_named_programme(cc, near))
+
+    def test_name_that_is_only_the_organiser_has_no_form(self):
+        a = row("fi-seattle", "Founder Institute", "https://fi.co/s/seattle", "Founder Institute", category="startup")
+        self.assertEqual(core.programme_name_forms(a), frozenset())
+        self.assertFalse(core.same_named_programme(a, dict(a, programme_id="fi-denver",
+                                                           official_url="https://fi.co/s/denver")))
+
+
 if __name__ == "__main__":
     unittest.main()

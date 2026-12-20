@@ -2500,6 +2500,85 @@ def same_organiser_programme(a: Dict, b: Dict) -> bool:
     return not (da and db and da != db)
 
 
+# Words a name adds for one edition or cycle without naming another programme (years are already dropped
+# by ``name_match.name_words``); an ordinal ("10th") is one too.
+EDITION_WORDS = frozenset(("edition", "cohort", "season", "batch", "intake", "cycle", "annual"))
+ORDINAL_WORD = re.compile(r"^\d+(?:st|nd|rd|th)$")
+# The award each award noun names, for ``same_named_programme``: two names that do not state the same ones are
+# two programmes ("X Discovery Award" and "X Discovery Fellowship"; "Mitacs Accelerate" and "Mitacs Accelerate
+# Fellowship"). Program, programme and scheme name none.
+_NAMED_AWARD = {"scholarship": "scholarship", "scholar": "scholarship", "fellowship": "fellowship",
+                "fellow": "fellowship", "grant": "grant", "award": "award", "prize": "prize"}
+
+
+def _without_leading_organiser(words: List[str], org: List[str]) -> List[str]:
+    """``words`` without the longest leading run that starts the organiser's name ("Broad Summer Research"
+    by Broad Institute -> "Summer Research"), when a word is left."""
+    k = 0
+    while k < len(org) and k < len(words) - 1 and words[k] == org[k]:
+        k += 1
+    return words[k:]
+
+
+def programme_name_forms(row: Dict, drop_organiser: bool = True) -> frozenset:
+    """The ways a row's name says which programme of its organiser it is, as sorted word tuples: the
+    ``name_match.name_words`` of its name with a bracketed acronym standing for its words
+    ("Broad Summer Research Program (BSRP)" -> bsrp) and with the acronym dropped (-> broad summer
+    research), each without award nouns, edition words or ordinals and (``drop_organiser``) without a
+    leading organiser name. A name that says only its organiser's name ("Founder Institute" by Founder
+    Institute) has no form."""
+    name = row.get("programme_name") or row.get("title")
+    org = organiser_key(row).split()
+    forms = set()
+    for words in (name_match.name_words(name), name_match.spelled_name_words(name)):
+        words = [w for w in words if w not in _AWARD_NOUNS and w not in EDITION_WORDS and not ORDINAL_WORD.match(w)]
+        if drop_organiser:
+            words = _without_leading_organiser(words, org)
+        if words and not set(words) <= set(org):
+            forms.add(tuple(sorted(set(words))))
+    return frozenset(forms)
+
+
+def _organiser_prefix(oa: str, ob: str) -> bool:
+    """One stated organiser's name starts the other's ("broad institute", "broad institute mit harvard")."""
+    short, long_ = sorted((oa.split(), ob.split()), key=len)
+    return bool(short) and long_[:len(short)] == short
+
+
+def same_named_programme(a: Dict, b: Dict) -> bool:
+    """Two rows of one category name one programme of one organiser, on one site or two. The same stated
+    organiser (``organiser_key``, never empty or a host) and one name (``programme_name_forms`` share a
+    form: a bracketed acronym, years, edition words and a leading organiser name do not count); or, for two
+    pages of one site whose organisers differ only by one name extending the other ("Broad Institute" and
+    "Broad Institute of MIT and Harvard"), one name word for word (a leading organiser name counts then:
+    "NIH Clinical Center Summer Internship" is not "NIH Summer Internship"). Nothing that tells two
+    programmes apart may be left: the same named awards (``_NAMED_AWARD``), no two different stated
+    deadlines, no different years in two paths of one site, and not two rows of one official listing.
+    A word on one side only (a level word, a field such as "in Genomics", a city) leaves the forms apart."""
+    if a.get("listing_id") and a.get("listing_id") == b.get("listing_id"):
+        return False
+    oa, ob = organiser_key(a), organiser_key(b)
+    if not (oa and ob):
+        return False
+    ka, kb = _normalise_programme_url(a.get("official_url")), _normalise_programme_url(b.get("official_url"))
+    same_site = bool(ka and kb) and registrable_host(ka) == registrable_host(kb)
+    if oa == ob:
+        if not programme_name_forms(a) & programme_name_forms(b):
+            return False
+    elif not (same_site and _organiser_prefix(oa, ob)
+              and programme_name_forms(a, drop_organiser=False) & programme_name_forms(b, drop_organiser=False)):
+        return False
+    awards = [frozenset(_NAMED_AWARD[w] for w in name_match.name_words(r.get("programme_name") or r.get("title"))
+                        if w in _NAMED_AWARD) for r in (a, b)]
+    if awards[0] != awards[1]:
+        return False
+    da, db = a.get("deadline"), b.get("deadline")
+    if da and db and da != db:
+        return False
+    return not (same_site and not _same_cycle_path(ka.split("/", 1)[-1] if "/" in ka else "",
+                                                   kb.split("/", 1)[-1] if "/" in kb else ""))
+
+
 def is_generated(row: Dict) -> bool:
     """A row a generator found (hub, benchmark or list lead ids), not a hand-listed seed."""
     pid = str(row.get("programme_id") or "")
@@ -2605,8 +2684,10 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
     similarity >= 0.85, or the same non-bare official URL with loosely agreeing names. Names that
     differ only by award nouns ("... India" vs "... India Scholarship") agree (``same_programme_name``);
     two pages of one site with the same name, organiser and deadline are one programme
-    (``same_programme_pages``). Only rows that can be twins are compared (``_page_twin_candidates``),
-    so the time grows about linearly with the rows."""
+    (``same_programme_pages``); one organiser's programme named two ways (with and without its
+    bracketed acronym, its year or a leading organiser name) is one (``same_named_programme``).
+    Only rows that can be twins are compared (``_page_twin_candidates``, name-form blocks), so the
+    time grows about linearly with the rows."""
     release_hub_homepage_twins(lake_rows)
     by_cat: Dict[str, List[Dict]] = {}
     for row in lake_rows:
@@ -2667,6 +2748,8 @@ class _TwinKeys:
     core: frozenset  # ``_core_words``
     organiser: str  # ``organiser_key``
     listing: object  # listing_id (falsy when none)
+    forms: frozenset  # ``programme_name_forms``
+    site_forms: frozenset  # ``programme_name_forms`` keeping a leading organiser name
 
     @classmethod
     def of(cls, row: Dict) -> "_TwinKeys":
@@ -2674,7 +2757,8 @@ class _TwinKeys:
         path = key.split("/", 1)[1].rstrip("/") if key else ""
         return cls(key, programme_similarity_name(row), _normalise_programme_url(row.get("application_url")),
                    registrable_host(key) if key else "", path, _page_family(path), _core_words(row),
-                   organiser_key(row), row.get("listing_id"))
+                   organiser_key(row), row.get("listing_id"), programme_name_forms(row),
+                   programme_name_forms(row, drop_organiser=False))
 
 
 def _page_family(path: str) -> tuple:
@@ -2770,8 +2854,9 @@ def _cross_listing_pairs(members: List[int], keys: List[_TwinKeys]) -> Iterable[
 def _twin_groups(rows: List[Dict]) -> List[List[Dict]]:
     """Rows of one category that are one programme (``dedupe_within_category``), as groups of two or
     more in row order. Pairs join by the page rule (``_page_twins``, judged only on
-    ``_page_twin_candidates``) and by one organiser's programme on two sites
-    (``same_organiser_programme``); groups are what the joins connect."""
+    ``_page_twin_candidates``), by one organiser's programme on two sites
+    (``same_organiser_programme``) and by one organiser's programme named two ways
+    (``same_named_programme``); groups are what the joins connect."""
     parent = list(range(len(rows)))
 
     def find(i):
@@ -2796,6 +2881,21 @@ def _twin_groups(rows: List[Dict]) -> List[List[Dict]]:
                 if (find(i) != find(j) and keys[i].host != keys[j].host
                         and not (keys[i].listing and keys[i].listing == keys[j].listing)
                         and same_organiser_programme(rows[i], rows[j])):
+                    parent[find(i)] = find(j)
+    # One programme named two ways by one organiser ("Broad Summer Research Program" and "... (BSRP)"):
+    # same_named_programme, judged inside blocks of one name form and one organiser, or of one
+    # word-for-word name (``site_forms``) and one site.
+    named: Dict[tuple, List[int]] = {}
+    for i, k in enumerate(keys):
+        if k.organiser:
+            for form in k.forms:
+                named.setdefault(("organiser", k.organiser, form), []).append(i)
+            for form in k.site_forms if k.host else ():
+                named.setdefault(("site", k.host, form), []).append(i)
+    for members in named.values():
+        for x, i in enumerate(members):
+            for j in members[x + 1:]:
+                if find(i) != find(j) and same_named_programme(rows[i], rows[j]):
                     parent[find(i)] = find(j)
     groups: Dict[int, List[Dict]] = {}
     for i, row in enumerate(rows):

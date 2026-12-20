@@ -34,6 +34,13 @@ class ScoreTest(unittest.TestCase):
                          cand("b", famous=True, status=fe.LISTED)])
         self.assertEqual(slugs(got), ["b", "a"])
 
+    def test_open_to_students_before_experienced_only_whatever_its_fame(self):
+        got = fe.select([cand("exp", experienced=True, famous=True, logo=True, tech=True, funding=4),
+                         cand("plain", status=fe.LISTED)])
+        self.assertEqual(slugs(got), ["plain", "exp"])
+        got = fe.select([cand("e2", experienced=True), cand("e1", experienced=True, famous=True)])
+        self.assertEqual(slugs(got), ["e1", "e2"])  # among experienced-only ones the usual order holds
+
     def test_status_order_open_closing_soon_upcoming_listed(self):
         got = fe.select([cand("l", status=fe.LISTED), cand("u", status=fe.UPCOMING),
                          cand("s", status=fe.CLOSING_SOON), cand("o", status=fe.OPEN)])
@@ -168,7 +175,8 @@ class ChooseTest(unittest.TestCase):
         self.assertEqual(got[0], dict(es[0], featured_rank=1, famous=True))
         self.assertEqual(got[1], dict(es[1], featured_rank=2, famous=False))
         self.assertEqual((st.candidates, st.chosen, st.famous), (2, 2, 1))
-        self.assertIn("featured fellowships: candidates=2 chosen=2 famous=1 with_logo=0 by_region=US:0,IN:0,world:2",
+        self.assertIn("featured fellowships: candidates=2 chosen=2 famous=1 with_logo=0 experienced=0 "
+                      "by_region=US:0,IN:0,world:2",
                       st.line("fellowships"))
 
     def test_never_closed_recheck_due_withheld_unlinkable_or_unserved(self):
@@ -181,6 +189,25 @@ class ChooseTest(unittest.TestCase):
     def test_listed_recently_confirmed_is_a_candidate(self):
         got, _ = self.choose([entry("l", state="listed", last_confirmed="2026-12-15")])
         self.assertEqual([g["slug"] for g in got], ["l"])
+
+    def test_experienced_only_ranks_after_open_ones_by_the_apis_rule(self):
+        # audience experienced, or an experience_required sentence (the API: audience = 'experienced' OR
+        # experience_required IS NOT NULL), as the served row carries them (rowshape.to_standard)
+        es = [entry("senior"), entry("fresh")]
+        rows = {"programme:senior": prog(programme_id="senior",
+                                         eligibility="Applicants must have at least 5 years of professional experience."),
+                "programme:fresh": prog(programme_id="fresh", eligibility="Open to all undergraduates.")}
+        got, st = self.choose(es, rows, famous={"programme:senior"})
+        self.assertEqual([g["slug"] for g in got], ["fresh", "senior"])
+        self.assertEqual(st.experienced, 1)
+        self.assertIn(" experienced=1 ", st.line("grants"))
+
+    def test_ranked_last_is_the_apis_rule(self):
+        from core import audience
+        self.assertTrue(audience.ranked_last("experienced", None))
+        self.assertTrue(audience.ranked_last("postdoc", "Applicants need 3 years of experience."))
+        self.assertFalse(audience.ranked_last("student", None))
+        self.assertFalse(audience.ranked_last("unknown", ""))
 
     def test_never_an_own_university_award(self):
         es = [entry("open"), entry("uni")]

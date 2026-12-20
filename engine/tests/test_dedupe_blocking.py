@@ -20,7 +20,8 @@ from core import lifecycle, similar_pairs  # noqa: E402
 NOW = "2026-12-20T00:00:00Z"
 
 
-# ---- reference: the all-pairs implementation (as of 2026-12-20), used only to prove equivalence ----
+# ---- reference: the all-pairs implementation (as of 2026-12-20, with same_named_programme), used only to prove
+# equivalence ----
 
 def reference_dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
     core.release_hub_homepage_twins(lake_rows)
@@ -87,6 +88,10 @@ def reference_dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
                             and not (rows[i].get("listing_id") and rows[i].get("listing_id") == rows[j].get("listing_id"))
                             and core.same_organiser_programme(rows[i], rows[j])):
                         parent[find(i)] = find(j)
+        for i in range(len(rows)):
+            for j in range(i + 1, len(rows)):
+                if find(i) != find(j) and core.same_named_programme(rows[i], rows[j]):
+                    parent[find(i)] = find(j)
         groups: Dict[int, List[Dict]] = {}
         for i, row in enumerate(rows):
             groups.setdefault(find(i), []).append(row)
@@ -227,7 +232,7 @@ def _name(rnd):
 
 def _twin_of(rnd, base, k):
     twin = dict(base, programme_id="{}-t{}".format(base["programme_id"], k))
-    kind = rnd.randrange(12)
+    kind = rnd.randrange(14)
     url = base["official_url"].rstrip("/")
     if kind == 0:  # same page with a generic or a distinguishing tail
         twin["official_url"] = "{}/{}".format(url, rnd.choice(TAILS))
@@ -265,6 +270,22 @@ def _twin_of(rnd, base, k):
         twin["organizer"] = rnd.choice(LAST) + " Trust"
     elif kind == 10:  # different deadline
         twin["deadline"] = "2027-0{}-15".format(rnd.randrange(1, 9))
+    elif kind == 11:  # one name written another way: its bracketed acronym or a year added, on any site
+        words = base["programme_name"].split()
+        twin["programme_name"] = rnd.choice(("{} ({})".format(base["programme_name"], "".join(w[0] for w in words)),
+                                             "{} 2027".format(base["programme_name"])))
+        twin["official_url"] = rnd.choice((_url(rnd), "{}/{}".format(url, rnd.choice(TAILS))))
+        if not core.organiser_key(base):
+            base["organizer"] = twin["organizer"] = rnd.choice(LAST) + " Foundation"
+    elif kind == 12:  # the organiser's name leads one name; or an organiser name extends the other's, one site
+        org = core.organiser_key(base) and base["organizer"] or rnd.choice(LAST) + " Foundation"
+        base["organizer"] = org
+        if rnd.random() < 0.5:
+            twin["organizer"] = org
+            twin["programme_name"] = "{} {}".format(org, base["programme_name"])
+        else:
+            twin["organizer"] = "{} of {}".format(org, rnd.choice(FIELDS))
+            twin["official_url"] = _url(rnd, host=url.split("/")[2].replace("www.", ""))
     else:  # same everything
         pass
     return twin

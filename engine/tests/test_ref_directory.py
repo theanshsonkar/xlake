@@ -153,7 +153,7 @@ class SyncDirectoryTest(unittest.TestCase):
         st = sr.sync(CAT, None, dry_run=True, now=T0, rows=rows(3), registry={}, save_registry=lambda r: None,
                      log=lambda *_: None)
         f, d = st.artifact_lines(CAT)
-        self.assertTrue(f.startswith("featured fellowships: candidates=3 chosen=3 famous=0 with_logo=0 by_region="))
+        self.assertTrue(f.startswith("featured fellowships: candidates=3 chosen=3 famous=0 with_logo=0 experienced=0 by_region="))
         self.assertEqual(d, "directory fellowships: total=3 pages=1 written=2 state=changed")
 
 

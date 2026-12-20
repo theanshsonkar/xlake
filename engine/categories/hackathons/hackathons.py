@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from urllib import error, request
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 
-from core import lifecycle, robots, shards, unstop_facts
+from core import aggregators, lifecycle, name_match, robots, shards, unstop_facts
 from core.official_link import find_official_site
 from core.paths import OPERATIONS_DIR, OPPORTUNITIES_PATH
 
@@ -1156,6 +1156,95 @@ def dedupe_rows(rows_by_id):
     return result
 
 
+_TITLE_YEAR = re.compile(r"(?<!\d)(?:19|20)\d\d(?!\d)")
+_EVENT_WORDS = frozenset(("hackathon",))
+
+
+def _event_name(row):
+    """The words that name a hackathon series: ``name_match.name_words`` of its title (years dropped)
+    without "hackathon", edition words or ordinals ("HackIllinois 2027" and "HackIllinois" -> hackillinois)."""
+    from categories import programme_core
+    words = [w for w in name_match.name_words(row.get("title")) if w not in _EVENT_WORDS
+             and w not in programme_core.EDITION_WORDS and not programme_core.ORDINAL_WORD.match(w)]
+    return tuple(words)
+
+
+def _event_site(row):
+    """The registrable host of the row's official page, '' on an aggregator or a hosted platform (two events
+    listed there are not one organiser's site)."""
+    from categories import programme_core
+    url = row.get("official_url") or ""
+    host = aggregators.host_of(url)
+    if not host or aggregators.is_aggregator_host(host) or aggregators.is_platform_host(host):
+        return ""
+    return programme_core.registrable_host(host)
+
+
+def _dated(row):
+    return bool(_TITLE_YEAR.search(str(row.get("title") or "")))
+
+
+def same_event_editions(dated, undated):
+    """``undated`` is ``dated``'s event listed without its year: one names a year in its title and the other
+    none, the same series name (``_event_name``), the same official site (``_event_site``) or the same stated
+    organiser (``programme_core.organiser_key``), and no two different stated start dates or deadlines."""
+    from categories import programme_core
+    if not _dated(dated) or _dated(undated):
+        return False
+    name = _event_name(dated)
+    if not name or name != _event_name(undated):
+        return False
+    site, org = _event_site(dated), programme_core.organiser_key(dated)
+    if not ((site and site == _event_site(undated)) or (org and org == programme_core.organiser_key(undated))):
+        return False
+    for key in ("start_date", "deadline"):
+        a, b = dated.get(key), undated.get(key)
+        if a and b and a != b:
+            return False
+    return True
+
+
+def hide_edition_twins(rows, now):
+    """Hide a live hackathon listed without its year when the same event is live with it (``same_event_editions``):
+    the dated row is the current edition and keeps serving; the other is hidden as its duplicate
+    (``duplicate_of``), never deleted. A row hidden so is released when its dated twin stops being live, and
+    judged again. Returns the number hidden."""
+    from categories import programme_core
+    by_id = {r.get("hackathon_id"): r for r in rows if r.get("record_type") == "hackathon" and r.get("hackathon_id")}
+
+    def active(row):
+        return lifecycle.is_active(row) and not row.get("hidden_reason")
+    for row in by_id.values():
+        if (row.get("hidden_reason") == "duplicate_same_category" and row.get("duplicate_of")
+                and not active(by_id.get(row["duplicate_of"]) or {"lifecycle": lifecycle.CLOSED})):
+            row["hidden_reason"] = None
+            row.pop("duplicate_of", None)
+    live = [r for r in by_id.values() if active(r)]
+    blocks = {}
+    for row in live:
+        name = _event_name(row)
+        if not name:
+            continue
+        for key in (("site", _event_site(row)), ("organiser", programme_core.organiser_key(row))):
+            if key[1]:
+                blocks.setdefault(key + (name,), []).append(row)
+    hidden = 0
+    for members in blocks.values():
+        dated = sorted((r for r in members if _dated(r)), key=lambda r: (
+            max(_TITLE_YEAR.findall(str(r.get("title")))), bool(r.get("deadline")), str(r.get("hackathon_id"))),
+            reverse=True)
+        for row in members:
+            if row.get("hidden_reason") or _dated(row):
+                continue
+            winner = next((d for d in dated if not d.get("hidden_reason") and same_event_editions(d, row)), None)
+            if winner is not None:
+                lifecycle.transition(row, lifecycle.HIDDEN, now, reason="duplicate_same_category")
+                row["duplicate_of"] = winner.get("hackathon_id")
+                hidden += 1
+    print("hackathons hide_edition_twins: hidden={}".format(hidden), flush=True)
+    return hidden
+
+
 def _fetch_year(checked_at):
     if checked_at is None:
         return datetime.now(timezone.utc).year
@@ -1664,6 +1753,9 @@ def collect(
             verifications, "hackathons", checked_at, fetch=recheck_fetch)
         _atomic_json(lake_path, apply_verifications(shards.read_rows(lake_path), verifications, checked_at,
                                                     recheck=rechecked))
+    lake = shards.read_rows(lake_path)
+    if hide_edition_twins(lake, checked_at):
+        _atomic_json(lake_path, lake)
     return {
         "devpost": counts["devpost"],
         "mlh": counts["mlh"],

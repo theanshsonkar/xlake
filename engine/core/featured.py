@@ -12,6 +12,9 @@ award only for one institution's own students or entrants (``core.audience.INSTI
 
 Score: candidates sort by this key, the earlier term deciding (``score_key``):
 
+0. open to students and freshers: an experienced-only programme (``experienced``: its served ``audience`` is
+   ``experienced`` or it states ``experience_required``, ``core.audience.ranked_last``, the API's own rule) ranks
+   after every programme that is not, whatever its fame;
 1. famous: it matches a benchmark must-have programme (``data/benchmarks``, ``pipeline.coverage`` matcher) - first;
 2. status (``STATUS_ORDER``): open with no deadline within ``CLOSING_SOON_DAYS`` (or none stated), then open and
    closing soon (a confirmed, not predicted, deadline within ``CLOSING_SOON_DAYS``), then upcoming, then listed;
@@ -81,6 +84,7 @@ class Candidate:
     organisers: Tuple[str, ...]  # ``organiser_keys``
     region: str        # ``region_of``
     name: str = ""     # ``name_key``
+    experienced: bool = False  # experienced-only (``core.audience.ranked_last`` of the served row)
 
     @property
     def field(self) -> str:
@@ -139,7 +143,7 @@ def organiser_keys(org: Any, host: Any = "") -> Tuple[str, ...]:
 
 
 def score_key(c: Candidate) -> tuple:
-    return (not c.famous, STATUS_ORDER.index(c.status), not c.logo, not c.tech, -c.funding, c.slug)
+    return (c.experienced, not c.famous, STATUS_ORDER.index(c.status), not c.logo, not c.tech, -c.funding, c.slug)
 
 
 def select(candidates: Sequence[Candidate], limit: int = LIMIT, per_org: int = MAX_PER_ORGANISER,

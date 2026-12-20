@@ -14,7 +14,8 @@ Each row's hash leaves ``generated_at`` out (``ref_index.Derived``), so an uncha
 
 Inputs per candidate: the entry (linkable, not withheld, served status from ``ref_summary.served_status``), the
 row's served record id (only programmes the API serves), its scope (``core.audience``), its standard row
-(``rowshape.to_standard``: country, served funding amount and currency, official link host) and whether it
+(``rowshape.to_standard``: country, served funding amount and currency, official link host, and the served
+``audience`` / ``experience_required`` that make it experienced-only, ``core.audience.ranked_last``) and whether it
 matches a benchmark item of the category (``famous_ids``: ``pipeline.coverage.best_match``, the coverage
 check's own matcher).
 """
@@ -78,7 +79,8 @@ def candidate(e: dict, row: dict, famous: bool, today: str) -> Optional[featured
         slug=e["slug"], famous=famous, status=status, logo=official_logo(e.get("logo"), row), tech=bool(e.get("tech")),
         funding=featured.funding_tier(std.get("funding_amount"), std.get("currency")),
         organisers=featured.organiser_keys(e.get("org"), coverage.host(std.get("url"))),
-        region=featured.region_of(e.get("country")), name=featured.name_key(e.get("title")))
+        region=featured.region_of(e.get("country")), name=featured.name_key(e.get("title")),
+        experienced=audience.ranked_last(std.get("audience"), std.get("experience_required")))
 
 
 class Stats:
@@ -87,13 +89,14 @@ class Stats:
         self.chosen = 0
         self.famous = 0
         self.with_logo = 0
+        self.experienced = 0
         self.by_region: Dict[str, int] = {}
         self.parts = 0
         self.top: List[str] = []
 
     def line(self, cat: str) -> str:
-        return "featured %s: candidates=%d chosen=%d famous=%d with_logo=%d by_region=%s parts=%d" % (
-            cat, self.candidates, self.chosen, self.famous, self.with_logo,
+        return "featured %s: candidates=%d chosen=%d famous=%d with_logo=%d experienced=%d by_region=%s parts=%d" % (
+            cat, self.candidates, self.chosen, self.famous, self.with_logo, self.experienced,
             ",".join("%s:%d" % (r, self.by_region.get(r, 0)) for r in featured.REGIONS), self.parts)
 
 
@@ -116,6 +119,7 @@ def choose(index_entries: Iterable[dict], rows_by_id: Dict[str, dict], served: S
     st.candidates, st.chosen = len(cands), len(chosen)
     st.famous = sum(1 for c in chosen if c.famous)
     st.with_logo = sum(1 for c in chosen if c.logo)
+    st.experienced = sum(1 for c in chosen if c.experienced)
     st.by_region = {r: sum(1 for c in chosen if c.region == r) for r in featured.REGIONS}
     st.top = [str(e.get("title")) for e in out[:10]]
     return out
