@@ -1,6 +1,441 @@
 [
  {
   "allowed_path_hints": [
+   "university/caltech"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/caltech/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-california-institute-of-t-9b838dd5",
+  "programme_name": "Amgen Scholars: California Institute of Technology",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-california-institute-of-t-9b838dd5",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/columbia-university"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/columbia-university/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-columbia-university-b970bed0",
+  "programme_name": "Amgen Scholars: Columbia University",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-columbia-university-b970bed0",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/duke-university"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/duke-university/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-duke-university-8e0c7eb6",
+  "programme_name": "Amgen Scholars: Duke University",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-duke-university-8e0c7eb6",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/eidgenoessische-technische-hochschule-zuerich"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/eidgenoessische-technische-hochschule-zuerich/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-eidgen-ssische-technische-453699e6",
+  "programme_name": "Amgen Scholars: Eidgenössische Technische Hochschule Zürich (Switzerland)",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-eidgen-ssische-technische-453699e6",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/howard-university"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/howard-university/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-howard-university-39eec760",
+  "programme_name": "Amgen Scholars: Howard University",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-howard-university-39eec760",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/institut-pasteur-france"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/institut-pasteur-france/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-institut-pasteur-france-d9092d20",
+  "programme_name": "Amgen Scholars: Institut Pasteur (France)",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-institut-pasteur-france-d9092d20",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/international-institution-of-information-technology-hyderabad"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/international-institution-of-information-technology-hyderabad/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-international-institution-e18f3e42",
+  "programme_name": "Amgen Scholars: International Institution of Information Technology, Hyderabad (India)",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-international-institution-e18f3e42",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/johns-hopkins-university"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/johns-hopkins-university/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-johns-hopkins-university-42a8b7d0",
+  "programme_name": "Amgen Scholars: Johns Hopkins University",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-johns-hopkins-university-42a8b7d0",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/karolinska-institutet-sweden"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/karolinska-institutet-sweden/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-karolinska-institutet-swe-b9e8a4dc",
+  "programme_name": "Amgen Scholars: Karolinska Institutet (Sweden)",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-karolinska-institutet-swe-b9e8a4dc",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/kyoto-university"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/kyoto-university/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-kyoto-university-japan-bec29e32",
+  "programme_name": "Amgen Scholars: Kyoto University (Japan)",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-kyoto-university-japan-bec29e32",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/ludwig-maximilians-universitaet-muenchen-germany"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/ludwig-maximilians-universitaet-muenchen-germany/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-ludwig-maximilians-univer-2cb52ddb",
+  "programme_name": "Amgen Scholars: Ludwig-Maximilians-Universität München (Germany)",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-ludwig-maximilians-univer-2cb52ddb",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/national-university-of-singapore"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/national-university-of-singapore/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-national-university-of-si-42825049",
+  "programme_name": "Amgen Scholars: National University of Singapore",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-national-university-of-si-42825049",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/stanford-university"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/stanford-university/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-stanford-university-03e3ed46",
+  "programme_name": "Amgen Scholars: Stanford University",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-stanford-university-03e3ed46",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/the-university-of-tokyo"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/the-university-of-tokyo/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-the-university-of-tokyo-j-e9b03664",
+  "programme_name": "Amgen Scholars: The University of Tokyo (Japan)",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-the-university-of-tokyo-j-e9b03664",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/tsinghua-university"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/tsinghua-university/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-tsinghua-university-china-f0de07fc",
+  "programme_name": "Amgen Scholars: Tsinghua University (China)",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-tsinghua-university-china-f0de07fc",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/university-of-california-los-angeles"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/university-of-california-los-angeles/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-california-073cd43d",
+  "programme_name": "Amgen Scholars: University of California, Los Angeles",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-california-073cd43d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/university-of-california-berkeley"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/university-of-california-berkeley/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-california-2a910362",
+  "programme_name": "Amgen Scholars: University of California, Berkeley",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-california-2a910362",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/university-of-california-san-francisco"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/university-of-california-san-francisco/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-california-67b7a5fc",
+  "programme_name": "Amgen Scholars: University of California, San Francisco",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-california-67b7a5fc",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/university-of-cambridge-uk"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/university-of-cambridge-uk/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-cambridge-u-80dd996b",
+  "programme_name": "Amgen Scholars: University of Cambridge (UK)",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-cambridge-u-80dd996b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/university-of-melbourne"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/university-of-melbourne/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-melbourne-a01e8d84",
+  "programme_name": "Amgen Scholars: University of Melbourne",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-melbourne-a01e8d84",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/university-of-north-carolina-at-chapel-hill"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/university-of-north-carolina-at-chapel-hill/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-north-carol-ca3f9ec3",
+  "programme_name": "Amgen Scholars: University of North Carolina at Chapel Hill",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-north-carol-ca3f9ec3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/university-of-toronto"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/university-of-toronto/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-toronto-d9a98ede",
+  "programme_name": "Amgen Scholars: University of Toronto",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-toronto-d9a98ede",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/ut-southwestern-medical-center"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/ut-southwestern-medical-center/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-ut-southwestern-medical-c-acf418ac",
+  "programme_name": "Amgen Scholars: UT Southwestern Medical Center",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-ut-southwestern-medical-c-acf418ac",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/washington-university-in-st-louis"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/washington-university-in-st-louis/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-washington-university-in-0dac9586",
+  "programme_name": "Amgen Scholars: Washington University in St. Louis",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-washington-university-in-0dac9586",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "university/yale-university"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:amgen-scholars-hosts",
+  "official_url": "https://amgenscholars.com/university/yale-university/",
+  "organizer": "Amgen Scholars Program",
+  "programme_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-yale-university-80281f1f",
+  "programme_name": "Amgen Scholars: Yale University",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-amgen-scholars-hosts-amgen-scholars-yale-university-80281f1f",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "node/505"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:broad-students",
+  "official_url": "https://www.broadinstitute.org/node/505",
+  "organizer": "Broad Institute of MIT and Harvard",
+  "programme_id": "research-list-hub-broad-students-broad-summer-research-program-bsrp-aeb2d52a",
+  "programme_name": "Broad Summer Research Program (BSRP)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-broad-students-broad-summer-research-program-bsrp-aeb2d52a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "node/8641"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:broad-students",
+  "official_url": "https://www.broadinstitute.org/node/8641",
+  "organizer": "Broad Institute of MIT and Harvard",
+  "programme_id": "research-list-hub-broad-students-mit-undergraduate-research-opportunities-8aa10c01",
+  "programme_name": "MIT Undergraduate Research Opportunities Program at Broad",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-broad-students-mit-undergraduate-research-opportunities-8aa10c01",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "undergraduate-research/programs/exchange_programs"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:caltech-sfp",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/exchange_programs",
+  "organizer": "Caltech Student-Faculty Programs",
+  "programme_id": "research-list-hub-caltech-sfp-caltech-exchanges-bb518870",
+  "programme_name": "Caltech: Exchanges",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-caltech-sfp-caltech-exchanges-bb518870",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "undergraduate-research/programs/jpl_nasa_program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:caltech-sfp",
+  "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/jpl_nasa_program",
+  "organizer": "Caltech Student-Faculty Programs",
+  "programme_id": "research-list-hub-caltech-sfp-caltech-jpl-nasa-programs-85382d36",
+  "programme_name": "Caltech: JPL/NASA Programs",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-caltech-sfp-caltech-jpl-nasa-programs-85382d36",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "cra-wp/ascend-grad-cohort"
   ],
   "check_cadence": "monthly",
@@ -46,6 +481,66 @@
  },
  {
   "allowed_path_hints": [
+   "education/prep"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cshl-education",
+  "official_url": "https://www.cshl.edu/education/prep/",
+  "organizer": "Cold Spring Harbor Laboratory",
+  "programme_id": "research-list-hub-cshl-education-cshl-postbaccalaureate-research-educatio-ffab7c02",
+  "programme_name": "CSHL: Postbaccalaureate Research Education Program (PREP)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-cshl-education-cshl-postbaccalaureate-research-educatio-ffab7c02",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "summer-courses"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:icts-academic",
+  "official_url": "https://www.icts.res.in/summer-courses",
+  "organizer": "International Centre for Theoretical Sciences (ICTS-TIFR)",
+  "programme_id": "research-list-hub-icts-academic-icts-summer-courses-8afcd44e",
+  "programme_name": "ICTS: Summer Courses",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-icts-academic-icts-summer-courses-8afcd44e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:jax-students",
+  "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore",
+  "organizer": "The Jackson Laboratory",
+  "programme_id": "research-list-hub-jax-students-jax-summer-student-program-9d5e794c",
+  "programme_name": "JAX: Summer Student Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-jax-students-jax-summer-student-program-9d5e794c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education-and-learning/high-school-students-and-undergraduates/undergraduate-cancer-genomics"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:jax-students",
+  "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/undergraduate-cancer-genomics",
+  "organizer": "The Jackson Laboratory",
+  "programme_id": "research-list-hub-jax-students-jax-virtual-undergraduate-cancer-genomic-862d670d",
+  "programme_name": "JAX: Virtual Undergraduate Cancer Genomics Programs",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-jax-students-jax-virtual-undergraduate-cancer-genomic-862d670d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "en-us/research/academic-program/data-science-summer-school"
   ],
   "check_cadence": "monthly",
@@ -57,6 +552,21 @@
   "region_hint": "Global",
   "seed_origin": "programme_hub",
   "source_id": "research-list-hub-msr-academic-programs-sitemap-microsoft-research-data-science-summer-s-14ab303d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education-training/pre-college/high-school-programs/virtual-stemm-academy.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:stjude-training",
+  "official_url": "https://www.stjude.org/education-training/pre-college/high-school-programs/virtual-stemm-academy.html",
+  "organizer": "St. Jude Children's Research Hospital",
+  "programme_id": "research-list-hub-stjude-training-st-jude-virtual-stemm-academy-bd90ae5b",
+  "programme_name": "St. Jude: Virtual STEMM Academy",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-stjude-training-st-jude-virtual-stemm-academy-bd90ae5b",
   "source_kind": "official"
  }
 ]

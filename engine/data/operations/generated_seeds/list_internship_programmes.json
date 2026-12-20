@@ -16,6 +16,66 @@
  },
  {
   "allowed_path_hints": [
+   "programmes/entry-level-university-graduates"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cern-careers-programmes",
+  "official_url": "https://careers.cern/programmes/entry-level-university-graduates/",
+  "organizer": "CERN",
+  "programme_id": "internship_programmes-list-hub-cern-careers-programmes-cern-entry-level-university-graduates-83a4746c",
+  "programme_name": "CERN: Entry-Level – University Graduates",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "internship_programmes-list-hub-cern-careers-programmes-cern-entry-level-university-graduates-83a4746c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programmes/project-graduates"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cern-careers-programmes",
+  "official_url": "https://careers.cern/programmes/project-graduates/",
+  "organizer": "CERN",
+  "programme_id": "internship_programmes-list-hub-cern-careers-programmes-cern-project-graduates-1a201496",
+  "programme_name": "CERN: Project Graduates",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "internship_programmes-list-hub-cern-careers-programmes-cern-project-graduates-1a201496",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education/center-for-humanities/grants-fellowships/aps-cshl-undergraduate-summer-internship-in-the-history-of-biology"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cshl-education",
+  "official_url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/aps-cshl-undergraduate-summer-internship-in-the-history-of-biology/",
+  "organizer": "Cold Spring Harbor Laboratory",
+  "programme_id": "internship_programmes-list-hub-cshl-education-aps-cshl-undergraduate-summer-internship-206aadcb",
+  "programme_name": "APS/CSHL Undergraduate Summer Internship in the History of Biology",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "internship_programmes-list-hub-cshl-education-aps-cshl-undergraduate-summer-internship-206aadcb",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "edu/internships/apply/nasa-science-mission-design-schools"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:jpl-internships",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools",
+  "organizer": "NASA Jet Propulsion Laboratory",
+  "programme_id": "internship_programmes-list-hub-jpl-internships-jpl-nasa-science-mission-design-schools-534c0f8e",
+  "programme_name": "JPL: NASA Science Mission Design Schools",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "internship_programmes-list-hub-jpl-internships-jpl-nasa-science-mission-design-schools-534c0f8e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "our-programs/mitacs-ai-advantage"
   ],
   "check_cadence": "monthly",
@@ -57,6 +117,21 @@
   "region_hint": "US",
   "seed_origin": "programme_hub",
   "source_id": "internship_programmes-list-hub-pnnl-internships-pnnl-national-security-internship-progra-1cee3b8f",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "projects/safeguards-internship-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:pnnl-internships",
+  "official_url": "https://www.pnnl.gov/projects/safeguards-internship-program",
+  "organizer": "Pacific Northwest National Laboratory (PNNL)",
+  "programme_id": "internship_programmes-list-hub-pnnl-internships-pnnl-safeguards-internship-program-c5dc37c3",
+  "programme_name": "PNNL Safeguards Internship Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "internship_programmes-list-hub-pnnl-internships-pnnl-safeguards-internship-program-c5dc37c3",
   "source_kind": "official"
  },
  {

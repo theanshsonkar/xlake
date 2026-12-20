@@ -31,6 +31,456 @@
  },
  {
   "allowed_path_hints": [
+   "biohealth-track"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:berkeley-skydeck",
+  "official_url": "https://skydeck.berkeley.edu/biohealth-track/",
+  "organizer": "Berkeley SkyDeck",
+  "programme_id": "startup_founder-list-hub-berkeley-skydeck-berkeley-skydeck-bio-track-fdde8023",
+  "programme_name": "Berkeley SkyDeck: Bio-Track",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-berkeley-skydeck-berkeley-skydeck-bio-track-fdde8023",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "intern-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:berkeley-skydeck",
+  "official_url": "https://skydeck.berkeley.edu/intern-scholarship",
+  "organizer": "Berkeley SkyDeck",
+  "programme_id": "startup_founder-list-hub-berkeley-skydeck-berkeley-skydeck-intern-scholarship-f2be5a40",
+  "programme_name": "Berkeley SkyDeck: Intern Scholarship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-berkeley-skydeck-berkeley-skydeck-intern-scholarship-f2be5a40",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "swartz-center-for-entrepreneurship/mentorship-and-programs/csl/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cmu-swartz",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/csl/index.html",
+  "organizer": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-3d9f8095",
+  "programme_name": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Corporate Startup Lab",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-3d9f8095",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "swartz-center-for-entrepreneurship/mentorship-and-programs/project-olympus/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cmu-swartz",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/project-olympus/index.html",
+  "organizer": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-3e6009b6",
+  "programme_name": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Project Olympus Incubator Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-3e6009b6",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "swartz-center-for-entrepreneurship/resources-funding-and-talent/beyond-2-fund/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cmu-swartz",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/beyond-2-fund/index.html",
+  "organizer": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-632d9b0c",
+  "programme_name": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Beyond 2% Fund",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-632d9b0c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "swartz-center-for-entrepreneurship/resources-funding-and-talent/gebhardt-sandbox-fund/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cmu-swartz",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/gebhardt-sandbox-fund/index.html",
+  "organizer": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-7429853b",
+  "programme_name": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Bruce S. Gebhardt Sandbox Fund",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-7429853b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "swartz-center-for-entrepreneurship/resources-funding-and-talent/project-olympus-spark-grants/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cmu-swartz",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/project-olympus-spark-grants/index.html",
+  "organizer": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-ab7bf9bf",
+  "programme_name": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Spark Grants",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-ab7bf9bf",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "swartz-center-for-entrepreneurship/resources-funding-and-talent/tartan-entrepreneurs-fund/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cmu-swartz",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/tartan-entrepreneurs-fund/index.html",
+  "organizer": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-b083a186",
+  "programme_name": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Tartan Entrepreneurs Fund",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-b083a186",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "swartz-center-for-entrepreneurship/resources-funding-and-talent/mcginnis-venture-competition/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cmu-swartz",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/mcginnis-venture-competition/index.html",
+  "organizer": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-b9a95019",
+  "programme_name": "Swartz Center for Entrepreneurship - Carnegie Mellon University: McGinnis Venture Competition",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-b9a95019",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "swartz-center-for-entrepreneurship/mentorship-and-programs/james-r-swartz-entrepreneurial-fellows/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cmu-swartz",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/james-r-swartz-entrepreneurial-fellows/index.html",
+  "organizer": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-da33cfbd",
+  "programme_name": "Swartz Center for Entrepreneurship - Carnegie Mellon University: James R. Swartz Entrepreneurial Fellows",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-da33cfbd",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "swartz-center-for-entrepreneurship/resources-funding-and-talent/venturebridge/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cmu-swartz",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/venturebridge/index.html",
+  "organizer": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-de0e1bbb",
+  "programme_name": "Swartz Center for Entrepreneurship - Carnegie Mellon University: VentureBridge",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-de0e1bbb",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "swartz-center-for-entrepreneurship/mentorship-and-programs/undergraduate-innovation-scholars/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cmu-swartz",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/undergraduate-innovation-scholars/index.html",
+  "organizer": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-fc8a33d8",
+  "programme_name": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Undergraduate Innovation Scholars",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-fc8a33d8",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/bendaniel-venture-challenge"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/bendaniel-venture-challenge/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-bendaniel-ve-e6b30750",
+  "programme_name": "Entrepreneurship at Cornell: BenDaniel Venture Challenge",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-bendaniel-ve-e6b30750",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/big-idea-competition"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/big-idea-competition/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-big-idea-com-48c95f21",
+  "programme_name": "Entrepreneurship at Cornell: Big Idea Competition",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-big-idea-com-48c95f21",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/cane-entrepreneurial-scholars"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/cane-entrepreneurial-scholars/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-cane-entrepr-b512e69d",
+  "programme_name": "Entrepreneurship at Cornell: Cane Entrepreneurship Scholars",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-cane-entrepr-b512e69d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/commercialization-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/commercialization-fellowship/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-cornell-engi-11d7d6a9",
+  "programme_name": "Entrepreneurship at Cornell: Cornell Engineering Commercialization Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-cornell-engi-11d7d6a9",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/elab"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/elab/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-elab-091c5910",
+  "programme_name": "Entrepreneurship at Cornell: eLab",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-elab-091c5910",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/beck-ezra-startup-summer"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/beck-ezra-startup-summer/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-ezra-startup-85e9cb82",
+  "programme_name": "Entrepreneurship at Cornell: Ezra Startup Stipend Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-ezra-startup-85e9cb82",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/green-technology-innovation-fellows"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/green-technology-innovation-fellows/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-green-techno-153179b4",
+  "programme_name": "Entrepreneurship at Cornell: Green Technology Innovation Fellows Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-green-techno-153179b4",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/jiang-fellows"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/jiang-fellows/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-jiang-fellow-1180b937",
+  "programme_name": "Entrepreneurship at Cornell: Jiang Fellows",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-jiang-fellow-1180b937",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/johnson-summer-startup-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/johnson-summer-startup-accelerator/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-johnson-summ-f6932de8",
+  "programme_name": "Entrepreneurship at Cornell: Johnson Summer Startup Accelerator",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-johnson-summ-f6932de8",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/jonas-weil-fund"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/jonas-weil-fund/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-jonas-weil-e-38075157",
+  "programme_name": "Entrepreneurship at Cornell: Jonas Weil Entrepreneurship Fellowship Fund",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-jonas-weil-e-38075157",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/life-sciences-tif"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/life-sciences-tif/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-life-science-13e3de7b",
+  "programme_name": "Entrepreneurship at Cornell: Life Sciences Technology Innovation Fellows Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-life-science-13e3de7b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/nsf-energy-storage-engine"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/nsf-energy-storage-engine/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-nsf-energy-s-fc36a37c",
+  "programme_name": "Entrepreneurship at Cornell: NSF Energy Storage Engine",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-nsf-energy-s-fc36a37c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/sbir-sttr-assistance-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/sbir-sttr-assistance-program/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-sbir-sttr-as-bb394d6f",
+  "programme_name": "Entrepreneurship at Cornell: SBIR/STTR Assistance Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-sbir-sttr-as-bb394d6f",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/social-impact-internship-fund"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/social-impact-internship-fund/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-social-impac-a59b41f3",
+  "programme_name": "Entrepreneurship at Cornell: Social Impact Internship Fund",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-social-impac-a59b41f3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/gene-susan-resnick-eship-prize"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/gene-susan-resnick-eship-prize/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-the-gene-70-fdd65a86",
+  "programme_name": "Entrepreneurship at Cornell: The Gene '70, MD '74 and Susan Resnick Prize for Excellence in Entrepreneurship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-the-gene-70-fdd65a86",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "item/vrinda-kadiyali-student-entrepreneur-fund"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cornell-eship-competitions",
+  "official_url": "https://eship.cornell.edu/item/vrinda-kadiyali-student-entrepreneur-fund/",
+  "organizer": "Cornell Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-vrinda-kadiy-803b1f33",
+  "programme_name": "Entrepreneurship at Cornell: Vrinda Kadiyali Student Entrepreneur Fund",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-vrinda-kadiy-803b1f33",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "launch"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:gatech-create-x",
+  "official_url": "https://create-x.gatech.edu/launch",
+  "organizer": "Georgia Tech CREATE-X",
+  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-launch-55a17ed3",
+  "programme_name": "CREATE-X LAUNCH",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-launch-55a17ed3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "launch/startup-launch"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:gatech-create-x",
+  "official_url": "https://create-x.gatech.edu/launch/startup-launch",
+  "organizer": "Georgia Tech CREATE-X",
+  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-launch-67e57d59",
+  "programme_name": "CREATE-X: Startup Launch",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-launch-67e57d59",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "programs/accelerator/australia-new-zealand"
   ],
   "check_cadence": "monthly",
@@ -417,6 +867,471 @@
   "region_hint": "India",
   "seed_origin": "programme_hub",
   "source_id": "startup_founder-list-hub-google-for-startups-google-for-startups-startup-school-promp-475f43ea",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "competition"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:hult-prize",
+  "official_url": "https://www.hultprize.org/competition",
+  "organizer": "Hult Prize Foundation",
+  "programme_id": "startup_founder-list-hub-hult-prize-ef-hult-prize-competition-journey-c12ee27d",
+  "programme_name": "EF Hult Prize competition journey",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-hult-prize-ef-hult-prize-competition-journey-c12ee27d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "startmit-athletes"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:mit-trust-center",
+  "official_url": "https://entrepreneurship.mit.edu/startmit-athletes/",
+  "organizer": "MIT Martin Trust Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-mit-trust-center-mit-applications-for-january-2027-are-cl-72456505",
+  "programme_name": "MIT: Applications for January 2027 are closed",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-mit-trust-center-mit-applications-for-january-2027-are-cl-72456505",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "accelerator/program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:mit-trust-center",
+  "official_url": "https://entrepreneurship.mit.edu/accelerator/program/",
+  "organizer": "MIT Martin Trust Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-mit-trust-center-mit-delta-v-inaugural-partner-network-1e5313c1",
+  "programme_name": "MIT: delta v Inaugural Partner Network",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-mit-trust-center-mit-delta-v-inaugural-partner-network-1e5313c1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "mit-fuse"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:mit-trust-center",
+  "official_url": "https://entrepreneurship.mit.edu/mit-fuse/",
+  "organizer": "MIT Martin Trust Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-mit-trust-center-mit-fuse-3bea95b6",
+  "programme_name": "MIT Fuse",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-mit-trust-center-mit-fuse-3bea95b6",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "pozen-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:mit-trust-center",
+  "official_url": "https://entrepreneurship.mit.edu/pozen-fellowship/",
+  "organizer": "MIT Martin Trust Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-mit-trust-center-mit-pozen-fellowship-82a35218",
+  "programme_name": "MIT: Pozen Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-mit-trust-center-mit-pozen-fellowship-82a35218",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "startmit-iap"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:mit-trust-center",
+  "official_url": "https://entrepreneurship.mit.edu/startmit-iap/",
+  "organizer": "MIT Martin Trust Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-mit-trust-center-startmit-83c99e51",
+  "programme_name": "StartMIT",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-mit-trust-center-startmit-83c99e51",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "startmit-undergrads-sf-trek"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:mit-trust-center",
+  "official_url": "https://entrepreneurship.mit.edu/startmit-undergrads-sf-trek/",
+  "organizer": "MIT Martin Trust Center for Entrepreneurship",
+  "programme_id": "startup_founder-list-hub-mit-trust-center-startmit-undergrads-sf-trek-6e2d4da0",
+  "programme_name": "StartMIT Undergrads: SF Trek",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-mit-trust-center-startmit-undergrads-sf-trek-6e2d4da0",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "circular-innovation-incubation-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nsrcel-programmes",
+  "official_url": "https://nsrcel.org/circular-innovation-incubation-program/",
+  "organizer": "NSRCEL, IIM Bangalore",
+  "programme_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-circular-innovation-incubation-pr-d3141448",
+  "programme_name": "NSRCEL: Circular Innovation Incubation Program - Incubator for Climate Tech & Sustainable Startups",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-circular-innovation-incubation-pr-d3141448",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fintech-coe"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nsrcel-programmes",
+  "official_url": "https://nsrcel.org/fintech-coe/",
+  "organizer": "NSRCEL, IIM Bangalore",
+  "programme_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-fintech-centre-of-excellence-31ee7e1a",
+  "programme_name": "NSRCEL: Fintech Centre of Excellence",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-fintech-centre-of-excellence-31ee7e1a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "impact-orbit-silver-economy"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nsrcel-programmes",
+  "official_url": "https://nsrcel.org/impact-orbit-silver-economy/",
+  "organizer": "NSRCEL, IIM Bangalore",
+  "programme_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-agetech-innovations-95c8a3e1",
+  "programme_name": "NSRCEL: Impact Orbit - AgeTech Innovations",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-agetech-innovations-95c8a3e1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "impact-orbit-skilling-and-livelihood"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nsrcel-programmes",
+  "official_url": "https://nsrcel.org/impact-orbit-skilling-and-livelihood/",
+  "organizer": "NSRCEL, IIM Bangalore",
+  "programme_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-skilling-and-livelih-cf282cf6",
+  "programme_name": "NSRCEL: Impact Orbit - Skilling and Livelihood Innovations",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-skilling-and-livelih-cf282cf6",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "impact-orbit-tech-enabled-social-innovations"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nsrcel-programmes",
+  "official_url": "https://nsrcel.org/impact-orbit-tech-enabled-social-innovations/",
+  "organizer": "NSRCEL, IIM Bangalore",
+  "programme_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-social-entrepreneurs-2b98ed34",
+  "programme_name": "NSRCEL: Impact Orbit - Social Entrepreneurship Incubator",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-social-entrepreneurs-2b98ed34",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "mobility"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nsrcel-programmes",
+  "official_url": "https://nsrcel.org/mobility/",
+  "organizer": "NSRCEL, IIM Bangalore",
+  "programme_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-incubation-program-for-mobility-s-f1532d67",
+  "programme_name": "NSRCEL: Incubation Program for Mobility Startups",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-incubation-program-for-mobility-s-f1532d67",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "aic-semiconductors-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/aic-semiconductors-program",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-aic-semiconductor-41b2a308",
+  "programme_name": "T-Hub: AIC Semiconductor",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-aic-semiconductor-41b2a308",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "feg-innovation-hackathon-2026"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/feg-innovation-hackathon-2026",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-feg-innovation-hackathon-2026-c32d6db3",
+  "programme_name": "T-Hub: FEG Innovation Hackathon 2026",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-feg-innovation-hackathon-2026-c32d6db3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "flashpoint-x-dhruva-space"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/flashpoint-x-dhruva-space",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-flashpoint-dhruva-space-63f50c5d",
+  "programme_name": "T-Hub: Flashpoint × Dhruva Space",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-flashpoint-dhruva-space-63f50c5d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "flashpoint-x-kheyti-agritech"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/flashpoint-x-kheyti-agritech",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-flashpoint-kheyti-agritech-dcbd63d9",
+  "programme_name": "T-Hub: Flashpoint × Kheyti Agritech",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-flashpoint-kheyti-agritech-dcbd63d9",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "honda-innovation-challenge-1-0"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/honda-innovation-challenge-1-0",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-honda-innovation-challenge-1-0-cb7546d7",
+  "programme_name": "T-Hub: Honda Innovation Challenge 1.0",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-honda-innovation-challenge-1-0-cb7546d7",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "honda-innovation-challenge-2-0"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/honda-innovation-challenge-2-0",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-honda-innovation-challenge-2-0-2bf13131",
+  "programme_name": "T-Hub: Honda Innovation Challenge 2.0",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-honda-innovation-challenge-2-0-2bf13131",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "kotak-bizlabs-s3"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/kotak-bizlabs-s3",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-kotak-bizlabs-season-3-c7162c20",
+  "programme_name": "T-Hub: Kotak BizLabs Season 3",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-kotak-bizlabs-season-3-c7162c20",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "mbrdi-climate-tech-incubator-student-launchpad-program-season-2"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/mbrdi-climate-tech-incubator-student-launchpad-program-season-2",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-mbrdi-climate-tech-student-launchp-1116144a",
+  "programme_name": "T-Hub: MBRDI Climate Tech Student Launchpad Season 2",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-mbrdi-climate-tech-student-launchp-1116144a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "nextgen-hackathon-aic-t-hub-x-shetty-institute-of-technology"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/nextgen-hackathon-aic-t-hub-x-shetty-institute-of-technology",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-nextgen-hackathon-b954c5d5",
+  "programme_name": "T-Hub: NextGen Hackathon",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-nextgen-hackathon-b954c5d5",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "social-impact-challenge"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/social-impact-challenge",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-social-impact-sustainability-innov-58a49e16",
+  "programme_name": "T-Hub: Social Impact & Sustainability Innovation Challenge 2026",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-social-impact-sustainability-innov-58a49e16",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "spacetech"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/spacetech",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-spacetech-program-65741f63",
+  "programme_name": "T-Hub: Spacetech Program",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-spacetech-program-65741f63",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "hartford-hackathon"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:t-hub-programmes",
+  "official_url": "https://www.t-hub.co/hartford-hackathon",
+  "organizer": "T-Hub",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-the-hartford-india-talent-challeng-32aefe74",
+  "programme_name": "T-Hub: The Hartford India Talent Challenge",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-the-hartford-india-talent-challeng-32aefe74",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "accelerators/abn-amro-techstars-future-of-finance-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:techstars-accelerators",
+  "official_url": "https://www.techstars.com/accelerators/abn-amro-techstars-future-of-finance-accelerator",
+  "organizer": "Techstars",
+  "programme_id": "startup_founder-list-hub-techstars-accelerators-abn-amro-techstars-future-of-finance-acc-682a2cdb",
+  "programme_name": "ABN AMRO + Techstars Future of Finance Accelerator",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-techstars-accelerators-abn-amro-techstars-future-of-finance-acc-682a2cdb",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "accelerators/northwestern-medicine-healthcare"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:techstars-accelerators",
+  "official_url": "https://www.techstars.com/accelerators/northwestern-medicine-healthcare",
+  "organizer": "Techstars",
+  "programme_id": "startup_founder-list-hub-techstars-accelerators-northwestern-medicine-techstars-healthca-4d62e248",
+  "programme_name": "Northwestern Medicine & Techstars Healthcare Accelerator",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-techstars-accelerators-northwestern-medicine-techstars-healthca-4d62e248",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "accelerators/baltimore-ai-health"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:techstars-accelerators",
+  "official_url": "https://www.techstars.com/accelerators/baltimore-ai-health",
+  "organizer": "Techstars",
+  "programme_id": "startup_founder-list-hub-techstars-accelerators-techstars-ai-health-baltimore-9c42e35f",
+  "programme_name": "Techstars AI Health Baltimore",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-techstars-accelerators-techstars-ai-health-baltimore-9c42e35f",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "accelerators/birmingham"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:techstars-accelerators",
+  "official_url": "https://www.techstars.com/accelerators/birmingham",
+  "organizer": "Techstars",
+  "programme_id": "startup_founder-list-hub-techstars-accelerators-techstars-alabama-energytech-accelerator-3b60789c",
+  "programme_name": "Techstars Alabama EnergyTech Accelerator",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-techstars-accelerators-techstars-alabama-energytech-accelerator-3b60789c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "accelerators/permanente-medicine"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:techstars-accelerators",
+  "official_url": "https://www.techstars.com/accelerators/permanente-medicine",
+  "organizer": "Techstars",
+  "programme_id": "startup_founder-list-hub-techstars-accelerators-techstars-healthcare-accelerator-powered-fa0e5b4c",
+  "programme_name": "Techstars Healthcare Accelerator powered by Permanente Medicine Mid-Atlantic States",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-techstars-accelerators-techstars-healthcare-accelerator-powered-fa0e5b4c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/us-women-in-tech-accelerator-2027"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:vilcap-programs",
+  "official_url": "https://vilcap.com/programs/us-women-in-tech-accelerator-2027",
+  "organizer": "Village Capital",
+  "programme_id": "startup_founder-list-hub-vilcap-programs-village-capital-2027-us-women-in-tech-ac-8dc9c161",
+  "programme_name": "Village Capital: 2027 US Women in Tech Accelerator",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-vilcap-programs-village-capital-2027-us-women-in-tech-ac-8dc9c161",
   "source_kind": "official"
  }
 ]

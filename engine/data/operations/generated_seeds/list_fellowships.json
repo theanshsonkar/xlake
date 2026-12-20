@@ -811,6 +811,2016 @@
  },
  {
   "allowed_path_hints": [
+   "1-2-month-residential/aas-asecs"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/aas-asecs",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-aas-american-society-for-eighteenth-cent-0dea41f0",
+  "programme_name": "AAS-American Society for Eighteenth-Century Studies Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-aas-american-society-for-eighteenth-cent-0dea41f0",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "4-12-month-residential/aas-neh-long-term-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/4-12-month-residential/aas-neh-long-term-fellowship",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-aas-national-endowment-for-the-humanitie-32da8c06",
+  "programme_name": "AAS-National Endowment for the Humanities Long-Term Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-aas-national-endowment-for-the-humanitie-32da8c06",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/alstott-morgan"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/alstott-morgan",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-alstott-morgan-fellowship-44cdf286",
+  "programme_name": "Alstott Morgan Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-alstott-morgan-fellowship-44cdf286",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/ahpcs"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/ahpcs",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-american-historical-print-collectors-soc-4a17fd93",
+  "programme_name": "American Historical Print Collectors Society Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-american-historical-print-collectors-soc-4a17fd93",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/packer"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/packer",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-barbara-l-packer-fellowship-4805b8e6",
+  "programme_name": "Barbara L. Packer Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-barbara-l-packer-fellowship-4805b8e6",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/brown-family-collection"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/brown-family-collection",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-brown-family-collection-fellowship-7f37e1f1",
+  "programme_name": "Brown Family Collection Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-brown-family-collection-fellowship-7f37e1f1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/jaffee"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/jaffee",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-david-jaffee-fellowship-in-visual-and-ma-f4ebec00",
+  "programme_name": "David Jaffee Fellowship in Visual and Material Culture",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-david-jaffee-fellowship-in-visual-and-ma-f4ebec00",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "3-month-virtual/diana-korzenik-virtual"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/3-month-virtual/diana-korzenik-virtual",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-diana-korzenik-virtual-research-fellowsh-fe1c173e",
+  "programme_name": "Diana Korzenik Virtual Research Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-diana-korzenik-virtual-research-fellowsh-fe1c173e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/drawn-art"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/drawn-art",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-drawn-to-art-fellowship-9a0736cb",
+  "programme_name": "Drawn to Art Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-drawn-to-art-fellowship-9a0736cb",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships-creative-and-performing-artists-and-writers/hearst-foundations"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/fellowships-creative-and-performing-artists-and-writers/hearst-foundations",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-hearst-foundations-fellowship-393f9d59",
+  "programme_name": "Hearst Foundations Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-hearst-foundations-fellowship-393f9d59",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "4-12-month-residential/hench-post-dissertation-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/4-12-month-residential/hench-post-dissertation-fellowship",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-hench-post-dissertation-fellowship-643a5538",
+  "programme_name": "Hench Post-Dissertation Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-hench-post-dissertation-fellowship-643a5538",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/jay-and-deborah-last"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/jay-and-deborah-last",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-jay-and-deborah-last-fellowship-448f903a",
+  "programme_name": "Jay and Deborah Last Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-jay-and-deborah-last-fellowship-448f903a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/tracy"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/tracy",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-joyce-tracy-fellowship-0fd90684",
+  "programme_name": "Joyce Tracy Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-joyce-tracy-fellowship-0fd90684",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/schiller"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/schiller",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-justin-g-schiller-fellowship-430ea726",
+  "programme_name": "Justin G. Schiller Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-justin-g-schiller-fellowship-430ea726",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/peterson"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/peterson",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-kate-b-and-hall-j-peterson-fellowship-f76f6f01",
+  "programme_name": "Kate B. and Hall J. Peterson Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-kate-b-and-hall-j-peterson-fellowship-f76f6f01",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/keller"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/keller",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-kate-van-winkle-keller-fellowship-for-re-4cf29f3e",
+  "programme_name": "Kate Van Winkle Keller Fellowship for Research in Early American Music and Dance",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-kate-van-winkle-keller-fellowship-for-re-4cf29f3e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/karmiole"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/karmiole",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-ken-karmiole-fellowship-6e350d2a",
+  "programme_name": "Ken Karmiole Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-ken-karmiole-fellowship-6e350d2a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/legacy"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/legacy",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-legacy-fellowship-e8d431b3",
+  "programme_name": "Legacy Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-legacy-fellowship-e8d431b3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academic-research-fellowships/1-2-month-residential"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/academic-research-fellowships/1-2-month-residential",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-one-to-two-month-residential-academic-re-9dc5e27d",
+  "programme_name": "One to Two Month Residential Academic Research Fellowships",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-one-to-two-month-residential-academic-re-9dc5e27d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/reese"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/reese",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-reese-fellowship-804e4e5b",
+  "programme_name": "Reese Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-reese-fellowship-804e4e5b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships-creative-and-performing-artists-and-writers/baron"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/fellowships-creative-and-performing-artists-and-writers/baron",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-robert-and-charlotte-baron-fellowship-7669e1a8",
+  "programme_name": "Robert and Charlotte Baron Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-robert-and-charlotte-baron-fellowship-7669e1a8",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/constant"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/constant",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-society-of-colonial-wars-samuel-victor-c-9071e190",
+  "programme_name": "Society of Colonial Wars / Samuel Victor Constant Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-society-of-colonial-wars-samuel-victor-c-9071e190",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "1-2-month-residential/botein"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aas-fellowships",
+  "official_url": "https://www.americanantiquarian.org/1-2-month-residential/botein",
+  "organizer": "American Antiquarian Society",
+  "programme_id": "fellowships-list-hub-aas-fellowships-stephen-botein-fellowship-c1fcf6a9",
+  "programme_name": "Stephen Botein Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-aas-fellowships-stephen-botein-fellowship-c1fcf6a9",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/leading-edge"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:acls-programs",
+  "official_url": "https://www.acls.org/programs/leading-edge/",
+  "organizer": "American Council of Learned Societies (ACLS)",
+  "programme_id": "fellowships-list-hub-acls-programs-acls-leading-edge-fellowships-372821d7",
+  "programme_name": "ACLS Leading Edge Fellowships",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-acls-programs-acls-leading-edge-fellowships-372821d7",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/summer-institute-east-central-southeastern-europe"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:acls-programs",
+  "official_url": "https://www.acls.org/programs/summer-institute-east-central-southeastern-europe/",
+  "organizer": "American Council of Learned Societies (ACLS)",
+  "programme_id": "fellowships-list-hub-acls-programs-acls-summer-institute-for-the-study-of-e-01d3dac9",
+  "programme_name": "ACLS: Summer Institute for the Study of East Central and Southeastern Europe",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-acls-programs-acls-summer-institute-for-the-study-of-e-01d3dac9",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/robert-h-n-ho-family-foundation-in-buddhist-studies"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:acls-programs",
+  "official_url": "https://www.acls.org/programs/robert-h-n-ho-family-foundation-in-buddhist-studies/",
+  "organizer": "American Council of Learned Societies (ACLS)",
+  "programme_id": "fellowships-list-hub-acls-programs-acls-the-robert-h-n-ho-family-foundation-3317b9be",
+  "programme_name": "ACLS: The Robert H. N. Ho Family Foundation Program in Buddhist Studies",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-acls-programs-acls-the-robert-h-n-ho-family-foundation-3317b9be",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/luce-acls-program-in-china-studies"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:acls-programs",
+  "official_url": "https://www.acls.org/programs/luce-acls-program-in-china-studies/",
+  "organizer": "American Council of Learned Societies (ACLS)",
+  "programme_id": "fellowships-list-hub-acls-programs-luce-acls-program-in-china-studies-80b57af9",
+  "programme_name": "Luce/ACLS Program in China Studies",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-acls-programs-luce-acls-program-in-china-studies-80b57af9",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/mellon-acls-dissertation-innovation-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:acls-programs",
+  "official_url": "https://www.acls.org/programs/mellon-acls-dissertation-innovation-fellowships/",
+  "organizer": "American Council of Learned Societies (ACLS)",
+  "programme_id": "fellowships-list-hub-acls-programs-mellon-acls-dissertation-innovation-fell-60b620eb",
+  "programme_name": "Mellon/ACLS Dissertation Innovation Fellowships",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-acls-programs-mellon-acls-dissertation-innovation-fell-60b620eb",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "node/7427"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:broad-students",
+  "official_url": "https://www.broadinstitute.org/node/7427",
+  "organizer": "Broad Institute of MIT and Harvard",
+  "programme_id": "fellowships-list-hub-broad-students-broad-biomedical-post-baccalaureate-scho-4b39c767",
+  "programme_name": "Broad Biomedical Post-baccalaureate Scholars Program (BBPS)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-broad-students-broad-biomedical-post-baccalaureate-scho-4b39c767",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "node/5030"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:broad-students",
+  "official_url": "https://www.broadinstitute.org/node/5030",
+  "organizer": "Broad Institute of MIT and Harvard",
+  "programme_id": "fellowships-list-hub-broad-students-broad-summer-scholars-program-15346738",
+  "programme_name": "Broad Summer Scholars Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-broad-students-broad-summer-scholars-program-15346738",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/international-affairs-fellowship-republic-of-korea"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/international-affairs-fellowship-republic-of-korea",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-chung-mong-koo-international-affairs-fel-864d955a",
+  "programme_name": "Chung Mong-Koo International Affairs Fellowship in the Republic of Korea",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-chung-mong-koo-international-affairs-fel-864d955a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/historian-residence-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/historian-residence-fellowship",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-historian-in-residence-fellowship-be491f6e",
+  "programme_name": "Historian-in-Residence Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-historian-in-residence-fellowship-be491f6e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/international-affairs-fellowship-canada"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/international-affairs-fellowship-canada",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-international-affairs-fellowship-in-cana-6d1a20d3",
+  "programme_name": "International Affairs Fellowship in Canada",
+  "region_hint": "Canada",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-international-affairs-fellowship-in-cana-6d1a20d3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/international-affairs-fellowship-india"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/international-affairs-fellowship-india",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-international-affairs-fellowship-in-indi-683ba196",
+  "programme_name": "International Affairs Fellowship in India",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-international-affairs-fellowship-in-indi-683ba196",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/international-affairs-fellowship-indonesia"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/international-affairs-fellowship-indonesia",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-international-affairs-fellowship-in-indo-97be1ec4",
+  "programme_name": "International Affairs Fellowship in Indonesia",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-international-affairs-fellowship-in-indo-97be1ec4",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/international-affairs-fellowship-japan"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/international-affairs-fellowship-japan",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-international-affairs-fellowship-in-japa-ff558c29",
+  "programme_name": "International Affairs Fellowship in Japan",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-international-affairs-fellowship-in-japa-ff558c29",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/military-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/military-fellowship",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-military-fellowship-465f6b09",
+  "programme_name": "Military Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-military-fellowship-465f6b09",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/national-intelligence-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/national-intelligence-fellowship",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-national-intelligence-fellowship-2210615c",
+  "programme_name": "National Intelligence Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-national-intelligence-fellowship-2210615c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/robert-belfer-international-affairs-fellowship-european-security"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/robert-belfer-international-affairs-fellowship-european-security",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-robert-a-belfer-international-affairs-fe-10b9c0b3",
+  "programme_name": "Robert A. Belfer International Affairs Fellowship in European Security",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-robert-a-belfer-international-affairs-fe-10b9c0b3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/stanton-nuclear-security-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/stanton-nuclear-security-fellowship",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-stanton-nuclear-security-fellowship-f4447bb1",
+  "programme_name": "Stanton Nuclear Security Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-stanton-nuclear-security-fellowship-f4447bb1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/fellowship-technology-diplomacy"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/fellowship-technology-diplomacy",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-state-department-fellowship-on-technolog-6dbc8180",
+  "programme_name": "State Department Fellowship on Technology Diplomacy",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-state-department-fellowship-on-technolog-6dbc8180",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "fellowships/technologist-residence"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cfr-fellowships",
+  "official_url": "https://www.cfr.org/fellowships/technologist-residence",
+  "organizer": "Council on Foreign Relations",
+  "programme_id": "fellowships-list-hub-cfr-fellowships-technologist-in-residence-fellowship-b898206f",
+  "programme_name": "Technologist-in-Residence Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cfr-fellowships-technologist-in-residence-fellowship-b898206f",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education/center-for-humanities/grants-fellowships/sydney-brenner-research-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cshl-education",
+  "official_url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/sydney-brenner-research-fellowship/",
+  "organizer": "Cold Spring Harbor Laboratory",
+  "programme_id": "fellowships-list-hub-cshl-education-cshl-sydney-brenner-research-fellowship-82abd86b",
+  "programme_name": "CSHL: Sydney Brenner Research Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cshl-education-cshl-sydney-brenner-research-fellowship-82abd86b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education/center-for-humanities/grants-fellowships/young-scholars-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:cshl-education",
+  "official_url": "https://www.cshl.edu/education/center-for-humanities/grants-fellowships/young-scholars-program/",
+  "organizer": "Cold Spring Harbor Laboratory",
+  "programme_id": "fellowships-list-hub-cshl-education-cshl-the-gardiner-young-scholars-program-5d7225b2",
+  "programme_name": "CSHL: The Gardiner Young Scholars Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-cshl-education-cshl-the-gardiner-young-scholars-program-5d7225b2",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/research-funding/funding-opportunities/programmes/individual/research-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:dfg-individual",
+  "official_url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/research-fellowships",
+  "organizer": "Deutsche Forschungsgemeinschaft (DFG)",
+  "programme_id": "fellowships-list-hub-dfg-individual-dfg-research-fellowships-1abd6de1",
+  "programme_name": "DFG: Research Fellowships",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-dfg-individual-dfg-research-fellowships-1abd6de1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/lecture-travel-and-childcare-grants/travel-grants"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:embo-funding",
+  "official_url": "https://www.embo.org/funding/lecture-travel-and-childcare-grants/travel-grants/",
+  "organizer": "EMBO",
+  "programme_id": "fellowships-list-hub-embo-funding-embo-travel-grants-and-registration-fee-bfbcd02c",
+  "programme_name": "EMBO: Travel grants and registration fee waivers",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-embo-funding-embo-travel-grants-and-registration-fee-bfbcd02c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/andorra/1658"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/andorra/1658",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-andorra-en-c002ff2e",
+  "programme_name": "Fulbright U.S. Student Program: Andorra - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-andorra-en-c002ff2e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/armenia/1797"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/armenia/1797",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-armenia-en-03c25cbc",
+  "programme_name": "Fulbright U.S. Student Program: Armenia - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-armenia-en-03c25cbc",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/armenia/1659"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/armenia/1659",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-armenia-op-d65e5c76",
+  "programme_name": "Fulbright U.S. Student Program: Armenia - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-armenia-op-d65e5c76",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/australia/1577"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/australia/1577",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-australia-12f4a78e",
+  "programme_name": "Fulbright U.S. Student Program: Australia - Fulbright Postgraduate Scholarships (General Category)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-australia-12f4a78e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/australia/1826"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/australia/1826",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-australia-2c791a06",
+  "programme_name": "Fulbright U.S. Student Program: Australia - Fulbright Postgraduate Scholarship (funded by Western Sydney University)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-australia-2c791a06",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/australia/1793"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/australia/1793",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-australia-ddfbfe57",
+  "programme_name": "Fulbright U.S. Student Program: Australia - Fulbright Anne Wexler Scholarship in Public Policy (funded by the Department of Education)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-australia-ddfbfe57",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/austria/1781"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/austria/1781",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-austria-fu-116bd78c",
+  "programme_name": "Fulbright U.S. Student Program: Austria - Fulbright Combined Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-austria-fu-116bd78c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/austria/1660"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/austria/1660",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-austria-fu-1b828c69",
+  "programme_name": "Fulbright U.S. Student Program: Austria - Fulbright-Mach Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-austria-fu-1b828c69",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/austria/1661"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/austria/1661",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-austria-fu-3fb36e9e",
+  "programme_name": "Fulbright U.S. Student Program: Austria - Fulbright-ifk Junior Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-austria-fu-3fb36e9e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/austria/1808"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/austria/1808",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-austria-fu-707150cc",
+  "programme_name": "Fulbright U.S. Student Program: Austria - Fulbright Community-Based Combined Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-austria-fu-707150cc",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/austria/1840"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/austria/1840",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-austria-fu-c0ad5508",
+  "programme_name": "Fulbright U.S. Student Program: Austria - Fulbright-Austrian Marshall Plan Foundation Award for Research in Science and Technology",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-austria-fu-c0ad5508",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/azerbaijan/1662"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/azerbaijan/1662",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-azerbaijan-ac51b42a",
+  "programme_name": "Fulbright U.S. Student Program: Azerbaijan - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-azerbaijan-ac51b42a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/belgium/1665"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/belgium/1665",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-belgium-en-3a2aed52",
+  "programme_name": "Fulbright U.S. Student Program: Belgium - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-belgium-en-3a2aed52",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/belgium/1795"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/belgium/1795",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-belgium-fu-4779054b",
+  "programme_name": "Fulbright U.S. Student Program: Belgium - Fulbright/University of Antwerp Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-belgium-fu-4779054b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/belgium/1796"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/belgium/1796",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-belgium-fu-8c6ccb09",
+  "programme_name": "Fulbright U.S. Student Program: Belgium - Fulbright/Ghent University Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-belgium-fu-8c6ccb09",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/belgium/1664"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/belgium/1664",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-belgium-op-67e68236",
+  "programme_name": "Fulbright U.S. Student Program: Belgium - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-belgium-op-67e68236",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/bosnia-herzegovina/1772"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/bosnia-herzegovina/1772",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bosnia-her-098eca46",
+  "programme_name": "Fulbright U.S. Student Program: Bosnia & Herzegovina - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bosnia-her-098eca46",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/bosnia-herzegovina/1666"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/bosnia-herzegovina/1666",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bosnia-her-0c314ac0",
+  "programme_name": "Fulbright U.S. Student Program: Bosnia & Herzegovina - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bosnia-her-0c314ac0",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/brunei/1794"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/brunei/1794",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-brunei-ope-117c96bf",
+  "programme_name": "Fulbright U.S. Student Program: Brunei - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-brunei-ope-117c96bf",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/bulgaria/1809"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/bulgaria/1809",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bulgaria-f-31d41674",
+  "programme_name": "Fulbright U.S. Student Program: Bulgaria - Fulbright Study/Research Award in Archeology/History",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bulgaria-f-31d41674",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/bulgaria/1668"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/bulgaria/1668",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bulgaria-f-391908f3",
+  "programme_name": "Fulbright U.S. Student Program: Bulgaria - Fulbright Bulgaria-Romania Joint Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bulgaria-f-391908f3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/bulgaria/1669"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/bulgaria/1669",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bulgaria-f-4b9917dd",
+  "programme_name": "Fulbright U.S. Student Program: Bulgaria - Fulbright/America for Bulgaria Foundation English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bulgaria-f-4b9917dd",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/bulgaria/1836"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/bulgaria/1836",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bulgaria-f-a4353656",
+  "programme_name": "Fulbright U.S. Student Program: Bulgaria - Fulbright Bulgaria-Greece Joint Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bulgaria-f-a4353656",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/bulgaria/1667"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/bulgaria/1667",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bulgaria-o-b0d472da",
+  "programme_name": "Fulbright U.S. Student Program: Bulgaria - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-bulgaria-o-b0d472da",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/cambodia/1864"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/cambodia/1864",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-cambodia-e-5f88b329",
+  "programme_name": "Fulbright U.S. Student Program: Cambodia - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-cambodia-e-5f88b329",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/cambodia/1578"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/cambodia/1578",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-cambodia-o-1c297d23",
+  "programme_name": "Fulbright U.S. Student Program: Cambodia - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-cambodia-o-1c297d23",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/croatia/1671"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/croatia/1671",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-croatia-en-d2cd7099",
+  "programme_name": "Fulbright U.S. Student Program: Croatia - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-croatia-en-d2cd7099",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/croatia/1670"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/croatia/1670",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-croatia-op-8e7d4b9c",
+  "programme_name": "Fulbright U.S. Student Program: Croatia - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-croatia-op-8e7d4b9c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/cyprus/1673"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/cyprus/1673",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-cyprus-eng-c890a723",
+  "programme_name": "Fulbright U.S. Student Program: Cyprus - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-cyprus-eng-c890a723",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/cyprus/1672"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/cyprus/1672",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-cyprus-ope-37e0a8e7",
+  "programme_name": "Fulbright U.S. Student Program: Cyprus - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-cyprus-ope-37e0a8e7",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/czech-republic/1675"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/czech-republic/1675",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-czech-repu-8e0925a4",
+  "programme_name": "Fulbright U.S. Student Program: Czech Republic - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-czech-repu-8e0925a4",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/czech-republic/1674"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/czech-republic/1674",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-czech-repu-9b5b7970",
+  "programme_name": "Fulbright U.S. Student Program: Czech Republic - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-czech-repu-9b5b7970",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/denmark/1676"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/denmark/1676",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-denmark-op-148f3395",
+  "programme_name": "Fulbright U.S. Student Program: Denmark - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-denmark-op-148f3395",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/estonia/1821"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/estonia/1821",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-estonia-en-5991a353",
+  "programme_name": "Fulbright U.S. Student Program: Estonia - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-estonia-en-5991a353",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/estonia/1677"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/estonia/1677",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-estonia-op-0e56c84e",
+  "programme_name": "Fulbright U.S. Student Program: Estonia - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-estonia-op-0e56c84e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/european-union/1758"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/european-union/1758",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-european-u-45171f5e",
+  "programme_name": "Fulbright U.S. Student Program: European Union - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-european-u-45171f5e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/finland/1851"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/finland/1851",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-1f055df7",
+  "programme_name": "Fulbright U.S. Student Program: Finland - Fulbright-Tampere University Graduate Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-1f055df7",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/finland/1679"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/finland/1679",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-4f61aee2",
+  "programme_name": "Fulbright U.S. Student Program: Finland - Fulbright-University of Helsinki Graduate Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-4f61aee2",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/finland/1680"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/finland/1680",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-55bfcbc3",
+  "programme_name": "Fulbright U.S. Student Program: Finland - Fulbright-University of Turku Graduate Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-55bfcbc3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/finland/1874"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/finland/1874",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-5ec64e8e",
+  "programme_name": "Fulbright U.S. Student Program: Finland - Fulbright-University of Jyväskylä Graduate Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-5ec64e8e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/finland/1898"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/finland/1898",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-8b493151",
+  "programme_name": "Fulbright U.S. Student Program: Finland - Fulbright-Aalto University Graduate Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-8b493151",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/finland/1681"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/finland/1681",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-a4916ecf",
+  "programme_name": "Fulbright U.S. Student Program: Finland - Fulbright-LUT University Graduate Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-finland-fu-a4916ecf",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/france/1769"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/france/1769",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ful-233922ac",
+  "programme_name": "Fulbright U.S. Student Program: France - Fulbright/Ecole Normale Superieure (ENS) Paris-Saclay Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ful-233922ac",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/france/1820"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/france/1820",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ful-3a71d124",
+  "programme_name": "Fulbright U.S. Student Program: France - Fulbright/Ecole Normale Superieure (ENS) de Rennes Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ful-3a71d124",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/france/1842"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/france/1842",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ful-466264a4",
+  "programme_name": "Fulbright U.S. Student Program: France - Fulbright-Harriet Hale Woolley Award in the Arts",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ful-466264a4",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/france/1783"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/france/1783",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ful-a41f886d",
+  "programme_name": "Fulbright U.S. Student Program: France - Fulbright/French Government English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ful-a41f886d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/france/1854"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/france/1854",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ful-e2cafffe",
+  "programme_name": "Fulbright U.S. Student Program: France - Fulbright-University of Bordeaux Doctoral Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ful-e2cafffe",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/france/1682"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/france/1682",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ope-82208d02",
+  "programme_name": "Fulbright U.S. Student Program: France - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-france-ope-82208d02",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/georgia/1684"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/georgia/1684",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-georgia-en-7f4a1d65",
+  "programme_name": "Fulbright U.S. Student Program: Georgia - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-georgia-en-7f4a1d65",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/georgia/1683"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/georgia/1683",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-georgia-op-e6c7a3c0",
+  "programme_name": "Fulbright U.S. Student Program: Georgia - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-georgia-op-e6c7a3c0",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/germany/1687"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/germany/1687",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-germany-en-1176979d",
+  "programme_name": "Fulbright U.S. Student Program: Germany - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-germany-en-1176979d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/germany/1685"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/germany/1685",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-germany-op-e4b912ba",
+  "programme_name": "Fulbright U.S. Student Program: Germany - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-germany-op-e4b912ba",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/greece/1811"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/greece/1811",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-greece-ful-5db524fc",
+  "programme_name": "Fulbright U.S. Student Program: Greece - Fulbright Greece-Turkey Joint Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-greece-ful-5db524fc",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/greece/1773"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/greece/1773",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-greece-ful-8ec01344",
+  "programme_name": "Fulbright U.S. Student Program: Greece - Fulbright/Athens College-HAEF English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-greece-ful-8ec01344",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/europe-and-eurasia/greece/1810"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/europe-and-eurasia/greece/1810",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-greece-ful-eac883a2",
+  "programme_name": "Fulbright U.S. Student Program: Greece - Fulbright Bulgaria-Greece Joint Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-greece-ful-eac883a2",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/indonesia/1581"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/indonesia/1581",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-indonesia-349e421e",
+  "programme_name": "Fulbright U.S. Student Program: Indonesia - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-indonesia-349e421e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/indonesia/1580"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/indonesia/1580",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-indonesia-fa347dc4",
+  "programme_name": "Fulbright U.S. Student Program: Indonesia - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-indonesia-fa347dc4",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/japan/1582"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/japan/1582",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-japan-open-37b2e5cd",
+  "programme_name": "Fulbright U.S. Student Program: Japan - Open Study/Research Award for Graduate Students",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-japan-open-37b2e5cd",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/japan/1583"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/japan/1583",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-japan-open-7b37c3ca",
+  "programme_name": "Fulbright U.S. Student Program: Japan - Open Study/Research Award for Graduating Seniors",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-japan-open-7b37c3ca",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/laos/1586"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/laos/1586",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-laos-engli-5958670b",
+  "programme_name": "Fulbright U.S. Student Program: Laos - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-laos-engli-5958670b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/laos/1585"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/laos/1585",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-laos-open-49fe3564",
+  "programme_name": "Fulbright U.S. Student Program: Laos - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-laos-open-49fe3564",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/malaysia/1588"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/malaysia/1588",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-malaysia-o-ba5bc18c",
+  "programme_name": "Fulbright U.S. Student Program: Malaysia - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-malaysia-o-ba5bc18c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/mongolia/1591"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/mongolia/1591",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-mongolia-e-2cb7a240",
+  "programme_name": "Fulbright U.S. Student Program: Mongolia - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-mongolia-e-2cb7a240",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/mongolia/1590"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/mongolia/1590",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-mongolia-o-9fc0c4ac",
+  "programme_name": "Fulbright U.S. Student Program: Mongolia - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-mongolia-o-9fc0c4ac",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/new-zealand/1592"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/new-zealand/1592",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-new-zealan-3eb0adc5",
+  "programme_name": "Fulbright U.S. Student Program: New Zealand - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-new-zealan-3eb0adc5",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/philippines/1593"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/philippines/1593",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-philippine-dfb12d48",
+  "programme_name": "Fulbright U.S. Student Program: Philippines - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-philippine-dfb12d48",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/singapore/1594"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/singapore/1594",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-singapore-f838ec1b",
+  "programme_name": "Fulbright U.S. Student Program: Singapore - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-singapore-f838ec1b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/south-korea/1584"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/south-korea/1584",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-south-kore-5262fab6",
+  "programme_name": "Fulbright U.S. Student Program: South Korea - Social Sciences, Arts & Humanities Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-south-kore-5262fab6",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/south-korea/1882"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/south-korea/1882",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-south-kore-69a52728",
+  "programme_name": "Fulbright U.S. Student Program: South Korea - Korean Studies Graduate Degree Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-south-kore-69a52728",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/south-pacific-island-nations/1595"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/south-pacific-island-nations/1595",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-south-paci-32087022",
+  "programme_name": "Fulbright U.S. Student Program: South Pacific Island Nations - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-south-paci-32087022",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/taiwan/1878"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/taiwan/1878",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-taiwan-50645619",
+  "programme_name": "Fulbright U.S. Student Program: Taiwan",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-taiwan-50645619",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/taiwan/1817"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/taiwan/1817",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-taiwan-eng-d25ec96e",
+  "programme_name": "Fulbright U.S. Student Program: Taiwan - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-taiwan-eng-d25ec96e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/taiwan/1856"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/taiwan/1856",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-taiwan-ful-7184838d",
+  "programme_name": "Fulbright U.S. Student Program: Taiwan - Fulbright Debate Coach/Trainer Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-taiwan-ful-7184838d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/taiwan/1596"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/taiwan/1596",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-taiwan-ope-ec7b9d6c",
+  "programme_name": "Fulbright U.S. Student Program: Taiwan - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-taiwan-ope-ec7b9d6c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/thailand/1598"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/thailand/1598",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-thailand-e-7db9ccf3",
+  "programme_name": "Fulbright U.S. Student Program: Thailand - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-thailand-e-7db9ccf3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/thailand/1597"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/thailand/1597",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-thailand-o-5201d490",
+  "programme_name": "Fulbright U.S. Student Program: Thailand - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-thailand-o-5201d490",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/timor-leste/1839"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/timor-leste/1839",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-timor-lest-ed08cd99",
+  "programme_name": "Fulbright U.S. Student Program: Timor-Leste - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-timor-lest-ed08cd99",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/vietnam/1600"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/vietnam/1600",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-vietnam-en-0be744bd",
+  "programme_name": "Fulbright U.S. Student Program: Vietnam - English Teaching Assistant Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-vietnam-en-0be744bd",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "countries/east-asia-pacific/vietnam/1599"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:fulbright-us-student",
+  "official_url": "https://us.fulbrightonline.org/countries/east-asia-pacific/vietnam/1599",
+  "organizer": "Fulbright U.S. Student Program",
+  "programme_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-vietnam-op-6e7cf201",
+  "programme_name": "Fulbright U.S. Student Program: Vietnam - Open Study/Research Award",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-fulbright-us-student-fulbright-u-s-student-program-vietnam-op-6e7cf201",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "brandywine-dissertation-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:hagley-fellowships",
+  "official_url": "https://www.hagley.org/brandywine-dissertation-fellowships",
+  "organizer": "Hagley Museum and Library",
+  "programme_id": "fellowships-list-hub-hagley-fellowships-brandywine-dissertation-fellowships-16496915",
+  "programme_name": "Brandywine Dissertation Fellowships",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-hagley-fellowships-brandywine-dissertation-fellowships-16496915",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "exploratory-research-grants"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:hagley-fellowships",
+  "official_url": "https://www.hagley.org/exploratory-research-grants",
+  "organizer": "Hagley Museum and Library",
+  "programme_id": "fellowships-list-hub-hagley-fellowships-exploratory-research-grants-bf89d435",
+  "programme_name": "Exploratory Research Grants",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-hagley-fellowships-exploratory-research-grants-bf89d435",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "henry-belin-du-pont-research-grants"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:hagley-fellowships",
+  "official_url": "https://www.hagley.org/henry-belin-du-pont-research-grants",
+  "organizer": "Hagley Museum and Library",
+  "programme_id": "fellowships-list-hub-hagley-fellowships-henry-belin-du-pont-research-grants-7875000a",
+  "programme_name": "Henry Belin du Pont Research Grants",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-hagley-fellowships-henry-belin-du-pont-research-grants-7875000a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/grants-fellowships/louis-galambos"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:hagley-fellowships",
+  "official_url": "https://www.hagley.org/research/grants-fellowships/louis-galambos",
+  "organizer": "Hagley Museum and Library",
+  "programme_id": "fellowships-list-hub-hagley-fellowships-louis-galambos-national-fellowship-in-bu-8f48336f",
+  "programme_name": "Louis Galambos National Fellowship in Business and Politics",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-hagley-fellowships-louis-galambos-national-fellowship-in-bu-8f48336f",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/grants-fellowships/oral-history-project-grant"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:hagley-fellowships",
+  "official_url": "https://www.hagley.org/research/grants-fellowships/oral-history-project-grant",
+  "organizer": "Hagley Museum and Library",
+  "programme_id": "fellowships-list-hub-hagley-fellowships-oral-history-project-grant-773301c7",
+  "programme_name": "Oral History Project Grant",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-hagley-fellowships-oral-history-project-grant-773301c7",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research-fellowships-long-term"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:hagley-fellowships",
+  "official_url": "https://www.hagley.org/research-fellowships-long-term",
+  "organizer": "Hagley Museum and Library",
+  "programme_id": "fellowships-list-hub-hagley-fellowships-research-fellowships-long-term-d99a0f54",
+  "programme_name": "Research Fellowships - Long Term",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-hagley-fellowships-research-fellowships-long-term-d99a0f54",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research-grants-short-term"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:hagley-fellowships",
+  "official_url": "https://www.hagley.org/research-grants-short-term",
+  "organizer": "Hagley Museum and Library",
+  "programme_id": "fellowships-list-hub-hagley-fellowships-research-grants-short-term-5e8f2ba7",
+  "programme_name": "Research Grants - Short Term",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-hagley-fellowships-research-grants-short-term-5e8f2ba7",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/apply/sponsorship-programmes/national-science-and-technology-council-nstc-research-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:humboldt-programmes",
+  "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/national-science-and-technology-council-nstc-research-fellowship",
+  "organizer": "Alexander von Humboldt Foundation",
+  "programme_id": "fellowships-list-hub-humboldt-programmes-humboldt-nstc-taiwan-research-fellowship-ada7cabf",
+  "programme_name": "Humboldt: NSTC (Taiwan) Research Fellowships for researchers from Germany",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-humboldt-programmes-humboldt-nstc-taiwan-research-fellowship-ada7cabf",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academic/postdoctoral-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:icts-academic",
+  "official_url": "https://www.icts.res.in/academic/postdoctoral-fellowships",
+  "organizer": "International Centre for Theoretical Sciences (ICTS-TIFR)",
+  "programme_id": "fellowships-list-hub-icts-academic-icts-postdoctoral-program-00ee02f7",
+  "programme_name": "ICTS Postdoctoral program",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-icts-academic-icts-postdoctoral-program-00ee02f7",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "en-us/research/academic-program/2026-microsoft-research-fellowship"
   ],
   "check_cadence": "monthly",
@@ -852,6 +2862,561 @@
   "region_hint": "Global",
   "seed_origin": "programme_hub",
   "source_id": "fellowships-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-productivit-03070266",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/fellowships/artists-in-residence"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:newberry-fellowships",
+  "official_url": "https://www.newberry.org/research/fellowships/artists-in-residence",
+  "organizer": "Newberry Library",
+  "programme_id": "fellowships-list-hub-newberry-fellowships-artists-in-residence-fellowships-f25e1f41",
+  "programme_name": "Artists-in-Residence Fellowships",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-newberry-fellowships-artists-in-residence-fellowships-f25e1f41",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/fellowships/long-term-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:newberry-fellowships",
+  "official_url": "https://www.newberry.org/research/fellowships/long-term-fellowships",
+  "organizer": "Newberry Library",
+  "programme_id": "fellowships-list-hub-newberry-fellowships-long-term-fellowships-c3c288f1",
+  "programme_name": "Long-Term Fellowships",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-newberry-fellowships-long-term-fellowships-c3c288f1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/fellowships/scholars-in-residence"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:newberry-fellowships",
+  "official_url": "https://www.newberry.org/research/fellowships/scholars-in-residence",
+  "organizer": "Newberry Library",
+  "programme_id": "fellowships-list-hub-newberry-fellowships-scholars-in-residence-94ebb94a",
+  "programme_name": "Scholars in Residence",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-newberry-fellowships-scholars-in-residence-94ebb94a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/fellowships/short-term-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:newberry-fellowships",
+  "official_url": "https://www.newberry.org/research/fellowships/short-term-fellowships",
+  "organizer": "Newberry Library",
+  "programme_id": "fellowships-list-hub-newberry-fellowships-short-term-fellowships-4c38fc5e",
+  "programme_name": "Short-Term Fellowships",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-newberry-fellowships-short-term-fellowships-4c38fc5e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "research/fellowships/publication-subvention"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:newberry-fellowships",
+  "official_url": "https://www.newberry.org/research/fellowships/publication-subvention",
+  "organizer": "Newberry Library",
+  "programme_id": "fellowships-list-hub-newberry-fellowships-weiss-brown-publication-subvention-3b465904",
+  "programme_name": "Weiss-Brown Publication Subvention",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-newberry-fellowships-weiss-brown-publication-subvention-3b465904",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/activity-codes/R36"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nih-individual-fellowships",
+  "official_url": "https://grants.nih.gov/funding/activity-codes/R36",
+  "organizer": "National Institutes of Health",
+  "programme_id": "fellowships-list-hub-nih-individual-fellowships-nih-dissertation-award-r36-04ba14fa",
+  "programme_name": "NIH: Dissertation Award (R36)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-nih-individual-fellowships-nih-dissertation-award-r36-04ba14fa",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/activity-codes/FM1"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nih-individual-fellowships",
+  "official_url": "https://grants.nih.gov/funding/activity-codes/FM1",
+  "organizer": "National Institutes of Health",
+  "programme_id": "fellowships-list-hub-nih-individual-fellowships-nih-fellowship-for-intramural-dual-degre-f7c8d809",
+  "programme_name": "NIH: Fellowship for Intramural Dual-Degree Scientists (FIDDS) (FM1)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-nih-individual-fellowships-nih-fellowship-for-intramural-dual-degre-f7c8d809",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/activity-codes/F30"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nih-individual-fellowships",
+  "official_url": "https://grants.nih.gov/funding/activity-codes/F30",
+  "organizer": "National Institutes of Health",
+  "programme_id": "fellowships-list-hub-nih-individual-fellowships-nih-individual-predoctoral-nrsa-for-m-d-20fe9fe1",
+  "programme_name": "NIH: Individual Predoctoral NRSA for M.D./Ph.D. Fellowships (F30)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-nih-individual-fellowships-nih-individual-predoctoral-nrsa-for-m-d-20fe9fe1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/activity-codes/K00"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nih-individual-fellowships",
+  "official_url": "https://grants.nih.gov/funding/activity-codes/K00",
+  "organizer": "National Institutes of Health",
+  "programme_id": "fellowships-list-hub-nih-individual-fellowships-nih-post-doctoral-transition-award-k00-cc53baa9",
+  "programme_name": "NIH: Post-doctoral Transition Award (K00)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-nih-individual-fellowships-nih-post-doctoral-transition-award-k00-cc53baa9",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/activity-codes/F99"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nih-individual-fellowships",
+  "official_url": "https://grants.nih.gov/funding/activity-codes/F99",
+  "organizer": "National Institutes of Health",
+  "programme_id": "fellowships-list-hub-nih-individual-fellowships-nih-predoctoral-to-postdoctoral-fellow-t-de922ccb",
+  "programme_name": "NIH: Predoctoral to Postdoctoral Fellow Transition Award (F99)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-nih-individual-fellowships-nih-predoctoral-to-postdoctoral-fellow-t-de922ccb",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/dorothy-cofund-programme"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:research-ireland-funding",
+  "official_url": "https://research.ie/funding/dorothy-cofund-programme/",
+  "organizer": "Research Ireland",
+  "programme_id": "fellowships-list-hub-research-ireland-funding-research-ireland-dorothy-cofund-programm-fa3e4040",
+  "programme_name": "Research Ireland: DOROTHY COFUND Programme",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-research-ireland-funding-research-ireland-dorothy-cofund-programm-fa3e4040",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/ebp"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:research-ireland-funding",
+  "official_url": "https://research.ie/funding/ebp/",
+  "organizer": "Research Ireland",
+  "programme_id": "fellowships-list-hub-research-ireland-funding-research-ireland-employment-based-postgr-a52f6a8c",
+  "programme_name": "Research Ireland: Employment-Based Postgraduate Programme",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-research-ireland-funding-research-ireland-employment-based-postgr-a52f6a8c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/eps-postdoc"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:research-ireland-funding",
+  "official_url": "https://research.ie/funding/eps-postdoc/",
+  "organizer": "Research Ireland",
+  "programme_id": "fellowships-list-hub-research-ireland-funding-research-ireland-enterprise-partnership-431c1af8",
+  "programme_name": "Research Ireland: Enterprise Partnership Scheme (Postdoctoral)",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-research-ireland-funding-research-ireland-enterprise-partnership-431c1af8",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/eps-postgrad"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:research-ireland-funding",
+  "official_url": "https://research.ie/funding/eps-postgrad/",
+  "organizer": "Research Ireland",
+  "programme_id": "fellowships-list-hub-research-ireland-funding-research-ireland-enterprise-partnership-e355291a",
+  "programme_name": "Research Ireland: Enterprise Partnership Scheme (Postgraduate)",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-research-ireland-funding-research-ireland-enterprise-partnership-e355291a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/irc-eso-studentship-programme"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:research-ireland-funding",
+  "official_url": "https://research.ie/funding/irc-eso-studentship-programme/",
+  "organizer": "Research Ireland",
+  "programme_id": "fellowships-list-hub-research-ireland-funding-research-ireland-european-southern-obser-54c71ba5",
+  "programme_name": "Research Ireland-European Southern Observatory Studentship Programme",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-research-ireland-funding-research-ireland-european-southern-obser-54c71ba5",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/goipd"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:research-ireland-funding",
+  "official_url": "https://research.ie/funding/goipd/",
+  "organizer": "Research Ireland",
+  "programme_id": "fellowships-list-hub-research-ireland-funding-research-ireland-government-of-ireland-p-42988635",
+  "programme_name": "Research Ireland: Government of Ireland Postdoctoral Fellowship Programme",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-research-ireland-funding-research-ireland-government-of-ireland-p-42988635",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/lindau"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:research-ireland-funding",
+  "official_url": "https://research.ie/funding/lindau/",
+  "organizer": "Research Ireland",
+  "programme_id": "fellowships-list-hub-research-ireland-funding-research-ireland-lindau-nobel-laureate-m-a1d92fdc",
+  "programme_name": "Research Ireland: Lindau Nobel Laureate Meeting Awards [ECONOMICS] – Two Open Calls",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-research-ireland-funding-research-ireland-lindau-nobel-laureate-m-a1d92fdc",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "funding/lindau-nobel-laureate-meeting-awards-chemistry-two-calls"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:research-ireland-funding",
+  "official_url": "https://research.ie/funding/lindau-nobel-laureate-meeting-awards-chemistry-two-calls/",
+  "organizer": "Research Ireland",
+  "programme_id": "fellowships-list-hub-research-ireland-funding-research-ireland-lindau-nobel-laureate-m-f7e67eac",
+  "programme_name": "Research Ireland: Lindau Nobel Laureate Meeting Awards [CHEMISTRY] – Two Calls",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-research-ireland-funding-research-ireland-lindau-nobel-laureate-m-f7e67eac",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/careers/programs/jra/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:riken-programs",
+  "official_url": "https://www.riken.jp/en/careers/programs/jra/index.html",
+  "organizer": "RIKEN",
+  "programme_id": "fellowships-list-hub-riken-programs-riken-junior-research-associate-program-f36fe522",
+  "programme_name": "RIKEN: Junior Research Associate Program",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-riken-programs-riken-junior-research-associate-program-f36fe522",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/careers/programs/spdr/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:riken-programs",
+  "official_url": "https://www.riken.jp/en/careers/programs/spdr/index.html",
+  "organizer": "RIKEN",
+  "programme_id": "fellowships-list-hub-riken-programs-riken-special-postdoctoral-researchers-p-44cc88f5",
+  "programme_name": "RIKEN: Special Postdoctoral Researchers Program",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-riken-programs-riken-special-postdoctoral-researchers-p-44cc88f5",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/careers/programs/rsr/index.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:riken-programs",
+  "official_url": "https://www.riken.jp/en/careers/programs/rsr/index.html",
+  "organizer": "RIKEN",
+  "programme_id": "fellowships-list-hub-riken-programs-riken-student-researcher-rsr-d69572b1",
+  "programme_name": "RIKEN Student Researcher (RSR)",
+  "region_hint": "Global",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-riken-programs-riken-student-researcher-rsr-d69572b1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "careers/post-doctoral-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:rri-careers",
+  "official_url": "https://www.rri.res.in/careers/post-doctoral-fellowships",
+  "organizer": "Raman Research Institute",
+  "programme_id": "fellowships-list-hub-rri-careers-rri-post-doctoral-fellowships-ab965558",
+  "programme_name": "RRI: Post-doctoral Fellowships",
+  "region_hint": "India",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-rri-careers-rri-post-doctoral-fellowships-ab965558",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/N18L3oGWomTSSGkF/funding/careers/ambizione"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:snsf-careers",
+  "official_url": "https://www.snf.ch/en/N18L3oGWomTSSGkF/funding/careers/ambizione",
+  "organizer": "Swiss National Science Foundation",
+  "programme_id": "fellowships-list-hub-snsf-careers-snsf-ambizione-0913bdbc",
+  "programme_name": "SNSF: Ambizione",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-snsf-careers-snsf-ambizione-0913bdbc",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "en/XIZpfY3iVS5KRRoD/funding/careers/postdoc-mobility"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:snsf-careers",
+  "official_url": "https://www.snf.ch/en/XIZpfY3iVS5KRRoD/funding/careers/postdoc-mobility",
+  "organizer": "Swiss National Science Foundation",
+  "programme_id": "fellowships-list-hub-snsf-careers-snsf-postdoc-mobility-dd8a4c1f",
+  "programme_name": "SNSF: Postdoc.Mobility",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-snsf-careers-snsf-postdoc-mobility-dd8a4c1f",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/driving-university-impact-expanding-the-public-exchange-network"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ssrc-fellowships",
+  "official_url": "https://www.ssrc.org/programs/driving-university-impact-expanding-the-public-exchange-network/",
+  "organizer": "Social Science Research Council (SSRC)",
+  "programme_id": "fellowships-list-hub-ssrc-fellowships-ssrc-driving-university-impact-expanding-595a4f8c",
+  "programme_name": "SSRC: Driving University Impact: Expanding the Public Exchange Network",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ssrc-fellowships-ssrc-driving-university-impact-expanding-595a4f8c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/religion-and-the-public-sphere/innovation-in-religion-and-spirituality-seed-grants"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ssrc-fellowships",
+  "official_url": "https://www.ssrc.org/programs/religion-and-the-public-sphere/innovation-in-religion-and-spirituality-seed-grants/",
+  "organizer": "Social Science Research Council (SSRC)",
+  "programme_id": "fellowships-list-hub-ssrc-fellowships-ssrc-innovation-in-religion-and-spiritua-8eb1f2b6",
+  "programme_name": "SSRC: Innovation in Religion and Spirituality Seed Grants",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ssrc-fellowships-ssrc-innovation-in-religion-and-spiritua-8eb1f2b6",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/just-tech/just-tech-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ssrc-fellowships",
+  "official_url": "https://www.ssrc.org/programs/just-tech/just-tech-fellowship/",
+  "organizer": "Social Science Research Council (SSRC)",
+  "programme_id": "fellowships-list-hub-ssrc-fellowships-ssrc-just-tech-fellowship-82e413d4",
+  "programme_name": "SSRC: Just Tech Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ssrc-fellowships-ssrc-just-tech-fellowship-82e413d4",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/build-research-network/opportunities"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ssrc-fellowships",
+  "official_url": "https://www.ssrc.org/programs/build-research-network/opportunities/",
+  "organizer": "Social Science Research Council (SSRC)",
+  "programme_id": "fellowships-list-hub-ssrc-fellowships-ssrc-opportunities-build-research-networ-f91f6f9a",
+  "programme_name": "SSRC: Opportunities - BUILD Research Network",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ssrc-fellowships-ssrc-opportunities-build-research-networ-f91f6f9a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "programs/the-lego-foundation-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ssrc-fellowships",
+  "official_url": "https://www.ssrc.org/programs/the-lego-foundation-fellowship/",
+  "organizer": "Social Science Research Council (SSRC)",
+  "programme_id": "fellowships-list-hub-ssrc-fellowships-ssrc-the-lego-foundation-fellowship-d311cff2",
+  "programme_name": "SSRC: The LEGO Foundation Fellowship",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ssrc-fellowships-ssrc-the-lego-foundation-fellowship-d311cff2",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "opportunity/sector-transition-ukri-policy-fellowships-2027"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ukri-fellowships",
+  "official_url": "https://www.ukri.org/opportunity/sector-transition-ukri-policy-fellowships-2027/",
+  "organizer": "UK Research and Innovation",
+  "programme_id": "fellowships-list-hub-ukri-fellowships-sector-transition-ukri-policy-fellowship-a4a38c01",
+  "programme_name": "Sector transition: UKRI policy fellowships 2027",
+  "region_hint": "UK",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ukri-fellowships-sector-transition-ukri-policy-fellowship-a4a38c01",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "opportunity/capacity-building-clinical-research-training-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ukri-fellowships",
+  "official_url": "https://www.ukri.org/opportunity/capacity-building-clinical-research-training-fellowship/",
+  "organizer": "UK Research and Innovation",
+  "programme_id": "fellowships-list-hub-ukri-fellowships-ukri-capacity-building-clinical-research-25450b88",
+  "programme_name": "UKRI: Capacity building: clinical research training fellowship",
+  "region_hint": "UK",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ukri-fellowships-ukri-capacity-building-clinical-research-25450b88",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "opportunity/daphne-jackson-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ukri-fellowships",
+  "official_url": "https://www.ukri.org/opportunity/daphne-jackson-fellowship/",
+  "organizer": "UK Research and Innovation",
+  "programme_id": "fellowships-list-hub-ukri-fellowships-ukri-daphne-jackson-trust-fellowship-4746ba2b",
+  "programme_name": "UKRI: Daphne Jackson Trust fellowship",
+  "region_hint": "UK",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ukri-fellowships-ukri-daphne-jackson-trust-fellowship-4746ba2b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "opportunity/early-independence-clinician-scientist-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ukri-fellowships",
+  "official_url": "https://www.ukri.org/opportunity/early-independence-clinician-scientist-fellowship/",
+  "organizer": "UK Research and Innovation",
+  "programme_id": "fellowships-list-hub-ukri-fellowships-ukri-early-independence-clinician-scient-054abf58",
+  "programme_name": "UKRI: Early independence: clinician scientist fellowship",
+  "region_hint": "UK",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ukri-fellowships-ukri-early-independence-clinician-scient-054abf58",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "opportunity/mathematical-sciences-early-independence-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ukri-fellowships",
+  "official_url": "https://www.ukri.org/opportunity/mathematical-sciences-early-independence-fellowship/",
+  "organizer": "UK Research and Innovation",
+  "programme_id": "fellowships-list-hub-ukri-fellowships-ukri-mathematical-sciences-early-indepen-1685b77c",
+  "programme_name": "UKRI: Mathematical Sciences Early Independence Fellowship",
+  "region_hint": "UK",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ukri-fellowships-ukri-mathematical-sciences-early-indepen-1685b77c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "opportunity/mathematical-sciences-postdoctoral-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ukri-fellowships",
+  "official_url": "https://www.ukri.org/opportunity/mathematical-sciences-postdoctoral-fellowship/",
+  "organizer": "UK Research and Innovation",
+  "programme_id": "fellowships-list-hub-ukri-fellowships-ukri-mathematical-sciences-postdoctoral-aaf41b58",
+  "programme_name": "UKRI: Mathematical sciences postdoctoral fellowship",
+  "region_hint": "UK",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ukri-fellowships-ukri-mathematical-sciences-postdoctoral-aaf41b58",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "opportunity/professional-doctorate-clinical-research-training-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ukri-fellowships",
+  "official_url": "https://www.ukri.org/opportunity/professional-doctorate-clinical-research-training-fellowship/",
+  "organizer": "UK Research and Innovation",
+  "programme_id": "fellowships-list-hub-ukri-fellowships-ukri-professional-doctorate-clinical-res-04e121d8",
+  "programme_name": "UKRI: Professional doctorate: clinical research training fellowship",
+  "region_hint": "UK",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ukri-fellowships-ukri-professional-doctorate-clinical-res-04e121d8",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "opportunity/researching-me-cfs-priority-area"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:ukri-fellowships",
+  "official_url": "https://www.ukri.org/opportunity/researching-me-cfs-priority-area/",
+  "organizer": "UK Research and Innovation",
+  "programme_id": "fellowships-list-hub-ukri-fellowships-ukri-researching-me-cfs-priority-area-08c8b3e5",
+  "programme_name": "UKRI: Researching ME/CFS: priority area",
+  "region_hint": "UK",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-ukri-fellowships-ukri-researching-me-cfs-priority-area-08c8b3e5",
   "source_kind": "official"
  }
 ]

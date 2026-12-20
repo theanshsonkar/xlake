@@ -226,6 +226,51 @@
  },
  {
   "allowed_path_hints": [
+   "academic-professional-resources/asa-grants-and-fellowships/annual-meeting-travel-fund-awards"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:asa-grants-fellowships",
+  "official_url": "https://www.asanet.org/academic-professional-resources/asa-grants-and-fellowships/annual-meeting-travel-fund-awards/",
+  "organizer": "American Sociological Association",
+  "programme_id": "grants-list-hub-asa-grants-fellowships-asa-annual-meeting-travel-fund-awards-4864cc06",
+  "programme_name": "ASA: Annual Meeting Travel Fund Awards",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-asa-grants-fellowships-asa-annual-meeting-travel-fund-awards-4864cc06",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academic-professional-resources/asa-grants-and-fellowships/asa-doctoral-dissertation-research-improvement-grants-asa-ddrig"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:asa-grants-fellowships",
+  "official_url": "https://www.asanet.org/academic-professional-resources/asa-grants-and-fellowships/asa-doctoral-dissertation-research-improvement-grants-asa-ddrig/",
+  "organizer": "American Sociological Association",
+  "programme_id": "grants-list-hub-asa-grants-fellowships-asa-doctoral-dissertation-research-impro-555556cc",
+  "programme_name": "ASA Doctoral Dissertation Research Improvement Grants (ASA DDRIG)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-asa-grants-fellowships-asa-doctoral-dissertation-research-impro-555556cc",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academic-professional-resources/asa-grants-and-fellowships/student-forum-travel-awards"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:asa-grants-fellowships",
+  "official_url": "https://www.asanet.org/academic-professional-resources/asa-grants-and-fellowships/student-forum-travel-awards/",
+  "organizer": "American Sociological Association",
+  "programme_id": "grants-list-hub-asa-grants-fellowships-asa-student-forum-travel-awards-71593828",
+  "programme_name": "ASA: Student Forum Travel Awards",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-asa-grants-fellowships-asa-student-forum-travel-awards-71593828",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "programs-and-events/award-for-inclusion-research-program"
   ],
   "check_cadence": "monthly",
@@ -477,6 +522,21 @@
   "region_hint": "Global",
   "seed_origin": "programme_hub",
   "source_id": "grants-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-security-ai-ae96c6f5",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "NGI0"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nlnet",
+  "official_url": "https://nlnet.nl/NGI0/",
+  "organizer": "NLnet Foundation",
+  "programme_id": "grants-list-hub-nlnet-nlnet-about-ngi-zero-713dd07f",
+  "programme_name": "NLnet: About NGI Zero",
+  "region_hint": "Europe",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-nlnet-nlnet-about-ngi-zero-713dd07f",
   "source_kind": "official"
  },
  {
