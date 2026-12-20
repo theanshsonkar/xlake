@@ -146,6 +146,9 @@ jobs:
           # Twin indexes of the other job shards (engine core/dedupe.twin_index): a stale copy of
           # a requisition served live on another platform is hidden. Missing = no twins known.
           aws s3 cp "s3://$AWS_S3_BUCKET/lake/twins/" data/lake/twins/ --recursive --exclude "*" --include "jobs-*.json" || echo "no twin indexes yet"
+          # Served programmes of the category shards (written by each category run): a job posting of a
+          # served programme is hidden as its duplicate. Missing = none known.
+          aws s3 cp "s3://$AWS_S3_BUCKET/lake/programme_twins/" data/lake/programme_twins/ --recursive --exclude "*" --include "*.json" || echo "no programme twin indexes yet"
 
       - name: Refresh community internship lists (zshah101)
         if: ${{ matrix.platform == 'internships' }}

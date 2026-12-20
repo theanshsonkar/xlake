@@ -12,6 +12,13 @@ Sources, most trusted first (``SOURCES``):
                  corporation, NGO), or of a node's ``publisher``
   ld_website     the ``name`` of a JSON-LD WebSite node
   title          a ``<title>`` segment (homepages only: a programme page's title is the programme)
+  copyright      the owner its own copyright line names ("© 2026 Wyoming Department of Education"; homepages
+                 only): the text after the mark and years, up to "All rights reserved", a separator or a comma
+                 (a legal suffix after a comma is dropped). It must name this host, or be an organisation by its
+                 own words (an ``_ORG_NOUNS`` word: Department, Foundation, University, Inc, ...), or be the name
+                 another source on the page states: a person ("© 2026 Herbert Scoville Jr") or a bare brand
+                 never passes. A programme microsite whose only names are the programme's states no organiser
+                 unless its copyright line does.
 
 Every candidate must pass ``accept``:
   * 2-80 characters, at most 8 words, no URL / e-mail, not a sentence (ends . ! ?);
@@ -23,7 +30,9 @@ Every candidate must pass ``accept``:
     unless the name run together IS the host's label ("Scholarship America" on scholarshipamerica.org);
   * it names THIS host (``names_host``): the name run together, its initials, or one of its words
     (4+ letters) matches the label of the host's registrable domain ("Krell Institute" and
-    krellinst.org, "AAUW" and aauw.org, "University Grants Commission" and ugc.ac.in). A sponsor's
+    krellinst.org, "AAUW" and aauw.org, "University Grants Commission" and ugc.ac.in), or the same
+    test passes on one of the host's own subdomain labels that is not a generic site word
+    ("Computational and Information Systems Lab" on cisl.ucar.edu, "ENS" on ens.psl.eu). A sponsor's
     Organization node, a microsite's own name ("Build Your Future" on withgoogle.com) or a slogan
     never pass. Precision over recall: a host with no such name keeps its host (the site hides it).
 A segmented candidate ("Home | Krell Institute", "AAUW : Empowering women since 1881") is split
@@ -39,7 +48,7 @@ from typing import Any, Iterable, List, Optional, Tuple
 from core import aggregators, jobmeta
 from core import official_link as ol
 
-SOURCES = ("og_site_name", "ld_org", "ld_website", "title")
+SOURCES = ("og_site_name", "ld_org", "ld_website", "title", "copyright")
 PAGE_SOURCES = ("og_site_name", "ld_org", "ld_website")  # a programme page: never its <title>
 MAX_CHARS = 80
 MAX_WORDS = 8
@@ -83,6 +92,15 @@ _GENERIC = frozenset({
     "drupal", "joomla", "wix", "squarespace", "weebly", "webflow", "hubspot", "ghost", "medium", "notion",
     "google sites", "sites", "github", "github pages", "blogger", "tumblr", "linktree", "eventbrite",
     "typeform", "google forms", "google docs", "jotform", "wufoo",
+    "accueil", "startseite", "inicio", "início", "startpagina", "pagina inicial", "página inicial", "home pagina",
+})
+# Subdomain labels that name a part of a site, never its owner ("apply.pickeringfellowship.org").
+_GENERIC_LABELS = frozenset({
+    "www", "www2", "www3", "apply", "app", "apps", "portal", "my", "web", "en", "home", "admissions", "admission",
+    "careers", "career", "jobs", "events", "event", "news", "blog", "go", "info", "site", "sites", "students",
+    "student", "grad", "graduate", "research", "programs", "program", "programmes", "scholarships",
+    "fellowships", "online", "secure", "login", "connect", "people", "depts", "dept", "faculty", "staff",
+    "about", "public", "static", "cdn", "mail", "intranet", "hr", "jobs", "eng", "sci", "edu", "int",
 })
 _JOINERS = frozenset({"the", "of", "and", "for", "at", "in", "on", "a", "an", "to", "de", "la", "le", "du",
                       "des", "der", "die", "und", "et", "y", "e", "di", "da", "do"})
@@ -94,6 +112,9 @@ _ORG_NOUNS = frozenset({
     "authority", "corporation", "company", "inc", "ltd", "llc", "gmbh", "organization", "organisation", "network",
     "alliance", "federation", "union", "consortium", "laboratory", "laboratories", "office", "service", "bureau",
 })
+# Words that make a name an organisation's unit (a subdomain label may be its initials).
+_UNIT_NOUNS = _ORG_NOUNS | frozenset({"lab", "group", "division", "unit", "facility", "observatory", "museum",
+                                      "library", "hospital", "clinic", "faculty", "campus", "system"})
 _ORG_TYPES = ("organization", "organisation", "collegeoruniversity", "corporation", "ngo", "governmentorganization",
               "educationalorganization", "researchorganization", "nonprofit", "fundingagency", "library",
               "museum", "school", "hospital", "consortium", "project")
@@ -165,23 +186,56 @@ def _words(name: str) -> List[str]:
     return [w.casefold() for w in _WORD.findall(name)]
 
 
+def subdomain_labels(host: Any) -> List[str]:
+    """The host's own labels left of its registrable domain that may name a part of the organisation
+    ("cisl.ucar.edu" -> ["cisl"]): 3+ characters, not a generic site word (``_GENERIC_LABELS``)."""
+    host = str(host or "").lower().strip(".")
+    registrable = ol.registrable(host) or ""
+    if not registrable or host == registrable or not host.endswith("." + registrable):
+        return []
+    out = []
+    for part in host[:-len(registrable) - 1].split("."):
+        label = re.sub(r"[^a-z0-9]", "", part)
+        if len(label) >= 3 and part not in _GENERIC_LABELS and not label.isdigit():
+            out.append(label)
+    return out
+
+
 def names_host(name: str, host: Any) -> bool:
     """True when ``name`` evidently names ``host``: run together, its initials, or a 4+ letter word of it is the
-    host's label (or a part of it)."""
+    host's label (or a part of it), or one of the host's own subdomain labels (``subdomain_labels``)."""
     label = re.sub(r"[^a-z0-9]", "", host_label(host))
     words = _words(name)
     if not label or not words:
         return False
     main = [w for w in words if w not in _JOINERS] or words
+    joined = re.sub(r"[^a-z0-9]", "", ol.registrable(str(host or "")))
+    if len(joined) > len(label) and joined in ("".join(words), "".join(main)):
+        return True  # "Bitcamp" on bit.camp: the whole registrable domain run together
+    if _names_label(words, main, label):
+        return True
+    # A subdomain label names a unit of the organisation: the name run together or one of its words, or its
+    # initials when the name says it is a unit ("Computational and Information Systems Lab" on cisl.ucar.edu;
+    # "Bringing Innovation On-Stage" is a slogan spelling out bios.notyouraverage.xyz).
+    if any(re.fullmatch(r"(?:19|20)\d{2}", w) for w in words):
+        return False  # "Mango Hacks 2027" on mangohacks.ecily.org: a dated edition, not an organisation
+    unit = _fold(main[-1]) in _UNIT_NOUNS
+    return any(_names_label(words, main, one, initials=unit) for one in subdomain_labels(host))
+
+
+def _fold(word: str) -> str:
+    return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
+
+
+def _names_label(words: List[str], main: List[str], label: str, initials: bool = True) -> bool:
     if label in ("".join(words), "".join(main)):
         return True
+    if not initials:
+        return any(w == label for w in main)
     if len(label) >= 2 and label in ("".join(w[0] for w in words), "".join(w[0] for w in main)):
         return True
     if _initials_then_words(main, label):
         return True
-    joined = re.sub(r"[^a-z0-9]", "", ol.registrable(str(host or "")))
-    if len(joined) > len(label) and joined in ("".join(words), "".join(main)):
-        return True  # "Bitcamp" on bit.camp: the whole registrable domain run together
     for w in main:
         if w == label:
             return True
@@ -290,6 +344,40 @@ def _name(value: Any) -> str:
     return value if isinstance(value, str) else ""
 
 
+# A copyright line: the mark, or the word "Copyright" before the mark or a year ("Copyright Issues" is a link).
+_COPY_MARK = re.compile(r"^\s*(?:©|\(c\)\s|copyright\s*(?:©|\(c\)|(?:19|20)\d{2}))", re.I)
+_COPY_LEAD = re.compile(
+    r"^\s*(?:copyright\b\s*)?(?:©|\(c\))?\s*(?:copyright\b\s*)?"
+    r"(?:(?:19|20)\d{2}(?:\s*[-–—]\s*(?:(?:19|20)\d{2}|present))?)?[\s,.:;©]*", re.I)
+_COPY_TAIL = re.compile(
+    r"(?:\s*[|•·]|\s+[-–—]\s|(?<!\bJr)(?<!\bSr)(?<!\bSt)(?<!\bCo)(?<!\bInc)(?<!\bLtd)(?<!\b[A-Z])\.(?:\s|$)|\s*\ball\s+rights\b|\s*\bsome\s+rights\b|\s*\bprivacy\b|\s*\bterms\b"
+    r"|\s*\bpowered\s+by\b|\s*\b(?:site|website|web\s+design|designed|developed|built|made)\s+(?:by|with)\b"
+    r"|\s*\bimprint\b|\s*\bcookies?\b|\s*\b(?:19|20)\d{2}\b).*$", re.I | re.S)
+_LEGAL_SUFFIX = re.compile(r",?\s+(?:inc|incorporated|ltd|limited|llc|l\.l\.c|gmbh|plc|e\.\s?v|a\.\s?s\.?b\.?l|pvt\.?\s+ltd)\.?\s*$", re.I)
+_TAG_SPLIT = re.compile(r"<[^>]*>")
+_NOT_TEXT = re.compile(r"(?is)<(script|style|noscript|template)\b[^>]*>.*?</\1\s*>|<!--.*?-->")
+
+
+def copyright_owner(page: Any) -> str:
+    """The owner the page's last copyright line names ("Copyright © 2026 Congressional Black Caucus Foundation,
+    Inc" -> "Congressional Black Caucus Foundation"), '' when none. Only a text block that begins with the mark
+    (never a photo credit) and names the owner itself (a bare "© 2026" before a link names nobody)."""
+    if not isinstance(page, str) or "<" not in page:
+        return ""
+    nodes = [" ".join(_html.unescape(t).split()) for t in _TAG_SPLIT.split(_NOT_TEXT.sub(" ", page))]
+    nodes = [t for t in nodes if t]
+    found = ""
+    for text in nodes:
+        if not _COPY_MARK.search(text):
+            continue
+        rest = _COPY_LEAD.sub("", text, count=1)
+        rest = _LEGAL_SUFFIX.sub("", _COPY_TAIL.sub("", rest).strip(" ,;:"))
+        rest = _LEGAL_SUFFIX.sub("", rest.split(",")[0]).strip(" ,;:'\"")
+        if rest and any(c.isalpha() for c in rest):
+            found = rest
+    return found
+
+
 def candidates(page: Any, sources: Iterable[str] = SOURCES) -> List[Tuple[str, str]]:
     """(source, raw text) pairs the page states, in ``SOURCES`` order, limited to ``sources``."""
     if not isinstance(page, str) or "<" not in page:
@@ -316,13 +404,33 @@ def candidates(page: Any, sources: Iterable[str] = SOURCES) -> List[Tuple[str, s
         m = ol._TITLE_TAG.search(page)
         if m:
             out.append(("title", re.sub(r"<[^>]+>", " ", m.group(1))))
+    if "copyright" in wanted:
+        owner = copyright_owner(page)
+        if owner:
+            out.append(("copyright", owner))
     return out
+
+
+def _copyright_ok(name: str, host: Any, stated: Iterable[str]) -> bool:
+    """A copyright owner is the organiser when it names the host, is an organisation by its own words (an
+    ``_ORG_NOUNS`` word), or another source on the page states the same name."""
+    words = _words(name)
+    if names_host(name, host) or any(w in _ORG_NOUNS for w in words):
+        return True
+    key = _norm(name)
+    return any(key and _norm(_LEGAL_SUFFIX.sub("", " ".join(_html.unescape(str(s)).split()))) == key for s in stated)
 
 
 def best_name(page: Any, host: Any, programme: str = "",
               sources: Iterable[str] = SOURCES) -> Optional[Tuple[str, str]]:
     """(name, source) of the first acceptable candidate on ``page`` for ``host``, else None."""
-    for source, raw in candidates(page, sources):
+    found = candidates(page, sources)
+    for source, raw in found:
+        if source == "copyright":
+            name = accept(raw, host, programme, need_host=False)
+            if name and _copyright_ok(name, host, [r for s, r in found if s != "copyright"]):
+                return name, source
+            continue
         name = accept(raw, host, programme)
         if name:
             return name, source
@@ -356,7 +464,8 @@ STATES = ("named", "no_name", "fetch_failed", "robots_blocked")
 # Version of the name rules (``accept``/``names_host``). A ``no_name`` record judged by an older version is due
 # again, so a rule that now accepts a name reaches the hosts it would name. 2: leading initials then words
 # ("The Garden Club of America" on gcamerica.org), the whole registrable domain run together (bit.camp).
-NAME_RULES = 2
+# 3: see the value.
+NAME_RULES = 3  # 3: copyright line owner, subdomain labels, "Accueil"/"Startseite" as generic
 NAMED_DAYS = 180
 NO_NAME_DAYS = 60
 BLOCKED_DAYS = 30

@@ -33,7 +33,7 @@ import unicodedata
 from typing import Dict, Iterable, List, Optional
 from urllib.parse import urlsplit
 
-from core import audience
+from core import aggregators, audience
 from core.url_clean import clean_url
 
 # --------------------------------------------------------------------------- #
@@ -483,6 +483,8 @@ def host_key(url: object) -> str:
     labels = [x for x in host.split(".") if x]
     if len(labels) < 2:
         return ""
+    if aggregators.is_platform_host(host):
+        return host  # a hosted platform serves many organisers, one tenant each: the tenant is the site
     if ".".join(labels[-2:]) in _MULTI_SUFFIX and len(labels) >= 3:
         return labels[-3]
     return labels[-2]

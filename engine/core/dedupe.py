@@ -32,6 +32,15 @@ another shard passes those records as ``peers``: a peer never changes, but a loc
 row loses to a peer that ranks higher (the live Eightfold row hides its stale Workday
 twin in the workday shard, and the Eightfold row is kept in its own shard). An index
 older than ``PEER_MAX_AGE_DAYS`` is not used.
+
+A programme posted as a job is one opportunity: each programme category shard publishes a programme twin
+index (``programme_twin_index``: name, organiser and host of its served programmes;
+``data/lake/programme_twins/<category>.json``, written by that category's run) and the sweep passes its
+records with the job peers. A job row is hidden as a duplicate of the programme (``duplicate_of`` = the
+programme's page) when its employer is the programme's organiser or host and its title is the programme's
+name plus programme nouns and edition words only (``programme_twin``): "2027 National Hearst Journalism
+Fellowship Program" at Hearst is the Hearst Journalism Fellowship on hearstfellowships.com; "Fellowship
+Program Manager" is a job.
 """
 from __future__ import annotations
 
@@ -41,7 +50,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Dict, Iterable, List, Optional, Sequence
 
-from core import aggregators, jobmeta, lifecycle, quality, roles
+from core import aggregators, jobmeta, lifecycle, name_match, quality, roles
 
 # Leading ``|`` parts of a board token that name the employer's tenant; the parts
 # after them name one of its career sites (adapters.boards token shapes).
@@ -201,8 +210,17 @@ def mark_duplicates(rows: Iterable[Dict], peers: Sequence[Dict] = ()) -> Dict[st
         _company_key(r),
         r.get("title_norm") or quality.normalise_title(r.get("title", "")),
         _loc_key(r)) if (r.get("title") or "").strip() else None)
+    by_programme = 0
+    programmes = programme_lookup(p for p in peers if isinstance(p, dict) and p.get("kind") == PROGRAMME_KIND)
+    for r in live:
+        twin = None if r["is_duplicate"] else programme_twin(r, programmes)
+        if twin:
+            r["is_duplicate"] = True
+            r["duplicate_of"] = twin.get("url")
+            by_programme += 1
     return {"by_url": by_url, "by_requisition": by_req, "by_company_title_location": by_text,
-            "by_peer": by_peer[0], "total": by_url + by_req + by_text}
+            "by_peer": by_peer[0], "by_programme": by_programme,
+            "total": by_url + by_req + by_text + by_programme}
 
 
 def twin_index(rows: Iterable[Dict], now: Optional[str] = None) -> Dict:
@@ -244,3 +262,87 @@ def load_peers(twins_dir: str, own: Optional[str], now: Optional[datetime] = Non
             continue
         out.extend(r for r in idx.get("rows") or [] if isinstance(r, dict))
     return out
+
+
+# --- Programme twins: a programme of a category shard also posted as a job ------------------------------
+PROGRAMME_KIND = "programme"
+# Words that make a job title a programme's name: the job's title must hold one of them.
+PROGRAMME_NOUNS = frozenset(("fellowship", "scholarship", "program", "programme"))
+# Edition words a posting adds to a programme's name ("2027 National ... Program", "Summer ... Fellowship");
+# years are already dropped by ``name_match.name_words``.
+EDITION_WORDS = frozenset(("national", "annual", "summer", "winter", "spring", "fall", "autumn", "cohort",
+                           "class", "edition"))
+
+
+def _name_core(text: object) -> tuple:
+    """(core words, programme nouns) of a name: its ``name_match.name_words`` without programme nouns and
+    edition words, and the programme nouns it holds ("programme" counted as "program")."""
+    words = name_match.name_words(text)
+    nouns = {"program" if w == "programme" else w for w in words if w in PROGRAMME_NOUNS}
+    core = frozenset(w for w in words if w not in PROGRAMME_NOUNS and w not in EDITION_WORDS)
+    return core, frozenset(nouns)
+
+
+def programme_twin_index(records: Iterable[Dict], now: Optional[str] = None) -> Dict:
+    """A programme shard's twin index. ``records``: its served programmes as ``{name, org, host, url, id}``
+    (``org`` the served organiser or empty, ``host`` the official page's host); kept only when the name
+    has at least one core word and a programme noun, so a bare organisation name never matches a job."""
+    out = []
+    for rec in records:
+        if not isinstance(rec, dict):
+            continue
+        core, nouns = _name_core(rec.get("name"))
+        if not core or not nouns or not rec.get("url"):
+            continue
+        out.append({"kind": PROGRAMME_KIND, "name": rec.get("name"), "org": rec.get("org") or None,
+                    "host": (rec.get("host") or "").lower() or None, "url": rec.get("url"), "id": rec.get("id")})
+    return {"generated_at": now or datetime.now(timezone.utc).isoformat(timespec="seconds"), "rows": out}
+
+
+def programme_lookup(records: Iterable[Dict]) -> Dict[frozenset, List[Dict]]:
+    """Programme twin records by the core words of their name."""
+    out: Dict[frozenset, List[Dict]] = {}
+    for rec in records:
+        core, nouns = _name_core(rec.get("name"))
+        if core and nouns:
+            out.setdefault(core, []).append(rec)
+    return out
+
+
+def _employer_runs(job: Dict, rec: Dict) -> bool:
+    """The job's employer is the programme's organiser or host: the same registrable domain, the same
+    organiser name, or a programme host named for the employer ("hearstfellowships.com" for Hearst: the
+    host's name is the employer's name followed by nothing or one programme noun)."""
+    host = jobmeta.registrable_domain(rec.get("host") or "") or ""
+    dom = jobmeta.registrable_domain(str(job.get("company_domain") or "")) or ""
+    if host and dom and host == dom:
+        return True
+    company = name_match.name_words(job.get("company_name") or job.get("company") or "")
+    if not company:
+        return False
+    if rec.get("org") and tuple(company) == tuple(name_match.name_words(rec["org"])):
+        return True
+    label = host.split(".")[0] if host else ""
+    joined = "".join(company)
+    if not label or not joined or not label.startswith(joined):
+        return False
+    rest = label[len(joined):]
+    return rest == "" or (rest[:-1] if rest.endswith("s") else rest) in PROGRAMME_NOUNS
+
+
+def programme_twin(job: Dict, programmes: Dict[frozenset, List[Dict]]) -> Optional[Dict]:
+    """The programme record (``programme_lookup``) a job row is a posting of, else None: the job title's
+    core words are the programme name's, the title names a programme noun the name names too (or the name
+    says only "program"), and the employer runs the programme (``_employer_runs``)."""
+    if not programmes:
+        return None
+    core, nouns = _name_core(job.get("title"))
+    if not core or not nouns:
+        return None
+    for rec in programmes.get(core, ()):
+        _, rec_nouns = _name_core(rec.get("name"))
+        if not (rec_nouns & nouns or rec_nouns <= {"program"}):
+            continue
+        if _employer_runs(job, rec):
+            return rec
+    return None

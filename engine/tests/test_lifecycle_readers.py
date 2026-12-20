@@ -301,7 +301,8 @@ def _with_audience(rec: Dict, row: Dict) -> Dict:
 def upgrade_golden(golden: Dict) -> Dict:
     """The stored golden with the additive eligibility keys of row shape v2, site-icon logos,
     the role facts of jobs and internships, the D1 ``topics`` column (none of these
-    fixture rows holds eligibility text, a description or themes, so it is null), ``tech``
+    fixture rows holds eligibility text, a description or themes, so it is null), ``tech``,
+    the D1 ``scope`` column (2026-12-20; no fixture row is limited to one institution: null)
     and the listed / recheck_due split (``_split_unverified``)."""
     g = copy.deepcopy(golden)
     migrated = lifecycle.migrate_rows(copy.deepcopy(projection_rows()))
@@ -321,7 +322,8 @@ def upgrade_golden(golden: Dict) -> Dict:
             rec["eligibility"] = export_d1._json(_with_applicants(json.loads(rec["eligibility"])))
             _with_site_icon(rec)
             records[i] = _with_audience(_split_unverified(dict(_with_role_facts(rec, as_json=True), topics=None,
-                                                               tech=_fixture_tech(rec)), by_id[rec["id"]]),
+                                                               tech=_fixture_tech(rec), scope=None),
+                                                          by_id[rec["id"]]),
                                         by_id[rec["id"]])
     g["d1_route"] = json.dumps(routed, sort_keys=True, default=str)
     report = json.loads(g["d1_report"])

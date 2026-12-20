@@ -24,6 +24,10 @@ the official page, the organisation name or the logo host:
   * ``is_unofficial_org``: an organisation name that is an aggregator or a platform host (an aggregator's own
     name is an organiser only on its organiser-run hosts, ``ORGANISER_RUN_OWNERS``).
 
+One exception, decided per ROW (owner 2026-12-20, ``core.university_portals``): an award read from a confirmed
+university portal's own-awards list has that portal's award page as its official page. ``withheld_reason``,
+``row_official_first`` and ``is_official_link`` take the row, so only such rows get it; a URL alone never does.
+
 ATS hosts (Greenhouse, Lever, Ashby, Workday, Keka, ...) are the employer's own application
 system and are never aggregators or platforms.
 """
@@ -32,6 +36,8 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urlparse
+
+from core import university_portals
 
 AGGREGATOR_HOSTS: Tuple[str, ...] = (
     # hackathon and competition platforms
@@ -204,7 +210,7 @@ def withheld_reason(row: dict) -> Optional[str]:
     is an aggregator; ``platform_only`` when every link is an aggregator or platform link and at
     least one is a platform. Such a row is not served (it stays in the lake untouched)."""
     links = row_links(row)
-    if not links or any(is_official_url(u) for u in links):
+    if not links or any(is_official_url(u) for u in links) or university_portals.own_award_urls(row, links):
         return None
     return AGGREGATOR_ONLY if all(is_aggregator_url(u) for u in links) else PLATFORM_ONLY
 
@@ -219,17 +225,31 @@ def platform_only(row: dict) -> bool:
     return withheld_reason(row) == PLATFORM_ONLY
 
 
+def is_official_link(row: dict, url: Any) -> bool:
+    """``url`` can be this row's official page: an official URL, or its own university portal award page."""
+    return is_official_url(url) or (isinstance(url, str) and url.strip() in university_portals.own_award_urls(row, [url]))
+
+
+def row_official_first(row: dict, url: Optional[str], apply_url: Optional[str]) -> Tuple[Optional[str], Optional[str]]:
+    """``official_first`` for one lake row: its other links are ``row_links`` and its own university portal award
+    page (``university_portals.own_award_urls``) counts as official."""
+    links = row_links(row)
+    return official_first(url, apply_url, links, university_portals.own_award_urls(row, links + [url, apply_url]))
+
+
 def official_first(url: Optional[str], apply_url: Optional[str],
-                   others: Iterable[Any] = ()) -> Tuple[Optional[str], Optional[str]]:
+                   others: Iterable[Any] = (), official: Iterable[str] = ()) -> Tuple[Optional[str], Optional[str]]:
     """Serving rule for ``url`` / ``apply_url``: never an aggregator; ``url`` never a platform.
 
     An aggregator or platform ``url`` is replaced by the first official link among ``apply_url``
     and ``others`` (the row's other links). ``apply_url`` may be a platform link (the organiser's
     application portal); an aggregator ``apply_url`` falls back to a platform ``url`` that was
     replaced, else to the official ``url``. ``(None, None)`` when the row has no official link at
-    all (aggregator-only or platform-only)."""
+    all (aggregator-only or platform-only). ``official``: platform links that are official for this row
+    (``row_official_first``)."""
+    official = frozenset(official)
     links = [u.strip() for u in (url, apply_url, *others) if isinstance(u, str) and u.strip()]
-    pool = [u for u in links if is_official_url(u)]
+    pool = [u for u in links if is_official_url(u) or u in official]
     if not pool:
         return None, None
     url = url.strip() if isinstance(url, str) else ""
@@ -237,7 +257,7 @@ def official_first(url: Optional[str], apply_url: Optional[str],
     new_url = url if url in pool else pool[0]
     if apply_url and not is_aggregator_url(apply_url):
         new_apply = apply_url
-    elif is_platform_url(url):
+    elif is_platform_url(url) and url not in official:
         new_apply = url
     else:
         new_apply = new_url

@@ -502,7 +502,7 @@ def noindex_reason(row: dict, doc: dict, today: date) -> Optional[str]:
         return "withheld"
     if not lifecycle.has_verdict(row):
         return "no_verdict"
-    if not _official(row.get("official_url")) or not aggregators.is_official_url(row.get("official_url")):
+    if not _official(row.get("official_url")) or not aggregators.is_official_link(row, row.get("official_url")):
         return "no_official_url"
     why = ps.quality_reason(row)
     if why:
@@ -527,8 +527,7 @@ def noindex_reason(row: dict, doc: dict, today: date) -> Optional[str]:
 def _gets_doc(row: Any) -> bool:
     if not isinstance(row, dict) or ps.record_type(row) not in DOC_FACTS or aggregators.withheld_reason(row):
         return False
-    url, _ = aggregators.official_first(row.get("official_url"), row.get("application_url"),
-                                        aggregators.row_links(row))
+    url, _ = aggregators.row_official_first(row, row.get("official_url"), row.get("application_url"))
     return bool(url and _name(row))
 
 

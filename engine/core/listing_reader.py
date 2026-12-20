@@ -4,20 +4,28 @@ An official listing (for example the National Scholarship Portal's scheme list) 
 described as data in ``data/official_listings.json``; this module turns its HTML into
 rows with declarative rules only, never per-site code:
 
-``row``     which element is one scheme block: ``{"tag", "class": [...], "innermost"}``.
+``row``     which element is one scheme block: ``{"tag", "class": [...], "innermost", "within"}``.
             ``class`` lists class tokens the element must all carry; ``innermost`` keeps
-            only blocks that contain no other matching block.
+            only blocks that contain no other matching block; ``within`` (a tag/class rule)
+            keeps only blocks inside such an element (one table of a page).
 ``group``   optional enclosing element whose label names the organiser of the rows in it
             (an accordion per ministry): ``{"tag", "class", "label": {"tag", "class"}}``.
 ``fields``  per field, one rule:
             element rule  ``{"tag", "class"}``: text of the first matching element in the row;
             label rule    ``{"label": ["Open till", ...]}``: the date right after
                           "<label> :" in the row text (no date is ever inferred);
+            date element  ``{"tag", "class", "label_before": "Deadline"}``: the first matching
+                          element's text when it is exactly one full date; the quote is
+                          "<label_before> <date>" when the row text says so, else the date;
             anchor rule   ``{"anchor_text": ["Specifications"], "skip_href_suffix": [...]}``:
-                          href of the first link whose text is one of these;
+                          href of the first link whose text is one of these (``{"first_link": true}``:
+                          the row's first link);
             group label   ``{"from": "group_label"}``.
             Fields: ``name`` (required), ``organiser``, ``deadline``, ``opens``,
-            ``scheme_link``, ``guidelines``.
+            ``scheme_link``, ``guidelines``, ``amount`` (element rule: the award amount as stated).
+``pagination``          a list spread over pages: ``{"page_url": "/?page={n}", "count_regex": ...}``;
+                        the first page is ``official_url``, the page count is the largest number the
+                        regex finds on it (``page_urls``), capped by the spec's ``max_pages``.
 ``name_drop_suffixes``  literal suffixes removed from names ("(Merit Based Scheme)").
 ``date_order``          "dmy" reads 01/06/2026 as 1 June (dashes are already day-first).
 
@@ -35,7 +43,7 @@ from core.opportunity_text import parse_dates
 
 QUOTE_MAX = 300
 DEFAULT_MAX_DROP = 0.5
-FIELD_NAMES = ("name", "organiser", "deadline", "opens", "scheme_link", "guidelines")
+FIELD_NAMES = ("name", "organiser", "deadline", "opens", "scheme_link", "guidelines", "amount")
 _SKIP_TEXT = frozenset(("script", "style", "noscript", "template", "head", "svg"))
 _VOID = frozenset(("area", "base", "br", "col", "embed", "hr", "img", "input", "link",
                    "meta", "param", "source", "track", "wbr"))
@@ -159,6 +167,33 @@ def _label_date(text: str, labels, today=None, date_order: str = "") -> Tuple[Op
     return None, None
 
 
+def _element_date(row: Node, text: str, rule: Dict, today=None,
+                  date_order: str = "") -> Tuple[Optional[str], Optional[str]]:
+    """(ISO date, quote) from the first element matching ``rule`` whose whole text is one full date."""
+    node = _first(row, rule)
+    value = _clean(node.text()) if node is not None else ""
+    if not value:
+        return None, None
+    probe = value.replace("/", "-") if date_order == "dmy" else value
+    dates = parse_dates(probe, today=today)
+    if len(dates) != 1 or not dates[0].get("exact") or dates[0]["span"] != (0, len(probe)):
+        return None, None
+    label = _clean(rule.get("label_before") or "")
+    quoted = "{} {}".format(label, value) if label else value
+    return dates[0]["end"].isoformat(), (quoted if quoted in text else value)
+
+
+def _inside(node: Node, rule: Optional[Dict]) -> bool:
+    if not rule:
+        return True
+    parent = node.parent
+    while parent is not None:
+        if _matches(parent, rule):
+            return True
+        parent = parent.parent
+    return False
+
+
 def _anchor(row: Node, rule: Dict, base_url: str) -> Optional[str]:
     texts = {_clean(t).casefold() for t in rule.get("anchor_text") or ()}
     skip = tuple(rule.get("skip_href_suffix") or ())
@@ -194,7 +229,7 @@ def parse_listing(html: str, spec: Dict, today=None) -> List[Dict]:
     text (the row's visible text, at most 300 characters). Rows without a name are skipped."""
     root = parse_tree(html)
     row_rule, fields = spec.get("row") or {}, spec.get("fields") or {}
-    blocks = [n for n in root.walk() if _matches(n, row_rule)]
+    blocks = [n for n in root.walk() if _matches(n, row_rule) and _inside(n, row_rule.get("within"))]
     if row_rule.get("innermost"):
         blocks = [b for b in blocks if not any(_matches(n, row_rule) for n in b.walk())]
     base = spec.get("official_url") or ""
@@ -215,13 +250,32 @@ def parse_listing(html: str, spec: Dict, today=None) -> List[Dict]:
             row["organiser"] = _clean(node.text()) if node is not None else None
         for field in ("deadline", "opens"):
             rule = fields.get(field) or {}
-            value, quote = _label_date(text, rule.get("label"), today, spec.get("date_order", ""))
+            if rule.get("tag"):
+                value, quote = _element_date(block, text, rule, today, spec.get("date_order", ""))
+            else:
+                value, quote = _label_date(text, rule.get("label"), today, spec.get("date_order", ""))
             row[field], row[field + "_quote"] = value, quote
+        if fields.get("amount"):
+            node = _first(block, fields["amount"])
+            row["amount"] = _clean(node.text())[:80] if node is not None else None
         for field, key in (("scheme_link", "scheme_url"), ("guidelines", "guidelines_url")):
             rule = fields.get(field)
             row[key] = _anchor(block, rule, base) if rule else None
         rows.append(row)
     return rows
+
+
+def page_urls(first_page_html: str, spec: Dict) -> Tuple[List[str], int]:
+    """(URLs of pages 2..N to read, N = the page count the first page states). Only ``max_pages`` pages
+    are read in all (default 1); a list with more pages is read in part (``N`` > pages read)."""
+    rule = spec.get("pagination")
+    if not rule:
+        return [], 1
+    found = [int(n) for n in re.findall(rule["count_regex"], first_page_html or "")]
+    total = max(found + [1])
+    cap = max(1, int(spec.get("max_pages") or 1))
+    base = spec["official_url"]
+    return [urljoin(base, rule["page_url"].format(n=n)) for n in range(2, min(total, cap) + 1)], total
 
 
 def judge_read(row_count: int, last_good: Optional[int], spec: Dict) -> Tuple[bool, str]:
@@ -250,4 +304,8 @@ def validate_spec(spec: Dict) -> List[str]:
         problems.append("organiser from group_label needs a group rule")
     if urlsplit(str(spec.get("official_url") or "")).scheme != "https":
         problems.append("official_url must be https")
+    pagination = spec.get("pagination")
+    if pagination is not None and not (isinstance(pagination, dict) and "{n}" in str(pagination.get("page_url"))
+                                       and pagination.get("count_regex")):
+        problems.append("pagination needs page_url with {n} and count_regex")
     return problems

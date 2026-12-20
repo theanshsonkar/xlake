@@ -41,6 +41,7 @@ from core.opportunity_text import (  # noqa: F401 - re-exported for existing cal
     closing_from_opening_quote,
     detect_applicant_windows,
     detect_deadline_pattern,
+    numeric_date_order,
     detect_deadline_varies,
     detect_next_opening,
     detect_opens_pattern,
@@ -1012,6 +1013,8 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     if not text.strip():
         return None, _observation(seed, checked, "failed", "empty or unparsable official response")
     today = checked_at.date()
+    # How this page writes "05/04/2027": its own unambiguous dates, else its host's national convention.
+    order = numeric_date_order(final_url or seed["official_url"], text)
     structured = enrich.parse_structured(html, final_url or seed["official_url"])
     name, org = seed.get("programme_name"), seed.get("organizer")
     best_apply = enrich.find_application_link(links, seed["official_url"], final_url, name=name, org=org)
@@ -1023,7 +1026,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     formal = any(token in text.lower() for token in FORMAL_PROGRAMME_TOKENS)
     # A date whose quote is neither evidence nor names an applicant action ("received by
     # May 1.", cut from an institution-partner FAQ) cannot show whose date it is.
-    windows = [w for w in detect_applicant_windows(text, today) if not _vacancy_window(text, w)
+    windows = [w for w in detect_applicant_windows(text, today, order=order) if not _vacancy_window(text, w)
                and (is_quality_evidence(w["quote"]) or _APPLY_WORD.search(str(w["quote"])))]
     structured_deadline = structured.get("deadline")
     if structured_deadline:
@@ -1054,7 +1057,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
         deadline_quote = _quote_with(text, APPLICANT_DEADLINE_TOKENS, deadline_cues=True)
         if deadline_quote:
             quote_position = text.casefold().find(deadline_quote.casefold())
-            deadline = parse_dates(deadline_quote, _year_near(text, quote_position, today), today)
+            deadline = parse_dates(deadline_quote, _year_near(text, quote_position, today), today, order=order)
             if deadline and deadline[0]["end"] < today:
                 status, windows = "closed", [{"start": deadline[0]["start"], "end": deadline[0]["end"], "quote": deadline_quote, "date_quote": deadline[0]["quote"], "exact": True, "token": APPLICANT_DEADLINE_TOKENS[0], "basis": "applicant_deadline"}]
     if status == "closed":
@@ -1218,7 +1221,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
                 # One date that the quote calls the deadline is an opening too only when the
                 # quote labels it as one ("When do applications open? ... The deadline is 20
                 # January 2027" states no opening date).
-                if not official_opening_quote(opening_quote, parsed_date):
+                if not official_opening_quote(opening_quote, parsed_date, order):
                     record["opening_date"] = None
     international = _quote_with(text, ("worldwide", "international"), 3)
     if international:
@@ -1234,11 +1237,11 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     deadline_pattern = detect_deadline_pattern(text, seed["official_url"])
     if deadline_pattern:
         record["deadline_pattern"] = deadline_pattern
-    opening = official_opening_quote((evidence.get("opening_date") or {}).get("quote"), record.get("opening_date"))
+    opening = official_opening_quote((evidence.get("opening_date") or {}).get("quote"), record.get("opening_date"), order)
     record["opens_quote_dated"] = bool(opening) and seed.get("programme_id") not in opening_date_holds()
     if opening:
         evidence["opening_date"] = {"quote": opening, "url": seed["official_url"]}
-        closing = closing_from_opening_quote(opening, record.get("opening_date"))
+        closing = closing_from_opening_quote(opening, record.get("opening_date"), order)
         if closing and (not record.get("deadline") or str(record["deadline"])[:10] <= str(record["opening_date"])[:10]):
             record["deadline"] = closing
             evidence["deadline"] = {"quote": opening, "url": seed["official_url"]}
@@ -2027,7 +2030,8 @@ def _dates_from_verified_quote(row: Dict, verification: Dict, status: Optional[s
     current = row.get("deadline")
     if isinstance(current, str) and current[:10] >= today.isoformat():
         return status
-    window = next((w for w in detect_applicant_windows(quote, today) if w.get("deadline_cue")), None)
+    order = numeric_date_order(url, quote)
+    window = next((w for w in detect_applicant_windows(quote, today, order=order) if w.get("deadline_cue")), None)
     if window is None:
         return status
     row_evidence = row.setdefault("official_evidence", {})
@@ -2046,7 +2050,7 @@ def _dates_from_verified_quote(row: Dict, verification: Dict, status: Optional[s
     row_evidence["deadline"] = {"quote": quote, "url": url}
     if window.get("opening_paired"):
         row["opening_date"] = window["start"].isoformat()
-        opening = official_opening_quote(quote, row["opening_date"])
+        opening = official_opening_quote(quote, row["opening_date"], order)
         row["opens_quote_dated"] = bool(opening)
         row_evidence["opening_date"] = {"quote": opening or quote, "url": url}
     derived = classify_status(quote, [window], today, True, None)
@@ -3580,14 +3584,16 @@ def _closed_hop_record(seed: Dict, observation: Dict, checked_at: datetime, hop_
     evidence = observation.get("official_evidence") or {}
     deadline_evidence = evidence.get("deadline") or {}
     deadline_quote = deadline_evidence.get("quote")
-    parsed_deadline = parse_dates(deadline_quote or "", checked_at.date())
+    order = numeric_date_order(hop_url, " ".join(str((evidence.get(k) or {}).get("quote") or "")
+                                                 for k in ("deadline", "application_window")))
+    parsed_deadline = parse_dates(deadline_quote or "", checked_at.date(), order=order)
     if not parsed_deadline:
         return None
     record = _base(seed, checked_at.isoformat(timespec="seconds"), _rewrite_hop_evidence(evidence, hop_url), config)
     record["programme_status"] = "closed"
     record["deadline"] = parsed_deadline[-1]["end"].isoformat()
     window_evidence = evidence.get("application_window") or {}
-    parsed_window = parse_dates(window_evidence.get("quote", ""), checked_at.date())
+    parsed_window = parse_dates(window_evidence.get("quote", ""), checked_at.date(), order=order)
     if parsed_window:
         record["opening_date"] = parsed_window[0]["start"].isoformat()
     lifecycle.initial(record, lifecycle.CLOSED)

@@ -159,13 +159,15 @@ def _opening(row: Dict) -> Optional[date]:
         d = date.fromisoformat(v[:10])
     except ValueError:
         return None
-    from categories.programme_core import official_opening_quote, opening_date_holds
+    from categories.programme_core import numeric_date_order, official_opening_quote, opening_date_holds
     if row.get("programme_id") in opening_date_holds():
         return None
     dated = row.get("opens_quote_dated")
-    q = ((row.get("official_evidence") or {}).get("opening_date") or {}).get("quote")
+    item = (row.get("official_evidence") or {}).get("opening_date") or {}
+    q = item.get("quote")
     if dated is None or (dated and q):
-        dated = bool(official_opening_quote(q, d.isoformat()))  # today's rule, not the flag's
+        order = numeric_date_order(item.get("url") or row.get("official_url") or row.get("url"), q)
+        dated = bool(official_opening_quote(q, d.isoformat(), order))  # today's rule, not the flag's
     return d if dated else None
 
 

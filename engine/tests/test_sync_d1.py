@@ -247,6 +247,45 @@ class RowHashTest(unittest.TestCase):
         self.assertNotIn("audience", sync_d1.TOUCH_COLUMNS)
         self.assertNotIn("audience", ex.FTS_TOPIC_COLUMNS)
 
+    def test_scope_is_an_added_column_and_hashes_only_when_set(self):
+        self.assertIn("scope", ex.ADDED_COLUMNS)
+        self.assertIn("scope", ex.COLUMNS)
+        self.assertIn("scope TEXT", ex.TABLE_SCHEMA)
+        self.assertNotIn("scope", sync_d1.TOUCH_COLUMNS)
+        self.assertNotIn("scope", ex.FTS_TOPIC_COLUMNS)
+        rec = {c: None for c in ex.COLUMNS}
+        a = sync_d1.rec_hash(rec)  # every row without an institution scope: NULL, no rewrite
+        self.assertNotEqual(sync_d1.rec_hash(dict(rec, scope="institution_students")), a)
+        self.assertNotEqual(sync_d1.rec_hash(dict(rec, scope="institution_students")),
+                            sync_d1.rec_hash(dict(rec, scope="institution_entrants")))
+
+
+class ScopeColumnTest(unittest.TestCase):
+    """``scope`` (2026-12-20): an institution scope on a programme row, NULL on every other row."""
+    PROG = {"record_type": "programme", "category": "scholarship", "programme_id": "s1",
+            "programme_name": "Smith Scholarship", "organizer": "Example University",
+            "official_url": "https://example.edu/s1", "programme_status": "open", "lifecycle": "open",
+            "last_checked_at": "2026-12-20T10:00:00+00:00"}
+
+    def test_institution_scopes_are_exported(self):
+        for value in ("institution_students", "institution_entrants"):
+            self.assertEqual(ex.scope_of(dict(self.PROG, scope=value)), value)
+
+    def test_open_missing_or_unknown_scope_is_null(self):
+        for extra in ({}, {"scope": "open"}, {"scope": "members"}, {"scope": None}):
+            self.assertIsNone(ex.scope_of(dict(self.PROG, **extra)))
+
+    def test_only_programme_rows_carry_it(self):
+        for rtype in ("hackathon", "contribution"):
+            self.assertIsNone(ex.scope_of({"record_type": rtype, "scope": "institution_students"}))
+        self.assertIsNone(ex.scope_of({"title": "SWE", "scope": "institution_students"}))  # a job posting
+
+    def test_to_record_carries_scope(self):
+        rec = ex.to_record(dict(self.PROG, scope="institution_students"))
+        self.assertIsNotNone(rec)
+        self.assertEqual(rec["scope"], "institution_students")
+        self.assertIsNone(ex.to_record(dict(self.PROG))["scope"])
+
 
 class SyncD1Test(unittest.TestCase):
     def setUp(self):

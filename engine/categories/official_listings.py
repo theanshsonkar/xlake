@@ -23,6 +23,15 @@ Truth rules:
 The last good read is read from the lake: rows stamped with the listing's latest
 ``listing_read_at``.
 
+A listing spread over pages (``pagination``, ``core.listing_reader.page_urls``) is read page by page with the
+same fetch; any page that fails makes the whole read failed. A list with more pages than ``max_pages`` is read in
+part: its rows are recorded, but nothing the unread pages might show is withdrawn (``ListingRead.complete``).
+
+University scholarship portals (``core.university_portals``, owner 2026-12-20) are listings too: each confirmed
+portal in ``data/university_portals.json`` becomes a spec of its platform's rules. Their rows carry
+``source_mechanism`` ``university_portal`` (the provenance the official-first rule reads), the university as
+organiser, the award amount as stated and ``scope`` (the university's own students or entrants).
+
 A hand-verification record that describes a listing's scheme (``linked_row``: its
 ``listing_programme_id``, else the same listing page and the same normalised scheme name,
 exactly one row) is applied to the listing's row, never to a row of its own; which evidence
@@ -39,7 +48,7 @@ from datetime import datetime, timedelta
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urlsplit
 
-from core import aggregators, date_source, lifecycle, listing_reader
+from core import aggregators, date_source, lifecycle, listing_reader, university_portals
 
 LISTINGS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                              "data", "official_listings.json")
@@ -64,7 +73,14 @@ def load_specs(category: Optional[str] = None, path: str = LISTINGS_PATH) -> Tup
         if problems:
             raise ValueError("listing {}: {}".format(spec.get("listing_id"), "; ".join(problems)))
         seen.add(spec["listing_id"])
-    return tuple(s for s in specs if category in (None, s["category"]))
+    own = tuple(s for s in specs if category in (None, s["category"]))
+    portals = university_portals.listing_specs(category or "scholarship")
+    for spec in portals:
+        problems = listing_reader.validate_spec(spec)
+        if spec["listing_id"] in seen or problems:
+            raise ValueError("portal listing {}: {}".format(spec["listing_id"], "; ".join(problems) or "duplicate"))
+        seen.add(spec["listing_id"])
+    return own + portals
 
 
 def owned(row: Dict) -> bool:
@@ -118,19 +134,30 @@ def row_record(spec: Dict, row: Dict, programme_id: str, checked_at: datetime, c
     checked = checked_at.isoformat(timespec="seconds")
     today = checked_at.date()
     listing_url = spec["official_url"]
+    page_url = row.get("page_url") or listing_url  # the list page that showed this row
     official_url = official_link(spec, row.get("scheme_url")) or listing_url
     organiser = row.get("organiser") or spec["organiser"]
+    portal = spec.get("university_portal")
     seed = {"source_id": spec["listing_id"], "programme_id": programme_id, "programme_name": row["name"],
             "organizer": organiser, "official_url": official_url, "region_hint": spec.get("region_hint"),
             "source_kind": "official"}
 
     def ev(quote):
-        return {"quote": quote, "url": listing_url}
-    evidence = {"programme_name": ev(row["name_quote"]), "organizer": ev(organiser),
-                "official_page": ev(row["text"]), "official_url": {"quote": official_url, "url": listing_url}}
+        return {"quote": quote, "url": page_url}
+    organiser_ev = ({"quote": spec["organiser_quote"], "url": spec["organiser_url"]}
+                    if spec.get("organiser_quote") and spec.get("organiser_url") else ev(organiser))
+    evidence = {"programme_name": ev(row["name_quote"]), "organizer": organiser_ev,
+                "official_page": ev(row["text"]), "official_url": {"quote": official_url, "url": page_url}}
     record = core._base(seed, checked, evidence, config)
     record.update({"listing_id": spec["listing_id"], "listing_url": listing_url, "listing_read_at": checked,
-                   "source_mechanism": "official_listing", date_source.FIELD: date_source.LISTING})
+                   "source_mechanism": university_portals.SOURCE_MECHANISM if portal else "official_listing",
+                   date_source.FIELD: date_source.LISTING})
+    if portal:
+        record["scope"] = university_portals.award_scope(row["name"], row.get("text", ""))
+        amount = row.get("amount") or ""
+        if re.search(r"\d", amount):  # an amount as stated ("$1,000.00"); "Varies" states none
+            record["funding"] = amount
+            evidence["funding"] = ev(amount)
     if row.get("guidelines_url"):
         record["guidelines_url"] = row["guidelines_url"]
     if row.get("opens"):
@@ -216,6 +243,9 @@ class ListingRead:
     reason: str = ""
     rows: int = 0
     last_good: int = 0
+    pages: int = 0  # list pages read
+    page_count: int = 0  # pages the list states (more than ``pages``: a read in part)
+    complete: bool = True  # every page of the list was read: only then are missing rows withdrawn
     ids: List[str] = field(default_factory=list)
     counts: Dict[str, int] = field(default_factory=dict)
 
@@ -274,9 +304,7 @@ def read_listings(specs: Iterable[Dict], config, fetch: Callable, checked_at: da
             run.reads.append(read)
             continue
         try:
-            fetched = fetch(spec["official_url"])
-            html = fetched[0] if isinstance(fetched, tuple) else fetched
-            rows = listing_reader.parse_listing(html or "", spec, today=checked_at.date())
+            rows = _read_pages(spec, fetch, checked_at, read)
         except Exception as exc:  # noqa: BLE001 - a failed read changes nothing
             bucket = core._fetch_failure_bucket("{}: {}".format(type(exc).__name__, exc))
             read.outcome = "blocked" if bucket in core.BLOCKED_READS else "failed"
@@ -298,6 +326,24 @@ def read_listings(specs: Iterable[Dict], config, fetch: Callable, checked_at: da
     return run
 
 
+def _read_pages(spec: Dict, fetch: Callable, checked_at: datetime, read: ListingRead) -> List[Dict]:
+    """Every row of the listing's pages (``max_pages`` at most). Raises when any page fails."""
+    def one(url):
+        fetched = fetch(url)
+        html = fetched[0] if isinstance(fetched, tuple) else fetched
+        rows = listing_reader.parse_listing(html or "", spec, today=checked_at.date())
+        for row in rows:
+            row["page_url"] = url
+        return html or "", rows
+    html, rows = one(spec["official_url"])
+    more, read.page_count = listing_reader.page_urls(html, spec)
+    for url in more:
+        rows.extend(one(url)[1])
+    read.pages = 1 + len(more)
+    read.complete = read.pages >= read.page_count
+    return rows
+
+
 def settle(merged: List[Dict], run: ListingRun, now: str) -> Dict[str, int]:
     """After ``merge_programmes``: bookkeeping only the listing can do for its rows.
     Good read: refresh last_checked_at, clear read_blocked, un-hide a row that is back,
@@ -316,6 +362,8 @@ def settle(merged: List[Dict], run: ListingRun, now: str) -> Dict[str, int]:
         if read.outcome != "ok":
             continue
         seen = set(read.ids)
+        if not read.complete:  # pages left unread may still show a row: refresh what was seen, withdraw nothing
+            rows = [r for r in rows if r.get("programme_id") in seen]
         for row in rows:
             if row.get("programme_id") in seen:
                 core._refresh_last_checked_at(row, now)
@@ -334,6 +382,7 @@ def settle(merged: List[Dict], run: ListingRun, now: str) -> Dict[str, int]:
 
 def log_line(category: str, read: ListingRead) -> str:
     counts = " ".join("{}={}".format(k, read.counts[k]) for k in sorted(read.counts))
-    return "official_listing category={} listing={} outcome={} reason={} rows={} last_good={}{}".format(
-        category, read.listing_id, read.outcome, read.reason or "-", read.rows, read.last_good,
+    pages = " pages={}/{}".format(read.pages, read.page_count) if read.page_count > 1 else ""
+    return "official_listing category={} listing={} outcome={} reason={} rows={} last_good={}{}{}".format(
+        category, read.listing_id, read.outcome, read.reason or "-", read.rows, read.last_good, pages,
         (" " + counts) if counts else "")

@@ -34,7 +34,7 @@ from core import (board_access, dedupe, filters, front_replace, jobmeta, lifecyc
                   quality, read_scope, retire, shards, tiering)
 from core.paths import (
     DATA_ROOT, FRONT_READS_PATH, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH,
-    TWINS_DIR,
+    PROGRAMME_TWINS_DIR, TWINS_DIR,
 )
 from adapters.boards import (DETAIL_PLATFORMS, board_lane, is_deferred, list_board,
                              posting_detail, refinish_meta, wants_detail)
@@ -386,8 +386,9 @@ def _merge_store(path: str, rows: List[Dict],
     quality.annotate(job_rows, cap=COMPANY_CAP)
     if mark_dups:
         dstats = dedupe.mark_duplicates(job_rows, peers=peers)
-        print("   duplicates marked: {} (twins on other shards' boards: {} of {} peer rows)".format(
-            dstats["total"], dstats.get("by_peer", 0), len(peers)))
+        print("   duplicates marked: {} (twins on other shards' boards: {} of {} peer rows; "
+              "postings of served programmes: {})".format(
+                  dstats["total"], dstats.get("by_peer", 0), len(peers), dstats.get("by_programme", 0)))
     out = job_rows + passthrough
 
     os.makedirs(DATA, exist_ok=True)
@@ -486,6 +487,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
                         for e in full_registry if e.get("company_domain")}
     # Served rows of the other job shards that carry a requisition (core.dedupe twins).
     peers = dedupe.load_peers(TWINS_DIR, shard) if shard else []
+    # Served programmes of the category shards (core.dedupe programme twins): a job posting of one is hidden.
+    peers += dedupe.load_peers(PROGRAMME_TWINS_DIR, None)
     # Reads of employer career sites published by the other shards (core.front_replace).
     front_reads = front_replace.by_board(front_replace.load(TWINS_DIR, shard)) if shard else {}
     # Reads of this shard's own career-site fronts, published for the other shards.

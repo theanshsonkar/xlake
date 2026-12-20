@@ -41,6 +41,13 @@ state the day is never cleared. A parsed deadline with no evidence quote at all
 (deadline, status or window) is cleared the same way (why ``no_evidence``): every
 served fact needs one.
 
+A stored date read from an ambiguous slash date in the wrong order ("Applications close: 05/04/2027" on
+an .ac.uk page stored as 4 May) is corrected (``reordered``) when the row's page order
+(``opportunity_text.numeric_date_order`` of its evidence URL and quote: the quote's own unambiguous
+slash dates, else the host's national convention) reads the same date text as another day: the
+digits are the page's, only their order was wrong, so this correction may move the date later. A
+page whose order is unknown (a .com or .org quote with no unambiguous date) is left as it is.
+
 The cycle entry the rolled deadline added to ``cycles`` is removed (it was never a
 real cycle). The row keeps what it was in ``date_rejudged`` {at, read_on, was}.
 """
@@ -50,12 +57,13 @@ from datetime import date, datetime
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from core import aggregators, lifecycle
-from core.opportunity_text import detect_applicant_windows, detect_stated_opening, unbacked_deadline
+from core.opportunity_text import (MONTH_FIRST, ORDER_UNKNOWN, detect_applicant_windows, detect_stated_opening,
+                                   numeric_date_order, unbacked_deadline)
 
 INFERRED_BASIS = "applicant_deadline_inferred_year"
 PARSED_MECHANISM = "official_html"
 EXAMPLES = 10
-OUTCOMES = ("changed", "unchanged", "unparsed", "page_year", "later", "not_deadline")
+OUTCOMES = ("changed", "reordered", "unchanged", "unparsed", "page_year", "later", "not_deadline")
 UNBACKED_REASON = "deadline_unbacked"
 _SKIPS = ("not_parsed", "verified", "listing", "closed", "no_quote", "no_read_date")
 
@@ -83,6 +91,14 @@ def _quote(row: Dict) -> str:
     return str(item.get("quote") or "").strip() if isinstance(item, dict) else ""
 
 
+def date_order(row: Dict, quote: str) -> str:
+    """How the row's deadline quote writes ambiguous slash dates (``numeric_date_order`` of the quote's
+    evidence URL, else the row's official page)."""
+    item = (row.get("official_evidence") or {}).get("deadline")
+    url = (item.get("url") if isinstance(item, dict) else None) or row.get("official_url") or row.get("url")
+    return numeric_date_order(url, quote)
+
+
 def _has_evidence(row: Dict) -> bool:
     """Any quote that may back the row's dates (deadline, status or window evidence)."""
     evidence = row.get("official_evidence") or {}
@@ -108,12 +124,13 @@ def skip_reason(row: Dict) -> Optional[str]:
 
 
 def _window(quote: str, read: date, deadline: date, opening: Optional[date],
-            page_year: Optional[int] = None) -> Optional[Tuple[date, date]]:
+            page_year: Optional[int] = None, order: str = MONTH_FIRST, full: bool = False):
     """(start, end) of the one window ``quote`` gives (read on ``read``) whose month/day
-    are the stored deadline's (and opening's, for a window with an opening), else None."""
+    are the stored deadline's (and opening's, for a window with an opening), else None
+    (``full``: that window itself)."""
     has_opening = opening is not None and opening != deadline
-    found = set()
-    for w in detect_applicant_windows(quote, read, page_year):
+    found = {}
+    for w in detect_applicant_windows(quote, read, page_year, order):
         if w.get("opening_only"):
             continue
         start, end = w["start"], w["end"]
@@ -121,8 +138,28 @@ def _window(quote: str, read: date, deadline: date, opening: Optional[date],
             continue
         if has_opening and (start.month, start.day) != (opening.month, opening.day):
             continue
-        found.add((start, end))
-    return found.pop() if len(found) == 1 else None
+        found[(start, end)] = w
+    if len(found) != 1:
+        return None
+    key, w = found.popitem()
+    return w if full else key
+
+
+def _reordered(quote: str, read: date, deadline: date, opening: Optional[date],
+               order: str) -> Optional[Tuple[date, date]]:
+    """The window the quote gives in the page's day-first ``order`` for the same date text that, read
+    month first, gives the stored dates; None when the order is not day-first or the dates agree."""
+    if order == MONTH_FIRST or order == ORDER_UNKNOWN:
+        return None
+    old = _window(quote, read, deadline, opening, order=MONTH_FIRST, full=True)
+    if not old:
+        return None
+    for w in detect_applicant_windows(quote, read, None, order):
+        if w.get("opening_only") or (w.get("date_quote"), w.get("quote")) != (old.get("date_quote"), old.get("quote")):
+            continue
+        new = (w["start"], w["end"])
+        return new if new != (old["start"], old["end"]) else None
+    return None
 
 
 def judge(row: Dict) -> Tuple[str, Optional[Tuple[date, date]]]:
@@ -132,11 +169,15 @@ def judge(row: Dict) -> Tuple[str, Optional[Tuple[date, date]]]:
     if not quote:
         return "not_deadline", None  # no quote at all backs the stored date
     stored = (opening if opening and opening != deadline else deadline, deadline)
-    current = _window(quote, read, deadline, opening)
+    order = date_order(row, quote)
+    current = _window(quote, read, deadline, opening, order=order)
     if current is None:
-        found = [w for w in detect_applicant_windows(quote, read) if not w.get("opening_only")]
+        swapped = _reordered(quote, read, deadline, opening, order)
+        if swapped:
+            return "reordered", swapped
+        found = [w for w in detect_applicant_windows(quote, read, None, order) if not w.get("opening_only")]
         if any((w["end"].month, w["end"].day) == (deadline.month, deadline.day) for w in found) \
-                or not unbacked_deadline(quote, deadline, read):
+                or not unbacked_deadline(quote, deadline, read, order):
             return "unparsed", None
         cued = {(w["start"], w["end"]) for w in found if w.get("deadline_cue")}
         if len(cued) == 1 and next(iter(cued))[1] < deadline:
@@ -146,7 +187,8 @@ def judge(row: Dict) -> Tuple[str, Optional[Tuple[date, date]]]:
         return "not_deadline", None
     if current == stored:
         return "unchanged", None
-    if row.get("deadline_basis") != INFERRED_BASIS and _window(quote, read, deadline, opening, deadline.year) == stored:
+    if row.get("deadline_basis") != INFERRED_BASIS and _window(quote, read, deadline, opening, deadline.year,
+                                                               order) == stored:
         return "page_year", None
     if current[1] >= deadline:
         return "later", None
@@ -174,7 +216,8 @@ def _clear(row: Dict, read: date, now: str) -> Dict:
     """A deadline its own quote no longer backs: cleared, the row needs confirmation."""
     was = {k: row.get(k) for k in ("deadline", "opening_date", "programme_status")}
     old_deadline = str(row["deadline"])[:10]
-    why = unbacked_deadline(_quote(row), _iso(row["deadline"]), read) if _quote(row) else "no_evidence"
+    quote = _quote(row)
+    why = unbacked_deadline(quote, _iso(row["deadline"]), read, date_order(row, quote)) if quote else "no_evidence"
     row["deadline"] = None
     row["opening_date"] = None
     row["programme_status"] = None
@@ -206,7 +249,7 @@ def rejudge_dates(rows: Iterable[Dict], today: date, now: str) -> Dict:
                     str(row.get("programme_name") or row.get("title") or "")[:60], was["deadline"],
                     row["date_rejudged"]["why"], row["date_rejudged"]["read_on"], _quote(row)[:120]))
             continue
-        if outcome != "changed":
+        if outcome not in ("changed", "reordered"):
             continue
         was = _apply(row, new, read_date(row), now)
         if new[1] < today:
@@ -382,9 +425,10 @@ def last_summary_line(category: str, stats: Dict) -> str:
 
 def summary_line(category: str, stats: Dict) -> str:
     """``rejudge_dates category=… checked= changed= closed= unchanged= …`` plus examples."""
-    head = "rejudge_dates category={} checked={} changed={} closed={} not_deadline={} unchanged={} page_year={} unparsed={} later={}".format(
-        category, stats["checked"], stats["changed"], stats["closed"], stats["not_deadline"], stats["unchanged"],
-        stats["page_year"], stats["unparsed"], stats["later"])
+    head = ("rejudge_dates category={} checked={} changed={} reordered={} closed={} not_deadline={} unchanged={} "
+            "page_year={} unparsed={} later={}").format(
+        category, stats["checked"], stats["changed"], stats["reordered"], stats["closed"], stats["not_deadline"],
+        stats["unchanged"], stats["page_year"], stats["unparsed"], stats["later"])
     skipped = " ".join("{}={}".format(k, stats["skipped"][k]) for k in _SKIPS if stats["skipped"].get(k))
     return "\n".join([head + (" skipped: " + skipped if skipped else "")] + stats["examples"])
 

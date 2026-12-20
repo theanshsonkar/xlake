@@ -14,7 +14,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, lifecycle, tech_field  # noqa: E402
+from core import aggregators, audience, lifecycle, tech_field  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from categories.programme_enrich import is_placeholder  # noqa: E402
 from pipeline.rowshape import scrub, to_standard  # noqa: E402
@@ -35,7 +35,8 @@ TABLE_SCHEMA = """CREATE TABLE IF NOT EXISTS opportunities (
   topics TEXT,
   tech INTEGER,
   last_confirmed TEXT, recheck_reason TEXT,
-  audience TEXT, experience_required TEXT
+  audience TEXT, experience_required TEXT,
+  scope TEXT
 );
 CREATE INDEX IF NOT EXISTS ix_deadline_checked ON opportunities(deadline, last_checked DESC);
 CREATE INDEX IF NOT EXISTS ix_opens_coalesce ON opportunities(COALESCE(expected_opens, opens));
@@ -121,6 +122,7 @@ COLUMNS = (
     "duration", "cost_to_apply", "proof_quote", "proof_url", "proof_kind",
     "first_seen", "last_checked", "family", "city", "topics", "tech",
     "last_confirmed", "recheck_reason", "audience", "experience_required",
+    "scope",
 )
 # Columns added after the first D1 schema (role facts of jobs and internships,
 # core.roles; ``topics`` of programme rows): sync_d1 adds them to an existing table, and
@@ -140,8 +142,13 @@ COLUMNS = (
 # with the audience rules (2026-12-19). Both are set on programme and hackathon rows only
 # (like ``tech``); neither is indexed or searched, so a rewrite of a row for them costs one
 # row written, and only programme rows are rewritten (once; jobs and internships keep NULL).
+# ``scope`` (owner decision 2026-12-20): ``core.audience.INSTITUTION_SCOPES`` on a programme
+# limited to one university's own current or incoming students (``core.university_portals``,
+# university award databases), NULL on every other row (``scope_of``). Readers label such a row
+# and rank it after programmes open to everyone. Unindexed and unsearched; only rows that carry
+# an institution scope are rewritten (once).
 ADDED_COLUMNS = ("family", "city", "topics", "tech", "last_confirmed", "recheck_reason",
-                 "audience", "experience_required")
+                 "audience", "experience_required", "scope")
 # SQL type of an added column (sync_d1.add_columns); TEXT when not named.
 ADDED_COLUMN_TYPES = {"tech": "INTEGER"}
 # Record types whose rows carry ``tech`` (publish_supabase.record_type).
@@ -178,6 +185,7 @@ def to_record(row: dict) -> Optional[Dict[str, Any]]:
         "first_seen": row.get("first_seen"),
         "topics": topics_text(row, s) if _TYPE_DB.get(s.get("type") or "") in TOPIC_DBS else None,
         "tech": tech_of(row, s),
+        "scope": scope_of(row),
     })
     return {k: rec.get(k) for k in COLUMNS}
 
@@ -187,6 +195,16 @@ def tech_of(row: dict, std: Dict[str, Any]) -> Optional[int]:
     if ps.record_type(row) not in TECH_RECORD_TYPES:
         return None
     return 1 if tech_field.row_tech(row, std) else 0
+
+
+def scope_of(row: dict) -> Optional[str]:
+    """The served ``scope`` of a programme row limited to one institution's own students
+    (``core.audience.INSTITUTION_SCOPES``); None for every other row (open programmes, postings,
+    hackathons, contributions), so a row without one keeps its hash."""
+    if ps.record_type(row) != "programme":
+        return None
+    value = audience.scope_of(row)
+    return value if value in audience.INSTITUTION_SCOPES else None
 
 
 def topics_text(row: dict, std: Dict[str, Any]) -> Optional[str]:

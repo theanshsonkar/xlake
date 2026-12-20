@@ -19,7 +19,7 @@ from pipeline import coverage  # noqa: E402
 
 FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "listings")
 NOW = datetime(2026, 12, 7, 12, tzinfo=timezone.utc)
-SPECS = {s["listing_id"]: s for s in OL.load_specs("scholarship")}
+SPECS = {s["listing_id"]: s for s in OL.load_specs("scholarship") if not s.get("university_portal")}  # portals: test_university_portals
 FIXTURE_OF = {"nsp-central-sector": "nsp_central.html", "nsp-centrally-sponsored": "nsp_sponsored.html",
               "nsp-state": "nsp_state.html"}
 

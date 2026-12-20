@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 
 from categories import programme_enrich
 from categories.programme_enrich import clean_location, is_placeholder
-from core.opportunity_text import quote_has_date
+from core.opportunity_text import numeric_date_order, quote_has_date
 from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality
 from pipeline import publish_supabase as ps
 
@@ -99,15 +99,16 @@ def _dated_opens(row: dict):
     opens = to_date(row.get("opening_date"))
     if not opens:
         return None
-    from categories.programme_core import official_opening_quote, opening_date_holds
+    from categories.programme_core import numeric_date_order, official_opening_quote, opening_date_holds
     if row.get("programme_id") in opening_date_holds():
         return None
     dated = row.get("opens_quote_dated")
-    q = ((row.get("official_evidence") or {}).get("opening_date") or {}).get("quote")
+    item = (row.get("official_evidence") or {}).get("opening_date") or {}
+    q = item.get("quote")
     if dated is None or (dated and q):
         # The stored quote is judged with today's rule: a flag set under an older rule
         # ("By Google Open Source, Mar 16, 2026" read as an opening) does not outlive it.
-        dated = bool(official_opening_quote(q, opens))
+        dated = bool(official_opening_quote(q, opens, numeric_date_order(item.get("url") or page_url(row), q)))
     return opens if dated else None
 
 
@@ -377,7 +378,7 @@ def _evidence_proof(row: dict, url: Optional[str], apply_url: Optional[str] = No
                   and not (apply_url and k in _APPLY_EVIDENCE and item.get("url") not in served)]
         for day in (d for d in dates if d):
             for key, item in usable:
-                if quote_has_date(item["quote"], day):
+                if quote_has_date(item["quote"], day, numeric_date_order(item.get("url") or url, item["quote"])):
                     return {"quote": scrub(item["quote"]), "url": item.get("url") or url}
         for key, item in ordered:
             if apply_url and key in _APPLY_EVIDENCE and isinstance(item, dict) and item.get("url") not in served:
@@ -678,8 +679,7 @@ def to_standard(row: dict) -> Dict[str, Any]:
     out["level"] = []
     out["proof"] = {"quote": None, "url": None}
     out.update(part)
-    out["url"], out["apply_url"] = aggregators.official_first(out["url"], out["apply_url"],
-                                                              aggregators.row_links(row))
+    out["url"], out["apply_url"] = aggregators.row_official_first(row, out["url"], out["apply_url"])
     link = row.get("official_link") if isinstance(row.get("official_link"), dict) else {}
     if (link.get("outcome") == "confirmed" and link.get("url") == out["url"] and scrub(link.get("quote"))
             and (not out["proof"].get("quote") or aggregators.is_aggregator_url(out["proof"].get("url")))):

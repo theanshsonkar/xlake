@@ -337,7 +337,8 @@ def map_row(r: dict) -> dict:
     for k in ("official_url", "application_url"):  # official-first: aggregator links are discovery only
         if aggregators.is_aggregator_url(extra.get(k)):
             del extra[k]
-    if aggregators.is_platform_url(extra.get("official_url")):  # a platform is an apply link only
+    if (aggregators.is_platform_url(extra.get("official_url"))  # a platform is an apply link only
+            and not aggregators.is_official_link(r, extra.get("official_url"))):
         del extra["official_url"]
     if t in JOB_TYPES and not extra.get("logo_url"):
         logo = jobmeta.favicon_logo(extra.get("company_domain"))
@@ -374,9 +375,8 @@ def map_row(r: dict) -> dict:
         "company": _display_company(r),
         "location": location,
         "location_bucket": r.get("location_bucket"),
-        "url": aggregators.official_first(
-            _first(r.get("url"), r.get("official_url"), r.get("application_url")), None,
-            aggregators.row_links(r))[0],
+        "url": aggregators.row_official_first(
+            r, _first(r.get("url"), r.get("official_url"), r.get("application_url")), None)[0],
         "is_live": columns.is_live,
         "surfaced": bool(r.get("surfaced", True)),
         "is_internship": bool(r.get("is_internship", False)),

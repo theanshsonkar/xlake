@@ -241,6 +241,9 @@ jobs:
         run: |
           aws s3 cp "data/lake/shards/$CAT.json" "s3://$AWS_S3_BUCKET/lake/shards/$CAT.json"
           aws s3 cp "data/lake/shards/$CAT.json" "s3://$AWS_S3_BUCKET/archive/shards/$CAT-$(date -u +%Y%m%dT%H%M%SZ).json"
+          # This category's served programmes, read by the job sweeps (engine core/dedupe programme twins).
+          # One writer: this category's run.
+          if [ -f "data/lake/programme_twins/$CAT.json" ]; then aws s3 cp "data/lake/programme_twins/$CAT.json" "s3://$AWS_S3_BUCKET/lake/programme_twins/$CAT.json"; fi
 
       # Supabase is the legacy projection: when it fails (it returns HTTP 500 at times), the
       # job still fails visibly, but D1 (the serving store) and the operational commit run

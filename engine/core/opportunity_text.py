@@ -301,18 +301,63 @@ def _range_start(start: date, end: date) -> date:
     return start
 
 
+# --------------------------------------------------------------------------- #
+# Numeric date order: is "05/04/2027" 5 April (day first) or May 4 (month first)?
+# --------------------------------------------------------------------------- #
+DAY_FIRST, MONTH_FIRST, ORDER_UNKNOWN = "dmy", "mdy", "unknown"
+# Top-level domains whose sites write numeric dates day first (the national convention).
+DAY_FIRST_TLDS = frozenset((
+    "uk", "ie", "au", "nz", "in", "pk", "bd", "lk", "np", "sg", "my", "hk", "za", "ng", "ke", "gh", "ug", "tz",
+    "de", "fr", "es", "it", "nl", "be", "ch", "at", "pt", "se", "no", "dk", "fi", "is", "pl", "cz", "sk", "hu",
+    "ro", "bg", "gr", "hr", "si", "rs", "lt", "lv", "ee", "lu", "ru", "ua", "tr", "il", "eg", "ae", "sa", "qa",
+    "br", "ar", "cl", "co", "pe", "mx", "id", "vn", "th", "eu",
+))
+# Top-level domains of the United States, where numeric dates are written month first.
+MONTH_FIRST_TLDS = frozenset(("edu", "gov", "mil", "us"))
+_SLASH_DATE = re.compile(r"(?<![\d/.-])(\d{1,2})/(\d{1,2})/(?:20\d{2}|\d{2})(?![\d/-])")
+
+
+def text_date_order(text: Optional[str]) -> Optional[str]:
+    """The order the text's own slash dates prove: ``DAY_FIRST`` when one writes a first part above 12
+    ("22/02/2027") and none a second part above 12, ``MONTH_FIRST`` the other way round, else None."""
+    first = second = False
+    for m in _SLASH_DATE.finditer(text or ""):
+        first |= int(m.group(1)) > 12
+        second |= int(m.group(2)) > 12
+    return DAY_FIRST if first and not second else MONTH_FIRST if second and not first else None
+
+
+def numeric_date_order(url: Optional[str], text: Optional[str] = None) -> str:
+    """How an ambiguous slash date (both parts 12 or less) on this page is read, by evidence: the page's own
+    unambiguous slash dates (``text_date_order``), else its host's national convention (``DAY_FIRST_TLDS``:
+    .uk, .ac.uk, .au, .in, ...; ``MONTH_FIRST_TLDS``: .edu, .gov, .us), else ``ORDER_UNKNOWN`` (a .com,
+    .org or .ca page that proves nothing: the date is not read, as a wrong deadline is worse than none)."""
+    by_text = text_date_order(text)
+    if by_text:
+        return by_text
+    host = str(url or "").strip().lower()
+    host = re.sub(r"^[a-z][a-z0-9+.-]*://", "", host).split("/")[0].split("?")[0].split("#")[0].split(":")[0]
+    tld = host.rstrip(".").rsplit(".", 1)[-1] if "." in host else ""
+    return DAY_FIRST if tld in DAY_FIRST_TLDS else MONTH_FIRST if tld in MONTH_FIRST_TLDS else ORDER_UNKNOWN
+
+
 def parse_dates(text: str, nearby_year: NearbyYear = None, today: Optional[date] = None,
-                past_hint: Optional[bool] = None) -> List[Dict]:
+                past_hint: Optional[bool] = None, order: str = MONTH_FIRST) -> List[Dict]:
     """Parse supported dates/ranges into ``start``, ``end`` and exactness.
 
     Handles ``Jan 15, 2027``, ``15 January 2027``, ``January 15th``, ISO and
-    numeric dates (``1/15/2027`` US month-first, ``15.01.2027`` day-first).
+    numeric dates (``15.01.2027`` and ``15-01-2027`` day-first; a slash date with a part
+    above 12 or two equal parts is unambiguous; any other slash date is read in ``order``:
+    the page's ``numeric_date_order``, ``MONTH_FIRST`` by default; with ``ORDER_UNKNOWN``
+    the text's own slash dates decide, else the date is not read).
     A missing year is taken from ``nearby_year``, else (when ``today`` is given)
     inferred as the next occurrence, or the last one for past-tense text.
     """
     results: List[Dict] = []
     if past_hint is None:
         past_hint = bool(_PAST_HINT.search(text or ""))
+    if order == ORDER_UNKNOWN:
+        order = text_date_order(text) or ORDER_UNKNOWN
     range_re = re.compile(
         rf"\b(?P<sm>{MONTH_PATTERN})\s+(?P<sd>\d{{1,2}}){_ORD}\s*(?:[–—-]|\bto\b)\s*"
         rf"(?P<em>{MONTH_PATTERN})?\s*(?P<ed>\d{{1,2}}){_ORD}(?:,?\s*(?P<year>20\d{{2}}))?\b", re.I)
@@ -355,7 +400,14 @@ def parse_dates(text: str, nearby_year: NearbyYear = None, today: Optional[date]
         a, b = int(match.group("a")), int(match.group("b"))
         year = int(match.group("y"))
         year += 2000 if year < 100 else 0
-        month, day = (b, a) if (match.group("sep") in ".-" or a > 12) else (a, b)
+        if match.group("sep") in ".-" or a > 12:
+            month, day = b, a
+        elif b > 12 or a == b or order == MONTH_FIRST:
+            month, day = a, b
+        elif order == DAY_FIRST:
+            month, day = b, a
+        else:
+            continue  # "05/04/2027" with no evidence of the page's order: not read
         try:
             value = date(year, month, day)
         except ValueError:
@@ -460,7 +512,8 @@ def _deadline_cue_matches(sentence: str) -> List[Tuple[int, int, str]]:
             start = lowered.find(value, start + 1)
     return sorted(set(matches), key=lambda item: (item[0], -(item[1] - item[0])))
 
-def _closed_not_ahead(parsed: Dict, token: str, nearby_year: NearbyYear, today: Optional[date]) -> Dict:
+def _closed_not_ahead(parsed: Dict, token: str, nearby_year: NearbyYear, today: Optional[date],
+                      order: str = MONTH_FIRST) -> Dict:
     """"Applications closed on 2 December" read on 8 December: a deadline the cue itself
     says has closed is never after the read, even when the page names a later year
     nearby (a programme year: "Applications for the 2027 programme have closed").
@@ -468,19 +521,20 @@ def _closed_not_ahead(parsed: Dict, token: str, nearby_year: NearbyYear, today: 
     if (today is None or nearby_year is None or "closed" not in token.casefold()
             or parsed["end"] <= today or re.search(r"\b20\d{2}\b", parsed["quote"])):
         return parsed
-    redo = parse_dates(parsed["quote"], None, today, True)
+    redo = parse_dates(parsed["quote"], None, today, True, order)
     if len(redo) != 1:
         return parsed
     return dict(parsed, start=redo[0]["start"], end=redo[0]["end"], inferred=True)
 
 
-def _deadline_candidate(sentence: str, nearby_year: NearbyYear = None, today: Optional[date] = None) -> Optional[Dict]:
+def _deadline_candidate(sentence: str, nearby_year: NearbyYear = None, today: Optional[date] = None,
+                        order: str = MONTH_FIRST) -> Optional[Dict]:
     """Return the first non-excluded deadline cue with a nearby date."""
     for cue_start, cue_end, token in _deadline_cue_matches(sentence):
         tail = sentence[cue_end:min(len(sentence), cue_end + 100)]
         past = bool(_PAST_HINT.search(sentence[max(0, cue_start - 30):cue_end] + " " + tail))
-        for parsed in parse_dates(tail, nearby_year, today, past):
-            parsed = _closed_not_ahead(parsed, token, nearby_year, today)
+        for parsed in parse_dates(tail, nearby_year, today, past, order):
+            parsed = _closed_not_ahead(parsed, token, nearby_year, today, order)
             date_start = cue_end + parsed["span"][0]
             before_date = sentence[max(0, date_start - 60):date_start].casefold()
             if any(exclusion in before_date for exclusion in _DEADLINE_EXCLUSION_TOKENS):
@@ -488,9 +542,9 @@ def _deadline_candidate(sentence: str, nearby_year: NearbyYear = None, today: Op
             return {"token": token, "parsed": parsed, "cue_start": cue_start, "cue_end": cue_end}
     return None
 
-def parse_date(text: str, nearby_year: NearbyYear = None) -> Optional[Dict]:
+def parse_date(text: str, nearby_year: NearbyYear = None, order: str = MONTH_FIRST) -> Optional[Dict]:
     """Return the first supported date or range, useful to offline callers."""
-    values = parse_dates(text, nearby_year)
+    values = parse_dates(text, nearby_year, order=order)
     return values[0] if values else None
 
 # "2026-2027", "2026–27", "2026/27", "AY 2026-27": an academic or programme year that
@@ -538,9 +592,10 @@ _DEGREE_DATE = re.compile(r"\b(?:ph\.?d|doctora(?:te|l)|degree|cannot be receive
 _NOT_A_DEADLINE = ("opening", "event")
 
 
-def _role_of(text: str, value: date, nearby_year: NearbyYear, today: Optional[date]) -> Optional[Dict]:
+def _role_of(text: str, value: date, nearby_year: NearbyYear, today: Optional[date],
+             order: str = MONTH_FIRST) -> Optional[Dict]:
     """The ``date_roles`` entry of ``text`` whose start or end is ``value``."""
-    return next((d for d in date_roles(text, nearby_year, today) if value in (d["start"], d["end"])), None)
+    return next((d for d in date_roles(text, nearby_year, today, order) if value in (d["start"], d["end"])), None)
 
 
 def _not_a_deadline(entry: Optional[Dict]) -> bool:
@@ -550,15 +605,16 @@ def _not_a_deadline(entry: Optional[Dict]) -> bool:
     return not (entry["role"] == "opening" and entry["range"] in ("range", "end"))
 
 
-def _cued_deadline(text: str, nearby_year: NearbyYear, today: Optional[date]) -> Optional[Dict]:
+def _cued_deadline(text: str, nearby_year: NearbyYear, today: Optional[date],
+                   order: str = MONTH_FIRST) -> Optional[Dict]:
     """The first single date in ``text`` whose own label is a deadline cue."""
-    return next((d for d in date_roles(text, nearby_year, today)
+    return next((d for d in date_roles(text, nearby_year, today, order)
                  if d["role"] == "deadline" and d["range"] is None), None)
 
 
-def _bare_date(sentence: str) -> bool:
+def _bare_date(sentence: str, order: str = MONTH_FIRST) -> bool:
     """A short sentence that is only a date ("15th February 2026.")."""
-    dates = parse_dates(sentence, 2000)
+    dates = parse_dates(sentence, 2000, order=order)
     return (len(sentence) <= 40 and len(dates) == 1
             and not re.sub(r"[\s.,:;()\-\u2013\u2014]|\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*", "",
                            sentence.replace(dates[0]["quote"], "")))
@@ -572,7 +628,7 @@ _OPENING_SUBJECT = re.compile(r"\b(?:applic\w*|apply|nominat\w*|registration|sub
 
 
 def _paired_opening(context: str, deadline: date, nearby_year: NearbyYear,
-                    today: Optional[date]) -> Optional[Tuple[date, int]]:
+                    today: Optional[date], order: str = MONTH_FIRST) -> Optional[Tuple[date, int]]:
     """(opening, offset of the sentence that labels it) for the applicant opening ``context``
     states before the deadline ``deadline``, else None.
 
@@ -581,7 +637,7 @@ def _paired_opening(context: str, deadline: date, nearby_year: NearbyYear,
     deadline closes (``occurrence_before``); it must fall before the deadline and at most
     a year before it."""
     best = None
-    for item in date_roles(context, nearby_year, today):
+    for item in date_roles(context, nearby_year, today, order):
         if item["role"] == "deadline" and deadline in (item["start"], item["end"]):
             break
         if item["role"] != "opening" or item["range"] is not None:
@@ -668,11 +724,13 @@ def _year_period(window: Dict) -> bool:
 
 
 def detect_applicant_windows(text: str, today: Optional[date] = None,
-                             page_year: Optional[int] = None) -> List[Dict]:
+                             page_year: Optional[int] = None, order: str = MONTH_FIRST) -> List[Dict]:
     """Find dated applicant windows while rejecting organizer/mentor dates.
 
     ``page_year``: when ``text`` is a quote cut from a page, a year that page stated
     near it; used where ``text`` itself states no year (as ``nearby_year``).
+    ``order``: how the page writes ambiguous slash dates (``numeric_date_order``); with
+    ``ORDER_UNKNOWN`` the whole text's own slash dates decide first.
 
     Every date keeps the role of its own label (``date_roles``): a date labelled as
     an opening ("Applications open 7 January") or an event (results, interviews,
@@ -681,6 +739,8 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
     listed after every window that has a close."""
     candidates: List[Dict] = []
     normalized = _ABBREV_DOT.sub(r"\1", text.replace("\xa0", " "))
+    if order == ORDER_UNKNOWN:
+        order = text_date_order(normalized) or ORDER_UNKNOWN
     sentence_list = list(_sentences(normalized))
     for index, (start, end, sentence) in enumerate(sentence_list):
         lowered = sentence.lower()
@@ -694,7 +754,7 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
             continue
         if deadline_cues:
             nearby_year = _year_near(normalized, start, today) or page_year
-            candidate = _deadline_candidate(candidate_sentence, nearby_year, today)
+            candidate = _deadline_candidate(candidate_sentence, nearby_year, today, order)
             consumed = 1
             if not candidate and not organizer_positions and index + 1 < len(sentence_list):
                 # "Application deadline" / "January 15, 2027" rendered as two table cells.
@@ -702,34 +762,34 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
                 if (len(following) <= 90 and len(candidate_sentence) <= 60
                         and not any(token in following.lower() for token in ORGANIZER_WINDOW_TOKENS)):
                     combined = candidate_sentence.rstrip(".") + ": " + following
-                    candidate = _deadline_candidate(combined, nearby_year, today)
+                    candidate = _deadline_candidate(combined, nearby_year, today, order)
                     if candidate:
                         candidate_sentence = combined
                         consumed = 2
-            if candidate and not organizer_positions and index and _bare_date(sentence_list[index - 1][2]):
+            if candidate and not organizer_positions and index and _bare_date(sentence_list[index - 1][2], order):
                 # "30 November 2026. Application last date. 10 December 2026. Screening
                 # Test.": a date-first timeline, one line per cell. The whole block (the
                 # date cell before, the label cell after) decides which date the cue labels.
                 block = [sentence_list[index - 1][2], candidate_sentence]
                 if index >= 2 and len(sentence_list[index - 2][2]) <= 60 \
-                        and not parse_dates(sentence_list[index - 2][2], 2000):
+                        and not parse_dates(sentence_list[index - 2][2], 2000, order=order):
                     block.insert(0, sentence_list[index - 2][2])  # the first date's own label cell
                 after = index + consumed
                 if after < len(sentence_list) and len(sentence_list[after][2]) <= 60 \
-                        and not parse_dates(sentence_list[after][2], 2000):
+                        and not parse_dates(sentence_list[after][2], 2000, order=order):
                     block.append(sentence_list[after][2])
                 block_text = " ".join(block)
-                if _not_a_deadline(_role_of(block_text, candidate["parsed"]["start"], nearby_year, today)):
+                if _not_a_deadline(_role_of(block_text, candidate["parsed"]["start"], nearby_year, today, order)):
                     candidate_sentence = block_text
-            if candidate and _not_a_deadline(_role_of(candidate_sentence, candidate["parsed"]["start"], nearby_year, today)):
+            if candidate and _not_a_deadline(_role_of(candidate_sentence, candidate["parsed"]["start"], nearby_year, today, order)):
                 # "Application last date: 10 December: Screening Test" in a date-first
                 # timeline, or "Deadlines: ... Starts 25 January": the date after the cue
                 # labels something else. Use the date the cue labels, if any.
-                cued = _cued_deadline(candidate_sentence, nearby_year, today)
+                cued = _cued_deadline(candidate_sentence, nearby_year, today, order)
                 candidate = dict(candidate, parsed=cued) if cued else None
             if not candidate:
                 # "31 Dec 2026 Registrations close": the date before its cue.
-                cued = _cued_deadline(candidate_sentence, nearby_year, today)
+                cued = _cued_deadline(candidate_sentence, nearby_year, today, order)
                 if cued and cued["label_after"]:
                     candidate = {"token": deadline_cues[0][2], "parsed": cued}
             if not candidate and not organizer_positions and index and len(candidate_sentence) <= 60:
@@ -738,10 +798,10 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
                 # the layout: in "Applications open:. 9 February 2026. Application
                 # deadline." the date belongs to the opening label.
                 previous = sentence_list[index - 1][2]
-                if _bare_date(previous):
+                if _bare_date(previous, order):
                     context = " ".join(item[2] for item in sentence_list[max(0, index - 3):index]) + " " + candidate_sentence
-                    bare = parse_dates(previous, nearby_year, today)[0]["start"]
-                    cued = _role_of(context, bare, nearby_year, today)
+                    bare = parse_dates(previous, nearby_year, today, order=order)[0]["start"]
+                    cued = _role_of(context, bare, nearby_year, today, order)
                     if cued and cued["role"] == "deadline" and cued["range"] is None:
                         candidate = {"token": deadline_cues[0][2], "parsed": cued}
                         candidate_sentence = previous + " " + candidate_sentence
@@ -768,7 +828,7 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
                         break
                     previous.insert(0, item[2])
                 context = " ".join(previous + [window["quote"]])
-                paired = _paired_opening(context, parsed["end"], nearby_year, today)
+                paired = _paired_opening(context, parsed["end"], nearby_year, today, order)
                 if paired:
                     window.update(start=paired[0], quote=context[paired[1]:][:300].strip(), opening_paired=True)
             candidates.append(window)
@@ -783,19 +843,19 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
         # candidate; an organizer-only block never reaches this point.
         nearby_year = _year_near(normalized, start, today) or page_year
         dated_text = candidate_sentence
-        dates = parse_dates(candidate_sentence, nearby_year, today)
+        dates = parse_dates(candidate_sentence, nearby_year, today, order=order)
         if not dates:
             # Dates can sit on an adjacent line or heading, but remain close.
             left, right = max(0, start - 120), min(len(normalized), end + 120)
             context = normalized[left:right]
             if any(token in context.lower() for token in ORGANIZER_WINDOW_TOKENS):
                 continue
-            dates = parse_dates(context, nearby_year, today)
+            dates = parse_dates(context, nearby_year, today, order=order)
             dated_text = context
             from_context = True
         else:
             from_context = False
-        roles = {(d["start"], d["end"], d["span"]): d for d in date_roles(dated_text, nearby_year, today)}
+        roles = {(d["start"], d["end"], d["span"]): d for d in date_roles(dated_text, nearby_year, today, order)}
         sentence_windows: List[Dict] = []
         for parsed in dates:
             role = roles.get((parsed["start"], parsed["end"], parsed["span"]))
@@ -846,7 +906,8 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
     # An opening date is never a close: windows that have one come first.
     return [w for w in windows if not w.get("opening_only")] + [w for w in windows if w.get("opening_only")]
 
-def unbacked_deadline(quote: str, deadline: date, today: Optional[date] = None) -> Optional[str]:
+def unbacked_deadline(quote: str, deadline: date, today: Optional[date] = None,
+                      order: str = MONTH_FIRST) -> Optional[str]:
     """Why ``quote`` states the day of ``deadline`` (month and day, any year) but does
     not back it as an applicant deadline under the current rules, else None.
 
@@ -860,7 +921,7 @@ def unbacked_deadline(quote: str, deadline: date, today: Optional[date] = None) 
     def same_day(value: date) -> bool:
         return (value.month, value.day) == (deadline.month, deadline.day)
 
-    mentions = [d for d in date_roles(quote, None, today) if same_day(d["start"]) or same_day(d["end"])]
+    mentions = [d for d in date_roles(quote, None, today, order) if same_day(d["start"]) or same_day(d["end"])]
     if not mentions:
         return None
     if any(token in quote.lower() for token in ORGANIZER_WINDOW_TOKENS):
@@ -1210,16 +1271,21 @@ def detect_deadline_varies(text: str) -> Optional[str]:
     return None
 
 
-def quote_has_date(quote: Optional[str], iso_date: Optional[str]) -> bool:
+def quote_has_date(quote: Optional[str], iso_date: Optional[str], order: str = MONTH_FIRST) -> bool:
     """True when ``quote`` writes out ``iso_date`` (month name/abbrev + day, day +
-    month, ISO or numeric forms; the year may come from the quote or the date)."""
+    month, ISO or numeric forms; the year may come from the quote or the date). An ambiguous
+    slash date is read in ``order``; with ``ORDER_UNKNOWN`` (and no evidence in the quote) it
+    writes out either reading: this only asks whether the quote can state a stored date."""
     if not quote or not iso_date:
         return False
     try:
         want = date.fromisoformat(str(iso_date)[:10])
     except ValueError:
         return False
-    return any(want in (p["start"], p["end"]) for p in parse_dates(str(quote), want.year))
+    if order == ORDER_UNKNOWN:
+        order = text_date_order(str(quote)) or ORDER_UNKNOWN
+    orders = (DAY_FIRST, MONTH_FIRST) if order == ORDER_UNKNOWN else (order,)
+    return any(want in (p["start"], p["end"]) for o in orders for p in parse_dates(str(quote), want.year, order=o))
 
 _NOT_OPENING = re.compile(r"\b(?:clos(?:e|es|ed|ing)|deadlines?|due|notif\w*|decisions?|announce\w*|results?|interviews?|programme?s?\s+(?:dates?|starts?|begins?)|start\s+dates?|orientation|arrival)\b", re.I)
 
@@ -1245,10 +1311,10 @@ def _window_end_after(quote: str, dates: List[Dict], at: int, want: date) -> boo
     return any(begins(d) == m.end() and d["start"] > want for d in dates)
 
 
-def _opening_ok(quote: str, want: date) -> bool:
+def _opening_ok(quote: str, want: date, order: str = MONTH_FIRST) -> bool:
     if len(quote) > OPENING_QUOTE_MAX:
         return False
-    dates = parse_dates(quote, want.year)
+    dates = parse_dates(quote, want.year, order=order)
     for p in dates:
         if p["start"] != want:
             continue
@@ -1264,7 +1330,8 @@ def _opening_ok(quote: str, want: date) -> bool:
             return True
     return False
 
-def official_opening_quote(quote: Optional[str], iso_date: Optional[str]) -> Optional[str]:
+def official_opening_quote(quote: Optional[str], iso_date: Optional[str],
+                           order: str = MONTH_FIRST) -> Optional[str]:
     """The quote (trimmed to the single sentence/line holding the date when long)
     if it is an official OPENING statement for ``iso_date``: it has the date as the
     first/only date, an opening cue next to it, and no close/deadline/decision/
@@ -1279,13 +1346,14 @@ def official_opening_quote(quote: Optional[str], iso_date: Optional[str]) -> Opt
     parts = [x.strip() for x in re.split(r"(?<=[.!?])\s+", quote) if x.strip()]
     options = [" ".join(parts[i:i + n]) for n in (1, 2, 3) for i in range(len(parts) - n + 1)]
     for piece in sorted(options, key=len) + [quote]:
-        if _opening_ok(piece, want):
+        if _opening_ok(piece, want, order):
             return piece
     return None
 
 _RANGE_JOIN = re.compile(r"^\s*(?:[-\u2013\u2014]|to|through|until|and)\s*$", re.I)
 
-def closing_from_opening_quote(quote: Optional[str], iso_date: Optional[str]) -> Optional[str]:
+def closing_from_opening_quote(quote: Optional[str], iso_date: Optional[str],
+                               order: str = MONTH_FIRST) -> Optional[str]:
     """ISO end date when ``quote`` states a range "<opening date> - <end date>" whose
     opening date is written with a year; a missing end year is the opening year and
     needs an end month no earlier than the start month. Else None."""
@@ -1295,10 +1363,10 @@ def closing_from_opening_quote(quote: Optional[str], iso_date: Optional[str]) ->
         start = date.fromisoformat(str(iso_date)[:10])
     except ValueError:
         return None
-    first = parse_dates(quote)
+    first = parse_dates(quote, order=order)
     if not first or first[0]["start"] != start:
         return None
-    dates = first if len(first) > 1 else parse_dates(quote, nearby_year=start.year)
+    dates = first if len(first) > 1 else parse_dates(quote, nearby_year=start.year, order=order)
     if len(dates) != 2 or dates[0]["start"] != start:
         return None
     a, b = dates
@@ -1408,7 +1476,8 @@ def _layout_score(labels: List[Optional[Tuple[str, str, int]]]) -> Tuple[int, fl
     return len(found), -(sum(found) / len(found)) if found else 0.0
 
 
-def date_roles(text: str, nearby_year: NearbyYear = None, today: Optional[date] = None) -> List[Dict]:
+def date_roles(text: str, nearby_year: NearbyYear = None, today: Optional[date] = None,
+               order: str = MONTH_FIRST) -> List[Dict]:
     """Every date or range in ``text`` with the role of its label.
 
     The label of a date is the text on one side of it, up to the next date. Most
@@ -1424,7 +1493,7 @@ def date_roles(text: str, nearby_year: NearbyYear = None, today: Optional[date] 
     two dates joined by a dash, to, through or until (the end shares the start's
     label), else None."""
     normalized = _ABBREV_DOT.sub(r"\1", (text or "").replace("\xa0", " "))
-    dates = parse_dates(normalized, nearby_year, today)
+    dates = parse_dates(normalized, nearby_year, today, order=order)
     if not dates:
         return []
     bounds = [0] + [d["span"][1] for d in dates]

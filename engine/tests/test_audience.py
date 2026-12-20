@@ -186,7 +186,7 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(A.scope_of({}), A.SCOPE_OPEN)
         self.assertEqual(A.scope_of({"scope": "institution_entrants"}), A.SCOPE_INSTITUTION_ENTRANTS)
         self.assertEqual(A.normalise_scope("something else"), A.SCOPE_OPEN)
-        self.assertEqual(A.SCOPES, (A.SCOPE_OPEN, A.SCOPE_INSTITUTION_ENTRANTS))
+        self.assertEqual(A.SCOPES, (A.SCOPE_OPEN, A.SCOPE_INSTITUTION_ENTRANTS, A.SCOPE_INSTITUTION_STUDENTS))
 
 
 if __name__ == "__main__":

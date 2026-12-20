@@ -18,7 +18,9 @@ XLAKE_OFFICIAL_LINK_FETCHES), adds past cycles from archived official pages
 and a markdown quality summary to stdout (and $GITHUB_STEP_SUMMARY). A job shard also
 writes its twin index (core/dedupe.twin_index) to data/lake/twins/<cat>.json, which
 the other job shards' sweeps read to hide a stale copy of a requisition served live
-on another platform.
+on another platform. A programme category shard writes its programme twin index
+(core/dedupe.programme_twin_index) to data/lake/programme_twins/<cat>.json, which every
+job sweep reads to hide a job posting of a served programme.
 """
 from __future__ import annotations
 
@@ -30,7 +32,8 @@ from datetime import datetime, timezone
 
 from core import cycles, date_rejudge, dedupe, linkcheck, lifecycle, shards
 from core import front_replace
-from core.paths import FRONT_READS_PATH, HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH, TWINS_DIR
+from core.paths import (FRONT_READS_PATH, HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH, PROGRAMME_TWINS_DIR,
+                        TWINS_DIR)
 from pipeline import archive_cycles, official_facts, official_links, org_names
 
 PREV_COUNT = os.path.join(LAKE_DIR, "shards", ".prev_count")
@@ -108,6 +111,33 @@ def write_twin_index(cat: str, rows, now: str, twins_dir: str = TWINS_DIR,
     os.replace(path + ".tmp", path)
     print("twin index %s: %d rows with an employer requisition, %d employer career-site reads"
           % (cat, len(idx["rows"]), len(idx["front_reads"])))
+    return len(idx["rows"])
+
+
+def programme_twin_records(rows):
+    """``{name, org, host, url, id}`` of this shard's served programmes (serving rule and quality gate, as
+    D1 serves them), for ``dedupe.programme_twin_index``."""
+    from core import aggregators
+    from pipeline import publish_supabase as ps, rowshape
+    out = []
+    for r in rows:
+        if ps.record_type(r) != "programme" or not ps.is_serving(r) or ps.quality_reason(r):
+            continue
+        url = rowshape.page_url(r)
+        out.append({"name": r.get("programme_name") or r.get("title"), "org": rowshape.programme_org(r),
+                    "host": aggregators.host_of(url or ""), "url": url, "id": ps.stable_id(r)})
+    return out
+
+
+def write_programme_twin_index(cat: str, rows, now: str, twins_dir: str = PROGRAMME_TWINS_DIR) -> int:
+    """Write this programme shard's programme twin index; returns the number of records."""
+    idx = dedupe.programme_twin_index(programme_twin_records(rows), now)
+    os.makedirs(twins_dir, exist_ok=True)
+    path = os.path.join(twins_dir, cat + ".json")
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(idx, fh, ensure_ascii=False)
+    os.replace(path + ".tmp", path)
+    print("programme twin index %s: %d served programmes" % (cat, len(idx["rows"])))
     return len(idx["rows"])
 
 
@@ -210,6 +240,8 @@ def main(argv=None) -> int:
     shards.save_shard(cat, mine)
     if shards.is_job_shard(cat):
         write_twin_index(cat, mine, now.isoformat(timespec="seconds"))
+    else:
+        write_programme_twin_index(cat, mine, now.isoformat(timespec="seconds"))
     if shards.is_job_shard(cat) and os.path.exists(HIDDEN_PATH):
         hid = [r for r in shards.read_rows(HIDDEN_PATH)
                if shards.shard_of(r) == cat]

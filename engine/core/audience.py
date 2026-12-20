@@ -79,11 +79,15 @@ class Verdict(NamedTuple):
 #   ``institution_entrants``  only people joining the host institution: an entrance scholarship or fellowship for
 #                             that university's prospective / incoming / admitted students (university award
 #                             databases, and university pages whose only applicant cue is admission there).
-# Awards for an institution's current students are never seeds (``university_programmes.scope`` "members" /
-# "internal"). Readers that serve, rank or count by scope read it through ``scope_of``.
+#   ``institution_students``  only the host institution's own (current or admitted) students: an award read from a
+#                             university's own scholarship portal (``core.university_portals``, owner 2026-12-20).
+# Awards for an institution's current students are otherwise never seeds (``university_programmes.scope``
+# "members" / "internal"). Readers that serve, rank or count by scope read it through ``scope_of``.
 SCOPE_OPEN = "open"
 SCOPE_INSTITUTION_ENTRANTS = "institution_entrants"
-SCOPES = (SCOPE_OPEN, SCOPE_INSTITUTION_ENTRANTS)
+SCOPE_INSTITUTION_STUDENTS = "institution_students"
+SCOPES = (SCOPE_OPEN, SCOPE_INSTITUTION_ENTRANTS, SCOPE_INSTITUTION_STUDENTS)
+INSTITUTION_SCOPES = (SCOPE_INSTITUTION_ENTRANTS, SCOPE_INSTITUTION_STUDENTS)  # ranked after open programmes
 
 
 def normalise_scope(value: object) -> str:
