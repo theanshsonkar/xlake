@@ -1,6 +1,7 @@
 """Generic, data-driven collection of official open-source programmes."""
 from __future__ import annotations
 
+import difflib
 import json
 import os
 import re
@@ -19,13 +20,13 @@ from html.parser import HTMLParser
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
-from core import bot_challenge
+from core import aggregators, bot_challenge
 from core import deadline_followup as followup
 from core import cycles, date_source, fact_quotes, lifecycle, name_match, org_names, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
-from core import applicant_countries, apply_label, listed_page, read_state, seed_health
+from core import applicant_countries, apply_label, listed_page, read_state, seed_health, similar_pairs
 from core import audience as audience_rules
 from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
@@ -2381,7 +2382,12 @@ def programme_similarity_name(row: Dict) -> str:
 
 
 def registrable_host(url_key: str) -> str:
-    labels = url_key.split("/", 1)[0].split(":")[0].split(".")
+    """The site a page belongs to: its registrable domain, or, on a hosted platform that serves one organiser per
+    tenant (``<tenant>.academicworks.com``), the tenant's full host: two universities' portals are two sites."""
+    host = url_key.split("/", 1)[0].split(":")[0]
+    if aggregators.is_platform_host(host):
+        return host
+    labels = host.split(".")
     return ".".join(labels[-3:] if len(labels) >= 3 and labels[-2] in _SECOND_LEVEL else labels[-2:])
 
 
@@ -2599,8 +2605,8 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
     similarity >= 0.85, or the same non-bare official URL with loosely agreeing names. Names that
     differ only by award nouns ("... India" vs "... India Scholarship") agree (``same_programme_name``);
     two pages of one site with the same name, organiser and deadline are one programme
-    (``same_programme_pages``)."""
-    import difflib
+    (``same_programme_pages``). Only rows that can be twins are compared (``_page_twin_candidates``),
+    so the time grows about linearly with the rows."""
     release_hub_homepage_twins(lake_rows)
     by_cat: Dict[str, List[Dict]] = {}
     for row in lake_rows:
@@ -2609,82 +2615,9 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
             by_cat.setdefault(row["category"], []).append(row)
     hidden = 0
     for rows in by_cat.values():
-        # Homepage twin: official link is only the site homepage and another row applies at the same
-        # (normalised) page: the homepage row is the weaker copy, no name similarity needed. A
-        # hand-listed row is never the copy of a hub-discovered row (a hub page such as an
-        # applicant guide shares the apply link of the programme it describes).
-        for a in rows:
-            ka, aa = _normalise_programme_url(a.get("official_url")), _normalise_programme_url(a.get("application_url"))
-            if not ka.endswith("/") or ka.count("/") != 1 or aa.count("/") < 1 or aa.endswith("/") and aa.count("/") == 1:
-                continue
-            twin = next((b for b in rows if b is not a and not b.get("hidden_reason") and aa
-                         and not (is_hub_discovered(b) and not is_hub_discovered(a))
-                         and _normalise_programme_url(b.get("application_url") or b.get("official_url")) == aa), None)
-            if twin is not None:
-                lifecycle.transition(a, lifecycle.HIDDEN, now, reason="duplicate_same_category")
-                a["duplicate_of"] = twin.get("programme_id")
-                hidden += 1
+        hidden += _hide_homepage_twins(rows, now)
         rows = [r for r in rows if not r.get("hidden_reason")]
-        parent = list(range(len(rows)))
-
-        def find(i):
-            while parent[i] != i:
-                parent[i] = parent[parent[i]]
-                i = parent[i]
-            return i
-        keys = [_normalise_programme_url(r.get("official_url")) for r in rows]
-        names = [programme_similarity_name(r) for r in rows]
-        applies = [_normalise_programme_url(r.get("application_url")) for r in rows]
-        for i in range(len(rows)):
-            for j in range(i + 1, len(rows)):
-                if not (keys[i] and keys[j] and names[i] and names[j]):
-                    continue
-                if rows[i].get("listing_id") and rows[i].get("listing_id") == rows[j].get("listing_id"):
-                    continue  # two rows of one official listing are two schemes by definition
-                same_core = same_programme_name(rows[i], rows[j])
-                ratio = difflib.SequenceMatcher(None, names[i], names[j]).ratio()
-                if (ratio < 0.85 and not same_core) or variant_conflict(names[i], names[j]):
-                    continue
-                # Same site alone is not enough: only the same programme AND the same cycle may
-                # merge. Paths must be equal, or differ only by a generic tail such as /apply or
-                # /about. A distinguishing tail (a city chapter like fi.co/s/seattle, a cohort,
-                # a year) is a separate opportunity and never merges.
-                path_i, path_j = keys[i].split("/", 1)[1].rstrip("/"), keys[j].split("/", 1)[1].rstrip("/")
-                paths_agree = _same_page_family(path_i, path_j)
-                same_site = registrable_host(keys[i]) == registrable_host(keys[j])
-                if applies[i] and applies[i] == applies[j]:  # same application page, same name
-                    # An organiser's site often sends all its programmes to one apply page:
-                    # two pages of their own there whose names differ by a word of their own
-                    # are two programmes ("Law and Policy" vs "State Science Policy").
-                    if not (same_site and not paths_agree and names_differ(names[i], names[j])):
-                        parent[find(i)] = find(j)
-                    continue
-                if same_site and paths_agree:
-                    parent[find(i)] = find(j)
-                elif same_site and same_programme_pages(rows[i], rows[j], path_i, path_j):
-                    # One programme on two pages of its site (Narotam Sekhsaria Foundation Postgraduate
-                    # Scholarship at /final-call/ and /application-process/).
-                    parent[find(i)] = find(j)
-        # One programme of one organiser on two sites (PRS LAMP Fellowship at prsindia.org and
-        # lampfellowship.org): same organiser and programme words, judged without name similarity.
-        buckets: Dict[tuple, List[int]] = {}
-        for i, row in enumerate(rows):
-            org, words = organiser_key(row), _programme_words(row)
-            if keys[i] and org and words:
-                buckets.setdefault((org, words), []).append(i)
-        for members in buckets.values():
-            for x, i in enumerate(members):
-                for j in members[x + 1:]:
-                    if (find(i) != find(j) and registrable_host(keys[i]) != registrable_host(keys[j])
-                            and not (rows[i].get("listing_id") and rows[i].get("listing_id") == rows[j].get("listing_id"))
-                            and same_organiser_programme(rows[i], rows[j])):
-                        parent[find(i)] = find(j)
-        groups: Dict[int, List[Dict]] = {}
-        for i, row in enumerate(rows):
-            groups.setdefault(find(i), []).append(row)
-        for group in groups.values():
-            if len(group) < 2:
-                continue
+        for group in _twin_groups(rows):
             winner = twin_winner(group)
             for row in group:
                 if row is winner:
@@ -2694,6 +2627,180 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
                 hidden += 1
     print("dedupe_within_category: hidden={}".format(hidden), flush=True)
     return hidden
+
+
+def _hide_homepage_twins(rows: List[Dict], now: str) -> int:
+    """Homepage twin: official link is only the site homepage and another row applies at the same
+    (normalised) page: the homepage row is the weaker copy, no name similarity needed. A
+    hand-listed row is never the copy of a hub-discovered row (a hub page such as an
+    applicant guide shares the apply link of the programme it describes). Rows are judged in
+    order; a row hidden here is no twin for a later one. Returns the number hidden."""
+    by_target: Dict[str, List[Dict]] = {}  # normalised apply (else official) link -> rows, in order
+    for row in rows:
+        by_target.setdefault(_normalise_programme_url(row.get("application_url") or row.get("official_url")), []).append(row)
+    hidden = 0
+    for a in rows:
+        ka, aa = _normalise_programme_url(a.get("official_url")), _normalise_programme_url(a.get("application_url"))
+        if not ka.endswith("/") or ka.count("/") != 1 or aa.count("/") < 1 or aa.endswith("/") and aa.count("/") == 1:
+            continue
+        twin = next((b for b in by_target.get(aa, ()) if b is not a and not b.get("hidden_reason")
+                     and not (is_hub_discovered(b) and not is_hub_discovered(a))), None)
+        if twin is not None:
+            lifecycle.transition(a, lifecycle.HIDDEN, now, reason="duplicate_same_category")
+            a["duplicate_of"] = twin.get("programme_id")
+            hidden += 1
+    return hidden
+
+
+SIMILAR_NAME_RATIO = 0.85  # SequenceMatcher ratio of two similarity names that may be one programme
+
+
+@dataclass(frozen=True)
+class _TwinKeys:
+    """What the twin rules read from one row, worked out once per row."""
+    key: str  # normalised official link ('' when none)
+    name: str  # programme_similarity_name
+    apply: str  # normalised application link
+    host: str  # registrable host of ``key``
+    path: str  # path of ``key``, without trailing slashes
+    family: tuple  # ``_page_family`` of ``path``
+    core: frozenset  # ``_core_words``
+    organiser: str  # ``organiser_key``
+    listing: object  # listing_id (falsy when none)
+
+    @classmethod
+    def of(cls, row: Dict) -> "_TwinKeys":
+        key = _normalise_programme_url(row.get("official_url"))
+        path = key.split("/", 1)[1].rstrip("/") if key else ""
+        return cls(key, programme_similarity_name(row), _normalise_programme_url(row.get("application_url")),
+                   registrable_host(key) if key else "", path, _page_family(path), _core_words(row),
+                   organiser_key(row), row.get("listing_id"))
+
+
+def _page_family(path: str) -> tuple:
+    """The path without its generic tail: two paths are one page family (``_same_page_family``)
+    only when these agree."""
+    parts = [p for p in path.lower().split("/") if p]
+    while parts and parts[-1] in _GENERIC_PATH_PARTS:
+        parts.pop()
+    return tuple(parts)
+
+
+def _page_twins(a: Dict, b: Dict, ka: _TwinKeys, kb: _TwinKeys) -> bool:
+    """The page rule of ``dedupe_within_category`` for rows ``a`` before ``b`` (in row order: the
+    name ratio is not symmetric). Rows of one official listing are two schemes by definition."""
+    if not (ka.key and kb.key and ka.name and kb.name) or (ka.listing and ka.listing == kb.listing):
+        return False
+    same_core = len(ka.core) >= MIN_CORE_WORDS and ka.core == kb.core  # same_programme_name
+    if ((not same_core and difflib.SequenceMatcher(None, ka.name, kb.name).ratio() < SIMILAR_NAME_RATIO)
+            or variant_conflict(ka.name, kb.name)):
+        return False
+    # Same site alone is not enough: only the same programme AND the same cycle may
+    # merge. Paths must be equal, or differ only by a generic tail such as /apply or
+    # /about. A distinguishing tail (a city chapter like fi.co/s/seattle, a cohort,
+    # a year) is a separate opportunity and never merges.
+    paths_agree = _same_page_family(ka.path, kb.path)
+    same_site = ka.host == kb.host
+    if ka.apply and ka.apply == kb.apply:  # same application page, same name
+        # An organiser's site often sends all its programmes to one apply page:
+        # two pages of their own there whose names differ by a word of their own
+        # are two programmes ("Law and Policy" vs "State Science Policy").
+        return not (same_site and not paths_agree and names_differ(ka.name, kb.name))
+    # One programme on two pages of its site (Narotam Sekhsaria Foundation Postgraduate
+    # Scholarship at /final-call/ and /application-process/): same_programme_pages.
+    return same_site and (paths_agree or same_programme_pages(a, b, ka.path, kb.path))
+
+
+def _page_twin_candidates(keys: List[_TwinKeys]) -> Iterable[Tuple[int, int]]:
+    """Every pair (i, j), i < j, that ``_page_twins`` can join, and fewer others than all pairs.
+
+    A joined pair shares one of these blocks: the same application link; the same registrable host
+    and page family (``_page_family``); or, for ``same_programme_pages``, the same host, organiser
+    and core name words (3 or more). Inside the first two the names must agree: the same core words
+    (2 or more), or a ratio that can reach ``SIMILAR_NAME_RATIO`` (``similar_pairs.ratio_candidates``,
+    a proven filter). Rows of one listing are never paired."""
+    named: Dict[tuple, List[int]] = {}
+    pages: Dict[tuple, List[int]] = {}
+    for i, k in enumerate(keys):
+        if not (k.key and k.name):
+            continue
+        if k.apply:
+            named.setdefault(("apply", k.apply), []).append(i)
+        named.setdefault(("page", k.host, k.family), []).append(i)
+        if len(k.core) >= PAGES_MIN_CORE_WORDS and k.organiser:
+            pages.setdefault((k.host, k.core, k.organiser), []).append(i)
+
+    seen = set()
+
+    def emit(pairs):
+        for i, j in pairs:
+            pair = (i, j) if i < j else (j, i)
+            if pair not in seen and not (keys[i].listing and keys[i].listing == keys[j].listing):
+                seen.add(pair)
+                yield pair
+
+    for members in pages.values():
+        yield from emit(_cross_listing_pairs(members, keys))
+    for members in named.values():
+        if len({keys[i].listing or ("row", i) for i in members}) < 2:
+            continue  # one row, or rows of one listing only
+        by_core: Dict[frozenset, List[int]] = {}
+        for i in members:
+            if len(keys[i].core) >= MIN_CORE_WORDS:
+                by_core.setdefault(keys[i].core, []).append(i)
+        for same in by_core.values():
+            yield from emit(_cross_listing_pairs(same, keys))
+        names = [keys[i].name for i in members]
+        yield from emit((members[x], members[y]) for x, y in similar_pairs.ratio_candidates(names, SIMILAR_NAME_RATIO))
+
+
+def _cross_listing_pairs(members: List[int], keys: List[_TwinKeys]) -> Iterable[Tuple[int, int]]:
+    """Pairs of ``members`` that are not two rows of one listing, without visiting those that are."""
+    parts: Dict[object, List[int]] = {}
+    for i in members:
+        parts.setdefault(keys[i].listing or ("row", i), []).append(i)
+    groups = list(parts.values())
+    for x, left in enumerate(groups):
+        for right in groups[x + 1:]:
+            for i in left:
+                for j in right:
+                    yield i, j
+
+
+def _twin_groups(rows: List[Dict]) -> List[List[Dict]]:
+    """Rows of one category that are one programme (``dedupe_within_category``), as groups of two or
+    more in row order. Pairs join by the page rule (``_page_twins``, judged only on
+    ``_page_twin_candidates``) and by one organiser's programme on two sites
+    (``same_organiser_programme``); groups are what the joins connect."""
+    parent = list(range(len(rows)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    keys = [_TwinKeys.of(r) for r in rows]
+    for i, j in _page_twin_candidates(keys):
+        if find(i) != find(j) and _page_twins(rows[i], rows[j], keys[i], keys[j]):
+            parent[find(i)] = find(j)
+    # One programme of one organiser on two sites (PRS LAMP Fellowship at prsindia.org and
+    # lampfellowship.org): same organiser and programme words, judged without name similarity.
+    buckets: Dict[tuple, List[int]] = {}
+    for i, row in enumerate(rows):
+        words = _programme_words(row)
+        if keys[i].key and keys[i].organiser and words:
+            buckets.setdefault((keys[i].organiser, words), []).append(i)
+    for members in buckets.values():
+        for x, i in enumerate(members):
+            for j in members[x + 1:]:
+                if (find(i) != find(j) and keys[i].host != keys[j].host
+                        and not (keys[i].listing and keys[i].listing == keys[j].listing)
+                        and same_organiser_programme(rows[i], rows[j])):
+                    parent[find(i)] = find(j)
+    groups: Dict[int, List[Dict]] = {}
+    for i, row in enumerate(rows):
+        groups.setdefault(find(i), []).append(row)
+    return [group for group in groups.values() if len(group) > 1]
 
 
 _HUB_GENERIC_WORDS = frozenset(("program", "programme", "scheme"))
@@ -2796,10 +2903,21 @@ def hub_curated_duplicates(lake_rows: List[Dict]) -> List[Tuple[Dict, Dict]]:
             curated.append(row)
         elif row.get("manually_verified"):
             verified_only.setdefault(row["category"], []).append(row)
+
+    def by_host(rows):  # hub_curated_twin only looks at rows on the hub's registrable host
+        out: Dict[str, List[Dict]] = {}
+        for row in rows:
+            key = _normalise_programme_url(row.get("official_url"))
+            if key:
+                out.setdefault(registrable_host(key), []).append(row)
+        return out
     pairs = []
     for cat, (hubs, curated) in by_cat.items():
+        curated_on, verified_on = by_host(curated), by_host(verified_only.get(cat, []))
         for hub in hubs:
-            pool = curated + (verified_only.get(cat, []) if lifecycle.is_pending(hub) else [])
+            hub_key = _normalise_programme_url(hub.get("official_url"))
+            host = registrable_host(hub_key) if hub_key else ""
+            pool = curated_on.get(host, []) + (verified_on.get(host, []) if lifecycle.is_pending(hub) else [])
             twin = hub_curated_twin(hub, pool)
             if twin is not None:
                 pairs.append((hub, twin))

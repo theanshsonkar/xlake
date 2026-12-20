@@ -284,3 +284,11 @@ class Ownership(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TwoPortalsAreTwoSitesTest(unittest.TestCase):
+    def test_same_award_name_at_two_universities_is_two_programmes(self):
+        from categories import programme_core as core
+        self.assertNotEqual(core.registrable_host("montana.academicworks.com/opportunities/1"),
+                            core.registrable_host("wku.academicworks.com/opportunities/1"))
+        self.assertEqual(core.registrable_host("www.daad.de/en/x"), "daad.de")
