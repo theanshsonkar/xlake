@@ -3071,6 +3071,21 @@
    "state": "fetch_failed",
    "url": "https://road2tech.com/"
   },
+  "rockethacks.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 658,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.rockethacks.org/assets/rh_27/rh_27_folder/rh_27_arrow_white.png"
+   },
+   "name": "RocketHacks",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.rockethacks.org/"
+  },
   "rosehackucr.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3133,6 +3148,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://sbcs.io/"
+  },
+  "sbhacks.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://sbhacks.com/favicon-180x180.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://sbhacks.com/"
   },
   "sdslabs.co": {
    "checked_at": "2026-12-20",
@@ -3240,6 +3269,13 @@
    "state": "named",
    "url": "https://sheridandatathon.com/"
   },
+  "sih.gov.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://sih.gov.in/"
+  },
   "sinceai.ai": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3277,6 +3313,20 @@
    "state": "named",
    "url": "https://www.spartahack.com/"
   },
+  "sric.utoronto.ca": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://sric.utoronto.ca/wp-content/uploads/2024/02/cropped-SRIC-Media-Avatar-180x180.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://sric.utoronto.ca/"
+  },
   "srijan-setu.vercel.app": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3306,6 +3356,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://steelhacks.org/"
+  },
+  "stevensquackhacks.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://stevensquackhacks.org/logo/apple-touch-icon.png?v=5"
+   },
+   "name": "QuackHacks 2027",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://stevensquackhacks.org/"
   },
   "stormhacks.com": {
    "checked_at": "2026-12-20",
@@ -3352,6 +3417,21 @@
    "state": "named",
    "url": "https://xii.swamphacks.com/"
   },
+  "syntaxhacks.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.syntaxhacks.org/favicon.svg"
+   },
+   "name": "SyntaxHacks",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.syntaxhacks.org/"
+  },
   "tamudatathon.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3367,6 +3447,79 @@
    "source": "home_title",
    "state": "named",
    "url": "https://tamudatathon.com/"
+  },
+  "tamuhack.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 65,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://tamuhack.org/static/assets/th-favicon.png"
+   },
+   "name": "TAMUhack",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://tamuhack.org/"
+  },
+  "tartanhacks.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://tartanhacks.com/assets/favicon.svg?v=2"
+   },
+   "name": "TartanHacks 2027",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://tartanhacks.com/"
+  },
+  "tcscodevita.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://tcscodevita.com/"
+  },
+  "techacks.tech": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.techacks.tech/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.techacks.tech/"
+  },
+  "technika.bitmesra.ac.in": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 690,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://technika.bitmesra.ac.in/images/crest.webp"
+   },
+   "name": "Technika '27",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://technika.bitmesra.ac.in/"
+  },
+  "technozion.nitw.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://technozion.nitw.ac.in/"
   },
   "tecnurtur.org": {
    "checked_at": "2026-12-19",
@@ -3445,6 +3598,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://tigerhacks.dev/"
+  },
+  "treehacks.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://treehacks.com/assets/icon-light.png"
+   },
+   "name": "TreeHacks 2027",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://treehacks.com/"
   },
   "tum-blockchain.com": {
    "checked_at": "2026-12-20",
@@ -3625,6 +3793,21 @@
    "state": "no_name",
    "url": "https://wellesleyhacks.org/"
   },
+  "westga.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.westga.edu/_z_resources/src/images/logo.svg"
+   },
+   "name": "University of West Georgia",
+   "retry_after": "2027-06-18",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.westga.edu/"
+  },
   "wichacks.io": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3639,6 +3822,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://wichacks.io/"
+  },
+  "wilkescenter.utah.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://wilkescenter.utah.edu/wp-content/themes/umctheme3/img/icons/apple-touch-icon.png"
+   },
+   "name": "THE UNIVERSITY OF UTAH",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://wilkescenter.utah.edu/"
   },
   "winter-of-code-6.tech": {
    "checked_at": "2026-12-20",
@@ -3686,12 +3884,54 @@
    "state": "named",
    "url": "https://wolfhacks.org/"
   },
+  "wooble.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://wooble.org/wooble-logo.svg"
+   },
+   "name": "Wooble",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://wooble.org/"
+  },
+  "wsou.shu.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "state": "failed"
+   },
+   "name": "Seton Hall University (SHU)",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://wsou.shu.edu/"
+  },
   "ycphacks.io": {
    "fail_count": 1,
    "last_attempt": "2026-12-20",
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://ycphacks.io/"
+  },
+  "yhack.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.yhack.org/favicon.svg"
+   },
+   "name": "YHack",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.yhack.org/"
   },
   "zeroday.hackutd.co": {
    "checked_at": "2026-12-20",
