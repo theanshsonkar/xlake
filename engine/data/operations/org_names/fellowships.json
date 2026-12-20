@@ -1004,15 +1004,16 @@
    "url": "https://www.bwfund.org/"
   },
   "ca.gov": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 192,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://www.ca.gov/images/ca-gov-organization-logo.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.ca.gov/"
   },
@@ -1032,15 +1033,16 @@
    "url": "https://cais-research.de/"
   },
   "caltech.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 220,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.caltech.edu/static/core/img/apple-touch-icon.png?v=7.17.5"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.caltech.edu/"
   },
@@ -1073,12 +1075,13 @@
    "url": "https://www.cancer.org/"
   },
   "candidats.io": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "state": "failed"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://candidats.io/"
   },
@@ -1823,6 +1826,13 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.damonrunyon.org/"
+  },
+  "dartmouth.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://home.dartmouth.edu/"
   },
   "datascience.harvard.edu": {
    "checked_at": "2026-12-19",
@@ -2788,6 +2798,20 @@
    "state": "no_name",
    "url": "https://gmsp.org/"
   },
+  "go.kr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://go.kr/"
+  },
+  "gob.es": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://gob.es/"
+  },
   "goldwaterinternship.gov": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2994,6 +3018,13 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://hathawayscholarship.org/"
+  },
+  "hawaii.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://hawaii.edu/"
   },
   "hdfoundation.org": {
    "fail_count": 1,
@@ -3224,6 +3255,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://horizonpublicservice.org/"
+  },
+  "hsbc.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.hsbc.com/apple-touch-icon.png"
+   },
+   "name": "HSBC",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hsbc.com/"
   },
   "humphreyfellowship.org": {
    "checked_at": "2026-12-19",
@@ -3559,6 +3605,20 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://iith.ac.in/"
+  },
+  "illinois.gov": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://dceo.illinois.gov/content/dam/soi/en/web/global/images/logos/header-logo.svg"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://dceo.illinois.gov/ceja.html"
   },
   "imcbio.unistra.fr": {
    "checked_at": "2026-12-19",
@@ -4350,6 +4410,20 @@
    "state": "fetch_failed",
    "url": "https://leslie.dartmouth.edu/"
   },
+  "lgtvp.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.lgtvp.com/resource/crblob/22142/4c7f7eb394a8e818307a0bf25eb4f763/logo-svg-data.svg"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.lgtvp.com/en"
+  },
   "limeconnect.com": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
@@ -4726,6 +4800,20 @@
    "state": "named",
    "url": "https://www.mellon.org/mmuf"
   },
+  "mo.gov": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 192,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://mo.gov/sites/g/files/zuston381/themes/site/mogov_2025/favicon.ico"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://mo.gov/"
+  },
   "mo.ibrahim.foundation": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -4740,6 +4828,13 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://mo.ibrahim.foundation/"
+  },
+  "moe.gov.tw": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://moe.gov.tw/"
   },
   "molgen.mpg.de": {
    "fail_count": 1,
@@ -4860,6 +4955,22 @@
    "retry_after": "2027-02-17",
    "state": "no_name",
    "url": "https://www.mpsd.mpg.de/en"
+  },
+  "mssm.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "rejected": {
+     "https://icahn.mssm.edu/apple-touch-icon.png": "http_404",
+     "https://icahn.mssm.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Icahn School of Medicine at Mount Sinai",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://icahn.mssm.edu/"
   },
   "mtsu.scholarships.ngwebsolutions.com": {
    "checked_at": "2026-12-20",
@@ -5080,6 +5191,13 @@
    "state": "named",
    "url": "https://nextgenwebsolutions.com/"
   },
+  "nh.gov": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://www.nh.gov/"
+  },
   "nias.knaw.nl": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -5126,7 +5244,7 @@
     "url": "https://nj.gov/nj/library/logo_nj.png"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://nj.gov/"
   },
@@ -5288,9 +5406,10 @@
     "state": "crisp",
     "url": "https://www.nupip.org/wp-content/uploads/2016/11/cropped-Logos_PIP-logo_purple-lightnupurple.png"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Northwestern University",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.nupip.org/"
   },
   "nvidia.com": {
@@ -5325,7 +5444,7 @@
     "url": "https://www.ogrants.org/public/apple-touch-icon-144-precomposed.png"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.ogrants.org/"
   },
@@ -5373,6 +5492,18 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://openai.com/"
+  },
+  "opencampus.net": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "state": "failed"
+   },
+   "name": "OpenCampus®",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.opencampus.com:443/"
   },
   "openlab.cern": {
    "checked_at": "2026-12-18",
@@ -5432,6 +5563,13 @@
    "state": "named",
    "url": "https://www.optiver.com/"
   },
+  "or.kr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://or.kr/"
+  },
   "orau.gov": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -5486,7 +5624,7 @@
     "url": "https://ourdakotadreams.com/wp-content/uploads/2023/06/our-dakota-dreams-logo.svg"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://ourdakotadreams.com/"
   },
@@ -5573,9 +5711,16 @@
     "url": "https://www.pearson.com/eds/favicons/favicon-light.svg"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.pearson.com/en-us"
+  },
+  "perplexity.ai": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://www.perplexity.ai/"
   },
   "pewtrusts.org": {
    "checked_at": "2026-12-19",
@@ -5602,7 +5747,7 @@
     "url": "https://phd.pages.ist.ac.at/wp-content/uploads/sites/27/2022/02/cropped-transparent_ista_favicon-180x180.png"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://phd.pages.ist.ac.at/"
   },
@@ -5657,6 +5802,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.polytechnique.edu/"
+  },
+  "postgraduate.study.cam.ac.uk": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.postgraduate.study.cam.ac.uk/themes/upstream/cambridge_theme/apple-touch-icon.png"
+   },
+   "name": "Postgraduate Study",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.postgraduate.study.cam.ac.uk/"
   },
   "ppiaprogram.org": {
    "checked_at": "2026-12-19",
@@ -5832,6 +5992,21 @@
    "state": "no_name",
    "url": "https://grants.nih.gov/funding/funding-categories/research-training-and-career-development"
   },
+  "rig-internships.de": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://rig-internships.de/favicon.png"
+   },
+   "name": "RIGI",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://rig-internships.de/"
+  },
   "robertorocca.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -5915,15 +6090,16 @@
    "url": "https://www.schev.edu/"
   },
   "scholarship.moe.gov.tw": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 144,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.scholarship.moe.gov.tw/moe_front/images/apple-touch-icon-144-precomposed.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.scholarship.moe.gov.tw/"
   },
@@ -5965,7 +6141,8 @@
    "url": "https://servicenow.swoogo.com/"
   },
   "sfdhr.org": {
-   "checked_at": "2026-12-19",
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 256,
@@ -5973,9 +6150,23 @@
     "state": "crisp",
     "url": "https://www.sf.gov/icon.ico"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://www.sf.gov/departments/human-resources"
+  },
+  "sfp.caltech.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 220,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://sfp.caltech.edu/static/core/img/apple-touch-icon.png?v=7.17.5"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
-   "url": "https://www.sf.gov/departments--human-resources"
+   "url": "https://sfp.caltech.edu/"
   },
   "shastriinstitute.org": {
    "checked_at": "2026-12-18",
@@ -6054,9 +6245,9 @@
    "url": "https://simons.berkeley.edu/homepage"
   },
   "siteprogram.wixsite.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://siteprogram.wixsite.com/"
   },
@@ -6090,15 +6281,16 @@
    "url": "https://www.societyforscience.org/"
   },
   "soffenfund.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 345,
     "source": "header_img",
     "state": "crisp",
     "url": "https://soffenfund.org/themes/images/soffen.jpg"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://soffenfund.org/"
   },
@@ -6125,15 +6317,16 @@
    "url": "https://www.soroptimist.org:443/"
   },
   "spacegrant.net": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://spacegrant.net/files/epss/favicon.ico": "http_404"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://spacegrant.net/"
   },
@@ -6166,6 +6359,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.srcd.org/"
+  },
+  "stanford.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 192,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.stanford.edu/icon1.png?icon1.2k3tekyi17a_q.png?dpl=a64eeba2d2ee7125ac4254b63fc8fc39c7c8bca90c44baac02ccea46d9fab080366232343337343630353536636266643664326233366131"
+   },
+   "name": "Stanford University",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.stanford.edu/"
   },
   "stemfellowships.org": {
    "checked_at": "2026-12-20",
@@ -6241,28 +6449,30 @@
    "url": "https://takshashila.org.in/"
   },
   "talent.lgtvp.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 682,
     "source": "header_img",
     "state": "crisp",
     "url": "https://talent.lgtvp.com/img0.php?id=30"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://talent.lgtvp.com/"
   },
   "teep.studyintaiwan.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 150,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://teep.studyintaiwan.org/img/fav.jpg"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://teep.studyintaiwan.org/"
   },
@@ -6298,7 +6508,8 @@
    "url": "https://www.thrasherresearch.org/"
   },
   "treasury.nh.gov": {
-   "checked_at": "2026-12-18",
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-18",
     "rejected": {
@@ -6306,8 +6517,8 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
    "url": "https://www.treasury.nh.gov/"
   },
   "twas.org": {
@@ -6333,7 +6544,8 @@
    "url": "https://ugc.ac.in/"
   },
   "uhcc.hawaii.edu": {
-   "checked_at": "2026-12-18",
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-18",
     "px": 180,
@@ -6341,8 +6553,8 @@
     "state": "crisp",
     "url": "https://uhcc.hawaii.edu/_files/favicon/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
    "url": "https://uhcc.hawaii.edu/"
   },
   "ummeed.org": {
@@ -6420,16 +6632,18 @@
    "url": "https://usief.org.in/"
   },
   "usta-austria.at": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.fulbright.at/typo3conf/ext/siteconfig/Resources/Public/Images/favicon/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Fulbright Austria",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.fulbright.at/programs/in-austria/teaching-assistants/grant-details/us-teaching-assistant-program"
   },
   "vpuesubmit.stanford.edu": {
@@ -6485,15 +6699,16 @@
    "url": "https://web.iitd.ac.in/"
   },
   "welderwildlife.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://welderwildlife.org/wp-content/uploads/2023/01/cropped-brand-black.jpg?w=180"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://welderwildlife.org/"
   },
@@ -6575,16 +6790,18 @@
    "url": "https://www.yesfoundation.in/"
   },
   "zonta.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 260,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://zonta.org/images/online/home/emblem.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Zonta International",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://zonta.org/"
   }
  },
