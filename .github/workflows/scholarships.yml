@@ -35,7 +35,7 @@ jobs:
     uses: ./.github/workflows/_category.yml
     with:
       category: scholarships
-      timeout: 60  # minutes
+      timeout: 120  # minutes (about 17,800 rows since the university portals: collect and finalize alone take ~60)
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
