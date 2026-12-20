@@ -45,18 +45,17 @@
    "url": "https://www.aacr.org/"
   },
   "aavegrants.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
-     "https://aavegrants.org/apple-touch-icon.png": "http_415",
-     "https://aavegrants.org/cdn-cgi/imagedelivery/j42no7y-dcokjungxea0ig/3005adc8-3b53-4c1e-bdca-70a0b41dece4/profile_picture/public": "http_415",
-     "https://aavegrants.org/favicon.ico": "http_415"
+     "https://aavegrants.org/cdn-cgi/imagedelivery/j42no7y-dcokjungxea0ig/3005adc8-3b53-4c1e-bdca-70a0b41dece4/profile_picture/w_640,quality_80": "type",
+     "https://aavegrants.org/cdn-cgi/imagedelivery/j42no7y-dcokjungxea0ig/c66b9c58-13bc-4b2f-8ccf-8a4f12f21b5a/aave/w_3840,quality_80": "type"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://aavegrants.org/"
   },
@@ -103,17 +102,17 @@
    "url": "https://agro-boost.eu/"
   },
   "aigrant.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://aigrant.org/apple-touch-icon.png": "http_404",
      "https://aigrant.org/favicon.ico": "http_404"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://aigrant.org/"
   },
@@ -224,16 +223,16 @@
    "url": "https://www.anthropic.com/"
   },
   "apply.ruffordsmallgrants.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://apply.ruffordsmallgrants.org/static/img/rsg_apple_touch_180_180.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://apply.ruffordsmallgrants.org/"
   },
@@ -290,18 +289,33 @@
    "url": "https://artscouncil.ie/"
   },
   "as.tufts.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://as.tufts.edu/themes/custom/tuftstheme/favicon.ico": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Tufts University",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://as.tufts.edu/"
+  },
+  "asanet.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.asanet.org/wp-content/uploads/2022/07/ASA-logo-blue.svg"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.asanet.org/"
   },
   "asntech.github.io": {
    "checked_at": "2026-12-18",
@@ -380,17 +394,18 @@
    "url": "https://www.biologists.com/"
   },
   "birac.nic.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 118,
     "source": "header_img",
     "state": "crisp",
     "url": "https://birac.nic.in/images/hi-en-icon.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "BIRAC-Home",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://birac.nic.in/"
   },
   "britishecologicalsociety.org": {
@@ -439,16 +454,16 @@
    "url": "https://builders.mozilla.org/"
   },
   "canada.ca": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://www.canada.ca/etc/designs/canada/wet-boew/assets/sig-blk-en.svg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.canada.ca/"
   },
@@ -659,16 +674,16 @@
    "url": "https://docs.api.nvidia.com/"
   },
   "docs.opentech.fund": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://docs.opentech.fund/otf-application-guidebook/~gitbook/image?url=https%3A%2F%2F2333011677-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-legacy-files%2Fo%2Fspaces%252F-LCZqCJLmuG9RsuA-qL8%252Favatar.png%3Fgeneration%3D1526405339766298%26alt%3Dmedia&width=180&height=180&sign=fcf8b3b722f0378f2652ae221cfe515a&sv=3"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://docs.opentech.fund/otf-application-guidebook"
   },
@@ -718,31 +733,33 @@
    "url": "https://www.edito.eu/"
   },
   "eic.ec.europa.eu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://eic.ec.europa.eu/themes/contrib/oe_theme/images/favicons/ec/favicon.svg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "European Innovation Council",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://eic.ec.europa.eu/select-language?destination=/node/1"
   },
   "eit.europa.eu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 256,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://www.eit.europa.eu/sites/default/files/favicon.ico"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "European Institute of Innovation & Technology (EIT)",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://www.eit.europa.eu/"
   },
   "eitfood.eu": {
@@ -791,16 +808,16 @@
    "url": "https://www.eiturbanmobility.eu/"
   },
   "ensgrants.xyz": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://ensgrants.xyz/assets/favicon.svg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://ensgrants.xyz/"
   },
@@ -835,17 +852,18 @@
    "url": "https://epics.ieee.org/"
   },
   "erc.europa.eu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 444,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://erc.europa.eu/themes/custom/erc_theme/ERC_FAVICON.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "European Research Council (ERC)",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://erc.europa.eu/"
   },
   "esp.ethereum.foundation": {
@@ -880,16 +898,16 @@
    "url": "https://ethereum.org/"
   },
   "fal.ai": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://fal.ai/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://fal.ai/"
   },
@@ -1057,16 +1075,16 @@
    "url": "https://www.fulbrightonline.org/"
   },
   "funding.nationalgeographic.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://funding.nationalgeographic.org/favicon.ico": "http_404"
     },
     "state": "failed"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://funding.nationalgeographic.org/s/"
   },
@@ -1161,16 +1179,16 @@
    "url": "https://www.gatesfoundation.org/"
   },
   "gcgh.grandchallenges.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://gcgh.grandchallenges.org/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://gcgh.grandchallenges.org/"
   },
@@ -1220,16 +1238,16 @@
    "url": "https://gitcoin.co/"
   },
   "github.blog": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 1200,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://blog.github.com/wp-content/uploads/2024/08/d34e9c19123898a8a886147f37a1d167130d1c15be6d399a9c4b30ee6f2a7395-1200x630-1.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://blog.github.com/"
   },
@@ -1310,17 +1328,18 @@
    "url": "https://www.plrd.org/"
   },
   "gyti.techpedia.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://gyti.techpedia.in/images/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "GYTI",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://gyti.techpedia.in/"
   },
   "hfg.org": {
@@ -1406,9 +1425,9 @@
    "url": "https://huggingface.co/"
   },
   "iarcs.org.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://iarcs.org.in/"
   },
@@ -1443,17 +1462,18 @@
    "url": "https://interledger.org/"
   },
   "isocfoundation.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 1200,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://www.isocfoundation.org/wp-content/uploads/2019/02/internet-society-foundation.jpg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Internet Society Foundation",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.isocfoundation.org/"
   },
   "jsps.go.jp": {
@@ -1479,18 +1499,16 @@
    "url": "https://www.kauffman.org/"
   },
   "kscst.org.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
-    "rejected": {
-     "https://kscst.org.in/apple-touch-icon.png": "http_415",
-     "https://kscst.org.in/favicon.ico": "http_415",
-     "https://kscst.org.in/index_files/titlelogo.png": "http_415"
-    },
-    "state": "none"
+    "checked_at": "2026-12-20",
+    "px": 709,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://kscst.org.in/index_files/KSCST_WebLogo.jpg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://kscst.org.in/"
   },
@@ -1517,30 +1535,30 @@
    "url": "https://landing.hostkey.com/"
   },
   "lanterngrants.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 512,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://lanterngrants.com/lantern-grants-logo.jpg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://lanterngrants.com/"
   },
   "ldt4ssc.eu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://ldt4ssc.eu/images/favicon-32x32.svg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://ldt4ssc.eu/"
   },
@@ -1576,17 +1594,18 @@
    "url": "https://www.lms.ac.uk/"
   },
   "macfound.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.macfound.org/img/favicon/apple-touch-icon-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "John D. and Catherine T. MacArthur Foundation",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.macfound.org/"
   },
   "mathunion.org": {
@@ -1647,16 +1666,17 @@
    "url": "https://meta.wikimedia.org/wiki/Special:MyLanguage/Main_Page"
   },
   "metamaskgrants.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://metamaskgrants.org/favicon.ico": "small_48",
      "https://metamaskgrants.org/favicon.png": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://metamaskgrants.org/"
   },
@@ -1731,17 +1751,18 @@
    "url": "https://www.neh.gov/"
   },
   "nidhi.dst.gov.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://cdnbbsr.s3waas.gov.in/s312b1e42dc0746f22cf361267de07073f/uploads/2022/09/2022092191-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "NIDHI",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://nidhi.dst.gov.in/"
   },
   "nlnet.nl": {
@@ -1758,6 +1779,22 @@
    "source": "home_title",
    "state": "named",
    "url": "https://nlnet.nl/"
+  },
+  "npp.orau.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "rejected": {
+     "https://npp.orau.org/apple-touch-icon.png": "http_406",
+     "https://npp.orau.org/favicon.ico": "http_406"
+    },
+    "state": "none"
+   },
+   "name": "ORAU",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://npp.orau.org/"
   },
   "nrf.gov.sg": {
    "checked_at": "2026-12-18",
@@ -1776,18 +1813,32 @@
    "url": "https://www.nrf.gov.sg/"
   },
   "nserc-crsng.canada.ca": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 144,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://nserc-crsng.canada.ca/libraries/theme-gcweb/assets/favicon-mobile.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://nserc-crsng.canada.ca/"
+  },
+  "nserc-crsng.gc.ca": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nserc-crsng.canada.ca/libraries/theme-gcweb/assets/favicon-mobile.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://nserc-crsng.canada.ca"
   },
   "nsf.gov": {
    "checked_at": "2026-12-18",
@@ -1805,9 +1856,9 @@
    "url": "https://www.nsf.gov/"
   },
   "nsfc.gov.cn": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://nsfc.gov.cn/"
   },
@@ -1853,6 +1904,21 @@
    "state": "named",
    "url": "https://researchmethodscommunity.sagepub.com/"
   },
+  "openphilanthropy.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://coefficientgiving.org/wp-content/themes/coefficient-giving/public/favicons/apple-touch-icon.png"
+   },
+   "name": "Coefficient Giving",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://coefficientgiving.org/"
+  },
   "opensats.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1884,16 +1950,16 @@
    "url": "https://www.opensocietyfoundations.org/"
   },
   "opentech.fund": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 300,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.opentech.fund/wp-content/uploads/2026/09/favicon.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.opentech.fund/"
   },
@@ -1958,11 +2024,28 @@
    "url": "https://projectcatalyst.io/"
   },
   "prototypefund.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://prototypefund.de/"
+  },
+  "python.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 144,
+    "rejected": {
+     "https://www.python.org/static/apple-touch-icon-precomposed.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.python.org/static/apple-touch-icon-144x144-precomposed.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.python.org/"
   },
   "r-consortium.org": {
    "checked_at": "2026-12-19",
@@ -2057,9 +2140,9 @@
    "url": "https://www.rsc.org/"
   },
   "ruffordsmallgrants.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://ruffordsmallgrants.org/"
   },
@@ -2136,15 +2219,16 @@
    "url": "https://www.schmidtsciences.org/"
   },
   "secure4sme.eu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://www.secure4sme.eu/img/favicon.svg"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.secure4sme.eu/"
   },
@@ -2230,18 +2314,18 @@
    "url": "https://sight.ieee.org/"
   },
   "sigplan.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
-    "rejected": {
-     "https://sigplan.org/apple-touch-icon.png": "http_415",
-     "https://sigplan.org/favicon.ico": "http_415"
-    },
-    "state": "none"
+    "checked_at": "2026-12-20",
+    "px": 115,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://sigplan.org/images/acmlogo.gif"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "SIGPLAN",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://sigplan.org/"
   },
   "simonsfoundation.org": {
@@ -2260,13 +2344,13 @@
    "url": "https://www.simonsfoundation.org/"
   },
   "simpler.grants.gov": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "state": "failed"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://simpler.grants.gov/"
   },
@@ -2286,17 +2370,18 @@
    "url": "https://skoll.org/"
   },
   "sloan.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://sloan.org/themes/sloan/assets/images/favicons/favicon.svg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Alfred P. Sloan Foundation",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://sloan.org/"
   },
   "snf.ch": {
@@ -2395,16 +2480,16 @@
    "url": "https://www.speciesconservation.org/"
   },
   "sshrc-crsh.canada.ca": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://sshrc-crsh.canada.ca/_Themes/GCWeb/GCWeb/assets/sig-blk-en.svg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://sshrc-crsh.canada.ca/"
   },
@@ -2567,9 +2652,10 @@
    "url": "https://thepollinationproject.org/"
   },
   "thielfellowship.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-19",
+    "last_attempt": "2026-12-20",
     "px": 100,
     "rejected": {
      "https://thielfellowship.org/apple-touch-icon.png": "http_404"
@@ -2578,9 +2664,10 @@
     "state": "crisp",
     "url": "https://thielfellowship.org/favicon.ico"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "The Thiel Foundation",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://thielfellowship.org/"
   },
   "together.ai": {
