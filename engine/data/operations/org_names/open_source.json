@@ -49,15 +49,16 @@
    "url": "https://blog.ethereum.org/"
   },
   "codeforgovtech.in": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://static.parastorage.com/client/pfavico.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 2,
    "state": "no_name",
    "url": "https://www.codeforgovtech.in/"
   },
@@ -152,15 +153,16 @@
    "url": "https://ethereum.org/"
   },
   "fellowship.mlh.io": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://fellowship.mlh.com/favicon.ico": "too_large"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 2,
    "state": "no_name",
    "url": "https://fellowship.mlh.com/"
   },
@@ -224,6 +226,20 @@
    "state": "named",
    "url": "https://hacktoberfest.com/"
   },
+  "hyperledger.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 80,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.lfdecentralizedtrust.org/hubfs/LinuxFoundation_September2021/Images/cropped-favicon-80x80.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 2,
+   "state": "no_name",
+   "url": "https://www.lfdecentralizedtrust.org/"
+  },
   "igalia.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -255,15 +271,16 @@
    "url": "https://julialang.org/"
   },
   "kwoc.kossiitkgp.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://kwoc.kossiitkgp.org/kwoc_logo.png": "http_404"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 2,
    "state": "no_name",
    "url": "https://kwoc.kossiitkgp.org/"
   },
@@ -275,15 +292,16 @@
    "url": "https://lf-decentralized-trust-mentorships.github.io/"
   },
   "lfx.linuxfoundation.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://lfx.linuxfoundation.org/icon.svg?3164c9984cf981c8"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 2,
    "state": "no_name",
    "url": "https://lfx.linuxfoundation.org/"
   },
@@ -316,6 +334,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://mentorship.linuxfoundation.org"
+  },
+  "mentorship.linuxfoundation.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 500,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://cdn.platform.linuxfoundation.org/assets/lf-favicon.png"
+   },
+   "name": "The Linux Foundation",
+   "retry_after": "2027-06-18",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://mentorship.linuxfoundation.org/"
   },
   "millenniumfellows.org": {
    "checked_at": "2026-12-18",
@@ -412,9 +445,9 @@
    "url": "https://ps.ethereum.foundation/"
   },
   "python.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 144,
     "rejected": {
      "https://www.python.org/static/apple-touch-icon-precomposed.png": "small_57"
@@ -423,7 +456,8 @@
     "state": "crisp",
     "url": "https://www.python.org/static/apple-touch-icon-144x144-precomposed.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 2,
    "state": "no_name",
    "url": "https://www.python.org/"
   },
@@ -508,28 +542,30 @@
    "url": "https://sktime.net/"
   },
   "summer-ospp.ac.cn": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://summer.ospp.ac.cn/vite.svg"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 2,
    "state": "no_name",
    "url": "https://summer.ospp.ac.cn/"
   },
   "summer.nixos.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 512,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://github.com/fluidicon.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 2,
    "state": "no_name",
    "url": "https://github.com/ngi-nix/summer-of-nix"
   },
@@ -613,29 +649,32 @@
    "url": "https://taione.org/"
   },
   "wiki.hyperledger.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
-     "https://lf-hyperledger.atlassian.net/wiki/s/1117418485/6452/77a1173fd37590bcc47146781ad9f99ad1a60d42/1/_/favicon-update.ico": "type"
+     "https://lf-hyperledger.atlassian.net/wiki/s/702884309/6452/6db65ccccb6ae8d83165d4c0eeb9a47461baea4f/1/_/favicon-update.ico": "type"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 2,
    "state": "no_name",
    "url": "https://lf-hyperledger.atlassian.net/wiki"
   },
   "x.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 120,
     "source": "row",
     "state": "crisp",
     "url": "https://www.x.org/icon.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "xorg",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://www.x.org/"
   },
   "yashisrani.github.io": {

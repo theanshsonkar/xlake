@@ -106,10 +106,22 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "lfx-mentorship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
  "njack-woc": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "numfocus-google-summer-of-code": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
   "method": 2
  },
  "open-source-research-experience": {
@@ -236,10 +248,10 @@
  },
  "open_source-list-hub-fossunited-grants-foss-united-grants-thesis-a04945a1": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "open_source-list-hub-fossunited-grants-foss-united-project-grants-0cea531a": {
   "outcome": "not_found",
@@ -282,6 +294,13 @@
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "wikimedia-outreach-programs": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
+  "method": 2,
+  "fail_count": 1
  },
  "xorg-evoc": {
   "outcome": "not_found",
