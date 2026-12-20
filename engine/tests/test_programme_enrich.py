@@ -180,6 +180,45 @@ class TestEligibility(unittest.TestCase):
         self.assertEqual(levels, ["high school", "undergraduate", "graduate", "phd", "postdoc", "early-career"])
 
 
+class TestExperiencedOnlyQuote(unittest.TestCase):
+    """The page's experienced-only sentence (core.audience owner rule 2026-12-20), kept as official evidence."""
+
+    KSJ = ("Who is Eligible?\nTo be eligible for a KSJ Fellowship, applicants must meet the following criteria:\n"
+           "Be full-time journalists, whether on staff or freelance. Part-time journalists are not eligible.\n"
+           "Have at least three consecutive years of experience covering science, health, technology, or the environment.\n")
+
+    def test_page_sentence_found(self):
+        self.assertEqual(enrich.experience_quote(self.KSJ, "", "Knight Science Journalism Fellowship"),
+                         "Have at least three consecutive years of experience covering science, health, technology, "
+                         "or the environment.")
+
+    def test_menu_items_and_stories_are_not_statements(self):
+        text = "Programs for Working Professionals\nI was a mid-career journalist when I applied to the programme.\n"
+        self.assertIsNone(enrich.experience_quote(text, "", "X Fellowship"))
+
+    def test_enrich_and_apply_store_the_quote_with_its_url(self):
+        out = enrich.enrich_fields("<html><body><p>x</p></body></html>", self.KSJ, "https://ksj.mit.edu/fellowship/applying/",
+                                   name="Knight Science Journalism Fellowship")
+        self.assertTrue(out.get("_experience_quote", "").startswith("Have at least three consecutive years"))
+        record, evidence = {}, {}
+        core._apply_enrichment(record, evidence, out, {"official_url": "https://ksj.mit.edu/fellowship/applying/"},
+                               None, None, None)
+        self.assertEqual(evidence["experience"], {"quote": out["_experience_quote"],
+                                                  "url": "https://ksj.mit.edu/fellowship/applying/"})
+        # a sub-page fills it only when the main page had none
+        hop = core._merge_hop_facts({"official_evidence": {}}, {"_experience_quote": "Applicants must hold a PhD."},
+                                    "https://x.org/eligibility")
+        self.assertEqual(hop["official_evidence"]["experience"]["url"], "https://x.org/eligibility")
+        kept = core._merge_hop_facts({"official_evidence": dict(evidence)}, {"_experience_quote": "Applicants must hold a PhD."},
+                                     "https://x.org/eligibility")
+        self.assertEqual(kept["official_evidence"]["experience"], evidence["experience"])
+
+    def test_no_statement_no_evidence(self):
+        out = enrich.enrich_fields("<html></html>", "Applicants must be enrolled undergraduate students in India.",
+                                   "https://x.org/a")
+        self.assertNotIn("_experience_quote", out)
+
+
 class TestRegionLocationLogo(unittest.TestCase):
     def test_region_by_tld(self):
         cases = {

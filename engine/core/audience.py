@@ -1,8 +1,8 @@
 """Who a programme is for: one explicit audience classification (pure, stdlib only).
 
 Owner decision 2026-12-19: programmes are open to every field and to students at every stage, postdocs and school
-pupils included, and to programmes that ask for 3+ years of experience (ranked after the ones open to students and
-freshers). Still hidden: programmes for faculty / professors and grants for organisations, labs or institutions.
+pupils included, and to experienced-only programmes (ranked after the ones open to students and freshers; what
+counts as experienced-only is the owner rule of 2026-12-20, ``experience_statement``). Still hidden: programmes for faculty / professors and grants for organisations, labs or institutions.
 This module is that rule's only definition. Two callers use it: serving (``serving_quality.audience_gate``, every
 programme and hackathon row) and discovery (the seed filters and lead routers: ``hub_seeds.admit_candidate``,
 ``seed_filters``, ``award_db``, ``programme_hubs``, ``list_leads``, ``university_programmes``).
@@ -22,17 +22,20 @@ are tried (the first that matches wins; each is a state a row can be in, never a
                     names entrepreneurs (people) as its applicants is for individuals.
   ``postdoc``       served. A postdoctoral scheme by its title (tried before the faculty text rule: "Postdoctoral
                     Fellowships for early-career faculty and researchers"), or page text naming no student, or
-                    ``levels`` that hold only postdoc.
+                    ``levels`` that hold only postdoc, or an official sentence saying the applicant already holds a
+                    doctorate (``doctorate`` family below: ranked last too, since ``experience`` holds it).
   ``school``        served. School pupils (Classes 1-10, Pre-Matric, high-school-only events), or ``levels`` that hold
                     only high school.
-  ``experienced``   served, ranked after programmes open to students and freshers: the official eligibility
-                    sentence asks every applicant for ``EXPERIENCE_YEARS_MIN`` or more years of professional
-                    experience (``experience`` holds that sentence; never guessed from the name).
+  ``experienced``   served, ranked after programmes open to students and freshers: an official eligibility
+                    sentence makes the programme experienced-only (owner rule 2026-12-20; ``FAMILIES``: N years of
+                    professional experience, mid-career / established, working professionals / journalists /
+                    investors). ``experience`` holds that sentence; never guessed from the name.
   ``student``       served. Students named in the title, eligibility or description, or a student ``levels``.
   ``unknown``       served. Nothing above.
 
-``experience`` is filled whenever the quoted requirement exists, whatever the kind (a postdoc scheme can ask for it
-too), so a reader can rank on it. ERC Starting Grants are ``faculty``: the ERC's own text makes the applicant the
+``experience`` is filled whenever the quoted statement exists, whatever served kind (a postdoc scheme can ask for
+it too), so a reader can rank on it (``ranked_last``).
+ERC Starting Grants are ``faculty``: the ERC's own text makes the applicant the
 Principal Investigator who starts an independent research team at a host institution (a group leader), not a
 postdoctoral fellow; postdoctoral fellowships (Marie Sklodowska-Curie, Humboldt, JSPS, EMBO) are ``postdoc``.
 """
@@ -60,7 +63,7 @@ GRANT_CATEGORIES = frozenset({"grant", "grants"})
 class Verdict(NamedTuple):
     kind: str
     rule: str  # the rule that decided, e.g. "faculty_title", "organisation_text", "student_levels", "none"
-    experience: Optional[str] = None  # the official sentence asking for 3+ years of experience, when any
+    experience: Optional[str] = None  # the official experienced-only sentence (``experience_statement``), when any
 
     @property
     def hidden(self) -> bool:
@@ -68,7 +71,7 @@ class Verdict(NamedTuple):
 
     @property
     def ranked_last(self) -> bool:
-        """Ranked after programmes open to students and freshers (the quoted 3+ year requirement)."""
+        """Ranked after programmes open to students and freshers (the quoted experienced-only sentence)."""
         return ranked_last(self.kind, self.experience)
 
 
@@ -160,61 +163,256 @@ COLLEGE = re.compile(
     r"\bcollege\b|\buniversit(?:y|ies)\b|\bundergrad\w*\b|\bgraduate\b|\bpost-?secondary\b|"
     r"\bbachelor'?s?\b|\buni\s+students?\b", re.I)
 
-# --------------------------------------------------------------------------- experience (3+ years)
+# --------------------------------------------------------------------------- experienced-only (quoted statement)
+# Owner rule 2026-12-20: a programme whose official eligibility text says the applicant must already be past
+# the student / fresher stage is experienced-only, ranked after the programmes open to students and freshers.
+# Four families of statements about WHO MAY APPLY, each kept only as the official sentence itself:
+#   ``years``         "N(+) years of (professional / work / research / relevant / journalism ...) experience",
+#                     any N >= 1, stated as a requirement ("at least", "minimum", "must", "required", "N+").
+#   ``career_stage``  "mid-career", "established / senior / experienced researchers (scientists, professionals ...)".
+#   ``working``       "working professionals / journalists", "practising lawyers", "full-time journalists",
+#                     journalists, investors, venture capital professionals, "employees of", "currently employed".
+#   ``doctorate``     the applicant already holds a doctorate: "post-PhD", "after (completing) the PhD", "must hold
+#                     a PhD", "N years after / of the PhD", "PhD holders", "N years of postdoctoral experience".
+#                     Such a programme is a ``postdoc`` one (its level stays postdoc) that is also ranked last.
+# The career-stage, working and doctorate families need the applicant as the subject ("applicants must be", "open
+# to", "if you are", "we recruit", "designed for", a list item "Be ..." / "Hold ..."); none of them counts in a
+# sentence that also opens the programme to students, freshers or early-career people, that negates it ("are not
+# eligible"), that is about mentors, judges, speakers or alumni, or that names another programme.
+YEARS = "years"
+CAREER_STAGE = "career_stage"
+WORKING = "working"
+DOCTORATE = "doctorate"
+FAMILIES = (YEARS, DOCTORATE, CAREER_STAGE, WORKING)  # also the preference when several sentences qualify
+
 _NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
                  "nine": 9, "ten": 10, "twelve": 12, "fifteen": 15}
+_NUM_ALT = r"\d{1,2}|" + "|".join(_NUMBER_WORDS)
+_NUM = "(?:" + _NUM_ALT + ")"
 # "at least five years of professional experience", "3+ years experience", "five years' relevant
-# experience", "5 years of journalism experience" (up to three words name the kind of experience).
+# experience", "three consecutive years of experience covering science" (up to three words name the kind).
 _YEARS_EXPERIENCE = re.compile(
-    r"\b(?P<n>\d{1,2}|" + "|".join(_NUMBER_WORDS) + r")\s*\+?\s*(?:\(\d{1,2}\)\s*)?(?:or\s+more\s+)?"
-    r"(?:full[- ]time\s+)?years?['’]?\s+(?:of\s+)?(?P<kind>(?:[\w-]+\s+){0,3}?)experience\b", re.I)
+    r"\b(?P<n>" + _NUM_ALT + r")\s*\+?\s*(?:\(\d{1,2}\)\s*)?(?:or\s+more\s+)?"
+    r"(?:(?:full[- ]time|consecutive|continuous|post-?qualification)\s+)?years?['’]?\s+(?:of\s+)?"
+    r"(?P<kind>(?:[\w-]+\s+){0,3}?)experience\b", re.I)
 # Bounds and ranges that are not a minimum: "no more than five years", "maximum of 2", "1-3 years".
 _NOT_A_MINIMUM = re.compile(r"(?:\b(?:no|not)\s+more\s+than|\bmaximum(?:\s+of)?|\bmax\.?|\b(?:less|fewer)\s+than|"
                             r"\bup\s+to|\bwithin|\bunder|\d\s*(?:-|–|—|to)\s*)\s*$", re.I)
-# Experience that is not professional work (a student's coding, postdoc years since the PhD).
+# Experience that is not professional work (a student's coding or study, postdoc years since the PhD).
 _NOT_WORK_EXPERIENCE = re.compile(r"\b(?:programming|coding|post-?\s?doc\w*|post-?\s?phd|teaching|volunteer\w*|"
-                                  r"language)\b", re.I)
+                                  r"language|undergraduate|college|school|academic|coursework|study|internships?)\b", re.I)
+# The years are asked of the applicant ("at least", "minimum", "must", "3+"), not an organisation's history
+# ("With over 30 years of experience, the foundation ...").
+_REQUIRED = re.compile(r"\b(?:at\s+least|minimum|min\.|must|required|requires?|requirements?|need(?:s|ed)?|"
+                       r"should\s+have|eligib\w+|applicants?|candidates?|you|or\s+more)\b|\d\s*\+|"
+                       r"\b(?:professionals?|researchers?|journalists?|graduates|individuals|people|leaders?|practitioners?|"
+                       r"scientists?|engineers?|managers?)\s+(?:[\w/'’-]+\s+){0,6}?with\b|"
+                       r"^(?:have|be|possess|hold)\b", re.I)
 # A wish or one of several paths, not a requirement on every applicant.
-_NOT_REQUIRED = re.compile(r"\b(?:preferred|preferably|ideally|desirable|desired|encouraged|recommended|a\s+plus)\b", re.I)
+_NOT_REQUIRED = re.compile(r"\b(?:preferred|preferably|preference|ideally|desirable|desired|encouraged|recommended|"
+                           r"a\s+plus)\b", re.I)
 _ALTERNATIVE = re.compile(r"\bor\b[^.;]{0,60}$", re.I)
-EXPERIENCE_YEARS_MIN = 3  # owner threshold: 3+ years of professional or work experience is past early-career
-_EVIDENCE_KEYS = ("eligibility", "requirements", "eligibility_qualifier")
+EXPERIENCE_YEARS_MIN = 1  # owner 2026-12-20: any stated number of years of professional experience (was 3)
+
+# The applicant as the subject, right before the statement (at most eight words between).
+_FRAME = re.compile(
+    r"(?:\b(?:applicants?|candidates?|nominees?|you)\s+(?:must|should|need\s+to|are\s+required\s+to|shall|will\s+need\s+to)"
+    r"\s+(?:also\s+|already\s+|currently\s+)*(?:be|have\s+been)|"
+    r"\bmust\s+(?:also\s+|already\s+|currently\s+)*be|\b(?:applicants?|candidates?)\s+(?:who\s+are|are)|"
+    r"\b(?:if|when)\s+you\s+are|\byou\s+are|"
+    r"\b(?:open|available|limited|restricted|eligible)\s+(?:only\s+)?to|"
+    r"\b(?:designed|intended|aimed|targeted|meant|created|tailored|reserved)\s+(?:only\s+)?(?:for|at)|"
+    r"\b(?:is|are)\s+(?:only\s+)?(?:for|open\s+to)|\b(?:funding|support)\s+for|\bcareer\s+stage\s*:|"
+    r"\b(?:we|it|they)\s+(?:recruit|select|accept|invite|seek|welcome|look\s+for|choose)\w*|"
+    r"\binvites?\s+applications\s+from|\bapplications\s+(?:are\s+)?(?:invited|welcome[d]?|accepted)\s+from|"
+    r"\b(?:fellowships?|programmes?|programs?|awards?|grants?|schemes?|scholarships?)\s+for|"
+    r"\bfor\b(?=\s+(?:[\w'’-]+\s+){0,3}(?:journalists?|investors?)\s+with)|"
+    r"^(?:be|must\s+be)|:\s*be)\s+((?:[\w'’,-]+\s+){0,8}?)$", re.I)
+_CAREER_STAGE = re.compile(
+    r"\bmid[- ]?career\b|\b(?:established|senior|experienced|seasoned)\s+(?:[\w-]+\s+)?(?:researchers?|scientists?|"
+    r"investigators?|professionals?|artists?|writers?|journalists?|scholars?|practitioners?|academics?|leaders?|"
+    r"engineers?|investors?|clinicians?|executives?|managers?)\b", re.I)
+_WORKING = re.compile(
+    r"\bworking\s+(?:professionals?|journalists?|artists?|writers?|engineers?|scientists?|adults?|lawyers?)\b|"
+    r"\bpracti[sc]ing\s+(?:journalists?|lawyers?|attorneys?|engineers?|physicians?|doctors?|architects?|clinicians?|"
+    r"teachers?|artists?|professionals?|nurses?)\b|\bfull[- ]time\s+(?:journalists?|staff|employees?|professionals?)\b|"
+    r"\b(?:venture\s+capital(?:ists?)?|vc|investment|industry)\s+(?:professionals?|investors?)\b|\bventure\s+capitalists?\b|"
+    r"\b(?:angel\s+)?investors?\b|\bjournalists?\b|\bemployees\s+of\b|\bcurrently\s+employed\b", re.I)
+# The working noun is not yet a working person: "student journalists", "aspiring investors".
+_NOT_YET = re.compile(r"\b(?:student|aspiring|young|emerging|future|budding|new|trainee|early[- ]career|citizen)\s+"
+                      r"(?:[\w-]+\s+)?$", re.I)
+_DOCTORATE = r"(?:ph\.?\s?d\b\.?|d\.?\s?phil\b|doctorate|doctoral\s+(?:degree|qualification))"
+_DOCTORATE_STATEMENT = re.compile(
+    r"\bpost-?\s?(?:ph\.?\s?d\b|doctorate\b|doctoral\s+degree\b)|"
+    r"\bafter\s+(?:(?:completing|completion\s+of|obtaining|receiving|earning|being\s+awarded|(?:the\s+)?award\s+of|"
+    r"(?:the\s+)?conferral\s+of)\s+)?(?:a\s+|an\s+|the\s+|their\s+|your\s+|his\s+or\s+her\s+)?" + _DOCTORATE + r"|"
+    # "5 years after the PhD", "within five years of their PhD" ("two years of their PhD" is study, not since)
+    r"(?:\b" + _NUM + r"\s+years?\s+(?:after|since|following|from)|\bwithin\s+(?:the\s+(?:last|past)\s+)?" + _NUM +
+    r"\s+years?\s+(?:of|after|since|from))\s+(?:the\s+|their\s+|your\s+|a\s+)?"
+    r"(?:(?:award|completion|conferral|receipt)\s+of\s+(?:the\s+|their\s+|your\s+|a\s+)?)?" + _DOCTORATE +
+    r"(?!\s*(?:stud|program|course|candid|level|research|work|defen))|"
+    r"(?:\b(?:applicants?|candidates?|nominees?|you|fellows?)\s+(?:must|should|need\s+to|are\s+required\s+to|shall|"
+    r"will\s+need\s+to)\s+(?:also\s+)?(?:already\s+)?|^)(?:hold|have|possess|have\s+(?:completed|obtained|earned|"
+    r"received|been\s+awarded|been\s+conferred))\s+(?:a\s+|an\s+|the\s+|their\s+|your\s+)?(?:completed\s+|recent\s+)?"
+    + _DOCTORATE + r"|"
+    r"\b(?:a\s+|the\s+)?(?:completed\s+)?" + _DOCTORATE + r"\s+(?:degree\s+)?(?:\(or\s+equivalent\)\s+|or\s+(?:an\s+)?"
+    r"equivalent\s+(?:degree\s+)?)?(?:is|are)\s+(?:required|mandatory|a\s+(?:pre-?)?requirement)|"
+    r"\b(?:open|available|limited|restricted|eligible|designed|intended)\s+(?:only\s+)?(?:to|for)\s+(?:[\w-]+\s+){0,3}?"
+    r"(?:ph\.?\s?d|doctorate|doctoral\s+degree|doctoral)\s+(?:holders?|graduates?)\b|"
+    r"\b(?:at\s+least|minimum\s+of|must\s+have|required)\s+[^.;]{0,30}\bpost-?\s?doctoral\s+"
+    r"(?:research\s+|work\s+)?experience\b",
+    re.I)
+# A lower degree is one of the accepted paths, or the applicants are still doctoral students.
+_BELOW_DOCTORATE = re.compile(
+    r"\b(?:bachelor\w*|master\w*|undergrad\w*|m\.?sc|mba|b\.?tech|m\.?tech|graduate\s+students?|"
+    r"(?:ph\.?\s?d|doctoral)\s+(?:students?|candidates?|scholars?|researchers?\s+in\s+training)|pursuing|enrolled|"
+    r"working\s+towards?|currently\s+(?:studying|registered))\b", re.I)
+# The programme is (also) open to people who are not experienced.
+_OPEN_TO_ALL = re.compile(
+    r"\b(?:students?|undergrad\w*|freshers?|(?<!phd\s)(?<!ph\.d\s)(?<!ph\.d\.\s)(?<!doctoral\s)graduates|"
+    r"recent\s+grad\w*|anyone|everyone|beginners?|all\s+(?:levels|ages|backgrounds|career\s+stages)|"
+    r"no\s+(?:prior\s+)?experience|regardless\s+of\s+(?:experience|career))\b",
+    re.I)
+_EARLY_CAREER = re.compile(r"\bearly[- ]career\b|\bearly-\s+(?:and|or|to)\b|"
+                           r"\bearly[- ]stage\s+(?:researchers?|professionals?|career)\b", re.I)
+# The sentence says who may NOT apply.
+_SAYS_NOT = re.compile(r"\bnot\s+(?:be\s+)?(?:eligible|open|accepted|considered)\b|\bineligible\b|\bcannot\s+apply\b|"
+                       r"\b(?:may|must)\s+not\s+(?:apply|be)\b|\bexcluded\b|\bnot\s+required\b", re.I)
+# The statement is about someone other than the applicant ("you will work with established researchers").
+_OTHERS = re.compile(
+    r"\b(?:mentors?|mentored|mentorship|judges?|judged|speakers?|alumni|alumnae|advis[eo]rs?|coach(?:es|ed)?|taught|"
+    r"instructors?|led\s+by|work(?:ing)?\s+(?:with|alongside)|learn\s+from|network\s+of|panel(?:ists)?|reviewers?|"
+    r"reviewed\s+by|previous|past|former|pitch\w*|connect\w*|introduc\w*|access\s+to|supervis\w*|hosted\s+by|"
+    r"under\s+the\s+(?:guidance|direction))\b", re.I)
+# A programme named in the sentence: "for the Logan Science Journalism Program".
+_PROGRAMME_NAME = re.compile(r"\b((?:[A-Z][\w'’&.-]*\s+){1,6}(?:Fellowships?|Scholarships?|Programmes?|Programs?|"
+                             r"Awards?|Grants?|Prizes?|Schemes?))\b")
+_NAME_GENERIC = frozenset(("the", "and", "for", "of", "fellowship", "fellowships", "scholarship", "scholarships",
+                           "programme", "programmes", "program", "programs", "award", "awards", "grant", "grants",
+                           "prize", "prizes", "scheme", "schemes", "research", "international", "global", "national",
+                           "summer", "annual"))
+# Students listed next to other groups ("open to students and professionals with 2 years of experience"): the years
+# are one group's, not every applicant's.
+_GROUPS_WITH_STUDENTS = re.compile(
+    r"\b(?:students?|freshers?|graduates|beginners?)\s*(?:,|and\b|or\b|&)|\b(?:and|or|&)\s+(?:recent\s+)?"
+    r"(?:students?|freshers?|graduates)\b", re.I)
+_EVIDENCE_KEYS = ("experience", "eligibility", "requirements", "eligibility_qualifier")
+
+
+_STUDENTS_IN_TITLE = re.compile(r"\b(?:students?|undergrad\w*|pre-?\s?doctoral|freshers?)\b", re.I)
+
+
+class Requirement(NamedTuple):
+    quote: str   # the official sentence, at most 300 characters
+    family: str  # one of FAMILIES
 
 
 def _sentences(text: str) -> List[str]:
     return [x.strip() for x in re.split(r"(?<=[.;!?])\s+|\n+|\s+•\s+", text) if x.strip()]
 
 
-def experience_requirement(texts: Iterable[object]) -> Optional[str]:
-    """The sentence that requires at least ``EXPERIENCE_YEARS_MIN`` years of professional or work
-    experience of every applicant, else None. Never a bound ("no more than five years"), a range
-    whose low end is below it ("1-3 years"), a wish ("preferred"), one of several paths ("a PhD,
-    or an MS plus three years"), or experience that is not work (coding, postdoc years)."""
-    for text in texts:
-        for sentence in _sentences(norm(text)):
-            if _NOT_REQUIRED.search(sentence):
-                continue
-            for m in _YEARS_EXPERIENCE.finditer(sentence):
-                n = m.group("n").lower()
-                years = int(n) if n.isdigit() else _NUMBER_WORDS[n]
-                before = sentence[:m.start()]
-                if (years < EXPERIENCE_YEARS_MIN or _NOT_A_MINIMUM.search(before)
-                        or _NOT_WORK_EXPERIENCE.search(m.group("kind")) or _ALTERNATIVE.search(before)):
-                    continue
-                return sentence[:300]
+def _name_words(text: object) -> frozenset:
+    return frozenset(w for w in re.findall(r"[a-z0-9]+", norm(text).casefold()) if len(w) > 2 and w not in _NAME_GENERIC)
+
+
+def _other_programme(sentence: str, title: object) -> bool:
+    """The sentence names a programme that is not this one (a multi-programme page)."""
+    own = _name_words(title)
+    if not own:
+        return False
+    for m in _PROGRAMME_NAME.finditer(sentence):
+        named = _name_words(m.group(1))
+        if named and not named & own:
+            return True
+    return False
+
+
+def _years(sentence: str) -> bool:
+    """A stated minimum of N years of work experience, asked of every applicant."""
+    if not _REQUIRED.search(sentence):
+        return False
+    for m in _YEARS_EXPERIENCE.finditer(sentence):
+        n = m.group("n").lower()
+        years = int(n) if n.isdigit() else _NUMBER_WORDS[n]
+        before = sentence[:m.start()]
+        if (years < EXPERIENCE_YEARS_MIN or _NOT_A_MINIMUM.search(before)
+                or _NOT_WORK_EXPERIENCE.search(m.group("kind")) or _ALTERNATIVE.search(before)
+                or _OTHERS.search(before) or _GROUPS_WITH_STUDENTS.search(before)):
+            continue
+        return True
+    return False
+
+
+def _framed(rx: "re.Pattern[str]", sentence: str) -> bool:
+    """``rx`` names the applicant: an applicant frame right before it, and not a not-yet-working modifier."""
+    for m in rx.finditer(sentence):
+        before = sentence[:m.start()]
+        if _FRAME.search(before) and not _NOT_YET.search(before) and not _OTHERS.search(before):
+            return True
+    return False
+
+
+def _family(sentence: str) -> Optional[str]:
+    """The family of experienced-only statement one sentence makes, else None (guards in the section comment)."""
+    if _NOT_REQUIRED.search(sentence):
+        return None
+    if _years(sentence):
+        return YEARS
+    if _SAYS_NOT.search(sentence) or _OPEN_TO_ALL.search(sentence):
+        return None
+    doctorate = _DOCTORATE_STATEMENT.search(sentence)
+    if doctorate and not _BELOW_DOCTORATE.search(sentence) and not _OTHERS.search(sentence[:doctorate.start()]):
+        return DOCTORATE  # "early-career researchers within 5 years of their PhD" still hold a PhD
+    if _EARLY_CAREER.search(sentence):
+        return None  # early-career is not experienced (owner 2026-12-19)
+    if _framed(_CAREER_STAGE, sentence):
+        return CAREER_STAGE
+    if _framed(_WORKING, sentence):
+        return WORKING
     return None
 
 
+def experience_statement(texts: Iterable[object], title: object = None) -> Optional[Requirement]:
+    """The official sentence that makes the programme experienced-only, else None: of the qualifying sentences,
+    the first of the most specific family (``FAMILIES`` order: a stated number of years reads best as
+    "Requires: ..."). ``title`` is the programme's own name: a sentence naming another programme is skipped."""
+    if _STUDENTS_IN_TITLE.search(norm(title)):
+        return None  # the programme's own name opens it to students ("Q-FARM Postdoc and Student Fellowships")
+    best: Optional[Requirement] = None
+    for text in texts:
+        for sentence in _sentences(norm(text)):
+            family = _family(sentence)
+            if not family or _other_programme(sentence, title):
+                continue
+            if best is None or FAMILIES.index(family) < FAMILIES.index(best.family):
+                best = Requirement(sentence[:300], family)
+    return best
+
+
+def experience_requirement(texts: Iterable[object], title: object = None) -> Optional[str]:
+    """The quote of ``experience_statement`` (the official sentence), else None."""
+    found = experience_statement(texts, title)
+    return found.quote if found else None
+
+
+def experience_family(quote: object) -> Optional[str]:
+    """The family of a stored experienced-only quote (``FAMILIES``), else None."""
+    found = experience_statement([quote])
+    return found.family if found else None
+
+
 def experience_quote(row: Dict[str, Any]) -> Optional[str]:
-    """The official sentence asking for 3+ years for a programme row: its eligibility and requirements, then its
-    official eligibility quotes. Never the description: a page's first paragraph can be about another programme on
-    it (a journalism fellowship on an REU page)."""
+    """The official experienced-only sentence of a programme row: its eligibility and requirements, then its
+    official quotes (``official_evidence.experience``, kept when the page was read, then the eligibility quotes).
+    Never the description: a page's first paragraph can be about another programme on it (a journalism
+    fellowship on an REU page)."""
     texts: List[object] = [row.get("eligibility")]
     req = row.get("requirements")
     texts += req if isinstance(req, list) else [req]
     ev = row.get("official_evidence") if isinstance(row.get("official_evidence"), dict) else {}
     texts += [ev[k].get("quote") for k in _EVIDENCE_KEYS if isinstance(ev.get(k), dict)]
-    return experience_requirement(t for t in texts if isinstance(t, str) and t)
+    return experience_requirement((t for t in texts if isinstance(t, str) and t),
+                                  _first(row.get("title"), row.get("programme_name")))
 
 
 # --------------------------------------------------------------------------- organisation (grants)
@@ -291,15 +489,15 @@ def classify(title: object, eligibility: object = None, description: object = No
              requirements: object = None, experience: Optional[str] = None, row_id: object = None) -> Verdict:
     """The audience of one programme (see the module docstring for the rules and their order). ``eligibility`` and
     ``description`` are the source's own text; derived summaries are not trusted (they list "undergraduate" for
-    postdoc schemes). ``experience`` is the quoted 3+ year sentence when the caller has it (``experience_quote``);
-    else it is looked for in ``eligibility`` and ``requirements``. ``levels`` are the row's quoted levels
-    (``core.levels`` vocabulary)."""
+    postdoc schemes). ``experience`` is the quoted experienced-only sentence when the caller has it
+    (``experience_quote``); else it is looked for in ``eligibility`` and ``requirements``. ``levels`` are the
+    row's quoted levels (``core.levels`` vocabulary)."""
     ttl = norm(title)
     reqs = " ".join(norm(x) for x in requirements) if isinstance(requirements, list) else norm(requirements)
     own = " ".join(x for x in (norm(eligibility), norm(description)) if x)
     student_named = bool(STUDENT_TEXT.search(own))
     if experience is None:
-        experience = experience_requirement(t for t in (eligibility, reqs) if t)
+        experience = experience_requirement((t for t in (eligibility, reqs) if t), ttl)
     lv = _levels(levels)
 
     def verdict(kind: str, rule: str) -> Verdict:
@@ -319,6 +517,8 @@ def classify(title: object, eligibility: object = None, description: object = No
         return verdict(POSTDOC, "postdoc_text")
     if lv and lv <= {"postdoc"}:
         return verdict(POSTDOC, "postdoc_levels")
+    if experience and experience_family(experience) == DOCTORATE:
+        return verdict(POSTDOC, "doctorate_quote")
     if SCHOOL_TITLE.search(ttl):
         return verdict(SCHOOL, "school_title")
     school_text = " ".join(x for x in (ttl, norm(organiser), norm(eligibility)) if x)

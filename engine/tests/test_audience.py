@@ -113,8 +113,7 @@ class KindTests(unittest.TestCase):
             self.assertEqual(A.experience_requirement([quote]), quote)
 
     def test_experience_near_misses(self):
-        for quote in ("have no more than five years' active full-time postdoctoral experience post-PhD",
-                      "a maximum of 1-2 years of postdoctoral or residency experience",
+        for quote in ("a maximum of 1-2 years of postdoctoral or residency experience",
                       "Early-career professionals with 1-3 years of post-college experience",
                       "Five years of professional experience is preferred.",
                       "A PhD in a qualifying field, or an MS in engineering plus three years of engineering experience",
@@ -129,6 +128,9 @@ class KindTests(unittest.TestCase):
                                                      "url": "https://jsk.stanford.edu/eligibility"}}}
         self.assertEqual(A.experience_quote(row), "You need at least five years of professional experience.")
         self.assertEqual(A.classify_row({**row, "title": "JSK Fellowship"}).kind, A.EXPERIENCED)
+        # the official sentence wins over a looser one, whichever field holds it
+        self.assertEqual(A.classify_row({**row, "title": "JSK Fellowship"}).experience,
+                         "You need at least five years of professional experience.")
         other = {"title": "REU", "description": "Professional journalists with at least five (5) years of experience "
                                                 "are invited to apply for a fellowship in the Logan Science Journalism Program."}
         self.assertIsNone(A.experience_quote(other))
@@ -140,6 +142,137 @@ class KindTests(unittest.TestCase):
         self.assertEqual(kind("Z Award", levels=["undergraduate"]), A.STUDENT)
         self.assertEqual(kind("Google Summer of Code"), A.UNKNOWN)
         self.assertEqual(A.classify("Google Summer of Code").rule, "none")
+
+
+class ExperiencedOnlyTests(unittest.TestCase):
+    """Owner rule 2026-12-20: official sentences that make a programme experienced-only, one test per family and
+    per guard. The quote is always the official sentence itself."""
+
+    def family(self, sentence, title=None):
+        found = A.experience_statement([sentence], title)
+        return found.family if found else None
+
+    def assertFamily(self, family, sentences):
+        for s in sentences:
+            self.assertEqual(self.family(s), family, s)
+            self.assertEqual(A.experience_requirement([s]), s)
+
+    def test_years_any_stated_number(self):
+        # one rule for any N >= 1 (was 3+): a stated minimum of years of work / professional / research experience
+        self.assertEqual(A.EXPERIENCE_YEARS_MIN, 1)
+        self.assertFamily(A.YEARS, (
+            "Applicants must have at least one year of professional work experience.",
+            "Candidates need a minimum of 2 years of relevant experience.",
+            "Applicants must have at least two years of research experience.",
+            "Have at least three consecutive years of experience covering science, health, technology, or the environment.",
+            "3+ years experience required"))
+
+    def test_years_near_misses(self):
+        for s in ("Applicants must have experience with Python.", "Applicants must have completed 1 year of coursework.",
+                  "Founded in 1990, with over 30 years of experience in education.",
+                  "Mentors have at least 10 years of industry experience.",
+                  "Open to students and professionals with 2 years of experience.",
+                  "Students must have at least one year of undergraduate research experience.",
+                  "No experience required."):
+            self.assertIsNone(self.family(s), s)
+
+    def test_career_stage(self):
+        self.assertFamily(A.CAREER_STAGE, (
+            "The fellowship is open to established researchers in any discipline.",
+            "This programme is designed for senior professionals in public health.",
+            "Lead applicant career stage: Mid-career researcher"))
+
+    def test_working_people(self):
+        self.assertFamily(A.WORKING, (
+            "The programme is open to working professionals in the creative industries.",
+            "Applicants must be practising lawyers.", "Applicants must be employees of a member institution.",
+            "The fellowship is for journalists with a track record of investigative reporting."))
+
+    def test_doctorate(self):
+        self.assertFamily(A.DOCTORATE, (
+            "Applicants must hold a PhD in a relevant field.",
+            "Applicants must have completed their PhD by the start of the fellowship.",
+            "You must be within five years of the award of your PhD.",
+            "The fellowship is open to PhD holders from any country.",
+            "Applicants should have at least two years of postdoctoral experience.",
+            "Applications are welcome from researchers up to 4 years after their PhD.",
+            "Post-PhD researchers in any discipline may apply.", "Hold a doctorate in the natural sciences.",
+            "have no more than five years' active full-time postdoctoral experience post-PhD",
+            # early-career wording does not undo a doctorate already held
+            "The postdoctoral fellowship is open to early-career researchers within 5 years of their PhD."))
+
+    def test_doctorate_near_misses(self):
+        for s in ("Applicants must be PhD students.", "Applicants must be enrolled in a PhD programme.",
+                  "Applicants must hold a bachelor's, master's or PhD degree.", "Two years of PhD study must be completed.",
+                  "Postdoctoral researchers are not eligible."):
+            self.assertIsNone(self.family(s), s)
+
+    def test_guards_openness_and_negation(self):
+        for s in ("Open to students and working professionals.", "Open to students and early-career researchers.",
+                  "The programme supports early-career researchers.", "Open to early-career and mid-career journalists.",
+                  "Working professionals are not eligible.", "Open to student journalists at any university.",
+                  "Applicants who are working professionals are not eligible.", "Mid-career applicants are preferred."):
+            self.assertIsNone(self.family(s), s)
+
+    def test_guards_other_people(self):
+        for s in ("You will work with established researchers at leading labs.",
+                  "Sessions are taught by experienced professionals.", "Fellows are mentored by working journalists.",
+                  "Past fellows include mid-career journalists from 40 countries.",
+                  "Participants pitch to investors at Demo Day.",
+                  "Kauffman Fellows are leading the future of venture capital."):
+            self.assertIsNone(self.family(s), s)
+
+    def test_guard_another_programmes_sentence(self):
+        s = "Applicants to the Logan Science Journalism Program must be working journalists."
+        self.assertEqual(self.family(s), A.WORKING)  # no title to compare with
+        self.assertIsNone(A.experience_statement([s], "Summer REU in Marine Biology"))
+        self.assertIsNotNone(A.experience_statement([s], "Logan Science Journalism Program"))
+
+    def test_named_programmes_official_sentences(self):
+        """The four programmes the owner named, with their official pages' own sentences (read 2026-12-20)."""
+        wellcome = ("You can apply for a Wellcome Career Development Award if you are a mid-career researcher and "
+                    "you are ready to lead a substantial and innovative research programme.")
+        v = A.classify("Wellcome Career Development Awards", wellcome, category="grants", levels=["phd"])
+        self.assertEqual((v.kind, v.experience, v.ranked_last), (A.EXPERIENCED, wellcome, True))
+        # the stored eligibility sentence (pay in a high-income country) says nothing about career stage: the
+        # stored "phd" level (a sentence about fees for staff the grantholder employs) made it "student"
+        pay = ("If your host organisation is in a low- or middle-income country and you will be working in a "
+               "high-income country for 12 months or more, you should be paid at an appropriate rate for that country.")
+        self.assertEqual(A.classify("Wellcome Career Development Awards", pay, category="grants",
+                                    levels=["phd"]).kind, A.STUDENT)
+        ksj_years = ("Have at least three consecutive years of experience covering science, health, technology, "
+                     "or the environment.")
+        ksj = A.experience_statement(["Be full-time journalists, whether on staff or freelance.", ksj_years],
+                                     "Knight Science Journalism Fellowship")
+        self.assertEqual((ksj.quote, ksj.family), (ksj_years, A.YEARS))  # the years sentence reads best
+        self.assertEqual(self.family("Be full-time journalists, whether on staff or freelance."), A.WORKING)
+        kauffman = ("We recruit the most talented, diverse, and purpose-driven venture capital professionals rising "
+                    "in their careers to join our Fellowship.")
+        self.assertEqual(A.classify("Kauffman Fellows Program", kauffman, category="fellowships").kind, A.EXPERIENCED)
+        # NRC: its official page could not be read; the stored sentence states nothing, so nothing moves
+        nrc = A.classify("The National Research Council (NRC) Graduate Research Awards",
+                         "Eligibility and Benefits: Fellowship and Application Process for NRC RAP and AF STFP.",
+                         category="fellowships", levels=["postdoc"])
+        self.assertEqual((nrc.kind, nrc.experience, nrc.ranked_last), (A.POSTDOC, None, False))
+
+    def test_doctorate_is_postdoc_and_ranked_last(self):
+        quote = "Applicants must hold a PhD in a relevant field."
+        v = A.classify("Marine Science Fellowship", quote)
+        self.assertEqual((v.kind, v.rule, v.experience), (A.POSTDOC, "doctorate_quote", quote))
+        self.assertTrue(v.ranked_last)
+        self.assertEqual(A.experience_family(quote), A.DOCTORATE)
+        # a postdoc scheme by its title keeps its rule and is ranked last only when the doctorate is stated
+        self.assertFalse(A.classify("Postdoctoral Fellowship", "Open to researchers in biology.").ranked_last)
+        self.assertTrue(A.classify("Postdoctoral Fellowship", quote).ranked_last)
+
+    def test_stored_experience_evidence_is_read(self):
+        row = {"title": "KSJ Fellowship", "eligibility": "Applicants must not have completed a residential fellowship.",
+               "official_evidence": {"experience": {"quote": "Be full-time journalists, whether on staff or freelance.",
+                                                    "url": "https://ksj.mit.edu/fellowship/applying/"}}}
+        self.assertEqual(A.experience_quote(row), "Be full-time journalists, whether on staff or freelance.")
+        self.assertEqual(A.classify_row(row).kind, A.EXPERIENCED)
+        # a description never counts (it can be another programme's paragraph)
+        self.assertIsNone(A.experience_quote({"title": "X", "description": "This scheme funds mid-career researchers."}))
 
 
 class OrderTests(unittest.TestCase):

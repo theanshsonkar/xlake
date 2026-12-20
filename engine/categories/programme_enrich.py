@@ -17,6 +17,7 @@ from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
 from core import aggregators, applicant_countries, apply_label, fact_quotes, logos, org_names, page_facts, page_sections
+from core import audience as audience_rules
 from core import levels as levels_rule
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
@@ -1378,6 +1379,20 @@ def quoted_facts(out: Dict, text: str) -> None:
                 out["funding_amount_usd"] = usd
 
 
+def experience_quote(text: str, html: str = "", name: Optional[str] = None) -> Optional[str]:
+    """The page's own sentence that makes the programme experienced-only (``core.audience.experience_statement``:
+    N years of professional experience, mid-career / established, working professionals / journalists /
+    investors, a doctorate already held), else None. Only complete statements on their own line or sentence
+    (never a menu item or a first-person story), never one from a partner country's section of a
+    multi-country page. Stored as ``official_evidence.experience``, read again at serving time."""
+    sentences = [s for s in audience_rules._sentences(text or "")
+                 if fact_quotes._statement(s) and not fact_quotes._not_a_rule(s)]
+    found = audience_rules.experience_statement(sentences, name)
+    if not found or (html and page_sections.section_country(html, found.quote)):
+        return None
+    return found.quote
+
+
 APPLICANTS_QUOTE_MAX = applicant_countries.QUOTE_MAX
 
 
@@ -1450,6 +1465,9 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     applicants = applicants_quote(content_text(html) or text, html)
     if applicants:
         out["_applicants_quote"] = applicants
+    experience = experience_quote(text, html, name)
+    if experience:
+        out["_experience_quote"] = experience
     if out.get("_eligibility_quote") and page_sections.section_country(html, out["_eligibility_quote"]):
         # One partner country's rule on a multi-country page is not the programme's eligibility.
         out.pop("eligibility", None)

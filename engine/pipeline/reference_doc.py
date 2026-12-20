@@ -46,7 +46,7 @@ Document shape::
                not_confirmed_recently | blocked | site_unreachable | details_unconfirmed),
                else None
   audience     who it is for (``core.audience`` kind: student | school | postdoc | experienced | unknown)
-  experience_required  the official sentence asking for 3+ years of experience (at most 300 characters),
+  experience_required  the official experienced-only sentence (core.audience, at most 300 characters),
                else None; such a programme is ranked after those open to students and freshers
   summary      the row's stored summary, at most 300 characters
   indexable, noindex_reason

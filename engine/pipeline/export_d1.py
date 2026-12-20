@@ -138,7 +138,7 @@ COLUMNS = (
 # (sync_d1.HASH_EXCLUDED: it moves with every read) and is written with inserts, updates
 # and touches, never by a write of its own.
 # ``audience`` (core.audience kind: student, school, postdoc, experienced, unknown) and
-# ``experience_required`` (the quoted official sentence asking for 3+ years, else NULL) came
+# ``experience_required`` (the quoted official experienced-only sentence, else NULL) came
 # with the audience rules (2026-12-19). Both are set on programme and hackathon rows only
 # (like ``tech``); neither is indexed or searched, so a rewrite of a row for them costs one
 # row written, and only programme rows are rewritten (once; jobs and internships keep NULL).

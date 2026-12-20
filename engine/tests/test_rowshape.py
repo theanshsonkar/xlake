@@ -4,6 +4,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from core import audience as audience_rules  # noqa: E402
 from pipeline import rowshape  # noqa: E402
 from pipeline.rowshape import FIELDS, to_standard  # noqa: E402
 from tests.liveness import lake  # noqa: E402
@@ -136,6 +137,16 @@ class RowShapeTest(unittest.TestCase):
         for r in (job(), {"record_type": "contribution", "contribution_id": "c"}):
             out = to_standard(r)
             self.assertEqual((out["audience"], out["experience_required"]), (None, None))
+
+    def test_doctorate_statement_keeps_postdoc_level_and_is_ranked_last(self):
+        # owner rule 2026-12-20: "must hold a PhD" ranks after student programmes; level=postdoc searches keep it
+        quote = "Applicants must hold a PhD in a relevant field."
+        s = to_standard(prog(programme_name="Marine Science Fellowship", eligibility=quote, levels=["phd"]))
+        self.assertEqual((s["audience"], s["level"], s["experience_required"]), ("postdoc", ["postdoc"], quote))
+        self.assertTrue(audience_rules.ranked_last(s["audience"], s["experience_required"]))
+        t = to_standard(prog(programme_name="Postdoctoral Research Fellowship", levels=["postdoctoral"],
+                             official_evidence={"experience": {"quote": quote, "url": "https://x.org/e"}}))
+        self.assertEqual((t["audience"], t["level"], t["experience_required"]), ("postdoc", ["postdoc"], quote))
 
     def test_hackathon_is_classified(self):
         h = to_standard({"record_type": "hackathon", "hackathon_id": "h", "title": "Teen Hack",

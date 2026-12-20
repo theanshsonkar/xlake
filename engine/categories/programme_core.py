@@ -869,6 +869,10 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
     if enriched.get("_applicants_quote") and _evidence(enriched["_applicants_quote"], url):
         # Who may apply by citizenship or residence, as the page states it (read by core.applicant_countries).
         evidence["applicants"] = _evidence(enriched["_applicants_quote"], url)
+    if enriched.get("_experience_quote"):
+        # The page's experienced-only sentence (core.audience; ranked after programmes open to students).
+        # Kept as the page writes it: a short list item ("Be full-time journalists, ...") is still the rule.
+        evidence["experience"] = {"quote": enriched["_experience_quote"], "url": url}
     if enriched.get("location"):
         record["location"] = enriched["location"]
         if enriched.get("remote"):
@@ -3833,7 +3837,7 @@ def _record_needs_facts(record: Optional[Dict]) -> bool:
 
 
 def _merge_hop_facts(record: Dict, facts: Dict, hop_url: str) -> Dict:
-    """Fill still-missing eligibility/funding/levels/application_url from a sub-page."""
+    """Fill still-missing eligibility/funding/experienced-only quote/levels/application_url from a sub-page."""
     evidence = record.setdefault("official_evidence", {})
     if record.get("eligibility") in _MISSING_FACT and facts.get("eligibility"):
         record["eligibility"] = facts["eligibility"]
@@ -3847,6 +3851,8 @@ def _merge_hop_facts(record: Dict, facts: Dict, hop_url: str) -> Dict:
         quote = _evidence(facts.get("_funding_quote"), hop_url) if facts.get("_funding_quote") else {}
         if quote:
             evidence["funding"] = quote
+    if not evidence.get("experience") and facts.get("_experience_quote"):
+        evidence["experience"] = {"quote": facts["_experience_quote"], "url": hop_url}
     if not record.get("levels") and facts.get("levels") and facts.get("_level_quote"):
         quote = _evidence(facts["_level_quote"], hop_url)
         if quote:

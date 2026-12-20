@@ -202,6 +202,16 @@ class ChooseTest(unittest.TestCase):
         self.assertEqual(st.experienced, 1)
         self.assertIn(" experienced=1 ", st.line("grants"))
 
+    def test_new_experienced_only_statements_rank_after_open_ones(self):
+        # owner rule 2026-12-20: working journalists / mid-career / a doctorate held rank last, even when famous
+        es = [entry("ksj"), entry("phd"), entry("fresh")]
+        rows = {"programme:ksj": prog(programme_id="ksj", eligibility="Be full-time journalists, whether on staff or freelance."),
+                "programme:phd": prog(programme_id="phd", eligibility="Applicants must hold a PhD in a relevant field."),
+                "programme:fresh": prog(programme_id="fresh", eligibility="Open to all undergraduates.")}
+        got, st = self.choose(es, rows, famous={"programme:ksj", "programme:phd"})
+        self.assertEqual([g["slug"] for g in got][0], "fresh")
+        self.assertEqual(st.experienced, 2)
+
     def test_ranked_last_is_the_apis_rule(self):
         from core import audience
         self.assertTrue(audience.ranked_last("experienced", None))

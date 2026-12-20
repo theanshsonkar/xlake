@@ -349,9 +349,10 @@ def _audience_level(level: List[str], kind: Optional[str]) -> List[str]:
 
 
 def audience_fields(row: dict, record_type: Optional[str], title: Optional[str] = None) -> Dict[str, Optional[str]]:
-    """``audience`` (the ``core.audience`` kind) and ``experience_required`` (the quoted official sentence asking
-    for 3+ years, at most TEXT_MAX characters) of a programme or hackathon row; None for jobs, internship postings
-    and open-source contributions (tech and early-career by serving scope, never classified)."""
+    """``audience`` (the ``core.audience`` kind) and ``experience_required`` (the quoted official experienced-only
+    sentence, ``core.audience.experience_statement``, at most TEXT_MAX characters) of a programme or hackathon
+    row; None for jobs, internship postings and open-source contributions (tech and early-career by serving
+    scope, never classified)."""
     if record_type not in ("programme", "hackathon"):
         return {"audience": None, "experience_required": None}
     verdict = audience_rules.classify_row(row, title)
