@@ -344,10 +344,10 @@
  },
  "internship-g-research-engineering-internships-programme": {
   "outcome": "blocked",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-24",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "internship-g-research-machine-learning-college-programme": {
   "outcome": "not_found",
@@ -363,10 +363,10 @@
  },
  "internship-g-research-summer-research-programme": {
   "outcome": "blocked",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-24",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "internship-general-motors-early-careers-internship-program": {
   "outcome": "not_found",
@@ -1318,10 +1318,64 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "internship_programmes-hub-orise-orau-gov-internships-fellowships-index-html-af6b68": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "internship_programmes-hub-standtogetherfellowships-org-koch-internship-program-9b6aaf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "internship_programmes-hub-websim-worldquantchallenge-com-en-cms-a7c16f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "internship_programmes-hub-www-cfr-org-support-cfr-blavatnik-internship-program-3090d6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "internship_programmes-hub-www-dhs-gov-homeland-security-careers-students-bb38df": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "internship_programmes-hub-www-itri-org-tw-english-liststyle-aspx-9c17fa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "internship_programmes-hub-www-openmainframeproject-org-projects-internship-program-aff82f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
  "internship_programmes-list-hub-ai-singapore-ai-singapore-internships-1ad2716f": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "internship_programmes-list-hub-cern-careers-programmes-cern-entry-level-university-graduates-83a4746c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "internship_programmes-list-hub-cern-careers-programmes-cern-project-graduates-1a201496": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
   "method": 2
  },
  "internship_programmes-list-hub-cern-careers-programmes-cern-technical-studentship-e69d0524": {
@@ -1338,10 +1392,17 @@
  },
  "internship_programmes-list-hub-pnnl-internships-pnnl-national-security-internship-progra-1cee3b8f": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
+ },
+ "internship_programmes-list-hub-pnnl-internships-pnnl-safeguards-internship-program-c5dc37c3": {
+  "outcome": "found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
+  "method": 2,
+  "url": "https://www.pnnl.gov/projects/safeguards-internship-program/application"
  },
  "internship_programmes-list-hub-pnnl-internships-pnnl-the-office-of-science-graduate-stud-fbdd8d3f": {
   "outcome": "not_found",

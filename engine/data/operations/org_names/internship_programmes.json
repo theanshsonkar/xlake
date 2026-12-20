@@ -16,9 +16,9 @@
    "url": "https://360.lehigh.edu/"
   },
   "aaas.stanford.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "rejected": {
      "https://aaas.stanford.edu/themes/humsci/humsci_basic/images/touch-icons/apple-touch-icon-60x60.png": "small_60"
@@ -27,8 +27,10 @@
     "state": "crisp",
     "url": "https://aaas.stanford.edu/themes/humsci/humsci_basic/images/touch-icons/apple-touch-icon-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Stanford University",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://aaas.stanford.edu/"
   },
   "ai.sony": {
@@ -102,17 +104,19 @@
    "url": "https://ameslab.gov/"
   },
   "amstat.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://www.amstat.org/assets/images/icons/favicon.png?v=0125": "small_32",
      "https://www.amstat.org/assets/images/icons/favicon.png?v=0225": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "American Statistical Association",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.amstat.org/"
   },
   "anitab.org": {
@@ -129,28 +133,31 @@
    "url": "https://anitab.org/"
   },
   "apm.shopify.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 1035,
     "source": "header_img",
     "state": "crisp",
     "url": "https://apm.shopify.com/cdn/shop/t/33/assets/shopify-glyph-black.png?v=75356240970264201011792003790"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "APM Microsite",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://apm.shopify.com/"
   },
   "asc-csa.gc.ca": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://www.asc-csa.gc.ca/dist/gcweb/v19.6.0/gcweb/assets/favicon.ico": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.asc-csa.gc.ca/"
   },
@@ -186,9 +193,9 @@
    "url": "https://www.asml.com/en"
   },
   "atoz.amazon": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 64,
     "rejected": {
      "https://atoz.amazon/neverland-assets/c070841c3ab311350e59.png": "too_large"
@@ -197,20 +204,22 @@
     "state": "crisp",
     "url": "https://atoz.amazon/neverland-assets/c072b9453b6cc2e8ad56.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://atoz.amazon/"
   },
   "bamfunds.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 64,
     "source": "sized_icon",
     "state": "crisp",
     "url": "https://www.bamfunds.com/favicon.ico"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.bamfunds.com:443/"
   },
@@ -287,29 +296,31 @@
    "url": "https://calteach.berkeley.edu/"
   },
   "capitalonecareers.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://www.capitalonecareers.com/apple-touch-icon.png": "type",
      "https://www.capitalonecareers.com/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.capitalonecareers.com/"
   },
   "career.engineering.asu.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 152,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://career.engineering.asu.edu/wp-content/themes/pitchfork/src/unity-bootstrap-theme/img/favicon/apple-touch-icon-152x152.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://career.engineering.asu.edu/"
   },
@@ -361,28 +372,30 @@
    "url": "https://careers.blackrock.com/"
   },
   "careers.cern": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://careers.cern/wp-content/uploads/2025/08/cropped-logo-menu-180x180.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://careers.cern/"
   },
   "careers.db.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://prod2.master.dwebcms.db.com/application/themes/default/favicon/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://careers.db.com/"
   },
@@ -421,16 +434,17 @@
    "url": "https://careers.l3harris.com/en"
   },
   "careers.pypl.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://careers.pypl.com/apple-touch-icon.png": "http_404",
      "https://careers.pypl.com/favicon.ico": "unreadable"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://careers.pypl.com/home/default.aspx"
   },
@@ -447,9 +461,9 @@
    "url": "https://careers.rolls-royce.com/en"
   },
   "careers.slac.stanford.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://careers.slac.stanford.edu/themes/contrib/slac-drupal-profile-theme/favicon.ico": "small_16",
      "https://careersearch.stanford.edu/hcmRestApi/CandidateExperience/siteFavicon/favicon-144x144.png?siteNumber=CX_1001&size=144x144": "unreadable",
@@ -457,20 +471,23 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "SLAC",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://careersearch.stanford.edu/hcmUI/CandidateExperience/en/sites/SLAC"
   },
   "careers.snap.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 737,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://images.ctfassets.net/jwenq9l5fmib/I3dPgxzy4N4R0LC6oTB8s/09f34841cf7c93cc58b4f5de38adcdee/Snap_Inc_Favicon.png?fm=png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://careers.snap.com/"
   },
@@ -526,18 +543,35 @@
    "url": "https://www.coinbase.com/"
   },
   "computing.llnl.gov": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://computing.llnl.gov/themes/contrib/lwds-drupal/images/favicon.ico": "small_16",
      "https://computing.llnl.gov/themes/contrib/lwds-drupal/images/llnl-logo.png": "small_41"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Computing",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://computing.llnl.gov/"
+  },
+  "cooperhewitt.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "rejected": {
+     "https://www.cooperhewitt.org/wp-content/themes/cooperhewitt/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Cooper Hewitt Smithsonian Design Museum",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cooperhewitt.org/"
   },
   "cprindia.org": {
    "checked_at": "2026-12-18",
@@ -570,15 +604,16 @@
    "url": "https://www.crowdstrike.com/en-us/"
   },
   "cs.lbl.gov": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 634,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://cs.lbl.gov/wp-content/uploads/2024/09/CSA-2024-Wordmark.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://cs.lbl.gov/"
   },
@@ -613,15 +648,16 @@
    "url": "https://ctspacegrant.org/"
   },
   "cwi.nl": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://www.cwi.nl/static/images/favicon.svg"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.cwi.nl/en/"
   },
@@ -656,15 +692,16 @@
    "url": "https://www.databricks.com/"
   },
   "datascience.unm.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 313,
     "source": "header_img",
     "state": "crisp",
     "url": "https://datascience.unm.edu/wp-content/uploads/2024/09/health-sciences-logo-horizontal.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://datascience.unm.edu/"
   },
@@ -698,6 +735,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.deloitte.com/us/en.html"
+  },
+  "dhs.gov": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.dhs.gov/xlibrary/branding/DHS/DHS_RGB_Hor_TR.svg"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.dhs.gov/"
   },
   "dlr.de": {
    "checked_at": "2026-12-18",
@@ -763,26 +814,29 @@
    "url": "https://www.ebrd.com/"
   },
   "ecb.europa.eu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.ecb.europa.eu/favicon-180.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.ecb.europa.eu/home/html/index.en.html"
   },
   "ece.hkust.edu.hk": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "state": "failed"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "The Hong Kong University of Science and Technology",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://ece.hkust.edu.hk/"
   },
   "epa.gov": {
@@ -818,16 +872,18 @@
    "url": "https://www.esa.int/"
   },
   "etd.gsfc.nasa.gov": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 5827,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://etd.gsfc.nasa.gov/wp-content/uploads/2023/07/gsfc-etd-logo.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "ETD",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://etd.gsfc.nasa.gov/"
   },
   "evercore.com": {
@@ -906,9 +962,9 @@
    "url": "https://www.goldmansachs.com/"
   },
   "grab.careers": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 0,
     "rejected": {
      "https://www.grab.careers/images/favicon.png": "small_32"
@@ -917,8 +973,10 @@
     "state": "crisp",
     "url": "https://www.grab.careers/images/logo.svg"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Grab",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.grab.careers/en/"
   },
   "gresearch.com": {
@@ -937,16 +995,18 @@
    "url": "https://www.gresearch.com/"
   },
   "gtri.gatech.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://gtri.gatech.edu/themes/custom/georgia_tech/favicon.ico": "small_50"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Georgia Tech Research Institute",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://gtri.gatech.edu/"
   },
   "iaspacegrant.org": {
@@ -1010,15 +1070,16 @@
    "url": "https://www.idahospacegrant.org/"
   },
   "iiseagrant.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://iiseagrant.org/wp-content/uploads/2018/11/cropped-Untitled-1-180x180.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://iiseagrant.org/"
   },
@@ -1054,16 +1115,18 @@
    "url": "https://www.imc.com:443/us/"
   },
   "innovateindia.mygov.in": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 90,
     "source": "header_img",
     "state": "crisp",
     "url": "https://static.mygov.in/innovateindia/images/mygov-logo.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Innovate India",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://innovateindia.mygov.in/"
   },
   "intelligencecareers.gov": {
@@ -1074,41 +1137,44 @@
    "url": "https://intelligencecareers.gov/"
   },
   "internship.eforest.delhi.gov.in": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://internship.eforest.delhi.gov.in/assets/img/favicon.png": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://internship.eforest.delhi.gov.in/"
   },
   "internship.mea.gov.in": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 350,
     "source": "header_img",
     "state": "crisp",
     "url": "https://internship.mea.gov.in/assets/img/logo.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://internship.mea.gov.in/"
   },
   "internships.shopify.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://internships.shopify.com/cdn/shop/t/11/assets/shopify-internships-logo.svg?v=54099945611246839601794833400"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://internships.shopify.com/"
   },
@@ -1180,57 +1246,64 @@
    "url": "https://jax.org/"
   },
   "jobs.boeing.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://jobs.boeing.com/apple-touch-icon.png": "too_large",
      "https://jobs.boeing.com/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Boeing",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://jobs.boeing.com/"
   },
   "jobs.citi.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://jobs.citi.com/apple-touch-icon.png": "type",
      "https://jobs.citi.com/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Citigroup",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://jobs.citi.com/"
   },
   "jobs.sap.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 120,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://sap-careers-cdn.happydance.website/media/z1vjnjtw/sap-anvil-favicon-120x120.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://jobs.sap.com/en/"
   },
   "jobs.uber.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://uber-careers-v2-cdn.happydance.website/assets/favicon.svg"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Uber Technologies",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://jobs.uber.com/en/"
   },
   "jpl.nasa.gov": {
@@ -1249,28 +1322,31 @@
    "url": "https://www.jpl.nasa.gov/"
   },
   "laspace.lsu.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://laspace.lsu.edu/wp-content/uploads/2026/03/cropped-Louisiana_NSG-logo-circle-white-stateoutline-180x180.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Louisiana Space Grant Consortium",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://laspace.lsu.edu/"
   },
   "lcls.slac.stanford.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://lcls.slac.stanford.edu/sites/default/files/2023-05/LCLS_icon_cropped.svg"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://lcls.slac.stanford.edu/"
   },
@@ -1334,15 +1410,16 @@
    "url": "https://md.spacegrant.org/"
   },
   "mdsg.umd.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://www.mdsg.umd.edu/sites/default/files/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.mdsg.umd.edu/"
   },
@@ -1392,12 +1469,13 @@
    "url": "https://msgc.org/"
   },
   "nasa.asu.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "state": "failed"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://nasa.asu.edu/"
   },
@@ -1432,9 +1510,9 @@
    "url": "https://ndspacegrant.und.edu/"
   },
   "netl.doe.gov": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 150,
     "rejected": {
      "https://netl.doe.gov/themes/netl/favicon.ico": "small_16"
@@ -1443,8 +1521,10 @@
     "state": "crisp",
     "url": "https://netl.doe.gov/sites/default/files/inline-images/topLogo_0.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "National Energy Technology Laboratory",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://netl.doe.gov/"
   },
   "nicsi.nic.in": {
@@ -1769,16 +1849,18 @@
    "url": "https://www.scripps.edu/"
   },
   "scspacegrant.charleston.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 512,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://scspacegrant.charleston.edu/wp-content/uploads/2022/09/favicon-spg.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "SC Space Grant Consortium",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://scspacegrant.charleston.edu/"
   },
   "seagrant.oregonstate.edu": {
@@ -1925,15 +2007,16 @@
    "url": "https://www.smenet.org/"
   },
   "spacegrant.alaska.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 250,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://spacegrant.alaska.edu/sites/default/files/asgp.ico"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://spacegrant.alaska.edu/"
   },
