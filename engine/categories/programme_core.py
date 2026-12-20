@@ -20,7 +20,7 @@ from html.parser import HTMLParser
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
-from core import aggregators, bot_challenge
+from core import aggregators, audience, bot_challenge
 from core import deadline_followup as followup
 from core import cycles, date_source, fact_quotes, lifecycle, name_match, org_names, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
@@ -3441,8 +3441,15 @@ def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> Tuple[
     """(seeds worth fetching this run, audit reads, audit plan). Cadence: core.recheck. Served
     rows the deadline audit calls wrong are read first, ahead of cadence (pipeline.audit_reread;
     ``audit reads`` maps seed url -> (row key, class)). Skipped seeds stay in
-    config.source_registry, so retire_orphans still sees them as current."""
-    seeds = list(config.source_registry)
+    config.source_registry, so retire_orphans still sees them as current.
+
+    A seed whose own scope the warehouse does not serve (``core.audience.served_scope``: one
+    institution's students or entrants, while ``SERVE_INSTITUTION_SCOPES`` is off) is never
+    scheduled: its rows are not served, so no read is spent on it. Skipped by rule, not failed:
+    it stays in the registry like a cadence skip, so its lake row is kept as it is."""
+    seeds = [seed for seed in config.source_registry if audience.served_scope(seed)]
+    print("seeds {}: skipped_single_institution={}".format(
+        config.category, len(config.source_registry) - len(seeds)), flush=True)
     no_plan = {"due": {}, "hand_verified": {}}
     if config.record_type != "programme" or os.environ.get("XLAKE_RECHECK_ALL", "").strip() == "1":
         return seeds, {}, no_plan
