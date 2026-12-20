@@ -179,7 +179,7 @@ class Rule(unittest.TestCase):
         self.assertIsNone(s["logo"])  # never the platform's logo
         self.assertEqual(ps.map_row(r)["extra"].get("official_url"), WUE)
         self.assertTrue(A.is_official_link(r, WUE))
-        self.assertIsNotNone(rd.reference_doc(r, NOW.date()))
+        self.assertIsNone(rd.reference_doc(r, NOW.date()))  # served by the API; no site page for list-only facts
 
     def test_hub_seed_or_external_award_on_the_same_portal_stays_platform_only(self):
         hub = lake({"record_type": "programme", "category": "scholarship", "programme_id": "hub-wue",
@@ -292,3 +292,14 @@ class TwoPortalsAreTwoSitesTest(unittest.TestCase):
         self.assertNotEqual(core.registrable_host("montana.academicworks.com/opportunities/1"),
                             core.registrable_host("wku.academicworks.com/opportunities/1"))
         self.assertEqual(core.registrable_host("www.daad.de/en/x"), "daad.de")
+
+
+class PortalAwardsGetNoReferencePageTest(unittest.TestCase):
+    def test_a_portal_award_is_served_but_gets_no_reference_doc(self):
+        from datetime import date
+        from core import university_portals
+        from pipeline import reference_doc
+        row = {"record_type": "programme", "category": "scholarship", "programme_name": "Jane Doe Memorial Scholarship",
+               "organizer": "Montana State University", "official_url": "https://montana.academicworks.com/opportunities/1",
+               "source_mechanism": university_portals.SOURCE_MECHANISM, "listing_id": "portal-montana-academicworks"}
+        self.assertIsNone(reference_doc.reference_doc(row, date(2026, 12, 20)))

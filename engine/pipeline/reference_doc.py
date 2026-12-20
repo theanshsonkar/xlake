@@ -81,7 +81,7 @@ import unicodedata
 from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional
 
-from core import aggregators, cycles, lifecycle, page_facts, serving_quality, shards, tech_field
+from core import aggregators, cycles, lifecycle, page_facts, serving_quality, shards, tech_field, university_portals
 from core import levels as levels_rule
 from pipeline import deadline_audit, rowshape
 from pipeline import publish_supabase as ps
@@ -526,6 +526,10 @@ def noindex_reason(row: dict, doc: dict, today: date) -> Optional[str]:
 # --------------------------------------------------------------------------- #
 def _gets_doc(row: Any) -> bool:
     if not isinstance(row, dict) or ps.record_type(row) not in DOC_FACTS or aggregators.withheld_reason(row):
+        return False
+    # An award read from a university portal's list carries list facts only (name, deadline, amount): it is served
+    # by the API, but gets no reference page and no site-index entry (thousands of thin entries per portal).
+    if row.get("source_mechanism") == university_portals.SOURCE_MECHANISM:
         return False
     url, _ = aggregators.row_official_first(row, row.get("official_url"), row.get("application_url"))
     return bool(url and _name(row))
