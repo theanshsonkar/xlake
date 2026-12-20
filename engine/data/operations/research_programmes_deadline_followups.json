@@ -178,8 +178,8 @@
  },
  "research-bu-urop": {
   "outcome": "found",
-  "checked_on": "2026-12-13",
-  "retry_after": "2026-12-14",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://www.bu.edu/urop/get-involved/deadlines/"
  },
@@ -1850,6 +1850,12 @@
   "method": 2,
   "fail_count": 1
  },
+ "research-hub-www-iiserkol-ac-in-07e7f1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
  "research-hub-www-iisermohali-ac-in-02878b": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -2215,8 +2221,8 @@
  },
  "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
  },
@@ -2325,17 +2331,17 @@
  },
  "research-ibab-internship": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-ibab-research-training-programmes": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-icmr-nirt-internship-and-dissertation-programme": {
   "outcome": "not_found",
@@ -2602,10 +2608,10 @@
  },
  "research-international-computer-vision-summer-school-icvss": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-24",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-international-hpc-summer-school": {
   "outcome": "not_found",
@@ -2759,6 +2765,25 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-list-hub-broad-students-mit-undergraduate-research-opportunities-8aa10c01": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "research-list-hub-caltech-sfp-caltech-exchanges-bb518870": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
+  "method": 2,
+  "fail_count": 1
+ },
+ "research-list-hub-caltech-sfp-caltech-jpl-nasa-programs-85382d36": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
  "research-list-hub-cra-wp-programs-cra-wp-ascend-grad-cohort-134b7723": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
@@ -2770,6 +2795,19 @@
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
   "method": 2
+ },
+ "research-list-hub-icts-academic-icts-summer-courses-8afcd44e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "research-list-hub-stjude-training-st-jude-virtual-stemm-academy-bd90ae5b": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
+  "method": 2,
+  "fail_count": 1
  },
  "research-llnl-data-science-summer-institute-dssi": {
   "outcome": "found",
@@ -2951,10 +2989,10 @@
  },
  "research-ncra-visiting-students-research-programme-vsrp": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-ncra-vsrp-site": {
   "outcome": "not_found",
@@ -3241,6 +3279,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-reu-2244539-www-phys-k-state-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
  "research-reu-2348724-www-rise-hs-iastate-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -3509,8 +3553,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
@@ -3535,10 +3579,10 @@
  },
  "research-reu-2548349-weissman-baruch-cuny-edu": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-reu-2548403-www-phys-k-state-edu": {
   "outcome": "not_found",
