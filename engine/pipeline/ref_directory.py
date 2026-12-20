@@ -1,14 +1,14 @@
 """A category's directory: every served programme's name, plain, in pages (pure, no I/O).
 
 Search engines and AI crawlers must be able to find every programme Xlake serves, also those with no reference
-page (an award read from a university portal is served by the API only). The site renders these rows as plain
+page. The site renders these rows as plain
 directory pages (``/directory/<category>?page=N``) without a database read per visit; the open dataset
 (``pipeline.open_dataset``) is built from the same entries, so the two never disagree.
 
 Who is in it (``served_records``): every row of the category the API serves (``export_d1.route``: the serving
 rule and the quality gate, one record per id) that is a programme or a hackathon. Never a single job posting
 (``serving_quality.job_posting_gate``), an open-source issue (record type contribution) or a hidden, duplicate or
-withheld row (the serving rule drops those). Internship programmes are their own shard; postings never are.
+withheld row, or one only a single institution's own students can apply to (the serving rule drops those). Internship programmes are their own shard; postings never are.
 
 One entry (``entry``): ``{"name", "org", "country", "url", "slug"}``: the served name, organiser (or None),
 country (ISO code, else None), official link, and the reference page slug (None when the row has no page). No
@@ -64,14 +64,10 @@ def _text(v: Any) -> Optional[str]:
 
 
 def entry(rec: Dict[str, Any], slug: Optional[str]) -> Dict[str, Any]:
-    """One directory entry. ``own`` (true, else absent) marks an award for one university's own students
-    (the served ``scope``): the site's directory lists it, the open dataset leaves it out."""
-    e = {"name": _text(rec.get("title")), "org": _text(rec.get("org")),
-         "country": ref_summary.country_code(rec.get("country")), "url": _text(rec.get("url")),
-         "slug": slug or None}
-    if rec.get("scope"):
-        e["own"] = True
-    return e
+    """One directory entry."""
+    return {"name": _text(rec.get("title")), "org": _text(rec.get("org")),
+            "country": ref_summary.country_code(rec.get("country")), "url": _text(rec.get("url")),
+            "slug": slug or None}
 
 
 def entries(records: Iterable[Dict[str, Any]], slugs: Dict[str, str]) -> List[Dict[str, Any]]:

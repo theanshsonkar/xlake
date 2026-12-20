@@ -152,6 +152,11 @@ def listing_spec(entry: Dict[str, Any], category: str = "scholarship") -> Dict[s
 
 
 def listing_specs(category: str = "scholarship", path: Optional[str] = None) -> Tuple[Dict[str, Any], ...]:
+    """The confirmed portals as listing specs. None while awards for one institution's own students are not served
+    (``audience.SERVE_INSTITUTION_SCOPES``): a portal lists only such awards, so it is not read at all. Its rows
+    already in the lake keep their last state and are unserved by the serving rule."""
+    if not audience.SERVE_INSTITUTION_SCOPES:
+        return ()
     return tuple(listing_spec(e, category) for e in portals(path))
 
 

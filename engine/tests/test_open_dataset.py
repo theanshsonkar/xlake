@@ -92,7 +92,7 @@ class SourcesTest(unittest.TestCase):
         stored = od.from_store(d1, "fellowships")
         offline = od.from_rows("fellowships", rs, reg, date(2026, 12, 8))
         self.assertEqual(stored, offline)
-        self.assertEqual(len(stored), 4)
+        self.assertEqual(len(stored), 3)  # the single-university award is not served
         for c in d1.dbs.values():
             c.close()
 
@@ -118,12 +118,10 @@ if __name__ == "__main__":
 
 class OpenProgrammesOnlyTest(unittest.TestCase):
     def test_single_university_awards_are_left_out(self):
-        from pipeline import open_dataset, ref_directory
-        open_e = ref_directory.entry({"title": "Open Award", "org": "A Foundation", "url": "https://a.org/x", "scope": None}, "open-award")
-        own_e = ref_directory.entry({"title": "Campus Award", "org": "B University", "url": "https://b.academicworks.com/opportunities/1",
-                                     "scope": "institution_students"}, None)
-        self.assertNotIn("own", open_e)
-        self.assertTrue(own_e["own"])
-        rows, meta = open_dataset.build({"scholarships": [open_e, own_e]}, "2026-12-20")
-        self.assertEqual([r["name"] for r in rows], ["Open Award"])
+        # The serving rule drops them before the directory (owner 2026-12-20): no flag is needed downstream.
+        rs = [prog(programme_id="open", programme_name="Open Award"),
+              prog(programme_id="campus", programme_name="Campus Award", scope="institution_students"),
+              prog(programme_id="entry", programme_name="Entrance Award", scope="institution_entrants")]
+        rows_, meta = od.build({"scholarships": rdir.entries(rdir.served_records(rs), {})}, "2026-12-20")
+        self.assertEqual([r["name"] for r in rows_], ["Open Award"])
         self.assertEqual(meta["rows_per_category"]["scholarships"], 1)

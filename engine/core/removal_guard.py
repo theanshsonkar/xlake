@@ -2,7 +2,7 @@
 
 The guard is a backstop against a sharp drop in what is SERVED. Each removal is one of
   * rule: the row is still in the shard and a serving/quality rule withholds it
-    (aggregator_only, duplicate_of, senior_job, non_tech, a quality-gate reason). Always applied.
+    (aggregator_only, duplicate_of, senior_job, non_tech, single_institution, a quality-gate reason). Always applied.
   * hidden_already: still in the shard, not served for a liveness reason (a lifecycle
     state, a liveness or withheld hidden_reason, deadline passed) and the store ALREADY
     hides it (``already_hidden_d1`` / ``already_hidden_supabase``): removing it changes

@@ -3,9 +3,11 @@ import os
 import sys
 import unittest
 from datetime import timedelta
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from core import audience  # noqa: E402
 from pipeline import ref_directory as rdir  # noqa: E402
 from pipeline import ref_index as ri  # noqa: E402
 from pipeline import sync_ref_d1 as sr  # noqa: E402
@@ -34,9 +36,11 @@ class ServedRecordsTest(unittest.TestCase):
               {"record_type": "job", "title": "Engineer", "url": "https://acme.org/jobs/1", "lifecycle": "open"},
               hack()]
         got = sorted(r["id"] for r in rdir.served_records(rs))
-        self.assertEqual(len(got), 3)
+        self.assertEqual(len(got), 2)
         self.assertTrue(got[0].startswith("hackathon:"))
-        self.assertEqual(got[1:], ["programme:ok", "programme:portal"])
+        self.assertEqual(got[1:], ["programme:ok"])  # one university's own award: not served (owner 2026-12-20)
+        with mock.patch.object(audience, "SERVE_INSTITUTION_SCOPES", True):
+            self.assertIn("programme:portal", [r["id"] for r in rdir.served_records(rs)])
 
     def test_entry_fields_only(self):
         rec = {"id": "programme:x", "title": " X Award ", "org": None, "country": "us", "url": "https://x.org/",
@@ -124,19 +128,31 @@ class SyncDirectoryTest(unittest.TestCase):
         got = self.d1.q("SELECT doc FROM ref_index WHERE category = ?", (key,))
         return json.loads(got[0][0]) if got else None
 
-    def test_directory_holds_rows_without_a_page_and_featured_never_does(self):
+    def test_single_institution_award_is_in_no_page_directory_or_featured_list(self):
         rs = rows(2) + [prog(programme_id="portal", programme_name="Dean's Award",
                              source_mechanism="university_portal", scope="institution_students")]
         st = self.run_sync(rs)
         page = self.stored(CAT + "/directory/1")
         self.assertEqual([(e["name"], e["slug"]) for e in page["entries"]],
-                         [("Dean's Award", None), ("Programme Number A Fellowship", "programme-number-a-fellowship"),
+                         [("Programme Number A Fellowship", "programme-number-a-fellowship"),
                           ("Programme Number B Fellowship", "programme-number-b-fellowship")])
-        self.assertEqual(self.stored(CAT + "/directory")["total"], 3)
+        self.assertEqual(self.stored(CAT + "/directory")["total"], 2)
         feat = self.stored(CAT + "/featured")
         self.assertEqual([e["slug"] for e in feat["entries"]],
                          ["programme-number-a-fellowship", "programme-number-b-fellowship"])
-        self.assertEqual(st.artifact_lines(CAT)[1], "directory fellowships: total=3 pages=1 written=2 state=changed")
+        self.assertEqual(st.artifact_lines(CAT)[1], "directory fellowships: total=2 pages=1 written=2 state=changed")
+        self.assertNotIn("programme:portal", {r[0] for r in self.d1.q("SELECT id FROM programme_ref")})
+
+    def test_switch_on_lists_it_in_the_directory_but_never_features_it(self):
+        rs = rows(2) + [prog(programme_id="portal", programme_name="Dean's Award",
+                             source_mechanism="university_portal", scope="institution_students")]
+        with mock.patch.object(audience, "SERVE_INSTITUTION_SCOPES", True):
+            self.run_sync(rs)
+        names = [e["name"] for e in self.stored(CAT + "/directory/1")["entries"]]
+        self.assertIn("Dean's Award", names)
+        feat = self.stored(CAT + "/featured")
+        self.assertEqual([e["slug"] for e in feat["entries"]],
+                         ["programme-number-a-fellowship", "programme-number-b-fellowship"])
 
     def test_second_run_same_day_writes_nothing_then_a_change_waits_a_day(self):
         self.run_sync(rows(3))

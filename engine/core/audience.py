@@ -99,6 +99,12 @@ SCOPE_INSTITUTION_STUDENTS = "institution_students"
 SCOPES = (SCOPE_OPEN, SCOPE_INSTITUTION_ENTRANTS, SCOPE_INSTITUTION_STUDENTS)
 INSTITUTION_SCOPES = (SCOPE_INSTITUTION_ENTRANTS, SCOPE_INSTITUTION_STUDENTS)  # ranked after open programmes
 
+# Owner decision 2026-12-20: a programme only one institution's own students or entrants can apply to is not part
+# of the warehouse. Such rows stay in the lake but are not served (``publish_supabase.is_serving``: reason
+# ``single_institution``), get no reference page, and the university portals that only list them are not read
+# (``university_portals.listing_specs``). Reversible: set True to serve them again (one line + its test).
+SERVE_INSTITUTION_SCOPES = False
+
 
 def normalise_scope(value: object) -> str:
     """A ``SCOPES`` value (anything else is ``open``)."""
@@ -108,6 +114,12 @@ def normalise_scope(value: object) -> str:
 def scope_of(record: Dict[str, Any]) -> str:
     """A seed's or row's scope (``open`` when it carries none)."""
     return normalise_scope(record.get("scope"))
+
+
+def served_scope(record: Dict[str, Any]) -> bool:
+    """The row's scope is one the warehouse serves: open to everyone, or any scope while
+    ``SERVE_INSTITUTION_SCOPES`` is on."""
+    return SERVE_INSTITUTION_SCOPES or scope_of(record) not in INSTITUTION_SCOPES
 
 
 def norm(value: object) -> str:

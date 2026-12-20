@@ -35,11 +35,13 @@ jobs:
     uses: ./.github/workflows/_category.yml
     with:
       category: scholarships
-      timeout: 120  # minutes (about 17,800 rows since the university portals: collect and finalize alone take ~60)
+      timeout: 120  # minutes (two runs were cancelled at 60 on 2026-12-20; back to 60 once runs are under 50 again)
       retire_force: ${{ inputs.retire_force || '' }}
       dry_run: ${{ inputs.dry_run || false }}
       turso_dbs: ${{ inputs.turso_dbs || '' }}
       recheck_all: ${{ inputs.recheck_all || false }}
-      turso_max_writes: 15000  # Turso rows written per UTC day for this category's opportunities (the old D1 3,000 x multiplier 3 = 9,000)
-      turso_ref_max_writes: 5000  # reference docs (programme_ref) per UTC day, Turso rows written
+      # TEMPORARY for 2026-12-20 and 21 (owner): 30,000 and 15,000 so the single-university rows leave serving and the
+      # site rows are written in one day (normal: 15,000 and 5,000). The 300,000-a-day account cap is unchanged.
+      turso_max_writes: 30000  # Turso rows written per UTC day for this category's opportunities (normal: 15000)
+      turso_ref_max_writes: 15000  # reference docs and site rows per UTC day, Turso rows written (normal: 5000)
     secrets: inherit

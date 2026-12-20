@@ -26,6 +26,19 @@ from categories.scholarships import scholarships  # noqa: E402
 from pipeline import publish_supabase as ps, reference_doc as rd, rowshape  # noqa: E402
 from tests.liveness import lake  # noqa: E402
 
+_SWITCH = mock.patch.object(audience, "SERVE_INSTITUTION_SCOPES", True)
+
+
+def setUpModule():
+    # These tests describe the portals with institution scopes served (the switch on); with it off (the owner's
+    # decision 2026-12-20) the portals are not read and their rows are not served: test_single_institution.
+    _SWITCH.start()
+
+
+def tearDownModule():
+    _SWITCH.stop()
+
+
 FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "listings")
 NOW = datetime(2026, 12, 20, 12, tzinfo=timezone.utc)
 HOST = "montana.academicworks.com"
@@ -179,7 +192,9 @@ class Rule(unittest.TestCase):
         self.assertIsNone(s["logo"])  # never the platform's logo
         self.assertEqual(ps.map_row(r)["extra"].get("official_url"), WUE)
         self.assertTrue(A.is_official_link(r, WUE))
-        self.assertIsNone(rd.reference_doc(r, NOW.date()))  # served by the API; no site page for list-only facts
+        self.assertTrue(ps.is_serving(r))  # the switch is on in this module
+        doc = rd.reference_doc(r, NOW.date())  # a page, never indexed: list-only facts
+        self.assertEqual((doc["indexable"], doc["noindex_reason"]), (False, "few_quoted_facts"))
 
     def test_hub_seed_or_external_award_on_the_same_portal_stays_platform_only(self):
         hub = lake({"record_type": "programme", "category": "scholarship", "programme_id": "hub-wue",
@@ -292,14 +307,3 @@ class TwoPortalsAreTwoSitesTest(unittest.TestCase):
         self.assertNotEqual(core.registrable_host("montana.academicworks.com/opportunities/1"),
                             core.registrable_host("wku.academicworks.com/opportunities/1"))
         self.assertEqual(core.registrable_host("www.daad.de/en/x"), "daad.de")
-
-
-class PortalAwardsGetNoReferencePageTest(unittest.TestCase):
-    def test_a_portal_award_is_served_but_gets_no_reference_doc(self):
-        from datetime import date
-        from core import university_portals
-        from pipeline import reference_doc
-        row = {"record_type": "programme", "category": "scholarship", "programme_name": "Jane Doe Memorial Scholarship",
-               "organizer": "Montana State University", "official_url": "https://montana.academicworks.com/opportunities/1",
-               "source_mechanism": university_portals.SOURCE_MECHANISM, "listing_id": "portal-montana-academicworks"}
-        self.assertIsNone(reference_doc.reference_doc(row, date(2026, 12, 20)))

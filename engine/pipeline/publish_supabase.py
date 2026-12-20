@@ -54,7 +54,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from core import aggregators, cycles, jobmeta, lifecycle, linkcheck, org_names, page_subject, removal_guard, roles, serving_quality, shards, webfetch
+from core import aggregators, audience, cycles, jobmeta, lifecycle, linkcheck, org_names, page_subject, removal_guard, roles, serving_quality, shards, webfetch
 from categories.programme_enrich import clean_location
 
 LAKE_PATH = Path("data/lake/opportunities.json")
@@ -173,6 +173,16 @@ def _non_tech_job(r: dict) -> bool:
     return not roles.served_family(roles.row_family(r))
 
 
+SINGLE_INSTITUTION = "single_institution"  # serving-rule reason (core.removal_guard: a rule removal, always applied)
+
+
+def _single_institution(r: dict) -> bool:
+    """A programme only one institution's own students or entrants can apply to (``core.audience`` scope).
+    Owner decision 2026-12-20: not served while ``audience.SERVE_INSTITUTION_SCOPES`` is off; the row stays
+    in the lake."""
+    return not audience.served_scope(r)
+
+
 def _closed_and_past(r: dict) -> bool:
     """Programme whose status is closed and whose deadline is already past."""
     if r.get("record_type") != "programme" or r.get("programme_status") != "closed":
@@ -207,6 +217,8 @@ def is_serving(r: dict) -> bool:
     if _senior_job(r):  # product scope: students and early-career people
         return False
     if _non_tech_job(r):  # product scope: tech jobs and internships only
+        return False
+    if _single_institution(r):  # product scope: programmes open beyond one institution
         return False
     if lifecycle.withheld(r):  # orphaned seed, duplicate or other owner: never served, whatever its flags
         return False
@@ -494,13 +506,15 @@ GUARD_COLS = "is_live,needs_confirmation,deadline"
 
 def unserved_reason(r: dict):
     """Why a lake row is not served, or None if it is. Mirrors is_serving + quality_reason.
-    Serving-rule reasons (senior_job, non_tech, duplicate, quality-gate reasons) and liveness reasons
+    Serving-rule reasons (senior_job, non_tech, single_institution, duplicate, quality-gate reasons) and liveness reasons
     (withheld hidden_reason, deadline_passed, the lifecycle state) are told apart by
     core.removal_guard.classify."""
     if _senior_job(r):
         return "senior_job"
     if _non_tech_job(r):
         return NON_TECH
+    if _single_institution(r):
+        return SINGLE_INSTITUTION
     if r.get("is_duplicate") is True:
         return "duplicate"
     if lifecycle.withheld(r):
