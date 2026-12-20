@@ -21,38 +21,53 @@ So an op costs 1 + one per index whose columns it writes (+1 per FTS statement);
 dominates is the number of indexes, never FTS. ``TableCost`` is that rule for one table;
 ``from_master`` builds it from ``sqlite_master`` rows, so a DB that gains or loses an index
 is costed as it is. An expression index counts as holding every column it names (an
-upper bound). Pure: no I/O.
+upper bound). A partial index ``... WHERE <col> IS NULL`` (scholarships' open-walk indexes,
+export_d1.OPEN_INDEXES) holds an entry only for a row whose ``<col>`` is NULL, so an op on a
+row known to have a value there writes no entry in it (``null_only``; an op without its row
+is counted as if it had one: an upper bound). SQLite treats a column of the WHERE clause as
+one of the index's columns on UPDATE, so SETting it re-inserts the entry. Pure: no I/O.
 """
 from __future__ import annotations
 
 import re
-from typing import FrozenSet, Iterable, Mapping, Sequence
+from typing import FrozenSet, Iterable, Mapping, Optional, Sequence
 
 FTS_STATEMENT = 1  # rows written by one FTS5 insert or delete statement
 MASTER_SQL = "SELECT name, sql FROM sqlite_master WHERE type = 'index' AND tbl_name = ?"
 
 _WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 _ON = re.compile(r"\bON\s+[\"'`\[]?\w+[\"'`\]]?\s*\(", re.IGNORECASE)
+_NULL_ONLY = re.compile(r"\)\s*WHERE\s+(\w+)\s+IS\s+NULL\s*;?\s*$", re.IGNORECASE)
 
 
 class TableCost:
     """Rows written by row ops on one table with these indexes (each a set of column names,
-    the primary-key index included)."""
+    the primary-key index included). ``null_only``: per index, the column a partial index
+    requires to be NULL (``WHERE <col> IS NULL``), else None."""
 
-    def __init__(self, indexes: Iterable[Iterable[str]]):
+    def __init__(self, indexes: Iterable[Iterable[str]], null_only: Iterable[Optional[str]] = ()):
         self.indexes = tuple(frozenset(i) for i in indexes)
+        given = tuple(null_only)
+        self.null_only = given + (None,) * (len(self.indexes) - len(given))
+
+    def _holds(self, i: int, row: Optional[Mapping[str, object]]) -> bool:
+        """Does index ``i`` hold an entry for ``row`` (None: unknown, counted)?"""
+        col = self.null_only[i]
+        return col is None or row is None or row.get(col) is None
 
     @property
     def indexed_columns(self) -> FrozenSet[str]:
         return frozenset().union(*self.indexes) if self.indexes else frozenset()
 
-    def insert(self) -> int:
-        return 1 + len(self.indexes)
+    def insert(self, row: Optional[Mapping[str, object]] = None) -> int:
+        """An INSERT of ``row`` (None: every index counted)."""
+        return 1 + sum(1 for i in range(len(self.indexes)) if self._holds(i, row))
 
-    def update(self, columns: Iterable[str]) -> int:
-        """An UPDATE whose SET list names ``columns``."""
+    def update(self, columns: Iterable[str], row: Optional[Mapping[str, object]] = None) -> int:
+        """An UPDATE whose SET list names ``columns``, leaving the row as ``row`` (None:
+        unknown, every index holding a SET column counted)."""
         cols = set(columns)
-        return 1 + sum(1 for ix in self.indexes if ix & cols)
+        return 1 + sum(1 for i, ix in enumerate(self.indexes) if ix & cols and self._holds(i, row))
 
     @staticmethod
     def delete() -> int:
@@ -67,6 +82,12 @@ def index_columns(sql: str, columns: Iterable[str]) -> FrozenSet[str]:
     return frozenset(w for w in _WORD.findall(tail) if w in known)
 
 
+def null_only_column(sql: str) -> Optional[str]:
+    """The column of a partial index's ``WHERE <col> IS NULL`` (its only condition), else None."""
+    m = _NULL_ONLY.search(sql or "")
+    return m.group(1) if m else None
+
+
 def from_master(rows: Sequence[Mapping[str, object]], columns: Iterable[str],
                 pk: Sequence[str] = ("id",), skip: Iterable[str] = (),
                 extra: Iterable[str] = ()) -> TableCost:
@@ -77,7 +98,7 @@ def from_master(rows: Sequence[Mapping[str, object]], columns: Iterable[str],
     indexes about to be created."""
     cols = tuple(columns)
     skipped = set(skip)
-    out, names = [], set()
+    out, names, nulls = [], set(), []
     for r in rows:
         name = str(r.get("name") or "")
         if name in skipped or name in names:
@@ -85,9 +106,11 @@ def from_master(rows: Sequence[Mapping[str, object]], columns: Iterable[str],
         names.add(name)
         sql = r.get("sql")
         out.append(frozenset(pk) if not sql else index_columns(str(sql), cols))
+        nulls.append(null_only_column(str(sql)) if sql else None)
     for sql in extra:
         m = re.search(r"INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)", sql, re.IGNORECASE)
         if m and m.group(1) not in names and m.group(1) not in skipped:
             names.add(m.group(1))
             out.append(index_columns(sql, cols))
-    return TableCost(out)
+            nulls.append(null_only_column(sql))
+    return TableCost(out, nulls)

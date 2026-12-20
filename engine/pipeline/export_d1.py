@@ -76,13 +76,29 @@ def schema_for(db: Optional[str]) -> str:
 # Read indexes only some DBs carry: {db: ((name, CREATE INDEX IF NOT EXISTS ...), ...)}. A new DB
 # gets them from schema_for; a live DB gets them once from sync_d1.migrate_indexes (budgeted,
 # core.index_migrate), never from the API's deploy (xlake-frontend mcp/schema applies its
-# indexes to every DB). Owner 2026-12-19: role searches without a country need
+# indexes to every DB); the API learns they exist on its own (mcp/src/dbSchema.ts
+# OPTIONAL_INDEXES). Owner 2026-12-19: role searches without a country need
 # (family, country, deadline, last_checked) in jobs and internships.
 FAMILY_INDEX = "ix_family_country_deadline"
 _FAMILY_INDEX_SQL = ("CREATE INDEX IF NOT EXISTS %s ON opportunities(family, country, deadline, last_checked DESC);"
                      % FAMILY_INDEX)
+# Open-walk indexes (owner 2026-12-20): partial copies of the three walk indexes holding only
+# rows open to everyone (``scope IS NULL``), so the API's "open" walk of a DB full of
+# institution-only awards (``scope_of``) reads open rows only instead of stepping over the
+# institution ones inside its bounded windows. Same column lists and expressions as
+# ix_country_deadline (xlake-frontend mcp/schema), ix_deadline_checked and ix_opens_coalesce.
+# Only the DB that holds such awards (scholarships): elsewhere a copy would index the same rows
+# as the full index and double its write cost for nothing. An institution row has no entry, so
+# it costs nothing extra (core.d1_write_cost ``null_only``).
+OPEN_WHERE = "scope IS NULL"
+OPEN_INDEXES = tuple(
+    (name, "CREATE INDEX IF NOT EXISTS %s ON opportunities(%s) WHERE %s;" % (name, cols, OPEN_WHERE))
+    for name, cols in (("ix_open_country_deadline", "country, deadline, last_checked DESC"),
+                       ("ix_open_deadline_checked", "deadline, last_checked DESC"),
+                       ("ix_open_opens_coalesce", "COALESCE(expected_opens, opens)")))
 EXTRA_INDEXES = {"jobs": ((FAMILY_INDEX, _FAMILY_INDEX_SQL),),
-                 "internships": ((FAMILY_INDEX, _FAMILY_INDEX_SQL),)}
+                 "internships": ((FAMILY_INDEX, _FAMILY_INDEX_SQL),),
+                 "scholarships": OPEN_INDEXES}
 
 
 def extra_indexes(db: Optional[str]) -> tuple:

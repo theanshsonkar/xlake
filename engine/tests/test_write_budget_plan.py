@@ -34,9 +34,14 @@ def daily(name):
 
 
 class DailyBudgetTest(unittest.TestCase):
+    # Scholarships: 50,000 (and 15,000 for reference docs) until 2026-12-24 while the university portal awards land
+    # (owner 2026-12-20); 15,000 / 5,000 again afterwards. Change both numbers here together with the workflow.
+    SCHOLARSHIPS_TEMPORARY = (50_000, 15_000)
+
     def test_programme_categories_get_15000_turso_rows_a_day(self):
         for name in PROGRAMME:
-            self.assertEqual(daily(name), 15_000, name)
+            self.assertEqual(daily(name), self.SCHOLARSHIPS_TEMPORARY[0] if name == "scholarships" else 15_000, name)
+        self.assertEqual(num(wf("scholarships"), "turso_ref_max_writes"), self.SCHOLARSHIPS_TEMPORARY[1])
 
     def test_hackathons_get_12000_a_day_over_four_runs(self):
         self.assertEqual(daily("hackathons"), 12_000)
@@ -60,12 +65,13 @@ class DailyBudgetTest(unittest.TestCase):
 
     def test_the_worst_case_sum_is_known_and_the_ledger_cap_is_the_stop(self):
         programmes = sum(daily(n) for n in PROGRAMME) + daily("hackathons") + 36_000 + 15_000
-        ref = 8 * 5_000  # reference docs: eight categories on Turso (community's are on D1)
+        ref = 7 * 5_000 + self.SCHOLARSHIPS_TEMPORARY[1]  # reference docs: eight categories on Turso (community's are on D1)
         sweeps = SWEEP_D1_PER_DAY * MULT
         total = sweeps + programmes + ref
-        self.assertEqual((sweeps, programmes, ref), (156_900, 138_000, 40_000))
-        # Only if every pool of every job is spent on one day: over the cap by under 40k; real use is far lower.
-        self.assertLess(total - write_ledger.TURSO_DAILY_CAP, 40_000)
+        self.assertEqual((sweeps, programmes, ref), (156_900, 138_000 + 35_000, 40_000 + 10_000))
+        # Only if every pool of every job is spent on one day: over the cap by under 85k while the temporary
+        # scholarships numbers hold (under 40k normally); real use is far lower and the ledger cap is the stop.
+        self.assertLess(total - write_ledger.TURSO_DAILY_CAP, 85_000)
         # 300k a day x 31 days stays inside Turso's 10M a month
         self.assertLess(write_ledger.TURSO_DAILY_CAP * 31, 10_000_000)
 
