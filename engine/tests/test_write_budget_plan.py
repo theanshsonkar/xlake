@@ -53,8 +53,10 @@ class DailyBudgetTest(unittest.TestCase):
         self.assertIn("xlake-community", backends.PINNED_D1)
 
     def test_programme_runs_may_take_an_hour(self):
+        # Scholarships holds about 17,800 rows since the university portals: collect and finalize take about an
+        # hour on their own, so that run may take two.
         for name in list(PROGRAMME) + ["hackathons", "community", "open-source", "internships-programmes"]:
-            self.assertEqual(num(wf(name), "timeout"), 60, name)
+            self.assertEqual(num(wf(name), "timeout"), 120 if name == "scholarships" else 60, name)
 
     def test_the_worst_case_sum_is_known_and_the_ledger_cap_is_the_stop(self):
         programmes = sum(daily(n) for n in PROGRAMME) + daily("hackathons") + 36_000 + 15_000
