@@ -491,3 +491,11 @@ def serve(stored: Optional[str], host_logo: Any, fallback: Optional[str], page_h
     if view["state"] == "failed":
         return next((u for u in (stored, fallback) if u and u not in bad), None)
     return None
+
+
+def verified(served: Any, host_logo: Any) -> bool:
+    """The served logo is the organiser host's own crisp logo, read from its site (``host_logo`` crisp, the same
+    URL, ``usable``): not a stored or s2 logo the engine never checked. The featured list ranks such rows first."""
+    view = host_logo if isinstance(host_logo, dict) else {}
+    return (view.get("state") == "crisp" and isinstance(served, str) and served == view.get("url")
+            and not is_s2(served) and usable(served))

@@ -227,6 +227,21 @@ the standard fields, `core/lifecycle` for the state, `core/cycles` for history a
   registry upload never moves a URL). A live run saves the registry before writing D1; the workflow uploads it after.
   Writes stay within `--max-writes` (estimated rows written with indexes; also a daily cap in the write ledger, key `ref:<category>`; the index rows first, then withdrawals,
   indexable docs, updates before inserts). Prints `ref sync <cat>: docs= changed= written= rows_read= ... index= index_bytes= ... index_entries= index_parts= parts_written= parts_deleted= legacy_index= summary=` (`written`, `same` or `skipped_budget`).
+  Two more derived rows per category (2026-12-20), written the same way (only when their content changed; their hash
+  leaves `generated_at` out, `ref_index.Derived`; a derived key given as None is deleted):
+  - `<cat>/featured` (`pipeline/ref_featured`, rule in `core/featured.py`): the site's showcase, at most 300 index
+    entries (each plus `featured_rank` and `famous`) chosen by one score: benchmark must-have match (the coverage
+    matcher), status (open, closing within 14 days, upcoming, listed; never closed, recheck_due, withheld or an
+    own-institution award), a verified crisp organiser logo (`org_logo.verified`), tech, funding tier per currency,
+    slug; then a greedy fill with at most 3 per organiser (by name and by site), one per name, and region / field
+    caps while other regions / fields have candidates. Over ~200 KB it splits into `<cat>/featured/part/<n>` + a
+    manifest. Prints `featured <cat>: candidates= chosen= famous= with_logo= by_region= parts=`.
+  - `<cat>/directory` + `<cat>/directory/<n>` (`pipeline/ref_directory`): every programme the API serves
+    (`export_d1.route`, programme and hackathon records only, never a job posting or an open-source issue), with or
+    without a page, as `{name, org, country, url, slug}` sorted by name, 300 per page; pages past the end are
+    deleted, an empty directory is never written, and a changed directory is rewritten at most once a UTC day.
+    Prints `directory <cat>: total= pages= written= state=`. `pipeline/open_dataset` exports the same entries as
+    CSV + JSON (`name, organiser, category, country, official_url, xlake_url`; it only writes files).
 
 ## Liveness and trust components
 | Module | Role |

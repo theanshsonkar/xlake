@@ -154,8 +154,9 @@ class SyncRefTest(unittest.TestCase):
         self.assertEqual({v[1] for v in self.refs().values()}, {"open"})
 
     def test_budget_skips_and_index_only_names_written_docs(self):
-        # the index: one part, the manifest, the legacy row and the summary
-        st = self.run_sync(rows(5), max_writes=4 * sr.COST["index"] + 2 * sr.COST["insert"])
+        # the index: one part, the manifest, the legacy row, the summary, the featured row and the directory
+        # (one page and its meta row)
+        st = self.run_sync(rows(5), max_writes=7 * sr.COST["index"] + 2 * sr.COST["insert"])
         self.assertEqual((st.c["new"], st.c["skipped_budget"]), (2, 3))
         idx = self.d1.index()
         self.assertEqual(sorted(e["slug"] for e in idx), sorted(self.refs()))

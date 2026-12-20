@@ -14,9 +14,13 @@ The index (``reference_doc.index_entry`` for every slug, sorted by slug) outgrew
 - ``<cat>``: the legacy single row (the whole list), still written while it fits
   (``LEGACY_MAX_BYTES``), so a reader that predates parts keeps working; once the index is
   larger it is no longer written and goes stale with an older ``updated_at``.
-- derived rows (``plan(derive=...)``, e.g. ``<cat>/summary``, ``pipeline.ref_summary``): small
-  rows built from the same entries for readers that must not parse the whole index. Each names
-  the generation it was built from and is rewritten only when its content changed.
+- derived rows (``plan(derive=...)``, e.g. ``<cat>/summary``, ``pipeline.ref_summary``;
+  ``<cat>/featured``, ``pipeline.ref_featured``; ``<cat>/directory``, ``pipeline.ref_directory``):
+  small rows built from the same entries (and the category's rows) for readers that must not
+  parse the whole index. Each is rewritten only when its content changed: its ``doc_hash`` is
+  the sha1 of its JSON, or of the part a ``Derived`` value names (so a ``generated_at`` stamp
+  never forces a write). A derived key mapped to None is deleted when stored (a directory page
+  past the end). Derived rows are written in the order ``derive`` gives them.
 
 Write order (``IndexPlan.order``): new parts, then the manifest (the switch), then the legacy
 row, then the derived rows, then deletes. A reader takes the newer of manifest and legacy row
@@ -38,7 +42,7 @@ from __future__ import annotations
 import bisect
 import hashlib
 import json
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 MANIFEST_VERSION = 1
 # Per part: well under D1's 2 MB row and 100-bound-parameter limits and the engine's 1 MB
@@ -48,6 +52,12 @@ MAX_PART_ENTRIES = 400
 # The legacy single row is written only while the whole list is at most this big
 # (its Turso request body, with escaping, stays under turso.MAX_BODY).
 LEGACY_MAX_BYTES = 800_000
+
+
+class Derived(NamedTuple):
+    """A derived row's value and what its ``doc_hash`` is computed from (the value without its stamp)."""
+    value: Any
+    hash_basis: Any
 
 
 def manifest_key(cat: str) -> str:
@@ -139,7 +149,7 @@ class IndexPlan:
         self.legacy: Optional[Tuple[str, str]] = None    # (json, hash) when changed and it fits
         self.legacy_state = "same"                       # same | written | too_big
         self.derived: List[Tuple[str, str, str]] = []    # (key, json, hash) of changed derived rows
-        self.deletes: List[str] = []                     # stale part keys, after the switch
+        self.deletes: List[str] = []                     # stale part keys and dropped derived rows, after the switch
         self.generation = ""
         self.total = 0
         self.bytes = 0
@@ -172,7 +182,8 @@ def plan(cat: str, entries: Sequence[dict], stored: Dict[str, dict], now_iso: st
     """The index writes for ``entries`` (sorted by slug) against ``stored``: {key: {doc_hash,
     doc?}} for the legacy key, the manifest (with its doc), every stored part key and every
     derived key. ``derive(entries, generation)`` gives the derived rows {key under ``<cat>/``
-    (never ``<cat>/part/``): value}; each is written when its hash differs from the stored one."""
+    (never ``<cat>/part/``): value, ``Derived`` or None}; each value is written when its hash
+    differs from the stored one, a None is deleted when stored."""
     p = IndexPlan()
     entries = sorted(entries, key=lambda e: e["slug"])
     p.total = len(entries)
@@ -197,17 +208,25 @@ def plan(cat: str, entries: Sequence[dict], stored: Dict[str, dict], now_iso: st
             p.legacy, p.legacy_state = (whole, lh), "written"
         else:
             p.legacy_state = "too_big"
-    for key, value in sorted((derive(list(entries), gen) if derive else {}).items()):
+    dropped = []
+    for key, value in (derive(list(entries), gen) if derive else {}).items():
         if not key.startswith(cat + "/") or key.startswith(cat + "/part/") or key == mkey:
             raise ValueError("derived key %r is not a derived row of %s" % (key, cat))
-        j = _json(value)
-        h = sha1(j)
+        if value is None:
+            if key in stored:
+                dropped.append(key)
+            continue
+        if isinstance(value, Derived):
+            j, h = _json(value.value), sha1(_json(value.hash_basis))
+        else:
+            j = _json(value)
+            h = sha1(j)
         if (stored.get(key) or {}).get("doc_hash") != h:
             p.derived.append((key, j, h))
     keep = {x["key"] for x in p.parts}
     if current:
         keep |= {str(x.get("key")) for x in current["parts"] if isinstance(x, dict)}
-    p.deletes = sorted(k for k in stored if k.startswith(cat + "/part/") and k not in keep)
+    p.deletes = sorted(k for k in stored if k.startswith(cat + "/part/") and k not in keep) + sorted(dropped)
     return p
 
 

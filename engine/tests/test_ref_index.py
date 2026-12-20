@@ -231,9 +231,11 @@ class SyncBudgetTest(unittest.TestCase):
         self.assertIn("index_entries=3 index_parts=1 parts_written=1 parts_deleted=0 legacy_index=written"
                       " summary=written", st.line("fellowships"))
         keys = [r[0] for r in self.d1.q("SELECT category FROM ref_index ORDER BY category")]
-        self.assertEqual(keys[:2], ["fellowships", "fellowships/manifest"])
-        self.assertTrue(keys[2].startswith("fellowships/part/"))
-        self.assertEqual(keys[3:], ["fellowships/summary"])
+        self.assertEqual(keys[:4], ["fellowships", "fellowships/directory", "fellowships/directory/1",
+                                    "fellowships/featured"])
+        self.assertEqual(keys[4], "fellowships/manifest")
+        self.assertTrue(keys[5].startswith("fellowships/part/"))
+        self.assertEqual(keys[6:], ["fellowships/summary"])
 
 
 if __name__ == "__main__":

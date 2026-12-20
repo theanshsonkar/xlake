@@ -17,7 +17,12 @@ the category's existing D1 database (``ref_db``: ``reference_doc.CATEGORY_DB``, 
   rows plus a manifest written after them (``pipeline.ref_index``: keys, write order, stale
   parts), the legacy single row while it fits, and the category summary ``<cat>/summary``
   (``pipeline.ref_summary``: counts, hubs, closing-soon and recently-confirmed candidates, for
-  readers that must not parse the whole index), written after the manifest it names.
+  readers that must not parse the whole index), written after the manifest it names; the
+  category's featured list ``<cat>/featured`` (``pipeline.ref_featured``, rule in
+  ``core.featured``: the site's showcase) and its directory ``<cat>/directory`` +
+  ``<cat>/directory/<n>`` (``pipeline.ref_directory``: every served programme's name, also
+  those with no page; rewritten at most once a day). Each derived row is written only when its
+  content changed, and counts in this budget like every index row.
 
 Slugs come from the category's slug registry (``core.shards.load_slugs``, S3
 ``lake/slugs/<category>.json``): an assigned slug never changes or moves to another
@@ -47,6 +52,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import backends, lifecycle, shards, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
+from pipeline import ref_directory  # noqa: E402
+from pipeline import ref_featured  # noqa: E402
 from pipeline import ref_index as ri  # noqa: E402
 from pipeline import ref_summary  # noqa: E402
 from pipeline import reference_doc as rd  # noqa: E402
@@ -89,6 +96,9 @@ class Stats:
         self.parts_deleted = 0
         self.legacy = "same"  # same | written | too_big
         self.summary = "same"  # same | written | skipped_budget
+        self.featured = ref_featured.Stats()
+        self.directory = ref_directory.Stats()
+        self.directory_written = 0
         self.est = 0
         self.reported = 0
         self.rows_read = 0
@@ -107,6 +117,10 @@ class Stats:
                     self.index_entries, self.index_parts, self.parts_written, self.parts_deleted, self.legacy,
                     self.summary)
                 + " ledger=%s" % self.ledger + (" " + self.meter.fields() if self.meter else ""))
+
+    def artifact_lines(self, shard: str) -> List[str]:
+        """One line per derived artifact: the featured list and the directory."""
+        return [self.featured.line(shard), self.directory.line(shard, self.directory_written)]
 
 
 # --------------------------------------------------------------------------- #
@@ -162,6 +176,29 @@ def summary_of(shard: str, today: date):
     return lambda entries, generation: {ri.summary_key(shard): ref_summary.build(entries, today.isoformat(), generation)}
 
 
+def derived_of(shard: str, today: date, now_iso: str, rows: List[dict], by_id: Dict[str, dict],
+               docs: List[dict], index_rows: Dict[str, dict], st: Stats):
+    """``ref_index.plan``'s ``derive``: the summary, the featured list (``pipeline.ref_featured``) and the
+    directory (``pipeline.ref_directory``) of the planned entries. What does not depend on the entries (the
+    served records, the benchmark matches) is computed once here."""
+    day = today.isoformat()
+    records = ref_directory.served_records(rows)
+    served = {rec["id"] for rec in records}
+    famous = ref_featured.famous_ids(shard, [by_id[d["id"]] for d in docs if d["indexable"] and d["id"] in served])
+    summary = summary_of(shard, today)
+
+    def derive(entries: List[dict], generation: str) -> Dict[str, Any]:
+        out = dict(summary(entries, generation))
+        st.featured = ref_featured.Stats()
+        chosen = ref_featured.choose(entries, by_id, served, famous, day, st=st.featured)
+        out.update(ref_featured.rows(shard, chosen, index_rows, now_iso, st=st.featured))
+        st.directory = ref_directory.Stats()
+        items = ref_directory.entries(records, ref_directory.page_slugs(entries))
+        out.update(ref_directory.rows(shard, items, index_rows, day, now_iso, st=st.directory))
+        return out
+    return derive
+
+
 def plan(shard: str, rows: List[dict], registry: Any, existing: Dict[str, dict], today: date,
          now_iso: str, max_writes: int = DEFAULT_MAX_WRITES, force: bool = False,
          index_rows: Optional[Dict[str, dict]] = None, st: Optional[Stats] = None, log=print) -> Dict[str, Any]:
@@ -211,7 +248,7 @@ def plan(shard: str, rows: List[dict], registry: Any, existing: Dict[str, dict],
     # Budget (estimated rows written): the index first (planned as if every change is written),
     # then withdrawals, then indexable docs, then the rest; updates before inserts so existing
     # pages stay current.
-    derive = summary_of(shard, today)
+    derive = derived_of(shard, today, now_iso, rows, by_id, docs, index_rows, st)
     full = ri.plan(shard, _entries(docs, by_id, existing, {d["slug"] for _, d, _ in changes}, set(),
                                    set(withdraws), now_iso), index_rows, now_iso, derive=derive)
     budget = max_writes - index_cost(full)
@@ -250,8 +287,10 @@ def plan(shard: str, rows: List[dict], registry: Any, existing: Dict[str, dict],
         else:
             index = ip
             st.index = "changed" if (ip.manifest or ip.legacy) else "same"
-            st.summary = "written" if ip.derived else "same"
-            st.parts_written, st.parts_deleted, st.legacy = len(ip.part_writes), len(ip.deletes), ip.legacy_state
+            st.summary = "written" if any(k == ri.summary_key(shard) for k, _, _ in ip.derived) else "same"
+            st.parts_written, st.legacy = len(ip.part_writes), ip.legacy_state
+            st.parts_deleted = sum(1 for k in ip.deletes if k.startswith(shard + "/part/"))
+            st.directory_written = ref_directory.written(shard, ip)
             st.est += index_cost(ip)
     elif ip.legacy_state == "too_big":
         st.legacy = "too_big"
@@ -431,6 +470,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     except Exception as e:  # never fail the leg
         print("::warning::ref sync %s aborted: %s" % (a.shard, e))
     print(st.line(a.shard))
+    for line in st.artifact_lines(a.shard):
+        print(line)
+    if st.featured.top:
+        print("featured %s top: %s" % (a.shard, " | ".join(st.featured.top)))
     return 0
 
 
