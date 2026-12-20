@@ -2853,11 +2853,10 @@
   "method": 2
  },
  "scholarship-indiana-national-guard-tuition-supplement-grant": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
-  "method": 2,
-  "fail_count": 1
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
  },
  "scholarship-indiana-tech-nsf-scholarship-in-computing": {
   "outcome": "not_found",
@@ -5903,6 +5902,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "scholarships-hub-forms-fillout-com-t-xcmk6hchttus-93d3bf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
  "scholarships-hub-forms-nfmc-music-org-forms-new-005f79": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -5975,6 +5980,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarships-hub-ourapps-princeton-edu-signup-php-77bdd8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
   "method": 2
  },
  "scholarships-hub-pathwaystoscience-org-pdf-enhancingyourfellowshipapplication-e8c2a9": {
@@ -9949,6 +9960,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarships-list-award-sydney-sydney-scholars-india-equity-scholarship-384de585": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
   "method": 2
  },
  "scholarships-list-award-sydney-sydney-school-of-architecture-design-and-399b1f23": {
@@ -13949,6 +13966,37 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarships-list-hub-csac-programs-california-military-department-gi-bill-a-a3935f03": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
+  "method": 2,
+  "fail_count": 1
+ },
+ "scholarships-list-hub-indiana-che-aid-children-and-spouse-of-indiana-national-58b1ae24": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "scholarships-list-hub-indiana-che-aid-earn-indiana-9777b52b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "scholarships-list-hub-indiana-che-aid-tuition-and-fee-exemption-children-of-di-e80ae30f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "scholarships-list-hub-mass-osfa-programs-department-of-children-and-families-dcf-2b0bd35d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
   "method": 2
  }
 }
