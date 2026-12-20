@@ -103,10 +103,10 @@
  },
  "startup-cloudflare-launchpad": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "startup-collegiate-inventors": {
   "outcome": "not_found",
@@ -925,6 +925,102 @@
   "retry_after": "2026-12-31",
   "method": 2
  },
+ "startup_founder-list-hub-berkeley-skydeck-berkeley-skydeck-bio-track-fdde8023": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-3d9f8095": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-3e6009b6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-632d9b0c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-bendaniel-ve-e6b30750": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-big-idea-com-48c95f21": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-cornell-engi-11d7d6a9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-johnson-summ-f6932de8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-jonas-weil-e-38075157": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-nsf-energy-s-fc36a37c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-sbir-sttr-as-bb394d6f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-social-impac-a59b41f3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-the-gene-70-fdd65a86": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-vrinda-kadiy-803b1f33": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-gatech-create-x-create-x-launch-55a17ed3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-gatech-create-x-create-x-startup-launch-67e57d59": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
  "startup_founder-list-hub-google-for-startups-google-for-startups-domestic-violence-is-b338a288": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -947,6 +1043,78 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "startup_founder-list-hub-hult-prize-ef-hult-prize-competition-journey-c12ee27d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-mit-trust-center-mit-fuse-3bea95b6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-nsrcel-programmes-nsrcel-circular-innovation-incubation-pr-d3141448": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-nsrcel-programmes-nsrcel-fintech-centre-of-excellence-31ee7e1a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-agetech-innovations-95c8a3e1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-skilling-and-livelih-cf282cf6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-social-entrepreneurs-2b98ed34": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-nsrcel-programmes-nsrcel-incubation-program-for-mobility-s-f1532d67": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-t-hub-programmes-t-hub-aic-semiconductor-41b2a308": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-t-hub-programmes-t-hub-feg-innovation-hackathon-2026-c32d6db3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-t-hub-programmes-t-hub-honda-innovation-challenge-1-0-cb7546d7": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-t-hub-programmes-t-hub-spacetech-program-65741f63": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
   "method": 2
  }
 }

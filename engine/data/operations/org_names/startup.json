@@ -1,16 +1,17 @@
 {
  "hosts": {
   "100x.vc": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://www.100x.vc/apple-touch-icon.png": "http_404",
      "https://www.100x.vc/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.100x.vc/"
   },
@@ -127,15 +128,16 @@
    "url": "https://www.antler.co/"
   },
   "ati.utexas.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://ati.utexas.edu/wp-content/uploads/cropped-ATI-logo-2019-delta-orange-padded-1000x1000-180x180.jpg"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://ati.utexas.edu/"
   },
@@ -170,16 +172,18 @@
    "url": "https://auth0.com/"
   },
   "bethnalgreenventures.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 256,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://cdn.prod.website-files.com/625a6a50e620b457b31b660f/626bd12629598b41c8ddb67d_Favicon%20L.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Bethnal Green Ventures",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://bethnalgreenventures.com/"
   },
   "c2s.gov.in": {
@@ -243,29 +247,32 @@
    "url": "https://cie.iiit.ac.in/"
   },
   "creagenincubator.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://static.wixstatic.com/media/5887df_862fd27ccb8f43f8b16e9042e4b94b84%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/5887df_862fd27ccb8f43f8b16e9042e4b94b84%7Emv2.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.c2ixcel.com/"
   },
   "create-x.gatech.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 500,
     "source": "header_img",
     "state": "crisp",
     "url": "https://create-x.gatech.edu/themes/contrib/createx_theme/logo.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "CREATE-X ™",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://create-x.gatech.edu/"
   },
   "creativedestructionlab.com": {
@@ -284,29 +291,32 @@
    "url": "https://creativedestructionlab.com/"
   },
   "dbx4startups.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://dbx4startups.com/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://dbx4startups.com/"
   },
   "diamondchallenge.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 928,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://diamondchallenge.org/wp-content/uploads/2023/11/DC-logo_003C71V.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "University of Delaware",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://diamondchallenge.org/"
   },
   "digitalhealthaccelerator.com": {
@@ -390,28 +400,48 @@
    "url": "https://eitjumpstarter.eu/"
   },
   "elmspringaccelerator.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 400,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://elmspringaccelerator.com/wp-content/uploads/2023/01/logo-buyers1.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://elmspringaccelerator.com/"
   },
-  "entrepreneurship.wharton.upenn.edu": {
-   "checked_at": "2026-12-18",
+  "entrepreneurship.mit.edu": {
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
+    "px": 1500,
+    "rejected": {
+     "https://entrepreneurship.mit.edu/wp-content/uploads/MTC-Flags-2.jpg": "small_15"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://entrepreneurship.mit.edu/wp-content/uploads/MTC-Hex.png"
+   },
+   "name": "The Martin Trust Center for MIT Entrepreneurship",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://entrepreneurship.mit.edu/"
+  },
+  "entrepreneurship.wharton.upenn.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://entrepreneurship.wharton.upenn.edu/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://entrepreneurship.wharton.upenn.edu/"
   },
@@ -431,28 +461,43 @@
    "url": "https://www.epfl.ch/en/"
   },
   "eranyc.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.eranyc.com/wp-content/themes/era/assets/img/favicons/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Entrepreneurs Roundtable Accelerator",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.eranyc.com/"
   },
-  "f.inc": {
-   "checked_at": "2026-12-19",
+  "eship.cornell.edu": {
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
+    "state": "failed"
+   },
+   "name": "Entrepreneurship at Cornell",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://eship.cornell.edu/"
+  },
+  "f.inc": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://f.inc/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://f.inc/"
   },
@@ -517,7 +562,8 @@
    "url": "https://realventures.com/founderfuel"
   },
   "founderlabs.org": {
-   "checked_at": "2026-12-18",
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-18",
     "rejected": {
@@ -527,8 +573,8 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
    "url": "https://founderlabs.org/"
   },
   "founderspad.com": {
@@ -562,16 +608,18 @@
    "url": "https://www.gdhcc.com/"
   },
   "gener8tor.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://images.squarespace-cdn.com/content/v1/60e4724ea746166606f95abb/f043faf8-b3c1-4815-b366-ccfc81acf0f7/favicon.ico": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "gener8tor Management",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.gener8tor.com/"
   },
   "gsb.stanford.edu": {
@@ -620,28 +668,30 @@
    "url": "https://www.hello-tomorrow.org/"
   },
   "hubventures.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 267,
     "source": "header_img",
     "state": "crisp",
     "url": "https://hubventures.org/assets/logo"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://hubventures.org/"
   },
   "hultprize.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://www.hultprize.org/icon.svg"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.hultprize.org:443/"
   },
@@ -775,41 +825,45 @@
    "url": "https://iventure.illinois.edu/"
   },
   "joinef.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.joinef.com/wp-content/themes/joinef2023/img/framework/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Entrepreneurs First",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.joinef.com/"
   },
   "joinffl.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 100,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://images.squarespace-cdn.com/content/v1/56cba2ff2eeb810b9bf9e7de/1531409849363-3DSEN5L23D8FDDOUAR5E/favicon.ico?format=100w"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.joinffl.com/"
   },
   "joinodf.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 1440,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://cdn.prod.website-files.com/62e2cd5552db3455f8517710/67f0293247eaf82539476d80_df2c5b5a61b2cddeb16b669505a07037_Hero%20Image.avif"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://joinodf.com/"
   },
@@ -1026,16 +1080,18 @@
    "url": "https://www.plugandplaytechcenter.com:443/"
   },
   "rbpc.rice.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://rbpc.rice.edu/themes/custom/rice_business/images/favicon/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Jesse H. Jones Graduate School of Business",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://rbpc.rice.edu/"
   },
   "salesforceventures.com": {
@@ -1069,15 +1125,16 @@
    "url": "https://sandbox.mit.edu/"
   },
   "seedfund.startupindia.gov.in": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://seedfund.startupindia.gov.in/favicon.ico": "small_48"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://seedfund.startupindia.gov.in/"
   },
@@ -1157,16 +1214,18 @@
    "url": "https://www.southparkcommons.com/"
   },
   "speedrun.a16z.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://speedrun.a16z.com/_site/_next/static/media/apple-touch-icon.29beoj-x9882x.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "speedrun",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://speedrun.a16z.com/"
   },
   "starburst.aero": {
@@ -1185,15 +1244,16 @@
    "url": "https://starburst.aero/"
   },
   "startinup.up.gov.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://startinup.up.gov.in/wp-content/uploads/2022/12/favicon.png": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://startinup.up.gov.in/"
   },
@@ -1258,15 +1318,16 @@
    "url": "https://startupharyana.gov.in/"
   },
   "startupincubator.ee": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 152,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.tehnopol.ee/wp-content/themes/tehnopol/assets/favicons/apple-touch-icon-152x152.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.tehnopol.ee/iduettevottele/"
   },
@@ -1316,15 +1377,16 @@
    "url": "https://startupwiseguys.com/"
   },
   "startx.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 256,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://cdn.prod.website-files.com/682ec5179358c49410518b1c/682ec5179358c49410518b7f_startx_logo_white.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://web.startx.com"
   },
@@ -1392,9 +1454,9 @@
    "url": "https://www.t-hub.co/"
   },
   "tdf.drdo.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://tdf.drdo.gov.in/"
   },
@@ -1488,6 +1550,20 @@
    "state": "named",
    "url": "https://venturewell.org/"
   },
+  "vilcap.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://vilcap.com/icons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://vilcap.com/"
+  },
   "villageglobal.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1577,6 +1653,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://yedi.ca/"
+  },
+  "zfellows.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/638f3177988a2191df92b80b/6814e65ac78fef9eb4fec55a_webclip-256x256.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.zfellows.com/"
   },
   "zonestartups.com": {
    "checked_at": "2026-12-19",
