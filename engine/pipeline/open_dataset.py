@@ -2,7 +2,7 @@
 
     python3 -m pipeline.open_dataset --out DIR [--from-store | --shards DIR [--slugs DIR]] [--today YYYY-MM-DD]
 
-Writes ``xlake-opportunities.csv``, ``xlake-opportunities.json`` (a list of the same rows) and ``metadata.json``
+Writes ``xlake-db.csv``, ``xlake-db.json`` (a list of the same rows) and ``metadata.json``
 into ``DIR``. Nothing is published: the command only writes files.
 
 Every row comes from a category's directory entries (``pipeline.ref_directory``), so the dataset and the site's
@@ -41,7 +41,7 @@ SITE_PATH = {
     "startup": "startups", "community": "communities",
 }
 LICENCE = "CC BY 4.0 — Data by Xlake (xlake.site)"
-CSV_NAME, JSON_NAME, META_NAME = "xlake-opportunities.csv", "xlake-opportunities.json", "metadata.json"
+CSV_NAME, JSON_NAME, META_NAME = "xlake-db.csv", "xlake-db.json", "metadata.json"
 
 
 def row(shard: str, e: Dict[str, Any]) -> Dict[str, str]:
@@ -59,7 +59,10 @@ def build(directories: Dict[str, List[Dict[str, Any]]], generated: str) -> Tuple
     rows: List[Dict[str, str]] = []
     counts: Dict[str, int] = {}
     for shard in SITE_PATH:
-        mine = [row(shard, e) for e in directories.get(shard) or () if e.get("name") and e.get("url")]
+        # Open programmes only: an award for one university's own students (``own``) stays in the API and the
+        # site's directory, not in the open file (owner decision 2026-12-20).
+        mine = [row(shard, e) for e in directories.get(shard) or ()
+                if e.get("name") and e.get("url") and not e.get("own")]
         counts[SITE_PATH[shard]] = len(mine)
         rows += mine
     meta = {"generated": generated, "rows": len(rows), "rows_per_category": counts, "columns": list(COLUMNS),

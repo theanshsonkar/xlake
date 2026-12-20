@@ -66,7 +66,7 @@ class BuildTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             paths = od.write(d, rows, meta)
             self.assertEqual([os.path.basename(p) for p in paths],
-                             ["xlake-opportunities.csv", "xlake-opportunities.json", "metadata.json"])
+                             ["xlake-db.csv", "xlake-db.json", "metadata.json"])
             with open(paths[0], encoding="utf-8") as fh:
                 got = list(csv.DictReader(io.StringIO(fh.read())))
             self.assertEqual(got, rows)
@@ -114,3 +114,16 @@ class SourcesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OpenProgrammesOnlyTest(unittest.TestCase):
+    def test_single_university_awards_are_left_out(self):
+        from pipeline import open_dataset, ref_directory
+        open_e = ref_directory.entry({"title": "Open Award", "org": "A Foundation", "url": "https://a.org/x", "scope": None}, "open-award")
+        own_e = ref_directory.entry({"title": "Campus Award", "org": "B University", "url": "https://b.academicworks.com/opportunities/1",
+                                     "scope": "institution_students"}, None)
+        self.assertNotIn("own", open_e)
+        self.assertTrue(own_e["own"])
+        rows, meta = open_dataset.build({"scholarships": [open_e, own_e]}, "2026-12-20")
+        self.assertEqual([r["name"] for r in rows], ["Open Award"])
+        self.assertEqual(meta["rows_per_category"]["scholarships"], 1)

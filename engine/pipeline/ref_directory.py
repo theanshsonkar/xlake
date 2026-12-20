@@ -64,9 +64,14 @@ def _text(v: Any) -> Optional[str]:
 
 
 def entry(rec: Dict[str, Any], slug: Optional[str]) -> Dict[str, Any]:
-    return {"name": _text(rec.get("title")), "org": _text(rec.get("org")),
-            "country": ref_summary.country_code(rec.get("country")), "url": _text(rec.get("url")),
-            "slug": slug or None}
+    """One directory entry. ``own`` (true, else absent) marks an award for one university's own students
+    (the served ``scope``): the site's directory lists it, the open dataset leaves it out."""
+    e = {"name": _text(rec.get("title")), "org": _text(rec.get("org")),
+         "country": ref_summary.country_code(rec.get("country")), "url": _text(rec.get("url")),
+         "slug": slug or None}
+    if rec.get("scope"):
+        e["own"] = True
+    return e
 
 
 def entries(records: Iterable[Dict[str, Any]], slugs: Dict[str, str]) -> List[Dict[str, Any]]:
