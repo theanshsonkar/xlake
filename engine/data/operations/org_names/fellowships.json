@@ -1568,16 +1568,16 @@
    "url": "https://coroca.org/"
   },
   "corofellowship.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://corofellowship.org/wp-content/uploads/2025/11/cropped-CoroNationalLogomark-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://corofellowship.org/"
   },
@@ -1615,31 +1615,33 @@
    "url": "https://councilforeuropeanstudies.org/"
   },
   "cplindia.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://cplindia.org/wp-content/uploads/2023/06/cropped-cropped-cropped-CPL-Logo-1-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://cplindia.org/"
   },
   "cpp.scholarships.ngwebsolutions.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://cpp.scholarships.ngwebsolutions.com/apple-touch-icon.png": "http_404",
      "https://cpp.scholarships.ngwebsolutions.com/favicon.ico": "small_48"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "California State Polytechnic University",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://cpp.scholarships.ngwebsolutions.com/CMXAdmin/Cmx_Content.aspx?cpId=1971"
   },
   "cprgindia.org": {
@@ -1725,7 +1727,8 @@
    "url": "https://www.cs.cornell.edu/"
   },
   "csac.ca.gov": {
-   "checked_at": "2026-12-19",
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 150,
@@ -1733,9 +1736,8 @@
     "state": "crisp",
     "url": "https://csac.ca.gov/sites/default/files/2025-02/cagov-logo-coastal-mono.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
    "url": "https://csac.ca.gov/"
   },
   "csirnet.nta.ac.in": {
@@ -1897,30 +1899,30 @@
    "url": "https://www.deshawindia.com/"
   },
   "dhewd.mo.gov": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://dhewd.mo.gov/themes/custom/dhewd/dhewd_2024/favicon.ico": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://dhewd.mo.gov/"
   },
   "digitalswarajfellowship.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 225,
     "source": "header_img",
     "state": "crisp",
     "url": "https://digitalswarajfellowship.org/wp-content/uploads/2022/12/DigitalSwaraj_Logo_RGB-02.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://digitalswarajfellowship.org/"
   },
@@ -1953,17 +1955,18 @@
    "url": "https://dsi.ubc.ca/"
   },
   "dssgfellowship.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://dssgfellowship.org/wp-content/uploads/2015/11/cropped-epa-results-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Data Science for Social Good Foundation",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://dssgfellowship.org/"
   },
   "ece.cmu.edu": {
@@ -2029,9 +2032,9 @@
    "url": "https://editing.press/"
   },
   "educacionfpydeportes.gob.es": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 128,
     "rejected": {
      "https://www.educacionfpydeportes.gob.es/apple-touch-icon.png": "http_404"
@@ -2040,23 +2043,24 @@
     "state": "crisp",
     "url": "https://www.educacionfpydeportes.gob.es/favicon.ico"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.educacionfpydeportes.gob.es/portada.html"
   },
   "education.ky.gov": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.education.ky.gov/style library/favicons/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Kentucky Department of Education",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://www.education.ky.gov/"
   },
   "eecs.berkeley.edu": {
@@ -2182,31 +2186,33 @@
    "url": "https://engineering.stanford.edu/"
   },
   "engineering.wustl.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
-    "px": 512,
-    "source": "plain_icon",
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "ld_logo",
     "state": "crisp",
-    "url": "https://engineering.washu.edu/_files/images/shield_favicon_512.png"
+    "url": "https://engineering.washu.edu/_files/images/WashU_McKelvey_1_Line_RGB.svg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "WashU McKelvey School of Engineering",
+   "retry_after": "2027-06-18",
+   "source": "home_ld_org",
+   "state": "named",
    "url": "https://engineering.washu.edu/"
   },
   "entsoc.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://entsoc.org/themes/custom/esa/logo.svg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "️ Entomological Society of America",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://entsoc.org/"
   },
   "epik.go.kr": {
@@ -2296,6 +2302,21 @@
    "state": "named",
    "url": "https://www.famemaine.com/"
   },
+  "faoschwarzfellowship.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.faoschwarzfellowship.org/wp-content/uploads/2022/11/cropped-Logo-Blue-01-smaller-180x180.png"
+   },
+   "name": "FAO Schwarz Family Foundation",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.faoschwarzfellowship.org/"
+  },
   "fapesp.br": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2348,9 +2369,23 @@
     "url": "https://fellowship.bhumi.ngo/bhumi-fellowship-5-year-anniversary.png"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://fellowship.bhumi.ngo/"
+  },
+  "fellowship.mlh.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://fellowship.mlh.com/img/logo-light.svg"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://fellowship.mlh.com/"
   },
   "fellowship.perplexity.ai": {
    "fail_count": 1,
@@ -2390,9 +2425,10 @@
     "state": "crisp",
     "url": "https://fic.nih.gov/Style%20Library/FIC/Images/fic-apple-touch-icon.png"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Fogarty International Center",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://fic.nih.gov/"
   },
   "fmsh.fr": {
@@ -2425,9 +2461,10 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "National Federation of Music Clubs",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://forms.nfmc-music.org/forms/"
   },
   "francecanadaculture.org": {
@@ -2444,6 +2481,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.institutfrancais.ca/"
+  },
+  "frontera-portal.tacc.utexas.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "rejected": {
+     "https://cdn.jsdelivr.net/gh/TACC/Core-CMS-Custom@v1/frontera_assets/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://frontera-portal.tacc.utexas.edu/"
   },
   "fsf.org": {
    "checked_at": "2026-12-19",
@@ -2543,7 +2594,7 @@
     "url": "https://gcags.org/Images/GCAGS.header.logo.7.gif"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://gcags.org/"
   },
@@ -2561,6 +2612,36 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.gcamerica.org/"
+  },
+  "gem.coop": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "rejected": {
+     "https://gem.coop/apple-touch-icon.png": "http_404",
+     "https://gem.coop/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://gem.coop/"
+  },
+  "gemfellowship.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 1250,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.gemfellowship.org/wp-content/themes/gemfellowship/images/gem-logo-color-01.png"
+   },
+   "name": "The National GEM Consortium",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.gemfellowship.org/"
   },
   "genome.gov": {
    "checked_at": "2026-12-19",
@@ -2592,6 +2673,21 @@
    "state": "named",
    "url": "https://www.gf.org/"
   },
+  "gfsd.onlineapplications.net": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 2400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://gfsd.onlineapplications.net/imglib/20200828141039_computerbackground.jpg"
+   },
+   "name": "GFSD",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://gfsd.onlineapplications.net/applications/"
+  },
   "ggfutures.net": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2602,7 +2698,7 @@
     "url": "https://www.ggfutures.net/assets/images/icons-0af2ae48efa399cb2c8b67e68d568d0e/apple-touch-icon-1024x1024.png"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.ggfutures.net/"
   },
@@ -2688,7 +2784,7 @@
     "url": "https://www.gmsp.org/wp-content/uploads/2017/08/gms_logo4site_linear_text_smaller_opt-1.png"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://gmsp.org/"
   },
@@ -2702,7 +2798,7 @@
     "url": "https://images.squarespace-cdn.com/content/v1/69a5c4e0ca3be5695bee62c9/40f4cef4-29b7-4d7d-971b-bd2df3c9eb53/favicon.ico"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.goldwaterinternship.gov/"
   },
@@ -2716,7 +2812,7 @@
     "url": "https://gov.illinois.gov/content/dam/soi/en/web/global/images/logos/header-logo.svg"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://gov.illinois.gov/"
   },
@@ -2893,9 +2989,10 @@
     "state": "crisp",
     "url": "https://hathawayscholarship.org/wp-content/uploads/2026/09/cropped-HS-Favicon-180x180.png"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Wyoming Department of Education",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://hathawayscholarship.org/"
   },
   "hdfoundation.org": {
@@ -2958,7 +3055,7 @@
     "url": "https://hearstfellowships.com/apple-touch-icon.png"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://hearstfellowships.com/"
   },
@@ -3028,9 +3125,10 @@
     "checked_at": "2026-12-20",
     "state": "failed"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "HESC",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://hesc.ny.gov/"
   },
   "hhmi.org": {
@@ -3456,9 +3554,10 @@
     "state": "crisp",
     "url": "https://iith.ac.in/assets/images/favicon.png"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Indian Institute of Technology Hyderabad",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://iith.ac.in/"
   },
   "imcbio.unistra.fr": {
@@ -3780,7 +3879,7 @@
     "state": "none"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://internationaleducation.gov.au/Pages/default.aspx"
   },
@@ -3995,7 +4094,7 @@
     "url": "https://jswfoundationfellowship.org/wp-content/uploads/2022/04/fav.png"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://jswfoundationfellowship.org/"
   },
@@ -4049,7 +4148,7 @@
     "url": "https://kdd.org/apple-touch-icon.png"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://kdd.org/"
   },
@@ -4268,7 +4367,7 @@
     "url": "https://linkenergy.org/images/header.jpg"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://linkenergy.org/"
   },
@@ -4282,7 +4381,7 @@
     "url": "https://linksim.org/wp-content/uploads/2022/03/linksim.png"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://linksim.org/"
   },
@@ -4308,9 +4407,10 @@
     "state": "crisp",
     "url": "https://www.lpi.usra.edu/components/img/footer-logo-usra.png"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Lunar and Planetary Institute (LPI)",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://www.lpi.usra.edu/"
   },
   "lsrf.org": {
@@ -4460,9 +4560,10 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Math for America",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.mathforamerica.org/"
   },
   "matsprogram.org": {
@@ -4504,9 +4605,10 @@
     "state": "crisp",
     "url": "https://members.shafr.org/assets/site/alt-logo.png"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "The Society for Historians of American Foreign Relations",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://members.shafr.org/"
   },
   "mercator-kolleg.de": {
@@ -4770,7 +4872,7 @@
     "state": "none"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://mtsu.scholarships.ngwebsolutions.com/CMXAdmin/Cmx_Content.aspx?cpId=1276"
   },
@@ -4783,9 +4885,10 @@
     "state": "crisp",
     "url": "https://losfa.laregents.edu/wp-content/uploads/2026/06/cropped-favicon-180x180.png"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "LOSFA",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://losfa.laregents.edu/"
   },
   "naeducation.org": {
@@ -4898,7 +5001,7 @@
     "state": "none"
    },
    "retry_after": "2027-02-18",
-   "rules": 2,
+   "rules": 3,
    "state": "no_name",
    "url": "https://nevadatreasurer.gov/"
   },
