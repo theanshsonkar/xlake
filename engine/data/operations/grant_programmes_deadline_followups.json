@@ -841,10 +841,10 @@
  },
  "grants-hub-fapesp-br-sprint-chamada2026-b96e27": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "grants-hub-fellowship-mlh-com-f5df6d": {
   "outcome": "not_found",
@@ -914,8 +914,8 @@
  },
  "grants-hub-lanterngrants-com-6f3dee": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://lanterngrants.com/deadlines"
  },
@@ -1139,6 +1139,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22",
+  "method": 2
+ },
+ "grants-hub-www-ukri-org-opportunity-ahrc-responsive-mode-standard-resea-e3e8d1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "grants-hub-www-ukri-org-opportunity-epsrc-new-investigator-award-applic-354518": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
   "method": 2
  },
  "grants-hub-yueyuel-github-io-awesome-grants-docs-95f0c7": {

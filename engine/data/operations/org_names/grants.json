@@ -2249,9 +2249,9 @@
    "url": "https://seedfund.nsf.gov/"
   },
   "serb.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://serb.gov.in/"
   },
@@ -2271,15 +2271,16 @@
    "url": "https://www.simonsfoundation.org/sfari/"
   },
   "shuttleworthfoundation.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://www.shuttleworthfoundation.org/Digiclub_files/logo.svg"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.shuttleworthfoundation.org/"
   },
@@ -2385,15 +2386,16 @@
    "url": "https://sloan.org/"
   },
   "snf.ch": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.snf.ch/favicon/apple-icon-180x180.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.snf.ch/en"
   },
@@ -2494,15 +2496,16 @@
    "url": "https://sshrc-crsh.canada.ca/"
   },
   "standict.eu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://standict.eu/themes/custom/skeleton/logo.svg"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://standict.eu/"
   },
@@ -2585,9 +2588,9 @@
    "url": "https://support.claude.com/en/"
   },
   "surgeahead.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://surgeahead.com/"
   },
@@ -2746,10 +2749,18 @@
    "url": "https://www.unicef.org/"
   },
   "unicefventurefund.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 512,
+    "source": "manifest",
+    "state": "crisp",
+    "url": "https://www.unicefventurefund.org/sites/default/files/pwa/UNICEF.png"
+   },
+   "name": "UNICEF Venture Fund",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://www.unicefventurefund.org/"
   },
   "uniswapfoundation.org": {
@@ -2797,9 +2808,9 @@
    "url": "https://us.fulbrightonline.org/"
   },
   "usaid.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://www.usaid.gov/"
   },
@@ -2941,15 +2952,16 @@
    "url": "https://yueyuel.github.io/"
   },
   "zcashcommunitygrants.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://zcashcommunitygrants.org/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://zcashcommunitygrants.org/"
   },
