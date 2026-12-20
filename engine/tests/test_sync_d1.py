@@ -393,6 +393,19 @@ class SyncD1Test(unittest.TestCase):
                 {"id": "c", "org": "Y", "title": "T", "last_checked": ""}]
         self.assertEqual([r["id"] for r in sync_d1.order_inserts(recs, {("y", "t")})], ["b", "a", "c"])
 
+    def test_order_inserts_gives_each_organiser_a_turn_for_programmes(self):
+        recs = [{"id": "a%d" % i, "type": "scholarship", "org": "A University", "title": "A award %d" % i,
+                 "last_checked": "2026-12-20T06:10:0%d" % (9 - i)} for i in range(3)]
+        recs += [{"id": "b%d" % i, "type": "scholarship", "org": "B University", "title": "B award %d" % i,
+                  "last_checked": "2026-12-20T06:00:0%d" % (9 - i)} for i in range(2)]
+        got = [r["id"] for r in sync_d1.order_inserts(recs, set())]
+        self.assertEqual(got, ["a0", "b0", "a1", "b1", "a2"])  # a budget of 2 serves both universities
+        jobs = [{"id": "j%d" % i, "type": "job", "org": "Acme", "title": "T%d" % i, "family": "sde_backend",
+                 "last_checked": "2026-12-20T06:10:0%d" % (9 - i)} for i in range(2)]
+        jobs += [{"id": "k0", "type": "job", "org": "Beta", "title": "U", "family": "sde_backend",
+                  "last_checked": "2026-12-20T06:00:00"}]
+        self.assertEqual([r["id"] for r in sync_d1.order_inserts(jobs, set())], ["j0", "j1", "k0"])  # jobs unchanged
+
     def test_order_inserts_tiers_tech_then_early_then_india(self):
         def rec(i, family, level, country, lc="2026-12-01"):
             return {"id": i, "type": "job", "org": "O" + i, "title": "T", "family": family, "level": level,

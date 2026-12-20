@@ -372,7 +372,25 @@ def order_inserts(recs: List[dict], served_pairs: set) -> List[dict]:
             k = pair_key(r)
             (repeats if k in seen else fresh).append(r)
             seen.add(k)
-        out += fresh + repeats
+        out += (by_organiser_in_turn(fresh) if tier == PROGRAMME_TIER else fresh) + repeats
+    return out
+
+
+PROGRAMME_TIER = (1, 1, 1)  # every row that is not a job or internship (insert_tier)
+
+
+def by_organiser_in_turn(recs: List[dict]) -> List[dict]:
+    """The same rows, one organiser at a time in turn (organisers in the order of their first row here; each
+    organiser's rows keep their order): when a daily budget cuts a large batch, every organiser gets a share
+    instead of the batch's first organiser taking the whole day (seventeen university portals read in one run)."""
+    queues: Dict[str, List[dict]] = {}
+    for r in recs:
+        queues.setdefault(str(r.get("org") or "").casefold(), []).append(r)
+    out: List[dict] = []
+    lists = [q[::-1] for q in queues.values()]
+    while lists:
+        lists = [q for q in lists if q]
+        out += [q.pop() for q in lists]
     return out
 
 
