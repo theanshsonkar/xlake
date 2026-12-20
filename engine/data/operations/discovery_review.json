@@ -502,5 +502,12 @@
   "company": "jobs.bechtel.com|us/en",
   "count": 975,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "citi|citi.com",
+  "company": "citi|citi.com",
+  "count": 2883,
+  "reason": "outlier_count>=200"
  }
 ]
