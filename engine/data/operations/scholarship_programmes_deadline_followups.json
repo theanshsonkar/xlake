@@ -5197,6 +5197,12 @@
   "method": 2,
   "url": "https://www.noaa.gov/office-education/epp-msi/undergraduate-scholarship/prospective/faq"
  },
+ "scholarship-us-nv-millennium": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
  "scholarship-us-or-opportunity": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -7550,10 +7556,10 @@
  },
  "scholarships-list-award-flinders-aj-and-im-naylon-phd-scholarship-92049214": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-flinders-aukus-scholarship-09ef576a": {
   "outcome": "not_found",
@@ -7795,10 +7801,10 @@
  },
  "scholarships-list-award-flinders-matthews-lawyers-disability-law-scholars-c09abedf": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-flinders-mavis-brown-scholarship-2021ca7b": {
   "outcome": "blocked",
@@ -13155,17 +13161,17 @@
  },
  "scholarships-list-award-westernsydney-tony-skipton-social-science-scholarship-5fafacbd": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-westernsydney-two-blues-charter-hall-scholarship-e37939a3": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-westernsydney-vice-chancellor-s-leadership-scholarship-c0f43ba6": {
   "outcome": "not_found",
@@ -13988,6 +13994,12 @@
   "method": 2
  },
  "scholarships-list-hub-indiana-che-aid-tuition-and-fee-exemption-children-of-di-e80ae30f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "scholarships-list-hub-indiana-che-aid-william-a-crawford-minority-teacher-scho-34cf8619": {
   "outcome": "not_found",
   "checked_on": "2026-12-20",
   "retry_after": "2027-01-03",
