@@ -15,10 +15,25 @@
    "state": "named",
    "url": "https://8vc.com/"
   },
-  "a16z.news": {
-   "checked_at": "2026-12-19",
+  "a16z.com": {
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://d1lamhf6l6yk6d.cloudfront.net/uploads/2025/01/AndreessenHorowitzLogo.svg"
+   },
+   "name": "Andreessen Horowitz",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://a16z.com/"
+  },
+  "a16z.news": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
     "px": 64,
     "rejected": {
      "https://www.a16z.news/apple-touch-icon.png": "http_404"
@@ -27,8 +42,8 @@
     "state": "crisp",
     "url": "https://www.a16z.news/favicon.ico"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.a16z.news/"
   },
@@ -70,16 +85,16 @@
    "url": "https://access.illinois.edu/"
   },
   "ache.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://ache.edu/wp-content/uploads/2026/10/cropped-cropped-cropped-ache_edu_fav_icon-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://ache.edu/"
   },
@@ -205,16 +220,18 @@
    "url": "https://www.aegfoundation.org/"
   },
   "aei.mpg.de": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://www.aei.mpg.de/assets/institutes/aei2/favicon-1c065a9a3da536db6cd2ff5c1731e8753298859a4fb3957199a9e065c96d2e3b.ico": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Max-Planck-Gesellschaft",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.aei.mpg.de/"
   },
   "aera.net": {
@@ -286,17 +303,17 @@
    "url": "https://ai4bi-cdt.ed.ac.uk/"
   },
   "aigrant.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://aigrant.com/apple-touch-icon.png": "http_404",
      "https://aigrant.com/favicon.ico": "http_404"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://aigrant.com/"
   },
@@ -316,30 +333,32 @@
    "url": "https://www.ainse.edu.au/"
   },
   "alignment.anthropic.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://alignment.anthropic.com/anthropic-serve/favicon.ico": "small_48"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://alignment.anthropic.com/"
   },
   "allenai.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://allenai.org/apple-icon.png?c1d111c3e4ad49a6"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "The Allen Institute for Artificial Intelligence",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://allenai.org/"
   },
   "alpfa.org": {
@@ -403,9 +422,9 @@
    "url": "https://www.americorps.gov/"
   },
   "ametsoc.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 2000,
     "rejected": {
      "https://www.ametsoc.org/sites/ams/images/favicon.ico": "small_16"
@@ -414,38 +433,40 @@
     "state": "crisp",
     "url": "https://www.ametsoc.org/themes/ametsoc-new/images/AMSlogoC-web.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "American Meteorological Society",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.ametsoc.org/ams/"
   },
   "amgenscholars.berkeley.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://amgenscholars.berkeley.edu/apple-touch-icon.png": "http_404",
      "https://amgenscholars.berkeley.edu/favicon.ico": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://amgenscholars.berkeley.edu/"
   },
   "amgenscholars.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://amgenscholars.com/wp-content/uploads/2024/10/cropped-atom_icon-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Amgen Foundation",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://amgenscholars.com/"
   },
   "amii.ca": {
@@ -479,23 +500,23 @@
    "url": "https://www.apolloresearch.ai/"
   },
   "apply.ametsoc.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 979,
     "source": "header_img",
     "state": "crisp",
     "url": "https://apply.ametsoc.org/media/assets2/reviewrooms/ametsoc/logo/ams_logo.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://apply.ametsoc.org/"
   },
   "apply.candidats.io": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://apply.candidats.io/apple-touch-icon.png": "http_404",
      "https://apply.candidats.io/favicon.ico": "http_404",
@@ -503,23 +524,23 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://apply.candidats.io/"
   },
   "apply.careers.hsbc.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://apply.careers.hsbc.com/apple-touch-icon.png": "type",
      "https://apply.careers.hsbc.com/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://apply.careers.hsbc.com/"
   },
@@ -540,17 +561,17 @@
    "url": "https://www.girlswhoinvest.org/individuals"
   },
   "apply.kf.or.kr": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://apply.kf.or.kr/apple-touch-icon.png": "type",
      "https://apply.kf.or.kr/favicon.ico": "type"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://apply.kf.or.kr/index2.html"
   },
@@ -570,23 +591,23 @@
    "url": "https://apply.phikappaphi.org/Awards/"
   },
   "apply.pickeringfellowship.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 132,
     "source": "header_img",
     "state": "crisp",
     "url": "https://apply.pickeringfellowship.org/assets/images/logo.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://apply.pickeringfellowship.org/"
   },
   "applymd.mssm.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 152,
     "rejected": {
      "https://applymd.mssm.edu/includes/theme/img/splash/sptouch-icon-iphone.png": "small_60"
@@ -595,10 +616,25 @@
     "state": "crisp",
     "url": "https://applymd.mssm.edu/includes/theme/img/splash/touch-icon-ipad-retina.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://applymd.mssm.edu/Security/Login.aspx?ReturnUrl=%2f"
+  },
+  "apps.grad.illinois.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "rejected": {
+     "https://cdn.brand.illinois.edu/favicon.ico": "small_48",
+     "https://grad.illinois.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://apps.grad.illinois.edu/"
   },
   "apsanet.org": {
    "checked_at": "2026-12-19",
@@ -728,16 +764,16 @@
    "url": "https://banting.fellowships-bourses.gc.ca/"
   },
   "barc.gov.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 385,
     "source": "header_img",
     "state": "crisp",
     "url": "https://barc.gov.in/images/logo_goi_barc.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://barc.gov.in/"
   },
@@ -909,9 +945,9 @@
    "url": "https://brancoweissfellowship.org/"
   },
   "breakthroughprize.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://breakthroughprize.org/apple-touch-icon.png": "http_404",
      "https://breakthroughprize.org/favicon.ico": "http_404",
@@ -919,8 +955,8 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://breakthroughprize.org/"
   },
@@ -938,16 +974,16 @@
    "url": "https://www.brookeowensfellowship.org/"
   },
   "build.a16z.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://build.a16z.com/icons/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://build.a16z.com/"
   },
@@ -1189,7 +1225,8 @@
    "url": "https://cefipra.org/"
   },
   "cense.iisc.ac.in": {
-   "checked_at": "2026-12-20",
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
    "logo": {
     "checked_at": "2026-12-20",
     "px": 180,
@@ -1197,10 +1234,9 @@
     "state": "crisp",
     "url": "https://www.cense.iisc.ac.in/adlruparcense/wp-content/uploads/2023/12/cropped-site-icon-180x180.png"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
-   "url": "https://www.cense.iisc.ac.in/"
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://cense.iisc.ac.in/"
   },
   "cfnc.org": {
    "checked_at": "2026-12-18",
@@ -1233,17 +1269,17 @@
    "url": "https://www.cfr.org/"
   },
   "chateaubriand-fellowship.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://chateaubriand-fellowship.org/wp-content/uploads/2024/10/chateaubriand-768x768.png": "too_large",
      "https://chateaubriand-fellowship.org/wp-content/uploads/2024/10/chateaubriand-bl.png": "too_large"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://chateaubriand-fellowship.org/"
   },
@@ -1263,17 +1299,18 @@
    "url": "https://chci.org/"
   },
   "che.sc.gov": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 140,
     "source": "header_img",
     "state": "crisp",
     "url": "https://che.sc.gov/themes/custom/chepalmetto/images/mobileLogo.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "CHE",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://che.sc.gov/"
   },
   "chicagoquantum.org": {
@@ -1292,17 +1329,18 @@
    "url": "https://chicagoquantum.org/"
   },
   "chla.memberclicks.net": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 400,
     "source": "header_img",
     "state": "crisp",
     "url": "https://chla.memberclicks.net/assets/site/chla-logo.jpg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "ChLA",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
    "url": "https://chla.memberclicks.net/"
   },
   "churchillscholarship.org": {
@@ -1319,16 +1357,16 @@
    "url": "https://www.churchillscholarship.org/"
   },
   "cies.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://fulbrightscholars.org/themes/custom/de_theme/src/img/favicons/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://fulbrightscholars.org/"
   },
@@ -1348,17 +1386,17 @@
    "url": "https://cifar.ca/"
   },
   "cis.mpg.de": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://www.cis.mpg.de/apple-touch-icon.png": "http_404",
      "https://www.cis.mpg.de/favicon.ico": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.cis.mpg.de/"
   },
@@ -1376,16 +1414,16 @@
    "url": "https://cands.org/"
   },
   "clarkedsfellowship.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://clarkedsfellowship.org/wp-content/uploads/2022/10/Clarke-DS-Square-Touch.jpg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://clarkedsfellowship.org/"
   },
@@ -2453,17 +2491,18 @@
    "url": "https://fulbright.org.nz/"
   },
   "fulbrightonline.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://us.fulbrightonline.org/favicon.ico": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Institute of International Education",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://us.fulbrightonline.org/"
   },
   "fytgs.hkust.edu.hk": {
@@ -2738,6 +2777,37 @@
    "source": "home_title",
    "state": "named",
    "url": "https://grahamfoundation.org/"
+  },
+  "grants.gov": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 245,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://grants.gov/_nuxt/grants-gov-logo-text.Bxb08h7s.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://grants.gov/"
+  },
+  "grants.nih.gov": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 207,
+    "rejected": {
+     "https://grants.nih.gov/sites/default/files/grants-funding--logo-default.svg": "too_large"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://grants.nih.gov/sites/default/files/grants-funding--logo-default-@1X.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://grants.nih.gov/"
   },
   "grassfoundation.org": {
    "checked_at": "2026-12-20",
@@ -3202,6 +3272,21 @@
    "state": "named",
    "url": "https://www.ictp.it/"
   },
+  "icts.res.in": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 235,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://icts.res.in/sites/default/files/tifr-logo.png"
+   },
+   "name": "ICTS",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://icts.res.in/"
+  },
   "iic.uchicago.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3270,17 +3355,18 @@
    "url": "https://iimbg.ac.in/"
   },
   "iisc.ac.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.iisc.ac.in/wp-content/themes/iisc/images/favicon/apple-icon-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Indian Institute of Science",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.iisc.ac.in/"
   },
   "iiserb.ac.in": {
@@ -3629,15 +3715,16 @@
    "url": "https://indicorps.org/"
   },
   "inf.ethz.ch": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 192,
     "source": "sized_icon",
     "state": "crisp",
     "url": "https://ethz.ch/etc/designs/ethz/img/icons/ETH-APP-Icons-Theme-white/192-xxxhpdi.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://inf.ethz.ch/"
   },
@@ -4320,17 +4407,17 @@
    "url": "https://marie-sklodowska-curie-actions.ec.europa.eu/"
   },
   "marshallscholarship.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "rejected": {
      "https://marshallscholarship.org/apple-touch-icon.png": "http_404",
      "https://www.marshallscholarship.org/apple-touch-icon.png": "http_404"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://marshallscholarship.org/"
   },
@@ -5272,17 +5359,18 @@
    "url": "https://oregonstudentaid.gov/"
   },
   "orise.orau.gov": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://orise.orau.gov/assets/img/favicons/icon.svg"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Oak Ridge Institute for Science and Education (ORISE)",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://orise.orau.gov/"
   },
   "ourdakotadreams.com": {
@@ -5529,15 +5617,16 @@
    "url": "https://professional.diabetes.org/"
   },
   "programmes.polytechnique.edu": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-20",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://programmes.polytechnique.edu/sites/default/files/favicons/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://programmes.polytechnique.edu/"
   },
@@ -5622,6 +5711,23 @@
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://research.ibm.com/404?referrer=https%3A%2F%2Fresearcher.watson.ibm.com%2F"
+  },
+  "researchtraining.nih.gov": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 207,
+    "rejected": {
+     "https://grants.nih.gov/sites/default/files/grants-funding--logo-default.svg": "too_large"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://grants.nih.gov/sites/default/files/grants-funding--logo-default-@1X.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://grants.nih.gov/funding/funding-categories/research-training-and-career-development"
   },
   "robertorocca.org": {
    "checked_at": "2026-12-19",
@@ -5815,9 +5921,9 @@
    "url": "https://www.siebelscholars.com/"
   },
   "sigmaxi.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 64,
     "rejected": {
      "https://www.sigmaxi.org/apple-touch-icon.png": "type"
@@ -5826,8 +5932,8 @@
     "state": "crisp",
     "url": "https://www.sigmaxi.org/favicon.ico"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.sigmaxi.org/"
   },
@@ -5959,16 +6065,16 @@
    "url": "https://www.srcd.org/"
   },
   "stemfellowships.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-20",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "px": 298,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://i0.wp.com/stemfellowships.org/wp-content/uploads/2025/11/gfsd-logo-secondary-color-3-e1762897075516.png?fit=298%2C96&ssl=1"
    },
-   "retry_after": "2027-02-17",
-   "rules": 2,
+   "retry_after": "2027-02-18",
+   "rules": 3,
    "state": "no_name",
    "url": "https://stemfellowships.org/"
   },
@@ -6191,9 +6297,10 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-18",
-   "rules": 2,
-   "state": "no_name",
+   "name": "Institute of International Education",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://us.fulbrightonline.org/"
   },
   "usief.org.in": {

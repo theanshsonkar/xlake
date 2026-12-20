@@ -1227,8 +1227,8 @@
  },
  "fellowship-report-for-america": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://reportlocal.org/apply/"
  },
@@ -1428,8 +1428,8 @@
  },
  "fellowship-tarbell-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://www.tarbellcenter.org/careers"
  },
@@ -1548,8 +1548,8 @@
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
  },
@@ -1780,8 +1780,8 @@
  },
  "fellowships-bench-www-schweitzerfellowship-org-34829a": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://schweitzerfellowship.org/files/asf-arizona-chapter-brochure.pdf"
  },
@@ -2504,6 +2504,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "fellowships-hub-openai-com-index-introducing-openai-safety-fellowship-703e1a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
  "fellowships-hub-openlab-cern-education-ac57c6": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -2706,8 +2712,8 @@
  },
  "fellowships-hub-sloan-org-fellowships-fc726f": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
   "method": 2,
   "url": "https://sloan.org/fellowships/apply-2"
  },
@@ -2931,6 +2937,13 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "fellowships-hub-www-bifonds-de-fellowships-grants-travel-grants-html-292386": {
+  "outcome": "found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
+  "method": 2,
+  "url": "https://travelgrant.bifonds.de/"
+ },
  "fellowships-hub-www-bits-pilani-ac-in-goa-bgsrp-c368b7": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -2997,6 +3010,13 @@
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
   "method": 2
+ },
+ "fellowships-hub-www-cmu-edu-ini-admissions-bd3d47": {
+  "outcome": "found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
+  "method": 2,
+  "url": "https://www.cmu.edu/ini/admissions/howtoapply.html"
  },
  "fellowships-hub-www-cnio-es-en-education-and-career-development-10ffb3": {
   "outcome": "not_found",
@@ -3518,10 +3538,10 @@
  },
  "fellowships-hub-www-jswfoundationfellowship-org-fellowship-application-form-5fc948": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowships-hub-www-kanthari-org-admissions-14fc95": {
   "outcome": "not_found",
@@ -3767,10 +3787,10 @@
  },
  "fellowships-hub-www-nvidia-com-en-us-industries-1c7142": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-22",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowships-hub-www-nyc-gov-site-dcas-bbd795": {
   "outcome": "not_found",
@@ -4378,10 +4398,235 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowships-list-hub-acls-programs-acls-leading-edge-fellowships-372821d7": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-acls-programs-acls-summer-institute-for-the-study-of-e-01d3dac9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-acls-programs-acls-the-robert-h-n-ho-family-foundation-3317b9be": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-acls-programs-luce-acls-program-in-china-studies-80b57af9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-acls-programs-mellon-acls-dissertation-innovation-fell-60b620eb": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-cfr-fellowships-historian-in-residence-fellowship-be491f6e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-cfr-fellowships-international-affairs-fellowship-in-indi-683ba196": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-cfr-fellowships-military-fellowship-465f6b09": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-cfr-fellowships-national-intelligence-fellowship-2210615c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-cfr-fellowships-state-department-fellowship-on-technolog-6dbc8180": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-cfr-fellowships-technologist-in-residence-fellowship-b898206f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-dfg-individual-dfg-research-fellowships-1abd6de1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-embo-funding-embo-travel-grants-and-registration-fee-bfbcd02c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-hagley-fellowships-research-fellowships-long-term-d99a0f54": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-hagley-fellowships-research-grants-short-term-5e8f2ba7": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-humboldt-programmes-humboldt-nstc-taiwan-research-fellowship-ada7cabf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
  "fellowships-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-productivit-03070266": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "fellowships-list-hub-newberry-fellowships-scholars-in-residence-94ebb94a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-nih-individual-fellowships-nih-dissertation-award-r36-04ba14fa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-nih-individual-fellowships-nih-fellowship-for-intramural-dual-degre-f7c8d809": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-nih-individual-fellowships-nih-individual-predoctoral-nrsa-for-m-d-20fe9fe1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-nih-individual-fellowships-nih-post-doctoral-transition-award-k00-cc53baa9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-nih-individual-fellowships-nih-predoctoral-to-postdoctoral-fellow-t-de922ccb": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-research-ireland-funding-research-ireland-employment-based-postgr-a52f6a8c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-research-ireland-funding-research-ireland-european-southern-obser-54c71ba5": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-research-ireland-funding-research-ireland-lindau-nobel-laureate-m-a1d92fdc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-research-ireland-funding-research-ireland-lindau-nobel-laureate-m-f7e67eac": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-riken-programs-riken-junior-research-associate-program-f36fe522": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-riken-programs-riken-special-postdoctoral-researchers-p-44cc88f5": {
+  "outcome": "found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
+  "method": 2,
+  "url": "https://www.riken.jp/en/careers/programs/spdr/career2027/"
+ },
+ "fellowships-list-hub-riken-programs-riken-student-researcher-rsr-d69572b1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-rri-careers-rri-post-doctoral-fellowships-ab965558": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-ssrc-fellowships-ssrc-just-tech-fellowship-82e413d4": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
+  "method": 2,
+  "fail_count": 1
+ },
+ "fellowships-list-hub-ssrc-fellowships-ssrc-opportunities-build-research-networ-f91f6f9a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-ssrc-fellowships-ssrc-the-lego-foundation-fellowship-d311cff2": {
+  "outcome": "found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2026-12-21",
+  "method": 2,
+  "url": "https://www.ssrc.org/programs/the-lego-foundation-fellowship/application-details/"
+ },
+ "fellowships-list-hub-ukri-fellowships-ukri-daphne-jackson-trust-fellowship-4746ba2b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-ukri-fellowships-ukri-mathematical-sciences-early-indepen-1685b77c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-ukri-fellowships-ukri-mathematical-sciences-postdoctoral-aaf41b58": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-ukri-fellowships-ukri-researching-me-cfs-priority-area-08c8b3e5": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-20",
+  "retry_after": "2027-01-03",
   "method": 2
  }
 }
