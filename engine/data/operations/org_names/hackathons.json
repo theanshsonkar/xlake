@@ -115,6 +115,21 @@
    "state": "named",
    "url": "https://agentverse.uclai.co.uk/"
   },
+  "ai-analytics.wharton.upenn.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ai-analytics.wharton.upenn.edu/wp-content/plugins/martech-chupacabra/includes/images/apple-touch-icon.png"
+   },
+   "name": "Wharton AI & Analytics Initiative",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ai-analytics.wharton.upenn.edu/"
+  },
   "ai.lahacks.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -159,6 +174,28 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://andhacks.cs.wm.edu/"
+  },
+  "app.hackyard.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2027-01-19",
+   "state": "robots_blocked",
+   "url": "https://app.hackyard.org/"
+  },
+  "beachhack.in": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 192,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.beachhack.in/icon-192.png"
+   },
+   "name": "BeachHack S08",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.beachhack.in/"
   },
   "beaconhacks.com": {
    "checked_at": "2026-12-19",
@@ -219,6 +256,24 @@
    "state": "no_name",
    "url": "https://bios.notyouraverage.xyz/"
   },
+  "bisvhacks.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "rejected": {
+     "https://bisvhacks.com/images/BISV_Hacks.png": "http_404"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bisvhacks.com/images/apple-touch-icon.png"
+   },
+   "name": "BISV Hacks",
+   "retry_after": "2027-06-18",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://bisvhacks.com/"
+  },
   "bit.camp": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -233,6 +288,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://bit.camp/"
+  },
+  "boilermake.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://boilermake.org/imagesbm14/logo_bm14_hammers_only.svg"
+   },
+   "name": "BoilerMake",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://boilermake.org/"
   },
   "bostonhacks.org": {
    "checked_at": "2026-12-19",
@@ -256,6 +326,20 @@
    "state": "fetch_failed",
    "url": "https://www.buffalo.edu/"
   },
+  "build305.tech": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://build305.tech/favicon.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://build305.tech/"
+  },
   "calhacks.io": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -271,6 +355,36 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.calhacks.io/"
+  },
+  "campus.kennesaw.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.kennesaw.edu/webstatic/_omni/images/global/icons/favicon-180x180.png"
+   },
+   "name": "Campus Hub",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://campus.kennesaw.edu/"
+  },
+  "careers.cisco.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.phenompeople.com/CareerConnectResources/CISCISGLOBAL/images/ciscologo_new-1754584302586.png"
+   },
+   "name": "Cisco",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://careers.cisco.com/global/en"
   },
   "checkpointhacks.org": {
    "checked_at": "2026-12-19",
@@ -330,6 +444,36 @@
    "source": "home_title",
    "state": "named",
    "url": "https://coderave.in/"
+  },
+  "coe.miami.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "rejected": {
+     "https://cdn.miami.edu/_assets-common/images/system/um-icon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "University of Miami",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.coe.miami.edu/"
+  },
+  "columbiadevfest.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 1800,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://columbiadevfest.com/assets/blimp-home.webp"
+   },
+   "name": "DevFest 2027",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://columbiadevfest.com/"
   },
   "columbiadivhacks.org": {
    "checked_at": "2026-12-19",
@@ -409,6 +553,21 @@
    "state": "named",
    "url": "https://www.cosmohacks.com/"
   },
+  "create.uw.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://create.uw.edu/wp-content/uploads/2020/05/cropped-prosthetic-lightbulb-for-homepage-180x180.png"
+   },
+   "name": "University of Washington",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://create.uw.edu/"
+  },
   "cruzhacks.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -457,6 +616,13 @@
    "state": "named",
    "url": "https://csesucsd.com/"
   },
+  "ctf.secleaf.xyz": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-20",
+   "retry_after": "2026-12-21",
+   "state": "fetch_failed",
+   "url": "https://ctf.secleaf.xyz/"
+  },
   "cuhack.it": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -485,6 +651,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://datahacks.ds3ucsd.com/"
+  },
+  "defy.daocommunity.in": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://defy.daocommunity.in/favicon.svg"
+   },
+   "name": "DeFy",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://defy.daocommunity.in/"
   },
   "deltahacks.com": {
    "checked_at": "2026-12-19",
@@ -531,12 +712,55 @@
    "state": "named",
    "url": "https://dh26.dubhacks.co/"
   },
+  "dhpmcc.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 647,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.dhpmcc.org/images/bca_logo.png"
+   },
+   "name": "DHPMCC",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.dhpmcc.org/"
+  },
+  "diamondhacks.acmucsd.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 150,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://mlhusercontent.com/logos/events/019ef10c-9b62-a9d2-47ee-d07adeac232e/diamondhacks-dc_749c6b2df0d6_small.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://diamondhacks.acmucsd.com/"
+  },
   "ds3ucsd.com": {
    "fail_count": 1,
    "last_attempt": "2026-12-20",
    "retry_after": "2026-12-21",
    "state": "fetch_failed",
    "url": "https://ds3ucsd.com/"
+  },
+  "duq.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://templates.duq.edu/_resources/assets/favicons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://duq.edu/"
   },
   "duquantum.org": {
    "checked_at": "2026-12-19",
@@ -598,6 +822,21 @@
    "state": "named",
    "url": "https://ecily.org/"
   },
+  "edxcellence.org.in": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://edxcellence.org.in/wp-content/uploads/2025/10/edx-icon-300x300.png"
+   },
+   "name": "EDXcellence",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://edxcellence.org.in/"
+  },
   "ellehacks.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -628,6 +867,66 @@
    "state": "named",
    "url": "https://emoryhacks.com/"
   },
+  "esummit.ecellmnit.org.in": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://esummit.ecellmnit.org.in/apple-icon.png?apple-icon.2spu5t-wcp7l3.png"
+   },
+   "name": "E-Summit ’27, MNIT Jaipur",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://esummit.ecellmnit.org.in/"
+  },
+  "ethdenver.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 128,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ethdenver.com/assets/favicon-2.png"
+   },
+   "name": "ETHDenver",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ethdenver.com/"
+  },
+  "ethglobal.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "rejected": {
+     "https://ethglobal.com/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "ETHGlobal",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ethglobal.com/"
+  },
+  "ethprague.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ethprague.com/ethprague-mark.svg"
+   },
+   "name": "ETHPrague",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ethprague.com/"
+  },
   "excelmec.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -643,6 +942,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.excelmec.org/"
+  },
+  "forgehacks.dev": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 527,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://forgehacks.dev/ForgeHacks-Cinder-Face-RBG.png"
+   },
+   "name": "ForgeHacks",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.forgehacks.dev/"
   },
   "founders-house-neon.vercel.app": {
    "checked_at": "2026-12-20",
@@ -696,6 +1010,20 @@
    "state": "no_name",
    "url": "https://www.genesis-ise.in/"
   },
+  "ghw.mlh.io": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "rejected": {
+     "https://framerusercontent.com/images/BWMro4lPg6KE9EsiJ1St2SVJQ.png": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://ghw.mlh.com/"
+  },
   "girlshoohack.com": {
    "fail_count": 2,
    "last_attempt": "2026-12-20",
@@ -733,6 +1061,21 @@
    "state": "named",
    "url": "https://www.gqhacks.com/"
   },
+  "hack.caltech.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 337,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://hack.caltech.edu/images/apple-touch-icon.png"
+   },
+   "name": "Hacktech by Caltech",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://hack.caltech.edu/"
+  },
   "hack.godawari.edu.np": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -762,6 +1105,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://hack.gt/"
+  },
+  "hack.produck.dev": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://hack.produck.dev/brand/apple-touch-icon.png"
+   },
+   "name": "Produck",
+   "retry_after": "2027-06-18",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://hack.produck.dev/"
   },
   "hack.sbcs.io": {
    "checked_at": "2026-12-20",
@@ -793,6 +1151,35 @@
    "state": "named",
    "url": "https://hack.telost.org/"
   },
+  "hackastra.xyz": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 200,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b23b8dea4e95_whatsapp_image_2026-12-16_at_17_44_49.jpeg"
+   },
+   "name": "HackAstra1.0",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hackastra.xyz/"
+  },
+  "hackatbrown.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://hackatbrown.org/apple-icon.png?apple-icon.0llcd-_5n3aze.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://hackatbrown.org/"
+  },
   "hackathon.csesatucsd.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -806,6 +1193,20 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://hackathon.csesatucsd.com/"
+  },
+  "hackathon.homingo.co.in": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://hackathon.homingo.co.in/brand/favicon.svg"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://hackathon.homingo.co.in/"
   },
   "hackathon.sdslabs.co": {
    "checked_at": "2026-12-20",
@@ -835,6 +1236,35 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://hackathon.tum-blockchain.com/"
+  },
+  "hackathon.weber.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 1103,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://media.base44.com/images/public/6a5fe27b948b58c847be6db3/bb6195140_logo.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://hackathon.weber.edu/"
+  },
+  "hackbeanpot.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 76,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.hackbeanpot.com/icon.ico?c351e390f00754b7"
+   },
+   "name": "HackBeanpot",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hackbeanpot.com/"
   },
   "hackbios.xyz": {
    "checked_at": "2026-12-19",
@@ -1613,6 +2043,21 @@
    "state": "named",
    "url": "https://impact-hack.com/"
   },
+  "infotechiezz.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 505,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.infotechiezz.com/logo.png"
+   },
+   "name": "InfoTechiezz",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.infotechiezz.com/"
+  },
   "innerve.tech": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1837,6 +2282,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.mhacks.org:443/"
+  },
+  "nextbharat.ventures": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6a76ade9a54f8b53433283f2/6a96c742fae7d033cb623c11_cropped-favicon-192x192.webp"
+   },
+   "name": "Next Bharat Ventures",
+   "retry_after": "2027-06-18",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://nextbharat.ventures/"
   },
   "nextgenstem.xyz": {
    "checked_at": "2026-12-20",
@@ -2068,6 +2528,37 @@
    "state": "named",
    "url": "https://ruhackhers.org/"
   },
+  "sbcs.io": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 512,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://sbcs.io/icon.png?icon.2va3_xqusn0ye.png"
+   },
+   "name": "SBCS",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://sbcs.io/"
+  },
+  "sdslabs.co": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "rejected": {
+     "https://sdslabs.co/apple-touch-icon.png": "type",
+     "https://sdslabs.co/favicon.ico": "type"
+    },
+    "state": "none"
+   },
+   "name": "SDSLabs",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://sdslabs.co/"
+  },
   "sentinelhacks.tech": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2179,6 +2670,21 @@
    "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://www.spaceappschallenge.org/"
+  },
+  "spartahack.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.spartahack.com/apple-icon.png?c99d12ca9973bc87"
+   },
+   "name": "SpartaHack 12",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.spartahack.com/"
   },
   "srijan-setu.vercel.app": {
    "checked_at": "2026-12-20",
@@ -2305,6 +2811,21 @@
    "state": "named",
    "url": "https://teenhacks.org/"
   },
+  "thecodehive.tech": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.thecodehive.tech/apple-touch-icon.png"
+   },
+   "name": "Codehive the place to learn",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.thecodehive.tech/"
+  },
   "ticket-to-hack.vercel.app": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2333,6 +2854,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://tigerhacks.dev/"
+  },
+  "tum-blockchain.com": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 128,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.tum-blockchain.com/favicon.ico?favicon.2xiy5duq7x2in.ico"
+   },
+   "name": "TUM Blockchain Club",
+   "retry_after": "2027-06-18",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.tum-blockchain.com/"
   },
   "ubhacking.cse.buffalo.edu": {
    "fail_count": 2,
@@ -2414,6 +2950,21 @@
    "state": "no_name",
    "url": "https://v0-curc-makecu.vercel.app/"
   },
+  "vandyhacks.org": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 400,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://vandyhacks.org/icon.png?icon.3qm4ty9q_rps8.png"
+   },
+   "name": "VandyHacks XIII",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://vandyhacks.org/"
+  },
   "versionbeta.istemanit.in": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2443,6 +2994,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://vthacks.com/"
+  },
+  "vytron26.droidecks.sbs": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 200,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6aeb80e76959e_logo.png"
+   },
+   "retry_after": "2027-02-18",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://vytron26.droidecks.sbs/"
   },
   "wehackutd.com": {
    "fail_count": 1,
@@ -2498,6 +3063,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.winter-of-code-6.tech/"
+  },
+  "wm.edu": {
+   "checked_at": "2026-12-20",
+   "logo": {
+    "checked_at": "2026-12-20",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.wm.edu/apple-touch-icon.png"
+   },
+   "name": "William & Mary",
+   "retry_after": "2027-06-18",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.wm.edu/"
   },
   "wolfhacks.org": {
    "checked_at": "2026-12-20",
