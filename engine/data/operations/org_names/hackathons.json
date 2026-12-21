@@ -320,9 +320,9 @@
    "url": "https://bostonhacks.org/"
   },
   "buffalo.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://www.buffalo.edu/"
   },
@@ -617,9 +617,9 @@
    "url": "https://csesucsd.com/"
   },
   "ctf.secleaf.xyz": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://ctf.secleaf.xyz/"
   },
@@ -742,9 +742,9 @@
    "url": "https://diamondhacks.acmucsd.com/"
   },
   "ds3ucsd.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://ds3ucsd.com/"
   },
@@ -973,9 +973,9 @@
    "url": "https://founders-house-kolkata.vercel.app/"
   },
   "gdgttu.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://gdgttu.com/"
   },
@@ -2605,6 +2605,21 @@
    "state": "named",
    "url": "https://leedshack.com/"
   },
+  "lnmhacks.live": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 192,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://lnmhacks.live/apple-touch-icon.png"
+   },
+   "name": "LNMHACKS",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://lnmhacks.live/"
+  },
   "loophackathon.online": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2857,9 +2872,9 @@
    "url": "https://www.njitgirlhacks.com/"
   },
   "notyouraverage.xyz": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://notyouraverage.xyz/"
   },
@@ -3028,9 +3043,9 @@
    "url": "https://www.qwerhacks.com/"
   },
   "rajasthanpolicehackathon.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://rajasthanpolicehackathon.in/"
   },
@@ -3270,9 +3285,9 @@
    "url": "https://sheridandatathon.com/"
   },
   "sih.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://sih.gov.in/"
   },
@@ -3479,9 +3494,9 @@
    "url": "https://tartanhacks.com/"
   },
   "tcscodevita.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://tcscodevita.com/"
   },
@@ -3515,9 +3530,9 @@
    "url": "https://technika.bitmesra.ac.in/"
   },
   "technozion.nitw.ac.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://technozion.nitw.ac.in/"
   },
@@ -3769,9 +3784,9 @@
    "url": "https://vytron26.droidecks.sbs/"
   },
   "wehackutd.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://www.wehackutd.com/"
   },
@@ -3912,9 +3927,9 @@
    "url": "https://wsou.shu.edu/"
   },
   "ycphacks.io": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://ycphacks.io/"
   },
