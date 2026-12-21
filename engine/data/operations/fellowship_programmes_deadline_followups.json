@@ -134,10 +134,10 @@
  },
  "fellowship-bhavan-fellowship": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-29",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowship-black-in-robotics-3m-master-student-tuition-fellowship": {
   "outcome": "not_found",
@@ -700,10 +700,10 @@
  },
  "fellowship-in-google-women-engineers-programme": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowship-in-nlsiu-research-fellowships": {
   "outcome": "not_found",
@@ -784,8 +784,8 @@
  },
  "fellowship-john-s-knight-journalism-fellowships": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://jsk.stanford.edu/become-a-fellow/faq"
  },
@@ -1256,8 +1256,8 @@
  },
  "fellowship-report-for-america": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://reportlocal.org/apply/"
  },
@@ -1456,10 +1456,10 @@
  },
  "fellowship-ssrc-dissertation-fellowships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowship-stanford-graduate-fellowship": {
   "outcome": "found",
@@ -1470,8 +1470,8 @@
  },
  "fellowship-tarbell-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://www.tarbellcenter.org/careers"
  },
@@ -1590,8 +1590,8 @@
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
  },
@@ -1621,10 +1621,10 @@
  },
  "fellowship-university-of-michigan-robotics-graduate-fellowships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowship-university-of-sydney-dr-john-yu-fellowship": {
   "outcome": "not_found",
@@ -1822,8 +1822,8 @@
  },
  "fellowships-bench-www-schweitzerfellowship-org-34829a": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://schweitzerfellowship.org/files/asf-arizona-chapter-brochure.pdf"
  },
@@ -2780,8 +2780,8 @@
  },
  "fellowships-hub-sloan-org-fellowships-fc726f": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://sloan.org/fellowships/apply-2"
  },
@@ -2889,10 +2889,22 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "fellowships-hub-www-acls-org-b6680a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "fellowships-hub-www-acls-org-fellowship-and-grant-programs-competitions-and-b41132": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "fellowships-hub-www-acls-org-fellowship-grant-programs-7dbbe0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "fellowships-hub-www-acls-org-programs-acls-graduate-internships-on-the-spiri-7d29e2": {
@@ -2927,8 +2939,8 @@
  },
  "fellowships-hub-www-aera-net-professional-opportunities-funding-aera-funding-fbdd4c": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://apply.aera.net"
  },
@@ -4721,10 +4733,10 @@
  },
  "fellowships-list-hub-ssrc-fellowships-ssrc-just-tech-fellowship-82e413d4": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowships-list-hub-ssrc-fellowships-ssrc-opportunities-build-research-networ-f91f6f9a": {
   "outcome": "not_found",

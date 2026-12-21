@@ -500,9 +500,9 @@
    "url": "https://www.amii.ca/"
   },
   "amphilsoc.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://amphilsoc.org/"
   },
@@ -1334,18 +1334,19 @@
    "url": "https://cefipra.org/"
   },
   "cense.iisc.ac.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-20",
+    "checked_at": "2026-12-21",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.cense.iisc.ac.in/adlruparcense/wp-content/uploads/2023/12/cropped-site-icon-180x180.png"
    },
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
-   "url": "https://cense.iisc.ac.in/"
+   "name": "CeNSE",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cense.iisc.ac.in/"
   },
   "cfnc.org": {
    "checked_at": "2026-12-18",
@@ -1642,9 +1643,9 @@
    "url": "https://www.computer.org/"
   },
   "connect.wooster.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://wooster.edu/Admissions-and-Financial-Aid"
   },
@@ -1853,17 +1854,18 @@
    "url": "https://www.cs.cornell.edu/"
   },
   "csac.ca.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 150,
     "source": "header_img",
     "state": "crisp",
     "url": "https://csac.ca.gov/sites/default/files/2025-02/cagov-logo-coastal-mono.png"
    },
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
+   "name": "California Student Aid Commission",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://csac.ca.gov/"
   },
   "csirnet.nta.ac.in": {
@@ -1880,9 +1882,9 @@
    "url": "https://csirnet.nta.ac.in/"
   },
   "csiro.au": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www.csiro.au/"
   },
@@ -1900,9 +1902,9 @@
    "url": "https://cyber.harvard.edu/"
   },
   "daad.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://daad.de/"
   },
@@ -1951,9 +1953,9 @@
    "url": "https://www.damonrunyon.org/"
   },
   "dartmouth.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://home.dartmouth.edu/"
   },
@@ -2559,9 +2561,9 @@
    "url": "https://www.femmefirst.org/"
   },
   "fftf.slb.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://fftf.slb.com/"
   },
@@ -2953,16 +2955,16 @@
    "url": "https://gmsp.org/"
   },
   "go.kr": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://go.kr/"
   },
   "gob.es": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://gob.es/"
   },
@@ -3217,10 +3219,18 @@
    "url": "https://hathawayscholarship.org/"
   },
   "hawaii.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.hawaii.edu/its/template/cascade_system/2024/_files/favicon/apple-touch-icon.png"
+   },
+   "name": "University of Hawaii System",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://hawaii.edu/"
   },
   "hdfoundation.org": {
@@ -3748,11 +3758,16 @@
    "url": "https://iisermohali.ac.in/"
   },
   "iiserpune.ac.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
-   "url": "https://www.iiserpune.ac.in/"
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "state": "failed"
+   },
+   "name": "IISER Pune",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.iiserpune.ac.in//"
   },
   "iisertirupati.ac.in": {
    "checked_at": "2026-12-18",
@@ -3932,9 +3947,9 @@
    "url": "https://www.imprs-hd.mpg.de/"
   },
   "imprs-ls.opencampus.net": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://imprs-ls.opencampus.net/"
   },
@@ -4234,9 +4249,9 @@
    "url": "https://iswn.grainger.illinois.edu/"
   },
   "itri.org.tw": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://itri.org.tw/"
   },
@@ -4379,9 +4394,9 @@
    "url": "https://jsk.stanford.edu/"
   },
   "jsps.go.jp": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://jsps.go.jp/"
   },
@@ -4415,10 +4430,18 @@
    "url": "https://justicecorps.org/"
   },
   "k12northstar.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 1000,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://resources.finalsite.net/images/v1689102926/k12northstarorg/lwvm68vzz6hqqdqurxmh/FNSBSDLogo_Web.png"
+   },
+   "name": "Fairbanks North Star Borough School District",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://www.k12northstar.org/"
   },
   "kanthari.org": {
@@ -4435,9 +4458,9 @@
    "url": "https://www.kanthari.org/"
   },
   "kasf.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://kasf.org/"
   },
@@ -4660,9 +4683,9 @@
    "url": "https://leadlikegandhi.org/"
   },
   "leslie.dartmouth.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://leslie.dartmouth.edu/"
   },
@@ -4681,9 +4704,9 @@
    "url": "https://www.lgtvp.com/en"
   },
   "limeconnect.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://limeconnect.com/"
   },
@@ -4789,9 +4812,9 @@
    "url": "https://www.lung.org/"
   },
   "lwtsquad.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://lwtsquad.com/"
   },
@@ -4981,9 +5004,9 @@
    "url": "https://metp.olemiss.edu/"
   },
   "michigan.gov": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://michigan.gov/"
   },
@@ -5088,9 +5111,9 @@
    "url": "https://mo.ibrahim.foundation/"
   },
   "moe.gov.tw": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://moe.gov.tw/"
   },
@@ -5470,10 +5493,17 @@
    "url": "https://nextgenwebsolutions.com/"
   },
   "nh.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 240,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.nh.gov/sites/g/files/ehbemt936/files/nhgov-blue-lg.png"
+   },
+   "retry_after": "2027-02-19",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://www.nh.gov/"
   },
   "nias.knaw.nl": {
@@ -5581,9 +5611,9 @@
    "url": "https://www.gendigital.com/us/en/"
   },
   "novartis.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://novartis.com/"
   },
@@ -5842,9 +5872,9 @@
    "url": "https://www.optiver.com/"
   },
   "or.kr": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://or.kr/"
   },
@@ -5994,9 +6024,9 @@
    "url": "https://www.pearson.com/en-us"
   },
   "perplexity.ai": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://www.perplexity.ai/"
   },
@@ -6318,6 +6348,13 @@
    "state": "named",
    "url": "https://rig-internships.de/"
   },
+  "riken.jp": {
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
+   "state": "fetch_failed",
+   "url": "https://riken.jp/"
+  },
   "robertorocca.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -6409,9 +6446,9 @@
    "url": "https://santafe.edu/"
   },
   "schev.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www.schev.edu/"
   },
@@ -6460,15 +6497,15 @@
    "url": "https://seagrant.unh.edu/"
   },
   "servicenow.swoogo.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://servicenow.swoogo.com/"
   },
   "sfdhr.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 256,
@@ -6476,7 +6513,7 @@
     "state": "crisp",
     "url": "https://www.sf.gov/icon.ico"
    },
-   "retry_after": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://www.sf.gov/departments/human-resources"
   },
@@ -6580,16 +6617,16 @@
    "url": "https://siteprogram.wixsite.com/"
   },
   "sites.nationalacademies.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://sites.nationalacademies.org/"
   },
   "snapresearchfs.splashthat.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://snapresearchfs.splashthat.com/"
   },
@@ -6623,9 +6660,9 @@
    "url": "https://soffenfund.org/"
   },
   "sony.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www.sony.com:443/"
   },
@@ -6672,6 +6709,13 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.spencer.org/"
+  },
+  "splashthat.com": {
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://splashthat.com/"
   },
   "srcd.org": {
    "checked_at": "2026-12-19",
@@ -6733,9 +6777,9 @@
    "url": "https://stemfellowships.org/"
   },
   "stripe.events": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://stripe.events/"
   },
@@ -6770,9 +6814,9 @@
    "url": "https://www.studyintaiwan.org/"
   },
   "swinburne.edu.au": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://swinburne.edu.au/"
   },
@@ -6897,17 +6941,18 @@
    "url": "https://www.thrasherresearch.org/"
   },
   "treasury.nh.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://www.treasury.nh.gov/sites/g/files/ehbemt1051/files/iconseal_0.gif": "small_25"
     },
     "state": "none"
    },
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
+   "name": "State Treasury",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://www.treasury.nh.gov/"
   },
   "twas.org": {
@@ -6926,24 +6971,25 @@
    "url": "https://twas.org/"
   },
   "ugc.ac.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://ugc.ac.in/"
   },
   "uhcc.hawaii.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-21",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://uhcc.hawaii.edu/_files/favicon/apple-touch-icon.png"
    },
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
+   "name": "University of Hawaiʻi Community Colleges",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://uhcc.hawaii.edu/"
   },
   "ummeed.org": {
@@ -7145,9 +7191,9 @@
    "url": "https://womendeliver.org/"
   },
   "www2.daad.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www2.daad.de/"
   },
