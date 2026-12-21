@@ -369,8 +369,8 @@
    "url": "https://afford.ua.edu/"
   },
   "africa.engineering.cmu.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 180,
@@ -378,7 +378,7 @@
     "state": "crisp",
     "url": "https://engineering.cmu.edu/_files/favicon/apple-touch-icon-180x180.png"
    },
-   "retry_after": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://africa.engineering.cmu.edu/"
   },
@@ -531,6 +531,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://ai.google/"
+  },
+  "aif.org": {
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-19",
+    "rejected": {
+     "https://aif.org/apple-touch-icon.png": "type",
+     "https://aif.org/favicon.ico": "type"
+    },
+    "state": "none"
+   },
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://aif.org/"
   },
   "aims.edu.gh": {
    "checked_at": "2026-12-19",
@@ -952,30 +967,32 @@
    "url": "https://www.asce.org/"
   },
   "ascent.uark.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 1920,
     "source": "header_img",
     "state": "crisp",
     "url": "https://wordpressua.uark.edu/asrei/wp-content/uploads/sites/107/2016/09/Ascent-Balls-and-Name-25.jpg"
    },
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
+   "retry_after": "2027-02-19",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://ascent.uark.edu/"
   },
   "ashinaga.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.ashinaga.org/apple-touch-icon-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "ASHINAGA",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.ashinaga.org:443/"
   },
   "asianpacificfund.org": {
@@ -1095,16 +1112,18 @@
    "url": "https://australiaawardsindia.org/"
   },
   "avicenna-studienwerk.de": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 192,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.avicenna-studienwerk.de/wp-content/uploads/2019/10/avicenna_logo_quadrat-350x350-192x192.jpg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Avicenna-Studienwerk",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.avicenna-studienwerk.de/"
   },
   "avs.org": {
@@ -1243,42 +1262,48 @@
    "url": "https://www.bgsu.edu/"
   },
   "bimaplus.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 0,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://bimaplus.org/wp-content/uploads/2018/07/bimaplus-logo.svg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "University of Minho",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://bimaplus.org/"
   },
   "bioverte.us.edu.pl": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://bioverte.us.edu.pl/wp-content/uploads/2026/09/bioverte-logo.png": "too_large"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "BIOVERTE",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://bioverte.us.edu.pl/"
   },
   "boeckler.de": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 112,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://www.boeckler.de/data/hans-boeckler-stiftung-logo.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Hans-Böckler-Stiftung",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.boeckler.de/de/index.htm"
   },
   "boell.de": {
@@ -1381,15 +1406,16 @@
    "url": "https://btha.cz/de/"
   },
   "builddakotascholarships.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 178,
     "source": "header_img",
     "state": "crisp",
     "url": "https://www.builddakotascholarships.com/wp-content/uploads/2021/03/BuildDakota_Logo_4C.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.builddakotascholarships.com/"
   },
@@ -1409,15 +1435,16 @@
    "url": "https://www.bundestag.de/"
   },
   "burgerking.scholarsapply.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 300,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://scholarshipamerica.org/wp-content/uploads/2024/12/Scholarship-America-Favicon-300x300.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://scholarshipamerica.org:443/scholarship/burgerking/"
   },
@@ -1452,15 +1479,16 @@
    "url": "https://www.business.rutgers.edu/"
   },
   "bw-stipendium.de": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.bw-stipendium.de/destv1/images/stip/favicons/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.bw-stipendium.de/de/"
   },
@@ -1495,9 +1523,9 @@
    "url": "https://www.cam.ac.uk/"
   },
   "cambridgetrust.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://cambridgetrust.org/"
   },
@@ -1561,16 +1589,18 @@
    "url": "https://card.nih.gov/"
   },
   "cartographymaster.eu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 400,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://cartographymaster.eu/wp-content/uploads/2017/01/cartomaster-logo_400px.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Cartography M.Sc",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://cartographymaster.eu/"
   },
   "ccd-stede.eu": {
@@ -1653,9 +1683,9 @@
    "url": "https://cedaredlending.com/"
   },
   "cerg1.ugc.edu.hk": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://cerg1.ugc.edu.hk/apple-touch-icon.png": "http_404",
      "https://cerg1.ugc.edu.hk/favicon.ico": "unreadable",
@@ -1663,8 +1693,10 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "CERG1",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://cerg1.ugc.edu.hk/"
   },
   "ceu.edu": {
@@ -1817,29 +1849,33 @@
    "url": "https://www.citadel.edu/"
   },
   "citytech.cuny.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 309,
     "source": "header_img",
     "state": "crisp",
     "url": "https://citytech.cuny.edu/images/logos/citytech_cuny_logo.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "City Tech",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://citytech.cuny.edu/"
   },
   "cle.unibo.it": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://cle.unibo.it/templates/default/img/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Master CLE Erasmus Mundus",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://cle.unibo.it/"
   },
   "clermont-sb.fr": {
@@ -1858,16 +1894,18 @@
    "url": "https://www.clermont-sb.fr/"
   },
   "clide.umk.pl": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://clide.umk.pl/wp-content/uploads/2026/12/CLIDE-logo-black.svg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "CLIDE",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://clide.umk.pl/"
   },
   "cmu.edu": {
@@ -1901,9 +1939,9 @@
    "url": "https://www.coasthazar.eu/"
   },
   "cobellscholar.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://cobellscholar.org/"
   },
@@ -1981,6 +2019,13 @@
    "state": "no_name",
    "url": "https://www.computerscience.org/"
   },
+  "connect.wooster.edu": {
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
+   "state": "fetch_failed",
+   "url": "https://wooster.edu/Admissions-and-Financial-Aid"
+  },
   "consumer.ftc.gov": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1997,15 +2042,16 @@
    "url": "https://consumer.ftc.gov/"
   },
   "copernicus-stipendium.de": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://copernicus-stipendium.de/wp-content/uploads/2022/07/cropped-Copernicus-Icon-small-1-180x180.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://copernicus-stipendium.de/"
   },
@@ -2119,6 +2165,21 @@
    "retry_after": "2027-02-17",
    "state": "no_name",
    "url": "https://cs.mak.ac.ug/"
+  },
+  "csac.ca.gov": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 150,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://csac.ca.gov/sites/default/files/2025-02/cagov-logo-coastal-mono.png"
+   },
+   "name": "California Student Aid Commission",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://csac.ca.gov/"
   },
   "csagroup.org": {
    "checked_at": "2026-12-19",
@@ -2394,23 +2455,23 @@
    "url": "https://cyser.wsu.edu/"
   },
   "daad.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://daad.de/"
   },
   "daad.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://daad.in/"
   },
   "daad.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://daad.org/"
   },
@@ -2982,9 +3043,9 @@
    "url": "https://ffe.org/"
   },
   "fftf.slb.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://fftf.slb.com/"
   },
@@ -3531,9 +3592,9 @@
    "url": "https://www.isae-supaero.fr/"
   },
   "isdb.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://isdb.org/"
   },
@@ -3566,6 +3627,13 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.janestreet.com:443/"
+  },
+  "jax.org": {
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
+   "state": "fetch_failed",
+   "url": "https://jax.org/"
   },
   "jcu.edu.au": {
    "fail_count": 2,
@@ -3774,17 +3842,18 @@
    "url": "https://www.kuleuven.be/kuleuven/"
   },
   "lafayette.villa-albertine.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://lafayette.villa-albertine.org/wp-content/uploads/2025/07/cropped-Capture-decran-2025-07-30-a-14.12.32-180x180.png"
    },
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
+   "name": "Villa Albertine",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://lafayette.villa-albertine.org/"
   },
   "lancaster.ac.uk": {
@@ -4004,16 +4073,16 @@
    "url": "https://www.mandelarhodes.org/"
   },
   "mass.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://mass.edu/"
   },
   "massey.ac.nz": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://massey.ac.nz/"
   },
@@ -4089,9 +4158,9 @@
    "url": "https://mnstate.edu/"
   },
   "moe.gov.sg": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www.moe.gov.sg:443/"
   },
@@ -4380,9 +4449,9 @@
    "url": "https://nywici.org/"
   },
   "nzscholarships.govt.nz": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://nzscholarships.govt.nz/"
   },
@@ -4759,9 +4828,9 @@
    "url": "https://kennedyhumanrights.org/"
   },
   "rhodeshouse.ox.ac.uk": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://rhodeshouse.ox.ac.uk/"
   },
@@ -5059,6 +5128,13 @@
    "state": "named",
    "url": "https://www.sitaramjindalfoundation.org/"
   },
+  "sites.nationalacademies.org": {
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
+   "state": "fetch_failed",
+   "url": "https://sites.nationalacademies.org/"
+  },
   "slb.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -5075,9 +5151,9 @@
    "url": "https://www.slb.com/"
   },
   "snapresearchfs.splashthat.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://snapresearchfs.splashthat.com/"
   },
@@ -5111,9 +5187,9 @@
    "url": "https://www.southampton.ac.uk/"
   },
   "spe.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://spe.org/"
   },
@@ -5133,9 +5209,9 @@
    "url": "https://www.specef.org/"
   },
   "splashthat.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://splashthat.com/"
   },
@@ -5220,9 +5296,9 @@
    "url": "https://students.ubc.ca/"
   },
   "studentum.fi": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://studentum.fi/"
   },
@@ -5389,6 +5465,13 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.sutd.edu.sg/"
+  },
+  "swinburne.edu.au": {
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
+   "state": "fetch_failed",
+   "url": "https://swinburne.edu.au/"
   },
   "sydney.edu.au": {
    "checked_at": "2026-12-18",
@@ -6178,9 +6261,9 @@
    "url": "https://wtp.mit.edu/"
   },
   "www2.daad.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-18",
-   "retry_after": "2026-12-19",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www2.daad.de/"
   },
