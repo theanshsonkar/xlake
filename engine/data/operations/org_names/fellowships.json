@@ -63,11 +63,77 @@
    "url": "https://aaai.org/"
   },
   "aaas.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://www.aaas.org/"
+  },
+  "aacu.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-22",
+   "state": "fetch_failed",
+   "url": "https://aacu.org/"
+  },
+  "aag.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 64,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.aag.org/wp-content/uploads/2021/11/AAG-with-Star-Rose-Favicon.png"
+   },
+   "name": "AAG",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.aag.org/"
+  },
+  "aarome.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://aarome.org/sites/default/files/favicons/apple-touch-icon-152x152.png"
+   },
+   "name": "American Academy in Rome",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://aarome.org/"
+  },
+  "about.citiprogram.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 443,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://about.citiprogram.org/wp-content/uploads/2016/12/Logo-flat.png"
+   },
+   "retry_after": "2027-02-19",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://about.citiprogram.org/"
+  },
+  "abta.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.abta.org/wp-content/uploads/2018/04/cropped-image001-180x180.png"
+   },
+   "name": "American Brain Tumor Association",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.abta.org/"
   },
   "access.illinois.edu": {
    "checked_at": "2026-12-19",
@@ -155,6 +221,20 @@
    "state": "named",
    "url": "https://acumenacademy.org/"
   },
+  "admissions.kaust.edu.sa": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://admissions.kaust.edu.sa/images/default-source/interface/site-branding/KAUST_Logo.svg"
+   },
+   "retry_after": "2027-02-19",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://admissions.kaust.edu.sa/"
+  },
   "admissions.oist.jp": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -188,10 +268,25 @@
    "state": "named",
    "url": "https://www.adobeforeducation.com/"
   },
-  "advisingblog.ece.uw.edu": {
-   "checked_at": "2026-12-19",
+  "advancingjustice-aajc.org": {
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.advancingjustice-aajc.org/themes/custom/sunset/img/aajc_logo.svg"
+   },
+   "name": "Asian Americans Advancing Justice",
+   "retry_after": "2027-06-19",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.advancingjustice-aajc.org/"
+  },
+  "advisingblog.ece.uw.edu": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
     "px": 80,
     "rejected": {
      "https://advisingblog.ece.uw.edu/apple-touch-icon.png": "http_404"
@@ -200,8 +295,10 @@
     "state": "crisp",
     "url": "https://advisingblog.ece.uw.edu/favicon.ico"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "University of Washington",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://advisingblog.ece.uw.edu/"
   },
   "aegfoundation.org": {
@@ -249,58 +346,100 @@
    "state": "named",
    "url": "https://www.aera.net/"
   },
-  "ai-decisions-cdt.ac.uk": {
-   "checked_at": "2026-12-19",
+  "aesnet.org": {
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
+    "rejected": {
+     "https://aesnet.org/static/img/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "American Epilepsy Society",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://aesnet.org/"
+  },
+  "ai-decisions-cdt.ac.uk": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://www.ai-decisions-cdt.ac.uk/apple-touch-icon.png": "http_404",
      "https://www.ai-decisions-cdt.ac.uk/favicon.ico": "http_404"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.ai-decisions-cdt.ac.uk/"
   },
   "ai-medical.leeds.ac.uk": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 192,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://ai-medical.leeds.ac.uk/wp-content/themes/toolkit-wordpress-theme/assets/favicons/apple-icon-precomposed.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "University of Leeds",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://ai-medical.leeds.ac.uk/"
   },
   "ai.ethz.ch": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 192,
     "source": "sized_icon",
     "state": "crisp",
     "url": "https://ethz.ch/etc/designs/ethz/img/icons/ETH-APP-Icons-Theme-white/192-xxxhpdi.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://ai.ethz.ch/"
   },
-  "ai4bi-cdt.ed.ac.uk": {
-   "checked_at": "2026-12-19",
+  "ai2050.schmidtsciences.org": {
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ai2050.schmidtsciences.org/wp-content/uploads/sites/3/2024/01/cropped-AI2050_SiteIcon.png"
+   },
+   "name": "AI2050",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ai2050.schmidtsciences.org/"
+  },
+  "ai4bi-cdt.ed.ac.uk": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
     "px": 831,
     "source": "header_img",
     "state": "crisp",
     "url": "https://ai4bi-cdt.ed.ac.uk/themes/upstream/wpp_theme/images/logo.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://ai4bi-cdt.ed.ac.uk/"
+  },
+  "aiaa.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-22",
+   "state": "fetch_failed",
+   "url": "https://aiaa.org/"
   },
   "aigrant.com": {
    "checked_at": "2026-12-20",
@@ -375,6 +514,36 @@
    "source": "home_title",
    "state": "named",
    "url": "https://alpfa.org/"
+  },
+  "alpha1.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 412,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://alpha1.org/wp-content/uploads/2023/03/2015_A1FLogo_Transparent-1-1.png"
+   },
+   "name": "Alpha-1 Foundation",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://alpha1.org/"
+  },
+  "als.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.als.org/apple-touch-icon.png"
+   },
+   "name": "The ALS Association",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.als.org/"
   },
   "alternativestoanimalresearch.org": {
    "checked_at": "2026-12-20",
@@ -453,6 +622,21 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://www.ametsoc.org/ams/"
+  },
+  "amfar.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 696,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.amfar.org/wp-content/uploads/2026/10/amfAR-logo-blue.jpg"
+   },
+   "name": "amfAR",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.amfar.org/"
   },
   "amgenscholars.berkeley.edu": {
    "checked_at": "2026-12-20",
@@ -688,17 +872,33 @@
    "url": "https://apsanet.org/"
   },
   "argentina.gob.ar": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.argentina.gob.ar/sites/default/files/icon/icon-180x180.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.argentina.gob.ar"
+  },
+  "aritweb.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://aritweb.org/wp-content/uploads/2020/09/arit-logo.svg"
+   },
+   "name": "ARIT",
+   "retry_after": "2027-06-19",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://aritweb.org/"
   },
   "armeniseharvard.org": {
    "checked_at": "2026-12-19",
@@ -715,6 +915,21 @@
    "state": "named",
    "url": "https://armeniseharvard.org/"
   },
+  "artofliving.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6a5fae7925920274d51d0c91/6a6ad276b81c6a652c211db8_aolfavicon.ico"
+   },
+   "name": "Art of Living",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.artofliving.org/us-en"
+  },
   "asean.usmission.gov": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -729,6 +944,36 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://asean.usmission.gov/"
+  },
+  "asm.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://asm.org/images/logo.svg"
+   },
+   "name": "ASM",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://asm.org/"
+  },
+  "asms.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "rejected": {
+     "https://asms.org/apple-touch-icon.png": "type",
+     "https://asms.org/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-19",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://asms.org/"
   },
   "atlanticfellows.org": {
    "checked_at": "2026-12-20",
@@ -745,24 +990,67 @@
    "url": "https://atlanticfellows.org/"
   },
   "atlascorps.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 230,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://culturalvistas.org/wp-content/themes/nmc_culturalvistas/favicon.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Cultural Vistas",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://culturalvistas.org/our-programs/internships-fellowships/robertson-foundation-global-governance-leadership-lab"
   },
   "autismspeaks.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-21",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 0,
+    "rejected": {
+     "https://www.autismspeaks.org/themes/custom/particle/dist/images/logo-as.png": "http_404"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.autismspeaks.org/themes/custom/particle/images/as-logo-horizontal.svg"
+   },
+   "name": "Autism Speaks",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://www.autismspeaks.org/"
+  },
+  "awis.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://awis.org/wp-content/uploads/AWISlogo1200x675.avif"
+   },
+   "name": "AWIS",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://awis.org/"
+  },
+  "awwa.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 696,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.awwa.org/wp-content/uploads/American-Water-Works-Associaction-Logo.jpg"
+   },
+   "name": "American Water Works Association",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.awwa.org/"
   },
   "azregents.edu": {
    "checked_at": "2026-12-18",
@@ -795,15 +1083,16 @@
    "url": "https://baef.be/"
   },
   "banting.fellowships-bourses.gc.ca": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://banting.fellowships-bourses.gc.ca/dist/assets/favicon.ico": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://banting.fellowships-bourses.gc.ca/"
   },
@@ -837,11 +1126,19 @@
    "url": "https://www.beckman-foundation.org/"
   },
   "belfercenter.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
-   "url": "https://belfercenter.org/"
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.belfercenter.org/themes/custom/belfer/assets/pwa/icons/favicon.svg"
+   },
+   "name": "The Belfer Center for Science and International Affairs",
+   "retry_after": "2027-06-19",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.belfercenter.org/"
   },
   "beta.nsf.gov": {
    "checked_at": "2026-12-18",
@@ -934,15 +1231,16 @@
    "url": "https://www.bits-pilani.ac.in/"
   },
   "blackinrobotics.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 100,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://images.squarespace-cdn.com/content/v1/5f7e2c5f6b242d64718ffde9/d6ca080c-134a-4d48-ab5e-4fbce3955352/favicon.ico?format=100w"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://blackinrobotics.org/"
   },
@@ -960,6 +1258,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.blakemorefoundation.org/"
+  },
+  "blavatnikawards.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://blavatnikawards.org/wp-content/themes/bays-child/assets/favicon/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-19",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://blavatnikawards.org/"
   },
   "boeckler.de": {
    "checked_at": "2026-12-19",
@@ -991,15 +1303,16 @@
    "url": "https://www.borenawards.org/"
   },
   "brancoweissfellowship.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://brancoweissfellowship.org/wp-content/uploads/2023/09/cropped-download-180x180.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://brancoweissfellowship.org/"
   },
@@ -1019,16 +1332,32 @@
    "state": "no_name",
    "url": "https://breakthroughprize.org/"
   },
-  "brookeowensfellowship.org": {
-   "checked_at": "2026-12-19",
+  "bridgingfoundation.org": {
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/5f8b1aa7ac0b6b2f1662ee69/5d7b7e07-ed7e-413e-9af7-99eeaa9dc0ea/favicon.ico?format=100w"
+   },
+   "name": "United States-Japan Bridging Foundation",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.bridgingfoundation.org/"
+  },
+  "brookeowensfellowship.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
     "px": 100,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://images.squarespace-cdn.com/content/v1/577f2528bebafb28867da673/1535828424984-1PJABWDL0565HUOLO59U/favicon.ico?format=100w"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.brookeowensfellowship.org/"
   },
@@ -6157,9 +6486,9 @@
    "url": "https://praja.org/"
   },
   "presidentialinnovationfellows.gov": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 144,
     "rejected": {
      "https://presidentialinnovationfellows.gov/assets/favicons/favicon-57.png": "small_57"
@@ -6168,9 +6497,25 @@
     "state": "crisp",
     "url": "https://presidentialinnovationfellows.gov/assets/favicons/favicon-144.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://presidentialinnovationfellows.gov/"
+  },
+  "princetoninafrica.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 225,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.princetoninafrica.org/wp-content/themes/piaf2/images/logo.png"
+   },
+   "name": "Princeton in Africa",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.princetoninafrica.org/"
   },
   "princetoninasia.org": {
    "checked_at": "2026-12-20",
@@ -6480,6 +6825,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://science.anu.edu.au/"
+  },
+  "scoville.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 250,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://scoville.org/wp-content/uploads/cropped-favi-250x250.png"
+   },
+   "retry_after": "2027-02-19",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://scoville.org/"
   },
   "seagrant.unh.edu": {
    "checked_at": "2026-12-19",
@@ -6925,6 +7284,21 @@
    "state": "named",
    "url": "https://thegenderlab.org/"
   },
+  "theihs.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://theihs.org/IHS_Logo_Icon_Green.svg"
+   },
+   "name": "Institute for Humane Studies",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://theihs.org/"
+  },
   "thrasherresearch.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -7198,16 +7572,18 @@
    "url": "https://www2.daad.de/"
   },
   "yenchingacademy.pku.edu.cn": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 360,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.pku.edu.cn/pku_logo_red.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Yenching Academy of Peking University",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://yenchingacademy.pku.edu.cn/"
   },
   "yesfoundation.in": {
