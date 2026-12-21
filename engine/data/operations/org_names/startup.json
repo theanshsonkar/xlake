@@ -350,9 +350,9 @@
    "url": "https://dormroomfund.com/"
   },
   "dsir.gov.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www.dsir.gov.in/"
   },
@@ -562,8 +562,8 @@
    "url": "https://realventures.com/founderfuel"
   },
   "founderlabs.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
    "logo": {
     "checked_at": "2026-12-18",
     "rejected": {
@@ -573,7 +573,7 @@
     },
     "state": "none"
    },
-   "retry_after": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://founderlabs.org/"
   },
@@ -711,9 +711,9 @@
    "url": "https://icreate.org.in/"
   },
   "idex.gov.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://idex.gov.in/"
   },
@@ -763,9 +763,9 @@
    "url": "https://iimcip.org/"
   },
   "illumina.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://illumina.com/"
   },
@@ -785,9 +785,9 @@
    "url": "https://india.antler.co/"
   },
   "inspace.gov.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://inspace.gov.in/"
   },

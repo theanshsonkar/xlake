@@ -176,6 +176,13 @@
   "method": 2,
   "fail_count": 4
  },
+ "startup-founder-institute": {
+  "outcome": "found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
+  "method": 2,
+  "url": "https://fi.co/program"
+ },
  "startup-founders-factory-africa": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -741,15 +748,15 @@
  },
  "startup_founder-hub-eranyc-com-39e2ca": {
   "outcome": "found",
-  "checked_on": "2026-12-13",
-  "retry_after": "2026-12-14",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://www.eranyc.com/apply/"
  },
  "startup_founder-hub-fi-co-4b4c62": {
   "outcome": "found",
-  "checked_on": "2026-12-13",
-  "retry_after": "2026-12-14",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://fi.co/program"
  },
@@ -1013,6 +1020,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-20",
   "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-gatech-create-x-create-x-quadrant-i-startup-launch-f0d23dfc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
+ "startup_founder-list-hub-gatech-create-x-create-x-startup-lab-d2da4c6b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "startup_founder-list-hub-gatech-create-x-create-x-startup-launch-67e57d59": {
