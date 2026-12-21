@@ -9242,7 +9242,7 @@
   "source": "discovery",
   "evidence": "apply.workable.com/ergonia (discovery-cache boards_workable.json, verified 4 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-14"
+  "name_checked": "2026-12-21"
  },
  {
   "platform": "workable",
@@ -9592,7 +9592,7 @@
   "source": "discovery",
   "evidence": "apply.workable.com/farohealth (discovery-cache boards_workable.json, verified 6 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-14"
+  "name_checked": "2026-12-21"
  },
  {
   "platform": "workable",
@@ -14235,7 +14235,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (40 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "rtx.com",
+  "domain_evidence": "employer career site phenom:careers.rtx.com|global/en links workday:globalhr.wd5.myworkdayjobs.com|globalhr|REC_RTX_Ext_Gateway"
  },
  {
   "platform": "workday",
@@ -14408,7 +14410,9 @@
   "segment": "unclassified",
   "source": "internship-list-discovery",
   "evidence": "internship-list link (10 proven links)",
-  "added_at": "2026-11-13"
+  "added_at": "2026-11-13",
+  "company_domain": "rtx.com",
+  "domain_evidence": "employer career site phenom:careers.rtx.com|global/en links workday:globalhr.wd5.myworkdayjobs.com|globalhr|REC_RTX_Ext_Gateway"
  },
  {
   "platform": "workday",
@@ -25135,10 +25139,12 @@
  {
   "platform": "workday",
   "token": "madrigalpharma.wd501.myworkdayjobs.com|madrigalpharma|Madrigal",
-  "company": "madrigalpharma.wd501.myworkdayjobs.com|madrigalpharma|Madrigal",
+  "company": "Madrigal",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "(discovery-cache boards_workday.json, verified 78 live jobs)"
+  "evidence": "(discovery-cache boards_workday.json, verified 78 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-21"
  },
  {
   "platform": "amazon",
@@ -27137,18 +27143,22 @@
  {
   "platform": "workday",
   "token": "invitationhomes.wd503.myworkdayjobs.com|invitationhomes|INVH",
-  "company": "invitationhomes.wd503.myworkdayjobs.com|invitationhomes|INVH",
+  "company": "THR Property Management LP",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "(discovery-cache boards_workday.json, verified 46 live jobs)"
+  "evidence": "(discovery-cache boards_workday.json, verified 46 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-21"
  },
  {
   "platform": "workday",
   "token": "livenation.wd503.myworkdayjobs.com|livenation|InsomniacExternalSite",
-  "company": "livenation.wd503.myworkdayjobs.com|livenation|InsomniacExternalSite",
+  "company": "Insomniac Holdings, LLC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "(discovery-cache boards_workday.json, verified 99 live jobs)"
+  "evidence": "(discovery-cache boards_workday.json, verified 99 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-21"
  },
  {
   "platform": "greenhouse",
@@ -32569,10 +32579,12 @@
  {
   "platform": "workday",
   "token": "hfecorp.wd503.myworkdayjobs.com|hfecorp|palace_jobs",
-  "company": "hfecorp.wd503.myworkdayjobs.com|hfecorp|palace_jobs",
+  "company": "Festival Fun Parks, LLC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "(discovery-cache boards_workday.json, verified 135 live jobs)"
+  "evidence": "(discovery-cache boards_workday.json, verified 135 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-21"
  },
  {
   "platform": "workday",
@@ -34767,5 +34779,38 @@
   "source": "discovery",
   "evidence": "jobs.ashbyhq.com/Pear-VC (company-list:yc via https://www.spurtest.com/careers, verified 110 live jobs)",
   "company_domain": "spurtest.com"
+ },
+ {
+  "platform": "ashby",
+  "token": "anthrogen",
+  "company": "Anthrogen",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "jobs.ashbyhq.com/anthrogen (company-list:yc via https://www.anthrogen.com/join, verified 8 live jobs)",
+  "company_domain": "anthrogen.com"
+ },
+ {
+  "platform": "phenom",
+  "token": "careers.rtx.com|global/en",
+  "company": "RTX Corporation",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://careers.rtx.com/global/en (company-list:wikipedia via https://careers.rtx.com/global/en, verified 2774 live jobs) (employer careers site standing for blocked board(s) workday:globalhr.wd5.myworkdayjobs.com|globalhr|rec_rtx_ext_gateway)",
+  "company_domain": "rtx.com",
+  "fronts": [
+   "workday:globalhr.wd5.myworkdayjobs.com|globalhr|REC_RTX_Ext_Gateway",
+   "workday:globalhr.wd5.myworkdayjobs.com|globalhr|rec_rtx_ext_gateway"
+  ],
+  "replaces_blocked": [
+   "workday:globalhr.wd5.myworkdayjobs.com|globalhr|rec_rtx_ext_gateway"
+  ]
+ },
+ {
+  "platform": "workable",
+  "token": "laterite",
+  "company": "laterite",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "apply.workable.com/laterite (discovery-cache boards_workable.json, verified 6 live jobs)"
  }
 ]
