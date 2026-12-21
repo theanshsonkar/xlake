@@ -97,9 +97,9 @@
    "url": "https://akunacapital.com/"
   },
   "ameslab.gov": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://ameslab.gov/"
   },
@@ -1351,11 +1351,11 @@
    "url": "https://lcls.slac.stanford.edu/"
   },
   "library.si.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
-   "url": "https://librariesarchives.si.edu/"
+   "url": "https://library.si.edu/"
   },
   "lifeatspotify.com": {
    "checked_at": "2026-12-18",
@@ -1373,9 +1373,9 @@
    "url": "https://lifeatspotify.com/"
   },
   "lpsc.gov.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://lpsc.gov.in/"
   },
@@ -1528,17 +1528,19 @@
    "url": "https://netl.doe.gov/"
   },
   "nicsi.nic.in": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://nicsi.nic.in/apple-touch-icon.png": "type",
      "https://nicsi.nic.in/favicon.ico": "type"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Redirecting to NICSI",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://nicsi.nic.in/"
   },
   "nih.gov": {
@@ -1601,6 +1603,20 @@
    "state": "named",
    "url": "https://www.nps.gov/index.htm"
   },
+  "ocanational.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/606d0c7fe198b6006dc38d6a/7736a8e9-b984-4ff0-aac3-1210d55dace6/favicon.ico?format=100w"
+   },
+   "retry_after": "2027-02-19",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.ocanational.org/"
+  },
   "okta.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1617,35 +1633,38 @@
    "url": "https://www.okta.com/"
   },
   "opportunities.rbi.org.in": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-21",
     "px": 261,
     "source": "header_img",
     "state": "crisp",
     "url": "https://opportunities.rbi.org.in/images/rbi-company-logo.jpg"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Reserve Bank of India",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://opportunities.rbi.org.in/"
   },
   "oracle.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www.oracle.com/"
   },
   "orfonline.org": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-21",
     "px": 309,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://www.orfonline.org/public/uploads/setting/20220902085855.webp"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.orfonline.org/"
   },
@@ -1678,9 +1697,9 @@
    "url": "https://www.ornl.gov/"
   },
   "pinterestcareers.com": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-21",
     "px": 0,
     "rejected": {
      "https://www.pinterestcareers.com/images/favicon.png": "small_32"
@@ -1689,8 +1708,10 @@
     "state": "crisp",
     "url": "https://www.pinterestcareers.com/images/P-Badge-Red-RGB.svg"
    },
-   "retry_after": "2027-02-16",
-   "state": "no_name",
+   "name": "Pinterest",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.pinterestcareers.com/"
   },
   "pnnl.gov": {
@@ -1784,9 +1805,9 @@
    "url": "https://rocketlabcorp.com/"
   },
   "sac.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://sac.gov.in/"
   },
@@ -1821,16 +1842,18 @@
    "url": "https://www.samsung.com/us/"
   },
   "science.si.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 1200,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://science.si.edu/wp-content/uploads/2026/03/SIP-29149_LogoSuite_Logo_Smithsonian_Stacked_RGB_Color-Full_v1.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Smithsonian Science",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://science.si.edu/"
   },
   "scripps.edu": {
@@ -1879,15 +1902,16 @@
    "url": "https://seagrant.oregonstate.edu/"
   },
   "seagrant.umn.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 64,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://seagrant.umn.edu/sites/seagrant.umn.edu/themes/custom/bohannon/favicon.ico"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://seagrant.umn.edu/"
   },
@@ -1922,16 +1946,17 @@
    "url": "https://search-careers.gm.com/en/"
   },
   "search.jobs.barclays": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://search.jobs.barclays/apple-touch-icon.png": "type",
      "https://search.jobs.barclays/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://search.jobs.barclays/"
   },
@@ -1994,15 +2019,16 @@
    "url": "https://sites.psu.edu/"
   },
   "smenet.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 652,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://www.smenet.org/brand/logos/sme/sme_full-large-min.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.smenet.org/"
   },
@@ -2065,6 +2091,20 @@
    "state": "named",
    "url": "https://spacegrant.montana.edu/"
   },
+  "standtogetherfellowships.org": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://standtogetherfellowships.org/app/uploads/2022/02/cropped-Favicon-512-180x180.png"
+   },
+   "retry_after": "2027-02-19",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://standtogetherfellowships.org/"
+  },
   "stjude.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2111,9 +2151,9 @@
    "url": "https://tower-research.com/"
   },
   "tri.global": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://www.tri.global/"
   },
@@ -2193,11 +2233,18 @@
    "url": "https://www.unm.edu/"
   },
   "ursc.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://ursc.gov.in/"
+  },
+  "usgs.gov": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-22",
+   "state": "fetch_failed",
+   "url": "https://usgs.gov/"
   },
   "uvm.edu": {
    "checked_at": "2026-12-19",
@@ -2228,16 +2275,17 @@
    "url": "https://vidhilegalpolicy.in/"
   },
   "vinu.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://www.vinu.edu/_resources/images/logos/HorizontalBlueGold.png": "too_large",
      "https://www.vinu.edu/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.vinu.edu/"
   },
@@ -2287,9 +2335,9 @@
    "url": "https://www.who.int/"
   },
   "wii.gov.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://wii.gov.in/uploads/settings/17367571724704.ico": "small_16",
      "https://wii.gov.in/uploads/settings/17859013487401.ico": "small_16",
@@ -2297,8 +2345,10 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Wildlife Institute of India",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://wii.gov.in/"
   },
   "worldbank.org": {
