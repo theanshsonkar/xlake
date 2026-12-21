@@ -732,10 +732,10 @@
  },
  "research-heidelberg-laureate-forum-young-researchers": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-hkust-engineering-summer-camp": {
   "outcome": "found",
@@ -746,10 +746,10 @@
  },
  "research-hkust-postgraduate-visiting-and-internship-students": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-hkust-undergraduate-research-opportunities-program": {
   "outcome": "not_found",
@@ -800,10 +800,22 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-asm-org-browse-by-content-type-fellowship-7ef4f0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-biology-cornell-edu-research-summer-fb86d6": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-biology-mit-edu-outreach-initiatives-ug-summer-internship-d2fa2e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "research-hub-biology-mit-edu-outreach-msrp-f4ffce": {
@@ -898,6 +910,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-dornsife-usc-edu-wrigley-reu-2a5b77": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-dssg-uchicago-edu-b0d723": {
   "outcome": "not_found",
   "checked_on": "2026-12-13",
@@ -953,6 +971,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-gcrl-usm-edu-summer-field-index-php-c90d3c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-geiselmed-dartmouth-edu-mpus-welcome-6cb29e": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -983,6 +1007,13 @@
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
   "method": 2
+ },
+ "research-hub-gsbs-utsouthwestern-edu-research-opportunities-8a86de": {
+  "outcome": "found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
+  "method": 2,
+  "url": "https://gsbs.utsouthwestern.edu/application-and-admissions/"
  },
  "research-hub-hennge-com-global-gip-html-94fd88": {
   "outcome": "blocked",
@@ -1046,6 +1077,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-injury-research-chop-edu-training-opportunities-reu-2976a1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "research-hub-intern-usajobs-gov-search-results-76030d": {
@@ -1173,6 +1210,12 @@
   "method": 2,
   "fail_count": 2
  },
+ "research-hub-mhir-org-education-training-undergraduate-summer-student-res-7becf1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-mmcri-org-dd7ccf": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -1193,8 +1236,8 @@
  },
  "research-hub-murap-unc-edu-8b298a": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -1289,6 +1332,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-research-ku-edu-tr-research-outreach-summer-research-e1c97e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-research-vcu-edu-ugresources-opps-htm-4a1c59": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -1305,6 +1354,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-reu-rice-edu-559212": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "research-hub-rig-internships-de-b856a1": {
@@ -1337,12 +1392,24 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-seagrant-psu-edu-knauss-marine-policy-fellowship-67087b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-selfgraduate-ku-edu-099027": {
   "outcome": "found",
   "checked_on": "2026-12-19",
   "retry_after": "2026-12-20",
   "method": 2,
   "url": "https://selfgraduate.ku.edu/scholarship-application"
+ },
+ "research-hub-shadow-doctorsinitaly-com-one-health-florence-7d18b4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
  },
  "research-hub-sites-bu-edu-britereu-7d1dba": {
   "outcome": "not_found",
@@ -1358,8 +1425,8 @@
  },
  "research-hub-stonecenter-unc-edu-moore-undergraduate-research-apprentice-fc2f52": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -1386,6 +1453,18 @@
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-09",
   "url": "https://sure.gatech.edu/frequently-asked-questions"
+ },
+ "research-hub-susnano-wisc-edu-reu-b5521c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
+ "research-hub-susnano-wisc-edu-rev-b060b2": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
  },
  "research-hub-swiss-sspp-program-phys-ethz-ch-374d1c": {
   "outcome": "not_found",
@@ -1560,10 +1639,29 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-www-auburn-edu-cosam-departments-fccf71": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
+  "method": 2,
+  "fail_count": 1
+ },
  "research-hub-www-augusta-edu-gradstudies-star-831591": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-www-bigelow-org-education-reu-423b69": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
+ "research-hub-www-binghamton-edu-centers-bbrc-643d39": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "research-hub-www-bits-pilani-ac-in-goa-bgsrp-c368b7": {
@@ -1576,6 +1674,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-www-brandeis-edu-mrsec-education-8a794e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "research-hub-www-btaa-org-resources-for-students-eb9af3": {
@@ -1623,6 +1727,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-www-caryinstitute-org-education-reu-program-cb5e7f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-www-caryinstitute-org-students-reu-program-41e9bd": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -1633,6 +1743,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-www-cdc-gov-environmental-health-practice-php-7422fd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "research-hub-www-cdc-gov-minority-health-student-programs-5830eb": {
@@ -1708,6 +1824,12 @@
   "retry_after": "2026-12-09",
   "fail_count": 1
  },
+ "research-hub-www-duq-edu-academics-schools-d6b97d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-www-enge-vt-edu-227559": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -1750,6 +1872,12 @@
   "retry_after": "2026-12-22",
   "method": 2
  },
+ "research-hub-www-glbrc-org-education-educational-programs-023c48": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-www-grants-gov-search-results-detail-353147-5e3db6": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -1774,11 +1902,24 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-www-healthcare-uiowa-edu-mstp-81d953": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-www-healthcare-uiowa-edu-mstp-summer-58c360": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
   "method": 2
+ },
+ "research-hub-www-hertzfoundation-org-the-fellowship-911b37": {
+  "outcome": "found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
+  "method": 2,
+  "url": "https://www.hertzfoundation.org/hertz-fellowship/apply/"
  },
  "research-hub-www-hms-harvard-edu-md-phd-heart-d9e71b": {
   "outcome": "not_found",
@@ -1980,6 +2121,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-www-luc-edu-celts-programs-875973": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-www-massgeneral-org-mao-education-68699c": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -1998,11 +2145,24 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-www-medicine-uiowa-edu-microbiology-summer-eb39c6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-www-medschool-umaryland-edu-osr-um-scholars-a5a838": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
   "method": 2
+ },
+ "research-hub-www-montana-edu-mbi-reu-f6a741": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
+  "method": 2,
+  "fail_count": 1
  },
  "research-hub-www-mskcc-org-hcp-education-training-medical-students-6cb7b2": {
   "outcome": "found",
@@ -2021,6 +2181,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-www-nei-nih-gov-grants-and-training-training-nei-e7c681": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "research-hub-www-nevis-columbia-edu-reu-7dc590": {
@@ -2114,8 +2280,8 @@
  },
  "research-hub-www-s-u-tokyo-ac-jp-en-utrip-4f55c5": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/"
  },
@@ -2182,6 +2348,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-www-tinyurl-com-fcvcsummerfellowship-eabd5b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-www-training-nih-gov-research-training-cd111e": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -2221,8 +2393,8 @@
  },
  "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
  },
@@ -2288,6 +2460,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-www-utsouthwestern-edu-education-graduate-school-f7e2b2": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-www-uvm-edu-instituteforagroecology-agroecology-extension-ax-1d382e": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -2304,6 +2482,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-www-wistar-org-education-training-undergraduate-programs-d089d2": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "research-hub-www-worldbank-org-en-about-2f0e5b": {
@@ -2400,10 +2584,10 @@
  },
  "research-iiser-thiruvananthapuram-summer-visiting-students-programme": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-iist-internship-and-student-visits": {
   "outcome": "fetch_failed",
@@ -2534,10 +2718,10 @@
  },
  "research-in-iisc-cense-summer-and-winter-school": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-in-iit-bombay-internship-programmes-academic-office": {
   "outcome": "not_found",
@@ -2773,10 +2957,10 @@
  },
  "research-list-hub-caltech-sfp-caltech-exchanges-bb518870": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-list-hub-caltech-sfp-caltech-jpl-nasa-programs-85382d36": {
   "outcome": "not_found",
@@ -2804,10 +2988,16 @@
  },
  "research-list-hub-stjude-training-st-jude-virtual-stemm-academy-bd90ae5b": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-23",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
+ },
+ "research-list-hub-usgs-students-usgs-other-student-opportunities-c7188d2d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
  },
  "research-llnl-data-science-summer-institute-dssi": {
   "outcome": "found",
@@ -2848,10 +3038,10 @@
  },
  "research-michigan-robotics-sure": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-microsoft-research-academic-programs": {
   "outcome": "not_found",
@@ -3122,10 +3312,10 @@
  },
  "research-ntu-ccds-short-term-internship-for-overseas-undergraduates": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-ohio-supercomputer-center-ai-research-experience-for-undergraduates": {
   "outcome": "not_found",
@@ -3908,10 +4098,10 @@
  },
  "research-suny-buffalo-reu-frontier-technologies-in-biometrics-and-authentication": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-surf-rochester-scholars": {
   "outcome": "found",
@@ -3995,10 +4185,10 @@
  },
  "research-unc-summer-undergraduate-research-fellowships-surf": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-25",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-university-of-southern-mississippi-mathematics-reu": {
   "outcome": "not_found",
