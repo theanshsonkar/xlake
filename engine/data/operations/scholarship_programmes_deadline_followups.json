@@ -1341,6 +1341,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "scholarship-emjm-bim-a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "scholarship-emjm-biopham": {
   "outcome": "found",
   "checked_on": "2026-12-19",
@@ -1462,6 +1468,12 @@
   "method": 2,
   "url": "https://globalstudies-masters.eu/admission/application/application-documents/"
  },
+ "scholarship-emjm-emildai": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "scholarship-emjm-eminent": {
   "outcome": "found",
   "checked_on": "2026-12-19",
@@ -1509,8 +1521,8 @@
  },
  "scholarship-emjm-emsex": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://www.emsex.eu/admissions-applications"
  },
@@ -1731,8 +1743,8 @@
  },
  "scholarship-emjm-me3-4s": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://www.imt-atlantique.fr/en/study/masters/emjmd/me3-4s/apply-me3-4s"
  },
@@ -1795,8 +1807,8 @@
  },
  "scholarship-emjm-murcs-plus": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://murcs.eu/how-to-apply/application/"
  },
@@ -1899,6 +1911,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "scholarship-emjm-ssi2": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "scholarship-emjm-strains": {
   "outcome": "found",
   "checked_on": "2026-12-19",
@@ -1939,8 +1957,8 @@
  },
  "scholarship-emjm-tpti": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://www.tpti.eu/en/apply/apply"
  },
@@ -14846,6 +14864,12 @@
   "retry_after": "2027-01-04",
   "method": 2
  },
+ "scholarships-list-hub-csac-programs-golden-state-teacher-grant-gstg-program-e8703fc1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "scholarships-list-hub-csac-programs-workforce-pell-grant-program-fc37b32d": {
   "outcome": "not_found",
   "checked_on": "2026-12-20",
@@ -14870,10 +14894,22 @@
   "retry_after": "2027-01-03",
   "method": 2
  },
+ "scholarships-list-hub-indiana-che-aid-children-and-spouse-of-public-safety-off-2ddc7246": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "scholarships-list-hub-indiana-che-aid-earn-indiana-9777b52b": {
   "outcome": "not_found",
   "checked_on": "2026-12-20",
   "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "scholarships-list-hub-indiana-che-aid-soldiers-and-sailors-children-s-home-7c2ccb14": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "scholarships-list-hub-indiana-che-aid-tuition-and-fee-exemption-children-of-di-e80ae30f": {

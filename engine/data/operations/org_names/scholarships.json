@@ -2056,9 +2056,9 @@
    "url": "https://copernicus-stipendium.de/"
   },
   "cpasfoundation.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 771,
     "rejected": {
      "https://cpasfoundation.org/wp-content/uploads/2017/02/cpas-logo-gold.png": "small_44"
@@ -2067,8 +2067,10 @@
     "state": "crisp",
     "url": "https://cpasfoundation.org/wp-content/uploads/2017/02/CPASF-Logo-v4.jpg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Crown Prince Akihito Scholarship Foundation",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://cpasfoundation.org/"
   },
   "cpp.scholarships.ngwebsolutions.com": {
@@ -2132,9 +2134,9 @@
    "url": "https://www.cranfield.ac.uk/"
   },
   "crous-montpellier.fr": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://crous-montpellier.fr/"
   },
@@ -2154,16 +2156,18 @@
    "url": "https://compsci.appstate.edu/"
   },
   "cs.mak.ac.ug": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 192,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://cs.mak.ac.ug/icon.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Department of Computer Science",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://cs.mak.ac.ug/"
   },
   "csac.ca.gov": {
@@ -2263,28 +2267,31 @@
    "url": "https://csuchico.edu/"
   },
   "csuohio.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
-    "px": 0,
-    "source": "header_img",
-    "state": "crisp",
-    "url": "https://csuohio.edu/themes/custom/csuohio_theme/logo.svg"
+    "checked_at": "2026-12-21",
+    "rejected": {
+     "https://csuohio.edu/themes/custom/csuohio_theme/favicon.ico": "small_32"
+    },
+    "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Cleveland State University",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://csuohio.edu/"
   },
   "ctr.lu.se": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://www.ctr.lu.se/_assets/57618afcb0789ce7164b711bb01f73a5/Images/logo__default--responsive.svg"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.ctr.lu.se/"
   },
@@ -2319,10 +2326,18 @@
    "url": "https://www.cusanuswerk.de/startseite"
   },
   "cyber-t.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://cyber-t.eu/wp-content/uploads/2022/01/cyber-t.svg"
+   },
+   "name": "Cyber-t",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://cyber-t.eu/"
   },
   "cyber.cs.umass.edu": {
@@ -2341,16 +2356,18 @@
    "url": "https://cyber.cs.umass.edu/"
   },
   "cybercorps.usf.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 587,
     "source": "header_img",
     "state": "crisp",
     "url": "https://cybercorps.usf.edu/img/CREST Logo Horizontal.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "CyberCorps® USF",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://cybercorps.usf.edu/"
   },
   "cyberfellows.georgetown.edu": {
@@ -2384,16 +2401,18 @@
    "url": "https://cybermacs.eu/"
   },
   "cyberramblers.cs.luc.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "rejected": {
      "https://cyberramblers.cs.luc.edu/assets/img/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "CyberRamblers",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://cyberramblers.cs.luc.edu/"
   },
   "cybersecurity.umbc.edu": {
@@ -2427,16 +2446,21 @@
    "url": "https://cybersure-master.eu/"
   },
   "cyberus.univ-ubs.fr": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 180,
+    "rejected": {
+     "https://master-cyberus.eu/img/cyberus/logo.svg?version=5772ea99": "http_404"
+    },
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://master-cyberus.eu/apple-touch-icon.png?version=5772ea99"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Cyberus",
+   "retry_after": "2027-06-19",
+   "source": "home_ld_org",
+   "state": "named",
    "url": "https://master-cyberus.eu/"
   },
   "cyser.wsu.edu": {
@@ -2491,15 +2515,16 @@
    "url": "https://www.dal.ca/"
   },
   "dandavidprize.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 512,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://dandavidprize.org/wp-content/uploads/2023/09/cropped-Favicon.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://dandavidprize.org/"
   },
@@ -2624,35 +2649,39 @@
    "url": "https://www.dcu.ie/"
   },
   "deai.ulb.be": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://deai.ulb.be/files/cropped-DEAI_logo-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "DEAI",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
    "url": "https://deai.ulb.be/"
   },
   "dellscholars.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 1200,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://www.dellscholars.org/wp-content/uploads/2026/09/DSP-Brandmark-Full-Color.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Michael & Susan Dell Foundation",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.dellscholars.org/"
   },
   "densys.univ-lorraine.fr": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://densys.univ-lorraine.fr/"
   },
@@ -2672,16 +2701,18 @@
    "url": "https://deps.org/"
   },
   "depts.ttu.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://www.depts.ttu.edu/favicon.svg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Texas Tech University",
+   "retry_after": "2027-06-19",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.depts.ttu.edu/"
   },
   "desw.gov.in": {
@@ -2715,7 +2746,8 @@
    "url": "https://www.deutschlandstipendium.de/deutschlandstipendium/de/home/home_node.html"
   },
   "diplomatie.gouv.fr": {
-   "checked_at": "2026-12-19",
+   "fail_count": 1,
+   "last_attempt": "2026-12-21",
    "logo": {
     "checked_at": "2026-12-19",
     "rejected": {
@@ -2723,20 +2755,21 @@
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
-   "url": "https://www.diplomatie.gouv.fr/fr"
+   "retry_after": "2026-12-22",
+   "state": "fetch_failed",
+   "url": "http://www.diplomatie.gouv.fr/fr"
   },
   "discover.com": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-21",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-21",
     "px": 136,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://www.discover.com/content/dam/discover/en_us/credit-cards/card-acquisitions/grey-redesign/global/images/icons/icon-discover-logo-136-23.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-19",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.discover.com/"
   },
@@ -2754,6 +2787,67 @@
    "source": "home_title",
    "state": "named",
    "url": "https://dowstem.us/"
+  },
+  "drake.edu": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 700,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.drake.edu/media/_images/nav/about-drake_history.jpg"
+   },
+   "name": "Drake University",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.drake.edu/"
+  },
+  "ds4h.univ-cotedazur.eu": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 1930,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ds4h.univ-cotedazur.eu/uas/eur-uca-02-en/LOGO/UCA_DS4H_France2030.png"
+   },
+   "name": "DS4H",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ds4h.univ-cotedazur.eu/"
+  },
+  "dsu.edu": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 280,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://dsu.edu/_files/2023/dsu-students-beacom-280.jpg"
+   },
+   "name": "Dakota State University",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dsu.edu/"
+  },
+  "dtu.dk": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "rejected": {
+     "https://dtu.dk/apple-touch-icon.png": "http_404",
+     "https://dtu.dk/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Danmarks Tekniske Universitet",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dtu.dk/"
   },
   "durham.ac.uk": {
    "checked_at": "2026-12-19",
@@ -2804,6 +2898,84 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://eatcs.org/"
+  },
+  "ec-nantes.fr": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 468,
+    "rejected": {
+     "https://www.ec-nantes.fr/medias/photo/picto-rs-01-facebook-blanc_1488444560474-png": "small_27",
+     "https://www.ec-nantes.fr/medias/photo/picto-rs-04-instagram-blanc_1488550207647-png": "small_30"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.ec-nantes.fr/uas/ksup/LOGO/LogoECN_ZoneExclusion_siteWeb_Q.png"
+   },
+   "name": "Centrale Nantes",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ec-nantes.fr:443/english-version"
+  },
+  "eca.state.gov": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.state.gov/wp-content/uploads/2022/04/cropped-dos_seal-180x180.png"
+   },
+   "name": "United States Department of State",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.state.gov:443/bureaus-offices/under-secretary-for-public-diplomacy/bureau-of-educational-and-cultural-affairs/"
+  },
+  "ece.vt.edu": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.assets.cms.vt.edu/images/whiteVTonTransparent.svg"
+   },
+   "name": "Virginia Tech",
+   "retry_after": "2027-06-19",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ece.vt.edu/"
+  },
+  "ecsc.eu": {
+   "checked_at": "2026-12-21",
+   "logo": {
+    "checked_at": "2026-12-21",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ecsc.eu/apple-touch-icon.png"
+   },
+   "name": "ECSC",
+   "retry_after": "2027-06-19",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ecsc.eu/"
+  },
+  "ectplus.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-22",
+   "state": "fetch_failed",
+   "url": "https://ectplus.eu/"
+  },
+  "ed.ac.uk": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-21",
+   "retry_after": "2026-12-22",
+   "state": "fetch_failed",
+   "url": "https://ed.ac.uk/"
   },
   "educanada.ca": {
    "checked_at": "2026-12-18",
