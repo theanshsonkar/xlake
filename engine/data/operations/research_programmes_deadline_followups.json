@@ -719,8 +719,8 @@
  },
  "research-hcii-summer-undergraduate-research-program": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://hcii.cmu.edu/summer-research-program/application"
  },
@@ -2003,6 +2003,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-www-iiserpune-ac-in-540607": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
+  "method": 2
+ },
  "research-hub-www-iisertirupati-ac-in-5dc321": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -2137,6 +2143,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-www-med-upenn-edu-suip-698809": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-21",
+  "retry_after": "2027-01-04",
   "method": 2
  },
  "research-hub-www-med-upenn-edu-suip-index-shtml-a7a545": {
@@ -3922,8 +3934,8 @@
  },
  "research-riken-center-for-brain-science-summer-program": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://cbs.riken.jp/en/summer/apply.html"
  },
@@ -3996,8 +4008,8 @@
  },
  "research-simons-summer-research-program": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://www.stonybrook.edu/simons/apply/index.html"
  },
@@ -4085,8 +4097,8 @@
  },
  "research-stony-brook-physics-reu": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-21",
+  "retry_after": "2026-12-22",
   "method": 2,
   "url": "https://www.stonybrook.edu/commcms/physics-reu/_includes/apply.php"
  },
