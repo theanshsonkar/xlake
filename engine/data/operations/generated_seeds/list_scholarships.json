@@ -29873,6 +29873,22 @@
  },
  {
   "allowed_path_hints": [
+   "scholarship/aquatec-maxcon-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:uq",
+  "official_url": "https://scholarships.uq.edu.au/scholarship/aquatec-maxcon-scholarship",
+  "organizer": "The University of Queensland",
+  "programme_id": "scholarships-list-award-uq-aquatec-maxcon-scholarship-c9f45d60",
+  "programme_name": "Aquatec Maxcon Scholarship",
+  "region_hint": "Australia",
+  "scope": "institution_entrants",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-uq-aquatec-maxcon-scholarship-c9f45d60",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "scholarships/aspire-scholarships"
   ],
   "check_cadence": "monthly",
@@ -30013,6 +30029,22 @@
   "scope": "institution_entrants",
   "seed_origin": "award_database",
   "source_id": "scholarships-list-award-uq-business-school-master-of-business-analy-d77d8cc9",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "scholarship/cgc-civil-engineering-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:uq",
+  "official_url": "https://scholarships.uq.edu.au/scholarship/cgc-civil-engineering-scholarship",
+  "organizer": "The University of Queensland",
+  "programme_id": "scholarships-list-award-uq-cgc-civil-engineering-scholarship-854143a4",
+  "programme_name": "CGC Civil Engineering Scholarship",
+  "region_hint": "Australia",
+  "scope": "institution_entrants",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-uq-cgc-civil-engineering-scholarship-854143a4",
   "source_kind": "official"
  },
  {
@@ -30801,22 +30833,6 @@
  },
  {
   "allowed_path_hints": [
-   "scholarship/uq-excellence-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:uq",
-  "official_url": "https://scholarships.uq.edu.au/scholarship/uq-excellence-scholarship",
-  "organizer": "The University of Queensland",
-  "programme_id": "scholarships-list-award-uq-uq-excellence-scholarship-9afb994e",
-  "programme_name": "UQ Excellence Scholarship",
-  "region_hint": "Australia",
-  "scope": "institution_entrants",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-uq-uq-excellence-scholarship-9afb994e",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "scholarship/uq-faculty-international-scholarship"
   ],
   "check_cadence": "monthly",
@@ -30893,22 +30909,6 @@
   "scope": "institution_entrants",
   "seed_origin": "award_database",
   "source_id": "scholarships-list-award-uq-uq-lpdp-cooperative-scholarship-95fd1f7c",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "scholarship/uq-vice-chancellors-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:uq",
-  "official_url": "https://scholarships.uq.edu.au/scholarship/uq-vice-chancellors-scholarship",
-  "organizer": "The University of Queensland",
-  "programme_id": "scholarships-list-award-uq-uq-vice-chancellor-s-scholarship-d575eb58",
-  "programme_name": "UQ Vice-Chancellor’s Scholarship",
-  "region_hint": "Australia",
-  "scope": "institution_entrants",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-uq-uq-vice-chancellor-s-scholarship-d575eb58",
   "source_kind": "official"
  },
  {
@@ -36895,6 +36895,21 @@
   "region_hint": "US",
   "seed_origin": "programme_hub",
   "source_id": "scholarships-list-hub-indiana-che-aid-earn-indiana-9777b52b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "che/state-financial-aid/state-financial-aid-by-program/fast-track"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:indiana-che-aid",
+  "official_url": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/fast-track",
+  "organizer": "Indiana Commission for Higher Education",
+  "programme_id": "scholarships-list-hub-indiana-che-aid-fast-track-52318628",
+  "programme_name": "Fast Track",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "scholarships-list-hub-indiana-che-aid-fast-track-52318628",
   "source_kind": "official"
  },
  {

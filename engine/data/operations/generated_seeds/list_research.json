@@ -556,6 +556,21 @@
  },
  {
   "allowed_path_hints": [
+   "programs/GULF-GULFEO-14-01"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:nasem-programs",
+  "official_url": "https://www.nationalacademies.org/programs/GULF-GULFEO-14-01",
+  "organizer": "National Academies of Sciences, Engineering, and Medicine",
+  "programme_id": "research-list-hub-nasem-programs-gulf-research-program-science-policy-fel-ea467a09",
+  "programme_name": "Gulf Research Program Science Policy Fellowships",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-nasem-programs-gulf-research-program-science-policy-fel-ea467a09",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "education-training/pre-college/high-school-programs/virtual-stemm-academy.html"
   ],
   "check_cadence": "monthly",
@@ -567,6 +582,36 @@
   "region_hint": "US",
   "seed_origin": "programme_hub",
   "source_id": "research-list-hub-stjude-training-st-jude-virtual-stemm-academy-bd90ae5b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "youth-and-education-in-science/other-student-opportunities"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:usgs-students",
+  "official_url": "https://www.usgs.gov/youth-and-education-in-science/other-student-opportunities",
+  "organizer": "U.S. Geological Survey (USGS)",
+  "programme_id": "research-list-hub-usgs-students-usgs-other-student-opportunities-c7188d2d",
+  "programme_name": "USGS: Other Student Opportunities",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-usgs-students-usgs-other-student-opportunities-c7188d2d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "youth-and-education-in-science/post-doc-opportunities"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:usgs-students",
+  "official_url": "https://www.usgs.gov/youth-and-education-in-science/post-doc-opportunities",
+  "organizer": "U.S. Geological Survey (USGS)",
+  "programme_id": "research-list-hub-usgs-students-usgs-postdoc-opportunities-5735308b",
+  "programme_name": "USGS: Postdoc Opportunities",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-usgs-students-usgs-postdoc-opportunities-5735308b",
   "source_kind": "official"
  }
 ]

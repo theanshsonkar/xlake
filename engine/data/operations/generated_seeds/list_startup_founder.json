@@ -466,6 +466,36 @@
  },
  {
   "allowed_path_hints": [
+   "quadrant-i-startup-launch"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:gatech-create-x",
+  "official_url": "https://create-x.gatech.edu/quadrant-i-startup-launch",
+  "organizer": "Georgia Tech CREATE-X",
+  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-quadrant-i-startup-launch-f0d23dfc",
+  "programme_name": "CREATE-X: Quadrant-i Startup Launch",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-quadrant-i-startup-launch-f0d23dfc",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "learn/startup-lab"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:gatech-create-x",
+  "official_url": "https://create-x.gatech.edu/learn/startup-lab",
+  "organizer": "Georgia Tech CREATE-X",
+  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-lab-d2da4c6b",
+  "programme_name": "CREATE-X: Startup Lab",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-lab-d2da4c6b",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "launch/startup-launch"
   ],
   "check_cadence": "monthly",
