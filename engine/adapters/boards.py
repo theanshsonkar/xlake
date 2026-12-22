@@ -3611,6 +3611,10 @@ def _https(url) -> str:
     return text if text.startswith("https://") else ""
 
 
+# A board's own sample posts ("***DEMO JOB POST***"): the text says so in its first line.
+_SAMPLE_POST = re.compile(r"^\W*(?:demo|sample|test|example)\s+(?:job\s+)?(?:post(?:ing)?|job|listing)\b", re.I)
+
+
 def _feed_posting(platform: str, token: str, job_id, title, url, locations: List[str],
                   posted, text: str, **meta) -> Optional[Posting]:
     """One posting of a Gem, Breezy or Teamtailor feed; None without id, title or link."""
@@ -3655,7 +3659,7 @@ def _gem(token: str) -> BoardResult:
     if not isinstance(data, list):
         r.error = "unexpected_shape"
         return r
-    seen = set()
+    seen, samples = set(), 0
     for j in data:
         if not isinstance(j, dict) or j.get("id") in seen:
             continue
@@ -3664,18 +3668,24 @@ def _gem(token: str) -> BoardResult:
                   for o in j.get("offices") or [] if isinstance(o, dict)]
         first = (j.get("location") or {}).get("name")
         depts = [d.get("name") for d in j.get("departments") or [] if isinstance(d, dict)]
+        text = strip_html(j.get("content_plain") or j.get("content"))
+        if _SAMPLE_POST.match(text or ""):
+            samples += 1
+            continue
         p = _feed_posting(
             "gem", token, j.get("id"), j.get("title"), j.get("absolute_url"),
-            [_place(x) for x in ([first] if first else places)],
+            [_place(x) for x in [first] + places if x],
             j.get("first_published_at"),
-            strip_html(j.get("content_plain") or j.get("content")),
+            text,
             employment_type=jobmeta.norm_employment_type(j.get("employment_type")),
             workplace=jobmeta.norm_workplace(j.get("location_type")),
             team=depts[0] if depts else None,
         )
         if p:
             r.postings.append(p)
-    return _feed_done(r, len(seen))
+    if samples and not r.postings:
+        return r  # a whole read of a board that only holds samples: nothing here is a job
+    return _feed_done(r, len(seen) - samples)
 
 
 def _breezy_location(loc) -> str:
@@ -3714,7 +3724,8 @@ def _breezy(token: str) -> BoardResult:
         kind = j.get("type") if isinstance(j.get("type"), dict) else {}
         p = _feed_posting(
             "breezy", token, j.get("id"), j.get("name"), j.get("url"),
-            [_breezy_location(x) for x in places], j.get("published_date"),
+            [_breezy_location(x) for x in places],
+            None,  # the feed's published_date moves when an old post is published again; the page keeps the first date
             str(j.get("salary") or ""),
             employment_type=jobmeta.norm_employment_type(kind.get("name")),
             workplace="remote" if main.get("is_remote") else None,

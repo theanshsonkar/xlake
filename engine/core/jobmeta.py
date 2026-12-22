@@ -286,6 +286,9 @@ def salary_fields(lo, hi, currency, interval) -> Dict:
     return out
 
 
+_BONUS = re.compile(r"\b(?:sign(?:ing)?[\s-]*(?:on)?|referral|retention|relocation|joining)\s+(?:bonus|package|allowance|assistance|incentive)\b", re.I)
+
+
 def parse_salary_text(text: Optional[str]) -> Dict:
     """Find the first explicit currency range ('$120,000 - $150,000') in text."""
     if not text:
@@ -304,6 +307,9 @@ def parse_salary_text(text: Optional[str]) -> Dict:
         if m.group("bk") or (m.group("ak") and hi < 1000):
             hi *= 1000
         if lo > hi:
+            continue
+        # "$5,000 - $7,500 sign-on bonus" is not the pay.
+        if _BONUS.search(tail) or _BONUS.search(re.split(r"[.;\n]", text[max(0, m.start() - 40):m.start()])[-1]):
             continue
         interval = _interval_of(tail) or ("year" if lo >= 8000 else None)
         if interval == "year" and lo < 8000:

@@ -66,6 +66,15 @@ class Feeds(unittest.TestCase):
         self.assertEqual(r.coverage(), boards.read_scope.coverage(None, True))
         self.assert_nothing_personal(r)
 
+    def test_gem_every_office_and_no_sample_posts(self):
+        both = dict(GEM[0], offices=[{"name": "SF", "location": {"name": "San Francisco, United States"}},
+                                     {"name": "Austin", "location": {"name": "Austin, United States"}}])
+        demo = dict(GEM[0], id="g2", content_plain="***DEMO JOB POST*** Great role")
+        with reads((200, [both, demo], None)):
+            r = boards.list_board("gem", "acme")
+        self.assertEqual([p.locations for p in r.postings], [["San Francisco, United States", "Austin, United States"]])
+        self.assertFalse(r.truncated)
+
     def test_breezy_remote_location_and_company(self):
         with reads((200, BREEZY, None)):
             r = boards.list_board("breezy", "acme")
@@ -73,6 +82,7 @@ class Feeds(unittest.TestCase):
         self.assertEqual(p.location, "Remote, Pune, Maharashtra, India")
         self.assertEqual(p.meta["workplace"], "remote")
         self.assertEqual(p.meta["employment_type"], "full-time")
+        self.assertIsNone(p.meta.get("posted_at"))  # published_date is a re-publishing date
         self.assertEqual(p.meta["salary_min"], 40000)
         self.assertEqual(r.extra["company_display_name"], "Acme Labs")
 

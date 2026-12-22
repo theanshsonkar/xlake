@@ -944,6 +944,21 @@ def experience_facts(text: Optional[str]) -> Optional[str]:
     return " ".join(facts) or None
 
 
+# An internship text that names this many years is about someone else (a mentor, the team).
+_INTERN_YEARS_MAX = 3
+
+
+def experience_statement(text: Optional[str], internship: bool = False) -> Optional[str]:
+    """Our sentence for the years of experience a posting's text requires, else None: "The posting asks for
+    3+ years of experience." A text with several requirements (one per skill or degree) gives their span."""
+    lows = sorted({low for low, _high, _quote in experience_signals(text or "")[0] if 0 < low <= 25})
+    if not lows or (internship and lows[-1] >= _INTERN_YEARS_MAX):
+        return None
+    years = "{:g}+".format(lows[0]) if len(lows) == 1 else "{:g}+ to {:g}+".format(lows[0], lows[-1])
+    return "The posting asks for {} year{} of experience{}.".format(
+        years, "" if lows == [1.0] else "s", "" if len(lows) == 1 else ", depending on the requirement")
+
+
 # Canonical hidden reasons keep the report stable when classifier wording changes.
 HIDDEN_SENIOR = "senior"
 HIDDEN_EXPERIENCE = "experience_3plus"

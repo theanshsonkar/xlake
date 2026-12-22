@@ -23,7 +23,7 @@ from urllib.parse import urlparse
 from categories import programme_enrich
 from categories.programme_enrich import clean_location, is_placeholder
 from core.opportunity_text import numeric_date_order, quote_has_date
-from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality, work_auth
+from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, fact_quotes, filters, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality, work_auth
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -464,6 +464,8 @@ def _eligibility(row: dict, level: List[str], record_type: Optional[str] = None)
     if row.get("citizenship"):
         other.append("Citizenship: {}".format(scrub(row["citizenship"], 60)))
     other.append(work_auth.STATEMENT.get(_work_auth(row, record_type)))
+    if record_type in ("job", "internship"):
+        other.append(filters.experience_statement(row.get("description"), record_type == "internship"))
     other = [o for o in other if o]
     return {
         **_applicants(row, record_type),

@@ -1,7 +1,7 @@
 """What a posting states on the right to work: read from its text, served in our words (offline)."""
 import unittest
 
-from core import filters, work_auth
+from core import filters, jobmeta, work_auth
 from core.work_auth import NO_SPONSORSHIP, SPONSORSHIP, US_PERSONS, stated
 from pipeline import rowshape
 
@@ -51,6 +51,20 @@ class Served(unittest.TestCase):
         got = self.served("Visa sponsorship is available.")
         self.assertEqual((got["countries_mode"], got["other"]), ("unknown", work_auth.STATEMENT[SPONSORSHIP]))
         self.assertIsNone(self.served("Build things.")["other"])
+
+    def test_years_of_experience(self):
+        for text, want in (("Requirements: 3+ years of experience in Python.", "The posting asks for 3+ years of experience."),
+                           ("Requirements: at least 5 years of experience in software. 2+ years of experience with Go required.",
+                            "The posting asks for 2+ to 5+ years of experience, depending on the requirement."),
+                           ("We have built this for 10 years.", None)):
+            self.assertEqual(self.served(text)["other"], want, text)
+        self.assertIsNone(self.served("Your mentor has 5+ years of experience required for the role.", "internship")["other"])
+
+
+class Pay(unittest.TestCase):
+    def test_a_bonus_is_not_the_pay(self):
+        self.assertEqual(jobmeta.parse_salary_text("A $5,000 - $7,500 sign-on bonus. Base pay $80,000 - $100,000 per year.")["salary_min"], 80000)
+        self.assertEqual(jobmeta.parse_salary_text("Sign-on bonus: $5,000 - $7,500."), {})
 
 
 if __name__ == "__main__":
