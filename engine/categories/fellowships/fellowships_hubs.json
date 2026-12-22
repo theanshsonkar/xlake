@@ -6360,28 +6360,6 @@
     "region_hint": "US"
   },
   {
-    "source_id": "fellowship-good-food-institute-alternative-protein-research-grants",
-    "programme_id": "fellowship-good-food-institute-alternative-protein-research-grants",
-    "programme_name": "Good Food Institute Alternative Protein Research Grants",
-    "organizer": "GFI",
-    "official_url": "https://gfi.org/researchgrants/",
-    "allowed_path_hints": [
-      "researchgrants"
-    ],
-    "check_cadence": "monthly"
-  },
-  {
-    "source_id": "fellowship-quad-fellowship",
-    "programme_id": "fellowship-quad-fellowship",
-    "programme_name": "Quad Fellowship",
-    "organizer": "IIE",
-    "official_url": "https://www.quadfellowship.org/apply",
-    "allowed_path_hints": [
-      "apply"
-    ],
-    "check_cadence": "monthly"
-  },
-  {
     "source_id": "fellowship-rise-global-talent",
     "programme_id": "fellowship-rise-global-talent",
     "programme_name": "Rise Global Talent",
@@ -6402,18 +6380,6 @@
       ""
     ],
     "check_cadence": "monthly"
-  },
-  {
-    "source_id": "fellowship-coro-fellowship-in-public-affairs",
-    "programme_id": "fellowship-coro-fellowship-in-public-affairs",
-    "programme_name": "Coro Fellowship in Public Affairs",
-    "organizer": "Coro",
-    "official_url": "https://coronorcal.org/fellows-program/",
-    "allowed_path_hints": [
-      "fellows-program"
-    ],
-    "check_cadence": "monthly",
-    "region_hint": "US"
   },
   {
     "source_id": "fellowship-ccst-science-fellows",

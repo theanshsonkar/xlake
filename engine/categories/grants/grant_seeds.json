@@ -2215,18 +2215,6 @@
   "source_kind": "official"
  },
  {
-  "source_id": "grant-ibro-grants-and-funding-opportunities",
-  "programme_id": "grant-ibro-grants-and-funding-opportunities",
-  "programme_name": "IBRO Grants and Funding Opportunities",
-  "organizer": "International Brain Research Organization",
-  "official_url": "https://ibro.org/grants/",
-  "allowed_path_hints": [
-   "grants"
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official"
- },
- {
   "source_id": "grant-embo-travel-grants",
   "programme_id": "grant-embo-travel-grants",
   "programme_name": "EMBO Travel Grants",
@@ -2445,54 +2433,6 @@
   "official_url": "https://www.sovereign.tech/programs/fellowship",
   "allowed_path_hints": [
    "programs/fellowship"
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official"
- },
- {
-  "source_id": "grant-ngi-mobifree-open-call",
-  "programme_id": "grant-ngi-mobifree-open-call",
-  "programme_name": "NGI Mobifree Open Call",
-  "organizer": "NLnet",
-  "official_url": "https://nlnet.nl/mobifree/",
-  "allowed_path_hints": [
-   "mobifree"
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official"
- },
- {
-  "source_id": "grant-nlnet-ngi-fediversity",
-  "programme_id": "grant-nlnet-ngi-fediversity",
-  "programme_name": "NLnet NGI Fediversity",
-  "organizer": "NLnet",
-  "official_url": "https://nlnet.nl/fediversity/",
-  "allowed_path_hints": [
-   "fediversity"
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official"
- },
- {
-  "source_id": "grant-ngi-zero-core",
-  "programme_id": "grant-ngi-zero-core",
-  "programme_name": "NGI Zero Core",
-  "organizer": "NLnet",
-  "official_url": "https://nlnet.nl/core/",
-  "allowed_path_hints": [
-   "core"
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official"
- },
- {
-  "source_id": "grant-ngi-taler",
-  "programme_id": "grant-ngi-taler",
-  "programme_name": "NGI Taler",
-  "organizer": "NLnet",
-  "official_url": "https://nlnet.nl/taler/",
-  "allowed_path_hints": [
-   "taler"
   ],
   "check_cadence": "monthly",
   "source_kind": "official"
@@ -3200,18 +3140,6 @@
   "official_url": "https://aws.amazon.com/ai/machine-learning/trainium/research/",
   "allowed_path_hints": [
    "ai/machine-learning/trainium/research"
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official"
- },
- {
-  "source_id": "grant-boehringer-ingelheim-fonds-travel-grants",
-  "programme_id": "grant-boehringer-ingelheim-fonds-travel-grants",
-  "programme_name": "Boehringer Ingelheim Fonds Travel Grants",
-  "organizer": "BIF",
-  "official_url": "https://www.bifonds.de/fellowships-grants/travel-grants.html",
-  "allowed_path_hints": [
-   "fellowships-grants/travel-grants.html"
   ],
   "check_cadence": "monthly",
   "source_kind": "official"
