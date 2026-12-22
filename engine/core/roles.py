@@ -1121,6 +1121,11 @@ _SEVERAL_GRADES = re.compile(r"\byears?\b[^.]{0,100}(?:based|depending)\s+on\s+(
 _COURSE_LENGTH = re.compile(r"^[\s-]*(?:college|university|degree|program|course|diploma|bachelor)", re.I)
 
 
+# Years that are no minimum: a ceiling ("up to 5 years"), or what stands in for a degree.
+_CEILING = re.compile(r"\b(?:up\s+to|maximum(?:\s+of)?|no\s+more\s+than|less\s+than|fewer\s+than)\s*$", re.I)
+_IN_LIEU = re.compile(r"^[^.;•]{0,80}?\bin\s+lieu\s+of\b", re.I)
+
+
 def _requirement_lows(text: str) -> List[float]:
     """The minimums of the years a text requires (``filters.experience_signals``), without
     wishes, the lengths of courses and the parts of a larger requirement."""
@@ -1132,7 +1137,9 @@ def _requirement_lows(text: str) -> List[float]:
         at = i + len(quote)
         before = re.split(r"[.;•]\s", flat[max(0, i - 80):i])[-1]
         after = flat[at:at + 70]
-        if low > 25 or _COURSE_LENGTH.search(after):
+        if low > 25 or _COURSE_LENGTH.search(after) or (low and _CEILING.search(before)):
+            continue
+        if _IN_LIEU.search(flat[at:at + 100]):
             continue
         if _WISHED_BEFORE.search(before) or _WISHED_AFTER.search(after) or _under_wish_heading(flat[:i]):
             continue

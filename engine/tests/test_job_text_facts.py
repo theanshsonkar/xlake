@@ -124,6 +124,11 @@ class RequiredYearsTest(unittest.TestCase):
         self.assertEqual(self.level("1+ years of experience in web work PREFERRED SKILLS Go"), "entry")
         self.assertIsNone(self.level("5+ years of experience with Go (preferred). 1+ years of experience with LLMs."))
 
+    def test_a_ceiling_or_a_stand_in_for_a_degree_is_no_minimum(self):
+        self.assertIsNone(self.level("Up to 5 years of relevant experience."))
+        self.assertEqual(self.level("A bachelor's degree; or 4+ years of experience in lieu of a degree. "
+                                    "1+ years of experience with web apps."), "entry")
+
     def test_without_text_the_stored_minimum_stands(self):
         self.assertEqual(self.level(None, experience_min=6), "senior")
 
