@@ -82,7 +82,7 @@ WD_DETAIL_PER_BOARD = int(os.environ.get("LAKE_WD_DETAIL_PER_BOARD", "40"))
 DETAIL_PER_BOARD = {"workday": WD_DETAIL_PER_BOARD,
                     "phenom": int(os.environ.get("LAKE_PHENOM_DETAIL_PER_BOARD", "40")),
                     "successfactors": int(os.environ.get("LAKE_SF_DETAIL_PER_BOARD", "100")),
-                    "oracle": int(os.environ.get("LAKE_ORACLE_DETAIL_PER_BOARD", "25"))}
+                    "oracle": int(os.environ.get("LAKE_ORACLE_DETAIL_PER_BOARD", "15"))}
 
 
 def rotate_boards(entries: List[Dict], cap: int, day: int) -> List[Dict]:
