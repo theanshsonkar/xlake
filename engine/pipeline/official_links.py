@@ -14,7 +14,8 @@ categories and the jobs/internships shards share one rule and one runner:
   4. Every other active row that has an aggregator listing and no official link, or an unconfirmed
      candidate, is checked within the run's fetch cap: never-checked rows before retries, then
      stored candidate first, then nearest deadline; candidates read from the listing page; at most
-     ``PER_ROW`` candidate pages per row; robots respected.
+     ``PER_ROW`` candidate pages per row; robots respected. A hackathon page must pass
+     ``event_domains.confirm_event`` (name, own domain or organiser, hackathon cue, this edition).
   5. Fallback for hackathon rows when the listing gives no confirmed link (blocked, failed, no candidate, or its
      candidates did not confirm): the event's own domain guessed from its title, organiser and
      listing slug (``core/event_domains``). Each guessed host is resolved in DNS first (no HTTP
@@ -52,6 +53,7 @@ from core import official_link as ol
 
 DEFAULT_CAP = 60
 PER_ROW = 2
+EVENT_RULES = 2          # version of the hackathon page test; a miss under an older one is looked at again
 GUESS_PER_ROW = 2        # guessed event-domain pages fetched per row
 GUESS_DNS_CAP = 400      # DNS lookups for guessed hosts per run per shard
 DNS_TIMEOUT = 3.0
@@ -199,7 +201,11 @@ def needs_check(row: Dict) -> bool:
 
 
 def due(row: Dict, today: date) -> bool:
-    retry = str(_record(row).get("retry_after") or "")
+    record = _record(row)
+    if (event_domains.applies(row) and record.get("outcome") in ("not_confirmed", "no_candidate")
+            and record.get("rules") != EVENT_RULES):
+        return True
+    retry = str(record.get("retry_after") or "")
     return not retry or retry <= today.isoformat()
 
 
@@ -213,6 +219,8 @@ def record_outcome(row: Dict, outcome: str, checked_at: str, today: date, listin
     """Store the result. Only ``confirmed`` changes links; failures only set a retry date."""
     prev = _record(row)
     rec: Dict[str, Any] = {"outcome": outcome, "checked_at": checked_at, "listing": listing}
+    if event_domains.applies(row):
+        rec["rules"] = EVENT_RULES
     tried = [u for u in tried if u][:PER_ROW + GUESS_PER_ROW + 1]
     if tried:
         rec["tried"] = tried
@@ -376,6 +384,11 @@ def recover(rows: List[Dict], category: str = "", fetch: Optional[Callable[[str]
     return counts
 
 
+def _row_dates(row: Dict) -> List[Any]:
+    """Start, end, deadline (the order ``event_domains.states_edition`` reads)."""
+    return [row.get("start_date"), row.get("end_date"), row.get("deadline") or row.get("registration_deadline")]
+
+
 def _check_row(row: Dict, fetcher: "Fetcher", today: date, checked_at: str,
                counts: Dict[str, Any]) -> Optional[str]:
     """Check one row; returns its outcome, ``host_blocked`` when every page it needs sits on a
@@ -384,9 +397,11 @@ def _check_row(row: Dict, fetcher: "Fetcher", today: date, checked_at: str,
     title, org, org_domain = _title_org(row)
     listing = listing_url(row)
     queue: List[str] = []
-    stored = ol.clean_url(row.get("official_site"))
-    if stored and not ol.is_excluded_host(aggregators.host_of(stored)):
-        queue.append(stored)
+    for value in [row.get("official_site")] + list(row.get("official_candidates") or []):
+        stored = ol.clean_url(value)
+        if stored and not ol.is_excluded_host(aggregators.host_of(stored)) \
+                and not any(ol.same_url(stored, u) for u in queue):
+            queue.append(stored)
     listing_read = False
     listing_blocked = False
     tried: List[str] = []
@@ -421,7 +436,10 @@ def _check_row(row: Dict, fetcher: "Fetcher", today: date, checked_at: str,
         counts["candidates"] += 1
         kind, html, why = fetcher.get(url)
         if kind == "ok":
-            evidence = ol.confirm(html, title, org, url, org_domain, today)
+            if event_domains.applies(row):
+                evidence = event_domains.confirm_event(html, title, org, url, _row_dates(row), org_domain, today)
+            else:
+                evidence = ol.confirm(html, title, org, url, org_domain, today)
             if evidence:
                 record_outcome(row, "confirmed", checked_at, today, listing, evidence, tried)
                 return "confirmed"
@@ -475,7 +493,7 @@ def _check_guesses(row: Dict, title: Any, org: Any, org_domain: Any, fetcher: "F
         counts["guess_no_label"] += 1
         return None
     counts["guess_rows"] += 1
-    dates = [row.get("start_date"), row.get("end_date"), row.get("deadline") or row.get("registration_deadline")]
+    dates = _row_dates(row)
     fetched = read = 0
     for host in hosts:
         if fetched >= GUESS_PER_ROW:
