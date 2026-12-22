@@ -5181,6 +5181,42 @@
    "state": "named",
    "url": "https://i-mesc.eu/"
   },
+  "ibs.re.kr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 103,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ibs.re.kr/images/common/head_conference.png"
+   },
+   "name": "IBS",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://ibs.re.kr/eng.do"
+  },
+  "icdf.org.tw": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://icdf.org.tw/"
+  },
+  "idil.edu.umontpellier.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://edu.umontpellier.fr/wp-content/blogs.dir/1/files/2019/12/logo-um-mini-180x180.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://idil.edu.umontpellier.fr/"
+  },
   "ieee-itss.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -5241,12 +5277,199 @@
    "state": "named",
    "url": "https://www.ieee-ras.org/"
   },
+  "if-maroc.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1332,
+    "rejected": {
+     "https://if-maroc.org/wp-content/uploads/2020/11/if.png": "small_32"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://if-maroc.org/wp-content/uploads/2022/11/If_Maroc_Logo.png"
+   },
+   "name": "Institut Français Maroc",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://if-maroc.org/"
+  },
+  "ifegypte.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ifegypte.com/wp-content/uploads/2020/05/cropped-logo-180x180.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.ifegypte.com/"
+  },
+  "ifi-id.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 666,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ifi-id.com/wp-content/uploads/2022/12/IFI_New_Logo.jpg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.ifi-id.com/"
+  },
+  "ifturquie.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ifturquie.org/wp-content/uploads/2022/12/cropped-IF_Favicon-180x180.jpg"
+   },
+   "name": "Institut Français de Turquie",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ifturquie.org/"
+  },
   "illinois.edu": {
    "fail_count": 2,
    "last_attempt": "2026-12-20",
    "retry_after": "2026-12-22",
    "state": "fetch_failed",
    "url": "https://www.illinois.edu/"
+  },
+  "imagine-america.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 250,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://imagine-america.org/images/logo.png"
+   },
+   "name": "Imagine America Foundation",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://imagine-america.org/"
+  },
+  "imapp.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://imapp.eu/wp-content/uploads/2023/01/logo-imapp.svg"
+   },
+   "name": "IMAPP",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://imapp.eu/"
+  },
+  "imatec-mundus.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.imatec-mundus.eu/wp-content/uploads/2021/10/favicon-300x300.png"
+   },
+   "name": "IMATEC",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.imatec-mundus.eu/"
+  },
+  "imda.gov.sg": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://www.imda.gov.sg:443/"
+  },
+  "imete.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/60ca80_425a96e330214012a997de30d61be862%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/60ca80_425a96e330214012a997de30d61be862%7Emv2.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.imete.eu/"
+  },
+  "imfse.be": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/5cdbcb5a7a1fbd56ceb62430/1561119828266-OLPXMVO8DWCK9OSS9FU5/favicon.ico?format=100w"
+   },
+   "name": "IMFSE",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://imfse.be/"
+  },
+  "imlex.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.imlex.org/wp-content/uploads/sites/80/2020/06/imlex-logo-web-horizontal-500-300x169.png"
+   },
+   "name": "University of Eastern Finland",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.imlex.org/"
+  },
+  "implanteus.univ-avignon.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://implanteus.univ-avignon.fr/wp-content/uploads/sites/26/2021/01/cropped-218633__logo_Implanteus-1-180x180.png"
+   },
+   "name": "Implanteus Graduate School",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://implanteus.univ-avignon.fr/en/"
+  },
+  "imsoglo.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://imsoglo.eu/wp-content/uploads/2023/04/cropped-IMSOGLO_enkel-icon_transparant-01-180x180.png"
+   },
+   "name": "Imsoglo",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://imsoglo.eu/"
   },
   "imt-atlantique.fr": {
    "checked_at": "2026-12-18",
@@ -5279,6 +5502,27 @@
    "state": "no_name",
    "url": "https://www.in.gov/"
   },
+  "indonesie.campusfrance.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://www.indonesie.campusfrance.org/"
+  },
+  "infectious-diseases-one-health.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.infectious-diseases-one-health.eu/typo3conf/ext/tc_site/Resources/Public/Images/idoh/favicon.png": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.infectious-diseases-one-health.eu/"
+  },
   "inlaksfoundation.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -5297,6 +5541,198 @@
    "state": "named",
    "url": "https://inlaksfoundation.org/"
   },
+  "innovativemedicine.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/66e2d41612cdaf6489c844ca/f309aac0-501d-48f2-a702-d83cd9cf8336/favicon.ico?format=100w"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.innovativemedicine.eu/"
+  },
+  "inspireawards-dst.gov.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 256,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://inspireawards-dst.gov.in/assets/images/logo-inspire-manak.png"
+   },
+   "name": "E-Management of INSPIRE Scheme",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://inspireawards-dst.gov.in/"
+  },
+  "institutfrancais.bg": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://institutfrancais.bg/wp-content/uploads/2022/10/if-logo-sm-full2.jpg"
+   },
+   "name": "Institut français de Bulgarie",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://institutfrancais.bg/"
+  },
+  "institutfrancais.it": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.institutfrancais.it/sites/all/themes/ifit2/images/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Institut français Italia",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.institutfrancais.it"
+  },
+  "institutfrancais.ro": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://institutfrancais.ro/wp-content/themes/institutfrancais/favicon/apple-icon-180x180.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://institutfrancais.ro/"
+  },
+  "institutfrancais.rs": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 750,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "http://www.institutfrancais.rs/wp-content/uploads/IFS_FB-Avatar.jpg"
+   },
+   "name": "Francuski institut u Srbiji",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.institutfrancais.rs/"
+  },
+  "institutofrances.cl": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.institutofrances.cl/wp-content/uploads/2021/10/FaviconICF.svg"
+   },
+   "name": "Instituto Francés de Chile",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.institutofrances.cl/"
+  },
+  "intermaths.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.intermaths.eu/images/intermaths-logo.png"
+   },
+   "name": "InterMaths Network",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.intermaths.eu/"
+  },
+  "international.univ-grenoble-alpes.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://favicon-ksup.univ-grenoble-alpes.fr/ACCINT/apple-icon-180x180.png"
+   },
+   "name": "International",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://international.univ-grenoble-alpes.fr/"
+  },
+  "internationalmastercriminology.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://internationalmastercriminology.eu/wp-content/uploads/2025/02/cropped-favicon-180x180.png"
+   },
+   "name": "International Master's in Advanced Research in Criminology",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://internationalmastercriminology.eu/"
+  },
+  "iona.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.iona.edu/sites/default/files/2026-05/ancillary-images/iona-university-logo.jpg"
+   },
+   "name": "Iona University",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.iona.edu/"
+  },
+  "iot.institute.ufl.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 64,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://iot.institute.ufl.edu/wp-content/themes/ufl-main-uni-child-1.4.3/img/favicon.png"
+   },
+   "name": "Warren B. Nelms Institute",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iot.institute.ufl.edu/"
+  },
+  "ipcv.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ipcv.eu/wp-content/uploads/2025/04/cropped-Logo_IPCV_Vertical-180x180.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://ipcv.eu/"
+  },
   "irmiapp.unistra.fr": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -5310,6 +5746,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://irmiapp.unistra.fr/"
+  },
+  "isaca.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.air.inc/1a756b49-4dd6-4569-a7a3-ba77189b527c"
+   },
+   "name": "ISACA",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.isaca.org/"
   },
   "isae-supaero.fr": {
    "checked_at": "2026-12-19",
@@ -5332,6 +5783,36 @@
    "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://isdb.org/"
+  },
+  "islandsmaster.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://islandsmaster.eu/wp-content/uploads/2022/02/cropped-base_icon_white_background-180x180.png"
+   },
+   "name": "ISLANDS MSc",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://islandsmaster.eu/"
+  },
+  "issf-master.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://issf-master.eu/uas/ISSF/NOM_PROPRIETE_LOGO_INTERIEUR/LOGO-COULEURS.svg"
+   },
+   "name": "ISSF",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://issf-master.eu/"
   },
   "jackierobinson.org": {
    "checked_at": "2026-12-19",
