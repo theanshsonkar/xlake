@@ -20,6 +20,12 @@ class Ended(unittest.TestCase):
             self.assertEqual(ot.detect_applicant_windows(text, TODAY), [], over)
             self.assertEqual(ot._lexical_status(text, TODAY)[0], "closed", over)
 
+    def test_a_programme_on_hiatus_is_not_rolling(self):
+        text = ("The MOSS program is on indefinite hiatus and is not currently accepting applications. "
+                "MOSS applications are accepted on a rolling basis and are reviewed monthly by an expert selection panel.")
+        self.assertEqual(ot.classify_status(text, [], TODAY, True, "https://example.org/apply"), "closed")
+        self.assertIsNone(ot.ended_quote("Our newsletter is on hiatus. The grant is open."))
+
     def test_one_closed_round_does_not_end_the_programme(self):
         text = "It is no longer possible to submit for the 2026 round. Application deadline: 3 March 2027."
         self.assertEqual([w["end"] for w in ot.detect_applicant_windows(text, TODAY)], [date(2027, 3, 3)])

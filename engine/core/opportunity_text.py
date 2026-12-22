@@ -161,7 +161,8 @@ _CLOSED_PATTERNS = (
 # The programme itself is over ("The final call of X closed on October 1st 2024", "No more new applications are
 # sought for this fund"). A date elsewhere on such a page (a site-wide "Next deadline" banner) is another programme's.
 _ENDED_PATTERN = re.compile(
-    r"\bfinal\s+(?:open\s+)?call\b[^.]{0,60}?\b(?:has\s+)?closed\b"
+    r"\b(?:program(?:me)?|fund|award|fellowship|grant|scholarship)s?\s+(?:is|are|remains?)\s+(?:currently\s+|now\s+)?on\s+(?:an?\s+)?(?:indefinite\s+)?hiatus\b"
+    r"|\bfinal\s+(?:open\s+)?call\b[^.]{0,60}?\b(?:has\s+)?closed\b"
     r"|\bno\s+(?:more\s+)?(?:new\s+)?app?lications\s+are\s+(?:being\s+)?(?:sought|accepted)\s+for\s+this\b"
     r"|\bno\s+longer\s+possible\s+to\s+submit\s+new\s+(?:projects|proposals|applications)\b", re.I)
 
@@ -986,6 +987,8 @@ def _open_now(text: str) -> bool:
 
 def classify_status(text: str, windows: List[Dict], today: date, formal_programme: bool, application_url: Optional[str]) -> str:
     """Classify a page without making vague dates actionable."""
+    if ended_quote(text):
+        return "closed"  # before the rolling rule: an old "accepted on a rolling basis" may still stand on the page
     if formal_programme and application_url and states_rolling(text):
         return "rolling"
     for window in windows:
