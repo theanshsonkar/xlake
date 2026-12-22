@@ -108,7 +108,7 @@ def is_fragment(quote: Optional[str]) -> bool:
     first = q.lstrip("\"'“(•·*-– ")[:1]
     if not first or not (first.isupper() or first.isdigit() or first in "$₹€£¥"):
         return True
-    if q.endswith("?") or _BAD_END.search(q):
+    if q.rstrip(" .").endswith("?") or _BAD_END.search(q):
         return True
     words = q.rstrip(".!? ").split()
     if not words or words[-1].casefold().strip("\"'”)") in _DANGLING:
@@ -262,7 +262,7 @@ def eligibility_quote(text: Optional[str]) -> Optional[str]:
 # --------------------------------------------------------------------------- #
 # Funding
 # --------------------------------------------------------------------------- #
-_CURRENCY = r"(?:[$₹€£¥]|(?:US|CA|C|A|AU|NZ|S|HK)\$|Rs\.?|INR|USD|EUR|GBP|CAD|AUD|CHF|SGD|NZD|JPY|CNY|SEK|NOK|DKK|HKD|KRW|ZAR)"
+_CURRENCY = r"(?:[$₹€£¥]|(?:US|CA|C|A|AU|NZ|S|HK)\$|(?<![A-Za-z])Rs\.?|INR|USD|EUR|GBP|CAD|AUD|CHF|SGD|NZD|JPY|CNY|SEK|NOK|DKK|HKD|KRW|ZAR)"
 _NUMBER = r"\d[\d,]*(?:\.\d+)?"
 _AMOUNT = re.compile(
     r"(?:" + _CURRENCY + r"\s?" + _NUMBER + r"(?:\s?(?:k|K|lakhs?|lacs?|thousand|million|M|crores?|billion|bn)\b)?"

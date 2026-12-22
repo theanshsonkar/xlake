@@ -2,10 +2,10 @@
 import unittest
 from datetime import date, datetime, timezone
 
-from categories import programme_core
+from categories import programme_core, programme_enrich as enrich
 from categories.scholarships.scholarships import SCHOLARSHIP_CONFIG
 from core import evidence_page, fact_quotes, levels, main_content
-from core.opportunity_text import _lexical_status, detect_applicant_windows, ended_quote
+from core.opportunity_text import _lexical_status, classify_status, detect_applicant_windows, ended_quote
 
 TODAY = date(2026, 12, 22)
 BODY = "<h1>Fellowship A</h1><p>" + "About this fellowship and its research. " * 15 + "</p>"
@@ -94,6 +94,34 @@ class AcceptedWording(unittest.TestCase):
                 ("We are now accepting applications for the 2027 cycle until January 14, 2027.", ("2027-01-14", "2027-01-14"))):
             got = detect_applicant_windows(text, TODAY)
             self.assertEqual([(w["start"].isoformat(), w["end"].isoformat()) for w in got], [want], text)
+
+
+class YearsAndOrder(unittest.TestCase):
+    def test_an_opening_after_its_close_is_the_year_before(self):
+        (w,) = detect_applicant_windows("Applications open November 16- January 13. 2027 Program Dates: June 7 - August 13.", TODAY)
+        self.assertEqual((w["start"].isoformat(), w["end"].isoformat()), ("2026-11-16", "2027-01-13"))
+
+    def test_the_same_day_with_a_stated_year_wins(self):
+        got = detect_applicant_windows("2027 Cohort Deadline: November 6.\nNovember 6, 2026: Application deadline.", TODAY)
+        self.assertEqual({w["end"].isoformat() for w in got}, {"2026-11-06"})
+
+    def test_a_stated_opening_day_beats_an_apply_button(self):
+        text = "Applications are now open. Applications open: 1 June 2027. Closing date: 1 September 2027."
+        windows = [w for w in detect_applicant_windows(text, TODAY) if w["end"] == date(2027, 9, 1)]
+        self.assertEqual(classify_status(text, windows, TODAY, True, None), "opening_soon")
+
+
+class Amounts(unittest.TestCase):
+    def test_a_percentage_is_no_amount(self):
+        self.assertIsNone(enrich.extract_funding("The school offers 100% tuition coverage for our graduate students.")[0])
+        self.assertEqual(enrich.extract_funding("A stipend of Rs 12,500 per month.")[0], "₹12,500 stipend per month")
+
+
+class LevelOfTheName(unittest.TestCase):
+    def test_the_name_wins_over_an_earlier_degree(self):
+        text = "TWAS Postdoctoral Fellowship Programme. If your education was in English, please state which, e.g. BSc or MSc degrees."
+        self.assertEqual(levels.page_levels(text, "TWAS Postdoctoral Fellowship Programme")[0], ["postdoc"])
+        self.assertEqual(levels.of_name("REU Site: Physics"), ["undergraduate"])
 
 
 class FactBoxes(unittest.TestCase):

@@ -436,8 +436,9 @@ _CURRENCY = {
 _NUM = r"\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?"
 _MULT = r"million|thousand|lakhs?|lacs?|crores?|[kKmM](?![a-z])"
 _AMOUNT = re.compile(
-    r"(?P<pre>US\$|USD|C\$|A\$|CAD|AUD|CHF|EUR|GBP|INR|Rs\.?|[$€£₹])\s?"
-    r"(?P<num>" + _NUM + r")\s?(?P<mult>" + _MULT + r")?"
+    # never the "rs" of "offers 100% tuition", never a percentage
+    r"(?<![A-Za-z])(?P<pre>US\$|USD|C\$|A\$|CAD|AUD|CHF|EUR|GBP|INR|Rs\.?|[$€£₹])\s?"
+    r"(?P<num>" + _NUM + r")(?!\d|[.,]\d|\s?%)\s?(?P<mult>" + _MULT + r")?"
     r"|(?P<num2>\d{1,3}(?:,\d{2,3})+|\d{3,})\s?(?P<post>USD|EUR|GBP|CHF|INR|euros?|US dollars)\b", re.I)
 # "... - Rs. 20,000" / "to 2 lakh" right after an amount: the upper end of a range.
 _RANGE_TAIL = re.compile(

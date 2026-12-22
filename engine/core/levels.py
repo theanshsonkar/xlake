@@ -285,6 +285,7 @@ def statement(text: Optional[str]) -> Tuple[List[str], Optional[str]]:
 # "Erasmus Mundus Joint Master", "Postdoctoral Fellowship", "Early Careers Internship Program".
 _NAME_EXTRA = {
     HIGH_SCHOOL: [re.compile(r"\bhigh[- ]school\b", _I)],
+    UNDERGRAD: [re.compile(r"\bREUs?\b")],  # Research Experiences for Undergraduates
     GRAD: [re.compile(r"\bgraduate\s+(?:research\s+|student\s+)?(?:fellowships?|scholarships?|studentships?|awards?)\b", _I),
            re.compile(r"\b(?:joint\s+)?masters?\b(?!\s*-?\s*class)(?!card)", _I)],
     PHD: [re.compile(r"\bdoctoral\b(?!\s+fellowship\s+for\s+postdoc)", _I)],
@@ -292,7 +293,7 @@ _NAME_EXTRA = {
 }
 # A programme noun: the name is a programme's title, not a sentence.
 _PROGRAMME_NOUN = re.compile(r"\b(?:fellowships?|scholarships?|studentships?|bursar(?:y|ies)|awards?|grants?|internships?|"
-                             r"programmes?|programs?|schemes?|research|school|institute|academy|prize)\b", _I)
+                             r"programmes?|programs?|schemes?|REU|research|school|institute|academy|prize)\b", _I)
 
 
 def of_name(name: Optional[str]) -> List[str]:
@@ -341,18 +342,27 @@ def boxed(text: Optional[str]) -> Tuple[List[str], Optional[str]]:
     return list(levels), quote
 
 
+# The NSF programme's own full name, on the page of one of its sites.
+_REU = re.compile(r"\bResearch\s+Experiences?\s+for\s+Undergraduates?\b(?:\s+\(REU\))?", _I)
+
+
 def page_levels(text: Optional[str], name: Optional[str] = None) -> Tuple[List[str], Optional[str]]:
     """The page's level-of-study box, else ``statement(text)``; with none, the levels the programme's name
     states when the page writes that name out (the name as written is the quote)."""
     box, box_quote = boxed(text)
     levels, quote = statement(text)
+    named_quote = name_quote(text, name)
+    in_name = of_name(named_quote)
+    if in_name and levels and not set(in_name) & set(levels):
+        return in_name, named_quote  # a "Postdoctoral Fellowship" whose text asks about an earlier BSc
     if box and not (_BOX_RESEARCH.search(box_quote) and levels and set(levels) < set(box)):
         return box, box_quote  # "postgraduate research" is less exact than "open to PhD candidates"
     if levels:
         return levels, quote
-    quote = name_quote(text, name)
-    levels = of_name(quote)
-    return (levels, quote) if levels else ([], None)
+    if in_name:
+        return in_name, named_quote
+    reu = _REU.search(fact_quotes.normalise(text))
+    return ([UNDERGRAD], reu.group(0)) if reu else ([], None)
 
 
 def is_sentence(text: Optional[str]) -> bool:

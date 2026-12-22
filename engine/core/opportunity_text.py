@@ -821,6 +821,26 @@ def _labels_a_close(cue: Optional[str], before: str) -> bool:
     return (cue or "").strip().casefold() != "by" or bool(_CLOSE_ACTION.search(before))
 
 
+def _in_order(window: Dict) -> Dict:
+    """A window that would open after it closes ("November 16 - January 13. 2027 Program Dates"): the yearless
+    opening is the year before."""
+    start, end = window["start"], window["end"]
+    if start > end and (start - end).days < 366 and (start.month, start.day) != (2, 29):
+        return dict(window, start=start.replace(year=start.year - 1))
+    return window
+
+
+def _stated_year_wins(windows: List[Dict]) -> List[Dict]:
+    """Without the windows whose year is only guessed from nearby text when the page states the same day
+    with another year ("2027 Cohort Deadline: November 6." above "November 6, 2026: Application deadline")."""
+    stated = {}
+    for w in windows:
+        if re.search(r"\b20\d{2}\b", str(w.get("date_quote") or "")):
+            stated.setdefault((w["end"].month, w["end"].day), set()).add(w["end"].year)
+    return [w for w in windows if re.search(r"\b20\d{2}\b", str(w.get("date_quote") or ""))
+            or w["end"].year in stated.get((w["end"].month, w["end"].day), {w["end"].year})]
+
+
 def detect_applicant_windows(text: str, today: Optional[date] = None,
                              page_year: Optional[int] = None, order: str = MONTH_FIRST) -> List[Dict]:
     """Find dated applicant windows while rejecting organizer/mentor dates.
@@ -1027,6 +1047,9 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
         unique[(candidate["start"], candidate["end"], candidate["quote"])] = candidate
     windows = [w for w in unique.values() if not _year_period(w)
                and (w["end"] not in boxed or " / " in str(w.get("date_quote")))]  # the box states both its dates
+    windows = _stated_year_wins(windows)
+    if page_year is None:  # a caller trying out a page's year (core.date_rejudge) must see that year fail
+        windows = [_in_order(w) for w in windows]
     # An opening date is never a close: windows that have one come first.
     return [w for w in windows if not w.get("opening_only")] + [w for w in windows if w.get("opening_only")]
 
@@ -1100,6 +1123,8 @@ def classify_status(text: str, windows: List[Dict], today: date, formal_programm
             return "closed"
         if opening <= today <= closing:
             return "open"
+        if window.get("opening_paired") and opening > today:
+            return "opening_soon"  # the page states the day it opens: an "Apply now" button does not open it earlier
         if opening > today and window.get("exact"):
             if window.get("deadline_cue") and _open_now(text):
                 return "open"
