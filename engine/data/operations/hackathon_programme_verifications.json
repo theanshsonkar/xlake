@@ -2877,5 +2877,110 @@
     "url": "https://hack-nation.ai/"
    }
   }
+ },
+ {
+  "programme_id": "hackathon-mchacks-14",
+  "verified_at": "2026-12-22T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-05",
+  "official_url": "https://mchacks.ca/",
+  "title": "McHacks 14",
+  "organizer": "McHacks",
+  "programme_status": "upcoming",
+  "summary": "In-person student hackathon at McGill University in Montreal.",
+  "start_date": "2027-01-16",
+  "end_date": "2027-01-17",
+  "region": "Canada",
+  "mode": "in_person",
+  "official_evidence": {
+   "status": {
+    "quote": "McHacks 14 will take place on January 16-17, 2027",
+    "url": "https://mchacks.ca/"
+   },
+   "program_dates": {
+    "quote": "January 16-17, 2027",
+    "url": "https://mchacks.ca/"
+   }
+  }
+ },
+ {
+  "programme_id": "hackathon-unihack-2027",
+  "verified_at": "2026-12-22T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-05",
+  "official_url": "https://www.unihack.net/",
+  "title": "UNIHACK 2027",
+  "organizer": "UNIHACK",
+  "programme_status": "open",
+  "summary": "Student hackathon for Australia and New Zealand.",
+  "start_date": "2027-03-12",
+  "end_date": "2027-03-14",
+  "region": "Australia",
+  "mode": "in_person",
+  "official_evidence": {
+   "status": {
+    "quote": "Register Now",
+    "url": "https://www.unihack.net/"
+   },
+   "program_dates": {
+    "quote": "March 12-14, 2027",
+    "url": "https://www.unihack.net/"
+   }
+  }
+ },
+ {
+  "programme_id": "hackathon-wildhacks-2027",
+  "verified_at": "2026-12-22T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-05",
+  "official_url": "https://www.wildhacks.net/",
+  "title": "WildHacks 2027",
+  "organizer": "WildHacks",
+  "programme_status": "open",
+  "summary": "Student hackathon at Northwestern University in Evanston.",
+  "start_date": "2027-01-16",
+  "end_date": "2027-01-16",
+  "region": "US",
+  "mode": "in_person",
+  "official_evidence": {
+   "status": {
+    "quote": "Registration will close on January 3, 2027",
+    "url": "https://www.wildhacks.net/"
+   },
+   "program_dates": {
+    "quote": "Jan 16, 2027",
+    "url": "https://www.wildhacks.net/"
+   },
+   "deadline": {
+    "quote": "Registration will close on January 3, 2027",
+    "url": "https://www.wildhacks.net/"
+   }
+  },
+  "deadline": "2027-01-03"
+ },
+ {
+  "programme_id": "hackathon-hacher413-2027",
+  "verified_at": "2026-12-22T00:00:00Z",
+  "verified_by": "manual",
+  "recheck_after": "2027-01-05",
+  "official_url": "https://www.hackher413.com/",
+  "title": "Hack(H)er413 2027",
+  "organizer": "UMass Amherst College of Information and Computer Sciences",
+  "programme_status": "upcoming",
+  "summary": "Beginner-friendly collegiate hackathon at UMass Amherst, open to all.",
+  "start_date": "2027-02-27",
+  "end_date": "2027-02-28",
+  "region": "US",
+  "mode": "in_person",
+  "official_evidence": {
+   "status": {
+    "quote": "Applications open soon",
+    "url": "https://www.hackher413.com/"
+   },
+   "program_dates": {
+    "quote": "February 27-28, 2027",
+    "url": "https://www.hackher413.com/"
+   }
+  }
  }
 ]

@@ -65,6 +65,8 @@ AGGREGATOR_HOSTS: Tuple[str, ...] = (
     "fatomei.com", "studentawardsearch.com", "collegeview.com", "college-scholarships.com", "princetonreview.com",
     "collegeeducated.com", "globalscholarships.com", "accessscholarships.com", "scholarshipsandgrants.us",
     "campusreel.org",
+    # degree-guide and study-directory sites whose pages list other organisers' awards
+    "computerscience.org", "edumed.org", "studentum.fi", "ogrants.org",
     # a third-party directory of Chinese Government Scholarship posts, not the China Scholarship Council (csc.edu.cn)
     "chinesescholarshipcouncil.com",
     # EU cascade-funding and open-call platforms (a call listed only here has no organiser page of its own)
