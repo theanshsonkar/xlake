@@ -289135,5 +289135,352 @@
   "result": "failed",
   "state": "failed",
   "reason": "http_403"
+ },
+ {
+  "source_id": "grant-youngarts",
+  "programme_id": "grant-youngarts",
+  "official_url": "https://youngarts.org/apply",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "application": {
+    "quote": "How to Apply",
+    "url": "https://youngarts.org/apply/"
+   },
+   "application_url": {
+    "quote": "How to Apply",
+    "url": "https://youngarts.org/apply/"
+   },
+   "opening_date": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "deadline": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "funding": {
+    "quote": "All YoungArts award winners receive cash prizes between $250 and $10,000.",
+    "url": "https://youngarts.org/apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Artists ages 15\u201318, or grades 10\u201312, are encouraged to apply to our national competition in the discipline of their choice.",
+    "url": "https://youngarts.org/competition/email-signup/?wpf3748_11=website_menu"
+   },
+   "level": {
+    "quote": "Artists ages 15\u201318, or grades 10\u201312, are encouraged to apply to our national competition in the discipline of their choice.",
+    "url": "https://youngarts.org/apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "programme_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "official_url": "https://funding.nationalgeographic.org/s/fundingopportunity/119Hr000000byRrIAI/understanding-ecosystem-dynamics-ecology-of-the-okavango-river-basin",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-moore-foundation",
+  "programme_id": "grant-moore-foundation",
+  "official_url": "https://www.moore.org/grants/grant-opportunities",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-macarthur",
+  "programme_id": "grant-macarthur",
+  "official_url": "https://www.macfound.org/grants",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "grant-usaid-dev",
+  "programme_id": "grant-usaid-dev",
+  "official_url": "https://www.usaid.gov/div",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-csiro-kick",
+  "programme_id": "grant-csiro-kick",
+  "official_url": "https://www.csiro.au/en/work-with-us/funding-programs",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-serb-grants",
+  "programme_id": "grant-serb-grants",
+  "official_url": "https://serb.gov.in/",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "grant-isro-respond-programme",
+  "programme_id": "grant-isro-respond-programme",
+  "official_url": "https://www.isro.gov.in/RESPOND.html",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-floss-fund",
+  "programme_id": "grant-floss-fund",
+  "official_url": "https://floss.fund/",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   },
+   "deadline": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wenner-gren-dissertation",
+  "programme_id": "grant-wenner-gren-dissertation",
+  "official_url": "https://wennergren.org/program/dissertation-fieldwork-grant/",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-manifund",
+  "programme_id": "grant-manifund",
+  "official_url": "https://manifund.org/about",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "grant-aps-travel-grants",
+  "programme_id": "grant-aps-travel-grants",
+  "official_url": "https://www.aps.org/funding-recognition/travel-grants",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-agu-org-honors-fmstg-e5744c",
+  "programme_id": "grants-hub-www-agu-org-honors-fmstg-e5744c",
+  "official_url": "https://www.agu.org/honors/fmstg",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-aps-org-funding-recognition-grant-45d0eb",
+  "programme_id": "grants-hub-www-aps-org-funding-recognition-grant-45d0eb",
+  "official_url": "https://www.aps.org/funding-recognition/grant/innovation-fund",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-cisco-com-c-en-9d3093",
+  "programme_id": "grants-hub-www-cisco-com-c-en-9d3093",
+  "official_url": "https://www.cisco.com/c/en/us/about/csr/community/nonprofits/product-grant-program.html",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: too_many_redirects"
+ },
+ {
+  "source_id": "hub-grants-cohere-com-research-grants-48add1",
+  "programme_id": "grants-hub-cohere-com-research-grants-48add1",
+  "official_url": "https://cohere.com/research/grants",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+  "programme_id": "grants-hub-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+  "official_url": "https://www.conservationleadershipprogramme.org/awards-opportunities/team-awards/future-conservationist-award",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-grants-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+  "programme_id": "grants-hub-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+  "official_url": "https://www.forwomeninscience.com/authority/international-awards",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+  "official_url": "https://gradient.ai/research-grant",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "source_id": "hub-grants-handshake-org-9006fd",
+  "programme_id": "grants-hub-handshake-org-9006fd",
+  "official_url": "https://handshake.org/",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+  "programme_id": "grants-hub-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+  "official_url": "https://www.isf.org.il/Files/GuidelinesPersonalGrant_En_3111_2.pdf",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-mla-org-resources-career-a722fa",
+  "programme_id": "grants-hub-www-mla-org-resources-career-a722fa",
+  "official_url": "https://www.mla.org/Resources/Career/MLA-Grants-and-Awards/Humanities-Innovation-Grants-Workforce-Equity",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+  "programme_id": "grants-hub-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+  "official_url": "https://www.nhmrc.gov.au/funding/find-funding/investigator-grants",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+  "official_url": "https://research.cisco.com/open-rfps",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "hub-grants-www-sony-com-en-sonyinfo-6e25ff",
+  "programme_id": "grants-hub-www-sony-com-en-sonyinfo-6e25ff",
+  "official_url": "https://www.sony.com/en/SonyInfo/research-award-program",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-tech-alibabagroup-com-6d423d",
+  "programme_id": "grants-hub-tech-alibabagroup-com-6d423d",
+  "official_url": "https://tech.alibabagroup.com/",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+  "official_url": "https://www.top10vpn.com/research-grant",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-wennergren-org-program-post-phd-research-grant-3fca38",
+  "programme_id": "grants-hub-wennergren-org-program-post-phd-research-grant-3fca38",
+  "official_url": "https://wennergren.org/program/post-phd-research-grant",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-grants-fil-org-06e011",
+  "programme_id": "grants-bench-fil-org-06e011",
+  "official_url": "https://fil.org/grants",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
+ },
+ {
+  "source_id": "bench-grants-www-surgeahead-com-9c566d",
+  "programme_id": "grants-bench-www-surgeahead-com-9c566d",
+  "official_url": "https://www.surgeahead.com/",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "programme_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "official_url": "https://eit-hei.eu/funding-support/funding-opportunities/open-calls/call-for-proposals-2026/",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "programme_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "official_url": "https://cipher-eu.com/open-call-1/",
+  "checked_at": "2026-12-22T05:00:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
  }
 ]

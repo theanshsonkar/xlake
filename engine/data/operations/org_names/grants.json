@@ -360,6 +360,20 @@
    "state": "named",
    "url": "https://www.berlinale.de/en/home.html"
   },
+  "biochemistry.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 142,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.biochemistry.org/assets/colour-logo.png?rmode=pad&width=142"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.biochemistry.org/"
+  },
   "bioeconomygiants.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -467,6 +481,24 @@
    "state": "no_name",
    "url": "https://www.canada.ca/"
   },
+  "carnegie-edfund.scot": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1546,
+    "rejected": {
+     "https://carnegie-edfund.scot/": "type"
+    },
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://carnegie-edfund.scot/wp-content/uploads/2026/03/cropped-carnegie-education-fund-logo.png"
+   },
+   "name": "Carnegie Education Fund",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://carnegie-edfund.scot/"
+  },
   "catapultfilmfund.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -573,6 +605,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://cop-pilot.eu/"
+  },
+  "cost.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cost.eu/themes/janes/assets/images/apple-touch-icon.png"
+   },
+   "name": "COST",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cost.eu/"
   },
   "csiro.au": {
    "fail_count": 2,
@@ -1679,6 +1726,20 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://metamaskgrants.org/"
+  },
+  "microbiologysociety.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://microbiologysociety.org/assets/img/favicon/apple-icon.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://microbiologysociety.org/"
   },
   "moore.org": {
    "fail_count": 3,
@@ -2792,6 +2853,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://unitary.foundation/"
+  },
+  "unltd.org.uk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://unltd.org.uk/unltd-icon.svg"
+   },
+   "name": "UnLtd",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://unltd.org.uk/"
   },
   "us.fulbrightonline.org": {
    "fail_count": 1,
