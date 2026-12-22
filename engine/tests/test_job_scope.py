@@ -30,7 +30,8 @@ class ConfigTest(unittest.TestCase):
 
     def test_missing_file_is_off_and_bad_values_fail(self):
         self.assertEqual(job_scope.load("/nonexistent.json"), job_scope.OFF)
-        for bad in ({"levels": ["entry"]}, {"levels": "senior"}, {"new_rows_per_day": -1}, {"new_rows_per_day": "5"}):
+        for bad in ({"levels": ["entry"]}, {"levels": "senior"}, {"new_rows_per_day": -1}, {"new_rows_per_day": "5"},
+                    {"families": ["sales"]}, {"families": []}, {"families": "security"}):
             with self.assertRaises(job_scope.ConfigError, msg=bad):
                 job_scope.parse(bad)
 
@@ -41,6 +42,15 @@ class ServingTest(unittest.TestCase):
                   job("Software Engineer", stage_resolved="senior", experience_min=6)):
             self.assertFalse(ps.is_serving(r), r["title"])
         self.assertTrue(ps.is_serving(job("Software Engineer II")))  # mid rows served before stay served
+
+    def test_families_narrow_the_rollout_only(self):
+        some = job_scope.parse({"levels": ["senior"], "new_rows_per_day": 5, "families": ["sde_general", "security"]})
+        with job_scope.using(some):
+            self.assertTrue(ps.is_serving(job("Senior Software Engineer")))
+            self.assertFalse(ps.is_serving(job("Senior Mechanical Engineer")))
+            self.assertTrue(ps.is_serving(job("Mechanical Engineer I")))  # early-career jobs keep every tech family
+        with job_scope.using(ON):
+            self.assertTrue(ps.is_serving(job("Senior Mechanical Engineer")))
 
     def test_on_serves_named_tech_titles_with_their_level(self):
         with job_scope.using(ON):

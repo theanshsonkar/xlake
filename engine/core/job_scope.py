@@ -6,6 +6,8 @@
 ``levels``: the levels (``core.roles.LEVELS``, mid and above) a job that is otherwise withheld
 as senior may be served with. Empty: none is, and the sweep keeps no senior title. Intern and
 entry jobs, internships and programmes never depend on this setting.
+``families`` (optional): the tech families (``core.roles.TECH_FAMILIES``) such a job may be in; left
+out, all of them. It narrows the jobs above only: early-career jobs keep every tech family.
 ``new_rows_per_day``: most such jobs newly added to the serving DB per UTC day, over all sweep
 legs (``pipeline.sync_d1``). It only delays inserts: it never removes, retires or closes a row.
 
@@ -35,6 +37,7 @@ _OTHER_WORK = re.compile(r"\b(?:pre[\s-]?sales|operator|construction|business\s+
 class Rollout(NamedTuple):
     levels: FrozenSet[str] = frozenset()
     new_rows_per_day: int = 0
+    families: FrozenSet[str] = roles.TECH_FAMILIES
 
 
 OFF = Rollout()
@@ -50,9 +53,12 @@ def parse(data: dict) -> Rollout:
     per_day = data.get("new_rows_per_day", 0)
     if not isinstance(levels, list) or set(levels) - set(ALLOWED):
         raise ConfigError("job_levels: levels must be a list out of %s, got %r" % (", ".join(ALLOWED), levels))
+    families = data.get("families", sorted(roles.TECH_FAMILIES))
+    if not isinstance(families, list) or not families or set(families) - roles.TECH_FAMILIES:
+        raise ConfigError("job_levels: families must be a list of tech families, got %r" % (families,))
     if not isinstance(per_day, int) or isinstance(per_day, bool) or per_day < 0:
         raise ConfigError("job_levels: new_rows_per_day must be a whole number >= 0, got %r" % per_day)
-    return Rollout(frozenset(levels), per_day)
+    return Rollout(frozenset(levels), per_day, frozenset(families))
 
 
 def load(path: str = CONFIG_FILE) -> Rollout:
@@ -83,7 +89,7 @@ def using(rollout: Rollout) -> Iterator[Rollout]:
 
 
 def _served(title: str, level: Optional[str]) -> bool:
-    return (level in current().levels and roles.named_family(title) in roles.TECH_FAMILIES
+    return (level in current().levels and roles.named_family(title) in current().families
             and not _OTHER_WORK.search(title))
 
 
