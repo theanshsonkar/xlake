@@ -339,7 +339,9 @@ jobs:
           # Daily D1 write budgets per leg, in REAL rows written (as D1 reports them, indexes and
           # FTS included; sync_d1 stops a pool before a chunk would cross it).
           # B = jobs DB, BI = internships DB (separate, so internships never wait on jobs).
-          # Legs sum to 39,500 + 23,800 = 63,300 a day (jobs + 8,000 on 2026-12-22, for the job-level rollout, core/job_scope). The jobs budget follows the unserved
+          # Legs sum to 51,000 + 15,300 = 66,300 a day: 198,900 on Turso (x 3), under the 220,000 that jobs may use
+          # (core/write_ledger keeps 80,000 of the 300,000 for programmes). Each leg's share follows what its last dry
+          # run planned (2026-12-22); the D1 sum below is history. Earlier, the jobs budget followed the unserved
           # backlog: on 2026-12-13 Workday held 76k current rows with 7k served, while Ashby,
           # Workable and Greenhouse were nearly all served (their daily churn is ~1-2k writes). Other syncs: categories 6 x 3,000 + open-source
           # 12,000 + hackathons 4 x 1,000 = 34,000; crawl pages 4 x ~2,000 = 8,000. Total ~94k of the
@@ -348,9 +350,9 @@ jobs:
           # (core/write_ledger, table write_ledger in xlake-community): a late or re-dispatched
           # run the same UTC day gets only the remainder, and every sync stops at 95k/day in all.
           case "$P" in
-            workday) B=15000; BI=14000 ;; workable) B=4500; BI=1000 ;; greenhouse) B=5500; BI=2500 ;;
-            internships) B=500; BI=2000 ;; keka) B=2000; BI=500 ;; other) B=2500; BI=500 ;;
-            ashby) B=5000; BI=2000 ;; lever) B=2000; BI=800 ;; careersite) B=2500; BI=500 ;; *) B=1000; BI=300 ;;
+            workday) B=15000; BI=5000 ;; workable) B=6000; BI=1000 ;; greenhouse) B=9000; BI=2500 ;;
+            internships) B=500; BI=2000 ;; keka) B=2000; BI=500 ;; other) B=6000; BI=1000 ;;
+            ashby) B=7500; BI=2000 ;; lever) B=2000; BI=800 ;; careersite) B=3000; BI=500 ;; *) B=1000; BI=300 ;;
           esac
           [ -n "$D1_MAX_WRITES" ] && B="$D1_MAX_WRITES"
           [ -n "$D1_MAX_INTERNSHIP_WRITES" ] && BI="$D1_MAX_INTERNSHIP_WRITES"
@@ -381,9 +383,9 @@ jobs:
         run: |
           # Same budgets as the live step above.
           case "$P" in
-            workday) B=15000; BI=14000 ;; workable) B=4500; BI=1000 ;; greenhouse) B=5500; BI=2500 ;;
-            internships) B=500; BI=2000 ;; keka) B=2000; BI=500 ;; other) B=2500; BI=500 ;;
-            ashby) B=5000; BI=2000 ;; lever) B=2000; BI=800 ;; careersite) B=2500; BI=500 ;; *) B=1000; BI=300 ;;
+            workday) B=15000; BI=5000 ;; workable) B=6000; BI=1000 ;; greenhouse) B=9000; BI=2500 ;;
+            internships) B=500; BI=2000 ;; keka) B=2000; BI=500 ;; other) B=6000; BI=1000 ;;
+            ashby) B=7500; BI=2000 ;; lever) B=2000; BI=800 ;; careersite) B=3000; BI=500 ;; *) B=1000; BI=300 ;;
           esac
           [ -n "$D1_MAX_WRITES" ] && B="$D1_MAX_WRITES"
           [ -n "$D1_MAX_INTERNSHIP_WRITES" ] && BI="$D1_MAX_INTERNSHIP_WRITES"
