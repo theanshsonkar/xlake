@@ -85,6 +85,11 @@ else the seed's declared `region_hint`, else a guess (domain, country words in t
 pool (`fact_quotes.is_org_total`), and never above `fact_quotes.PER_PERSON_CAP_USD` (USD-equivalent) for a
 scholarship, fellowship, research or internship programme (`implausible_award`); the text itself stays.
 
+A posting's `posted_at` is the platform's publishing date only (`jobmeta.posted_date`: never an edit date such as
+Greenhouse's `updated_at` fallback, a future date, or one years before the row was first seen). The serving DB column
+`pay` (`export_d1.pay_of`, `jobmeta.served_pay`) is `{min, max, currency, period}` only as the employer's own posting
+states it; an unknown currency or period or an implausible range is dropped, never repaired.
+
 Jobs and internships carry role facts from `core/roles.py` (pure, deterministic, multilingual titles): `family`
 (one of `roles.FAMILIES`, `other` when the title is unclear; the board's team is only a fallback, then weak title
 words such as AI, IT, data, network, a bare "Engineer"), `level`

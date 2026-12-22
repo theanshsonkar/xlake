@@ -316,6 +316,92 @@ def parse_salary_text(text: Optional[str]) -> Dict:
 
 
 # --------------------------------------------------------------------------- #
+# Served posting facts: publishing date and stated pay
+# --------------------------------------------------------------------------- #
+# Greenhouse's ``posted_at`` falls back to ``updated_at`` when a job has no
+# ``first_published`` (adapters.boards): the two are then the same string. An
+# edit date is never served as a posting date.
+_UPDATED_AT_FALLBACK = ("greenhouse",)
+# A posting dated this long before we first saw it is not believed.
+POSTED_MAX_AGE_DAYS = 3 * 365
+
+
+def _day(value) -> Optional[datetime]:
+    try:
+        return datetime.strptime(str(value or "")[:10], "%Y-%m-%d")
+    except ValueError:
+        return None
+
+
+def posted_date(row: dict, today: Optional[str] = None) -> Optional[str]:
+    """The platform's publishing date of a job or internship lake row (YYYY-MM-DD), else None.
+    Never an edit date, a date in the future (one day of time-zone slack) or one more than
+    ``POSTED_MAX_AGE_DAYS`` before the row was first seen."""
+    stated, listed = row.get("posted_at"), row.get("posted_on")
+    if row.get("platform") in _UPDATED_AT_FALLBACK:
+        raw = stated if stated and str(stated) != str(listed or "") else None
+    else:
+        raw = stated or to_iso(listed)
+    day = _day(raw) if isinstance(raw, str) else None
+    if day is None:
+        return None
+    now = _day(today) or _day(datetime.now(timezone.utc).date().isoformat())
+    seen = _day(row.get("first_seen")) or now
+    if day > now + timedelta(days=1) or (seen - day).days > POSTED_MAX_AGE_DAYS:
+        return None
+    return day.strftime("%Y-%m-%d")
+
+
+# Platforms whose postings are the employer's own (a board, or its careers site). Pay
+# read from a list or an aggregator is not the company's own statement and is not served.
+PAY_PLATFORMS = frozenset((
+    "greenhouse", "lever", "ashby", "workable", "workday", "smartrecruiters", "personio",
+    "recruitee", "keka", "amazon", "eightfold", "successfactors", "phenom", "zohorecruit",
+    "darwinbox", "kula", "oracle",
+))
+# Rough units per US dollar. Used only to judge whether an amount is plausible for its
+# period; no converted amount is ever served. A currency not listed here is not known.
+_PER_USD = {"USD": 1.0, "CAD": 1.4, "AUD": 1.5, "NZD": 1.7, "SGD": 1.35, "HKD": 7.8, "CHF": 0.9,
+            "GBP": 0.8, "EUR": 0.92, "SEK": 10.5, "NOK": 11.0, "DKK": 6.9, "PLN": 4.0, "ILS": 3.6,
+            "AED": 3.67, "JPY": 150.0, "INR": 85.0, "BRL": 5.5, "MXN": 19.0, "ZAR": 18.0}
+_LOW_WAGE_CURRENCIES = frozenset(("INR", "BRL", "MXN", "ZAR", "PLN"))
+_PER_YEAR = {"year": 1, "month": 12, "week": 52, "day": 260, "hour": 2080}
+_PAY_MAX_USD_YEAR = 1_000_000
+_PAY_MAX_SPREAD = 5  # max / min of one stated range
+
+
+def _amount(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not value > 0:
+        return None
+    return int(value) if float(value).is_integer() else round(float(value), 2)
+
+
+def served_pay(row: dict, country: Optional[str] = None) -> Optional[Dict]:
+    """``{min, max, currency, period}`` as the employer's own posting states it (the lake's
+    ``salary_*``: structured board fields, else a range in its own text), else None. Dropped,
+    never repaired or estimated: no known currency or period, min above max, a range wider
+    than ``_PAY_MAX_SPREAD``, or an amount implausible for its period. A dollar amount is
+    served only for a US or unplaced posting (elsewhere "$" may mean a local dollar or peso)."""
+    if row.get("platform") not in PAY_PLATFORMS:
+        return None
+    lo, hi = _amount(row.get("salary_min")), _amount(row.get("salary_max"))
+    cur = str(row.get("salary_currency") or "").strip().upper()
+    period = row.get("salary_interval")
+    if lo is None or hi is None or lo > hi or hi > lo * _PAY_MAX_SPREAD:
+        return None
+    if cur not in _PER_USD or period not in _PER_YEAR or (cur == "USD" and country not in (None, "US")):
+        return None
+    if cur in _LOW_WAGE_CURRENCIES:
+        floor = 1_200 if period == "year" else 400
+    else:
+        floor = 15_000 if period == "year" else 5_000
+    yearly = _PER_YEAR[period] / _PER_USD[cur]
+    if lo * yearly < floor or hi * yearly > _PAY_MAX_USD_YEAR:
+        return None
+    return {"min": lo, "max": hi, "currency": cur, "period": period}
+
+
+# --------------------------------------------------------------------------- #
 # Company domain
 # --------------------------------------------------------------------------- #
 _ATS_HOST_SUFFIXES = (
