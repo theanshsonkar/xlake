@@ -426,13 +426,21 @@
   },
   {
     "programme_id": "google-summer-of-code",
-    "verified_at": "2026-10-19T00:00:00Z",
+    "verified_at": "2026-12-22T00:00:00Z",
     "verified_by": "manual",
-    "recheck_after": "2026-11-18",
+    "recheck_after": "2027-03-31",
     "official_url": "https://summerofcode.withgoogle.com/",
     "official_evidence": {
       "status": {
-        "quote": "The timeline for Google Summer of Code can shift a bit each year. Below is the current program's timeline and at the bottom of the page you can find the general timing for your next GSoC adventure",
+        "quote": "2027 Timeline",
+        "url": "https://developers.google.com/open-source/gsoc/timeline"
+      },
+      "opening_date": {
+        "quote": "March 15 - 18:00 UTC GSoC contributor application period begins",
+        "url": "https://developers.google.com/open-source/gsoc/timeline"
+      },
+      "deadline": {
+        "quote": "March 30 - 18:00 UTC GSoC contributor application deadline",
         "url": "https://developers.google.com/open-source/gsoc/timeline"
       },
       "eligibility": {
@@ -446,9 +454,11 @@
     },
     "title": "Google Summer of Code",
     "organizer": "Google",
-    "programme_status": "needs_confirmation",
+    "programme_status": "upcoming",
+    "opening_date": "2027-03-15",
+    "deadline": "2027-03-30",
     "application_url": "https://summerofcode.withgoogle.com/",
-    "summary": "Google programme connecting new open source contributors with mentoring organizations for a stipended coding project. The 2027 timeline has not been published.",
+    "summary": "Google programme connecting new open source contributors with mentoring organizations for a stipended coding project. Contributor applications for 2027 run from March 15 to March 30, closing at 18:00 UTC.",
     "eligibility": "Contributors must be at least 18 years old, eligible to work in their country of residence, a student or open source beginner, and accepted into GSoC no more than once previously.",
     "levels": [
       "student",
@@ -464,7 +474,7 @@
       "Student or open source beginner",
       "Accepted into GSoC no more than once previously"
     ],
-    "verification_note": "2026 cycle is over; the page shows general timing only (organisation applications in January-February, contributor applications in spring). No 2027 dates published."
+    "verification_note": "Only the contributor application window is recorded from the official 2027 timeline; organisation, mentor, midterm and final dates are not application dates."
   },
   {
     "programme_id": "gssoc",
