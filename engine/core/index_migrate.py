@@ -3,12 +3,12 @@
 Some read indexes belong to one DB only (``export_d1.EXTRA_INDEXES``: jobs and internships
 carry ``ix_family_country_deadline``). A NEW DB gets them from its schema. A DB that
 already holds rows gets them from the sync of its home shard, once: ``CREATE INDEX IF NOT
-EXISTS`` writes one index row per table row (a Turso / D1 row write each), so the build is
+EXISTS`` writes one index row per row the index holds (a Turso / D1 row write each), so the build is
 charged to its own ledger key (``ix:<db>``; ``turso:ix:<db>``), refused when the day's
 account room cannot hold it, and retried by the next run. It is a single statement, so a
 failure leaves the DB as it was.
 
-After the build every insert costs one more row and every update that SETs one of the
+After the build every insert the index holds costs one more row and every update of such a row that SETs one of the
 index's columns (last_checked included: a freshness touch) costs one more; the sync reads
 the live indexes from ``sqlite_master`` (core.d1_write_cost), so its budgets follow.
 
@@ -18,6 +18,7 @@ test per state. Pure: no I/O.
 from __future__ import annotations
 
 import math
+import re
 
 # States of one (DB, index) in one sync run (reported on the sync line).
 CURRENT = "current"                # the live DB has the index: nothing to do
@@ -54,8 +55,14 @@ def decide(live_present: bool, *, table: bool, home: bool, frozen: bool, dry: bo
     return PLANNED if dry else BUILD
 
 
+def held_rows_sql(create_sql: str) -> str:
+    """The count of table rows a build will hold: all of them, or those of a partial index's WHERE."""
+    m = re.search(r"\)\s*WHERE\s+(.*?);?\s*$", create_sql, re.IGNORECASE | re.DOTALL)
+    return "SELECT count(*) AS n FROM opportunities" + (" WHERE " + m.group(1) if m else "")
+
+
 def build_cost(rows: int) -> int:
-    """Rows written the budget is asked for: one index row per table row plus a margin."""
+    """Rows written the budget is asked for: one index row per held table row plus a margin."""
     return int(math.ceil(max(0, rows) * (1 + MARGIN))) + 2
 
 

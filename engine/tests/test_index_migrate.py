@@ -15,6 +15,7 @@ from tests import test_sync_d1 as t1  # noqa: E402
 from tests.test_write_ledger import SqliteLedger  # noqa: E402
 
 NAME = ex.FAMILY_INDEX
+SENIOR = ex.SENIOR_INDEX
 JDB = "xlake-jobs"
 quiet = lambda *_: None  # noqa: E731
 
@@ -60,10 +61,14 @@ def old_jobs_db(client, n):
 
 class DeclarationTest(unittest.TestCase):
     def test_index_is_exactly_the_owner_spec_and_only_jobs_and_internships(self):
-        self.assertEqual(dict(ex.extra_indexes("jobs")), {NAME: (
-            "CREATE INDEX IF NOT EXISTS ix_family_country_deadline "
-            "ON opportunities(family, country, deadline, last_checked DESC);")})
-        self.assertEqual(ex.extra_indexes("internships"), ex.extra_indexes("jobs"))
+        family = (NAME, "CREATE INDEX IF NOT EXISTS ix_family_country_deadline "
+                        "ON opportunities(family, country, deadline, last_checked DESC);")
+        self.assertEqual(ex.extra_indexes("internships"), (family,))
+        # pinned text: the API repeats this WHERE to use the index; changing it needs a new index name
+        self.assertEqual(ex.extra_indexes("jobs"), (family, (SENIOR, (
+            "CREATE INDEX IF NOT EXISTS ix_senior_country_deadline ON opportunities(country, deadline, last_checked DESC) "
+            "WHERE instr(level, '\"senior\"') > 0 OR instr(level, '\"lead_staff\"') > 0 "
+            "OR instr(level, '\"manager\"') > 0 OR instr(level, '\"director_plus\"') > 0;"))))
         for db in ex.DB_NAMES:
             if db not in ("jobs", "internships"):
                 self.assertEqual(ex.extra_indexes(db), (), db)
@@ -80,10 +85,54 @@ class DeclarationTest(unittest.TestCase):
         base.executescript(ex.SCHEMA)
         rows0 = [{"name": n, "sql": q} for n, q in base.execute(d1_write_cost.MASTER_SQL, ["opportunities"])]
         without = d1_write_cost.from_master(rows0, ex.COLUMNS + sync_d1.SYNC_COLUMNS)
-        self.assertEqual(with_ix.insert(), without.insert() + 1)
-        # a freshness touch (last_checked) now also re-inserts the family index entry
-        self.assertEqual(with_ix.update(sync_d1.TOUCH_COLUMNS), without.update(sync_d1.TOUCH_COLUMNS) + 1)
+        self.assertEqual(with_ix.insert(), without.insert() + 2)
+        # a freshness touch (last_checked) now also re-inserts both extra index entries
+        self.assertEqual(with_ix.update(sync_d1.TOUCH_COLUMNS), without.update(sync_d1.TOUCH_COLUMNS) + 2)
         self.assertIn("family", with_ix.indexed_columns)
+
+
+class SeniorIndexTest(unittest.TestCase):
+    """The partial index holds senior-and-above rows only, and is charged only for them."""
+
+    LEVELS = ([], ["intern"], ["entry", "early_career"], ["mid"], ["senior"], ["mid", "senior"],
+              ["lead_staff"], ["manager"], ["director_plus"])
+
+    def con(self):
+        con = sqlite3.connect(":memory:")
+        con.executescript(ex.schema_for("jobs"))
+        for i, lv in enumerate(self.LEVELS):
+            con.execute("INSERT INTO opportunities (id, type, title, url, status, level) VALUES (?, 'job', 't', 'u', 'open', ?)",
+                        ["j%d" % i, ex._json(lv)])
+        return con
+
+    def test_the_python_test_is_the_sql_where(self):
+        held = {i for (i,) in self.con().execute("SELECT id FROM opportunities WHERE " + ex.SENIOR_WHERE)}
+        self.assertEqual(held, {"j%d" % i for i, lv in enumerate(self.LEVELS) if ex.holds_senior({"level": ex._json(lv)})})
+        self.assertEqual(len(held), 5)
+
+    def test_a_query_repeating_the_where_can_use_it(self):
+        plan = self.con().execute("EXPLAIN QUERY PLAN SELECT id FROM opportunities INDEXED BY %s WHERE (%s) AND country = 'IN' "
+                                  "ORDER BY deadline, last_checked DESC" % (SENIOR, ex.SENIOR_WHERE)).fetchall()
+        self.assertIn(SENIOR + " (country=?)", plan[0][-1])
+
+    def test_cost_counts_it_only_for_held_rows(self):
+        con = self.con()
+        rows = [{"name": n, "sql": q} for n, q in con.execute(d1_write_cost.MASTER_SQL, ["opportunities"])]
+        cost = d1_write_cost.from_master(rows, ex.COLUMNS + sync_d1.SYNC_COLUMNS, holds=ex.PARTIAL_ROWS)
+        senior, mid = {"level": ex._json(["senior"])}, {"level": ex._json(["mid"])}
+        self.assertEqual(cost.insert(senior), cost.insert(mid) + 1)
+        self.assertEqual(cost.update(sync_d1.TOUCH_COLUMNS, senior), cost.update(sync_d1.TOUCH_COLUMNS, mid) + 1)
+        self.assertEqual(cost.update(["title"], senior), cost.update(["title"], mid))
+        self.assertEqual(cost.insert(), cost.insert(senior))  # row unknown: upper bound
+        self.assertEqual(sync_d1.op_cost("insert", {}, cost, row=mid) + 1, sync_d1.op_cost("insert", {}, cost, row=senior))
+        self.assertIn("level", cost.indexed_columns)  # SET only when it changes
+        self.assertIn("level", sync_d1.READ_COLS)
+
+    def test_build_counts_held_rows_only(self):
+        con = self.con()
+        for name, sql in ex.extra_indexes("jobs"):
+            n = con.execute(im.held_rows_sql(sql)).fetchone()[0]
+            self.assertEqual(n, 5 if name == SENIOR else len(self.LEVELS), name)
 
 
 class DecideTest(unittest.TestCase):
@@ -148,6 +197,13 @@ class MigrateSyncTest(unittest.TestCase):
         again = self.sync()
         self.assertEqual(self.c.builds, [JDB])  # built once
         self.assertIn("index_build=none", again.line("jobs-greenhouse"))
+
+    def test_live_run_builds_the_senior_index_over_held_rows_only(self):
+        self.c.con(JDB).execute("UPDATE opportunities SET level = '[\"senior\"]' WHERE id IN ('j1', 'j2', 'j3')")
+        st = self.sync()
+        self.assertIn("jobs.%s:built/3" % SENIOR, st.line("jobs-greenhouse"))
+        self.assertIn("ix:jobs:%s" % SENIOR, self.day())
+        self.assertIn("index_build=none", self.sync().line("jobs-greenhouse"))
 
     def test_new_internships_db_has_it_from_its_schema_and_programme_dbs_never(self):
         st = self.sync(rows=[t1.job(1, intern=True)])

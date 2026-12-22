@@ -56,7 +56,7 @@ FTS_SRC = tuple(c for c in ex.FTS_BASE_COLUMNS if c != "id")  # opportunities co
 FTS_TABLE = ex.FTS_TABLE  # id is UNINDEXED: delete its rows by rowid (core.fts_rowids)
 # Columns an index may hold (API, sync and the old export indexes): read so an update can
 # leave an unchanged indexed column out of its SET list (each one SET costs a write per index).
-INDEXED_COLS = ("last_checked", "status", "deadline", "country", "expected_opens", "opens", "type", "first_seen")
+INDEXED_COLS = ("last_checked", "status", "deadline", "country", "expected_opens", "opens", "type", "first_seen", "level")
 READ_COLS = ("id", "h", "src") + INDEXED_COLS + FTS_SRC  # status/deadline: also the removal guard
 # FTS source columns read only where the table has them (a dry run before the first live
 # run that adds ``topics`` reads without it).
@@ -454,17 +454,19 @@ def set_columns(db: str, shard: str, item: dict, old: Optional[dict],
     return out + ["h"]
 
 
-def op_cost(kind: str, ctx: dict, cost: d1_write_cost.TableCost, fts_rows: int = 0) -> int:
+def op_cost(kind: str, ctx: dict, cost: d1_write_cost.TableCost, fts_rows: int = 0,
+            row: Optional[dict] = None) -> int:
     """Modeled real rows written for one planned op (core.d1_write_cost). ``fts_rows``: the
-    FTS rowids its id holds (deleted one statement each by a removal or an FTS refresh)."""
+    FTS rowids its id holds (deleted one statement each by a removal or an FTS refresh).
+    ``row``: the record written, so a partial index is counted only when it holds it."""
     fts = d1_write_cost.FTS_STATEMENT
     if kind == "insert":
-        return cost.insert() + fts
+        return cost.insert(row) + fts
     if kind == "delete":
         return cost.delete() + fts * fts_rows
     if kind == "touch":
-        return cost.update(TOUCH_COLUMNS)
-    n = cost.update(ctx["cols"]) if "cols" in ctx else cost.insert() - 1
+        return cost.update(TOUCH_COLUMNS, row)
+    n = cost.update(ctx["cols"], row) if "cols" in ctx else cost.insert(row) - 1
     return n + (fts * (fts_rows + 1) if needs_fts_delete(kind, ctx) else 0)
 
 
@@ -481,7 +483,7 @@ def table_cost(client, title: str) -> d1_write_cost.TableCost:
         rows = [{"name": n, "sql": q} for n, q in con.execute(d1_write_cost.MASTER_SQL, ["opportunities"])]
         con.close()
     return d1_write_cost.from_master(rows, ex.COLUMNS + SYNC_COLUMNS, skip=ex.UNUSED_INDEXES,
-                                     extra=[SRC_INDEX])
+                                     extra=[SRC_INDEX], holds=ex.PARTIAL_ROWS)
 
 
 def _pack(stmts: List[str]) -> List[str]:
@@ -887,7 +889,7 @@ def migrate_indexes(client, st: Stats, db: str, title: str, *, home: bool, froze
     each, core.index_migrate). Runs after this run's row ops (which were costed on the
     indexes the DB had), only from the DB's home shard, and only when the whole build fits its
     own ledger key (``ix:<db>:<name>``) under the day's account cap: a build writes one row per
-    table row, so it is charged like any write and never taken from a leg's row budget. A
+    row the index holds, so it is charged like any write and never taken from a leg's row budget. A
     refusal or failure only logs; the next run asks again. Never fails the leg. -> states."""
     states = []
     for name, create_sql in ex.extra_indexes(db):
@@ -898,7 +900,7 @@ def migrate_indexes(client, st: Stats, db: str, title: str, *, home: bool, froze
             state = index_migrate.decide(present, table=True, home=home, frozen=frozen, dry=dry_run)
             if state in (index_migrate.PLANNED, index_migrate.BUILD):
                 before = getattr(client, "rows_read", 0)
-                rows = int(client.query(title, "SELECT count(*) AS n FROM opportunities", [])[0][0]["n"])
+                rows = int(client.query(title, index_migrate.held_rows_sql(create_sql), [])[0][0]["n"])
                 st.rows_read += getattr(client, "rows_read", 0) - before
             if state == index_migrate.BUILD:
                 key = write_ledger.key_for(index_migrate.ledger_key(db, name), backends.of(client, title))
@@ -1096,7 +1098,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
         for kind, item, ctx in plan:
             if kind in ("update", "claim"):
                 ctx = dict(ctx, cols=set_columns(db, shard, item, existing.get(item["id"]), cost))
-            ops.append((op_cost(kind, ctx, cost, fts_rows(item["id"], fts_map)),
+            ops.append((op_cost(kind, ctx, cost, fts_rows(item["id"], fts_map), item),
                         _sql_for(kind, shard, item, ctx, fts_map or {}, home, fts_cols)))
 
         def sent(i: int, j: int, plan=plan, ops=ops, pool=pool) -> None:

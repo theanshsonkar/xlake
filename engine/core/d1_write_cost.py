@@ -21,12 +21,14 @@ So an op costs 1 + one per index whose columns it writes (+1 per FTS statement);
 dominates is the number of indexes, never FTS. ``TableCost`` is that rule for one table;
 ``from_master`` builds it from ``sqlite_master`` rows, so a DB that gains or loses an index
 is costed as it is. An expression index counts as holding every column it names (an
-upper bound). Pure: no I/O.
+upper bound). A partial index has an entry only for the rows its WHERE holds: it is
+counted for those rows when the caller knows which they are (``from_master`` ``holds``), and
+for every row otherwise (an upper bound). Pure: no I/O.
 """
 from __future__ import annotations
 
 import re
-from typing import FrozenSet, Iterable, Mapping, Sequence
+from typing import Callable, FrozenSet, Iterable, Mapping, Optional, Sequence
 
 FTS_STATEMENT = 1  # rows written by one FTS5 insert or delete statement
 MASTER_SQL = "SELECT name, sql FROM sqlite_master WHERE type = 'index' AND tbl_name = ?"
@@ -35,24 +37,34 @@ _WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 _ON = re.compile(r"\bON\s+[\"'`\[]?\w+[\"'`\]]?\s*\(", re.IGNORECASE)
 
 
+Holds = Callable[[Mapping[str, object]], bool]
+
+
 class TableCost:
     """Rows written by row ops on one table with these indexes (each a set of column names,
-    the primary-key index included)."""
+    the primary-key index included). ``holds``: {position in ``indexes``: which rows that
+    partial index has an entry for}."""
 
-    def __init__(self, indexes: Iterable[Iterable[str]]):
+    def __init__(self, indexes: Iterable[Iterable[str]], holds: Optional[Mapping[int, Holds]] = None):
         self.indexes = tuple(frozenset(i) for i in indexes)
+        self.holds = dict(holds or {})
 
     @property
     def indexed_columns(self) -> FrozenSet[str]:
         return frozenset().union(*self.indexes) if self.indexes else frozenset()
 
-    def insert(self) -> int:
-        return 1 + len(self.indexes)
+    def _of(self, row: Optional[Mapping[str, object]]) -> Iterable[FrozenSet[str]]:
+        """The indexes with an entry for ``row`` (all of them when the row is not given)."""
+        return (ix for n, ix in enumerate(self.indexes)
+                if row is None or n not in self.holds or self.holds[n](row))
 
-    def update(self, columns: Iterable[str]) -> int:
-        """An UPDATE whose SET list names ``columns``."""
+    def insert(self, row: Optional[Mapping[str, object]] = None) -> int:
+        return 1 + sum(1 for _ in self._of(row))
+
+    def update(self, columns: Iterable[str], row: Optional[Mapping[str, object]] = None) -> int:
+        """An UPDATE whose SET list names ``columns``; ``row``: the row as it is after it."""
         cols = set(columns)
-        return 1 + sum(1 for ix in self.indexes if ix & cols)
+        return 1 + sum(1 for ix in self._of(row) if ix & cols)
 
     @staticmethod
     def delete() -> int:
@@ -69,25 +81,30 @@ def index_columns(sql: str, columns: Iterable[str]) -> FrozenSet[str]:
 
 def from_master(rows: Sequence[Mapping[str, object]], columns: Iterable[str],
                 pk: Sequence[str] = ("id",), skip: Iterable[str] = (),
-                extra: Iterable[str] = ()) -> TableCost:
+                extra: Iterable[str] = (), holds: Optional[Mapping[str, Holds]] = None) -> TableCost:
     """TableCost from ``sqlite_master`` index rows (``MASTER_SQL``: name, sql) of one table.
 
     An index without SQL is an automatic one (the TEXT primary key: ``pk``). ``skip``:
     index names to leave out (being dropped); ``extra``: CREATE INDEX statements of
-    indexes about to be created."""
+    indexes about to be created. ``holds``: {partial index name: which rows it holds}."""
     cols = tuple(columns)
     skipped = set(skip)
-    out, names = [], set()
+    out, names, partial = [], set(), {}
+    known = holds or {}
     for r in rows:
         name = str(r.get("name") or "")
         if name in skipped or name in names:
             continue
         names.add(name)
         sql = r.get("sql")
+        if name in known:
+            partial[len(out)] = known[name]
         out.append(frozenset(pk) if not sql else index_columns(str(sql), cols))
     for sql in extra:
         m = re.search(r"INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)", sql, re.IGNORECASE)
         if m and m.group(1) not in names and m.group(1) not in skipped:
             names.add(m.group(1))
+            if m.group(1) in known:
+                partial[len(out)] = known[m.group(1)]
             out.append(index_columns(sql, cols))
-    return TableCost(out)
+    return TableCost(out, partial)
