@@ -211,7 +211,7 @@ TITLES = [
     ("Stage – Analyse Topologique de Données Acoustiques H/F", "data_analytics", "intern"),
     ("Network Specialist", "devops_sre_cloud", None),
     ("Analista de Redes", "devops_sre_cloud", None),
-    ("Talent Network", "other", None),
+    ("Talent Network", "hr_people", None),  # a sign-up, not a job
     ("Storage Engineer", "devops_sre_cloud", None),
     ("IT Intern", "it_support", "intern"),
     ("IT Infrastructure Specialist", "it_support", None),
@@ -509,6 +509,22 @@ class ScopeRulesTest(unittest.TestCase):
         self.assertEqual(roles.family_of("Medical Records Clerk"), "healthcare")
         for fam in ("finance", "marketing_growth", "healthcare"):
             self.assertFalse(roles.served_family(fam))
+
+    def test_titles_with_no_role_noun_the_rules_know(self):
+        for title, fam in (("Horticulture Extension Agent", "education"), ("4-H Agent", "education"),
+                           ("Captain-Aviation", "skilled_trades"), ("Service Center Support PT", "customer_success_support"),
+                           ("Landscape Specialist", "skilled_trades"), ("Client Exec", "sales"),
+                           ("Mobile Food Processing Associate", "skilled_trades"),
+                           ("CBL Christmas Photo Set Manager", "hospitality_retail"),
+                           ("Licensed Clinical Practitioner", "healthcare"), ("Join our Graduate Talent Community", "hr_people"),
+                           ("Board of Directors", "hr_people")):
+            self.assertEqual(roles.family_of(title), fam, title)
+            self.assertFalse(roles.served_family(fam), title)
+        self.assertEqual(roles.family_of("Enterprise Security Intern (Summer 2027)"), "security")
+        # only titles nothing else named: a role noun still wins
+        self.assertEqual(roles.family_of("Talent Pool - Software Engineer"), "sde_general")
+        for title in ("Drone Test Pilot", "Linux Intern", "Agent Builder"):
+            self.assertTrue(roles.served_family(roles.family_of(title)), title)
 
     def test_tech_families_unchanged(self):
         for title, fam in (("Health Informatics Analyst", "it_support"), ("Revenue Data Engineer", "data_engineering"),

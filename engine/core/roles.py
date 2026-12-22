@@ -369,6 +369,48 @@ _WEAK_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"工程师|工程師|技术员|研发")),
 )
 
+# Last, for titles nothing above named (so no classified title ever changes): trades, desks and
+# applications that carry no role noun the rules know. Order matters as above.
+_FALLBACK_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
+    # an application to nothing in particular is no job: a talent pool or a board seat
+    ("hr_people", _rx(
+        r"talent\s+(?:network|pool|community|development)|communaute\s+de\s+talents|general\s+applications?(?:\s+form)?|"
+        r"expressions?\s+of\s+interest|job\s+not\s+listed|board\s+of\s+directors|board\s+(?:member|directorship|seat)|"
+        r"non-?executive\s+director|people\s+relations|employee\s+experience|culture\s+(?:and|&)\s+engagement")),
+    ("security", _rx(r"enterprise\s+security|security\s+intern\w*")),
+    ("research_science", _rx(r"research\s+assistants|research\s+associates")),
+    ("healthcare", _rx(
+        r"practitioner|hematology|therapists|medecin\w*|mediateur\s+en\s+sante|medical\s+(?:va|assistants)|"
+        r"prior\s+authorization|rehabilitation|clinic\s+associate|healthcare\s+careers")),
+    ("education", _rx(
+        r"extension\s+(?:agent|educator)|4-h|academic\s+advisor|counsell?ors?|admissions?|teachers|lecturers?|"
+        r"learning\s+specialist|course\s+assistants|career\s+advisor")),
+    ("skilled_trades", _rx(
+        r"horticultur\w*|agronom\w*|agricultur\w*|landscap(?:e|ing)\s+(?:specialist|crew|foreman|laborer)|"
+        r"captain\s*-?\s*aviation|(?:airline|aircraft|flight)\s+captain|first\s+officer|"
+        r"aircraft\s+grooming|(?:yard|cargo|ramp)\s+agent|sanitation|waste\s+disposal|knife|boning|pressperson|"
+        r"food\s+processing|(?:distribution|receiving|processing)\s+(?:associate|agent)|production\s+agent|"
+        r"field\s+service\s+representative")),
+    ("hospitality_retail", _rx(
+        r"(?:photo\s+)?set\s+manager|retail\s+(?:set-?up|reset)|dishwasher|food\s+expeditor|stewards?|barkeeper|"
+        r"kuchenhilfe|spulkraft|servicekraft|pizzabacker|pizzaiolo|server\s+(?:-|liaison)|salonie|"
+        r"(?:department\s+)?manager\s+trainee")),
+    ("customer_success_support", _rx(
+        r"client\s+care|customer\s+relations|member\s+(?:services?|experience)|service\s+cent(?:er|re)\s+support|"
+        r"passenger\s+(?:service|experience)|helpline|service\s+(?:advisor|associate)")),
+    ("sales", _rx(
+        r"(?:client|account)\s+exec(?:utive)?|client\s+relationship|account\s+(?:associate|management|development)|"
+        r"accounts\s+acquisition|customer\s+business|leasing|partnerships")),
+    ("finance", _rx(
+        r"economist|f&a|insurance\s+risk|risk\s+intern\w*|credit\s+intern\w*|payment\s+posting|fincrime|"
+        r"transaction\s+(?:monitoring|services)|transfer\s+pricing|regulatory\s+reporting|card\s+services|"
+        r"bank\s+representative|disputes\s+investigator|bill\s+payments")),
+    ("legal", _rx(r"(?:1l|2l)\s+summer\s+associate|contractadviseur|privacy\s+law|government\s+relations")),
+    ("marketing_growth", _rx(
+        r"brand\s+(?:manager|specialist)\w*|media\s+strategy|paid\s+social|community\s+management|public\s+affairs|"
+        r"communicat(?:ie|ions)\s+(?:intern\w*|\d{4})")),
+)
+
 # Department/team names a board gives (Greenhouse departments, Workday job
 # families): used only when the title names no family. filters.py warns that a
 # board's own category can be wrong, so it never overrides the title.
@@ -409,7 +451,7 @@ def served_family(family: Optional[str]) -> bool:
 
 def family_of(title: Optional[str], department: Optional[str] = None) -> str:
     """The role family named by the title; else by the department; else by a weak
-    technical word in the title (``_WEAK_RULES``); else ``other``."""
+    technical word in the title (``_WEAK_RULES``); else by ``_FALLBACK_RULES``; else ``other``."""
     t = fold(title)
     fam = _rule_family(t)
     if fam is not None:
@@ -431,6 +473,9 @@ def family_of(title: Optional[str], department: Optional[str] = None) -> str:
         if rx.search(t):
             if fam == "core_engineering" and _ENG_MANAGEMENT.search(t):
                 continue
+            return fam
+    for fam, rx in _FALLBACK_RULES:
+        if rx.search(t):
             return fam
     return UNKNOWN_FAMILY
 
