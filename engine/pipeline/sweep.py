@@ -30,8 +30,8 @@ import time
 from datetime import datetime, timezone
 from typing import Dict, List, Set, Tuple
 
-from core import (board_access, dedupe, filters, front_replace, jobmeta, lifecycle, pacing,
-                  quality, read_scope, retire, shards, tiering)
+from core import (board_access, dedupe, filters, front_replace, job_scope, jobmeta, lifecycle,
+                  pacing, quality, read_scope, retire, shards, tiering)
 from core.paths import (
     DATA_ROOT, FRONT_READS_PATH, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH,
     PROGRAMME_TWINS_DIR, TWINS_DIR,
@@ -322,6 +322,10 @@ def _merge_store(path: str, rows: List[Dict],
                 "location_bucket": r["location_bucket"],
                 "last_seen": now,
             })
+            if r.get("title_senior"):
+                existing["title_senior"] = True
+            else:
+                existing.pop("title_senior", None)
             lifecycle.transition(existing, lifecycle.SEEN_OPEN, now)  # revived: drops stale dead stamps
             existing.pop("closed_by_front", None)
             if r.get("company_name"):
@@ -568,11 +572,16 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
             board_extra["company_domain"] = doms.most_common(1)[0][0]
         india_source = entry["platform"] in INDIA_SOURCE_PLATFORMS
         for p in r.postings:
+            # A senior title the job-level rollout serves (core.job_scope; off by default).
+            title_senior = (filters.stage_of(p.title) == "senior"
+                            and job_scope.admits_title(p.title, p.meta.get("employment_type")))
             v = filters.classify(
                 p.title, p.location,
                 india_source=india_source or filters.india_hint(
-                    p.platform, p.url, p.meta.get("company_domain")))
-            if (v.keep and wants_detail(p)
+                    p.platform, p.url, p.meta.get("company_domain")),
+                keep_senior=title_senior)
+            # Detail reads stay for early-career candidates: a senior title never spends them.
+            if (v.keep and wants_detail(p) and not title_senior
                     and _key({"url": p.url}) not in described):
                 if detail_spent[board] < DETAIL_PER_BOARD.get(p.platform, 0):
                     detail_spent[board] += 1
@@ -640,9 +649,10 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
                     **_scope_fields(p),
                 })
                 continue
+            # A row the rollout serves is not hidden for seniority (the serving rule decides).
             row_hidden_reason = filters.hidden_reason(
-                resolution.stage_resolved, v.bucket, v.technical,
-                resolution.experience_min, v.discipline, v.is_internship)
+                "unknown" if title_senior else resolution.stage_resolved, v.bucket, v.technical,
+                None if title_senior else resolution.experience_min, v.discipline, v.is_internship)
             row_eligibility_status = filters.eligibility_status(
                 row_hidden_reason, gates_found)
             s["kept"] += 1
@@ -662,7 +672,9 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
                 "location": p.location,
                 "url": p.url,
                 "posted_on": p.posted_on,
-                "description": p.description,
+                # Not kept for senior titles: nothing serves it, and it would swell the shard.
+                "description": None if title_senior else p.description,
+                **({"title_senior": True} if title_senior else {}),
                 "company_name": (jobmeta.real_company(p.company)
                                  or jobmeta.real_company(entry.get("company")) or None),
                 "segment": entry.get("segment"),

@@ -117,6 +117,12 @@ to the board key, site number or host is never taken. Its D1
 removal is a rule removal (`core/removal_guard`), so it is always applied and never trips the delete guard. Columns added to D1 later (`export_d1.ADDED_COLUMNS`) are added by `sync_d1.add_columns`
 on a live run and count in the row hash `h` only when set, so rows without them are not rewritten.
 
+Which jobs above entry level are served is one setting, `config/job_levels.json` (`core/job_scope`), off by default:
+`levels` (mid, senior, lead_staff, manager, director_plus) and `new_rows_per_day`. A job served through it names a tech
+family in its own title. The sweep keeps such senior titles without their description; `sync_d1` inserts at most the
+daily number (counted across legs in the write ledger under `rows:senior`), after all other operations, so a limit only
+delays rows and never removes one. Turning `levels` back to empty removes those rows as rule removals.
+
 `eligibility` (a JSON object; the D1 `eligibility` TEXT column) says who may apply by citizenship or residence
 (`core/applicant_countries.py`, programmes only): `countries_mode` is `only` (an official quote restricts applicants
 to the ISO-2 `countries` and/or named `country_groups`: EU, EEA, COMMONWEALTH, LMIC, AFRICA, not expanded),

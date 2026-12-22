@@ -59,6 +59,8 @@ TECH_FAMILIES = frozenset((
 ))
 UNKNOWN_FAMILY = "other"
 LEVELS = ("intern", "entry", "mid", "senior", "lead_staff", "manager", "director_plus")
+# Levels above mid: never an early-career job.
+SENIOR_LEVELS = ("senior", "lead_staff", "manager", "director_plus")
 WORKPLACES = ("onsite", "hybrid", "remote")
 
 
@@ -449,21 +451,29 @@ def served_family(family: Optional[str]) -> bool:
     return family in TECH_FAMILIES or family in (None, UNKNOWN_FAMILY)
 
 
+def named_family(title: Optional[str]) -> Optional[str]:
+    """The family a role noun of the title itself names (the strong title rules), else None.
+    No board department and no weak word: "Senior Engineer" names none."""
+    t = fold(title)
+    fam = _rule_family(t)
+    if fam is not None and fam not in TECH_FAMILIES:
+        # A qualifier after the role ("Software Engineer - DTI Marketing", "Platform
+        # Engineer, Finance Systems") names the team, not the job: when the title's
+        # head names a tech role outright, the head decides.
+        head = _HEAD_SPLIT.split(t, 1)[0]
+        head_fam = _rule_family(head) if head != t and _HEAD_ROLE.search(head) else None
+        if head_fam in TECH_FAMILIES:
+            return head_fam
+    return fam
+
+
 def family_of(title: Optional[str], department: Optional[str] = None) -> str:
     """The role family named by the title; else by the department; else by a weak
     technical word in the title (``_WEAK_RULES``); else by ``_FALLBACK_RULES``; else ``other``."""
-    t = fold(title)
-    fam = _rule_family(t)
+    fam = named_family(title)
     if fam is not None:
-        if fam not in TECH_FAMILIES:
-            # A qualifier after the role ("Software Engineer - DTI Marketing", "Platform
-            # Engineer, Finance Systems") names the team, not the job: when the title's
-            # head names a tech role outright, the head decides.
-            head = _HEAD_SPLIT.split(t, 1)[0]
-            head_fam = _rule_family(head) if head != t and _HEAD_ROLE.search(head) else None
-            if head_fam in TECH_FAMILIES:
-                return head_fam
         return fam
+    t = fold(title)
     d = fold(department)
     if d:
         for fam, rx in _DEPT_RULES:
@@ -570,7 +580,7 @@ def level_of(title: Optional[str], *, internship: bool = False, employment_type:
     t = fold(title)
     if _intern_title(title or "") or jobmeta.norm_employment_type(employment_type) == "internship":
         return "intern"
-    if _ENTRY_STRONG.search(t) and not _SENIOR.search(t):
+    if _ENTRY_STRONG.search(t) and not _SENIOR.search(t) and not _runs_early_careers(t):
         return "entry"
     grade = _grade(t)
     if _DIRECTOR.search(t):
@@ -602,6 +612,22 @@ def level_of(title: Optional[str], *, internship: bool = False, employment_type:
     if stage == "senior":
         return "senior"
     return None
+
+
+# Words that name who a programme or a support desk serves, not the holder's own level.
+_AUDIENCE_WORDS = re.compile(r"\b(?:campus|early[\s-]?careers?|emerging\s+talent|university|graduate\s+(?:programme|program|scheme)|"
+                             r"level\s*[- ]?\s*1|l1)\b")
+_LEADS = re.compile(r"\b(?:lead|leader|principal)\b")
+_LEARNER = re.compile(r"\b(?:trainees?|traineeship|apprentice\w*)\b")
+
+
+def _runs_early_careers(t: str) -> bool:
+    """A leadership title that only mentions early-career people or level 1 ("Director, Early
+    Careers", "Engineering Manager, L1 Support"): never an entry job."""
+    if not _AUDIENCE_WORDS.search(t) or _LEARNER.search(t):
+        return False
+    return bool(_DIRECTOR.search(t) or (_MANAGER.search(t) and not _IC_MANAGER.search(t))
+                or (_LEADS.search(t) and not _NOT_LEAD.search(t)))
 
 
 def _number(v: Any) -> Optional[float]:

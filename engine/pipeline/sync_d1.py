@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, backends, d1_write_cost, fts_migrate, index_migrate, fts_rowids, lifecycle, removal_guard, roles, serving_stats, shards, write_budget, write_ledger  # noqa: E402
+from core import aggregators, backends, d1_write_cost, fts_migrate, index_migrate, fts_rowids, job_scope, lifecycle, removal_guard, roles, serving_stats, shards, write_budget, write_ledger  # noqa: E402
 from pipeline import export_d1 as ex  # noqa: E402
 from core.store_errors import D1Error  # noqa: E402,F401  (re-exported: sync_d1.D1Error)
 
@@ -201,6 +201,8 @@ class Stats:
         self.gate: Dict[str, Any] = {}  # {db: Counter} served / withheld by reason (export_d1.route)
         self.est = 0
         self.rows_read = 0  # D1 rows scanned by this sync's reads (billed; see Client.rows_read)
+        self.rollout_new = 0  # rollout jobs (core.job_scope) inserted by this run
+        self.rollout_held = 0  # rollout inserts left for a later day's batch
         self.rows_read_fts_map = 0  # rows scanned reading the FTS id -> rowid map (core.fts_rowids)
         self.rows_read_writes = 0  # rows D1 charged as read while running the write statements
         self.serving_stats: List[str] = []  # per DB: "<db>:<state>[/<total>]" (refresh_stats)
@@ -243,6 +245,8 @@ class Stats:
                                                          self.rows_read_stats)
         out += " fts_rebuild=%s" % (",".join(self.fts_rebuild) or "none")
         out += " index_build=%s" % (",".join(self.index_build) or "none")
+        if job_scope.current().levels:
+            out += " rollout_new=%d rollout_held=%d" % (self.rollout_new, self.rollout_held)
         out += " ledger=%s" % self.ledger
         for pool in sorted(self.meters, key=lambda p: (p not in ("main", INTERNSHIP_DB), p)):
             out += " " + self.meters[pool].fields(pool_suffix(pool))
@@ -341,14 +345,42 @@ def _levels(rec: dict) -> List[str]:
     return [x for x in v if isinstance(x, str)] if isinstance(v, list) else []
 
 
+def _level_rank(rec: dict) -> int:
+    """0 intern/early-career, 1 mid or no level stated, 2 senior and above."""
+    levels = _levels(rec)
+    if any(lv in EARLY_LEVELS for lv in levels):
+        return 0
+    return 2 if any(lv in roles.SENIOR_LEVELS for lv in levels) else 1
+
+
+def defer_rollout(plan: List[Tuple[str, dict, dict]], rollout_ids: set,
+                  room: int) -> Tuple[List[Tuple[str, dict, dict]], int]:
+    """Put every op of a rollout job (core.job_scope) after all other row ops, so it never takes
+    write budget from early-career rows, and keep at most ``room`` of their inserts. Held
+    inserts are simply not sent: the row stays in the shard and a later day's batch takes it.
+    Removals are never moved or held. -> (plan, held inserts)."""
+    first, last, held, new = [], [], 0, 0
+    for op in plan:
+        kind, item, _ = op
+        if kind == "delete" or item["id"] not in rollout_ids:
+            first.append(op)
+        elif kind == "insert" and new >= room:
+            held += 1
+        else:
+            new += kind == "insert"
+            last.append(op)
+    order = {"touch": 0, "claim": 0, "update": 1, "insert": 2}
+    return first + sorted(last, key=lambda op: order[op[0]]), held
+
+
 def insert_tier(rec: dict) -> Tuple[int, int, int]:
-    """Insert priority tier (lower first): a tech family (core.roles.TECH_FAMILIES), then an
-    early-career or intern level, then India, each ahead of the rest. Jobs and internships
+    """Insert priority tier (lower first): a tech family (core.roles.TECH_FAMILIES), then the
+    level (intern/early-career, mid or unstated, senior and above), then India. Jobs and internships
     only: every other row shares one tier, so category DBs keep their order."""
     if rec.get("type") not in ("job", "internship"):
         return (1, 1, 1)
     return (0 if rec.get("family") in roles.TECH_FAMILIES else 1,
-            0 if any(lv in EARLY_LEVELS for lv in _levels(rec)) else 1,
+            _level_rank(rec),
             0 if rec.get("country") == "IN" else 1)
 
 
@@ -930,6 +962,20 @@ def refresh_stats(client, st: Stats, db: str, title: str, now: datetime, dry_run
     return state
 
 
+# The job-level rollout's daily batch (core.job_scope): new jobs sent today, counted in the ledger.
+ROLLOUT_DB = "jobs"
+ROLLOUT_KEY = write_ledger.COUNT_PREFIX + "senior"
+
+
+def rollout_room(ledger: Optional[write_ledger.Ledger], per_day: int) -> int:
+    """New rollout jobs this run may still insert. With a readable ledger: the day's budget less
+    what every leg sent today (``per_day`` already less this run's own when there is none)."""
+    day = ledger.read() if ledger is not None else None
+    if day is None:
+        return max(0, per_day)
+    return max(0, job_scope.current().new_rows_per_day - day.get(ROLLOUT_KEY, 0))
+
+
 def open_pools(st: Stats, shard: str, needed: List[str], max_writes: int, max_internship_writes: int,
                dry_run: bool, ledger: Optional[write_ledger.Ledger], runs_per_day: int,
                turso_max_writes: int = 0, turso_max_internship_writes: int = 0) -> None:
@@ -976,7 +1022,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
             raise D1Error("shard %s not found" % shard)
     rows = lifecycle.migrate_rows(rows)  # rows handed in directly may predate the lifecycle field
     gate: Dict[str, Any] = {}
-    routed = ex.route(rows, report=gate)
+    rollout_ids: set = set()
+    routed = ex.route(rows, report=gate, rollout_ids=rollout_ids)
     st.gate = gate
     for line in ex.format_report(gate, "d1 %s " % shard):
         log(line)
@@ -1042,6 +1089,9 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
                                           FTS_TABLE)
             st.rows_read_fts_map += getattr(client, "rows_read", 0) - before
         home = is_home(db, shard)
+        if db == ROLLOUT_DB and rollout_ids:
+            room = rollout_room(ledger, job_scope.current().new_rows_per_day - st.rollout_new)
+            plan, st.rollout_held = defer_rollout(plan, rollout_ids, room)
         ops = []
         for kind, item, ctx in plan:
             if kind in ("update", "claim"):
@@ -1050,10 +1100,15 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
                         _sql_for(kind, shard, item, ctx, fts_map or {}, home, fts_cols)))
 
         def sent(i: int, j: int, plan=plan, ops=ops, pool=pool) -> None:
+            new = 0
             for k in range(i, j):
                 st.spent[pool_base(pool)] += ops[k][0]
                 st.est += ops[k][0]
                 st.c[names[plan[k][0]]] += 1
+                new += plan[k][0] == "insert" and plan[k][1]["id"] in rollout_ids
+            st.rollout_new += new
+            if new and ledger is not None:
+                ledger.count(ROLLOUT_KEY, new)
 
         def send(sql: str, title=title) -> int:
             return client.query(title, sql)[1]

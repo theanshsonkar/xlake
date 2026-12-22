@@ -63,6 +63,9 @@ TURSO_DAILY_CAP = 300_000
 TURSO_CAP_ENV = "TURSO_ACCOUNT_DAILY_CAP"
 SELF_KEY_TURSO = "ledger:turso"  # D1 key: the ledger writes made for Turso keys
 SELF_COST_TURSO = 2  # rows the two-row UPSERT of a Turso chunk writes (on D1)
+# Keys that count something other than rows written (``rows:senior``: new rollout jobs sent today).
+# No account total includes them.
+COUNT_PREFIX = "rows:"
 
 OFF, OK, UNAVAILABLE = "off", "ok", "unavailable"
 
@@ -119,7 +122,8 @@ def turso_cap_from_env() -> int:
 
 def spent(day_rows: Dict[str, int], key: str) -> Spent:
     b = backend_of(key)
-    return Spent(day_rows.get(key, 0), sum(v for k, v in day_rows.items() if backend_of(k) == b))
+    return Spent(day_rows.get(key, 0), sum(v for k, v in day_rows.items()
+                                           if backend_of(k) == b and not k.startswith(COUNT_PREFIX)))
 
 
 def add(query: Query, day: str, key: str, n: int) -> None:
@@ -205,6 +209,15 @@ class Ledger:
         except Exception as e:
             self._fail("record", e)
             return None
+
+    def count(self, key: str, n: int) -> None:
+        """Add ``n`` to a count key (``COUNT_PREFIX``). Its own 1-row write is not recorded."""
+        if self.dry or self.state != OK or not n:
+            return
+        try:
+            add(self.query, self.day, key, n)
+        except Exception as e:
+            self._fail("record", e)
 
     def meter(self, key: str, per_run: int, runs_per_day: int = 1) -> "Meter":
         return Meter(key, per_run, per_run * max(1, runs_per_day), self)

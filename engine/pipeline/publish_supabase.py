@@ -54,7 +54,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from core import aggregators, audience, cycles, jobmeta, lifecycle, linkcheck, org_names, page_subject, removal_guard, roles, serving_quality, shards, webfetch
+from core import aggregators, audience, cycles, job_scope, jobmeta, lifecycle, linkcheck, org_names, page_subject, removal_guard, roles, serving_quality, shards, webfetch
 from core import university_portals
 from categories.programme_enrich import clean_location
 
@@ -145,13 +145,10 @@ def record_type(r: dict) -> str:
     return "job"
 
 
-# Served seniorities (core.roles.LEVELS) above mid: never an early-career job.
-SENIOR_LEVELS = ("senior", "lead_staff", "manager", "director_plus")
 
 
-def _senior_job(r: dict) -> bool:
+def is_senior_job(r: dict) -> bool:
     """A job (never an internship) whose title/experience marks it senior.
-    Owner decision 2026-11-12: senior jobs are not served; unknown level still is.
     Senior is the sweep's verdict (``level``/``stage_resolved``) or the seniority the row is served with
     (``core.roles.level_of``: "Princ Engr", "Member of Technical Staff", "Staff Engineer", a people manager,
     a director), so a row is never served with a level the scope excludes."""
@@ -159,7 +156,19 @@ def _senior_job(r: dict) -> bool:
         return False
     if r.get("level") == "senior" or r.get("stage_resolved") == "senior":
         return True
-    return roles.row_level(r, "job") in SENIOR_LEVELS
+    return roles.row_level(r, "job") in roles.SENIOR_LEVELS
+
+
+def rollout_job(r: dict) -> bool:
+    """A job that is served only through the job-level rollout (core.job_scope): a senior one,
+    or one the sweep kept only because the rollout serves its title (``title_senior``)."""
+    return record_type(r) == "job" and not r.get("is_internship") and (
+        bool(r.get("title_senior")) or is_senior_job(r))
+
+
+def _senior_job(r: dict) -> bool:
+    """The serving rule: a rollout job the rollout does not serve (all of them while it is off)."""
+    return rollout_job(r) and not job_scope.admits(r)
 
 
 NON_TECH = "non_tech"  # serving-rule reason (core.removal_guard: a rule removal, always applied)

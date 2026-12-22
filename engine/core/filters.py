@@ -1059,13 +1059,15 @@ def stage_of(title: str) -> str:
 
 
 def classify(title: str, location: str = "", include_maybe: bool = True,
-             india_source: bool = False) -> Verdict:
+             india_source: bool = False, keep_senior: bool = False) -> Verdict:
     """Decide from title + location alone. Cheap, deterministic, explainable.
 
     ``include_maybe`` remains accepted for callers of the old API. Junior and
     associate markers are now explicit early-stage signals, so there is no
     separate maybe stage to exclude. ``india_source`` enables India-first
     handling for unspecified locations from sources such as Unstop and Keka.
+    ``keep_senior``: the caller serves this senior title (core.job_scope): it is not
+    rejected for seniority (its stage stays ``senior``).
     """
     del include_maybe
     t = (title or "").strip()
@@ -1077,7 +1079,7 @@ def classify(title: str, location: str = "", include_maybe: bool = True,
                        is_internship=internship)
 
     stage = stage_of(t)
-    if stage == "senior":
+    if stage == "senior" and not keep_senior:
         return Verdict(False, stage, None, bucket, "senior_title",
                        is_internship=internship)
 

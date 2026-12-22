@@ -231,9 +231,11 @@ def topics_text(row: dict, std: Dict[str, Any]) -> Optional[str]:
 
 
 def route(rows: Iterable[dict],
-          report: Optional[Dict[str, Counter]] = None) -> Dict[str, List[Dict[str, Any]]]:
+          report: Optional[Dict[str, Counter]] = None,
+          rollout_ids: Optional[set] = None) -> Dict[str, List[Dict[str, Any]]]:
     """Serving rows -> {db_name: [records]}, deduped by id (latest last_checked wins).
 
+    ``rollout_ids`` is filled with the ids of jobs served through the job-level rollout.
     ``report`` ({db_name: Counter}) is filled with ``served``, ``served_official_over_aggregator``
     (listed on an aggregator, served with the row's official link) and, per quality-gate reason,
     the serving-eligible rows withheld (e.g. ``aggregator_only``: no official link). Rows
@@ -255,6 +257,8 @@ def route(rows: Iterable[dict],
         rec = to_record(r)
         if rec is None:
             continue
+        if rollout_ids is not None and ps.rollout_job(r):
+            rollout_ids.add(rec["id"])
         if any(aggregators.is_aggregator_url(u) for u in aggregators.row_links(r)):
             listed.add(rec["id"])
         old = best.get(rec["id"])

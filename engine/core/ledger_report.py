@@ -53,6 +53,8 @@ def summarize(day_rows: Mapping[str, int], turso_cap: int = write_ledger.TURSO_D
     out = {b: {"written": 0, "cap": cap, "kinds": {}}
            for b, cap in ((backends.TURSO, turso_cap), (backends.D1, d1_cap))}
     for key, n in day_rows.items():
+        if key.startswith(write_ledger.COUNT_PREFIX):
+            continue
         store = out[write_ledger.backend_of(key)]
         n = int(n or 0)
         store["written"] += n
