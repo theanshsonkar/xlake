@@ -1097,7 +1097,8 @@ def job_country(row: dict) -> Optional[str]:
 _WISHED_BEFORE = re.compile(r"(?:prefer\w*|ideally|desirable|desired|nice[\s-]to[\s-]have|bonus|a\s+plus)\b"
                             r"(?:\s*[:,\-\u2013]|\s+(?:is|at\s+least|minimum|of|to\s+have))*\s*$", re.I)
 _WISHED_AFTER = re.compile(r"^[^.;•()\d]{0,60}?\b(?:preferred|a\s+plus|a\s+bonus|desirable|desired|an?\s+advantage|"
-                           r"nice[\s-]to[\s-]have)\b(?!\s+(?:skills|qualifications|experience|requirements))", re.I)
+                           r"nice[\s-]to[\s-]have)\b(?!\s+(?:skills|qualifications|experience|requirements))|"
+                           r"^[^.;•()\d]{0,60}?\(\s*preferred\s*\)\s*(?:,|(?-i:(?=[A-Z])))", re.I)
 _WISH_HEADING = re.compile(r"\b(?:preferred|desired|bonus)\s+(?:skills|qualifications|experience|requirements)|"
                            r"\bnice[\s-]to[\s-]haves?\b", re.I)
 _NEED_HEADING = re.compile(r"\b(?:required|minimum|basic|mandatory)\s+(?:qualifications|skills|experience|requirements)|"
@@ -1123,14 +1124,89 @@ _COURSE_LENGTH = re.compile(r"^[\s-]*(?:college|university|degree|program|course
 
 # Years that are no minimum: a ceiling ("up to 5 years"), or what stands in for a degree.
 _CEILING = re.compile(r"\b(?:up\s+to|maximum(?:\s+of)?|no\s+more\s+than|less\s+than|fewer\s+than)\s*$", re.I)
-_IN_LIEU = re.compile(r"^[^.;•]{0,80}?\bin\s+lieu\s+of\b", re.I)
+_IN_LIEU = re.compile(r"^(?:(?!\b(?:preferred|qualifications)\b)[^.;•\d]){0,150}?(?-i:\bin\s+lieu\s+of\b)", re.I)
 
 
-def _requirement_lows(text: str) -> List[float]:
-    """The minimums of the years a text requires (``filters.experience_signals``), without
-    wishes, the lengths of courses and the parts of a larger requirement."""
+# How two stated requirements stand to each other, read from the words between them and the
+# degree each is tied to. One table per relation.
+_BOUNDARY = re.compile(r"(?<!\b[A-Z])(?<!\be\.g)(?<!\bi\.e)\.(?=\s)|[;\u2022\u25cf\u25aa\u25e6*]|\s[-\u2013]\s")
+_SENTENCE = re.compile(r"[.;\u2022\u25cf\u25aa\u25e6]")
+_OR_NEXT = re.compile(r"\bor\b\s*[,:]?\s*(?:(?:at\s+least|a\s+minimum\s+of|minimum(?:\s+of)?|with|an?)\s+){0,3}$", re.I)
+# A comma before "or" is left out: it closes lists of skills as often as it joins requirements.
+_OR_JOIN = re.compile(r"(?-i:\bOR\b)|;\s*or\b|\balternatively\b|\bmay\s+qualify\s+with\b", re.I)
+_BOTH = re.compile(r"\b(?:and|plus|including|of\s+which|as\s+well\s+as|along\s+with)\b", re.I)
+_DEGREES = (("bachelor", re.compile(r"\bbachelor|\bb\.\s?[sae]\.|(?-i:\bB[SA]c?\b)|\bb\.?\s?tech\b|\bundergraduate\s+degree", re.I)),
+            ("master", re.compile(r"\bmaster(?:'|\u2019)?s\b|\bmaster\s+(?:degree|of)\b|\bm\.\s?s\.|\bmba\b|\bm\.?\s?tech\b|"
+                                  r"(?-i:\bMSc?\b(?!\s+(?:Office|SQL|Excel|Windows|Azure|Dynamics|Teams|Access|Word|Project)))", re.I)),
+            ("doctorate", re.compile(r"\bph\.?\s?d\b|\bdoctora(?:te|l)\b", re.I)),
+            ("associate", re.compile(r"\bassociate(?:'|\u2019)?s?\s+degree|\bassoc\.?(?=\s*\+)", re.I)),
+            ("school", re.compile(r"\bhigh\s+school\b|\bged\b", re.I)),
+            ("diploma", re.compile(r"(?<!school )\bdiploma\b", re.I)),
+            ("any", re.compile(r"\bwith\s+(?:a\s+)?degree\b", re.I)),
+            ("none", re.compile(r"\b(?:without|no|not\s+possess(?:ing)?)\s+(?:a\s+)?degree\b", re.I)))
+# A ladder of grades: each number belongs to a level, and which applies is not told.
+_LADDER = re.compile(r"\blevel\s*(?:\d|I{1,3}\b|IV\b)|\b(?:senior|junior|mid|principal|lead|staff)[\s-]+(?:level|role|position)|"
+                     r"\b(?:senior|staff|principal|junior)\s*:|\bqualifications\s+(?:for|as)\b|(?-i:\b(?:II|III|IV)\s*:)|"
+                     r"\b(?:senior|mid)\s*(?:-\s*level\b|/\s*[PL]?\d)|\ball\s+levels\b", re.I)
+
+
+# A numbers-only list ("9+ years required. 7+ years required.") tells nothing about which holds.
+_BARE_ITEM = re.compile(r"^\s*(?:of\s+(?:related\s+)?experience)?\s*(?:is\s+)?(?:required)?\s*[.;,]?\s*$", re.I)
+# Words that leave open whether two requirements both apply; then neither is assumed.
+_DOUBT = re.compile(r"\b(?:without|qualify|qualification\s+level|levels?|grade|tier|depending|substitut\w*|either)\b|"
+                    r"\bsegments?\b|\btypically\s+looks\b|(?-i:\b(?:II|III|IV)\b)", re.I)
+
+
+def _degree(clause: str, nearest_end: bool) -> Optional[str]:
+    """The degree a clause names, the one nearest its end or its start."""
+    named = [(m.start(), name) for name, pattern in _DEGREES for m in pattern.finditer(clause)]
+    return (max(named) if nearest_end else min(named))[1] if named else None
+
+
+def _tied_to_degrees(flat: str, first: Tuple[float, int, int], second: Tuple[float, int, int]) -> bool:
+    """True when each number carries its own degree: both named before their number
+    ("Bachelor's and 5 years ... Master's and 3") or both after it."""
+    before = (_BOUNDARY.split(flat[max(0, first[1] - 100):first[1]])[-1],
+              _BOUNDARY.split(flat[max(first[2], second[1] - 100):second[1]])[-1])
+    # A degree after the number may follow a dash ("6 years' experience - High School.").
+    after = (_SENTENCE.split(flat[first[2]:min(second[1], first[2] + 80)])[0],
+             _SENTENCE.split(flat[second[2]:second[2] + 80])[0])
+    leads = _degree(before[0], True) is not None
+    own = [_degree(clause, leads) for clause in (before if leads else after)]
+    if own[1] == "none" or _degree(_SENTENCE.split(flat[second[2]:second[2] + 80])[0], False) == "none":
+        return True  # "... or 5 years if you have no degree" is an alternative by itself
+    return bool(own[0] and own[1] and own[0] != own[1])
+
+
+# "A degree or 7 years": those years stand in for the degree, beside whatever else is asked.
+_FOR_A_DEGREE = re.compile(r"\b(?:degree|university|diploma)\b[^.;\u2022]{0,80}\bor\s+"
+                           r"(?:(?:at\s+least|a\s+minimum\s+of|minimum|equivalent)\s+){0,2}$", re.I)
+
+
+def _relation(flat: str, first: Tuple[float, int, int], second: Tuple[float, int, int]) -> Optional[str]:
+    """``either`` (alternatives: one is enough), ``both`` (all apply) or None (not shown)."""
+    gap = flat[first[2]:second[1]]
+    if _FOR_A_DEGREE.search(flat[max(0, first[1] - 120):first[1]]):
+        return None
+    if _LADDER.search(gap) or re.search(r"\bpreferred\s*:", gap, re.I):
+        return None
+    if _OR_NEXT.search(gap) or _OR_JOIN.search(gap):
+        return "either"
+    if _tied_to_degrees(flat, first, second):
+        return "either"
+    if re.search(r"\bor\b", _BOUNDARY.split(gap)[-1], re.I):
+        return None
+    if _BARE_ITEM.search(gap) or _DOUBT.search(gap):
+        return None
+    return "both" if _BOUNDARY.search(gap) or _BOTH.search(gap) else None
+
+
+def _requirements(text: str) -> Tuple[str, List[Tuple[float, int, int]]]:
+    """(the text on one line, [(minimum, start, end)] of the years it requires:
+    ``filters.experience_signals`` without wishes, the lengths of courses and the parts of a
+    larger requirement)."""
     flat = " ".join(text.split())
-    lows, at, whole = [], 0, None
+    found, at, whole = [], 0, None
     for low, _high, quote in filters.experience_signals(flat)[0]:
         i = flat.find(quote, at)
         i = flat.find(quote) if i < 0 else i
@@ -1139,31 +1215,36 @@ def _requirement_lows(text: str) -> List[float]:
         after = flat[at:at + 70]
         if low > 25 or _COURSE_LENGTH.search(after) or (low and _CEILING.search(before)):
             continue
-        if _IN_LIEU.search(flat[at:at + 100]):
+        if _IN_LIEU.search(flat[at:at + 170]):
             continue
         if _WISHED_BEFORE.search(before) or _WISHED_AFTER.search(after) or _under_wish_heading(flat[:i]):
             continue
         if whole and low <= whole[0] and _PART_OF.search(flat[whole[1]:i]):
             continue
         whole = (low, at)
-        lows.append(low)
-    return lows
+        found.append((low, i, at))
+    return flat, found
 
 
 def required_years(text: Optional[str]) -> Tuple[bool, Optional[float]]:
     """(stated, years): whether a posting's text speaks of years of experience, and the minimum
-    its level may be read from. Several requirements (one per skill, degree or grade) count when
-    all read as the same level. When they differ but every one asks 2 or more years, the job is
-    certainly not entry level and the smallest is read. Otherwise nothing says which holds:
-    (True, None)."""
+    its level may be read from. Several requirements count when all read as the same level. When
+    they differ and every one asks 2 or more years: the highest if all apply, the lowest if they
+    are alternatives. Otherwise nothing says which holds: (True, None)."""
     if not text or not filters.experience_signals(text)[0]:
         return False, None
-    lows = _requirement_lows(text)
+    flat, found = _requirements(text)
+    lows = [low for low, _start, _end in found]
     if not lows or _SEVERAL_GRADES.search(text):
         return True, None
-    if min(lows) <= 1 and len({_band(low) for low in lows}) != 1:
+    if len({_band(low) for low in lows}) == 1:
+        return True, min(lows)
+    if min(lows) <= 1:
         return True, None
-    return True, min(lows)
+    relations = {_relation(flat, first, second) for first, second in zip(found, found[1:])}
+    if relations == {"both"}:
+        return True, max(lows)
+    return True, min(lows) if relations == {"either"} else None
 
 
 def _band(years: float) -> str:

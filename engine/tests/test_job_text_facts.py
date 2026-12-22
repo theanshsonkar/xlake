@@ -98,11 +98,6 @@ class RequiredYearsTest(unittest.TestCase):
         self.assertEqual(self.level("2+ years of experience. 3+ years of experience with SQL."), "mid")
         self.assertEqual(self.level("1+ years of experience."), "entry")
 
-    def test_requirements_that_leave_entry_open_say_nothing(self):
-        self.assertIsNone(self.level("5+ years of experience. 1+ years of experience with Go.", experience_min=1))
-        self.assertEqual(self.level("7+ years of experience. 4+ years of experience with Python.",
-                                    stage_resolved="senior"), "mid")
-
     def test_a_part_of_a_requirement_does_not_count_apart(self):
         self.assertEqual(self.level("10+ years of engineering experience, with 3+ years leading teams."), "senior")
 
@@ -130,13 +125,68 @@ class RequiredYearsTest(unittest.TestCase):
         self.assertEqual(self.level("A bachelor's degree; or 4+ years of experience in lieu of a degree. "
                                     "1+ years of experience with web apps."), "entry")
 
-    def test_differing_requirements_all_of_two_or_more_give_the_smallest(self):
-        self.assertEqual(self.level("5+ years of experience in Java. 2+ years of experience with React."), "mid")
-        self.assertIsNone(self.level("5+ years of experience in Java. 1+ years of experience with React."))
+    def test_requirements_that_all_apply_read_as_the_highest(self):
+        for text in ("8+ years of experience in data engineering. 3+ years of experience in consulting.",
+                     "5+ years of software experience and 2+ years of experience with Go.",
+                     "2+ years of experience with React. 5+ years of experience in Java."):
+            self.assertEqual(self.level(text), "senior", text)
+
+    def test_alternatives_read_as_the_lowest(self):
+        for text in ("Bachelor's degree and 5 years of experience, or Master's degree and 3 years of experience.",
+                     "8+ years of experience with a Bachelor's degree; 4+ years of experience with a PhD.",
+                     "3+ years of experience in medical service or 5+ years of experience in other industries."):
+            self.assertEqual(self.level(text), "mid", text)
+
+    def test_an_unshown_relation_or_a_ladder_says_nothing(self):
+        for text in ("Experience: 7 years experience in cloud 3 years experience in federal environments",
+                     "5 years of experience in Java or Scala, 2+ years of experience with AWS",
+                     "2+ years of experience for level 2. 5+ years of experience for level 3."):
+            self.assertIsNone(self.level(text), text)
+
+    def test_a_list_of_skills_is_no_alternative(self):
+        self.assertEqual(self.level("8+ years of experience in education, technology, or curriculum work - "
+                                    "3+ years of experience working with schools."), "senior")
+
+    def test_years_that_stand_in_for_a_degree_leave_the_relation_open(self):
+        self.assertIsNone(self.level("A bachelor's degree or 7 years of experience. 3 years of experience in sales."))
+        self.assertEqual(self.level("Degree or equivalent (high school + 8 yrs experience; Assoc.+ 4 yrs experience)"), "mid")
+
+    def test_a_wish_in_brackets_and_levels_of_one_posting(self):
+        self.assertEqual(self.level("3+ years of experience with SCADA. 5+ years of experience with Ignition (preferred), "
+                                    "including tags."), "mid")
+        self.assertIsNone(self.level("Qualifications as a Welder II: 2+ years of experience. "
+                                     "Qualifications as a Welder III: 5+ years of experience."))
+        self.assertIsNone(self.level("Mid-Level: 4+ years of experience. Senior/ P4: 6+ years of experience."))
+
+    def test_degree_or_not_and_a_bare_list(self):
+        self.assertEqual(self.level("Candidates with a degree: minimum 4 years of experience. "
+                                    "Candidates without a degree: minimum 11 years of experience."), "mid")
+        self.assertEqual(self.level("5-7 years of experience in Windows. Candidates with a bachelor's degree may qualify "
+                                    "with 3-5 years of experience."), "mid")
+        self.assertIsNone(self.level("9+ years of experience required. 7+ years of experience required. "
+                                     "3+ years of experience required."))
+
+    def test_a_degree_named_after_a_dash(self):
+        self.assertEqual(self.level("Minimum 6 years' experience in maintenance \u2013 High School. "
+                                    "Minimum 4 years' experience in maintenance \u2013 Diploma."), "mid")
+
+    def test_no_degree_is_an_alternative_and_segments_are_a_ladder(self):
+        self.assertEqual(self.level("Minimum of 4 years relevant experience. At the minimum 5 years of experience, "
+                                    "if does not possess a degree."), "mid")
+        self.assertIsNone(self.level("Mid-market typically looks for 2-4 years of experience - "
+                                     "Enterprise typically looks for 7+ years of experience"))
+
+    def test_a_long_degree_stand_in_is_no_minimum(self):
+        self.assertEqual(self.level("A degree or 6+ years of advanced knowledge acquired through work experience and "
+                                    "intellectual instruction in lieu of degree. 3+ years of experience in testing."), "mid")
+
+    def test_entry_left_open_says_nothing(self):
+        self.assertIsNone(self.level("5+ years of experience. 1+ years of experience with React."))
 
     def test_an_age_schooling_or_company_history_is_no_experience(self):
         for text in ("Must be at least 18 years old. Experience helpful.", "Experience welcome. Age: 18 years or older.",
                      "Experience with pallets. Be 16 years of age.", "Experience preferred. 15 years full time education is required.",
+                     "Industry experience helps. Minimum of 18 years to apply.",
                      "We have over 60 years in the business and value experience.",
                      "For over 30 years our experience has set us apart.",
                      "With more than 60 years of experience, Acme is the most studied brand.",

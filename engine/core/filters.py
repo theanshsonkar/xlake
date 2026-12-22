@@ -705,12 +705,13 @@ EXP_FRESHER = re.compile(
 # the text on each side of the number and its "years"; either side matching names the kind.
 _AGE = (re.compile(r"\bage[ds]?\b\s*(?:[:\-\u2013]|of|is|must\s+be|minimum)?\s*(?:at\s+least\s+|over\s+|minimum\s+)?$", re.I),
         re.compile(r"^\s*\+?\s*(?:old\b|of\s+age\b|(?:of\s+age\s+)?(?:or|and)\s+(?:older|above\s+of\s+age))", re.I))
+_AGE_TO_APPLY = re.compile(r"^\s*to\s+apply\b(?!\s+(?:your|the|this|these))", re.I)
 _SCHOOLING = re.compile(r"^\s*\+?\s*(?:of\s+)?(?:full[\s-]?time|formal)\s+(?:education|schooling|study)", re.I)
 # The employer's own history, read only for long spans (no posting asks "with us for 3 years").
 _HISTORY_YEARS = 10
 _HISTORY_BEFORE = re.compile(
     r"(?:\bbuilding\s+on|\b(?:we|company|firm|organi[sz]ation)\s+(?:have|has|brings?|boasts?)(?:\s+a)?|"
-    r"\b(?:company|firm|organi[sz]ation|manager|provider)\s+with)"
+    r"\b(?:company|firm|organi[sz]ation|manager|provider|alumni|veterans|founders)\s+with)"
     r"\s+(?:(?:over|more\s+than|nearly|almost)\s+)?$", re.I)
 _HISTORY_FOR = re.compile(r"(?<!looking )(?<!look )(?<!asking )\bfor\s+(?:(?:over|more\s+than|nearly|almost)\s+)?$", re.I)
 _HISTORY_WITH = re.compile(r"(?:^|[.!?]\s+)With\s+(?:(?:over|more\s+than|nearly|almost)\s+)?$")
@@ -722,6 +723,8 @@ _TO_THE_APPLICANT = re.compile(r"^[^.!?]{0,120}?,\s*(?:you\b|the\s+(?:ideal\s+)?
 def _not_asked(before: str, years: float, after: str) -> bool:
     """True when a number of years is an age, a length of schooling or the employer's history."""
     if _AGE[0].search(before) or _AGE[1].search(after) or _SCHOOLING.search(after):
+        return True
+    if 16 <= years <= 21 and _AGE_TO_APPLY.search(after):
         return True
     if years < _HISTORY_YEARS:
         return False
