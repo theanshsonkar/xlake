@@ -1,7 +1,7 @@
 import unittest
 
 from core import serving_quality as Q
-from pipeline.publish_supabase import build_serving, quality_reason
+from pipeline.publish_supabase import build_serving, quality_reason, unnamed_kind
 
 
 def prog(pid, title, category="fellowship", url="https://example.org/p", **kw):
@@ -249,6 +249,19 @@ class OneNameTwoSpellings(unittest.TestCase):
         self.assertEqual(Q.norm_title("LFX Mentorship Apply"), Q.norm_title("LFX Mentorship"))
         self.assertEqual(Q.norm_title("How to apply"), "how to apply")
         self.assertNotEqual(Q.norm_title("Mentor Program"), Q.norm_title("Mentorship Program"))
+
+
+class HubNamesSayTheirKind(unittest.TestCase):
+    def row(self, name, pid, category="open-source-programmes"):
+        return {"record_type": "programme", "category": category, "programme_id": pid, "programme_name": name}
+
+    def test_a_hub_row_without_the_noun_is_withheld(self):
+        self.assertTrue(unnamed_kind(self.row("Millennium Fellowship", "open_source-hub-millennium-1")))
+
+    def test_hand_listed_named_and_other_categories_stay(self):
+        self.assertFalse(unnamed_kind(self.row("Djangonaut Space", "djangonaut-space")))
+        self.assertFalse(unnamed_kind(self.row("Acme Mentorship", "open_source-hub-acme-1")))
+        self.assertFalse(unnamed_kind(self.row("Millennium Fellowship", "fellowship-hub-m-1", "fellowship")))
 
 
 if __name__ == "__main__":

@@ -422,6 +422,20 @@ def aggregator_only(r: dict) -> bool:
     return aggregators.aggregator_only(r)
 
 
+# A programme id a hub gave ("open_source-hub-www-..."), not a hand-listed one.
+_HUB_ID = re.compile(r"^[a-z_]+-hub-")
+# Categories where a hub's programme must name its kind to be served, not only to be read: a seed refused at
+# collection is never read again, so without this its old row would stay.
+_NAME_SAYS_KIND = ("open-source-programmes",)
+
+
+def unnamed_kind(r: dict) -> bool:
+    from categories.programme_core import _programme_has_noun  # the collectors' own gate (no I/O)
+    category = r.get("category")
+    return bool(category in _NAME_SAYS_KIND and _HUB_ID.match(str(r.get("programme_id") or ""))
+                and not _programme_has_noun(_first(r.get("programme_name"), r.get("title")), category))
+
+
 def quality_reason(r: dict):
     """Why a (serving-eligible) non-job row must not be served, else None."""
     t = record_type(r)
@@ -440,6 +454,8 @@ def quality_reason(r: dict):
     if t == "programme" and aggregators.is_aggregator_host(host):
         return "link_aggregator"
     title = _first(r.get("title"), r.get("programme_name"), r.get("organizer"))
+    if t == "programme" and unnamed_kind(r):
+        return "missing_programme_noun"
     if t == "programme" and serving_quality.event_gate(_first(r.get("programme_name"), r.get("title")), r.get("category")):
         return "event_not_programme"
     url = _first(r.get("url"), r.get("official_url"), r.get("application_url"))
