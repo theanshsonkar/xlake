@@ -701,6 +701,44 @@ EXP_FRESHER = re.compile(
 )
 
 
+# Numbers of years that are not experience asked of the applicant, by kind: (before, after),
+# the text on each side of the number and its "years"; either side matching names the kind.
+_AGE = (re.compile(r"\bage[ds]?\b\s*(?:[:\-\u2013]|of|is|must\s+be|minimum)?\s*(?:at\s+least\s+|over\s+|minimum\s+)?$", re.I),
+        re.compile(r"^\s*\+?\s*(?:old\b|of\s+age\b|(?:of\s+age\s+)?(?:or|and)\s+(?:older|above\s+of\s+age))", re.I))
+_SCHOOLING = re.compile(r"^\s*\+?\s*(?:of\s+)?(?:full[\s-]?time|formal)\s+(?:education|schooling|study)", re.I)
+# The employer's own history, read only for long spans (no posting asks "with us for 3 years").
+_HISTORY_YEARS = 10
+_HISTORY_BEFORE = re.compile(
+    r"(?:\bbuilding\s+on|\b(?:we|company|firm|organi[sz]ation)\s+(?:have|has|brings?|boasts?)(?:\s+a)?|"
+    r"\b(?:company|firm|organi[sz]ation|manager|provider)\s+with)"
+    r"\s+(?:(?:over|more\s+than|nearly|almost)\s+)?$", re.I)
+_HISTORY_FOR = re.compile(r"(?<!looking )(?<!look )(?<!asking )\bfor\s+(?:(?:over|more\s+than|nearly|almost)\s+)?$", re.I)
+_HISTORY_WITH = re.compile(r"(?:^|[.!?]\s+)With\s+(?:(?:over|more\s+than|nearly|almost)\s+)?$")
+_HISTORY_AFTER = re.compile(r"^\s*\+?\s*(?:in\s+(?:the\s+)?(?:business|industry,\s+we)\b|in\s+operation\b|"
+                            r"of\s+(?:innovation|excellence|history|operations?|heritage|investing|pioneering)\b)", re.I)
+_TO_THE_APPLICANT = re.compile(r"^[^.!?]{0,120}?,\s*(?:you\b|the\s+(?:ideal\s+)?candidate)", re.I)
+
+
+def _not_asked(before: str, years: float, after: str) -> bool:
+    """True when a number of years is an age, a length of schooling or the employer's history."""
+    if _AGE[0].search(before) or _AGE[1].search(after) or _SCHOOLING.search(after):
+        return True
+    if years < _HISTORY_YEARS:
+        return False
+    if _HISTORY_BEFORE.search(before) or _HISTORY_AFTER.search(after):
+        return True
+    if _HISTORY_FOR.search(before) and not after.lstrip(" +").startswith(("of ", "'", "\u2019")):
+        return True
+    return bool(_HISTORY_WITH.search(before)) and not _TO_THE_APPLICANT.search(after)
+
+
+def holds_non_experience_years(text: str) -> bool:
+    """Whether a text states years that are not experience asked (``_not_asked``)."""
+    flat = " ".join(text.split())
+    return any(_not_asked(flat[max(0, m.start() - 80):m.start()], float(m.group(1)), flat[m.end():m.end() + 130])
+               for pattern in (EXP_MIN_WORDS, EXP_BARE) for m in pattern.finditer(flat))
+
+
 def _normalise_with_map(text: str) -> Tuple[str, List[int]]:
     """Collapse whitespace and retain source offsets for evidence quotes."""
     chars = []
@@ -755,7 +793,9 @@ def experience_signals(
                        if match.lastindex and match.lastindex >= 2 else None)
             quote = _source_quote(text, offsets, match.start(), match.end())
             signal = (minimum, maximum, quote)
-            if EXP_ANCHOR.search(context) and not EXP_HISTORY_NEG.search(before):
+            asked = not _not_asked(normalised[max(0, match.start() - 80):match.start()], minimum,
+                                   normalised[match.end():match.end() + 130])
+            if asked and EXP_ANCHOR.search(context) and not EXP_HISTORY_NEG.search(before):
                 requirements.append(signal)
             else:
                 generics.append(signal)

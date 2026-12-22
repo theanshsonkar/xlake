@@ -98,16 +98,17 @@ class RequiredYearsTest(unittest.TestCase):
         self.assertEqual(self.level("2+ years of experience. 3+ years of experience with SQL."), "mid")
         self.assertEqual(self.level("1+ years of experience."), "entry")
 
-    def test_requirements_of_different_levels_say_nothing(self):
-        self.assertIsNone(self.level("7+ years of experience. 4+ years of experience with Python.",
-                                     stage_resolved="senior"))
+    def test_requirements_that_leave_entry_open_say_nothing(self):
         self.assertIsNone(self.level("5+ years of experience. 1+ years of experience with Go.", experience_min=1))
+        self.assertEqual(self.level("7+ years of experience. 4+ years of experience with Python.",
+                                    stage_resolved="senior"), "mid")
 
     def test_a_part_of_a_requirement_does_not_count_apart(self):
         self.assertEqual(self.level("10+ years of engineering experience, with 3+ years leading teams."), "senior")
 
     def test_degree_alternatives_are_no_parts(self):
-        self.assertIsNone(self.level("B.S. with a minimum of 5 years of experience or M.S. with 3 years of experience"))
+        self.assertEqual(self.level("B.S. with a minimum of 5 years of experience or M.S. with 3 years of experience"),
+                         "mid")
 
     def test_several_grades_say_nothing(self):
         self.assertIsNone(self.level("6+ years of experience, depending on level."))
@@ -128,6 +129,26 @@ class RequiredYearsTest(unittest.TestCase):
         self.assertIsNone(self.level("Up to 5 years of relevant experience."))
         self.assertEqual(self.level("A bachelor's degree; or 4+ years of experience in lieu of a degree. "
                                     "1+ years of experience with web apps."), "entry")
+
+    def test_differing_requirements_all_of_two_or_more_give_the_smallest(self):
+        self.assertEqual(self.level("5+ years of experience in Java. 2+ years of experience with React."), "mid")
+        self.assertIsNone(self.level("5+ years of experience in Java. 1+ years of experience with React."))
+
+    def test_an_age_schooling_or_company_history_is_no_experience(self):
+        for text in ("Must be at least 18 years old. Experience helpful.", "Experience welcome. Age: 18 years or older.",
+                     "Experience with pallets. Be 16 years of age.", "Experience preferred. 15 years full time education is required.",
+                     "We have over 60 years in the business and value experience.",
+                     "For over 30 years our experience has set us apart.",
+                     "With more than 60 years of experience, Acme is the most studied brand.",
+                     "Building on more than 30 years of investing experience, Acme grows."):
+            self.assertIsNone(self.level(text), text)
+            self.assertIsNone(roles.row_level({"title": "Analyst", "description": text, "experience_min": 18,
+                                               "stage_resolved": "senior"}), text)
+
+    def test_long_experience_asked_of_the_applicant_still_counts(self):
+        for text in ("10+ years of experience in sales.", "With 12 years of experience, you will lead.",
+                     "We are looking for over 10 years of experience.", "Engineer with 15+ years of experience."):
+            self.assertEqual(self.level(text), "senior", text)
 
     def test_without_text_the_stored_minimum_stands(self):
         self.assertEqual(self.level(None, experience_min=6), "senior")

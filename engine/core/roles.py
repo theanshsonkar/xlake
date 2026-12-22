@@ -1152,12 +1152,16 @@ def _requirement_lows(text: str) -> List[float]:
 
 def required_years(text: Optional[str]) -> Tuple[bool, Optional[float]]:
     """(stated, years): whether a posting's text speaks of years of experience, and the minimum
-    its level may be read from. Several requirements (one per skill, degree or grade) count only
-    when all read as the same level; otherwise nothing says which holds: (True, None)."""
+    its level may be read from. Several requirements (one per skill, degree or grade) count when
+    all read as the same level. When they differ but every one asks 2 or more years, the job is
+    certainly not entry level and the smallest is read. Otherwise nothing says which holds:
+    (True, None)."""
     if not text or not filters.experience_signals(text)[0]:
         return False, None
     lows = _requirement_lows(text)
-    if _SEVERAL_GRADES.search(text) or len({_band(low) for low in lows}) != 1:
+    if not lows or _SEVERAL_GRADES.search(text):
+        return True, None
+    if min(lows) <= 1 and len({_band(low) for low in lows}) != 1:
         return True, None
     return True, min(lows)
 
@@ -1170,11 +1174,16 @@ def _band(years: float) -> str:
 def row_level(row: dict, record_type: Optional[str] = None) -> Optional[str]:
     """The seniority one job or internship lake row is served with (``level_of`` on its stored fields)."""
     internship = record_type == "internship" or row.get("is_internship") is True
-    stated, years = required_years(row.get("description"))
+    text = row.get("description")
+    stated, years = required_years(text)
     # The sweep's stage is read from the same years: it cannot settle what they leave open.
     stage = None if stated and years is None else row.get("stage_resolved")
+    experience_min = years if stated else row.get("experience_min")
+    if not stated and text and filters.holds_non_experience_years(text):
+        # What the row stores may have been read from an age or the employer's history.
+        experience_min, stage = None, None if stage == "senior" else stage
     return level_of(row.get("title") or "", internship=internship, employment_type=row.get("employment_type"),
-                    experience_min=years if stated else row.get("experience_min"), stage=stage,
+                    experience_min=experience_min, stage=stage,
                     board_level=row.get("level"))
 
 
