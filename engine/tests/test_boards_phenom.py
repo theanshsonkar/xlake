@@ -118,6 +118,7 @@ class DetectionTest(unittest.TestCase):
 
     def test_phenom_boards_are_swept_by_the_other_leg(self):
         self.assertEqual(shards.shard_of({"platform": "phenom"}), "jobs-other")
+        self.assertEqual(shards.shard_of({"platform": "careersite"}), "jobs-careersite")
 
 
 class SearchListingTest(unittest.TestCase):

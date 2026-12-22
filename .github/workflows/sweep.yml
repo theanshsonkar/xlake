@@ -24,7 +24,7 @@ on:
         required: false
         default: "both"
       platform:
-        description: "Sweep leg: all | greenhouse | lever | ashby | workable | workday | keka | other | internships"
+        description: "Sweep leg: all | greenhouse | lever | ashby | workable | workday | keka | other | careersite | internships"
         required: false
         default: "all"
       limit:
@@ -81,7 +81,7 @@ jobs:
     steps:
       - id: m
         run: |
-          ALL='["greenhouse","lever","ashby","workable","workday","keka","other","internships"]'
+          ALL='["greenhouse","lever","ashby","workable","workday","keka","other","careersite","internships"]'
           P="${{ github.event.inputs.platform }}"
           if [ -z "$P" ] || [ "$P" = "all" ]; then
             echo "matrix={\"platform\":$ALL}" >> "$GITHUB_OUTPUT"
@@ -93,7 +93,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     # 'other' reads the employers' Phenom/Eightfold career sites completely (up to 150 search pages a country each)
-    timeout-minutes: ${{ (matrix.platform == 'workable' || matrix.platform == 'workday') && 60 || ((matrix.platform == 'other' || matrix.platform == 'greenhouse' || matrix.platform == 'ashby') && 45 || 30) }}
+    timeout-minutes: ${{ (matrix.platform == 'workable' || matrix.platform == 'workday') && 60 || ((matrix.platform == 'other' || matrix.platform == 'careersite' || matrix.platform == 'greenhouse' || matrix.platform == 'ashby') && 45 || 30) }}
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -148,7 +148,7 @@ jobs:
           aws s3 cp "s3://$AWS_S3_BUCKET/lake/twins/" data/lake/twins/ --recursive --exclude "*" --include "jobs-*.json" || echo "no twin indexes yet"
           # Job pages of employer careers sites already read (engine adapters/careersite), so a run
           # reads only new or changed ones. Missing = read again, within the page budget.
-          if [ "$P" = "other" ]; then
+          if [ "$P" = "careersite" ]; then
             aws s3 cp "s3://$AWS_S3_BUCKET/lake/page_index/" data/lake/page_index/ --recursive --exclude "*" --include "*.json" || echo "no page index yet"
           fi
           # Served programmes of the category shards (written by each category run): a job posting of a
@@ -161,9 +161,10 @@ jobs:
 
       - name: Sweep this platform's registry boards
         env:
-          LAKE_WORKERS: "8"
-          # 'other' reads employers' own careers sites: at least a second between requests.
-          LAKE_HOST_DELAY: ${{ matrix.platform == 'other' && '1.0' || '0.3' }}
+          # careersite: one worker per site, each site read for at most LAKE_SITE_SECONDS (15 min).
+          LAKE_WORKERS: ${{ matrix.platform == 'careersite' && '16' || '8' }}
+          # Employers' own careers sites (these two legs): at least a second between requests.
+          LAKE_HOST_DELAY: ${{ (matrix.platform == 'other' || matrix.platform == 'careersite') && '1.0' || '0.3' }}
           LAKE_LIMIT: ${{ github.event.inputs.limit || '0' }}
           # workable has ~1000 boards (~12 boards/min): sweep a rotating slice per run.
           # workday: no board cap; a wall-clock budget instead (core/pacing.py). Each
@@ -179,7 +180,7 @@ jobs:
           # Job: ~1 min setup + 30 budget + <=5 grace (a board in flight) + finalize/S3
           # ~1 min < 60. The D1/Turso sync runs in the sync job (its own 30 min cap).
           LAKE_MAX_BOARDS: ${{ matrix.platform == 'workable' && '400' || '0' }}
-          LAKE_SWEEP_BUDGET_MIN: ${{ matrix.platform == 'workday' && '30' || '0' }}
+          LAKE_SWEEP_BUDGET_MIN: ${{ (matrix.platform == 'workday' || matrix.platform == 'other') && '30' || '0' }}
           # Phenom career sites (other leg) are read once per country, in this order; each
           # country is its own read scope (engine core/read_scope.py), so a country that
           # was not read completely never closes its jobs.
@@ -209,7 +210,7 @@ jobs:
           aws s3 cp "data/lake/shards/$SHARD.json" "s3://$AWS_S3_BUCKET/lake/shards/$SHARD.json"
           [ -f "data/lake/shards/$SHARD.hidden.json" ] && aws s3 cp "data/lake/shards/$SHARD.hidden.json" "s3://$AWS_S3_BUCKET/lake/shards/$SHARD.hidden.json"
           aws s3 cp "data/lake/shards/$SHARD.json" "s3://$AWS_S3_BUCKET/archive/shards/$SHARD-$(date -u +%Y%m%dT%H%M%SZ).json"
-          if [ "$P" = "other" ] && [ -d data/lake/page_index ]; then aws s3 cp data/lake/page_index/ "s3://$AWS_S3_BUCKET/lake/page_index/" --recursive; fi
+          if [ "$P" = "careersite" ] && [ -d data/lake/page_index ]; then aws s3 cp data/lake/page_index/ "s3://$AWS_S3_BUCKET/lake/page_index/" --recursive; fi
           if [ -f "data/lake/twins/$SHARD.json" ]; then aws s3 cp "data/lake/twins/$SHARD.json" "s3://$AWS_S3_BUCKET/lake/twins/$SHARD.json"; fi
 
       # Jobs reach the plugin via Cloudflare D1. The Supabase free plan ran out of
@@ -338,7 +339,7 @@ jobs:
           # Daily D1 write budgets per leg, in REAL rows written (as D1 reports them, indexes and
           # FTS included; sync_d1 stops a pool before a chunk would cross it).
           # B = jobs DB, BI = internships DB (separate, so internships never wait on jobs).
-          # Legs sum to 37,000 + 23,300 = 60,300 a day (jobs + 8,000 on 2026-12-22, for the job-level rollout, core/job_scope). The jobs budget follows the unserved
+          # Legs sum to 39,500 + 23,800 = 63,300 a day (jobs + 8,000 on 2026-12-22, for the job-level rollout, core/job_scope). The jobs budget follows the unserved
           # backlog: on 2026-12-13 Workday held 76k current rows with 7k served, while Ashby,
           # Workable and Greenhouse were nearly all served (their daily churn is ~1-2k writes). Other syncs: categories 6 x 3,000 + open-source
           # 12,000 + hackathons 4 x 1,000 = 34,000; crawl pages 4 x ~2,000 = 8,000. Total ~94k of the
@@ -349,7 +350,7 @@ jobs:
           case "$P" in
             workday) B=15000; BI=14000 ;; workable) B=4500; BI=1000 ;; greenhouse) B=5500; BI=2500 ;;
             internships) B=500; BI=2000 ;; keka) B=2000; BI=500 ;; other) B=2500; BI=500 ;;
-            ashby) B=5000; BI=2000 ;; lever) B=2000; BI=800 ;; *) B=1000; BI=300 ;;
+            ashby) B=5000; BI=2000 ;; lever) B=2000; BI=800 ;; careersite) B=2500; BI=500 ;; *) B=1000; BI=300 ;;
           esac
           [ -n "$D1_MAX_WRITES" ] && B="$D1_MAX_WRITES"
           [ -n "$D1_MAX_INTERNSHIP_WRITES" ] && BI="$D1_MAX_INTERNSHIP_WRITES"
@@ -382,7 +383,7 @@ jobs:
           case "$P" in
             workday) B=15000; BI=14000 ;; workable) B=4500; BI=1000 ;; greenhouse) B=5500; BI=2500 ;;
             internships) B=500; BI=2000 ;; keka) B=2000; BI=500 ;; other) B=2500; BI=500 ;;
-            ashby) B=5000; BI=2000 ;; lever) B=2000; BI=800 ;; *) B=1000; BI=300 ;;
+            ashby) B=5000; BI=2000 ;; lever) B=2000; BI=800 ;; careersite) B=2500; BI=500 ;; *) B=1000; BI=300 ;;
           esac
           [ -n "$D1_MAX_WRITES" ] && B="$D1_MAX_WRITES"
           [ -n "$D1_MAX_INTERNSHIP_WRITES" ] && BI="$D1_MAX_INTERNSHIP_WRITES"

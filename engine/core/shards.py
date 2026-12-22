@@ -47,6 +47,9 @@ JOB_SHARD_PLATFORMS: Dict[str, Tuple[str, ...]] = {
     "jobs-workable": ("workable",),
     "jobs-workday": ("workday",),
     "jobs-keka": ("keka",),
+    # Employers' own careers sites, read page by page (adapters/careersite): a slow, polite crawl
+    # with its own leg, so it never uses up the time of the quick board feeds in jobs-other.
+    "jobs-careersite": ("careersite",),
     "jobs-internships": ("unstop", "zshah101-list"),
 }
 JOB_OTHER = "jobs-other"
