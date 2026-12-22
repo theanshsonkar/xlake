@@ -325,6 +325,16 @@ _NOT_BASE = re.compile(r"\bote\b|on[\s-]target|total\s+(?:target|cash|comp\w*|re
                        r"(?:bonus|equity|stock|rsus?|reimbursement|allowance|401\s?\(?k\)?)\b[^.$£€₹]{0,25}$", re.I)
 
 
+# A second range with no currency of its own ("USD 115,000 - 218,000 in Colorado // 109,000 -
+# 251,500 in ..."): which place's pay applies is not told.
+_BARE_RANGE = re.compile(r"(?<![\d$£€₹.,])(\d{2,3},\d{3})(?:\.\d+)?\s?[-–—]\s?(\d{2,3},\d{3})")
+
+
+def _other_range(match: "re.Match", after: str) -> bool:
+    first = (match.group("a").split(".")[0], match.group("b").split(".")[0])
+    return any(m.groups() != first for m in _BARE_RANGE.finditer(after))
+
+
 def parse_salary_text(text: Optional[str]) -> Dict:
     """The pay range a text states: {} when it states none, or several different ones in one
     currency and period (which applies is not told). Find an explicit currency range ('$120,000 - $150,000') in text. Read the whole
@@ -362,8 +372,8 @@ def _stated_ranges(text: str) -> List[Dict]:
         # "$5,000 - $7,500 sign-on bonus" is not the pay.
         if _BONUS.search(tail) or _BONUS.search(re.split(r"[.;\n]", text[max(0, m.start() - 40):m.start()])[-1]):
             continue
-        clause = re.split(r"[.;\n]\s", text[max(0, m.start() - 60):m.start()])[-1]
-        if _NOT_BASE.search(clause):
+        clause = re.split(r"[.;\n]\s", text[max(0, m.start() - 110):m.start()])[-1]
+        if _NOT_BASE.search(clause) or _other_range(m, text[m.end("b"):m.end("b") + 100]):
             continue
         interval = _interval_of(tail)
         if not interval and lo >= 8000:

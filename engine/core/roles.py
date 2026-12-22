@@ -1091,47 +1091,66 @@ def job_country(row: dict) -> Optional[str]:
             or _BUCKET_COUNTRY.get(row.get("location_bucket")) or country_of(loc))
 
 
-# Words that make a number of years a wish, not a requirement, and a course's length.
-_WISHED = re.compile(r"prefer|nice[\s-]to[\s-]have|desirable|desired|ideally|bonus|a\s+plus|advantage", re.I)
+# Numbers of years a posting only wishes for: the word said on the number itself ("Preferred:
+# 8+ years", "3+ years preferred") or a heading of wishes above it. "3+ years, ideally in
+# banking" wishes for the banking, not the years.
+_WISHED_BEFORE = re.compile(r"(?:prefer\w*|ideally|desirable|desired|nice[\s-]to[\s-]have|bonus|a\s+plus)\b"
+                            r"(?:\s*[:,\-\u2013]|\s+(?:is|at\s+least|minimum|of|to\s+have))*\s*$", re.I)
+_WISHED_AFTER = re.compile(r"^[^.;•()\d]{0,60}?\b(?:preferred|a\s+plus|a\s+bonus|desirable|desired|an?\s+advantage|"
+                           r"nice[\s-]to[\s-]have)\b(?!\s+(?:skills|qualifications|experience|requirements))", re.I)
+_WISH_HEADING = re.compile(r"\b(?:preferred|desired|bonus)\s+(?:skills|qualifications|experience|requirements)|"
+                           r"\bnice[\s-]to[\s-]haves?\b", re.I)
+_NEED_HEADING = re.compile(r"\b(?:required|minimum|basic|mandatory)\s+(?:qualifications|skills|experience|requirements)|"
+                           r"\brequirements\s*:|\bmust[\s-]haves?\b", re.I)
+
+
+_WISH_REACH = 200  # how far a heading of wishes reaches
+
+
+def _under_wish_heading(before: str) -> bool:
+    before = before[-_WISH_REACH:]
+    wish = max((m.start() for m in _WISH_HEADING.finditer(before)), default=-1)
+    return wish >= 0 and wish > max((m.start() for m in _NEED_HEADING.finditer(before)), default=-1)
+
+
 # A part of a larger requirement in the same sentence ("8 years, of which 3 leading"), and a
 # posting that hires at several grades.
 _PART_OF = re.compile(r"(?:\bof\s+which\b|\bincluding\b|,\s*with\b)[^.;•*]{0,30}$", re.I)
-_SEVERAL_GRADES = re.compile(r"(?:based|depending)\s+on\s+(?:the\s+)?(?:job\s+)?(?:level|grade)\b|multiple\s+levels", re.I)
+_SEVERAL_GRADES = re.compile(r"\byears?\b[^.]{0,100}(?:based|depending)\s+on\s+(?:the\s+)?(?:job\s+)?(?:level|grade)\b|"
+                             r"hir\w+\s+(?:at|for)\s+multiple\s+levels", re.I)
 _COURSE_LENGTH = re.compile(r"^[\s-]*(?:college|university|degree|program|course|diploma|bachelor)", re.I)
 
 
-def _requirement_lows(text: str) -> Tuple[List[float], bool]:
-    """(minimums of the years a text speaks of, whether any is required rather than only
-    wished for), from ``filters.experience_signals`` without the lengths of courses."""
+def _requirement_lows(text: str) -> List[float]:
+    """The minimums of the years a text requires (``filters.experience_signals``), without
+    wishes, the lengths of courses and the parts of a larger requirement."""
     flat = " ".join(text.split())
-    lows, required, at, whole = [], False, 0, None
+    lows, at, whole = [], 0, None
     for low, _high, quote in filters.experience_signals(flat)[0]:
         i = flat.find(quote, at)
         i = flat.find(quote) if i < 0 else i
         at = i + len(quote)
         before = re.split(r"[.;•]\s", flat[max(0, i - 80):i])[-1]
-        after = re.split(r"[.;•]\s", flat[at:at + 60])[0]
+        after = flat[at:at + 70]
         if low > 25 or _COURSE_LENGTH.search(after):
+            continue
+        if _WISHED_BEFORE.search(before) or _WISHED_AFTER.search(after) or _under_wish_heading(flat[:i]):
             continue
         if whole and low <= whole[0] and _PART_OF.search(flat[whole[1]:i]):
             continue
         whole = (low, at)
         lows.append(low)
-        required = required or not (_WISHED.search(before) or _WISHED.search(after))
-    return lows, required
+    return lows
 
 
 def required_years(text: Optional[str]) -> Tuple[bool, Optional[float]]:
     """(stated, years): whether a posting's text speaks of years of experience, and the minimum
-    its level may be read from. Several numbers (one per skill, degree or grade, wished ones
-    too) count only when all read as the same level and one of them is required; otherwise
-    nothing says which holds: (True, None)."""
+    its level may be read from. Several requirements (one per skill, degree or grade) count only
+    when all read as the same level; otherwise nothing says which holds: (True, None)."""
     if not text or not filters.experience_signals(text)[0]:
         return False, None
-    lows, required = _requirement_lows(text)
-    if _SEVERAL_GRADES.search(text):
-        return True, None
-    if not required or len({_band(low) for low in lows}) != 1:
+    lows = _requirement_lows(text)
+    if _SEVERAL_GRADES.search(text) or len({_band(low) for low in lows}) != 1:
         return True, None
     return True, min(lows)
 

@@ -23,10 +23,15 @@ class PayTextTest(unittest.TestCase):
                          (None, None, None))
         self.assertEqual(self.pay("NY $90,000 - $99,000; SF $90,000 - $99,000")[1], 99000)
 
+    def test_a_second_range_without_a_currency_is_still_another_range(self):
+        self.assertEqual(self.pay("Annual Salary USD 115,000 - 218,000 in Colorado // 109,000 - 251,500 in Texas"),
+                         (None, None, None))
+
     def test_variable_pay_is_not_the_pay(self):
         for text in ("On target earnings: $156,000 - $222,000", "Annual target compensation: €65,000–€85,000",
                      "Annual bonus of $5,000 - $10,000",
-                     "Equity: $100,000 - $200,000"):
+                     "Equity: $100,000 - $200,000",
+                     "In Canada, the OTE (On-Target Earnings)/Base compensation range for this role is $192,891 - $231,469"):
             self.assertEqual(self.pay(text), (None, None, None), text)
 
     def test_a_monthly_amount_the_size_of_a_year_is_not_served(self):
@@ -108,8 +113,16 @@ class RequiredYearsTest(unittest.TestCase):
         self.assertIsNone(self.level("6+ years of experience, depending on level."))
 
     def test_wished_years_and_course_lengths_are_no_requirement(self):
-        self.assertIsNone(self.level("Preferred: 8+ years of experience."))
-        self.assertIsNone(self.level("A 4 year college degree and relevant experience."))
+        for text in ("Preferred: 8+ years of experience.", "8+ years of experience preferred.",
+                     "Preferred qualifications 8+ years of experience.", "A 4 year college degree and relevant experience."):
+            self.assertIsNone(self.level(text), text)
+
+    def test_a_wish_beside_a_requirement_is_set_aside(self):
+        self.assertEqual(self.level("Minimum 1 year of experience. 3+ years of experience is preferred."), "entry")
+        self.assertEqual(self.level("3+ years of experience in analysis, ideally in government."), "mid")
+        self.assertEqual(self.level("1+ years of experience in teams (2+ preferred)."), "entry")
+        self.assertEqual(self.level("1+ years of experience in web work PREFERRED SKILLS Go"), "entry")
+        self.assertIsNone(self.level("5+ years of experience with Go (preferred). 1+ years of experience with LLMs."))
 
     def test_without_text_the_stored_minimum_stands(self):
         self.assertEqual(self.level(None, experience_min=6), "senior")
