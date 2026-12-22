@@ -667,6 +667,21 @@
    "state": "named",
    "url": "https://cuhack.it/"
   },
+  "dandyhacks.net": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://dandyhacks.net/favicon.png": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "DandyHacks 2027",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dandyhacks.net/"
+  },
   "data-hackdays-be.ch": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -725,6 +740,40 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.deltahacks.com/"
+  },
+  "devclubtrcac.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 200,
+    "rejected": {
+     "https://www.devclubtrcac.in/assets/logo/devclub-logo.png": "too_large",
+     "https://www.devclubtrcac.in/icon.png": "too_large"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b18407c57744_uploadedmanual-6b099262ae541_img-20261111-wa0010.webp"
+   },
+   "name": "DevClub TRCAC",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.devclubtrcac.in/"
+  },
+  "developerweek.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.developerweek.com/wp-content/uploads/2018/12/DeveloperWeek-Favicon-300x300.png"
+   },
+   "name": "DeveloperWeek",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.developerweek.com/"
   },
   "devnexushackathon.in": {
    "checked_at": "2026-12-19",
@@ -1048,6 +1097,21 @@
    "state": "named",
    "url": "https://exehacks.excs.uk/"
   },
+  "forgehacks.ca": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.forgehacks.ca/favicon.svg"
+   },
+   "name": "ForgeHacks 2027",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.forgehacks.ca/"
+  },
   "forgehacks.dev": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -1076,6 +1140,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://founders-house-kolkata.vercel.app/"
+  },
+  "gdg.nith.ac.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 200,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://gdg.nith.ac.in/assets/logo.png"
+   },
+   "name": "GDG",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://gdg.nith.ac.in/"
   },
   "gdgttu.com": {
    "fail_count": 2,
@@ -1612,6 +1691,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://hhuh.io/"
+  },
+  "hackher413.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.hackher413.com/apple-icon.png?apple-icon.234-uoz185ach.png"
+   },
+   "name": "Hack(H)er413",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hackher413.com/"
   },
   "hackhers.club": {
    "checked_at": "2026-12-19",
@@ -2274,6 +2368,21 @@
    "state": "named",
    "url": "https://hackutd.co/"
   },
+  "hackuttarpradesh.riwacreatives.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1024,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://hackuttarpradesh.riwacreatives.in/assets/icon_badge-B9XX5jx4.png"
+   },
+   "name": "Riwa Creatives",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hackuttarpradesh.riwacreatives.in/"
+  },
   "hackva.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2434,6 +2543,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://hhgoa.com/"
+  },
+  "hookemhacks.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.hookemhacks.com/icon.svg?v=longhorn"
+   },
+   "name": "Hook 'Em Hacks",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hookemhacks.com/"
   },
   "hophacks.com": {
    "checked_at": "2026-12-19",
@@ -2907,6 +3031,21 @@
    "state": "named",
    "url": "https://macathon.com/"
   },
+  "makeathon.tum-ai.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://makeathon.tum-ai.com/icon.svg?icon.1-jcb_bhxc326.svg"
+   },
+   "name": "TUM.ai Makeathon",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://makeathon.tum-ai.com/"
+  },
   "makeathon9.mlsctiet.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3128,6 +3267,22 @@
    "state": "no_name",
    "url": "https://nextgenstem.xyz/"
   },
+  "nith.ac.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://nith.ac.in/uploads/increase_16.gif": "small_20",
+     "https://nith.ac.in/uploads/settings/15808764148265.png": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "National Institute of Technology Hamirpur",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://nith.ac.in/"
+  },
   "njitgirlhacks.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3285,6 +3440,21 @@
    "state": "named",
    "url": "https://polyhacks.io/"
   },
+  "protothon-2k26.vercel.app": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://protothon-2k26.vercel.app/apple-icon.png?apple-icon.3fqesb30cfz6u.png"
+   },
+   "name": "PROTOTHON 2K26",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://protothon-2k26.vercel.app/"
+  },
   "qhacks.io": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3335,6 +3505,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://rebelhacks.com/"
+  },
+  "refractindia.tech": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 535,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://refractindia.tech/assets/images/logo.png"
+   },
+   "name": "REFRACT 1.0",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://refractindia.tech/"
   },
   "revolutionuc.com": {
    "checked_at": "2026-12-19",
@@ -3961,6 +4146,20 @@
    "state": "named",
    "url": "https://treehacks.com/"
   },
+  "tum-ai.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/TUM.ai_Logo_Blue_%26_Violet.svg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.tum-ai.com/"
+  },
   "tum-blockchain.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -4026,6 +4225,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://unihack.eu/"
+  },
+  "unihack.net": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.unihack.net/favicons/apple-touch-icon-180x180.png"
+   },
+   "name": "UNIHACK 2027",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.unihack.net/"
   },
   "uofthacks.com": {
    "checked_at": "2026-12-20",
@@ -4169,6 +4383,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://wichacks.io/"
+  },
+  "wildhacks.net": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.wildhacks.net/_app/immutable/assets/favicon.Bk-PWS_3.svg": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "WildHacks",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.wildhacks.net/"
   },
   "wilkescenter.utah.edu": {
    "checked_at": "2026-12-20",
