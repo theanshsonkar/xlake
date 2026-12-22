@@ -509,5 +509,1797 @@
   "company": "citi|citi.com",
   "count": 2883,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "gem",
+  "token": "atssandboxcolorblastventures-com",
+  "company": "atssandboxcolorblastventures-com",
+  "count": 6,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "atssandboxyello-co",
+  "company": "atssandboxyello-co",
+  "count": 6,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "cartwheel-sandbox",
+  "company": "cartwheel-sandbox",
+  "count": 6,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "gem-gabs-sandbox",
+  "company": "gem-gabs-sandbox",
+  "count": 6,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "microsoft-demo-gem-com",
+  "company": "microsoft-demo-gem-com",
+  "count": 1,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "vercel-ats-sandbox",
+  "company": "vercel-ats-sandbox",
+  "count": 6,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "y-combinator-sandbox",
+  "company": "y-combinator-sandbox",
+  "count": 6,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "coupa-software-inc-ats-1",
+  "company": "coupa-software-inc-ats-1",
+  "count": 300,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "ashby",
+  "token": "united-talent-agency",
+  "company": "united-talent-agency",
+  "count": 36,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "sonyplaystationworkdaysandbox",
+  "company": "Sony Playstation Workday Sandbox",
+  "count": 29,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "binance",
+  "company": "Binance",
+  "count": 231,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "cfoinsights",
+  "company": "CFO Insights",
+  "count": 557,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "holderconstruction",
+  "company": "Holder Construction",
+  "count": 294,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "kirbygroupengineering",
+  "company": "Kirby Group Engineering",
+  "count": 205,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "mbarecruitingcra",
+  "company": "Charles River Associates - Private",
+  "count": 5,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "mthreerecruitingportal",
+  "company": "mthree Recruiting Portal",
+  "count": 58,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "teamtailor",
+  "token": "espacedefinitifa6-demo.teamtailor.com",
+  "company": "AVA6",
+  "count": 9,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "teamtailor",
+  "token": "sandboxinteractive.teamtailor.com",
+  "company": "Sandbox Interactive",
+  "count": 4,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "teamtailor",
+  "token": "valcetalentsolutions.na.teamtailor.com",
+  "company": "Valce Talent Solutions",
+  "count": 308,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eotc-saasfaprod1.fa.ocs.oraclecloud.com|subteacher",
+  "company": "fa-eotc-saasfaprod1.fa.ocs.oraclecloud.com|subteacher",
+  "count": 462,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eexs.fa.us2.oraclecloud.com|AmavidaAtLakesPark",
+  "company": "eexs.fa.us2.oraclecloud.com|AmavidaAtLakesPark",
+  "count": 825,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcfa.fa.us2.oraclecloud.com|AmnealCareers",
+  "company": "hcfa.fa.us2.oraclecloud.com|AmnealCareers",
+  "count": 312,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcwx.fa.us2.oraclecloud.com|CX_3001",
+  "company": "Global",
+  "count": 570,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-epxn-saasfaprod1.fa.ocs.oraclecloud.com|CX_6001",
+  "company": "fa-epxn-saasfaprod1.fa.ocs.oraclecloud.com|CX_6001",
+  "count": 23,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "emdm.fa.ap1.oraclecloud.com|hayleys",
+  "company": "emdm.fa.ap1.oraclecloud.com|hayleys",
+  "count": 105,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdga.fa.em3.oraclecloud.com|Lucygroupheadoffice",
+  "company": "hdga.fa.em3.oraclecloud.com|Lucygroupheadoffice",
+  "count": 92,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdpc.fa.us2.oraclecloud.com|LateralHiring",
+  "company": "hdpc.fa.us2.oraclecloud.com|LateralHiring",
+  "count": 915,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "edyo.fa.us2.oraclecloud.com|CX",
+  "company": "edyo.fa.us2.oraclecloud.com|CX",
+  "count": 607,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-esiu-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001",
+  "company": "SAFE Tamheer Program",
+  "count": 19,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-esfy-saasfaprod1.fa.ocs.oraclecloud.com|dexa",
+  "company": "fa-esfy-saasfaprod1.fa.ocs.oraclecloud.com|dexa",
+  "count": 141,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcex.fa.us2.oraclecloud.com|careers",
+  "company": "hcex.fa.us2.oraclecloud.com|careers",
+  "count": 18,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-etnv-saasfaprod1.fa.ocs.oraclecloud.com|regions",
+  "company": "fa-etnv-saasfaprod1.fa.ocs.oraclecloud.com|regions",
+  "count": 907,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eism.fa.em2.oraclecloud.com|ncc",
+  "company": "eism.fa.em2.oraclecloud.com|ncc",
+  "count": 127,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "epyc.fa.us2.oraclecloud.com|CLH",
+  "company": "epyc.fa.us2.oraclecloud.com|CLH",
+  "count": 1243,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "icbpjb.fa.ocs.oraclecloud.com|dc01ffe9",
+  "company": "icbpjb.fa.ocs.oraclecloud.com|dc01ffe9",
+  "count": 69,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-equm-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001",
+  "company": "Omega PH",
+  "count": 896,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-equm-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Omega",
+  "count": 824,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejof.fa.us2.oraclecloud.com|BaylorCareers",
+  "company": "ejof.fa.us2.oraclecloud.com|BaylorCareers",
+  "count": 182,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-epvt-saasfaprod1.fa.ocs.oraclecloud.com|WSCC",
+  "company": "fa-epvt-saasfaprod1.fa.ocs.oraclecloud.com|WSCC",
+  "count": 172,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "egmn.fa.us2.oraclecloud.com|CX_1",
+  "company": "egmn.fa.us2.oraclecloud.com|CX_1",
+  "count": 36,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-epmr-saasfaprod1.fa.ocs.oraclecloud.com|Sodiaal",
+  "company": "fa-epmr-saasfaprod1.fa.ocs.oraclecloud.com|Sodiaal",
+  "count": 177,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcrb.fa.us2.oraclecloud.com|BostonBeerCareers",
+  "company": "hcrb.fa.us2.oraclecloud.com|BostonBeerCareers",
+  "count": 62,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "cargolux-iajigs.fa.ocs.oraclecloud.com|CargoluxGroundStaff",
+  "company": "cargolux-iajigs.fa.ocs.oraclecloud.com|CargoluxGroundStaff",
+  "count": 47,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "edtq.fa.ap1.oraclecloud.com|CX_1",
+  "company": "NRI",
+  "count": 52,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcxg.fa.em2.oraclecloud.com|CX_1",
+  "company": "hcxg.fa.em2.oraclecloud.com|CX_1",
+  "count": 209,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "edzz.fa.em3.oraclecloud.com|CX_6001",
+  "company": "UoB Employee",
+  "count": 65,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "edzz.fa.em3.oraclecloud.com|CX_6004",
+  "company": "edzz.fa.em3.oraclecloud.com|CX_6004",
+  "count": 3,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exuf-saasfaprod1.fa.ocs.oraclecloud.com|SLAC",
+  "company": "fa-exuf-saasfaprod1.fa.ocs.oraclecloud.com|SLAC",
+  "count": 525,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-esau-saasfaprod1.fa.ocs.oraclecloud.com|crawco",
+  "company": "fa-esau-saasfaprod1.fa.ocs.oraclecloud.com|crawco",
+  "count": 242,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exco-saasfaprod1.fa.ocs.oraclecloud.com|MinnesotaJudicialBranch",
+  "company": "fa-exco-saasfaprod1.fa.ocs.oraclecloud.com|MinnesotaJudicialBranch",
+  "count": 37,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exty-saasfaprod1.fa.ocs.oraclecloud.com|Intern",
+  "company": "fa-exty-saasfaprod1.fa.ocs.oraclecloud.com|Intern",
+  "count": 836,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eofe.fa.us2.oraclecloud.com|bny",
+  "company": "eofe.fa.us2.oraclecloud.com|bny",
+  "count": 1083,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-etyr-saasfaprod1.fa.ocs.oraclecloud.com|CX_2",
+  "company": "OKC",
+  "count": 38,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewqb-saasfaprod1.fa.ocs.oraclecloud.com|JobSearch",
+  "company": "fa-ewqb-saasfaprod1.fa.ocs.oraclecloud.com|JobSearch",
+  "count": 9,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evjm-saasfaprod1.fa.ocs.oraclecloud.com|CX_1003",
+  "company": "fa-evjm-saasfaprod1.fa.ocs.oraclecloud.com|CX_1003",
+  "count": 497,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibfhqy.fa.ocs.oraclecloud.com|FHBCareers",
+  "company": "ibfhqy.fa.ocs.oraclecloud.com|FHBCareers",
+  "count": 117,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-emmq-saasfaprod1.fa.ocs.oraclecloud.com|CX",
+  "company": "FHH",
+  "count": 27,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "emcm.fa.us2.oraclecloud.com|WMCareers",
+  "company": "emcm.fa.us2.oraclecloud.com|WMCareers",
+  "count": 1218,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eczd.fa.us2.oraclecloud.com|CX_1",
+  "company": "eczd.fa.us2.oraclecloud.com|CX_1",
+  "count": 150,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejgo.fa.em2.oraclecloud.com|Farrans",
+  "company": "ejgo.fa.em2.oraclecloud.com|Farrans",
+  "count": 58,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "iahime.fa.ocs.oraclecloud.com|Costain",
+  "company": "iahime.fa.ocs.oraclecloud.com|Costain",
+  "count": 217,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewkd-saasfaprod1.fa.ocs.oraclecloud.com|USF",
+  "company": "fa-ewkd-saasfaprod1.fa.ocs.oraclecloud.com|USF",
+  "count": 265,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eoct.fa.em2.oraclecloud.com|careers",
+  "company": "eoct.fa.em2.oraclecloud.com|careers",
+  "count": 214,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eicl.fa.em5.oraclecloud.com|CORP",
+  "company": "eicl.fa.em5.oraclecloud.com|CORP",
+  "count": 222,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ehxr.fa.us2.oraclecloud.com|City",
+  "company": "ehxr.fa.us2.oraclecloud.com|City",
+  "count": 113,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-euyk-saasfaprod1.fa.ocs.oraclecloud.com|PenskeCareers",
+  "company": "fa-euyk-saasfaprod1.fa.ocs.oraclecloud.com|PenskeCareers",
+  "count": 1527,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eipn.fa.us2.oraclecloud.com|CX_1",
+  "company": "CRS",
+  "count": 56,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eese.fa.us8.oraclecloud.com|CentrusEnergyCareers",
+  "company": "eese.fa.us8.oraclecloud.com|CentrusEnergyCareers",
+  "count": 81,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "epej.fa.us2.oraclecloud.com|ChurchEmployment",
+  "company": "epej.fa.us2.oraclecloud.com|ChurchEmployment",
+  "count": 256,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evkm-saasfaprod1.fa.ocs.oraclecloud.com|CX_1004",
+  "company": "Eni",
+  "count": 106,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewfb-saasfaprod1.fa.ocs.oraclecloud.com|Careers",
+  "company": "fa-ewfb-saasfaprod1.fa.ocs.oraclecloud.com|Careers",
+  "count": 171,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "egua.fa.us2.oraclecloud.com|CX_1",
+  "company": "Conduent",
+  "count": 544,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibphjb.fa.ocs.oraclecloud.com|gwinnett",
+  "company": "ibphjb.fa.ocs.oraclecloud.com|gwinnett",
+  "count": 57,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ekqz.fa.em2.oraclecloud.com|Tarshid",
+  "company": "ekqz.fa.em2.oraclecloud.com|Tarshid",
+  "count": 28,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewrh-saasfaprod1.fa.ocs.oraclecloud.com|RayaCareers",
+  "company": "fa-ewrh-saasfaprod1.fa.ocs.oraclecloud.com|RayaCareers",
+  "count": 98,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eqcd-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Hunt",
+  "count": 49,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eoic-saasfaprod1.fa.ocs.oraclecloud.com|CX",
+  "company": "fa-eoic-saasfaprod1.fa.ocs.oraclecloud.com|CX",
+  "count": 637,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "iaymqy.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Pace",
+  "count": 68,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ertb-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001",
+  "company": "Photon",
+  "count": 997,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "omicron-iadzgs.fa.ocs.oraclecloud.com|OmicronCareers",
+  "company": "omicron-iadzgs.fa.ocs.oraclecloud.com|OmicronCareers",
+  "count": 65,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "elcn.fa.us2.oraclecloud.com|CX",
+  "company": "EXP",
+  "count": 511,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejfh.fa.us6.oraclecloud.com|StationCasinos",
+  "company": "ejfh.fa.us6.oraclecloud.com|StationCasinos",
+  "count": 232,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "iagime.fa.ocs.oraclecloud.com|CX_1",
+  "company": "VA",
+  "count": 6,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ehif.fa.em2.oraclecloud.com|CX_1",
+  "company": "Wood",
+  "count": 970,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcpd.fa.ca2.oraclecloud.com|Careers",
+  "company": "hcpd.fa.ca2.oraclecloud.com|Careers",
+  "count": 595,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcug.fa.us2.oraclecloud.com|CX_2001",
+  "company": "hcug.fa.us2.oraclecloud.com|CX_2001",
+  "count": 98,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "icfcjb.fa.ocs.oraclecloud.com|Aerospace",
+  "company": "icfcjb.fa.ocs.oraclecloud.com|Aerospace",
+  "count": 728,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "egsd.fa.us2.oraclecloud.com|CX",
+  "company": "SBC",
+  "count": 19,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eoje.fa.us2.oraclecloud.com|CX_1001",
+  "company": "Black Box",
+  "count": 352,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eeik.fa.us2.oraclecloud.com|CX_1001",
+  "company": "UW",
+  "count": 221,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-etjb-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "BIP",
+  "count": 469,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-esaq-saasfaprod1.fa.ocs.oraclecloud.com|OrionCareers",
+  "company": "fa-esaq-saasfaprod1.fa.ocs.oraclecloud.com|OrionCareers",
+  "count": 37,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibzdjb.fa.ocs.oraclecloud.com|SolsticeAdvancedMaterials",
+  "company": "ibzdjb.fa.ocs.oraclecloud.com|SolsticeAdvancedMaterials",
+  "count": 124,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-esfc-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Co-op",
+  "count": 569,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibwsjb.fa.ocs.oraclecloud.com|CX_1",
+  "company": "EHC",
+  "count": 2297,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ecau.fa.em2.oraclecloud.com|CX",
+  "company": "SRG",
+  "count": 9,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-etwq-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "AWG",
+  "count": 80,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewdg-saasfaprod1.fa.ocs.oraclecloud.com|CynclyJobs",
+  "company": "fa-ewdg-saasfaprod1.fa.ocs.oraclecloud.com|CynclyJobs",
+  "count": 60,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcqq.fa.us2.oraclecloud.com|CX_5004",
+  "company": "Explore RH",
+  "count": 588,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "iaartj.fa.ocs.oraclecloud.com|BNMCareers",
+  "company": "iaartj.fa.ocs.oraclecloud.com|BNMCareers",
+  "count": 13,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eijc.fa.em2.oraclecloud.com|CX",
+  "company": "eijc.fa.em2.oraclecloud.com|CX",
+  "count": 563,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eubm-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "fa-eubm-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "count": 30,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evuf-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Startek®",
+  "count": 1934,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibtcjb.fa.ocs.oraclecloud.com|careers",
+  "company": "ibtcjb.fa.ocs.oraclecloud.com|careers",
+  "count": 404,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eocc-saasfaprod1.fa.ocs.oraclecloud.com|CX_1007",
+  "company": "fa-eocc-saasfaprod1.fa.ocs.oraclecloud.com|CX_1007",
+  "count": 372,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ertd.fa.us2.oraclecloud.com|CX_1001",
+  "company": "DC",
+  "count": 88,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejia.fa.us6.oraclecloud.com|CX_1001",
+  "company": "S&C",
+  "count": 134,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eoja.fa.ap1.oraclecloud.com|CX",
+  "company": "eoja.fa.ap1.oraclecloud.com|CX",
+  "count": 29,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewde-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Davie",
+  "count": 93,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eifn.fa.us6.oraclecloud.com|ExternalCareerSite",
+  "company": "eifn.fa.us6.oraclecloud.com|ExternalCareerSite",
+  "count": 30,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "wearememorial-ibrkjb.fa.ocs.oraclecloud.com|Careers",
+  "company": "wearememorial-ibrkjb.fa.ocs.oraclecloud.com|Careers",
+  "count": 308,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-essf-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "BHE",
+  "count": 176,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "iaceiz.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Digitide",
+  "count": 1976,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejis.fa.us6.oraclecloud.com|CX",
+  "company": "ejis.fa.us6.oraclecloud.com|CX",
+  "count": 1399,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibrvjb.fa.ocs.oraclecloud.com|CX_1",
+  "company": "EPE",
+  "count": 21,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-elpm-saasfaprod1.fa.ocs.oraclecloud.com|CX",
+  "company": "fa-elpm-saasfaprod1.fa.ocs.oraclecloud.com|CX",
+  "count": 182,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "iacfgs.fa.ocs.oraclecloud.com|Expleo",
+  "company": "iacfgs.fa.ocs.oraclecloud.com|Expleo",
+  "count": 887,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ekcm.fa.us6.oraclecloud.com|CX",
+  "company": "ekcm.fa.us6.oraclecloud.com|CX",
+  "count": 1198,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "eluq.fa.us2.oraclecloud.com|CX_2001",
+  "company": "eluq.fa.us2.oraclecloud.com|CX_2001",
+  "count": 3793,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hczw.fa.us2.oraclecloud.com|CX_1001",
+  "company": "CSC",
+  "count": 167,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejov.fa.ca2.oraclecloud.com|CX",
+  "company": "ejov.fa.ca2.oraclecloud.com|CX",
+  "count": 617,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibedqy.fa.ocs.oraclecloud.com|ONEGas",
+  "company": "ibedqy.fa.ocs.oraclecloud.com|ONEGas",
+  "count": 30,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evvx-saasfaprod1.fa.ocs.oraclecloud.com|The",
+  "company": "fa-evvx-saasfaprod1.fa.ocs.oraclecloud.com|The",
+  "count": 194,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewfm-saasfaprod1.fa.ocs.oraclecloud.com|klepierre",
+  "company": "fa-ewfm-saasfaprod1.fa.ocs.oraclecloud.com|klepierre",
+  "count": 37,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eumz-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Quess",
+  "count": 1279,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "oracle",
+  "token": "iaamcp.fa.ocs.oraclecloud.com|CSB",
+  "company": "iaamcp.fa.ocs.oraclecloud.com|CSB",
+  "count": 1977,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eugn-saasfaprod1.fa.ocs.oraclecloud.com|UniSuperCareers",
+  "company": "fa-eugn-saasfaprod1.fa.ocs.oraclecloud.com|UniSuperCareers",
+  "count": 14,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ebet.fa.em3.oraclecloud.com|MK",
+  "company": "ebet.fa.em3.oraclecloud.com|MK",
+  "count": 23,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "edxn.fa.us2.oraclecloud.com|CX_5001",
+  "company": "edxn.fa.us2.oraclecloud.com|CX_5001",
+  "count": 26,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eneh-saasfaprod1.fa.ocs.oraclecloud.com|HarperCollege",
+  "company": "fa-eneh-saasfaprod1.fa.ocs.oraclecloud.com|HarperCollege",
+  "count": 126,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewqq-saasfaprod1.fa.ocs.oraclecloud.com|hkbu",
+  "company": "fa-ewqq-saasfaprod1.fa.ocs.oraclecloud.com|hkbu",
+  "count": 179,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcqt.fa.em2.oraclecloud.com|Reale",
+  "company": "hcqt.fa.em2.oraclecloud.com|Reale",
+  "count": 21,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "HEXAWARE",
+  "count": 295,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "oracle",
+  "token": "elhr.fa.us2.oraclecloud.com|CX_1001",
+  "company": "elhr.fa.us2.oraclecloud.com|CX_1001",
+  "count": 135,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eyem-saasfaprod1.fa.ocs.oraclecloud.com|nabors",
+  "company": "fa-eyem-saasfaprod1.fa.ocs.oraclecloud.com|nabors",
+  "count": 262,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "elhe.fa.us8.oraclecloud.com|intern",
+  "company": "elhe.fa.us8.oraclecloud.com|intern",
+  "count": 96,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-euii-saasfaprod1.fa.ocs.oraclecloud.com|careers",
+  "company": "fa-euii-saasfaprod1.fa.ocs.oraclecloud.com|careers",
+  "count": 12,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "emvz.fa.em1.ukg.oraclecloud.com|des",
+  "company": "emvz.fa.em1.ukg.oraclecloud.com|des",
+  "count": 8,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "edel.fa.us2.oraclecloud.com|CX_2001",
+  "company": "edel.fa.us2.oraclecloud.com|CX_2001",
+  "count": 1158,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ebtg.fa.us2.oraclecloud.com|Career",
+  "company": "ebtg.fa.us2.oraclecloud.com|Career",
+  "count": 131,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-emqh-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "Kent",
+  "count": 147,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ecvu.fa.us2.oraclecloud.com|SunflowerCareers",
+  "company": "ecvu.fa.us2.oraclecloud.com|SunflowerCareers",
+  "count": 11,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exfs-saasfaprod1.fa.ocs.oraclecloud.com|CareersAtDowner",
+  "company": "fa-exfs-saasfaprod1.fa.ocs.oraclecloud.com|CareersAtDowner",
+  "count": 563,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "vmcfa-prod-iccgjb.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Vulcan",
+  "count": 318,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "emqk.fa.ca3.oraclecloud.com|CX_1001",
+  "company": "emqk.fa.ca3.oraclecloud.com|CX_1001",
+  "count": 2157,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-erav-saasfaprod1.fa.ocs.oraclecloud.com|SEW",
+  "company": "fa-erav-saasfaprod1.fa.ocs.oraclecloud.com|SEW",
+  "count": 117,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcut.fa.ap2.oraclecloud.com|Careers",
+  "company": "hcut.fa.ap2.oraclecloud.com|Careers",
+  "count": 98,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "ebfr.fa.us2.oraclecloud.com|jobs",
+  "company": "ebfr.fa.us2.oraclecloud.com|jobs",
+  "count": 277,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-erar-saasfaprod1.fa.ocs.oraclecloud.com|watsonsmy",
+  "company": "fa-erar-saasfaprod1.fa.ocs.oraclecloud.com|watsonsmy",
+  "count": 2238,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eycl-saasfaeuraprod1.fa.ocs.oraclecloud.com|CX_4025",
+  "company": "Sana",
+  "count": 399,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "iaejup.fa.ocs.oraclecloud.com|UOA",
+  "company": "iaejup.fa.ocs.oraclecloud.com|UOA",
+  "count": 105,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "iaziqy.fa.ocs.oraclecloud.com|UberCareers",
+  "company": "iaziqy.fa.ocs.oraclecloud.com|UberCareers",
+  "count": 929,
+  "reason": "no_employer_name"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-elxu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "NMIMS",
+  "count": 55,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejox.fa.ap1.oraclecloud.com|CX_1",
+  "company": "CIMB Group Malaysia",
+  "count": 21,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "estm.fa.em2.oraclecloud.com|CX_1",
+  "company": "UNDP",
+  "count": 54,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eodr.fa.us2.oraclecloud.com|CX_1001",
+  "company": "Tenet Healthcare Corporation",
+  "count": 59,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exvu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1003",
+  "company": "GM Financial",
+  "count": 26,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejko.fa.us2.oraclecloud.com|CX_2",
+  "company": "Emergent Holdings",
+  "count": 7,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eklm.fa.us2.oraclecloud.com|CX",
+  "company": "Wesco",
+  "count": 28,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ehpv.fa.em2.oraclecloud.com|CX",
+  "company": "DP World",
+  "count": 109,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eoff.fa.em1.ukg.oraclecloud.com|CX_3001",
+  "company": "Bank of England",
+  "count": 23,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejgk.fa.em2.oraclecloud.com|CX_3",
+  "company": "KPMG Global Services",
+  "count": 77,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ebwh.fa.us2.oraclecloud.com|CX_1001",
+  "company": "Macy's",
+  "count": 411,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "utulsa-ibvjjb.fa.ocs.oraclecloud.com|CX_1",
+  "company": "University of Tulsa",
+  "count": 22,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "epiw.fa.la1.oraclecloud.com|CX_1001",
+  "company": "Braskem",
+  "count": 31,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ecqf.fa.em2.oraclecloud.com|CX_2001",
+  "company": "Ipsos",
+  "count": 23,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-etum-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "GuideWell",
+  "count": 12,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fda.fa.us1.oraclecloud.com|CX_1",
+  "company": "Manitowoc",
+  "count": 26,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eqhn-saasfaprod1.fa.ocs.oraclecloud.com|CX_2",
+  "company": "SKYGEN",
+  "count": 4,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "emfg.fa.em4.oraclecloud.com|CX_1001",
+  "company": "ArcelorMittal",
+  "count": 385,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Mayo Clinic",
+  "count": 196,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eqtm.fa.us2.oraclecloud.com|CX_3001",
+  "company": "FMOL Health",
+  "count": 61,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "edyy.fa.us2.oraclecloud.com|CX_2002",
+  "company": "Sinclair Broadcast Group",
+  "count": 71,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "epuc.fa.ap1.oraclecloud.com|CX_4",
+  "company": "PETRONAS",
+  "count": 98,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdow.fa.us6.oraclecloud.com|CX_1001",
+  "company": "Newmark",
+  "count": 27,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eedu.fa.em3.oraclecloud.com|CX_1003",
+  "company": "WTW",
+  "count": 133,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ekgz.fa.us6.oraclecloud.com|CX_1",
+  "company": "Darling Ingredients",
+  "count": 68,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exdu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Daimler Truck",
+  "count": 216,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exdv-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Westfield",
+  "count": 11,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eutm-saasfaprod1.fa.ocs.oraclecloud.com|CX_2",
+  "company": "Saint Mary's College",
+  "count": 7,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "evac.fa.us2.oraclecloud.com|CX_1",
+  "company": "Providence",
+  "count": 124,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "iamjgs.fa.ocs.oraclecloud.com|CX_2",
+  "company": "neuwerk",
+  "count": 28,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ekkh.fa.us2.oraclecloud.com|CX_2002",
+  "company": "Hormel Foods Family of Companies",
+  "count": 47,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "elar.fa.us2.oraclecloud.com|CX_1",
+  "company": "Inova",
+  "count": 47,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "egmh.fa.us6.oraclecloud.com|CX_1",
+  "company": "MAS Holdings",
+  "count": 23,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ehkn.fa.ca2.oraclecloud.com|CX_1001",
+  "company": "Barrick Mining Corporation",
+  "count": 103,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hckd.fa.us2.oraclecloud.com|CX_1",
+  "company": "Molina",
+  "count": 41,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ecvz.fa.us2.oraclecloud.com|CX_1",
+  "company": "Adventist Health",
+  "count": 113,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eljs.fa.us2.oraclecloud.com|CX",
+  "company": "Tiffany",
+  "count": 52,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eylc-saasfaeuraprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "EON",
+  "count": 223,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "BGIS",
+  "count": 115,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evzu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "WellSpan Health",
+  "count": 90,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eeug.fa.us6.oraclecloud.com|CX",
+  "company": "Diebold Nixdorf",
+  "count": 28,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-etnf-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "UCM",
+  "count": 43,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "enpf.fa.ap1.oraclecloud.com|CX",
+  "company": "UEM Edgenta",
+  "count": 16,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "iaayou.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "Green Climate Fund",
+  "count": 14,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "icjdjb.fa.ocs.oraclecloud.com|CX_1",
+  "company": "UConn Health",
+  "count": 22,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eify.fa.us6.oraclecloud.com|CX_1004",
+  "company": "Springfield Clinic",
+  "count": 15,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ekkt.fa.us2.oraclecloud.com|CX_1",
+  "company": "ACCO Engineered Systems",
+  "count": 65,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com|CX",
+  "company": "Aster DM Healthcare",
+  "count": 65,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hchx.fa.em2.oraclecloud.com|CX_1",
+  "company": "Al Tayer Group",
+  "count": 11,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eurk-saasfaprod1.fa.ocs.oraclecloud.com|CX_2",
+  "company": "Dürr Group",
+  "count": 64,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "empq.fa.ap2.oraclecloud.com|CX_1001",
+  "company": "OCBC",
+  "count": 86,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "epix.fa.us2.oraclecloud.com|CX_1",
+  "company": "Tallgrass",
+  "count": 23,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcxs.fa.us2.oraclecloud.com|CX_1",
+  "company": "Kroll",
+  "count": 66,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com|CX_3",
+  "company": "Atruvia",
+  "count": 30,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hccz.fa.em3.oraclecloud.com|CX_2",
+  "company": "Pearson",
+  "count": 47,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "etud.fa.us8.oraclecloud.com|CX_2008",
+  "company": "LifeView Group",
+  "count": 23,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eohh.fa.us2.oraclecloud.com|CX",
+  "company": "Texas Children's",
+  "count": 49,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "efet.fa.us2.oraclecloud.com|CX_1009",
+  "company": "Hilton",
+  "count": 746,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcun.fa.us2.oraclecloud.com|CX_1",
+  "company": "Metalsa",
+  "count": 24,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "iaucqy.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Hoag",
+  "count": 13,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evly-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "TriHealth",
+  "count": 50,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "iazuqy.fa.ocs.oraclecloud.com|CX_1",
+  "company": "UCSF",
+  "count": 106,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "etvy.fa.ap2.oraclecloud.com|CX_2001",
+  "company": "Income Insurance Limited",
+  "count": 15,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ccyj.fa.us6.oraclecloud.com|CX",
+  "company": "Lorain County Community College",
+  "count": 19,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibywjb.fa.ocs.oraclecloud.com|CX_1",
+  "company": "AtlantiCare",
+  "count": 54,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eczy.fa.us2.oraclecloud.com|CX_1",
+  "company": "Acosta",
+  "count": 889,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "epvw.fa.us6.oraclecloud.com|CX_1",
+  "company": "Interbank",
+  "count": 20,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eosd-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "SDU",
+  "count": 67,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "iahmme.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "City St George’s, University of London",
+  "count": 19,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "efuf.fa.em2.oraclecloud.com|CX_1",
+  "company": "Amplifon",
+  "count": 515,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eour.fa.us2.oraclecloud.com|CX",
+  "company": "Sensient",
+  "count": 16,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ecsr.fa.us2.oraclecloud.com|CX_1",
+  "company": "Vanderbilt University",
+  "count": 42,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "emmr.fa.us2.oraclecloud.com|CX",
+  "company": "City of Hendersonville",
+  "count": 9,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "miron-ibamqy.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Miron Construction",
+  "count": 13,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "etgi.fa.us8.oraclecloud.com|CX_4005",
+  "company": "VDOT",
+  "count": 18,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eiqg.fa.us2.oraclecloud.com|CX_1001",
+  "company": "ABM",
+  "count": 136,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdix.fa.em3.oraclecloud.com|CX_1",
+  "company": "Unipol",
+  "count": 41,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evfm-saasfaprod1.fa.ocs.oraclecloud.com|CX_1029",
+  "company": "Zachry Group",
+  "count": 183,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ehac.fa.us6.oraclecloud.com|CX_1",
+  "company": "Williams-Sonoma",
+  "count": 330,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdsn.fa.us6.oraclecloud.com|CX_1",
+  "company": "American Tower Global",
+  "count": 10,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "iayzqy.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Shelby County",
+  "count": 46,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hciq.fa.em2.oraclecloud.com|CX_1",
+  "company": "ADIB",
+  "count": 17,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "erym.fa.us6.oraclecloud.com|CX_1",
+  "company": "McLeod",
+  "count": 32,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eezy.fa.ca2.oraclecloud.com|CX",
+  "company": "ATCO",
+  "count": 9,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibqujb.fa.ocs.oraclecloud.com|CX_1",
+  "company": "SUNY Downstate",
+  "count": 37,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "eibd.fa.em2.oraclecloud.com|CX_1",
+  "company": "Adani",
+  "count": 71,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "edmn.fa.us2.oraclecloud.com|CX_1",
+  "company": "Caesars Entertainment",
+  "count": 266,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "emdz.fa.us2.oraclecloud.com|CX_2001",
+  "company": "Rice University",
+  "count": 13,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "elvp.fa.us2.oraclecloud.com|CX_1001",
+  "company": "City of Greeley",
+  "count": 8,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejhp.fa.us6.oraclecloud.com|CX_2",
+  "company": "Sherwin-Williams",
+  "count": 197,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-etuy-saasfaeuraprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Hapag-Lloyd",
+  "count": 27,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "cbha.fa.us2.oraclecloud.com|CX_1",
+  "company": "Ricoh",
+  "count": 63,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "iaaxey.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Al Ghurair",
+  "count": 7,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "erqh.fa.us2.oraclecloud.com|CX_1001",
+  "company": "Atlantic Health System",
+  "count": 102,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdde.fa.us2.oraclecloud.com|CX",
+  "company": "Rheem",
+  "count": 19,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exmi-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Weatherford",
+  "count": 72,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evax-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "IHG",
+  "count": 308,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "egug.fa.us2.oraclecloud.com|CX_1",
+  "company": "American Express",
+  "count": 39,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcdt.fa.us2.oraclecloud.com|CX",
+  "company": "Aster DM Healthcare",
+  "count": 309,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "egud.fa.us2.oraclecloud.com|CX_1",
+  "company": "AutoZone",
+  "count": 111,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejwl.fa.us2.oraclecloud.com|CX",
+  "company": "Marriott",
+  "count": 1762,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "workday",
+  "token": "wd1.myworkdaysite.com|abinbev|USA",
+  "company": "AB InBev",
+  "count": 0,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "workday",
+  "token": "wd3.myworkdaysite.com|rabobank|jobs",
+  "company": "Rabobank",
+  "count": 0,
+  "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "workday",
+  "token": "wd5.myworkdaysite.com|sysco|syscocareers",
+  "company": "Sysco",
+  "count": 0,
+  "reason": "mostly_non_tech"
  }
 ]
