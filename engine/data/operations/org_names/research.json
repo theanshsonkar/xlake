@@ -2819,16 +2819,62 @@
    "state": "named",
    "url": "https://dlrl.ca/"
   },
-  "drums.wordpress.ncsu.edu": {
-   "checked_at": "2026-12-19",
+  "dodhbcumiinternship.com": {
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://dowhbcutcuinternship.com/wp-content/uploads/2023/08/internship-logo-light.svg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://dowhbcutcuinternship.com/"
+  },
+  "dornsife.usc.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://dornsife.usc.edu/wp-content/uploads/2023/06/cropped-Favicon_Monogram_Gold-Black-180x180.png"
+   },
+   "name": "USC Dornsife",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://dornsife.usc.edu/"
+  },
+  "drexel.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://drexel.edu/~/media/Drexel/Project/Standard/FavIcon.ico": "small_16",
+     "https://drexel.edu/~/media/Images/core/FavIcon.ashx": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Drexel",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://drexel.edu/"
+  },
+  "drums.wordpress.ncsu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
     "px": 540,
     "source": "header_img",
     "state": "crisp",
     "url": "https://drums.wordpress.ncsu.edu/wp-content/themes/hillsborough/dist/img/ncstate-brick-2x2-red.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://drums.wordpress.ncsu.edu/"
   },
@@ -2846,29 +2892,32 @@
    "url": "https://dssgfellowship.org/"
   },
   "eapplication.nitrkl.ac.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "rejected": {
      "https://eapplication.nitrkl.ac.in/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://eapplication.nitrkl.ac.in/"
   },
   "easreu.eas.gatech.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "rejected": {
      "https://easreu.eas.gatech.edu/sites/all/themes/gt/favicon.ico": "small_48"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "EAS Research Experience for Undergraduates (REU)",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
    "url": "https://easreu.eas.gatech.edu/"
   },
   "ebi.ac.uk": {
@@ -2898,6 +2947,21 @@
    "state": "named",
    "url": "https://ece.duke.edu/"
   },
+  "ece.montana.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 192,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://ece.montana.edu/_resources/msu/2/images/structure/logos/msu-icon.png"
+   },
+   "name": "Montana State University",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ece.montana.edu/"
+  },
   "ece.utah.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2913,17 +2977,32 @@
    "state": "named",
    "url": "https://www.ece.utah.edu/"
   },
-  "ed.iitm.ac.in": {
-   "checked_at": "2026-12-19",
+  "ed.fnal.gov": {
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://education.fnal.gov/wp-content/themes/fermilab-wp-base-theme/assets/img/favicon-180x180.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://education.fnal.gov/"
+  },
+  "ed.iitm.ac.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
     "rejected": {
      "https://ed.iitm.ac.in/apple-touch-icon.png": "http_404",
      "https://ed.iitm.ac.in/favicon.ico": "http_404"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://ed.iitm.ac.in/"
   },
@@ -2942,6 +3021,21 @@
    "state": "named",
    "url": "https://edenrcn.com/"
   },
+  "edmonds.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.edmonds.edu/_resources/images/edmonds-college-logo.svg"
+   },
+   "name": "Edmonds College",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.edmonds.edu/"
+  },
   "education.esa.int": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2958,16 +3052,18 @@
    "url": "https://education.esa.int/"
   },
   "education.lbl.gov": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 64,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://education.lbl.gov/wp-content/themes/education/images/favicon.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Workforce Development & Education",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
    "url": "https://education.lbl.gov/"
   },
   "education.scripps.edu": {
@@ -2986,6 +3082,21 @@
    "state": "named",
    "url": "https://education.scripps.edu/"
   },
+  "edumed.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.edumed.org/wp-content/uploads/2025/04/Logo-EduMed-PNG.png"
+   },
+   "name": "EduMed",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.edumed.org/"
+  },
   "eecs.berkeley.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3000,6 +3111,25 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://eecs.berkeley.edu/"
+  },
+  "egr.vcu.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://egr.vcu.edu/"
+  },
+  "einsteinmed.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "name": "Albert Einstein College of Medicine",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://einsteinmed.edu/"
   },
   "embl.org": {
    "checked_at": "2026-12-18",
@@ -3030,6 +3160,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.emmabowenfoundation.org/"
+  },
+  "empac.rpi.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 256,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://empac.rpi.edu/themes/custom/empac/favicon.ico"
+   },
+   "name": "Experimental Media and Performing Arts Center (EMPAC)",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://empac.rpi.edu/"
   },
   "employability.uq.edu.au": {
    "checked_at": "2026-12-18",
@@ -3136,6 +3281,21 @@
    "state": "named",
    "url": "https://eng.famu.fsu.edu/"
   },
+  "eng.umd.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://eng.umd.edu/sites/clark.umd.edu/files/favicon-umd.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "University of Maryland",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://eng.umd.edu/"
+  },
   "enge.vt.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3152,16 +3312,17 @@
    "url": "https://enge.vt.edu/"
   },
   "engineering-computer-science.wright.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "rejected": {
      "https://engineering-computer-science.wright.edu/apple-touch-icon.png": "http_404",
      "https://engineering-computer-science.wright.edu/favicon.ico": "small_36"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://engineering-computer-science.wright.edu/"
   },
@@ -3180,17 +3341,34 @@
    "state": "named",
    "url": "https://engineering.csuohio.edu/"
   },
-  "engineering.missouri.edu": {
-   "checked_at": "2026-12-19",
+  "engineering.iastate.edu": {
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
+    "px": 2548,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.engineering.iastate.edu/files/2021/11/ISU_COE_left_red.png"
+   },
+   "name": "College of Engineering",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.engineering.iastate.edu/"
+  },
+  "engineering.missouri.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
     "px": 152,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://engineering.missouri.edu/wp-content/themes/miz-hybrid-base/assets/images/favicons/apple-touch-icon.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Mizzou Engineering",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://engineering.missouri.edu/"
   },
   "engineering.nyu.edu": {
@@ -3238,6 +3416,20 @@
    "state": "named",
    "url": "https://engineering.purdue.edu/Engr"
   },
+  "engineering.ucdenver.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 96,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://engineering.ucdenver.edu/CU_favicon_96x96.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://engineering.ucdenver.edu/"
+  },
   "engineering.uga.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3269,6 +3461,21 @@
    "state": "named",
    "url": "https://www.unsw.edu.au/engineering"
   },
+  "engineering.washu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://engineering.washu.edu/_files/images/WashU_McKelvey_1_Line_RGB.svg"
+   },
+   "name": "WashU McKelvey School of Engineering",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://engineering.washu.edu/"
+  },
   "environment.fiu.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3283,6 +3490,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://environment.fiu.edu/"
+  },
+  "environment.umn.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://environment.umn.edu/sites/environment.umn.edu/themes/custom/ione_custom/assets/icons/umnhf-campus-tc-no-dtd-maroon.svg"
+   },
+   "name": "Institute on the Environment",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://environment.umn.edu/"
   },
   "envsci.northwestern.edu": {
    "checked_at": "2026-12-19",
@@ -3300,16 +3522,18 @@
    "url": "https://deeps.northwestern.edu/"
   },
   "epcc.ed.ac.uk": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "rejected": {
      "https://www.epcc.ed.ac.uk/themes/custom/epcc/favicon.ico": "small_48"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "EPCC",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
    "url": "https://www.epcc.ed.ac.uk/"
   },
   "epfl.ch": {
@@ -3385,29 +3609,33 @@
    "url": "https://erc-assoc.org/"
   },
   "erdosinstitute.org": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://static.wixstatic.com/media/55f531_1a160ca9baef49189bf7ceeab4a619d6%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/55f531_1a160ca9baef49189bf7ceeab4a619d6%7Emv2.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "by The Erdős Institute",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.erdosinstitute.org/"
   },
   "escience.washington.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://escience.washington.edu/wp-content/uploads/2022/12/cropped-escience-favico-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "eScience Institute",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
    "url": "https://escience.washington.edu/"
   },
   "esi.utexas.edu": {
@@ -3498,17 +3726,34 @@
    "state": "named",
    "url": "https://www.odu.edu/virginia-health-sciences"
   },
-  "experiential.learning.gatech.edu": {
-   "checked_at": "2026-12-19",
+  "experience.cornell.edu": {
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://experience.cornell.edu/themes/custom/cwd_com/images/cornell/cornell_logo_simple_b31b1b.svg"
+   },
+   "name": "Cornell Student Experience",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://experience.cornell.edu/"
+  },
+  "experiential.learning.gatech.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
     "rejected": {
      "https://experiential.learning.gatech.edu/wp-content/themes/gt_theme_wp/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Office of Experiential and Engaged Learning",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
    "url": "https://experiential.learning.gatech.edu/"
   },
   "explore.umbc.edu": {
@@ -3586,13 +3831,15 @@
    "url": "https://campus.deshaw.com/"
   },
   "fields.utoronto.ca": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "state": "failed"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Fields Institute for Research in Mathematical Sciences",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://www.fields.utoronto.ca/"
   },
   "fredhutch.org": {
@@ -3641,17 +3888,31 @@
    "url": "https://fytgs.hkust.edu.hk/"
   },
   "fz-juelich.de": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://www.fz-juelich.de/icon.svg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Forschungszentrum Jülich",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.fz-juelich.de/de"
+  },
+  "gccri.uthscsa.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "name": "Greehey Childrens Cancer Research Institute",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://gccri.uthscsa.edu/"
   },
   "gcrl.usm.edu": {
    "checked_at": "2026-12-21",
@@ -3681,28 +3942,38 @@
    "url": "https://geiselmed.dartmouth.edu/"
   },
   "geosc.psu.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 91,
     "source": "header_img",
     "state": "crisp",
     "url": "https://www.geosc.psu.edu/themes/custom/geosc_department_theme/images/psuEMS_r1_c1.jpg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Penn State College of Earth and Mineral Sciences",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.geosc.psu.edu/"
   },
+  "glbrc.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://glbrc.org/"
+  },
   "global.sjtu.edu.cn": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 620,
     "source": "header_img",
     "state": "crisp",
     "url": "https://global.sjtu.edu.cn/public/images/logo_cn.png?v=20210719"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://global.sjtu.edu.cn/"
   },
