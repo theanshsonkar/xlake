@@ -9,7 +9,7 @@ Either way the board counts only on the evidence ``core.board_proof`` accepts. W
 rows for ``pipeline.admit_boards --extra-candidates``, which applies the admission rules.
 
 Bounded and resumable: ``--state`` remembers what was checked, so each run takes the next
-companies, and a company is asked again after ``RECHECK_DAYS``. robots.txt and per-host delays
+companies, and a company is asked again after ``RECHECK_DAYS``. ``--out`` holds this run's finds. robots.txt and per-host delays
 apply to every request (``adapters.boards``, ``pipeline.resolve``); company sites are read in
 parallel, each platform host one request at a time.
 """
@@ -196,12 +196,13 @@ def main(argv=None) -> int:
     deadline = time.monotonic() + args.max_seconds if args.max_seconds else float("inf")
     run(todo, state, deadline)
     have = {(e.get("platform"), str(e.get("token")).lower()) for e in registry}
-    rows = [candidate_row(e["found"]) for e in state.data.values() if e["found"]
-            and (e["found"]["platform"], e["found"]["token"].lower()) not in have]
+    # Only this run's finds: a board admission refused once must not use its checks every day.
+    found = [state.data[c[0]]["found"] for c in todo]
+    rows = [candidate_row(f) for f in found if f and (f["platform"], f["token"].lower()) not in have]
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as handle:
         handle.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-    print("yc_boards: uncovered={} taken={} proven_unregistered={}".format(
+    print("yc_boards: uncovered={} taken={} new_unregistered={}".format(
         len(companies), len(todo), len(rows)))
     return 0
 
