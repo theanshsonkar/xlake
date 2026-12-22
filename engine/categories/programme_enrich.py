@@ -492,6 +492,12 @@ def _sentence_split(text: str) -> List[str]:
     return [s.strip().replace("\u2024", ".") for s in parts if s.strip()]
 
 
+def _fully_funded(text: str):
+    """The first "fully funded" statement that is not negated ("these are not fully funded positions")."""
+    return next((m for m in _FULLY_FUNDED.finditer(text)
+                 if not re.search(r"(?:\bnot|n't)\s+(?:\w+\s+)?$", text[max(0, m.start() - 24):m.start()], re.I)), None)
+
+
 def extract_funding(text: str) -> Tuple[Optional[str], Optional[int], Optional[str]]:
     """Return ``(short_text, usd_amount, quote)`` for a page's funding facts."""
     text = (text or "").replace("\xa0", " ")
@@ -567,10 +573,10 @@ def extract_funding(text: str) -> Tuple[Optional[str], Optional[int], Optional[s
             break
     if best:
         text_value, usd, quote = best
-        if _FULLY_FUNDED.search(text):
+        if _fully_funded(text):
             text_value = "{} (fully funded)".format(text_value)
         return truncate(text_value, 80), usd, quote
-    match = _FULLY_FUNDED.search(text)
+    match = _fully_funded(text)
     if match:
         return "Fully funded", None, _quote_around(text, match)
     match = _TUITION_COVERED.search(text)
@@ -1358,7 +1364,10 @@ def is_discontinued(text: str) -> bool:
 def is_recurring_programme(text: str, last_deadline: Optional[date], today: date) -> bool:
     if is_discontinued(text):
         return False
-    if last_deadline is not None and (today - last_deadline).days <= 400:
+    age = (today - last_deadline).days if last_deadline is not None else None
+    if age is not None and age > 800:
+        return False  # more than two yearly cycles without a new date: not expected again from this page
+    if age is not None and age <= 400:
         return True
     return bool(_RECURRING.search(text or ""))
 

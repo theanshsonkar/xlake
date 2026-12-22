@@ -168,14 +168,22 @@ _APPLICANT = re.compile(
     r"available to|limited to|restricted to|reserved for|must be|should be|award(?:ed|s)? to|receives?|are paid|"
     r"entering|commencing|incoming|"
     # "offers undergraduates the chance", "designed to provide undergraduate students with", "awards fellowships to undergraduate"
-    r"(?:provid(?:e|es|ing)|offer(?:s|ing)?|giv(?:e|es|ing)|award(?:s|ing)?|introduc(?:e|es|ing)|engag(?:e|es|ing))\s+(?:(?:fellowships?|scholarships?|"
+    r"(?:support(?:s|ing)?|provid(?:e|es|ing)|offer(?:s|ing)?|giv(?:e|es|ing)|award(?:s|ing)?|introduc(?:e|es|ing)|engag(?:e|es|ing))\s+(?:(?:fellowships?|scholarships?|"
     r"awards?|grants?|funding|support|opportunities|training)\s+to\s+)?(?:[\w'\u2019-]+\s+){0,2}?(?:undergraduates?|high[- ]school(?:ers)?|"
-    r"(?:post-?)?graduate|doctoral|ph\.?d|college|bachelor['\u2019]?s|master['\u2019]?s)\b(?=(?:\s+(?:and|or)\s+[\w-]+)?\s+(?:students?|candidates?|the|with|an?|opportunit|hands)\b)|"
+    r"(?:post-?)?graduate|post-?doctoral|doctoral|ph\.?d|college|bachelor['\u2019]?s|master['\u2019]?s)\b(?=(?:\s+(?:and|or)\s+[\w-]+)?\s+(?:students?|candidates?|fellows|researchers|the|with|an?|opportunit|hands)\b)|"
     # "a scholarship for undergraduate students", "a training program for current undergraduate and graduate students"
     r"(?:programs?|programmes?|scholarships?|fellowships?|internships?|awards?|grants?|bursar(?:y|ies)|studentships?|"
     r"opportunit(?:y|ies)|competitions?|hackathons?|camps?|courses?|schemes?)\s+(?:is\s+|are\s+)?(?:[\w-]+\s+){0,2}?for\s+"
-    r"(?:[\w'’-]+\s+){0,5}?(?:students|undergraduates|graduates|researchers|scholars|learners|pupils|freshers|"
+    r"(?:[\w'’-]+\s+){0,8}?(?:students|undergraduates|graduates|researchers|scholars|learners|pupils|freshers|"
     r"professionals|postdocs|candidates|children))\b", _I)
+
+
+# Study someone may go on to: "a stepping stone towards pursuing a master's or Ph.D.", "considering a doctorate".
+_ASPIRES = re.compile(
+    r"\b(?:stepping[- ]stone\s+(?:towards?|to)|consider(?:ing)?|aspir\w+\s+to|go(?:ing)?\s+on\s+to)\s+"
+    r"(?:(?:pursu\w+|apply\w*\s+to|study\w*|entering|further)\s+)?(?:(?:a|an|the|their)\s+)?(?:[\w'’./]+\s+(?:or\s+|and\s+)?){0,3}$", _I)
+# A biography or a signature line, not a rule: "He is currently pursuing a PhD", "Doctoral Candidate, History".
+_BIOGRAPHY = re.compile(r"^(?:he|she|his|her)\b|^(?:doctoral|ph\.?\s?d\.?)\s+(?:candidate|student)\s*,", _I)
 
 
 def _clauses(sentence: str) -> List[Tuple[str, bool]]:
@@ -229,7 +237,7 @@ _HOLDS_FIRST_DEGREE = re.compile(
 
 def _about_applicant(clause: str, match: re.Match, level: str) -> bool:
     before, after = clause[:match.start()], clause[match.end():]
-    if _OTHERS_BEFORE.search(before) or _OTHERS_AFTER.search(after):
+    if _OTHERS_BEFORE.search(before) or _OTHERS_AFTER.search(after) or _ASPIRES.search(before):
         return False
     if level in (HIGH_SCHOOL, UNDERGRAD, GRAD, PHD) and not _NOW_BEFORE.search(before) and (
             _DONE_BEFORE.search(before) or _DONE_AFTER.search(after)):
@@ -272,7 +280,7 @@ def statement(text: Optional[str]) -> Tuple[List[str], Optional[str]]:
     """``(levels, quote)``: the page sentence that best states the applicants' level."""
     best, best_key = None, None
     for position, (sentence, rank) in enumerate(_candidates(text or "")):
-        levels = named(sentence)
+        levels = [] if _BIOGRAPHY.search(sentence) else named(sentence)
         if not levels:
             continue
         key = (rank, len(levels), -position)

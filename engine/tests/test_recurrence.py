@@ -186,7 +186,7 @@ class OneDayLabelledAsTheClose(unittest.TestCase):
             window = detect_applicant_windows(quote, self.TODAY)[0]
             self.assertTrue(window.get("deadline_cue"), quote)
             self.assertEqual(window["end"], close)
-            self.assertEqual(classify_status(quote, [window], self.TODAY, True, URL), "open" if "now open" in quote or "are open" in quote else "opening_soon")
+            self.assertEqual(classify_status(quote, [window], self.TODAY, True, URL), "open")
 
     def test_a_fee_day_an_award_notice_and_an_opening_are_not(self):
         for quote in (

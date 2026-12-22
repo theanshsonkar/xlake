@@ -157,12 +157,19 @@ _CLOSED_PATTERNS = (
     re.compile(r"\bno\s+longer\s+accepting\s+applications?\b", re.I),
     re.compile(r"\bnot\s+(?:currently\s+)?(?:open\s+for|accepting)\s+(?:new\s+)?applications?\b", re.I),
     re.compile(r"\bclosed\s+for\s+(?:20\d{2}(?:\s*/\s*20\d{2})?|the\s+20\d{2}\s+(?:cohort|cycle))\b", re.I),
+    # "The application portal for 2026/2027 has closed for this cycle", "the application period ... is closed";
+    # never a rule about later ("once the application window has closed, we review").
+    re.compile(r"^(?:(?!\b(?:once|after|when|whenever|if|until|before|unless)\b).)*?\b(?:application|nomination|submission)s?\s+"
+               r"(?:period|window|portal|round|cycle)\b[^.;:]{0,60}?\b(?:is|has)\s+(?:now\s+|officially\s+|currently\s+)?closed\b"
+               r"(?![^.]*\b(?:will|to)\s+(?:re-?)?open\b)", re.I),
+    re.compile(r"\bwill\s+not\s+(?:re-?)?open\s+for\s+the\s+20\d{2}\s+(?:call|round|cycle|competition)\b", re.I),
 )
 
 # The programme itself is over ("The final call of X closed on October 1st 2024", "No more new applications are
 # sought for this fund"). A date elsewhere on such a page (a site-wide "Next deadline" banner) is another programme's.
 _ENDED_PATTERN = re.compile(
     r"\b(?:program(?:me)?|fund|award|fellowship|grant|scholarship)s?\s+(?:is|are|remains?)\s+(?:currently\s+|now\s+)?on\s+(?:an?\s+)?(?:indefinite\s+)?hiatus\b"
+    r"|\bis\s+now\s+closed\s+and\s+has\s+been\s+(?:integrated|replaced|merged|discontinued|succeeded)\b"
     r"|\bfinal\s+(?:open\s+)?call\b[^.]{0,60}?\b(?:has\s+)?closed\b"
     r"|\bno\s+(?:more\s+)?(?:new\s+)?app?lications\s+are\s+(?:being\s+)?(?:sought|accepted)\s+for\s+this\b"
     r"|\bno\s+longer\s+possible\s+to\s+submit\s+new\s+(?:projects|proposals|applications)\b"
@@ -1126,7 +1133,9 @@ def classify_status(text: str, windows: List[Dict], today: date, formal_programm
         if window.get("opening_paired") and opening > today:
             return "opening_soon"  # the page states the day it opens: an "Apply now" button does not open it earlier
         if opening > today and window.get("exact"):
-            if window.get("deadline_cue") and _open_now(text):
+            # A lone deadline ahead: applications are taken until then, unless the page says they open later.
+            if window.get("deadline_cue") and (_open_now(text) or (
+                    opening == closing and _lexical_status(text, today)[0] != "opening_soon")):
                 return "open"
             return "opening_soon"
     return "non_actionable"

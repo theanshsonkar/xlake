@@ -1250,7 +1250,8 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
                 # January 2027" states no opening date).
                 if not official_opening_quote(opening_quote, parsed_date, order):
                     record["opening_date"] = None
-    international = _quote_with(text, ("worldwide", "international"), 3)
+    # Only a sentence that says who may apply from abroad: the bare word "international" says nothing.
+    international = next((_clean_quote(s) for _, _, s in _sentences(text) if enrich._INTL_TRUE.search(s)), None)
     if international:
         record["international_eligibility"], evidence["international_eligibility"] = "confirmed", _evidence(international, seed["official_url"])
     legacy_eligibility = _quote_with(text, ("eligibility", "eligible", "who can apply"), 4)
