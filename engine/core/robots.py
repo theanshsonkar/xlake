@@ -89,6 +89,9 @@ HOST_DELAY_OVERRIDES = {
 # whole HCM suite behind a WAF; its job finder is read at most one page per 2 s.
 HOST_SUFFIX_DELAY_FLOORS = {
     "oraclecloud.com": 2.0,
+    "gem.com": 1.0,
+    "breezy.hr": 1.0,
+    "teamtailor.com": 1.0,
 }
 
 # Hosts that are tenants of one shared service share one politeness budget: one
@@ -102,6 +105,10 @@ HOST_SUFFIX_DELAY_FLOORS = {
 # back-off still covers every other caller and host.
 SHARED_SERVICE_LABELS = {
     "myworkdayjobs.com": 3,
+    "myworkdaysite.com": 3,
+    # One service behind every tenant host: one request at a time across tenants.
+    "breezy.hr": 2,
+    "teamtailor.com": 2,
 }
 
 

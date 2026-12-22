@@ -17,6 +17,7 @@
     {"host": "recruitee.com", "path": "^/o/[^/]+"},
     {"host": "teamtailor.com", "path": "^/jobs/\\d+"},
     {"host": "breezy.hr", "path": "^/p/[0-9a-f]{8,}"},
+    {"host": "jobs.gem.com", "path": "^/[^/]+/[^/]+"},
     {"host": "bamboohr.com", "path": "^/(?:careers|jobs)/(?:view\\.php|\\d+)"}
   ]
 }

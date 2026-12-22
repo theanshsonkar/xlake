@@ -72,6 +72,7 @@ class PacePolicy:
 # suffix is paced by this module; every other host keeps the plain per-host throttle.
 POLICIES: Dict[str, PacePolicy] = {
     "myworkdayjobs.com": PacePolicy(),
+    "myworkdaysite.com": PacePolicy(),
 }
 
 

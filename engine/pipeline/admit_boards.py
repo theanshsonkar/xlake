@@ -58,6 +58,10 @@ PLATFORM_POLICY = {
     # Oracle Recruiting Cloud candidate sites (one pod host per employer), found by
     # the resolver on company careers pages; read by the sweep "other" leg.
     "oracle": "admit",
+    # Each employer's own board feed, read by the sweep "other" leg.
+    "gem": "admit",
+    "breezy": "admit",
+    "teamtailor": "admit",
 }
 
 EVIDENCE_URL = {
@@ -73,6 +77,9 @@ EVIDENCE_URL = {
     "phenom": "{phenom_site}",
     "kula": "careers.kula.ai/{token}",
     "oracle": "{oracle_site}",
+    "gem": "jobs.gem.com/{token}",
+    "breezy": "{token}.breezy.hr",
+    "teamtailor": "https://{token}/jobs",
 }
 
 DEFAULT_MAX_ADMIT = 300
@@ -127,7 +134,7 @@ def service_key(platform, token):
     if platform == "workday" and "|" in (token or ""):
         host = token.split("|", 1)[0].lower()
         parts = host.split(".")
-        if len(parts) >= 4:
+        if len(parts) >= 3:
             return "workday:" + ".".join(parts[-3:])
     return platform
 
@@ -488,7 +495,10 @@ def run_admission(caches, registry, list_board_fn=list_board,
                         is_tech_early_career_posting(p) for p in postings):
                     r["no_tech_early_career"] += 1
                     continue
-                company = getattr(res, "token", None) or t
+                # The name the board states for its employer, else the token.
+                stated = jobmeta.real_company(
+                    (getattr(res, "extra", None) or {}).get("company_display_name"))
+                company = stated or getattr(res, "token", None) or t
                 location = getattr(postings[0], "location", "") if postings else ""
                 reasons = []
                 if count >= outlier:

@@ -39,7 +39,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Dict, FrozenSet, List, Optional, Tuple
 
-from core import (bot_challenge, unstop_facts, cache, jobmeta, pacing, read_scope, read_state,
+from core import (bot_challenge, filters, unstop_facts, cache, jobmeta, pacing, read_scope, read_state,
                   robots, webfetch)
 
 # One identity for the whole engine, defined in robots.py so that the name we
@@ -67,6 +67,9 @@ PLATFORMS = (
     "phenom",
     "kula",
     "oracle",
+    "gem",
+    "breezy",
+    "teamtailor",
 )
 
 # Platforms whose public API robots.txt forbids. Measured live 2026-07-31 —
@@ -1260,6 +1263,14 @@ def _workable(token: str) -> BoardResult:
     return r
 
 
+def workday_public_base(host: str, tenant: str, site: str) -> str:
+    """The board's public address. A myworkdaysite.com host is shared, so the tenant
+    is in the path (wd1.myworkdaysite.com/recruiting/<tenant>/<site>)."""
+    if host.lower().endswith(".myworkdaysite.com"):
+        return "https://{}/recruiting/{}/{}".format(host, tenant, site)
+    return "https://{}/{}".format(host, site)
+
+
 def _workday(token: str) -> BoardResult:
     """Workday CXS. Token is 'host|tenant|site'.
 
@@ -1314,7 +1325,7 @@ def _workday(token: str) -> BoardResult:
                     str((bullets[0] if bullets else None) or path.rsplit("/", 1)[-1]),
                     title,
                     location,
-                    "https://{}/{}{}".format(host, site, path),
+                    workday_public_base(host, tenant, site) + path,
                     j.get("postedOn") or "",
                     meta=_finish_meta(md, title, None, location),
                 )
@@ -3554,6 +3565,243 @@ def _oracle(token: str) -> BoardResult:
     return r
 
 
+# --------------------------------------------------------------------------- #
+# Gem, Breezy and Teamtailor: each employer's own board feed. Job texts can carry
+# recruiter contacts, so no text is kept: the description is only the stated
+# experience requirement (filters.experience_facts), and pay is parsed to numbers.
+# --------------------------------------------------------------------------- #
+GEM_API = "https://api.gem.com/job_board/v0/{}/job_posts/"
+BREEZY_TOKEN_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+# A Teamtailor board is named by its careers host: acme.teamtailor.com,
+# acme.na.teamtailor.com or the employer's own careers.acme.com.
+TEAMTAILOR_HOST_RE = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$")
+TEAMTAILOR_PAGE_SIZE = 100
+TEAMTAILOR_MAX_PAGES = 30
+_COUNTRY_NAMES = {
+    "US": "United States", "IN": "India", "GB": "United Kingdom", "CA": "Canada",
+    "DE": "Germany", "FR": "France", "NL": "Netherlands", "IE": "Ireland", "ES": "Spain",
+    "IT": "Italy", "SE": "Sweden", "NO": "Norway", "DK": "Denmark", "FI": "Finland",
+    "PL": "Poland", "PT": "Portugal", "BE": "Belgium", "AT": "Austria", "CH": "Switzerland",
+    "RO": "Romania", "CZ": "Czechia", "GR": "Greece", "EE": "Estonia", "LT": "Lithuania",
+    "AU": "Australia", "NZ": "New Zealand", "SG": "Singapore", "JP": "Japan", "CN": "China",
+    "BR": "Brazil", "MX": "Mexico", "CO": "Colombia", "AR": "Argentina", "CL": "Chile",
+    "IL": "Israel", "AE": "UAE", "ZA": "South Africa", "PH": "Philippines", "MY": "Malaysia",
+    "ID": "Indonesia", "HK": "Hong Kong", "KR": "South Korea", "TW": "Taiwan", "VN": "Vietnam",
+    "TH": "Thailand", "PK": "Pakistan", "BD": "Bangladesh", "EG": "Egypt", "SA": "Saudi Arabia",
+    "TR": "Turkey", "UA": "Ukraine", "RS": "Serbia", "BG": "Bulgaria", "HR": "Croatia",
+    "SK": "Slovakia", "SI": "Slovenia", "LV": "Latvia", "HU": "Hungary", "LU": "Luxembourg",
+}
+
+
+def _place(*parts) -> str:
+    """"City, Region, Country" from the parts given, repeats and blanks dropped."""
+    out: List[str] = []
+    for part in parts:
+        text = " ".join(str(part or "").split())
+        if text and text.lower() not in (x.lower() for x in out):
+            out.append(text)
+    return ", ".join(out)
+
+
+def _https(url) -> str:
+    text = str(url or "").strip()
+    return text if text.startswith("https://") else ""
+
+
+def _feed_posting(platform: str, token: str, job_id, title, url, locations: List[str],
+                  posted, text: str, **meta) -> Optional[Posting]:
+    """One posting of a Gem, Breezy or Teamtailor feed; None without id, title or link."""
+    job_id, title, url = str(job_id or "").strip(), " ".join(str(title or "").split()), _https(url)
+    if not (job_id and title and url):
+        return None
+    locations = [x for x in dict.fromkeys(locations) if x]
+    location = "; ".join(locations)
+    if meta.get("workplace") == "remote" and "remote" not in location.lower():
+        location = "Remote" + (", " + location if location else "")
+    pay = jobmeta.parse_salary_text(text)
+    md = _meta(posted_at=jobmeta.to_iso(posted), **meta)
+    for key, value in pay.items():
+        md.setdefault(key, value)
+    facts = filters.experience_facts(text)
+    return Posting(platform, token, job_id, title, location, url, str(posted or ""),
+                   description=facts, locations=locations or None,
+                   meta=_finish_meta(md, title, None, location))
+
+
+def _feed_read(r: BoardResult, url: str):
+    """The parsed JSON at ``url`` (r.status / r.error set), read as XlakeBot."""
+    r.status, data, r.error = _request(url, user_agent=webfetch.BOT_UA)
+    return data
+
+
+def _feed_done(r: BoardResult, listed: int) -> BoardResult:
+    """Close a feed read: an empty feed covers nothing (never closes a job), and rows
+    the feed listed but we could not use make the read partial."""
+    if not r.error and listed == 0:
+        r.extra["no_jobs_input"] = True
+    elif not r.error and r.count < listed:
+        r.truncated = True
+    return r
+
+
+def _gem(token: str) -> BoardResult:
+    r = BoardResult("gem", token)
+    data = _feed_read(r, GEM_API.format(urllib.parse.quote(token, safe="")))
+    if r.error:
+        return r
+    if not isinstance(data, list):
+        r.error = "unexpected_shape"
+        return r
+    seen = set()
+    for j in data:
+        if not isinstance(j, dict) or j.get("id") in seen:
+            continue
+        seen.add(j.get("id"))
+        places = [(o.get("location") or {}).get("name") or o.get("name")
+                  for o in j.get("offices") or [] if isinstance(o, dict)]
+        first = (j.get("location") or {}).get("name")
+        depts = [d.get("name") for d in j.get("departments") or [] if isinstance(d, dict)]
+        p = _feed_posting(
+            "gem", token, j.get("id"), j.get("title"), j.get("absolute_url"),
+            [_place(x) for x in ([first] if first else places)],
+            j.get("first_published_at"),
+            strip_html(j.get("content_plain") or j.get("content")),
+            employment_type=jobmeta.norm_employment_type(j.get("employment_type")),
+            workplace=jobmeta.norm_workplace(j.get("location_type")),
+            team=depts[0] if depts else None,
+        )
+        if p:
+            r.postings.append(p)
+    return _feed_done(r, len(seen))
+
+
+def _breezy_location(loc) -> str:
+    if not isinstance(loc, dict):
+        return ""
+    name = lambda v: v.get("name") if isinstance(v, dict) else v
+    country = loc.get("country")
+    code = str((country or {}).get("id") or "").upper() if isinstance(country, dict) else ""
+    return _place(loc.get("city"), name(loc.get("state")),
+                  _COUNTRY_NAMES.get(code) or name(country)) or _place(loc.get("name"))
+
+
+def _breezy(token: str) -> BoardResult:
+    r = BoardResult("breezy", token)
+    if not BREEZY_TOKEN_RE.match(token or ""):
+        r.error = "invalid_token"
+        return r
+    data = _feed_read(r, "https://{}.breezy.hr/json".format(token))
+    if r.error:
+        return r
+    if not isinstance(data, list):
+        r.error = "unexpected_shape"
+        return r
+    seen = set()
+    for j in data:
+        if not isinstance(j, dict) or j.get("id") in seen:
+            continue
+        seen.add(j.get("id"))
+        company = j.get("company") if isinstance(j.get("company"), dict) else {}
+        if company.get("name"):
+            r.extra.setdefault("company_display_name", str(company["name"]).strip())
+        if _https(company.get("logo_url")):
+            r.extra.setdefault("logo_url", company["logo_url"])
+        main = j.get("location") if isinstance(j.get("location"), dict) else {}
+        places = j.get("locations") or [main]
+        kind = j.get("type") if isinstance(j.get("type"), dict) else {}
+        p = _feed_posting(
+            "breezy", token, j.get("id"), j.get("name"), j.get("url"),
+            [_breezy_location(x) for x in places], j.get("published_date"),
+            str(j.get("salary") or ""),
+            employment_type=jobmeta.norm_employment_type(kind.get("name")),
+            workplace="remote" if main.get("is_remote") else None,
+            team=str(j.get("department") or "").strip() or None,
+        )
+        if p:
+            r.postings.append(p)
+    return _feed_done(r, len(seen))
+
+
+def _teamtailor_location(place) -> str:
+    """City and country. addressRegion is often the employer's own grouping
+    ("Latam", "Oceania"), so it is used only when no country code is given."""
+    address = place.get("address") if isinstance(place, dict) else None
+    if not isinstance(address, dict):
+        return ""
+    code = str(address.get("addressCountry") or "").strip()
+    country = _COUNTRY_NAMES.get(code.upper()) or code or address.get("addressRegion")
+    return _place(address.get("addressLocality"), country)
+
+
+def _teamtailor(token: str) -> BoardResult:
+    """The careers site's own JSON feed (/jobs.json), followed page by page to the
+    end: a page that fails leaves a partial read."""
+    r = BoardResult("teamtailor", token)
+    host = (token or "").lower()
+    if not TEAMTAILOR_HOST_RE.match(host):
+        r.error = "invalid_token"
+        return r
+    url = "https://{}/jobs.json?per_page={}".format(host, TEAMTAILOR_PAGE_SIZE)
+    seen: set = set()
+    for page in range(TEAMTAILOR_MAX_PAGES):
+        if page:
+            time.sleep(1.0)  # an employer's own host: never faster than 1 request a second
+        data = _feed_read(r, url)
+        if r.error:
+            return r
+        items = data.get("items") if isinstance(data, dict) else None
+        if not isinstance(items, list):
+            r.error = "unexpected_shape"
+            return r
+        fresh = 0
+        for item in items:
+            if not isinstance(item, dict) or item.get("id") in seen:
+                continue
+            seen.add(item.get("id"))
+            fresh += 1
+            jp = item.get("_jobposting") if isinstance(item.get("_jobposting"), dict) else {}
+            org = jp.get("hiringOrganization")
+            if isinstance(org, dict):
+                if str(org.get("name") or "").strip():
+                    r.extra.setdefault("company_display_name", str(org["name"]).strip())
+                if _https(org.get("logo")):
+                    r.extra.setdefault("logo_url", org["logo"])
+            places = jp.get("jobLocation") or []
+            places = places if isinstance(places, list) else [places]
+            p = _feed_posting(
+                "teamtailor", host, item.get("id"), item.get("title"), item.get("url"),
+                [_teamtailor_location(x) for x in places],
+                item.get("date_published") or jp.get("datePosted"),
+                strip_html(jp.get("description") or item.get("content_html")),
+                employment_type=jobmeta.norm_employment_type(jp.get("employmentType")),
+                workplace="remote" if jp.get("jobLocationType") == "TELECOMMUTE" else None,
+                deadline=str(jp.get("validThrough") or "")[:10] or None,
+                **_teamtailor_pay(jp.get("baseSalary")),
+            )
+            if p:
+                r.postings.append(p)
+        url = str(data.get("next_url") or "")
+        if not url or not fresh:
+            break
+        if urllib.parse.urlsplit(url).netloc.lower() != host:
+            r.truncated = True
+            break
+    else:
+        r.truncated = True
+    return _feed_done(r, len(seen))
+
+
+def _teamtailor_pay(salary) -> Dict:
+    """schema.org baseSalary -> the salary_* fields ({} when no amount is stated)."""
+    if not isinstance(salary, dict):
+        return {}
+    value = salary.get("value") if isinstance(salary.get("value"), dict) else {}
+    number = lambda v: v if isinstance(v, (int, float)) else None
+    return jobmeta.salary_fields(
+        number(value.get("minValue", value.get("value"))), number(value.get("maxValue")),
+        salary.get("currency"), jobmeta.norm_interval(value.get("unitText")))
+
+
 _ADAPTERS = {
     "greenhouse": _greenhouse,
     "lever": _lever,
@@ -3572,6 +3820,9 @@ _ADAPTERS = {
     "phenom": _phenom,
     "kula": _kula,
     "oracle": _oracle,
+    "gem": _gem,
+    "breezy": _breezy,
+    "teamtailor": _teamtailor,
 }
 
 

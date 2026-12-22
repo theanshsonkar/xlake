@@ -76,7 +76,11 @@ SOURCES: Dict[str, List[tuple]] = {
     # Workday is subdomain-per-tenant (matchType=domain) but the token also
     # needs a path segment (the "site"), so it is handled by its own code path
     # in enumerate_platform() rather than the generic path/domain extractor.
-    "workday": [("myworkdayjobs.com", "domain", "myworkdayjobs.com")],
+    "workday": [("myworkdayjobs.com", "domain", "myworkdayjobs.com"),
+                ("myworkdaysite.com", "domain", "myworkdaysite.com")],
+    # Oracle Recruiting Cloud: one pod host per employer; the token is in the
+    # candidate-site path, so only those URLs are asked for (URL_FILTERS).
+    "oracle": [("oraclecloud.com", "domain", "oraclecloud.com")],
     # Eightfold (large employers, many India centres): the board token is
     # "tenant|domain" and the domain is only in the career site's ?domain=
     # parameter, so only URLs carrying it yield a token (never a guessed domain).
@@ -84,7 +88,14 @@ SOURCES: Dict[str, List[tuple]] = {
     # Kula (Indian ATS, many India tech employers): one shared host, the board is
     # the first path segment (careers.kula.ai/cashfree).
     "kula": [("careers.kula.ai/*", "path", "careers.kula.ai")],
+    "gem": [("jobs.gem.com/*", "path", "jobs.gem.com")],
+    "breezy": [("breezy.hr", "domain", "breezy.hr")],
+    # A Teamtailor token is the whole careers host (acme.na.teamtailor.com too).
+    "teamtailor": [("teamtailor.com", "domain", "teamtailor.com")],
 }
+
+# CDX url filter (regex) per query, for domains too large to list whole.
+URL_FILTERS = {"oraclecloud.com": ".*CandidateExperience.*"}
 
 # Domain-mode hosts whose token is the full board host, not the subdomain.
 KEEP_HOST = {"zohorecruit.in"}
@@ -139,10 +150,16 @@ def domain_token(url: str, host: str) -> str:
     return "{}.{}".format(sub, host) if host in KEEP_HOST else sub
 
 
+def _url_filter(query: str) -> str:
+    pattern = URL_FILTERS.get(query)
+    return "&filter=" + urllib.parse.quote("~url:" + pattern) if pattern else ""
+
+
 def _index_pages(crawl: str, query: str, mode: str) -> int:
     q = "url={}&output=json&showNumPages=true".format(urllib.parse.quote(query))
     if mode == "domain":
         q += "&matchType=domain"
+    q += _url_filter(query)
     url = "https://index.commoncrawl.org/{}-index?{}".format(crawl, q)
     try:
         return int(json.loads(_cc_get(url, 90)).get("pages") or 0)
@@ -154,6 +171,7 @@ def _index_page(crawl: str, query: str, mode: str, page: int) -> List[str]:
     q = "url={}&output=json&page={}".format(urllib.parse.quote(query), page)
     if mode == "domain":
         q += "&matchType=domain"
+    q += _url_filter(query)
     url = "https://index.commoncrawl.org/{}-index?{}".format(crawl, q)
     out = []
     try:
@@ -179,6 +197,10 @@ def _workday_token_from_url(u: str) -> str:
     resolve.WORKDAY_RE's shape but keeps the wdN cluster instead of discarding
     it, since fetch._workday() needs the real host to hit /wday/cxs/.
     """
+    from pipeline.resolve import WORKDAY_SITE_RE
+    shared = WORKDAY_SITE_RE.match(u)
+    if shared:
+        return "{}|{}|{}".format(shared.group(1).lower(), shared.group(2), shared.group(3))
     m = WORKDAY_URL_RE.match(u)
     if not m:
         return ""
@@ -202,6 +224,14 @@ def _eightfold_token_from_url(u: str) -> str:
     return "{}|{}".format(tenant, domain)
 
 
+def _teamtailor_token_from_url(u: str) -> str:
+    """The careers host of a *.teamtailor.com URL, else ''."""
+    host = (urllib.parse.urlsplit(u).hostname or "").lower()
+    if not host.endswith(".teamtailor.com"):
+        return ""
+    return "" if host.split(".")[0] in NOT_TOKENS - {"careers", "career", "jobs"} else host
+
+
 def _collect(crawl: str, query: str, mode: str, host: str, platform: str,
              max_pages: int, tokens: Set[str]) -> None:
     """Add the board tokens of one query in one crawl to `tokens`."""
@@ -210,9 +240,8 @@ def _collect(crawl: str, query: str, mode: str, host: str, platform: str,
         for u in _index_page(crawl, query, mode, p):
             if u.endswith("robots.txt"):
                 continue
-            if platform in ("workday", "eightfold"):
-                tok = (_workday_token_from_url(u) if platform == "workday"
-                       else _eightfold_token_from_url(u))
+            if platform in _URL_TOKEN:
+                tok = _URL_TOKEN[platform](u)
                 if tok:
                     tokens.add(tok)
                 continue
@@ -235,7 +264,27 @@ def _collect(crawl: str, query: str, mode: str, host: str, platform: str,
             tokens.add(tok)
 
 
-def enumerate_platform(platform: str, max_pages: int = 12,
+def _oracle_token_from_url(u: str) -> str:
+    """'host|siteNumber' from a candidate-site URL, else ''."""
+    from pipeline.resolve import ORACLE_RE
+    m = ORACLE_RE.match(u)
+    return "{}|{}".format(m.group(1).lower(), m.group(2)) if m else ""
+
+
+# Platforms whose token needs the whole URL rather than one path or host label.
+_URL_TOKEN = {
+    "workday": _workday_token_from_url,
+    "eightfold": _eightfold_token_from_url,
+    "teamtailor": _teamtailor_token_from_url,
+    "oracle": _oracle_token_from_url,
+}
+
+
+# A query is read page by page up to this many (job-boards.greenhouse.io had 22 pages).
+MAX_PAGES = 60
+
+
+def enumerate_platform(platform: str, max_pages: int = MAX_PAGES,
                        refresh: bool = False) -> List[str]:
     """Return distinct board tokens for one platform, cached to disk."""
     os.makedirs(CACHE_DIR, exist_ok=True)

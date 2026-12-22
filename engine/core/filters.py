@@ -918,6 +918,27 @@ def resolve_stage(stage_title: str, description: Optional[str],
                       enrolled_required if enrolled_quote else None)
 
 
+def experience_facts(text: Optional[str]) -> Optional[str]:
+    """The experience requirement a job text states, rewritten as bare facts (never the
+    text itself, so nothing personal in it is kept): "3+ years of experience required.
+    Entry level." None when it states neither. ``resolve_stage`` reads the result as
+    it reads the full text."""
+    requirements, _generics, fresher_quote = experience_signals(text or "")
+    facts: List[str] = []
+    for low, high, _quote in requirements:
+        if high is not None and high > low:
+            fact = "{:g}-{:g} years of experience required.".format(low, high)
+        else:
+            fact = "{:g}+ years of experience required.".format(low)
+        if fact not in facts:
+            facts.append(fact)
+    fresher = EXP_FRESHER.search(text or "") if fresher_quote else None
+    if fresher:
+        word = " ".join(fresher.group(0).split())
+        facts.append(word[:1].upper() + word[1:] + ".")
+    return " ".join(facts) or None
+
+
 # Canonical hidden reasons keep the report stable when classifier wording changes.
 HIDDEN_SENIOR = "senior"
 HIDDEN_EXPERIENCE = "experience_3plus"

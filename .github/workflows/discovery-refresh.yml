@@ -40,7 +40,7 @@ on:
         required: false
         default: ""
       seconds_per_platform:
-        description: "Admission: wall-clock seconds per platform (blank = 270); the rest are deferred to the next run"
+        description: "Admission: wall-clock seconds per platform (blank = 210); the rest are deferred to the next run"
         required: false
         default: ""
       blocked_fronts_limit:
@@ -100,7 +100,7 @@ jobs:
         timeout-minutes: 45
         run: |
           # One platform at a time; a throttled platform is skipped, never cached empty.
-          for P in greenhouse lever workable smartrecruiters ashby recruitee keka zohorecruit darwinbox workday eightfold kula; do
+          for P in greenhouse lever workable smartrecruiters ashby recruitee keka zohorecruit darwinbox workday eightfold kula oracle gem breezy teamtailor; do
             python3 -u -m pipeline.enumerate_boards "$P" || echo "::warning::common crawl enumeration failed for $P"
           done
 
@@ -192,7 +192,7 @@ jobs:
           MAX_CHECKS: ${{ github.event.inputs.max_checks || '400' }}
           CHECK_OFFSET: ${{ github.event.inputs.check_offset }}
           PLATFORMS: ${{ github.event.inputs.platforms }}
-          SECONDS_PER_PLATFORM: ${{ github.event.inputs.seconds_per_platform || '270' }}
+          SECONDS_PER_PLATFORM: ${{ github.event.inputs.seconds_per_platform || '210' }}
         run: |
           mkdir -p out/crawler-boards
           CUTOFF=$(date -u -d '14 days ago' +%Y-%m-%d)
@@ -207,7 +207,7 @@ jobs:
           # A tech early-career posting is always required (admit_boards). Candidates are verified in a
           # rotating window (day of year) so every run checks different boards; a manual
           # dispatch can set the window to drain the backlog faster. Each platform gets
-          # 270 s (about 10 platforms, so the step stays inside its 60-minute limit and
+          # 210 s (about 16 platforms, so the step stays inside its 60-minute limit and
           # always ends with its results written); boards not reached are deferred.
           OFFSET="${CHECK_OFFSET:-$(( 10#$(date -u +%j) * MAX_CHECKS ))}"
           for R in yc india large_employers; do

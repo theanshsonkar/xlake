@@ -162,6 +162,9 @@ READABLE = {
     "phenom",
     "kula",
     "oracle",
+    "gem",
+    "breezy",
+    "teamtailor",
 }
 
 # Detected, but we may not or cannot read the listing. Worth recording either
@@ -209,6 +212,11 @@ PATTERNS: Tuple[Tuple[str, str], ...] = (
     # Kula boards are a path on one shared host (careers.kula.ai/plumhq);
     # "_next/..." asset paths never start with a letter or digit.
     ("kula", r"careers\.kula\.ai/([a-zA-Z0-9][a-zA-Z0-9_-]*)"),
+    ("gem", r"jobs\.gem\.com/([a-zA-Z0-9][a-zA-Z0-9_.-]*[a-zA-Z0-9])"),
+    ("gem", r"api\.gem\.com/job_board/v0/([a-zA-Z0-9_.-]+)"),
+    ("breezy", r"//([a-zA-Z0-9][a-zA-Z0-9-]*)\.breezy\.hr"),
+    ("teamtailor", r"//((?!(?:www|app|api|assets|images|cdn|support|blog)\.)"
+                   r"[a-z0-9-]+(?:\.na)?\.teamtailor\.com)"),
 )
 
 # Eightfold's board token is "tenant|domain"; the tenant is in the hostname but
@@ -238,6 +246,11 @@ SUCCESSFACTORS_HINT = re.compile(
 # token is "host|locale" from the final URL (see adapters.boards.phenom_parts).
 PHENOM_RUNTIME = re.compile(r"\bphApp\.(?:ddo|sessionParams|pageName)\b|\bphApp\s*=\s*phApp\b")
 PHENOM_CDN = re.compile(r"(?:cdn|assets)\.phenompeople\.com/CareerConnectResources", re.I)
+
+
+# Teamtailor career sites often sit on the employer's own host (careers.acme.com):
+# the page loads Teamtailor's career-site bundle, and the token is that host.
+TEAMTAILOR_SITE = re.compile(r"teamtailor-cdn\.com/assets/careersite", re.I)
 
 
 def phenom_token(text: str, final_url: str) -> Tuple[Optional[str], str]:
@@ -291,6 +304,10 @@ _ATS_VENDOR_BASES = (
     "phenompeople.com",
     "kula.ai",
     "oraclecloud.com",
+    "jobs.gem.com",
+    "api.gem.com",
+    "breezy.hr",
+    "teamtailor.com",
 )
 
 
@@ -326,6 +343,11 @@ def normalize_company_domain(url_or_host: object) -> Optional[str]:
 WORKDAY_RE = re.compile(
     r"https?://([a-zA-Z0-9_.-]*\.myworkday(?:jobs|site)\.com)/(?:([a-zA-Z]{2}-[a-zA-Z]{2})/)?([a-zA-Z0-9_-]+)"
 )
+
+# The shared-host form of Workday: wdN.myworkdaysite.com/[locale/]recruiting/<tenant>/<site>.
+WORKDAY_SITE_RE = re.compile(
+    r"https?://(wd\d+\.myworkdaysite\.com)/(?:[a-zA-Z]{2}-[a-zA-Z]{2}/)?recruiting/"
+    r"([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)", re.I)
 
 # Oracle Recruiting Cloud: the token is "host|siteNumber" from a candidate-site
 # link (https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/...).
@@ -446,15 +468,20 @@ def _scan(text: str, final_url: str, eightfold_domain: str = "",
     if token:
         return "phenom", token, evidence
 
-    m = WORKDAY_RE.search(haystack)
+    if not vendor_urls_only and TEAMTAILOR_SITE.search(text or ""):
+        host = (urllib.parse.urlsplit(final_url or "").hostname or "").lower()
+        if host:
+            return "teamtailor", host, TEAMTAILOR_SITE.search(text).group(0)
+
+    m = WORKDAY_SITE_RE.search(haystack)
     if m:
+        host, tenant, site = m.group(1).lower(), m.group(2), m.group(3)
+        return "workday", "{}|{}|{}".format(host, tenant, site), m.group(0)[:160]
+
+    m = WORKDAY_RE.search(haystack)
+    if m and not m.group(1).lower().endswith(".myworkdaysite.com"):
         host, _locale, site = m.group(1), m.group(2), m.group(3)
         tenant = host.split(".")[0]
-        # wdN.myworkdaysite.com/<tenant>/<site> puts the tenant in the path.
-        if tenant.startswith("wd") and tenant[2:].isdigit():
-            parts = [p for p in urllib.parse.urlsplit(m.group(0)).path.split("/") if p]
-            if len(parts) >= 2:
-                tenant, site = parts[0], parts[1]
         return "workday", "{}|{}|{}".format(host, tenant, site), m.group(0)[:160]
 
     m = ORACLE_RE.search(haystack)
