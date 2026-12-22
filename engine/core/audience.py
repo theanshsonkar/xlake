@@ -225,7 +225,7 @@ _REQUIRED = re.compile(r"\b(?:at\s+least|minimum|min\.|must|required|requires?|r
                        r"^(?:have|be|possess|hold)\b", re.I)
 # A wish or one of several paths, not a requirement on every applicant.
 _NOT_REQUIRED = re.compile(r"\b(?:preferred|preferably|preference|ideally|desirable|desired|encouraged|recommended|"
-                           r"a\s+plus)\b", re.I)
+                           r"as\s+a\s+guideline|(?:can|may|will|would)\s+(?:\w+\s+)?(?:strengthen|support)\s+(?:your|the|an?)\s+application|a\s+plus)\b", re.I)
 _ALTERNATIVE = re.compile(r"\bor\b[^.;]{0,60}$", re.I)
 EXPERIENCE_YEARS_MIN = 1  # owner 2026-12-20: any stated number of years of professional experience (was 3)
 

@@ -1330,6 +1330,19 @@ def is_recurring_programme(text: str, last_deadline: Optional[date], today: date
     return bool(_RECURRING.search(text or ""))
 
 
+CITIZENS_ONLY = "open to citizens/residents only"
+INTERNATIONAL = "international applicants eligible"
+
+
+def stated_access(record: Dict) -> Optional[str]:
+    """Who may apply, only as an official sentence states it (``core.applicant_countries``, else the stored
+    eligibility sentence). ``intl_eligible`` alone has no quote behind it and claims nothing here."""
+    mode = applicant_countries.applicant_countries(record)["mode"]
+    if mode == "unknown":
+        mode = (applicant_countries.classify_quote(record.get("eligibility")) or {}).get("mode")
+    return {"only": CITIZENS_ONLY, "open": INTERNATIONAL}.get(mode)
+
+
 def build_summary(record: Dict) -> Optional[str]:
     """Neutral 1-2 sentence summary composed only from extracted facts."""
     name, org = record.get("programme_name"), record.get("organizer")
@@ -1360,10 +1373,9 @@ def build_summary(record: Dict) -> Optional[str]:
         facts.append("deadline {}".format(record["deadline"]))
     elif record.get("next_cycle_hint"):
         facts.append(record["next_cycle_hint"][0].lower() + record["next_cycle_hint"][1:])
-    if record.get("intl_eligible") is False:
-        facts.append("open to citizens/residents only")
-    elif record.get("intl_eligible") is True:
-        facts.append("international applicants eligible")
+    access = stated_access(record)
+    if access:
+        facts.append(access)
     if facts:
         sentence += " " + "; ".join(facts)[0].upper() + "; ".join(facts)[1:] + "."
     return truncate(sentence, 320)

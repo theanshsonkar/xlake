@@ -31,6 +31,7 @@ import os
 import sys
 from datetime import datetime, timezone
 
+from categories import stored_facts
 from core import cycles, date_rejudge, dedupe, linkcheck, lifecycle, shards
 from core import front_replace
 from core.paths import (FRONT_READS_PATH, HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH, PROGRAMME_TWINS_DIR,
@@ -211,9 +212,10 @@ def main(argv=None) -> int:
     # one read per host across categories; applied every run without a fetch).
     on = org_names.run(fetchable, cat, now=now)
     cy = cycles.finalize(mine, now.date(), now.isoformat(timespec="seconds"))
+    sf = stored_facts.rejudge(mine)  # last: a composed summary states the final dates
     lq = linkcheck.annotate(mine, now.isoformat(timespec="seconds"))
     nc = dict(cy["next_cycle"], served_upcoming=_served_predicted(mine))
-    text = summary(cat, mine, prev) + "\n" + date_rejudge.summary_line(cat, rj) + "\n" + date_rejudge.last_summary_line(cat, rl) + "\n" + date_rejudge.openings_summary_line(cat, ro) + "\n" + date_rejudge.stated_summary_line(cat, so) + (
+    text = summary(cat, mine, prev) + "\n" + date_rejudge.summary_line(cat, rj) + "\n" + date_rejudge.last_summary_line(cat, rl) + "\n" + date_rejudge.openings_summary_line(cat, ro) + "\n" + date_rejudge.stated_summary_line(cat, so) + "\n" + stored_facts.summary_line(cat, sf) + (
         "\nlifecycle: open=%(open)d upcoming=%(upcoming)d listed=%(listed)d recheck_due=%(recheck_due)d "
         "closed=%(closed)d no_verdict=%(no_verdict)d "
         "deadline_closed=%(deadline_closed)d deadline_unparsed=%(deadline_unparsed)d "

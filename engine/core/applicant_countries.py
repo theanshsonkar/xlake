@@ -165,6 +165,23 @@ _NOT_GROUP = re.compile(r"\b(?:not\s+(?:an?\s+)?|non-?\s*)" + _LIST + r"\s+" + _
 _REFUSED = re.compile(
     r"\b(?:non-?\s*)(?P<list>" + _LIST + r")\s+" + _STATUS + r"[^.;]{0,40}?\b(?:are\s+not|is\s+not|not\s+eligible|ineligible|cannot|may\s+not)\b", _I)
 
+# "Japanese citizens are not eligible", "Students of French nationality ... are not eligible": the named people
+# are shut out, so everyone else is not. Judged on the words from the last break up to the refusal.
+_SHUT_OUT = re.compile(r"\b(?:(?:are|is|will)\s+not\s+(?:be\s+)?(?:eligible|able\s+to\s+apply|permitted\s+to\s+apply)|"
+                       r"(?:are|is)\s+ineligible|(?:cannot|may\s+not|can\s*not)\s+apply)\b(?P<after>[^.;]*)", _I)
+_BREAK = re.compile(r"[.;:(](?=\s|\w)(?<!\.[A-Z]\.)(?<!\b[A-Z]\.)")
+# Only some of the named people (dual citizens, those living elsewhere) or people outside the group.
+_PART_OF_GROUP = re.compile(r"\b(?:must|only|exclusively|non|not|dual|with|while|living|residing|attending|outside|unless|"
+                            r"current(?:ly)?|under|over)\b", _I)
+# Refused something else than applying: "not eligible to defer their contribution", "not eligible for the State Grant".
+_REFUSED_ELSEWHERE = re.compile(r"^\s*(?:to\s+(?!apply\b|participate\b)|for\s+(?!(?:this|the)\s+(?:programme|program|scholarship|"
+                                r"fellowship|award|grant)\b|consideration\b))|\b(?:unless|except\w*)\b", _I)
+# "Both US and non-US citizens are eligible", "You don't need to be a U.S. citizen".
+_EITHER = re.compile(
+    r"\b" + _LIST + r"\s+(?:" + _STATUS + r"\s+)?(?:and|or)\s+non-?\s*" + _LIST + r"\s+" + _STATUS +
+    r"\s+(?:are|is|may|can)\s+(?!not\b)(?:be\s+)?(?:both\s+)?(?:eligible|apply|welcome)|"
+    r"\b(?:do\s+not|don['\u2019]?t)\s+(?:need|have)\s+to\s+be\s+(?:an?\s+)?" + _LIST + r"\s+(?:citizens?|nationals?)", _I)
+
 _OPEN = re.compile(
     r"\b(?:open\s+to\s+(?:all\s+)?(?:nationalities|international\s+(?:students?|applicants?|candidates?))|"
     r"open\s+to\s+(?:\S+\s+){1,6}(?:and|or)\s+international\s+(?:students?|applicants?|candidates?)|"
@@ -234,6 +251,22 @@ def _verdict(mode: str, countries=(), groups=(), excepted=()) -> Dict[str, Any]:
     return {"mode": mode, "countries": list(countries), "groups": list(groups), "except": list(excepted)}
 
 
+def _shut_out(text: str) -> Optional[Dict[str, Any]]:
+    """Verdict of a sentence that refuses named citizens or residents: open except them; unknown (mode "") when it
+    refuses only some of them or something else than applying; None when it is no such sentence."""
+    text = re.sub(r"\s*\([^()]*\)", "", text)  # an aside is not the rule
+    for m in _SHUT_OUT.finditer(text):
+        subject = _BREAK.split(text[:m.start()])[-1]
+        named = [c for p in (_PREFIX_STATUS, _SUFFIX_STATUS) for hit in p.finditer(subject) for c in _codes(hit.group("list"))]
+        if not named:
+            continue
+        if _PART_OF_GROUP.search(subject) or _REFUSED_ELSEWHERE.search(m.group("after")):
+            return _verdict("")
+        countries, groups = _split(list(dict.fromkeys(named)))
+        return _verdict("open", excepted=countries) if countries and not groups else _verdict("")
+    return None
+
+
 def classify_quote(quote: Any) -> Optional[Dict[str, Any]]:
     """Verdict one official quote states about applicants' citizenship/residence, or None."""
     text = re.sub(r"\s+", " ", str(quote or "")).strip()
@@ -248,7 +281,7 @@ def classify_quote(quote: Any) -> Optional[Dict[str, Any]]:
         countries, _ = _split(_codes(m.group("list")))
         if countries:
             return _verdict("open", excepted=countries)
-    if _EXCEPT_ANY.search(text):
+    if _EXCEPT_ANY.search(text) or _EITHER.search(text):
         return _verdict("open")
     if _OPEN.search(text) and not _OPEN_NEGATED.search(text):
         # "At some of our partner schools, international students are eligible" is not open.
@@ -264,6 +297,9 @@ def classify_quote(quote: Any) -> Optional[Dict[str, Any]]:
         return _verdict("only", countries, groups) if countries or groups else None
     if _NOT_GROUP.search(text):
         return None  # "applicants who are not US citizens may work remotely"
+    shut = _shut_out(text)
+    if shut:
+        return shut if shut["mode"] else None
     found: List[str] = []
     for pattern in (_PREFIX_STATUS, _SUFFIX_STATUS):
         for hit in pattern.finditer(text):

@@ -200,6 +200,28 @@ def _mentions(clause: str) -> Iterator[Tuple[str, re.Match]]:
                 yield level, match
 
 
+# "an Honours degree (First or Upper Second Class) at undergraduate level", "a Merit in their undergraduate
+# Honours degree": a degree already held.
+_HELD_AT_LEVEL = re.compile(r"\bdegree\s*(?:\([^()]*\)\s*)?at\s+(?:the\s+)?(?:undergraduate|bachelor['\u2019]?s?)\s+level\b", _I)
+# "... with a Merit (Upper Second Class) in their undergraduate Honours degree"
+_RESULT_IN_DEGREE = re.compile(r"\b(distinction|merit|first[- ]class|gpa|grades?|marks?)\b([^.;]{0,60}?)\bin\s+(?:their|your|an?|the)\s+"
+                               r"(?:undergraduate|bachelor['\u2019]?s?)\s+(?:honou?rs\s+)?degree\b", _I)
+
+
+def needs_first_degree(sentence: Optional[str]) -> bool:
+    """An official sentence that asks applicants to hold a bachelor's degree already (and refuses nobody)."""
+    text = fact_quotes.normalise(sentence)
+    if not text or _NEGATED.search(_NOT_A_NEGATION.sub(" ", text)) or named(text):
+        return False
+    return bool(_HOLDS_FIRST_DEGREE.search(text))
+
+
+_HOLDS_FIRST_DEGREE = re.compile(
+    r"\b(?:hold|holds|holding|possess(?:es|ing)?|have\s+(?:completed|obtained|earned)|must\s+have|should\s+have)\s+"
+    r"(?:at\s+least\s+)?(?:(?:an?|their)\s+)?(?:recogni[sz]ed\s+|good\s+|relevant\s+)?"
+    r"(?:honou?rs|bachelor['\u2019]?s?|undergraduate)\s+degree\b", _I)
+
+
 def _about_applicant(clause: str, match: re.Match, level: str) -> bool:
     before, after = clause[:match.start()], clause[match.end():]
     if _OTHERS_BEFORE.search(before) or _OTHERS_AFTER.search(after):
@@ -212,7 +234,8 @@ def _about_applicant(clause: str, match: re.Match, level: str) -> bool:
 
 def named(sentence: Optional[str]) -> List[str]:
     """Levels one sentence names about its applicants (``ORDER``; see the module docstring)."""
-    clauses = _clauses(_NOT_A_NEGATION.sub(" ", fact_quotes.normalise(sentence)))
+    sentence = _RESULT_IN_DEGREE.sub(r"\1\2", _HELD_AT_LEVEL.sub("degree", fact_quotes.normalise(sentence)))
+    clauses = _clauses(_NOT_A_NEGATION.sub(" ", sentence))
     if any(_NEGATED.search(c) and not apart for c, apart in clauses):
         return []  # the sentence itself says who may NOT apply ("MBA students are not eligible")
     found = set()
