@@ -426,6 +426,24 @@ def by_organiser_in_turn(recs: List[dict]) -> List[dict]:
     return out
 
 
+def never_confirmed_in_window(rec: dict, now: datetime) -> bool:
+    """A job or internship not confirmed within its window (``lifecycle.POSTING_CONFIRM_DAYS``)."""
+    if rec.get("type") not in ("job", "internship"):
+        return False
+    checked = _parse(rec.get("last_checked"))
+    return checked is None or now - checked > timedelta(days=lifecycle.POSTING_CONFIRM_DAYS)
+
+
+def hold_unconfirmed(plan: List[Tuple[str, dict, dict]], served: set,
+                     now: datetime) -> Tuple[List[Tuple[str, dict, dict]], int]:
+    """``(plan, held)``: a posting is not served for the first time on an old confirmation. Only
+    inserts are dropped, and not of an id in ``served`` (rows any DB of this sync already
+    holds, so a served row that changes its DB stays served)."""
+    kept = [op for op in plan if not (op[0] == "insert" and op[1]["id"] not in served
+                                      and never_confirmed_in_window(op[1], now))]
+    return kept, len(plan) - len(kept)
+
+
 def touch_due(db: str, new_checked: Optional[str], old_checked: Optional[str]) -> bool:
     """Has last_checked moved enough to be written to D1 (TOUCH_AFTER, jobs DBs TOUCH_AFTER_JOBS)?"""
     new, old = _parse(new_checked), _parse(old_checked)
@@ -1074,6 +1092,7 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
                       _plan(db, shard, routed[db], existing, now, foreign, st, explained, force,
                             fts_src=fts_src)))
     st.rows_read += getattr(client, "rows_read", 0) - read_before
+    served = {i for p in plans for i in p[2]}
     names = {"delete": "deleted", "update": "updated", "touch": "touched",
              "insert": "inserted", "claim": "claimed"}
     for db, title, existing, cost, fts_cols, live_fts, plan in plans:
@@ -1091,6 +1110,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
                                           FTS_TABLE)
             st.rows_read_fts_map += getattr(client, "rows_read", 0) - before
         home = is_home(db, shard)
+        plan, held = hold_unconfirmed(plan, served, now)
+        st.c["held_unconfirmed"] = st.c.get("held_unconfirmed", 0) + held
         if db == ROLLOUT_DB and rollout_ids:
             room = rollout_room(ledger, job_scope.current().new_rows_per_day - st.rollout_new)
             plan, st.rollout_held = defer_rollout(plan, rollout_ids, room)

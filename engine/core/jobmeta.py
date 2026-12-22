@@ -357,7 +357,7 @@ def posted_date(row: dict, today: Optional[str] = None) -> Optional[str]:
 PAY_PLATFORMS = frozenset((
     "greenhouse", "lever", "ashby", "workable", "workday", "smartrecruiters", "personio",
     "recruitee", "keka", "amazon", "eightfold", "successfactors", "phenom", "zohorecruit",
-    "darwinbox", "kula", "oracle",
+    "darwinbox", "kula", "oracle", "careersite",
 ))
 # Rough units per US dollar. Used only to judge whether an amount is plausible for its
 # period; no converted amount is ever served. A currency not listed here is not known.
@@ -666,7 +666,7 @@ def jsonld_jobs(page_html: Optional[str]) -> List[dict]:
     postings: List[dict] = []
     for m in _LD_RE.finditer(page_html or ""):
         try:
-            _walk_ld(json.loads(_html.unescape(m.group(1).strip())), postings)
+            _walk_ld(json.loads(_html.unescape(m.group(1).strip()), strict=False), postings)
         except (ValueError, TypeError):
             continue
     return postings

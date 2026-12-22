@@ -70,6 +70,7 @@ PLATFORMS = (
     "gem",
     "breezy",
     "teamtailor",
+    "careersite",
 )
 
 # Platforms whose public API robots.txt forbids. Measured live 2026-07-31 —
@@ -1766,7 +1767,9 @@ def _eightfold(token: str) -> BoardResult:
     parts = token.split("|")
     tenant = parts[0]
     domain = parts[1] if len(parts) > 1 else "{}.com".format(tenant)
-    host = "https://{}.eightfold.ai".format(urllib.parse.quote(tenant))
+    # A careers site on the employer's own host serves the same API there.
+    host = ("https://{}".format(tenant) if "." in tenant
+            else "https://{}.eightfold.ai".format(urllib.parse.quote(tenant)))
 
     # Eightfold tenants are configured one of two ways and there is no way to
     # tell from outside which. Measured: nvidia answers on /api/pcsx/search and
@@ -3802,7 +3805,14 @@ def _teamtailor_pay(salary) -> Dict:
         salary.get("currency"), jobmeta.norm_interval(value.get("unitText")))
 
 
+def _careersite(token: str) -> BoardResult:
+    """An employer's own careers site read from its sitemap (adapters.careersite)."""
+    from adapters.careersite import list_careersite
+    return list_careersite(token)
+
+
 _ADAPTERS = {
+    "careersite": _careersite,
     "greenhouse": _greenhouse,
     "lever": _lever,
     "ashby": _ashby,

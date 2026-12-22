@@ -48,8 +48,10 @@ class RecordTest(unittest.TestCase):
         self.assertEqual(rec["requisitions"], ["r1", "r5"])
         self.assertEqual(rec["fronts"], ["workday:" + WD.lower()])
 
-    def test_a_read_that_covered_nothing_is_no_record(self):
-        self.assertIsNone(fr.record(FRONT, ["workday:" + WD], READ_AT, frozenset(), [posting("R1")]))
+    def test_a_read_that_covered_nothing_only_says_what_it_listed(self):
+        self.assertIsNone(fr.record(FRONT, ["workday:" + WD], READ_AT, frozenset(), []))
+        rec = fr.record(FRONT, ["workday:" + WD], READ_AT, frozenset(), [posting("R1")])
+        self.assertEqual((rec["scopes"], rec["requisitions"]), ([], ["r1"]))
 
 
 class AbsentTest(unittest.TestCase):
@@ -102,9 +104,11 @@ class RetireTest(unittest.TestCase):
         self.assertTrue(lifecycle.is_closed(gone))
         self.assertEqual(lifecycle.reason(gone), fr.NOT_ON_EMPLOYER_SITE)
         self.assertEqual(gone["closed_by_front"], FRONT)
-        for r in rows[:3]:  # on the careers site: kept (served as recheck_due, the twin rule hides them)
-            self.assertTrue(lifecycle.is_recheck_due(r))
-            self.assertEqual(r["read_blocked"], "bot_challenge")
+        for r in rows[:3]:  # on the careers site: confirmed by its read
+            self.assertTrue(lifecycle.is_live_state(r))
+            self.assertEqual((r["last_seen"], r["confirmed_by_front"]), (READ_AT, FRONT))
+            self.assertNotIn("read_blocked", r)
+        self.assertEqual(stats["confirmed_by_front"], 3)
         lifecycle.transition(gone, lifecycle.SEEN_OPEN, NOW)  # the board lists it again
         self.assertTrue(lifecycle.is_live_state(gone))
 
@@ -114,6 +118,56 @@ class RetireTest(unittest.TestCase):
                              failures={BOARD: "cluster_exhausted_challenge"})
         self.assertEqual(stats[fr.NOT_ON_EMPLOYER_SITE], 0)
         self.assertTrue(lifecycle.is_recheck_due(rows[0]))
+
+
+class ConfirmTest(unittest.TestCase):
+    def apply(self, rows, reads, blocked=(BOARD,)):
+        return retire.apply(rows, set(), {}, {BOARD}, {BOARD}, NOW, front_reads=reads,
+                            blocked=set(blocked), requisition_of=dedupe.requisition_of)
+
+    def rows(self):
+        return [wd_row("R1"), wd_row("R2"), wd_row("R3"), wd_row("R7")]
+
+    def test_a_partial_read_confirms_what_it_lists_and_closes_nothing(self):
+        rows = self.rows()
+        stats = self.apply(rows, front_read(scopes=()))
+        self.assertEqual((stats["confirmed_by_front"], stats[fr.NOT_ON_EMPLOYER_SITE]), (3, 0))
+        self.assertTrue(lifecycle.is_recheck_due(rows[3]))
+
+    def test_a_readable_board_is_not_confirmed_by_its_front(self):
+        rows = self.rows()
+        self.assertEqual(self.apply(rows, front_read(), blocked=())["confirmed_by_front"], 0)
+
+    def test_an_older_read_confirms_nothing(self):
+        rows = self.rows()
+        reads = front_read(read_at="2026-11-30T00:00:00+00:00")
+        self.assertEqual(self.apply(rows, reads)["confirmed_by_front"], 0)
+
+    def test_a_row_closed_as_not_on_the_site_reopens_when_listed_again(self):
+        rows = self.rows()
+        self.apply(rows, front_read())
+        self.assertTrue(lifecycle.is_closed(rows[3]))
+        later = "2026-12-20T06:00:00+00:00"
+        self.apply(rows, front_read(listed=("R1", "R2", "R3", "R7"), read_at=later))
+        self.assertTrue(lifecycle.is_live_state(rows[3]))
+        self.assertNotIn("closed_by_front", rows[3])
+
+    def test_the_confirmed_board_row_keeps_serving_and_the_site_copy_is_its_duplicate(self):
+        rows = self.rows()[:3]
+        for r in rows:
+            r["title"] = "Engineer {}".format(r["job_id"])  # three jobs, not one repeated
+        self.apply(rows, front_read())
+        mine = rows[0]
+        copy = {"platform": "careersite", "token": "careers.acme.com", "job_id": "R1",
+                "requisition": "R1", "company_domain": "acme.com", "title": "Software Engineer I",
+                "location": "Austin, TX", "url": "https://careers.acme.com/job/a/1",
+                "last_seen": NOW, "is_duplicate": False}
+        lifecycle.initial(copy, lifecycle.OPEN, NOW)
+        peer = dedupe.twin_index([copy])["rows"]
+        dedupe.mark_duplicates(rows, peers=peer)
+        self.assertFalse(mine["is_duplicate"])
+        dedupe.mark_duplicates([copy], peers=dedupe.twin_index(rows)["rows"])
+        self.assertTrue(copy["is_duplicate"])
 
 
 class TransportTest(unittest.TestCase):

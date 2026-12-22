@@ -90,6 +90,12 @@ def blocked_label(reason) -> Optional[str]:
     return "blocked"
 
 
+def _closed_by_front(r: Dict) -> bool:
+    """Closed because the employer's careers site did not list it (a later read may)."""
+    return (not r.get("record_type") and lifecycle.is_closed(r)
+            and lifecycle.reason(r) == front_replace.NOT_ON_EMPLOYER_SITE)
+
+
 def apply(rows: Iterable[Dict], found_keys_of: Set[int], boards_read,
           attempted: Optional[Set[Tuple[str, str]]], registry_boards: Optional[Set[Tuple[str, str]]],
           now: str, days: int = RETIRE_DAYS,
@@ -103,22 +109,33 @@ def apply(rows: Iterable[Dict], found_keys_of: Set[int], boards_read,
     sites that front a board (``core.front_replace.by_board``); ``blocked``: the boards in
     the blocked access state; ``requisition_of``: row -> requisition."""
     rows = list(rows)
-    gone_elsewhere = {}
+    gone_elsewhere, listed_elsewhere = {}, {}
     if front_reads and blocked and requisition_of:
+        judgeable = [r for r in rows if id(r) not in found_keys_of
+                     and (_guarded(r) or _closed_by_front(r))]
+        listed_elsewhere = front_replace.present(judgeable, front_reads, blocked, requisition_of)
         gone_elsewhere = front_replace.absent(
-            [r for r in rows if id(r) not in found_keys_of and _guarded(r)],
-            front_reads, blocked, requisition_of)
+            [r for r in judgeable if _guarded(r)], front_reads, blocked, requisition_of)
     covered_by = read_scope.normalise(boards_read)
     attempted = attempted or set()
     failures = failures or {}
     stats = {"absent_from_board": 0, "board_gone_unconfirmed": 0,
              "blocked_failed_board": 0, "read_blocked": 0, "outside_read_scope": 0,
-             front_replace.NOT_ON_EMPLOYER_SITE: 0}
+             front_replace.NOT_ON_EMPLOYER_SITE: 0, "confirmed_by_front": 0}
     now_dt = _parse(now) or datetime.now(timezone.utc)
     cutoff = now_dt - timedelta(days=days)
     for r in rows:
         if id(r) in found_keys_of:
             r.pop("read_blocked", None)  # a read listed it: the last read was not refused
+            continue
+        if id(r) in listed_elsewhere:
+            fr = listed_elsewhere[id(r)]
+            lifecycle.transition(r, lifecycle.SEEN_OPEN, fr.read_at)
+            r["last_seen"] = fr.read_at
+            r["confirmed_by_front"] = fr.front
+            r.pop("closed_by_front", None)
+            r.pop("read_blocked", None)
+            stats["confirmed_by_front"] += 1
             continue
         if not _guarded(r):
             continue
