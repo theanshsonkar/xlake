@@ -47,6 +47,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-amazon-research-awards": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-amazon-trainium-research-awards": {
   "outcome": "not_found",
   "checked_on": "2026-12-22",
@@ -176,11 +182,10 @@
   "method": 2
  },
  "grant-birac-sbiri": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-21",
-  "method": 2,
-  "fail_count": 3
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "grant-blender-development-fund-grants": {
   "outcome": "blocked",
@@ -250,6 +255,12 @@
   "method": 2,
   "url": "https://cfhfoundation.grantsmanagement08.com/?page_id=6"
  },
+ "grant-cost-open-call": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-creative-capital-award": {
   "outcome": "not_found",
   "checked_on": "2026-12-22",
@@ -287,8 +298,8 @@
  },
  "grant-doe-sbir": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-dst-nidhi-accelerator": {
@@ -352,11 +363,10 @@
   "method": 2
  },
  "grant-eit": {
-  "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
-  "method": 2,
-  "url": "https://www.eit.europa.eu/our-activities/call-for-eit-communities/2021/faq"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "grant-eit-food-risingfoodstars": {
   "outcome": "not_found",
@@ -364,7 +374,19 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "grant-embo-scientific-exchange-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-embo-travel-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-emergent-ventures": {
   "outcome": "not_found",
   "checked_on": "2026-12-22",
   "retry_after": "2027-01-05",
@@ -376,10 +398,22 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "grant-erc-adv": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-erc-plus-grant": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-erc-proof-of-concept-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-erc-science-journalism-initiative": {
@@ -575,11 +609,10 @@
   "method": 2
  },
  "grant-ieee-epics": {
-  "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
-  "method": 2,
-  "url": "https://epics.ieee.org/frequently-asked-questions"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "grant-iwmf-reporting-grants": {
   "outcome": "not_found",
@@ -631,15 +664,21 @@
  },
  "grant-kscst-spp": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf"
  },
+ "grant-lambda-research-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-lms-grants": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications"
  },
@@ -658,8 +697,8 @@
  },
  "grant-mbz-species": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.speciesconservation.org/biodiversity-nature-people/conservation-philanthropy/grants/"
  },
@@ -765,6 +804,13 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "grant-nsf-career": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+ },
  "grant-nsf-doctoral-dissertation-research-improvement": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -787,6 +833,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-open-phil": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-open-technology-fund-rapid-response-fund": {
@@ -905,6 +957,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-sigplan-pac-conference-travel-support": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-skoll-awards": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -951,8 +1009,8 @@
  },
  "grant-starknet-grants": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.starknet.io/faqs/"
  },
@@ -970,8 +1028,9 @@
  },
  "grant-tef": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "grant-tezos-foundation": {
   "outcome": "not_found",
@@ -999,8 +1058,8 @@
  },
  "grant-unicef-ventures": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.unicefventurefund.org/apply-funding"
  },
@@ -1014,6 +1073,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "grant-unltd-awards-for-social-entrepreneurs": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-washington-center-for-equitable-growth-grants": {
@@ -1131,6 +1196,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "grants-hub-anr-fr-en-call-for-proposals-details-46193d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grants-hub-anrfonline-in-anrf-ecrg-anrf-ad6e8e": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -1139,8 +1210,8 @@
  },
  "grants-hub-apsanet-org-programs-doctoral-dissertation-research-improvem-a3ddcc": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://apsanet.org/programs/doctoral-dissertation-research-improvement-grants/faqs/"
  },
@@ -1178,6 +1249,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grants-hub-erc-europa-eu-apply-grant-consolidator-grant-1cd182": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grants-hub-fal-ai-grants-4f4304": {
@@ -1434,6 +1511,13 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "grants-hub-www-nsf-gov-funding-opportunities-fc5905": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+ },
  "grants-hub-www-nsfc-gov-cn-english-site-1-07b404": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -1556,8 +1640,8 @@
  },
  "grants-list-eu-cascade-secure-call-2-secure-second-open-call-fo-f9690b04": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.secure4sme.eu/document/open?id=129"
  },
