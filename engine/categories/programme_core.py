@@ -45,6 +45,7 @@ from core.opportunity_text import (  # noqa: F401 - re-exported for existing cal
     numeric_date_order,
     detect_deadline_varies,
     detect_next_opening,
+    detect_recurrence,
     detect_opens_pattern,
     detect_stated_opening,
     is_quality_evidence,
@@ -1011,7 +1012,18 @@ def _listed_evidence(seed: Dict, html: str, text: str, formal: bool, resolved_ap
 
 
 def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None, final_url: Optional[str] = None, *, config: ProgrammeConfig) -> Tuple[Optional[Dict], Dict]:
-    """Run the same extraction and actionability pipeline for every seed."""
+    """Run the same extraction and actionability pipeline for every seed; a record keeps the
+    page's own statement that the programme comes round again (``core.cycles``)."""
+    record, observation = _read_programme(seed, html, checked_at, final_url, config=config)
+    if record is not None and config.next_cycle:
+        quote = detect_recurrence(_text(html)[0])
+        if quote and opening_is_this_programmes(quote, seed):
+            record["recurrence"] = {"quote": quote, "url": seed["official_url"]}
+    return record, observation
+
+
+def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final_url: Optional[str],
+                    *, config: ProgrammeConfig) -> Tuple[Optional[Dict], Dict]:
     checked_at = checked_at or datetime.now(timezone.utc)
     checked = checked_at.isoformat(timespec="seconds")
     text, links = _text(html)
@@ -1890,6 +1902,7 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
             _settle_verified_state(row, status, now_value, today)
         if config.record_type == "hackathon":
             row["status"] = row.get("programme_status")
+    _attach_curated_recurrence(result, config.category, today)
     return result
 
 
@@ -2084,6 +2097,21 @@ def _verified_open_dates(row: Dict, verification: Dict, today: date) -> None:
                     evidence.setdefault("last_deadline", quote)
     if row.get("deadline_basis") == "next_cycle":
         row.pop("deadline_basis")
+
+
+# Hand-checked statements that a programme comes round again, per programme_id: the exact
+# sentence, its official page and the day it was checked (``core.cycles.stated_recurrence``).
+# Kept apart from the seed files, so generated seeds and hand records use the same list.
+RECURRENCE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "recurrence.json")
+
+
+def _attach_curated_recurrence(rows: List[Dict], category: str, today: Optional[date]) -> None:
+    """Each curated recurrence statement on its row, crawled or hand-verified."""
+    statements = _load_json(RECURRENCE_PATH, {})
+    for row in rows:
+        statement = statements.get(row.get("programme_id"))
+        if statement and today and row.get("record_type") == "programme" and row.get("category") == category:
+            cycles.attach_recurrence(row, statement)
 
 
 def _settle_verified_state(row: Dict, status: Optional[str], now: str, today: Optional[date]) -> None:

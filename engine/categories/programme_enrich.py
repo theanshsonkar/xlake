@@ -1308,12 +1308,18 @@ def next_cycle_hint(text: str, last_deadline: Optional[date], today: date) -> Op
     return None
 
 
-_DISCONTINUED = re.compile(r"\b(?:discontinued|no longer (?:accept|offer|available|running)|has ended|was ended|final (?:cohort|year)|sunset|cancel+ed|suspended|will not (?:be offered|run))\b", re.I)
+_DISCONTINUED = re.compile(
+    r"\b(?:discontinued|no longer (?:accept|offer|available|running)|(?:has|was) (?:now )?ended|final cohort|"
+    r"(?:is|be|was) the final year|sunset|cancel+ed|suspended|no plans to (?:accept|offer|run)|"
+    r"will not (?:be offered|run)(?!\s+in\s+20\d\d))\b", re.I)
+# "The application period has ended" closes one round, not the programme.
+_ROUND_ENDED = re.compile(r"\b(?:applications?|application\s+\w+|submissions?|registration|call|deadline)\s+(?:has|was)\s+(?:now\s+)?ended\b", re.I)
 
 
 def is_discontinued(text: str) -> bool:
-    """The page says the programme ended for good (discontinued, final cohort ...)."""
-    return bool(_DISCONTINUED.search(text or ""))
+    """The page says the programme ended for good (discontinued, final cohort ...). Never
+    "final year students", and never only that one application round has ended."""
+    return bool(_DISCONTINUED.search(_ROUND_ENDED.sub(" ", text or "")))
 
 
 def is_recurring_programme(text: str, last_deadline: Optional[date], today: date) -> bool:

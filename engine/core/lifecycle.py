@@ -474,7 +474,8 @@ def _read_agrees(row: Dict, on: date) -> bool:
     if not isinstance(pred, dict):
         return False
     anchor = prediction_anchor(pred)
-    if anchor is None or on >= anchor:
+    dated = pred.get("expected_opens") or pred.get("expected_deadline")
+    if dated and (anchor is None or on >= anchor):
         return False
     based_on = _iso_date(pred.get("based_on"))
     for key in ("deadline", "registration_deadline", "last_deadline"):

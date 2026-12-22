@@ -1263,11 +1263,91 @@ def detect_stated_opening(text: str, url: str, today: Optional[date] = None) -> 
     return None
 
 
+# A curated sentence is already known to be about this programme's applications.
+_CURATED_OPENING = re.compile(
+    rf"\b(?:re-?)?open(?:s|ing)?\b[^.;]{{0,30}}?"
+    rf"(?:\b(?P<d1>\d{{1,2}}){_ORD}\s+(?P<m1>{MONTH_PATTERN})|\b(?P<m2>{MONTH_PATTERN})"
+    rf"(?:\s+(?P<d2>\d{{1,2}}){_ORD})?)(?:,|\s+of)?\s+(?P<y>20\d{{2}})\b", re.I)
+
+
+def curated_opening(quote: str, url: str) -> Optional[Dict]:
+    """The next opening a hand-checked sentence states, with its day when it gives one ("the
+    call is scheduled to open on 7 April 2027"), as a year-bound ``opens_pattern``. Unlike
+    ``detect_stated_opening`` it asks for no subject, so never use it on page text."""
+    found = _CURATED_OPENING.search(quote)
+    if not found:
+        return None
+    day = found.group("d1") or found.group("d2")
+    return {"month": _month_number(found.group("m1") or found.group("m2")), "day": int(day) if day else None,
+            "year": int(found.group("y")), "quote": _clean_quote(quote), "url": url}
+
+
 def detect_next_opening(text: str, url: str, today: Optional[date] = None) -> Optional[Dict]:
     """The row's ``opens_pattern``: a stated next opening bound to one year
     (``detect_stated_opening``, it names the next cycle) when the page gives one, else a
     recurring opening statement (``detect_opens_pattern``)."""
     return detect_stated_opening(text, url, today) or detect_opens_pattern(text, url)
+
+
+# --- A statement that the programme takes applications again and again -----------
+# "annual call", "every year we select ...", "awarded annually": no month needed. Money
+# ("$5,000 annually"), events and reports held yearly, and renewals are not one.
+_EACH_CYCLE = (r"(?:annually|yearly|once\s+a\s+year|twice\s+a\s+year|"
+               r"(?:each|every)\s+(?:year|spring|summer|autumn|fall|winter|january|february|march|april|may|june|"
+               r"july|august|september|october|november|december))")
+_CALL_NOUN = (r"(?:calls?|competitions?|application\s+(?:cycle|round|process|window|period)s?|selection\s+(?:round|process)|"
+              r"call\s+for\s+(?:applications|proposals|nominations))")
+_GIVEN_NOUN = r"(?:fellowships?|fellows|scholarships?|scholars|awards?|awardees|grants?|internships?|interns|places|positions)"
+_GIVE_VERB = (r"(?:award(?:s|ed)?|offer(?:s|ed)?|select(?:s|ed)?|appoint(?:s|ed)?|invit(?:e|es|ed)|accept(?:s|ed)?|"
+              r"recruit(?:s|ed)?|choos(?:e|es)|chosen|funded|recogni[sz]e[sd]?|welcom(?:e|es|ed)|grant(?:s|ed)?)")
+_APPLICATIONS = r"(?:applications?|nominations?|proposals?)"
+_RECURS = tuple(re.compile(p, re.I) for p in (
+    r"\b(?:annual|yearly)\s+(?:open\s+)?" + _CALL_NOUN + r"\b",
+    r"\b" + _CALL_NOUN + r"\b[^.;]{0,80}?\b(?:is|are)\b[^.;]{0,60}?\b" + _EACH_CYCLE + r"\b",
+    r"\b" + _APPLICATIONS + r"\b[^.;]{0,60}?\b(?:opens?|accepted|invited|received|solicited|are\s+due|close[sd]?)\b"
+    r"[^.;]{0,50}?\b" + _EACH_CYCLE + r"\b",
+    r"\b(?:apply|opens?\s+(?:for\s+" + _APPLICATIONS + r"\s+)?|accept(?:s|ing)?\s+" + _APPLICATIONS + r")\b[^.;]{0,40}?\b"
+    + _EACH_CYCLE + r"\b",
+    r"\b(?:each|every)\s+year\b[^.;]{0,100}?\b" + _GIVE_VERB + r"\b[^.;]{0,100}?\b" + _GIVEN_NOUN + r"\b",
+    r"\b" + _GIVEN_NOUN + r"\b[^.;]{0,60}?\b" + _GIVE_VERB + r"\b[^.;]{0,40}?\b" + _EACH_CYCLE + r"\b",
+    r"\b" + _GIVEN_NOUN + r"\b[^.;]{0,30}?\b(?:is|are)\s+(?:an?\s+)?(?:annual|yearly)\b",
+    r"\b(?:is|are)\s+(?:an?\s+)(?:annual|yearly)\s+(?:[\w\-]+\s+){0,4}?(?:fellowship|scholarship|award|grant|"
+    r"program(?:me)?|competition|internship)\b",
+    r"\b" + _GIVE_VERB + r"\b[^.;]{0,60}?\b" + _GIVEN_NOUN + r"\b[^.;]{0,50}?\b" + _EACH_CYCLE + r"\b",
+))
+_NOT_A_CYCLE = re.compile(
+    r"[$£€₹]|\b(?:USD|EUR|GBP|INR|stipend|salary|allowance|tuition|renew\w*|per\s+(?:year|annum)|"
+    r"(?:annual|yearly)\s+(?:report|conference|meeting|review|fee|leave|income|salary|budget|symposium|event|summit|"
+    r"gathering|dinner|retreat|gala)|no\s+longer|not\s+(?:be\s+)?(?:offered|awarded|run)|discontinued|final\s+(?:call|cohort|year)|"
+    r"every\s+(?:two|three|other)|biennial\w*|summit|unfilled)\b", re.I)
+RECURRENCE_QUOTE_MAX = 300
+
+
+# The named scheme itself takes no more applications (never one year's round).
+_SCHEME_STOPPED = re.compile(
+    r"\bno\s+longer\s+accepting\s+applications\s+for\s+the\s+[^.\d]{0,80}?(?:program(?:me)?|scholarships|fellowships)\b"
+    r"|\b(?:program(?:me)?|scholarships|fellowships)\s+is\s+no\s+longer\s+accepting\s+applications\b", re.I)
+
+
+def stops_recurring(text: str) -> bool:
+    """The page says the programme will not come round again: ``ended_quote``, or the
+    scheme itself "is no longer accepting applications"."""
+    return bool(ended_quote(text) or _SCHEME_STOPPED.search(text or ""))
+
+
+def detect_recurrence(text: str) -> Optional[str]:
+    """The sentence stating that applications, a call or the awards themselves come round
+    every year ("MSCA has an annual call", "Each year we select 20 fellows"), else None.
+    Never a yearly sum of money, event, report or renewal; never on a page that says the
+    programme ended (``stops_recurring``). The past years of a programme are no statement."""
+    if stops_recurring(text):
+        return None
+    for _, _, sentence in _sentences(_ABBREV_DOT.sub(r"\1", (text or "").replace("\xa0", " "))):
+        if len(sentence) > RECURRENCE_QUOTE_MAX or _NOT_A_CYCLE.search(sentence):
+            continue
+        if any(pattern.search(sentence) for pattern in _RECURS):
+            return _clean_quote(sentence)
+    return None
 
 
 _DEADLINE_VERB = re.compile(r"\b(?:deadlines?|clos(?:e|es|ing)|due)\b", re.I)

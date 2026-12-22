@@ -40,6 +40,8 @@ from datetime import date, timedelta
 from typing import Dict, List, Optional
 
 from core import aggregators, lifecycle
+from core.opportunity_text import (curated_opening, detect_deadline_pattern, detect_opens_pattern, detect_recurrence,
+                                   detect_stated_opening, stops_recurring)
 
 MAX_CYCLES = 10
 MIN_CYCLE_DAYS = 330  # consecutive yearly deadlines are 330-400 days apart
@@ -257,8 +259,9 @@ def _predict_cycles(row: dict, today) -> Optional[dict]:
         if not 330 <= (b - a).days <= 400:
             return None
     # A predicted upcoming row is not a crawler verdict: it never vouches for itself.
-    if len(past) < 2 and (lifecycle.state(row) != lifecycle.UPCOMING or lifecycle.is_predicted(row)):
-        return None
+    if len(past) < 2 and (lifecycle.state(row) != lifecycle.UPCOMING or lifecycle.is_predicted(row)) \
+            and (row.get("deadline_pattern") or not stated_recurrence(row, td)):
+        return None  # a stated yearly deadline leads over one past cycle
     base = dls[-1]
     n = 1
     while _shift(base, n) < td:
@@ -282,7 +285,51 @@ def _predict_cycles(row: dict, today) -> Optional[dict]:
 # official page: recurring evidence (DECISIONS: next-cycle predictions).
 _RECUR = re.compile(r"\b(?:once\s+a\s+year|every\s+year|each\s+year|annually|yearly)\b", re.I)
 _APPLY = re.compile(r"\b(?:applic\w*|apply|nominat\w*|submi\w*|deadline|call\s+for)", re.I)
-RECURRING_EVIDENCE = ("cycle_history", "official_statement", "recurring_quote")
+RECURRING_EVIDENCE = ("cycle_history", "official_statement", "recurring_statement", "recurring_quote")
+CURATED_HOLDS_DAYS = 400  # a hand-checked statement needs a fresh check after a year
+READ_HOLDS_DAYS = 730  # a sentence on a page two cycles silent is stale text
+
+
+def stated_recurrence(row: dict, today) -> Optional[dict]:
+    """{quote, url} of an official statement that the programme takes applications again
+    (every year, or at a stated next opening), else None. ``row["recurrence"]`` is read from
+    the programme's page, or curated on its seed with ``checked_on`` (another official page);
+    else a quote the row already keeps that says so (``detect_recurrence``). A programme
+    stated as ended never has one; an unchecked statement lapses with a silent page."""
+    td = _today(today)
+    if row.get("discontinued") or any(stops_recurring(q) for q, _ in _official_quotes(row)):
+        return None
+    stored = row.get("recurrence")
+    stored = stored if isinstance(stored, dict) and stored.get("quote") and _official(stored.get("url")) else None
+    if stored and stops_recurring(stored["quote"]):
+        return None
+    checked = _iso(stored.get("checked_on")) if stored else None
+    if checked:
+        if (td - date.fromisoformat(checked)).days > CURATED_HOLDS_DAYS:
+            return None
+        return {"quote": str(stored["quote"])[:300], "url": stored["url"]}
+    past = past_deadlines(row, td)
+    if past and (td - date.fromisoformat(past[-1])).days > READ_HOLDS_DAYS:
+        return None
+    if stored:
+        return {"quote": str(stored["quote"])[:300], "url": stored["url"]}
+    for quote, url in _official_quotes(row):
+        if detect_recurrence(quote):
+            return {"quote": quote[:300], "url": url}
+    return None
+
+
+def attach_recurrence(row: dict, statement: Optional[dict]) -> None:
+    """Put a seed's curated statement ({quote, url, checked_on}) on its row, and read the
+    month it states, if any, as the row's opening or deadline pattern."""
+    if not (isinstance(statement, dict) and statement.get("quote") and _official(statement.get("url"))):
+        return
+    quote, url = statement["quote"], statement["url"]
+    row["recurrence"] = dict(statement)
+    opens = curated_opening(quote, url) or detect_opens_pattern(quote, url)
+    for key, pattern in (("opens_pattern", opens), ("deadline_pattern", detect_deadline_pattern(quote, url))):
+        if pattern:
+            row[key] = pattern
 
 
 def recurring_evidence(row: dict, today) -> Optional[str]:
@@ -300,6 +347,8 @@ def recurring_evidence(row: dict, today) -> Optional[str]:
         # A year-bound opening ("will open in June 2027") is one cycle's fact, not a yearly one.
         if isinstance(pat, dict) and pat.get("quote") and _official(pat.get("url")) and pat.get("year") is None:
             return "official_statement"
+    if row.get("recurrence") and stated_recurrence(row, td):
+        return "recurring_statement"
     for quote, url in _official_quotes(row):
         if _RECUR.search(quote) and _APPLY.search(quote):
             return "recurring_quote"
@@ -357,6 +406,8 @@ def next_cycle_text(pred: Optional[dict]) -> Optional[str]:
     if not pred:
         return None
     n = pred.get("cycles_seen") or 0
+    if undated(pred):
+        return "Runs again; next dates not stated yet (official page)"
     if pred.get("opens_stated_year") and pred.get("expected_opens"):
         # One stated opening, not a yearly cycle.
         d = date.fromisoformat(pred["expected_opens"])
@@ -375,6 +426,12 @@ def next_cycle_text(pred: Optional[dict]) -> Optional[str]:
         return "%s closes around %d %s (based on %d past cycle%s)" % (
             lead, d.day, _MONTHS[d.month - 1], n, "" if n == 1 else "s")
     return None
+
+
+def undated(pred: Optional[dict]) -> bool:
+    """A stored prediction resting on a recurrence statement alone: no expected date."""
+    return bool(pred) and pred.get("basis") == BASIS_NAMES["pattern"] \
+        and not pred.get("expected_opens") and not pred.get("expected_deadline")
 
 
 def apply_prediction(row: dict, today) -> bool:
@@ -586,17 +643,28 @@ def judge(row: dict, today) -> tuple:
     cur = _first_iso(row, "deadline", "registration_deadline")
     if cur and cur >= td.isoformat():
         return None, "deadline_ahead"
+    statement = stated_recurrence(row, td)
     pred = predict_next(row, td)
+    why, evidence = None, None
     if not pred:
-        return None, _history_gate(row, td) or "no_prediction"
-    evidence = _evidence(row, pred)
-    if not evidence:
-        return None, "no_quote"
-    anchor = _anchor(pred)
-    if anchor is None or anchor <= td:
-        return None, "opening_past"
-    if anchor > td + timedelta(days=PREDICT_HORIZON_DAYS):
-        return None, "beyond_horizon"
+        why = _history_gate(row, td) or "no_prediction"
+    else:
+        single = pred["basis"] == "annual" and pred["cycles_seen"] < 2
+        evidence = statement if statement and single else _evidence(row, pred)
+        anchor = _anchor(pred)
+        if not evidence:
+            why = "no_quote"
+        elif anchor is None or anchor <= td:
+            why = "opening_past"
+        elif anchor > td + timedelta(days=PREDICT_HORIZON_DAYS):
+            why = "beyond_horizon"
+    if why:
+        if not statement:
+            return None, why
+        # It runs again, but no date is supported: upcoming with none.
+        return {"status": lifecycle.PREDICTED, "basis": BASIS_NAMES["pattern"], "expected_opens": None,
+                "expected_deadline": None, "cycles_seen": 0, "evidence": statement,
+                "based_on": _last_past_deadline(row, td), "predicted_on": td.isoformat()}, None
     out = {"status": lifecycle.PREDICTED, "basis": BASIS_NAMES[pred["basis"]],
            "expected_opens": pred.get("expected_opens"), "expected_deadline": pred.get("expected_deadline"),
            "cycles_seen": pred.get("cycles_seen") or 0, "evidence": evidence,
@@ -673,9 +741,8 @@ def statement_holds(pred: Optional[dict]) -> bool:
     month as a deadline statement (otherwise). Other bases always hold here. A stored
     prediction whose quote no longer passes (a programme start once read as an opening) is
     withdrawn."""
-    if not isinstance(pred, dict) or pred.get("basis") != BASIS_NAMES["pattern"]:
-        return True
-    from core.opportunity_text import detect_deadline_pattern, detect_opens_pattern, detect_stated_opening
+    if not isinstance(pred, dict) or pred.get("basis") != BASIS_NAMES["pattern"] or undated(pred):
+        return True  # an undated one is re-checked against the row (settle_prediction)
     ev = pred.get("opens_evidence") or pred.get("evidence") or {}
     quote = str(ev.get("quote") or "")
     when = _iso(pred.get("expected_opens")) or _iso(pred.get("expected_deadline"))
@@ -727,7 +794,11 @@ def settle_prediction(row: dict, today, now: Optional[str] = None) -> tuple:
     pred = row.get("cycle_prediction") if isinstance(row.get("cycle_prediction"), dict) else None
     if lifecycle.is_predicted(row):
         exp = _iso((pred or {}).get("expires_after"))
-        if not exp or td > date.fromisoformat(exp):
+        if undated(pred):
+            if not stated_recurrence(row, td):
+                _end(row, "withdrawn", now, "prediction_withdrawn")
+                return "withdrawn", None
+        elif not exp or td > date.fromisoformat(exp):
             _end(row, "expired", now, "prediction_expired")
             return "expired", None
         if not eligible(row) or not statement_holds(pred):
