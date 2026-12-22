@@ -1679,6 +1679,13 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "fellowship-uicc-technical": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "fail_count": 1
+ },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-accountable-responsible-and-transparent-ai": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
