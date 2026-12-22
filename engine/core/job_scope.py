@@ -106,6 +106,8 @@ def admits(row: dict) -> bool:
     if not current().levels:
         return False
     title = row.get("title") or ""
+    stated, years = roles.required_years(row.get("description"))
     return _served(title, roles.level_of(
-        title, employment_type=row.get("employment_type"), experience_min=row.get("experience_min"),
+        title, employment_type=row.get("employment_type"),
+        experience_min=years if stated and years is not None else row.get("experience_min"),
         board_level=row.get("level")))

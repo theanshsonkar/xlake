@@ -92,6 +92,12 @@ class ServingTest(unittest.TestCase):
             self.assertFalse(ps.is_serving(job("Product Manager", stage_resolved="senior", title_senior=True)))
             self.assertTrue(ps.is_serving(job("Product Manager", stage_resolved="senior", experience_min=6)))
 
+    def test_years_read_from_the_whole_posting_admit_a_tech_job(self):
+        text = "Requirements: 5+ years of software development experience. 3+ years of experience with Python."
+        with job_scope.using(ON):
+            self.assertTrue(ps.is_serving(job("Software Engineer", stage_resolved="senior", description=text)))
+            self.assertFalse(ps.is_serving(job("Account Manager", stage_resolved="senior", description=text)))
+
     def test_only_the_configured_levels(self):
         with job_scope.using(job_scope.Rollout(frozenset({"senior"}), 10)):
             self.assertTrue(ps.is_serving(job("Senior Software Engineer", title_senior=True)))
