@@ -6889,6 +6889,414 @@
    "state": "named",
    "url": "https://www.master-ediss.eu/"
   },
+  "master-egei.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.master-egei.eu/wp-content/uploads/2020/10/cropped-EGEI-Logo-Small-180x180.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.master-egei.eu/"
+  },
+  "master-emmah.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 526,
+    "rejected": {
+     "https://master-emmah.eu/images/custom/Emmah/Janvier_2023_Partenaires_EMMaH.jpg": "too_large"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://master-emmah.eu/images/custom/logo_custom.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://master-emmah.eu/"
+  },
+  "master-epico.ec-nantes.fr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://master-epico.ec-nantes.fr/"
+  },
+  "master-eu-core.ec-nantes.fr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://master-eu-core.ec-nantes.fr/"
+  },
+  "master-goals.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://master-goals.eu/images/webclip.png"
+   },
+   "name": "Master GOALS",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://master-goals.eu/"
+  },
+  "master-international-law-erasmusmundus.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://master-international-law-erasmusmundus.eu/wp-content/uploads/2022/07/cropped-icon-1-180x180.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://master-international-law-erasmusmundus.eu/"
+  },
+  "master-janus-security-defense.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://master-janus-security-defense.eu/"
+  },
+  "master-lascala.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://master-lascala.eu/": "type",
+     "https://master-lascala.eu/favicon.ico": "small_48",
+     "https://www.master-lascala.eu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Erasmus Mundus Lascala Master",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://master-lascala.eu/"
+  },
+  "master-mass.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 3178,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.master-mass.eu/wp-content/uploads/2022/03/cropped-Schermata-2022-03-10-alle-11.08.31.png"
+   },
+   "name": "Master in Astrophysics and Space Science",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.master-mass.eu/"
+  },
+  "master-meta4-0.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://master-meta4-0.eu/"
+  },
+  "master-misei.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://master-misei.com/wp-content/uploads/2025/12/cropped-Misei-fav-icone-web-180x180.png"
+   },
+   "name": "Master MISEI",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://master-misei.com/"
+  },
+  "master-mitra.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.master-mitra.eu/typo3conf/ext/ul2fpfb/Resources/Public/assets/img/favicon.svg"
+   },
+   "name": "Master MITRA Université de Lille",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.master-mitra.eu//"
+  },
+  "master-photonics4security.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://master-photonics4security.eu/wp-content/uploads/2025/10/cropped-favicon-ipsrs-180x180.avif"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://master-photonics4security.eu/"
+  },
+  "master-promise.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 170,
+    "rejected": {
+     "https://www.master-promise.eu/wp-content/uploads/2022/03/PromiseLogo_Favicon2.ico": "small_16"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.master-promise.eu/wp-content/uploads/2022/02/cropped-Logo-PROMISE-170x60-1.png"
+   },
+   "name": "EMJM PROMISE",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.master-promise.eu/"
+  },
+  "master-quarmen.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 499,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://master-quarmen.eu/images/custom/logos/logo_custom_violet.png"
+   },
+   "name": "Erasmus Mundus Quarmen Master",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://master-quarmen.eu/"
+  },
+  "master-radmep.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 426,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://master-radmep.org/wp-content/uploads/2025/12/cropped-logoradmepwebsite.png"
+   },
+   "name": "RADMEP+",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://master-radmep.org/"
+  },
+  "master-remplus2.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://master-remplus2.eu/wp-content/uploads/fbrfg/apple-touch-icon.png"
+   },
+   "name": "Master in Renewable Energy in the Marine Environment",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://master-remplus2.eu/"
+  },
+  "master-serp.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://master-serp.com/": "type",
+     "https://master-serp.com/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Erasmus Mundus SERP Master",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://master-serp.com/"
+  },
+  "master-strains.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 84,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.master-strains.eu/fileadmin/user_upload/master-strains/favicon/favicon_STRAINS.png"
+   },
+   "name": "Master Erasmus Mundus STRAINS Université de Lille",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.master-strains.eu/"
+  },
+  "master-sucat.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://master-sucat.eu/"
+  },
+  "master-waves.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 335,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://master-waves.eu/images/custom/Favicon-waves.png"
+   },
+   "name": "waves",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://master-waves.eu/"
+  },
+  "master-wocc.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.master-wocc.eu/fileadmin/user_upload/master-wocc/logos_gabarit/WOCC_Logotype-CouleurRVB.svg"
+   },
+   "name": "Master WOCC Université de Lille",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.master-wocc.eu/"
+  },
+  "masterchemoinfo.u-strasbg.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://masterchemoinfo.u-strasbg.fr/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://masterchemoinfo.u-strasbg.fr/"
+  },
+  "mastergeotech.info": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://mastergeotech.info/wp-content/uploads/2022/02/cropped-apple-icon-180x180-1-180x180.png"
+   },
+   "name": "Mastergeotech",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://mastergeotech.info/"
+  },
+  "masterlive-vaccinology.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://masterlive-vaccinology.eu/wp-content/uploads/2022/08/cropped-favicon-live-180x180.png"
+   },
+   "name": "LIVE",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://masterlive-vaccinology.eu/"
+  },
+  "masterpublichealthdisasters.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 108,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://masterpublichealthdisasters.eu/wp-content/uploads/2023/09/favicon-emphid.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://masterpublichealthdisasters.eu/"
+  },
+  "maths.ed.ac.uk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 831,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://maths.ed.ac.uk/themes/upstream/wpp_theme/images/logo.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://maths.ed.ac.uk/"
+  },
+  "mathsdisc.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.mathsdisc.eu/wp-content/uploads/2023/01/maths-disc-erasmus-mundus-join-master-color.svg"
+   },
+   "name": "Maths Disc Master Degree. Erasmus Mundus Joint Master",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mathsdisc.eu/"
+  },
+  "mcc.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "name": "Mott Community College",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.mcc.edu/"
+  },
+  "mccallmacbainscholars.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 4500,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://mccallmacbainscholars.org/wp-content/uploads/2019/02/2020-05-MMSM_Logo_RGB.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://mccallmacbainscholars.org/"
+  },
   "mcgill.ca": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -6914,6 +7322,21 @@
    "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://mcleanfamilysf1935.wixsite.com/"
+  },
+  "medfor.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 800,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://medfor.eu/sites/default/files/logo_medfor_final.png"
+   },
+   "name": "MEDFOR",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://medfor.eu/"
   },
   "mhec.maryland.gov": {
    "checked_at": "2026-12-18",
@@ -7257,6 +7680,21 @@
    "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://nzscholarships.govt.nz/"
+  },
+  "oas.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.oas.org/imgs/en/OEA-ENG-Main-Updated-AUG2025.svg": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "OAS",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.oas.org/en/"
   },
   "obama.org": {
    "checked_at": "2026-12-18",
