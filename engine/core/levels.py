@@ -92,6 +92,9 @@ _PATTERNS = {
         re.compile(r"\bmasters\s+students?\b", _I),
         re.compile(_PAIR.format("masters?"), _I),
         re.compile(r"\b(?:M\.\s?Tech|MTech|M\.\s?E\.|M\.\s?Sc\.?|MSc|MBA|M\.\s?S\.|MCA|M\.\s?Phil|MPhil|LLM|M\.\s?Pharm|M\.\s?Arch|M\.\s?Des|M\.\s?Ed)(?![\w.])"),
+        # "Masters by Research or PhD students", "our PhD and MS programs"
+        re.compile(r"\bmasters?\s+by\s+(?:research|coursework)\b", _I),
+        re.compile(r"\bMS\b(?=\s*(?:and|or|&|/)\s*Ph\.?D)|(?:(?<=PhD and )|(?<=PhD or )|(?<=PhD/)|(?<=PhD & ))MS\b"),
         re.compile(r"\bpost[- ]?graduate(?:s|\s+(?:students?|degrees?|programs?|programmes?|courses?|studies|level|diploma))?\b", _I),
         re.compile(r"\bpostgrad\b", _I),
         re.compile(r"\bPG\b"),
@@ -166,6 +169,8 @@ _APPLICANT = re.compile(
     r"\b(?:eligib\w*|apply|applying|applicants?|applications?\s+(?:to|for|from)|open to|enrol(?:l)?(?:ed|ing|ment)|pursuing|"
     r"currently|candidates?|nominat\w+|who can|who may|invit\w+|intended for|designed for|aimed at|targeted at|"
     r"available to|limited to|restricted to|reserved for|must be|should be|award(?:ed|s)? to|receives?|are paid|"
+    # "Awarded on the basis of financial need to a ... student"
+    r"awarded\b[^.;]{0,90}?\bto\s+(?:an?|one|the)\s+(?:[\w-]+\s+){0,4}?student|"
     r"entering|commencing|incoming|"
     # "offers undergraduates the chance", "designed to provide undergraduate students with", "awards fellowships to undergraduate"
     r"(?:support(?:s|ing)?|provid(?:e|es|ing)|offer(?:s|ing)?|giv(?:e|es|ing)|award(?:s|ing)?|introduc(?:e|es|ing)|engag(?:e|es|ing))\s+(?:(?:fellowships?|scholarships?|"
@@ -182,6 +187,8 @@ _APPLICANT = re.compile(
 _ASPIRES = re.compile(
     r"\b(?:stepping[- ]stone\s+(?:towards?|to)|consider(?:ing)?|aspir\w+\s+to|go(?:ing)?\s+on\s+to)\s+"
     r"(?:(?:pursu\w+|apply\w*\s+to|study\w*|entering|further)\s+)?(?:(?:a|an|the|their)\s+)?(?:[\w'’./]+\s+(?:or\s+|and\s+)?){0,3}$", _I)
+# Who gives the mentoring, listed: "mentorship from a graduate student, postdoc, or other lab member".
+_GUIDED_BY = re.compile(r"\b(?:mentorship|mentoring|supervision|guidance)\s+(?:from|by)\s[^.;:]*", _I)
 # A biography or a signature line, not a rule: "He is currently pursuing a PhD", "Doctoral Candidate, History".
 _BIOGRAPHY = re.compile(r"^(?:he|she|his|her)\b|^(?:doctoral|ph\.?\s?d\.?)\s+(?:candidate|student)\s*,", _I)
 
@@ -248,7 +255,7 @@ def _about_applicant(clause: str, match: re.Match, level: str) -> bool:
 def named(sentence: Optional[str]) -> List[str]:
     """Levels one sentence names about its applicants (``ORDER``; see the module docstring)."""
     sentence = _RESULT_IN_DEGREE.sub(r"\1\2", _HELD_AT_LEVEL.sub("degree", fact_quotes.normalise(sentence)))
-    clauses = _clauses(_NOT_A_NEGATION.sub(" ", sentence))
+    clauses = _clauses(_GUIDED_BY.sub("", _NOT_A_NEGATION.sub(" ", sentence)))
     if any(_NEGATED.search(c) and not apart for c, apart in clauses):
         return []  # the sentence itself says who may NOT apply ("MBA students are not eligible")
     found = set()
@@ -304,6 +311,11 @@ _PROGRAMME_NOUN = re.compile(r"\b(?:fellowships?|scholarships?|studentships?|bur
                              r"programmes?|programs?|schemes?|REU|research|school|institute|academy|prize)\b", _I)
 
 
+# The level a programme leads to, not the applicant's: "Bridge to Doctorate", "Predoctoral to Postdoctoral".
+_ON_THE_WAY = re.compile(r"\bto\s+(?:(?:a|an|the)\s+)?$", _I)
+_DUAL_DEGREE = re.compile(r"\bM\.?D\.?\s*[-/]\s*Ph\.?D\b", _I)
+
+
 def of_name(name: Optional[str]) -> List[str]:
     """Levels a programme's own name states ("Summer Undergraduate Research Fellowship" -> undergraduate)."""
     name = fact_quotes.normalise(name)
@@ -313,10 +325,12 @@ def of_name(name: Optional[str]) -> List[str]:
     for level in ORDER:
         for pattern in _PATTERNS[level] + _NAME_EXTRA.get(level, []):
             match = pattern.search(name)
-            if match and not _OTHERS_AFTER.search(name[match.end():]):
+            if match and not _OTHERS_AFTER.search(name[match.end():]) and not _ON_THE_WAY.search(name[:match.start()]):
                 found.add(level)
     if POSTDOC in found:
         found.discard(PHD)  # "Postdoctoral" also reads "doctoral"
+    if UNDERGRAD in found and _DUAL_DEGREE.search(name):
+        found.discard(PHD)  # "MD-PhD Summer Undergraduate Fellowship": the doctorate is what comes later
     return [lv for lv in ORDER if lv in found]
 
 
@@ -331,7 +345,7 @@ def name_quote(text: Optional[str], name: Optional[str]) -> Optional[str]:
 
 # A fact box: "Level of Study. Postgrad Coursework.", "Program/s:. Undergraduate law degree."
 _BOX = re.compile(r"(?:^|[.\n]\s*)(?P<label>(?:levels?\s+of\s+study|(?:study|degree|course|program(?:me)?|academic|award)\s+levels?|student\s+levels?|"
-                  r"program(?:me)?/s|program(?:me)?\(s\)|courses?\s+type))\s*[.:]+\s*(?P<value>[^.\n]{2,120}?)(?=\.|\n|$)", _I)
+                  r"program(?:me)?/s|program(?:me)?\(s\)|courses?\s+type|type\s+of\s+course))\s*[.:]+\s*(?P<value>[^.\n]{2,120}?)(?=\.|\n|$)", _I)
 # "Postgraduate research (HDR)": a research master's or a doctorate.
 _BOX_RESEARCH = re.compile(r"\bpost-?grad(?:uate)?\s+research\b|\bhigher\s+degrees?\s+by\s+research\b|\bHDR\b", _I)
 

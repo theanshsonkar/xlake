@@ -299,6 +299,15 @@ _TOTAL = re.compile(
     r"|\b" + _NUMBER + r"\+?\s+(?:scholarships|fellowships|grants|awards|recipients|scholars|fellows)\s+"
     r"(?:have been|were|are|each year|every year|annually|a year|per year)\b",
     re.I)
+# A sum spread over many awards: "USD 40K in scholarships and awards" each year, "scholarships worth more
+# than $20,000 every year". Only with a word that it is a year's or a round's whole sum.
+_PLURAL_SUPPORT = r"(?:scholarships|fellowships|grants|awards|bursaries|prizes|financial aid)"
+_SPREAD = re.compile(
+    r"\d[\d,.]*\s*(?:k|K|M|million|thousand|lakhs?|crores?)?\+?\s+(?:in|worth of)\s+(?:[\w-]+\s+){0,2}?" + _PLURAL_SUPPORT + r"\b"
+    r"|\b" + _PLURAL_SUPPORT + r"(?:\s+and\s+\w+)?\s+(?:worth|valued at|totall?ing)\s+(?:more than|over|nearly)\s", re.I)
+_A_ROUND = re.compile(
+    r"\b(?:annually|each year|every year|(?:in|at)\s+(?:the\s+)?(?:19|20)\d{2}(?![-/–]\d)|through\s+\d+|"
+    r"to\s+\d+\s+(?:students|scholars|fellows|recipients))\b", re.I)
 # A programme's pool ("Amount awarded: $24,405,784", "a fund of $750,000"), unless the
 # sentence says it is per recipient ("funds are available up to $5,000 per student").
 _POOL = re.compile(
@@ -318,7 +327,7 @@ def is_org_total(quote: Optional[str]) -> bool:
     awarded", "a fund of") with no per-recipient unit: not what one
     recipient gets."""
     q = normalise(quote)
-    if _TOTAL.search(q):
+    if _TOTAL.search(q) or (_SPREAD.search(q) and _A_ROUND.search(q) and not _PER_RECIPIENT.search(q)):
         return True
     return bool(_BIG.search(q) or _POOL.search(q)) and not _PER_RECIPIENT.search(q)
 

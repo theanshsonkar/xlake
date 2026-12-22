@@ -102,8 +102,24 @@ def _summary_access(summary: str):
     return next((claim for claim in (enrich.CITIZENS_ONLY, enrich.INTERNATIONAL) if claim in summary.lower()), None)
 
 
+def _name_level(row: Dict) -> bool:
+    """A row with no stated level takes the one its own name states ("REU Physics", "PhD Scholarships")."""
+    if row.get("levels"):
+        return False
+    stated = levels.of_name(row.get("programme_name"))
+    url = row.get("official_url")
+    if not stated or not url:
+        return False
+    row["levels"] = stated
+    evidence = row.get("official_evidence")
+    if not isinstance(evidence, dict):
+        evidence = row["official_evidence"] = {}
+    evidence["level"] = {"quote": row["programme_name"], "url": url}
+    return True
+
+
 def rejudge(rows: Iterable[Dict]) -> Dict[str, int]:
-    counts = {"levels_dropped": 0, "summaries": 0, "other_programme": 0, "gender_dropped": 0, "own_dollar": 0}
+    counts = {"levels_dropped": 0, "summaries": 0, "other_programme": 0, "gender_dropped": 0, "own_dollar": 0, "levels_named": 0}
     for row in rows:
         if not row.get("programme_id"):
             continue
@@ -114,9 +130,11 @@ def rejudge(rows: Iterable[Dict]) -> Dict[str, int]:
         counts["own_dollar"] += dollar
         counts["levels_dropped"] += level
         dropped = foreign or gender or dollar or level
+        named = _name_level(row)  # after the drops: a level taken away is not put back by guesswork
+        counts["levels_named"] += named
         summary = row.get("summary")
         claimed = _summary_access(summary) if isinstance(summary, str) else None
-        if summary and (dropped or claimed and claimed != enrich.stated_access(row)):
+        if summary and (dropped or named or claimed and claimed != enrich.stated_access(row)):
             fresh = enrich.build_summary(row)
             if fresh and fresh != summary:
                 row["summary"] = fresh
@@ -126,4 +144,4 @@ def rejudge(rows: Iterable[Dict]) -> Dict[str, int]:
 
 def summary_line(category: str, counts: Dict[str, int]) -> str:
     return ("stored_facts category={} levels_dropped={levels_dropped} summaries={summaries} other_programme={other_programme} "
-            "gender_dropped={gender_dropped} own_dollar={own_dollar}").format(category, **counts)
+            "gender_dropped={gender_dropped} own_dollar={own_dollar} levels_named={levels_named}").format(category, **counts)
