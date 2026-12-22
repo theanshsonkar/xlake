@@ -23,7 +23,7 @@ from urllib.parse import urlparse
 from categories import programme_enrich
 from categories.programme_enrich import clean_location, is_placeholder
 from core.opportunity_text import numeric_date_order, quote_has_date
-from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality
+from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, fact_quotes, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality, work_auth
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -427,13 +427,26 @@ def _list(value: Any) -> List[str]:
     return [s for s in (scrub(v, 60) for v in value) if s]
 
 
+def _work_auth(row: dict, record_type: Optional[str]) -> Optional[str]:
+    return work_auth.stated(row.get("description")) if record_type in ("job", "internship") else None
+
+
+def _job_applicants(row: dict, record_type: Optional[str]) -> Dict[str, Any]:
+    """A posting that asks for U.S. persons (``core.work_auth``) is open to the US only; nothing else is claimed."""
+    us_only = _work_auth(row, record_type) == work_auth.US_PERSONS
+    return {"countries": ["US"] if us_only else [], "countries_mode": "only" if us_only else "unknown",
+            "countries_except": [], "country_groups": [], "countries_proof": None}
+
+
 def _applicants(row: dict, record_type: Optional[str]) -> Dict[str, Any]:
     """Who may apply by citizenship/residence (``core.applicant_countries``; programmes only).
 
     ``countries`` lists ISO-2 codes only when ``countries_mode`` is ``only``; ``open``
     means any nationality (minus ``countries_except``); ``unknown`` means no official
     statement either way. ``countries_proof`` is the official quote behind the verdict."""
-    v = applicant_countries.applicant_countries(row) if record_type == "programme" else applicant_countries.UNKNOWN
+    if record_type != "programme":
+        return _job_applicants(row, record_type)
+    v = applicant_countries.applicant_countries(row)
     proof = v.get("evidence")
     return {
         "countries": list(v["countries"]),
@@ -450,6 +463,7 @@ def _eligibility(row: dict, level: List[str], record_type: Optional[str] = None)
         other.append("Gender: {}".format(scrub(row["gender"], 40)))
     if row.get("citizenship"):
         other.append("Citizenship: {}".format(scrub(row["citizenship"], 60)))
+    other.append(work_auth.STATEMENT.get(_work_auth(row, record_type)))
     other = [o for o in other if o]
     return {
         **_applicants(row, record_type),

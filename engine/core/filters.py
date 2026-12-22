@@ -21,6 +21,8 @@ from urllib.parse import urlsplit
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
+from core import work_auth
+
 # NOTE: Never classify a posting using the source platform's own category or
 # discipline metadata. Amazon filed an SDE internship under "Administrative
 # Support". Classify from title and description text only.
@@ -936,6 +938,9 @@ def experience_facts(text: Optional[str]) -> Optional[str]:
     if fresher:
         word = " ".join(fresher.group(0).split())
         facts.append(word[:1].upper() + word[1:] + ".")
+    right_to_work = work_auth.stated(text)
+    if right_to_work:
+        facts.append(work_auth.FACT[right_to_work])
     return " ".join(facts) or None
 
 
