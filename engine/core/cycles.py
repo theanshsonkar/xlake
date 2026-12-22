@@ -407,7 +407,9 @@ def next_cycle_text(pred: Optional[dict]) -> Optional[str]:
         return None
     n = pred.get("cycles_seen") or 0
     if undated(pred):
-        return "Runs again; next dates not stated yet (official page)"
+        # No date to give: the page's own sentence says the most ("will reopen in late 2027").
+        quote = str((pred.get("evidence") or {}).get("quote") or "").strip()
+        return 'Runs again. Official page: "%s"' % quote if 0 < len(quote) <= 160 else "Runs again (official page)"
     if pred.get("opens_stated_year") and pred.get("expected_opens"):
         # One stated opening, not a yearly cycle.
         d = date.fromisoformat(pred["expected_opens"])
@@ -866,6 +868,8 @@ def prediction_text(row: dict) -> Optional[str]:
     pred = row.get("cycle_prediction") if lifecycle.is_predicted(row) else None
     if not pred:
         return None
+    if undated(pred):
+        return next_cycle_text(pred)
     when = pred.get("expected_opens")
     if when:
         d = date.fromisoformat(when)

@@ -1226,18 +1226,20 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
     print(client.describe())
     st = Stats()
+    aborted = False
     try:
         sync(a.shard, client, a.dry_run, a.max_writes, stats=st, force=a.force,
              max_internship_writes=a.max_internship_writes, ledger=ledger_from_args(a, client),
              runs_per_day=a.runs_per_day, turso_max_writes=a.turso_max_writes,
              turso_max_internship_writes=a.turso_max_internship_writes)
-    except Exception as e:  # never fail the leg
-        print("::warning::d1 sync %s aborted: %s" % (a.shard, e))
+    except Exception as e:  # never fail a live leg; a dry run exists to show this
+        aborted = True
+        print("::%s::d1 sync %s aborted: %s" % ("error" if a.dry_run else "warning", a.shard, e))
     print(st.line(a.shard))
     if getattr(client, "paced_s", 0):
         print("d1 sync %s: waited %.0f s in all between Turso requests (pacing, pipeline.turso)"
               % (a.shard, client.paced_s))
-    return 0
+    return 1 if aborted and a.dry_run else 0
 
 
 if __name__ == "__main__":

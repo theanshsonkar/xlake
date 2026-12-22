@@ -595,7 +595,7 @@ class SyncD1Test(unittest.TestCase):
             self.assertEqual(sync_d1.main(["--shard", JSHARD]), 0)
         self.assertIn("skipped: no CLOUDFLARE_API_TOKEN", out.getvalue())
 
-    def test_api_error_exits_zero(self):
+    def test_api_error_never_fails_a_live_leg(self):
         out = io.StringIO()
         self.c.fail = "daily limit"
         env = {"CLOUDFLARE_API_TOKEN": "t" * 40, "CLOUDFLARE_ACCOUNT_ID": "a", "XLAKE_TURSO_DBS": "none"}
@@ -604,6 +604,7 @@ class SyncD1Test(unittest.TestCase):
                 mock.patch.object(sync_d1.shards, "load_shard", lambda n: [job(1)]), \
                 redirect_stdout(out):
             self.assertEqual(sync_d1.main(["--shard", JSHARD]), 0)
+            self.assertEqual(sync_d1.main(["--shard", JSHARD, "--dry-run"]), 1)  # a dry run must show it
         self.assertIn("daily limit", out.getvalue())
 
     def test_dry_run_writes_nothing(self):

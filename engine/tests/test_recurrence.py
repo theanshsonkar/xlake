@@ -6,6 +6,7 @@ from datetime import date, datetime, timezone
 from categories import programme_core
 from categories.programme_enrich import is_discontinued
 from core import cycles, lifecycle
+from pipeline import rowshape
 from core.opportunity_text import curated_opening, detect_recurrence, ended_quote, stops_recurring
 
 TODAY = date(2026, 12, 22)
@@ -148,6 +149,16 @@ class PageReader(unittest.TestCase):
         record, _ = programme_core.parse_programme(seed, html, datetime(2026, 12, 22, tzinfo=timezone.utc),
                                                    config=fellowships.FELLOWSHIP_CONFIG)
         self.assertEqual(record["recurrence"]["quote"], "Each year we select 20 fellows.")
+
+
+class ServedText(unittest.TestCase):
+    def test_a_row_with_no_expected_date_is_served_with_the_pages_sentence(self):
+        said = "The application window is now closed and will reopen in late 2027."
+        row = closed_row(recurrence=statement(said, checked_on="2026-12-22"))
+        self.assertEqual(cycles.settle_prediction(row, date(2026, 12, 22))[0], "predicted")
+        served = rowshape.to_standard(row)
+        self.assertEqual((served["status"], served["deadline"]), ("upcoming", None))
+        self.assertIn(said, served["next_cycle"])
 
 
 if __name__ == "__main__":
