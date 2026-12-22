@@ -182,6 +182,20 @@
    "state": "robots_blocked",
    "url": "https://app.hackyard.org/"
   },
+  "astrathon.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://astrathon.in/assets/favicon.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://astrathon.in/"
+  },
   "beachhack.in": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -930,6 +944,21 @@
    "state": "named",
    "url": "https://ecily.org/"
   },
+  "educathon.tech": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 192,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.educathon.tech/brand/logo.png"
+   },
+   "name": "Educathon CCU",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.educathon.tech/"
+  },
   "edxcellence.org.in": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -1349,6 +1378,36 @@
    "source": "home_title",
    "state": "named",
    "url": "https://hack.telost.org/"
+  },
+  "hack2027.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://hack2027.in/favicon.svg"
+   },
+   "name": "HACK 2027",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hack2027.in/"
+  },
+  "hackandchill.vercel.app": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://hackandchill.vercel.app/icon-512.png"
+   },
+   "name": "GDG On Campus ADGIPS",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://hackandchill.vercel.app/"
   },
   "hackastra.xyz": {
    "checked_at": "2026-12-20",
@@ -2277,6 +2336,21 @@
    "state": "named",
    "url": "https://hacktron.com/"
   },
+  "hacktu.ccstiet.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1050,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://hacktu.ccstiet.com/hacktu.webp"
+   },
+   "name": "HackTU",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hacktu.ccstiet.com/"
+  },
   "hacktx.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2628,6 +2702,13 @@
    "state": "no_name",
    "url": "https://ibmdb2techxsummit.glbajajgroup.ac.in/"
   },
+  "ieeerasvitc.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://www.ieeerasvitc.in/"
+  },
   "iitrpr.ac.in": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2685,6 +2766,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://inceptrix.in/"
+  },
+  "incursion-2027-six.vercel.app": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://incursion-2027-six.vercel.app/favicon.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://incursion-2027-six.vercel.app/"
   },
   "incursion.tech": {
    "checked_at": "2026-12-20",
@@ -3334,6 +3429,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://nwplus.io/"
+  },
+  "openterminal.eleccio.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://openterminal.eleccio.in/apple-icon.png?118d06b1574dd1ec"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://openterminal.eleccio.in/"
   },
   "owlhacks.com": {
    "checked_at": "2026-12-19",
@@ -4130,6 +4239,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://tigerhacks.dev/"
+  },
+  "touch-some-grass.ieeerasvitc.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://touch-some-grass.ieeerasvitc.in/assets/ico-indicator.svg"
+   },
+   "name": "TOUCH SOME GRASS",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://touch-some-grass.ieeerasvitc.in/"
   },
   "treehacks.com": {
    "checked_at": "2026-12-20",
