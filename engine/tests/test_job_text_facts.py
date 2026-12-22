@@ -30,7 +30,7 @@ class PayTextTest(unittest.TestCase):
     def test_variable_pay_is_not_the_pay(self):
         for text in ("On target earnings: $156,000 - $222,000", "Annual target compensation: €65,000–€85,000",
                      "Annual bonus of $5,000 - $10,000",
-                     "Equity: $100,000 - $200,000",
+                     "Equity: $100,000 - $200,000", "Salary range (US): $240,000 - $300,000 OTE",
                      "In Canada, the OTE (On-Target Earnings)/Base compensation range for this role is $192,891 - $231,469"):
             self.assertEqual(self.pay(text), (None, None, None), text)
 

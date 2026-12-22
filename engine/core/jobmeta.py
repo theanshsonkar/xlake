@@ -325,6 +325,11 @@ _NOT_BASE = re.compile(r"\bote\b|on[\s-]target|total\s+(?:target|cash|comp\w*|re
                        r"(?:bonus|equity|stock|rsus?|reimbursement|allowance|401\s?\(?k\)?)\b[^.$£€₹]{0,25}$", re.I)
 
 
+# Said right after the figures: they are total earnings ("$240,000 - $300,000 OTE").
+_TOTAL_AFTER = re.compile(r"^[\s,(*]*(?:(?:USD|EUR|GBP|CAD|AUD)[\s,(*]+)?(?:OTE\b|on[\s-]target|"
+                          r"total\s+(?:target\s+)?(?:comp|cash|earnings))", re.I)
+
+
 # A second range with no currency of its own ("USD 115,000 - 218,000 in Colorado // 109,000 -
 # 251,500 in ..."): which place's pay applies is not told.
 _BARE_RANGE = re.compile(r"(?<![\d$£€₹.,])(\d{2,3},\d{3})(?:\.\d+)?\s?[-–—]\s?(\d{2,3},\d{3})")
@@ -373,7 +378,7 @@ def _stated_ranges(text: str) -> List[Dict]:
         if _BONUS.search(tail) or _BONUS.search(re.split(r"[.;\n]", text[max(0, m.start() - 40):m.start()])[-1]):
             continue
         clause = re.split(r"[.;\n]\s", text[max(0, m.start() - 110):m.start()])[-1]
-        if _NOT_BASE.search(clause) or _other_range(m, text[m.end("b"):m.end("b") + 100]):
+        if _NOT_BASE.search(clause) or _TOTAL_AFTER.search(text[m.end("b"):m.end("b") + 40]) or _other_range(m, text[m.end("b"):m.end("b") + 100]):
             continue
         interval = _interval_of(tail)
         if not interval and lo >= 8000:
