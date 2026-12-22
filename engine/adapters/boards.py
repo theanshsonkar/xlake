@@ -1611,6 +1611,21 @@ AMAZON_SEARCH_COUNTRIES = frozenset({
 AMAZON_SEARCH_URL = "https://www.amazon.jobs/search.json"
 
 
+def _amazon_posted(value) -> Optional[str]:
+    """The API writes dates as "September  9, 2026"."""
+    try:
+        return datetime.strptime(" ".join(str(value or "").split()), "%B %d, %Y").date().isoformat()
+    except ValueError:
+        return None
+
+
+def _amazon_text(job: dict) -> Optional[str]:
+    """Basic qualifications first: they state the years of experience the job asks for, and
+    the description alone does not."""
+    parts = (strip_html(job.get(key)) for key in ("basic_qualifications", "description"))
+    return "\n".join(p for p in parts if p) or None
+
+
 def _amazon(token: str) -> BoardResult:
     """Amazon Jobs search API. Token is ``COUNTRY`` or ``COUNTRY|query``.
 
@@ -1723,9 +1738,12 @@ def _amazon(token: str) -> BoardResult:
                 [_location_text(item) for item in raw_locations]
                 if isinstance(raw_locations, list) else None
             )
-            location = _location_text(job.get("location"))
+            # "Bengaluru, Karnataka, IND" names its country; "IN, PB, Virtual" may not.
+            location = (_location_text(job.get("normalized_location"))
+                        or _location_text(job.get("location")))
             if not location and locations:
                 location = _location_text(locations[0])
+            text = _amazon_text(job)
             r.postings.append(
                 Posting(
                     "amazon",
@@ -1735,8 +1753,10 @@ def _amazon(token: str) -> BoardResult:
                     location,
                     public_url,
                     job.get("posted_date") or "",
-                    description=strip_html(job.get("description")) or None,
+                    description=text,
                     locations=locations,
+                    meta=_finish_meta(_meta(posted_at=_amazon_posted(job.get("posted_date"))),
+                                      job.get("title") or "", text, location),
                 )
             )
 
