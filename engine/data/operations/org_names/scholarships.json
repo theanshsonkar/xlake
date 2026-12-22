@@ -2985,6 +2985,21 @@
    "state": "fetch_failed",
    "url": "https://ed.ac.uk/"
   },
+  "edhec.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 391,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.edhec.edu/sites/default/files/Logo.png"
+   },
+   "name": "EDHEC",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.edhec.edu/fr"
+  },
   "educanada.ca": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3015,6 +3030,96 @@
    "state": "named",
    "url": "https://educate.iowa.gov/"
   },
+  "educationguide.tue.nl": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://educationguide.tue.nl/favicon-64.ico"
+   },
+   "name": "TU/e",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://educationguide.tue.nl/"
+  },
+  "edumig.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/02ada3_c274689d372f4460abbe2aa5321f9ddc%7Emv2.jpg/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/02ada3_c274689d372f4460abbe2aa5321f9ddc%7Emv2.jpg"
+   },
+   "name": "Edumig",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.edumig.org/"
+  },
+  "ee.stanford.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www-media.stanford.edu/assets/favicon/apple-touch-icon-180x180.png"
+   },
+   "name": "Stanford University Department of Electrical Engineering",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ee.stanford.edu/"
+  },
+  "eesic.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 298,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://eesic.eu/sites/eesic.eu/files/2026-02/W_184_25_eesic_tratto_grafico_COLORE.png"
+   },
+   "name": "EESIC",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://eesic.eu/"
+  },
+  "egr.uh.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.egr.uh.edu/sites/ccoe.egr.uh.edu/files/images/university_of_houston.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "University of Houston",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.egr.uh.edu/"
+  },
+  "eidam-und-partner.de": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 441,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.eidam-und-partner.de/files/layout/logo-en.png"
+   },
+   "name": "Eidam & Partner",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.eidam-und-partner.de/en/"
+  },
   "eit.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3029,6 +3134,28 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://eit.org/"
+  },
+  "eles-studienwerk.de": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://eles-studienwerk.de/wp-content/uploads/2025/07/cropped-favicon-eles-180x180.jpg"
+   },
+   "name": "ELES",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://eles-studienwerk.de/"
+  },
+  "elitenetzwerk.bayern.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://elitenetzwerk.bayern.de/"
   },
   "elks.org": {
    "checked_at": "2026-12-19",
@@ -3045,6 +3172,278 @@
    "state": "named",
    "url": "https://www.elks.org/default.cfm"
   },
+  "elms.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2027-01-21",
+   "state": "robots_blocked",
+   "url": "https://www.elms.edu/wp-signup.php?new=elms.edu"
+  },
+  "em-georesources.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 208,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.emerald.uliege.be/wp-content/uploads/2019/05/favico.png"
+   },
+   "name": "Master in Georesources Engineering",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.emerald.uliege.be/"
+  },
+  "em-sufonama.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://sufonama-em.eu/wp-content/uploads/2023/11/cropped-tempImageMRNx5a-3-180x180.jpg"
+   },
+   "name": "SUFONAMA",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://sufonama-em.eu/"
+  },
+  "emabg.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://emabg.eu/"
+  },
+  "emai-master.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 120,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.upf.edu/o/upf-2016-theme/images/favicons/touch-icon-iphone.png"
+   },
+   "name": "Erasmus Mundus joint Master in Artificial Intelligence (EMAI)",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.upf.edu/web/emai/"
+  },
+  "emcl.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://emcl.eu/img/favicon.ico": "small_48",
+     "https://emcl.eu/img/logo-petrol.png": "too_large",
+     "https://www.emcl.eu/img/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "EMCL-25",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://emcl.eu/"
+  },
+  "emildai.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://emildai.eu/apple-touch-icon.png": "http_415",
+     "https://emildai.eu/favicon.ico": "http_415",
+     "https://emildai.eu/wp-content/uploads/2022/06/emildai_google_image.png": "http_415"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://emildai.eu/"
+  },
+  "eminent-master.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1590,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://eminent-master.eu/wp-content/uploads/2023/10/logo-eminent.png"
+   },
+   "name": "EMINENT",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://eminent-master.eu/"
+  },
+  "emjm-sbbe.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://emjm-sbbe.eu/"
+  },
+  "emjmdstepsrock.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://emjmdstepsrock.eu/"
+  },
+  "emlds.fcsh.unl.pt": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://emlds.fcsh.unl.pt/wp-content/uploads/2023/12/ll2ds_logo.svg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://emlds.fcsh.unl.pt/"
+  },
+  "emle.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 338,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://i0.wp.com/emle.org/wp-content/uploads/2017/04/emle_logo.png?fit=338%2C99&ssl=1"
+   },
+   "name": "EMLE",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://emle.org/"
+  },
+  "emlex.eu.usc.gal": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://emlex.eu.usc.gal/"
+  },
+  "emm-nano.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://emm-nano.org/"
+  },
+  "emm-nucphys.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://emm-nucphys.eu/"
+  },
+  "emmbiome.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://emmbiome.eu/apple-touch-icon.png": "http_404",
+     "https://emmbiome.eu/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://emmbiome.eu/"
+  },
+  "emmie.uliege.be": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.emmie.uliege.be/cms/c_7950389/en/erasmus-mundus-master-in-impact-entrepreneurship"
+  },
+  "emmir.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/ec2909_8c203f4d8e794a74a4fd230565103c10%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/ec2909_8c203f4d8e794a74a4fd230565103c10%7Emv2.png"
+   },
+   "name": "EMMIR",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.emmir.org/"
+  },
+  "emotion-master.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://emotion-master.eu/apple-touch-icon.png": "http_415",
+     "https://emotion-master.eu/favicon.ico": "http_415"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://emotion-master.eu/"
+  },
+  "emsex.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.emsex.eu/images/favico.svg"
+   },
+   "name": "EMSEX European Master’s in Sexology",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.emsex.eu/"
+  },
+  "emship.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://emship.eu/wp-content/uploads/2023/08/cropped-Emship-icon-blue-180x180.png"
+   },
+   "name": "Emship",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://emship.eu/"
+  },
+  "emsse.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://emsse.eu/wp-content/uploads/sites/82/2023/10/cropped-LOGO-EMSSE-final-180x180.jpg"
+   },
+   "name": "EMSSE",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://emsse.eu/"
+  },
   "emu.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3059,6 +3458,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://emu.edu/"
+  },
+  "en.institutlyfe.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://en.institutlyfe.com/wp-content/uploads/sites/2/2023/04/cropped-favicon-180x180.png"
+   },
+   "name": "Institut Lyfe",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://en.institutlyfe.com/"
   },
   "eng.mcmaster.ca": {
    "checked_at": "2026-12-20",
