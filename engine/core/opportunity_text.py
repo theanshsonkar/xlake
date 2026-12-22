@@ -657,7 +657,9 @@ def _bare_date(sentence: str, order: str = MONTH_FIRST) -> bool:
 # this many short sentences (table cells, label lines) right before it.
 PAIR_CONTEXT_SENTENCES = 3
 PAIR_CONTEXT_CHARS = 90
-_OPENING_SUBJECT = re.compile(r"\b(?:applic\w*|apply|nominat\w*|registration|submissions?)\b", re.I)
+_OPENING_SUBJECT = re.compile(r"\b(?:applic\w*|apply|nominat\w*|registration|submissions?|call)\b", re.I)
+# One line of a fact box: "Opens: 01.02.2027", "Call opens: 1 February 2027".
+_FACT_OPENS = re.compile(r"^(?:(?:call|applications?)\s+)?opens?\s*:\s*(?=\S)", re.I)
 
 
 def _paired_opening(context: str, deadline: date, nearby_year: NearbyYear,
@@ -684,6 +686,23 @@ def _paired_opening(context: str, deadline: date, nearby_year: NearbyYear,
             stop = context.rfind(". ", 0, cue_at) if cue_at > 0 else -1
             best = (opening, stop + 2 if stop >= 0 else 0)
     return best
+
+
+def _opening_below(lines: List[str], deadline: date, nearby_year: NearbyYear, today: Optional[date],
+                   order: str = MONTH_FIRST) -> Optional[Tuple[date, int]]:
+    """(opening, how many lines down) when a fact box states it under the deadline ("Deadline. 01.04.2027.
+    Frequency. Yearly. Opens: 01.02.2027."): a labelled line with only that date, a dated year, short lines
+    between, before the deadline by at most a year. Else None."""
+    for count, line in enumerate(lines[:PAIR_CONTEXT_SENTENCES], 1):
+        if len(line) > PAIR_CONTEXT_CHARS:
+            return None
+        label = _FACT_OPENS.match(line)
+        if label and _bare_date(line[label.end():], order):
+            item = parse_dates(line[label.end():], nearby_year, today, order=order)[0]
+            if not item.get("inferred") and item["start"] < deadline and (deadline - item["start"]).days <= 366:
+                return item["start"], count
+            return None
+    return None
 
 
 # A stated range of about a whole year ("April 1 to March 31", "1 July - 30 June") or one
@@ -883,6 +902,12 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
                 paired = _paired_opening(context, parsed["end"], nearby_year, today, order)
                 if paired:
                     window.update(start=paired[0], quote=context[paired[1]:][:300].strip(), opening_paired=True)
+                else:
+                    below = [item[2] for item in sentence_list[index + consumed:index + consumed + PAIR_CONTEXT_SENTENCES]]
+                    stated = _opening_below(below, parsed["end"], nearby_year, today, order)
+                    if stated:
+                        window.update(start=stated[0], opening_paired=True,
+                                      quote=" ".join([window["quote"]] + below[:stated[1]])[:300].strip())
             candidates.append(window)
             continue
         positive = [token for token in APPLICANT_ACTION_TOKENS if token in lowered]
