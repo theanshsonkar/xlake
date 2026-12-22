@@ -790,8 +790,8 @@
  },
  "research-hub-ai-google-research-800bdd": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-hub-allenai-org-internships-2e5e04": {
@@ -1504,10 +1504,10 @@
  },
  "research-hub-undergradresearch-missouri-edu-translational-biomedicine-sum-d5087e": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-hub-ur-tencent-com-article-1523-368104": {
   "outcome": "not_found",
@@ -1717,8 +1717,8 @@
  },
  "research-hub-www-bvp-com-bessemer-fellows-ee2f77": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-hub-www-cancer-northwestern-edu-research-education-training-879c5e": {
@@ -1868,8 +1868,8 @@
  },
  "research-hub-www-ggvc-com-ggv-nextgen-fellow-fd1f5f": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-hub-www-glbrc-org-education-educational-programs-023c48": {
@@ -1912,6 +1912,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-www-hepb-org-research-and-programs-education-and-training-df7cbc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-hub-www-hertzfoundation-org-the-fellowship-911b37": {
@@ -2418,8 +2424,8 @@
  },
  "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-674fcb": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-hub-www-ugc-ac-in-oldpdf-xiplanpdf-a96d55": {
@@ -3755,8 +3761,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
