@@ -191,6 +191,8 @@ class CampusBoursesTests(unittest.TestCase):
         self.assertEqual(ll.clean_link("https://x.org/call.pdf?_gl=1*abc*_ga*MTA..&id=2"), "https://x.org/call.pdf?id=2")
         self.assertEqual(ll.clean_link("https://x.org/grant."), "https://x.org/grant")
         self.assertIsNone(ll.clean_link("mailto:a@x.org"))
+        self.assertEqual(ll.clean_link("https://stage-carlsbergfondet.euwest01.umbraco.io/en/applicant/a/"),
+                         "https://www.carlsbergfondet.dk/en/applicant/a/")
 
     def test_route(self):
         by_id = {e["id"]: e for e in ll.campusbourses_entries(CB_LIST)}

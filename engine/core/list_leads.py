@@ -65,6 +65,10 @@ CAMPUSBOURSES_LIST_HOSTS = LIST_HOSTS + ("campusbourses.campusfrance.org", "bour
 NOT_A_PROGRAMME_PAGE = re.compile(
     r"log-?in|sign-?in|/candidature|/apply/?$|sondage|enquete|survey|/forms?/|\bforms?\.", re.I)
 
+# A list sometimes links the hosting provider's private copy of an organiser's site (its robots.txt refuses every
+# reader). Copy -> the organiser's public site with the same paths, each pair opened by hand (2026-12-22).
+PRIVATE_COPY_HOSTS = {"stage-carlsbergfondet.euwest01.umbraco.io": "www.carlsbergfondet.dk"}
+
 
 # --------------------------------------------------------------------------- shared helpers
 def _text(value: Any) -> str:
@@ -78,7 +82,7 @@ def _host(url: str) -> str:
 
 def clean_link(value: Any) -> Optional[str]:
     """An http(s) link without tracking parameters, a fragment or trailing punctuation; None when it is not a
-    usable link."""
+    usable link. A private copy of a site (``PRIVATE_COPY_HOSTS``) becomes the public one."""
     url = html_module.unescape(str(value or "")).strip()
     try:
         parts = urlsplit(url)
@@ -86,6 +90,7 @@ def clean_link(value: Any) -> Optional[str]:
         return None
     if parts.scheme.lower() not in ("http", "https") or not parts.hostname or "%" in parts.hostname:
         return None
+    parts = parts._replace(netloc=PRIVATE_COPY_HOSTS.get(parts.hostname, parts.netloc))
     query = "&".join(p for p in parts.query.split("&") if p and not _TRACKING.match(p.split("=")[0]))
     return strip_trailing_junk(parts._replace(query=query, fragment="").geturl()) or None
 
