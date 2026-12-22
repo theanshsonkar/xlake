@@ -18,6 +18,10 @@ def row(eligibility, level_quote=None, name="Example Award", **extra):
                  "official_evidence": evidence}, **extra)
 
 
+def changed(counts):
+    return {k: v for k, v in counts.items() if v}
+
+
 class ShutOut(unittest.TestCase):
     def check(self, quote, mode, countries=(), excepted=()):
         got = classify_quote(quote)
@@ -55,7 +59,7 @@ class Levels(unittest.TestCase):
 
     def test_stored_level(self):
         r = row(BEIT, levels=["undergraduate"], summary="Old for undergraduates.")
-        self.assertEqual(stored_facts.rejudge([r]), {"levels_dropped": 1, "summaries": 1})
+        self.assertEqual(changed(stored_facts.rejudge([r])), {"levels_dropped": 1, "summaries": 1})
         self.assertNotIn("levels", r)
         self.assertNotIn("undergraduates", r["summary"])
 
@@ -78,13 +82,56 @@ class SummaryAccess(unittest.TestCase):
 
     def test_a_supported_claim_is_left_alone(self):
         r = row("Applicants must be U.S. citizens.", summary="Hand text. Open to citizens/residents only.")
-        self.assertEqual(stored_facts.rejudge([r]), {"levels_dropped": 0, "summaries": 0})
+        self.assertEqual(changed(stored_facts.rejudge([r])), {})
 
 
 class Guideline(unittest.TestCase):
     def test_experience_that_only_helps_is_not_required(self):
         self.assertIsNone(audience.experience_requirement(
             ["As a guideline, at least three years of professional experience can significantly strengthen your application."]))
+
+
+class Dropped(unittest.TestCase):
+    def test_facts_of_another_programmes_page_are_no_longer_stated(self):
+        r = row("Researchers with a proof of concept.", name="ERC Plus Grant", funding="EUR 150,000", funding_amount=150000,
+                funding_currency="EUR", source_mechanism="official_html", official_url="https://erc.europa.eu/apply-grant/erc-plus-grant")
+        for key in ("eligibility", "funding"):
+            r["official_evidence"][key] = {"quote": "Up to EUR 150,000.", "url": "https://erc.europa.eu/apply-grant/proof-concept"}
+        self.assertEqual(changed(stored_facts.rejudge([r]))["other_programme"], 2)
+        self.assertEqual((r["eligibility"], r["funding"]), ("needs_confirmation", "not_stated"))
+        self.assertNotIn("funding_amount", r)
+
+    def test_women_only_needs_the_name_or_a_sentence(self):
+        menu = row("Open to all students.", gender="women")
+        named = row("Open to students.", name="Puttick Scholarship for Women in IT", gender="women")
+        stated = row("The award is open only to women enrolled in engineering.", gender="women")
+        stored_facts.rejudge([menu, named, stated])
+        self.assertEqual([r.get("gender") for r in (menu, named, stated)], [None, "women", "women"])
+
+    def test_a_bare_dollar_is_the_countrys_own(self):
+        r = row("Students.", funding="$10,000 per year", funding_amount=10000, funding_currency="USD",
+                official_url="https://www.flinders.edu.au/scholarships/x")
+        us = dict(r, funding="US$10,000 per year")
+        stored_facts.rejudge([r, us])
+        self.assertEqual((r["funding_currency"], us["funding_currency"]), ("AUD", "USD"))
+
+
+class Gender(unittest.TestCase):
+    def test_a_limit_is_read_and_a_mention_is_not(self):
+        for text in ("This scholarship is open only to women.", "Applicants must be female.", "A scholarship for women in computing."):
+            self.assertTrue(enrich.gender_quote(text), text)
+        for text in ("Women in Science", "We encourage women scientists to apply.", "Open to men and women."):
+            self.assertIsNone(enrich.gender_quote(text), text)
+
+
+class Domestic(unittest.TestCase):
+    def test_domestic_students_of_a_national_university(self):
+        for text in ("Applicants must be domestic students.", "Student type. Domestic students."):
+            self.assertEqual(classify_quote(text, "https://www.sydney.edu.au/x")["countries"], ["AU", "NZ"])
+            self.assertIsNone(classify_quote(text, "https://example.org/x"))
+        self.assertNotEqual((classify_quote("Open to domestic and international students.", "https://www.sydney.edu.au/x")
+                             or {}).get("mode"), "only")
+        self.assertIsNone(classify_quote("Open to all nationalities but must be living in Thailand."))
 
 
 if __name__ == "__main__":

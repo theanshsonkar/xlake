@@ -41,6 +41,9 @@ state the day is never cleared. A parsed deadline with no evidence quote at all
 (deadline, status or window) is cleared the same way (why ``no_evidence``): every
 served fact needs one.
 
+A deadline read from a page about another programme of the same site (``core.evidence_page``: ERC's "Proof of
+Concept" page for the "ERC Plus Grant") is cleared the same way (``other_programme``).
+
 A stored date read from an ambiguous slash date in the wrong order ("Applications close: 05/04/2027" on
 an .ac.uk page stored as 4 May) is corrected (``reordered``) when the row's page order
 (``opportunity_text.numeric_date_order`` of its evidence URL and quote: the quote's own unambiguous
@@ -56,14 +59,14 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from core import aggregators, lifecycle
+from core import aggregators, evidence_page, lifecycle
 from core.opportunity_text import (classify_status, MONTH_FIRST, ORDER_UNKNOWN, detect_applicant_windows, detect_stated_opening,
                                    numeric_date_order, unbacked_deadline)
 
 INFERRED_BASIS = "applicant_deadline_inferred_year"
 PARSED_MECHANISM = "official_html"
 EXAMPLES = 10
-OUTCOMES = ("changed", "reordered", "unchanged", "unparsed", "page_year", "later", "not_deadline")
+OUTCOMES = ("changed", "reordered", "unchanged", "unparsed", "page_year", "later", "not_deadline", "other_programme")
 UNBACKED_REASON = "deadline_unbacked"
 _SKIPS = ("not_parsed", "verified", "listing", "closed", "no_quote", "no_read_date")
 
@@ -168,6 +171,8 @@ def judge(row: Dict) -> Tuple[str, Optional[Tuple[date, date]]]:
     quote, read = _quote(row), read_date(row)
     if not quote:
         return "not_deadline", None  # no quote at all backs the stored date
+    if evidence_page.foreign(row, "deadline"):
+        return "other_programme", None
     stored = (opening if opening and opening != deadline else deadline, deadline)
     order = date_order(row, quote)
     current = _window(quote, read, deadline, opening, order=order)
@@ -217,7 +222,7 @@ def _clear(row: Dict, read: date, now: str) -> Dict:
     was = {k: row.get(k) for k in ("deadline", "opening_date", "programme_status")}
     old_deadline = str(row["deadline"])[:10]
     quote = _quote(row)
-    why = unbacked_deadline(quote, _iso(row["deadline"]), read, date_order(row, quote)) if quote else "no_evidence"
+    why = "other_programme" if evidence_page.foreign(row, "deadline") else unbacked_deadline(quote, _iso(row["deadline"]), read, date_order(row, quote)) if quote else "no_evidence"
     row["deadline"] = None
     row["opening_date"] = None
     row["programme_status"] = None
@@ -242,7 +247,7 @@ def rejudge_dates(rows: Iterable[Dict], today: date, now: str) -> Dict:
         out["checked"] += 1
         outcome, new = judge(row)
         out[outcome] += 1
-        if outcome == "not_deadline":
+        if outcome in ("not_deadline", "other_programme"):
             was = _clear(row, read_date(row), now)
             if len(out["examples"]) < EXAMPLES:
                 out["examples"].append("  {} | {} -> no deadline ({}) | read {} | {}".format(
@@ -426,9 +431,9 @@ def last_summary_line(category: str, stats: Dict) -> str:
 def summary_line(category: str, stats: Dict) -> str:
     """``rejudge_dates category=… checked= changed= closed= unchanged= …`` plus examples."""
     head = ("rejudge_dates category={} checked={} changed={} reordered={} closed={} not_deadline={} unchanged={} "
-            "page_year={} unparsed={} later={}").format(
+            "page_year={} unparsed={} later={} other_programme={}").format(
         category, stats["checked"], stats["changed"], stats["reordered"], stats["closed"], stats["not_deadline"],
-        stats["unchanged"], stats["page_year"], stats["unparsed"], stats["later"])
+        stats["unchanged"], stats["page_year"], stats["unparsed"], stats["later"], stats["other_programme"])
     skipped = " ".join("{}={}".format(k, stats["skipped"][k]) for k in _SKIPS if stats["skipped"].get(k))
     return "\n".join([head + (" skipped: " + skipped if skipped else "")] + stats["examples"])
 

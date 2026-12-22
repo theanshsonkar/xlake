@@ -1102,7 +1102,17 @@ _COVERS_CONTEXT = re.compile(r"\b(?:cover(?:s|ed)?|provid(?:e|es|ed|ing)|include
 _DURATION = re.compile(
     r"\b(\d{1,2}(?:\s?(?:-|–|to)\s?\d{1,2})?)[- ]?(week|month|year|day)s?\b(?:[- ]long)?\s*(?:(?:summer|research|internship|fellowship|programme|program|residency|placement|stay)\b)?", re.I)
 _DURATION_CUE = re.compile(r"\b(?:duration|lasts?|last(?:ing)?|runs?|tenure|period of|for (?:a )?(?:period|term)|-week|-month|-year|weeks|months|years)\b", re.I)
-_GENDER_WOMEN = re.compile(r"\b(?:open to|for|only|exclusively|restricted to|available to|designed for)\s+(?:the\s+)?(?:female|women|woman)\b|\bwomen[- ]only\b|\b(?:female|women) (?:students?|candidates?|applicants?|researchers?|scientists?|engineers?|undergraduates?|scholars?)\b(?!.*\bencourag)", re.I)
+_WOMEN = r"(?:female|wom[ae]n|girls?)"
+# A sentence that limits the programme to women. "We encourage women to apply" or a menu's "Women in Science" does not.
+_GENDER_WOMEN = re.compile(
+    r"\b(?:open|available|restricted|limited|offered|awarded|reserved|exclusive(?:ly)?|designed|intended|only)\s+"
+    r"(?:only\s+|exclusively\s+|solely\s+)?(?:to|for)\s+(?:[\w-]+\s+){0,3}?" + _WOMEN + r"\b|"
+    r"\b" + _WOMEN + r"[- ]only\b|\bonly\s+" + _WOMEN + r"\b|"
+    r"\b(?:must|should)\s+(?:be|identify\s+as)\s+(?:an?\s+)?(?:[\w-]+\s+){0,2}?" + _WOMEN + r"\b|"
+    r"\b(?:scholarships?|fellowships?|grants?|awards?|programmes?|programs?|internships?)\s+for\s+(?:[\w-]+\s+){0,2}?"
+    + _WOMEN + r"\b", re.I)
+_NOT_ONLY_WOMEN = re.compile(r"\b(?:encourag\w*|welcom\w*|men and women|women and men|both|all genders?|regardless|prefer\w*|"
+                             r"priorit\w*|under-?represented|minorit\w*|such as|including|not (?:only|limited|restricted))\b", re.I)
 _UNDERREP = re.compile(r"\bunderrepresented\b|\bunder-represented\b|\bfirst[- ]generation\b|\bhistorically (?:black|marginali[sz]ed)\b|\blow[- ]income\b|\bdisadvantaged\b", re.I)
 _AGE = re.compile(
     r"\b(?:(?:aged?|age limit(?: is)?|age)\s*(?:between|:)?\s*(\d{2})\s*(?:-|–|to|and)\s*(\d{2})|"
@@ -1194,8 +1204,17 @@ def plausible_duration(value: Optional[str]) -> Optional[str]:
     return value
 
 
-def extract_gender(text: str) -> Optional[str]:
-    return "women" if _GENDER_WOMEN.search(text or "") else None
+def gender_quote(text: str) -> Optional[str]:
+    """The sentence that limits the programme to women, else None."""
+    for sentence in _sentence_split((text or "").replace("\xa0", " ")):
+        if len(sentence) <= 300 and _GENDER_WOMEN.search(sentence) and not _NOT_ONLY_WOMEN.search(sentence):
+            return sentence
+    return None
+
+
+def names_women(name: Optional[str]) -> bool:
+    """The programme's own name says it is for women ("SBI Scholarship for Women", "Women in STEM Fellowship")."""
+    return bool(re.search(r"\b(?:wom[ae]n(?:'s)?|girls?|female)\b", name or "", re.I))
 
 
 def extract_underrepresented(text: str) -> bool:
@@ -1219,6 +1238,19 @@ def extract_age_limit(text: str) -> Optional[str]:
 
 
 _AMOUNT_TEXT = re.compile(r"^(?:Up to )?(?P<sym>CA\$|A\$|US\$|[$€£₹]|[A-Z]{3})\s?(?P<num>[\d,]+(?:\.\d+)?)(?P<mult>[KM])?(?:\u2013(?:CA\$|A\$|US\$|[$€£₹])?(?P<num_hi>[\d,]+(?:\.\d+)?))?")
+# A page of a country that calls its own money "$" means its own ("$10,000" on an .edu.au page).
+_DOLLAR_OF_DOMAIN = {"au": "AUD", "nz": "NZD", "ca": "CAD", "sg": "SGD", "hk": "HKD"}
+_US_DOLLARS = re.compile(r"US\s?\$|\bUSD\b|\bU\.?S\.? dollars?\b", re.I)
+
+
+def page_currency(code: Optional[str], url: Optional[str], quote: Optional[str] = None) -> Optional[str]:
+    """``code``, or the page's own dollar when a bare "$" was read as USD on a national domain."""
+    tld = (urlparse(str(url or "")).hostname or "").rsplit(".", 1)[-1].casefold()
+    if code != "USD" or tld not in _DOLLAR_OF_DOMAIN or _US_DOLLARS.search(str(quote or "")):
+        return code
+    return _DOLLAR_OF_DOMAIN[tld]
+
+
 _SYMBOL_CODE = {"$": "USD", "US$": "USD", "€": "EUR", "£": "GBP", "₹": "INR", "CA$": "CAD", "A$": "AUD"}
 
 
@@ -1339,7 +1371,7 @@ def stated_access(record: Dict) -> Optional[str]:
     eligibility sentence). ``intl_eligible`` alone has no quote behind it and claims nothing here."""
     mode = applicant_countries.applicant_countries(record)["mode"]
     if mode == "unknown":
-        mode = (applicant_countries.classify_quote(record.get("eligibility")) or {}).get("mode")
+        mode = (applicant_countries.classify_quote(record.get("eligibility"), record.get("official_url")) or {}).get("mode")
     return {"only": CITIZENS_ONLY, "open": INTERNATIONAL}.get(mode)
 
 
@@ -1393,9 +1425,9 @@ def extract_details(text: str, today: Optional[date] = None) -> Dict:
     duration = extract_duration(text)
     if duration:
         out["duration"] = duration
-    gender = extract_gender(text)
-    if gender:
-        out["gender"] = gender
+    women = gender_quote(text)
+    if women:
+        out["gender"], out["_gender_quote"] = "women", women
     if extract_underrepresented(text):
         out["underrepresented"] = True
     age = extract_age_limit(text)
@@ -1453,7 +1485,7 @@ def experience_quote(text: str, html: str = "", name: Optional[str] = None) -> O
 APPLICANTS_QUOTE_MAX = applicant_countries.QUOTE_MAX
 
 
-def applicants_quote(text: str, html: str = "") -> Optional[str]:
+def applicants_quote(text: str, html: str = "", url: str = "") -> Optional[str]:
     """The page's own sentence on who may apply by citizenship or residence ("open to applicants of any
     nationality", "Applicants must be U.S. citizens or permanent residents"), judged by the one rule
     ``core.applicant_countries.classify_quote``, from the page's main content (never site chrome). Sentences
@@ -1465,7 +1497,7 @@ def applicants_quote(text: str, html: str = "") -> Optional[str]:
     for sentence in fact_quotes.sentences(fact_quotes.normalise(text)):
         if len(sentence) > APPLICANTS_QUOTE_MAX:
             continue
-        verdict = applicant_countries.classify_quote(sentence)
+        verdict = applicant_countries.classify_quote(sentence, url)
         if not verdict or (html and page_sections.section_country(html, sentence)):
             continue
         modes.add(verdict["mode"])
@@ -1519,7 +1551,8 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         out["eligibility"] = eligibility
         out["_eligibility_quote"] = eligibility
     quoted_facts(out, text)
-    applicants = applicants_quote(content_text(html) or text, html)
+    # ``text`` keeps the page's blocks apart; text joined across them runs a list into one long sentence.
+    applicants = applicants_quote(text, html, base)
     if applicants:
         out["_applicants_quote"] = applicants
     experience = experience_quote(text, html, name)
@@ -1580,12 +1613,16 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     for key in ("start_date", "end_date"):
         if structured.get(key):
             out[key] = structured[key]
-    details = extract_details(text)
+    # Never from site chrome: a menu's "Women in Science" says nothing about this programme.
+    details = extract_details(content_text(html) or text)
     for key, value in details.items():
         if key in ("start_date", "end_date") and out.get(key):
             continue
         out.setdefault(key, value)
     out.update(normalise_funding(out.get("funding")))
+    if out.get("funding_currency"):
+        out["funding_currency"] = page_currency(out["funding_currency"], base,
+                                                "{} {}".format(out.get("funding"), out.get("_funding_quote") or ""))
     out["source_kind"] = source_kind(url)
     if links:
         apply_link = find_application_link(links, url, final_url, name=name)

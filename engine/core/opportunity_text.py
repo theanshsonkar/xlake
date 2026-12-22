@@ -155,6 +155,7 @@ _CLOSED_PATTERNS = (
     re.compile(r"\b(?:applications?|nominations)\s+(?:for\s+[^.;:,]{1,60}?\s+)?(?:are|is)\s+"
                r"(?:now\s+|currently\s+)?closed\b", re.I),
     re.compile(r"\bno\s+longer\s+accepting\s+applications?\b", re.I),
+    re.compile(r"\bnot\s+(?:currently\s+)?(?:open\s+for|accepting)\s+(?:new\s+)?applications?\b", re.I),
     re.compile(r"\bclosed\s+for\s+(?:20\d{2}(?:\s*/\s*20\d{2})?|the\s+20\d{2}\s+(?:cohort|cycle))\b", re.I),
 )
 
@@ -164,13 +165,21 @@ _ENDED_PATTERN = re.compile(
     r"\b(?:program(?:me)?|fund|award|fellowship|grant|scholarship)s?\s+(?:is|are|remains?)\s+(?:currently\s+|now\s+)?on\s+(?:an?\s+)?(?:indefinite\s+)?hiatus\b"
     r"|\bfinal\s+(?:open\s+)?call\b[^.]{0,60}?\b(?:has\s+)?closed\b"
     r"|\bno\s+(?:more\s+)?(?:new\s+)?app?lications\s+are\s+(?:being\s+)?(?:sought|accepted)\s+for\s+this\b"
-    r"|\bno\s+longer\s+possible\s+to\s+submit\s+new\s+(?:projects|proposals|applications)\b", re.I)
+    r"|\bno\s+longer\s+possible\s+to\s+submit\s+new\s+(?:projects|proposals|applications)\b"
+    # "Not offered for 2027 commencing students", "further programs will not be offered", "There will not be a call in 2023"
+    r"|\bnot\s+(?:being\s+)?offered\s+(?:for|in)\s+(?:the\s+)?20\d{2}\b"
+    r"|\b(?:further|future|new)\s+(?:program(?:me)?s?|scholarships?|awards?|calls?|rounds?)\s+will\s+not\s+be\s+(?:offered|held|awarded)\b"
+    r"|\bthere\s+will\s+(?:not\s+be|be\s+no)\s+(?:a\s+|an\s+|further\s+|new\s+)?(?:open\s+)?calls?\s+(?:in|for)\s+20\d{2}\b", re.I)
 
 
 def ended_quote(text: str) -> Optional[str]:
     """The sentence saying the programme takes no applications any more, else None."""
     return next((_clean_quote(s) for _, _, s in _sentences(text or "") if _ENDED_PATTERN.search(s)), None)
 
+
+# The programme's own status line, whole: "This scholarship is closed.", "The call is closed."
+_STATUS_CLOSED = re.compile(r"^(?:this|the)\s+(?:scholarship|fellowship|award|grant|call|competition|program(?:me)?|bursary|prize|round)\s+"
+                            r"is\s+(?:now\s+|currently\s+)?closed\s*[.!]?$", re.I)
 
 _GENERIC_CLOSED_PATTERN = re.compile(r"\bnow\s+closed\b", re.I)
 
@@ -688,6 +697,28 @@ def _paired_opening(context: str, deadline: date, nearby_year: NearbyYear,
     return best
 
 
+# A fact box that labels both ends: "Opening date: 01-12-2026. Closing date: 15-03-2027.",
+# "Opening date of this fellowship: 8 May 2026. Closing date of this fellowship: 20 June 2026".
+_BOX = re.compile(
+    r"\b(?:applications?\s+)?open(?:ing|s)?\s+date(?:\s+(?:of|for)\s+(?:this|the)\s+\w+)?\s*[:.]+\s*(?P<open>[^:]{6,40}?)[.;,]?\s+"
+    r"(?:applications?\s+)?clos(?:ing|es?)\s+date(?:\s+(?:of|for)\s+(?:this|the)\s+\w+)?\s*[:.]+\s*(?P<close>[^:]{6,40}?)(?=[.;]\s|[.;]?$)", re.I)
+
+
+def _box_windows(text: str, today: Optional[date], order: str) -> List[Dict]:
+    """The windows of fact boxes that label an opening and a closing date, each one full date with its year."""
+    out = []
+    for box in _BOX.finditer(text):
+        ends = [parse_dates(box.group(k), None, today, order=order) for k in ("open", "close")]
+        if any(len(d) != 1 or d[0].get("inferred") or not d[0]["exact"] or d[0]["start"] != d[0]["end"] for d in ends):
+            continue
+        start, end = ends[0][0]["start"], ends[1][0]["start"]
+        if start < end and (end - start).days <= 366:
+            out.append({"start": start, "end": end, "quote": box.group(0).strip().rstrip(".") + ".",
+                        "date_quote": "{} / {}".format(ends[0][0]["quote"], ends[1][0]["quote"]), "exact": True,
+                        "token": "closing date", "deadline_cue": True, "opening_paired": True, "basis": "applicant_deadline"})
+    return out
+
+
 def _opening_below(lines: List[str], deadline: date, nearby_year: NearbyYear, today: Optional[date],
                    order: str = MONTH_FIRST) -> Optional[Tuple[date, int]]:
     """(opening, how many lines down) when a fact box states it under the deadline ("Deadline. 01.04.2027.
@@ -778,6 +809,12 @@ def _year_period(window: Dict) -> bool:
 _CLOSE_ACTION = re.compile(r"\b(?:clos(?:e|es|ed|ing)|submi\w+|appl(?:y|ications?\s+form)|received)\b[^.!?]{0,40}$", re.I)
 
 
+# "Applications for the 2027 programme are accepted ... from 1 November 2026 to 10 February 2027", "now accepting
+# applications ... until January 14, 2027", "must submit an online application by 5:00 pm on February 1".
+_ACCEPTED = re.compile(r"\bapplications?\b[^.;]{0,60}\b(?:are|will\s+be)\s+accepted\b|\baccepting\s+(?:\w+\s+)?applications?\b[^.;]*\b(?:until|through|from)\b|"
+                       r"\bsubmit\s+(?:\w+\s+){0,3}applications?\b[^.;]{0,30}\bby\b", re.I)
+
+
 def _labels_a_close(cue: Optional[str], before: str) -> bool:
     """A deadline label that says applications end. A bare "by" says it only beside an applicant
     action ("submit your form by"), not "if paid by" (a fee) or "completed by" (an award notice)."""
@@ -804,6 +841,8 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
     normalized = _ABBREV_DOT.sub(r"\1", text.replace("\xa0", " "))
     if order == ORDER_UNKNOWN:
         order = text_date_order(normalized) or ORDER_UNKNOWN
+    candidates.extend(_box_windows(normalized, today, order))
+    boxed = {w["end"] for w in candidates}
     sentence_list = list(_sentences(normalized))
     for index, (start, end, sentence) in enumerate(sentence_list):
         lowered = sentence.lower()
@@ -913,6 +952,8 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
         positive = [token for token in APPLICANT_ACTION_TOKENS if token in lowered]
         if not positive and _OPEN_FROM.search(candidate_sentence):
             positive = ["applications are open from"]
+        if not positive and _ACCEPTED.search(candidate_sentence):
+            positive = ["applications are accepted"]
         if not positive:
             continue
         # A page may put an applicant event and an organizer event in one
@@ -984,7 +1025,8 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
     unique = {}
     for candidate in candidates:
         unique[(candidate["start"], candidate["end"], candidate["quote"])] = candidate
-    windows = [w for w in unique.values() if not _year_period(w)]
+    windows = [w for w in unique.values() if not _year_period(w)
+               and (w["end"] not in boxed or " / " in str(w.get("date_quote")))]  # the box states both its dates
     # An opening date is never a close: windows that have one come first.
     return [w for w in windows if not w.get("opening_only")] + [w for w in windows if w.get("opening_only")]
 
@@ -1096,6 +1138,8 @@ def _lexical_status(text: str, today: date) -> Tuple[Optional[str], Optional[str
     if ended:
         return "closed", ended
     for _, _, sentence in _sentences(text):
+        if _STATUS_CLOSED.match(sentence):
+            return "closed", _clean_quote(sentence)
         lowered = sentence.casefold()
         relevant = any(token in lowered for token in _LEXICAL_RELEVANCE_TOKENS)
         if not relevant or not is_quality_evidence(sentence):

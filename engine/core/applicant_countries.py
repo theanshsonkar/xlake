@@ -40,6 +40,7 @@ countries), ``AFRICA``.
 from __future__ import annotations
 
 import re
+from urllib.parse import urlsplit
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from core import aggregators
@@ -210,6 +211,7 @@ _MUST_BE_NON = re.compile(r"\bmust\s+be\s+(?:an?\s+)?non-?\s*(?P<list>" + _LIST 
 # Openness for part of the programme only.
 _PARTIAL = re.compile(r"\b(?:at\s+some|some\s+of|certain|selected|select)\b", _I)
 # "Non-NYU students who are U.S. citizens are also eligible": a second door, not the rule.
+_RESIDENT_ONLY = re.compile(r"\bmust\s+(?:be\s+)?(?:currently\s+)?(?:living|live|reside|residing|resident|domiciled|based)\b", _I)
 _ALSO = re.compile(r"\balso\s+(?:be\s+)?eligible\b", _I)
 # "We also expressly invite applications from residents of the United States who are ...":
 # an invitation or encouragement names people who are welcome, not the only people who
@@ -267,11 +269,30 @@ def _shut_out(text: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-def classify_quote(quote: Any) -> Optional[Dict[str, Any]]:
-    """Verdict one official quote states about applicants' citizenship/residence, or None."""
+# "Domestic students" on an Australian or New Zealand university's page is a defined status: citizens and permanent
+# residents of either country (each counts the other's citizens as domestic).
+_DOMESTIC_OF = {"au": ["AU", "NZ"], "nz": ["NZ", "AU"]}
+_DOMESTIC = re.compile(
+    r"\b(?:must\s+be|(?:open|available|restricted|limited)\s+(?:only\s+)?to|for|only)\s+(?:an?\s+|all\s+|new\s+|commencing\s+)*domestic\s+"
+    r"(?:\w+\s+){0,2}?" + _PEOPLE + r"\b|^(?:student|applicant|enrol?ment|citizenship)\s+(?:type|status)\s*[:.]*\s*domestic\b", _I)
+
+
+def _domestic(text: str, url: Any) -> Optional[Dict[str, Any]]:
+    codes = _DOMESTIC_OF.get((urlsplit(str(url or "")).hostname or "").rsplit(".", 1)[-1].casefold())
+    if codes and _DOMESTIC.search(text) and not re.search(r"\binternational\b|\bnon-?domestic\b|\bnot\b", text, _I):
+        return _verdict("only", codes)
+    return None
+
+
+def classify_quote(quote: Any, url: Any = None) -> Optional[Dict[str, Any]]:
+    """Verdict one official quote states about applicants' citizenship/residence, or None. ``url``: the
+    official page it is on (a national university's "domestic students")."""
     text = re.sub(r"\s+", " ", str(quote or "")).strip()
     if not text or text.endswith("?"):
         return None  # a question ("Are international students eligible?") states nothing
+    domestic = _domestic(text, url)
+    if domestic:
+        return domestic
     m = _EXCEPT.search(text)
     if m:
         countries, _ = _split(_codes(m.group("list")))
@@ -281,6 +302,8 @@ def classify_quote(quote: Any) -> Optional[Dict[str, Any]]:
         countries, _ = _split(_codes(m.group("list")))
         if countries:
             return _verdict("open", excepted=countries)
+    if _RESIDENT_ONLY.search(text) and _OPEN.search(text):
+        return None  # "Open to all nationalities but must be living in Thailand" is not open to all
     if _EXCEPT_ANY.search(text) or _EITHER.search(text):
         return _verdict("open")
     if _OPEN.search(text) and not _OPEN_NEGATED.search(text):
@@ -375,7 +398,7 @@ def applicant_countries(row: dict) -> Dict[str, Any]:
     only: List[Tuple[Dict[str, Any], Dict[str, str]]] = []
     opened: List[Tuple[Dict[str, Any], Dict[str, str]]] = []
     for key, quote, url in _quotes(row):
-        verdict = classify_quote(quote)
+        verdict = classify_quote(quote, url)
         if verdict:
             proof = {"quote": quote, "url": url, "kind": "official_quote"}
             (only if verdict["mode"] == "only" else opened).append((verdict, proof))

@@ -1,0 +1,90 @@
+"""A programme's facts come from its own content and its own pages (offline)."""
+import unittest
+from datetime import date
+
+from core import evidence_page, main_content
+from core.opportunity_text import _lexical_status, detect_applicant_windows, ended_quote
+
+TODAY = date(2026, 12, 22)
+BODY = "<h1>Fellowship A</h1><p>" + "About this fellowship and its research. " * 15 + "</p>"
+
+
+class MainContent(unittest.TestCase):
+    def test_menus_sidebars_and_footers_are_left_out(self):
+        for chrome in ("<nav>{}</nav>", "<aside>{}</aside>", "<footer>{}</footer>", '<div class="main-menu">{}</div>',
+                       '<div role="navigation">{}</div>', '<div id="sidebar-right">{}</div>'):
+            got = main_content.of("<html><body>" + chrome.format("28 February 2027 Other PhD") + BODY + "</body></html>")
+            self.assertNotIn("28 February", got, chrome)
+            self.assertIn("Fellowship A", got)
+
+    def test_an_element_beside_the_sidebar_stays(self):
+        page = '<html><body class="has-sidebar"><div class="content-with-sidebar">' + BODY + "</div></body></html>"
+        self.assertIn("Fellowship A", main_content.of(page))
+
+    def test_the_whole_page_when_the_rest_could_not_be_it(self):
+        unclosed = "<html><body><nav>menu" + BODY + "</body></html>"
+        self.assertEqual(main_content.of(unclosed), unclosed)
+        self.assertEqual(main_content.of("<nav>x</nav><p>short</p>"), "<nav>x</nav><p>short</p>")
+
+
+class OtherProgramme(unittest.TestCase):
+    def other(self, url, official, name, organiser=""):
+        return evidence_page.names_other(url, official, name, organiser)
+
+    def test_a_page_named_after_something_else(self):
+        self.assertTrue(self.other("https://erc.europa.eu/apply-grant/proof-concept",
+                                   "https://erc.europa.eu/apply-grant/erc-plus-grant", "ERC Plus Grant", "ERC"))
+        self.assertTrue(self.other("https://biology.uiowa.edu/graduate/admissions",
+                                   "https://biology.uiowa.edu/evolution-reu", "REU Site: Evolutionary Sciences"))
+
+    def test_the_programmes_own_information_pages(self):
+        for url, official, name in (
+                ("https://truman.gov/apply/applying/important-dates", "https://truman.gov/apply", "Truman Scholarship"),
+                ("https://jccfund.org/eligibility/important-dates", "https://jccfund.org/", "Jane Coffin Childs Fund"),
+                ("https://www.nsf.gov/funding/initiatives/grfp", "https://www.nsf.gov/funding/opportunities/grfp-program-grfp",
+                 "Graduate Research Fellowship Program (GRFP)"),
+                ("https://eso.org/sci/meetings/2027/SummerResearch2027/dates.html", "https://eso.org/summerresearch",
+                 "ESO Summer Research Programme")):
+            self.assertFalse(self.other(url, official, name), url)
+
+    def test_a_quote_that_names_the_programme_stands(self):
+        r = {"source_mechanism": "official_html", "programme_name": "Leeds Summer Research Programme",
+             "official_url": "https://www.leeds.ac.uk/summer", "official_evidence": {"deadline": {
+                 "quote": "Leeds Summer Research Programme deadline: 1 March 2027", "url": "https://www.leeds.ac.uk/liss/doc"}}}
+        self.assertFalse(evidence_page.foreign(r, "deadline"))
+        r["official_evidence"]["deadline"]["quote"] = "Deadline: 1 March 2027"
+        self.assertTrue(evidence_page.foreign(r, "deadline"))
+        self.assertFalse(evidence_page.foreign(dict(r, source_mechanism="university_portal"), "deadline"))
+
+
+class FactBox(unittest.TestCase):
+    def window(self, text, order="dmy"):
+        from core.opportunity_text import numeric_date_order
+        got = detect_applicant_windows(text, TODAY, order=numeric_date_order("https://www.x.edu.au/", text))
+        return [(w["start"].isoformat(), w["end"].isoformat()) for w in got]
+
+    def test_both_ends_labelled(self):
+        self.assertEqual(self.window("Opening date: 01-12-2026. Closing date: 15-03-2027. Scholarship value. $10,000"),
+                         [("2026-12-01", "2027-03-15")])
+        self.assertEqual(self.window("Opening date of this fellowship: 8 May 2026. Closing date of this fellowship: 20 June 2026."),
+                         [("2026-05-08", "2026-06-20")])
+
+    def test_a_box_without_both_dates_states_none(self):
+        self.assertEqual(self.window("Opening date:. Closing date: Next available for 2028. Tenure: three years."), [])
+
+
+class Closed(unittest.TestCase):
+    def test_not_offered_any_more(self):
+        for text in ("Not offered for 2027 commencing students.", "At this time, further programs will not be offered.",
+                     "There will not be a call in 2023 - please look at our page."):
+            self.assertTrue(ended_quote(text), text)
+        self.assertIsNone(ended_quote("Refunds are not offered for late withdrawals."))
+
+    def test_status_lines(self):
+        for text in ("This scholarship is closed.", "The call is closed.", "Application status: Not currently open for applications."):
+            self.assertEqual(_lexical_status(text, TODAY)[0], "closed", text)
+        self.assertIsNone(_lexical_status("The programme office is closed on Fridays.", TODAY)[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

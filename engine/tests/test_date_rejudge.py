@@ -134,7 +134,7 @@ class TestRejudge(unittest.TestCase):
         stats = run(row("Apply by October 18.", "2027-10-18"), row("x", "2027-01-01", listing_id="l"))
         line = date_rejudge.summary_line("fellowships", stats).splitlines()[0]
         self.assertEqual(line, "rejudge_dates category=fellowships checked=1 changed=1 reordered=0 closed=1 not_deadline=0 "
-                               "unchanged=0 page_year=0 unparsed=0 later=0 skipped: listing=1")
+                               "unchanged=0 page_year=0 unparsed=0 later=0 other_programme=0 skipped: listing=1")
 
 
 class TestCueRules(unittest.TestCase):

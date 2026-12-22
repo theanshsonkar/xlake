@@ -6,7 +6,11 @@ weeks. Runs at finalize on every programme row:
 * a row whose only level is "undergraduate" while its eligibility sentence asks for a bachelor's
   degree already held loses that level (its name naming undergraduates keeps it);
 * a summary that says who may apply, against what the official sentences state
-  (``programme_enrich.stated_access``), is composed again from the row's own facts.
+  (``programme_enrich.stated_access``), is composed again from the row's own facts;
+* a level, eligibility or funding read from a page about another programme (``core.evidence_page``)
+  is dropped: the row says "not stated" instead;
+* "women only" stands only on the programme's name or a stored official sentence that says so;
+* a bare "$" read on a national domain is that country's dollar, not the US one.
 """
 from __future__ import annotations
 
@@ -14,7 +18,7 @@ import re
 from typing import Dict, Iterable
 
 from categories import programme_enrich as enrich
-from core import levels
+from core import evidence_page, levels
 
 
 # The page also speaks to people starting or in a first degree: the degree sentence is one part's rule.
@@ -40,17 +44,76 @@ def _drop_level(row: Dict) -> bool:
     return True
 
 
+# Fields a fact is stored in, by its evidence key, and the value that says "not stated".
+_FACT_FIELDS = {
+    "level": {"levels": None},
+    "eligibility": {"eligibility": "needs_confirmation", "intl_eligible": None},
+    "funding": {"funding": "not_stated", "funding_amount": None, "funding_amount_max": None,
+                "funding_amount_usd": None, "funding_currency": None, "funding_period": None},
+}
+
+
+def _drop_foreign(row: Dict) -> int:
+    """Facts whose evidence page is about another programme are no longer stated."""
+    dropped = 0
+    for field, blank in _FACT_FIELDS.items():
+        if not evidence_page.foreign(row, field):
+            continue
+        for key, value in blank.items():
+            if value is None:
+                row.pop(key, None)
+            elif key in row:
+                row[key] = value
+        row["official_evidence"].pop(field)
+        dropped += 1
+    return dropped
+
+
+def _quotes(row: Dict):
+    evidence = row.get("official_evidence")
+    items = evidence.values() if isinstance(evidence, dict) else ()
+    return [str(i["quote"]) for i in items if isinstance(i, dict) and i.get("quote")]
+
+
+def _drop_gender(row: Dict) -> bool:
+    """"women" with neither the name nor a stored official sentence behind it."""
+    if row.get("gender") != "women" or row.get("verification_basis") or enrich.names_women(row.get("programme_name")):
+        return False
+    texts = _quotes(row) + [str(row.get(k) or "") for k in ("eligibility", "description")]
+    if any(enrich.gender_quote(text) for text in texts):
+        return False
+    row.pop("gender")
+    return True
+
+
+def _own_dollar(row: Dict) -> bool:
+    evidence = (row.get("official_evidence") or {}).get("funding")
+    quote = evidence.get("quote") if isinstance(evidence, dict) else ""
+    code = row.get("funding_currency")
+    own = enrich.page_currency(code, row.get("official_url"), "{} {}".format(row.get("funding"), quote))
+    if own == code:
+        return False
+    row["funding_currency"] = own
+    row.pop("funding_amount_usd", None)
+    return True
+
+
 def _summary_access(summary: str):
     return next((claim for claim in (enrich.CITIZENS_ONLY, enrich.INTERNATIONAL) if claim in summary.lower()), None)
 
 
 def rejudge(rows: Iterable[Dict]) -> Dict[str, int]:
-    counts = {"levels_dropped": 0, "summaries": 0}
+    counts = {"levels_dropped": 0, "summaries": 0, "other_programme": 0, "gender_dropped": 0, "own_dollar": 0}
     for row in rows:
         if not row.get("programme_id"):
             continue
-        dropped = _drop_level(row)
-        counts["levels_dropped"] += dropped
+        foreign, gender, dollar = _drop_foreign(row), _drop_gender(row), _own_dollar(row)
+        level = _drop_level(row)
+        counts["other_programme"] += foreign
+        counts["gender_dropped"] += gender
+        counts["own_dollar"] += dollar
+        counts["levels_dropped"] += level
+        dropped = foreign or gender or dollar or level
         summary = row.get("summary")
         claimed = _summary_access(summary) if isinstance(summary, str) else None
         if summary and (dropped or claimed and claimed != enrich.stated_access(row)):
@@ -62,4 +125,5 @@ def rejudge(rows: Iterable[Dict]) -> Dict[str, int]:
 
 
 def summary_line(category: str, counts: Dict[str, int]) -> str:
-    return "stored_facts category={} levels_dropped={levels_dropped} summaries={summaries}".format(category, **counts)
+    return ("stored_facts category={} levels_dropped={levels_dropped} summaries={summaries} other_programme={other_programme} "
+            "gender_dropped={gender_dropped} own_dollar={own_dollar}").format(category, **counts)

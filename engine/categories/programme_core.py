@@ -22,7 +22,7 @@ from urllib.parse import urljoin, urlparse
 
 from core import aggregators, audience, bot_challenge
 from core import deadline_followup as followup
-from core import cycles, date_source, fact_quotes, lifecycle, name_match, org_names, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
+from core import cycles, date_source, evidence_page, fact_quotes, lifecycle, main_content, name_match, org_names, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -527,6 +527,9 @@ def _hop_page_matches_seed(seed: Dict, hop_url: str, hop_text: str, category: st
     """Return whether a same-origin hop is plausibly about the seed programme: its text carries
     most distinctive name words, or its URL is one of the programme's
     (``deadline_followup.same_programme_url``, the one same-programme URL check)."""
+    if evidence_page.names_other(hop_url, seed.get("official_url", ""), str(seed.get("programme_name") or ""),
+                                 str(seed.get("organizer") or ""), category):
+        return False  # its address names another programme; the site's menu names this one on every page
     words = re.findall(r"[a-z0-9]{3,}", str(seed.get("programme_name", "")).casefold())
     distinctive = [word for word in words if word not in _HOP_NAME_STOPWORDS]
     if not distinctive:
@@ -534,7 +537,7 @@ def _hop_page_matches_seed(seed: Dict, hop_url: str, hop_text: str, category: st
     if not distinctive:
         return False
 
-    page_text = pagetext.to_text(hop_text or "")
+    page_text = enrich.content_text(hop_text) or pagetext.to_text(hop_text or "")
     matched = sum(
         bool(re.search(r"(?<![a-z0-9]){}(?![a-z0-9])".format(re.escape(token)), page_text, re.I))
         for token in set(distinctive)
@@ -857,6 +860,8 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
             evidence["funding"] = _evidence(quote, url)
     if enriched.get("levels") and enriched.get("_level_quote") and _evidence(enriched["_level_quote"], url):
         evidence["level"] = _evidence(enriched["_level_quote"], url)
+    if enriched.get("gender") and enriched.get("_gender_quote") and _evidence(enriched["_gender_quote"], url):
+        evidence["gender"] = _evidence(enriched["_gender_quote"], url)
     if enriched.get("application_cost"):
         record["application_cost"] = enriched["application_cost"]
         quote = enriched.get("_application_cost_quote")
@@ -1016,7 +1021,7 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     page's own statement that the programme comes round again (``core.cycles``)."""
     record, observation = _read_programme(seed, html, checked_at, final_url, config=config)
     if record is not None and config.next_cycle:
-        quote = detect_recurrence(_text(html)[0])
+        quote = detect_recurrence(_text(main_content.of(html))[0])
         if quote and opening_is_this_programmes(quote, seed):
             record["recurrence"] = {"quote": quote, "url": seed["official_url"]}
     return record, observation
@@ -1026,13 +1031,14 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
                     *, config: ProgrammeConfig) -> Tuple[Optional[Dict], Dict]:
     checked_at = checked_at or datetime.now(timezone.utc)
     checked = checked_at.isoformat(timespec="seconds")
+    page, html = html, main_content.of(html)  # every fact is read from the page's own content (core.main_content)
     text, links = _text(html)
     if not text.strip():
         return None, _observation(seed, checked, "failed", "empty or unparsable official response")
     today = checked_at.date()
     # How this page writes "05/04/2027": its own unambiguous dates, else its host's national convention.
     order = numeric_date_order(final_url or seed["official_url"], text)
-    structured = enrich.parse_structured(html, final_url or seed["official_url"])
+    structured = enrich.parse_structured(page, final_url or seed["official_url"])
     name, org = seed.get("programme_name"), seed.get("organizer")
     best_apply = enrich.find_application_link(links, seed["official_url"], final_url, name=name, org=org)
     apply_link = best_apply or next(((label, href) for label, href in links if apply_label.is_apply_label(label)
@@ -1040,7 +1046,8 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
                                      and not apply_label.foreign(label, urljoin(final_url or seed["official_url"], href or ""),
                                                                  final_url or seed["official_url"], name, org)), None)
     resolved_apply = best_apply[1] if best_apply else (_application_url(seed["official_url"], apply_link[1], final_url) if apply_link else None)
-    formal = any(token in text.lower() for token in FORMAL_PROGRAMME_TOKENS)
+    # Whether this is a programme's site at all is asked of the whole page (a menu may be its only English).
+    formal = any(token in _text(page)[0].lower() for token in FORMAL_PROGRAMME_TOKENS)
     # A date whose quote is neither evidence nor names an applicant action ("received by
     # May 1.", cut from an institution-partner FAQ) cannot show whose date it is.
     windows = [w for w in detect_applicant_windows(text, today, order=order) if not _vacancy_window(text, w)
@@ -4148,6 +4155,7 @@ def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Option
             hop_html, hop_final_url = fetched
             if not hop_html or not _hop_page_matches_seed(seed, hop_url, hop_html, config.category):
                 continue
+            hop_html = main_content.of(hop_html)
             hop_text, hop_links = _text(hop_html)
             pending_facts.append((hop_url, enrich.enrich_fields(hop_html, hop_text, hop_url, hop_final_url, hop_links,
                                                                        name=seed.get("programme_name"))))
