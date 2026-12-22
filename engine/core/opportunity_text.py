@@ -812,7 +812,7 @@ _CLOSE_ACTION = re.compile(r"\b(?:clos(?:e|es|ed|ing)|submi\w+|appl(?:y|ications
 # "Applications for the 2027 programme are accepted ... from 1 November 2026 to 10 February 2027", "now accepting
 # applications ... until January 14, 2027", "must submit an online application by 5:00 pm on February 1".
 _ACCEPTED = re.compile(r"\bapplications?\b[^.;]{0,60}\b(?:are|will\s+be)\s+accepted\b|\baccepting\s+(?:\w+\s+)?applications?\b[^.;]*\b(?:until|through|from)\b|"
-                       r"\bsubmit\s+(?:\w+\s+){0,3}applications?\b[^.;]{0,30}\bby\b", re.I)
+                       r"\bsubmit\s+(?:\w+\s+){0,3}applications?\b[^.;]{0,30}\bby\b|\bapplications?\b[^.;]{0,60}\bopen\b[^.;]{0,40}\band\s+closes?\b", re.I)
 
 
 def _labels_a_close(cue: Optional[str], before: str) -> bool:
@@ -1632,7 +1632,7 @@ DATE_ROLE_CUES = {
         r"\b(?:applications?|registrations?|submissions?|nominations?|enrol?lments?)"
         r"(?:\s+(?:period|window|dates?)|\s*\.?\s*:)", re.I),
     "opening": re.compile(
-        r"\bopen(?:s|ed|ing)?\b(?!\s+in\s+(?:a\s+)?new\s+(?:tab|window))(?![\s-]+source\b)|\blaunch(?:es|ed)?\b|\bstarts?\s+accepting\b|\baccepting\s+applications\s+from\b"
+        r"\bopen(?:s|ed|ing)?\b(?!\s+in\s+(?:a\s+)?new\s+(?:tab|window))(?![\s-]+source\b)|\blaunch(?:es|ed)?\b|\baccepted\b[^.;:]{0,60}?\b(?:starting|beginning)\b|\bstarts?\s+accepting\b|\baccepting\s+applications\s+from\b"
         r"|\bbegin(?:s|ning)?\b|\bstart(?:s)?\b|\bcommenc\w*"
         # "from <date>" opens a period; "Applicants from all regions: <date>" is not a label.
         r"|\bfrom(?=\s*:?\s*$)", re.I),

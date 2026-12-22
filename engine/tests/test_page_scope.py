@@ -85,6 +85,17 @@ class FactBox(unittest.TestCase):
         self.assertEqual(self.window("Opening date:. Closing date: Next available for 2028. Tenure: three years."), [])
 
 
+class AcceptedWording(unittest.TestCase):
+    def test_windows_and_closes(self):
+        for text, want in (
+                ("Applications for the 2027 program are accepted via the portal starting November 1, 2026 to February 10, 2027.",
+                 ("2026-11-01", "2027-02-10")),
+                ("The online application is planned to open in early November and close February 1.", ("2027-02-01", "2027-02-01")),
+                ("We are now accepting applications for the 2027 cycle until January 14, 2027.", ("2027-01-14", "2027-01-14"))):
+            got = detect_applicant_windows(text, TODAY)
+            self.assertEqual([(w["start"].isoformat(), w["end"].isoformat()) for w in got], [want], text)
+
+
 class Closed(unittest.TestCase):
     def test_not_offered_any_more(self):
         for text in ("Not offered for 2027 commencing students.", "At this time, further programs will not be offered.",
