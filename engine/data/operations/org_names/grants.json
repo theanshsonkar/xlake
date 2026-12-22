@@ -2700,6 +2700,21 @@
    "state": "fetch_failed",
    "url": "https://prototypefund.de/"
   },
+  "puffinfoundation.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/257e2d_b472bb719388409e8e7469f23c1d0afa%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/257e2d_b472bb719388409e8e7469f23c1d0afa%7Emv2.png"
+   },
+   "name": "The Puffin Foundation",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.puffinfoundation.org/"
+  },
   "python.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2762,6 +2777,21 @@
    "state": "named",
    "url": "https://research.google/"
   },
+  "researchireland.ie": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.researchireland.ie/apple-icon.png?apple-icon.2gzhku1_4flk4.png"
+   },
+   "name": "Research Ireland",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.researchireland.ie/"
+  },
   "researchtraining.nih.gov": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2778,6 +2808,36 @@
    "rules": 2,
    "state": "no_name",
    "url": "https://grants.nih.gov/funding/funding-categories/research-training-and-career-development"
+  },
+  "ripe.net": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.ripe.net/static/favicons/favicon.svg"
+   },
+   "name": "RIPE Network Coordination Center",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ripe.net/"
+  },
+  "rockarch.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://assets.rockarch.org/assets/img/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Rockefeller Archive Center",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://rockarch.org/"
   },
   "rockefellerfoundation.org": {
    "checked_at": "2026-12-19",
@@ -2808,6 +2868,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.rsc.org/"
+  },
+  "rubycentral.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://rubycentral.org/assets/images/favicon.svg?v=dDa9F_AGiD49bG0I"
+   },
+   "name": "Ruby Central",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://rubycentral.org/"
   },
   "ruffordsmallgrants.org": {
    "fail_count": 3,
@@ -3024,6 +3099,24 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://simpler.grants.gov/"
+  },
+  "sites.research.google": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 384,
+    "rejected": {
+     "https://www.gstatic.com/images/branding/googleg_gradient/1x/googleg_gradient_standard_20dp.png": "small_20"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.gstatic.com/images/branding/googleg/2x/googleg_standard_color_192dp.png"
+   },
+   "name": "Google Research",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://research.google/"
   },
   "skoll.org": {
    "checked_at": "2026-12-19",
@@ -3242,6 +3335,24 @@
    "state": "named",
    "url": "https://www.sui.io/"
   },
+  "sundance.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "rejected": {
+     "https://www.sundance.org/wp-content/uploads/2021/10/SD-Favicon.png": "small_32"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.sundance.org/wp-content/uploads/2021/07/sundance_logo-300x225.png"
+   },
+   "name": "Sundance Institute",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.sundance.org/"
+  },
   "support.claude.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3278,6 +3389,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://survivalandflourishing.fund/"
+  },
+  "tac.apache.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://apache.org/img/asf_logo.png"
+   },
+   "name": "Travel Assistance Committee (TAC)",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://tac.apache.org/"
   },
   "templeton.org": {
    "checked_at": "2026-12-19",
@@ -3388,6 +3514,21 @@
    "state": "named",
    "url": "https://trelis.com/"
   },
+  "trumanlibraryinstitute.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 501,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.trumanlibraryinstitute.org/wp-content/uploads/2021/06/Full-Logo_2-color_Red.png"
+   },
+   "name": "Truman Library Institute",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.trumanlibraryinstitute.org/"
+  },
   "ukri.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3478,6 +3619,21 @@
    "state": "named",
    "url": "https://unltd.org.uk/"
   },
+  "upjohn.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 407,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.upjohn.org/themes/custom/upjohn/logo.png"
+   },
+   "name": "W.E. Upjohn Institute for Employment Research",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.upjohn.org/"
+  },
   "us.fulbrightonline.org": {
    "fail_count": 1,
    "last_attempt": "2026-12-19",
@@ -3491,6 +3647,21 @@
    "retry_after": "2026-12-20",
    "state": "fetch_failed",
    "url": "https://us.fulbrightonline.org/"
+  },
+  "us.pycon.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://us.pycon.org/2027/static/images/favicon/2027/favicon.6798c7ee1762.svg"
+   },
+   "name": "PyCon US 2027",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://us.pycon.org/2027/"
   },
   "usaid.gov": {
    "fail_count": 3,
@@ -3621,6 +3792,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://youngarts.org/"
+  },
+  "youth.europa.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://youth.europa.eu/themes/custom/eyp_ng/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://youth.europa.eu/home_en"
   },
   "yueyuel.github.io": {
    "checked_at": "2026-12-19",
