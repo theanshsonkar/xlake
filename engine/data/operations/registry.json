@@ -36316,5 +36316,917 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "zetier.breezy.hr (discovery-cache boards_breezy.json, verified 12 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "estm.fa.em2.oraclecloud.com|CX_3001",
+  "company": "ICAO",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 104 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcog.fa.em2.oraclecloud.com|CX_2001",
+  "company": "Intertek Global",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcog.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 342 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "iaaras.fa.ocs.oraclecloud.com|CX_4",
+  "company": "ELCA Global",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://iaaras.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4/ (discovery-cache boards_oracle.json, verified 61 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcwp.fa.us2.oraclecloud.com|CX_2004",
+  "company": "II-VI Aerospace & Defense",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcwp.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2004/ (discovery-cache boards_oracle.json, verified 858 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exki-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001",
+  "company": "Fanatics",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-exki-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 15 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-espx-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Cummins",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1043 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "tulane-ibqejb.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Tulane",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://tulane-ibqejb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 188 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "eewl.fa.us6.oraclecloud.com|CX",
+  "company": "Sundt",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://eewl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 368 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-esiu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "SAFE",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-esiu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 4 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exvu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "GM Financial United States",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-exvu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 117 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "iagjme.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "BET Software",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://iagjme.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 19 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejko.fa.us2.oraclecloud.com|CX_3",
+  "company": "BCBSM",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ejko.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/ (discovery-cache boards_oracle.json, verified 38 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exxm-saasfaprod1.fa.ocs.oraclecloud.com|CX_3",
+  "company": "Summit Fire National Consulting",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-exxm-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/ (discovery-cache boards_oracle.json, verified 2 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "emje.fa.us6.oraclecloud.com|CX_1001",
+  "company": "Southern Company",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://emje.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 94 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-euzi-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Novotech Global",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-euzi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 87 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-euzi-saasfaprod1.fa.ocs.oraclecloud.com|CX_4",
+  "company": "Novotech China",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-euzi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4/ (discovery-cache boards_oracle.json, verified 56 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ebgj.fa.us2.oraclecloud.com|CX_1",
+  "company": "Pella Windows & Doors",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ebgj.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 108 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eqzh-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Avient",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-eqzh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 211 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "elxw.fa.em3.oraclecloud.com|CX_1001",
+  "company": "University of Edinburgh",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://elxw.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 51 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eups-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "UL Solutions",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-eups-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 418 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejzg.fa.us6.oraclecloud.com|CX_1",
+  "company": "Travelport",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ejzg.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 26 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcre.fa.us2.oraclecloud.com|CX_1",
+  "company": "Trail King",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcre.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 34 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-errt-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001",
+  "company": "SCOR",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-errt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 170 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ehtl.fa.us6.oraclecloud.com|CX",
+  "company": "Resideo",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ehtl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 37 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "efds.fa.em5.oraclecloud.com|CX_1",
+  "company": "Ford Global",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 808 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "Navy Federal Credit Union",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 135 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdow.fa.us6.oraclecloud.com|CX_1003",
+  "company": "Cantor Fitzgerald/BGC",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hdow.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/ (discovery-cache boards_oracle.json, verified 112 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "efsp.fa.us6.oraclecloud.com|CX",
+  "company": "Hoffman Construction Company",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://efsp.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 114 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com|CX",
+  "company": "Mapei",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 212 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "First Solar",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 271 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "emit.fa.ca3.oraclecloud.com|CX_2001",
+  "company": "WSP",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 4422 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdnn.fa.us6.oraclecloud.com|CX",
+  "company": "Arconic",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hdnn.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 188 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "egmk.fa.us6.oraclecloud.com|CX",
+  "company": "Calderys",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://egmk.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 157 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "egay.fa.us6.oraclecloud.com|CX_4001",
+  "company": "NOV",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://egay.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/ (discovery-cache boards_oracle.json, verified 702 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ebxs.fa.us2.oraclecloud.com|CX_2",
+  "company": "Michael Baker International",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ebxs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/ (discovery-cache boards_oracle.json, verified 272 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcas.fa.us1.oraclecloud.com|CX_1001",
+  "company": "Overhead Door",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcas.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 178 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ernh.fa.us2.oraclecloud.com|CX_1",
+  "company": "Inspira Health",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ernh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 337 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "exzj.fa.us8.oraclecloud.com|CX_2001",
+  "company": "Frontgrade",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://exzj.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 87 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewub-saasfaprod1.fa.ocs.oraclecloud.com|CX_26",
+  "company": "Duracell",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-ewub-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_26/ (discovery-cache boards_oracle.json, verified 27 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Virtuos",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 69 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hccg.fa.us2.oraclecloud.com|CX",
+  "company": "SI Group",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hccg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 33 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "edqv.fa.us2.oraclecloud.com|CX",
+  "company": "GCI",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://edqv.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 56 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "iahxgs.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "Socomec",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://iahxgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 173 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdbg.fa.us2.oraclecloud.com|CX_1",
+  "company": "Glens Falls Hospital",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hdbg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 148 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcjy.fa.us2.oraclecloud.com|CX_1",
+  "company": "CooperCompanies",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcjy.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 174 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "cbcz.fa.us2.oraclecloud.com|CX_1",
+  "company": "OPEX",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://cbcz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 53 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "efan.fa.em3.oraclecloud.com|CX_1",
+  "company": "Nahdi",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://efan.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 29 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "eeih.fa.us2.oraclecloud.com|CX_6",
+  "company": "The Hackett Group",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://eeih.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6/ (discovery-cache boards_oracle.json, verified 410 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "enzj.fa.em3.oraclecloud.com|CX",
+  "company": "Heriot-Watt University",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://enzj.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 15 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcgi.fa.us2.oraclecloud.com|CX_2",
+  "company": "Cheniere",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcgi.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/ (discovery-cache boards_oracle.json, verified 24 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibrojb.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Louisville Water",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ibrojb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 6 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejvr.fa.us6.oraclecloud.com|CX_2",
+  "company": "NMT",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ejvr.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/ (discovery-cache boards_oracle.json, verified 31 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcwt.fa.us2.oraclecloud.com|CX",
+  "company": "DENSO",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcwt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 107 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcmn.fa.ap1.oraclecloud.com|CX_1001",
+  "company": "MUFG Pension & Market Services",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcmn.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 115 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdkk.fa.us6.oraclecloud.com|CX_2001",
+  "company": "Cedars-Sinai",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hdkk.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 917 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "elrj.fa.us2.oraclecloud.com|CX_9001",
+  "company": "Omnicell",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://elrj.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_9001/ (discovery-cache boards_oracle.json, verified 43 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "eihu.fa.us8.oraclecloud.com|CX",
+  "company": "SAIC",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 987 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eyhb-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Malomatia",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-eyhb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 50 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "eduu.fa.us2.oraclecloud.com|CX_1",
+  "company": "ICU Med",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://eduu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 103 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "eehb.fa.us2.oraclecloud.com|CX_3001",
+  "company": "Rockland Trust",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://eehb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 141 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibwujb.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "Ralliant",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ibwujb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 339 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "eofd.fa.us6.oraclecloud.com|CX_1001",
+  "company": "Albertsons Companies",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://eofd.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 4999 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejcu.fa.us6.oraclecloud.com|CX_1033",
+  "company": "CECONY",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ejcu.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1033/ (discovery-cache boards_oracle.json, verified 62 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-epuh-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Yanfeng",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-epuh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 2113 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "cva.fa.us1.oraclecloud.com|CX_3",
+  "company": "StandardAero",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://cva.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/ (discovery-cache boards_oracle.json, verified 283 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-epcb-saasfaprod1.fa.ocs.oraclecloud.com|CX",
+  "company": "Verint",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-epcb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 18 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ekwr-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "Dalmia Bharat Group",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-ekwr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 200 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ebwb.fa.us2.oraclecloud.com|CX",
+  "company": "Hologic",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ebwb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 224 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "iazbqy.fa.ocs.oraclecloud.com|CX_1",
+  "company": "IP Global",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://iazbqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 199 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eonj-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "Brembo",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-eonj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 148 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdid.fa.us2.oraclecloud.com|CX_1",
+  "company": "Jefferies",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hdid.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 173 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-etbm-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "IBS Software",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-etbm-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 88 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejnh.fa.em2.oraclecloud.com|CX_1",
+  "company": "Oxford Nanopore Technologies",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ejnh.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 46 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ehth.fa.em2.oraclecloud.com|CX_2001",
+  "company": "Garrett Advancing Motion",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ehth.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 76 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hbap.fa.us1.oraclecloud.com|CX_1",
+  "company": "Alkermes",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hbap.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 72 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-esgu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Mortenson",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-esgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 787 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "etyy.fa.ap2.oraclecloud.com|CX_1",
+  "company": "K&S",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://etyy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 96 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "iadugs.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "Legrand",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://iadugs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 429 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eudi-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Metropolitan St Louis Sewer District",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-eudi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 9 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcsb.fa.us2.oraclecloud.com|CX_1",
+  "company": "Wells Enterprises",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcsb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 77 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcps.fa.us2.oraclecloud.com|CX_1",
+  "company": "Creighton University",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcps.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 53 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "efzu.fa.em2.oraclecloud.com|CX_2001",
+  "company": "DTU",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://efzu.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 123 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdep.fa.us2.oraclecloud.com|CX",
+  "company": "Digital Realty Global",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hdep.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 188 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hbbq.fa.us2.oraclecloud.com|CX_1",
+  "company": "American Bureau of Shipping",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hbbq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 153 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Verisk",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 110 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eomf-saasfaprod1.fa.ocs.oraclecloud.com|CX_1002",
+  "company": "UT Health San Antonio",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-eomf-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1002/ (discovery-cache boards_oracle.json, verified 264 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ebwg.fa.us2.oraclecloud.com|CX",
+  "company": "ACI Worldwide",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 112 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-epmd-saasfaprod1.fa.ocs.oraclecloud.com|CX_3001",
+  "company": "Linamar",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-epmd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 226 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ewvl.fa.us8.oraclecloud.com|CX_1",
+  "company": "Savannah River National Laboratory",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ewvl.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 15 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ibspjb.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Terracon",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ibspjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1204 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evft-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "NMDC",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-evft-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 220 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Nokia",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 658 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ebcs.fa.em2.oraclecloud.com|CX_1",
+  "company": "Arcadis",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1191 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "eiox.fa.em2.oraclecloud.com|CX_1",
+  "company": "Sumitomo SHI FW",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://eiox.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 9 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "edqo.fa.us2.oraclecloud.com|CX_3001",
+  "company": "ITC Holdings",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://edqo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 25 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "eofh.fa.em2.oraclecloud.com|CX_3001",
+  "company": "Tata Capital",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://eofh.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 599 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdhl.fa.us6.oraclecloud.com|CX_1",
+  "company": "Stantec",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hdhl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1612 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "edix.fa.us2.oraclecloud.com|CX_1",
+  "company": "CORSAIR",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://edix.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 102 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-emfh-saasfaprod1.fa.ocs.oraclecloud.com|CX_1007",
+  "company": "AzerConnect",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-emfh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1007/ (discovery-cache boards_oracle.json, verified 6 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Akamai",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 267 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ejta.fa.us6.oraclecloud.com|CX_2001",
+  "company": "Fortive",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ejta.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 318 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "edbz.fa.us2.oraclecloud.com|CX",
+  "company": "Texas Instruments",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 782 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "don.fa.em2.oraclecloud.com|CX_1003",
+  "company": "Euroclear",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://don.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/ (discovery-cache boards_oracle.json, verified 82 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "egup.fa.us2.oraclecloud.com|CX",
+  "company": "Vertiv",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 2379 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eovh-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
+  "company": "Ichor",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-eovh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 132 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hdox.fa.us6.oraclecloud.com|CX_1",
+  "company": "Quest Diagnostics",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hdox.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 2075 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-ewlq-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "University of Tennessee",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-ewlq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 459 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "ecyq.fa.em2.oraclecloud.com|CX_1",
+  "company": "DNV",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 232 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcbo.fa.us2.oraclecloud.com|CX_1",
+  "company": "Cohu",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hcbo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 221 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evwi-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Virgin Media O2",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-evwi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 437 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "hctz.fa.us2.oraclecloud.com|CX_1001",
+  "company": "onsemi",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://hctz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 648 live jobs) (large board, reviewed)"
+ },
+ {
+  "platform": "oracle",
+  "token": "iahgme.fa.ocs.oraclecloud.com|CX_3001",
+  "company": "University of Salford",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://iahgme.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 8 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eygo-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001",
+  "company": "Worthington Enterprises",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-eygo-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 70 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "eabw.fa.us2.oraclecloud.com|CX_1",
+  "company": "Mouser",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://eabw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 93 live jobs)"
  }
 ]
