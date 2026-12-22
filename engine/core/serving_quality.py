@@ -445,6 +445,11 @@ _GENERIC_ORG = frozenset({"", "unknown", "n/a", "none"})
 
 
 _PLURAL_WORDS = re.compile(r"\b(fellowship|scholarship|grant|award|program|programme|internship|prize|challenge)s\b")
+# Spellings of one thing: "Mentoring Program" and "Mentorship Programme" are one name.
+_SAME_WORDS = {"mentoring": "mentorship", "programme": "program"}
+_SAME_WORD = re.compile(r"\b(%s)\b" % "|".join(_SAME_WORDS))
+# A link label left on a name ("LFX Mentorship Apply").
+_TRAILING_APPLY = re.compile(r"(?<=\w)(?<!\bto) apply(?: now)?$")
 
 
 def norm_title(v: object) -> str:
@@ -455,7 +460,8 @@ def norm_title(v: object) -> str:
     s = re.sub(r"(?<=\w)\.(?=\w)", "", s)  # "Ph.D." -> "PhD"
     s = re.sub(r"[^\w\s]", " ", s, flags=re.UNICODE)
     s = _PLURAL_WORDS.sub(r"\1", s)
-    return re.sub(r"\s+", " ", s).strip()
+    s = _SAME_WORD.sub(lambda m: _SAME_WORDS[m.group(1)], s)
+    return _TRAILING_APPLY.sub("", re.sub(r"\s+", " ", s).strip())
 
 
 def norm_url(url: object) -> str:

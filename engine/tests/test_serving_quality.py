@@ -243,6 +243,14 @@ class ServingRuleTests(unittest.TestCase):
         self.assertIsNone(quality_reason({**hack, "application_url": "https://bb.org/apply"}))
 
 
+class OneNameTwoSpellings(unittest.TestCase):
+    def test_spellings_and_a_link_label_name_one_programme(self):
+        self.assertEqual(Q.norm_title("sktime Mentoring Program"), Q.norm_title("sktime Mentorship Programme"))
+        self.assertEqual(Q.norm_title("LFX Mentorship Apply"), Q.norm_title("LFX Mentorship"))
+        self.assertEqual(Q.norm_title("How to apply"), "how to apply")
+        self.assertNotEqual(Q.norm_title("Mentor Program"), Q.norm_title("Mentorship Program"))
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -380,4 +388,3 @@ class AudienceGateTests(unittest.TestCase):
         for t in ("Srinivasa Ramanujan Fellowship", "SRI International Internship", "Summer Research Program",
                   "Stanley Frank Trzop Sr. and Jr. Memorial Scholarship", "John Smith Sr. Memorial Award"):
             self.assertIsNone(Q.job_posting_gate({}, t), t)
-
