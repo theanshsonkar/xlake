@@ -139,8 +139,10 @@ def site_apply(href: object, official_url: object, name: object) -> bool:
     sub_labels = [h for h in host[: -len(domain)].strip(".").split(".") if h and h not in _GENERIC_HOST_LABELS]
     stem = lambda seg: re.sub(r"\.(?:aspx?|php|html?)$", "", seg.lower())
     admissions = any(_ADMISSIONS.search(x) for x in segments + sub_labels)
-    top_apply = bool(segments) and bool(_TOP_APPLY.match(stem(segments[-1]))) and (
-        len(segments) == 1 or (len(segments) == 2 and segments[0].lower() in _STUDY_SECTIONS))
+    # A top-level apply page, or anything under a study section's apply pages (/study/apply/undergraduate/process).
+    top_apply = bool(segments) and ((len(segments) == 1 and bool(_TOP_APPLY.match(stem(segments[0]))))
+                                    or (len(segments) >= 2 and segments[0].lower() in _STUDY_SECTIONS
+                                        and bool(_TOP_APPLY.match(stem(segments[1])))))
     if not (admissions or top_apply):
         return False
     words = [w for x in segments + sub_labels for w in name_match.tokens(stem(x).replace("-", " ").replace("_", " "))]

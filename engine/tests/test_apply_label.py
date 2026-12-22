@@ -52,6 +52,10 @@ class SiteApply(unittest.TestCase):
                                    "https://www.imperial.ac.uk/computing/prospective-students/deepmind-scholars/",
                                    "Imperial Computing DeepMind Scholarships"))
         self.assertFalse(site_apply("https://example.org/fellows/apply", "https://example.org/fellows/about", "Example Fellows"))
+        # a study section's apply pages at any depth, on a postgraduate award
+        self.assertTrue(site_apply("https://www.imperial.ac.uk/study/apply/undergraduate/process/",
+                                   "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/msc-x/",
+                                   "MSc Computational Biomedicine Bursary"))
 
     def test_programme_own_apply_pages_kept(self):
         self.assertFalse(site_apply("https://fellowship.mlh.com/apply", "https://fellowship.mlh.com/", "MLH Fellowship"))
