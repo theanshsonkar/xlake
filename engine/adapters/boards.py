@@ -37,6 +37,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Dict, FrozenSet, List, Optional, Tuple
 
 from core import (bot_challenge, filters, unstop_facts, cache, jobmeta, pacing, read_scope, read_state,
@@ -2124,6 +2125,8 @@ def _successfactors(token: str) -> BoardResult:
                 location,
                 job_url,
                 "",  # deliberately empty — see the note above about <lastmod>
+                # A slug is no title: the job page states it (successfactors_detail).
+                meta={"_slug": True},
             )
         )
     if not r.postings:
@@ -2134,6 +2137,74 @@ def _successfactors(token: str) -> BoardResult:
         r.extra["sitemap_lastmod"] = sorted(lastmods)[-1]
     r.reported_total = len(r.postings)  # the sitemap IS the full list
     return r
+
+
+# A SuccessFactors job page states its own facts as schema.org microdata.
+_SF_META_RE = re.compile(r'<meta itemprop="(\w+)" content="([^"]*)"')
+_SF_TITLE_RE = re.compile(r'itemprop="title"[^>]*>([^<]+)<|<meta property="og:title" content="([^"]*)"')
+_SF_DESC_RE = re.compile(r'<(\w+)[^>]*itemprop="description"[^>]*>')
+_SF_ISO2 = {"IN": "India", "US": "United States"}  # "IN" and "US" also read as state codes beside others
+
+
+def _sf_address(chunk: str) -> str:
+    """"City, Region, Country" of one PostalAddress block ("" when it states none)."""
+    import html as _html
+
+    f = {k: " ".join(_html.unescape(v).split()) for k, v in _SF_META_RE.findall(chunk)}
+    if f.get("streetAddress") and not f.get("addressLocality"):
+        # "Glasgow, GB, G2 1DY": the parts up to the country code, never the postcode.
+        parts = [x.strip() for x in f["streetAddress"].split(",") if x.strip()]
+        code = next((i for i in range(len(parts) - 1, 0, -1) if re.fullmatch("[A-Z]{2}", parts[i])), None)
+        if code is not None:
+            parts = parts[:code] + [_SF_ISO2.get(parts[code], parts[code])]
+    else:
+        country = f.get("addressCountry", "")
+        parts = [f.get("addressLocality"), f.get("addressRegion"), _SF_ISO2.get(country, country)]
+    return ", ".join(x for x in parts if x)
+
+
+def _sf_element(page: str, start: int, tag: str) -> str:
+    """The inner HTML of the element opened just before ``start``."""
+    depth = 1
+    for m in re.finditer(r"<(/?){}\b[^>]*?(/?)>".format(tag), page[start:]):
+        depth += -1 if m.group(1) else 0 if m.group(2) else 1
+        if not depth:
+            return page[start:start + m.start()]
+    return ""
+
+
+def successfactors_page(page: str) -> Dict:
+    """One job page -> {'title', 'location', 'posted_at', 'description'}; {} when the
+    page states no job title (an expired or redirected page)."""
+    import html as _html
+
+    m = _SF_TITLE_RE.search(page)
+    title = " ".join(_html.unescape(m.group(1) or m.group(2) or "").split()) if m else ""
+    if not title or 'itemprop="description"' not in page:
+        return {}
+    places = [_sf_address(c[:600]) for c in page.split('itemprop="address"')[1:]]
+    posted = None
+    for key, value in _SF_META_RE.findall(page):
+        if key == "datePosted":
+            try:
+                posted = datetime.strptime(value, "%a %b %d %H:%M:%S UTC %Y").date().isoformat()
+            except ValueError:
+                pass
+    text = " ".join(_sf_element(page, d.end(), d.group(1)) for d in _SF_DESC_RE.finditer(page))
+    return _meta(title=title, location="; ".join(dict.fromkeys(x for x in places if x)), posted_at=posted,
+                 description=jobmeta.clean_text(text, DESC_LAKE_MAX) or None)
+
+
+def successfactors_detail(url: str) -> Dict:
+    """``successfactors_page`` of one job URL. {} on any failure."""
+    status, page, err = _request(url, want_json=False)
+    if err or not isinstance(page, str) or bot_challenge.detect(page):
+        return {}
+    out = successfactors_page(page)
+    if out.get("description"):
+        for k, v in jobmeta.parse_salary_text(out["description"]).items():
+            out.setdefault(k, v)
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -2922,7 +2993,7 @@ def phenom_detail(url: str) -> Dict:
 
 # Per-posting detail reads the sweep may spend a budget on (title-filter
 # survivors only): one platform -> one reader.
-DETAIL_PLATFORMS = frozenset({"workday", "phenom"})
+DETAIL_PLATFORMS = frozenset({"workday", "phenom", "successfactors"})
 
 
 def wants_detail(p: "Posting") -> bool:
@@ -2933,6 +3004,8 @@ def wants_detail(p: "Posting") -> bool:
         return bool(p.meta.get("_path"))
     if p.platform == "phenom":
         return bool(p.url)
+    if p.platform == "successfactors":
+        return bool(p.url and p.meta.get("_slug"))
     return False
 
 
@@ -2942,6 +3015,8 @@ def posting_detail(p: "Posting") -> Dict:
         return workday_detail(p.token, p.meta.get("_path") or "")
     if p.platform == "phenom":
         return phenom_detail(p.url)
+    if p.platform == "successfactors":
+        return successfactors_detail(p.url)
     return {}
 
 

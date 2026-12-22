@@ -28,7 +28,7 @@ import os
 import sys
 import time
 from datetime import datetime, timezone
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 from core import (board_access, dedupe, filters, front_replace, job_scope, jobmeta, lifecycle,
                   pacing, quality, read_scope, retire, shards, tiering)
@@ -69,18 +69,19 @@ META_KEYS = (
     "company_display_name", "company_domain", "logo_url",
     "skills", "gender", "eligibility", "openings", "funding", "source_kind",
     "listed_on", "official_url", "description", "views", "participants",
-    "registration_start", "festival", "requisition",
+    "registration_start", "festival", "requisition", "page_read",
 )
 # Workable boards come from discovery (unclassified): a posting needs real
 # content to be admitted. Thin postings go to the hidden store, not the feed.
 THIN_POSTING_MIN_DESC = int(os.environ.get("LAKE_THIN_DESC_MIN", "80"))
 THIN_POSTING_PLATFORMS = {"workable"}
-# Detail reads (Workday CXS detail, Phenom job page) per board per run, spent only
+# Detail reads (Workday CXS detail, Phenom and SuccessFactors job pages) per board per run, spent only
 # on postings that survived the title filter. Postings past the budget keep their
 # listing fields and are counted as detail_deferred; they get a detail next run.
 WD_DETAIL_PER_BOARD = int(os.environ.get("LAKE_WD_DETAIL_PER_BOARD", "40"))
 DETAIL_PER_BOARD = {"workday": WD_DETAIL_PER_BOARD,
-                    "phenom": int(os.environ.get("LAKE_PHENOM_DETAIL_PER_BOARD", "40"))}
+                    "phenom": int(os.environ.get("LAKE_PHENOM_DETAIL_PER_BOARD", "40")),
+                    "successfactors": int(os.environ.get("LAKE_SF_DETAIL_PER_BOARD", "100"))}
 
 
 def rotate_boards(entries: List[Dict], cap: int, day: int) -> List[Dict]:
@@ -424,15 +425,29 @@ def _write_jobs(rows: List[Dict], boards_read,
                         front_reads=front_reads, blocked=blocked)
 
 
-def _described_keys() -> Set[str]:
-    """_key of lake rows that already carry a description (skip re-fetching)."""
+def _described_rows() -> Dict[str, Dict]:
+    """What earlier detail reads found, by _key: the description of every lake row that
+    has one, and the title and location of one whose own page stated them."""
     if not os.path.exists(OUT_JOBS):
-        return set()
+        return {}
     try:
-        return {_key(r) for r in shards.read_rows(OUT_JOBS)
-                if not r.get("record_type") and r.get("description")}
+        return {_key(r): {k: r.get(k) for k in ("description", "title", "location", "page_read")}
+                for r in shards.read_rows(OUT_JOBS)
+                if not r.get("record_type") and r.get("description")
+                and r.get("platform") in DETAIL_PLATFORMS}
     except Exception:  # noqa: BLE001
-        return set()
+        return {}
+
+
+def restore_detail(p, stored: Optional[Dict]) -> None:
+    """A detail is read once; the listing alone says less. Give the posting back what its
+    detail read found, so later runs judge it on the same facts."""
+    if not stored:
+        return
+    p.description = p.description or stored.get("description")
+    if stored.get("page_read"):
+        p.title = stored.get("title") or p.title
+        p.location = stored.get("location") or p.location
 
 
 def coverage(rows: List[Dict]) -> Dict:
@@ -501,8 +516,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
     front_reads = front_replace.by_board(front_replace.load(TWINS_DIR, shard)) if shard else {}
     # Reads of this shard's own career-site fronts, published for the other shards.
     own_front_reads: List[Dict] = []
-    described = _described_keys() if any(
-        e["platform"] in DETAIL_PLATFORMS for e in entries) else set()
+    described = _described_rows() if any(
+        e["platform"] in DETAIL_PLATFORMS for e in entries) else {}
     detail_spent: Dict[Tuple[str, str], int] = collections.defaultdict(int)
 
     def _fetch(entry: Dict):
@@ -577,23 +592,33 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
             board_extra["company_domain"] = doms.most_common(1)[0][0]
         india_source = entry["platform"] in INDIA_SOURCE_PLATFORMS
         for p in r.postings:
-            # A senior title the job-level rollout serves (core.job_scope; off by default).
-            title_senior = (filters.stage_of(p.title) == "senior"
-                            and job_scope.admits_title(p.title, p.meta.get("employment_type")))
-            v = filters.classify(
-                p.title, p.location,
-                india_source=india_source or filters.india_hint(
-                    p.platform, p.url, p.meta.get("company_domain")),
-                keep_senior=title_senior)
-            # Detail reads stay for early-career candidates: a senior title never spends them.
-            if (v.keep and wants_detail(p) and not title_senior
-                    and _key({"url": p.url}) not in described):
+            def _judge():
+                # A senior title the job-level rollout serves (core.job_scope; off by default).
+                senior = (filters.stage_of(p.title) == "senior"
+                          and job_scope.admits_title(p.title, p.meta.get("employment_type")))
+                return senior, filters.classify(
+                    p.title, p.location,
+                    india_source=india_source or filters.india_hint(
+                        p.platform, p.url, p.meta.get("company_domain")),
+                    keep_senior=senior)
+
+            restore_detail(p, described.get(_key({"url": p.url})))
+            title_senior, v = _judge()
+            # Detail reads stay for early-career candidates: a senior title never spends them,
+            # except where only the page states the title (SuccessFactors sitemaps).
+            if v.keep and wants_detail(p) and (not title_senior or p.platform == "successfactors"):
                 if detail_spent[board] < DETAIL_PER_BOARD.get(p.platform, 0):
                     detail_spent[board] += 1
                     det = posting_detail(p)
                     p.description = det.pop("description", None) or p.description
+                    title, location = det.pop("title", None), det.pop("location", None)
+                    if title:
+                        p.title, p.location = title, location or p.location
+                        p.meta["page_read"] = True
                     p.meta.update({k: x for k, x in det.items() if k in META_KEYS})
                     refinish_meta(p)
+                    if title:
+                        title_senior, v = _judge()
                 else:
                     s["detail_deferred"] += 1
             resolution = filters.resolve_stage(v.stage, p.description, p.title)
