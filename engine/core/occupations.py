@@ -34,7 +34,8 @@ _MAY_BE_TECH = re.compile(
 _ANALYST = re.compile(r"\banaly(?:st|ste|sts)\b|\banalista\b")
 _NON_TECH_DESK = re.compile(
     r"\b(?:contracts?|bankruptcy|compliance|sanctions|credit|collections?|claims?|tax\w*|payroll|pensions?|insurance|"
-    r"broking|brokerage|loans?|lending|mortgage|bank\w*|ar|ap|accounts?|fiscal|contab\w*|contable\w*)\b")
+    r"broking|brokerage|loans?|lending|mortgage|bank\w*|ar|ap|accounts?|fiscal|contab\w*|contable\w*|"
+    r"tesorer(?:ia|o|a)|nomina|cuentas\s+(?:por|a)\s+(?:pagar|cobrar)|facturacion)\b")
 
 # Ordered: the first table that matches names the family.
 _TABLES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
@@ -52,7 +53,9 @@ _TABLES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"aides?[\s-]+soignant\w*|soignant\w*|infirmi\w*|sage[\s-]femme|orthophonist\w*|kinesitherapeut\w*|ergotherap\w*",
         r"enfermeir\w*|enfermagem|enfermeria|farmac\w*|fisioterap\w*|odontolog\w*|dentista|psicolog\w*|medic[oa]s?",
         r"verpleegkundig\w*|verzorgende\w*|tandarts\w*|fysiotherap\w*|pflegefach\w*|\w*pfleger\w*|sanitaer\w*|sanitari[oa]s?|"
-        r"infermier\w*|pielegniar\w*|opiekun\w*")),
+        r"infermier\w*|pielegniar\w*|opiekun\w*",
+        r"direct\s+support\s+professional|practice\s+provider|specimen\s+(?:processor|processing|accessioner)|phebotom\w*|"
+        r"\w*physiologist|caregiver|lpc|lcsw|bcba|midwife")),
     ("education", _words(
         r"paraprofessionals?", r"recess", r"crossing\s+patrol", r"school", r"academy", r"students?", r"adjunct",
         r"dean", r"academic", r"child\s*-?\s*care|day\s*-?\s*care|early\s+(?:childhood|years)|nanny|kids",
@@ -68,7 +71,9 @@ _TABLES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"loans?|lending|mortgage|insurance|broking|brokers?|claims?|subrogation|pensions?|collections?\s+(?:agent|officer|manager|executive|associate)|debt\s+collect\w*",
         r"accounts?\s+(?:receivable|payable)|(?:ar|ap)\s+(?:associate|executive|caller|analyst|specialist)|"
         r"(?:process\s+)?executive\s*-\s*ar|invoicing|siniestros|sinistres|branch\s+representative",
-        r"controleur\s+de\s+gestion|city\s+ledger|cont[aá]bil\w*|contable\w*|comptab\w*|contabilita|ksiegow\w*|boekhoud\w*|fund")),
+        r"controleur\s+de\s+gestion|city\s+ledger|cont[aá]bil\w*|contable\w*|comptab\w*|contabilita|ksiegow\w*|boekhoud\w*|fund",
+        r"tesorer(?:ia|o|a)|nomina|cuentas\s+(?:por|a)\s+(?:pagar|cobrar)|facturacion|contas\s+a\s+(?:pagar|receber)|"
+        r"accounting|accountants?|bookkeep\w*|treasury|auditors?|valuations?|actuar\w*|annuity|billing|underwrit\w*")),
     ("sales", _words(  # real estate and selling
         r"realtors?|real\s+estate|property|properties|leasing|land\s+acqu?isition|immobil\w*|inmobiliari\w*|imobiliari\w*",
         r"conseille[a-z()/]*\s+(?:de\s+vente|immobili\w*)|renewals|stock\s+associate|gun\s+vault|relationship\s+manager|account\s+leader|brewery\s+representative|land\s+manager|travel\s+agent|desarrollo\s+de\s+negocios|m&a|rental\s+(?:representative|agent|sales\w*|associate)", r"client\s+development",
@@ -78,8 +83,11 @@ _TABLES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"customer\s+relationship\s+(?:officer|executive|manager|representative|associate)", r"call\s+cent(?:er|re)",
         r"cust(?:omer)?\s+exp\w*|reservations?\s+manager|client\s+(?:services|servicing|onboarding)|member\s+specialist|csr|cs\s+specialist|customer\s+strategist|charge\w*\s+de\s+clientele|"
         r"experience\s+cent(?:er|re)|parts\s+advisor|reservations?\s+(?:agents?|associate)|lobby\s+ambassador|agentes?\s+de\s+reservas|passenger\s+\w+|customer\s+interaction|consumer\s+support", r"service\s+cent(?:er|re)", r"atendimento|teleoperador\w*|teleconseiller\w*|"
-        r"kundenberat\w*|klantenservice|customer\s+svc")),
-    ("hr_people", _words(r"er\s+case|acquisition\s+de\s+talents|employee\s+relations|rh|total\s+rewards|talent\s+(?:and|&)\s+culture")),
+        r"kundenberat\w*|klantenservice|customer\s+svc",
+        r"support\s+advisor|customer\s+(?:advisor|agent)|(?<!field\s)service\s+representative")),
+    ("hr_people", _words(r"er\s+case|acquisition\s+de\s+talents|employee\s+relations|rh|total\s+rewards|talent\s+(?:and|&)\s+culture",
+        r"talent\s+(?:attraction|sourc\w*)|human\s+capital|people\s+(?:and|&)\s+culture|hrbp|"
+        r"(?:people|hr|human\s+resources)\s+(?:(?:regional|business)\s+)?(?:partner|advisor|generalist)")),
     ("marketing_growth", _words(r"news\s+director|campus\s+ambassadors?|events?|advancement|outreach|prospect\s+(?:research|management)")),
     ("skilled_trades", _words(  # transport, warehouse, trades, facilities, production, agriculture
         r"drivers?|chauffeurs?|chofer\w*|motorista\w*|\w*fahrer\w*|autista|conducteur\w*|conductors?|kierowc\w*|bestuurder\w*",
@@ -110,6 +118,7 @@ _TABLES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"housem[ae]n|bellm[ae]n|bellboy|valet|lifeguards?|aquatics|spa|salon|tailor|jewel(?:l)?er\w*|beauty|barista\w*",
         r"key\s+holder|lead\s+stock|at\s+your\s+service|fragrance|fountain\s+worker|butlers?|casino|merchchandise|inn[\s-]*keeper|bus\s+person|bistro|maitre|shoe|residence\s+hall|table\s+games?|captain|life\s+enrichment|animador\w*|filialleiter\w*|dept\.?\s+leader|department\s+leader|mixologist\w*|liquor|mechandise|gallery\s+leader|backroom|cashiers?|loss\s+prevention|asset\s+protection|recreation|fitness|stewards?|guest\s+\w+|busperson",
         r"cocina|cozinha|cuisine|cocineir\w*|cozinheir\w*|garcom|garconete|meser[oa]s?|mozo|atendente\w*|camareir\w*|"
+        r"operating\s+partner|overnight\s+task\s+team|caesars\s*-\s*crew|cabin\s+crew|crew\s+member",
         r"barman|kuchen\w*|\w*gastronom\w*|einzelhandel|sprzedawca|kasjer\w*|tienda|loja|negozio|commess[oa]|"
         r"cameriere|cuoco|winkel\w*|kok|horeca|vendeu\w*")),
     ("operations", _words(  # offices, supply, public service
@@ -118,7 +127,9 @@ _TABLES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"officers?|enforcement|police|firefighters?|correctional|probation|detective|caseworkers?|eligibility|"
         r"public\s+(?:assistance|works|service)|social\s+services|municipal",
         r"auxiliar\w*|auxiliaire\w*|ausiliari\w*|asistent\w*|assistente\w*|assistentin\w*|gestionnaire\s+(?:de\s+)?(?:paie|documentation|portefeuille|copropriete|cas|comptes|administratif|adv)|"
-        r"sachbearbeiter\w*|medewerker\w*|recepcionista\w*")),
+        r"sachbearbeiter\w*|medewerker\w*|recepcionista\w*",
+        r"(?:background|complaint|siu|special\s+projects)\s+investigator|security\s+representative|business\s+partner|"
+        r"order\s+(?:entry|processing)|processors?|suprimentos|supply\s+management|(?<!field\s)(?<!service\s)representative")),
 )
 
 

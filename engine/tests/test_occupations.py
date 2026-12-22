@@ -117,5 +117,34 @@ class TalentPools(unittest.TestCase):
         self.assertFalse(roles._NOT_A_POSTING.search(roles.fold("Talent Community Manager")))
 
 
+class NamedDeskTitles(unittest.TestCase):
+    """Non-tech desks a title names outright are no longer left unnamed."""
+
+    def test_non_tech_desks(self):
+        for title, family in (
+                ("Operating Partner - Unit 664", "hospitality_retail"),
+                ("Overnight Task Team Associate", "hospitality_retail"),
+                ("Little Caesars - Crew - 5792", "hospitality_retail"),
+                ("Premium Partner Support Advisor", "customer_success_support"),
+                ("Analista de Tesoreria - Quito", "finance"),
+                ("Valuation Associate", "finance"),
+                ("Specimen Processor I", "healthcare"),
+                ("Direct Support Professional 1:1", "healthcare"),
+                ("People Regional Partner, EMEA", "hr_people"),
+                ("Talent Attraction Partner", "hr_people"),
+                ("Entry Level Background Investigator - Southeast Region", "operations"),
+                ("Carrier Representative", "operations"),
+                ("Business Partner - Bungo", "operations")):
+            with self.subTest(title=title):
+                self.assertEqual(roles.family_of(title), family)
+
+    def test_tech_and_unclear_titles_stay(self):
+        for title in ("Technology Business Partner",
+                      "Information Security Officer", "Principal Investigator", "Specialist",
+                      "Associate"):
+            with self.subTest(title=title):
+                self.assertTrue(roles.served_family(roles.family_of(title), False, title))
+
+
 if __name__ == "__main__":
     unittest.main()
