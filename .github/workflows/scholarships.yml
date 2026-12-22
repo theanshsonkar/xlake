@@ -42,6 +42,6 @@ jobs:
       recheck_all: ${{ inputs.recheck_all || false }}
       # TEMPORARY for 2026-12-20 and 21 (owner): 30,000 and 15,000 so the single-university rows leave serving and the
       # site rows are written in one day (normal: 15,000 and 5,000). The 300,000-a-day account cap is unchanged.
-      turso_max_writes: 30000  # Turso rows written per UTC day for this category's opportunities (normal: 15000)
-      turso_ref_max_writes: 15000  # reference docs and site rows per UTC day, Turso rows written (normal: 5000)
+      turso_max_writes: 15000  # Turso rows written per UTC day for this category's opportunities
+      turso_ref_max_writes: 5000  # reference docs (programme_ref) per UTC day, Turso rows written
     secrets: inherit

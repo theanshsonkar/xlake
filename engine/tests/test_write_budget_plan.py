@@ -25,7 +25,7 @@ PROGRAMME = {"fellowships": "fellowships", "scholarships": "scholarships", "gran
              "research": "research", "startup": "startup"}
 MULT = int(backends.DEFAULT_MULTIPLIER)
 # Sweep legs (sweep.yml case table): jobs-DB budget B + internships-DB budget BI, in D1 rows, x multiplier.
-SWEEP_D1_PER_DAY = 29_000 + 23_300
+SWEEP_D1_PER_DAY = 37_000 + 23_300
 
 
 def daily(name):
@@ -34,14 +34,10 @@ def daily(name):
 
 
 class DailyBudgetTest(unittest.TestCase):
-    # Scholarships: 30,000 (and 15,000 for reference docs) on 2026-12-20 and 21 while the single-university rows
-    # leave serving (owner); 15,000 / 5,000 again afterwards. Change both numbers here together with the workflow.
-    SCHOLARSHIPS_TEMPORARY = (30_000, 15_000)
-
     def test_programme_categories_get_15000_turso_rows_a_day(self):
         for name in PROGRAMME:
-            self.assertEqual(daily(name), self.SCHOLARSHIPS_TEMPORARY[0] if name == "scholarships" else 15_000, name)
-        self.assertEqual(num(wf("scholarships"), "turso_ref_max_writes"), self.SCHOLARSHIPS_TEMPORARY[1])
+            self.assertEqual(daily(name), 15_000, name)
+        self.assertEqual(num(wf("scholarships"), "turso_ref_max_writes"), 5_000)
 
     def test_hackathons_get_12000_a_day_over_four_runs(self):
         self.assertEqual(daily("hackathons"), 12_000)
@@ -65,13 +61,12 @@ class DailyBudgetTest(unittest.TestCase):
 
     def test_the_worst_case_sum_is_known_and_the_ledger_cap_is_the_stop(self):
         programmes = sum(daily(n) for n in PROGRAMME) + daily("hackathons") + 36_000 + 15_000
-        ref = 7 * 5_000 + self.SCHOLARSHIPS_TEMPORARY[1]  # reference docs: eight categories on Turso (community's are on D1)
+        ref = 8 * 5_000  # reference docs: eight categories on Turso (community's are on D1)
         sweeps = SWEEP_D1_PER_DAY * MULT
         total = sweeps + programmes + ref
-        self.assertEqual((sweeps, programmes, ref), (156_900, 138_000 + 15_000, 40_000 + 10_000))
-        # Only if every pool of every job is spent on one day: over the cap by under 65k while the temporary
-        # scholarships numbers hold (under 40k normally); real use is far lower and the ledger cap is the stop.
-        self.assertLess(total - write_ledger.TURSO_DAILY_CAP, 65_000)
+        self.assertEqual((sweeps, programmes, ref), (180_900, 138_000, 40_000))
+        # Only if every pool of every job is spent on one day: over the cap by under 60k; real use is far lower and the ledger cap is the stop.
+        self.assertLess(total - write_ledger.TURSO_DAILY_CAP, 60_000)
         # 300k a day x 31 days stays inside Turso's 10M a month
         self.assertLess(write_ledger.TURSO_DAILY_CAP * 31, 10_000_000)
 
