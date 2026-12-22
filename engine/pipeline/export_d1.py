@@ -14,7 +14,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, audience, company_tags, jobmeta, lifecycle, tech_field  # noqa: E402
+from core import aggregators, audience, company_tags, jobmeta, lifecycle, roles, tech_field  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from categories.programme_enrich import is_placeholder  # noqa: E402
 from pipeline.rowshape import scrub, to_standard  # noqa: E402
@@ -83,7 +83,28 @@ def schema_for(db: Optional[str]) -> str:
 FAMILY_INDEX = "ix_family_country_deadline"
 _FAMILY_INDEX_SQL = ("CREATE INDEX IF NOT EXISTS %s ON opportunities(family, country, deadline, last_checked DESC);"
                      % FAMILY_INDEX)
-EXTRA_INDEXES = {"jobs": ((FAMILY_INDEX, _FAMILY_INDEX_SQL),),
+# Partial index of the jobs DB: only senior-and-above rows (roles.SENIOR_LEVELS), in the order a
+# senior list is read. SQLite uses it only for a query that repeats its WHERE, so the API
+# (xlake-frontend mcp/src/seniorIndex.ts) holds the same text. CREATE INDEX IF NOT EXISTS never
+# changes a live index: a different WHERE needs a new index name.
+SENIOR_INDEX = "ix_senior_country_deadline"
+SENIOR_WHERE = " OR ".join("instr(level, '\"%s\"') > 0" % lv for lv in roles.SENIOR_LEVELS)
+_SENIOR_INDEX_SQL = ("CREATE INDEX IF NOT EXISTS %s ON opportunities(country, deadline, last_checked DESC) WHERE %s;"
+                     % (SENIOR_INDEX, SENIOR_WHERE))
+
+
+def holds_senior(rec: Dict[str, Any]) -> bool:
+    """Would SENIOR_INDEX hold this serving record? The same text test as SENIOR_WHERE; a
+    record without ``level`` counts as held (the write estimate is then an upper bound)."""
+    if "level" not in rec:
+        return True
+    level = rec["level"] or ""
+    return any('"%s"' % lv in level for lv in roles.SENIOR_LEVELS)
+
+
+# {partial index name: which records it holds} (core.d1_write_cost).
+PARTIAL_ROWS = {SENIOR_INDEX: holds_senior}
+EXTRA_INDEXES = {"jobs": ((FAMILY_INDEX, _FAMILY_INDEX_SQL), (SENIOR_INDEX, _SENIOR_INDEX_SQL)),
                  "internships": ((FAMILY_INDEX, _FAMILY_INDEX_SQL),)}
 
 
