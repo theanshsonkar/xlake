@@ -7232,6 +7232,36 @@
    "state": "named",
    "url": "https://www.montclair.edu/"
   },
+  "mortonarb.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://mortonarb.org/app/uploads/2023/06/The-Morton-Arboretum-Logo-Image.jpg"
+   },
+   "name": "The Morton Arboretum",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://mortonarb.org/"
+  },
+  "mote.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 700,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://mote.org/wp-content/uploads/2024/06/logo-mote-marine-laboratory-aquarium.jpg"
+   },
+   "name": "Mote Marine Laboratory & Aquarium",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://mote.org/"
+  },
   "mpi-sws.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -7246,6 +7276,99 @@
    "source": "home_title",
    "state": "named",
    "url": "https://mpi-sws.org/"
+  },
+  "mpia.de": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.mpia.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.mpia.de/de"
+  },
+  "mpiib-berlin.mpg.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://mpiib-berlin.mpg.de/"
+  },
+  "mplsheart.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 364,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://mplsheart.org/sites/default/files/styles/teaser_1x/public/2022-02/kevin-manion.jpg.avif?itok=7OBVaWFG"
+   },
+   "name": "Minneapolis Heart Institute Foundation",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://mplsheart.org/"
+  },
+  "mrsec.northwestern.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://common.northwestern.edu/v8/css/images/northwestern.svg"
+   },
+   "name": "Materials Research Science and Engineering Center",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://mrsec.northwestern.edu/"
+  },
+  "mrsec.umn.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 432,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://mrsec.umn.edu/_assets/images/logo/NSF_MRSEC_logo.png"
+   },
+   "name": "MRSEC",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://mrsec.umn.edu/"
+  },
+  "mse.stanford.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www-media.stanford.edu/assets/favicon/apple-touch-icon-180x180.png"
+   },
+   "name": "Stanford University",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://mse.stanford.edu/"
+  },
+  "mse.utdallas.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "name": "MSE",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://mse.utdallas.edu/"
   },
   "mskcc.org": {
    "checked_at": "2026-12-19",
@@ -7277,6 +7400,18 @@
    "state": "no_name",
    "url": "https://medschool.ucsd.edu/education/md-combined/md-phd/index.html"
   },
+  "msudenver.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "name": "MSU Denver",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.msudenver.edu/"
+  },
   "murap.unc.edu": {
    "fail_count": 2,
    "last_attempt": "2026-12-21",
@@ -7299,6 +7434,21 @@
    "state": "named",
    "url": "https://www.nationwidechildrens.org/"
   },
+  "nbrc.ac.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1500,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://nbrc.ac.in/storage/settings/logo_1785143579.png"
+   },
+   "name": "NBRC",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://nbrc.ac.in/"
+  },
   "nccs.res.in": {
    "checked_at": "2026-12-21",
    "logo": {
@@ -7314,6 +7464,42 @@
    "state": "named",
    "url": "https://nccs.res.in/"
   },
+  "ncl-india.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://ncl-india.org/"
+  },
+  "ncpor.res.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 89,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ncpor.res.in/templetes/templete1/images/right-logo.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://ncpor.res.in/"
+  },
+  "ncra.tifr.res.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1201,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.ncra.tifr.res.in/images/logo_tifr.png"
+   },
+   "name": "NCRA",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ncra.tifr.res.in/"
+  },
   "ncsu.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -7328,6 +7514,58 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://www.ncsu.edu/"
+  },
+  "ndsu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.ndsu.edu/sites/default/files/favicon/ndsu-favicon/favicon.svg"
+   },
+   "name": "NDSU",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ndsu.edu/"
+  },
+  "neha.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://neha.org/"
+  },
+  "nei.nih.gov": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.nei.nih.gov/themes/custom/nei/images/apple-touch-icon.png"
+   },
+   "name": "National Eye Institute",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.nei.nih.gov/"
+  },
+  "nersc.gov": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.nersc.gov/assets/Uploads/Logos/NERSC_logo_color_200x105x96.png"
+   },
+   "name": "NERSC",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nersc.gov/"
   },
   "neu.edu": {
    "checked_at": "2026-12-20",
@@ -7374,6 +7612,43 @@
    "state": "named",
    "url": "https://www.nevis.columbia.edu/"
   },
+  "ngp.usc.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ngp.usc.edu/wp-content/uploads/2024/10/cropped-USCMono-180x180.png"
+   },
+   "name": "University of Southern California",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://ngp.usc.edu/"
+  },
+  "nhlbi.nih.gov": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.nhlbi.nih.gov/themes/custom/nhlbi/images/NHLBI_Logo_Vector.svg"
+   },
+   "name": "NHLBI, NIH",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nhlbi.nih.gov/"
+  },
+  "nibmg.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://nibmg.ac.in/"
+  },
   "nig.ac.jp": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -7403,12 +7678,154 @@
    "state": "no_name",
    "url": "https://nigintern.nig.ac.jp/"
   },
+  "nii.ac.jp": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://nii.ac.jp/"
+  },
+  "nii.res.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 79,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://nii.res.in/sites/default/files/logo.png"
+   },
+   "name": "Home| National Institute of Immunology (NII)",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://nii.res.in/"
+  },
+  "nirt.res.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 366,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://nirt.res.in/static/static/icmr/dist/images/logos/logo.png"
+   },
+   "name": "ICMR National Institute for Research in Tuberculosis (NIRT)",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://nirt.res.in/"
+  },
+  "niser.ac.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://niser.ac.in/apple-touch-icon.png": "http_404",
+     "https://niser.ac.in/favicon.ico": "unreadable"
+    },
+    "state": "none"
+   },
+   "name": "NISER",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://niser.ac.in/"
+  },
+  "nitk.ac.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1149,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.nitk.ac.in/design-system/campus-images/header.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.nitk.ac.in/"
+  },
   "nits.ac.in": {
    "fail_count": 3,
    "last_attempt": "2026-12-21",
    "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://nits.ac.in/"
+  },
+  "nitt.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1350,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://nitt.edu/cms/templates/neonnitt/images/nitt.png"
+   },
+   "name": "National Institute of Technology",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://nitt.edu/home/"
+  },
+  "nius.hbcse.tifr.res.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nius.hbcse.tifr.res.in/wp-content/uploads/2020/06/cropped-N-180x180.png"
+   },
+   "name": "NIUS",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://nius.hbcse.tifr.res.in/"
+  },
+  "njms.rutgers.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 313,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://njms.rutgers.edu/2018PhpSite/site/images/logo.png"
+   },
+   "name": "Rutgers New Jersey Medical School",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://njms.rutgers.edu/"
+  },
+  "nlr.gov": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 192,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.nlr.gov/ResourcePackages/Frontend/public/library/img/favicons/gov/apple-icon-precomposed.png?v=639334555900000000"
+   },
+   "name": "NLR",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.nlr.gov/"
+  },
+  "nm.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.nm.org/Content/Northwestern/img/apple-touch-icon.png"
+   },
+   "name": "Northwestern Medicine",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nm.org/"
   },
   "noaa.gov": {
    "checked_at": "2026-12-18",
@@ -7424,6 +7841,40 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.noaa.gov/"
+  },
+  "nottingham.ac.uk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.nottingham.ac.uk/etc.clientlibs/uon/clientlibs/clientlib-v2/resources/images/UoN-Logo-Dark.svg"
+   },
+   "name": "University of Nottingham",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.nottingham.ac.uk/"
+  },
+  "nrsc.gov.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://nrsc.gov.in/"
+  },
+  "nso.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "name": "NSO",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://nso.edu/"
   },
   "nsurp.org": {
    "checked_at": "2026-12-20",
@@ -7455,6 +7906,36 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.ntu.edu.sg/"
+  },
+  "nyam.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 800,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://nyam.org/wp-content/uploads/2025/09/Logo-events_transparent_clr_v2.png"
+   },
+   "name": "New York Academy of Medicine",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://nyam.org/"
+  },
+  "nybce.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 749,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.nybce.org/wp-content/uploads/2023/02/NYBCe_Logo_2-color.jpg"
+   },
+   "name": "New York Blood Center Enterprises",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nybce.org/"
   },
   "nyit.edu": {
    "checked_at": "2026-12-21",
@@ -7493,6 +7974,46 @@
    "state": "named",
    "url": "https://nyuad.nyu.edu/en/"
   },
+  "ogps.medicine.uiowa.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "rejected": {
+     "https://ogps.medicine.uiowa.edu/profiles/custom/sitenow/assets/apple-touch-icon-60x60.png": "small_60"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ogps.medicine.uiowa.edu/profiles/custom/sitenow/assets/apple-touch-icon-180x180.png"
+   },
+   "name": "Carver College of Medicine",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ogps.medicine.uiowa.edu/"
+  },
+  "ohio.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.ohio.edu/medicine/themes/custom/ohio_theme/ohio-logo.svg"
+   },
+   "name": "Ohio University",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.ohio.edu/"
+  },
+  "ohioseagrant.osu.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://ohioseagrant.osu.edu/"
+  },
   "oist.jp": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -7510,6 +8031,13 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.oist.jp/"
+  },
+  "old.iopb.res.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://www.old.iopb.res.in/"
   },
   "orau.org": {
    "checked_at": "2026-12-20",
