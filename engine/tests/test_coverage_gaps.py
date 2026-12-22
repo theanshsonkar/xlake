@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from datetime import date
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -13,6 +14,13 @@ from tests.liveness import lake  # noqa: E402
 
 TODAY = date(2026, 12, 6)
 RECENT = "2026-12-01T00:00:00+00:00"
+
+
+def setUpModule():
+    """The served check reads its own clock: it is pinned to TODAY like the rows' dates."""
+    clock = mock.patch.object(coverage.ps, "_today", lambda: TODAY.isoformat())
+    clock.start()
+    unittest.addModuleCleanup(clock.stop)
 
 
 def item(**kw):
@@ -28,7 +36,7 @@ def row(url="https://www.chevening.org/apply", **kw):
          "official_url": url, "application_url": url, "programme_status": "open", "deadline": "2026-12-20",
          "last_checked_at": RECENT, "is_live": True}
     r.update(kw)
-    return lake(r)
+    return lake(r, TODAY)
 
 
 def gap(it, rows):

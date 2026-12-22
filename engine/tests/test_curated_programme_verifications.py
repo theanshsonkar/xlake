@@ -18,7 +18,10 @@ class CuratedVerificationTests(unittest.TestCase):
             records = json.load(handle)
         self.assertTrue(records)
         for rec in records:
-            if not rec.get("recheck_after"):  # hand-verified expiring records may be standalone
+            # Hand-verified expiring records may be standalone, and a record for a generated seed
+            # (hub or finder id) may outlive it: the daily seed rules can stop loading that seed.
+            generated = "-hub-" in rec["programme_id"] or "-find-" in rec["programme_id"]
+            if not rec.get("recheck_after") and not generated:
                 self.assertIn(rec["programme_id"], module.SOURCE_BY_ID)
             self.assertTrue(programme_core.validate_verification(rec)[0], rec["programme_id"])
 
