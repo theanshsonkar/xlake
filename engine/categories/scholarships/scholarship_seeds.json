@@ -19698,5 +19698,57 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "India"
+ },
+ {
+  "source_id": "scholarship-beit-trust-postgraduate",
+  "programme_id": "scholarship-beit-trust-postgraduate",
+  "programme_name": "Beit Trust Scholarships (Malawi, Zambia and Zimbabwe)",
+  "organizer": "The Beit Trust",
+  "official_url": "https://beittrust.org.uk/beit-trust-scholarships/",
+  "allowed_path_hints": [
+   "beit-trust-scholarships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Africa"
+ },
+ {
+  "source_id": "scholarship-pan-african-university",
+  "programme_id": "scholarship-pan-african-university",
+  "programme_name": "Pan African University Scholarships",
+  "organizer": "Pan African University (African Union)",
+  "official_url": "https://pau-au.africa/admissions/how-to-apply",
+  "allowed_path_hints": [
+   "admissions/scholarships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Africa"
+ },
+ {
+  "source_id": "scholarship-mmeg-grants",
+  "programme_id": "scholarship-mmeg-grants",
+  "programme_name": "Margaret McNamara Education Grants (women from developing countries)",
+  "organizer": "Margaret McNamara Education Grants",
+  "official_url": "https://www.mmeg.org/apply",
+  "allowed_path_hints": [
+   "apply"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "scholarship-ibrahim-scholarships",
+  "programme_id": "scholarship-ibrahim-scholarships",
+  "programme_name": "Ibrahim Scholarships (African nationals)",
+  "organizer": "Mo Ibrahim Foundation",
+  "official_url": "https://mo.ibrahim.foundation/scholarships",
+  "allowed_path_hints": [
+   "scholarships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Africa"
  }
 ]

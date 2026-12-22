@@ -3280,5 +3280,134 @@
   ],
   "check_cadence": "monthly",
   "source_kind": "official"
+ },
+ {
+  "source_id": "grant-keeling-curve-prize",
+  "programme_id": "grant-keeling-curve-prize",
+  "programme_name": "Keeling Curve Prize",
+  "organizer": "Climate Curve",
+  "official_url": "https://www.climatecurve.org/kcp",
+  "allowed_path_hints": [
+   "kcp"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-young-climate-prize",
+  "programme_id": "grant-young-climate-prize",
+  "programme_name": "Young Climate Prize",
+  "organizer": "The World Around",
+  "official_url": "https://theworldaround.org/young-climate-prize",
+  "allowed_path_hints": [
+   "young-climate-prize"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-ecs-toyota-young-investigator",
+  "programme_id": "grant-ecs-toyota-young-investigator",
+  "programme_name": "ECS Toyota Young Investigator Fellowship (green energy technology)",
+  "organizer": "The Electrochemical Society",
+  "official_url": "https://www.electrochem.org/toyota-fellowship",
+  "allowed_path_hints": [
+   "toyota-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-idrc-john-g-bene",
+  "programme_id": "grant-idrc-john-g-bene",
+  "programme_name": "IDRC John G. Bene Fellowship (climate-resilient forestry research)",
+  "organizer": "International Development Research Centre",
+  "official_url": "https://idrc-crdi.ca/en/funding/idrc-invites-applications-john-g-bene-fellowship-2026",
+  "allowed_path_hints": [
+   "en/funding/idrc-invites-applications-john-g-bene-fellowship-2026"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-apn-global-change-research",
+  "programme_id": "grant-apn-global-change-research",
+  "programme_name": "APN Calls for Proposals (climate and global change research, CRRP and CAPaBLE)",
+  "organizer": "Asia-Pacific Network for Global Change Research",
+  "official_url": "https://apn-gcr.org/opportunities/calls-for-proposals/",
+  "allowed_path_hints": [
+   "opportunities/calls-for-proposals"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Asia"
+ },
+ {
+  "source_id": "grant-fogarty-k43",
+  "programme_id": "grant-fogarty-k43",
+  "programme_name": "Fogarty Emerging Global Leader Award (K43)",
+  "organizer": "Fogarty International Center, NIH",
+  "official_url": "https://www.fic.nih.gov/Programs/Pages/emerging-global-leader.aspx",
+  "allowed_path_hints": [
+   "Programs/Pages/emerging-global-leader.aspx"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-fogarty-k01",
+  "programme_id": "grant-fogarty-k01",
+  "programme_name": "Fogarty International Research Scientist Development Award (K01)",
+  "organizer": "Fogarty International Center, NIH",
+  "official_url": "https://www.fic.nih.gov/Programs/Pages/research-scientists.aspx",
+  "allowed_path_hints": [
+   "Programs/Pages/research-scientists.aspx"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-nestle-foundation-nutrition",
+  "programme_id": "grant-nestle-foundation-nutrition",
+  "programme_name": "Nestl\u00e9 Foundation Nutrition Research Grants",
+  "organizer": "Nestl\u00e9 Foundation",
+  "official_url": "https://www.nestlefoundation.org/how-to-apply",
+  "allowed_path_hints": [
+   "how-to-apply"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-uicc-yamagiwa-yoshida",
+  "programme_id": "grant-uicc-yamagiwa-yoshida",
+  "programme_name": "UICC Yamagiwa-Yoshida Memorial International Cancer Study Grants",
+  "organizer": "Union for International Cancer Control",
+  "official_url": "https://www.uicc.org/what-we-do/member-benefits/learning-and-development/fellowships/yamagiwa-yoshida-memorial",
+  "allowed_path_hints": [
+   "what-we-do/member-benefits/learning-and-development/fellowships/yamagiwa-yoshida-memorial"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-africa-prize-engineering",
+  "programme_id": "grant-africa-prize-engineering",
+  "programme_name": "Africa Prize for Engineering Innovation",
+  "organizer": "Royal Academy of Engineering",
+  "official_url": "https://africaprize.raeng.org.uk/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "Africa"
  }
 ]

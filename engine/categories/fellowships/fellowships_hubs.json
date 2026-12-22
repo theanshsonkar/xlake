@@ -6449,5 +6449,149 @@
       "fellowships"
     ],
     "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-activate",
+    "programme_id": "fellowship-activate",
+    "programme_name": "Activate Fellowship",
+    "organizer": "Activate",
+    "official_url": "https://activate.org/apply",
+    "allowed_path_hints": [
+      "apply"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-innovation-crossroads",
+    "programme_id": "fellowship-innovation-crossroads",
+    "programme_name": "Innovation Crossroads Fellowship (energy and advanced manufacturing)",
+    "organizer": "Oak Ridge National Laboratory",
+    "official_url": "https://innovationcrossroads.ornl.gov/apply/",
+    "allowed_path_hints": [
+      "apply"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-uicc-technical",
+    "programme_id": "fellowship-uicc-technical",
+    "programme_name": "UICC Technical Fellowships (cancer control)",
+    "organizer": "Union for International Cancer Control",
+    "official_url": "https://www.uicc.org/what-we-do/member-benefits/learning-and-development/fellowships/technical-fellowships",
+    "allowed_path_hints": [
+      "what-we-do/member-benefits/learning-and-development/fellowships/technical-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-aref-research-development",
+    "programme_id": "fellowship-aref-research-development",
+    "programme_name": "AREF Research Development Fellowships (African health researchers)",
+    "organizer": "Africa Research Excellence Fund",
+    "official_url": "https://africaresearchexcellencefund.org.uk/programmes/research-development-fellowships/",
+    "allowed_path_hints": [
+      "programmes/research-development-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Africa"
+  },
+  {
+    "source_id": "fellowship-astmh-kean",
+    "programme_id": "fellowship-astmh-kean",
+    "programme_name": "Benjamin H. Kean Travel Fellowship in Tropical Medicine",
+    "organizer": "American Society of Tropical Medicine and Hygiene",
+    "official_url": "https://www.astmh.org/awards-fellowships-medals/astmh-sponsored-fellowships/benjamin-h-kean-travel-fellowship",
+    "allowed_path_hints": [
+      "awards-fellowships-medals/astmh-sponsored-fellowships/benjamin-h-kean-travel-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-astmh-bwf-postdoc",
+    "programme_id": "fellowship-astmh-bwf-postdoc",
+    "programme_name": "Burroughs Wellcome Fund-ASTMH Postdoctoral Fellowship in Tropical Infectious Diseases",
+    "organizer": "American Society of Tropical Medicine and Hygiene",
+    "official_url": "https://www.astmh.org/awards-fellowships-medals/awards-and-honors/burroughs-wellcome-fund-astmh-postdoctoral-fellows",
+    "allowed_path_hints": [
+      "awards-fellowships-medals/awards-and-honors/burroughs-wellcome-fund-astmh-postdoctoral-fellows"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-astmh-shope",
+    "programme_id": "fellowship-astmh-shope",
+    "programme_name": "Robert E. Shope International Fellowship (arbovirology and emerging diseases)",
+    "organizer": "American Society of Tropical Medicine and Hygiene",
+    "official_url": "https://www.astmh.org/awards-fellowships-medals/awards-and-honors/robert-e-shope-international-fellowship",
+    "allowed_path_hints": [
+      "awards-fellowships-medals/awards-and-honors/robert-e-shope-international-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Global"
+  },
+  {
+    "source_id": "fellowship-anzisha",
+    "programme_id": "fellowship-anzisha",
+    "programme_name": "Anzisha Fellowship (African entrepreneurs aged 15-22)",
+    "organizer": "African Leadership Academy",
+    "official_url": "https://anzisha.org/apply/",
+    "allowed_path_hints": [
+      "apply"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Africa"
+  },
+  {
+    "source_id": "fellowship-obama-leaders-africa",
+    "programme_id": "fellowship-obama-leaders-africa",
+    "programme_name": "Obama Foundation Leaders Africa Program",
+    "organizer": "The Obama Foundation",
+    "official_url": "https://www.obama.org/programs/leaders/africa/",
+    "allowed_path_hints": [
+      "programs/leaders/africa"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Africa"
+  },
+  {
+    "source_id": "fellowship-amujae",
+    "programme_id": "fellowship-amujae",
+    "programme_name": "Amujae Initiative (African women leaders)",
+    "organizer": "Ellen Johnson Sirleaf Presidential Center for Women and Development",
+    "official_url": "https://ejscenter.org/ejs-center-opens-call-for-applications-for-the-sixth-cohort-of-the-amujae-initiative/",
+    "allowed_path_hints": [
+      "ejs-center-opens-call-for-applications-for-the-sixth-cohort-of-the-amujae-initiative"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Africa"
+  },
+  {
+    "source_id": "fellowship-ssrc-apdd-individual-research",
+    "programme_id": "fellowship-ssrc-apdd-individual-research",
+    "programme_name": "SSRC APDD Individual Research Fellowships (African researchers)",
+    "organizer": "Social Science Research Council",
+    "official_url": "https://www.ssrc.org/programs/african-peacebuilding-and-developmental-dynamics-apdd/individual-research-fellowships/",
+    "allowed_path_hints": [
+      "programs/african-peacebuilding-and-developmental-dynamics-apdd/individual-research-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Africa"
+  },
+  {
+    "source_id": "fellowship-ssrc-apdd-doctoral-research",
+    "programme_id": "fellowship-ssrc-apdd-doctoral-research",
+    "programme_name": "SSRC APDD Doctoral Dissertation Research Fellowship (African PhD students)",
+    "organizer": "Social Science Research Council",
+    "official_url": "https://www.ssrc.org/programs/african-peacebuilding-and-developmental-dynamics-apdd/awards-and-fellowships/doctoral-dissertation-research-fellowship/",
+    "allowed_path_hints": [
+      "programs/african-peacebuilding-and-developmental-dynamics-apdd/awards-and-fellowships/doctoral-dissertation-research-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Africa"
   }
 ]

@@ -681,5 +681,25 @@
         "url": "https://www.lms.ac.uk/grants/visits-uk-scheme-2"
       }
     }
+  },
+  {
+    "programme_id": "grant-keeling-curve-prize",
+    "verified_at": "2026-12-22T00:00:00Z",
+    "verified_by": "manual",
+    "recheck_after": "2027-01-16",
+    "programme_status": "open",
+    "deadline": "2027-01-15",
+    "official_url": "https://www.climatecurve.org/kcp",
+    "application_url": "https://kcp-conduit.org/apply/kcp/",
+    "official_evidence": {
+      "status": {
+        "quote": "All applications must be submitted through our online portal by January 15, 2027",
+        "url": "https://kcp-conduit.org/apply/kcp/"
+      },
+      "deadline": {
+        "quote": "All applications must be submitted through our online portal by January 15, 2027",
+        "url": "https://kcp-conduit.org/apply/kcp/"
+      }
+    }
   }
 ]
